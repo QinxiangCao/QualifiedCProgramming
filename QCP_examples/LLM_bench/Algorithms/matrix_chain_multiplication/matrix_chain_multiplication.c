@@ -13,7 +13,7 @@ open SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication.matrix_chain_mu
  * The verified interface bounds matrix_count and the dimensions so that every
  * scalar-multiplication count below fits in a signed 32-bit int.
  */
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Z::le : Z -> Z -> Prop)
       (Z::ge : Z -> Z -> Prop)

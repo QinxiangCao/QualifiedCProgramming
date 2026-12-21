@@ -5,13 +5,22 @@ set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open coin_change_goal coin_change_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+
+theorem proof_of_coinChange_safety_wit_21 : coinChange_safety_wit_21 := by
+  LLM_pre_process (omega)
+  rename_i hvar
+  have hbound : res < 2147483648 := hvar.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.full
@@ -45,6 +54,7 @@ theorem proof_of_coinChange_entail_wit_1 : coinChange_entail_wit_1 := by
     refine ⟨by omega, by simp [Zlength], rfl, ?_⟩
     intro k hk; omega
   Exists ([1] : List Int)
+  letI : CEnv := coin_change_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · exact intArray.seg_single ( &( "dp" ) ) 0 (1 : Int)
   · split_pures <;> dump_pre_spatial
@@ -54,6 +64,7 @@ theorem proof_of_coinChange_entail_wit_2 : coinChange_entail_wit_2 := by
   unfold coinChange_entail_wit_2
   left
   intro coins_l coins_pre coinsSize_pre amount_pre dp_l_2 j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8
+  letI : CEnv := coin_change_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength coins_pre coinsSize_pre coins_l)
   Intros_p coins_length
   have PreH9 : (DpPrefixZeroed dp_l_2 j) := NewPreH8
@@ -71,6 +82,7 @@ theorem proof_of_coinChange_entail_wit_3 : coinChange_entail_wit_3 := by
   unfold coinChange_entail_wit_3
   left
   intro coins_l coins_pre coinsSize_pre amount_pre dp_l_2 j NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8
+  letI : CEnv := coin_change_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength coins_pre coinsSize_pre coins_l)
   Intros_p coins_length
   have PreH9 : (DpPrefixZeroed dp_l_2 j) := NewPreH8
@@ -257,6 +269,7 @@ theorem proof_of_coinChange_entail_wit_9_1 : coinChange_entail_wit_9_1 := by
   unfold coinChange_entail_wit_9_1
   left
   intro coins_l coins_pre coinsSize_pre amount_pre dp_l res NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5
+  letI : CEnv := coin_change_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength coins_pre coinsSize_pre coins_l)
   Intros_p coins_length
   have PreH10 : (NoReachableAbove coins_l amount_pre res) := NewPreH5
@@ -274,6 +287,7 @@ theorem proof_of_coinChange_entail_wit_9_2 : coinChange_entail_wit_9_2 := by
   unfold coinChange_entail_wit_9_2
   left
   intro coins_l coins_pre coinsSize_pre amount_pre dp_l res NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6
+  letI : CEnv := coin_change_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength coins_pre coinsSize_pre coins_l)
   Intros_p coins_length
   have PreH1 : ((Znth res dp_l (0 : Int)) ≠ (0 : Int)) := by first | assumption | omega

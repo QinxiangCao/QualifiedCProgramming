@@ -4,7 +4,7 @@ begin
 
 named_theorems chars_goal_vc_proofs "Primary VC proofs"
 
-locale chars_goal_Operations = QCP32BE_Operations 
+locale chars_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,15 +12,17 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation chars_initialize_safety_wit_1 :: "bool" where
   "chars_initialize_safety_wit_1 \<equiv>
     (\<forall> (a::int) (n::int) (m::int).
       ((0 <= n) \<longrightarrow>
       (n < INT_MAX) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (store_char &(''m'') m)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** (store_char (cenv_variable_address qcp_selected_env ''m'') m)
   ** (CharArray.undef_full a n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -34,10 +36,10 @@ abbreviation chars_initialize_safety_wit_2 :: "bool" where
       (n < INT_MAX) \<longrightarrow>
       ((  (CharArray.full a (i + 1) ((repeat_Z m i :: (int list)) @ (m # ([] :: int list))))
   ** (CharArray.undef_seg a (i + 1) n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''a'') # PTR |-> a)
-  ** (store_char &(''m'') m)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** (store_char (cenv_variable_address qcp_selected_env ''m'') m)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation chars_initialize_safety_wit_3 :: "bool" where
@@ -50,10 +52,10 @@ abbreviation chars_initialize_safety_wit_3 :: "bool" where
       (n < INT_MAX) \<longrightarrow>
       ((  (CharArray.full a (i + 1) ((repeat_Z m i :: (int list)) @ (m # ([] :: int list))))
   ** (CharArray.undef_seg a (i + 1) n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''a'') # PTR |-> a)
-  ** (store_char &(''m'') m)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** (store_char (cenv_variable_address qcp_selected_env ''m'') m)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation chars_initialize_entail_wit_1 :: "bool" where
@@ -162,7 +164,7 @@ abbreviation chars_initialize_partial_solve_wit_1 :: "bool" where
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n < INT_MAX)\<rceil>\<^sub>p
-  &&  (undef_store_char (a + (i * sizeof(CHAR))))
+  &&  (undef_store_char (a + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))))
   ** (CharArray.undef_seg a (i + 1) n)
   ** (CharArray.full a i (repeat_Z m i :: (int list)))))))"
 

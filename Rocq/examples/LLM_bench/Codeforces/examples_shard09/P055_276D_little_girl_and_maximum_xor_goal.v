@@ -1,31 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P055_276D_little_girl_and_maximum_xor_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P055_276D_little_girl_and_maximum_xor_c_program_spec.
+Import P055_276D_little_girl_and_maximum_xor_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P055_276D_little_girl_and_maximum_xor_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([u64; u64], u64)%ctype :=
-  fun F =>
-HoareFun ([u64; u64], u64)%ctype
-  (fun '((_ as l), (_ as r)) =>
-  (“ (1 <= l) ”
-  &&  “ (l <= r) ”
-  &&  “ (r <= 1000000000000000000) ”
-  &&  emp))
-  (fun '((_ as l), (_ as r)) retval =>
-  (“ (Spec l r retval ) ”
-  &&  emp))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

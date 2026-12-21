@@ -5,13 +5,15 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 8000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open lcs_n_goal lcs_n_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem row_bounds (n r : Int) (hn : 0 ≤ n) (hr : 0 ≤ r ∧ r ≤ n+1) :
     0 ≤ (n+1)*r ∧ (n+1)*r ≤ (n+1)*(n+1) := by
@@ -42,7 +44,7 @@ private theorem split_mixed_cell (x lo k hi : Int) (l : List (Option Int))
     (hlo : 0 ≤ lo ∧ lo ≤ k) (hk : k < hi) (hhi : hi ≤ Zlength l) :
     intArray.mixed_seg x lo hi (sublist lo hi l) |--
       intArray.mixed_seg x lo k (sublist lo k l) **
-      intArray.mixedstoreA x k (Znth k l none) **
+      intArray.mixed_at x k (Znth k l none) **
       intArray.mixed_seg x (k+1) hi (sublist (k+1) hi l) := by
   sep_apply (intArray.mixed_seg_split_to_mixed_seg x lo k hi (sublist lo hi l) ⟨hlo.2,by omega⟩)
   rw [sublist_nested l lo hi 0 (k-lo) hlo.1 ⟨by omega,by omega⟩ (by omega),
@@ -56,7 +58,7 @@ private theorem split_mixed_cell (x lo k hi : Int) (l : List (Option Int))
   sep_apply ((intArray.mixed_seg_unfold x k (k+1) ([] : List (Option Int)) (Znth k l none)).1)
   sep_apply ((intArray.mixed_seg_empty x (k+1) (k+1)).1)
   Intros_p he
-  cancel
+  cases Znth k l none <;> cancel
 
 
 private theorem read_prefix (x k : Int) (l : List (Option Int)) (v : Int)
@@ -94,11 +96,12 @@ private theorem join_written_full (x k total : Int) (l : List (Option Int)) (v :
 
 
 private theorem expose_some (x k v : Int) :
-    intArray.mixedstoreA x k (some v) |-- ((x + k * sizeof(INT)) # Int |-> v) := by
-  exact naive_C_Rules.toContext.derivable1_refl _
+    intArray.mixed_at x k (some v) |-- ((x + k * sizeof(INT)) # Int |-> v) := by
+  change ((x + k * sizeof(INT)) # Int |-> v) |-- _
+  cancel
 
 private theorem expose_none (x k : Int) :
-    intArray.mixedstoreA x k none |-- intArray.undef_seg x k (k+1) := by
+    intArray.mixed_at x k none |-- intArray.undef_seg x k (k+1) := by
   exact intArray.undef_seg_single x k
 
 private theorem cell_properties (x v : Int) :
@@ -113,6 +116,7 @@ private theorem cell_properties (x v : Int) :
 
 
 theorem proof_of_longest_common_sequence_entail_wit_1 : longest_common_sequence_entail_wit_1 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold longest_common_sequence_entail_wit_1
   right
   intro xs ys n_pre PreH1 PreH2 PreH3 PreH4
@@ -244,6 +248,7 @@ theorem proof_of_longest_common_sequence_entail_wit_8 : longest_common_sequence_
   all_goals first | omega | int_auto
 
 theorem proof_of_longest_common_sequence_entail_wit_9_1 : longest_common_sequence_entail_wit_9_1 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold longest_common_sequence_entail_wit_9_1
   right
   intro xs ys n_pre mixed_table_2 table_l_2 stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 fresh17 fresh18 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 fresh51 fresh52
@@ -277,6 +282,7 @@ theorem proof_of_longest_common_sequence_entail_wit_9_1 : longest_common_sequenc
     all_goals first | trivial | assumption | omega
 
 theorem proof_of_longest_common_sequence_entail_wit_9_2 : longest_common_sequence_entail_wit_9_2 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold longest_common_sequence_entail_wit_9_2
   right
   intro xs ys n_pre mixed_table_2 table_l_2 stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 fresh18 fresh19 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 fresh51 fresh52
@@ -321,6 +327,7 @@ theorem proof_of_longest_common_sequence_entail_wit_9_2 : longest_common_sequenc
     all_goals first | trivial | assumption | omega
 
 theorem proof_of_longest_common_sequence_entail_wit_9_3 : longest_common_sequence_entail_wit_9_3 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold longest_common_sequence_entail_wit_9_3
   right
   intro xs ys n_pre mixed_table_2 table_l_2 stride i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 fresh18 fresh19 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 fresh51 fresh52
@@ -380,6 +387,7 @@ theorem proof_of_longest_common_sequence_entail_wit_11 : longest_common_sequence
     all_goals first | assumption | omega
 
 theorem proof_of_longest_common_sequence_entail_wit_12 : longest_common_sequence_entail_wit_12 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold longest_common_sequence_entail_wit_12
   right
   intro xs ys n_pre mixed_table_2 table_l_2 stride i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 fresh18 fresh19
@@ -424,6 +432,7 @@ theorem proof_of_longest_common_sequence_entail_wit_13_split_goal_spatial : long
     nlinarith
 
 theorem proof_of_longest_common_sequence_entail_wit_13 : longest_common_sequence_entail_wit_13 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold longest_common_sequence_entail_wit_13
   right
   pre_process
@@ -438,6 +447,7 @@ theorem proof_of_longest_common_sequence_entail_wit_13 : longest_common_sequence
   entailer!
 
 theorem proof_of_longest_common_sequence_which_implies_wit_1 : longest_common_sequence_which_implies_wit_1 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold longest_common_sequence_which_implies_wit_1
   right
   intro xs ys n_pre fresh3 fresh4 i j PreH1 PreH2 PreH3 PreH4 fresh11 fresh12 fresh13
@@ -482,6 +492,7 @@ theorem proof_of_longest_common_sequence_which_implies_wit_1 : longest_common_se
     all_goals try omega
 
 theorem proof_of_longest_common_sequence_which_implies_wit_2 : longest_common_sequence_which_implies_wit_2 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.lcs_n.lcs_n_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold longest_common_sequence_which_implies_wit_2
   right
   intro xs ys n_pre fresh3 fresh4 i j PreH1 PreH2 PreH3 PreH4 fresh11 fresh12 fresh13

@@ -12,7 +12,7 @@
 // 401-409 and 411-416); rules 60 and 68 cancel IntArray / PtrArray segments whose bases are
 // provably equal (rule 68 also matches the bounds up to provable equality).
 
-#include "vec_qcp_def.h"
+#include "vec_qcp.h"
 
 // Veci::rep on the left and a field on the right: open it.
 id : 2

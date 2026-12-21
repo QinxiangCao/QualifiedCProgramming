@@ -27,13 +27,13 @@ static void *memset(void *dst, int c, unsigned long n)
 /* solver: pure.  x[i][j] instructions -> lock[i] = locking cycle or 0. */
 /* QCP_INSERT_BEGIN:shard09-P049-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_lib */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list(list Z) -> Prop)
       (Spec : Z -> list(list Z) -> list Z -> Prop)
       (concat : {A} -> list (list A) -> list A)
 */
 /* QCP_INSERT_END:shard09-P049-solver-support */
-/*@ Extern Coq
+/*@ Extern
       (LockTimesThrough : list(list Z) -> list Z -> Z -> Prop)
       (DeadCellsThrough : list(list Z) -> list Z -> Z -> Z -> list Z -> Prop)
       (DeadCellsBefore : list(list Z) -> list Z -> Z -> Z -> list Z -> Prop)

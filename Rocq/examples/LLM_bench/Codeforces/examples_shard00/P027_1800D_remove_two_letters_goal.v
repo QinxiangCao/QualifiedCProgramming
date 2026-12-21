@@ -1,33 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P027_1800D_remove_two_letters_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P027_1800D_remove_two_letters_c_program_spec.
+Import P027_1800D_remove_two_letters_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P027_1800D_remove_two_letters_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i8; i32], i32)%ctype :=
-  fun F =>
-ALL (text: (@list Z)),
-HoareFun ([ * i8; i32], i32)%ctype
-  (fun '((_ as s), (_ as n)) =>
-  (“ (3 <= ((@Zlength Z) (text))) ”
-  &&  “ (((@Zlength Z) (text)) <= 200000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122))) ”
-  &&  “ (n = ((@Zlength Z) (text))) ”
-  &&  (CharArray.full s (n + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )))
-  (fun '((_ as s), (_ as n)) retval =>
-  (“ (Spec text retval ) ”
-  &&  (CharArray.full s (n + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

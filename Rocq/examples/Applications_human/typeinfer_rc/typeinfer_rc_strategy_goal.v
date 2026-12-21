@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc.
-Local Open Scope sac.
+Module Export StrategyPredicates := typeinfer_rc_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition typeinfer_rc_strategy46 :=
   forall (M : RcState),
@@ -139,7 +147,7 @@ Definition typeinfer_rc_strategy47 :=
     (“ (v = (node_tag n)) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Tag)) L))) **
-    ((poly_store FET_int &( ((q)) # "atype" ->ₛ "t") v))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "t"))) v))
     |--
     (
     TT &&
@@ -167,7 +175,7 @@ Definition typeinfer_rc_strategy48 :=
     (“ ((node_tag n) = 1) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Payload0)) L))) **
-    ((poly_store FET_ptr &( ((&( ((&( ((q)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "from") v))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "from"))) v))
     |--
     (
     TT &&
@@ -195,7 +203,7 @@ Definition typeinfer_rc_strategy49 :=
     (“ ((node_tag n) = 1) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Payload1)) L))) **
-    ((poly_store FET_ptr &( ((&( ((&( ((q)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "to") v))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "to"))) v))
     |--
     (
     TT &&
@@ -223,7 +231,7 @@ Definition typeinfer_rc_strategy50 :=
     (“ ((node_tag n) = 2) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Payload0)) L))) **
-    ((poly_store FET_ptr &( ((&( ((&( ((q)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "tfn") v))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "tfn"))) v))
     |--
     (
     TT &&
@@ -251,7 +259,7 @@ Definition typeinfer_rc_strategy51 :=
     (“ ((node_tag n) = 2) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Payload1)) L))) **
-    ((poly_store FET_ptr &( ((&( ((&( ((q)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "rand") v))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "rand"))) v))
     |--
     (
     TT &&
@@ -279,7 +287,7 @@ Definition typeinfer_rc_strategy52 :=
     (“ ((node_tag n) = 0) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Payload0)) L))) **
-    ((poly_store FET_int &( ((&( ((&( ((q)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ATOM"))) # "anonymous struct 4" ->ₛ "name") v))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ATOM")))) (FET_struct "anonymous typeinfer_rc struct 4")) "name"))) v))
     |--
     (
     TT &&
@@ -304,7 +312,7 @@ Definition typeinfer_rc_strategy6 :=
     (“ (field_fresh (field_key p (Tag)) L) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Tag)) L))) **
-    ((poly_store FET_int &( ((p)) # "atype" ->ₛ "t") (node_tag n)))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t"))) (node_tag n)))
     |--
     (
     TT &&
@@ -326,7 +334,7 @@ Definition typeinfer_rc_strategy17 :=
     (“ (v = name) ”) &&
     emp **
     ((store_world_missing M (payload_keys p (Node 3 name unused)))) **
-    ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v))
     |--
     (
     TT &&
@@ -438,7 +446,7 @@ Definition typeinfer_rc_strategy42 :=
     (“ (x = (node_tag n)) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Tag)) L))) **
-    ((poly_store FET_int &( ((p)) # "atype" ->ₛ "t") x))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t"))) x))
     |--
     (
     TT &&
@@ -450,10 +458,10 @@ Definition typeinfer_rc_strategy42 :=
     ALL (v : Z) (q : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((q)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((q)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v))
       ).
 
 Definition typeinfer_rc_strategy73 :=
@@ -1083,7 +1091,7 @@ Definition typeinfer_rc_strategy72 :=
     (“ (node_at M p n) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Tag)) L))) **
-    ((poly_store FET_int &( ((p)) # "atype" ->ₛ "t") (node_tag n)))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t"))) (node_tag n)))
     |--
     (
     TT &&
@@ -1091,15 +1099,15 @@ Definition typeinfer_rc_strategy72 :=
     (“ (field_lookup p (Tag) L) ”) &&
     emp **
     ((store_world_missing M (@cons TypeFieldKey (field_key p (Tag)) L))) **
-    ((poly_store FET_int &( ((p)) # "atype" ->ₛ "t") (node_tag n)))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t"))) (node_tag n)))
     ) ** (
     ALL (v : Z) (q : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((q)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((q)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (q) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v))
       ).
 
 Definition typeinfer_rc_strategy41 :=
@@ -1131,7 +1139,7 @@ Definition typeinfer_rc_strategy41 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v))
       ).
 
 Definition typeinfer_rc_strategy44 :=
@@ -1162,7 +1170,7 @@ Definition typeinfer_rc_strategy44 :=
         emp -*
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "from") v))
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "from"))) v))
         ).
 
 Definition typeinfer_rc_strategy45 :=
@@ -1193,7 +1201,7 @@ Definition typeinfer_rc_strategy45 :=
         emp -*
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "tfn") v))
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "tfn"))) v))
         ).
 
 Definition typeinfer_rc_strategy33 :=
@@ -1215,7 +1223,7 @@ Definition typeinfer_rc_strategy33 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v))
       ).
 
 Definition typeinfer_rc_strategy20 :=
@@ -1240,7 +1248,7 @@ Definition typeinfer_rc_strategy20 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v))
       ).
 
 Definition typeinfer_rc_strategy21 :=
@@ -1263,7 +1271,7 @@ Definition typeinfer_rc_strategy21 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name")))))
     ).
 
 Definition typeinfer_rc_strategy22 :=
@@ -1288,7 +1296,7 @@ Definition typeinfer_rc_strategy22 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ATOM"))) # "anonymous struct 4" ->ₛ "name") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ATOM")))) (FET_struct "anonymous typeinfer_rc struct 4")) "name"))) v))
       ).
 
 Definition typeinfer_rc_strategy23 :=
@@ -1311,7 +1319,7 @@ Definition typeinfer_rc_strategy23 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ATOM"))) # "anonymous struct 4" ->ₛ "name")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ATOM")))) (FET_struct "anonymous typeinfer_rc struct 4")) "name")))))
     ).
 
 Definition typeinfer_rc_strategy24 :=
@@ -1336,7 +1344,7 @@ Definition typeinfer_rc_strategy24 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "from") v))
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "from"))) v))
       ).
 
 Definition typeinfer_rc_strategy25 :=
@@ -1359,7 +1367,7 @@ Definition typeinfer_rc_strategy25 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "from")))
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "from")))))
     ).
 
 Definition typeinfer_rc_strategy26 :=
@@ -1384,7 +1392,7 @@ Definition typeinfer_rc_strategy26 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "to") v))
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "to"))) v))
       ).
 
 Definition typeinfer_rc_strategy27 :=
@@ -1407,7 +1415,7 @@ Definition typeinfer_rc_strategy27 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "to")))
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "to")))))
     ).
 
 Definition typeinfer_rc_strategy28 :=
@@ -1432,7 +1440,7 @@ Definition typeinfer_rc_strategy28 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "tfn") v))
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "tfn"))) v))
       ).
 
 Definition typeinfer_rc_strategy29 :=
@@ -1455,7 +1463,7 @@ Definition typeinfer_rc_strategy29 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "tfn")))
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "tfn")))))
     ).
 
 Definition typeinfer_rc_strategy30 :=
@@ -1480,7 +1488,7 @@ Definition typeinfer_rc_strategy30 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "rand") v))
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "rand"))) v))
       ).
 
 Definition typeinfer_rc_strategy31 :=
@@ -1503,7 +1511,7 @@ Definition typeinfer_rc_strategy31 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "rand")))
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "rand")))))
     ).
 
 Definition typeinfer_rc_strategy5 :=
@@ -1527,7 +1535,7 @@ Definition typeinfer_rc_strategy5 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "atype" ->ₛ "t") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t"))) v))
       ).
 
 Definition typeinfer_rc_strategy9 :=
@@ -1551,7 +1559,7 @@ Definition typeinfer_rc_strategy9 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "atype" ->ₛ "refcnt") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt"))) v))
       ).
 
 Definition typeinfer_rc_strategy10 :=
@@ -1573,7 +1581,7 @@ Definition typeinfer_rc_strategy10 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "atype" ->ₛ "refcnt")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt")))))
     ).
 
 Definition typeinfer_rc_strategy13 :=
@@ -1595,7 +1603,7 @@ Definition typeinfer_rc_strategy13 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "atype" ->ₛ "t")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t")))))
     ).
 
 Definition typeinfer_rc_strategy53 :=
@@ -1625,7 +1633,7 @@ Definition typeinfer_rc_strategy53 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ATOM"))) # "anonymous struct 4" ->ₛ "name") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ATOM")))) (FET_struct "anonymous typeinfer_rc struct 4")) "name"))) v))
       ).
 
 Definition typeinfer_rc_strategy40 :=
@@ -1653,7 +1661,7 @@ Definition typeinfer_rc_strategy40 :=
         emp -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((p)) # "atype" ->ₛ "t") v))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t"))) v))
         ).
 
 Definition typeinfer_rc_strategy11 :=
@@ -1680,7 +1688,7 @@ Definition typeinfer_rc_strategy11 :=
         emp -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((p)) # "atype" ->ₛ "refcnt") v))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt"))) v))
         ).
 
 Definition typeinfer_rc_strategy12 :=
@@ -1705,7 +1713,7 @@ Definition typeinfer_rc_strategy12 :=
       emp -*
       TT &&
       emp **
-      ((poly_undef_store FET_int &( ((p)) # "atype" ->ₛ "refcnt")))
+      ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt")))))
       ).
 
 Definition typeinfer_rc_strategy14 :=
@@ -1732,7 +1740,7 @@ Definition typeinfer_rc_strategy14 :=
         emp -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((p)) # "atype" ->ₛ "refcnt") v))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt"))) v))
         ).
 
 Definition typeinfer_rc_strategy15 :=
@@ -1757,7 +1765,7 @@ Definition typeinfer_rc_strategy15 :=
       emp -*
       TT &&
       emp **
-      ((poly_undef_store FET_int &( ((p)) # "atype" ->ₛ "refcnt")))
+      ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt")))))
       ).
 
 Definition typeinfer_rc_strategy54 :=
@@ -1775,10 +1783,10 @@ Definition typeinfer_rc_strategy54 :=
     ALL (v : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "atype" ->ₛ "refcnt") v)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "atype" ->ₛ "refcnt") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt"))) v))
       ).
 
 Definition typeinfer_rc_strategy55 :=
@@ -1795,10 +1803,10 @@ Definition typeinfer_rc_strategy55 :=
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "atype" ->ₛ "refcnt"))) -*
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt"))))) -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "atype" ->ₛ "refcnt")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "refcnt")))))
     ).
 
 Definition typeinfer_rc_strategy56 :=
@@ -1816,10 +1824,10 @@ Definition typeinfer_rc_strategy56 :=
     ALL (v : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "atype" ->ₛ "t") v)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "atype" ->ₛ "t") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t"))) v))
       ).
 
 Definition typeinfer_rc_strategy57 :=
@@ -1836,10 +1844,10 @@ Definition typeinfer_rc_strategy57 :=
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "atype" ->ₛ "t"))) -*
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t"))))) -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "atype" ->ₛ "t")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "t")))))
     ).
 
 Definition typeinfer_rc_strategy58 :=
@@ -1857,10 +1865,10 @@ Definition typeinfer_rc_strategy58 :=
     ALL (v : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))) v))
       ).
 
 Definition typeinfer_rc_strategy59 :=
@@ -1877,10 +1885,10 @@ Definition typeinfer_rc_strategy59 :=
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name"))) -*
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name"))))) -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "VAR"))) # "anonymous struct 3" ->ₛ "name")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "VAR")))) (FET_struct "anonymous typeinfer_rc struct 3")) "name")))))
     ).
 
 Definition typeinfer_rc_strategy60 :=
@@ -1898,10 +1906,10 @@ Definition typeinfer_rc_strategy60 :=
     ALL (v : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ATOM"))) # "anonymous struct 4" ->ₛ "name") v)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ATOM")))) (FET_struct "anonymous typeinfer_rc struct 4")) "name"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ATOM"))) # "anonymous struct 4" ->ₛ "name") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ATOM")))) (FET_struct "anonymous typeinfer_rc struct 4")) "name"))) v))
       ).
 
 Definition typeinfer_rc_strategy61 :=
@@ -1918,10 +1926,10 @@ Definition typeinfer_rc_strategy61 :=
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ATOM"))) # "anonymous struct 4" ->ₛ "name"))) -*
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ATOM")))) (FET_struct "anonymous typeinfer_rc struct 4")) "name"))))) -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ATOM"))) # "anonymous struct 4" ->ₛ "name")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ATOM")))) (FET_struct "anonymous typeinfer_rc struct 4")) "name")))))
     ).
 
 Definition typeinfer_rc_strategy62 :=
@@ -1939,10 +1947,10 @@ Definition typeinfer_rc_strategy62 :=
     ALL (v : Z),
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "from") v)) -*
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "from"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "from") v))
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "from"))) v))
       ).
 
 Definition typeinfer_rc_strategy63 :=
@@ -1959,10 +1967,10 @@ Definition typeinfer_rc_strategy63 :=
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "from"))) -*
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "from"))))) -*
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "from")))
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "from")))))
     ).
 
 Definition typeinfer_rc_strategy64 :=
@@ -1980,10 +1988,10 @@ Definition typeinfer_rc_strategy64 :=
     ALL (v : Z),
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "to") v)) -*
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "to"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "to") v))
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "to"))) v))
       ).
 
 Definition typeinfer_rc_strategy65 :=
@@ -2000,10 +2008,10 @@ Definition typeinfer_rc_strategy65 :=
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "to"))) -*
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "to"))))) -*
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "to")))
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "ARROW")))) (FET_struct "anonymous typeinfer_rc struct 1")) "to")))))
     ).
 
 Definition typeinfer_rc_strategy66 :=
@@ -2021,10 +2029,10 @@ Definition typeinfer_rc_strategy66 :=
     ALL (v : Z),
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "tfn") v)) -*
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "tfn"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "tfn") v))
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "tfn"))) v))
       ).
 
 Definition typeinfer_rc_strategy67 :=
@@ -2041,10 +2049,10 @@ Definition typeinfer_rc_strategy67 :=
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "tfn"))) -*
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "tfn"))))) -*
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "tfn")))
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "tfn")))))
     ).
 
 Definition typeinfer_rc_strategy68 :=
@@ -2062,10 +2070,10 @@ Definition typeinfer_rc_strategy68 :=
     ALL (v : Z),
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "rand") v)) -*
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "rand"))) v)) -*
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "rand") v))
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "rand"))) v))
       ).
 
 Definition typeinfer_rc_strategy69 :=
@@ -2082,10 +2090,10 @@ Definition typeinfer_rc_strategy69 :=
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "rand"))) -*
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "rand"))))) -*
     TT &&
     emp **
-    ((poly_undef_store FET_ptr &( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "rand")))
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "atype")) "d")))) (FET_union "anonymous typeinfer_rc union 1")) "APP")))) (FET_struct "anonymous typeinfer_rc struct 2")) "rand")))))
     ).
 
 Definition typeinfer_rc_strategy70 :=

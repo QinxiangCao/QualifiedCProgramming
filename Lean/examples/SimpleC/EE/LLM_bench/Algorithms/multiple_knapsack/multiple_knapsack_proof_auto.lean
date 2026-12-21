@@ -4,190 +4,196 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_proof_auto
 
-theorem proof_of_multipleKnapsack_safety_wit_1 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multiple_knapsack_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_multipleKnapsack_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_2 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_2 := by
+theorem proof_of_multipleKnapsack_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_3 := by
+theorem proof_of_multipleKnapsack_safety_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_4 := by
+theorem proof_of_multipleKnapsack_safety_wit_4 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_5 := by
+theorem proof_of_multipleKnapsack_safety_wit_5 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_6 := by
+theorem proof_of_multipleKnapsack_safety_wit_6 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_7 := by
+theorem proof_of_multipleKnapsack_safety_wit_7 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_8 := by
+theorem proof_of_multipleKnapsack_safety_wit_8 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_9 := by
+theorem proof_of_multipleKnapsack_safety_wit_9 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_9 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_10 := by
+theorem proof_of_multipleKnapsack_safety_wit_10 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_10 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_11 := by
+theorem proof_of_multipleKnapsack_safety_wit_11 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_11 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_12 := by
+theorem proof_of_multipleKnapsack_safety_wit_12 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_12 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_13 := by
+theorem proof_of_multipleKnapsack_safety_wit_13 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_13 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_14 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_14 := by
+theorem proof_of_multipleKnapsack_safety_wit_14 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_14 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_15 := by
+theorem proof_of_multipleKnapsack_safety_wit_15 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_15 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_16 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_16 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_16 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_16 := by
+theorem proof_of_multipleKnapsack_safety_wit_18 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_18 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_18 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_18 := by
+theorem proof_of_multipleKnapsack_safety_wit_19 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_19 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_19 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_19 := by
+theorem proof_of_multipleKnapsack_safety_wit_20 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_20 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_20 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_20 := by
+theorem proof_of_multipleKnapsack_safety_wit_21 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_21 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_21 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_21 := by
+theorem proof_of_multipleKnapsack_safety_wit_22 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_22 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_22 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_22 := by
+theorem proof_of_multipleKnapsack_safety_wit_23 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_23 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_23 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_23 := by
+theorem proof_of_multipleKnapsack_safety_wit_24 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_24 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_25 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_25 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_24 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_24 := by
+theorem proof_of_multipleKnapsack_safety_wit_26 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_26 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_27 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_27 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_25 := by
+theorem proof_of_multipleKnapsack_safety_wit_28 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_28 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_26 := by
+theorem proof_of_multipleKnapsack_safety_wit_29 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_29 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_27 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_27 := by
+theorem proof_of_multipleKnapsack_safety_wit_31 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_31 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_28 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_28 := by
+theorem proof_of_multipleKnapsack_safety_wit_33 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_33 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_29 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_29 := by
+theorem proof_of_multipleKnapsack_safety_wit_34 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_34 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_35 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_35 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_36 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_36 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_37 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_37 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_38 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_38 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_39 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_39 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_40 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_40 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_41 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_41 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_42 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_42 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_safety_wit_43 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_43 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_multipleKnapsack_return_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_return_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_31 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_31 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_33 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_33 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_34 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_34 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_35 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_35 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_4 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_36 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_36 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_5 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_37 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_37 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_6 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_38 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_38 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_7 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_39 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_39 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_8 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_40 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_40 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_9 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_9 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_41 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_41 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_10 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_10 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_42 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_42 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_11 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_11 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_safety_wit_43 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_safety_wit_43 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_12 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_12 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_return_wit_1 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_13 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_13 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_1 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_14 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_14 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_2 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_15 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_15 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_3 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_16 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_16 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_4 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_17 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_17 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_partial_solve_wit_5 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_5 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_18 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_18 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_partial_solve_wit_6 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_6 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_19 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_19 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_partial_solve_wit_7 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_7 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_20 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_20 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_multipleKnapsack_partial_solve_wit_8 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_8 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_9 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_9 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_10 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_10 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_11 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_11 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_12 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_12 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_13 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_13 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_14 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_14 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_15 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_15 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_16 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_16 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_17 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_17 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_18 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_18 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_19 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_19 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_20 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_20 := by
-  sorry
-
-theorem proof_of_multipleKnapsack_partial_solve_wit_21 : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_21 := by
+theorem proof_of_multipleKnapsack_partial_solve_wit_21 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.multipleKnapsack_partial_solve_wit_21 (programVariables := programVariables) := by
   sorry
 
 

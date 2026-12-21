@@ -4,6 +4,8 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 8000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic

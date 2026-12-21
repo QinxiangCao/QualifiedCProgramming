@@ -16,6 +16,10 @@ Import naive_C_Rules.
 Local Open Scope sac.
 From SimpleC.EE.QCP_demos_LLM Require Export sll_lib.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Definition listrep (x : addr) : Assertion :=
   EX l: list Z, sll x l.
 
@@ -39,7 +43,7 @@ Proof.
   - exact Hx.
 Qed.
 
-Lemma listrep_nonzero : forall (x : Z), x <> NULL -> listrep x |-- EX y a, &(x # "list" ->ₛ "data") # Int |-> a ** &(x # "list" ->ₛ "next") # Ptr |-> y ** listrep y.
+Lemma listrep_nonzero : forall (x : Z), x <> NULL -> listrep x |-- EX y a, &(x # struct "list" ->ₛ "data") # Int |-> a ** &(x # struct "list" ->ₛ "next") # Ptr |-> y ** listrep y.
 Proof.
   intros x Hx.
   unfold listrep.
@@ -52,16 +56,16 @@ Proof.
     Exists a.
     unfold listrep.
     Exists l0.
-    cancel (&(x # "list" ->ₛ "data") # Int |-> a).
-    cancel (&(x # "list" ->ₛ "next") # Ptr |-> y).
+    cancel (&(x # struct "list" ->ₛ "data") # Int |-> a).
+    cancel (&(x # struct "list" ->ₛ "next") # Ptr |-> y).
     cancel (sll y l0).
   - exact Hx.
 Qed.
 
 Lemma lseg_len1: forall x a y,
   x <> NULL ->
-  &(x # "list" ->ₛ "data") # Int |-> a **
-  &(x # "list" ->ₛ "next") # Ptr |-> y |--
+  &(x # struct "list" ->ₛ "data") # Int |-> a **
+  &(x # struct "list" ->ₛ "next") # Ptr |-> y |--
   lseg x y.
 Proof.
   intros x a y Hx.
@@ -95,3 +99,5 @@ Proof.
   sep_apply (sllseg_sll x y l1 l2).
   cancel.
 Qed.
+
+End WithCEnv.

@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.stdlib.glibc.memmove_bytes_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 example : SimpleC.stdlib.glibc.memmove_bytes_goal.mm_load_byte_return_wit_1_split_goal_1 := by
   sorry
 

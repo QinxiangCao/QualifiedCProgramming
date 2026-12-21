@@ -10,6 +10,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance gauss_solve_mod_gmp_c_program.ProgramCEnv.
 
 (* The generated split goal disappeared; keep the original lemma text for reference.
 Lemma proof_of_gauss_solve_mod_gmp_entail_wit_1_split_goal_1 :

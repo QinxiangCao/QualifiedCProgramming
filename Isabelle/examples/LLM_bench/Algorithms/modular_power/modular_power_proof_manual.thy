@@ -193,11 +193,11 @@ lemma proof_of_modular_power_return_wit_1 [modular_power_goal_vc_proofs]: "vc.mo
     note Fa = spec[OF F, where x=ap]
     note Fab = spec[OF Fa, where x=bp]
     note Fabm = spec[OF Fab, where x=m]
-    note Fabmr = spec[OF Fabm, where x=a]
-    note Fabmrb = spec[OF Fabmr, where x=b]
-    note Fabmrba = spec[OF Fabmrb, where x=r]
+    note Fabma = spec[OF Fabm, where x=a]
+    note Fabmab = spec[OF Fabma, where x=b]
+    note Fabmabr = spec[OF Fabmab, where x=r]
     have S: "ModularPower ap bp m r"
-      using Fabmrba H by simp
+      using Fabmabr H by simp
     show ?thesis using S
       by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
   qed

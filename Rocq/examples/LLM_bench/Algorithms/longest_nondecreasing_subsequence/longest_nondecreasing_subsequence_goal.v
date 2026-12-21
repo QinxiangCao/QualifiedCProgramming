@@ -1,32 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence Require Import longest_nondecreasing_subsequence_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence Require Import longest_nondecreasing_subsequence_c_program_spec.
+Import longest_nondecreasing_subsequence_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module lengthOfLNDS.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as nums), (_ as numsSize)) =>
-  (“ (0 <= numsSize) ”
-  &&  “ (numsSize <= 100000) ”
-  &&  “ (((@Zlength Z) (l)) = numsSize) ”
-  &&  (IntArray.full nums numsSize l )))
-  (fun '((_ as nums), (_ as numsSize)) retval =>
-  (“ (LNDSLength l retval ) ”
-  &&  (IntArray.full nums numsSize l )))
-  F.
-End lengthOfLNDS.
-End Specs.
-
-Module FnPtrSpec.
-Module lengthOfLNDS.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "lengthOfLNDS" ) ) Specs.lengthOfLNDS.default.
-End lengthOfLNDS.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function lengthOfLNDS -----*)
 

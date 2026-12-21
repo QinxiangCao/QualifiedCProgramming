@@ -28,7 +28,7 @@ typedef struct
     long long x;
 } Query;
 /* QCP_INSERT_BEGIN:P072_276E_little_girl_and_problem_on_trees.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (merge_int64_by_ints : Z -> Z -> Z -> Prop)

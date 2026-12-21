@@ -14,3 +14,13 @@ Include SimpleC.EE.Applications_human.fme.fme_proof_manual1.
 Include SimpleC.EE.Applications_human.fme.fme_proof_manual2.
 Include SimpleC.EE.Applications_human.fme.fme_proof_manual3.
 Include SimpleC.EE.Applications_human.fme.fme_proof_manual4.
+
+Lemma proof_of_generate_new_constr_safety_wit_26 : generate_new_constr_safety_wit_26.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  unfold in_int_range in PreH6.
+  split_pures.
+  all: dump_pre_spatial.
+  all: specialize (PreH6 i_2 ltac:(lia)).
+  all: lia.
+Qed.

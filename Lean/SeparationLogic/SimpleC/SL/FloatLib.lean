@@ -1,4 +1,5 @@
 import Flocq.Core.Core
+import AUXLib.Defaults
 import Flocq.IEEE754.Binary
 import Flocq.IEEE754.Bits
 import Flocq.Compatibility.IEEEReal
@@ -11,6 +12,11 @@ open CompCert
 open Flocq.IEEE754
 open Coq.Numbers.BinNums
 open Flocq.Core
+
+-- Constructor-based default, matching the public Rocq FloatLib instance.
+-- No precision assumptions are required to represent positive zero.
+instance binary_float_inhabited (prec emax : Int) :
+    Inhabited (binary_float prec emax) := ⟨Binary.B754_zero false⟩
 
 private instance fp32_prec_gt_0 : Prec_gt_0 24 := ⟨by decide⟩
 private instance fp32_prec_lt_emax : Prec_lt_emax 24 128 := ⟨by decide⟩

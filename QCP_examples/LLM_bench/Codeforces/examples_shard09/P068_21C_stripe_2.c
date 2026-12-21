@@ -14,7 +14,7 @@
 
 /* QCP_INSERT_BEGIN:shard09-P068-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (PrefixSum : list Z -> Z -> Z)
       (FirstCutCount : list Z -> Z -> Z -> Z)

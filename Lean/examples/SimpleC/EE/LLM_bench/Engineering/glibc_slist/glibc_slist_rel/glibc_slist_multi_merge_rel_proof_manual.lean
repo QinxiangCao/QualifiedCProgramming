@@ -2,6 +2,8 @@ import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -82,6 +84,7 @@ private theorem step_z_last (pref rest other cs : List Int) (c n d : Int) (X : L
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l3
   prop_apply (sll_not_zero' y_3 l0_2 PreH1)
   Intros_p hnonempty
@@ -102,6 +105,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_1 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_2 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l3
   prop_apply (sll_not_zero' y_4 l0_2 PreH1)
   Intros_p hnonempty
@@ -122,6 +126,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_2 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_3 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_3 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   prop_apply (sll_not_zero' y_3 l0_2 PreH1)
   Intros_p hnonempty
@@ -142,6 +147,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_3 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_4 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_4 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   prop_apply (sll_not_zero' y_4 l0_2 PreH1)
   Intros_p hnonempty
@@ -162,6 +168,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_4 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_5 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_5 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   prop_apply (sll_not_zero' y_3 l0_2 PreH1)
   Intros_p hnonempty
@@ -182,6 +189,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_5 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_6 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_6 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   prop_apply (sll_not_zero' y_4 l0_2 PreH1)
   Intros_p hnonempty
@@ -202,6 +210,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_6 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_7 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_7 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   prop_apply (sll_not_zero' y_4 l0_2 PreH1)
   Intros_p hnonempty
@@ -222,6 +231,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_7 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_8 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_8 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   prop_apply (sll_not_zero' y_3 l0_2 PreH1)
   Intros_p hnonempty
@@ -242,6 +252,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_8 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_9 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_9 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l3
   prop_apply (sll_not_zero' y_4 l0_2 PreH1)
   Intros_p hnonempty
@@ -262,6 +273,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_9 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_10 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_10 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l3
   prop_apply (sll_not_zero' y_3 l0_2 PreH1)
   Intros_p hnonempty
@@ -282,6 +294,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_10 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_11 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_11 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l3
   sep_apply (sll_zero y_3 l0_2 PreH1)
   Intros_p he
@@ -299,6 +312,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_11 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_12 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_12 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l3
   sep_apply (sll_zero y_4 l0_2 PreH1)
   Intros_p he
@@ -316,6 +330,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_12 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_13 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_13 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   sep_apply (sll_zero y_3 l0_2 PreH1)
   Intros_p he
@@ -333,6 +348,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_13 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_14 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_14 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   sep_apply (sll_zero y_4 l0_2 PreH1)
   Intros_p he
@@ -350,6 +366,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_14 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_15 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_15 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   sep_apply (sll_zero y_3 l0_2 PreH1)
   Intros_p he
@@ -367,6 +384,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_15 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_16 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_16 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   sep_apply (sll_zero y_4 l0_2 PreH1)
   Intros_p he
@@ -384,6 +402,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_16 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_17 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_17 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   sep_apply (sll_zero y_4 l0_2 PreH1)
   Intros_p he
@@ -401,6 +420,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_17 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_18 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_18 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l4
   sep_apply (sll_zero y_3 l0_2 PreH1)
   Intros_p he
@@ -418,6 +438,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_18 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_19 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_19 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l3
   sep_apply (sll_zero y_4 l0_2 PreH1)
   Intros_p he
@@ -435,6 +456,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_19 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_20 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_2_20 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2 l3
   sep_apply (sll_zero y_3 l0_2 PreH1)
   Intros_p he
@@ -451,6 +473,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_2_20 : SimpleC.EE.LLM_
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_1_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_1_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l1 PreH2)
   Intros_p he
   subst l1
@@ -470,6 +493,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_1_1 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_1_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_entail_wit_1_2 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (sll_not_zero' x l1 PreH1)
   Intros_p hn
   have hs : safeExec ATrue (MonadErr.bind (glibc_slist_clean_multi_merge_M_loop [] l1 l2 l3) glibc_slist_clean_multi_merge_M_loop_end) X := by
@@ -486,6 +510,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_entail_wit_1_2 : SimpleC.EE.LLM_b
 theorem proof_of_glibc_slist_clean_multi_merge_return_wit_3 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_return_wit_3 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l1 PreH2)
   Intros_p he1
   sep_apply (sll_zero y l2 PreH1)
@@ -519,6 +544,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_low_level_spec_entail_high_level_
 theorem proof_of_glibc_slist_clean_multi_merge_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_return_wit_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l1 PreH6)
   Intros_p hex
   subst l1
@@ -546,6 +572,7 @@ theorem proof_of_glibc_slist_clean_multi_merge_return_wit_1 : SimpleC.EE.LLM_ben
 theorem proof_of_glibc_slist_clean_multi_merge_return_wit_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_goal.glibc_slist_clean_multi_merge_return_wit_2 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero y l3 PreH2)
   Intros_p hey
   sep_apply (sll_zero z l4 PreH1)

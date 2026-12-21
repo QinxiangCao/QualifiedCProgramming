@@ -10,7 +10,7 @@
 /* QCP_INSERT_BEGIN:shard03-P001-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P001_110A_nearly_lucky_number_lib */
-/*@ Extern Coq
+/*@ Extern
       (DecimalDigits : Z -> list Z -> Prop)
       (DigitsAsChars : list Z -> list Z)
       (Spec : Z -> Z -> Prop)

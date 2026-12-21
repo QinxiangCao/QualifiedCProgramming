@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import glibc_slist_rev_append_twice_rel_c_program.
+#[local] Existing Instance glibc_slist_rev_append_twice_rel_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import glibc_slist_rev_append_twice_rel_goal.
 From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import glibc_slist_rev_append_twice_rel_proof_auto.
 Import naive_C_Rules.
@@ -45,7 +47,7 @@ Proof.
     Exists y.
     split_pure_spatial.
     + sep_apply (store_ptr_undef_store_ptr &("t") y_3).
-      cancel.
+      simpl eval_addr_expr. cancel.
     + split_pures.
       * dump_pre_spatial. exact PreH2.
       * dump_pre_spatial. exact PreH4.
@@ -84,17 +86,14 @@ Proof.
   - sep_apply_left (sll_zero 0 l0 eq_refl).
     Intros.
     subst_eqs.
-    unfold sll at 1.
+    simpl (sll 0 (@nil Z)).
     simpl (sll x (x_2 :: l2)).
     Exists y.
-    unfold sll at 2.
     sep_apply_left (store_ptr_undef_store_ptr &("t") 0).
     repeat (split_pure_spatial || split_pures).
-    + cancel.
-      sepcon_assoc_change.
-      reflexivity.
-    + dump_pre_spatial. exact PreH3.
+    + simpl eval_addr_expr. repeat progress cancel; try reflexivity.
     + dump_pre_spatial. reflexivity.
+    + dump_pre_spatial. exact PreH3.
   - split_pure_and_solve.
     sep_apply_left (sll_zero 0 l0 eq_refl).
     Intros.

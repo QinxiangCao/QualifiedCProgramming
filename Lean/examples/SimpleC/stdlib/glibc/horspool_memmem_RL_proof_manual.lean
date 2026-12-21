@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.stdlib.glibc.horspool_memmem_RL_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 example : SimpleC.stdlib.glibc.horspool_memmem_RL_goal.hp_hash2_entail_wit_1_split_goal_spatial := by
   sorry
 

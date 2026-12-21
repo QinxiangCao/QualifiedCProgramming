@@ -14,12 +14,10 @@ Proof.
   lia.
 Qed.
 
-
 Lemma proof_of_solver_entail_wit_1_red : solver_entail_wit_1_red.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_red_split_goal_1.
-
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_yellow_split_goal_1 : solver_entail_wit_2_yellow_split_goal_1.
@@ -30,12 +28,10 @@ Proof.
   lia.
 Qed.
 
-
 Lemma proof_of_solver_entail_wit_2_yellow : solver_entail_wit_2_yellow.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_2_yellow_split_goal_1.
-
 Qed.
 
 Lemma proof_of_solver_entail_wit_3_red_split_goal_1 : solver_entail_wit_3_red_split_goal_1.

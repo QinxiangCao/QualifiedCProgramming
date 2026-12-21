@@ -1,10 +1,10 @@
 theory sll_goal
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_sll.sll_lib" "Strategy_sll.sll_strategy_goal"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_sll.sll_lib" "Strategy_sll.sll_strategy_goal" "sll_c_program"
 begin
 
 named_theorems sll_goal_vc_proofs "Primary VC proofs"
 
-locale sll_goal_Operations = QCP32BE_Operations 
+locale sll_goal_Operations = QCP32BE_Operations  + CEnv sll_c_program.ProgramCEnv
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,12 +12,16 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> sll_c_program.ProgramCEnv"
+
+local_setup \<open>Printer_External_Syntax.bind [("StructPredlist", "(sll_def_h_program.StructPredlist sll_c_program.ProgramCEnv)"), ("UndefStructPredlist", "(sll_def_h_program.UndefStructPredlist sll_c_program.ProgramCEnv)"), ("StructPaddinglist", "sll_def_h_program.StructPaddinglist"), ("zero_record_list", "sll_def_h_program.zero_record_list"), ("make_record_list", "sll_def_h_program.make_record_list"), ("list_data", "sll_def_h_program.list_data"), ("list_next", "sll_def_h_program.list_next")]\<close>
+
 abbreviation length_safety_wit_1 :: "bool" where
   "length_safety_wit_1 \<equiv>
     (\<forall> (l::(int list)) (p::int).
       (((Zlength l) <= INT_MAX) \<longrightarrow>
-      ((  (&(''n'') # INT |->_)
-  ** (&(''p'') # PTR |-> p)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
   ** (sll p l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -30,10 +34,10 @@ abbreviation length_safety_wit_2 :: "bool" where
       (p_2 ~= 0) \<longrightarrow>
       (l2 = (pdata # l3)) \<longrightarrow>
       ((Zlength l) <= INT_MAX) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''p'') # PTR |-> p_2)
-  ** (&(p_2 # ''list'' ->ₛ ''data'') # INT |-> pdata)
-  ** (&(p_2 # ''list'' ->ₛ ''next'') # PTR |-> pnext)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''data'') # INT |-> pdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> pnext)
   ** (sllseg p p_2 l1)
   ** (sll pnext l3)) |-- (  \<lceil>((n + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (n + 1))\<rceil>\<^sub>p))))) \<or>
@@ -44,10 +48,10 @@ abbreviation length_safety_wit_2 :: "bool" where
       (p_2 ~= 0) \<longrightarrow>
       (l2 = (pdata # l3)) \<longrightarrow>
       ((Zlength l) <= INT_MAX) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''p'') # PTR |-> p_2)
-  ** (&(p_2 # ''list'' ->ₛ ''data'') # INT |-> pdata)
-  ** (&(p_2 # ''list'' ->ₛ ''next'') # PTR |-> pnext)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''data'') # INT |-> pdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> pnext)
   ** (sllseg p p_2 l1)
   ** (sll pnext l3)) |-- (  \<lceil>((n + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (n + 1))\<rceil>\<^sub>p)))))"
@@ -60,10 +64,10 @@ abbreviation length_safety_wit_2_split_goal_1 :: "bool" where
       (p_2 ~= 0) \<longrightarrow>
       (l2 = (pdata # l3)) \<longrightarrow>
       ((Zlength l) <= INT_MAX) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''p'') # PTR |-> p_2)
-  ** (&(p_2 # ''list'' ->ₛ ''data'') # INT |-> pdata)
-  ** (&(p_2 # ''list'' ->ₛ ''next'') # PTR |-> pnext)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''data'') # INT |-> pdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> pnext)
   ** (sllseg p p_2 l1)
   ** (sll pnext l3)) |-- (  \<lceil>((n + 1) <= INT_MAX)\<rceil>\<^sub>p))))"
 
@@ -75,10 +79,10 @@ abbreviation length_safety_wit_2_split_goal_2 :: "bool" where
       (p_2 ~= 0) \<longrightarrow>
       (l2 = (pdata # l3)) \<longrightarrow>
       ((Zlength l) <= INT_MAX) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''p'') # PTR |-> p_2)
-  ** (&(p_2 # ''list'' ->ₛ ''data'') # INT |-> pdata)
-  ** (&(p_2 # ''list'' ->ₛ ''next'') # PTR |-> pnext)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''data'') # INT |-> pdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> pnext)
   ** (sllseg p p_2 l1)
   ** (sll pnext l3)) |-- (  \<lceil>((INT_MIN) <= (n + 1))\<rceil>\<^sub>p))))"
 
@@ -90,10 +94,10 @@ abbreviation length_safety_wit_3 :: "bool" where
       (p_2 ~= 0) \<longrightarrow>
       (l2 = (pdata # l3)) \<longrightarrow>
       ((Zlength l) <= INT_MAX) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''p'') # PTR |-> p_2)
-  ** (&(p_2 # ''list'' ->ₛ ''data'') # INT |-> pdata)
-  ** (&(p_2 # ''list'' ->ₛ ''next'') # PTR |-> pnext)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''data'') # INT |-> pdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> pnext)
   ** (sllseg p p_2 l1)
   ** (sll pnext l3)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -142,8 +146,8 @@ abbreviation length_entail_wit_2 :: "bool" where
   \<lceil>(p_2 ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(l2_2 = (pdata # l3))\<rceil>\<^sub>p &&
   \<lceil>((Zlength l) <= INT_MAX)\<rceil>\<^sub>p
-  &&  (&(p_2 # ''list'' ->ₛ ''data'') # INT |-> pdata)
-  ** (&(p_2 # ''list'' ->ₛ ''next'') # PTR |-> pnext)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''data'') # INT |-> pdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> pnext)
   ** (sllseg p p_2 l1_2)
   ** (sll pnext l3)))))"
 
@@ -156,8 +160,8 @@ abbreviation length_entail_wit_3 :: "bool" where
       (p_2 ~= 0) \<longrightarrow>
       (l2 = (pdata # l3)) \<longrightarrow>
       ((Zlength l) <= INT_MAX) \<longrightarrow>
-      ((  (&(p_2 # ''list'' ->ₛ ''data'') # INT |-> pdata)
-  ** (&(p_2 # ''list'' ->ₛ ''next'') # PTR |-> pnext)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''data'') # INT |-> pdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> pnext)
   ** (sllseg p p_2 l1)
   ** (sll pnext l3)) |-- (  EX l1_2::(int list). EX l2_2::(int list).
   \<lceil>(l = (l1_2 @ l2_2))\<rceil>\<^sub>p &&
@@ -174,8 +178,8 @@ abbreviation length_entail_wit_3 :: "bool" where
       (p_2 ~= 0) \<longrightarrow>
       (l2 = (pdata # l3)) \<longrightarrow>
       ((Zlength l) <= INT_MAX) \<longrightarrow>
-      ((  (&(p_2 # ''list'' ->ₛ ''data'') # INT |-> pdata)
-  ** (&(p_2 # ''list'' ->ₛ ''next'') # PTR |-> pnext)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''data'') # INT |-> pdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (p_2) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> pnext)
   ** (sllseg p p_2 l1)) |-- (  EX l1_2::(int list).
   \<lceil>(l = (l1_2 @ l3))\<rceil>\<^sub>p &&
   \<lceil>((Zlength l) <= INT_MAX)\<rceil>\<^sub>p &&
@@ -226,8 +230,8 @@ abbreviation length_return_wit_1_split_goal_spatial :: "bool" where
 abbreviation reverse_safety_wit_1 :: "bool" where
   "reverse_safety_wit_1 \<equiv>
     (\<forall> (l::(int list)) (p::int).
-      ((  (&(''w'') # PTR |->_)
-  ** (&(''p'') # PTR |-> p)
+      ((  ((cenv_variable_address qcp_selected_env ''w'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
   ** (sll p l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p)))"
 
@@ -260,8 +264,8 @@ abbreviation reverse_entail_wit_2 :: "bool" where
   \<lceil>(v ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(l2_2 = (vdata # l2_new))\<rceil>\<^sub>p
   &&  (sll w l1_2)
-  ** (&(v # ''list'' ->ₛ ''data'') # INT |-> vdata)
-  ** (&(v # ''list'' ->ₛ ''next'') # PTR |-> vnext)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''data'') # INT |-> vdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> vnext)
   ** (sll vnext l2_new)))))"
 
 abbreviation reverse_entail_wit_3 :: "bool" where
@@ -272,8 +276,8 @@ abbreviation reverse_entail_wit_3 :: "bool" where
       (v ~= 0) \<longrightarrow>
       (l2 = (vdata # l2_new)) \<longrightarrow>
       ((  (sll w l1)
-  ** (&(v # ''list'' ->ₛ ''data'') # INT |-> vdata)
-  ** (&(v # ''list'' ->ₛ ''next'') # PTR |-> w)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''data'') # INT |-> vdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> w)
   ** (sll vnext l2_new)) |-- (  EX l1_2::(int list). EX l2_2::(int list).
   \<lceil>(l = ((rev l1_2 :: (int list)) @ l2_2))\<rceil>\<^sub>p
   &&  (sll v l1_2)
@@ -326,8 +330,8 @@ abbreviation reverse_return_wit_1_split_goal_spatial :: "bool" where
 abbreviation reverse_alter_style1_safety_wit_1 :: "bool" where
   "reverse_alter_style1_safety_wit_1 \<equiv>
     (\<forall> (l::(int list)) (p::int).
-      ((  (&(''w'') # PTR |->_)
-  ** (&(''p'') # PTR |-> p)
+      ((  ((cenv_variable_address qcp_selected_env ''w'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
   ** (sll p l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p)))"
 
@@ -360,8 +364,8 @@ abbreviation reverse_alter_style1_entail_wit_2 :: "bool" where
   \<lceil>(v ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(l2_2 = (x # xs))\<rceil>\<^sub>p
   &&  (sll w l1_2)
-  ** (&(v # ''list'' ->ₛ ''data'') # INT |-> x)
-  ** (&(v # ''list'' ->ₛ ''next'') # PTR |-> vn)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''data'') # INT |-> x)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> vn)
   ** (sll vn xs)))))"
 
 abbreviation reverse_alter_style1_entail_wit_3 :: "bool" where
@@ -372,8 +376,8 @@ abbreviation reverse_alter_style1_entail_wit_3 :: "bool" where
       (v ~= 0) \<longrightarrow>
       (l2 = (x # xs)) \<longrightarrow>
       ((  (sll w l1)
-  ** (&(v # ''list'' ->ₛ ''data'') # INT |-> x)
-  ** (&(v # ''list'' ->ₛ ''next'') # PTR |-> w)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''data'') # INT |-> x)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> w)
   ** (sll vn xs)) |-- (  EX l1_2::(int list). EX l2_2::(int list).
   \<lceil>(l = ((rev l1_2 :: (int list)) @ l2_2))\<rceil>\<^sub>p
   &&  (sll v l1_2)
@@ -426,8 +430,8 @@ abbreviation reverse_alter_style1_return_wit_1_split_goal_spatial :: "bool" wher
 abbreviation reverse_alter_style2_safety_wit_1 :: "bool" where
   "reverse_alter_style2_safety_wit_1 \<equiv>
     (\<forall> (l::(int list)) (p::int).
-      ((  (&(''w'') # PTR |->_)
-  ** (&(''p'') # PTR |-> p)
+      ((  ((cenv_variable_address qcp_selected_env ''w'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
   ** (sll p l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p)))"
 
@@ -460,8 +464,8 @@ abbreviation reverse_alter_style2_entail_wit_2 :: "bool" where
   \<lceil>(v_inv ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(l2_2 = (x # xs))\<rceil>\<^sub>p
   &&  (sll w_inv l1_2)
-  ** (&(v_inv # ''list'' ->ₛ ''data'') # INT |-> x)
-  ** (&(v_inv # ''list'' ->ₛ ''next'') # PTR |-> v_inv_next)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v_inv) (COT_base (FET_struct ''list'')) ''data'') # INT |-> x)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v_inv) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> v_inv_next)
   ** (sll v_inv_next xs)))))"
 
 abbreviation reverse_alter_style2_entail_wit_3 :: "bool" where
@@ -472,8 +476,8 @@ abbreviation reverse_alter_style2_entail_wit_3 :: "bool" where
       (v_inv ~= 0) \<longrightarrow>
       (l2 = (x # xs)) \<longrightarrow>
       ((  (sll w_inv l1)
-  ** (&(v_inv # ''list'' ->ₛ ''data'') # INT |-> x)
-  ** (&(v_inv # ''list'' ->ₛ ''next'') # PTR |-> w_inv)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v_inv) (COT_base (FET_struct ''list'')) ''data'') # INT |-> x)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v_inv) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> w_inv)
   ** (sll v_inv_next xs)) |-- (  EX l1_2::(int list). EX l2_2::(int list).
   \<lceil>(l = ((rev l1_2 :: (int list)) @ l2_2))\<rceil>\<^sub>p
   &&  (sll v_inv l1_2)
@@ -526,9 +530,9 @@ abbreviation reverse_alter_style2_return_wit_1_split_goal_spatial :: "bool" wher
 abbreviation reverse_alter_style3_safety_wit_1 :: "bool" where
   "reverse_alter_style3_safety_wit_1 \<equiv>
     (\<forall> (l::(int list)) (p::int).
-      ((  (&(''v'') # PTR |->_)
-  ** (&(''w'') # PTR |->_)
-  ** (&(''p'') # PTR |-> p)
+      ((  ((cenv_variable_address qcp_selected_env ''v'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
   ** (sll p l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p)))"
 
@@ -578,8 +582,8 @@ abbreviation reverse_alter_style3_entail_wit_3 :: "bool" where
   \<lceil>(v ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(l2_2 = (vdata # l2_new))\<rceil>\<^sub>p
   &&  (sll w l1_2)
-  ** (&(v # ''list'' ->ₛ ''data'') # INT |-> vdata)
-  ** (&(v # ''list'' ->ₛ ''next'') # PTR |-> vnext)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''data'') # INT |-> vdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> vnext)
   ** (sll vnext l2_new)))))"
 
 abbreviation reverse_alter_style3_entail_wit_4 :: "bool" where
@@ -590,8 +594,8 @@ abbreviation reverse_alter_style3_entail_wit_4 :: "bool" where
       (v ~= 0) \<longrightarrow>
       (l2 = (vdata # l2_new)) \<longrightarrow>
       ((  (sll w l1)
-  ** (&(v # ''list'' ->ₛ ''data'') # INT |-> vdata)
-  ** (&(v # ''list'' ->ₛ ''next'') # PTR |-> w)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''data'') # INT |-> vdata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (v) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> w)
   ** (sll vnext l2_new)) |-- (  EX l1_2::(int list). EX l2_2::(int list).
   \<lceil>(l = ((rev l1_2 :: (int list)) @ l2_2))\<rceil>\<^sub>p
   &&  (sll v l1_2)
@@ -644,10 +648,10 @@ abbreviation reverse_alter_style3_return_wit_1_split_goal_spatial :: "bool" wher
 abbreviation append_safety_wit_1 :: "bool" where
   "append_safety_wit_1 \<equiv>
     (\<forall> (l1::(int list)) (l2::(int list)) (x::int) (y::int).
-      ((  (&(''u'') # PTR |->_)
-  ** (&(''t'') # PTR |->_)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''u'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''t'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (sll x l1)
   ** (sll y l2)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p)))"
@@ -659,12 +663,12 @@ abbreviation append_safety_wit_2 :: "bool" where
       (x ~= 0) \<longrightarrow>
       (t ~= 0) \<longrightarrow>
       (t_next = u) \<longrightarrow>
-      ((  (&(''t'') # PTR |-> t)
-  ** (&(t # ''list'' ->ₛ ''data'') # INT |-> t_data)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next)
-  ** (&(''u'') # PTR |-> u)
+      ((  ((cenv_variable_address qcp_selected_env ''t'') # PTR |-> t)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> t_data)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
+  ** ((cenv_variable_address qcp_selected_env ''u'') # PTR |-> u)
   ** (sllseg x t l1a)
   ** (sll u l1b)
   ** (sll y l2)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -678,8 +682,8 @@ abbreviation append_entail_wit_1 :: "bool" where
   ** (sll y l2)) |-- (  EX a::int. EX l1n::(int list). EX xn::int.
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(l1 = (a # l1n))\<rceil>\<^sub>p
-  &&  (&(x # ''list'' ->ₛ ''data'') # INT |-> a)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> xn)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> a)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> xn)
   ** (sll xn l1n)
   ** (sll y l2)))))"
 
@@ -689,16 +693,16 @@ abbreviation append_entail_wit_2 :: "bool" where
 (\<forall> (l1::(int list)) (l2::(int list)) (x::int) (y::int) (a::int) (l1n::(int list)) (xn::int).
       ((x ~= 0) \<longrightarrow>
       (l1 = (a # l1n)) \<longrightarrow>
-      ((  (&(x # ''list'' ->ₛ ''data'') # INT |-> a)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> xn)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> a)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> xn)
   ** (sll xn l1n)
   ** (sll y l2)) |-- (  EX l1a::(int list). EX l1b::(int list). EX t_data::int. EX t_next::int.
   \<lceil>((l1a @ (t_data # l1b)) = l1)\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(t_next = xn)\<rceil>\<^sub>p
-  &&  (&(x # ''list'' ->ₛ ''data'') # INT |-> t_data)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> t_next)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> t_data)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
   ** (sllseg x x l1a)
   ** (sll xn l1b)
   ** (sll y l2)))))) \<or>
@@ -724,8 +728,8 @@ abbreviation append_entail_wit_3 :: "bool" where
       (x ~= 0) \<longrightarrow>
       (t ~= 0) \<longrightarrow>
       (t_next = u) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> t_data)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> t_data)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
   ** (sllseg x t l1a)
   ** (sll u l1b)
   ** (sll y l2)) |-- (  EX l1a_2::(int list). EX l1b_2::(int list). EX l1b_new::(int list). EX udata::int. EX unext::int. EX t_data_2::int. EX t_next_2::int.
@@ -735,11 +739,11 @@ abbreviation append_entail_wit_3 :: "bool" where
   \<lceil>(u ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(l1b_2 = (udata # l1b_new))\<rceil>\<^sub>p
-  &&  (&(t # ''list'' ->ₛ ''data'') # INT |-> t_data_2)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next_2)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> t_data_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next_2)
   ** (sllseg x t l1a_2)
-  ** (&(u # ''list'' ->ₛ ''data'') # INT |-> udata)
-  ** (&(u # ''list'' ->ₛ ''next'') # PTR |-> unext)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''data'') # INT |-> udata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> unext)
   ** (sll unext l1b_new)
   ** (sll y l2)))))"
 
@@ -753,19 +757,19 @@ abbreviation append_entail_wit_4 :: "bool" where
       (u ~= 0) \<longrightarrow>
       (x ~= 0) \<longrightarrow>
       (l1b = (udata # l1b_new)) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> t_data)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> t_data)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
   ** (sllseg x t l1a)
-  ** (&(u # ''list'' ->ₛ ''data'') # INT |-> udata)
-  ** (&(u # ''list'' ->ₛ ''next'') # PTR |-> unext)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''data'') # INT |-> udata)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> unext)
   ** (sll unext l1b_new)
   ** (sll y l2)) |-- (  EX l1a_2::(int list). EX l1b_2::(int list). EX t_data_2::int. EX t_next_2::int.
   \<lceil>((l1a_2 @ (t_data_2 # l1b_2)) = l1)\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(u ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(t_next_2 = unext)\<rceil>\<^sub>p
-  &&  (&(u # ''list'' ->ₛ ''data'') # INT |-> t_data_2)
-  ** (&(u # ''list'' ->ₛ ''next'') # PTR |-> t_next_2)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''data'') # INT |-> t_data_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next_2)
   ** (sllseg x u l1a_2)
   ** (sll unext l1b_2)
   ** (sll y l2)))))) \<or>
@@ -779,8 +783,8 @@ abbreviation append_entail_wit_4 :: "bool" where
       (u ~= 0) \<longrightarrow>
       (x ~= 0) \<longrightarrow>
       (l1b = (udata # l1b_new)) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> t_data)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> t_data)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
   ** (sllseg x t l1a)) |-- (  EX l1a_2::(int list).
   \<lceil>((l1a_2 @ (udata # l1b_new)) = l1)\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
@@ -796,8 +800,8 @@ abbreviation append_return_wit_1 :: "bool" where
       (x ~= 0) \<longrightarrow>
       (t ~= 0) \<longrightarrow>
       (t_next = u) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> t_data)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> y)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> t_data)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> y)
   ** (sllseg x t l1a)
   ** (sll u l1b)
   ** (sll y l2)) |-- (  (sll x (l1 @ l2))))))) \<or>
@@ -810,16 +814,16 @@ abbreviation append_return_wit_1 :: "bool" where
       (x ~= 0) \<longrightarrow>
       (t ~= 0) \<longrightarrow>
       (t_next = u) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> t_data)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> y)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> t_data)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> y)
   ** (sllseg x t l1a)
   ** (sll u l1b)
   ** (sll y l2)) |-- (  EX x_2::int. EX l0::(int list). EX y_2::int.
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>((l1 @ l2) = (x_2 # l0))\<rceil>\<^sub>p
   &&  (sll y_2 l0)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> y_2)
-  ** (&(x # ''list'' ->ₛ ''data'') # INT |-> x_2))))))"
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> y_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> x_2))))))"
 
 abbreviation append_return_wit_2 :: "bool" where
   "append_return_wit_2 \<equiv>
@@ -849,10 +853,10 @@ abbreviation append_return_wit_2_split_goal_spatial :: "bool" where
 abbreviation append_long_safety_wit_1 :: "bool" where
   "append_long_safety_wit_1 \<equiv>
     (\<forall> (l1::(int list)) (l2::(int list)) (x::int) (y::int).
-      ((  (&(''u'') # PTR |->_)
-  ** (&(''t'') # PTR |->_)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''u'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''t'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (sll x l1)
   ** (sll y l2)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p)))"
@@ -862,12 +866,12 @@ abbreviation append_long_safety_wit_2 :: "bool" where
     (\<forall> (l1::(int list)) (l2::(int list)) (x::int) (y::int) (a::int) (l1b::(int list)) (xn::int).
       ((x ~= 0) \<longrightarrow>
       (l1 = (a # l1b)) \<longrightarrow>
-      ((  (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
-  ** (&(''t'') # PTR |->_)
-  ** (&(''u'') # PTR |-> xn)
-  ** (&(x # ''list'' ->ₛ ''data'') # INT |-> a)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> xn)
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''t'') # PTR |->_)
+  ** ((cenv_variable_address qcp_selected_env ''u'') # PTR |-> xn)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> a)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> xn)
   ** (sll xn l1b)
   ** (sll y l2)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -879,12 +883,12 @@ abbreviation append_long_safety_wit_3 :: "bool" where
       (t_next = u) \<longrightarrow>
       (t ~= 0) \<longrightarrow>
       (x ~= 0) \<longrightarrow>
-      ((  (&(''t'') # PTR |-> t)
-  ** (&(t # ''list'' ->ₛ ''data'') # INT |-> b)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next)
-  ** (&(''u'') # PTR |-> u)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''t'') # PTR |-> t)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> b)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
+  ** ((cenv_variable_address qcp_selected_env ''u'') # PTR |-> u)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (sllseg x t l1a)
   ** (sll u l1c)
   ** (sll y l2)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -898,8 +902,8 @@ abbreviation append_long_entail_wit_1 :: "bool" where
   ** (sll y l2)) |-- (  EX a::int. EX l1b::(int list). EX xn::int.
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(l1 = (a # l1b))\<rceil>\<^sub>p
-  &&  (&(x # ''list'' ->ₛ ''data'') # INT |-> a)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> xn)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> a)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> xn)
   ** (sll xn l1b)
   ** (sll y l2)))))"
 
@@ -910,16 +914,16 @@ abbreviation append_long_entail_wit_2 :: "bool" where
       ((xn ~= 0) \<longrightarrow>
       (x ~= 0) \<longrightarrow>
       (l1 = (a # l1b)) \<longrightarrow>
-      ((  (&(x # ''list'' ->ₛ ''data'') # INT |-> a)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> xn)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> a)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> xn)
   ** (sll xn l1b)
   ** (sll y l2)) |-- (  EX l1a::(int list). EX b::int. EX l1c::(int list). EX t_next::int.
   \<lceil>((l1a @ (b # l1c)) = l1)\<rceil>\<^sub>p &&
   \<lceil>(t_next = xn)\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p
-  &&  (&(x # ''list'' ->ₛ ''data'') # INT |-> b)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> t_next)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> b)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
   ** (sllseg x x l1a)
   ** (sll xn l1c)
   ** (sll y l2)))))) \<or>
@@ -947,8 +951,8 @@ abbreviation append_long_entail_wit_3 :: "bool" where
       (t_next = u) \<longrightarrow>
       (t ~= 0) \<longrightarrow>
       (x ~= 0) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> b)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> b)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
   ** (sllseg x t l1a)
   ** (sll u l1c)
   ** (sll y l2)) |-- (  EX l1a_2::(int list). EX b_2::int. EX l1c_2::(int list). EX l1d::(int list). EX c::int. EX un::int. EX t_next_2::int.
@@ -958,10 +962,10 @@ abbreviation append_long_entail_wit_3 :: "bool" where
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(u ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(l1c_2 = (c # l1d))\<rceil>\<^sub>p
-  &&  (&(t # ''list'' ->ₛ ''data'') # INT |-> b_2)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next_2)
-  ** (&(u # ''list'' ->ₛ ''data'') # INT |-> c)
-  ** (&(u # ''list'' ->ₛ ''next'') # PTR |-> un)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> b_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''data'') # INT |-> c)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> un)
   ** (sllseg x t l1a_2)
   ** (sll un l1d)
   ** (sll y l2)))))"
@@ -976,10 +980,10 @@ abbreviation append_long_entail_wit_4 :: "bool" where
       (x ~= 0) \<longrightarrow>
       (u ~= 0) \<longrightarrow>
       (l1c = (c # l1d)) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> b)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next)
-  ** (&(u # ''list'' ->ₛ ''data'') # INT |-> c)
-  ** (&(u # ''list'' ->ₛ ''next'') # PTR |-> un)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> b)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''data'') # INT |-> c)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> un)
   ** (sllseg x t l1a)
   ** (sll un l1d)
   ** (sll y l2)) |-- (  EX l1a_2::(int list). EX b_2::int. EX l1c_2::(int list). EX t_next_2::int.
@@ -987,8 +991,8 @@ abbreviation append_long_entail_wit_4 :: "bool" where
   \<lceil>(t_next_2 = un)\<rceil>\<^sub>p &&
   \<lceil>(u ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p
-  &&  (&(u # ''list'' ->ₛ ''data'') # INT |-> b_2)
-  ** (&(u # ''list'' ->ₛ ''next'') # PTR |-> t_next_2)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''data'') # INT |-> b_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (u) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next_2)
   ** (sllseg x u l1a_2)
   ** (sll un l1c_2)
   ** (sll y l2)))))) \<or>
@@ -1002,8 +1006,8 @@ abbreviation append_long_entail_wit_4 :: "bool" where
       (x ~= 0) \<longrightarrow>
       (u ~= 0) \<longrightarrow>
       (l1c = (c # l1d)) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> b)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> t_next)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> b)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> t_next)
   ** (sllseg x t l1a)) |-- (  EX l1a_2::(int list).
   \<lceil>((l1a_2 @ (c # l1d)) = l1)\<rceil>\<^sub>p &&
   \<lceil>(u ~= 0)\<rceil>\<^sub>p &&
@@ -1019,8 +1023,8 @@ abbreviation append_long_return_wit_1 :: "bool" where
       (t_next = u) \<longrightarrow>
       (t ~= 0) \<longrightarrow>
       (x ~= 0) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> b)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> y)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> b)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> y)
   ** (sllseg x t l1a)
   ** (sll u l1c)
   ** (sll y l2)) |-- (  (sll x (l1 @ l2))))))) \<or>
@@ -1033,16 +1037,16 @@ abbreviation append_long_return_wit_1 :: "bool" where
       (t_next = u) \<longrightarrow>
       (t ~= 0) \<longrightarrow>
       (x ~= 0) \<longrightarrow>
-      ((  (&(t # ''list'' ->ₛ ''data'') # INT |-> b)
-  ** (&(t # ''list'' ->ₛ ''next'') # PTR |-> y)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''data'') # INT |-> b)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (t) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> y)
   ** (sllseg x t l1a)
   ** (sll u l1c)
   ** (sll y l2)) |-- (  EX x_2::int. EX l0::(int list). EX y_2::int.
   \<lceil>(x ~= 0)\<rceil>\<^sub>p &&
   \<lceil>((l1 @ l2) = (x_2 # l0))\<rceil>\<^sub>p
   &&  (sll y_2 l0)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> y_2)
-  ** (&(x # ''list'' ->ₛ ''data'') # INT |-> x_2))))))"
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> y_2)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> x_2))))))"
 
 abbreviation append_long_return_wit_2 :: "bool" where
   "append_long_return_wit_2 \<equiv>
@@ -1051,8 +1055,8 @@ abbreviation append_long_return_wit_2 :: "bool" where
       ((xn = 0) \<longrightarrow>
       (x ~= 0) \<longrightarrow>
       (l1 = (a # l1b)) \<longrightarrow>
-      ((  (&(x # ''list'' ->ₛ ''data'') # INT |-> a)
-  ** (&(x # ''list'' ->ₛ ''next'') # PTR |-> y)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''data'') # INT |-> a)
+  ** ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (x) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> y)
   ** (sll xn l1b)
   ** (sll y l2)) |-- (  (sll x (l1 @ l2))))))) \<or>
 (
@@ -1111,14 +1115,14 @@ abbreviation append_2p_entail_wit_1 :: "bool" where
       ((  (sll x l1)
   ** (sll y l2)) |-- (  EX l1a::(int list). EX l1b::(int list).
   \<lceil>((l1a @ l1b) = l1)\<rceil>\<^sub>p
-  &&  (sllbseg &(''x'') &(''x'') l1a)
+  &&  (sllbseg (cenv_variable_address qcp_selected_env ''x'') (cenv_variable_address qcp_selected_env ''x'') l1a)
   ** (sll x l1b)
   ** (sll y l2))))) \<or>
 (
 (\<forall> (l1::(int list)).
       ((  TT && emp ) |-- (  EX l1a::(int list).
   \<lceil>((l1a @ l1) = l1)\<rceil>\<^sub>p
-  &&  (sllbseg &(''x'') &(''x'') l1a)))))"
+  &&  (sllbseg (cenv_variable_address qcp_selected_env ''x'') (cenv_variable_address qcp_selected_env ''x'') l1a)))))"
 
 abbreviation append_2p_entail_wit_2 :: "bool" where
   "append_2p_entail_wit_2 \<equiv>
@@ -1127,12 +1131,12 @@ abbreviation append_2p_entail_wit_2 :: "bool" where
       (((l1a @ l1b) = l1) \<longrightarrow>
       (ptvv ~= 0) \<longrightarrow>
       ((  (ptv # PTR |-> ptvv)
-  ** (sllbseg &(''x'') ptv l1a)
+  ** (sllbseg (cenv_variable_address qcp_selected_env ''x'') ptv l1a)
   ** (sll ptvv l1b)
   ** (sll y l2)) |-- (  EX l1a_2::(int list). EX l1b_2::(int list). EX ptvv_2::int.
   \<lceil>((l1a_2 @ l1b_2) = l1)\<rceil>\<^sub>p
-  &&  (&(ptvv # ''list'' ->ₛ ''next'') # PTR |-> ptvv_2)
-  ** (sllbseg &(''x'') &(ptvv # ''list'' ->ₛ ''next'') l1a_2)
+  &&  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (ptvv) (COT_base (FET_struct ''list'')) ''next'') # PTR |-> ptvv_2)
+  ** (sllbseg (cenv_variable_address qcp_selected_env ''x'') (field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (ptvv) (COT_base (FET_struct ''list'')) ''next'') l1a_2)
   ** (sll ptvv_2 l1b_2)
   ** (sll y l2)))))) \<or>
 (
@@ -1142,11 +1146,11 @@ abbreviation append_2p_entail_wit_2 :: "bool" where
       (l1b = (x # l0)) \<longrightarrow>
       ((l1a @ l1b) = l1) \<longrightarrow>
       (ptvv ~= 0) \<longrightarrow>
-      ((  (&(ptvv # ''list'' ->ₛ ''data'') # INT |-> x)
+      ((  ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (ptvv) (COT_base (FET_struct ''list'')) ''data'') # INT |-> x)
   ** (ptv # PTR |-> ptvv)
-  ** (sllbseg &(''x'') ptv l1a)) |-- (  EX l1a_2::(int list).
+  ** (sllbseg (cenv_variable_address qcp_selected_env ''x'') ptv l1a)) |-- (  EX l1a_2::(int list).
   \<lceil>((l1a_2 @ l0) = l1)\<rceil>\<^sub>p
-  &&  (sllbseg &(''x'') &(ptvv # ''list'' ->ₛ ''next'') l1a_2))))))"
+  &&  (sllbseg (cenv_variable_address qcp_selected_env ''x'') (field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (ptvv) (COT_base (FET_struct ''list'')) ''next'') l1a_2))))))"
 
 abbreviation append_2p_entail_wit_3 :: "bool" where
   "append_2p_entail_wit_3 \<equiv>
@@ -1155,10 +1159,10 @@ abbreviation append_2p_entail_wit_3 :: "bool" where
       (((l1a @ l1b) = l1) \<longrightarrow>
       (ptvv = 0) \<longrightarrow>
       ((  (ptv # PTR |-> y)
-  ** (sllbseg &(''x'') ptv l1a)
+  ** (sllbseg (cenv_variable_address qcp_selected_env ''x'') ptv l1a)
   ** (sll ptvv l1b)
   ** (sll y l2)) |-- (  EX presv::int.
-  (&(''x'') # PTR |-> presv)
+  ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> presv)
   ** (sllseg presv y l1)
   ** (sll y l2)))))) \<or>
 (
@@ -1166,9 +1170,9 @@ abbreviation append_2p_entail_wit_3 :: "bool" where
       (((l1a @ l1b) = l1) \<longrightarrow>
       (ptvv = 0) \<longrightarrow>
       ((  (ptv # PTR |-> y)
-  ** (sllbseg &(''x'') ptv l1a)
+  ** (sllbseg (cenv_variable_address qcp_selected_env ''x'') ptv l1a)
   ** (sll ptvv l1b)) |-- (  EX presv::int.
-  (&(''x'') # PTR |-> presv)
+  ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> presv)
   ** (sllseg presv y l1))))))"
 
 abbreviation append_2p_return_wit_1 :: "bool" where
@@ -1192,7 +1196,7 @@ ML_val \<open>Printer_External_Syntax.check @{context} ["rev", "INT_MIN", "INT_M
 
 end
 
-locale VC_Correct = QCP32BE_Rules  + sll_goal_Operations  + sll_strategy_goal.sll_Strategy_Correct 
+locale VC_Correct = QCP32BE_Rules  + sll_goal_Operations  + qcp_strategy_1: sll_strategy_goal.sll_Strategy_Correct 
 +
   assumes proof_of_length_safety_wit_1: "length_safety_wit_1"
   and proof_of_length_safety_wit_2: "length_safety_wit_2"

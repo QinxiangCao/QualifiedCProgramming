@@ -57,7 +57,10 @@ ML \<open>
   val (_, args) = strip_comb lhs;
   fun fields (Const (@{const_name HOL.conj}, _) $ x $ y) = fields x @ fields y
     | fields term = [term];
-  val _ = if length args = 11 andalso
+  (* Only the address bound, join, is_unit, mstore and the two pool
+     operations occur in these five laws. Check the actual applications
+     for every fixed architecture and memory model below. *)
+  val _ = if length args = 6 andalso
       fastype_of rhs = HOLogic.boolT andalso length (fields rhs) = 5 then ()
     else error "The literal-pool contract has unexpected parameters or laws";
   val _ = List.app (fn name =>
@@ -99,71 +102,55 @@ ML \<open>
   val _ = if length pool_axioms = 8 then ()
     else error "Unexpected additional literal-pool axiom";
   val _ = if Thm.prop_of @{thm SimpleCSeparationLogic.CRules32.literal_pool_contract} =
-      @{prop "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+      @{prop "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
         Assertion.SL.join Assertion.SL.is_unit Assertion.SL.mstore
-        CNotation.sizeof_struct_type CNotation.sizeof_union_type
-        CNotation.sizeof_enum_type CNotation.sizeof_alias_type
         SimpleCSeparationLogic.CRules32.GlobalStrings
         SimpleCSeparationLogic.CRules32.GlobalStrings_missing"}
     then () else error "CRules32 selects the wrong literal-pool instance";
   val _ = if Thm.prop_of @{thm SimpleCSeparationLogic.CRules64.literal_pool_contract} =
-      @{prop "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+      @{prop "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
         Assertion.SL.join Assertion.SL.is_unit Assertion.SL.mstore
-        CNotation.sizeof_struct_type CNotation.sizeof_union_type
-        CNotation.sizeof_enum_type CNotation.sizeof_alias_type
         SimpleCSeparationLogic.CRules64.GlobalStrings
         SimpleCSeparationLogic.CRules64.GlobalStrings_missing"}
     then () else error "CRules64 selects the wrong literal-pool instance";
   val _ = if Thm.prop_of @{thm SimpleCSeparationLogic.naiver_C_Rules32.literal_pool_contract} =
-      @{prop "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+      @{prop "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
         ConAssertion.naive_CSL.join ConAssertion.naive_CSL.is_unit ConAssertion.naive_CSL.mstore
-        CNotation.sizeof_struct_type CNotation.sizeof_union_type
-        CNotation.sizeof_enum_type CNotation.sizeof_alias_type
         SimpleCSeparationLogic.naiver_C_Rules32.GlobalStrings
         SimpleCSeparationLogic.naiver_C_Rules32.GlobalStrings_missing"}
     then () else error "naiver_C_Rules32 selects the wrong literal-pool instance";
   val _ = if Thm.prop_of @{thm SimpleCSeparationLogic.naiver_C_Rules64.literal_pool_contract} =
-      @{prop "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+      @{prop "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
         ConAssertion.naive_CSL.join ConAssertion.naive_CSL.is_unit ConAssertion.naive_CSL.mstore
-        CNotation.sizeof_struct_type CNotation.sizeof_union_type
-        CNotation.sizeof_enum_type CNotation.sizeof_alias_type
         SimpleCSeparationLogic.naiver_C_Rules64.GlobalStrings
         SimpleCSeparationLogic.naiver_C_Rules64.GlobalStrings_missing"}
     then () else error "naiver_C_Rules64 selects the wrong literal-pool instance";
   val _ = if Thm.prop_of @{thm SimpleCSeparationLogic.Snaive_C_Rules32.literal_pool_contract} =
-      @{prop "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+      @{prop "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
         FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-        CNotation.sizeof_struct_type CNotation.sizeof_union_type
-        CNotation.sizeof_enum_type CNotation.sizeof_alias_type
         SimpleCSeparationLogic.Snaive_C_Rules32.GlobalStrings
         SimpleCSeparationLogic.Snaive_C_Rules32.GlobalStrings_missing"}
     then () else error "Snaive_C_Rules32 selects the wrong literal-pool instance";
   val _ = if Thm.prop_of @{thm SimpleCSeparationLogic.Snaive_C_Rules64.literal_pool_contract} =
-      @{prop "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+      @{prop "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
         FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-        CNotation.sizeof_struct_type CNotation.sizeof_union_type
-        CNotation.sizeof_enum_type CNotation.sizeof_alias_type
         SimpleCSeparationLogic.Snaive_C_Rules64.GlobalStrings
         SimpleCSeparationLogic.Snaive_C_Rules64.GlobalStrings_missing"}
     then () else error "Snaive_C_Rules64 selects the wrong literal-pool instance";
   val pool_heads = map (fn (_, prop) =>
     let val (_, args) = strip_comb (HOLogic.dest_Trueprop prop)
-    in List.drop (args, 9) end) pool_axioms;
+    in List.drop (args, 4) end) pool_axioms;
   val _ = if length (distinct (op =) (maps I pool_heads)) = 16 then ()
     else error "Source module literal-pool identities were merged";
   val _ = if Thm.prop_of @{thm SimpleCSeparationLogic.naive_C_Rules32.literal_pool_contract} =
-      @{prop "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+      @{prop "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
         FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-        CNotation.sizeof_struct_type CNotation.sizeof_union_type
-        CNotation.sizeof_enum_type CNotation.sizeof_alias_type
         SimpleCSeparationLogic.naive_C_Rules32.GlobalStrings
         SimpleCSeparationLogic.naive_C_Rules32.GlobalStrings_missing"}
     then () else error "The 32-bit pool contract uses the wrong instance";
   val _ = if Thm.prop_of @{thm SimpleCSeparationLogic.naive_C_Rules64.literal_pool_contract} =
-      @{prop "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+      @{prop "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
         FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-        CNotation.sizeof_struct_type CNotation.sizeof_union_type
-        CNotation.sizeof_enum_type CNotation.sizeof_alias_type
         SimpleCSeparationLogic.naive_C_Rules64.GlobalStrings
         SimpleCSeparationLogic.naive_C_Rules64.GlobalStrings_missing"}
     then () else error "The 64-bit pool contract uses the wrong instance";
@@ -178,16 +165,15 @@ lemma literal_pool_32_be_to_le:
   assumes source: "StringLibSig_Internal CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit
     CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv pool missing"
+    pool missing"
   shows "StringLibSig_Internal CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit
     CArch.LittleEndian.bytes_eqm CArch.LittleEndian.n_bytes_to_Z CArch.LittleEndian.Z_to_n_bytes CArch.LittleEndian.merge_n_bytes CArch.LittleEndian.merge_short CArch.LittleEndian.merge_int CArch.LittleEndian.merge_int64
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv pool missing"
+    pool missing"
 proof -
-  have own: "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+  have own: "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
       FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-      CNotation.sizeof_struct_type CNotation.sizeof_union_type
-      CNotation.sizeof_enum_type CNotation.sizeof_alias_type pool missing"
+      pool missing"
     using source unfolding StringLibSig_Internal_def by blast
   interpret target: QCP32LE_Rules by unfold_locales
   show ?thesis using own
@@ -198,16 +184,15 @@ lemma literal_pool_32_le_to_be:
   assumes source: "StringLibSig_Internal CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit
     CArch.LittleEndian.bytes_eqm CArch.LittleEndian.n_bytes_to_Z CArch.LittleEndian.Z_to_n_bytes CArch.LittleEndian.merge_n_bytes CArch.LittleEndian.merge_short CArch.LittleEndian.merge_int CArch.LittleEndian.merge_int64
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv pool missing"
+    pool missing"
   shows "StringLibSig_Internal CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit
     CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv pool missing"
+    pool missing"
 proof -
-  have own: "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+  have own: "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
       FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-      CNotation.sizeof_struct_type CNotation.sizeof_union_type
-      CNotation.sizeof_enum_type CNotation.sizeof_alias_type pool missing"
+      pool missing"
     using source unfolding StringLibSig_Internal_def by blast
   interpret target: QCP32BE_Rules by unfold_locales
   show ?thesis using own
@@ -218,16 +203,15 @@ lemma literal_pool_64_be_to_le:
   assumes source: "StringLibSig_Internal CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit
     CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv pool missing"
+    pool missing"
   shows "StringLibSig_Internal CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit
     CArch.LittleEndian.bytes_eqm CArch.LittleEndian.n_bytes_to_Z CArch.LittleEndian.Z_to_n_bytes CArch.LittleEndian.merge_n_bytes CArch.LittleEndian.merge_short CArch.LittleEndian.merge_int CArch.LittleEndian.merge_int64
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv pool missing"
+    pool missing"
 proof -
-  have own: "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+  have own: "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
       FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-      CNotation.sizeof_struct_type CNotation.sizeof_union_type
-      CNotation.sizeof_enum_type CNotation.sizeof_alias_type pool missing"
+      pool missing"
     using source unfolding StringLibSig_Internal_def by blast
   interpret target: QCP64LE_Rules by unfold_locales
   show ?thesis using own
@@ -238,16 +222,15 @@ lemma literal_pool_64_le_to_be:
   assumes source: "StringLibSig_Internal CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit
     CArch.LittleEndian.bytes_eqm CArch.LittleEndian.n_bytes_to_Z CArch.LittleEndian.Z_to_n_bytes CArch.LittleEndian.merge_n_bytes CArch.LittleEndian.merge_short CArch.LittleEndian.merge_int CArch.LittleEndian.merge_int64
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv pool missing"
+    pool missing"
   shows "StringLibSig_Internal CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit
     CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv pool missing"
+    pool missing"
 proof -
-  have own: "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+  have own: "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
       FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-      CNotation.sizeof_struct_type CNotation.sizeof_union_type
-      CNotation.sizeof_enum_type CNotation.sizeof_alias_type pool missing"
+      pool missing"
     using source unfolding StringLibSig_Internal_def by blast
   interpret target: QCP64BE_Rules by unfold_locales
   show ?thesis using own
@@ -265,4 +248,3 @@ ML \<open>
 \<close>
 
 end
-

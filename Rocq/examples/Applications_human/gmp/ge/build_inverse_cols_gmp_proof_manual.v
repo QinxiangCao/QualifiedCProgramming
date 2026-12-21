@@ -10,6 +10,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance build_inverse_cols_gmp_c_program.ProgramCEnv.
 
 Lemma proof_of_build_inverse_cols_gmp_entail_wit_1 : build_inverse_cols_gmp_entail_wit_1.
 Proof.

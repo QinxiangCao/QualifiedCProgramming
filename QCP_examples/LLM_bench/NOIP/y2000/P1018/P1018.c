@@ -1,8 +1,7 @@
-/*@ Import Lean import SimpleC.EE.LLM_bench.NOIP.y2000.P1018.P1018_lib */
-/*@ Import Lean open SimpleC.EE.LLM_bench.NOIP.y2000.P1018.P1018_lib */
-/*@ Printing Lean Name Z::eq := Eq */
+#include "array3_def.h"
+
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.NOIP.y2000.P1018.P1018_lib */
-/*@ Extern Coq
+/*@ Extern
  (Z::le : Z -> Z -> Prop)
  (Z::ge : Z -> Z -> Prop)
  (Z::eq : Z -> Z -> Prop)
@@ -14,6 +13,8 @@
  (PrefixMaximum : list Z -> Z -> Z -> Z -> Prop)
  (CutMaximum : list Z -> list Z -> Z -> Z -> Z -> Z -> Prop)
  (ProductTableProgress : list Z -> list Z -> Z -> Z -> Z -> Prop)
+ (ProductTableCleared : list (list (list Z)) -> Z -> Z -> Prop)
+ (concat : {A} -> list (list A) -> list A)
 */
 static void clear_big(int *a)
 /*@ Require IntArray::full_shape(a,40)
@@ -98,146 +99,181 @@ static int greater_big(int *a, int *b)
     }
     return 0;
 }
-void P1018(int *digits, int n, int k, int *dp, int *candidate, int *answer)
-/*@ With (input : list Z) (initialAnswer : list Z)
+void P1018(int *digits, int n, int k, int dp[][41][40], int *candidate, int *answer)
+/*@ With (input initialAnswer : list Z) (initialTable : list (list (list Z)))
  Require 6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
  Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
- IntArray::full(digits,n,input) * IntArray::full_shape(dp,13120) *
+ IntArray::full(digits,n,input) * IntArray3::full(dp,8,41,40,initialTable) *
  IntArray::full_shape(candidate,40) * IntArray::full(answer,40,initialAnswer)
- Ensure exists out,
+ Ensure exists (out : list Z) (cubes : list (list (list Z))),
  MaximumProduct(input,k+1,n,BigValue(out)) &&
  Forall(Z::le(0),out) && Forall(Z::ge(9),out) &&
- IntArray::full(digits,n,input) * IntArray::full_shape(dp,13120) *
+ IntArray::full(digits,n,input) * IntArray3::full(dp,8,41,40,cubes) *
  IntArray::full_shape(candidate,40) * IntArray::full(answer,40,out)
 */
 {
-    /*@ Inv Assert exists table,
-      digits == digits@pre && n == n@pre && k == k@pre &&
-      dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
-      6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
-      0 <= t && t <= 13120 &&
-      Forall(Z::eq(0),sublist(0,t,table)) &&
-      Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
-      IntArray::full(digits,n,input) * IntArray::full(dp,13120,table) *
-      IntArray::full_shape(candidate,40) * IntArray::full(answer,40,initialAnswer)
-    */
-    for (int t = 0; t < 8 * 41 * 40; ++t)
-        dp[t] = 0;
-    dp[0] = 1;
-    /*@ Inv Assert exists table,
-      digits == digits@pre && n == n@pre && k == k@pre &&
-      dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
-      6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
-      1 <= pieces && pieces <= k+2 &&
-      Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
-      Forall(Z::le(0),table) && Forall(Z::ge(9),table) &&
-      ProductTableProgress(input,table,n,pieces,0) &&
-      (pieces <= k+1 =>
-        BigValue(sublist((pieces*41)*40,(pieces*41)*40+40,table)) == 0) &&
-      IntArray::full(digits,n,input) * IntArray::full(dp,13120,table) *
-      IntArray::full_shape(candidate,40) * IntArray::full(answer,40,initialAnswer)
-    */
-    for (int pieces = 1; pieces <= k + 1; ++pieces) {
-        /*@ Inv Assert exists table,
+    /*@ Inv Assert exists (cubes : list (list (list Z))),
           digits == digits@pre && n == n@pre && k == k@pre &&
           dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
           6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
-          1 <= pieces && pieces <= k+1 && pieces <= endpoint && endpoint <= n+1 &&
           Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
-          Forall(Z::le(0),table) && Forall(Z::ge(9),table) &&
-          ProductTableProgress(input,table,n,pieces,endpoint) &&
-          (endpoint <= n =>
-            BigValue(sublist((pieces*41+endpoint)*40,(pieces*41+endpoint)*40+40,table)) == 0) &&
-          IntArray::full(digits,n,input) * IntArray::full(dp,13120,table) *
-          IntArray::full_shape(candidate,40) * IntArray::full(answer,40,initialAnswer)
-        */
-        for (int endpoint = pieces; endpoint <= n; ++endpoint) {
-            int *best = dp + (pieces * 41 + endpoint) * 40;
-            /*@ Inv Assert exists table,
+          0 <= parts && parts <= 8 && ProductTableCleared(cubes,parts,0) &&
+          IntArray::full(digits,n,input) *
+          IntArray3::full(dp,8,41,40,cubes) *
+          IntArray::full_shape(candidate,40) *
+          IntArray::full(answer,40,initialAnswer)
+    */
+    for (int parts = 0; parts < 8; ++parts) {
+        /*@ Inv Assert exists (cubes : list (list (list Z))),
               digits == digits@pre && n == n@pre && k == k@pre &&
               dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
-              best == dp+(pieces*41+endpoint)*40*sizeof(int) &&
               6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
-              1 <= pieces && pieces <= k+1 && pieces <= endpoint && endpoint <= n &&
-              pieces-1 <= cut && cut <= endpoint &&
               Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
-              Forall(Z::le(0),table) && Forall(Z::ge(9),table) &&
-              ProductTableProgress(input,table,n,pieces,endpoint) &&
-              CutMaximum(input,table,pieces,endpoint,cut,
-                BigValue(sublist((pieces*41+endpoint)*40,(pieces*41+endpoint)*40+40,table))) &&
-              IntArray::full(digits,n,input) * IntArray::full(dp,13120,table) *
-              IntArray::full_shape(candidate,40) * IntArray::full(answer,40,initialAnswer)
-            */
-            for (int cut = pieces - 1; cut < endpoint; ++cut) {
-                int *factor = dp + ((pieces - 1) * 41 + cut) * 40;
-                clear_big(candidate);
-                /*@ Inv Assert exists table acc,
+              0 <= parts && parts < 8 && 0 <= end && end <= 41 && ProductTableCleared(cubes,parts,end) &&
+              IntArray::full(digits,n,input) *
+              IntArray3::full(dp,8,41,40,cubes) *
+              IntArray::full_shape(candidate,40) *
+              IntArray::full(answer,40,initialAnswer)
+        */
+        for (int end = 0; end < 41; ++end) {
+            /*@ Assert exists (cubes : list (list (list Z))),
                   digits == digits@pre && n == n@pre && k == k@pre &&
                   dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
-                  best == dp+(pieces*41+endpoint)*40*sizeof(int) &&
-                  factor == dp+((pieces-1)*41+cut)*40*sizeof(int) &&
                   6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
-                  1 <= pieces && pieces <= k+1 && pieces <= endpoint && endpoint <= n &&
-                  pieces-1 <= cut && cut < endpoint && cut <= s && s <= endpoint &&
                   Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
-                  Forall(Z::le(0),table) && Forall(Z::ge(9),table) &&
-                  Forall(Z::le(0),acc) && Forall(Z::ge(9),acc) &&
-                  Forall(Z::le(0),sublist(((pieces-1)*41+cut)*40,((pieces-1)*41+cut)*40+40,table)) && Forall(Z::ge(9),sublist(((pieces-1)*41+cut)*40,((pieces-1)*41+cut)*40+40,table)) &&
-                  ProductTableProgress(input,table,n,pieces,endpoint) &&
-                  CutMaximum(input,table,pieces,endpoint,cut,
-                    BigValue(sublist((pieces*41+endpoint)*40,(pieces*41+endpoint)*40+40,table))) &&
-                  BigValue(acc) ==
-                    BigValue(sublist(((pieces-1)*41+cut)*40,((pieces-1)*41+cut)*40+40,table))
-                      * DecimalSlice(input,cut,s) &&
+                  0 <= parts && parts < 8 && 0 <= end && end < 41 && ProductTableCleared(cubes,parts,end) &&
                   IntArray::full(digits,n,input) *
-                  IntArray::seg(dp,0,((pieces-1)*41+cut)*40,sublist(0,((pieces-1)*41+cut)*40,table)) *
-                  IntArray::full(factor,40,sublist(((pieces-1)*41+cut)*40,((pieces-1)*41+cut)*40+40,table)) *
-                  IntArray::seg(dp,((pieces-1)*41+cut)*40+40,13120,sublist(((pieces-1)*41+cut)*40+40,13120,table)) *
-                  IntArray::full(candidate,40,acc) * IntArray::full(answer,40,initialAnswer)
+                  IntArray3::missing_i(dp,parts,0,8,41,40,cubes) *
+                  IntArray2::missing_i(pointer_offset(dp,parts,int[41][40]),end,0,41,40,cubes[parts]) *
+                  IntArray::full_shape(pointer_offset(pointer_offset(pointer_offset(dp,parts,int[41][40]),end,int[40]),0,int),40) *
+                  IntArray::full_shape(candidate,40) *
+                  IntArray::full(answer,40,initialAnswer)
+            */
+            clear_big(dp[parts][end]);
+        }
+    }
+    dp[0][0][0] = 1;
+    /*@ Inv Assert exists (cubes : list (list (list Z))),
+          digits == digits@pre && n == n@pre && k == k@pre &&
+          dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
+          6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
+          Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
+          Forall(Z::le(0),concat(concat(cubes))) &&
+          Forall(Z::ge(9),concat(concat(cubes))) &&
+          1 <= pieces && pieces <= k+2 &&
+          ProductTableProgress(input,concat(concat(cubes)),n,pieces,0) &&
+          (pieces <= k+1 => BigValue(cubes[pieces][0]) == 0) &&
+          IntArray::full(digits,n,input) *
+          IntArray3::full(dp,8,41,40,cubes) *
+          IntArray::full_shape(candidate,40) *
+          IntArray::full(answer,40,initialAnswer)
+    */
+    for (int pieces = 1; pieces <= k + 1; ++pieces) {
+        /*@ Inv Assert exists (cubes : list (list (list Z))),
+              digits == digits@pre && n == n@pre && k == k@pre &&
+              dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
+              6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
+              Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
+              Forall(Z::le(0),concat(concat(cubes))) &&
+              Forall(Z::ge(9),concat(concat(cubes))) &&
+              1 <= pieces && pieces <= k+1 && pieces <= endpoint && endpoint <= n+1 &&
+              ProductTableProgress(input,concat(concat(cubes)),n,pieces,endpoint) &&
+              (endpoint <= n => BigValue(cubes[pieces][endpoint]) == 0) &&
+              IntArray::full(digits,n,input) *
+              IntArray3::full(dp,8,41,40,cubes) *
+              IntArray::full_shape(candidate,40) *
+              IntArray::full(answer,40,initialAnswer)
+        */
+        for (int endpoint = pieces; endpoint <= n; ++endpoint) {
+            int *best = dp[pieces][endpoint];
+            /*@ Inv Assert exists (cubes : list (list (list Z))),
+                  digits == digits@pre && n == n@pre && k == k@pre &&
+                  dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
+                  6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
+                  Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
+                  Forall(Z::le(0),concat(concat(cubes))) &&
+                  Forall(Z::ge(9),concat(concat(cubes))) &&
+                  best == pointer_offset(pointer_offset(pointer_offset(dp,pieces,int[41][40]),endpoint,int[40]),0,int) &&
+                  1 <= pieces && pieces <= k+1 && pieces <= endpoint && endpoint <= n &&
+                  pieces-1 <= cut && cut <= endpoint &&
+                  ProductTableProgress(input,concat(concat(cubes)),n,pieces,endpoint) &&
+                  CutMaximum(input,concat(concat(cubes)),pieces,endpoint,cut,BigValue(cubes[pieces][endpoint])) &&
+                  IntArray::full(digits,n,input) *
+                  IntArray3::full(dp,8,41,40,cubes) *
+                  IntArray::full_shape(candidate,40) *
+                  IntArray::full(answer,40,initialAnswer)
+            */
+            for (int cut = pieces - 1; cut < endpoint; ++cut) {
+                int *factor = dp[pieces - 1][cut];
+                clear_big(candidate);
+                /*@ Inv Assert exists (cubes : list (list (list Z))) (acc : list Z),
+                      digits == digits@pre && n == n@pre && k == k@pre &&
+                      dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
+                      6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
+                      Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
+                      Forall(Z::le(0),concat(concat(cubes))) &&
+                      Forall(Z::ge(9),concat(concat(cubes))) &&
+                      best == pointer_offset(pointer_offset(pointer_offset(dp,pieces,int[41][40]),endpoint,int[40]),0,int) &&
+                      factor == pointer_offset(pointer_offset(pointer_offset(dp,pieces-1,int[41][40]),cut,int[40]),0,int) &&
+                      1 <= pieces && pieces <= k+1 && pieces <= endpoint && endpoint <= n &&
+                      pieces-1 <= cut && cut < endpoint &&
+                      cut <= s && s <= endpoint &&
+                      Forall(Z::le(0),acc) && Forall(Z::ge(9),acc) &&
+                      Forall(Z::le(0),cubes[pieces-1][cut]) && Forall(Z::ge(9),cubes[pieces-1][cut]) &&
+                      ProductTableProgress(input,concat(concat(cubes)),n,pieces,endpoint) &&
+                      CutMaximum(input,concat(concat(cubes)),pieces,endpoint,cut,BigValue(cubes[pieces][endpoint])) &&
+                      BigValue(acc) == BigValue(cubes[pieces-1][cut]) * DecimalSlice(input,cut,s) &&
+                      IntArray::full(digits,n,input) *
+                      IntArray3::missing_i(dp,pieces-1,0,8,41,40,cubes) *
+                      IntArray2::missing_i(pointer_offset(dp,pieces-1,int[41][40]),cut,0,41,40,cubes[pieces-1]) *
+                      IntArray::full(factor,40,cubes[pieces-1][cut]) *
+                      IntArray::full(candidate,40,acc) *
+                      IntArray::full(answer,40,initialAnswer)
                 */
                 for (int s = cut; s < endpoint; ++s)
                     append_product(candidate, factor, digits[s]);
-                /*@ Assert exists table acc,
-              factor == dp+((pieces-1)*41+cut)*40*sizeof(int) &&
-              digits == digits@pre && n == n@pre && k == k@pre &&
-              dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
-              best == dp+(pieces*41+endpoint)*40*sizeof(int) &&
-              6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
-              1 <= pieces && pieces <= k+1 && pieces <= endpoint && endpoint <= n &&
-              pieces-1 <= cut && cut < endpoint &&
-              Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
-              Forall(Z::le(0),table) && Forall(Z::ge(9),table) &&
-              Forall(Z::le(0),acc) && Forall(Z::ge(9),acc) &&
-              ProductTableProgress(input,table,n,pieces,endpoint) &&
-              CutMaximum(input,table,pieces,endpoint,cut,
-                BigValue(sublist((pieces*41+endpoint)*40,(pieces*41+endpoint)*40+40,table))) &&
-              BigValue(acc) ==
-                BigValue(sublist(((pieces-1)*41+cut)*40,((pieces-1)*41+cut)*40+40,table))
-                  * DecimalSlice(input,cut,endpoint) &&
-              IntArray::full(digits,n,input) *
-              IntArray::seg(dp,0,(pieces*41+endpoint)*40,sublist(0,(pieces*41+endpoint)*40,table)) *
-              IntArray::full(dp+(pieces*41+endpoint)*40*sizeof(int),40,sublist((pieces*41+endpoint)*40,(pieces*41+endpoint)*40+40,table)) *
-              IntArray::seg(dp,(pieces*41+endpoint)*40+40,13120,sublist((pieces*41+endpoint)*40+40,13120,table)) *
-              IntArray::full(candidate,40,acc) * IntArray::full(answer,40,initialAnswer)
+                /*@ Assert exists (cubes : list (list (list Z))) (acc : list Z),
+                      digits == digits@pre && n == n@pre && k == k@pre &&
+                      dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
+                      6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
+                      Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
+                      Forall(Z::le(0),concat(concat(cubes))) &&
+                      Forall(Z::ge(9),concat(concat(cubes))) &&
+                      factor == pointer_offset(pointer_offset(pointer_offset(dp,pieces-1,int[41][40]),cut,int[40]),0,int) &&
+                      best == pointer_offset(pointer_offset(pointer_offset(dp,pieces,int[41][40]),endpoint,int[40]),0,int) &&
+                      1 <= pieces && pieces <= k+1 && pieces <= endpoint && endpoint <= n &&
+                      pieces-1 <= cut && cut < endpoint &&
+                      Forall(Z::le(0),acc) && Forall(Z::ge(9),acc) &&
+                      ProductTableProgress(input,concat(concat(cubes)),n,pieces,endpoint) &&
+                      CutMaximum(input,concat(concat(cubes)),pieces,endpoint,cut,BigValue(cubes[pieces][endpoint])) &&
+                      Zlength(cubes[pieces][endpoint]) == 40 &&
+                      BigValue(acc) == BigValue(cubes[pieces-1][cut]) * DecimalSlice(input,cut,endpoint) &&
+                      IntArray::full(digits,n,input) *
+                      IntArray3::missing_i(dp,pieces,0,8,41,40,cubes) *
+                      IntArray2::missing_i(pointer_offset(dp,pieces,int[41][40]),endpoint,0,41,40,cubes[pieces]) *
+                      IntArray::full(best,40,cubes[pieces][endpoint]) *
+                      IntArray::full(candidate,40,acc) *
+                      IntArray::full(answer,40,initialAnswer)
                 */
                 if (greater_big(candidate, best))
                     copy_big(best, candidate);
             }
         }
     }
-    /*@ Assert exists table,
-      digits == digits@pre && n == n@pre && k == k@pre &&
-      dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
-      6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
-      Forall(Z::le(0),table) && Forall(Z::ge(9),table) &&
-      MaximumProduct(input,k+1,n,
-        BigValue(sublist(((k+1)*41+n)*40,((k+1)*41+n)*40+40,table))) &&
-      IntArray::full(digits,n,input) *
-      IntArray::seg(dp,0,((k+1)*41+n)*40,sublist(0,((k+1)*41+n)*40,table)) *
-      IntArray::full(dp+((k+1)*41+n)*40*sizeof(int),40,
-        sublist(((k+1)*41+n)*40,((k+1)*41+n)*40+40,table)) *
-      IntArray::seg(dp,((k+1)*41+n)*40+40,13120,sublist(((k+1)*41+n)*40+40,13120,table)) *
-      IntArray::full_shape(candidate,40) * IntArray::full(answer,40,initialAnswer)
+    /*@ Assert exists (cubes : list (list (list Z))),
+          digits == digits@pre && n == n@pre && k == k@pre &&
+          dp == dp@pre && candidate == candidate@pre && answer == answer@pre &&
+          6 <= n && n <= 40 && 1 <= k && k <= 6 && k < n &&
+          Forall(Z::le(0),input) && Forall(Z::ge(9),input) &&
+          Forall(Z::le(0),concat(concat(cubes))) &&
+          Forall(Z::ge(9),concat(concat(cubes))) &&
+          MaximumProduct(input,k+1,n,BigValue(cubes[k+1][n])) &&
+          IntArray::full(digits,n,input) *
+          IntArray3::missing_i(dp,k+1,0,8,41,40,cubes) *
+          IntArray2::missing_i(pointer_offset(dp,k+1,int[41][40]),n,0,41,40,cubes[k+1]) *
+          IntArray::full(pointer_offset(pointer_offset(pointer_offset(dp,k+1,int[41][40]),n,int[40]),0,int),40,cubes[k+1][n]) *
+          IntArray::full_shape(candidate,40) *
+          IntArray::full(answer,40,initialAnswer)
     */
-    copy_big(answer, dp + ((k + 1) * 41 + n) * 40);
+    copy_big(answer, dp[k + 1][n]);
 }

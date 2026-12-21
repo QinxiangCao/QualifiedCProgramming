@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_return_matrix_goal.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_return_matrix_c_program.
+#[local] Existing Instance prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_return_matrix_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.graph_matrix_lib.
@@ -268,7 +270,12 @@ Proof.
   Intros_p Hmodel.
   Exists l_visited l_lowcost l_vertex_parent l_edge_parent s (initSt g src) rp.
   split_pure_spatial.
-  - sepcon_assoc_change; repeat progress cancel.
+  - cancel (IntPtrArray2.missing_i graph n minIndex rp matrix).
+    cancel (IntArray.full rp (Zlength (Znth minIndex matrix nil))
+      (Znth minIndex matrix nil)).
+    replace (graph + minIndex * ptr_size_Z) with (graph + minIndex * 4)
+      by (rewrite ptr_size_Z_eq_4; lia).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia; try reflexivity.
     all: try solve [apply initSt_growing_subgraph_state; auto].
     all: try solve [subst minIndex src l_visited;
@@ -291,7 +298,9 @@ Proof.
  sep_apply (GraphMatrixPtr.store_graph_split_row n (prim_adjacency_matrix_graph_model n g 1000000000) graph matrix minIndex ltac:(lia)).
  Intros rp. unfold GraphMatrixPtr.row_rep. Intros_p Hmodel.
  Exists l_visited l_lowcost l_vertex_parent l_edge_parent s sn u v rp.
- split_pure_spatial; [cancel (IntPtrArray2.missing_i graph n minIndex rp matrix); repeat progress cancel |].
+ split_pure_spatial.
+ { cancel (IntPtrArray2.missing_i graph n minIndex rp matrix).
+   repeat progress cancel. }
  split_pures; dump_pre_spatial; try assumption; try lia.
  - exact (proj2 (proj1 Hmodel) minIndex ltac:(lia)).
  - eapply selected_parent_prim2_loop_step; eauto using prim_graph_valid.
@@ -927,7 +936,13 @@ Proof.
 
  - repeat progress cancel.
    sep_apply_r_atomic (GraphMatrixPtr.row_rep_merge n (prim_adjacency_matrix_graph_model n g 1000000000) graph minIndex row_ptr matrix ltac:(lia)).
-   unfold GraphMatrixPtr.row_rep. split_pure_spatial; [normalize; repeat progress cancel | dump_pre_spatial; exact PreH9].
+   unfold GraphMatrixPtr.row_rep.
+   split_pure_spatial.
+   + cancel (IntPtrArray2.missing_i graph n minIndex row_ptr matrix).
+     cancel (IntArray.full row_ptr (Zlength (Znth minIndex matrix nil))
+       (Znth minIndex matrix nil)).
+     cancel.
+   + dump_pre_spatial. exact PreH9.
  - split_pures; dump_pre_spatial; try assumption; try lia.
    + eapply scan_matrix_row_update_selected_edges_match_state; [exact PreH33 | exact (proj1 PreH26) | | exact PreH36].
      intros cur Hcur. apply (proj2 ((proj1 (proj2 PreH9)) cur)). exact Hcur.
@@ -943,7 +958,13 @@ Proof.
 
  - repeat progress cancel.
    sep_apply_r_atomic (GraphMatrixPtr.row_rep_merge n (prim_adjacency_matrix_graph_model n g 1000000000) graph minIndex row_ptr matrix ltac:(lia)).
-   unfold GraphMatrixPtr.row_rep. split_pure_spatial; [normalize; repeat progress cancel | dump_pre_spatial; exact PreH9].
+   unfold GraphMatrixPtr.row_rep.
+   split_pure_spatial.
+   + cancel (IntPtrArray2.missing_i graph n minIndex row_ptr matrix).
+     cancel (IntArray.full row_ptr (Zlength (Znth minIndex matrix nil))
+       (Znth minIndex matrix nil)).
+     cancel.
+   + dump_pre_spatial. exact PreH9.
  - split_pures; dump_pre_spatial; try assumption; try lia.
    + rewrite PreH21. apply initSt_selected_edges_match_state.
    + rewrite PreH21. eapply scan_matrix_row_full_update_lowcost_parent_match_init; [exact PreH9 | exact PreH10 | exact PreH11 |].

@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_human.sll_shape_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal
 open AUXLib
 open SimpleC.EE.QCP_demos_LLM
@@ -20,12 +22,16 @@ open scoped SimpleC.SL.SAC
 local instance sll_shapeStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
 
+section
 private theorem listrep_alias_eq : SimpleC.EE.QCP_demos_LLM.generated.sll_auto_goal.listrep = SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.listrep := rfl
 private theorem lseg_alias_eq : SimpleC.EE.QCP_demos_LLM.generated.sll_auto_goal.lseg = SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.lseg := rfl
 private theorem listboxseg_alias_eq : SimpleC.EE.QCP_demos_LLM.generated.sll_auto_goal.listboxseg = SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.listboxseg := rfl
+end
+
 private theorem sll_tag_alias_eq : SimpleC.EE.QCP_demos_LLM.generated.sll_auto_goal.sll_tag = SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_tag := rfl
 
 theorem sll_shape_strategy3_correctness : SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy3 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy3
   simp only [listrep_alias_eq, lseg_alias_eq, listboxseg_alias_eq, sll_tag_alias_eq]
   pre_process_default
@@ -93,6 +99,7 @@ theorem sll_shape_strategy15_correctness : SimpleC.EE.QCP_demos_human.sll_shape_
     entailer!
 
 theorem sll_shape_strategy6_correctness : SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy6 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy6
   simp only [listrep_alias_eq, lseg_alias_eq, listboxseg_alias_eq, sll_tag_alias_eq]
   pre_process_default
@@ -103,6 +110,7 @@ theorem sll_shape_strategy6_correctness : SimpleC.EE.QCP_demos_human.sll_shape_s
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem sll_shape_strategy10_correctness : SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy10 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy10
   simp only [listrep_alias_eq, lseg_alias_eq, listboxseg_alias_eq, sll_tag_alias_eq]
   pre_process_default
@@ -113,6 +121,7 @@ theorem sll_shape_strategy10_correctness : SimpleC.EE.QCP_demos_human.sll_shape_
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem sll_shape_strategy16_correctness : SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy16 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy16
   simp only [listrep_alias_eq, lseg_alias_eq, listboxseg_alias_eq, sll_tag_alias_eq]
   pre_process_default
@@ -161,6 +170,7 @@ theorem sll_shape_strategy11_correctness : SimpleC.EE.QCP_demos_human.sll_shape_
 
 
 theorem sll_shape_strategy17_correctness : SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy17 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy17
   simp only [listrep_alias_eq, lseg_alias_eq, listboxseg_alias_eq, sll_tag_alias_eq]
   pre_process_default
@@ -173,6 +183,7 @@ theorem sll_shape_strategy17_correctness : SimpleC.EE.QCP_demos_human.sll_shape_
   cancel
 
 theorem sll_shape_strategy18_correctness : SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy18 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy18
   simp only [listrep_alias_eq, lseg_alias_eq, listboxseg_alias_eq, sll_tag_alias_eq]
   pre_process_default
@@ -216,6 +227,7 @@ theorem sll_shape_strategy7_correctness : SimpleC.EE.QCP_demos_human.sll_shape_s
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
 
 theorem sll_shape_strategy8_correctness : SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy8 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.sll_shape_strategy_goal.sll_shape_strategy8
   simp only [listrep_alias_eq, lseg_alias_eq, listboxseg_alias_eq, sll_tag_alias_eq]
   pre_process_default

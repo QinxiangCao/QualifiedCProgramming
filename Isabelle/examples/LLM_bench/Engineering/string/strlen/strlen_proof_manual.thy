@@ -20,25 +20,6 @@ lemma proof_of_strlen_entail_wit_1_split_goal_1: "vc.strlen_entail_wit_1_split_g
 lemma proof_of_strlen_entail_wit_1_split_goal_2: "vc.strlen_entail_wit_1_split_goal_2"
   by (simp add: Stdlib_StringLib.string_length_def StringLibSig.string_length_def Zlength_def)
 
-lemma proof_of_strlen_entail_wit_2_split_goal_1: "vc.strlen_entail_wit_2_split_goal_1"
-  apply (intro allI impI)
-  subgoal premises h for str i k
-  proof -
-    have low: "0 \<le> i" by (fact h(4))
-    have top: "i \<le> Stdlib_StringLib.string_length str"
-      using h(5) by (simp add: Stdlib_StringLib.string_length_def StringLibSig.string_length_def)
-    have nz: "Znth i (Stdlib_StringLib.c_string str) 0 \<noteq> 0"
-      using h(1) by (simp add: Stdlib_StringLib.c_string_def StringLibSig.c_string_def)
-    have lt: "i < Stdlib_StringLib.string_length str"
-      by (rule Stdlib_StringLib.c_string_nonzero_index_lt[OF low top nz])
-    have current: "Znth i str 0 \<noteq> 0"
-      using Stdlib_StringLib.c_string_Znth_inside[OF low lt, where d=0] h(1)
-      by (simp add: Stdlib_StringLib.c_string_def StringLibSig.c_string_def)
-    have h_cases: "k < i \<or> k = i" using h(7) by linarith
-    show ?thesis using h(6,7) current h_cases by blast
-  qed
-  done
-
 lemma proof_of_strlen_entail_wit_2_split_goal_2: "vc.strlen_entail_wit_2_split_goal_2"
   apply (intro allI impI)
   subgoal premises H for str i
@@ -55,6 +36,22 @@ lemma proof_of_strlen_entail_wit_2_split_goal_2: "vc.strlen_entail_wit_2_split_g
       using lt
       unfolding Stdlib_StringLib.string_length_def StringLibSig.string_length_def Zlength_def
       by linarith
+  qed
+  done
+
+lemma proof_of_strlen_entail_wit_2_split_goal_1: "vc.strlen_entail_wit_2_split_goal_1"
+  apply (intro allI impI)
+  subgoal premises H for str i k
+  proof -
+    note bound = proof_of_strlen_entail_wit_2_split_goal_2
+      [rule_format (no_asm), OF H(1) H(2) H(3) H(4) H(5) H(6)]
+    have valid: "Stdlib_StringLib.valid_string str" by (fact H(2))
+    have range: "0 \<le> k \<and> k < Zlength str"
+      using H(7) bound
+      unfolding Stdlib_StringLib.string_length_def StringLibSig.string_length_def Zlength_def
+      by linarith
+    show ?thesis using valid range
+      unfolding Stdlib_StringLib.valid_string_def Stdlib_StringLib.no_inner_nul_def by blast
   qed
   done
 
@@ -82,14 +79,12 @@ lemma proof_of_strlen_entail_wit_2 [strlen_goal_vc_proofs]: "vc.strlen_entail_wi
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises H for str i
-  proof -
-    have prefix: "\<forall>k. 0 \<le> k \<and> k < i + 1 \<longrightarrow> Znth k str 0 \<noteq> 0"
-      using proof_of_strlen_entail_wit_2_split_goal_1[rule_format (no_asm), OF H] by blast
-    note bound = proof_of_strlen_entail_wit_2_split_goal_2[rule_format (no_asm), OF H]
-    show ?thesis using prefix bound
-      by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-          DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
-  qed
+    using proof_of_strlen_entail_wit_2_split_goal_2
+      [rule_format (no_asm), OF H(1) H(2) H(3) H(4) H(5) H(6)]
+      proof_of_strlen_entail_wit_2_split_goal_1
+      [rule_format (no_asm), OF H(1) H(2) H(3) H(4) H(5) H(6)]
+    by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
   done
 
 lemma proof_of_strlen_return_wit_1 [strlen_goal_vc_proofs]: "vc.strlen_return_wit_1"

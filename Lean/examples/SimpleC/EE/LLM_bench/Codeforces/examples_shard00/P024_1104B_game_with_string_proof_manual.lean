@@ -3,13 +3,15 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P024_1104B_game_with_string_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P024_1104B_game_with_string_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P024_1104B_game_with_string_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
 private theorem prefix_succ (xs : List Int) (i : Int) (hi : 0≤i ∧ i<Zlength xs) :
     sublist 0 (i+1) xs=sublist 0 i xs++[Znth i xs 0] := by
   rw [sublist_split 0 (i+1) i xs (by omega) (by omega),sublist_single 0 i xs hi]
@@ -58,6 +60,7 @@ theorem proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1 := by
     rwa [←PreH10]
   have hl:=len_prefix (top-1) reduced_2 (by omega)
   refine Automation.exp_right_rule (CRules:=naive_C_Rules) (sublist 0 (top-1) reduced_2) ?_
+  letI : CEnv := P024_1104B_game_with_string_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (charArray.full_split_to_seg ( &("stack") ) (top-1) top reduced_2 (by omega))
     sep_apply (charArray.seg_to_full ( &("stack") ) 0 (top-1) (sublist 0 (top-1) reduced_2))
@@ -139,6 +142,7 @@ theorem proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_go
 
 theorem proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_split_goal_spatial := by
   intro text reduced i top moves PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  letI : CEnv := P024_1104B_game_with_string_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   exact clear_stack ( &("stack") ) top 100005 reduced (by omega)
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by

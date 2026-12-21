@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P085_498D_traffic_jams_in_the_land_c_program.
+#[local] Existing Instance P085_498D_traffic_jams_in_the_land_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P085_498D_traffic_jams_in_the_land_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P085_498D_traffic_jams_in_the_land_proof_auto.
 Import naive_C_Rules.

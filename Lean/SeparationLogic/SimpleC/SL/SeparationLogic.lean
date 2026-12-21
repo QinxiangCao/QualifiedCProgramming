@@ -11,6 +11,9 @@ import SimpleC.SL.Compatibility.SeparationLogicAggregate
 
 namespace SimpleC.SL.CommonAssertion.SeparationLogicSig
 
+abbrev indexed_missing_i_merge_to_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_missing_i_merge_to_full self
+
 open SimpleC.SL.CArch
 open SimpleC.SL.StoreAux
 
@@ -66,6 +69,12 @@ export SimpleC.SL.CommonAssertion.DerivedPredSig (
   Invalid_store
   Invalid_undef_store
   dup_data_at_error
+  indexed_seg
+  indexed_missing_i
+  indexed_full
+  indexed_undef_seg
+  indexed_undef_missing_i
+  indexed_undef_full
   store_array_rec
   store_array_missing_i_rec
   store_array
@@ -80,8 +89,6 @@ export SimpleC.SL.CommonAssertion.DerivedPredSig (
   typed_poly_store
   poly_store
   poly_undef_store
-  struct_padding
-  union_padding
   coq_prop_andp_left
   coq_prop_andp_right
   coq_prop_imply
@@ -287,8 +294,6 @@ abbrev store_uchar_undef_store_uchar (self : SeparationLogicSig) :=
   StoreLibSig.store_uchar_undef_store_uchar (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_bool_undef_store_bool (self : SeparationLogicSig) :=
   StoreLibSig.store_bool_undef_store_bool (Arch := Arch32) self
-abbrev valid_store_bool (self : SeparationLogicSig) :=
-  StoreLibSig.valid_store_bool (Arch := Arch32) self
 abbrev store_ushort_range (self : SeparationLogicSig) :=
   StoreLibSig.store_ushort_range (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_ushort_undef_store_ushort (self : SeparationLogicSig) :=
@@ -365,6 +370,8 @@ abbrev undef_store_uint_undef_store_char (self : SeparationLogicSig) :=
   StoreLibSig.undef_store_uint_undef_store_char (Arch := Arch32) self
 abbrev undef_store_int_undef_store_char (self : SeparationLogicSig) :=
   StoreLibSig.undef_store_int_undef_store_char (Arch := Arch32) self
+abbrev valid_store_bool (self : SeparationLogicSig) :=
+  StoreLibSig.valid_store_bool (Arch := Arch32) self
 abbrev valid_store_char (self : SeparationLogicSig) :=
   StoreLibSig.valid_store_char (Arch := Arch32) (Endian := BigEndian) self
 abbrev valid_store_uchar (self : SeparationLogicSig) :=
@@ -422,8 +429,12 @@ abbrev valid_store_ptr (self : SeparationLogicSig) :=
   StoreLibSig.valid_store_ptr (Arch := Arch32) (Endian := BigEndian) self
 abbrev valid_undef_store_ptr (self : SeparationLogicSig) :=
   StoreLibSig.valid_undef_store_ptr (Arch := Arch32) self
+abbrev undef_store_bool_align (self : SeparationLogicSig) :=
+  StoreLibSig.undef_store_bool_align (Arch := Arch32) self
 abbrev undef_store_char_align (self : SeparationLogicSig) :=
   StoreLibSig.undef_store_char_align (Arch := Arch32) self
+abbrev store_bool_align (self : SeparationLogicSig) :=
+  StoreLibSig.store_bool_align (Arch := Arch32) self
 abbrev store_char_align (self : SeparationLogicSig) :=
   StoreLibSig.store_char_align (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_byte_align1 (self : SeparationLogicSig) :=
@@ -432,10 +443,6 @@ abbrev undef_store_uchar_align (self : SeparationLogicSig) :=
   StoreLibSig.undef_store_uchar_align (Arch := Arch32) self
 abbrev store_uchar_align (self : SeparationLogicSig) :=
   StoreLibSig.store_uchar_align (Arch := Arch32) (Endian := BigEndian) self
-abbrev undef_store_bool_align (self : SeparationLogicSig) :=
-  StoreLibSig.undef_store_bool_align (Arch := Arch32) self
-abbrev store_bool_align (self : SeparationLogicSig) :=
-  StoreLibSig.store_bool_align (Arch := Arch32) self
 abbrev undef_store_int_align4 (self : SeparationLogicSig) :=
   StoreLibSig.undef_store_int_align4 (Arch := Arch32) self
 abbrev store_int_align4 (self : SeparationLogicSig) :=
@@ -521,6 +528,9 @@ abbrev store_ushort_align (self : SeparationLogicSig) :=
   StoreLibSig.store_ushort_align (Arch := Arch32) (Endian := BigEndian) self
 abbrev store_align_n_valid (self : SeparationLogicSig) :=
   StoreLibSig.store_align_n_valid (Arch := Arch32) self
+
+abbrev store_align_n_range (self : SeparationLogicSig) :=
+  StoreLibSig.store_align_n_range (Arch := Arch32) self
 abbrev store_align4_to_store_align (self : SeparationLogicSig) :=
   StoreLibSig.store_align4_to_store_align (Arch := Arch32) self
 abbrev store_ptr_store_uint (self : SeparationLogicSig) (x v : Int) :=
@@ -639,9 +649,158 @@ abbrev aligned_8_aligned_4 (_self : SeparationLogicSig) :=
 abbrev dup_data_at_error_prop (_self : SeparationLogicSig) : Prop :=
   SimpleC.SL.CommonAssertion.DerivedPredSig.dup_data_at_error_prop
 
-noncomputable abbrev StoreBoolAsElement (self : SeparationLogicSig) :=
-  SimpleC.SL.ArrayLib.StoreBoolAsElement
+abbrev ELEMENT_CELL (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ELEMENT_CELL
     Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+
+noncomputable abbrev union_uchar_chunks (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_uchar_chunks
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_chunks_size (_self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_uchar_chunks_size
+abbrev union_uchar_chunks_size_nonnegative (_self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_uchar_chunks_size_nonnegative
+abbrev union_uchar_chunks_to_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_uchar_chunks_to_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_chunks (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_uchar_full_to_chunks
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_aligned_weaken (_self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_aligned_weaken Arch32
+abbrev union_aligned_add_stride (_self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_aligned_add_stride Arch32
+abbrev union_undef_char_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_undef_char_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_char (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_uchar_full_to_undef_char
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_uchar_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_undef_uchar_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_uchar (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_uchar_full_to_undef_uchar
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_bool_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_undef_bool_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_bool (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.union_uchar_full_to_undef_bool
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+
+abbrev union_bytes_to_indexed_uchar (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_bytes_to_indexed_uchar
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_indexed_uchar_to_bytes (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_indexed_uchar_to_bytes
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_integer_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_integer_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_integer (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_integer
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+
+abbrev union_undef_short_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_short_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_short (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_short
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_ushort_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_ushort_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_ushort (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_ushort
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_int_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_int_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_int (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_int
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_uint_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_uint_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_uint (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_uint
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_int64_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_int64_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_int64 (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_int64
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_uint64_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_uint64_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_uint64 (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_uint64
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_int128_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_int128_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_int128 (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_int128
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_uint128_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_uint128_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_uint128 (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_uint128
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_ptr_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_ptr_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_ptr (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_ptr
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev uchar_indexed_seg_bytes (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.uchar_indexed_seg_bytes
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev uchar_full_bytes (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.uchar_full_bytes
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev uchar_full_to_store_integer (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.uchar_full_to_store_integer
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev uchar_full_to_store_uinteger (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.uchar_full_to_store_uinteger
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev store_integer (self : SeparationLogicSig) :=
+  DerivedPredSig.store_integer Arch32 BigEndian self
+abbrev store_uinteger (self : SeparationLogicSig) :=
+  DerivedPredSig.store_uinteger Arch32 BigEndian self
+abbrev store_int_integer (self : SeparationLogicSig) :=
+  DerivedPredSig.store_int_integer Arch32 BigEndian self
+abbrev store_int64_integer (self : SeparationLogicSig) :=
+  DerivedPredSig.store_int64_integer Arch32 BigEndian self
+abbrev undef_store_integer (self : SeparationLogicSig) :=
+  DerivedPredSig.undef_store_integer Arch32 self
+abbrev valid_signed_value (_self : SeparationLogicSig) := DerivedPredSig.valid_signed_value
+abbrev valid_unsigned_value (_self : SeparationLogicSig) := DerivedPredSig.valid_unsigned_value
+abbrev union_undef_float_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_float_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_float (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_float
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_double_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_double_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_double (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_double
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_long_double_to_uchar_full (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_long_double_to_uchar_full
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_long_double (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_long_double
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+
+noncomputable abbrev StoreBoolAsElement (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreBoolAsElement Arch32 BigEndian self self.derivedPredSig self.storeLibSig
 noncomputable abbrev StoreCharAsElement (self : SeparationLogicSig) :=
   SimpleC.SL.ArrayLib.StoreCharAsElement Arch32 BigEndian self self.derivedPredSig self.storeLibSig
 noncomputable abbrev StoreUCharAsElement (self : SeparationLogicSig) :=
@@ -685,9 +844,63 @@ noncomputable abbrev StoreFiniteLongDoubleAsElement (self : SeparationLogicSig) 
 noncomputable abbrev StorePtrAsElement (self : SeparationLogicSig) :=
   SimpleC.SL.ArrayLib.StorePtrAsElement Arch32 BigEndian self self.derivedPredSig self.storeLibSig
 
-noncomputable abbrev BoolArray (self : SeparationLogicSig) :=
-  SimpleC.SL.ArrayLib.BoolArray
+abbrev StoreBoolAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreBoolAsElement_sizeA_eq
     Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreCharAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreCharAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreUCharAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreUCharAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreShortAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreShortAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreUShortAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreUShortAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreIntAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreIntAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreUIntAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreUIntAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreInt64AsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreInt64AsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreUInt64AsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreUInt64AsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreInt128AsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreInt128AsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreUInt128AsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreUInt128AsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StorePtrAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StorePtrAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreFloatAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreFloatAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreDoubleAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreDoubleAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreLongDoubleAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreLongDoubleAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreFiniteFloatAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreFiniteFloatAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreFiniteDoubleAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreFiniteDoubleAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+abbrev StoreFiniteLongDoubleAsElement_sizeA_eq (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.StoreFiniteLongDoubleAsElement_sizeA_eq
+    Arch32 BigEndian self self.derivedPredSig self.storeLibSig
+
+noncomputable abbrev BoolArray (self : SeparationLogicSig) :=
+  SimpleC.SL.ArrayLib.BoolArray Arch32 BigEndian self self.derivedPredSig self.storeLibSig
 noncomputable abbrev CharArray (self : SeparationLogicSig) :=
   SimpleC.SL.ArrayLib.CharArray Arch32 BigEndian self self.derivedPredSig self.storeLibSig
 noncomputable abbrev UCharArray (self : SeparationLogicSig) :=
@@ -917,6 +1130,31 @@ abbrev AsciiToZ_range (_self : SeparationLogicSig) := StringLibSig.AsciiToZ_rang
 end SimpleC.SL.CommonAssertion.SeparationLogicSig
 
 namespace SimpleC.SL.SeparationLogic
+
+section AlignmentChunks
+open SimpleC.SL.CommonAssertion
+
+noncomputable abbrev store_align_chunks [SacContext] [SacArchContext]
+    (head : Int) (tail : List Int) :=
+  StoreAux.StoreLibSig.store_align_chunks (Arch := SacContext.arch)
+    SacContext.rules head tail
+
+abbrev store_align_chunks_size := StoreAux.StoreLibSig.store_align_chunks_size
+
+theorem emp_to_store_align_zero [SacContext] [SacArchContext] :
+    SacContext.rules.derivable1 SacContext.rules.emp
+      (DerivedPredSig.store_align_n SacContext.arch SacContext.rules 0) :=
+  StoreAux.StoreLibSig.emp_to_store_align_zero (Arch := SacContext.arch)
+    SacContext.rules
+
+theorem store_align_chunks_merge [SacContext] [SacArchContext]
+    (head : Int) (tail : List Int) :
+    SacContext.rules.derivable1 (store_align_chunks head tail)
+      (DerivedPredSig.store_align_n SacContext.arch SacContext.rules
+        (store_align_chunks_size head tail)) :=
+  StoreAux.StoreLibSig.store_align_chunks_merge (Arch := SacContext.arch)
+    SacContext.rules head tail
+end AlignmentChunks
 
 export SimpleC.SL.FloatLib (
   fp32 fp64 fp128
@@ -1443,12 +1681,12 @@ def naive_C_Rules64 : AggregateRules :=
 def Snaive_C_Rules32 : AggregateRules :=
   { SimpleC.SL.FunAssertion.SL with
     Arch := Arch32
-    Endian := BigEndian }
+    Endian := LittleEndian }
 
 def Snaive_C_Rules64 : AggregateRules :=
   { SimpleC.SL.FunAssertion.SL with
     Arch := Arch64
-    Endian := BigEndian }
+    Endian := LittleEndian }
 
 namespace naive_C_Rules32
 abbrev sts := STS_naive.sts
@@ -1752,7 +1990,7 @@ abbrev store_ptr_align4_32 := Snaive_C_Rules32.store_ptr_align4_32
 abbrev store_ptr_store_uint_32 := Snaive_C_Rules32.store_ptr_store_uint_32
 end Snaive_C_Rules
 
-axiom field_address : Int -> String -> String -> Int
+export CNotation (field_address)
 
 def should_be_equal {A : Type} (_x _y : A) : Prop := True
 

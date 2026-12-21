@@ -1,303 +1,15 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_heap_c_program.
+From SimpleC.Verification Require Import safeexec_strategy_goal.
+From SimpleC.Verification Require Import safeexec_strategy_proof.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_heap_c_program_spec.
+Import prim_forward_star_heap_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 From SimpleC.Verification Require Import SafeExecPrelude.
 Require Import SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_lib.
 Require Import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_lib.
 From ListLib.Base Require Import Positional.
-Local Open Scope sac.
-From SimpleC.Verification Require Import safeexec_strategy_goal.
-From SimpleC.Verification Require Import safeexec_strategy_proof.
-
-Module Specs.
-Module prim_forward_star_heap.
-Definition low_level_spec : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype :=
-  fun F =>
-ALL (lf: (@list Z)),
-ALL (lt: (@list Z)),
-ALL (lw: (@list Z)),
-ALL (g: G),
-ALL (src: Z),
-ALL (X: (unit -> (St -> Prop))),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) =>
-  (“ (src = 0) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ (((2 * m ) + 2 ) < INT_MAX) ”
-  &&  “ (((4 * m ) + 6 ) < INT_MAX) ”
-  &&  “ (((2 * m ) + 2 ) <= 100000) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lf) (0))) /\ (((@Znth Z) (k) (lf) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lt) (0))) /\ (((@Znth Z) (k) (lt) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lw) (0))) /\ (((@Znth Z) (k) (lw) (0)) < 1000000000))) ”
-  &&  “ (array_graph n m lf lt lw g ) ”
-  &&  “ (PrimEnv g src ) ”
-  &&  “ ((@safeExec St unit) (initStPred (g) (src)) (Prim2 (g)) X ) ”
-  &&  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )))
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) retval =>
-  (EX (lru: (@list Z))  (lrv: (@list Z))  (lrwt: (@list Z))  (rg: G)  (r_from_new: Z)  (r_to_new: Z)  (r_weight_new: Z)  (r_first: Z)  (r_link: Z)  (r_lowcost: Z)  (r_visited: Z)  (r_edge_parent: Z)  (r_heap_cost: Z)  (r_heap_vertex: Z)  (r_heap_pos: Z)  (r_heap_size: Z)  (r_queue_map: partial_map)  (l_from_new_ret: (@list Z))  (l_to_new_ret: (@list Z))  (l_weight_new_ret: (@list Z))  (l_first_ret: (@list Z))  (l_link_ret: (@list Z))  (l_lowcost_ret: (@list Z))  (l_visited_ret: (@list Z))  (l_edge_parent_ret: (@list Z))  (retval_u: Z)  (retval_v: Z)  (retval_wt: Z) ,
-  “ ((@safeExec St unit) (prim_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
-  &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
-  **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
-  **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
-  **  (IntArray.full retval_wt (n - 1 ) lrwt )
-  **  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )
-  **  (IntArray.full r_from_new (2 * m ) l_from_new_ret )
-  **  (IntArray.full r_to_new (2 * m ) l_to_new_ret )
-  **  (IntArray.full r_weight_new (2 * m ) l_weight_new_ret )
-  **  (IntArray.full r_first n l_first_ret )
-  **  (IntArray.full r_link (2 * m ) l_link_ret )
-  **  (IntArray.full r_lowcost n l_lowcost_ret )
-  **  (IntArray.full r_visited n l_visited_ret )
-  **  (IntArray.full r_edge_parent n l_edge_parent_ret )
-  **  (store_heap r_heap_cost r_heap_vertex r_heap_pos n ((2 * m ) + 2 ) r_queue_map r_heap_size )))
-  F.
-Definition high_level_spec : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype :=
-  fun F =>
-ALL (lf: (@list Z)),
-ALL (lt: (@list Z)),
-ALL (lw: (@list Z)),
-ALL (g: G),
-ALL (src: Z),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) =>
-  (“ (src = 0) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ (((2 * m ) + 2 ) < INT_MAX) ”
-  &&  “ (((4 * m ) + 6 ) < INT_MAX) ”
-  &&  “ (((2 * m ) + 2 ) <= 100000) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lf) (0))) /\ (((@Znth Z) (k) (lf) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lt) (0))) /\ (((@Znth Z) (k) (lt) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lw) (0))) /\ (((@Znth Z) (k) (lw) (0)) < 1000000000))) ”
-  &&  “ (array_graph n m lf lt lw g ) ”
-  &&  “ (PrimEnv g src ) ”
-  &&  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )))
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) retval =>
-  (EX (lru: (@list Z))  (lrv: (@list Z))  (lrwt: (@list Z))  (rg: G)  (r_from_new: Z)  (r_to_new: Z)  (r_weight_new: Z)  (r_first: Z)  (r_link: Z)  (r_lowcost: Z)  (r_visited: Z)  (r_edge_parent: Z)  (r_heap_cost: Z)  (r_heap_vertex: Z)  (r_heap_pos: Z)  (r_heap_size: Z)  (r_queue_map: partial_map)  (l_from_new_ret: (@list Z))  (l_to_new_ret: (@list Z))  (l_weight_new_ret: (@list Z))  (l_first_ret: (@list Z))  (l_link_ret: (@list Z))  (l_lowcost_ret: (@list Z))  (l_visited_ret: (@list Z))  (l_edge_parent_ret: (@list Z))  (retval_u: Z)  (retval_v: Z)  (retval_wt: Z) ,
-  “ (return_is_mst g rg ) ”
-  &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
-  **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
-  **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
-  **  (IntArray.full retval_wt (n - 1 ) lrwt )
-  **  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )
-  **  (IntArray.full r_from_new (2 * m ) l_from_new_ret )
-  **  (IntArray.full r_to_new (2 * m ) l_to_new_ret )
-  **  (IntArray.full r_weight_new (2 * m ) l_weight_new_ret )
-  **  (IntArray.full r_first n l_first_ret )
-  **  (IntArray.full r_link (2 * m ) l_link_ret )
-  **  (IntArray.full r_lowcost n l_lowcost_ret )
-  **  (IntArray.full r_visited n l_visited_ret )
-  **  (IntArray.full r_edge_parent n l_edge_parent_ret )
-  **  (store_heap r_heap_cost r_heap_vertex r_heap_pos n ((2 * m ) + 2 ) r_queue_map r_heap_size )))
-  F.
-End prim_forward_star_heap.
-Module malloc_mst_tree.
-Definition default : naive_C_Rules.Spec ([],  * struct "mst_tree")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "mst_tree")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |->_)
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |->_)
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |->_)))
-  F.
-End malloc_mst_tree.
-Module malloc_int_array.
-Definition default : naive_C_Rules.Spec ([i32],  * i32)%ctype :=
-  fun F =>
-HoareFun ([i32],  * i32)%ctype
-  (fun n =>
-  (“ (n > 0) ”
-  &&  emp))
-  (fun n retval =>
-  ((IntArray.undef_full retval n )))
-  F.
-End malloc_int_array.
-Module pqdk_pop.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32; i32;  * i32;  * i32], void)%ctype :=
-  fun F =>
-ALL (M_before: partial_map),
-ALL (n: Z),
-ALL (capacity: Z),
-HoareFun ([ * i32;  * i32;  * i32;  * i32; i32;  * i32;  * i32], void)%ctype
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_out), (_ as key_out))))))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= capacity) ”
-  &&  “ (capacity <= heap_capacity) ”
-  &&  ((size) # Int  |-> n)
-  **  (store_heap key data pos data_bound capacity M_before n )
-  **  ((data_out) # Int  |->_)
-  **  ((key_out) # Int  |->_)))
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_out), (_ as key_out))))))) (_ : unit) =>
-  (EX (popped: (Z * Z))  (key_out_v: Z)  (data_out_v: Z) ,
-  “ (key_out_v = (item_key (popped))) ”
-  &&  “ (data_out_v = (item_data (popped))) ”
-  &&  “ (partial_map_minimum M_before popped ) ”
-  &&  ((key_out) # Int  |-> key_out_v)
-  **  ((data_out) # Int  |-> data_out_v)
-  **  ((size) # Int  |-> (n - 1 ))
-  **  (store_heap key data pos data_bound capacity (partial_map_remove (M_before) ((item_data (popped)))) (n - 1 ) )))
-  F.
-End pqdk_pop.
-Module pqdk_update_or_push.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (M_before: partial_map),
-ALL (n: Z),
-ALL (capacity: Z),
-HoareFun ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) =>
-  (“ (0 <= n) ”
-  &&  “ (n < capacity) ”
-  &&  “ (capacity <= heap_capacity) ”
-  &&  “ (0 <= data_x) ”
-  &&  “ (data_x < data_bound) ”
-  &&  “ (partial_map_update_or_add_pre M_before data_x key_x ) ”
-  &&  ((size) # Int  |-> n)
-  **  (store_heap key data pos data_bound capacity M_before n )))
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) (_ : unit) =>
-  (EX (n_after: Z) ,
-  “ (partial_map_update_or_add_size M_before n n_after data_x key_x ) ”
-  &&  ((size) # Int  |-> n_after)
-  **  (store_heap key data pos data_bound capacity (partial_map_update_or_add (M_before) (data_x) (key_x)) n_after )))
-  F.
-End pqdk_update_or_push.
-Module pqdk_decrease_key.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (M_before: partial_map),
-ALL (n: Z),
-ALL (capacity: Z),
-HoareFun ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= capacity) ”
-  &&  “ (capacity <= heap_capacity) ”
-  &&  “ (0 <= data_x) ”
-  &&  “ (data_x < data_bound) ”
-  &&  “ (partial_map_decrease_key_pre M_before data_x key_x ) ”
-  &&  ((size) # Int  |-> n)
-  **  (store_heap key data pos data_bound capacity M_before n )))
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) (_ : unit) =>
-  (((size) # Int  |-> n)
-  **  (store_heap key data pos data_bound capacity (partial_map_update (M_before) (data_x) (key_x)) n )))
-  F.
-End pqdk_decrease_key.
-Module pqdk_push.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (M_before: partial_map),
-ALL (n: Z),
-ALL (capacity: Z),
-HoareFun ([ * i32;  * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) =>
-  (“ (0 <= n) ”
-  &&  “ (n < capacity) ”
-  &&  “ (capacity <= heap_capacity) ”
-  &&  “ (0 <= data_x) ”
-  &&  “ (data_x < data_bound) ”
-  &&  “ (partial_map_absent M_before data_x ) ”
-  &&  ((size) # Int  |-> n)
-  **  (store_heap key data pos data_bound capacity M_before n )))
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as size), ((_ as data_bound), ((_ as data_x), (_ as key_x))))))) (_ : unit) =>
-  (((size) # Int  |-> (n + 1 ))
-  **  (store_heap key data pos data_bound capacity (partial_map_add (M_before) (data_x) (key_x)) (n + 1 ) )))
-  F.
-End pqdk_push.
-Module pqdk_sift_down.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (M_2: partial_map),
-ALL (capacity: Z),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as data_bound), ((_ as n), (_ as idx)))))) =>
-  (“ (0 <= idx) ”
-  &&  “ (idx < n) ”
-  &&  “ (n <= capacity) ”
-  &&  “ (capacity <= heap_capacity) ”
-  &&  (store_sift_down key data pos data_bound capacity M_2 n idx )))
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as data_bound), ((_ as n), (_ as idx)))))) (_ : unit) =>
-  ((store_heap key data pos data_bound capacity M_2 n )))
-  F.
-End pqdk_sift_down.
-Module pqdk_sift_up.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (M_2: partial_map),
-ALL (capacity: Z),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32; i32], void)%ctype
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as data_bound), ((_ as n), (_ as idx)))))) =>
-  (“ (0 <= idx) ”
-  &&  “ (idx < n) ”
-  &&  “ (n <= capacity) ”
-  &&  “ (capacity <= heap_capacity) ”
-  &&  (store_sift_up key data pos data_bound capacity M_2 n idx )))
-  (fun '((_ as key), ((_ as data), ((_ as pos), ((_ as data_bound), ((_ as n), (_ as idx)))))) (_ : unit) =>
-  ((store_heap key data pos data_bound capacity M_2 n )))
-  F.
-End pqdk_sift_up.
-End Specs.
-
-Module FnPtrSpec.
-Module prim_forward_star_heap.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "prim_forward_star_heap" ) ) Specs.prim_forward_star_heap.low_level_spec.
-Definition high_level_spec : Assertion :=
-  func_ptr_spec ( &( "prim_forward_star_heap" ) ) Specs.prim_forward_star_heap.high_level_spec.
-End prim_forward_star_heap.
-Module malloc_mst_tree.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_mst_tree" ) ) Specs.malloc_mst_tree.default.
-End malloc_mst_tree.
-Module malloc_int_array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_int_array" ) ) Specs.malloc_int_array.default.
-End malloc_int_array.
-Module pqdk_pop.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "pqdk_pop" ) ) Specs.pqdk_pop.default.
-End pqdk_pop.
-Module pqdk_update_or_push.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "pqdk_update_or_push" ) ) Specs.pqdk_update_or_push.default.
-End pqdk_update_or_push.
-Module pqdk_decrease_key.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "pqdk_decrease_key" ) ) Specs.pqdk_decrease_key.default.
-End pqdk_decrease_key.
-Module pqdk_push.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "pqdk_push" ) ) Specs.pqdk_push.default.
-End pqdk_push.
-Module pqdk_sift_down.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "pqdk_sift_down" ) ) Specs.pqdk_sift_down.default.
-End pqdk_sift_down.
-Module pqdk_sift_up.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "pqdk_sift_up" ) ) Specs.pqdk_sift_up.default.
-End pqdk_sift_up.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function prim_forward_star_heap -----*)
 
@@ -6716,9 +6428,9 @@ forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (X: (unit
 Definition prim_forward_star_heap_return_wit_1 :=
 (
 forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (X: (unit -> (St -> Prop))) (from_arr: Z) (to_arr: Z) (weight_arr: Z) (n: Z) (m: Z) (queue_map_empty: partial_map) (l_first: (@list Z)) (l_link: (@list Z)) (l_from_new: (@list Z)) (l_to_new: (@list Z)) (l_weight_new: (@list Z)) (l_lowcost: (@list Z)) (l_visited: (@list Z)) (l_edge_parent: (@list Z)) (l_out_u: (@list Z)) (l_out_v: (@list Z)) (l_out_wt: (@list Z)) (queue_map: partial_map) (s: St) (rg: G) (heap_capacity_2: Z) (out_i: Z) (mst_idx: Z) (out_u: Z) (out_v: Z) (out_wt: Z) (from_new: Z) (to_new: Z) (weight_new: Z) (first: Z) (link: Z) (lowcost: Z) (visited: Z) (edge_parent: Z) (heap_size: Z) (heap_pos: Z) (heap_vertex: Z) (heap_cost: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (out_i >= n)) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : (((2 * m ) + 2 ) < INT_MAX)) (PreH7 : (((4 * m ) + 6 ) < INT_MAX)) (PreH8 : (((2 * m ) + 2 ) <= 100000)) (PreH9 : (src = 0)) (PreH10 : (heap_capacity_2 = ((2 * m ) + 2 ))) (PreH11 : (1 <= out_i)) (PreH12 : (out_i <= n)) (PreH13 : (mst_idx <= (n - 1 ))) (PreH14 : (mst_idx = (out_i - 1 ))) (PreH15 : forall (a : Z), (((0 <= a) /\ (a < m)) -> ((0 <= ((@Znth Z) (a) (lf) (0))) /\ (((@Znth Z) (a) (lf) (0)) < n)))) (PreH16 : forall (a : Z), (((0 <= a) /\ (a < m)) -> ((0 <= ((@Znth Z) (a) (lt) (0))) /\ (((@Znth Z) (a) (lt) (0)) < n)))) (PreH17 : forall (a : Z), (((0 <= a) /\ (a < m)) -> ((0 <= ((@Znth Z) (a) (lw) (0))) /\ (((@Znth Z) (a) (lw) (0)) < 1000000000)))) (PreH18 : (array_graph n m lf lt lw g )) (PreH19 : (PrimEnv g src )) (PreH20 : (directed_array_graph g l_from_new l_to_new l_weight_new )) (PreH21 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link )) (PreH22 : (prim_heap_done_state g src s l_lowcost l_visited l_edge_parent queue_map X )) (PreH23 : (growing_subgraph_state g s )) (PreH24 : (visited_matches_state g s l_visited )) (PreH25 : ((state_vertex_count (s)) = n)) (PreH26 : (selected_edges_match_state g src s l_edge_parent )) (PreH27 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000 )) (PreH28 : (prim_state_graph_matches rg s )) (PreH29 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new )) (PreH30 : forall (v : Z), (((1 <= v) /\ (v < n)) -> ((0 <= ((@Znth Z) (v) (l_edge_parent) (0))) /\ (((@Znth Z) (v) (l_edge_parent) (0)) < (2 * m ))))) (PreH31 : ((out_i < n) -> ((0 <= ((@Znth Z) (out_i) (l_edge_parent) (0))) /\ (((@Znth Z) (out_i) (l_edge_parent) (0)) < (2 * m ))))) (PreH32 : ((@safeExec St unit) (prim_state_is (s)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X )),
-  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> out_u)
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> out_v)
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> out_wt)
+  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "u")) # Ptr  |-> out_u)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "v")) # Ptr  |-> out_v)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "wt")) # Ptr  |-> out_wt)
   **  (IntArray.full from_arr m lf )
   **  (IntArray.full to_arr m lt )
   **  (IntArray.full weight_arr m lw )
@@ -6739,11 +6451,11 @@ forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (X: (unit
   “ ((@safeExec St unit) (prim_state_graph_matches (rg_2)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
   &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg_2 ) ”
   &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
+  &&  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "u")) # Ptr  |-> retval_u)
   **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "v")) # Ptr  |-> retval_v)
   **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "wt")) # Ptr  |-> retval_wt)
   **  (IntArray.full retval_wt (n - 1 ) lrwt )
   **  (IntArray.full from_arr m lf )
   **  (IntArray.full to_arr m lt )
@@ -10437,109 +10149,6 @@ forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (X: (unit
   **  (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map heap_size )
 .
 
-(* Shallow FunAssertion specs for prim_forward_star_heap. *)
-Definition prim_forward_star_heap_sig : FuncSig := ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype.
-
-Definition prim_forward_star_heap_low_level_spec : naive_C_Rules.Spec prim_forward_star_heap_sig :=
-  fun F =>
-ALL (lf: (@list Z)),
-ALL (lt: (@list Z)),
-ALL (lw: (@list Z)),
-ALL (g: G),
-ALL (src: Z),
-ALL (X: (unit -> (St -> Prop))),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) =>
-  (“ (src = 0) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ (((2 * m ) + 2 ) < INT_MAX) ”
-  &&  “ (((4 * m ) + 6 ) < INT_MAX) ”
-  &&  “ (((2 * m ) + 2 ) <= 100000) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lf) (0))) /\ (((@Znth Z) (k) (lf) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lt) (0))) /\ (((@Znth Z) (k) (lt) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lw) (0))) /\ (((@Znth Z) (k) (lw) (0)) < 1000000000))) ”
-  &&  “ (array_graph n m lf lt lw g ) ”
-  &&  “ (PrimEnv g src ) ”
-  &&  “ ((@safeExec St unit) (initStPred (g) (src)) (Prim2 (g)) X ) ”
-  &&  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )))
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) retval =>
-  (EX (lru: (@list Z))  (lrv: (@list Z))  (lrwt: (@list Z))  (rg: G)  (r_from_new: Z)  (r_to_new: Z)  (r_weight_new: Z)  (r_first: Z)  (r_link: Z)  (r_lowcost: Z)  (r_visited: Z)  (r_edge_parent: Z)  (r_heap_cost: Z)  (r_heap_vertex: Z)  (r_heap_pos: Z)  (r_heap_size: Z)  (r_queue_map: partial_map)  (l_from_new_ret: (@list Z))  (l_to_new_ret: (@list Z))  (l_weight_new_ret: (@list Z))  (l_first_ret: (@list Z))  (l_link_ret: (@list Z))  (l_lowcost_ret: (@list Z))  (l_visited_ret: (@list Z))  (l_edge_parent_ret: (@list Z))  (retval_u: Z)  (retval_v: Z)  (retval_wt: Z) ,
-  “ ((@safeExec St unit) (prim_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
-  &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
-  **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
-  **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
-  **  (IntArray.full retval_wt (n - 1 ) lrwt )
-  **  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )
-  **  (IntArray.full r_from_new (2 * m ) l_from_new_ret )
-  **  (IntArray.full r_to_new (2 * m ) l_to_new_ret )
-  **  (IntArray.full r_weight_new (2 * m ) l_weight_new_ret )
-  **  (IntArray.full r_first n l_first_ret )
-  **  (IntArray.full r_link (2 * m ) l_link_ret )
-  **  (IntArray.full r_lowcost n l_lowcost_ret )
-  **  (IntArray.full r_visited n l_visited_ret )
-  **  (IntArray.full r_edge_parent n l_edge_parent_ret )
-  **  (store_heap r_heap_cost r_heap_vertex r_heap_pos n ((2 * m ) + 2 ) r_queue_map r_heap_size )))
-  F.
-
-Definition prim_forward_star_heap_high_level_spec : naive_C_Rules.Spec prim_forward_star_heap_sig :=
-  fun F =>
-ALL (lf: (@list Z)),
-ALL (lt: (@list Z)),
-ALL (lw: (@list Z)),
-ALL (g: G),
-ALL (src: Z),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) =>
-  (“ (src = 0) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ (((2 * m ) + 2 ) < INT_MAX) ”
-  &&  “ (((4 * m ) + 6 ) < INT_MAX) ”
-  &&  “ (((2 * m ) + 2 ) <= 100000) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lf) (0))) /\ (((@Znth Z) (k) (lf) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lt) (0))) /\ (((@Znth Z) (k) (lt) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lw) (0))) /\ (((@Znth Z) (k) (lw) (0)) < 1000000000))) ”
-  &&  “ (array_graph n m lf lt lw g ) ”
-  &&  “ (PrimEnv g src ) ”
-  &&  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )))
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) retval =>
-  (EX (lru: (@list Z))  (lrv: (@list Z))  (lrwt: (@list Z))  (rg: G)  (r_from_new: Z)  (r_to_new: Z)  (r_weight_new: Z)  (r_first: Z)  (r_link: Z)  (r_lowcost: Z)  (r_visited: Z)  (r_edge_parent: Z)  (r_heap_cost: Z)  (r_heap_vertex: Z)  (r_heap_pos: Z)  (r_heap_size: Z)  (r_queue_map: partial_map)  (l_from_new_ret: (@list Z))  (l_to_new_ret: (@list Z))  (l_weight_new_ret: (@list Z))  (l_first_ret: (@list Z))  (l_link_ret: (@list Z))  (l_lowcost_ret: (@list Z))  (l_visited_ret: (@list Z))  (l_edge_parent_ret: (@list Z))  (retval_u: Z)  (retval_v: Z)  (retval_wt: Z) ,
-  “ (return_is_mst g rg ) ”
-  &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
-  **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
-  **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
-  **  (IntArray.full retval_wt (n - 1 ) lrwt )
-  **  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )
-  **  (IntArray.full r_from_new (2 * m ) l_from_new_ret )
-  **  (IntArray.full r_to_new (2 * m ) l_to_new_ret )
-  **  (IntArray.full r_weight_new (2 * m ) l_weight_new_ret )
-  **  (IntArray.full r_first n l_first_ret )
-  **  (IntArray.full r_link (2 * m ) l_link_ret )
-  **  (IntArray.full r_lowcost n l_lowcost_ret )
-  **  (IntArray.full r_visited n l_visited_ret )
-  **  (IntArray.full r_edge_parent n l_edge_parent_ret )
-  **  (store_heap r_heap_cost r_heap_vertex r_heap_pos n ((2 * m ) + 2 ) r_queue_map r_heap_size )))
-  F.
-
 Definition prim_forward_star_heap_low_level_spec_entail_high_level_spec :=
 forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (from_arr: Z) (to_arr: Z) (weight_arr: Z) (n: Z) (m: Z) ,
   (“ (src = 0) ”
@@ -10581,11 +10190,11 @@ EX (lf_2: (@list Z)) (lt_2: (@list Z)) (lw_2: (@list Z)) (g_2: G) (src_2: Z) (X:
   “ ((@safeExec St unit) (prim_state_graph_matches (rg_2)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
   &&  “ (prim_result_graph_matches_array n lru_2 lrv_2 lrwt_2 g_2 rg_2 ) ”
   &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u_2)
+  &&  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "u")) # Ptr  |-> retval_u_2)
   **  (IntArray.full retval_u_2 (n - 1 ) lru_2 )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v_2)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "v")) # Ptr  |-> retval_v_2)
   **  (IntArray.full retval_v_2 (n - 1 ) lrv_2 )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt_2)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "wt")) # Ptr  |-> retval_wt_2)
   **  (IntArray.full retval_wt_2 (n - 1 ) lrwt_2 )
   **  (IntArray.full from_arr m lf_2 )
   **  (IntArray.full to_arr m lt_2 )
@@ -10604,11 +10213,11 @@ EX (lf_2: (@list Z)) (lt_2: (@list Z)) (lw_2: (@list Z)) (g_2: G) (src_2: Z) (X:
   “ (return_is_mst g rg ) ”
   &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
   &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
+  &&  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "u")) # Ptr  |-> retval_u)
   **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "v")) # Ptr  |-> retval_v)
   **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "wt")) # Ptr  |-> retval_wt)
   **  (IntArray.full retval_wt (n - 1 ) lrwt )
   **  (IntArray.full from_arr m lf )
   **  (IntArray.full to_arr m lt )

@@ -1,12 +1,20 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.Kruskal Require Import kruskal_union_find_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.Kruskal Require Import kruskal_union_find_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.Kruskal Require Import kruskal_union_find_c_program_spec.
+Import kruskal_union_find_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 From SimpleC.Verification Require Import SafeExecPrelude.
-Local Open Scope monad.
 Require Import SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_lib.
+Local Open Scope monad.
 Require Import ListLib.Base.Positional.
 From SumLib Require Import ZRange.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_swap_int_return_wit_1 : swap_int_return_wit_1.
 Proof. Admitted.

@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P062_1729F_kirei_and_the_linear_function_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P062_1729F_kirei_and_the_linear_function_c_program.
+#[local] Existing Instance P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P062_1729F_kirei_and_the_linear_function_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.StdLib.string_lib.
@@ -227,7 +229,7 @@ Qed.
 Lemma proof_of_solver_entail_wit_3_split_goal_spatial : solver_entail_wit_3_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold repeat_Z; simpl.
+  cbn [Z.mul repeat_Z Z.to_nat repeat].
   rewrite (IntArray.seg_empty (&( "pos" )) 0 0).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "pos" )) 18).
   split_pure_spatial.

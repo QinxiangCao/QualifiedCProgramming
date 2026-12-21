@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2000.P1017 Require Import P1017_c_program.
 From SimpleC.EE.LLM_bench.NOIP.y2000.P1017 Require Import P1017_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.NOIP.y2000.P1017 Require Import P1017_c_program_spec.
+Import P1017_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.NOIP.y2000.P1017.P1017_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_P1017_safety_wit_1 : P1017_safety_wit_1.
 Proof. Admitted.

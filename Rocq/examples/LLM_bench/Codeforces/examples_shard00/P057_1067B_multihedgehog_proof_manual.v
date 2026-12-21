@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P057_1067B_multihedgehog_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P057_1067B_multihedgehog_c_program.
+#[local] Existing Instance P057_1067B_multihedgehog_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P057_1067B_multihedgehog_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_lib.
@@ -53,59 +55,20 @@ Qed.
 Lemma proof_of_bfs_entail_wit_1 : bfs_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hshape : forall x lo hi,
-    IntArray.seg_shape x lo hi |--
-      EX data : list Z,
-        “ Zlength data = hi - lo ” && IntArray.seg x lo hi data).
-  {
-    intros x lo hi.
-    unfold IntArray.seg_shape, IntArray.seg.
-    set (len := Z.to_nat (hi - lo)).
-    assert (Hlen : len = Z.to_nat (hi - lo)) by reflexivity.
-    clearbody len.
-    revert lo hi Hlen.
-    induction len as [|len IH]; intros lo hi Hlen; simpl.
-    - Exists (@nil Z).
-      Intros.
-      subst hi.
-      replace (lo - lo) with 0 by lia.
-      rewrite Zlength_nil.
-      andp_cancel.
-      simpl store_array_rec.
-      andp_cancel.
-    - Intros a.
-      assert (Htail : len = Z.to_nat (hi - (lo + 1))).
-      {
-        replace (Z.to_nat (hi - lo)) with
-          (S (Z.to_nat (hi - (lo + 1)))) in Hlen by lia.
-        inversion Hlen.
-        reflexivity.
-      }
-      sep_apply (IH (lo + 1) hi Htail).
-      Intros data.
-      Exists (a :: data).
-      simpl.
-      LLM_pre_process ltac:(lia || int_auto).
-      replace (Zlength (a :: data)) with (hi - lo) by
-        (rewrite Zlength_cons; lia).
-      andp_cancel.
-  }
-  sep_apply IntArray.full_shape_to_seg_shape.
-  sep_apply Hshape.
+  sep_apply_l_atomic (IntArray.full_shape_to_full parent nv).
   Intros parent_data.
-  sep_apply IntArray.seg_to_full.
-  sep_apply IntArray.full_shape_to_seg_shape.
-  sep_apply Hshape.
+  sep_apply_l_atomic (IntArray.full_shape_to_full dist nv).
   Intros dist_data.
-  sep_apply IntArray.seg_to_full.
-  sep_apply IntArray.seg_single.
+  pose proof (IntArray.seg_single retval 0 src) as Hqueue.
+  rewrite Z.mul_0_l, Z.add_0_r in Hqueue.
+  change (retval # Int |-> src |-- IntArray.seg retval 0 1 [src]) in Hqueue.
+  replace (retval + 0 * 4) with retval by ring.
+  sep_apply_l_atomic Hqueue.
   Exists parent_data dist_data.
-  LLM_pre_process ltac:(lia || int_auto).
-  replace (dist + 0 * sizeof (INT)) with dist by lia.
-  replace (parent + 0 * sizeof (INT)) with parent by lia.
-  replace (nv - 0) with nv in H, H0 |- * by lia.
-  replace (0 + 1) with 1 by lia.
-  LLM_pre_process ltac:(lia || int_auto).
+  split_pure_spatial.
+  - cancel (IntArray.seg retval 0 1 [src]).
+    cancel.
+  - split_pures; dump_pre_spatial; first [assumption | reflexivity | lia].
 Qed.
 
 Lemma proof_of_bfs_entail_wit_2_split_goal_1 : bfs_entail_wit_2_split_goal_1.

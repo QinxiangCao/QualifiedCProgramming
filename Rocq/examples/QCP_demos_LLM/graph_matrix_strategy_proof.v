@@ -1,3 +1,4 @@
+From AUXLib Require Import int_auto.
 From SimpleC.Verification Require Import StrategyPrelude.
 From AUXLib Require Import ListLib.
 From SimpleC.EE.QCP_demos_LLM Require Import graph_matrix_strategy_goal.
@@ -29,7 +30,7 @@ Proof.
   - rewrite (Znth_indep rows i nil inhabitant) by lia.
     sep_apply_l_atomic
       (IntArray.full_split_to_missing_i
-        (p + i * n * sizeof_front_end_type FET_int)
+        (p + i * n * sizeof(INT))
         j n (Znth i rows inhabitant) 0).
     + dump_pre_spatial.
       lia.
@@ -39,21 +40,15 @@ Proof.
         exact Hmodel.
       }
       cancel (IntArray2.missing_i p i 0 n n rows).
-      replace (p + i * n * 4)
-        with (p + i * n * sizeof (INT))
-        by (rewrite sizeof_int; lia).
-      replace (p + (i * n + j) * 4)
-        with (p + (i * n + j) * sizeof (INT))
-        by (rewrite sizeof_int; lia).
       cancel (IntArray.missing_i
-        (p + i * n * sizeof_front_end_type FET_int)
+        (p + i * n * sizeof(INT))
         j 0 n (Znth i rows inhabitant)).
       Intros_r v.
       apply_sepcon_adjoint.
       Intros_p Hval.
       subst v.
-      replace ((i * n + j) * sizeof (INT))
-        with (i * n * sizeof (INT) + j * sizeof (INT))
+      replace ((i * n + j) * 4)
+        with (i * n * 4 + j * 4)
         by lia.
       rewrite Z.add_assoc.
       cancel.
@@ -102,9 +97,6 @@ Proof.
   apply_sepcon_adjoint.
   Intros_p Hval.
   subst v.
-  replace (p + i * size * sizeof (INT) + j * 4)
-    with (p + i * size * sizeof (INT) + j * sizeof (INT))
-      by (rewrite sizeof_int; lia).
   cancel.
 Qed.
 
@@ -130,7 +122,6 @@ Proof.
   - Intros row_ptr.
     Exists row_ptr.
     rewrite (Znth_indep rows i nil inhabitant) by lia.
-    unfold StorePtrAsElement.storeA.
     change (IntPtrArray2.ElemArray.full row_ptr
       (Zlength (Znth i rows inhabitant))
       (Znth i rows inhabitant)) with

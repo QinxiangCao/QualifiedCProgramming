@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human.simple_arith Require Import div_test_c_program.
+#[local] Existing Instance div_test_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human.simple_arith Require Import div_test_goal.
 From SimpleC.EE.QCP_demos_human.simple_arith Require Import div_test_proof_auto.
 Import naive_C_Rules.

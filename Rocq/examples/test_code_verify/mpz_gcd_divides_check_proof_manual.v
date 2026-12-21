@@ -516,6 +516,22 @@ Proof.
   Goal_apply proof_of_mpz_gcd_divides_check_partial_solve_wit_11_pure_split_goal_1.
 Qed.
 
+(* The current goal no longer emits a separate pure obligation.
+Lemma proof_of_mpz_gcd_divides_check_partial_solve_wit_12_pure_split_goal_1 : mpz_gcd_divides_check_partial_solve_wit_12_pure_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  assert (Heq : qv * Zgcd A B + 0 = A) by lia.
+  rewrite Heq. assumption.
+Qed.
+
+Lemma proof_of_mpz_gcd_divides_check_partial_solve_wit_12_pure : mpz_gcd_divides_check_partial_solve_wit_12_pure.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_mpz_gcd_divides_check_partial_solve_wit_12_pure_split_goal_1.
+Qed.
+*)
+
 Lemma verified_mpz_gcd_divides_check_partial_solve_wit_12 : mpz_gcd_divides_check_partial_solve_wit_12.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).

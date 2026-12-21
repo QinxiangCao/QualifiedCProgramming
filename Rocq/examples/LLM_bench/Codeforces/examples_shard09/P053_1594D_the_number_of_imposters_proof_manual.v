@@ -1174,7 +1174,6 @@ Proof.
   Goal_apply proof_of_solver_return_wit_2_split_goal_spatial.
 Qed.
 
-
 Lemma verified_solver_entail_wit_14_3 : solver_entail_wit_14_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).

@@ -13,8 +13,8 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P005_707A_brains_photos_li
  */
 
 // #include <stdio.h>
-/*@ Extern Coq (bool :: *) */
-/*@ Extern Coq
+/*@ Extern (bool :: *) */
+/*@ Extern
       (Spec : list (list Z) -> bool -> Prop)
       (SolverReturnBridge : bool -> Z -> Prop)
       (concat : {A} -> list (list A) -> list A)

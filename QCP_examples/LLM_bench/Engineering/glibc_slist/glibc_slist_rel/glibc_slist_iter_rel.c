@@ -3,14 +3,14 @@
 /*@ Import Coq Require Import glibc_slist_iter_rel_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_rel_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_rel_lib */
-/*@ Extern Coq 
+/*@ Extern
                (maketuple: {A} {B} -> A -> B -> (A * B))
                (glibc_slist_clean_iter_M: list Z -> program unit (list Z * Z))
                (glibc_slist_clean_iter_M_loop: list Z -> list Z -> Z -> program unit (list Z * Z))
                (glibc_slist_clean_iter_M_loop_end: (list Z * Z) -> program unit (list Z * Z))
                (range: list Z -> Prop)
                 */
-/*@ Extern Coq (list_sum: list Z -> Z) */
+/*@ Extern (list_sum: list Z -> Z) */
 
 long glibc_slist_clean_iter(struct list *x)
 /*@ high_level_spec <= low_level_spec

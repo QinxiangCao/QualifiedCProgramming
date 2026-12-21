@@ -24,7 +24,7 @@
 #include "verification_stdlib.h"
 #include "verification_list.h"
 /*@ Import Coq Require Import SimpleC.EE.stdlib.glibc.strstr_lib */
-/*@ Extern Coq
+/*@ Extern
  (UCharArray::full : Z -> Z -> list Z -> Assertion)
  (UCharArray::seg : Z -> Z -> Z -> list Z -> Assertion)
  (Znth : {A} -> Z -> list A -> A -> A)

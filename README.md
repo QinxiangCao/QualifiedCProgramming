@@ -4,14 +4,29 @@ QCP verifies annotated C programs by symbolic execution and emits proof
 obligations for a proof backend. QCP provides Rocq/Coq, Lean, and Isabelle/HOL
 as formal proof backends.
 
-This checkout contains **QCP 2.2.1**. See the
-[release notes](Version_Log/Release2-2-1.md) and
-[proof migration guide](Version_Log/V2-2-1.md).
+This checkout contains **QCP 2.2.2**. See the [release notes](https://github.com/QinxiangCao/QualifiedCProgramming/releases/tag/QCP-V2.2.2).
+
+## Licensing and Support
+
+QCP's binary tools are commercial software. **Starting with QCP 2.2.1, we no
+longer offer binaries for public download.** If your QIDE account has download
+access, [download and install the tools](#install-qcp-binaries). To request
+access or an installation package, discuss commercial licensing, or get support, email
+[caoqinxiang@sjtu.edu.cn](mailto:caoqinxiang@sjtu.edu.cn).
+
+- Universities and research institutes in China can continue to use all versions
+  of the QCP binaries free of charge for non-commercial teaching and research.
+- Commercial use of the binaries requires prior authorization and payment of
+  the applicable license fee.
+- We provide free technical support to research institutions and our partners.
+
+The open-source components retain their existing licenses. See [LICENSE](LICENSE)
+for the full terms.
 
 ## Getting Started
 
-Follow the platform guide below to clone the repository and build proofs.
-For QIDE or VC generation, also follow the download instructions below.
+Follow the platform guide below to clone the repository and build existing
+proofs. For QIDE or VC generation, also [install the QCP binaries](#install-qcp-binaries).
 
 Choose one proof backend. If unsure, start with Rocq/Coq, which currently has
 the broadest support. Lean is a work in progress and supports only a subset of
@@ -41,49 +56,75 @@ for beginners. WSL complicates Windows/Linux paths and editor tooling.
 > for a quick reproducible Rocq environment. It is not needed for normal use;
 > beginners should follow the platform guides above.
 
-## Download QCP Binaries
+## Install QCP Binaries
 
-QCP binaries are available from the [GitHub Release Assets](https://github.com/QinxiangCao/QualifiedCProgramming/releases/tag/QCP-V2.2.1)
-and **qua.codes**. The source repository does not include them. Use the **2.2.1** tools
-with this release's verification libraries and proof files. Binary licensing
-terms are in [LICENSE](LICENSE).
+### Download with a QIDE account
 
-Download the archive for your operating system and architecture, together with
-the current [SHA256SUMS.txt](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/SHA256SUMS.txt).
-Save both files in `.tmp/qcp-downloads/` under the repository root. The archives
-provide `symexec`, `StrategyCheck`, `lsp`, `mcp`, and `spec-check`.
-
-| Platform | Download | Install directory |
-| --- | --- | --- |
-| Windows x86-64 | [qcp-v2-2-1-win-binary.zip](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/qcp-v2-2-1-win-binary.zip) | `bin/windows/` |
-| Linux x86-64 | [qcp-v2-2-1-linux-binary.tar.gz](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/qcp-v2-2-1-linux-binary.tar.gz) | `bin/linux/` |
-| macOS Apple Silicon | [qcp-v2-2-1-mac-arm64-binary.tar.gz](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/qcp-v2-2-1-mac-arm64-binary.tar.gz) | `bin/macos-arm64/` |
-| macOS Intel | [qcp-v2-2-1-mac-x86-64-binary.tar.gz](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/qcp-v2-2-1-mac-x86-64-binary.tar.gz) | `bin/macos-x86_64/` |
-
-### Verify the download
-
-Run the appropriate command from the repository root:
+If your account has download access, run [the downloader](scripts/qcp-download.py)
+from the repository root in an interactive terminal. It requires Python 3.8+
+and uses only the standard library.
 
 ```powershell
 # Windows PowerShell
-Get-FileHash .tmp/qcp-downloads/qcp-v2-2-1-win-binary.zip -Algorithm SHA256
+py -3 scripts/qcp-download.py -o .tmp/qcp-downloads
+```
+
+```sh
+# Linux or macOS
+python3 scripts/qcp-download.py -o .tmp/qcp-downloads
+```
+
+Enter your QIDE username and password when prompted. Password input is hidden.
+The script saves no credentials. It detects your platform, downloads the QCP
+2.2.2 archive, and verifies its SHA-256 against the server's `SHA256SUMS.txt`.
+Once you see `SHA-256 verified`, [install the archive](#install-into-the-repository).
+The script does not extract or run the tools.
+
+- To refresh an existing archive, add `--force`. The script replaces it only
+  after the new download passes verification.
+- The default is `--version 2.2.2`. For a 2.2.1 checkout, use `--version 2.2.1`
+  and replace `qcp-v2-2-2` with `qcp-v2-2-1` in the commands below.
+- To download for a different machine, use `--platform windows`, `--platform linux`,
+  `--platform mac-arm64`, or `--platform mac-x86-64`.
+
+Each archive includes `symexec`, `StrategyCheck`, `lsp`, `mcp`, and `spec-check`.
+
+| Platform | Archive | Install directory |
+| --- | --- | --- |
+| Windows x86-64 | `qcp-v2-2-2-win-binary.zip` | `bin/windows/` |
+| Linux x86-64 | `qcp-v2-2-2-linux-binary.tar.gz` | `bin/linux/` |
+| macOS Apple Silicon | `qcp-v2-2-2-mac-arm64-binary.tar.gz` | `bin/macos-arm64/` |
+| macOS Intel | `qcp-v2-2-2-mac-x86-64-binary.tar.gz` | `bin/macos-x86_64/` |
+
+### Request and verify a package manually
+
+If you lack download access (HTTP 403), email
+[caoqinxiang@sjtu.edu.cn](mailto:caoqinxiang@sjtu.edu.cn) with your operating
+system and CPU architecture to request access or an installation package.
+For a package received directly, save the archive and its matching
+`SHA256SUMS.txt` in `.tmp/qcp-downloads/` and run the appropriate command
+from the repository root:
+
+```powershell
+# Windows PowerShell
+Get-FileHash .tmp/qcp-downloads/qcp-v2-2-2-win-binary.zip -Algorithm SHA256
 Get-Content .tmp/qcp-downloads/SHA256SUMS.txt
 ```
 
 ```sh
 # Linux
-sha256sum .tmp/qcp-downloads/qcp-v2-2-1-linux-binary.tar.gz
+sha256sum .tmp/qcp-downloads/qcp-v2-2-2-linux-binary.tar.gz
 cat .tmp/qcp-downloads/SHA256SUMS.txt
 
 # macOS: use mac-x86-64 instead of mac-arm64 on Intel Macs
-shasum -a 256 .tmp/qcp-downloads/qcp-v2-2-1-mac-arm64-binary.tar.gz
+shasum -a 256 .tmp/qcp-downloads/qcp-v2-2-2-mac-arm64-binary.tar.gz
 cat .tmp/qcp-downloads/SHA256SUMS.txt
 ```
 
 Compare the computed hash with the entry for the **exact archive filename** in
 `SHA256SUMS.txt` (hexadecimal letter case does not matter). Extract and run the
-tools only when the hashes match. Download a fresh checksum file when updating
-the archive; do not reuse a checksum from an older release.
+tools only when the hashes match. For each update, use the checksum file
+provided with that release.
 
 ### Install into the repository
 
@@ -94,7 +135,7 @@ tools at the paths expected by the repository scripts.
 Windows PowerShell:
 
 ```powershell
-Expand-Archive -LiteralPath .tmp/qcp-downloads/qcp-v2-2-1-win-binary.zip -DestinationPath .tmp/qcp-downloads/windows -Force
+Expand-Archive -LiteralPath .tmp/qcp-downloads/qcp-v2-2-2-win-binary.zip -DestinationPath .tmp/qcp-downloads/windows -Force
 New-Item -ItemType Directory -Force bin/windows | Out-Null
 Copy-Item .tmp/qcp-downloads/windows/bin/windows/* bin/windows/ -Force
 .\bin\windows\symexec.exe --help
@@ -103,7 +144,7 @@ Copy-Item .tmp/qcp-downloads/windows/bin/windows/* bin/windows/ -Force
 Linux:
 
 ```sh
-tar -xzf .tmp/qcp-downloads/qcp-v2-2-1-linux-binary.tar.gz -C . bin/linux
+tar -xzf .tmp/qcp-downloads/qcp-v2-2-2-linux-binary.tar.gz -C . bin/linux
 bin/linux/symexec --help
 ```
 
@@ -111,12 +152,12 @@ macOS (Apple Silicon; for Intel, replace `mac-arm64` with `mac-x86-64` in the
 archive name and `macos-arm64` with `macos-x86_64` in the install directory):
 
 ```sh
-tar -xzf .tmp/qcp-downloads/qcp-v2-2-1-mac-arm64-binary.tar.gz -C . bin/macos-arm64
+tar -xzf .tmp/qcp-downloads/qcp-v2-2-2-mac-arm64-binary.tar.gz -C . bin/macos-arm64
 bin/macos-arm64/symexec --help
 ```
 
 The tar archives preserve executable permissions. `bin/` and `.tmp/` are
-ignored by Git; downloaded tools should not be committed. Existing generation,
+ignored by Git. Do not commit the binaries. Existing generation,
 QIDE, and MCP configurations continue to use the `bin/<platform>/` paths.
 Backend requirements and Isabelle platform support remain documented in the
 platform guides linked under Getting Started.
@@ -140,8 +181,7 @@ platform guides linked under Getting Started.
 - `Lean/`: Lean 4 migration and supporting Lake packages.
 - `Isabelle/`: Isabelle/HOL libraries, printer interfaces, functional tests,
   examples and AFP dependency setup; migration audit materials are separate.
-- `bin/`: local installation directory for the separately downloaded QCP
-  executables; not included in Git.
+- `bin/`: local installation directory for QCP executables, excluded from Git.
 - `scripts/`: setup and build helpers.
 - `tutorial/`: step-by-step QCP usage notes.
 - `mcp/`: QCP and Rocq MCP integrations.

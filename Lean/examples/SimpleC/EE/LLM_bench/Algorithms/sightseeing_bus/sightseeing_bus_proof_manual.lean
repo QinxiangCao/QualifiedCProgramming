@@ -17,6 +17,8 @@ set_option maxHeartbeats 300000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SumLib SightseeingBus SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -29,6 +31,7 @@ theorem proof_of_solve_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_7
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full a m origins)
   ** ((( &( "x" ) )) # Int |->_)
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -67,6 +70,7 @@ theorem proof_of_solve_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_9
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full b m destinations)
   ** ((( &( "y" ) )) # Int |->_)
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -106,6 +110,7 @@ theorem proof_of_solve_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_11
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "off" ) ) n counts)
   ** (naive_C_Rules.IntArray.full ( &( "late" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)) ((Znth i times (0 : Int))) (latest)))
   ** (naive_C_Rules.IntArray.full t m times)
@@ -144,6 +149,7 @@ theorem proof_of_solve_safety_wit_13 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_13
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "off" ) ) n counts)
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
@@ -182,6 +188,7 @@ theorem proof_of_solve_safety_wit_25 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_25
   left
   intro dist times origins destinations n m k d t a b latest counts arrivals_prefix i cur PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) dist)
   ** (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
@@ -222,6 +229,7 @@ theorem proof_of_solve_safety_wit_26 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_26
   left
   intro dist times origins destinations n m k d t a b latest counts arrivals_prefix i cur PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) dist)
   ** (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
@@ -259,6 +267,7 @@ theorem proof_of_solve_safety_wit_46 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_46
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i j cnt best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "off" ) ) n counts)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
@@ -295,6 +304,7 @@ theorem proof_of_solve_safety_wit_57 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_57
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) current_dist)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
@@ -331,6 +341,7 @@ theorem proof_of_solve_safety_wit_61 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_61
   left
   intro dist times origins destinations n m k d t a b old_dist old_arrivals new_dist new_arrivals latest counts k_2 pos best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "arr" ) ) n new_arrivals)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
@@ -367,6 +378,7 @@ theorem proof_of_solve_safety_wit_75 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_75
   left
   intro dist times origins destinations n m k d t a b final_dist latest counts arrivals k_2 i ans PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full ( &( "arr" ) ) n arrivals)
   ** (naive_C_Rules.IntArray.full b m destinations)
@@ -405,6 +417,7 @@ theorem proof_of_solve_safety_wit_76 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_safety_wit_76
   left
   intro dist times origins destinations n m k d t a b final_dist latest counts arrivals k_2 i ans PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "arr" ) ) n arrivals)
   ** (naive_C_Rules.IntArray.full b m destinations)
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -443,6 +456,7 @@ theorem proof_of_solve_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_1
   left
   intro dist times origins destinations n m k d t a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.undef_full ( &( "arr" ) ) 1000)
   ** (naive_C_Rules.IntArray.undef_full ( &( "off" ) ) 1000)
   ** (naive_C_Rules.IntArray.undef_full ( &( "late" ) ) 1000)
@@ -504,6 +518,7 @@ theorem proof_of_solve_entail_wit_2 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_2
   left
   intro dist times origins destinations n m k d t a b latest_prefix counts_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.seg ( &( "off" ) ) (0 : Int) (i + 1) (counts_prefix ++ ((0 : Int) :: (@List.nil Int))))
   ** (naive_C_Rules.IntArray.undef_seg ( &( "off" ) ) (i + 1) n)
   ** (naive_C_Rules.IntArray.seg ( &( "late" ) ) (0 : Int) (i + 1) (latest_prefix ++ ((0 : Int) :: (@List.nil Int))))
@@ -564,6 +579,7 @@ theorem proof_of_solve_entail_wit_3 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_3
   left
   intro dist times origins destinations n m k d t a b latest_prefix counts_prefix i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) dist)
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -638,6 +654,7 @@ theorem proof_of_solve_entail_wit_4 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_4
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full b m destinations)
   ** ((( &( "y" ) )) # Int |-> (((Znth i destinations (0 : Int)) - 1)))
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -740,6 +757,7 @@ theorem proof_of_solve_entail_wit_5_1 : SimpleC.EE.LLM_bench.Algorithms.sightsee
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_5_1
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "off" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)) (((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) (counts)))
   ** (naive_C_Rules.IntArray.full ( &( "late" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (origins) ((0 : Int))) - 1)) ((Znth i times (0 : Int))) (latest)))
   ** (naive_C_Rules.IntArray.full t m times)
@@ -812,6 +830,7 @@ theorem proof_of_solve_entail_wit_5_2 : SimpleC.EE.LLM_bench.Algorithms.sightsee
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_5_2
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "off" ) ) n ((@replace_Znth Int) ((((@Znth Int) (i) (destinations) ((0 : Int))) - 1)) (((Znth (((@Znth Int) (i) (destinations) ((0 : Int))) - 1) counts (0 : Int)) + 1)) (counts)))
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
@@ -878,6 +897,7 @@ theorem proof_of_solve_entail_wit_6 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_6
   left
   intro dist times origins destinations n m k d t a b latest counts i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) dist)
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -947,6 +967,7 @@ theorem proof_of_solve_entail_wit_7_1 : SimpleC.EE.LLM_bench.Algorithms.sightsee
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_7_1
   left
   intro dist times origins destinations n m k d t a b latest counts arrivals_prefix i cur PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) dist)
   ** (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
@@ -1021,6 +1042,7 @@ theorem proof_of_solve_entail_wit_7_2 : SimpleC.EE.LLM_bench.Algorithms.sightsee
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_7_2
   left
   intro dist times origins destinations n m k d t a b latest counts arrivals_prefix i cur PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) dist)
   ** (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
@@ -1095,6 +1117,7 @@ theorem proof_of_solve_entail_wit_7_3 : SimpleC.EE.LLM_bench.Algorithms.sightsee
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_7_3
   left
   intro dist times origins destinations n m k d t a b latest counts arrivals_prefix i cur PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
   ** (naive_C_Rules.IntArray.undef_seg ( &( "arr" ) ) (i + 1) n)
@@ -1170,6 +1193,7 @@ theorem proof_of_solve_entail_wit_7_4 : SimpleC.EE.LLM_bench.Algorithms.sightsee
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_7_4
   left
   intro dist times origins destinations n m k d t a b latest counts arrivals_prefix i cur PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.seg ( &( "arr" ) ) (0 : Int) (i + 1) (arrivals_prefix ++ (cur :: (@List.nil Int))))
   ** (naive_C_Rules.IntArray.undef_seg ( &( "arr" ) ) (i + 1) n)
@@ -1245,6 +1269,7 @@ theorem proof_of_solve_entail_wit_8 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_8
   left
   intro dist times origins destinations n m k d t a b latest counts arrivals_prefix i cur PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "cur" ) )) # Int |-> (cur))
   ** (naive_C_Rules.IntArray.full d (n - 1) dist)
@@ -1335,6 +1360,7 @@ theorem proof_of_solve_entail_wit_9 : SimpleC.EE.LLM_bench.Algorithms.sightseein
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_9
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) current_dist)
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -1407,6 +1433,7 @@ theorem proof_of_solve_entail_wit_10 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_10
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) current_dist)
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -1485,6 +1512,7 @@ theorem proof_of_solve_entail_wit_11 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_11
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i j cnt best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.full ( &( "arr" ) ) n arrivals)
   ** (naive_C_Rules.IntArray.full ( &( "off" ) ) n counts)
@@ -1566,6 +1594,7 @@ theorem proof_of_solve_entail_wit_12_1 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_12_1
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i j cnt best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) current_dist)
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -1634,6 +1663,7 @@ theorem proof_of_solve_entail_wit_12_2 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_12_2
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i j cnt best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.full ( &( "arr" ) ) n arrivals)
   ** (naive_C_Rules.IntArray.full ( &( "off" ) ) n counts)
@@ -1701,6 +1731,7 @@ theorem proof_of_solve_entail_wit_13_1 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_13_1
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i cnt best pos j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "cnt" ) )) # Int |-> (cnt))
   ** ((( &( "j" ) )) # Int |-> (j))
   ** (naive_C_Rules.IntArray.full d (n - 1) current_dist)
@@ -1783,6 +1814,7 @@ theorem proof_of_solve_entail_wit_13_2 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_13_2
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i cnt best pos j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "cnt" ) )) # Int |-> (cnt))
   ** ((( &( "j" ) )) # Int |-> (j))
   ** (naive_C_Rules.IntArray.full d (n - 1) current_dist)
@@ -1865,6 +1897,7 @@ theorem proof_of_solve_entail_wit_13_3 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_13_3
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) current_dist)
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -1937,6 +1970,7 @@ theorem proof_of_solve_entail_wit_14 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_14
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) ((@replace_Znth Int) (pos) (((Znth pos current_dist (0 : Int)) - 1)) (current_dist)))
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -2022,6 +2056,7 @@ theorem proof_of_solve_entail_wit_15 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_15
   left
   intro dist times origins destinations n m k d t a b old_dist old_arrivals new_dist new_arrivals latest counts k_2 pos best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.full ( &( "arr" ) ) n ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : Int)) - 1)) (new_arrivals)))
   ** (naive_C_Rules.IntArray.full d (n - 1) new_dist)
@@ -2110,6 +2145,7 @@ theorem proof_of_solve_entail_wit_16_1 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_16_1
   left
   intro dist times origins destinations n m k d t a b old_dist old_arrivals new_dist new_arrivals latest counts k_2 pos best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "pos" ) )) # Int |-> (pos))
   ** ((( &( "best" ) )) # Int |-> (best))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -2188,6 +2224,7 @@ theorem proof_of_solve_entail_wit_16_2 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_16_2
   left
   intro dist times origins destinations n m k d t a b old_dist old_arrivals new_dist new_arrivals latest counts k_2 pos best i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ( &( "late" ) ) n latest)
   ** (naive_C_Rules.IntArray.full ( &( "arr" ) ) n ((@replace_Znth Int) (i) (((Znth i new_arrivals (0 : Int)) - 1)) (new_arrivals)))
   ** ((( &( "pos" ) )) # Int |-> (pos))
@@ -2268,6 +2305,7 @@ theorem proof_of_solve_entail_wit_17_1 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_17_1
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full d (n - 1) current_dist)
   ** (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full a m origins)
@@ -2341,6 +2379,7 @@ theorem proof_of_solve_entail_wit_17_2 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_17_2
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "best" ) )) # Int |-> (best))
   ** ((( &( "pos" ) )) # Int |-> (pos))
   ** (naive_C_Rules.IntArray.full d (n - 1) current_dist)
@@ -2425,6 +2464,7 @@ theorem proof_of_solve_entail_wit_17_3 : SimpleC.EE.LLM_bench.Algorithms.sightse
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_17_3
   left
   intro dist times origins destinations n m k d t a b current_dist latest counts arrivals k_2 i best pos PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "best" ) )) # Int |-> (best))
   ** ((( &( "pos" ) )) # Int |-> (pos))
   ** (naive_C_Rules.IntArray.full d (n - 1) current_dist)
@@ -2504,6 +2544,7 @@ theorem proof_of_solve_entail_wit_18 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_18
   left
   intro dist times origins destinations n m k d t a b final_dist latest counts arrivals k_2 i ans PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "d" ) )) # Ptr |-> (d))
@@ -2602,6 +2643,7 @@ theorem proof_of_solve_entail_wit_19 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_19
   left
   intro dist times origins destinations n m k d t a b final_dist latest counts arrivals k_2 i ans PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full t m times)
   ** (naive_C_Rules.IntArray.full ( &( "arr" ) ) n arrivals)
   ** (naive_C_Rules.IntArray.full b m destinations)
@@ -2676,6 +2718,7 @@ theorem proof_of_solve_entail_wit_20 : SimpleC.EE.LLM_bench.Algorithms.sightseei
   unfold SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_goal.solve_entail_wit_20
   left
   intro dist times origins destinations n m k d t a b final_dist latest counts arrivals k_2 i ans PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "k" ) )) # Int |-> (k_2))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** (naive_C_Rules.IntArray.full d (n - 1) final_dist)

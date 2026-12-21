@@ -7,6 +7,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 
 
 
@@ -76,6 +78,7 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_1 : Simple
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_1
   right
   intro g head_values to_values weight_values next_values dist0 X vertex_count source edge_count dist1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.undef_full ( &( "queue_data" ) ) 100000)
   ** (naive_C_Rules.IntArray.undef_full ( &( "queue_key" ) ) 100000)
 |--
@@ -99,28 +102,12 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_2 : Simple
   have hh : repeat_Z (-1 : Int) i ++ [-1] = repeat_Z (-1) (i+1) := (naive_C_Rules.repeat_Z_tail (-1) i PreH2).symm
   entailer!
 
+set_option maxHeartbeats 1000000 in
 theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_3 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_3 := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_3
   right
   intro g head_values to_values weight_values next_values X vertex_count source edge_count dist_init i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  change (naive_C_Rules.IntArray.undef_seg (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (0 : Int) 100000)
-  ** (naive_C_Rules.IntArray.undef_seg (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (0 : Int) 100000)
-  ** (naive_C_Rules.IntArray.full ( &( "queue_pos" ) ) i ((@repeat_Z Int) ((-1)) (i)))
-|--
-  EX visited_init : (Int -> Prop), EX queue_map_initial_after : partial_map,
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) < heap_capacity) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (dijkstra_init_dist vertex_count source dist_init) ” &&
-  “ (dijkstra_dk_lfs_initial_refines g source head_values to_values weight_values next_values X) ” &&
-  “ (visited_set_empty visited_init) ” &&
-  “ (partial_map_absent partial_map_empty source) ” &&
-  “ (dk_map_queue_push_result partial_map_empty queue_map_initial_after source (0 : Int)) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 partial_map_empty (0 : Int))
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hi : i=10 := by omega
   subst i
   simp only [Int.zero_mul,Int.add_zero]
@@ -132,14 +119,8 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_3 : Simple
   unfold store_heap
   Exists ([] : List Int) ([] : List Int) (repeat_Z (-1 : Int) 10)
   entailer_pure
-  change naive_C_Rules.IntArray.undef_seg (&("queue_key")) 0 100000 **
-    (naive_C_Rules.IntArray.undef_seg (&("queue_data")) 0 100000 **
-    naive_C_Rules.IntArray.full (&("queue_pos")) 10 (repeat_Z (-1) 10)) |--
-    naive_C_Rules.IntArray.full (&("queue_key")) 0 [] **
-    (naive_C_Rules.IntArray.undef_seg (&("queue_key")) 0 100000 **
-    (naive_C_Rules.IntArray.full (&("queue_data")) 0 [] **
-    (naive_C_Rules.IntArray.undef_seg (&("queue_data")) 0 100000 **
-    naive_C_Rules.IntArray.full (&("queue_pos")) 10 (repeat_Z (-1) 10))))
+  change emp |-- naive_C_Rules.IntArray.full (&("queue_key")) 0 [] **
+    naive_C_Rules.IntArray.full (&("queue_data")) 0 []
   sep_apply_right (naive_C_Rules.IntArray.full_empty (&("queue_key")) 0).2
   sep_apply_right (naive_C_Rules.IntArray.full_empty (&("queue_data")) 0).2
   entailer!
@@ -192,64 +173,11 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_5 : Simple
   simp only [item_key,item_data,heap_item]
   entailer!
 
+set_option maxHeartbeats 1000000 in
 theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_6 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_6 := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_6
   intro g head_values to_values weight_values next_values X vertex_count source edge_count head «to» weight next dist queue_map_empty queue_map visited_cur dist_cur queue_map_before queue_map_2 queue_size cur_vertex cur_distance PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
-  change (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_cur)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_2 queue_size)
-|--
-  (EX visited_cur_2 : (Int -> Prop), EX visited_edge : (Int -> Prop), EX dist_edge : (List Int), EX queue_map_3 : partial_map,
-  “ ((0 : Int) <= queue_size) ” &&
-  “ (queue_size <= 100000) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) <= cur_vertex) ” &&
-  “ (cur_vertex < vertex_count) ” &&
-  “ ((0 : Int) <= cur_distance) ” &&
-  “ (cur_distance <= 1000000000) ” &&
-  “ (visited_set_add visited_cur_2 cur_vertex visited_edge) ” &&
-  “ (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance (Znth cur_vertex head_values (0 : Int)) dist_edge queue_map_3) ” &&
-  “ ((Znth cur_vertex head_values (0 : Int)) = (-1)) ” &&
-  “ (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance (Znth cur_vertex head_values (0 : Int)) head_values to_values weight_values next_values visited_edge dist_edge queue_map_3 X) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_3 queue_size))
-  ||
-  (EX visited_cur_2 : (Int -> Prop), EX visited_edge : (Int -> Prop), EX dist_edge : (List Int), EX queue_map_3 : partial_map,
-  “ ((0 : Int) <= queue_size) ” &&
-  “ (queue_size <= 100000) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) <= cur_vertex) ” &&
-  “ (cur_vertex < vertex_count) ” &&
-  “ ((0 : Int) <= cur_distance) ” &&
-  “ (cur_distance <= 1000000000) ” &&
-  “ (visited_set_add visited_cur_2 cur_vertex visited_edge) ” &&
-  “ (dijkstra_dk_map_edge_loop_state g source visited_edge cur_vertex cur_distance (Znth cur_vertex head_values (0 : Int)) dist_edge queue_map_3) ” &&
-  “ ((0 : Int) <= (Znth cur_vertex head_values (0 : Int))) ” &&
-  “ ((Znth cur_vertex head_values (0 : Int)) < edge_count) ” &&
-  “ (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance (Znth cur_vertex head_values (0 : Int)) head_values to_values weight_values next_values visited_edge dist_edge queue_map_3 X) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_3 queue_size))
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   let vs : Int → Prop := fun v => visited_cur v ∨ v = cur_vertex
   have ha : visited_set_add visited_cur cur_vertex vs := fun _ => Iff.rfl
   have hu : vertex_valid g cur_vertex := by
@@ -290,54 +218,12 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_7 : Simple
   Exists visited_cur visited_edge queue_map_2
   entailer!
 
+set_option maxHeartbeats 1000000 in
 theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_8 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_8 := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_8
   left
   intro g head_values to_values weight_values next_values X vertex_count source edge_count head «to» weight next dist queue_map_empty queue_map visited_cur visited_edge dist_edge queue_map_2 queue_size cur_vertex cur_distance edge neighbor edge_weight PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  change (naive_C_Rules.IntArray.full dist 10 ((@replace_Znth Int) (neighbor) ((cur_distance + edge_weight)) (dist_edge)))
-  ** (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_2 queue_size)
-|--
-  EX visited_cur_2 : (Int -> Prop), EX visited_edge_2 : (Int -> Prop), EX dist_after : (List Int), EX queue_map_before : partial_map, EX queue_map_after : partial_map, EX queue_size_after : Int,
-  “ ((0 : Int) <= queue_size) ” &&
-  “ (queue_size < 100000) ” &&
-  “ (queue_size < heap_capacity) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) <= cur_vertex) ” &&
-  “ (cur_vertex < vertex_count) ” &&
-  “ ((0 : Int) <= cur_distance) ” &&
-  “ (cur_distance <= 1000000000) ” &&
-  “ ((0 : Int) <= edge) ” &&
-  “ (edge < edge_count) ” &&
-  “ (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int)))) ” &&
-  “ (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int)))) ” &&
-  “ ((0 : Int) <= neighbor) ” &&
-  “ (neighbor < vertex_count) ” &&
-  “ (neighbor < 10) ” &&
-  “ ((0 : Int) <= edge_weight) ” &&
-  “ (edge_weight <= 1000000000) ” &&
-  “ ((cur_distance + edge_weight) = (cur_distance + edge_weight)) ” &&
-  “ ((0 : Int) <= (cur_distance + edge_weight)) ” &&
-  “ ((cur_distance + edge_weight) <= 1000000000) ” &&
-  “ (visited_set_add visited_cur_2 cur_vertex visited_edge_2) ” &&
-  “ (dijkstra_dk_map_edge_loop_state g source visited_edge_2 cur_vertex cur_distance edge dist_after queue_map_before) ” &&
-  “ (dijkstra_dk_map_after_relax_refines g source cur_vertex cur_distance edge neighbor (cur_distance + edge_weight) head_values to_values weight_values next_values visited_edge_2 dist_after queue_map_before X) ” &&
-  “ (partial_map_update_or_add_pre queue_map_before neighbor (cur_distance + edge_weight)) ” &&
-  “ (dk_map_queue_update_or_push_result queue_map_before queue_map_after queue_size queue_size_after neighbor (cur_distance + edge_weight)) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_after)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_before queue_size)
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst neighbor
   subst edge_weight
   have he : edge_index edge_count edge := ⟨PreH15,PreH16⟩
@@ -368,64 +254,11 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_8 : Simple
   Exists keys datas poses
   entailer!
 
+set_option maxHeartbeats 1000000 in
 theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_9_1 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_9_1 := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_9_1
   intro g head_values to_values weight_values next_values X vertex_count source edge_count head «to» weight next dist queue_map_empty queue_map queue_map_before visited_cur visited_edge dist_after queue_map_after queue_size_after queue_size cur_vertex cur_distance edge neighbor edge_weight candidate n_after PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
-  change (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 (partial_map_update_or_add (queue_map_before) (neighbor) (candidate)) n_after)
-  ** (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_after)
-|--
-  (EX visited_cur_2 : (Int -> Prop), EX visited_edge_2 : (Int -> Prop), EX dist_edge : (List Int), EX queue_map_2 : partial_map,
-  “ ((0 : Int) <= n_after) ” &&
-  “ (n_after <= 100000) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) <= cur_vertex) ” &&
-  “ (cur_vertex < vertex_count) ” &&
-  “ ((0 : Int) <= cur_distance) ” &&
-  “ (cur_distance <= 1000000000) ” &&
-  “ (visited_set_add visited_cur_2 cur_vertex visited_edge_2) ” &&
-  “ (dijkstra_dk_map_edge_loop_state g source visited_edge_2 cur_vertex cur_distance (Znth edge next_values (0 : Int)) dist_edge queue_map_2) ” &&
-  “ ((Znth edge next_values (0 : Int)) = (-1)) ” &&
-  “ (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance (Znth edge next_values (0 : Int)) head_values to_values weight_values next_values visited_edge_2 dist_edge queue_map_2 X) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_2 n_after))
-  ||
-  (EX visited_cur_2 : (Int -> Prop), EX visited_edge_2 : (Int -> Prop), EX dist_edge : (List Int), EX queue_map_2 : partial_map,
-  “ ((0 : Int) <= n_after) ” &&
-  “ (n_after <= 100000) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) <= cur_vertex) ” &&
-  “ (cur_vertex < vertex_count) ” &&
-  “ ((0 : Int) <= cur_distance) ” &&
-  “ (cur_distance <= 1000000000) ” &&
-  “ (visited_set_add visited_cur_2 cur_vertex visited_edge_2) ” &&
-  “ (dijkstra_dk_map_edge_loop_state g source visited_edge_2 cur_vertex cur_distance (Znth edge next_values (0 : Int)) dist_edge queue_map_2) ” &&
-  “ ((0 : Int) <= (Znth edge next_values (0 : Int))) ” &&
-  “ ((Znth edge next_values (0 : Int)) < edge_count) ” &&
-  “ (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance (Znth edge next_values (0 : Int)) head_values to_values weight_values next_values visited_edge_2 dist_edge queue_map_2 X) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_2 n_after))
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hm : dk_map_queue_update_or_push_result_any queue_map_before (partial_map_update_or_add queue_map_before neighbor candidate) neighbor candidate := ⟨queue_size,n_after,PreH1,rfl⟩
   have hr := dijkstra_dk_map_after_relax_refines_update_to_edge_loop PreH28 hm
   have hl := dijkstra_dk_edge_loop_state_after_update PreH31 ⟨PreH14,PreH15⟩ PreH27 PreH28 hm
@@ -440,64 +273,11 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_9_1 : Simp
     Exists visited_cur visited_edge dist_after (partial_map_update_or_add queue_map_before neighbor candidate)
     entailer!
 
+set_option maxHeartbeats 1000000 in
 theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_9_2 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_9_2 := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_9_2
   intro g head_values to_values weight_values next_values X vertex_count source edge_count head «to» weight next dist queue_map_empty queue_map visited_cur visited_edge dist_edge queue_map_2 queue_size cur_vertex cur_distance edge neighbor edge_weight PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  change (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge)
-  ** (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_2 queue_size)
-|--
-  (EX visited_cur_2 : (Int -> Prop), EX visited_edge_2 : (Int -> Prop), EX dist_edge_2 : (List Int), EX queue_map_3 : partial_map,
-  “ ((0 : Int) <= queue_size) ” &&
-  “ (queue_size <= 100000) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) <= cur_vertex) ” &&
-  “ (cur_vertex < vertex_count) ” &&
-  “ ((0 : Int) <= cur_distance) ” &&
-  “ (cur_distance <= 1000000000) ” &&
-  “ (visited_set_add visited_cur_2 cur_vertex visited_edge_2) ” &&
-  “ (dijkstra_dk_map_edge_loop_state g source visited_edge_2 cur_vertex cur_distance (Znth edge next_values (0 : Int)) dist_edge_2 queue_map_3) ” &&
-  “ ((Znth edge next_values (0 : Int)) = (-1)) ” &&
-  “ (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance (Znth edge next_values (0 : Int)) head_values to_values weight_values next_values visited_edge_2 dist_edge_2 queue_map_3 X) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge_2)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_3 queue_size))
-  ||
-  (EX visited_cur_2 : (Int -> Prop), EX visited_edge_2 : (Int -> Prop), EX dist_edge_2 : (List Int), EX queue_map_3 : partial_map,
-  “ ((0 : Int) <= queue_size) ” &&
-  “ (queue_size <= 100000) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) <= cur_vertex) ” &&
-  “ (cur_vertex < vertex_count) ” &&
-  “ ((0 : Int) <= cur_distance) ” &&
-  “ (cur_distance <= 1000000000) ” &&
-  “ (visited_set_add visited_cur_2 cur_vertex visited_edge_2) ” &&
-  “ (dijkstra_dk_map_edge_loop_state g source visited_edge_2 cur_vertex cur_distance (Znth edge next_values (0 : Int)) dist_edge_2 queue_map_3) ” &&
-  “ ((0 : Int) <= (Znth edge next_values (0 : Int))) ” &&
-  “ ((Znth edge next_values (0 : Int)) < edge_count) ” &&
-  “ (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance (Znth edge next_values (0 : Int)) head_values to_values weight_values next_values visited_edge_2 dist_edge_2 queue_map_3 X) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge_2)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_3 queue_size))
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst neighbor
   subst edge_weight
   have hd := dist_cell_Znth_0 PreH25.1.2.2.2.1 ⟨PreH19,PreH21⟩
@@ -512,64 +292,11 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_9_2 : Simp
     Exists visited_cur visited_edge dist_edge queue_map_2
     entailer!
 
+set_option maxHeartbeats 1000000 in
 theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_9_3 : SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_9_3 := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_9_3
   intro g head_values to_values weight_values next_values X vertex_count source edge_count head «to» weight next dist queue_map_empty queue_map visited_cur visited_edge dist_edge queue_map_2 queue_size cur_vertex cur_distance edge neighbor edge_weight PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
-  change (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_2 queue_size)
-|--
-  (EX visited_cur_2 : (Int -> Prop), EX visited_edge_2 : (Int -> Prop), EX dist_edge_2 : (List Int), EX queue_map_3 : partial_map,
-  “ ((0 : Int) <= queue_size) ” &&
-  “ (queue_size <= 100000) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) <= cur_vertex) ” &&
-  “ (cur_vertex < vertex_count) ” &&
-  “ ((0 : Int) <= cur_distance) ” &&
-  “ (cur_distance <= 1000000000) ” &&
-  “ (visited_set_add visited_cur_2 cur_vertex visited_edge_2) ” &&
-  “ (dijkstra_dk_map_edge_loop_state g source visited_edge_2 cur_vertex cur_distance (Znth edge next_values (0 : Int)) dist_edge_2 queue_map_3) ” &&
-  “ ((Znth edge next_values (0 : Int)) = (-1)) ” &&
-  “ (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance (Znth edge next_values (0 : Int)) head_values to_values weight_values next_values visited_edge_2 dist_edge_2 queue_map_3 X) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge_2)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_3 queue_size))
-  ||
-  (EX visited_cur_2 : (Int -> Prop), EX visited_edge_2 : (Int -> Prop), EX dist_edge_2 : (List Int), EX queue_map_3 : partial_map,
-  “ ((0 : Int) <= queue_size) ” &&
-  “ (queue_size <= 100000) ” &&
-  “ (100000 <= heap_capacity) ” &&
-  “ ((edge_count + 1) <= heap_capacity) ” &&
-  “ (graph_has_size g vertex_count) ” &&
-  “ (vertex_valid g source) ” &&
-  “ (nonnegative_edges g) ” &&
-  “ ((0 : Int) <= cur_vertex) ” &&
-  “ (cur_vertex < vertex_count) ” &&
-  “ ((0 : Int) <= cur_distance) ” &&
-  “ (cur_distance <= 1000000000) ” &&
-  “ (visited_set_add visited_cur_2 cur_vertex visited_edge_2) ” &&
-  “ (dijkstra_dk_map_edge_loop_state g source visited_edge_2 cur_vertex cur_distance (Znth edge next_values (0 : Int)) dist_edge_2 queue_map_3) ” &&
-  “ ((0 : Int) <= (Znth edge next_values (0 : Int))) ” &&
-  “ ((Znth edge next_values (0 : Int)) < edge_count) ” &&
-  “ (dijkstra_dk_map_edge_loop_refines g source cur_vertex cur_distance (Znth edge next_values (0 : Int)) head_values to_values weight_values next_values visited_edge_2 dist_edge_2 queue_map_3 X) ” &&
-  “ (forward_star_model g edge_count head_values to_values weight_values next_values) ”
-  &&  (naive_C_Rules.IntArray.full head vertex_count head_values)
-  ** (naive_C_Rules.IntArray.full «to» edge_count to_values)
-  ** (naive_C_Rules.IntArray.full weight edge_count weight_values)
-  ** (naive_C_Rules.IntArray.full next edge_count next_values)
-  ** (naive_C_Rules.IntArray.full dist 10 dist_edge_2)
-  ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map_3 queue_size))
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hb := dijkstra_dk_map_edge_phase_candidate_bounds PreH26 ⟨PreH14,PreH15⟩ (by omega) PreH24 PreH25.2.2
   rw [←PreH17] at hb
   change 0 ≤ cur_distance + edge_weight ∧ cur_distance + edge_weight < 1000000000 at hb
@@ -595,6 +322,7 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_11 : Simpl
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_entail_wit_11
   right
   intro g head_values to_values weight_values next_values X vertex_count source edge_count queue_map_empty visited_cur dist_cur queue_map queue_size PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_pos" ) ) + ((0 : Int) * sizeof(INT))) 10 100000 queue_map queue_size)
 |--
   EX visited_out : (Int -> Prop), EX queue_map_out : partial_map,
@@ -640,6 +368,7 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_partial_solve_wit_1_p
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_partial_solve_wit_1_pure
   right
   intro g head_values to_values weight_values next_values dist0 X vertex_count source edge_count head «to» weight next dist PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
   ** ((( &( "source" ) )) # Int |-> (source))
   ** ((( &( "edge_count" ) )) # Int |-> (edge_count))
@@ -667,6 +396,7 @@ theorem proof_of_dijkstra_linked_forward_star_decrease_key_partial_solve_wit_3_p
   unfold SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_goal.dijkstra_linked_forward_star_decrease_key_partial_solve_wit_3_pure
   right
   intro g head_values to_values weight_values next_values X vertex_count source edge_count head «to» weight next dist queue_map_empty visited_init dist_init queue_map_initial_after queue_size PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
   ** ((( &( "source" ) )) # Int |-> (source))
   ** ((( &( "edge_count" ) )) # Int |-> (edge_count))

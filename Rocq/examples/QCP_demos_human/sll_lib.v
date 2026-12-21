@@ -16,13 +16,17 @@ Local Open Scope string.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Fixpoint sll (x: addr) (l: list Z): Assertion :=
   match l with
     | nil     => “ x = NULL ” && emp
     | a :: l0 => “ x <> NULL ” && 
                  EX y: addr,
-                   &(x # "list" ->ₛ "data") # Int |-> a **
-                   &(x # "list" ->ₛ "next") # Ptr |-> y **
+                   &(x # struct "list" ->ₛ "data") # Int |-> a **
+                   &(x # struct "list" ->ₛ "next") # Ptr |-> y **
                    sll y l0
   end.
 
@@ -31,8 +35,8 @@ Fixpoint sllseg (x y: addr) (l: list Z): Assertion :=
     | nil     => “ x = y ” && emp
     | a :: l0 => “ x <> NULL ” && 
                  EX z: addr,
-                   &(x # "list" ->ₛ "data") # Int |-> a **
-                   &(x # "list" ->ₛ "next") # Ptr |-> z **
+                   &(x # struct "list" ->ₛ "data") # Int |-> a **
+                   &(x # struct "list" ->ₛ "next") # Ptr |-> z **
                    sllseg z y l0
   end.
 
@@ -42,8 +46,8 @@ Fixpoint sllbseg (x y: addr) (l: list Z): Assertion :=
     | a :: l0 => EX z: addr,
                    “ z <> NULL ” && 
                    x # Ptr |-> z **
-                   &(z # "list" ->ₛ "data") # Int |-> a **
-                   sllbseg (&(z # "list" ->ₛ "next")) y l0
+                   &(z # struct "list" ->ₛ "data") # Int |-> a **
+                   sllbseg (&(z # struct "list" ->ₛ "next")) y l0
   end.
 
 Lemma sll_zero: forall x l,
@@ -61,8 +65,8 @@ Lemma sll_not_zero: forall x l,
   sll x l |--
     EX y a l0,
       “ l = a :: l0 ” &&
-      &(x # "list" ->ₛ "data") # Int |-> a **
-      &(x # "list" ->ₛ "next") # Ptr |-> y **
+      &(x # struct "list" ->ₛ "data") # Int |-> a **
+      &(x # struct "list" ->ₛ "next") # Ptr |-> y **
       sll y l0.
 Proof.
   intros. destruct l.
@@ -82,8 +86,8 @@ Qed.
 
 Lemma sllseg_len1: forall x a y,
   x <> NULL ->
-  &(x # "list" ->ₛ "data") # Int |-> a **
-  &(x # "list" ->ₛ "next") # Ptr |-> y |--
+  &(x # struct "list" ->ₛ "data") # Int |-> a **
+  &(x # struct "list" ->ₛ "next") # Ptr |-> y |--
   sllseg x y [a].
 Proof.
   intros. simpl sllseg. Exists y.
@@ -124,8 +128,8 @@ Qed.
 Lemma sllbseg_len1: forall (x y: addr) (a: Z),
   y <> 0 ->
   x # Ptr |-> y **
-  &( y # "list" ->ₛ "data") # Int |-> a |--
-  sllbseg x (&( y # "list" ->ₛ "next")) [a].
+  &( y # struct "list" ->ₛ "data") # Int |-> a |--
+  sllbseg x (&( y # struct "list" ->ₛ "next")) [a].
 Proof.
   intros. simpl. Exists y.
   split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
@@ -163,7 +167,7 @@ Proof.
   - Intros. Intros y.
     sep_apply IHl.
     sep_apply store_int_align4.
-    sep_apply (store_ptr_align4 (&(x # "list" ->ₛ "next")) y ltac:(solve_arch) ltac:(exists 1; reflexivity)).
+    sep_apply (store_ptr_align4 (&(x # struct "list" ->ₛ "next")) y ltac:(solve_arch) ltac:(exists 1; reflexivity)).
     sep_apply store_align4_merge.
     sep_apply (store_align4_merge (1 + 1) (Zlength l * 2)).
     assert ( 1 + 1 + Zlength l * 2 = Zlength (a :: l) * 2) by (rewrite Zlength_cons ; lia).
@@ -179,4 +183,6 @@ Proof.
   Intros.
   replace addr_max_unsigned with Int.max_unsigned in H by solve_arch.
   dump_pre_spatial. assumption.
-Qed. 
+Qed.
+
+End WithCEnv.

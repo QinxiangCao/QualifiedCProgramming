@@ -18,10 +18,12 @@ Install Docker. For the devcontainer, also install VS Code and its Dev Container
 
 ## Build the Docker Image
 
-To use QCP generation or QIDE in the container, first download and verify the
-Linux archive following [Download QCP Binaries](../README.md)
-and install it into `bin/linux/`. Use the Linux package even when the host is
-Windows or macOS. Building the existing Rocq proofs does not require QCP binaries.
+Building the existing Rocq proofs does not require QCP binaries. For QIDE or
+VC generation in a Linux x86-64 container, follow the
+[QCP installation instructions](../README.md#install-qcp-binaries) to download,
+verify, and install the tools in `bin/linux/`. When downloading on the host,
+add `--platform linux` to the download command, even on Windows or macOS.
+Enter credentials in an interactive terminal outside the Docker build.
 
 The Dockerfile installs the pinned toolchain through opam to match the native
 setup. From the repository root:

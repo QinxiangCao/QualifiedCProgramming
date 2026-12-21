@@ -8,7 +8,7 @@
 static int n, k, *head, *to, *next_edge, *parent, *order, *size_sub;
 
 /* QCP_INSERT_BEGIN:P049_1946C_tree_cutting.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Pre : Z -> Z -> list (Z*Z) -> Prop)

@@ -1,6 +1,6 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_lib */
-/*@ Extern Coq
+/*@ Extern
       (Z::le : Z -> Z -> Prop)
       (Z::ge : Z -> Z -> Prop)
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)

@@ -1,80 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_sub_1_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module mpn_sub_1.
-Definition basic : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
-  fun F =>
-ALL (val: Z),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) =>
-  (“ (n > 0) ”
-  &&  “ (0 <= b) ”
-  &&  “ (b <= UINT_MAX) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )
-  **  (UIntArray.undef_full rp n )))
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) retval =>
-  (EX (val': Z) ,
-  “ ((val' - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val - b )) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )
-  **  (mpd_store_Z UINT_MOD rp val' n )))
-  F.
-Definition rp_eq_ap : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
-  fun F =>
-ALL (val: Z),
-ALL (b0: Z),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) =>
-  (“ (rp = ap) ”
-  &&  “ (n > 0) ”
-  &&  “ (b = b0) ”
-  &&  “ (0 <= b0) ”
-  &&  “ (b0 <= UINT_MAX) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )))
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) retval =>
-  (EX (val': Z) ,
-  “ ((val' - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val - b0 )) ”
-  &&  “ (rp = ap) ”
-  &&  (mpd_store_Z UINT_MOD rp val' n )))
-  F.
-Definition non_alias : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
-  fun F =>
-ALL (val: Z),
-ALL (b0: Z),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) =>
-  (“ (rp <> ap) ”
-  &&  “ (n > 0) ”
-  &&  “ (b = b0) ”
-  &&  “ (0 <= b0) ”
-  &&  “ (b0 <= UINT_MAX) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )
-  **  (UIntArray.undef_full rp n )))
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) retval =>
-  (EX (val': Z) ,
-  “ ((val' - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val - b0 )) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )
-  **  (mpd_store_Z UINT_MOD rp val' n )))
-  F.
-End mpn_sub_1.
-End Specs.
-
-Module FnPtrSpec.
-Module mpn_sub_1.
-Definition basic : Assertion :=
-  func_ptr_spec ( &( "mpn_sub_1" ) ) Specs.mpn_sub_1.basic.
-Definition rp_eq_ap : Assertion :=
-  func_ptr_spec ( &( "mpn_sub_1" ) ) Specs.mpn_sub_1.rp_eq_ap.
-Definition non_alias : Assertion :=
-  func_ptr_spec ( &( "mpn_sub_1" ) ) Specs.mpn_sub_1.non_alias.
-End mpn_sub_1.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_sub_1_c_program_spec.
+Import mpn_sub_1_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function mpn_sub_1 -----*)
 
@@ -1422,65 +1356,6 @@ forall (rp: Z) (ap: Z) (l: (@list Z)) (i: Z)  (PreH1 : (rp = ap)),
   “ (rp = ap) ”
   &&  (UIntArray.seg ap i ((@Zlength Z) (l)) ((@sublist Z) (i) (((@Zlength Z) (l))) (l)) )
 .
-
-(* Shallow FunAssertion specs for mpn_sub_1. *)
-Definition mpn_sub_1_sig : FuncSig := ([ * u32;  * u32; i32; u32], u32)%ctype.
-
-Definition mpn_sub_1_basic : naive_C_Rules.Spec mpn_sub_1_sig :=
-  fun F =>
-ALL (val: Z),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) =>
-  (“ (n > 0) ”
-  &&  “ (0 <= b) ”
-  &&  “ (b <= UINT_MAX) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )
-  **  (UIntArray.undef_full rp n )))
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) retval =>
-  (EX (val': Z) ,
-  “ ((val' - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val - b )) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )
-  **  (mpd_store_Z UINT_MOD rp val' n )))
-  F.
-
-Definition mpn_sub_1_rp_eq_ap : naive_C_Rules.Spec mpn_sub_1_sig :=
-  fun F =>
-ALL (val: Z),
-ALL (b0: Z),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) =>
-  (“ (rp = ap) ”
-  &&  “ (n > 0) ”
-  &&  “ (b = b0) ”
-  &&  “ (0 <= b0) ”
-  &&  “ (b0 <= UINT_MAX) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )))
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) retval =>
-  (EX (val': Z) ,
-  “ ((val' - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val - b0 )) ”
-  &&  “ (rp = ap) ”
-  &&  (mpd_store_Z UINT_MOD rp val' n )))
-  F.
-
-Definition mpn_sub_1_non_alias : naive_C_Rules.Spec mpn_sub_1_sig :=
-  fun F =>
-ALL (val: Z),
-ALL (b0: Z),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) =>
-  (“ (rp <> ap) ”
-  &&  “ (n > 0) ”
-  &&  “ (b = b0) ”
-  &&  “ (0 <= b0) ”
-  &&  “ (b0 <= UINT_MAX) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )
-  **  (UIntArray.undef_full rp n )))
-  (fun '((_ as rp), ((_ as ap), ((_ as n), (_ as b)))) retval =>
-  (EX (val': Z) ,
-  “ ((val' - (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val - b0 )) ”
-  &&  (mpd_store_Z UINT_MOD ap val n )
-  **  (mpd_store_Z UINT_MOD rp val' n )))
-  F.
 
 Definition mpn_sub_1_non_alias_entail_basic :=
 forall (val: Z) (rp: Z) (ap: Z) (n: Z) (b: Z) ,

@@ -1,3 +1,4 @@
+import SimpleC.SL.CNotation
 import SimpleC.SL.SeparationLogic
 
 set_option maxHeartbeats 2000000
@@ -13,13 +14,15 @@ open scoped SimpleC.SL.SAC
 
 local instance poly_sll_libSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [CEnv]
+
 private noncomputable abbrev data_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "list")) "data")
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "list")) "data")
 
 private noncomputable abbrev next_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "list")) "next")
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "list")) "next")
 
-def sll {A : Type} (storeA : addr -> A -> Assertion) (x : addr) :
+noncomputable def sll {A : Type} (storeA : addr -> A -> Assertion) (x : addr) :
     List A -> Assertion
   | [] => “ x = NULL ” && emp
   | a :: l0 =>
@@ -29,7 +32,7 @@ def sll {A : Type} (storeA : addr -> A -> Assertion) (x : addr) :
           naive_C_Rules.store_ptr (next_addr x) y **
           storeA h a ** sll storeA y l0)
 
-def sllseg {A : Type} (storeA : addr -> A -> Assertion) (x y : addr) :
+noncomputable def sllseg {A : Type} (storeA : addr -> A -> Assertion) (x y : addr) :
     List A -> Assertion
   | [] => “ x = y ” && emp
   | a :: l0 =>
@@ -116,7 +119,7 @@ theorem sllseg_sll {A : Type} (storeA : addr -> A -> Assertion)
       sep_apply (ih q)
       entailer!
 
-def sll_para {A : Type} (_storeA : addr -> A -> Assertion) : Prop := True
+noncomputable def sll_para {A : Type} (_storeA : addr -> A -> Assertion) : Prop := True
 
 end SimpleC.EE.QCP_demos_LLM.poly_sll_lib
 

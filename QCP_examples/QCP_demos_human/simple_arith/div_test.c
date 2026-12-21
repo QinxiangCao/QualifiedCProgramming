@@ -5,7 +5,7 @@
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.simple_arith.PDiv_lib */
 /*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
 
-/*@ Extern Coq (Pos_Div : Z -> Z -> Z -> Z) */
+/*@ Extern (Pos_Div : Z -> Z -> Z -> Z) */
 
 long long div_test(int a,int b, int c)
   /*@ Require

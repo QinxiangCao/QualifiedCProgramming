@@ -6,8 +6,8 @@
 /*@ Printing Lean Name prime := AUXLib.Prime.prime */
 
 /*@ Import Coq Require Import SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_lib */
-/*@ Extern Coq (matrix :: *) */
-/*@ Extern Coq
+/*@ Extern (matrix :: *) */
+/*@ Extern
       (rep_matrix : list Z -> Z -> Z -> matrix -> Prop)
       (mat_mod : Z -> Z -> Z -> matrix -> Prop)
       (matrix_eq_on : Z -> Z -> matrix -> matrix -> Prop)

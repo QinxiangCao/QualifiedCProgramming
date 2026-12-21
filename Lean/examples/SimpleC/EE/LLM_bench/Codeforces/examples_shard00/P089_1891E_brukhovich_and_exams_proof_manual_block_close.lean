@@ -5,6 +5,9 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 set_option maxHeartbeats 500000
 set_option maxRecDepth 3000
@@ -22,6 +25,7 @@ local macro "flat_entailer" : tactic => `(tactic|
 theorem proof_of_solver_entail_wit_13_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_2 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_2
   intro values n k a blocks allone ones l i oc sad two PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full a n values)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc blocks)
@@ -151,6 +155,7 @@ theorem proof_of_solver_entail_wit_13_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_solver_entail_wit_13_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_3 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_3
   intro values n k a blocks allone ones l i oc sad two PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full a n values)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc blocks)
@@ -251,6 +256,7 @@ theorem proof_of_solver_entail_wit_13_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_solver_entail_wit_13_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_4 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_4
   intro values n k a blocks allone ones l i oc sad two PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> (i))
   ** (naive_C_Rules.Int64Array.full a n values)
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc blocks)
@@ -385,6 +391,7 @@ theorem proof_of_solver_entail_wit_13_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_solver_entail_wit_13_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_5 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_5
   intro values n k a blocks allone ones l i oc sad two PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> (i))
   ** (naive_C_Rules.Int64Array.full a n values)
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc blocks)
@@ -519,6 +526,7 @@ theorem proof_of_solver_entail_wit_13_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_solver_entail_wit_13_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_6 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_6
   intro values n k a blocks allone ones l i oc sad two PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> (i))
   ** (naive_C_Rules.Int64Array.full a n values)
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc blocks)
@@ -653,6 +661,7 @@ theorem proof_of_solver_entail_wit_13_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_solver_entail_wit_13_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_7 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_7
   intro values n k a blocks allone ones i oc sad two PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full a n values)
   ** ((( &( "i" ) )) # Int |-> ((i + 1)))
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc blocks)
@@ -782,6 +791,7 @@ theorem proof_of_solver_entail_wit_13_7 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_solver_entail_wit_13_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_8 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_8
   intro values n k a blocks allone ones i oc sad two PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full a n values)
   ** ((( &( "i" ) )) # Int |-> ((i + 1)))
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc blocks)
@@ -911,6 +921,7 @@ theorem proof_of_solver_entail_wit_13_8 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_solver_entail_wit_13_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_9 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_13_9
   intro values n k a blocks allone ones i oc sad two PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full a n values)
   ** ((( &( "i" ) )) # Int |-> ((i + 1)))
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc blocks)

@@ -525,7 +525,7 @@ lemma proof_of_matrixChainMinCost_entail_wit_13_split_goal_spatial: "vc.matrixCh
     have limit: "8*n \<le> 8*8" using H(3) by linarith
     have bound: "0 \<le> n*n" "n*n \<le> 64"
       using step limit by auto
-    let ?address = "&(''cost'')"
+    let ?address = "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''cost'')"
     note forget_full = IntArray.full_to_undef_full[of ?address "n*n" table,
       unfolded DerivedNamesSig.derivable1_def]
     note forget_seg = IntArray.undef_full_to_undef_seg[of ?address "n*n",
@@ -780,3 +780,4 @@ lemma proof_of_matrixChainMinCost_entail_wit_13 [matrix_chain_multiplication_goa
 end
 
 end
+

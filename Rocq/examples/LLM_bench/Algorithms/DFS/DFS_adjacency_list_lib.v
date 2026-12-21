@@ -1,4 +1,6 @@
-From Stdlib Require Import ZArith List String.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Lists.List.
+Require Import Coq.Strings.String.
 From AUXLib Require Import ListLib.
 From SimpleC.SL Require Import Mem SeparationLogic.
 From SimpleC.EE.LLM_bench.Algorithms.DFS Require Export concrete_graphs.
@@ -49,6 +51,11 @@ Definition is_reachable
   @reachable ZSimpleGraph.G Z ZSimpleGraph.E
     ZSimpleGraph.graph_instance g source target.
 
+Section WithCEnv.
+Context {graphCEnv : CNotation.CEnv}.
+Existing Instance graphCEnv.
+Import CNotation.
+
 Fixpoint addressed_sll
     (cursor : addr) (node_addrs : list addr) (values : list Z)
     : Assertion :=
@@ -57,8 +64,8 @@ Fixpoint addressed_sll
   | node :: node_addrs', datum :: values' =>
       “ cursor = node /\ node <> NULL ” &&
       EX next : addr,
-        &(node # "list" ->ₛ "data") # Int |-> datum **
-        &(node # "list" ->ₛ "next") # Ptr |-> next **
+        &(node # struct "list" ->ₛ "data") # Int |-> datum **
+        &(node # struct "list" ->ₛ "next") # Ptr |-> next **
         addressed_sll next node_addrs' values'
   | _, _ => “ False ”
   end.
@@ -71,8 +78,8 @@ Fixpoint addressed_sllseg
   | node :: node_addrs', datum :: values' =>
       “ cursor = node /\ node <> NULL ” &&
       EX next : addr,
-        &(node # "list" ->ₛ "data") # Int |-> datum **
-        &(node # "list" ->ₛ "next") # Ptr |-> next **
+        &(node # struct "list" ->ₛ "data") # Int |-> datum **
+        &(node # struct "list" ->ₛ "next") # Ptr |-> next **
         addressed_sllseg next stop node_addrs' values'
   | _, _ => “ False ”
   end.
@@ -187,9 +194,15 @@ Definition visited
     “ ZSimpleGraph.visited_values g values visited_set ” &&
     IntArray.full visited_ptr (ZSimpleGraph.vertex_count g) values.
 
+End WithCEnv.
 End DFSAdjacencyList.
 
-From Stdlib Require Import Lia.
+Require Import Coq.micromega.Lia.
+Section WithCEnv.
+Context {graphCEnv : CNotation.CEnv}.
+Existing Instance graphCEnv.
+Import CNotation.
+
 Lemma visited_values_after_visit__execution_representation :
   forall g values before u,
     ZSimpleGraph.visited_values g values before ->
@@ -263,7 +276,7 @@ Lemma store_graph_split__execution_representation :
   forall adjacency g row_ptrs node_addrs rows u,
     ZSimpleGraph.vertex_valid g u ->
     DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows |--
-      ((adjacency + u * sizeof (PTR)) # Ptr |-> Znth u row_ptrs 0) **
+      ((adjacency + u * ptr_size_Z) # Ptr |-> Znth u row_ptrs 0) **
       DFSAdjacencyList.graph_except
         adjacency g row_ptrs node_addrs rows u **
       DFSAdjacencyList.addressed_sll
@@ -324,7 +337,7 @@ Qed.
 Lemma store_graph_merge__execution_representation :
   forall adjacency g row_ptrs node_addrs rows u,
     ZSimpleGraph.vertex_valid g u ->
-    ((adjacency + u * sizeof (PTR)) # Ptr |-> Znth u row_ptrs 0) **
+    ((adjacency + u * ptr_size_Z) # Ptr |-> Znth u row_ptrs 0) **
     DFSAdjacencyList.graph_except
       adjacency g row_ptrs node_addrs rows u **
     DFSAdjacencyList.addressed_sll
@@ -373,7 +386,7 @@ Proof.
     - exact (eq_trans Hptrs (eq_sym Hinner_len)). }
   transitivity
     (
-      ((((adjacency + u * (sizeof(PTR))) # Ptr |-> Znth u row_ptrs 0) **
+      ((((adjacency + u * ptr_size_Z) # Ptr |-> Znth u row_ptrs 0) **
         PtrArray.missing_i
           adjacency u 0 (ZSimpleGraph.vertex_count g) row_ptrs) **
        (iter_sepcon
@@ -383,8 +396,13 @@ Proof.
         DFSAdjacencyList.addressed_sll
           (Znth u row_ptrs 0) (Znth u node_addrs nil) (Znth u rows nil)))).
   { Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia. }
-  sep_apply (PtrArray.missing_i_merge_to_full adjacency u
-    (ZSimpleGraph.vertex_count g) (Znth u row_ptrs 0) row_ptrs Hi).
+  pose proof (PtrArray.missing_i_merge_to_full adjacency u
+    (ZSimpleGraph.vertex_count g) (Znth u row_ptrs 0) row_ptrs Hi) as Hmerge_ptrs.
+  change (((adjacency + u * ptr_size_Z) # Ptr |-> Znth u row_ptrs 0) **
+    PtrArray.missing_i adjacency u 0 (ZSimpleGraph.vertex_count g) row_ptrs |--
+    PtrArray.full adjacency (ZSimpleGraph.vertex_count g)
+      (replace_Znth u (Znth u row_ptrs 0) row_ptrs)) in Hmerge_ptrs.
+  sep_apply_l_atomic Hmerge_ptrs.
   rewrite replace_Znth_Znth by lia.
   pose proof (iter_sepcon_merge_remove_Znth
     u (map DFSAdjacencyList.row_block
@@ -444,8 +462,8 @@ Proof.
   - Intros next.
     Exists next.
     split_pure_spatial.
-    + cancel (&(node # "list" ->ₛ "data") # Int |-> datum).
-      cancel (&(node # "list" ->ₛ "next") # Ptr |-> next).
+    + cancel (&(node # struct "list" ->ₛ "data") # Int |-> datum).
+      cancel (&(node # struct "list" ->ₛ "next") # Ptr |-> next).
       apply (IH next y z addrs2 values1 values2).
     + dump_pre_spatial. exact H.
 Qed.
@@ -467,8 +485,8 @@ Proof.
   - Intros next.
     Exists next.
     split_pure_spatial.
-    + cancel (&(node # "list" ->ₛ "data") # Int |-> datum).
-      cancel (&(node # "list" ->ₛ "next") # Ptr |-> next).
+    + cancel (&(node # struct "list" ->ₛ "data") # Int |-> datum).
+      cancel (&(node # struct "list" ->ₛ "next") # Ptr |-> next).
       apply (IH next y addrs2 values1 values2).
     + dump_pre_spatial. exact H.
 Qed.
@@ -487,8 +505,8 @@ Proof.
   - Intros next.
     Exists next.
     split_pure_spatial.
-    + cancel (&(node # "list" ->ₛ "data") # Int |-> datum).
-      cancel (&(node # "list" ->ₛ "next") # Ptr |-> next).
+    + cancel (&(node # struct "list" ->ₛ "data") # Int |-> datum).
+      cancel (&(node # struct "list" ->ₛ "next") # Ptr |-> next).
       apply (IH next values).
     + dump_pre_spatial. exact H.
 Qed.
@@ -501,8 +519,8 @@ Lemma addressed_sll_reverse_split__dfs_flow :
     EX next,
       DFSAdjacencyList.addressed_sllseg x node
         prefix_addrs prefix_values **
-      (&(node # "list" ->ₛ "data") # Int |-> datum) **
-      (&(node # "list" ->ₛ "next") # Ptr |-> next) **
+      (&(node # struct "list" ->ₛ "data") # Int |-> datum) **
+      (&(node # struct "list" ->ₛ "next") # Ptr |-> next) **
       DFSAdjacencyList.addressed_sll next suffix_addrs suffix_values.
 Proof.
   intros x node prefix_addrs.
@@ -524,3 +542,5 @@ Proof.
     Exists next.
     Intros; try contradiction; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
 Qed.
+
+End WithCEnv.

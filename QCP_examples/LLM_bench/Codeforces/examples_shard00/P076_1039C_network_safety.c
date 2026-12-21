@@ -35,7 +35,7 @@ static long long modpow(long long a, uint64_t e)
     return r;
 }
 /* QCP_INSERT_BEGIN:P076_1039C_network_safety.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Zpow : Z -> Z -> Z)

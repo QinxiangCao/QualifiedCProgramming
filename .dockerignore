@@ -27,3 +27,6 @@ _opam
 **/*.trace
 **/*.log
 *.zip
+**/qcp-*-binary.tar.gz
+**/qcp-*-binary.zip
+**/.qcp-*.part

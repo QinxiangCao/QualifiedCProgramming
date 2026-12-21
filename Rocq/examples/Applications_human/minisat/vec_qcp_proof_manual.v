@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_goal.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_proof_auto.
@@ -124,7 +125,9 @@ Lemma proof_of_vecp_new_return_wit_1 : vecp_new_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply (PtrArray.undef_full_to_undef_seg retval 4).
-  sep_apply (Vecp.header_fold v retval 0 4).
+  pose proof (Vecp.header_fold v retval 0 4) as Hheader.
+  simpl eval_addr_expr in Hheader |- *.
+  sep_apply_l_atomic Hheader.
   sep_apply (Vecp.rep_nil_intro v retval 4).
   2: { vec_buf_solve. }
   2: { lia. }
@@ -139,7 +142,9 @@ Qed.
 Lemma proof_of_vecp_resize_return_wit_1 : vecp_resize_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (Vecp.header_fold v p k cap).
+  pose proof (Vecp.header_fold v p k cap) as Hheader.
+  simpl eval_addr_expr in Hheader |- *.
+  sep_apply_l_atomic Hheader.
   sep_apply (Vecp.rep_at_truncate v p l cap k ltac:(lia) ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   sep_apply (Vecp.rep_at_rep_ptr v p (sublist 0 k l) cap).
   split_pure_spatial;
@@ -161,7 +166,9 @@ Qed.
 Lemma proof_of_vecp_push_return_wit_1 : vecp_push_return_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (Vecp.header_fold v retval_2 (Zlength l + 1) actual).
+  pose proof (Vecp.header_fold v retval_2 (Zlength l + 1) actual) as Hheader.
+  simpl eval_addr_expr in Hheader |- *.
+  sep_apply_l_atomic Hheader.
   sep_apply (Vecp.rep_intro v retval_2 (l ++ e :: nil) actual
     (Zlength l + 1) (cap + 1) (cap + 1)).
   2: { vec_buf_solve. }
@@ -176,7 +183,9 @@ Qed.
 Lemma proof_of_vecp_push_return_wit_2 : vecp_push_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (Vecp.header_fold v retval_2 (Zlength l + 1) actual).
+  pose proof (Vecp.header_fold v retval_2 (Zlength l + 1) actual) as Hheader.
+  simpl eval_addr_expr in Hheader |- *.
+  sep_apply_l_atomic Hheader.
   sep_apply (Vecp.rep_intro v retval_2 (l ++ e :: nil) actual
     (Zlength l + 1) (cap + 1) (cap + 1)).
   2: { vec_buf_solve. }
@@ -191,7 +200,9 @@ Qed.
 Lemma proof_of_vecp_push_return_wit_3 : vecp_push_return_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (Vecp.header_fold v retval_2 (Zlength l + 1) actual).
+  pose proof (Vecp.header_fold v retval_2 (Zlength l + 1) actual) as Hheader.
+  simpl eval_addr_expr in Hheader |- *.
+  sep_apply_l_atomic Hheader.
   sep_apply (Vecp.rep_intro v retval_2 (l ++ e :: nil) actual
     (Zlength l + 1) (cap + 1) (cap + 1)).
   2: { vec_buf_solve. }
@@ -206,7 +217,9 @@ Qed.
 Lemma proof_of_vecp_push_return_wit_4 : vecp_push_return_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (Vecp.header_fold v retval_2 (Zlength l + 1) actual).
+  pose proof (Vecp.header_fold v retval_2 (Zlength l + 1) actual) as Hheader.
+  simpl eval_addr_expr in Hheader |- *.
+  sep_apply_l_atomic Hheader.
   sep_apply (Vecp.rep_intro v retval_2 (l ++ e :: nil) actual
     (Zlength l + 1) (cap + 1) (cap + 1)).
   2: { vec_buf_solve. }
@@ -221,7 +234,9 @@ Qed.
 Lemma proof_of_vecp_push_return_wit_5 : vecp_push_return_wit_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (Vecp.header_fold v p (Zlength l + 1) cap).
+  pose proof (Vecp.header_fold v p (Zlength l + 1) cap) as Hheader.
+  simpl eval_addr_expr in Hheader |- *.
+  sep_apply_l_atomic Hheader.
   sep_apply (Vecp.rep_intro v p (l ++ e :: nil) cap (Zlength l + 1) (Zlength l + 1) (Zlength l + 1)).
   2: { vec_buf_solve. }
   2: { lia. }
@@ -237,10 +252,32 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_vecp_remove_safety_wit_5 : vecp_remove_safety_wit_5.
+(* Already exported by the generated auto proof.
+Lemma proof_of_vecp_remove_safety_wit_4 : vecp_remove_safety_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply (Vecp.rep_ptr_bounds v ws words_now).
+  Intros.
+  split_pures.
+  - dump_pre_spatial. lia.
+  - dump_pre_spatial. lia.
+Qed.
+
+Lemma proof_of_vecp_remove_safety_wit_7 : vecp_remove_safety_wit_7.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (Vecp.rep_ptr_bounds v ws words_now).
+  Intros.
+  split_pures.
+  - dump_pre_spatial. lia.
+  - dump_pre_spatial. lia.
+Qed.
+*)
+
+Lemma proof_of_vecp_remove_safety_wit_5 : vecp_remove_safety_wit_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (Vecp.rep_ptr_bounds v ws words_now).
   Intros.
   split_pures.
   - dump_pre_spatial. lia.
@@ -260,7 +297,7 @@ Qed.
 Lemma proof_of_vecp_remove_safety_wit_11 : vecp_remove_safety_wit_11.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (Vecp.rep_ptr_bounds v ws words_now).
+  sep_apply_l_atomic (Vecp.rep_ptr_bounds v ws words_now).
   Intros.
   split_pures.
   - dump_pre_spatial. lia.

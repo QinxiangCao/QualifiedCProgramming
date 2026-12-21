@@ -5,12 +5,12 @@ typedef unsigned long long UINT64;
 typedef int INT32;//not support signed int
 typedef char CHAR;
 typedef unsigned int UINTPTR;
-/*@ Extern Coq TaskID := Z  */
-/*@ Extern Coq TaskID := Z */
-/*@ Extern Coq SwtmrID := Z */
-/*@ Extern Coq addr := Z */
-//@ Extern Coq (StableGlobVars :: * )
-/*@ Extern Coq Record StableGlobVars {
+/*@ Extern TaskID := Z  */
+/*@ Extern TaskID := Z */
+/*@ Extern SwtmrID := Z */
+/*@ Extern addr := Z */
+//@ Extern (StableGlobVars :: * )
+/*@ Extern Record StableGlobVars {
   g_taskCBArray: addr;
   g_swtmrCBArray: addr;
   g_allSem: addr;
@@ -19,7 +19,7 @@ typedef unsigned int UINTPTR;
   g_priQueueList : addr;
 }
 */
-/*@ Extern Coq Record tickState {
+/*@ Extern Record tickState {
   ts_period : Z;
   ts_val : Z;
   ts_ctrl : Z;
@@ -28,7 +28,7 @@ typedef unsigned int UINTPTR;
   ts_oldTimeBase : Z;
   ts_timeBaseUpdate : Z;
 } */
-/*@ Extern Coq Record archTickTimer {
+/*@ Extern Record archTickTimer {
   freqNum : Z;
   irqNum : Z;
   periodMax : Z;
@@ -40,13 +40,13 @@ typedef struct LOS_DL_LIST {
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.LiteOS.lib.glob_vars_and_defs */
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.LiteOS.lib.Los_Verify_State_def*/
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll*/
-/*@ Extern Coq (sortedLinkNode :: * => *) */
-/*@ Extern Coq (DL_Node :: * => *) */
-/*@ Extern Coq (sl_data: {A} -> sortedLinkNode A -> A)
+/*@ Extern (sortedLinkNode :: * => *) */
+/*@ Extern (DL_Node :: * => *) */
+/*@ Extern (sl_data: {A} -> sortedLinkNode A -> A)
                (responseTime: {A} -> sortedLinkNode A -> Z)*/
-/*@ Extern Coq (data: {A} -> DL_Node A -> A)
+/*@ Extern (data: {A} -> DL_Node A -> A)
                (ptr: {A} -> DL_Node A -> Z)*/
-/*@ Extern Coq (storesortedLinkNode: {A} -> (Z -> A -> Assertion) -> Z -> sortedLinkNode A -> Assertion)
+/*@ Extern (storesortedLinkNode: {A} -> (Z -> A -> Assertion) -> Z -> sortedLinkNode A -> Assertion)
                (task_store: StableGlobVars -> Z -> TaskID -> Assertion)
                (storesortedLinkTaskNode: (StableGlobVars -> Z -> TaskID -> Assertion) -> StableGlobVars -> Z -> sortedLinkNode TaskID -> Assertion)
                (store_sorted_dll: {A} -> (Z -> A -> Assertion)  -> Z -> list (DL_Node(sortedLinkNode A)) -> Assertion)
@@ -67,11 +67,11 @@ typedef struct LOS_DL_LIST {
                (ULLONG_MAX : Z)
                (obtian_first_pointer: {A} -> Z -> list (DL_Node(sortedLinkNode A)) -> Z)
 */
-/*@ Extern Coq (DL_Node :: * => *) */
-/*@ Extern Coq (data: {A} -> DL_Node A -> A )
+/*@ Extern (DL_Node :: * => *) */
+/*@ Extern (data: {A} -> DL_Node A -> A )
 
                (ptr: {A} -> DL_Node A -> Z )*/
-/*@ Extern Coq (Build_DL_Node: {A} -> A -> Z -> DL_Node A)
+/*@ Extern (Build_DL_Node: {A} -> A -> Z -> DL_Node A)
 
                (store_dll: {A} -> (Z -> A -> Assertion) -> Z -> (list (DL_Node A)) -> Assertion)
 

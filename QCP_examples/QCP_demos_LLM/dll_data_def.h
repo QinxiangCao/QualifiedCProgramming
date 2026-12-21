@@ -5,7 +5,7 @@ struct list {
     int data;
 };
 
-/*@ Extern Coq (dlistrep : Z -> Z -> list Z -> Assertion)
+/*@ Extern (dlistrep : Z -> Z -> list Z -> Assertion)
                (dllseg : Z -> Z -> Z -> Z -> list Z -> Assertion)
  */
 

@@ -1,9 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P010_412A_poster_c_program.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P010_412A_poster_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P010_412A_poster_c_program_spec.
+Import P010_412A_poster_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_write_left_safety_wit_1 : write_left_safety_wit_1.
 Proof. Admitted.

@@ -2,7 +2,7 @@
 /*@ Import Lean open SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_lib */
 #include "string.h"
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (AlnumCode : Z -> Prop)
       (LongestPalindromeResult : list Z -> list Z -> Z -> Prop)

@@ -1,4 +1,11 @@
-From Stdlib Require Import ZArith Bool List String Psatz PeanoNat FunctionalExtensionality.
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_h_program.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Lists.List.
+Require Import Coq.Strings.String.
+Require Import Coq.micromega.Psatz.
+Require Import Coq.Arith.PeanoNat.
+Require Import Coq.Logic.FunctionalExtensionality.
 From AUXLib Require Import int_auto ListLib.
 From SimpleC.SL Require Import SeparationLogic.
 From CDCLLib Require Export cdcl_shared_lib.
@@ -545,36 +552,42 @@ Definition mixed_clause_summaries
 
 (** Spatial ownership, kept as transparent compositions of shared arrays. *)
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_var_data : @CDCL_qcp_h_program.RecordLayoutvar_data cenv_inst CDCL_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_data : @CDCL_qcp_h_program.RecordLayoutclause_data cenv_inst CDCL_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_sat_data : @CDCL_qcp_h_program.RecordLayoutsat_data cenv_inst CDCL_qcp_h_program.ProgramArch.pointer_model}.
+
 Definition var_header_rep
     (v_data values reasons levels : Z) : Assertion :=
-  &(v_data # "var_data" ->ₛ "value") # Ptr |-> values **
-  &(v_data # "var_data" ->ₛ "ancient") # Ptr |-> reasons **
-  &(v_data # "var_data" ->ₛ "dl") # Ptr |-> levels.
+  &(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values **
+  &(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons **
+  &(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels.
 
 Definition clause_header_rep
     (cl_data states true_counts unassigned rows : Z) : Assertion :=
-  &(cl_data # "clause_data" ->ₛ "state") # Ptr |-> states **
-  &(cl_data # "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
-  &(cl_data # "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
-  &(cl_data # "clause_data" ->ₛ "value") # Ptr |-> rows.
+  &(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states **
+  &(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
+  &(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
+  &(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> rows.
 
 Definition sat_header_rep
     (s n live cap logical_dl v_data cl_data : Z) : Assertion :=
-  &(s # "sat_data" ->ₛ "v_size") # Int |-> n **
-  &(s # "sat_data" ->ₛ "cl_size") # Int |-> live **
-  &(s # "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
-  &(s # "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
-  &(s # "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
-  &(s # "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data.
+  &(s # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+  &(s # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+  &(s # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+  &(s # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
+  &(s # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+  &(s # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data.
 
 Definition sat_entry_header_rep
     (s n live cap v_data cl_data : Z) : Assertion :=
-  &(s # "sat_data" ->ₛ "v_size") # Int |-> n **
-  &(s # "sat_data" ->ₛ "cl_size") # Int |-> live **
-  &(s # "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
-  (&(s # "sat_data" ->ₛ "cur_dl")) # Int |->_ **
-  &(s # "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
-  &(s # "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data.
+  &(s # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+  &(s # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+  &(s # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+  (&(s # struct "sat_data" ->ₛ "cur_dl")) # Int |->_ **
+  &(s # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+  &(s # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data.
 
 Definition installed_rows_capacity_rep
     (p live cap : Z) (rows : list (list Z)) : Assertion :=
@@ -655,7 +668,7 @@ Definition clause_arrays_explicit_rep
 
 Definition installed_row_focus_rep
     (p live i row_ptr : Z) (rows : list (list Z)) : Assertion :=
-  StorePtrAsElement.storeA p i row_ptr **
+  (p + i * ptr_size_Z) # Ptr |-> row_ptr **
   IntArray.full row_ptr
     (Zlength (Znth i rows [])) (Znth i rows []) **
   IntPtrArray2.missing_i p live i row_ptr rows.
@@ -1204,9 +1217,9 @@ Definition resolution_rows_rep
 Definition conflict_levels_rep
     (s clause n v_data levels : Z)
     (row : list Z) (snap : dense_snapshot) : Assertion :=
-  &(s # "sat_data" ->ₛ "v_size") # Int |-> n **
-  &(s # "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
-  &(v_data # "var_data" ->ₛ "dl") # Ptr |-> levels **
+  &(s # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+  &(s # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+  &(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels **
   IntArray.full clause n row **
   IntArray.full levels n (snap_levels snap).
 
@@ -1418,16 +1431,16 @@ Definition solver_install_slot_state
    clause_header_rep cl_data states true_counts unassigned row_table **
    variable_arrays_rep values reasons levels n snap **
    IntArray.seg states 0 live (snap_states snap) **
-   StoreIntAsElement.storeA states (slot - 1) old_state **
+   (states + (slot - 1) * sizeof(INT)) # Int |-> old_state **
    IntArray.seg_shape states (live + 1) cap **
    IntArray.seg true_counts 0 live (snap_true_counts snap) **
-   StoreIntAsElement.storeA true_counts (slot - 1) old_true_count **
+   (true_counts + (slot - 1) * sizeof(INT)) # Int |-> old_true_count **
    IntArray.seg_shape true_counts (live + 1) cap **
    IntArray.seg unassigned 0 live (snap_unassigned snap) **
-   StoreIntAsElement.storeA unassigned (slot - 1) old_unassigned **
+   (unassigned + (slot - 1) * sizeof(INT)) # Int |-> old_unassigned **
    IntArray.seg_shape unassigned (live + 1) cap **
    IntPtrArray2.full row_table live (snap_rows snap) **
-   StorePtrAsElement.undefstoreA row_table (slot - 1) **
+   (row_table + (slot - 1) * ptr_size_Z) # Ptr |->_ **
    PtrArray.undef_seg row_table (live + 1) cap **
    IntArray.full new_cl n row).
 
@@ -1469,7 +1482,7 @@ Definition solver_installed_row_state
      (snap_unassigned installed_snap) **
    IntPtrArray2.missing_i row_table (live + 1) live new_cl
      (snap_rows installed_snap) **
-   StorePtrAsElement.storeA row_table live new_cl **
+   (row_table + live * ptr_size_Z) # Ptr |-> new_cl **
    IntArray.full new_cl n row **
    PtrArray.undef_seg row_table (live + 1) cap).
 
@@ -1680,20 +1693,21 @@ Lemma installed_rows_capacity_expose : forall p live cap rows,
   live < cap ->
   installed_rows_capacity_rep p live cap rows |--
     IntPtrArray2.full p live rows **
-    StorePtrAsElement.undefstoreA p live **
+    (p + live * ptr_size_Z) # Ptr |->_ **
     PtrArray.undef_seg p (live + 1) cap.
 Proof.
   intros p live cap rows Hcap.
   unfold installed_rows_capacity_rep.
   rewrite (PtrArray.undef_seg_unfold p live cap) by lia.
-  unfold StorePtrAsElement.undefstoreA.
-  sepcon_assoc_change. cancel.
+  cancel (IntPtrArray2.full p live rows).
+  cancel (PtrArray.undef_seg p (live + 1) cap).
+  reflexivity.
 Qed.
 
 Lemma installed_rows_capacity_publish : forall p live cap rows newp row,
   0 <= live < cap ->
   IntPtrArray2.full p live rows **
-  StorePtrAsElement.storeA p live newp **
+  (p + live * ptr_size_Z) # Ptr |-> newp **
   IntArray.full newp (Zlength row) row **
   PtrArray.undef_seg p (live + 1) cap |--
   installed_rows_capacity_rep p (live + 1) cap (rows ++ [row]).
@@ -1753,14 +1767,73 @@ Lemma installed_row_focus_merge : forall p live i row_ptr rows,
 Proof.
   intros p live i row_ptr rows Hi.
   unfold installed_row_focus_rep.
-  change (IntArray.full row_ptr
-    (Zlength (Znth i rows [])) (Znth i rows [])) with
-    (IntPtrArray2.ElemArray.full row_ptr
-      (Zlength (Znth i rows [])) (Znth i rows [])).
-  sep_apply (IntPtrArray2.missing_i_merge_to_full
-    p i live row_ptr rows (Znth i rows []) Hi).
-  rewrite replace_Znth_Znth by lia.
-  cancel.
+  replace (IntPtrArray2.full p live rows) with
+    (IntPtrArray2.full p live
+      (replace_Znth i (Znth i rows []) rows)).
+  - apply IntPtrArray2.missing_i_merge_to_full. exact Hi.
+  - rewrite replace_Znth_Znth by lia. reflexivity.
+Qed.
+
+Lemma installed_row_focus_merge_mi_first : forall p live i row_ptr rows,
+  0 <= i < live ->
+  IntPtrArray2.missing_i p live i row_ptr rows **
+  IntArray.full row_ptr
+    (Zlength (Znth i rows [])) (Znth i rows []) **
+  (p + i * ptr_size_Z) # Ptr |-> row_ptr |--
+  IntPtrArray2.full p live rows.
+Proof.
+  intros p live i row_ptr rows Hi.
+  pose proof (installed_row_focus_merge p live i row_ptr rows Hi) as Hmerge.
+  unfold installed_row_focus_rep in Hmerge.
+  sep_apply Hmerge. cancel.
+Qed.
+
+Lemma installed_row_focus_merge_full_first : forall p live i row_ptr rows,
+  0 <= i < live ->
+  IntArray.full row_ptr
+    (Zlength (Znth i rows [])) (Znth i rows []) **
+  (IntPtrArray2.missing_i p live i row_ptr rows **
+   (p + i * ptr_size_Z) # Ptr |-> row_ptr) |--
+  IntPtrArray2.full p live rows.
+Proof.
+  intros p live i row_ptr rows Hi.
+  pose proof (installed_row_focus_merge p live i row_ptr rows Hi) as Hmerge.
+  unfold installed_row_focus_rep in Hmerge.
+  sep_apply Hmerge. cancel.
+Qed.
+
+Lemma installed_row_focus_merge_full_first_with_tail :
+  forall p live i row_ptr rows (Q : Assertion),
+  0 <= i < live ->
+  IntArray.full row_ptr
+    (Zlength (Znth i rows [])) (Znth i rows []) **
+  (IntPtrArray2.missing_i p live i row_ptr rows **
+   ((p + i * ptr_size_Z) # Ptr |-> row_ptr ** Q)) |--
+  IntPtrArray2.full p live rows ** Q.
+Proof.
+  intros p live i row_ptr rows Q Hi.
+  pose proof (installed_row_focus_merge p live i row_ptr rows Hi) as Hmerge.
+  unfold installed_row_focus_rep in Hmerge.
+  sep_apply Hmerge. cancel.
+Qed.
+
+Arguments installed_row_focus_merge_full_first_with_tail
+  p live i row_ptr rows {Q} _.
+
+Lemma installed_row_focus_merge_with_tail : forall p live cap i row_ptr rows,
+  0 <= i < live ->
+  IntPtrArray2.missing_i p live i row_ptr rows **
+  (IntArray.full row_ptr
+    (Zlength (Znth i rows [])) (Znth i rows []) **
+   ((p + i * ptr_size_Z) # Ptr |-> row_ptr **
+    PtrArray.undef_seg p live cap)) |--
+  IntPtrArray2.full p live rows **
+  PtrArray.undef_seg p live cap.
+Proof.
+  intros p live cap i row_ptr rows Hi.
+  pose proof (installed_row_focus_merge p live i row_ptr rows Hi) as Hmerge.
+  unfold installed_row_focus_rep in Hmerge.
+  sep_apply Hmerge. cancel.
 Qed.
 
 (** ===== Public solver-contract bridges =====
@@ -10412,19 +10485,15 @@ Lemma int_ptr_array_publish_existing__decide_exit_solver_setup :
     Zlength rows = count ->
     Zlength row = row_length ->
     Znth i rows nil = row ->
-    (x + i * sizeof(PTR)) # Ptr |-> row_ptr **
+    (x + i * ptr_size_Z) # Ptr |-> row_ptr **
     IntArray.full row_ptr row_length row **
     IntPtrArray2.missing_i x count i row_ptr rows |--
     IntPtrArray2.full x count rows.
 Proof.
   intros x i count row_ptr rows row row_length
     Hi Hrows Hrow Hlookup.
-  subst row_length.
-  replace (IntPtrArray2.full x count rows)
-    with (IntPtrArray2.full x count (replace_Znth i row rows))
-    by (rewrite <- Hlookup; rewrite replace_Znth_Znth by lia; reflexivity).
-  apply (IntPtrArray2.missing_i_merge_to_full
-    x i count row_ptr rows row Hi).
+  subst row_length row.
+  apply installed_row_focus_merge. exact Hi.
 Qed.
 Lemma dense_decode_from_nodup__decide_exit_solver_setup :
   forall row base, NoDup (dense_decode_from base row).
@@ -13185,7 +13254,7 @@ Definition bcp_clause_update_state
    var_header_rep v_data values reasons levels **
    clause_header_rep cl_data states true_counts unassigned row_table **
    variable_arrays_rep values reasons levels n new_snap **
-   StoreIntAsElement.storeA states focus current_state **
+   (states + focus * sizeof(INT)) # Int |-> current_state **
    IntArray.missing_i states focus 0 live cur_states **
    IntArray.seg_shape states live cap **
    IntArray.full true_counts live cur_true **
@@ -13195,3 +13264,5 @@ Definition bcp_clause_update_state
    installed_row_focus_rep row_table live focus row_ptr (snap_rows snap) **
    PtrArray.undef_seg row_table live cap).
 
+
+End WithCEnv.

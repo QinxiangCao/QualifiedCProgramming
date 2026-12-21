@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_human.dll_shape_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.EE.QCP_demos_LLM
 open SimpleC.SL.CNotation
@@ -20,6 +22,8 @@ local instance dll_shapeStrategyProofSacContext : SacContext := { CRules := naiv
 
 
 theorem dll_shape_strategy1_correctness : SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy1 := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.dll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy1
   pre_process_default
   pureIntros
@@ -56,6 +60,8 @@ theorem dll_shape_strategy3_correctness : SimpleC.EE.QCP_demos_human.dll_shape_s
   exact Or.elim (by assumption : p=0 ∨ 0=p) id Eq.symm
 
 theorem dll_shape_strategy4_correctness : SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy4 := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.dll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy4
   pre_process_default
   pureIntros
@@ -79,6 +85,8 @@ theorem dll_shape_strategy12_correctness : SimpleC.EE.QCP_demos_human.dll_shape_
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem dll_shape_strategy7_correctness : SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy7 := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.dll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy7
   pre_process_default
   pureIntros
@@ -91,6 +99,8 @@ theorem dll_shape_strategy7_correctness : SimpleC.EE.QCP_demos_human.dll_shape_s
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem dll_shape_strategy13_correctness : SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy13 := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.dll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy13
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
@@ -105,6 +115,8 @@ theorem dll_shape_strategy13_correctness : SimpleC.EE.QCP_demos_human.dll_shape_
   exact fun _ h => h
 
 theorem dll_shape_strategy14_correctness : SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy14 := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.dll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy14
   pre_process_default
   pureIntros
@@ -118,6 +130,8 @@ theorem dll_shape_strategy14_correctness : SimpleC.EE.QCP_demos_human.dll_shape_
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem dll_shape_strategy15_correctness : SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy15 := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.dll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy15
   pre_process_default
   pureIntros
@@ -130,6 +144,8 @@ theorem dll_shape_strategy15_correctness : SimpleC.EE.QCP_demos_human.dll_shape_
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem dll_shape_strategy16_correctness : SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy16 := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.dll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy16
   pre_process_default
   pureIntros
@@ -160,6 +176,8 @@ theorem dll_shape_strategy11_correctness : SimpleC.EE.QCP_demos_human.dll_shape_
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem dll_shape_strategy5_correctness : SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy5 := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.dll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.dll_shape_strategy_goal.dll_shape_strategy5
   pre_process_default
   pureIntros

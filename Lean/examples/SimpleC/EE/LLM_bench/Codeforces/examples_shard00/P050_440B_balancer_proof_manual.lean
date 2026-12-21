@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -17,44 +19,17 @@ set_option linter.unusedVariables false
 
 
 
-private noncomputable def canonical_solver_entail_wit_1 : Prop :=
-(
-forall (values : (List Int)) (a : Int) (n : Int) ,
-forall (PreH1 : (1 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH4 : (Pre values)) (PreH5 : (n = ((@Zlength Int) (values)))) ,
-  (naive_C_Rules.Int64Array.full a n values)
-|--
-  “ (1 <= n) ” &&
-  “ (n <= 50000) ” &&
-  “ (((@Zlength Int) (values)) = n) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000))) ” &&
-  “ (Pre values) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= n) ” &&
-  “ ((0 : Int) = (ListLib.sum (((@sublist Int) ((0 : Int)) ((0 : Int)) (values))))) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= (1000000000 * (0 : Int))) ”
-  &&  (naive_C_Rules.Int64Array.full a n values)
-) ∨
-(
-forall (values : (List Int)) (n : Int) ,
-forall (PreH1 : (1 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 50000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH4 : (Pre values)) (PreH5 : (n = ((@Zlength Int) (values)))) ,
-  TT && emp 
-|--
-  “ ((0 : Int) = (ListLib.sum (((@sublist Int) ((0 : Int)) ((0 : Int)) (values))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000))) ”
-  &&  emp
-)
-
-theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_goal.solver_entail_wit_1  := by
+theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_goal.solver_entail_wit_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_goal.solver_entail_wit_1
   right
   intro values n H1 H2 H3 H4 H5 state hh
-  refine ⟨?_, hh.2⟩
-  change 0 = AUXLib.sum (sublist 0 0 values)
-  rw [Zsublist_nil values 0 0 (by omega)]
-  rfl
+  refine ⟨?_,hh.2⟩
+  · change 0=AUXLib.sum (sublist 0 0 values)
+    rw[Zsublist_nil values 0 0 (by omega)]
+    rfl
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum_2 : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (values)))))) (PreH10 : ((0 : Int) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i))) ,
@@ -93,6 +68,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   omega
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (sum_2 : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (sum_2 = (ListLib.sum (((@sublist Int) ((0 : Int)) (i) (values)))))) (PreH10 : ((0 : Int) <= sum_2)) (PreH11 : (sum_2 <= (1000000000 * i))) ,
@@ -153,6 +129,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
     rw[H9]
 
 private noncomputable def canonical_solver_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) < (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (Pre values)) (PreH8 : (sum_2 = (ListLib.sum (values)))) (PreH9 : ((0 : Int) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * n))) (PreH11 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH12 : ((0 : Int) <= target)) (PreH13 : (target <= 1000000000)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (balance = (PrefixImbalance (values) (i)))) (PreH17 : (((-1000000000) * i) <= balance)) (PreH18 : (balance <= (1000000000 * i))) (PreH19 : (answer = (PrefixTransportCost (values) (i)))) (PreH20 : ((0 : Int) <= answer)) (PreH21 : (answer <= ((1000000000 * i) * i))) ,
@@ -214,6 +191,7 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
     omega
 
 private noncomputable def canonical_solver_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((balance + ((Znth i values (0 : Int)) - target)) >= (0 : Int))) (PreH2 : ((i + 1) < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (Pre values)) (PreH8 : (sum_2 = (ListLib.sum (values)))) (PreH9 : ((0 : Int) <= sum_2)) (PreH10 : (sum_2 <= (1000000000 * n))) (PreH11 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH12 : ((0 : Int) <= target)) (PreH13 : (target <= 1000000000)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= (n - 1))) (PreH16 : (balance = (PrefixImbalance (values) (i)))) (PreH17 : (((-1000000000) * i) <= balance)) (PreH18 : (balance <= (1000000000 * i))) (PreH19 : (answer = (PrefixTransportCost (values) (i)))) (PreH20 : ((0 : Int) <= answer)) (PreH21 : (answer <= ((1000000000 * i) * i))) ,
@@ -272,6 +250,7 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
   nlinarith
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (sum_2 : Int) (target : Int) (i : Int) (balance : Int) (answer : Int) ,
 forall (PreH1 : ((i + 1) >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (Pre values)) (PreH7 : (sum_2 = (ListLib.sum (values)))) (PreH8 : ((0 : Int) <= sum_2)) (PreH9 : (sum_2 <= (1000000000 * n))) (PreH10 : (target = (Z.quot (ListLib.sum (values)) n))) (PreH11 : ((0 : Int) <= target)) (PreH12 : (target <= 1000000000)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (balance = (PrefixImbalance (values) (i)))) (PreH16 : (((-1000000000) * i) <= balance)) (PreH17 : (balance <= (1000000000 * i))) (PreH18 : (answer = (PrefixTransportCost (values) (i)))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((1000000000 * i) * i))) ,

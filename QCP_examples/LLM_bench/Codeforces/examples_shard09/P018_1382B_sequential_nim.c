@@ -14,7 +14,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P018_1382B_sequential_nim_
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (LeadingOnes : list Z -> Z -> Prop)
       (Spec : list Z -> Z -> Prop)
       (SolverReturnBridge : Z -> Z -> Prop)

@@ -1,46 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P034_1999E_triple_operations_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P034_1999E_triple_operations_c_program_spec.
+Import P034_1999E_triple_operations_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i32;  * i32;  * i32;  * i64], void)%ctype :=
-  fun F =>
-ALL (ls: (@list Z)),
-ALL (rs: (@list Z)),
-HoareFun ([i32;  * i32;  * i32;  * i64], void)%ctype
-  (fun '((_ as q), ((_ as l), ((_ as r), (_ as out)))) =>
-  (“ (1 <= q) ”
-  &&  “ (q <= 10000) ”
-  &&  “ (((@Zlength Z) (ls)) = q) ”
-  &&  “ (((@Zlength Z) (rs)) = q) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < q)) -> (((1 <= (Znth i ls 0)) /\ ((Znth i ls 0) < (Znth i rs 0))) /\ ((Znth i rs 0) <= 200000))) ”
-  &&  (IntArray.full l q ls )
-  **  (IntArray.full r q rs )
-  **  (Int64Array.undef_full out q )
-  **  (IntArray.undef_full ( &( "fv" ) ) 200005 )
-  **  (Int64Array.undef_full ( &( "pre" ) ) 200005 )))
-  (fun '((_ as q), ((_ as l), ((_ as r), (_ as out)))) (_ : unit) =>
-  (EX (outs: (@list Z))  (fvs: (@list Z))  (pres: (@list Z)) ,
-  “ (((@Zlength Z) (outs)) = q) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < q)) -> (Spec (Znth i ls 0) (Znth i rs 0) (Znth i outs 0) )) ”
-  &&  “ (TripleTablesBridge fvs pres ) ”
-  &&  (IntArray.full l q ls )
-  **  (IntArray.full r q rs )
-  **  (Int64Array.full out q outs )
-  **  (IntArray.full ( &( "fv" ) ) 200005 fvs )
-  **  (Int64Array.full ( &( "pre" ) ) 200005 pres )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

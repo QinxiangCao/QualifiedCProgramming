@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P041_1538F_interesting_function_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P041_1538F_interesting_function_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_changed_upto_safety_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P041_1538F_interesting_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (x : Int) (p : Int) (total : Int) ,
 forall (PreH1 : (p <= x)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000)) (PreH4 : (1 <= p)) (PreH5 : (p <= 10000000000)) (PreH6 : ((0 : Int) <= total)) (PreH7 : (total <= 1111111111)) (PreH8 : (DecimalPlacePrefix x p total)) ,

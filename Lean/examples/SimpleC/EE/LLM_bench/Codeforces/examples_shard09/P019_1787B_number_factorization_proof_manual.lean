@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -32,6 +34,7 @@ private theorem clear_factor_buffer (p n:Int) (xs:List Int) (hn:0≤n ∧ n≤40
       (naive_C_Rules.Int64Array.seg_to_undef_seg p 0 n xs) (fun _ hh=>hh)) merge
 
 private noncomputable def canonical_solver_safety_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (e : Int) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : ((Z.rem n_2 d) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((0 : Int) <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Int) (ps)) = m)) (PreH11 : (((@Zlength Int) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e)) (PreH13 : (FactorExtract n n_2 d ps es e)) ,
@@ -77,6 +80,7 @@ theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   all_goals omega
 
 private noncomputable def canonical_solver_safety_wit_32 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
@@ -132,6 +136,7 @@ theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples
   all_goals omega
 
 private noncomputable def canonical_solver_safety_wit_33 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe)) (PreH17 : (LayerOptimalityCertificate n ps es maxe)) (PreH18 : (LayerSumPrefix n ps es maxe k total)) (PreH19 : (LayerProductPrefix n ps es k i prod_2)) ,
@@ -182,6 +187,7 @@ theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples
   all_goals omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) ,
@@ -239,6 +245,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : ((Z.rem n_2 d) = (0 : Int))) (PreH2 : ((d * d) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d) <= 1000000000000000000)) (PreH10 : ((0 : Int) <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Int) (ps)) = m)) (PreH13 : (((@Zlength Int) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es)) ,
@@ -285,6 +292,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact fun _ hh => ⟨hp, hscale, hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (e : Int) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : ((Z.rem n_2 d) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((0 : Int) <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Int) (ps)) = m)) (PreH11 : (((@Zlength Int) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e)) (PreH13 : (FactorExtract n n_2 d ps es e)) ,
@@ -338,6 +346,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_3
   right
   intro n ps es e n_2 d m H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
   obtain ⟨hscale,hp⟩:=extract_step n n_2 d ps es e H13 H12 H1
   have hq:=hp.2.1
@@ -379,6 +388,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨ps,es,(e+1),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (e : Int) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (2 <= d)) (PreH7 : (d <= n)) (PreH8 : ((0 : Int) <= m)) (PreH9 : (m <= 29)) (PreH10 : (((@Zlength Int) (ps)) = m)) (PreH11 : (((@Zlength Int) (es)) = m)) (PreH12 : (ExtractionScale n_2 d e)) (PreH13 : (FactorExtract n n_2 d ps es e)) ,
@@ -451,6 +461,7 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : ((Z.rem n_2 d) ≠ (0 : Int))) (PreH2 : ((d * d) <= n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d) <= 1000000000000000000)) (PreH10 : ((0 : Int) <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Int) (ps)) = m)) (PreH13 : (((@Zlength Int) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es)) ,
@@ -509,6 +520,7 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp0,hp1,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : (n_2 > 1)) (PreH2 : ((d * d) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d) <= 1000000000000000000)) (PreH10 : ((0 : Int) <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Int) (ps)) = m)) (PreH13 : (((@Zlength Int) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es)) ,
@@ -565,6 +577,7 @@ theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp0,hp1,hp2,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (d : Int) (m : Int) ,
 forall (PreH1 : (n_2 <= 1)) (PreH2 : ((d * d) > n_2)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (2 <= d)) (PreH8 : (d <= n)) (PreH9 : ((d * d) <= 1000000000000000000)) (PreH10 : ((0 : Int) <= m)) (PreH11 : (m <= 29)) (PreH12 : (((@Zlength Int) (ps)) = m)) (PreH13 : (((@Zlength Int) (es)) = m)) (PreH14 : (FactorScan n n_2 d ps es)) ,
@@ -620,6 +633,7 @@ theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp0,hp1,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 1000000000)) (PreH3 : (1 <= n_2)) (PreH4 : (n_2 <= n)) (PreH5 : (1 <= m)) (PreH6 : (m <= 30)) (PreH7 : (((@Zlength Int) (ps)) = m)) (PreH8 : (((@Zlength Int) (es)) = m)) (PreH9 : (PrimeFactorization n ps es)) ,
@@ -673,6 +687,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (i : Int) (maxe : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) > maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe)) (PreH14 : (PrimeFactorization n ps es)) ,
@@ -727,6 +742,7 @@ theorem proof_of_solver_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp0,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (i : Int) (maxe : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) <= maxe)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : (PrefixMaximum es i maxe)) (PreH14 : (PrimeFactorization n ps es)) ,
@@ -781,6 +797,7 @@ theorem proof_of_solver_entail_wit_7_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp0,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (i : Int) (maxe : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (PrefixMaximum es i maxe)) (PreH13 : (PrimeFactorization n ps es)) ,
@@ -856,6 +873,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (total : Int) ,
 forall (PreH1 : (k <= maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1))) (PreH14 : (MaximumExponent es maxe)) (PreH15 : (LayerOptimalityCertificate n ps es maxe)) (PreH16 : (LayerSumPrefix n ps es maxe k total)) ,
@@ -915,6 +933,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) >= k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
@@ -976,6 +995,7 @@ theorem proof_of_solver_entail_wit_10_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hp0,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) es (0 : Int)) < k)) (PreH2 : (i < m)) (PreH3 : (2 <= n)) (PreH4 : (n <= 1000000000)) (PreH5 : (1 <= n_2)) (PreH6 : (n_2 <= n)) (PreH7 : (1 <= m)) (PreH8 : (m <= 30)) (PreH9 : (((@Zlength Int) (ps)) = m)) (PreH10 : (((@Zlength Int) (es)) = m)) (PreH11 : (1 <= maxe)) (PreH12 : (maxe <= 30)) (PreH13 : (1 <= k)) (PreH14 : (k <= maxe)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= m)) (PreH17 : (MaximumExponent es maxe)) (PreH18 : (LayerOptimalityCertificate n ps es maxe)) (PreH19 : (LayerSumPrefix n ps es maxe k total)) (PreH20 : (LayerProductPrefix n ps es k i prod_2)) ,
@@ -1036,6 +1056,7 @@ theorem proof_of_solver_entail_wit_10_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hp0,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (i : Int) (total : Int) (prod_2 : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= maxe)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= m)) (PreH16 : (MaximumExponent es maxe)) (PreH17 : (LayerOptimalityCertificate n ps es maxe)) (PreH18 : (LayerSumPrefix n ps es maxe k total)) (PreH19 : (LayerProductPrefix n ps es k i prod_2)) ,
@@ -1095,6 +1116,7 @@ theorem proof_of_solver_entail_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hp0,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (ps : (List Int)) (es : (List Int)) (n_2 : Int) (m : Int) (maxe : Int) (k : Int) (total : Int) ,
 forall (PreH1 : (k > maxe)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= n_2)) (PreH5 : (n_2 <= n)) (PreH6 : (1 <= m)) (PreH7 : (m <= 30)) (PreH8 : (((@Zlength Int) (ps)) = m)) (PreH9 : (((@Zlength Int) (es)) = m)) (PreH10 : (1 <= maxe)) (PreH11 : (maxe <= 30)) (PreH12 : (1 <= k)) (PreH13 : (k <= (maxe + 1))) (PreH14 : (MaximumExponent es maxe)) (PreH15 : (LayerOptimalityCertificate n ps es maxe)) (PreH16 : (LayerSumPrefix n ps es maxe k total)) ,
@@ -1149,6 +1171,7 @@ theorem proof_of_solver_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_solver_entail_wit_12
   right
   intro n ps es n_2 m maxe k total H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
   have he:k=maxe+1:=by omega
   have hp:LayerSumPrefix n ps es maxe (maxe+1) total:=by simpa only[he] using H16

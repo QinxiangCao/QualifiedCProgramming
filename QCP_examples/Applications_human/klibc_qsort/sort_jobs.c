@@ -9,7 +9,7 @@ struct Job {
   uint32_t id;
 };
 
-/*@ Extern Coq
+/*@ Extern
     (job_le : RecordJob -> RecordJob -> Prop)
     (compare_job : RecordJob -> RecordJob -> Z)
     (job_layout : Prop)

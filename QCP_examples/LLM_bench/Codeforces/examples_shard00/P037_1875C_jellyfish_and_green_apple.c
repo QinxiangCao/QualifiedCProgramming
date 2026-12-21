@@ -4,7 +4,7 @@
 /* Codeforces 1875/C - Jellyfish and Green Apple */
 // #include <stdio.h>
 
-/*@ Extern Coq
+/*@ Extern
       (GcdValue : Z -> Z -> Z)
       (PowerOfTwo : Z -> Prop)
       (DyadicRemainderPrefix : Z -> Z -> Z -> Z -> Prop)
@@ -33,7 +33,7 @@ static long long gcdll(long long a, long long b)
 }
 
 /* QCP_INSERT_BEGIN:P037_1875C_jellyfish_and_green_apple.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P037_1875C_jellyfish_and_green_apple_lib */

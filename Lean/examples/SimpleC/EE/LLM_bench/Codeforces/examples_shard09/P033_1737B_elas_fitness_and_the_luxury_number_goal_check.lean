@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitne
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_goal.VC_Correct (programVariables := programVariables) where
   proof_of_isqrt_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_proof_auto.proof_of_isqrt_safety_wit_1
   proof_of_isqrt_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_proof_auto.proof_of_isqrt_safety_wit_2
   proof_of_isqrt_safety_wit_4 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_proof_auto.proof_of_isqrt_safety_wit_4

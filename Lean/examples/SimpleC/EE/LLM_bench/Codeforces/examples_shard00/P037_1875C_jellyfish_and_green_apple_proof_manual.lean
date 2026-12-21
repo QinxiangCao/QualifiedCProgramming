@@ -2,6 +2,8 @@ import AUXLib.MonotonicList
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P037_1875C_jellyfish_and_green_apple_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P037_1875C_jellyfish_and_green_apple_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -103,6 +105,7 @@ theorem proof_of_gcdll_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hsp heap hh⟩
 
 private noncomputable def canonical_solver_safety_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P037_1875C_jellyfish_and_green_apple_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (m : Int) (retval : Int) ,
 forall (PreH1 : (retval = (GcdValue (n) (m)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000000000)) ,
@@ -140,6 +143,7 @@ theorem proof_of_solver_safety_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_safety_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P037_1875C_jellyfish_and_green_apple_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (m : Int) (retval : Int) ,
 forall (PreH1 : (retval = (GcdValue (n) (m)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000000000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 1000000000)) ,

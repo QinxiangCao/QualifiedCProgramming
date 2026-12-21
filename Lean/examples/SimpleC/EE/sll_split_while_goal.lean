@@ -20,6 +20,8 @@ open scoped MonadNotation StateRelMonadNotation
 local instance sll_split_while_goalSacContext : SacContext :=
   ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 noncomputable def split_while_entail_wit_2_2 : Prop :=
   (forall (q_pre p_pre : Int)
       (X_low_level_spec : (List Int × List Int) -> Unit -> Prop)
@@ -85,8 +87,8 @@ noncomputable def split_while_which_implies_wit_2 : Prop :=
       (PreH1 : safeExec MonadLib.StateRelMonad.ATrue (split_rec_rel l l1 l2) X_low_level_spec)
       (PreH2 : l = x_data :: l_new) (PreH3 : p_v ≠ 0),
     (p # PTR |-> (p_v)) **
-        ((&((p_v # "list") ->ₛ "data")) # INT |-> (x_data)) **
-        ((&((p_v # "list") ->ₛ "next")) # PTR |-> (p_v_next)) **
+        ((&((p_v # struct "list") ->ₛ "data")) # INT |-> (x_data)) **
+        ((&((p_v # struct "list") ->ₛ "next")) # PTR |-> (p_v_next)) **
         sll p_v_next l1 ** sll x l_new **
         (q # PTR |-> (q_v)) ** sll q_v l2 |--
       “ safeExec MonadLib.StateRelMonad.ATrue
@@ -112,8 +114,8 @@ noncomputable def split_while_which_implies_wit_4 : Prop :=
         X_low_level_spec)
       (PreH2 : l = x_data2 :: l_new) (PreH3 : q_v ≠ 0),
     (q # PTR |-> (q_v)) **
-        ((&((q_v # "list") ->ₛ "data")) # INT |-> (x_data2)) **
-        ((&((q_v # "list") ->ₛ "next")) # PTR |-> (q_v_next)) **
+        ((&((q_v # struct "list") ->ₛ "data")) # INT |-> (x_data2)) **
+        ((&((q_v # struct "list") ->ₛ "next")) # PTR |-> (q_v_next)) **
         sll q_v_next l2 ** sll x l_new **
         (p # PTR |-> (p_v)) ** sll p_v (x_data :: l1) |--
       “ safeExec MonadLib.StateRelMonad.ATrue

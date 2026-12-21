@@ -1,5 +1,6 @@
 From Stdlib Require Import ZArith List.
 Require Export SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
+Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
 Require Export SimpleC.EE.LLM_bench.Algorithms.lucas_theorem.lucas_theorem_lib.
 Require Import SumLib.ZRect.
 Import ListNotations.
@@ -18,9 +19,22 @@ Definition PascalPrefixTable (limit k upto : Z) (coeff counts : list Z) : Prop :
     Znth (r * (limit + 1) + c) coeff 0 =
       (if c <=? r then LucasBinomialCoefficient r c mod k else 0) /\ BinomialRectangleCount r c k (Znth (r * (limit + 1) + c) counts 0).
 
+(** All active cells in rows before [i], and columns before [j] of row [i],
+    are initialized with their Pascal residue and rectangle count. Columns
+    outside the active square may remain uninitialized. *)
+Definition PascalRectanglePrefix (limit k i j : Z)
+    (coeff counts : list (list (option Z))) : Prop :=
+  forall r c, 0 <= r <= limit -> 0 <= c <= limit ->
+    (r < i \/ (r = i /\ c < j)) ->
+    Array2.mixed_cell (Znth r coeff nil) c
+      (if c <=? r then LucasBinomialCoefficient r c mod k else 0) /\
+    Array2.mixed_def (Znth r counts nil) c /\
+    BinomialRectangleCount r c k (Array2.mixed_val (Znth r counts nil) c).
+
 
 From Stdlib Require Import Lia Ring.
-From Stdlib Require Import Lia FunctionalExtensionality.
+Require Import Stdlib.micromega.Lia Stdlib.Logic.FunctionalExtensionality.
+Require Import Stdlib.micromega.Lia.
 From Stdlib Require Import Lia.
 Lemma filter_count__pascal_interior {A : Type} (P : A -> Prop) (l : list A) :
   fold_right (fun _ acc => 1 + acc) 0
@@ -628,5 +642,182 @@ Proof.
   replace (i * (limit + 1) + j - 1) with (i * (limit + 1) + (j - 1)) by ring.
   replace ((i - 1) * (limit + 1) + j - 1) with
     ((i - 1) * (limit + 1) + (j - 1)) by ring.
+  lia.
+Qed.
+
+
+Lemma p2822_mixed_read_unchanged__matrix_updates :
+  forall (rows : list (list (option Z))) r c,
+    Array2.mixed_def (Znth r rows nil) c ->
+    Array2.replace_mixed_row r
+      (replace_Znth c (Some (Array2.mixed_val (Znth r rows nil) c))
+        (Znth r rows nil)) rows = rows.
+Proof.
+  intros rows r c Hread.
+  rewrite <- (Array2.mixed_def_val (Znth r rows nil) c Hread).
+  apply Array2.replace_mixed_row_roundtrip.
+Qed.
+Lemma p2822_pascal_matrix_write__matrix_updates :
+  forall limit k i j coeff counts value count,
+    0 <= i <= limit -> 0 <= j <= limit ->
+    limit < Zlength coeff -> limit < Zlength counts ->
+    limit < Zlength (Znth i coeff nil) ->
+    limit < Zlength (Znth i counts nil) ->
+    PascalRectanglePrefix limit k i j coeff counts ->
+    value = (if j <=? i then LucasBinomialCoefficient i j mod k else 0) ->
+    BinomialRectangleCount i j k count ->
+    PascalRectanglePrefix limit k i (j + 1)
+      (Array2.replace_mixed_row i
+        (replace_Znth j (Some value) (Znth i coeff nil)) coeff)
+      (Array2.replace_mixed_row i
+        (replace_Znth j (Some count) (Znth i counts nil)) counts).
+Proof.
+  intros limit k i j coeff counts value count Hi Hj Hnc Hnp
+         Hwc Hwp Hold Hv Hcount r c Hr Hc Hcoverage.
+  unfold Array2.replace_mixed_row.
+  destruct (Z.eq_dec r i) as [-> | Hri].
+  - rewrite !Znth_replace_Znth_Same by lia.
+    unfold Array2.mixed_cell, Array2.mixed_def, Array2.mixed_val.
+    destruct (Z.eq_dec c j) as [-> | Hcj].
+    + rewrite !Znth_replace_Znth_Same by lia.
+      repeat split; try congruence; eauto.
+    + rewrite !Znth_replace_Znth_Diff by lia.
+      exact (Hold i c Hi Hc ltac:(right; lia)).
+  - rewrite !Znth_replace_Znth_Diff by lia.
+    exact (Hold r c Hr Hc ltac:(left; lia)).
+Qed.
+Lemma p2822_previous_coeff__matrix_updates :
+  forall limit k i j coeff counts r c,
+    PascalRectanglePrefix limit k i j coeff counts ->
+    0 <= r <= limit -> 0 <= c <= limit ->
+    (r < i \/ (r = i /\ c < j)) ->
+    c <= r ->
+    Array2.mixed_val (Znth r coeff nil) c =
+      LucasBinomialCoefficient r c mod k.
+Proof.
+  intros limit k i j coeff counts r c Hold Hr Hc Hprior Hle.
+  pose proof (proj1 (Hold r c Hr Hc Hprior)) as Hcell.
+  rewrite (proj2 (Z.leb_le _ _) Hle) in Hcell.
+  now apply Array2.mixed_cell_val.
+Qed.
+Lemma p2822_interior_residue__matrix_updates :
+  forall limit k i j coeff counts,
+    0 <= i <= limit -> 0 < j < i -> 2 <= k ->
+    PascalRectanglePrefix limit k i j coeff counts ->
+    Z.rem (Array2.mixed_val (Znth (i - 1) coeff nil) (j - 1) +
+           Array2.mixed_val (Znth (i - 1) coeff nil) j) k =
+      LucasBinomialCoefficient i j mod k.
+Proof.
+  intros limit k i j coeff counts Hi Hj Hk Hold.
+  rewrite (p2822_previous_coeff__matrix_updates limit k i j coeff counts
+    (i - 1) (j - 1) Hold), (p2822_previous_coeff__matrix_updates limit k i j coeff counts
+    (i - 1) j Hold) by lia.
+  rewrite Z.rem_mod_nonneg by
+    (try lia;
+     pose proof (Z.mod_pos_bound (LucasBinomialCoefficient (i - 1) (j - 1)) k ltac:(lia));
+     pose proof (Z.mod_pos_bound (LucasBinomialCoefficient (i - 1) j) k ltac:(lia));
+     lia).
+  symmetry. apply binomial_pascal_mod__pascal_interior; lia.
+Qed.
+Lemma p2822_previous_count__matrix_updates :
+  forall limit k i j coeff counts r c,
+    PascalRectanglePrefix limit k i j coeff counts ->
+    0 <= r <= limit -> 0 <= c <= limit ->
+    (r < i \/ (r = i /\ c < j)) ->
+    BinomialRectangleCount r c k (Array2.mixed_val (Znth r counts nil) c).
+Proof.
+  intros limit k i j coeff counts r c Hold Hr Hc Hprior.
+  exact (proj2 (proj2 (Hold r c Hr Hc Hprior))).
+Qed.
+Lemma p2822_interior_count__matrix_updates :
+  forall limit k i j coeff counts bit,
+    0 < i <= limit -> 0 < j <= limit ->
+    PascalRectanglePrefix limit k i j coeff counts ->
+    bit = (if prop_dec (j <= i /\ (k | LucasBinomialCoefficient i j)) then 1 else 0) ->
+    BinomialRectangleCount i j k
+      (bit + Array2.mixed_val (Znth (i - 1) counts nil) j +
+             Array2.mixed_val (Znth i counts nil) (j - 1) -
+             Array2.mixed_val (Znth (i - 1) counts nil) (j - 1)).
+Proof.
+  intros limit k i j coeff counts bit Hi Hj Hold Hbit.
+  rewrite Hbit.
+  apply rectangle_step__pascal_interior; try lia;
+    eapply p2822_previous_count__matrix_updates; try exact Hold; lia.
+Qed.
+Lemma p2822_count_unique__matrix_updates :
+  forall n m k x y,
+    BinomialRectangleCount n m k x -> BinomialRectangleCount n m k y -> x = y.
+Proof.
+  unfold BinomialRectangleCount.
+  intros n m k x y Hx Hy. now rewrite Hx, Hy.
+Qed.
+Lemma initialized_matrix_row_default__result_projection :
+  forall (rows : list (list (option Z))) r c (default : list (option Z)),
+    0 <= r ->
+    Array2.mixed_def (Znth r rows nil) c ->
+    Znth r rows default = Znth r rows nil.
+Proof.
+  intros rows r c default Hr Hcell.
+  apply Znth_indep.
+  split; [exact Hr |].
+  destruct (Z_lt_ge_dec r (Zlength rows)) as [Hin | Hout]; [exact Hin |].
+  exfalso.
+  assert (Hrow : Znth r rows nil = nil).
+  { unfold Znth. apply nth_overflow.
+    rewrite Zlength_correct in Hout. lia. }
+  rewrite Hrow in Hcell.
+  destruct Hcell as [value Hvalue].
+  unfold Znth in Hvalue. destruct (Z.to_nat c); discriminate.
+Qed.
+Lemma previous_row_count_bound__coefficient_and_top_safety :
+  forall limit k i j coeff counts (d : list (option Z)),
+    0 < i <= limit -> 0 <= j <= limit -> limit <= 2000 ->
+    i - 1 < Zlength counts ->
+    PascalRectanglePrefix limit k i j coeff counts ->
+    0 <= Array2.mixed_val (Znth (i - 1) counts d) j <= 4004001.
+Proof.
+  intros limit k i j coeff counts d Hi Hj Hlimit Hlength Hprefix.
+  rewrite (Znth_indep counts (i - 1) d nil) by lia.
+  pose proof (Hprefix (i - 1) j ltac:(lia) Hj ltac:(left; lia)) as [_ [_ Hcount]].
+  pose proof (binomial_rectangle_bounds__prefix_safety_first
+                (i - 1) j k _ ltac:(lia) ltac:(lia) Hcount).
+  nia.
+Qed.
+
+(* The first lookup writes back the same coefficient before the second lookup. *)
+Lemma previous_row_coeff_sum_bound__coefficient_and_top_safety :
+  forall limit k i j coeff counts (d : list (option Z)),
+    0 < j < i -> i <= limit -> 2 <= k <= 21 ->
+    i - 1 < Zlength coeff ->
+    PascalRectanglePrefix limit k i j coeff counts ->
+    let row := Znth (i - 1) coeff d in
+    let after := Array2.replace_mixed_row (i - 1)
+                    (replace_Znth (j - 1) (Some (Array2.mixed_val row (j - 1))) row) coeff in
+    0 <= Array2.mixed_val row (j - 1) +
+         Array2.mixed_val (Znth (i - 1) after d) j <= 40.
+Proof.
+  intros limit k i j coeff counts d Hij Hlimit Hk Hlength Hprefix.
+  cbn zeta.
+  rewrite (Znth_indep coeff (i - 1) d nil) by lia.
+  pose proof (proj1 (Hprefix (i - 1) (j - 1) ltac:(lia) ltac:(lia) ltac:(left; lia))) as Hleft.
+  pose proof (proj1 (Hprefix (i - 1) j ltac:(lia) ltac:(lia) ltac:(left; lia))) as Hright.
+  assert (Hleft_cmp : (j - 1 <=? i - 1) = true) by (apply Z.leb_le; lia).
+  assert (Hright_cmp : (j <=? i - 1) = true) by (apply Z.leb_le; lia).
+  rewrite Hleft_cmp in Hleft.
+  rewrite Hright_cmp in Hright.
+  pose proof (Array2.mixed_cell_def _ _ _ Hleft) as Hdefined.
+  assert (Hfold : Array2.replace_mixed_row (i - 1)
+    (replace_Znth (j - 1)
+      (Some (Array2.mixed_val (Znth (i - 1) coeff nil) (j - 1)))
+      (Znth (i - 1) coeff nil)) coeff = coeff).
+  {
+    rewrite <- (Array2.mixed_def_val _ _ Hdefined).
+    apply Array2.replace_mixed_row_roundtrip.
+  }
+  rewrite Hfold.
+  rewrite (Znth_indep coeff (i - 1) d nil) by lia.
+  rewrite (Array2.mixed_cell_val _ _ _ Hleft), (Array2.mixed_cell_val _ _ _ Hright).
+  pose proof (Z.mod_pos_bound (LucasBinomialCoefficient (i - 1) (j - 1)) k ltac:(lia)).
+  pose proof (Z.mod_pos_bound (LucasBinomialCoefficient (i - 1) j) k ltac:(lia)).
   lia.
 Qed.

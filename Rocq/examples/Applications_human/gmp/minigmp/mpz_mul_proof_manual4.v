@@ -3,6 +3,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+#[local] Existing Instance mpz_mul_c_program.ProgramCEnv.
 Local Open Scope sac.
 Lemma proof_of_mpz_mul_entail_wit_12_1_r_eq_op2_split_goal_1 : mpz_mul_entail_wit_12_1_r_eq_op2_split_goal_1.
 Proof. Abort.

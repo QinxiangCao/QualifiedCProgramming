@@ -1,3 +1,4 @@
+import SimpleC.SL.CNotation
 import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_2Darray_lib
 import SimpleC.EE.QCP_demos_LLM.sll_lib
 set_option maxHeartbeats 2000000
@@ -10,6 +11,8 @@ open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+variable [CEnv]
 abbrev G := ZSimpleGraph.G
 abbrev applyf := @DFS_adjacency_matrix_2Darray_lib.applyf
 namespace DFSAdjacencyList
@@ -26,8 +29,8 @@ noncomputable def addressed_sllseg (x stop:Int) (addrs values:List Int) : Assert
   match addrs,values with
   | [],[] => “x=stop” && emp
   | node::addrs',datum::values' => “x=node ∧ node≠NULL” && EX next:Int,
-      (&(node # "list" ->ₛ "data") # Int |-> datum) **
-      (&(node # "list" ->ₛ "next") # Ptr |-> next) ** addressed_sllseg next stop addrs' values'
+      (&(node # struct "list" ->ₛ "data") # Int |-> datum) **
+      (&(node # struct "list" ->ₛ "next") # Ptr |-> next) ** addressed_sllseg next stop addrs' values'
   | _,_ => “False”
 termination_by addrs.length
 noncomputable abbrev addressed_sll (x:Int) (addrs values:List Int) := addressed_sllseg x NULL addrs values
@@ -98,8 +101,8 @@ theorem seg_length (x y:Int) (addrs1 vs:List Int) :
 
 theorem reverse_split (x node:Int) (addrs1 bs vs ws:List Int) (datum:Int) (hlen:Zlength addrs1=Zlength vs) :
     addressed_sll x (addrs1++node::bs) (vs++datum::ws) |-- EX next:Int,
-      addressed_sllseg x node addrs1 vs ** (&(node # "list" ->ₛ "data") # Int |-> datum) **
-      (&(node # "list" ->ₛ "next") # Ptr |-> next) ** addressed_sll next bs ws := by
+      addressed_sllseg x node addrs1 vs ** (&(node # struct "list" ->ₛ "data") # Int |-> datum) **
+      (&(node # struct "list" ->ₛ "next") # Ptr |-> next) ** addressed_sll next bs ws := by
   induction addrs1 generalizing x vs with
   | nil =>
     cases vs with
@@ -135,10 +138,12 @@ theorem row_read (ptrs:List Int) (addrs rows:List (List Int)) (n u:Int)
   rw[SimpleC.SL.PtrArray2LibCore.PtrArray2LibCoreSig.PtrArray2Lib.Znth_combine u ptrs (combine addrs rows) 0 ([],[]) (by rw[hp];exact hu) (by omega)]
   rw[SimpleC.SL.PtrArray2LibCore.PtrArray2LibCoreSig.PtrArray2Lib.Znth_combine u addrs rows [] [] (by rw[ha];exact hu) (by omega)]
 
+
 theorem store_split (ptr:Int) (g:G) (ptrs:List Int) (addrs rows:List (List Int)) (u:Int)
     (hu:vertex_valid g u) : store_graph ptr g ptrs addrs rows |--
     ((ptr+u*sizeof(PTR)) # Ptr |-> Znth u ptrs 0) ** graph_except ptr g ptrs addrs rows u **
     addressed_sll (Znth u ptrs 0) (Znth u addrs []) (Znth u rows []) := by
+  rw [sizeof_ptr]
   unfold store_graph linked_lists_rep
   pureIntros
   have hp:Zlength ptrs=vertex_count g := by tauto
@@ -158,6 +163,7 @@ theorem store_merge (ptr:Int) (g:G) (ptrs:List Int) (addrs rows:List (List Int))
     (hu:vertex_valid g u) :
     ((ptr+u*sizeof(PTR)) # Ptr |-> Znth u ptrs 0) ** graph_except ptr g ptrs addrs rows u **
     addressed_sll (Znth u ptrs 0) (Znth u addrs []) (Znth u rows []) |-- store_graph ptr g ptrs addrs rows := by
+  rw [sizeof_ptr]
   unfold graph_except list_blocks_missing
   pureIntros
   have hp:Zlength ptrs=vertex_count g := by tauto
@@ -185,14 +191,14 @@ theorem graph_except_model (ptr:Int) (g:G) (ptrs:List Int) (addrs rows:List (Lis
   intro heap h;exact h.1.1
 
 theorem node_seg (node next datum:Int) (hn:node≠NULL) :
-    (&(node # "list" ->ₛ "data") # Int |-> datum) ** (&(node # "list" ->ₛ "next") # Ptr |-> next) |--
+    (&(node # struct "list" ->ₛ "data") # Int |-> datum) ** (&(node # struct "list" ->ₛ "next") # Ptr |-> next) |--
     addressed_sllseg node next [node] [datum] := by
   simp only[addressed_sllseg]
   Exists next
   entailer!
 
 theorem node_sll (node next datum:Int) (addrs values:List Int) (hn:node≠NULL) :
-    (&(node # "list" ->ₛ "data") # Int |-> datum) ** (&(node # "list" ->ₛ "next") # Ptr |-> next) **
+    (&(node # struct "list" ->ₛ "data") # Int |-> datum) ** (&(node # struct "list" ->ₛ "next") # Ptr |-> next) **
     addressed_sll next addrs values |-- addressed_sll node (node::addrs) (datum::values) := by
   change _ |-- addressed_sllseg node NULL (node::addrs) (datum::values)
   rw[addressed_sllseg]

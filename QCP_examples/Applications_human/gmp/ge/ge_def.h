@@ -2,10 +2,10 @@
 
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib */
 
-/*@ Extern Coq (matrix :: *) */
-/*@ Extern Coq (vector :: *) */
+/*@ Extern (matrix :: *) */
+/*@ Extern (vector :: *) */
 
-/*@ Extern Coq (rep_matrix : list Z -> Z -> Z -> matrix -> Prop)
+/*@ Extern (rep_matrix : list Z -> Z -> Z -> matrix -> Prop)
                (rep_vector : list Z -> Z -> vector -> Prop)
                (prime : Z -> Prop)
                (mat_mod : Z -> Z -> Z -> matrix -> Prop)
@@ -44,7 +44,7 @@
                (partial_rep_matrix_col_copy : list Z -> Z -> Z -> Z -> matrix -> vector -> Prop)
                (partial_rep_matrix : list Z -> Z -> Z -> Z -> matrix -> Prop) */
 
-/*@ Extern Coq (mpz_sizeof : Z)
+/*@ Extern (mpz_sizeof : Z)
                (mpz_store : Z -> Z -> Z -> Assertion)
                (mpz_array : Z -> Z -> list Z -> Assertion)
                (mpz_missing_i : Z -> Z -> Z -> Z -> list Z -> Assertion) */

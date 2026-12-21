@@ -2,3 +2,5 @@
  (name SimpleC.SL)
  (theories Stdlib AUXLib Flocq Logic MonadLib SetsClass compcert.lib
   SimpleC.Common SimpleC.CoreLang))
+
+(include_subdirs qualified)

@@ -5,16 +5,16 @@ struct tree {
   struct tree *right;
 };
 
-/*@ Extern Coq (tree :: *) */
-/*@ Extern Coq (partial_tree :: *) */
-/*@ Extern Coq (mapping :: *) */
-/*@ Extern Coq Record result {
+/*@ Extern (tree :: *) */
+/*@ Extern (partial_tree :: *) */
+/*@ Extern (mapping :: *) */
+/*@ Extern Record result {
   pt : partial_tree;
   k : Z;
   v : Z;
   l_tree : tree;
 } */
-/*@ Extern Coq (Bst::store_map : Z -> mapping -> Assertion)
+/*@ Extern (Bst::store_map : Z -> mapping -> Assertion)
                (store_tree : Z -> tree -> Assertion)
                (store_ptb: Z -> Z -> partial_tree -> Assertion)
                (store_pt: Z -> Z -> partial_tree -> Assertion)

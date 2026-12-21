@@ -590,37 +590,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hshape_rec :
-    forall (storeA : addr -> Z -> Z -> Assertion) k x lo hi,
-      store_undef_array_rec (fun x lo => EX a : Z, storeA x lo a)
-        x lo hi k
-      |-- EX l : list Z, store_array_rec storeA x lo hi l).
-  {
-    intros storeA k.
-    induction k as [| k IH]; intros x lo hi; simpl.
-    - Exists (@nil Z). simpl.
-      split_pure_spatial.
-      + Intros_p Hlohi. cancel.
-      + Intros_p Hlohi. split_pures; dump_pre_spatial; auto.
-    - Intros a.
-      sep_apply_l_atomic (IH x (lo + 1) hi).
-      Intros l. Exists (a :: l). simpl. cancel.
-  }
-  assert (Hshape_full :
-    forall x n,
-      Int64Array.full_shape x n
-      |-- EX l : list Z, Int64Array.full x n l).
-  {
-    intros x n.
-    unfold Int64Array.full_shape, Int64Array.full,
-      store_undef_array, store_array.
-    apply Hshape_rec.
-  }
   pose proof (maximum_value_bounds__solver_loop_plumbing vals PreH5) as Hmax.
-  sep_apply_l_atomic (Hshape_full ans (maxv + 1)).
+  sep_apply (Int64Array.full_shape_to_full ans (maxv + 1)).
   Intros anslist.
-  prop_apply_p (Int64Array.full_Zlength ans (maxv + 1) anslist).
-  Intros_p Hlen.
   Exists cnts sums squares anslist.
   split_pure_spatial.
   - repeat cancel.

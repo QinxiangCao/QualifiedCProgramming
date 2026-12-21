@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) ,
@@ -54,6 +57,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨outer_zero n,hl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (counts : (List Int)) (p : Int) ,
 forall (PreH1 : ((Znth p counts (0 : Int)) = (0 : Int))) (PreH2 : (p <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (2 <= p)) (PreH6 : (p <= (n + 1))) (PreH7 : (((@Zlength Int) (counts)) = 3005)) (PreH8 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 2))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))))) ∧ forall (q : Int), (((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) -> (In q ps)))))) ,
@@ -99,6 +103,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨1,hp,Int.le_refl p,hb,(show (1:Int)≤1 by omega),he,inner_start n p counts H5 H8,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (counts : (List Int)) (t : Int) (p : Int) (m : Int) ,
 forall (PreH1 : (m <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <= p)) (PreH5 : (p <= n)) (PreH6 : forall (a : Int), forall (b : Int), (((2 <= a) ∧ (p = (a * b))) -> (p <= a))) (PreH7 : (p <= m)) (PreH8 : (m <= (n + p))) (PreH9 : (1 <= t)) (PreH10 : (m = (p * t))) (PreH11 : (((@Zlength Int) (counts)) = 3005)) (PreH12 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 1))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))))) ∧ forall (q : Int), (((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))) -> (In q ps)))))) ,
@@ -148,6 +153,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨t+1,hb1,hb2,ht,he,hl,hs,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (counts : (List Int)) (p : Int) ,
 forall (PreH1 : (p > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <= p)) (PreH5 : (p <= (n + 1))) (PreH6 : (((@Zlength Int) (counts)) = 3005)) (PreH7 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 2))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))))) ∧ forall (q : Int), (((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) -> (In q ps)))))) ,
@@ -179,6 +185,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨outer_classify n counts H7,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (counts : (List Int)) (t : Int) (p : Int) (m : Int) ,
 forall (PreH1 : (m > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 3000)) (PreH4 : (2 <= p)) (PreH5 : (p <= n)) (PreH6 : forall (a : Int), forall (b : Int), (((2 <= a) ∧ (p = (a * b))) -> (p <= a))) (PreH7 : (p <= m)) (PreH8 : (m <= (n + p))) (PreH9 : (1 <= t)) (PreH10 : (m = (p * t))) (PreH11 : (((@Zlength Int) (counts)) = 3005)) (PreH12 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 1))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))))) ∧ forall (q : Int), (((((2 <= q) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) ∧ ((q < p) ∨ ((q = p) ∧ (x < m)))) -> (In q ps)))))) ,
@@ -210,6 +217,7 @@ theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨inner_finish n p m counts H1 H12,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (counts : (List Int)) (p : Int) ,
 forall (PreH1 : ((Znth p counts (0 : Int)) ≠ (0 : Int))) (PreH2 : (p <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (2 <= p)) (PreH6 : (p <= (n + 1))) (PreH7 : (((@Zlength Int) (counts)) = 3005)) (PreH8 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (p - 2))) ∧ exists (ps : (List Int)), ((((((@Zlength Int) (ps)) = (Znth x counts (0 : Int))) ∧ (NoDup ps)) ∧ forall (q : Int), ((In q ps) -> ((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))))) ∧ forall (q : Int), (((((2 <= q) ∧ (q < p)) ∧ forall (a : Int), forall (b : Int), (((2 <= a) ∧ (q = (a * b))) -> (q <= a))) ∧ exists (k : Int), ((1 <= k) ∧ (x = (q * k)))) -> (In q ps)))))) ,
@@ -242,6 +250,7 @@ theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨outer_skip n p counts hp H8,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (counts : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 3000)) (PreH3 : (((@Zlength Int) (counts)) = 3005)) (PreH4 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
@@ -276,6 +285,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨spec_zero,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (counts : (List Int)) (v : Int) (cnt : Int) ,
 forall (PreH1 : ((Znth v counts (0 : Int)) = 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= (v - 1))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec  (v - 1) cnt)) (PreH10 : (((@Zlength Int) (counts)) = 3005)) (PreH11 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,
@@ -318,6 +328,7 @@ theorem proof_of_solver_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hs,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (counts : (List Int)) (v : Int) (cnt : Int) ,
 forall (PreH1 : ((Znth v counts (0 : Int)) ≠ 2)) (PreH2 : (v <= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 3000)) (PreH5 : (1 <= v)) (PreH6 : (v <= (n + 1))) (PreH7 : ((0 : Int) <= cnt)) (PreH8 : (cnt <= (v - 1))) (PreH9 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_lib.Spec  (v - 1) cnt)) (PreH10 : (((@Zlength Int) (counts)) = 3005)) (PreH11 : forall (x : Int), (((1 <= x) ∧ (x <= n)) -> ((((0 : Int) <= (Znth x counts (0 : Int))) ∧ ((Znth x counts (0 : Int)) <= (n - 1))) ∧ ((((Znth x counts (0 : Int)) = 2) ∧ (AlmostPrime x)) ∨ (((Znth x counts (0 : Int)) ≠ 2) ∧ ¬((AlmostPrime x))))))) ,

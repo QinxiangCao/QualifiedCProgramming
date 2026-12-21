@@ -169,6 +169,15 @@ class NativeSourceAnnotationsTest(unittest.TestCase):
         self.assertIn('loaded strategy files share a theory name',result.stdout+result.stderr)
         self.assertFalse(list(self.output.glob('*.thy')))
 
+    def assert_nested_layout(self, goal, pointer):
+        arch = 'CArch.Arch32.ptr_size qcp_selected_env'
+        address = pointer
+        for tag, field in (('outer', 'nested'), ('inner', 'value')):
+            ty = f"(FET_struct ''{tag}'')"
+            address = f"(field_address_for_arch {arch} ({address}) (COT_base {ty}) ''{field}'')"
+        self.assertIn(address, goal)
+        self.assertNotRegex(goal, r'checked_(field_type|eval_addr)|qcp_layout_\d+')
+
     def test_program_surface_fields_and_arithmetic(self):
         self.source.write_text('''struct inner {int value;};
 struct outer {struct inner nested;};
@@ -179,11 +188,9 @@ int f(struct outer *p, int n)
 ''',encoding='utf-8')
         self.run_native()
         goal=(self.output/'case_goal.thy').read_text(encoding='utf-8')
-        self.assertIn("->ₛ ''nested'' .ₛ ''value''",goal)
+        self.assert_nested_layout(goal, 'p')
         self.assertIn('\\<div>',goal)
         self.assertIn(' % ',goal)
-        self.assertNotIn('LE_arrow_field',goal)
-        self.assertNotIn('RE_const',goal)
 
     def test_universal_binders_keep_each_source_type(self):
         self.source.write_text('''int f(int x)
@@ -203,10 +210,10 @@ int f(struct outer *p, int n)
             '/*@ Extern Coq (pred : Z -> Prop) */','Ensure pred(0) && emp')
         self.run_native()
         goal=(self.output/'case_goal.thy').read_text(encoding='utf-8')
-        body=goal.split('\nabbreviation ',1)[1].split('\nML_val',1)[0]
-        self.assertIn('Printer_External_Syntax.bind',goal)
+        body=goal.split('\nabbreviation f_safety_wit_1 ',1)[1].split('\nML_val',1)[0]
+        self.assertIn('Printer_External_Syntax.bind [("pred", "(Library.pred eval_addr_expr)")]',goal)
         self.assertNotIn('Library.pred',body)
-        self.assertIn('pred',body)
+        self.assertIn('(pred (0::int))',body)
         self.assertIn('external_symbol\tpred\t(Library.pred eval_addr_expr)',
             (self.output/'ISABELLE_GOALS.tsv').read_text(encoding='utf-8'))
 
@@ -233,10 +240,11 @@ action : left_erase(0);
             capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=60)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         goal=(self.output/'case_strategy_goal.thy').read_text(encoding='utf-8')
-        self.assertIn("&(&(sp # ''outer'' ->ₛ ''nested'') # ''inner'' ->ₛ ''value'')",goal)
+        self.assert_nested_layout(goal, 'sp')
         self.assertIn('qcp_strategy_div',goal)
         self.assertIn(' % ',goal)
-        self.assertIn('sizeof(INT)',goal)
+        self.assertIn('(sx + (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))', goal)
+        self.assertNotRegex(goal, r'checked_sizeof|qcp_size_')
         self.assertNotIn('\\<div>',goal)
         self.assertNotIn('LE_dot_field',goal)
 

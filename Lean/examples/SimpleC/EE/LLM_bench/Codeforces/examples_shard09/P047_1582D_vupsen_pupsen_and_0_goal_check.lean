@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pup
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal.VC_Correct (programVariables := programVariables) where
   proof_of_llabs_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_llabs_safety_wit_1
   proof_of_llabs_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_llabs_safety_wit_2
   proof_of_gcdll_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_gcdll_safety_wit_1
@@ -59,8 +61,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D
   proof_of_solver_safety_wit_38 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_solver_safety_wit_38
   proof_of_solver_safety_wit_39 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_solver_safety_wit_39
   proof_of_solver_safety_wit_40 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_solver_safety_wit_40
-  proof_of_solver_entail_wit_4_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_manual.proof_of_solver_entail_wit_4_1
-  proof_of_solver_entail_wit_4_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_manual.proof_of_solver_entail_wit_4_2
+  proof_of_solver_entail_wit_4_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_solver_entail_wit_4_1
+  proof_of_solver_entail_wit_4_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_solver_entail_wit_4_2
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_auto.proof_of_solver_partial_solve_wit_3

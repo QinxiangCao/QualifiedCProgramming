@@ -141,7 +141,7 @@ Lemma map_inv_fact:
   forall {A B: Type} {f: B -> A} {lA: list A} {lB: list B} (e: lA = map f lB),
     match lA as lA0 return lA0 = map f lB -> Prop with
     | nil => fun e => e = f_equal (map f) (nil_map_inv e)
-    | _ => fun e => 
+    | _ => fun e =>
         match cons_map_inv e with
         | @existT _ _ b (@exist _ _ lB1 (conj H0 (conj H1 H2))) =>
             e = ltac:(rewrite H1, H2; exact (f_equal (map f) H0))
@@ -361,7 +361,7 @@ Definition wfunc_sig_eq_dec : forall (s1 s2 : WFuncSig), {s1 = s2} + {s1 <> s2}.
       subst; apply (left eq_refl).
       right; congruence.
     - right; congruence.
-Defined. 
+Defined.
 
 Definition wpred_sig_eq_dec : forall (s1 s2 : WPredSig), {s1 = s2} + {s1 <> s2}.
     intros.
@@ -440,9 +440,25 @@ Definition PredMapping (ty_env : TypeMapping) : Type :=
 Definition PropMapping (ty_env : TypeMapping) : Type :=
     forall (n : Z) (sig : WPredSig), wpred_sig_denote ty_env Prop sig.
 
+Section CheckedFields.
+
+(* The syntax may only mention declared (record, field) pairs. An
+   interpretation certifies those pairs, not the Cartesian product of
+   all string identifiers. Term substitution preserves this table. *)
+Variable declared_field : Z -> Z -> Prop.
+
+Record FieldMapping : Type := {
+    field_program : CEnv;
+    record_type : Z -> c_object_type;
+    field_name : StringMapping;
+    field_known : forall sid fid, declared_field sid fid -> forall base,
+        exists a, @field_address_opt field_program Arch32.pointer_model
+                       base (record_type sid) (field_name fid) = Some a
+}.
+
 Inductive environment (ty_env : TypeMapping) : Type :=
 | GEnv (tm_env : TermMapping ty_env)
-       (str_env : StringMapping)
+       (fields : FieldMapping)
        (func_env : FuncMapping ty_env)
        (pred_env : PredMapping ty_env)
        (prop_env : PropMapping ty_env)
@@ -453,9 +469,9 @@ Definition get_tm_env {ty_env : TypeMapping} (env : environment ty_env) :=
     | GEnv tm_env _ _ _ _=> tm_env
     end.
 
-Definition get_str_env {ty_env : TypeMapping} (env : environment ty_env) :=
+Definition get_fields {ty_env : TypeMapping} (env : environment ty_env) :=
     match env with
-    | GEnv _ str_env _ _ _ => str_env
+    | GEnv _ fields _ _ _ => fields
     end.
 
 Definition get_func_env {ty_env : TypeMapping} (env : environment ty_env) :=
@@ -485,8 +501,8 @@ Definition term_mapping_update {ty_env : TypeMapping} (env : TermMapping ty_env)
 
 Definition term_mapping_update_env {ty_env : TypeMapping} (env : environment ty_env) (n ty : Z) (v : tylookup ty_env ty) :=
     match env with
-    | GEnv tm_env str_env func_env pred_env prop_env =>
-        GEnv ty_env (term_mapping_update tm_env n ty v) str_env func_env pred_env prop_env
+    | GEnv tm_env fields func_env pred_env prop_env =>
+        GEnv ty_env (term_mapping_update tm_env n ty v) fields func_env pred_env prop_env
     end.
 
 Definition string_mapping_update (env : StringMapping) (n : Z) (v : string) :=
@@ -725,7 +741,8 @@ Inductive Ctype : Type :=
 Inductive Wexpr : Z -> Type :=
 | EVar (x : Z) (ty : Z) : Wexpr ty
 | EConstZ (val : Z) : Wexpr 0
-| EField (addr : Wexpr 0) (struct_id field_id : Z) : Wexpr 0
+| EField (addr : Wexpr 0) (struct_id field_id : Z)
+         (declared : declared_field struct_id field_id) : Wexpr 0
 | EFunc (f : Z) (sig : WFuncSig) (args : Induct.dlist Z Wexpr (get_func_sig_args sig)) : Wexpr (get_func_sig_ret sig)
 .
 
@@ -734,7 +751,8 @@ Definition wexpr_ind
     (Q : forall l, Induct.dlist Z Wexpr l -> Prop)
     (H_EVar : forall x ty, P ty (EVar x ty))
     (H_EConstZ : forall val, P 0%Z (EConstZ val))
-    (H_EField : forall addr struct_id field_id, P 0%Z addr -> P 0%Z (EField addr struct_id field_id))
+    (H_EField : forall addr struct_id field_id declared,
+        P 0%Z addr -> P 0%Z (EField addr struct_id field_id declared))
     (H_EFunc : forall f sig args, Q _ args -> P _ (EFunc f sig args))
     (H_dnil : Q _ (Induct.dnil _ _))
     (H_dcons : forall x xs Px Pxs, P x Px -> Q xs Pxs -> Q _ (Induct.dcons _ _ x Px xs Pxs)) :
@@ -743,8 +761,8 @@ Definition wexpr_ind
     match e as e0 in Wexpr ty0 return P ty0 e0 with
     | EVar x ty => H_EVar x ty
     | EConstZ val => H_EConstZ val
-    | EField addr struct_id field_id =>
-        H_EField addr struct_id field_id (wexpr_ind 0%Z addr)
+    | EField addr struct_id field_id declared =>
+        H_EField addr struct_id field_id declared (wexpr_ind 0%Z addr)
     | EFunc f sig args =>
         H_EFunc f sig args
             ((fix dlist_ind l d : Q l d :=
@@ -832,7 +850,10 @@ Fixpoint wexpr_denote (ty : Z) (e : Wexpr ty)
     dependent destruction e.
     - exact ((get_tm_env env) x ty).
     - exact val.
-    - exact (field_address (wexpr_denote 0%Z e ty_env env) ((get_str_env env) struct_id) ((get_str_env env) field_id)).
+    - exact (let fields := get_fields env in
+             let base := wexpr_denote 0%Z e ty_env env in
+             @field_address (field_program fields) Arch32.pointer_model base
+               (record_type fields struct_id) (field_name fields field_id)).
     - exact (((get_func_env env) f sig) (Induct.dmap (fun a x => wexpr_denote _ x ty_env env) args)).
 Defined.
 
@@ -984,7 +1005,7 @@ Fixpoint wexpr_eqb (ty1 ty2 : Z) (e1 : Wexpr ty1) (e2 : Wexpr ty2) : bool :=
     match e1, e2 with
     | EVar x1 ty1, EVar x2 ty2 => Z.eqb x1 x2
     | EConstZ val1, EConstZ val2 => Z.eqb val1 val2
-    | EField addr1 struct_id1 field_id1, EField addr2 struct_id2 field_id2 =>
+    | EField addr1 struct_id1 field_id1 _, EField addr2 struct_id2 field_id2 _ =>
         Z.eqb struct_id1 struct_id2 && Z.eqb field_id1 field_id2 && wexpr_eqb 0 0 addr1 addr2
     | EFunc f1 sig1 args1, EFunc f2 sig2 args2 =>
         Z.eqb f1 f2 && wfunc_sig_eqb sig1 sig2 &&
@@ -1120,7 +1141,7 @@ Lemma wexpr_eqb_true :
         apply Z.eqb_eq in H1.
         subst.
         rewrite <- Eqdep.EqdepTheory.eq_rect_eq.
-        reflexivity.
+        f_equal; apply proof_irrelevance.
       + apply andb_true_iff in H; destruct H; discriminate.
     - intros.
       destruct e2; simpl in H; try discriminate.
@@ -1445,7 +1466,7 @@ Fixpoint not_appear_free_expr ty (e : Wexpr ty) (x : VarType) : bool :=
     match e with
     | EVar y ty' => negb (var_type_eqb x (y, ty'))
     | EConstZ _ => true
-    | EField addr _ _ => not_appear_free_expr _ addr x
+    | EField addr _ _ _ => not_appear_free_expr _ addr x
     | EFunc _ _ args =>
         (fix not_appear_free_dlist l (dl : Induct.dlist Z Wexpr l) : bool :=
             match dl with
@@ -1929,7 +1950,7 @@ Definition not_appear_free_exists_cons :
     rewrite andb_assoc.
     reflexivity.
 Qed.
-    
+
 Definition not_appear_free_exists_equiv :
     forall t x,
         not_appear_free_exists t x = true ->
@@ -2246,7 +2267,7 @@ Fixpoint get_var_list_expr ty (e : Wexpr ty) : VarList :=
     match e with
     | EVar x ty => cons (x, ty) nil
     | EConstZ val => nil
-    | EField addr _ _ => get_var_list_expr _ addr
+    | EField addr _ _ _ => get_var_list_expr _ addr
     | EFunc _ _ args =>
         (fix get_var_list_dlist l (dl : Induct.dlist Z Wexpr l) : VarList :=
             match dl with
@@ -2964,7 +2985,7 @@ Definition rc_denote_pre_atom fl p P p' P' cont ty_env (env : environment ty_env
     ps_term_denote (p, P) _ env |--
         var_list_exists_denote fl ty_env env
         (fun ty_env env => ps_term_denote (p', P') _ env ** (cont ty_env env)).
-        
+
 (* Lemma rc_denote_pre_atom_equiv :
     forall p P p' P' x,
         not_appear_free_ps_term (p ++ p', P ++ P') x = true ->
@@ -3218,7 +3239,7 @@ Lemma var_list_merge_comm :
         simpl; rewrite var_list_insert_eq; try assumption.
         apply IHl1; try auto; try solve [repeat (constructor; auto)].
         inversion H; auto.
-      + rewrite var_list_merge_cons_l; try auto; try solve [repeat (constructor; auto)]. 
+      + rewrite var_list_merge_cons_l; try auto; try solve [repeat (constructor; auto)].
         simpl; rewrite var_list_insert_neq; try assumption.
         rewrite var_list_merge_cons_l; try auto; try solve [repeat (constructor; auto)].
         rewrite IHl1.
@@ -3293,7 +3314,7 @@ Qed.
 Definition ProvableRC (r : RamificationCondition) ty_env env : Prop := rc_denote r ty_env env.
 
 Definition sc_denote (sc : PropTerm) (context : PSTerm) ty_env (env : environment ty_env) : Prop :=
-    var_list_forall_denote 
+    var_list_forall_denote
         (var_list_merge (get_var_list_prop_term sc) (get_var_list_ps_term context))
         _ env (fun ty_env env => ps_term_denote context _ env |-- prop_term_denote sc _ env).
 
@@ -4026,7 +4047,7 @@ Fixpoint check_right_exists_add (T : ExistsTerm) (ops : list Operation) : bool :
 Lemma apply_operation_keep_var_list :
     forall op T1 T2,
         apply_operation op (Some T1) = Some T2 ->
-        exists a' b', 
+        exists a' b',
         a' ++ get_var_list_forall T1 = get_var_list_forall T2 /\
         b' ++ get_post_var_list T1 = get_post_var_list T2.
     intros; destruct op;
@@ -4186,7 +4207,7 @@ Lemma var_list_all_denote_entail :
       rewrite term_mapping_update_lookup in H.
       apply H.
 Qed.
-    
+
 (* Lemma rc_denote_entail :
     forall sc a b c d A B C D ty_env (env : environment ty_env),
         rc_denote (RC sc a b c d A B C D) _ env ->
@@ -4509,7 +4530,7 @@ Qed. *)
 Fixpoint instantiate_wexpr ty (e : Wexpr ty) (x ty' : Z) (v : Wexpr ty') : Wexpr ty :=
     match e as e0 in Wexpr ty0 return Wexpr ty0 with
     | EVar a ty'' => match Z.eq_dec a x with
-                     | left _ => 
+                     | left _ =>
                        match Z.eq_dec ty' ty'' with
                        | left H => eq_rect _ _ v _ H
                        | right _ => EVar a ty''
@@ -4517,7 +4538,7 @@ Fixpoint instantiate_wexpr ty (e : Wexpr ty) (x ty' : Z) (v : Wexpr ty') : Wexpr
                      | right _ => EVar a ty''
                      end
     | EConstZ val => EConstZ val
-    | EField e' a b => EField (instantiate_wexpr _ e' x ty' v) a b
+    | EField e' a b declared => EField (instantiate_wexpr _ e' x ty' v) a b declared
     | EFunc f sig args =>
         EFunc f sig ((fix instantiate_dlist l (dl : Induct.dlist Z Wexpr l) (x ty' : Z) (v : Wexpr ty') : Induct.dlist Z Wexpr l :=
             match dl as dl0 in Induct.dlist _ _ l0 return Induct.dlist Z Wexpr l0 with
@@ -4534,7 +4555,7 @@ Fixpoint instantiate_dlist l (dl : Induct.dlist Z Wexpr l) (x ty : Z) (v : Wexpr
 
 Lemma wexpr_denote_instantiate_equiv :
     forall ty (e : Wexpr ty) x ty' v ty_env env,
-        wexpr_denote _ (instantiate_wexpr _ e x ty' v) ty_env env = 
+        wexpr_denote _ (instantiate_wexpr _ e x ty' v) ty_env env =
         wexpr_denote _ e _ (term_mapping_update_env env x ty' (wexpr_denote _ v ty_env env)).
     pose (Q := (fun l (dl : Induct.dlist _ _ l) => forall x ty' v ty_env env,
         Induct.dmap (fun ty e => wexpr_denote ty e ty_env env) (instantiate_dlist _ dl x ty' v) =
@@ -4739,7 +4760,7 @@ Lemma exists_term_denote_perm :
       apply IHPermutation.
     - intros; destruct x; destruct y; destruct env; simpl.
       destruct (Z.eq_dec z1 z); subst.
-      2:{ 
+      2:{
         Intros v1 v2;
         Exists v2 v1;
         rewrite term_mapping_update_swap; [ reflexivity | left; assumption].
@@ -4809,3 +4830,5 @@ Lemma instantiate_sound :
       rewrite Heqb.
       reflexivity.
 Qed.
+
+End CheckedFields.

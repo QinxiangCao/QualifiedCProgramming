@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.ptr_array2_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -18,8 +20,7 @@ open scoped SimpleC.SL.SAC
 local instance ptr_array2StrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
 
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+private noncomputable abbrev proofRules : AggregateRules := naive_C_Rules
 
 theorem ptr_array2_strategy1_correctness : SimpleC.EE.QCP_demos_LLM.generated.ptr_array2_strategy_goal.ptr_array2_strategy1 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.ptr_array2_strategy_goal.ptr_array2_strategy1

@@ -5,6 +5,9 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 set_option maxHeartbeats 500000
 set_option maxRecDepth 3000

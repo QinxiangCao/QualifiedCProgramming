@@ -1,12 +1,20 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.convex_hull Require Import andrew_monotone_chain_c_program.
 From SimpleC.EE.Applications_human.convex_hull Require Import andrew_monotone_chain_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.convex_hull Require Import andrew_monotone_chain_c_program_spec.
+Import andrew_monotone_chain_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.convex_hull.convex_hull_lib.
 Require Import SimpleC.EE.QCP_demos_LLM.sll_merge_rel_lib.
 Local Open Scope monad.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap relations.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_cmp_xy_safety_wit_1 : cmp_xy_safety_wit_1.
 Proof. Admitted.

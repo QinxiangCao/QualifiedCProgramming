@@ -1,7 +1,7 @@
 #include "hash_table.h"
 
 /*@ Import Coq From SimpleC.EE.Applications_human.hash_table Require Import hash_table_int_lib */
-/*@ Extern Coq (ht_int_map : Z -> (Z -> option Z) -> Assertion) */
+/*@ Extern (ht_int_map : Z -> (Z -> option Z) -> Assertion) */
 
 void ht_init(struct hashtbl *h, uint capacity, ht_hash_fn hash,
              ht_equal_fn equal, ht_free_fn key_free, ht_free_fn value_free)

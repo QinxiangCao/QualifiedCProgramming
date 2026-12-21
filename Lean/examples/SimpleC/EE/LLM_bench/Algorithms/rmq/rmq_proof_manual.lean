@@ -1,17 +1,24 @@
 import SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_goal
-import SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_auto
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 2000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.rmq.rmq_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open rmq_goal rmq_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+
+theorem proof_of_build_safety_wit_28 : build_safety_wit_28 := by
+  LLM_pre_process (omega)
+  have hp := Power2_pos j (by omega)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 
 

@@ -1,34 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.max_sum_increasing_sequence Require Import max_sum_increasing_sequence_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.max_sum_increasing_sequence Require Import max_sum_increasing_sequence_c_program_spec.
+Import max_sum_increasing_sequence_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.max_sum_increasing_sequence.max_sum_increasing_sequence_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module maxSumIncreasingSequence.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as nums), (_ as numsSize)) =>
-  (“ (1 <= numsSize) ”
-  &&  “ (numsSize <= 100000) ”
-  &&  “ (((@Zlength Z) (l)) = numsSize) ”
-  &&  “ ((@Forall Z) (Z.le (1)) l ) ”
-  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
-  &&  (IntArray.full nums numsSize l )))
-  (fun '((_ as nums), (_ as numsSize)) retval =>
-  (“ (MSISMaximum l retval ) ”
-  &&  (IntArray.full nums numsSize l )))
-  F.
-End maxSumIncreasingSequence.
-End Specs.
-
-Module FnPtrSpec.
-Module maxSumIncreasingSequence.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "maxSumIncreasingSequence" ) ) Specs.maxSumIncreasingSequence.default.
-End maxSumIncreasingSequence.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function maxSumIncreasingSequence -----*)
 

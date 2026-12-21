@@ -13,6 +13,7 @@ unbundle qcp_c_notation
 unbundle qcp_typed_store
 
 lemma proof_of_array2_char_strategy1 [array2_char_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_char_strategy1"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   apply pureIntros_without_rename
   subgoal premises H for sj sm si sn p rows d
@@ -33,8 +34,7 @@ lemma proof_of_array2_char_strategy1 [array2_char_strategy_goal_vc_proofs, qcp_s
           apply (sep_apply rule: CharArray2.full_split_to_missing_i[OF bi])
           apply (simp only: CharArray2.row_addr_def StoreCharAsElement_Internal.sizeA_def row mult.assoc mult.commute mult.left_commute)
           apply (sep_apply rule: CharArray.full_split_to_missing_i[OF bj, where d=0])
-          apply (unfold StoreCharAsElement_Internal.storeA_def Array2Lib_Operations_Internal.row_addr_def)
-          apply (simp only: algebra_simps)
+
           apply normalize
           apply cancel
           apply cancel
@@ -51,6 +51,7 @@ lemma proof_of_array2_char_strategy1 [array2_char_strategy_goal_vc_proofs, qcp_s
   done
 
 lemma proof_of_array2_char_strategy6 [array2_char_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_char_strategy6"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   apply pureIntros_without_rename
   subgoal premises H for sj sm si sn p rows d
@@ -71,8 +72,7 @@ lemma proof_of_array2_char_strategy6 [array2_char_strategy_goal_vc_proofs, qcp_s
           apply (sep_apply rule: CharArray2.full_split_to_missing_i[OF bi])
           apply (simp only: CharArray2.row_addr_def StoreCharAsElement_Internal.sizeA_def row mult.assoc mult.commute mult.left_commute)
           apply (sep_apply rule: CharArray.full_split_to_missing_i[OF bj, where d=0])
-          apply (unfold StoreCharAsElement_Internal.storeA_def Array2Lib_Operations_Internal.row_addr_def)
-          apply (simp only: algebra_simps)
+
           apply normalize
           apply cancel
           apply cancel
@@ -89,6 +89,7 @@ lemma proof_of_array2_char_strategy6 [array2_char_strategy_goal_vc_proofs, qcp_s
   done
 
 lemma proof_of_array2_char_strategy7 [array2_char_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_char_strategy7"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   apply pureIntros_without_rename
   subgoal premises H for sw sm sn si sj p rows d
@@ -110,8 +111,7 @@ lemma proof_of_array2_char_strategy7 [array2_char_strategy_goal_vc_proofs, qcp_s
           apply (sep_apply rule: CharArray2.full_split_to_missing_i[OF bi])
           apply (simp only: CharArray2.row_addr_def StoreCharAsElement_Internal.sizeA_def row sw mult.assoc mult.commute mult.left_commute)
           apply (sep_apply rule: CharArray.full_split_to_missing_i[OF bj, where d=0])
-          apply (unfold StoreCharAsElement_Internal.storeA_def Array2Lib_Operations_Internal.row_addr_def)
-          apply (simp only: algebra_simps)
+
           apply normalize
           apply cancel
           apply cancel
@@ -146,6 +146,7 @@ lemma proof_of_array2_char_strategy5 [array2_char_strategy_goal_vc_proofs, qcp_s
   done
 
 lemma proof_of_array2_char_strategy2 [array2_char_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_char_strategy2"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   apply pureIntros_without_rename
   subgoal premises H for si sn sm p rows d
@@ -167,6 +168,7 @@ lemma proof_of_array2_char_strategy2 [array2_char_strategy_goal_vc_proofs, qcp_s
   done
 
 lemma proof_of_array2_char_strategy8 [array2_char_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_char_strategy8"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   apply pureIntros_without_rename
   subgoal premises H for sw sm sn si p rows d
@@ -189,6 +191,7 @@ lemma proof_of_array2_char_strategy8 [array2_char_strategy_goal_vc_proofs, qcp_s
   done
 
 lemma proof_of_array2_char_strategy9 [array2_char_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_char_strategy9"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   apply pureIntros_without_rename
   subgoal premises H for si sn sm p rows d

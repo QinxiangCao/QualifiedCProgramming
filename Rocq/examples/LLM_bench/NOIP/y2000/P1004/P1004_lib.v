@@ -33,7 +33,8 @@ Definition GridTableProgress (n : Z) (g values : list Z) (upto : Z) : Prop :=
     ((1<=i /\ 1<=j /\ 1<=x /\ 1<=y /\ i+j=x+y /\ slot<upto) ->
        TwoPathMaximum n g i j x y (Znth slot values 0)).
 
-From Stdlib Require Import Lia Classical_Prop.
+From Stdlib Require Import Lia.
+From Stdlib Require Import Classical_Prop.
 Lemma zero_prefix_write__initialization (l : list Z) t :
   0 <= t -> Forall (Z.eq 0) (sublist 0 t l) ->
   Forall (Z.eq 0) (sublist 0 (t+1) (replace_Znth t 0 l)).
@@ -1464,4 +1465,324 @@ Lemma forall_Znth_default__second_add_safety_b :
 Proof.
   intros P l d i H Hd. unfold Znth.
   generalize (Z.to_nat i). induction H; intros k; destruct k; simpl; auto.
+Qed.
+
+(* Ignore the padding after column n in each physical row of width nine. *)
+Definition GridEntries (n : Z) (rows : list (list Z)) : list Z :=
+  map (fun z => Znth (z mod n) (Znth (z / n) rows []) 0) (Zrange 0 (n*n)).
+
+(* Valid states preceding the cursor contain the mathematical optimum for
+   the corresponding endpoints. Other cells may still contain entry data. *)
+Definition GridDiagonalProgress (n : Z) (g : list Z)
+    (table : list (list (list Z))) (step first second : Z) : Prop :=
+  forall rank a b,
+    2 <= rank <= 2*n -> 1 <= a <= n -> 1 <= rank-a <= n ->
+    1 <= b <= n -> 1 <= rank-b <= n ->
+    (rank < step \/ rank = step /\ (a < first \/ a = first /\ b < second)) ->
+    let value := Znth b (Znth a (Znth rank table []) []) 0 in
+    0 <= value <= 60 * (rank-1) /\
+    TwoPathMaximum n g a (rank-a) b (rank-b) value.
+
+(* A missing endpoint contributes zero to the predecessor maximum. These
+   indices are interpreted on the specified earlier diagonal. *)
+Definition GridPreviousValue (table : list (list (list Z))) (rank a b : Z) : Z :=
+  if andb (andb (0 <? a) (a <? rank)) (andb (0 <? b) (b <? rank))
+  then Znth b (Znth a (Znth rank table []) []) 0
+  else 0.
+
+(* Projection preserves lookup at every active row and column. *)
+Lemma grid_entries_at n rows r c :
+  0 < n -> 0 <= r < n -> 0 <= c < n ->
+  Znth (r*n+c) (GridEntries n rows) 0 = Znth c (Znth r rows []) 0.
+Proof.
+  intros Hn Hr Hc.
+  assert (Hlen : forall count low,
+      length (Zrange_aux low count) = count).
+  { induction count; intros; simpl; [reflexivity | rewrite IHcount; reflexivity]. }
+  assert (Hnth : forall count low i, (i < count)%nat ->
+      nth i (Zrange_aux low count) 0 = low + Z.of_nat i).
+  { induction count as [|count IH]; intros low [|i] Hi; simpl in *; try lia.
+    rewrite IH by lia. lia. }
+  assert (Hidx : 0 <= r*n+c < n*n) by nia.
+  unfold GridEntries.
+  rewrite (Znth_map _ _ _ 0 0).
+  - assert (Hlookup : Znth (r*n+c) (Zrange 0 (n*n)) 0 = r*n+c).
+    { unfold Znth, Zrange. rewrite Z.sub_0_r, Hnth; lia. }
+    rewrite Hlookup.
+    replace (r*n+c) with (c+r*n) by ring.
+    rewrite Z.div_add, Z.mod_add by lia.
+    rewrite Z.div_small, Z.mod_small by lia.
+    now rewrite Z.add_0_l.
+  - unfold Zrange. rewrite Zlength_correct, Hlen. lia.
+Qed.
+
+
+From Stdlib Require Import Bool.Bool.
+Lemma grid_previous_bound__cell_transition n g table step first second a b :
+  2 <= step <= 2*n ->
+  0 <= a <= n -> 0 <= step-1-a <= n ->
+  0 <= b <= n -> 0 <= step-1-b <= n ->
+  GridDiagonalProgress n g table step first second ->
+  (0 <= GridPreviousValue table (step-1) a b <= 60*(step-2)) /\
+  (1 <= a /\ 1 <= step-1-a /\ 1 <= b /\ 1 <= step-1-b ->
+    TwoPathMaximum n g a (step-1-a) b (step-1-b)
+      (GridPreviousValue table (step-1) a b)) /\
+  (~ (1 <= a /\ 1 <= step-1-a /\ 1 <= b /\ 1 <= step-1-b) ->
+    GridPreviousValue table (step-1) a b = 0).
+Proof.
+  intros Hstep Ha Hca Hb Hcb Hprogress.
+  unfold GridPreviousValue.
+  destruct (andb (andb (0 <? a) (a <? step-1))
+                 (andb (0 <? b) (b <? step-1))) eqn:Hguard.
+  - repeat rewrite Bool.andb_true_iff in Hguard.
+    destruct Hguard as [[Ha0 Hca0] [Hb0 Hcb0]].
+    apply Z.ltb_lt in Ha0, Hca0, Hb0, Hcb0.
+    specialize (Hprogress (step-1) a b ltac:(lia) ltac:(lia)
+      ltac:(lia) ltac:(lia) ltac:(lia) ltac:(left; lia)).
+    replace (step-2) with (step-1-1) by lia.
+    split; [exact (proj1 Hprogress) | split; [intros _; exact (proj2 Hprogress) |]].
+    intros Hbad. exfalso. apply Hbad. repeat split; lia.
+  - split; [lia | split; [|intros _; reflexivity]].
+    intros (Ha0 & Hca0 & Hb0 & Hcb0).
+    assert (Hyes : andb (andb (0 <? a) (a <? step-1))
+                        (andb (0 <? b) (b <? step-1)) = true).
+    { repeat rewrite Bool.andb_true_iff. repeat split; apply Z.ltb_lt; lia. }
+    congruence.
+Qed.
+Lemma grid_diagonal_write__cell_transition n g table step first second best :
+  1 <= n <= 9 ->
+  2 <= step <= 2*n ->
+  1 <= first <= n -> 1 <= step-first <= n ->
+  1 <= second <= n -> 1 <= step-second <= n ->
+  Zlength table = 2*n+1 ->
+  Zlength (Znth step table []) = 10 ->
+  Zlength (Znth first (Znth step table []) []) = 10 ->
+  0 <= Znth ((first-1)*n+(step-first)-1) g 0 <= 30 ->
+  0 <= Znth ((second-1)*n+(step-second)-1) g 0 <= 30 ->
+  best =
+    Z.max (Z.max (Z.max (GridPreviousValue table (step-1) (first-1) (second-1))
+                       (GridPreviousValue table (step-1) (first-1) second))
+                 (GridPreviousValue table (step-1) first (second-1)))
+          (GridPreviousValue table (step-1) first second) ->
+  GridDiagonalProgress n g table step first second ->
+  GridDiagonalProgress n g
+    (replace_Znth step
+      (replace_Znth first
+        (replace_Znth second
+          (best + Znth ((first-1)*n+(step-first)-1) g 0 +
+           (if Z.eq_dec first second then 0
+            else Znth ((second-1)*n+(step-second)-1) g 0))
+          (Znth first (Znth step table []) []))
+        (Znth step table [])) table)
+    step first (second+1).
+Proof.
+  intros Hn Hstep Hfirst Hfc Hsecond Hsc Htab Hplane Hrow Hscore1 Hscore2 Hbest Hprogress.
+  pose (f := fun a (_ : Z) b (_ : Z) => GridPreviousValue table (step-1) a b).
+  pose (C := fun a b c d : Z =>
+    ((a=first-1 /\ b=step-first) \/ (a=first /\ b=step-first-1)) /\
+    ((c=second-1 /\ d=step-second) \/ (c=second /\ d=step-second-1))).
+  assert (Hpred : forall a b c d, C a b c d ->
+    (0 <= f a b c d <= 60*(step-2)) /\
+    ((1<=a /\ 1<=b /\ 1<=c /\ 1<=d) ->
+      TwoPathMaximum n g a b c d (f a b c d)) /\
+    (~ (1<=a /\ 1<=b /\ 1<=c /\ 1<=d) -> f a b c d = 0)).
+  { intros a b c d HC.
+    assert (Hb : b = step-1-a) by (unfold C in HC; intuition lia).
+    assert (Hd : d = step-1-c) by (unfold C in HC; intuition lia).
+    subst b d. unfold f.
+    apply (grid_previous_bound__cell_transition n g table step first second);
+      try assumption; unfold C in HC; intuition lia. }
+  assert (HC1 : C (first-1) (step-first) (second-1) (step-second)) by (unfold C; auto).
+  assert (HC2 : C (first-1) (step-first) second (step-second-1)) by (unfold C; auto).
+  assert (HC3 : C first (step-first-1) (second-1) (step-second)) by (unfold C; auto).
+  assert (HC4 : C first (step-first-1) second (step-second-1)) by (unfold C; auto).
+  assert (Hmax : forall a b c d, C a b c d -> f a b c d <= best).
+  { intros a b c d HC. unfold C in HC.
+    destruct HC as [[(->&->)|(->&->)] [(->&->)|(->&->)]];
+      unfold f; rewrite Hbest.
+    - eapply Z.le_trans; [|apply Z.le_max_l].
+      eapply Z.le_trans; [|apply Z.le_max_l]. apply Z.le_max_l.
+    - eapply Z.le_trans; [|apply Z.le_max_l].
+      eapply Z.le_trans; [|apply Z.le_max_l]. apply Z.le_max_r.
+    - eapply Z.le_trans; [|apply Z.le_max_l]. apply Z.le_max_r.
+    - apply Z.le_max_r. }
+  assert (HB : 0 <= best <= 60*(step-2)).
+  { pose proof (proj1 (Hpred _ _ _ _ HC1)) as H1.
+    pose proof (proj1 (Hpred _ _ _ _ HC2)) as H2.
+    pose proof (proj1 (Hpred _ _ _ _ HC3)) as H3.
+    pose proof (proj1 (Hpred _ _ _ _ HC4)) as H4.
+    split.
+    - eapply Z.le_trans; [exact (proj1 H1)|exact (Hmax _ _ _ _ HC1)].
+    - rewrite Hbest. repeat apply Z.max_lub.
+      + exact (proj2 H1).
+      + exact (proj2 H2).
+      + exact (proj2 H3).
+      + exact (proj2 H4). }
+  assert (Hnew : TwoPathMaximum n g first (step-first) second (step-second)
+      (best + Znth ((first-1)*n+(step-first)-1) g 0 +
+       (if Z.eq_dec first second then 0
+        else Znth ((second-1)*n+(step-second)-1) g 0))).
+  { apply (four_predecessor_recurrence__synchronized_transitions
+      n g first (step-first) second (step-second) f best);
+      try lia.
+    - intros a b c d HC. exact (proj1 (proj1 (Hpred a b c d HC))).
+    - exact Hmax.
+    - rewrite Hbest.
+      match goal with |- context [Z.max (Z.max (Z.max ?v1 ?v2) ?v3) ?v4] =>
+        destruct (Z.max_dec (Z.max (Z.max v1 v2) v3) v4) as [E|E]; rewrite E;
+        [destruct (Z.max_dec (Z.max v1 v2) v3) as [E'|E']; rewrite E';
+         [destruct (Z.max_dec v1 v2) as [E''|E'']; rewrite E''|] |]
+      end.
+      + exists (first-1), (step-first), (second-1), (step-second). split; [exact HC1|reflexivity].
+      + exists (first-1), (step-first), second, (step-second-1). split; [exact HC2|reflexivity].
+      + exists first, (step-first-1), (second-1), (step-second). split; [exact HC3|reflexivity].
+      + exists first, (step-first-1), second, (step-second-1). split; [exact HC4|reflexivity].
+    - intros a b c d HC. exact (proj1 (proj2 (Hpred a b c d HC))).
+    - intros a b c d HC. exact (proj2 (proj2 (Hpred a b c d HC))). }
+  intros rank a b Hrank Ha Hca Hb Hcb Hcursor.
+  cbn zeta.
+  destruct (Z.eq_dec rank step) as [->|Hrank_ne].
+  - rewrite Znth_replace_Znth_Same by lia.
+    destruct (Z.eq_dec a first) as [->|Ha_ne].
+    + rewrite Znth_replace_Znth_Same by lia.
+      destruct (Z.eq_dec b second) as [->|Hb_ne].
+      * rewrite Znth_replace_Znth_Same by lia.
+        split; [destruct (Z.eq_dec first second); lia | exact Hnew].
+      * rewrite Znth_replace_Znth_Diff by lia.
+        apply Hprogress; try assumption; lia.
+    + rewrite Znth_replace_Znth_Diff by lia.
+      apply Hprogress; try assumption; lia.
+  - rewrite Znth_replace_Znth_Diff by lia.
+    apply Hprogress; try assumption; lia.
+Qed.
+Lemma previous_nonnegative__candidate_second n g table step first second rank a b :
+  GridDiagonalProgress n g table step first second ->
+  1 <= rank -> rank < step -> rank <= 2*n ->
+  a <= n -> rank-a <= n -> b <= n -> rank-b <= n ->
+  0 <= GridPreviousValue table rank a b.
+Proof.
+  intros Hprogress Hr Hstep Hupper Ha Hac Hb Hbc.
+  unfold GridPreviousValue.
+  destruct (0 <? a) eqn:Ea, (a <? rank) eqn:Eac,
+    (0 <? b) eqn:Eb, (b <? rank) eqn:Ebc; simpl; try lia.
+  apply Z.ltb_lt in Ea, Eac, Eb, Ebc.
+  specialize (Hprogress rank a b ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(lia)).
+  simpl in Hprogress. lia.
+Qed.
+Lemma previous_skipped__candidate_second table rank a b :
+  a <= 0 \/ rank <= b -> GridPreviousValue table rank a b = 0.
+Proof.
+  intros [Ha | Hb]; unfold GridPreviousValue.
+  - rewrite (proj2 (Z.ltb_ge 0 a) Ha). reflexivity.
+  - rewrite (proj2 (Z.ltb_ge b rank) Hb). destruct (0 <? a), (a <? rank), (0 <? b); reflexivity.
+Qed.
+Lemma grid_previous_read__candidate_third table rank a b :
+  0 < a < rank -> 0 < b < rank ->
+  GridPreviousValue table rank a b = Znth b (Znth a (Znth rank table nil) nil) 0.
+Proof.
+  intros [Ha Har] [Hb Hbr]. unfold GridPreviousValue.
+  rewrite (proj2 (Z.ltb_lt 0 a) Ha), (proj2 (Z.ltb_lt a rank) Har),
+    (proj2 (Z.ltb_lt 0 b) Hb), (proj2 (Z.ltb_lt b rank) Hbr).
+  reflexivity.
+Qed.
+Lemma grid_first_previous_nonnegative__candidate_third n g table step first second :
+  GridDiagonalProgress n g table step first second ->
+  2 <= step <= 2*n ->
+  1 <= first <= n -> 1 <= second <= n ->
+  1 <= step-first <= n -> 1 <= step-second <= n ->
+  0 <= GridPreviousValue table (step-1) (first-1) (second-1).
+Proof.
+  intros Hprog Hstep Hfirst Hsecond Hfc Hsc.
+  destruct (Z_le_gt_dec first 1) as [Hfirst0 | Hfirst1].
+  { unfold GridPreviousValue.
+    rewrite (proj2 (Z.ltb_ge 0 (first-1))) by lia. cbn [andb]. lia. }
+  destruct (Z_le_gt_dec second 1) as [Hsecond0 | Hsecond1].
+  { unfold GridPreviousValue.
+    rewrite (proj2 (Z.ltb_ge 0 (second-1))) by lia.
+    destruct (0 <? first-1), (first-1 <? step-1); cbn [andb]; lia. }
+  rewrite grid_previous_read__candidate_third by lia.
+  specialize (Hprog (step-1) (first-1) (second-1)
+    ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(left; lia)).
+  cbn zeta in Hprog. exact (proj1 (proj1 Hprog)).
+Qed.
+Lemma grid_third_observed_le__candidate_third
+    (table : list (list (list Z))) (dplane : list (list Z)) (drow : list Z)
+    rank a b best :
+  0 < rank -> 0 < a < rank -> 0 < b < rank -> 0 <= best ->
+  Znth b (Znth a (Znth rank table dplane) drow) 0 <= best ->
+  GridPreviousValue table rank a b <= best.
+Proof.
+  intros Hrank Ha Hb Hbest Hobs.
+  rewrite grid_previous_read__candidate_third by assumption.
+  destruct (Z_lt_ge_dec rank (Zlength table)) as [Hin | Hout].
+  - rewrite (Znth_indep table rank dplane nil) in Hobs by lia.
+    destruct (Z_lt_ge_dec a (Zlength (Znth rank table nil))) as [Hrow | Hrow].
+    + rewrite (Znth_indep (Znth rank table nil) a drow nil) in Hobs by lia.
+      exact Hobs.
+    + assert (Hnil : Znth a (Znth rank table nil) nil = nil).
+      { unfold Znth at 1. apply nth_overflow. rewrite Zlength_correct in Hrow. lia. }
+      rewrite Hnil. unfold Znth. destruct (Z.to_nat b); exact Hbest.
+  - assert (Hnil : Znth rank table nil = nil).
+    { unfold Znth. apply nth_overflow. rewrite Zlength_correct in Hout. lia. }
+    rewrite Hnil. unfold Znth. destruct (Z.to_nat a), (Z.to_nat b); exact Hbest.
+Qed.
+Lemma fourth_nonnegative__candidate_fourth n g table step first second a b :
+  GridDiagonalProgress n g table step first second ->
+  2 <= step <= 2*n -> 0 <= a <= n -> 0 <= step-1-a <= n ->
+  0 <= b <= n -> 0 <= step-1-b <= n ->
+  0 <= GridPreviousValue table (step-1) a b.
+Proof.
+  intros H Hstep Ha Hac Hb Hbc.
+  unfold GridPreviousValue.
+  destruct (andb _ _) eqn:E; [|lia].
+  apply Bool.andb_true_iff in E as [Ea Eb].
+  apply Bool.andb_true_iff in Ea as [Ea Eac].
+  apply Bool.andb_true_iff in Eb as [Eb Ebc].
+  apply Z.ltb_lt in Ea, Eac, Eb, Ebc.
+  pose proof (H (step-1) a b ltac:(lia) ltac:(lia) ltac:(lia)
+    ltac:(lia) ltac:(lia) ltac:(left; lia)) as Hr.
+  cbn zeta in Hr. lia.
+Qed.
+Lemma fourth_default_bound__candidate_fourth
+    (table : list (list (list Z))) rank a b
+    (plane_default : list (list Z)) (row_default : list Z) best :
+  0 <= rank -> 0 <= a -> 0 <= b -> 0 <= best ->
+  Znth b (Znth a (Znth rank table plane_default) row_default) 0 <= best ->
+  Znth b (Znth a (Znth rank table []) []) 0 <= best.
+Proof.
+  intros Hr Ha Hb Hbest Hread.
+  destruct (Z_lt_ge_dec rank (Zlength table)) as [Hrank|Hrank].
+  - rewrite (Znth_indep table rank plane_default []) in Hread by lia.
+    destruct (Z_lt_ge_dec a (Zlength (Znth rank table []))) as [Hrow|Hrow].
+    + rewrite (Znth_indep (Znth rank table []) a row_default []) in Hread by lia.
+      exact Hread.
+    + assert (E : Znth a (Znth rank table []) [] = []).
+      { unfold Znth at 1; apply nth_overflow. pose proof (Zlength_correct (Znth rank table [])) as HL.
+        apply Nat2Z.inj_le. rewrite Z2Nat.id by lia. rewrite <- HL. lia. }
+      rewrite E. unfold Znth. destruct (Z.to_nat b); simpl; lia.
+  - assert (E : Znth rank table [] = []).
+    { unfold Znth at 1; apply nth_overflow.
+      pose proof (Zlength_correct table) as HL.
+      apply Nat2Z.inj_le. rewrite Z2Nat.id by lia. rewrite <- HL. lia. }
+    rewrite E. unfold Znth. destruct (Z.to_nat a), (Z.to_nat b); simpl; lia.
+Qed.
+Lemma grid_predecessor_interval__overflow n g table step first second a b :
+  2 <= step <= 2*n ->
+  a <= n -> b <= n -> step-1-a <= n -> step-1-b <= n ->
+  GridDiagonalProgress n g table step first second ->
+  0 <= GridPreviousValue table (step-1) a b <= 60*(step-2).
+Proof.
+  intros Hstep Ha Hb Hca Hcb Hprogress.
+  unfold GridPreviousValue.
+  destruct (andb (andb (Z.ltb 0 a) (Z.ltb a (step-1)))
+                 (andb (Z.ltb 0 b) (Z.ltb b (step-1)))) eqn:Hvalid.
+  - repeat rewrite Bool.andb_true_iff in Hvalid.
+    destruct Hvalid as [[Ha0 Ha1] [Hb0 Hb1]].
+    apply Z.ltb_lt in Ha0, Ha1, Hb0, Hb1.
+    assert (Hrange : 2 <= step-1 <= 2*n) by lia.
+    replace (step-2) with (step-1-1) by lia.
+    exact (proj1 (Hprogress (step-1) a b Hrange
+      ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(left; lia))).
+  - lia.
 Qed.

@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_goal.VC_Correct (programVariables := programVariables) where
   proof_of_gcdll_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_gcdll_safety_wit_1
   proof_of_gcdll_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_gcdll_entail_wit_1
   proof_of_lcm_cap_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_lcm_cap_safety_wit_1
@@ -72,7 +74,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C
   proof_of_solver_safety_wit_49 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_solver_safety_wit_49
   proof_of_solver_safety_wit_50 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_solver_safety_wit_50
   proof_of_solver_safety_wit_51 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_solver_safety_wit_51
-  proof_of_solver_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_manual.proof_of_solver_entail_wit_1
+  proof_of_solver_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_solver_entail_wit_1
   proof_of_solver_entail_wit_9 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_solver_entail_wit_9
   proof_of_solver_return_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_solver_return_wit_1
   proof_of_solver_return_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_proof_auto.proof_of_solver_return_wit_2

@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -26,12 +28,14 @@ private theorem IntArray2_context_eq : proofRules.IntArray2 = naive_C_Rules.IntA
 private theorem IntPtrArray2_context_eq : proofRules.IntPtrArray2 = naive_C_Rules.IntPtrArray2 := rfl
 
 theorem graph_matrix_strategy2_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy2 := by
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 }
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy2
   simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
+  simp only [sizeof_int]
   pureIntros
   subst size
-  have haddr : p+(i*n+j)*sizeof(INT) = p+i*n*sizeof(INT)+j*sizeof(INT) := by ring
+  have haddr (stride : Int) : p+(i*n+j)*stride = p+i*n*stride+j*stride := by ring
   rw [haddr]
   prop_apply (naive_C_Rules.IntArray2.full_Zlength p n n rows)
   pureIntros
@@ -39,8 +43,19 @@ theorem graph_matrix_strategy2_correctness : SimpleC.EE.QCP_demos_LLM.generated.
   rw [Znth_indep rows i [] __default_app1_Z (by omega)]
   change (naive_C_Rules.IntArray.full (p+i*n*sizeof(INT)) n (Znth i rows __default_app1_Z) ** naive_C_Rules.IntArray2.missing_i p i 0 n n rows) |-- _
   sep_apply (naive_C_Rules.IntArray.full_split_to_missing_i (p+i*n*sizeof(INT)) j n (Znth i rows __default_app1_Z) 0 (by omega))
-  all_goals (try cancel; try entailer!; try wand_elim; pureIntros; subst_vars; try cancel; try entailer!)
-  all_goals (try exact fun _ h => h; try assumption)
+  split_pure_spatial
+  · cancel
+    wand_elim
+    pureIntros
+    subst_vars
+    split_pure_spatial
+    · simp only [show SacContext.endian = naive_C_Rules.Endian from rfl,
+        show SacContext.rules = naive_C_Rules.toSeparationLogicSig from rfl]
+      cancel
+    · dump_pre_spatial
+      assumption
+  · dump_pre_spatial
+    assumption
 
 theorem graph_matrix_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy3 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy3
@@ -49,12 +64,14 @@ theorem graph_matrix_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
 
 theorem graph_matrix_strategy4_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy4 := by
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 }
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy4
   simp only [IntArray_context_eq, IntArray2_context_eq, IntPtrArray2_context_eq, GraphMatrixFlat.store_graph, GraphMatrixPtr.store_graph, GraphMatrixPtr.row_rep]
   pre_process_default
+  simp only [sizeof_int]
   pureIntros
   subst w
-  have haddr : p+i*(sizeof(INT)*size) = p+i*size*sizeof(INT) := by ring
+  have haddr (stride : Int) : p+i*(stride*size) = p+i*size*stride := by ring
   rw [haddr]
   prop_apply (naive_C_Rules.IntArray2.full_Zlength p size size rows)
   pureIntros
@@ -62,8 +79,19 @@ theorem graph_matrix_strategy4_correctness : SimpleC.EE.QCP_demos_LLM.generated.
   rw [Znth_indep rows i [] __default_app1_Z (by omega)]
   change (naive_C_Rules.IntArray.full (p+i*size*sizeof(INT)) size (Znth i rows __default_app1_Z) ** naive_C_Rules.IntArray2.missing_i p i 0 size size rows) |-- _
   sep_apply (naive_C_Rules.IntArray.full_split_to_missing_i (p+i*size*sizeof(INT)) j size (Znth i rows __default_app1_Z) 0 (by omega))
-  all_goals (try cancel; try entailer!; try wand_elim; pureIntros; subst_vars; try cancel; try entailer!)
-  all_goals (try exact fun _ h => h; try assumption)
+  split_pure_spatial
+  · cancel
+    wand_elim
+    pureIntros
+    subst_vars
+    split_pure_spatial
+    · simp only [show SacContext.endian = naive_C_Rules.Endian from rfl,
+        show SacContext.rules = naive_C_Rules.toSeparationLogicSig from rfl]
+      cancel
+    · dump_pre_spatial
+      assumption
+  · dump_pre_spatial
+    assumption
 
 theorem graph_matrix_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy6 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.graph_matrix_strategy_goal.graph_matrix_strategy6

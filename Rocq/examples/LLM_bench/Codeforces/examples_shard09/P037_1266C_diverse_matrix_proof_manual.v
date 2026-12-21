@@ -16,16 +16,11 @@ Proof.
   subst rows.
   simpl.
   split_pure_spatial.
-  - unfold IntArray2.mixed_full, IntArray2.mixed_row_store,
-      IntArray2.row_addr, store_array.
-    simpl.
-    rewrite Znth0_cons.
-    replace (m + 0) with m by lia.
-    unfold IntArray2.ElemArray.mixed_full, IntArray.mixed_full.
-    unfold IntArray2.ElemArray.mixedstoreA, IntArray.mixedstoreA.
-    normalize.
-    Intros_p Hone.
-    Intros_p Hnil.
+  - change (IntArray.mixed_full (m + 0) c (StagedConstructionRow 1 c 0 0) **
+      (“ 1 = 1 ” && emp) |--
+      IntArray.mixed_full m c (StagedConstructionRow 1 c 0 0)).
+    rewrite Z.add_0_r.
+    Intros.
     cancel.
   - split_pures; dump_pre_spatial.
     all: try lia.
@@ -107,30 +102,29 @@ Proof.
   - replace (m + ((i - 1) * c + (j - 1)) * sizeof(INT))
       with (m + (i - 1) * c * sizeof(INT) +
         (j - 1) * sizeof(INT)) by ring.
-    fold (IntArray.mixedstoreA
-      (m + (i - 1) * c * sizeof(INT)) (j - 1)
-      (Some ((c + i) * j))).
-    sep_apply_l_atomic (IntArray.mixed_missing_i_merge_to_mixed_full
+    pose proof (IntArray.mixed_missing_i_merge_to_mixed_full
       (m + (i - 1) * c * sizeof(INT)) (j - 1) c
       (Some ((c + i) * j))
-      (Znth (i - 1) rows inhabitant) ltac:(lia)).
+      (Znth (i - 1) rows inhabitant) ltac:(lia)) as Hmerge_cell.
+    change ((m + (i - 1) * c * sizeof(INT) + (j - 1) * sizeof(INT)) # Int |->
+      ((c + i) * j) **
+      IntArray.mixed_missing_i (m + (i - 1) * c * sizeof(INT)) (j - 1) 0 c
+        (Znth (i - 1) rows inhabitant) |--
+      IntArray.mixed_full (m + (i - 1) * c * sizeof(INT)) c
+        (replace_Znth (j - 1) (Some ((c + i) * j))
+          (Znth (i - 1) rows inhabitant))) in Hmerge_cell.
+    sep_apply_l_atomic Hmerge_cell.
     assert (Hrow_addr :
       m + (i - 1) * c * sizeof(INT) =
       IntArray2.row_addr m c (i - 1)) by
         (unfold IntArray2.row_addr; ring).
     rewrite Hrow_addr.
-    unfold IntArray.mixed_full, IntArray.mixedstoreA.
-    fold (IntArray2.ElemArray.mixed_full
-      (IntArray2.row_addr m c (i - 1)) c
-      (replace_Znth (j - 1) (Some ((c + i) * j))
-        (Znth (i - 1) rows inhabitant))).
     pose proof (IntArray2.mixed_missing_i_merge_to_mixed_full
       m (i - 1) r c rows
       (replace_Znth (j - 1) (Some ((c + i) * j))
         (Znth (i - 1) rows inhabitant)) ltac:(lia))
       as Hmerge_outer.
-    unfold IntArray2.ElemArray.mixed_full,
-      IntArray2.ElemArray.mixedstoreA in Hmerge_outer.
+    change IntArray2.ElemArray.mixed_full with IntArray.mixed_full in Hmerge_outer.
     sep_apply_l_atomic Hmerge_outer.
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia; try nia.
@@ -194,18 +188,14 @@ Proof.
       (map (fun j => ConstructionCell 1 c 0 j)
         (ConstructionIndices c))).
   split_pure_spatial.
-  - unfold IntArray2.full, store_array, IntArray2.row_store,
-      IntArray2.row_addr; simpl.
-    replace (m + 0 * c * sizeof(INT)) with m by ring.
+  - change (IntArray.full m c
+      (map (fun j => ConstructionCell 1 c 0 j) (ConstructionIndices c)) |--
+      IntArray.full (m + 0) c
+        (map (fun j => ConstructionCell 1 c 0 j) (ConstructionIndices c)) **
+      (“ 1 = 1 ” && emp)).
+    rewrite Z.add_0_r.
     split_pure_spatial.
-    + replace (m + 0) with m by lia.
-      change (IntArray.full m c
-        (map (fun j => ConstructionCell 1 c 0 j)
-          (ConstructionIndices c)) |--
-        IntArray.full m c
-          (map (fun j => ConstructionCell 1 c 0 j)
-            (ConstructionIndices c))).
-      cancel.
+    + cancel.
     + split_pures; dump_pre_spatial; reflexivity.
   - split_pures; dump_pre_spatial; try reflexivity.
     rewrite <- Hmatrix.

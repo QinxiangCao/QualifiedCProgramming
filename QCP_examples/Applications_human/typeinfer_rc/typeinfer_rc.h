@@ -44,8 +44,8 @@ struct atype
  * the abstract execution (stage 0/1/2 = unify/unify1/unify2). It is NOT just
  * a bound on the current input counters, nor a termination/correctness premise.
  */
-/*@ Extern Coq (TypeFieldSlot :: *) (TypeFieldKey :: *) (TypeTree :: *) (sol :: *) (RcState :: *) (TypeNode :: *) */
-/*@ Extern Coq
+/*@ Extern (TypeFieldSlot :: *) (TypeFieldKey :: *) (TypeTree :: *) (sol :: *) (RcState :: *) (TypeNode :: *) */
+/*@ Extern
     (TVar : Z -> TypeTree) (TAtom : Z -> TypeTree)
     (TArrow : TypeTree -> TypeTree -> TypeTree)
     (TApply : TypeTree -> TypeTree -> TypeTree)

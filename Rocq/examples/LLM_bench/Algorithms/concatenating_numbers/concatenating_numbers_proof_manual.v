@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers Require Import concatenating_numbers_goal.
+From SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers Require Import concatenating_numbers_c_program.
+#[local] Existing Instance concatenating_numbers_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers Require Import concatenating_numbers_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_lib.

@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -26,7 +28,7 @@ private theorem int_bytes (p : Int) :
 private theorem bytes_int (p : Int) (ha : aligned_4 p) :
     naive_C_Rules.UCharArray.full p 4 [0,0,0,0] |-- naive_C_Rules.store_int p 0 := by
   refine naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ (naive_C_Rules.store_int_store_char p 0).2
-  change (naive_C_Rules.store_uchar (p+0) 0 ** (naive_C_Rules.store_uchar (p+1) 0 ** (naive_C_Rules.store_uchar (p+2) 0 ** (naive_C_Rules.store_uchar (p+3) 0 ** (“ ((4:Int)=4) ” && “ (([]:List Int)=[]) ” && emp))))) |-- _
+  change (naive_C_Rules.store_uchar (p+0) 0 ** (naive_C_Rules.store_uchar (p+1) 0 ** (naive_C_Rules.store_uchar (p+2) 0 ** (naive_C_Rules.store_uchar (p+3) 0 ** (“ ((4:Int)=4) ” && emp))))) |-- _
   rw[Int.add_zero]
   sep_apply (naive_C_Rules.store_uchar_cast p 0)
   sep_apply (naive_C_Rules.store_uchar_cast (p+1) 0)
@@ -113,9 +115,8 @@ private theorem zero_int_array (k : Nat) (p : Int) (ha : aligned_4 p) :
     change naive_C_Rules.IntArray.full (p+4) ((k+1:Nat)-1) (List.replicate k 0) |-- _ at ht'
     rw[show ((k+1:Nat):Int)-1=(k:Int) by omega] at ht'
     sep_apply ht'
-    change _ ** naive_C_Rules.store_int p 0 |-- naive_C_Rules.store_int (p+0*4) 0 ** _
-    rw[Int.zero_mul,Int.add_zero]
-    entailer!
+    change _ ** (p # Int |-> 0) |-- (p # Int |-> 0) ** _
+    cancel
 
 
 private theorem zero_int_array_z (n p : Int) (hn : 0≤n) (ha : aligned_4 p) :
@@ -182,6 +183,7 @@ private theorem clear_first (p n:Int) (xs:List Int) (hn:1≤n ∧ n≤105):
       (naive_C_Rules.IntArray.seg_to_undef_seg p 1 n xs) (fun _ hh=>hh)
 
 private noncomputable def canonical_solver_safety_wit_19 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -245,6 +247,7 @@ theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples
   all_goals omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) ,
 forall (__default : (List Int)),
@@ -292,6 +295,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   left
   intro ins xrows n m k x lock __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hsp :
     (naive_C_Rules.IntArray.undef_full ( &( "first" ) ) 105)
@@ -339,6 +343,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -387,6 +392,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   left
   intro ins xrows n m k x lock i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hsp :
     (naive_C_Rules.IntArray.seg lock (0 : Int) (i + 1) (((@repeat_Z Int) ((0 : Int)) (i)) ++ ((0 : Int) :: (@List.nil Int))))
@@ -434,6 +440,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -485,6 +492,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   left
   intro ins xrows n m k x lock i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hie:i=n:=by omega
   have hl:=locks_zero ins (repeat_Z 0 n) (by rw[repeat_length 0 n (by omega),←H10])
@@ -545,6 +553,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨(repeat_Z 0 n),(repeat_Z 0 105),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (j : Int) ,
 forall (__default : (List Int)),
@@ -597,6 +606,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   left
   intro ins xrows n m k x lock locks dead j __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have haextract :
     (naive_C_Rules.IntArray2.full x n 105 xrows)
@@ -668,6 +678,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨locks,dead,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (j : Int) (retval : Int) ,
 forall (__default : (List Int)),
@@ -718,6 +729,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   left
   intro ins xrows n m k x lock locks dead j retval __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hsp :
     (naive_C_Rules.UCharArray.full (( &( "writers" ) ) + ((0 : Int) * sizeof(INT))) (sizeof(INT) * (k + 1)) ((@repeat_Z Int) ((0 : Int)) ((sizeof(INT) * (k + 1)))))
@@ -773,6 +785,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨locks,dead,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (j : Int) ,
 forall (__default : (List Int)),
@@ -829,6 +842,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   left
   intro ins xrows n m k x lock locks dead j __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hsp :
     (naive_C_Rules.IntArray2.full x n 105 xrows)
@@ -887,6 +901,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨locks,dead,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (j : Int) (c : Int) ,
 forall (__default : (List Int)),
@@ -944,6 +959,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   left
   intro ins xrows n m k x lock locks dead j c __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hsp :
     (naive_C_Rules.IntArray.seg ( &( "first" ) ) 1 (c + 1) (((@repeat_Z Int) ((-1)) ((c - 1))) ++ ((-1) :: (@List.nil Int))))
@@ -1004,6 +1020,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨locks,dead,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (j : Int) (c : Int) ,
 forall (__default : (List Int)),
@@ -1081,6 +1098,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   left
   intro ins xrows n m k x lock locks dead j c __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hc:c=k+1:=by omega
   have hs:=direct_initial ins locks j (by omega) H18
@@ -1150,6 +1168,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨locks,dead,(repeat_Z 0 (k+1)),(repeat_Z (-1) k),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -1213,6 +1232,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   left
   intro ins xrows n m k x lock locks dead counts firsts j i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -1297,6 +1317,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -1374,6 +1395,7 @@ theorem proof_of_solver_entail_wit_10_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -1458,6 +1480,7 @@ theorem proof_of_solver_entail_wit_10_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨locks,dead,(replace_Znth (Znth j (Znth i xrows __default) 0) (Znth (Znth j (Znth i xrows __default) 0) counts 0+1) counts),(replace_Znth ((Znth j (Znth i xrows __default) 0)-1) i firsts),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -1535,6 +1558,7 @@ theorem proof_of_solver_entail_wit_10_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -1619,6 +1643,7 @@ theorem proof_of_solver_entail_wit_10_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨locks,dead,(replace_Znth (Znth j (Znth i xrows __default) 0) (Znth (Znth j (Znth i xrows __default) 0) counts 0+1) counts),firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -1678,6 +1703,7 @@ theorem proof_of_solver_entail_wit_10_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -1756,6 +1782,7 @@ theorem proof_of_solver_entail_wit_10_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨locks,dead,counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -1815,6 +1842,7 @@ theorem proof_of_solver_entail_wit_10_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -1899,6 +1927,7 @@ theorem proof_of_solver_entail_wit_10_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨locks,dead,counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -1959,6 +1988,7 @@ theorem proof_of_solver_entail_wit_10_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -2047,6 +2077,7 @@ theorem proof_of_solver_entail_wit_10_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨(replace_Znth i (j+1) locks),dead,counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -2107,6 +2138,7 @@ theorem proof_of_solver_entail_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   left
   intro ins xrows n m k x lock locks dead counts firsts j i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -2185,6 +2217,7 @@ theorem proof_of_solver_entail_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨locks,dead,counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (c : Int) ,
 forall (__default : (List Int)),
@@ -2247,6 +2280,7 @@ theorem proof_of_solver_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   left
   intro ins xrows n m k x lock locks dead counts firsts j c __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hm:=marks_collision ins locks counts dead k (j+1) c (by omega) (by omega) (by omega) H20
   have hsp :
@@ -2315,6 +2349,7 @@ theorem proof_of_solver_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨locks,(replace_Znth c 1 dead),counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_13_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (c : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -2378,6 +2413,7 @@ theorem proof_of_solver_entail_wit_13_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j c i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -2462,6 +2498,7 @@ theorem proof_of_solver_entail_wit_13_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨(replace_Znth i (j+1) locks),dead,counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_13_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (c : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -2523,6 +2560,7 @@ theorem proof_of_solver_entail_wit_13_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j c i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnew:=closure_skip ins locks counts (j+1) c i (by omega) (Or.inl H1) H24
   have hsp :
@@ -2591,6 +2629,7 @@ theorem proof_of_solver_entail_wit_13_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨locks,dead,counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_13_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (c : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -2652,6 +2691,7 @@ theorem proof_of_solver_entail_wit_13_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j c i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -2731,6 +2771,7 @@ theorem proof_of_solver_entail_wit_13_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨locks,dead,counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_14 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (c : Int) ,
 forall (__default : (List Int)),
@@ -2789,6 +2830,7 @@ theorem proof_of_solver_entail_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples
   left
   intro ins xrows n m k x lock locks dead counts firsts j c __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrows:∀r,0≤r ∧ r< n → Zlength (Znth r ins [])=m:=by
     intro r hr
@@ -2864,6 +2906,7 @@ theorem proof_of_solver_entail_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨locks,dead,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_15_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (c : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -2922,6 +2965,7 @@ theorem proof_of_solver_entail_wit_15_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j c i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hie:i=Zlength ins:=by omega
   have hn:=closure_cell_complete ins locks counts (j+1) c (by simpa only[hie] using H23)
@@ -2985,6 +3029,7 @@ theorem proof_of_solver_entail_wit_15_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨locks,dead,counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_15_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (counts : (List Int)) (firsts : (List Int)) (j : Int) (c : Int) ,
 forall (__default : (List Int)),
@@ -3044,6 +3089,7 @@ theorem proof_of_solver_entail_wit_15_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   left
   intro ins xrows n m k x lock locks dead counts firsts j c __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hm:=marks_no_collision ins locks counts dead k (j+1) c (by omega) H20
   have hn:=closure_no_collision ins locks counts (j+1) c (by omega) H21
@@ -3107,6 +3153,7 @@ theorem proof_of_solver_entail_wit_15_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨locks,dead,counts,firsts,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ins : (List (List Int))) (xrows : (List (List Int))) (n : Int) (m : Int) (k : Int) (x : Int) (lock : Int) (locks : (List Int)) (dead : (List Int)) (j : Int) ,
 forall (__default : (List Int)),

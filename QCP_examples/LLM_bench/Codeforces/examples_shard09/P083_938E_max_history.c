@@ -20,18 +20,18 @@
 /*@ Import Lean import AUXLib.MonotonicList */
 /*@ Printing Lean Name mono_nondec := AUXLib.mono_nondec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_lib */
-/*@ Extern Coq
+/*@ Extern
       (Permutation : list Z -> list Z -> Prop)
       (Spec : list Z -> Z -> Prop)
       (mono_nondec : list Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P083-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (ModPower : Z -> Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (PowerLoopState : Z -> Z -> Z -> Z -> Z -> Prop)
       (FactorialModState : Z -> Z -> Prop)
       (GroupBoundary : list Z -> Z -> Prop)

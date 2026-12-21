@@ -110,7 +110,7 @@ static void gen(int at, int need, unsigned mask)
         gen(i + 1, need - 1, mask | (1u << letters[i]));
 }
 /* QCP_INSERT_BEGIN:P086_83C_track.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list (list Z) -> Prop)
       (Spec : Z -> list (list Z) -> option (list Z) -> Prop)
       (IntArray::full_shape : Z -> Z -> Assertion)

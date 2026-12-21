@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework Require Import annoying_math_homework_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework Require Import annoying_math_homework_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework Require Import annoying_math_homework_c_program_spec.
+Import annoying_math_homework_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_digits_sum_init_safety_wit_1 : digits_sum_init_safety_wit_1.
 Proof. Admitted.

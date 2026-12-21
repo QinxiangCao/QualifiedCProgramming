@@ -3,6 +3,7 @@ From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_goal
 From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_lib.
 Import naive_C_Rules.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_c_program.
 
 Lemma proof_of_cons_list_return_wit_1 : cons_list_return_wit_1.
 Proof.
@@ -11,8 +12,8 @@ Proof.
   destruct l.
   - Intros. subst next.
     Right.
-    Exists (&(retval # "sll" ->ₛ"next")).
-    simpl sllbseg.
+    Exists (&(retval # struct "sll" ->ₛ"next")).
+    cbn [sllbseg].
     split_pure_spatial.
     + cancel.
     + repeat split_pures; dump_pre_spatial;
@@ -20,11 +21,11 @@ Proof.
   - Intros.
     Left.
     Exists pt.
-    simpl sllbseg.
+    cbn [sllbseg].
     Exists next.
     split_pure_spatial.
     + normalize.
-      cancel (&(retval # "sll" ->ₛ "data") # UInt |-> data); cancel.
+      cancel (&(retval # struct "sll" ->ₛ "data") # UInt |-> data); cancel.
     + repeat split_pures; dump_pre_spatial;
         try assumption; try reflexivity; discriminate.
 Qed.
@@ -109,9 +110,7 @@ Proof.
   - simpl sll. Intros. Intros y.
     Exists l0 a y.
     split_pure_spatial.
-  + cancel (&(p # "sll" ->ₛ "data") # UInt |-> a).
-    cancel (&(p # "sll" ->ₛ "next") # Ptr |-> y).
-    cancel.
+    + simpl eval_addr_expr. repeat progress cancel.
     + dump_pre_spatial; reflexivity.
 Qed.
 
@@ -128,8 +127,8 @@ Proof.
   simpl sllbseg.
   normalize.
   split_pure_spatial.
-  - cancel (&(retval # "sll" ->ₛ "data") # UInt |-> data).
-    cancel (&(box # "sllb" ->ₛ "head") # Ptr |-> retval).
+  - cancel (&(retval # struct "sll" ->ₛ "data") # UInt |-> data).
+    cancel (&(box # struct "sllb" ->ₛ "head") # Ptr |-> retval).
     reflexivity.
   - repeat split_pures; dump_pre_spatial; try assumption; reflexivity.
 Qed.
@@ -150,8 +149,8 @@ Proof.
   Exists retval.
   subst pt_new.
   split_pure_spatial.
-  - cancel (&(retval # "sll" ->ₛ "data") # UInt |-> data).
-    cancel (&(box # "sllb" ->ₛ "head") # Ptr |-> retval).
+  - cancel (&(retval # struct "sll" ->ₛ "data") # UInt |-> data).
+    cancel (&(box # struct "sllb" ->ₛ "head") # Ptr |-> retval).
     reflexivity.
   - dump_pre_spatial; assumption.
 Qed.
@@ -165,7 +164,7 @@ Qed.
 Lemma proof_of_cons_list_box_which_implies_wit_1 : cons_list_box_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  sep_apply (sllbseg_0_sll_pt (&(box # "sllb" ->ₛ"head")) pt l).
+  sep_apply (sllbseg_0_sll_pt (&(box # struct "sllb" ->ₛ"head")) pt l).
   Intros h.
   Exists h.
   cancel.
@@ -201,7 +200,7 @@ Proof.
   + Intros.
     clear H.
     assert (h2 <> 0) as H by exact PreH1.
-    sep_apply (sllbseg_append_sllbseg (&(b1 # "sllb" ->ₛ"head")) pt1 l1 h2 pt2 z l2 H).
+    sep_apply (sllbseg_append_sllbseg (&(b1 # struct "sllb" ->ₛ"head")) pt1 l1 h2 pt2 z l2 H).
     sep_apply (sllbseg_2_sllb b1 pt2 (l1 ++ z :: l2) PreH2).
     cancel.
 Qed.
@@ -221,10 +220,10 @@ Proof.
   Intros h2 pt2.
   Exists pt1 h2 pt2.
   split_pure_spatial.
-  - cancel (&(b2 # "sllb" ->ₛ "head") # Ptr |-> h2).
-    cancel (&(b2 # "sllb" ->ₛ "ptail") # Ptr |-> pt2).
-    cancel (&(b1 # "sllb" ->ₛ "ptail") # Ptr |-> pt1).
-    cancel (sllbseg (&(b1 # "sllb" ->ₛ "head")) pt1 l1).
+  - cancel (&(b2 # struct "sllb" ->ₛ "head") # Ptr |-> h2).
+    cancel (&(b2 # struct "sllb" ->ₛ "ptail") # Ptr |-> pt2).
+    cancel (&(b1 # struct "sllb" ->ₛ "ptail") # Ptr |-> pt1).
+    cancel (sllbseg (&(b1 # struct "sllb" ->ₛ "head")) pt1 l1).
     cancel (sll_pt h2 pt2 l2).
     reflexivity.
   - repeat split_pures; dump_pre_spatial; assumption.
@@ -398,8 +397,8 @@ Proof.
   - simpl sll. Intros. Intros y.
     Exists l0 a y.
     split_pure_spatial.
-    + cancel (&(p # "sll" ->ₛ "data") # UInt |-> a).
-      cancel (&(p # "sll" ->ₛ "next") # Ptr |-> y).
+    + cancel (&(p # struct "sll" ->ₛ "data") # UInt |-> a).
+      cancel (&(p # struct "sll" ->ₛ "next") # Ptr |-> y).
       cancel (sll y l0).
       cancel (sllseg head p l1).
       reflexivity.

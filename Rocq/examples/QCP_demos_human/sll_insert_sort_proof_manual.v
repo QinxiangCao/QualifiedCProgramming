@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human Require Import sll_insert_sort_c_program.
+#[local] Existing Instance sll_insert_sort_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human Require Import sll_insert_sort_goal.
 From SimpleC.EE.QCP_demos_human Require Import sll_insert_sort_proof_auto.
 Import naive_C_Rules.
@@ -22,7 +24,7 @@ Proof.
   match goal with Hcons : x :: l0 = p2_v_data :: l3 |- _ => injection Hcons as Heq Htail end. subst p2_v_data l0 l2 l.
   Exists (l1 ++ x :: nil) l3 p2_v_next.
   sep_apply (sllbseg_len1 p2 p2_v x ltac:(lia)).
-  sep_apply (sllbseg_sllbseg (&("res")) p2 (&(p2_v # "list" ->ₛ "next")) l1 (x :: nil)).
+  sep_apply (sllbseg_sllbseg (&("res")) p2 (&(p2_v # struct "list" ->ₛ "next")) l1 (x :: nil)).
   split_pure_spatial.
   - repeat progress cancel; try reflexivity.
   - split_pures; dump_pre_spatial.
@@ -60,7 +62,7 @@ Proof.
   rewrite (upperbound_insert_cons a l1 l0 x PreH9 ltac:(lia)).
   sep_apply_r_atomic (sllseg_sll res node l1 (a :: x :: l0)%list).
   cancel (sllseg res node l1).
-  simpl sll. Exists p2_v y.
+  cbn [sll]. Exists p2_v y.
   split_pure_spatial.
   - repeat progress cancel; try reflexivity.
   - split_pures; dump_pre_spatial; unfold NULL in *; lia.

@@ -3,7 +3,7 @@
 /*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P091_1063D_candies_for_children_lib.Spec */
 // #include <stdio.h>
 typedef long long i64;
-/*@ Extern Coq
+/*@ Extern
       (MaxResult : Z -> Z -> Z -> Prop)
       (MinResult : Z -> Z -> Z -> Prop)
       (QuotientBlock : Z -> Z -> Z -> Z -> Prop)
@@ -101,7 +101,7 @@ static void check(i64 L, i64 R, i64 q, i64 n, i64 x, i64 k, i64 add, i64 *best)
         *best = hi - n;
 }
 /* QCP_INSERT_BEGIN:P091_1063D_candies_for_children.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P091_1063D_candies_for_children_lib */

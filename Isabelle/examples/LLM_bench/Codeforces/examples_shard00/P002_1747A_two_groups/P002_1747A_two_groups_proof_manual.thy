@@ -23,15 +23,10 @@ lemma proof_of_llabs_return_wit_2_split_goal_1: "vc.llabs_return_wit_2_split_goa
 lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_goal_1"
   by (simp add: Positional.sublist_def ListLib.sum_def)
 
-(* The current split no longer repeats this range fact; preserve the old complete proof. *)
-lemma legacy_solver_entail_wit_1_split_goal_2__retired:
-  "(\<forall> (input::(int list)) (n_pre::int).
-      ((n_pre = (Zlength input)) \<longrightarrow>
-      (1 <= (Zlength input)) \<longrightarrow>
-      ((Zlength input) <= 100000) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < (Zlength input))) \<longrightarrow> (((-1000000000) <= (Znth i input 0)) & ((Znth i input 0) <= 1000000000)))) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < n_pre)) \<longrightarrow> (((-1000000000) <= (Znth k input 0)) & ((Znth k input 0) <= 1000000000))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
   by (intro allI impI; simp_all)
+*)
 
 lemma proof_of_solver_entail_wit_2_split_goal_1: "vc.solver_entail_wit_2_split_goal_1"
   apply (intro allI impI)
@@ -95,13 +90,18 @@ lemma proof_of_llabs_return_wit_2 [P002_1747A_two_groups_goal_vc_proofs]: "vc.ll
 lemma proof_of_solver_entail_wit_1 [P002_1747A_two_groups_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for xs n
+  subgoal premises H for arg0 arg1
   proof -
-    note S1 = proof_of_solver_entail_wit_1_split_goal_1[THEN spec, THEN spec, THEN mp, OF H(1), THEN mp, OF H(2), THEN mp, OF H(3), THEN mp, OF H(4)]
-    show ?thesis
-      apply (simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def mem_Collect_eq)
-      using S1 by blast
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -148,3 +148,4 @@ lemma proof_of_solver_return_wit_1 [P002_1747A_two_groups_goal_vc_proofs]: "vc.s
 end
 
 end
+

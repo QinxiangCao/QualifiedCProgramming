@@ -2,7 +2,8 @@ From Stdlib Require Import ZArith List Permutation.
 From Corelib Require Import RelationClasses.
 From Stdlib Require Import Lia ClassicalDescription.
 From AUXLib Require Import ListLib.
-From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
+From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.SL.PredModule Require Import ArrayLib.
 Require Import Logic.LogicGenerator.demo932.Interface.
 
 Import ListNotations.

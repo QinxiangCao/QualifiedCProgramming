@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_state_search_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
@@ -217,15 +218,15 @@ Proof.
   assert (Hstats_len : Zlength (ms_stats Mbase) = 11).
   { unfold solver_shape in HshapeM. tauto. }
 
-  set (stats_ptr := &(s # "solver_t" ->ₛ "stats")).
+  set (stats_ptr := &(s # struct "solver_t" ->ₛ "stats")).
   assert (Hstats_live :
-      (&(s # "solver_t" ->ₛ "stats" .ₛ "starts") # UInt64 |-> starts_now) **
-      stats_without_starts_rep &(s # "solver_t" ->ₛ "stats") (ms_stats Mbase)
-      |-- stats_rep &(s # "solver_t" ->ₛ "stats") (ms_stats Mlive)).
+      (&(s # struct "solver_t" ->ₛ "stats" .ₛ "starts") # UInt64 |-> starts_now) **
+      stats_without_starts_rep &(s # struct "solver_t" ->ₛ "stats") (ms_stats Mbase)
+      |-- stats_rep &(s # struct "solver_t" ->ₛ "stats") (ms_stats Mlive)).
   { change (ms_stats Mlive) with (replace_Znth 0 starts_now (ms_stats Mbase)).
     assert (Hstarts_addr :
-        &(s # "solver_t" ->ₛ "stats" .ₛ "starts") =
-        &(stats_ptr # "stats_t" ->ₛ "starts"))
+        &(s # struct "solver_t" ->ₛ "stats" .ₛ "starts") =
+        &(stats_ptr # struct "stats_t" ->ₛ "starts"))
       by (unfold stats_ptr; csimpl; reflexivity).
     rewrite Hstarts_addr.
     exact (msat_stats_starts_refold stats_ptr (ms_stats Mbase) starts_now
@@ -236,14 +237,14 @@ Proof.
   { unfold solver_scalars_rep, Mlive. cbn. cancel. }
 
   assert (Hfp_live :
-      (&(s # "solver_t" ->ₛ "var_decay") # Double |-> vd) **
-      (&(s # "solver_t" ->ₛ "cla_decay") # Float |-> cd) **
+      (&(s # struct "solver_t" ->ₛ "var_decay") # Double |-> vd) **
+      (&(s # struct "solver_t" ->ₛ "cla_decay") # Float |-> cd) **
       solver_fp_without_decays_rep s Mbase |-- solver_fp_rep s Mlive).
   { unfold solver_fp_without_decays_rep, solver_fp_rep, Mlive.
     cbn. (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]). }
 
   assert (Hvecs_live :
-      Veci.rep &(s # "solver_t" ->ₛ "model") (@nil Z) **
+      Veci.rep &(s # struct "solver_t" ->ₛ "model") (@nil Z) **
       solver_vecs_without_model_rep s Mbase |-- solver_vecs_rep s Mlive).
   { unfold solver_vecs_without_model_rep, solver_vecs_rep, Mlive.
     cbn. cancel. }
@@ -276,7 +277,7 @@ Proof.
   assert (Hassemble :
       solver_scalars_rep s Mlive ** solver_fp_rep s Mlive **
       solver_vecs_rep s Mlive **
-      stats_rep &(s # "solver_t" ->ₛ "stats") (ms_stats Mlive) **
+      stats_rep &(s # struct "solver_t" ->ₛ "stats") (ms_stats Mlive) **
       stable_payload |-- solver_cancel_owned s Mlive search_wl).
   { rewrite Hstable_payload. unfold solver_cancel_owned.
     Intros act asg opos rsn trl tgs.
@@ -739,7 +740,8 @@ Proof.
     destruct (Z.odd (Znth k (kept ++ tail) 0)); simpl in *; lia. }
   msat_addclause_entailed_return Mnew kept tail Hent.
 Qed.
-Lemma proof_of_solver_addclause_safety_wit_7 : solver_addclause_safety_wit_7.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_addclause_safety_wit_4 : solver_addclause_safety_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   msat_split_after_llm;
@@ -751,6 +753,7 @@ Proof.
   - rewrite Z.max_r in PreH12 by lia. lia.
   - rewrite Z.max_l in PreH12 by lia. lia.
 Qed.
+*)
 
 
 Lemma proof_of_solver_addclause_which_implies_wit_5_split_goal_1 : solver_addclause_which_implies_wit_5_split_goal_1.
@@ -842,7 +845,7 @@ Qed.
 Lemma proof_of_solver_search_entail_wit_5_3 : solver_search_entail_wit_5_3.
 Proof.
 LLM_pre_process ltac:(lia || int_auto).
-sep_apply (Vecp.rep_ptr_rep &( s # "solver_t" ->ₛ "learnts") p (db_words (ms_learnt Mclean))).
+sep_apply (Vecp.rep_ptr_rep &( s # struct "solver_t" ->ₛ "learnts") p (db_words (ms_learnt Mclean))).
 Exists Mclean.
 unfold solver_search_reducedb_frame_at, solver_search_bundle_at, solver_search_payload, solver_rep_levels_wl_at.
 unfold solver_payload_cells, solver_nonlevel_rep_at, solver_nonlevel_rep_nostats_at,
@@ -870,4 +873,12 @@ Proof.
       (store_int_undef_store_int (&( "next")) retval).
     cancel.
   - msat_entailer_with ltac:(tauto).
+Qed.
+
+Lemma proof_of_solver_addclause_safety_wit_7 : solver_addclause_safety_wit_7.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold addclause_sort_outer_inv in PreH10.
+  change (ac_n <= Z.max (ms_cap ac_M) 536870911) in PreH12.
+  split_pures; dump_pre_spatial; lia.
 Qed.

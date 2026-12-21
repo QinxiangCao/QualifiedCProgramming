@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program
+import SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program_spec
 import SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_lib
 
 set_option maxHeartbeats 2000000
@@ -9,80 +10,90 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+open SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance annoying_math_homework_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def digits_sum_init_safety_wit_1 : Prop :=
+noncomputable def digits_sum_init_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
   ** ((( &( "power" ) )) # Ptr |-> (power))
@@ -92,7 +103,8 @@ noncomputable def digits_sum_init_safety_wit_1 : Prop :=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_2 : Prop :=
+noncomputable def digits_sum_init_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
   ** ((( &( "power" ) )) # Ptr |-> (power))
@@ -102,7 +114,8 @@ noncomputable def digits_sum_init_safety_wit_2 : Prop :=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_3 : Prop :=
+noncomputable def digits_sum_init_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) ,
   ((( &( "i" ) )) # Int |->_)
   ** (((power + ((0 : Int) * sizeof(INT)))) # Int |-> (1))
@@ -114,7 +127,8 @@ noncomputable def digits_sum_init_safety_wit_3 : Prop :=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_4 : Prop :=
+noncomputable def digits_sum_init_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) (power_l)) = i)) (PreH4 : (PowerPrefix power_l i)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -127,7 +141,8 @@ forall (PreH1 : (1 <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) (power_l
   “ (20 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 20) ”
 
-noncomputable def digits_sum_init_safety_wit_5 : Prop :=
+noncomputable def digits_sum_init_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   ((( &( "bef" ) )) # Int64 |->_)
@@ -141,7 +156,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_6 : Prop :=
+noncomputable def digits_sum_init_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   ((( &( "bef" ) )) # Int64 |->_)
@@ -155,7 +171,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_7 : Prop :=
+noncomputable def digits_sum_init_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (intArray.seg power (0 : Int) i power_l)
@@ -169,7 +186,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ ((((Znth ((i - 1) - (0 : Int)) power_l (0 : Int)) * 10) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_8 : Prop :=
+noncomputable def digits_sum_init_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
@@ -199,7 +217,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ ((-9223372036854775808) <= ((Znth ((i - 1) - (0 : Int)) power_l (0 : Int)) * 10)) ”
 )
 
-noncomputable def digits_sum_init_safety_wit_8_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_safety_wit_8_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (intArray.seg power (0 : Int) i power_l)
@@ -212,7 +231,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
 |--
   “ (((Znth ((i - 1) - (0 : Int)) power_l (0 : Int)) * 10) <= 9223372036854775807) ”
 
-noncomputable def digits_sum_init_safety_wit_8_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_safety_wit_8_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (intArray.seg power (0 : Int) i power_l)
@@ -225,7 +245,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
 |--
   “ ((-9223372036854775808) <= ((Znth ((i - 1) - (0 : Int)) power_l (0 : Int)) * 10)) ”
 
-noncomputable def digits_sum_init_safety_wit_9 : Prop :=
+noncomputable def digits_sum_init_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (intArray.seg power (0 : Int) i power_l)
@@ -239,7 +260,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_10 : Prop :=
+noncomputable def digits_sum_init_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (intArray.seg power (0 : Int) i power_l)
@@ -253,7 +275,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def digits_sum_init_safety_wit_11 : Prop :=
+noncomputable def digits_sum_init_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (intArray.seg power (0 : Int) (i + 1) (power_l ++ ((signed_last_nbits ((Z.rem ((Znth ((i - 1) - (0 : Int)) power_l (0 : Int)) * 10) 1000000007)) (32)) :: (@List.nil Int))))
@@ -266,7 +289,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_12 : Prop :=
+noncomputable def digits_sum_init_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (intArray.seg power (0 : Int) (i + 1) (power_l ++ ((signed_last_nbits ((Z.rem ((Znth ((i - 1) - (0 : Int)) power_l (0 : Int)) * 10) 1000000007)) (32)) :: (@List.nil Int))))
@@ -279,7 +303,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_13 : Prop :=
+noncomputable def digits_sum_init_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -292,7 +317,8 @@ forall (PreH1 : (i >= 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Z
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_14 : Prop :=
+noncomputable def digits_sum_init_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) (dp_l)) = (i * 10))) (PreH4 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH5 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -305,7 +331,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) 
   “ (20 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 20) ”
 
-noncomputable def digits_sum_init_safety_wit_15 : Prop :=
+noncomputable def digits_sum_init_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = (i * 10))) (PreH5 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -319,7 +346,8 @@ forall (PreH1 : (i < 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_16 : Prop :=
+noncomputable def digits_sum_init_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= 10)) (PreH5 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH6 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH7 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -333,7 +361,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_17 : Prop :=
+noncomputable def digits_sum_init_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -347,7 +376,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ (((i * 10) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * 10) + j)) ”
 
-noncomputable def digits_sum_init_safety_wit_18 : Prop :=
+noncomputable def digits_sum_init_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -361,7 +391,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ ((i * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * 10)) ”
 
-noncomputable def digits_sum_init_safety_wit_19 : Prop :=
+noncomputable def digits_sum_init_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -375,7 +406,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_20 : Prop :=
+noncomputable def digits_sum_init_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -389,7 +421,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_21 : Prop :=
+noncomputable def digits_sum_init_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   (intArray.seg dp (0 : Int) (((i * 10) + j) + 1) (dp_l ++ ((0 : Int) :: (@List.nil Int))))
@@ -403,7 +436,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_22 : Prop :=
+noncomputable def digits_sum_init_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   (intArray.seg dp (0 : Int) (((i * 10) + j) + 1) (dp_l ++ ((0 : Int) :: (@List.nil Int))))
@@ -417,7 +451,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_23 : Prop :=
+noncomputable def digits_sum_init_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -430,7 +465,8 @@ forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_24 : Prop :=
+noncomputable def digits_sum_init_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -443,7 +479,8 @@ forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_25 : Prop :=
+noncomputable def digits_sum_init_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = (i * 10))) (PreH5 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -456,7 +493,8 @@ forall (PreH1 : (i >= 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_26 : Prop :=
+noncomputable def digits_sum_init_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j <= 10)) (PreH3 : (((@Zlength Int) (dp_l)) = 200)) (PreH4 : (DigitDPBaseProgress dp_l j)) (PreH5 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -468,7 +506,8 @@ forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j <= 10)) (PreH3 : (((@Zlength Int) 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_27 : Prop :=
+noncomputable def digits_sum_init_safety_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -480,7 +519,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 
   “ ((10 + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (10 + j)) ”
 
-noncomputable def digits_sum_init_safety_wit_28 : Prop :=
+noncomputable def digits_sum_init_safety_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -492,7 +532,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_29 : Prop :=
+noncomputable def digits_sum_init_safety_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   (intArray.full dp 200 ((@replace_Znth Int) ((10 + j)) (j) (dp_l)))
@@ -504,7 +545,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_30 : Prop :=
+noncomputable def digits_sum_init_safety_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   (intArray.full dp 200 ((@replace_Znth Int) ((10 + j)) (j) (dp_l)))
@@ -516,7 +558,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_31 : Prop :=
+noncomputable def digits_sum_init_safety_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -528,7 +571,8 @@ forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def digits_sum_init_safety_wit_32 : Prop :=
+noncomputable def digits_sum_init_safety_wit_32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (2 <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) (dp_l)) = 200)) (PreH4 : (DigitDPOuterProgress dp_l i)) (PreH5 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -540,7 +584,8 @@ forall (PreH1 : (2 <= i)) (PreH2 : (i <= 20)) (PreH3 : (((@Zlength Int) (dp_l)) 
   “ (20 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 20) ”
 
-noncomputable def digits_sum_init_safety_wit_33 : Prop :=
+noncomputable def digits_sum_init_safety_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPOuterProgress dp_l i)) (PreH6 : (PowerTable power_l)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -553,7 +598,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_34 : Prop :=
+noncomputable def digits_sum_init_safety_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (2 <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= 10)) (PreH5 : (((@Zlength Int) (dp_l)) = 200)) (PreH6 : (DigitDPRowProgress dp_l i j)) (PreH7 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -566,7 +612,8 @@ forall (PreH1 : (2 <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 :
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_35 : Prop :=
+noncomputable def digits_sum_init_safety_wit_35 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "k" ) )) # Int |->_)
@@ -580,7 +627,8 @@ forall (PreH1 : (j < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_36 : Prop :=
+noncomputable def digits_sum_init_safety_wit_36 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (2 <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < 10)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= 10)) (PreH7 : (((@Zlength Int) (dp_l)) = 200)) (PreH8 : (DigitDPCellProgress dp_l i j k)) (PreH9 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -594,7 +642,8 @@ forall (PreH1 : (2 <= i)) (PreH2 : (i < 20)) (PreH3 : ((0 : Int) <= j)) (PreH4 :
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_37 : Prop :=
+noncomputable def digits_sum_init_safety_wit_37 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "sub_power" ) )) # Int64 |->_)
@@ -609,7 +658,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((i - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 2)) ”
 
-noncomputable def digits_sum_init_safety_wit_38 : Prop :=
+noncomputable def digits_sum_init_safety_wit_38 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "sub_power" ) )) # Int64 |->_)
@@ -624,7 +674,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def digits_sum_init_safety_wit_39 : Prop :=
+noncomputable def digits_sum_init_safety_wit_39 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -640,7 +691,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_40 : Prop :=
+noncomputable def digits_sum_init_safety_wit_40 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
@@ -674,7 +726,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007))) ”
 )
 
-noncomputable def digits_sum_init_safety_wit_40_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_safety_wit_40_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -689,7 +742,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ (((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) <= 9223372036854775807) ”
 
-noncomputable def digits_sum_init_safety_wit_40_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_safety_wit_40_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -704,7 +758,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ ((-9223372036854775808) <= ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007))) ”
 
-noncomputable def digits_sum_init_safety_wit_41 : Prop :=
+noncomputable def digits_sum_init_safety_wit_41 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -720,7 +775,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((((Znth (i - 2) power_l (0 : Int)) * j) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_42 : Prop :=
+noncomputable def digits_sum_init_safety_wit_42 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
@@ -754,7 +810,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((-9223372036854775808) <= ((Znth (i - 2) power_l (0 : Int)) * j)) ”
 )
 
-noncomputable def digits_sum_init_safety_wit_42_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_safety_wit_42_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -769,7 +826,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ (((Znth (i - 2) power_l (0 : Int)) * j) <= 9223372036854775807) ”
 
-noncomputable def digits_sum_init_safety_wit_42_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_safety_wit_42_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -784,7 +842,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ ((-9223372036854775808) <= ((Znth (i - 2) power_l (0 : Int)) * j)) ”
 
-noncomputable def digits_sum_init_safety_wit_43 : Prop :=
+noncomputable def digits_sum_init_safety_wit_43 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -800,7 +859,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((((i - 1) * 10) + k) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((i - 1) * 10) + k)) ”
 
-noncomputable def digits_sum_init_safety_wit_44 : Prop :=
+noncomputable def digits_sum_init_safety_wit_44 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -816,7 +876,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (((i - 1) * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i - 1) * 10)) ”
 
-noncomputable def digits_sum_init_safety_wit_45 : Prop :=
+noncomputable def digits_sum_init_safety_wit_45 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -832,7 +893,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_46 : Prop :=
+noncomputable def digits_sum_init_safety_wit_46 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -848,7 +910,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_47 : Prop :=
+noncomputable def digits_sum_init_safety_wit_47 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -864,7 +927,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_48 : Prop :=
+noncomputable def digits_sum_init_safety_wit_48 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -880,7 +944,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def digits_sum_init_safety_wit_49 : Prop :=
+noncomputable def digits_sum_init_safety_wit_49 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -896,7 +961,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def digits_sum_init_safety_wit_50 : Prop :=
+noncomputable def digits_sum_init_safety_wit_50 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -913,7 +979,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def digits_sum_init_safety_wit_51 : Prop :=
+noncomputable def digits_sum_init_safety_wit_51 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
@@ -949,7 +1016,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((-9223372036854775808) <= ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007))) ”
 )
 
-noncomputable def digits_sum_init_safety_wit_51_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_safety_wit_51_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -965,7 +1033,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ (((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) <= 9223372036854775807) ”
 
-noncomputable def digits_sum_init_safety_wit_51_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_safety_wit_51_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -981,7 +1050,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
 |--
   “ ((-9223372036854775808) <= ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007))) ”
 
-noncomputable def digits_sum_init_safety_wit_52 : Prop :=
+noncomputable def digits_sum_init_safety_wit_52 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "new_dp" ) )) # Int64 |->_)
@@ -998,7 +1068,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (((i * 10) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * 10) + j)) ”
 
-noncomputable def digits_sum_init_safety_wit_53 : Prop :=
+noncomputable def digits_sum_init_safety_wit_53 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "new_dp" ) )) # Int64 |->_)
@@ -1015,7 +1086,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((i * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * 10)) ”
 
-noncomputable def digits_sum_init_safety_wit_54 : Prop :=
+noncomputable def digits_sum_init_safety_wit_54 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "new_dp" ) )) # Int64 |->_)
@@ -1032,7 +1104,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_55 : Prop :=
+noncomputable def digits_sum_init_safety_wit_55 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1049,7 +1122,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def digits_sum_init_safety_wit_56 : Prop :=
+noncomputable def digits_sum_init_safety_wit_56 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1066,7 +1140,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (((i * 10) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * 10) + j)) ”
 
-noncomputable def digits_sum_init_safety_wit_57 : Prop :=
+noncomputable def digits_sum_init_safety_wit_57 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1083,7 +1158,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((i * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * 10)) ”
 
-noncomputable def digits_sum_init_safety_wit_58 : Prop :=
+noncomputable def digits_sum_init_safety_wit_58 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1100,7 +1176,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def digits_sum_init_safety_wit_59 : Prop :=
+noncomputable def digits_sum_init_safety_wit_59 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 ((@replace_Znth Int) (((i * 10) + j)) ((signed_last_nbits ((Z.rem ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) 1000000007)) (32))) (dp_l)))
@@ -1114,7 +1191,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ ((k + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (k + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_60 : Prop :=
+noncomputable def digits_sum_init_safety_wit_60 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 ((@replace_Znth Int) (((i * 10) + j)) ((signed_last_nbits ((Z.rem ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) 1000000007)) (32))) (dp_l)))
@@ -1128,7 +1206,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_61 : Prop :=
+noncomputable def digits_sum_init_safety_wit_61 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -1141,7 +1220,8 @@ forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_62 : Prop :=
+noncomputable def digits_sum_init_safety_wit_62 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -1154,7 +1234,8 @@ forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_safety_wit_63 : Prop :=
+noncomputable def digits_sum_init_safety_wit_63 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -1166,7 +1247,8 @@ forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def digits_sum_init_safety_wit_64 : Prop :=
+noncomputable def digits_sum_init_safety_wit_64 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
   ((( &( "dp" ) )) # Ptr |-> (dp))
@@ -1178,7 +1260,8 @@ forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def digits_sum_init_entail_wit_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) ,
   (((power + ((0 : Int) * sizeof(INT)))) # Int |-> (1))
@@ -1207,7 +1290,8 @@ forall (PreH1 : (1 <= INT_MAX)) (PreH2 : (1 >= INT_MIN)) ,
   &&  (intArray.seg power (0 : Int) 1 power_l)
 )
 
-noncomputable def digits_sum_init_entail_wit_2 : Prop :=
+noncomputable def digits_sum_init_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
@@ -1234,17 +1318,20 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   &&  emp
 )
 
-noncomputable def digits_sum_init_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (PowerPrefix (power_l ++ ((signed_last_nbits ((Z.rem ((Znth ((i - 1) - (0 : Int)) power_l (0 : Int)) * 10) 1000000007)) (32)) :: (@List.nil Int))) (i + 1))
 
-noncomputable def digits_sum_init_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (((@Zlength Int) ((power_l ++ ((signed_last_nbits ((Z.rem ((Znth ((i - 1) - (0 : Int)) power_l (0 : Int)) * 10) 1000000007)) (32)) :: (@List.nil Int))))) = (i + 1))
 
-noncomputable def digits_sum_init_entail_wit_3 : Prop :=
+noncomputable def digits_sum_init_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
@@ -1277,7 +1364,8 @@ forall (PreH1 : (i >= 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Z
   ** (intArray.undef_seg dp ((0 : Int) * 10) 200)
 )
 
-noncomputable def digits_sum_init_entail_wit_4 : Prop :=
+noncomputable def digits_sum_init_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = (i * 10))) (PreH5 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH6 : (PowerTable power_l)) ,
@@ -1313,7 +1401,8 @@ forall (PreH1 : (i < 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 
   &&  (intArray.seg dp (0 : Int) ((i * 10) + (0 : Int)) dp_l_2)
 )
 
-noncomputable def digits_sum_init_entail_wit_5 : Prop :=
+noncomputable def digits_sum_init_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
@@ -1349,7 +1438,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   &&  (intArray.seg dp (0 : Int) ((i * 10) + (j + 1)) dp_l_2)
 )
 
-noncomputable def digits_sum_init_entail_wit_6 : Prop :=
+noncomputable def digits_sum_init_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
@@ -1381,7 +1471,8 @@ forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 
   &&  (intArray.seg dp (0 : Int) ((i + 1) * 10) dp_l_2)
 )
 
-noncomputable def digits_sum_init_entail_wit_7 : Prop :=
+noncomputable def digits_sum_init_entail_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = (i * 10))) (PreH5 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH6 : (PowerTable power_l)) ,
@@ -1407,12 +1498,14 @@ forall (PreH1 : (i >= 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4
   &&  emp
 )
 
-noncomputable def digits_sum_init_entail_wit_7_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_7_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = (i * 10))) (PreH5 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH6 : (PowerTable power_l)) ,
   (DigitDPBaseProgress dp_l (0 : Int))
 
-noncomputable def digits_sum_init_entail_wit_8 : Prop :=
+noncomputable def digits_sum_init_entail_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
@@ -1438,17 +1531,20 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 
   &&  emp
 )
 
-noncomputable def digits_sum_init_entail_wit_8_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_8_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   (DigitDPBaseProgress ((@replace_Znth Int) ((10 + j)) (j) (dp_l)) (j + 1))
 
-noncomputable def digits_sum_init_entail_wit_8_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_entail_wit_8_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   (((@Zlength Int) (((@replace_Znth Int) ((10 + j)) (j) (dp_l)))) = 200)
 
-noncomputable def digits_sum_init_entail_wit_9 : Prop :=
+noncomputable def digits_sum_init_entail_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
@@ -1473,12 +1569,14 @@ forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4
   &&  emp
 )
 
-noncomputable def digits_sum_init_entail_wit_9_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_9_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   (DigitDPOuterProgress dp_l 2)
 
-noncomputable def digits_sum_init_entail_wit_10 : Prop :=
+noncomputable def digits_sum_init_entail_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPOuterProgress dp_l i)) (PreH6 : (PowerTable power_l)) ,
@@ -1505,12 +1603,14 @@ forall (PreH1 : (i < 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   &&  emp
 )
 
-noncomputable def digits_sum_init_entail_wit_10_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_10_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPOuterProgress dp_l i)) (PreH6 : (PowerTable power_l)) ,
   (DigitDPRowProgress dp_l i (0 : Int))
 
-noncomputable def digits_sum_init_entail_wit_11 : Prop :=
+noncomputable def digits_sum_init_entail_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
@@ -1539,12 +1639,14 @@ forall (PreH1 : (j < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   &&  emp
 )
 
-noncomputable def digits_sum_init_entail_wit_11_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_11_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
   (DigitDPCellProgress dp_l i j (0 : Int))
 
-noncomputable def digits_sum_init_entail_wit_12 : Prop :=
+noncomputable def digits_sum_init_entail_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
@@ -1574,17 +1676,20 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   &&  emp
 )
 
-noncomputable def digits_sum_init_entail_wit_12_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_12_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (DigitDPCellProgress ((@replace_Znth Int) (((i * 10) + j)) ((signed_last_nbits ((Z.rem ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) 1000000007)) (32))) (dp_l)) i j (k + 1))
 
-noncomputable def digits_sum_init_entail_wit_12_split_goal_2 : Prop :=
+noncomputable def digits_sum_init_entail_wit_12_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (((@Zlength Int) (((@replace_Znth Int) (((i * 10) + j)) ((signed_last_nbits ((Z.rem ((Znth ((i * 10) + j) dp_l (0 : Int)) + (Z.rem ((Znth (((i - 1) * 10) + k) dp_l (0 : Int)) + (Z.rem ((Znth (i - 2) power_l (0 : Int)) * j) 1000000007)) 1000000007)) 1000000007)) (32))) (dp_l)))) = 200)
 
-noncomputable def digits_sum_init_entail_wit_13 : Prop :=
+noncomputable def digits_sum_init_entail_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
@@ -1611,12 +1716,14 @@ forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : 
   &&  emp
 )
 
-noncomputable def digits_sum_init_entail_wit_13_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_13_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (DigitDPRowProgress dp_l i (j + 1))
 
-noncomputable def digits_sum_init_entail_wit_14 : Prop :=
+noncomputable def digits_sum_init_entail_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
@@ -1641,12 +1748,14 @@ forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : 
   &&  emp
 )
 
-noncomputable def digits_sum_init_entail_wit_14_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_entail_wit_14_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = 200)) (PreH7 : (DigitDPRowProgress dp_l i j)) (PreH8 : (PowerTable power_l)) ,
   (DigitDPOuterProgress dp_l (i + 1))
 
-noncomputable def digits_sum_init_return_wit_1 : Prop :=
+noncomputable def digits_sum_init_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPOuterProgress dp_l i)) (PreH6 : (PowerTable power_l)) ,
@@ -1668,12 +1777,14 @@ forall (PreH1 : (i >= 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Z
   &&  emp
 )
 
-noncomputable def digits_sum_init_return_wit_1_split_goal_1 : Prop :=
+noncomputable def digits_sum_init_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : (2 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPOuterProgress dp_l i)) (PreH6 : (PowerTable power_l)) ,
   (DigitDPTable dp_l)
 
-noncomputable def digits_sum_init_partial_solve_wit_1 : Prop :=
+noncomputable def digits_sum_init_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) ,
   (intArray.undef_full dp 200)
   ** (intArray.undef_full power 20)
@@ -1682,7 +1793,8 @@ noncomputable def digits_sum_init_partial_solve_wit_1 : Prop :=
   ** (intArray.undef_seg power 1 20)
   ** (intArray.undef_full dp 200)
 
-noncomputable def digits_sum_init_partial_solve_wit_2 : Prop :=
+noncomputable def digits_sum_init_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (intArray.undef_full dp 200)
@@ -1699,7 +1811,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   ** (intArray.undef_full dp 200)
   ** (intArray.undef_seg power i 20)
 
-noncomputable def digits_sum_init_partial_solve_wit_3 : Prop :=
+noncomputable def digits_sum_init_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (power_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zlength Int) (power_l)) = i)) (PreH5 : (PowerPrefix power_l i)) ,
   (intArray.seg power (0 : Int) i power_l)
@@ -1716,7 +1829,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= i)) (PreH3 : (i <= 20)) (PreH4 : (((@Zl
   ** (intArray.seg power (0 : Int) i power_l)
   ** (intArray.undef_full dp 200)
 
-noncomputable def digits_sum_init_partial_solve_wit_4 : Prop :=
+noncomputable def digits_sum_init_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= 10)) (PreH6 : (((@Zlength Int) (dp_l)) = ((i * 10) + j))) (PreH7 : ((@Forall Int) ((@Eq Int) ((0 : Int))) dp_l)) (PreH8 : (PowerTable power_l)) ,
   (intArray.seg dp (0 : Int) ((i * 10) + j) dp_l)
@@ -1736,7 +1850,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 20)) (PreH4 :
   ** (intArray.seg dp (0 : Int) ((i * 10) + j) dp_l)
   ** (intArray.full power 20 power_l)
 
-noncomputable def digits_sum_init_partial_solve_wit_5 : Prop :=
+noncomputable def digits_sum_init_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (j : Int) ,
 forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 : (((@Zlength Int) (dp_l)) = 200)) (PreH5 : (DigitDPBaseProgress dp_l j)) (PreH6 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1752,7 +1867,8 @@ forall (PreH1 : (j < 10)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= 10)) (PreH4 
   ** (intArray.missing_i dp (10 + j) (0 : Int) 200 dp_l)
   ** (intArray.full power 20 power_l)
 
-noncomputable def digits_sum_init_partial_solve_wit_6 : Prop :=
+noncomputable def digits_sum_init_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1772,7 +1888,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   ** (intArray.missing_i power (i - 2) (0 : Int) 20 power_l)
   ** (intArray.full dp 200 dp_l)
 
-noncomputable def digits_sum_init_partial_solve_wit_7 : Prop :=
+noncomputable def digits_sum_init_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full power 20 power_l)
@@ -1792,7 +1909,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   ** (intArray.missing_i dp (((i - 1) * 10) + k) (0 : Int) 200 dp_l)
   ** (intArray.full power 20 power_l)
 
-noncomputable def digits_sum_init_partial_solve_wit_8 : Prop :=
+noncomputable def digits_sum_init_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1812,7 +1930,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   ** (intArray.missing_i dp ((i * 10) + j) (0 : Int) 200 dp_l)
   ** (intArray.full power 20 power_l)
 
-noncomputable def digits_sum_init_partial_solve_wit_9 : Prop :=
+noncomputable def digits_sum_init_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp : Int) (power : Int) (dp_l : (List Int)) (power_l : (List Int)) (i : Int) (j : Int) (k : Int) ,
 forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < 10)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= 10)) (PreH8 : (((@Zlength Int) (dp_l)) = 200)) (PreH9 : (DigitDPCellProgress dp_l i j k)) (PreH10 : (PowerTable power_l)) ,
   (intArray.full dp 200 dp_l)
@@ -1832,7 +1951,8 @@ forall (PreH1 : (k < 10)) (PreH2 : (2 <= i)) (PreH3 : (i < 20)) (PreH4 : ((0 : I
   ** (intArray.missing_i dp ((i * 10) + j) (0 : Int) 200 dp_l)
   ** (intArray.full power 20 power_l)
 
-noncomputable def prefix_digits_sum_safety_wit_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) ,
 forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (DigitDPTable dp_l)) ,
   ((( &( "m" ) )) # Int |->_)
@@ -1845,7 +1965,8 @@ forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) ,
 forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (DigitDPTable dp_l)) ,
   ((( &( "ans" ) )) # Int |->_)
@@ -1859,7 +1980,8 @@ forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_3 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) ,
 forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (DigitDPTable dp_l)) ,
   ((( &( "power_ll" ) )) # Int64 |->_)
@@ -1874,7 +1996,8 @@ forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_4 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) ,
 forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (DigitDPTable dp_l)) ,
   ((( &( "power_ll" ) )) # Int64 |-> (1))
@@ -1889,7 +2012,8 @@ forall (PreH1 : ((0 : Int) <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_5 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) ,
 forall (PreH1 : (x < 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (DigitDPTable dp_l)) ,
   ((( &( "power_ll" ) )) # Int64 |-> (1))
@@ -1904,7 +2028,8 @@ forall (PreH1 : (x < 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 1000000000000
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_6 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) ,
 forall (PreH1 : (x >= 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (DigitDPTable dp_l)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -1920,7 +2045,8 @@ forall (PreH1 : (x >= 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 100000000000
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_7 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (m = (0 : Int))) (PreH4 : (ans = (0 : Int))) (PreH5 : (power_ll = 1)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 20)) (PreH8 : (((@Zlength Int) (digits_l)) = i)) (PreH9 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH10 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -1937,7 +2063,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (m = (0 
   “ (20 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 20) ”
 
-noncomputable def prefix_digits_sum_safety_wit_8 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -1954,7 +2081,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_9 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
   (intArray.seg digits (0 : Int) (i + 1) (digits_l ++ ((0 : Int) :: (@List.nil Int))))
@@ -1971,7 +2099,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_10 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
   (intArray.seg digits (0 : Int) (i + 1) (digits_l ++ ((0 : Int) :: (@List.nil Int))))
@@ -1988,7 +2117,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_11 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2004,7 +2134,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ ((m + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (m + 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_12 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2020,7 +2151,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_13 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2036,7 +2168,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ ((tmpx ≠ (-9223372036854775808)) ∨ (10 ≠ (-1))) ” &&
   “ (10 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_14 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2052,7 +2185,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_15 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   (intArray.full digits 20 ((@replace_Znth Int) ((m + 1)) ((signed_last_nbits ((Z.rem tmpx 10)) (32))) (digits_l)))
@@ -2068,7 +2202,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ ((tmpx ≠ (-9223372036854775808)) ∨ (10 ≠ (-1))) ” &&
   “ (10 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_16 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   (intArray.full digits 20 ((@replace_Znth Int) ((m + 1)) ((signed_last_nbits ((Z.rem tmpx 10)) (32))) (digits_l)))
@@ -2084,7 +2219,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_17 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx = (0 : Int))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -2101,7 +2237,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_18 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
@@ -2137,7 +2274,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
   “ ((-9223372036854775808) <= (power_ll * 10)) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_18_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_18_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2153,7 +2291,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
 |--
   “ ((power_ll * 10) <= 9223372036854775807) ”
 
-noncomputable def prefix_digits_sum_safety_wit_18_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_18_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2169,7 +2308,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
 |--
   “ ((-9223372036854775808) <= (power_ll * 10)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_19 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2186,7 +2326,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_20 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2203,7 +2344,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_21 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2220,7 +2362,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_22 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (tmpx : Int) (i : Int) (m : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (tmpx = (0 : Int))) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= m)) (PreH6 : (m <= 19)) (PreH7 : ((0 : Int) <= ans)) (PreH8 : (ans < 1000000007)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (AccumulatedDigitSumCorrect x i ans)) (PreH13 : (OuterDigitPositionPower i power_ll)) (PreH14 : (DigitDPTable dp_l)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -2237,7 +2380,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (tmpx = 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_23 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (tmpx : Int) (i : Int) (m : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (i > (0 : Int))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans < 1000000007)) (PreH10 : (((@Zlength Int) (digits_l)) = 20)) (PreH11 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH12 : (ExtractedDigitCount x m)) (PreH13 : (AccumulatedDigitSumCorrect x i ans)) (PreH14 : (OuterDigitPositionPower i power_ll)) (PreH15 : (DigitDPTable dp_l)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -2255,7 +2399,8 @@ forall (PreH1 : (i > (0 : Int))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_24 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2273,7 +2418,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ (((ans + (Znth ((i * 10) + j) dp_l (0 : Int))) ≠ (INT_MIN)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_25 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2311,7 +2457,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ ((INT_MIN) <= (ans + (Znth ((i * 10) + j) dp_l (0 : Int)))) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_25_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_25_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2328,7 +2475,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
 |--
   “ ((ans + (Znth ((i * 10) + j) dp_l (0 : Int))) <= INT_MAX) ”
 
-noncomputable def prefix_digits_sum_safety_wit_25_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_25_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2345,7 +2493,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
 |--
   “ ((INT_MIN) <= (ans + (Znth ((i * 10) + j) dp_l (0 : Int)))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_26 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -2363,7 +2512,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ (((i * 10) + j) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i * 10) + j)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_27 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -2381,7 +2531,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ ((i * 10) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i * 10)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_28 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -2399,7 +2550,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_29 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2417,7 +2569,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def prefix_digits_sum_safety_wit_30 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2435,7 +2588,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_31 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -2453,7 +2607,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_32 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "current_digit" ) )) # Int64 |->_)
@@ -2471,7 +2626,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (((Z.quot x power_ll) ≠ (-9223372036854775808)) ∨ (10 ≠ (-1))) ” &&
   “ (10 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_33 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2509,7 +2665,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (power_ll ≠ (0 : Int)) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_33_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_33_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "current_digit" ) )) # Int64 |->_)
@@ -2526,7 +2683,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((x ≠ (-9223372036854775808)) ∨ (power_ll ≠ (-1))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_33_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_33_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "current_digit" ) )) # Int64 |->_)
@@ -2543,7 +2701,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ (power_ll ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_34 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "current_digit" ) )) # Int64 |->_)
@@ -2561,7 +2720,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_35 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_35 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2580,7 +2740,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((((Z.rem x power_ll) + 1) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_36 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_36 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2620,7 +2781,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((-9223372036854775808) <= ((Z.rem x power_ll) + 1)) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_36_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_36_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2638,7 +2800,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ (((Z.rem x power_ll) + 1) <= 9223372036854775807) ”
 
-noncomputable def prefix_digits_sum_safety_wit_36_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_36_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2656,7 +2819,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((-9223372036854775808) <= ((Z.rem x power_ll) + 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_37 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_37 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2696,7 +2860,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (power_ll ≠ (0 : Int)) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_37_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_37_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2714,7 +2879,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((x ≠ (-9223372036854775808)) ∨ (power_ll ≠ (-1))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_37_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_37_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2732,7 +2898,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ (power_ll ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_38 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_38 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2751,7 +2918,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_safety_wit_39 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_39 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "lower_digits" ) )) # Int64 |->_)
@@ -2770,7 +2938,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def prefix_digits_sum_safety_wit_40 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_40 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -2790,7 +2959,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_41 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_41 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2832,7 +3002,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((-9223372036854775808) <= ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10))) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_41_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_41_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -2851,7 +3022,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ (((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) <= 9223372036854775807) ”
 
-noncomputable def prefix_digits_sum_safety_wit_41_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_41_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -2870,7 +3042,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((-9223372036854775808) <= ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_42 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_42 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "moving" ) )) # Int64 |->_)
@@ -2890,7 +3063,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def prefix_digits_sum_safety_wit_43 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_43 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "new_ans" ) )) # Int64 |->_)
@@ -2911,7 +3085,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (((ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007)) ≠ (-9223372036854775808)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_44 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_44 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -2955,7 +3130,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((-9223372036854775808) <= (ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007))) ”
 )
 
-noncomputable def prefix_digits_sum_safety_wit_44_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_44_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "new_ans" ) )) # Int64 |->_)
@@ -2975,7 +3151,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007)) <= 9223372036854775807) ”
 
-noncomputable def prefix_digits_sum_safety_wit_44_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_44_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "new_ans" ) )) # Int64 |->_)
@@ -2995,7 +3172,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
 |--
   “ ((-9223372036854775808) <= (ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007))) ”
 
-noncomputable def prefix_digits_sum_safety_wit_45 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_45 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((( &( "new_ans" ) )) # Int64 |->_)
@@ -3016,7 +3194,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def prefix_digits_sum_safety_wit_46 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_46 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -3033,7 +3212,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((power_ll ≠ (-9223372036854775808)) ∨ (10 ≠ (-1))) ” &&
   “ (10 ≠ (0 : Int)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_47 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_47 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -3050,7 +3230,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def prefix_digits_sum_safety_wit_48 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_48 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -3067,7 +3248,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ ((i - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - 1)) ”
 
-noncomputable def prefix_digits_sum_safety_wit_49 : Prop :=
+noncomputable def prefix_digits_sum_safety_wit_49 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -3084,7 +3266,8 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prefix_digits_sum_entail_wit_1 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) ,
 forall (PreH1 : (x >= 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (DigitDPTable dp_l)) ,
@@ -3116,17 +3299,20 @@ forall (PreH1 : (x >= 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 100000000000
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) ,
 forall (PreH1 : (x >= 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (DigitDPTable dp_l)) ,
   ((@Forall Int) ((@Eq Int) ((0 : Int))) (@List.nil Int))
 
-noncomputable def prefix_digits_sum_entail_wit_1_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) ,
 forall (PreH1 : (x >= 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (DigitDPTable dp_l)) ,
   (((@Zlength Int) ((@List.nil Int))) = (0 : Int))
 
-noncomputable def prefix_digits_sum_entail_wit_2 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
@@ -3159,17 +3345,20 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
   ((@Forall Int) ((@Eq Int) ((0 : Int))) (digits_l ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def prefix_digits_sum_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
   (((@Zlength Int) ((digits_l ++ ((0 : Int) :: (@List.nil Int))))) = (i + 1))
 
-noncomputable def prefix_digits_sum_entail_wit_3 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
@@ -3203,12 +3392,14 @@ forall (PreH1 : (i >= 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (i >= 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
   (ExtractedDigitBuffer x digits_l (0 : Int) x)
 
-noncomputable def prefix_digits_sum_entail_wit_4 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
@@ -3245,32 +3436,38 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_4_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   (ExtractedDigitBuffer x ((@replace_Znth Int) ((m + 1)) ((signed_last_nbits ((Z.rem tmpx 10)) (32))) (digits_l)) (m + 1) (Z.quot tmpx 10))
 
-noncomputable def prefix_digits_sum_entail_wit_4_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_4_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   (((@Zlength Int) (((@replace_Znth Int) ((m + 1)) ((signed_last_nbits ((Z.rem tmpx 10)) (32))) (digits_l)))) = 20)
 
-noncomputable def prefix_digits_sum_entail_wit_4_split_goal_3 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_4_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   (((Z.quot tmpx 10) = (0 : Int)) -> (ExtractedDigitCount x (m + 1)))
 
-noncomputable def prefix_digits_sum_entail_wit_4_split_goal_4 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_4_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   (((Z.quot tmpx 10) ≠ (0 : Int)) -> ((m + 1) < 19))
 
-noncomputable def prefix_digits_sum_entail_wit_4_split_goal_5 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_4_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   ((Z.quot tmpx 10) >= (0 : Int))
 
-noncomputable def prefix_digits_sum_entail_wit_5 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx = (0 : Int))) ,
@@ -3304,17 +3501,20 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_5_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_5_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx = (0 : Int))) ,
   (AccumulatedDigitSumCorrect x m (0 : Int))
 
-noncomputable def prefix_digits_sum_entail_wit_5_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_5_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx = (0 : Int))) ,
   (DigitPositionPower 1 1)
 
-noncomputable def prefix_digits_sum_entail_wit_6 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
@@ -3347,12 +3547,14 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000))
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_6_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_6_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   (DigitPositionPower (i + 1) (power_ll * 10))
 
-noncomputable def prefix_digits_sum_entail_wit_7 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
@@ -3386,12 +3588,14 @@ forall (PreH1 : (i >= m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_7_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_7_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (ans : Int) (tmpx : Int) (i : Int) (m : Int) (power_ll : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (ans = (0 : Int))) (PreH5 : (tmpx = (0 : Int))) (PreH6 : (1 <= i)) (PreH7 : (i <= m)) (PreH8 : (m <= 19)) (PreH9 : (((@Zlength Int) (digits_l)) = 20)) (PreH10 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH11 : (ExtractedDigitCount x m)) (PreH12 : (DigitPositionPower i power_ll)) (PreH13 : (AccumulatedDigitSumCorrect x m ans)) (PreH14 : (DigitDPTable dp_l)) ,
   (OuterDigitPositionPower m power_ll)
 
-noncomputable def prefix_digits_sum_entail_wit_8 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (tmpx : Int) (i : Int) (m : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (i > (0 : Int))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans < 1000000007)) (PreH10 : (((@Zlength Int) (digits_l)) = 20)) (PreH11 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH12 : (ExtractedDigitCount x m)) (PreH13 : (AccumulatedDigitSumCorrect x i ans)) (PreH14 : (OuterDigitPositionPower i power_ll)) (PreH15 : (DigitDPTable dp_l)) ,
@@ -3437,7 +3641,8 @@ forall (PreH1 : (i > (0 : Int))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_9 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -3482,7 +3687,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_10 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
@@ -3519,27 +3725,32 @@ forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : 
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_entail_wit_10_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_10_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (OuterDigitPositionPower (i - 1) (Z.quot power_ll 10))
 
-noncomputable def prefix_digits_sum_entail_wit_10_split_goal_2 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_10_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (AccumulatedDigitSumCorrect x (i - 1) (signed_last_nbits ((Z.rem (ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007)) 1000000007)) (32)))
 
-noncomputable def prefix_digits_sum_entail_wit_10_split_goal_3 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_10_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((signed_last_nbits ((Z.rem (ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007)) 1000000007)) (32)) < 1000000007)
 
-noncomputable def prefix_digits_sum_entail_wit_10_split_goal_4 : Prop :=
+noncomputable def prefix_digits_sum_entail_wit_10_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j >= (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   ((0 : Int) <= (signed_last_nbits ((Z.rem (ans + (Z.rem ((Z.rem ((Z.rem x power_ll) + 1) 1000000007) * (Z.rem (Z.quot x power_ll) 10)) 1000000007)) 1000000007)) (32)))
 
-noncomputable def prefix_digits_sum_return_wit_1 : Prop :=
+noncomputable def prefix_digits_sum_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (tmpx : Int) (i : Int) (m : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (i <= (0 : Int))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans < 1000000007)) (PreH10 : (((@Zlength Int) (digits_l)) = 20)) (PreH11 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH12 : (ExtractedDigitCount x m)) (PreH13 : (AccumulatedDigitSumCorrect x i ans)) (PreH14 : (OuterDigitPositionPower i power_ll)) (PreH15 : (DigitDPTable dp_l)) ,
@@ -3559,12 +3770,14 @@ forall (PreH1 : (i <= (0 : Int))) (PreH2 : (1 <= x)) (PreH3 : (x <= 100000000000
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_return_wit_1_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (digits_l : (List Int)) (tmpx : Int) (i : Int) (m : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (i <= (0 : Int))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= ans)) (PreH9 : (ans < 1000000007)) (PreH10 : (((@Zlength Int) (digits_l)) = 20)) (PreH11 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH12 : (ExtractedDigitCount x m)) (PreH13 : (AccumulatedDigitSumCorrect x i ans)) (PreH14 : (OuterDigitPositionPower i power_ll)) (PreH15 : (DigitDPTable dp_l)) ,
   (PrefixDigitSum x ans)
 
-noncomputable def prefix_digits_sum_return_wit_2 : Prop :=
+noncomputable def prefix_digits_sum_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) ,
 forall (PreH1 : (x < 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (DigitDPTable dp_l)) ,
@@ -3584,12 +3797,14 @@ forall (PreH1 : (x < 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 1000000000000
   &&  emp
 )
 
-noncomputable def prefix_digits_sum_return_wit_2_split_goal_1 : Prop :=
+noncomputable def prefix_digits_sum_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) ,
 forall (PreH1 : (x < 1)) (PreH2 : ((0 : Int) <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (DigitDPTable dp_l)) ,
   (PrefixDigitSum x (0 : Int))
 
-noncomputable def prefix_digits_sum_partial_solve_wit_1 : Prop :=
+noncomputable def prefix_digits_sum_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (m : Int) (ans : Int) (power_ll : Int) (i : Int) ,
 forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (m = (0 : Int))) (PreH5 : (ans = (0 : Int))) (PreH6 : (power_ll = 1)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 20)) (PreH9 : (((@Zlength Int) (digits_l)) = i)) (PreH10 : ((@Forall Int) ((@Eq Int) ((0 : Int))) digits_l)) (PreH11 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -3612,7 +3827,8 @@ forall (PreH1 : (i < 20)) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)
   ** (intArray.full dp 200 dp_l)
   ** (intArray.seg digits (0 : Int) i digits_l)
 
-noncomputable def prefix_digits_sum_partial_solve_wit_2 : Prop :=
+noncomputable def prefix_digits_sum_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (ans : Int) (power_ll : Int) (m : Int) (tmpx : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (0 : Int))) (PreH4 : (power_ll = 1)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 19)) (PreH7 : (tmpx >= (0 : Int))) (PreH8 : ((tmpx ≠ (0 : Int)) -> (m < 19))) (PreH9 : ((tmpx = (0 : Int)) -> (1 <= m))) (PreH10 : ((tmpx = (0 : Int)) -> (ExtractedDigitCount x m))) (PreH11 : (((@Zlength Int) (digits_l)) = 20)) (PreH12 : (ExtractedDigitBuffer x digits_l m tmpx)) (PreH13 : (DigitDPTable dp_l)) (PreH14 : (tmpx ≠ (0 : Int))) ,
   (intArray.full dp 200 dp_l)
@@ -3636,7 +3852,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (ans = (
   ** (intArray.missing_i digits (m + 1) (0 : Int) 20 digits_l)
   ** (intArray.full dp 200 dp_l)
 
-noncomputable def prefix_digits_sum_partial_solve_wit_3 : Prop :=
+noncomputable def prefix_digits_sum_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (tmpx = (0 : Int))) (PreH4 : (1 <= i)) (PreH5 : (i <= m)) (PreH6 : (m <= 19)) (PreH7 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH8 : ((Znth i digits_l (0 : Int)) < 10)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= (Znth i digits_l (0 : Int)))) (PreH11 : ((0 : Int) <= ans)) (PreH12 : (ans < 1000000007)) (PreH13 : (((@Zlength Int) (digits_l)) = 20)) (PreH14 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH15 : (ExtractedDigitCount x m)) (PreH16 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH17 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH18 : (OuterDigitPositionPower i power_ll)) (PreH19 : (DigitDPTable dp_l)) ,
   (intArray.full dp 200 dp_l)
@@ -3665,7 +3882,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= 1000000000000000000)) (PreH3 : (tmpx = 
   ** (intArray.missing_i digits i (0 : Int) 20 digits_l)
   ** (intArray.full dp 200 dp_l)
 
-noncomputable def prefix_digits_sum_partial_solve_wit_4 : Prop :=
+noncomputable def prefix_digits_sum_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dp_l : (List Int)) (x : Int) (dp : Int) (digits : Int) (digits_l : (List Int)) (answer_before : Int) (tmpx : Int) (i : Int) (m : Int) (j : Int) (ans : Int) (power_ll : Int) ,
 forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (x <= 1000000000000000000)) (PreH4 : (tmpx = (0 : Int))) (PreH5 : (1 <= i)) (PreH6 : (i <= m)) (PreH7 : (m <= 19)) (PreH8 : ((0 : Int) <= (Znth i digits_l (0 : Int)))) (PreH9 : ((Znth i digits_l (0 : Int)) < 10)) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= (Znth i digits_l (0 : Int)))) (PreH12 : ((0 : Int) <= ans)) (PreH13 : (ans < 1000000007)) (PreH14 : (((@Zlength Int) (digits_l)) = 20)) (PreH15 : (ExtractedDigitBuffer x digits_l m (0 : Int))) (PreH16 : (ExtractedDigitCount x m)) (PreH17 : (InnerCandidateDigitProgress dp_l i j answer_before ans)) (PreH18 : (AccumulatedDigitSumCorrect x i answer_before)) (PreH19 : (OuterDigitPositionPower i power_ll)) (PreH20 : (DigitDPTable dp_l)) ,
   (intArray.full digits 20 digits_l)
@@ -3695,7 +3913,8 @@ forall (PreH1 : (j < (Znth i digits_l (0 : Int)))) (PreH2 : (1 <= x)) (PreH3 : (
   ** (intArray.missing_i dp ((i * 10) + j) (0 : Int) 200 dp_l)
   ** (intArray.full digits 20 digits_l)
 
-noncomputable def interval_digits_sum_safety_wit_1 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3707,7 +3926,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def interval_digits_sum_safety_wit_2 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3719,7 +3939,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def interval_digits_sum_safety_wit_3 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) ,
 forall (PreH1 : (DigitDPTable dp_l)) (PreH2 : (PowerTable power_l)) (PreH3 : (1 <= x)) (PreH4 : (x <= y)) (PreH5 : (y <= 1000000000000000000)) ,
   ((( &( "ans1" ) )) # Int |->_)
@@ -3732,7 +3953,8 @@ forall (PreH1 : (DigitDPTable dp_l)) (PreH2 : (PowerTable power_l)) (PreH3 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def interval_digits_sum_safety_wit_4 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) ,
 forall (PreH1 : (DigitDPTable dp_l)) (PreH2 : (PowerTable power_l)) (PreH3 : (1 <= x)) (PreH4 : (x <= y)) (PreH5 : (y <= 1000000000000000000)) ,
   ((( &( "ans1" ) )) # Int |->_)
@@ -3745,7 +3967,8 @@ forall (PreH1 : (DigitDPTable dp_l)) (PreH2 : (PowerTable power_l)) (PreH3 : (1 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def interval_digits_sum_safety_wit_5 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) (retval : Int) ,
 forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 : (PowerTable power_l)) (PreH4 : (1 <= x)) (PreH5 : (x <= y)) (PreH6 : (y <= 1000000000000000000)) ,
   ((( &( "ans2" ) )) # Int |->_)
@@ -3759,7 +3982,8 @@ forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 
   “ ((x - 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (x - 1)) ”
 
-noncomputable def interval_digits_sum_safety_wit_6 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) (retval : Int) ,
 forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 : (PowerTable power_l)) (PreH4 : (1 <= x)) (PreH5 : (x <= y)) (PreH6 : (y <= 1000000000000000000)) ,
   ((( &( "ans2" ) )) # Int |->_)
@@ -3773,7 +3997,8 @@ forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def interval_digits_sum_safety_wit_7 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) (retval : Int) ,
 forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 : (PowerTable power_l)) (PreH4 : (1 <= x)) (PreH5 : (x <= y)) (PreH6 : (y <= 1000000000000000000)) ,
   ((( &( "ans2" ) )) # Int |->_)
@@ -3787,7 +4012,8 @@ forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def interval_digits_sum_safety_wit_8 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) (retval : Int) ,
 forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 : (PowerTable power_l)) (PreH4 : (1 <= x)) (PreH5 : (x <= y)) (PreH6 : (y <= 1000000000000000000)) ,
   ((( &( "ans2" ) )) # Int |->_)
@@ -3801,7 +4027,8 @@ forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def interval_digits_sum_safety_wit_9 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3815,7 +4042,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   “ ((((Z.rem (ans1 - ans2) 1000000007) + 1000000007) ≠ (INT_MIN)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def interval_digits_sum_safety_wit_10 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
@@ -3845,7 +4073,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   “ ((INT_MIN) <= ((Z.rem (ans1 - ans2) 1000000007) + 1000000007)) ”
 )
 
-noncomputable def interval_digits_sum_safety_wit_10_split_goal_1 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_10_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3858,7 +4087,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
 |--
   “ (((Z.rem (ans1 - ans2) 1000000007) + 1000000007) <= INT_MAX) ”
 
-noncomputable def interval_digits_sum_safety_wit_10_split_goal_2 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_10_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3871,7 +4101,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
 |--
   “ ((INT_MIN) <= ((Z.rem (ans1 - ans2) 1000000007) + 1000000007)) ”
 
-noncomputable def interval_digits_sum_safety_wit_11 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3885,7 +4116,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   “ (((ans1 - ans2) ≠ (INT_MIN)) ∨ (1000000007 ≠ (-1))) ” &&
   “ (1000000007 ≠ (0 : Int)) ”
 
-noncomputable def interval_digits_sum_safety_wit_12 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
@@ -3915,7 +4147,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   “ ((INT_MIN) <= (ans1 - ans2)) ”
 )
 
-noncomputable def interval_digits_sum_safety_wit_12_split_goal_1 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_12_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3928,7 +4161,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
 |--
   “ ((ans1 - ans2) <= INT_MAX) ”
 
-noncomputable def interval_digits_sum_safety_wit_12_split_goal_2 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_12_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3941,7 +4175,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
 |--
   “ ((INT_MIN) <= (ans1 - ans2)) ”
 
-noncomputable def interval_digits_sum_safety_wit_13 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3955,7 +4190,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def interval_digits_sum_safety_wit_14 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3969,7 +4205,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def interval_digits_sum_safety_wit_15 : Prop :=
+noncomputable def interval_digits_sum_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   ((( &( "x" ) )) # Int64 |-> (x))
@@ -3983,7 +4220,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   “ (1000000007 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000007) ”
 
-noncomputable def interval_digits_sum_entail_wit_1 : Prop :=
+noncomputable def interval_digits_sum_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (x : Int) (y : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) ,
@@ -4010,7 +4248,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   ** (intArray.undef_full (( &( "digits" ) ) + ((0 : Int) * sizeof(INT))) 20)
 )
 
-noncomputable def interval_digits_sum_entail_wit_1_split_goal_spatial : Prop :=
+noncomputable def interval_digits_sum_entail_wit_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) ,
   (intArray.undef_full ( &( "digits" ) ) 20)
@@ -4021,7 +4260,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   ** (intArray.undef_full (( &( "power" ) ) + ((0 : Int) * sizeof(INT))) 20)
   ** (intArray.undef_full (( &( "digits" ) ) + ((0 : Int) * sizeof(INT))) 20)
 
-noncomputable def interval_digits_sum_entail_wit_2 : Prop :=
+noncomputable def interval_digits_sum_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (PrefixDigitSum (x - 1) retval_2)) (PreH2 : (PrefixDigitSum y retval)) (PreH3 : (DigitDPTable dp_l)) (PreH4 : (PowerTable power_l)) (PreH5 : (1 <= x)) (PreH6 : (x <= y)) (PreH7 : (y <= 1000000000000000000)) ,
@@ -4050,7 +4290,8 @@ forall (PreH1 : (PrefixDigitSum (x - 1) retval_2)) (PreH2 : (PrefixDigitSum y re
   ** (intArray.undef_full ( &( "digits" ) ) 20)
 )
 
-noncomputable def interval_digits_sum_entail_wit_2_split_goal_spatial : Prop :=
+noncomputable def interval_digits_sum_entail_wit_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (PrefixDigitSum (x - 1) retval_2)) (PreH2 : (PrefixDigitSum y retval)) (PreH3 : (DigitDPTable dp_l)) (PreH4 : (PowerTable power_l)) (PreH5 : (1 <= x)) (PreH6 : (x <= y)) (PreH7 : (y <= 1000000000000000000)) ,
   (intArray.full (( &( "dp" ) ) + ((0 : Int) * sizeof(INT))) 200 dp_l)
@@ -4061,7 +4302,8 @@ forall (PreH1 : (PrefixDigitSum (x - 1) retval_2)) (PreH2 : (PrefixDigitSum y re
   ** (intArray.undef_full ( &( "power" ) ) 20)
   ** (intArray.undef_full ( &( "digits" ) ) 20)
 
-noncomputable def interval_digits_sum_return_wit_1 : Prop :=
+noncomputable def interval_digits_sum_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
@@ -4079,12 +4321,14 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   &&  emp
 )
 
-noncomputable def interval_digits_sum_return_wit_1_split_goal_1 : Prop :=
+noncomputable def interval_digits_sum_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (ans1 : Int) (ans2 : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) (PreH4 : (PrefixDigitSum y ans1)) (PreH5 : (PrefixDigitSum (x - 1) ans2)) ,
   (IntervalDigitSum x y (Z.rem ((Z.rem (ans1 - ans2) 1000000007) + 1000000007) 1000000007))
 
-noncomputable def interval_digits_sum_partial_solve_wit_1 : Prop :=
+noncomputable def interval_digits_sum_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) ,
 forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)) ,
   (intArray.undef_full (( &( "dp" ) ) + ((0 : Int) * sizeof(INT))) 200)
@@ -4098,7 +4342,8 @@ forall (PreH1 : (1 <= x)) (PreH2 : (x <= y)) (PreH3 : (y <= 1000000000000000000)
   ** (intArray.undef_full (( &( "power" ) ) + ((0 : Int) * sizeof(INT))) 20)
   ** (intArray.undef_full (( &( "digits" ) ) + ((0 : Int) * sizeof(INT))) 20)
 
-noncomputable def interval_digits_sum_partial_solve_wit_2 : Prop :=
+noncomputable def interval_digits_sum_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) ,
 forall (PreH1 : (DigitDPTable dp_l)) (PreH2 : (PowerTable power_l)) (PreH3 : (1 <= x)) (PreH4 : (x <= y)) (PreH5 : (y <= 1000000000000000000)) ,
   (intArray.full (( &( "dp" ) ) + ((0 : Int) * sizeof(INT))) 200 dp_l)
@@ -4117,7 +4362,8 @@ forall (PreH1 : (DigitDPTable dp_l)) (PreH2 : (PowerTable power_l)) (PreH3 : (1 
   ** (intArray.undef_full (( &( "digits" ) ) + ((0 : Int) * sizeof(INT))) 20)
   ** (intArray.full (( &( "power" ) ) + ((0 : Int) * sizeof(INT))) 20 power_l)
 
-noncomputable def interval_digits_sum_partial_solve_wit_3 : Prop :=
+noncomputable def interval_digits_sum_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (dp_l : (List Int)) (power_l : (List Int)) (retval : Int) ,
 forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 : (PowerTable power_l)) (PreH4 : (1 <= x)) (PreH5 : (x <= y)) (PreH6 : (y <= 1000000000000000000)) ,
   (intArray.full (( &( "dp" ) ) + ((0 : Int) * sizeof(INT))) 200 dp_l)
@@ -4138,180 +4384,180 @@ forall (PreH1 : (PrefixDigitSum y retval)) (PreH2 : (DigitDPTable dp_l)) (PreH3 
   ** (intArray.full (( &( "power" ) ) + ((0 : Int) * sizeof(INT))) 20 power_l)
 
 
-structure VC_Correct : Type where
-  proof_of_digits_sum_init_safety_wit_1 : digits_sum_init_safety_wit_1
-  proof_of_digits_sum_init_safety_wit_2 : digits_sum_init_safety_wit_2
-  proof_of_digits_sum_init_safety_wit_3 : digits_sum_init_safety_wit_3
-  proof_of_digits_sum_init_safety_wit_4 : digits_sum_init_safety_wit_4
-  proof_of_digits_sum_init_safety_wit_5 : digits_sum_init_safety_wit_5
-  proof_of_digits_sum_init_safety_wit_6 : digits_sum_init_safety_wit_6
-  proof_of_digits_sum_init_safety_wit_7 : digits_sum_init_safety_wit_7
-  proof_of_digits_sum_init_safety_wit_9 : digits_sum_init_safety_wit_9
-  proof_of_digits_sum_init_safety_wit_10 : digits_sum_init_safety_wit_10
-  proof_of_digits_sum_init_safety_wit_11 : digits_sum_init_safety_wit_11
-  proof_of_digits_sum_init_safety_wit_12 : digits_sum_init_safety_wit_12
-  proof_of_digits_sum_init_safety_wit_13 : digits_sum_init_safety_wit_13
-  proof_of_digits_sum_init_safety_wit_14 : digits_sum_init_safety_wit_14
-  proof_of_digits_sum_init_safety_wit_15 : digits_sum_init_safety_wit_15
-  proof_of_digits_sum_init_safety_wit_16 : digits_sum_init_safety_wit_16
-  proof_of_digits_sum_init_safety_wit_17 : digits_sum_init_safety_wit_17
-  proof_of_digits_sum_init_safety_wit_18 : digits_sum_init_safety_wit_18
-  proof_of_digits_sum_init_safety_wit_19 : digits_sum_init_safety_wit_19
-  proof_of_digits_sum_init_safety_wit_20 : digits_sum_init_safety_wit_20
-  proof_of_digits_sum_init_safety_wit_21 : digits_sum_init_safety_wit_21
-  proof_of_digits_sum_init_safety_wit_22 : digits_sum_init_safety_wit_22
-  proof_of_digits_sum_init_safety_wit_23 : digits_sum_init_safety_wit_23
-  proof_of_digits_sum_init_safety_wit_24 : digits_sum_init_safety_wit_24
-  proof_of_digits_sum_init_safety_wit_25 : digits_sum_init_safety_wit_25
-  proof_of_digits_sum_init_safety_wit_26 : digits_sum_init_safety_wit_26
-  proof_of_digits_sum_init_safety_wit_27 : digits_sum_init_safety_wit_27
-  proof_of_digits_sum_init_safety_wit_28 : digits_sum_init_safety_wit_28
-  proof_of_digits_sum_init_safety_wit_29 : digits_sum_init_safety_wit_29
-  proof_of_digits_sum_init_safety_wit_30 : digits_sum_init_safety_wit_30
-  proof_of_digits_sum_init_safety_wit_31 : digits_sum_init_safety_wit_31
-  proof_of_digits_sum_init_safety_wit_32 : digits_sum_init_safety_wit_32
-  proof_of_digits_sum_init_safety_wit_33 : digits_sum_init_safety_wit_33
-  proof_of_digits_sum_init_safety_wit_34 : digits_sum_init_safety_wit_34
-  proof_of_digits_sum_init_safety_wit_35 : digits_sum_init_safety_wit_35
-  proof_of_digits_sum_init_safety_wit_36 : digits_sum_init_safety_wit_36
-  proof_of_digits_sum_init_safety_wit_37 : digits_sum_init_safety_wit_37
-  proof_of_digits_sum_init_safety_wit_38 : digits_sum_init_safety_wit_38
-  proof_of_digits_sum_init_safety_wit_39 : digits_sum_init_safety_wit_39
-  proof_of_digits_sum_init_safety_wit_41 : digits_sum_init_safety_wit_41
-  proof_of_digits_sum_init_safety_wit_43 : digits_sum_init_safety_wit_43
-  proof_of_digits_sum_init_safety_wit_44 : digits_sum_init_safety_wit_44
-  proof_of_digits_sum_init_safety_wit_45 : digits_sum_init_safety_wit_45
-  proof_of_digits_sum_init_safety_wit_46 : digits_sum_init_safety_wit_46
-  proof_of_digits_sum_init_safety_wit_47 : digits_sum_init_safety_wit_47
-  proof_of_digits_sum_init_safety_wit_48 : digits_sum_init_safety_wit_48
-  proof_of_digits_sum_init_safety_wit_49 : digits_sum_init_safety_wit_49
-  proof_of_digits_sum_init_safety_wit_50 : digits_sum_init_safety_wit_50
-  proof_of_digits_sum_init_safety_wit_52 : digits_sum_init_safety_wit_52
-  proof_of_digits_sum_init_safety_wit_53 : digits_sum_init_safety_wit_53
-  proof_of_digits_sum_init_safety_wit_54 : digits_sum_init_safety_wit_54
-  proof_of_digits_sum_init_safety_wit_55 : digits_sum_init_safety_wit_55
-  proof_of_digits_sum_init_safety_wit_56 : digits_sum_init_safety_wit_56
-  proof_of_digits_sum_init_safety_wit_57 : digits_sum_init_safety_wit_57
-  proof_of_digits_sum_init_safety_wit_58 : digits_sum_init_safety_wit_58
-  proof_of_digits_sum_init_safety_wit_59 : digits_sum_init_safety_wit_59
-  proof_of_digits_sum_init_safety_wit_60 : digits_sum_init_safety_wit_60
-  proof_of_digits_sum_init_safety_wit_61 : digits_sum_init_safety_wit_61
-  proof_of_digits_sum_init_safety_wit_62 : digits_sum_init_safety_wit_62
-  proof_of_digits_sum_init_safety_wit_63 : digits_sum_init_safety_wit_63
-  proof_of_digits_sum_init_safety_wit_64 : digits_sum_init_safety_wit_64
-  proof_of_digits_sum_init_partial_solve_wit_1 : digits_sum_init_partial_solve_wit_1
-  proof_of_digits_sum_init_partial_solve_wit_2 : digits_sum_init_partial_solve_wit_2
-  proof_of_digits_sum_init_partial_solve_wit_3 : digits_sum_init_partial_solve_wit_3
-  proof_of_digits_sum_init_partial_solve_wit_4 : digits_sum_init_partial_solve_wit_4
-  proof_of_digits_sum_init_partial_solve_wit_5 : digits_sum_init_partial_solve_wit_5
-  proof_of_digits_sum_init_partial_solve_wit_6 : digits_sum_init_partial_solve_wit_6
-  proof_of_digits_sum_init_partial_solve_wit_7 : digits_sum_init_partial_solve_wit_7
-  proof_of_digits_sum_init_partial_solve_wit_8 : digits_sum_init_partial_solve_wit_8
-  proof_of_digits_sum_init_partial_solve_wit_9 : digits_sum_init_partial_solve_wit_9
-  proof_of_prefix_digits_sum_safety_wit_1 : prefix_digits_sum_safety_wit_1
-  proof_of_prefix_digits_sum_safety_wit_2 : prefix_digits_sum_safety_wit_2
-  proof_of_prefix_digits_sum_safety_wit_3 : prefix_digits_sum_safety_wit_3
-  proof_of_prefix_digits_sum_safety_wit_4 : prefix_digits_sum_safety_wit_4
-  proof_of_prefix_digits_sum_safety_wit_5 : prefix_digits_sum_safety_wit_5
-  proof_of_prefix_digits_sum_safety_wit_6 : prefix_digits_sum_safety_wit_6
-  proof_of_prefix_digits_sum_safety_wit_7 : prefix_digits_sum_safety_wit_7
-  proof_of_prefix_digits_sum_safety_wit_8 : prefix_digits_sum_safety_wit_8
-  proof_of_prefix_digits_sum_safety_wit_9 : prefix_digits_sum_safety_wit_9
-  proof_of_prefix_digits_sum_safety_wit_10 : prefix_digits_sum_safety_wit_10
-  proof_of_prefix_digits_sum_safety_wit_11 : prefix_digits_sum_safety_wit_11
-  proof_of_prefix_digits_sum_safety_wit_12 : prefix_digits_sum_safety_wit_12
-  proof_of_prefix_digits_sum_safety_wit_13 : prefix_digits_sum_safety_wit_13
-  proof_of_prefix_digits_sum_safety_wit_14 : prefix_digits_sum_safety_wit_14
-  proof_of_prefix_digits_sum_safety_wit_15 : prefix_digits_sum_safety_wit_15
-  proof_of_prefix_digits_sum_safety_wit_16 : prefix_digits_sum_safety_wit_16
-  proof_of_prefix_digits_sum_safety_wit_17 : prefix_digits_sum_safety_wit_17
-  proof_of_prefix_digits_sum_safety_wit_19 : prefix_digits_sum_safety_wit_19
-  proof_of_prefix_digits_sum_safety_wit_20 : prefix_digits_sum_safety_wit_20
-  proof_of_prefix_digits_sum_safety_wit_21 : prefix_digits_sum_safety_wit_21
-  proof_of_prefix_digits_sum_safety_wit_22 : prefix_digits_sum_safety_wit_22
-  proof_of_prefix_digits_sum_safety_wit_23 : prefix_digits_sum_safety_wit_23
-  proof_of_prefix_digits_sum_safety_wit_24 : prefix_digits_sum_safety_wit_24
-  proof_of_prefix_digits_sum_safety_wit_26 : prefix_digits_sum_safety_wit_26
-  proof_of_prefix_digits_sum_safety_wit_27 : prefix_digits_sum_safety_wit_27
-  proof_of_prefix_digits_sum_safety_wit_28 : prefix_digits_sum_safety_wit_28
-  proof_of_prefix_digits_sum_safety_wit_29 : prefix_digits_sum_safety_wit_29
-  proof_of_prefix_digits_sum_safety_wit_30 : prefix_digits_sum_safety_wit_30
-  proof_of_prefix_digits_sum_safety_wit_31 : prefix_digits_sum_safety_wit_31
-  proof_of_prefix_digits_sum_safety_wit_32 : prefix_digits_sum_safety_wit_32
-  proof_of_prefix_digits_sum_safety_wit_34 : prefix_digits_sum_safety_wit_34
-  proof_of_prefix_digits_sum_safety_wit_35 : prefix_digits_sum_safety_wit_35
-  proof_of_prefix_digits_sum_safety_wit_38 : prefix_digits_sum_safety_wit_38
-  proof_of_prefix_digits_sum_safety_wit_39 : prefix_digits_sum_safety_wit_39
-  proof_of_prefix_digits_sum_safety_wit_40 : prefix_digits_sum_safety_wit_40
-  proof_of_prefix_digits_sum_safety_wit_42 : prefix_digits_sum_safety_wit_42
-  proof_of_prefix_digits_sum_safety_wit_43 : prefix_digits_sum_safety_wit_43
-  proof_of_prefix_digits_sum_safety_wit_45 : prefix_digits_sum_safety_wit_45
-  proof_of_prefix_digits_sum_safety_wit_46 : prefix_digits_sum_safety_wit_46
-  proof_of_prefix_digits_sum_safety_wit_47 : prefix_digits_sum_safety_wit_47
-  proof_of_prefix_digits_sum_safety_wit_48 : prefix_digits_sum_safety_wit_48
-  proof_of_prefix_digits_sum_safety_wit_49 : prefix_digits_sum_safety_wit_49
-  proof_of_prefix_digits_sum_partial_solve_wit_1 : prefix_digits_sum_partial_solve_wit_1
-  proof_of_prefix_digits_sum_partial_solve_wit_2 : prefix_digits_sum_partial_solve_wit_2
-  proof_of_prefix_digits_sum_partial_solve_wit_3 : prefix_digits_sum_partial_solve_wit_3
-  proof_of_prefix_digits_sum_partial_solve_wit_4 : prefix_digits_sum_partial_solve_wit_4
-  proof_of_interval_digits_sum_safety_wit_1 : interval_digits_sum_safety_wit_1
-  proof_of_interval_digits_sum_safety_wit_2 : interval_digits_sum_safety_wit_2
-  proof_of_interval_digits_sum_safety_wit_3 : interval_digits_sum_safety_wit_3
-  proof_of_interval_digits_sum_safety_wit_4 : interval_digits_sum_safety_wit_4
-  proof_of_interval_digits_sum_safety_wit_5 : interval_digits_sum_safety_wit_5
-  proof_of_interval_digits_sum_safety_wit_6 : interval_digits_sum_safety_wit_6
-  proof_of_interval_digits_sum_safety_wit_7 : interval_digits_sum_safety_wit_7
-  proof_of_interval_digits_sum_safety_wit_8 : interval_digits_sum_safety_wit_8
-  proof_of_interval_digits_sum_safety_wit_9 : interval_digits_sum_safety_wit_9
-  proof_of_interval_digits_sum_safety_wit_11 : interval_digits_sum_safety_wit_11
-  proof_of_interval_digits_sum_safety_wit_13 : interval_digits_sum_safety_wit_13
-  proof_of_interval_digits_sum_safety_wit_14 : interval_digits_sum_safety_wit_14
-  proof_of_interval_digits_sum_safety_wit_15 : interval_digits_sum_safety_wit_15
-  proof_of_interval_digits_sum_partial_solve_wit_1 : interval_digits_sum_partial_solve_wit_1
-  proof_of_interval_digits_sum_partial_solve_wit_2 : interval_digits_sum_partial_solve_wit_2
-  proof_of_interval_digits_sum_partial_solve_wit_3 : interval_digits_sum_partial_solve_wit_3
-  proof_of_digits_sum_init_safety_wit_8 : digits_sum_init_safety_wit_8
-  proof_of_digits_sum_init_safety_wit_40 : digits_sum_init_safety_wit_40
-  proof_of_digits_sum_init_safety_wit_42 : digits_sum_init_safety_wit_42
-  proof_of_digits_sum_init_safety_wit_51 : digits_sum_init_safety_wit_51
-  proof_of_digits_sum_init_entail_wit_1 : digits_sum_init_entail_wit_1
-  proof_of_digits_sum_init_entail_wit_2 : digits_sum_init_entail_wit_2
-  proof_of_digits_sum_init_entail_wit_3 : digits_sum_init_entail_wit_3
-  proof_of_digits_sum_init_entail_wit_4 : digits_sum_init_entail_wit_4
-  proof_of_digits_sum_init_entail_wit_5 : digits_sum_init_entail_wit_5
-  proof_of_digits_sum_init_entail_wit_6 : digits_sum_init_entail_wit_6
-  proof_of_digits_sum_init_entail_wit_7 : digits_sum_init_entail_wit_7
-  proof_of_digits_sum_init_entail_wit_8 : digits_sum_init_entail_wit_8
-  proof_of_digits_sum_init_entail_wit_9 : digits_sum_init_entail_wit_9
-  proof_of_digits_sum_init_entail_wit_10 : digits_sum_init_entail_wit_10
-  proof_of_digits_sum_init_entail_wit_11 : digits_sum_init_entail_wit_11
-  proof_of_digits_sum_init_entail_wit_12 : digits_sum_init_entail_wit_12
-  proof_of_digits_sum_init_entail_wit_13 : digits_sum_init_entail_wit_13
-  proof_of_digits_sum_init_entail_wit_14 : digits_sum_init_entail_wit_14
-  proof_of_digits_sum_init_return_wit_1 : digits_sum_init_return_wit_1
-  proof_of_prefix_digits_sum_safety_wit_18 : prefix_digits_sum_safety_wit_18
-  proof_of_prefix_digits_sum_safety_wit_25 : prefix_digits_sum_safety_wit_25
-  proof_of_prefix_digits_sum_safety_wit_33 : prefix_digits_sum_safety_wit_33
-  proof_of_prefix_digits_sum_safety_wit_36 : prefix_digits_sum_safety_wit_36
-  proof_of_prefix_digits_sum_safety_wit_37 : prefix_digits_sum_safety_wit_37
-  proof_of_prefix_digits_sum_safety_wit_41 : prefix_digits_sum_safety_wit_41
-  proof_of_prefix_digits_sum_safety_wit_44 : prefix_digits_sum_safety_wit_44
-  proof_of_prefix_digits_sum_entail_wit_1 : prefix_digits_sum_entail_wit_1
-  proof_of_prefix_digits_sum_entail_wit_2 : prefix_digits_sum_entail_wit_2
-  proof_of_prefix_digits_sum_entail_wit_3 : prefix_digits_sum_entail_wit_3
-  proof_of_prefix_digits_sum_entail_wit_4 : prefix_digits_sum_entail_wit_4
-  proof_of_prefix_digits_sum_entail_wit_5 : prefix_digits_sum_entail_wit_5
-  proof_of_prefix_digits_sum_entail_wit_6 : prefix_digits_sum_entail_wit_6
-  proof_of_prefix_digits_sum_entail_wit_7 : prefix_digits_sum_entail_wit_7
-  proof_of_prefix_digits_sum_entail_wit_8 : prefix_digits_sum_entail_wit_8
-  proof_of_prefix_digits_sum_entail_wit_9 : prefix_digits_sum_entail_wit_9
-  proof_of_prefix_digits_sum_entail_wit_10 : prefix_digits_sum_entail_wit_10
-  proof_of_prefix_digits_sum_return_wit_1 : prefix_digits_sum_return_wit_1
-  proof_of_prefix_digits_sum_return_wit_2 : prefix_digits_sum_return_wit_2
-  proof_of_interval_digits_sum_safety_wit_10 : interval_digits_sum_safety_wit_10
-  proof_of_interval_digits_sum_safety_wit_12 : interval_digits_sum_safety_wit_12
-  proof_of_interval_digits_sum_entail_wit_1 : interval_digits_sum_entail_wit_1
-  proof_of_interval_digits_sum_entail_wit_2 : interval_digits_sum_entail_wit_2
-  proof_of_interval_digits_sum_return_wit_1 : interval_digits_sum_return_wit_1
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_digits_sum_init_safety_wit_1 : digits_sum_init_safety_wit_1 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_2 : digits_sum_init_safety_wit_2 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_3 : digits_sum_init_safety_wit_3 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_4 : digits_sum_init_safety_wit_4 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_5 : digits_sum_init_safety_wit_5 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_6 : digits_sum_init_safety_wit_6 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_7 : digits_sum_init_safety_wit_7 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_9 : digits_sum_init_safety_wit_9 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_10 : digits_sum_init_safety_wit_10 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_11 : digits_sum_init_safety_wit_11 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_12 : digits_sum_init_safety_wit_12 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_13 : digits_sum_init_safety_wit_13 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_14 : digits_sum_init_safety_wit_14 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_15 : digits_sum_init_safety_wit_15 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_16 : digits_sum_init_safety_wit_16 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_17 : digits_sum_init_safety_wit_17 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_18 : digits_sum_init_safety_wit_18 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_19 : digits_sum_init_safety_wit_19 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_20 : digits_sum_init_safety_wit_20 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_21 : digits_sum_init_safety_wit_21 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_22 : digits_sum_init_safety_wit_22 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_23 : digits_sum_init_safety_wit_23 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_24 : digits_sum_init_safety_wit_24 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_25 : digits_sum_init_safety_wit_25 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_26 : digits_sum_init_safety_wit_26 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_27 : digits_sum_init_safety_wit_27 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_28 : digits_sum_init_safety_wit_28 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_29 : digits_sum_init_safety_wit_29 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_30 : digits_sum_init_safety_wit_30 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_31 : digits_sum_init_safety_wit_31 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_32 : digits_sum_init_safety_wit_32 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_33 : digits_sum_init_safety_wit_33 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_34 : digits_sum_init_safety_wit_34 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_35 : digits_sum_init_safety_wit_35 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_36 : digits_sum_init_safety_wit_36 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_37 : digits_sum_init_safety_wit_37 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_38 : digits_sum_init_safety_wit_38 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_39 : digits_sum_init_safety_wit_39 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_41 : digits_sum_init_safety_wit_41 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_43 : digits_sum_init_safety_wit_43 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_44 : digits_sum_init_safety_wit_44 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_45 : digits_sum_init_safety_wit_45 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_46 : digits_sum_init_safety_wit_46 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_47 : digits_sum_init_safety_wit_47 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_48 : digits_sum_init_safety_wit_48 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_49 : digits_sum_init_safety_wit_49 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_50 : digits_sum_init_safety_wit_50 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_52 : digits_sum_init_safety_wit_52 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_53 : digits_sum_init_safety_wit_53 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_54 : digits_sum_init_safety_wit_54 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_55 : digits_sum_init_safety_wit_55 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_56 : digits_sum_init_safety_wit_56 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_57 : digits_sum_init_safety_wit_57 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_58 : digits_sum_init_safety_wit_58 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_59 : digits_sum_init_safety_wit_59 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_60 : digits_sum_init_safety_wit_60 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_61 : digits_sum_init_safety_wit_61 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_62 : digits_sum_init_safety_wit_62 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_63 : digits_sum_init_safety_wit_63 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_64 : digits_sum_init_safety_wit_64 (programVariables := programVariables)
+  proof_of_digits_sum_init_partial_solve_wit_1 : digits_sum_init_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_digits_sum_init_partial_solve_wit_2 : digits_sum_init_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_digits_sum_init_partial_solve_wit_3 : digits_sum_init_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_digits_sum_init_partial_solve_wit_4 : digits_sum_init_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_digits_sum_init_partial_solve_wit_5 : digits_sum_init_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_digits_sum_init_partial_solve_wit_6 : digits_sum_init_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_digits_sum_init_partial_solve_wit_7 : digits_sum_init_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_digits_sum_init_partial_solve_wit_8 : digits_sum_init_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_digits_sum_init_partial_solve_wit_9 : digits_sum_init_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_1 : prefix_digits_sum_safety_wit_1 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_2 : prefix_digits_sum_safety_wit_2 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_3 : prefix_digits_sum_safety_wit_3 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_4 : prefix_digits_sum_safety_wit_4 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_5 : prefix_digits_sum_safety_wit_5 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_6 : prefix_digits_sum_safety_wit_6 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_7 : prefix_digits_sum_safety_wit_7 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_8 : prefix_digits_sum_safety_wit_8 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_9 : prefix_digits_sum_safety_wit_9 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_10 : prefix_digits_sum_safety_wit_10 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_11 : prefix_digits_sum_safety_wit_11 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_12 : prefix_digits_sum_safety_wit_12 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_13 : prefix_digits_sum_safety_wit_13 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_14 : prefix_digits_sum_safety_wit_14 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_15 : prefix_digits_sum_safety_wit_15 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_16 : prefix_digits_sum_safety_wit_16 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_17 : prefix_digits_sum_safety_wit_17 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_19 : prefix_digits_sum_safety_wit_19 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_20 : prefix_digits_sum_safety_wit_20 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_21 : prefix_digits_sum_safety_wit_21 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_22 : prefix_digits_sum_safety_wit_22 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_23 : prefix_digits_sum_safety_wit_23 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_24 : prefix_digits_sum_safety_wit_24 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_26 : prefix_digits_sum_safety_wit_26 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_27 : prefix_digits_sum_safety_wit_27 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_28 : prefix_digits_sum_safety_wit_28 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_29 : prefix_digits_sum_safety_wit_29 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_30 : prefix_digits_sum_safety_wit_30 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_31 : prefix_digits_sum_safety_wit_31 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_32 : prefix_digits_sum_safety_wit_32 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_34 : prefix_digits_sum_safety_wit_34 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_35 : prefix_digits_sum_safety_wit_35 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_38 : prefix_digits_sum_safety_wit_38 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_39 : prefix_digits_sum_safety_wit_39 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_40 : prefix_digits_sum_safety_wit_40 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_42 : prefix_digits_sum_safety_wit_42 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_43 : prefix_digits_sum_safety_wit_43 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_45 : prefix_digits_sum_safety_wit_45 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_46 : prefix_digits_sum_safety_wit_46 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_47 : prefix_digits_sum_safety_wit_47 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_48 : prefix_digits_sum_safety_wit_48 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_49 : prefix_digits_sum_safety_wit_49 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_partial_solve_wit_1 : prefix_digits_sum_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_partial_solve_wit_2 : prefix_digits_sum_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_partial_solve_wit_3 : prefix_digits_sum_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_partial_solve_wit_4 : prefix_digits_sum_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_1 : interval_digits_sum_safety_wit_1 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_2 : interval_digits_sum_safety_wit_2 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_3 : interval_digits_sum_safety_wit_3 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_4 : interval_digits_sum_safety_wit_4 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_5 : interval_digits_sum_safety_wit_5 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_6 : interval_digits_sum_safety_wit_6 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_7 : interval_digits_sum_safety_wit_7 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_8 : interval_digits_sum_safety_wit_8 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_9 : interval_digits_sum_safety_wit_9 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_11 : interval_digits_sum_safety_wit_11 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_13 : interval_digits_sum_safety_wit_13 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_14 : interval_digits_sum_safety_wit_14 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_15 : interval_digits_sum_safety_wit_15 (programVariables := programVariables)
+  proof_of_interval_digits_sum_partial_solve_wit_1 : interval_digits_sum_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_interval_digits_sum_partial_solve_wit_2 : interval_digits_sum_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_interval_digits_sum_partial_solve_wit_3 : interval_digits_sum_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_8 : digits_sum_init_safety_wit_8 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_40 : digits_sum_init_safety_wit_40 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_42 : digits_sum_init_safety_wit_42 (programVariables := programVariables)
+  proof_of_digits_sum_init_safety_wit_51 : digits_sum_init_safety_wit_51 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_1 : digits_sum_init_entail_wit_1 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_2 : digits_sum_init_entail_wit_2 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_3 : digits_sum_init_entail_wit_3 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_4 : digits_sum_init_entail_wit_4 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_5 : digits_sum_init_entail_wit_5 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_6 : digits_sum_init_entail_wit_6 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_7 : digits_sum_init_entail_wit_7 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_8 : digits_sum_init_entail_wit_8 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_9 : digits_sum_init_entail_wit_9 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_10 : digits_sum_init_entail_wit_10 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_11 : digits_sum_init_entail_wit_11 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_12 : digits_sum_init_entail_wit_12 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_13 : digits_sum_init_entail_wit_13 (programVariables := programVariables)
+  proof_of_digits_sum_init_entail_wit_14 : digits_sum_init_entail_wit_14 (programVariables := programVariables)
+  proof_of_digits_sum_init_return_wit_1 : digits_sum_init_return_wit_1 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_18 : prefix_digits_sum_safety_wit_18 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_25 : prefix_digits_sum_safety_wit_25 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_33 : prefix_digits_sum_safety_wit_33 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_36 : prefix_digits_sum_safety_wit_36 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_37 : prefix_digits_sum_safety_wit_37 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_41 : prefix_digits_sum_safety_wit_41 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_safety_wit_44 : prefix_digits_sum_safety_wit_44 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_1 : prefix_digits_sum_entail_wit_1 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_2 : prefix_digits_sum_entail_wit_2 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_3 : prefix_digits_sum_entail_wit_3 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_4 : prefix_digits_sum_entail_wit_4 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_5 : prefix_digits_sum_entail_wit_5 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_6 : prefix_digits_sum_entail_wit_6 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_7 : prefix_digits_sum_entail_wit_7 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_8 : prefix_digits_sum_entail_wit_8 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_9 : prefix_digits_sum_entail_wit_9 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_entail_wit_10 : prefix_digits_sum_entail_wit_10 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_return_wit_1 : prefix_digits_sum_return_wit_1 (programVariables := programVariables)
+  proof_of_prefix_digits_sum_return_wit_2 : prefix_digits_sum_return_wit_2 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_10 : interval_digits_sum_safety_wit_10 (programVariables := programVariables)
+  proof_of_interval_digits_sum_safety_wit_12 : interval_digits_sum_safety_wit_12 (programVariables := programVariables)
+  proof_of_interval_digits_sum_entail_wit_1 : interval_digits_sum_entail_wit_1 (programVariables := programVariables)
+  proof_of_interval_digits_sum_entail_wit_2 : interval_digits_sum_entail_wit_2 (programVariables := programVariables)
+  proof_of_interval_digits_sum_return_wit_1 : interval_digits_sum_return_wit_1 (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_goal

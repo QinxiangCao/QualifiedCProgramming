@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_incr
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_goal.VC_Correct (programVariables := programVariables) where
   proof_of_upd_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_proof_auto.proof_of_upd_safety_wit_2
   proof_of_upd_safety_wit_4 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_proof_auto.proof_of_upd_safety_wit_4
   proof_of_upd_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_proof_auto.proof_of_upd_partial_solve_wit_1

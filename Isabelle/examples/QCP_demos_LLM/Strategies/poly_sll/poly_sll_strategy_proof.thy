@@ -97,27 +97,27 @@ lemma proof_of_poly_sll_strategy17 [poly_sll_strategy_goal_vc_proofs, qcp_strate
         "u \<in> ?seg storeA p p (a # xs)" "v \<in> ?list storeA p ys"
         unfolding DerivedNamesSig.sepcon_def by blast
       from H(2) obtain h q where U:
-        "u \<in> ?sep (store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''data''))) h)
-          (?sep (store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''next''))) q)
+        "u \<in> ?sep (store_ptr (poly_sll_list_data p) h)
+          (?sep (store_ptr (poly_sll_list_next p) q)
             (?sep (storeA h a) (?seg storeA q p xs)))"
         by (auto simp only: poly_sll_lib.QCP32BE_Operations.sllseg.simps
           poly_sll_lib.QCP32BE_Operations.sep_assoc
           DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
           DerivedNamesSig.exp_def mem_Collect_eq)
       from H(3) obtain k r where V:
-        "v \<in> ?sep (store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''data''))) k)
-          (?sep (store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''next''))) r)
+        "v \<in> ?sep (store_ptr (poly_sll_list_data p) k)
+          (?sep (store_ptr (poly_sll_list_next p) r)
             (?sep (storeA k b) (?list storeA r zs)))"
         by (auto simp only: Cons poly_sll_lib.QCP32BE_Operations.sll.simps
           poly_sll_lib.QCP32BE_Operations.sep_assoc
           DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
           DerivedNamesSig.exp_def mem_Collect_eq)
       have "m \<in> ?sep
-        (?sep (store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''data''))) h)
-          (?sep (store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''next''))) q)
+        (?sep (store_ptr (poly_sll_list_data p) h)
+          (?sep (store_ptr (poly_sll_list_next p) q)
             (?sep (storeA h a) (?seg storeA q p xs))))
-        (?sep (store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''data''))) k)
-          (?sep (store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''next''))) r)
+        (?sep (store_ptr (poly_sll_list_data p) k)
+          (?sep (store_ptr (poly_sll_list_next p) r)
             (?sep (storeA k b) (?list storeA r zs))))"
         using H(1) U V unfolding DerivedNamesSig.sepcon_def by blast
       then show "m \<in> {}"

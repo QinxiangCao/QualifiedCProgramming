@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_c_program.
+#[local] Existing Instance prim_forward_star_heap_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.SL Require Import IntLib.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_heap_goal.

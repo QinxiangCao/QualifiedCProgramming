@@ -13,12 +13,12 @@
 
 /* QCP_INSERT_BEGIN:shard09-P041-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P041_1538F_interesting_function_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P041-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (DecimalPlacePrefix : Z -> Z -> Z -> Prop)
       (DecimalPrefixTotal : Z -> Z -> Prop)
 */

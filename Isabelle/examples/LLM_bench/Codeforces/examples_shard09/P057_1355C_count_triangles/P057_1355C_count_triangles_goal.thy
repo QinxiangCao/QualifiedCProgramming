@@ -4,13 +4,15 @@ begin
 
 named_theorems P057_1355C_count_triangles_goal_vc_proofs "Primary VC proofs"
 
-locale P057_1355C_count_triangles_goal_Operations = QCP32BE_Operations 
+locale P057_1355C_count_triangles_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
@@ -20,11 +22,11 @@ abbreviation solver_safety_wit_1 :: "bool" where
       (B <= C) \<longrightarrow>
       (C <= D) \<longrightarrow>
       (D <= 500000) \<longrightarrow>
-      ((  (undef_store_int64 &(''total''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''total''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_2 :: "bool" where
@@ -35,12 +37,12 @@ abbreviation solver_safety_wit_2 :: "bool" where
       (B <= C) \<longrightarrow>
       (C <= D) \<longrightarrow>
       (D <= 500000) \<longrightarrow>
-      ((  (undef_store_int64 &(''s''))
-  ** (store_int64 &(''total'') 0)
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)) |-- (  \<lceil>((A + B) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''s''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') 0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)) |-- (  \<lceil>((A + B) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (A + B))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_3 :: "bool" where
@@ -56,12 +58,12 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (0 <= total) \<longrightarrow>
       (total <= ((s - (A + B)) * 250000000000)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((B + C) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((B + C) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (B + C))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_4 :: "bool" where
@@ -78,13 +80,13 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (0 <= total) \<longrightarrow>
       (total <= ((s - (A + B)) * 250000000000)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''xlo''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((s - C) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''xlo''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((s - C) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s - C))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_5 :: "bool" where
@@ -102,13 +104,13 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (0 <= total) \<longrightarrow>
       (total <= ((s - (A + B)) * 250000000000)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''xlo''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((s - C) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''xlo''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((s - C) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s - C))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_6 :: "bool" where
@@ -126,14 +128,14 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (0 <= total) \<longrightarrow>
       (total <= ((s - (A + B)) * 250000000000)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''xhi''))
-  ** (store_int64 &(''xlo'') A)
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((s - B) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''xhi''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((s - B) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s - B))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_7 :: "bool" where
@@ -152,14 +154,14 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (0 <= total) \<longrightarrow>
       (total <= ((s - (A + B)) * 250000000000)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''xhi''))
-  ** (store_int64 &(''xlo'') A)
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((s - B) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''xhi''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((s - B) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s - B))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_8 :: "bool" where
@@ -177,14 +179,14 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (0 <= total) \<longrightarrow>
       (total <= ((s - (A + B)) * 250000000000)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''xhi''))
-  ** (store_int64 &(''xlo'') (s - C))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((s - B) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''xhi''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') (s - C))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((s - B) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s - B))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_9 :: "bool" where
@@ -203,14 +205,14 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (0 <= total) \<longrightarrow>
       (total <= ((s - (A + B)) * 250000000000)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''xhi''))
-  ** (store_int64 &(''xlo'') (s - C))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((s - B) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''xhi''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') (s - C))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((s - B) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s - B))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_10 :: "bool" where
@@ -230,14 +232,14 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_11 :: "bool" where
   "solver_safety_wit_11 \<equiv>
@@ -257,15 +259,15 @@ abbreviation solver_safety_wit_11 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''pairs''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>(((xhi - xlo) + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''pairs''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>(((xhi - xlo) + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= ((xhi - xlo) + 1))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (A::int) (B::int) (C::int) (D::int) (s::int) (total::int) (xlo::int) (xhi::int).
@@ -283,15 +285,15 @@ abbreviation solver_safety_wit_11 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''pairs''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>(((xhi - xlo) + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''pairs''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>(((xhi - xlo) + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= ((xhi - xlo) + 1))\<rceil>\<^sub>p)))))"
 
 abbreviation solver_safety_wit_11_split_goal_1 :: "bool" where
@@ -311,15 +313,15 @@ abbreviation solver_safety_wit_11_split_goal_1 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''pairs''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>(((xhi - xlo) + 1) <= 9223372036854775807)\<rceil>\<^sub>p))))"
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''pairs''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>(((xhi - xlo) + 1) <= 9223372036854775807)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_11_split_goal_2 :: "bool" where
   "solver_safety_wit_11_split_goal_2 \<equiv>
@@ -338,15 +340,15 @@ abbreviation solver_safety_wit_11_split_goal_2 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''pairs''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>((-9223372036854775808) <= ((xhi - xlo) + 1))\<rceil>\<^sub>p))))"
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''pairs''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>((-9223372036854775808) <= ((xhi - xlo) + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_12 :: "bool" where
   "solver_safety_wit_12 \<equiv>
@@ -366,15 +368,15 @@ abbreviation solver_safety_wit_12 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''pairs''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>((xhi - xlo) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''pairs''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>((xhi - xlo) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (xhi - xlo))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (A::int) (B::int) (C::int) (D::int) (s::int) (total::int) (xlo::int) (xhi::int).
@@ -392,15 +394,15 @@ abbreviation solver_safety_wit_12 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''pairs''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>((xhi - xlo) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''pairs''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>((xhi - xlo) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (xhi - xlo))\<rceil>\<^sub>p)))))"
 
 abbreviation solver_safety_wit_12_split_goal_1 :: "bool" where
@@ -420,15 +422,15 @@ abbreviation solver_safety_wit_12_split_goal_1 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''pairs''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>((xhi - xlo) <= 9223372036854775807)\<rceil>\<^sub>p))))"
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''pairs''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>((xhi - xlo) <= 9223372036854775807)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_12_split_goal_2 :: "bool" where
   "solver_safety_wit_12_split_goal_2 \<equiv>
@@ -447,15 +449,15 @@ abbreviation solver_safety_wit_12_split_goal_2 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''pairs''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>((-9223372036854775808) <= (xhi - xlo))\<rceil>\<^sub>p))))"
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''pairs''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>((-9223372036854775808) <= (xhi - xlo))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_13 :: "bool" where
   "solver_safety_wit_13 \<equiv>
@@ -474,15 +476,15 @@ abbreviation solver_safety_wit_13 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''pairs''))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''pairs''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_14 :: "bool" where
@@ -502,16 +504,16 @@ abbreviation solver_safety_wit_14 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''zhi''))
-  ** (store_int64 &(''pairs'') ((xhi - xlo) + 1))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>((s - 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''zhi''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') ((xhi - xlo) + 1))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>((s - 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s - 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_15 :: "bool" where
@@ -531,16 +533,16 @@ abbreviation solver_safety_wit_15 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''zhi''))
-  ** (store_int64 &(''pairs'') ((xhi - xlo) + 1))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''zhi''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') ((xhi - xlo) + 1))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_16 :: "bool" where
@@ -561,16 +563,16 @@ abbreviation solver_safety_wit_16 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''zhi''))
-  ** (store_int64 &(''pairs'') ((xhi - xlo) + 1))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>((s - 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''zhi''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') ((xhi - xlo) + 1))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>((s - 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s - 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_17 :: "bool" where
@@ -591,16 +593,16 @@ abbreviation solver_safety_wit_17 :: "bool" where
       (xhi = (min B (s - B) :: int)) \<longrightarrow>
       (xlo <= xhi) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (undef_store_int64 &(''zhi''))
-  ** (store_int64 &(''pairs'') ((xhi - xlo) + 1))
-  ** (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''zhi''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') ((xhi - xlo) + 1))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_18 :: "bool" where
@@ -625,16 +627,16 @@ abbreviation solver_safety_wit_18 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>((total + (pairs * ((zhi - C) + 1))) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>((total + (pairs * ((zhi - C) + 1))) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (total + (pairs * ((zhi - C) + 1))))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (A::int) (B::int) (C::int) (D::int) (s::int) (total::int) (xlo::int) (xhi::int) (pairs::int) (zhi::int).
@@ -656,16 +658,16 @@ abbreviation solver_safety_wit_18 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>((total + (pairs * ((zhi - C) + 1))) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>((total + (pairs * ((zhi - C) + 1))) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (total + (pairs * ((zhi - C) + 1))))\<rceil>\<^sub>p)))))"
 
 abbreviation solver_safety_wit_18_split_goal_1 :: "bool" where
@@ -689,16 +691,16 @@ abbreviation solver_safety_wit_18_split_goal_1 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>((total + (pairs * ((zhi - C) + 1))) <= 9223372036854775807)\<rceil>\<^sub>p))))"
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>((total + (pairs * ((zhi - C) + 1))) <= 9223372036854775807)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_18_split_goal_2 :: "bool" where
   "solver_safety_wit_18_split_goal_2 \<equiv>
@@ -721,16 +723,16 @@ abbreviation solver_safety_wit_18_split_goal_2 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>((-9223372036854775808) <= (total + (pairs * ((zhi - C) + 1))))\<rceil>\<^sub>p))))"
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>((-9223372036854775808) <= (total + (pairs * ((zhi - C) + 1))))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_19 :: "bool" where
   "solver_safety_wit_19 \<equiv>
@@ -754,16 +756,16 @@ abbreviation solver_safety_wit_19 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>((pairs * ((zhi - C) + 1)) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>((pairs * ((zhi - C) + 1)) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (pairs * ((zhi - C) + 1)))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (A::int) (B::int) (C::int) (D::int) (s::int) (total::int) (xlo::int) (xhi::int) (pairs::int) (zhi::int).
@@ -785,16 +787,16 @@ abbreviation solver_safety_wit_19 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>((pairs * ((zhi - C) + 1)) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>((pairs * ((zhi - C) + 1)) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (pairs * ((zhi - C) + 1)))\<rceil>\<^sub>p)))))"
 
 abbreviation solver_safety_wit_19_split_goal_1 :: "bool" where
@@ -818,16 +820,16 @@ abbreviation solver_safety_wit_19_split_goal_1 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>((pairs * ((zhi - C) + 1)) <= 9223372036854775807)\<rceil>\<^sub>p))))"
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>((pairs * ((zhi - C) + 1)) <= 9223372036854775807)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_19_split_goal_2 :: "bool" where
   "solver_safety_wit_19_split_goal_2 \<equiv>
@@ -850,16 +852,16 @@ abbreviation solver_safety_wit_19_split_goal_2 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>((-9223372036854775808) <= (pairs * ((zhi - C) + 1)))\<rceil>\<^sub>p))))"
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>((-9223372036854775808) <= (pairs * ((zhi - C) + 1)))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_20 :: "bool" where
   "solver_safety_wit_20 \<equiv>
@@ -882,16 +884,16 @@ abbreviation solver_safety_wit_20 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>(((zhi - C) + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>(((zhi - C) + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= ((zhi - C) + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_21 :: "bool" where
@@ -915,16 +917,16 @@ abbreviation solver_safety_wit_21 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>((zhi - C) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>((zhi - C) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (zhi - C))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_22 :: "bool" where
@@ -948,16 +950,16 @@ abbreviation solver_safety_wit_22 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)
-  ** (store_int64 &(''xlo'') xlo)
-  ** (store_int64 &(''xhi'') xhi)
-  ** (store_int64 &(''pairs'') pairs)
-  ** (store_int64 &(''zhi'') zhi)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xlo'') xlo)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''xhi'') xhi)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''pairs'') pairs)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''zhi'') zhi)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_23 :: "bool" where
@@ -981,12 +983,12 @@ abbreviation solver_safety_wit_23 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') (total + (pairs * ((zhi - C) + 1))))) |-- (  \<lceil>((s + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') (total + (pairs * ((zhi - C) + 1))))) |-- (  \<lceil>((s + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_24 :: "bool" where
@@ -1010,12 +1012,12 @@ abbreviation solver_safety_wit_24 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') (total + (pairs * ((zhi - C) + 1))))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') (total + (pairs * ((zhi - C) + 1))))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_25 :: "bool" where
@@ -1039,12 +1041,12 @@ abbreviation solver_safety_wit_25 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((s + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((s + 1) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_26 :: "bool" where
@@ -1068,12 +1070,12 @@ abbreviation solver_safety_wit_26 :: "bool" where
       (pairs <= 500000) \<longrightarrow>
       (zhi = (min D (s - 1) :: int)) \<longrightarrow>
       (TrianglePrefix A B C D s total) \<longrightarrow>
-      ((  (store_int64 &(''A'') A)
-  ** (store_int64 &(''B'') B)
-  ** (store_int64 &(''C'') C)
-  ** (store_int64 &(''D'') D)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''A'') A)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''B'') B)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''C'') C)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''D'') D)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_entail_wit_1 :: "bool" where

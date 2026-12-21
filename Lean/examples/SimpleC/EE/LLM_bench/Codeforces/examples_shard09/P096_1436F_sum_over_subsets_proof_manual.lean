@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -23,23 +25,12 @@ set_option maxErrors 1000
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-private theorem shape_values_rec (storeA : Int  →  Int  →  Int  →  naive_C_Rules.expr)
-    (count : Nat) (x lo hi : Int) :
-    naive_C_Rules.store_undef_array_rec (fun p i=>naive_C_Rules.exp Int (fun a=>storeA p i a)) x lo hi count
-      |-- EX L : List Int, naive_C_Rules.store_array_rec storeA x lo hi L := by
-  induction count generalizing lo with
-  | zero =>
-    intro heap hh
-    exact ⟨[],hh.1,rfl,hh.2⟩
-  | succ count ih =>
-    intro heap hh
-    obtain ⟨h1,h2,hj,⟨a,ha⟩,ht⟩:=hh
-    obtain ⟨L,hL⟩:=ih (lo+1) h2 ht
-    exact ⟨a::L,h1,h2,hj,ha,hL⟩
-
 private theorem shape_values (x n : Int) :
-    naive_C_Rules.Int64Array.full_shape x n |-- EX L : List Int,naive_C_Rules.Int64Array.full x n L :=
-  shape_values_rec naive_C_Rules.Int64Array.elementStore.storeA n.toNat x 0 n
+    naive_C_Rules.Int64Array.full_shape x n |-- EX L : List Int,naive_C_Rules.Int64Array.full x n L := by
+  sep_apply (naive_C_Rules.Int64Array.full_shape_to_full x n)
+  Intros values
+  Exists values
+  cancel
 
 theorem proof_of_powmod_entail_wit_1_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_goal.powmod_entail_wit_1_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_goal.powmod_entail_wit_1_1

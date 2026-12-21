@@ -1,16 +1,27 @@
 import SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_goal
-import SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_proof_auto
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 8000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open priority_queue_index_goal priority_queue_index_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+
+theorem proof_of_build_safety_wit_10 : build_safety_wit_10 := by
+  LLM_pre_process (omega)
+  have hc : heap_capacity = 100000 := rfl
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+
+-- Keep a whole heap tail atomic when matching the fixed capacity.
+attribute [local irreducible]
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_seg
 
 theorem proof_of_push_entail_wit_1 : push_entail_wit_1 := by
   unfold push_entail_wit_1

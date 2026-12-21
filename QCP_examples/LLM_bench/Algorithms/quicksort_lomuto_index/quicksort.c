@@ -3,15 +3,15 @@
 
 
 
-/*@ Extern Coq (Forall : {A} -> (A -> Prop) -> list A -> Prop)
+/*@ Extern (Forall : {A} -> (A -> Prop) -> list A -> Prop)
                  (Z::le : Z -> Z -> Prop)
                  (Z::ge : Z -> Z -> Prop)
                  (Z::lt : Z -> Z -> Prop) */
-/*@ Extern Coq (Permutation : list Z -> list Z -> Prop) */
-/*@ Extern Coq (increasing : list Z -> Prop) */
-/*@ Extern Coq (range_nondecreasing : list Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (same_outside_range : list Z -> list Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (partitioned_at : list Z -> Z -> Z -> Z -> Prop) */
+/*@ Extern (Permutation : list Z -> list Z -> Prop) */
+/*@ Extern (increasing : list Z -> Prop) */
+/*@ Extern (range_nondecreasing : list Z -> Z -> Z -> Prop) */
+/*@ Extern (same_outside_range : list Z -> list Z -> Z -> Z -> Prop) */
+/*@ Extern (partitioned_at : list Z -> Z -> Z -> Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_lib */
 
 void swap(int *arr, int i, int j)

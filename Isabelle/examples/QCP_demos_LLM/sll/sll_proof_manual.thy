@@ -201,16 +201,14 @@ lemma proof_of_length_safety_wit_2 [sll_goal_vc_proofs]: "vc.length_safety_wit_2
     apply (intro allI impI)
     subgoal premises H for l pp xs ys zs q a n p
     proof -
-      note A = proof_of_length_safety_wit_2_split_goal_1
-        [THEN spec, of l, THEN spec, of pp, THEN spec, of xs,
+      note A = proof_of_length_safety_wit_2_split_goal_1[THEN spec, of l, THEN spec, of pp, THEN spec, of xs,
           THEN spec, of ys, THEN spec, of zs, THEN spec, of q,
           THEN spec, of a, THEN spec, of n, THEN spec, of p]
-      note B = proof_of_length_safety_wit_2_split_goal_2
-        [THEN spec, of l, THEN spec, of pp, THEN spec, of xs,
+      note B = proof_of_length_safety_wit_2_split_goal_2[THEN spec, of l, THEN spec, of pp, THEN spec, of xs,
           THEN spec, of ys, THEN spec, of zs, THEN spec, of q,
           THEN spec, of a, THEN spec, of n, THEN spec, of p]
       show ?thesis using A B H
-        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by (blast 6)
     qed
     done
 qed
@@ -229,24 +227,26 @@ lemma proof_of_length_entail_wit_3 [sll_goal_vc_proofs]: "vc.length_entail_wit_3
   apply (intro allI impI)
   subgoal premises H for l pp xs ys zs q a n p
   proof -
-    let ?D = "store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''data''))) a"
-    let ?P = "store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''next''))) q"
+    let ?D = "store_int (sll_list_data p) a"
+    let ?P = "store_ptr (sll_list_next p) q"
     let ?S = "QCP32BE_Operations.sllseg"
     let ?L = "QCP32BE_Operations.sll"
     let ?sep = "DerivedNamesSig.sepcon FunAssertion.SL.join"
     have nz: "p \<noteq> CNotation.NULL" using H by (simp add: CNotation.NULL_def)
     have one: "?sep ?D ?P \<subseteq> ?S p q [a]"
       using QCP32BE_Operations.sllseg_len1[OF nz, of a q]
-      unfolding DerivedNamesSig.derivable1_def by blast
+      unfolding DerivedNamesSig.derivable1_def by (blast 6)
     have app: "?sep (?S pp p xs) (?S p q [a]) \<subseteq> ?S pp q (xs@[a])"
       using QCP32BE_Operations.sllseg_sllseg[of pp p xs q "[a]"]
-      unfolding DerivedNamesSig.derivable1_def by blast
+      unfolding DerivedNamesSig.derivable1_def by (blast 6)
     have seg: "?sep (?sep ?D ?P) (?S pp p xs) \<subseteq> ?S pp q (xs@[a])"
       using one app unfolding DerivedNamesSig.sepcon_def
-      by (blast intro: FunAssertion.SL.join_comm)
+      by (blast 6 intro: FunAssertion.SL.join_comm)
     have frame: "?sep (?sep (?sep ?D ?P) (?S pp p xs)) (?L q zs)
        \<subseteq> ?sep (?S pp q (xs@[a])) (?L q zs)"
-      using seg unfolding DerivedNamesSig.sepcon_def by blast
+      apply (subst QCP32BE_Operations.sep_comm[of _ "?L q zs"])
+      apply (subst QCP32BE_Operations.sep_comm[of _ "?L q zs"])
+      by (rule QCP32BE_Operations.sep_subset[OF seg])
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.exp_def
@@ -267,11 +267,13 @@ lemma proof_of_length_return_wit_1 [sll_goal_vc_proofs]: "vc.length_return_wit_1
     subgoal premises H for l pp xs ys n p
     proof -
       note A = proof_of_length_return_wit_1_split_goal_1
-        [THEN spec, of l, THEN spec, of pp, THEN spec, of xs, THEN spec, of ys, THEN spec, of n, THEN spec, of p]
+        [THEN spec, of l, THEN spec, of pp, THEN spec, of xs,
+          THEN spec, of ys, THEN spec, of n, THEN spec, of p]
       note B = proof_of_length_return_wit_1_split_goal_spatial
-        [THEN spec, of l, THEN spec, of pp, THEN spec, of xs, THEN spec, of ys, THEN spec, of n, THEN spec, of p]
+        [THEN spec, of l, THEN spec, of pp, THEN spec, of xs,
+          THEN spec, of ys, THEN spec, of n, THEN spec, of p]
       show ?thesis using A B H
-        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by (blast 6)
     qed
     done
 qed
@@ -322,7 +324,7 @@ lemma proof_of_reverse_return_wit_1 [sll_goal_vc_proofs]: "vc.reverse_return_wit
           S4[THEN mp, OF L, THEN mp, OF V]
         unfolding Interface.DerivedNamesSig.derivable1_def
           Interface.DerivedNamesSig.andp_def
-          Interface.DerivedNamesSig.truep_def by blast
+          Interface.DerivedNamesSig.truep_def by (blast 6)
     qed
     done
   qed
@@ -373,7 +375,7 @@ lemma proof_of_reverse_alter_style1_return_wit_1 [sll_goal_vc_proofs]: "vc.rever
           S4[THEN mp, OF L, THEN mp, OF V]
         unfolding Interface.DerivedNamesSig.derivable1_def
           Interface.DerivedNamesSig.andp_def
-          Interface.DerivedNamesSig.truep_def by blast
+          Interface.DerivedNamesSig.truep_def by (blast 6)
     qed
     done
   qed
@@ -424,7 +426,7 @@ lemma proof_of_reverse_alter_style2_return_wit_1 [sll_goal_vc_proofs]: "vc.rever
           S4[THEN mp, OF L, THEN mp, OF V]
         unfolding Interface.DerivedNamesSig.derivable1_def
           Interface.DerivedNamesSig.andp_def
-          Interface.DerivedNamesSig.truep_def by blast
+          Interface.DerivedNamesSig.truep_def by (blast 6)
     qed
     done
   qed
@@ -475,7 +477,7 @@ lemma proof_of_reverse_alter_style3_return_wit_1 [sll_goal_vc_proofs]: "vc.rever
           S4[THEN mp, OF L, THEN mp, OF V]
         unfolding Interface.DerivedNamesSig.derivable1_def
           Interface.DerivedNamesSig.andp_def
-          Interface.DerivedNamesSig.truep_def by blast
+          Interface.DerivedNamesSig.truep_def by (blast 6)
     qed
     done
   qed
@@ -517,15 +519,13 @@ lemma proof_of_append_entail_wit_4 [sll_goal_vc_proofs]: "vc.append_entail_wit_4
 
 lemma proof_of_append_return_wit_1 [sll_goal_vc_proofs]: "vc.append_return_wit_1"
   proof (rule disjI1, intro allI impI)
-  fix l2 l1 :: "int list" and x_pre y_pre u t_next :: int
-    and l1a :: "int list" and t_data t :: int and l1b :: "int list"
+  fix l1 l2 :: "int list" and x_pre y_pre :: int
+    and l1a l1b :: "int list" and t t_data t_next u :: int
   assume U: "u=0" and E: "l1a @ (t_data # l1b) = l1"
     and X: "x_pre\<noteq>0" and T: "t\<noteq>0" and N: "t_next=u"
 
-  let ?D = "store_int (CNotation.eval_addr_expr (RE_addr_of (LE_arrow_field
-    (RE_const t (FET_alias ''list'')) ''data''))) t_data"
-  let ?P = "store_ptr (CNotation.eval_addr_expr (RE_addr_of (LE_arrow_field
-    (RE_const t (FET_alias ''list'')) ''next''))) y_pre"
+  let ?D = "store_int (sll_list_data t) t_data"
+  let ?P = "store_ptr (sll_list_next t) y_pre"
   let ?S = "(QCP32BE_Operations.sllseg) x_pre t l1a"
   let ?Z = "(QCP32BE_Operations.sll) u l1b"
   let ?Y = "(QCP32BE_Operations.sll) y_pre l2"
@@ -538,7 +538,7 @@ lemma proof_of_append_return_wit_1 [sll_goal_vc_proofs]: "vc.append_return_wit_1
     have zero: "?Z = (if l1b=[] then (DerivedNamesSig.emp FunAssertion.SL.is_unit) else {})"
       using U by (cases l1b; simp add: CNotation.NULL_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
     have empty: "l1b=[]"
-      using M unfolding zero by (cases "l1b=[]"; simp only: if_True if_False QCP32BE_Operations.sep_empty; blast)
+      using M unfolding zero by (cases "l1b=[]"; simp only: if_True if_False QCP32BE_Operations.sep_empty; blast 6)
     have unit: "?Z = (DerivedNamesSig.emp FunAssertion.SL.is_unit)"
     proof -
       have branch: "(if l1b=[] then (DerivedNamesSig.emp FunAssertion.SL.is_unit) else {}) =
@@ -567,9 +567,9 @@ lemma proof_of_append_return_wit_1 [sll_goal_vc_proofs]: "vc.append_return_wit_1
     have joined: "(DerivedNamesSig.sepcon FunAssertion.SL.join) ?S ((QCP32BE_Operations.sll) t (t_data # l2))
         \<subseteq> (QCP32BE_Operations.sll) x_pre (l1a @ (t_data # l2))"
       using QCP32BE_Operations.sllseg_sll[of x_pre t l1a "t_data # l2"]
-      unfolding DerivedNamesSig.derivable1_def by blast
+      unfolding DerivedNamesSig.derivable1_def by (blast 6)
     have result: "m \<in> (QCP32BE_Operations.sll) x_pre (l1a @ (t_data # l2))"
-      using resource permutation framed joined by blast
+      using resource permutation framed joined by (blast 6)
     have base: "l1 = l1a @ [t_data]"
       by (rule sym, rule E[unfolded empty])
     have lists: "l1 @ l2 = l1a @ (t_data # l2)"
@@ -588,7 +588,7 @@ lemma proof_of_append_return_wit_2 [sll_goal_vc_proofs]: "vc.append_return_wit_2
       proof_of_append_return_wit_2_split_goal_spatial[
         THEN spec, of l1, THEN spec, of x_pre]
     unfolding Interface.DerivedNamesSig.derivable1_def Interface.DerivedNamesSig.andp_def
-    by blast
+    by (blast 6)
   done
 
 lemma proof_of_append_long_entail_wit_2 [sll_goal_vc_proofs]: "vc.append_long_entail_wit_2"
@@ -628,15 +628,13 @@ lemma proof_of_append_long_entail_wit_4 [sll_goal_vc_proofs]: "vc.append_long_en
 
 lemma proof_of_append_long_return_wit_1 [sll_goal_vc_proofs]: "vc.append_long_return_wit_1"
   proof (rule disjI1, intro allI impI)
-  fix l2 l1 :: "int list" and x_pre y_pre u t_next t :: int
-    and l1a :: "int list" and b :: int and l1c :: "int list"
+  fix l1 l2 :: "int list" and x_pre y_pre :: int
+    and l1a :: "int list" and b :: int and l1c :: "int list" and t t_next u :: int
   assume U: "u=0" and E: "l1a @ (b # l1c) = l1"
     and N: "t_next=u" and T: "t\<noteq>0" and X: "x_pre\<noteq>0"
 
-  let ?D = "store_int (CNotation.eval_addr_expr (RE_addr_of (LE_arrow_field
-    (RE_const t (FET_alias ''list'')) ''data''))) b"
-  let ?P = "store_ptr (CNotation.eval_addr_expr (RE_addr_of (LE_arrow_field
-    (RE_const t (FET_alias ''list'')) ''next''))) y_pre"
+  let ?D = "store_int (sll_list_data t) b"
+  let ?P = "store_ptr (sll_list_next t) y_pre"
   let ?S = "(QCP32BE_Operations.sllseg) x_pre t l1a"
   let ?Z = "(QCP32BE_Operations.sll) u l1c"
   let ?Y = "(QCP32BE_Operations.sll) y_pre l2"
@@ -649,7 +647,7 @@ lemma proof_of_append_long_return_wit_1 [sll_goal_vc_proofs]: "vc.append_long_re
     have zero: "?Z = (if l1c=[] then (DerivedNamesSig.emp FunAssertion.SL.is_unit) else {})"
       using U by (cases l1c; simp add: CNotation.NULL_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
     have empty: "l1c=[]"
-      using M unfolding zero by (cases "l1c=[]"; simp only: if_True if_False QCP32BE_Operations.sep_empty; blast)
+      using M unfolding zero by (cases "l1c=[]"; simp only: if_True if_False QCP32BE_Operations.sep_empty; blast 6)
     have unit: "?Z = (DerivedNamesSig.emp FunAssertion.SL.is_unit)"
     proof -
       have branch: "(if l1c=[] then (DerivedNamesSig.emp FunAssertion.SL.is_unit) else {}) =
@@ -678,9 +676,9 @@ lemma proof_of_append_long_return_wit_1 [sll_goal_vc_proofs]: "vc.append_long_re
     have joined: "(DerivedNamesSig.sepcon FunAssertion.SL.join) ?S ((QCP32BE_Operations.sll) t (b # l2))
         \<subseteq> (QCP32BE_Operations.sll) x_pre (l1a @ (b # l2))"
       using QCP32BE_Operations.sllseg_sll[of x_pre t l1a "b # l2"]
-      unfolding DerivedNamesSig.derivable1_def by blast
+      unfolding DerivedNamesSig.derivable1_def by (blast 6)
     have result: "m \<in> (QCP32BE_Operations.sll) x_pre (l1a @ (b # l2))"
-      using resource permutation framed joined by blast
+      using resource permutation framed joined by (blast 6)
     have base: "l1 = l1a @ [b]"
       by (rule sym, rule E[unfolded empty])
     have lists: "l1 @ l2 = l1a @ (b # l2)"
@@ -701,7 +699,7 @@ lemma proof_of_append_long_return_wit_2 [sll_goal_vc_proofs]: "vc.append_long_re
         THEN spec, of l1, THEN spec, of x_pre, THEN spec, of a,
         THEN spec, of l1b, THEN spec, of xn]
     unfolding Interface.DerivedNamesSig.derivable1_def Interface.DerivedNamesSig.andp_def
-    by blast
+    by (blast 6)
   done
 
 lemma proof_of_append_long_return_wit_3 [sll_goal_vc_proofs]: "vc.append_long_return_wit_3"
@@ -713,7 +711,7 @@ lemma proof_of_append_long_return_wit_3 [sll_goal_vc_proofs]: "vc.append_long_re
       proof_of_append_long_return_wit_3_split_goal_spatial[
         THEN spec, of l1, THEN spec, of x_pre]
     unfolding Interface.DerivedNamesSig.derivable1_def Interface.DerivedNamesSig.andp_def
-    by blast
+    by (blast 6)
   done
 
 lemma proof_of_append_2p_entail_wit_1 [sll_goal_vc_proofs]: "vc.append_2p_entail_wit_1"
@@ -724,8 +722,8 @@ lemma proof_of_append_2p_entail_wit_1 [sll_goal_vc_proofs]: "vc.append_2p_entail
     apply (intro allI impI)
     subgoal premises H for l1 l2 x y m
     proof -
-      have N: "sll_lib.QCP32BE_Operations.sllbseg (eval_addr_expr (RE_addr_of (LE_var ''x'')))
-          (eval_addr_expr (RE_addr_of (LE_var ''x''))) [] = (DerivedNamesSig.emp FunAssertion.SL.is_unit)"
+      have N: "sll_lib.QCP32BE_Operations.sllbseg (cenv_variable_address sll_c_program.ProgramCEnv ''x'')
+          (cenv_variable_address sll_c_program.ProgramCEnv ''x'') [] = (DerivedNamesSig.emp FunAssertion.SL.is_unit)"
         by (auto simp only: sll_lib.QCP32BE_Operations.sllbseg.simps DerivedNamesSig.andp_def
             DerivedNamesSig.coq_prop_def)
       show ?thesis
@@ -744,7 +742,7 @@ lemma proof_of_append_2p_entail_wit_2 [sll_goal_vc_proofs]: "vc.append_2p_entail
   have LC: "?S A (?S B C) = ?S B (?S A C)" for A B C
     by (metis sll_lib.QCP32BE_Operations.sep_assoc sll_lib.QCP32BE_Operations.sep_comm)
   have MONO: "A \<subseteq> B \<Longrightarrow> C \<subseteq> D \<Longrightarrow> ?S A C \<subseteq> ?S B D" for A B C D
-    unfolding DerivedNamesSig.sepcon_def by blast
+    unfolding DerivedNamesSig.sepcon_def by (blast 6)
   show ?thesis
     apply (rule disjI1)
     unfolding DerivedNamesSig.derivable1_def
@@ -759,9 +757,9 @@ lemma proof_of_append_2p_entail_wit_2 [sll_goal_vc_proofs]: "vc.append_2p_entail
       show ?thesis using H(3) E by (simp only: sll_lib.QCP32BE_Operations.sep_empty empty_iff HOL.simp_thms)
     next
       case (Cons h t)
-      let ?X = "eval_addr_expr (RE_addr_of (LE_var ''x''))"
-      let ?N = "eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const v (FET_alias ''list'')) ''next''))"
-      let ?D = "store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const v (FET_alias ''list'')) ''data''))) h"
+      let ?X = "cenv_variable_address sll_c_program.ProgramCEnv ''x''"
+      let ?N = "sll_list_next v"
+      let ?D = "store_int (sll_list_data v) h"
       obtain z where M0: "m \<in> ?S (?S (?S (store_ptr p v) (sll_lib.QCP32BE_Operations.sllbseg ?X p a))
           (?S (?S ?D (store_ptr ?N z)) (sll_lib.QCP32BE_Operations.sll z t))) (sll_lib.QCP32BE_Operations.sll y l2)"
         using H(2,3)
@@ -771,7 +769,7 @@ lemma proof_of_append_2p_entail_wit_2 [sll_goal_vc_proofs]: "vc.append_2p_entail
             DerivedNamesSig.exp_def CNotation.NULL_def mem_Collect_eq HOL.simp_thms)
       have ONE: "?S (store_ptr p v) ?D \<subseteq> sll_lib.QCP32BE_Operations.sllbseg p ?N [h]"
         using sll_lib.QCP32BE_Operations.sllbseg_len1[OF H(2)]
-        unfolding DerivedNamesSig.derivable1_def by blast
+        unfolding DerivedNamesSig.derivable1_def by (blast 6)
       have APP: "?S (sll_lib.QCP32BE_Operations.sllbseg ?X p a) (?S (store_ptr p v) ?D)
           \<subseteq> sll_lib.QCP32BE_Operations.sllbseg ?X ?N (a @ [h])"
       proof (rule subset_trans)
@@ -780,7 +778,7 @@ lemma proof_of_append_2p_entail_wit_2 [sll_goal_vc_proofs]: "vc.append_2p_entail
           by (rule sll_lib.QCP32BE_Operations.sep_subset[OF ONE])
         show "?S (sll_lib.QCP32BE_Operations.sllbseg ?X p a) (sll_lib.QCP32BE_Operations.sllbseg p ?N [h])
             \<subseteq> sll_lib.QCP32BE_Operations.sllbseg ?X ?N (a @ [h])"
-          using sll_lib.QCP32BE_Operations.sllbseg_sllbseg unfolding DerivedNamesSig.derivable1_def by blast
+          using sll_lib.QCP32BE_Operations.sllbseg_sllbseg unfolding DerivedNamesSig.derivable1_def by (blast 6)
       qed
       have M1: "m \<in> ?S (?S (sll_lib.QCP32BE_Operations.sllbseg ?X p a) (?S (store_ptr p v) ?D))
           (?S (store_ptr ?N z) (?S (sll_lib.QCP32BE_Operations.sll z t) (sll_lib.QCP32BE_Operations.sll y l2)))"
@@ -805,21 +803,21 @@ lemma proof_of_append_2p_entail_wit_3 [sll_goal_vc_proofs]: "vc.append_2p_entail
   proof -
   let ?S = "DerivedNamesSig.sepcon FunAssertion.SL.join"
   have MONO: "A \<subseteq> B \<Longrightarrow> C \<subseteq> D \<Longrightarrow> ?S A C \<subseteq> ?S B D" for A B C D
-    unfolding DerivedNamesSig.sepcon_def by blast
+    unfolding DerivedNamesSig.sepcon_def by (blast 6)
   show ?thesis
     apply (rule disjI1)
     unfolding DerivedNamesSig.derivable1_def
     apply (intro allI impI)
     subgoal premises H for l1 l2 y a b p v m
     proof -
-      let ?X = "eval_addr_expr (RE_addr_of (LE_var ''x''))"
+      let ?X = "cenv_variable_address sll_c_program.ProgramCEnv ''x''"
       have Z: "sll_lib.QCP32BE_Operations.sll v b = (if b=[] then (DerivedNamesSig.emp FunAssertion.SL.is_unit) else {})"
         using H(2) by (cases b; auto simp: sll_lib.QCP32BE_Operations.sll.simps
             DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def CNotation.NULL_def)
       have B: "b=[]" and M: "m \<in> ?S (?S (store_ptr p y) (sll_lib.QCP32BE_Operations.sllbseg ?X p a)) (sll_lib.QCP32BE_Operations.sll y l2)"
         using H(3) unfolding Z
         by (cases "b=[]"; simp only: if_True if_False sll_lib.QCP32BE_Operations.sep_empty sll_lib.QCP32BE_Operations.sep_unit
-            empty_iff HOL.simp_thms; blast)+
+            empty_iff HOL.simp_thms; blast 6)+
       have A: "a=l1" using H(1) B by simp
       have STEP: "?S (store_ptr p y) (sll_lib.QCP32BE_Operations.sllbseg ?X p a) \<subseteq>
           DerivedNamesSig.exp (\<lambda>t. ?S (store_ptr ?X t) (sll_lib.QCP32BE_Operations.sllseg t y l1))"
@@ -829,7 +827,7 @@ lemma proof_of_append_2p_entail_wit_3 [sll_goal_vc_proofs]: "vc.append_2p_entail
       have M1: "m \<in> ?S (DerivedNamesSig.exp (\<lambda>t. ?S (store_ptr ?X t) (sll_lib.QCP32BE_Operations.sllseg t y l1))) (sll_lib.QCP32BE_Operations.sll y l2)"
         by (rule subsetD[OF MONO[OF STEP subset_refl] M])
       show ?thesis using M1
-        unfolding DerivedNamesSig.sepcon_def DerivedNamesSig.exp_def by blast
+        unfolding DerivedNamesSig.sepcon_def DerivedNamesSig.exp_def by (blast 6)
     qed
     done
 qed

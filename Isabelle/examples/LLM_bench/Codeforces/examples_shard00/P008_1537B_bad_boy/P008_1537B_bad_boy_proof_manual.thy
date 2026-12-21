@@ -33,7 +33,7 @@ lemma proof_of_solver_return_wit_1 [P008_1537B_bad_boy_goal_vc_proofs]: "vc.solv
       using U FunAssertion.SL.unit_spec by blast
   qed
   show ?thesis
-    unfolding c_layout_operations_Internal.sizeof_int64
+    unfolding scalar_sizes_for_arch Arch32.ptr_size_def
     apply (rule disjI1)
     apply (intro allI impI)
   proof -
@@ -63,9 +63,8 @@ lemma proof_of_solver_return_wit_1 [P008_1537B_bad_boy_goal_vc_proofs]: "vc.solv
         (rules.store_int64 (out + 0 * 8) 1)"
       have W: "h \<in> rules.Int64Array.full out 4 [1,1,n,m]"
         using V
-        by (simp add: ArrayLib_Operations_Internal.full_def ArrayLib_Operations_Internal.undef_seg_def
-          SimpleC_Store_Operations.store_array_def StoreInt64AsElement_Internal.storeA_def
-          c_layout_operations_Internal.sizeof_int64
+        by (simp add: rules.Int64Array.full_def rules.Int64Array.undef_seg_def
+          indexed_full_def indexed_undef_seg.simps indexed_seg.simps
           DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def A C L E)
       show "h \<in> {h. \<exists>p. h \<in> {h. \<exists>q. h \<in>
         DerivedNamesSig.andp (DerivedNamesSig.coq_prop (Spec n m start p q))

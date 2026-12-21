@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_s
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_goal.VC_Correct (programVariables := programVariables) where
   proof_of_beats_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_1
   proof_of_beats_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_2
   proof_of_beats_safety_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_beats_safety_wit_3
@@ -43,8 +45,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_r
   proof_of_solver_safety_wit_18 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_18
   proof_of_solver_safety_wit_19 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_19
   proof_of_solver_safety_wit_20 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_safety_wit_20
-  proof_of_solver_entail_wit_2_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_manual.proof_of_solver_entail_wit_2_1
-  proof_of_solver_entail_wit_2_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_manual.proof_of_solver_entail_wit_2_2
+  proof_of_solver_entail_wit_2_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_entail_wit_2_1
+  proof_of_solver_entail_wit_2_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_entail_wit_2_2
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_beats_return_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_proof_manual.proof_of_beats_return_wit_1

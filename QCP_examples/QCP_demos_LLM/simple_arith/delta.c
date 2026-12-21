@@ -1,4 +1,4 @@
-/*@ Extern Coq (Z::abs: Z -> Z) */
+/*@ Extern (Z::abs: Z -> Z) */
 
 int delta(int x, int y)
 /*@ Require

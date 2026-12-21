@@ -318,10 +318,10 @@ Lemma verified_solver_entail_wit_7_5 : solver_entail_wit_7_5.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   split_pure_spatial.
-  - cancel.
+  - cancel (CharArray.full s n bits).
   - split_pures; dump_pre_spatial; try assumption; try lia.
     intros y Hy.
     destruct (Z.eq_dec y j) as [Heq | Hneq].
-    + subst y. tauto.
+    + subst y. right. tauto.
     + apply PreH24. lia.
 Qed.

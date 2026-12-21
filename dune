@@ -29,7 +29,7 @@
 
 (subdir gen-rules
  (rule
-  (targets 471.inc 68.inc 78d.inc 932.inc 645.inc b4.inc 579.inc 0b.inc 537.inc 18.inc 7a.inc 98.inc fd55.inc e4b.inc f5.inc 5c.inc 200.inc 39.inc 7b4.inc 51.inc fc.inc e49.inc c2.inc ef7.inc 64f.inc b3.inc e00.inc 63.inc 260.inc 5d.inc fd56.inc 5f5.inc 1f.inc a0.inc c6.inc ef4.inc a764.inc 36.inc 522.inc 74.inc 62.inc 00d.inc f1.inc 7b1.inc 29.inc 25.inc 23.inc 576.inc 86.inc e04.inc b7.inc 04b.inc f30.inc 1d.inc 54.inc 476.inc fa.inc 95.inc a768.inc ca.inc 090.inc 80.inc f34.inc 936.inc c9.inc c3.inc 045.inc 6c1.inc 14.inc e0e.inc e1.inc 6c3.inc 16.inc 3d.inc 358.inc 091.inc e7.inc 8c.inc 27.inc 61c.inc ac.inc 9db.inc 5a.inc 00c.inc 0c.inc f8.inc 20b.inc d1a.inc 48.inc 42.inc 6e.inc f3f.inc 784.inc dc.inc 73.inc c5.inc 9d3.inc c4.inc 5f2.inc ee.inc 7f.inc a8.inc b1.inc 35a.inc c1.inc 1ab9.inc 2c.inc 533.inc 524.inc f2.inc aa.inc 612.inc 6a.inc 263.inc 10.inc 6c6.inc 61e.inc 1aba.inc d12.inc 41.inc)
+  (targets 471.inc 68.inc 78d.inc 932.inc 645.inc b4e.inc 579.inc 0b5.inc 537.inc 18.inc 7a.inc 98.inc fd55.inc e4b.inc f5.inc 5c.inc 200.inc 39.inc 7b4.inc 51.inc fc.inc e49.inc c21.inc ef7.inc 64f.inc b3.inc e00.inc 63.inc 260.inc 5d.inc fd56.inc 5f5.inc 1f.inc a0.inc c6.inc ef4.inc a764.inc 36.inc 522.inc 74.inc 62.inc 00d.inc f1.inc 7b1.inc 29c.inc 25.inc 23.inc 576.inc 86.inc e04.inc b7.inc 04b.inc f30.inc 1df.inc 54.inc 476.inc fa.inc 95f.inc a768.inc ca.inc 090.inc 80.inc f34.inc 936.inc c9.inc c3.inc 045.inc 6c1.inc 14.inc e0e.inc e1.inc 6c3.inc 16.inc 3d8.inc 358.inc 091.inc e7.inc 8c.inc 27.inc 61c.inc ac.inc 9db.inc 5a.inc 00c.inc 0c2.inc f8.inc 20b.inc d1a.inc 48.inc 42.inc 6e.inc f3f.inc 784.inc dc5.inc 73.inc c5.inc 9d3.inc c43.inc 5f2.inc ee.inc 7f7.inc a8.inc b13.inc 35a.inc c1.inc 1ab9.inc 2b.inc 95c.inc e2.inc 08.inc 07.inc cf.inc ce.inc 0a.inc b1f.inc d9.inc 32f.inc ea.inc 324.inc 721.inc 95e.inc c23.inc bc61.inc 299.inc 7ff.inc f6b.inc f6e.inc 0bc.inc 41a.inc c4d.inc 8b.inc 04d.inc 79.inc de.inc cc.inc 0f.inc b44.inc a6.inc 0e.inc f69.inc ad.inc 12.inc 40.inc 266.inc 02.inc 0c9.inc c0.inc d5.inc 91.inc 13.inc 58.inc e6.inc 5e.inc 88.inc a1.inc 93f.inc bc6a.inc 1d7.inc 75.inc 261.inc 76.inc d0.inc 2c.inc 8ea.inc 33.inc a9b.inc 66.inc 3da.inc 533.inc 3c.inc 4b.inc a97.inc 97.inc a51.inc 8e7.inc f35.inc 524.inc 84.inc f2.inc 43.inc 04e.inc 34.inc 354.inc 725.inc d4.inc dcb.inc ab.inc 81.inc a53.inc 65.inc 04c.inc 01.inc cb.inc 45.inc 6b.inc 61a.inc 4e.inc 7c.inc aa.inc 612.inc 6a.inc 263.inc 10.inc 6c6.inc 61e.inc 1aba.inc d12.inc 418.inc)
   (deps (glob_files_rec ../QCP_examples/*.{c,strategies})
         ../scripts/generation_tasks.py ../scripts/binaries.py)
   (action
@@ -53,7 +53,7 @@
  (dynamic_include "../../../gen-rules/645.inc"))
 (subdir "gen-vcs/Applications_human/convex_hull"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../gen-rules/b4.inc"))
+ (dynamic_include "../../../gen-rules/b4e.inc"))
 (subdir "gen-vcs/Applications_human/fme"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../gen-rules/579.inc"))
@@ -61,7 +61,7 @@
  (alias (name default) (deps (alias_rec gen-vcs))))
 (subdir "gen-vcs/Applications_human/gmp/fme"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/0b.inc"))
+ (dynamic_include "../../../../gen-rules/0b5.inc"))
 (subdir "gen-vcs/Applications_human/gmp/ge"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/537.inc"))
@@ -110,7 +110,7 @@
  (dynamic_include "../../../../gen-rules/e49.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/Prim"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/c2.inc"))
+ (dynamic_include "../../../../gen-rules/c21.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/annoying_math_homework"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/ef7.inc"))
@@ -176,7 +176,7 @@
  (dynamic_include "../../../../gen-rules/7b1.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/huffman_encoding"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/29.inc"))
+ (dynamic_include "../../../../gen-rules/29c.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/insertion_sort"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/25.inc"))
@@ -203,7 +203,7 @@
  (dynamic_include "../../../../gen-rules/f30.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/lucas_theorem"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/1d.inc"))
+ (dynamic_include "../../../../gen-rules/1df.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/magic_items"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/54.inc"))
@@ -215,7 +215,7 @@
  (dynamic_include "../../../../gen-rules/fa.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/matrix_chain_multiplication"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/95.inc"))
+ (dynamic_include "../../../../gen-rules/95f.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/max_sum_increasing_sequence"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/a768.inc"))
@@ -263,7 +263,7 @@
  (dynamic_include "../../../../gen-rules/16.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/quicksort_hoare_swap_index2"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/3d.inc"))
+ (dynamic_include "../../../../gen-rules/3d8.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/quicksort_lomuto_index"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/358.inc"))
@@ -296,7 +296,7 @@
  (dynamic_include "../../../../gen-rules/00c.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/stock_trading"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/0c.inc"))
+ (dynamic_include "../../../../gen-rules/0c2.inc"))
 (subdir "gen-vcs/LLM_bench/Algorithms/streetlight"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/f8.inc"))
@@ -325,7 +325,7 @@
  (dynamic_include "../../../../gen-rules/784.inc"))
 (subdir "gen-vcs/LLM_bench/Data_structures/priority_queue_decrease_key"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/dc.inc"))
+ (dynamic_include "../../../../gen-rules/dc5.inc"))
 (subdir "gen-vcs/LLM_bench/Data_structures/priority_queue_index"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/73.inc"))
@@ -341,7 +341,7 @@
  (dynamic_include "../../../../../gen-rules/9d3.inc"))
 (subdir "gen-vcs/LLM_bench/Engineering/minisat"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../gen-rules/c4.inc"))
+ (dynamic_include "../../../../gen-rules/c43.inc"))
 (subdir "gen-vcs/LLM_bench/Engineering/string"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../gen-rules/5f2.inc"))
@@ -354,7 +354,7 @@
  (dynamic_include "../../../../../gen-rules/ee.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2000/P1017"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../../gen-rules/7f.inc"))
+ (dynamic_include "../../../../../gen-rules/7f7.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2000/P1018"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../../gen-rules/a8.inc"))
@@ -362,7 +362,7 @@
  (alias (name default) (deps (alias_rec gen-vcs))))
 (subdir "gen-vcs/LLM_bench/NOIP/y2001/P1025"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../../../../gen-rules/b1.inc"))
+ (dynamic_include "../../../../../gen-rules/b13.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2001/P1026"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../../gen-rules/35a.inc"))
@@ -374,24 +374,328 @@
 (subdir "gen-vcs/LLM_bench/NOIP/y2002/P1034"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../../gen-rules/1ab9.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2003"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2003/P1039"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/2b.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2003/P1040"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/95c.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2003/P1041"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/e2.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2004"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2004/P1089"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/08.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2004/P1090"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/07.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2004/P1091"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/cf.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2004/P1092"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/ce.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2005"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2005/P1051"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/0a.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2005/P1052"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/b1f.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2005/P1053"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/d9.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2006"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2006/P1063"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/32f.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2006/P1064"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/ea.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2006/P1065"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/324.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2006/P1066"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/721.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2007"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2007/P1096"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/95e.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2007/P1097"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/c23.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2007/P1098"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/bc61.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2007/P1099"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/299.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2008"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2008/P1006"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/7ff.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2008/P1055"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/f6b.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2008/P1056"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/f6e.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2008/P1057"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/0bc.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2008/P1058"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/41a.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2008/P1125"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/c4d.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2008/P1149"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/8b.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2009"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2009/P1071"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/04d.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2009/P1072"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/79.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2009/P1074"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/de.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2010"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2010/P1158"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/cc.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2010/P1179"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/0f.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2010/P1190"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/b44.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2010/P1199"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/a6.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2010/P1514"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/0e.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2010/P1525"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/f69.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2010/P1540"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/ad.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2010/P1541"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/12.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2011"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2011/P1003"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/40.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2011/P1311"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/266.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2012"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2012/P1075"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/02.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2012/P1076"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/0c9.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2012/P1077"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/c0.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2012/P1079"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/d5.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2012/P1080"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/91.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2012/P1082"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/13.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2012/P1083"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/58.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2013"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2013/P1966"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/e6.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2013/P1969"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/5e.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2014"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2014/P1328"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/88.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2014/P1941"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/a1.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2014/P2038"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/93f.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2014/P2118"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/bc6a.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2014/P2141"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/1d7.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2014/P2239"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/75.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2014/P2258"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/261.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2014/P2312"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/76.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2015"
  (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2015/P2668"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/d0.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2015/P2678"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../../gen-rules/2c.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2016"
  (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2016/P1563"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/8ea.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2016/P1909"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/33.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2016/P2010"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/a9b.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2016/P2058"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/66.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2016/P2119"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/3da.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2016/P2822"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../../gen-rules/533.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2016/P2822/caoshuyuan"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../../gen-rules/3c.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2016/P2827"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/4b.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2017"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2017/P3951"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/a97.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2017/P3952"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/97.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2018"
  (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2018/P5015"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/a51.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2018/P5016"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/8e7.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2018/P5017"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/f35.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2018/P5019"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../../gen-rules/524.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2018/P5019/caoshuyuan"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../../gen-rules/84.inc"))
 (subdir "gen-vcs/LLM_bench/NOIP/y2018/P5020"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../../../../gen-rules/f2.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2018/P5020/caoshuyuan"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../../gen-rules/43.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2018/P5023"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/04e.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2020"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2020/P7114"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/34.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2020/P7115"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/354.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2020/P7116"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/725.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2021"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2021/P7960"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/d4.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2021/P7961"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/dcb.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2022"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2022/P8865"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/ab.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2022/P8866"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/81.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2023"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2023/P9868"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/a53.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2023/P9869"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/65.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2023/P9870"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/04c.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2024"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2024/P11361"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/01.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2024/P11362"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/cb.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2025"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2025/P14635"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/45.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2025/P14636"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/6b.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2026"
+ (alias (name default) (deps (alias_rec gen-vcs))))
+(subdir "gen-vcs/LLM_bench/NOIP/y2026/P18115"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/61a.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2026/P18116"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/4e.inc"))
+(subdir "gen-vcs/LLM_bench/NOIP/y2026/P18117"
+ (alias (name default) (deps (alias_rec gen-vcs)))
+ (dynamic_include "../../../../../gen-rules/7c.inc"))
 (subdir "gen-vcs/QCP_demos_LLM"
  (alias (name default) (deps (alias_rec gen-vcs)))
  (dynamic_include "../../gen-rules/aa.inc"))
@@ -421,4 +725,4 @@
  (dynamic_include "../../gen-rules/d12.inc"))
 (subdir "gen-vcs/verification"
  (alias (name default) (deps (alias_rec gen-vcs)))
- (dynamic_include "../../gen-rules/41.inc"))
+ (dynamic_include "../../gen-rules/418.inc"))

@@ -6,7 +6,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P035_807B_t_shirt_hunt_lib
 /* Codeforces 807/B - T-Shirt Hunt */
 // #include <stdio.h>
 
-/*@ Extern Coq
+/*@ Extern
       (ShirtSelection : Z -> Z -> Prop)
       (NoShirtSelection : Z -> Z -> Prop)
       (ShirtScanState : Z -> Z -> Z -> Z -> Prop)
@@ -41,7 +41,7 @@ static int wins(int place, int score)
 }
 
 /* QCP_INSERT_BEGIN:P035_807B_t_shirt_hunt.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> Z -> Z -> Prop)
       (Spec : Z -> Z -> Z -> Z -> Prop)
 */

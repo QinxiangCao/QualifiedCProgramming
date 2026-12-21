@@ -4,13 +4,15 @@ begin
 
 named_theorems P045_569A_music_goal_vc_proofs "Primary VC proofs"
 
-locale P045_569A_music_goal_Operations = QCP32BE_Operations 
+locale P045_569A_music_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
@@ -20,10 +22,10 @@ abbreviation solver_safety_wit_1 :: "bool" where
       (1 <= s) \<longrightarrow>
       (s < t) \<longrightarrow>
       (t <= 100000) \<longrightarrow>
-      ((  (&(''starts'') # INT |->_)
-  ** (store_int64 &(''t'') t)
-  ** (store_int64 &(''s'') s)
-  ** (store_int64 &(''q'') q)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''starts'') # INT |->_)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''t'') t)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''q'') q)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_2 :: "bool" where
@@ -40,10 +42,10 @@ abbreviation solver_safety_wit_2 :: "bool" where
       (0 <= starts) \<longrightarrow>
       (starts < s_2) \<longrightarrow>
       (MusicLoopInvariant t s q starts s_2) \<longrightarrow>
-      ((  (store_int64 &(''t'') t)
-  ** (store_int64 &(''q'') q)
-  ** (store_int64 &(''s'') s_2)
-  ** (&(''starts'') # INT |-> starts)) |-- (  \<lceil>((s_2 * q) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''t'') t)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''q'') q)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') s_2)
+  ** ((cenv_variable_address qcp_selected_env ''starts'') # INT |-> starts)) |-- (  \<lceil>((s_2 * q) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (s_2 * q))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_3 :: "bool" where
@@ -60,10 +62,10 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (0 <= starts) \<longrightarrow>
       (starts < s_2) \<longrightarrow>
       (MusicLoopInvariant t s q starts s_2) \<longrightarrow>
-      ((  (store_int64 &(''t'') t)
-  ** (store_int64 &(''q'') q)
-  ** (store_int64 &(''s'') (s_2 * q))
-  ** (&(''starts'') # INT |-> starts)) |-- (  \<lceil>((starts + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''t'') t)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''q'') q)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') (s_2 * q))
+  ** ((cenv_variable_address qcp_selected_env ''starts'') # INT |-> starts)) |-- (  \<lceil>((starts + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (starts + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_4 :: "bool" where
@@ -80,10 +82,10 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (0 <= starts) \<longrightarrow>
       (starts < s_2) \<longrightarrow>
       (MusicLoopInvariant t s q starts s_2) \<longrightarrow>
-      ((  (store_int64 &(''t'') t)
-  ** (store_int64 &(''q'') q)
-  ** (store_int64 &(''s'') (s_2 * q))
-  ** (&(''starts'') # INT |-> starts)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''t'') t)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''q'') q)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''s'') (s_2 * q))
+  ** ((cenv_variable_address qcp_selected_env ''starts'') # INT |-> starts)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_entail_wit_1 :: "bool" where

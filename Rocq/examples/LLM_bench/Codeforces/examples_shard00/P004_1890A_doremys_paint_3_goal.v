@@ -1,35 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P004_1890A_doremys_paint_3_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P004_1890A_doremys_paint_3_c_program_spec.
+Import P004_1890A_doremys_paint_3_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P004_1890A_doremys_paint_3_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (input: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as a), (_ as n)) =>
-  (“ (n = ((@Zlength Z) (input))) ”
-  &&  “ (2 <= ((@Zlength Z) (input))) ”
-  &&  “ (((@Zlength Z) (input)) <= 100) ”
-  &&  “ forall (idx : Z), (((0 <= idx) /\ (idx < ((@Zlength Z) (input)))) -> ((1 <= (Znth idx input 0)) /\ ((Znth idx input 0) <= 100000))) ”
-  &&  (IntArray.full a n input )
-  **  (IntArray.undef_seg a n 100 )))
-  (fun '((_ as a), (_ as n)) retval =>
-  (“ (Spec input retval ) ”
-  &&  (IntArray.full a n input )
-  **  (IntArray.undef_seg a n 100 )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

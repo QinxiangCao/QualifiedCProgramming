@@ -1,141 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.ge Require Import col_swap_mod_gmp_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_proof.
-
-Module Specs.
-Module col_swap_mod_gmp.
-Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32], void)%ctype :=
-  fun F =>
-ALL (M: matrix),
-ALL (l: (@list Z)),
-ALL (zp: Z),
-HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32], void)%ctype
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as c1), (_ as c2))))) =>
-  (“ (aug <> 0) ”
-  &&  “ (0 <= n) ”
-  &&  “ (n <= 256) ”
-  &&  “ (0 <= (n * (n + 1 ) )) ”
-  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
-  &&  “ (0 <= c1) ”
-  &&  “ (c1 < n) ”
-  &&  “ (0 <= c2) ”
-  &&  “ (c2 < n) ”
-  &&  “ (rep_matrix l n (n + 1 ) M ) ”
-  &&  “ (mat_mod zp n (n + 1 ) M ) ”
-  &&  (store_Z p zp )
-  **  (mpz_array aug (n * (n + 1 ) ) l )))
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as c1), (_ as c2))))) (_ : unit) =>
-  (EX (l2: (@list Z)) ,
-  “ (rep_matrix l2 n (n + 1 ) (matrix_col_swap (M) (c1) (c2)) ) ”
-  &&  “ (mat_mod zp n (n + 1 ) (matrix_col_swap (M) (c1) (c2)) ) ”
-  &&  (store_Z p zp )
-  **  (mpz_array aug (n * (n + 1 ) ) l2 )))
-  F.
-End col_swap_mod_gmp.
-Module mpz_set.
-Definition neq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (old: Z),
-ALL (z: Z),
-HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
-  (fun '((_ as rop), (_ as op)) =>
-  ((store_Z rop old )
-  **  (store_Z op z )))
-  (fun '((_ as rop), (_ as op)) (_ : unit) =>
-  ((store_Z rop z )
-  **  (store_Z op z )))
-  F.
-End mpz_set.
-Module mpz_clear.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun r =>
-  ((store_Z r n )))
-  (fun r (_ : unit) =>
-  (EX (size: Z)  (cap: Z)  (ptr: Z) ,
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
-  F.
-End mpz_clear.
-Module mpz_init.
-Definition abs : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun x =>
-  (((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
-  (fun x (_ : unit) =>
-  ((store_Z x 0 )))
-  F.
-End mpz_init.
-Module free_mpz_struct.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (size: Z),
-ALL (cap: Z),
-ALL (ptr: Z),
-HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun x =>
-  (((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
-  (fun x (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_mpz_struct.
-Module malloc_mpz_struct.
-Definition default : naive_C_Rules.Spec ([],  * struct "__mpz_struct")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "__mpz_struct")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
-  F.
-End malloc_mpz_struct.
-End Specs.
-
-Module FnPtrSpec.
-Module col_swap_mod_gmp.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "col_swap_mod_gmp" ) ) Specs.col_swap_mod_gmp.low_level_spec.
-End col_swap_mod_gmp.
-Module mpz_set.
-Definition neq : Assertion :=
-  func_ptr_spec ( &( "mpz_set" ) ) Specs.mpz_set.neq.
-End mpz_set.
-Module mpz_clear.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpz_clear" ) ) Specs.mpz_clear.default.
-End mpz_clear.
-Module mpz_init.
-Definition abs : Assertion :=
-  func_ptr_spec ( &( "mpz_init" ) ) Specs.mpz_init.abs.
-End mpz_init.
-Module free_mpz_struct.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_mpz_struct" ) ) Specs.free_mpz_struct.default.
-End free_mpz_struct.
-Module malloc_mpz_struct.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_mpz_struct" ) ) Specs.malloc_mpz_struct.default.
-End malloc_mpz_struct.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.ge Require Import col_swap_mod_gmp_c_program_spec.
+Import col_swap_mod_gmp_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function col_swap_mod_gmp -----*)
 
@@ -730,9 +606,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
 
 Definition col_swap_mod_gmp_partial_solve_wit_2 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (aug <> 0)) (PreH3 : (0 <= n)) (PreH4 : (n <= 256)) (PreH5 : (0 <= (n * (n + 1 ) ))) (PreH6 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH7 : (0 <= c1)) (PreH8 : (c1 < n)) (PreH9 : (0 <= c2)) (PreH10 : (c2 < n)) (PreH11 : (rep_matrix l n (n + 1 ) M )) (PreH12 : (mat_mod zp n (n + 1 ) M )),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
   **  (store_Z p zp )
   **  (mpz_array aug (n * (n + 1 ) ) l )
 |--
@@ -748,9 +624,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (c2 < n) ”
   &&  “ (rep_matrix l n (n + 1 ) M ) ”
   &&  “ (mat_mod zp n (n + 1 ) M ) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
   **  (store_Z p zp )
   **  (mpz_array aug (n * (n + 1 ) ) l )
 .
@@ -780,9 +656,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
 
 Definition col_swap_mod_gmp_partial_solve_wit_4 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (aug <> 0)) (PreH4 : (0 <= n)) (PreH5 : (n <= 256)) (PreH6 : (0 <= (n * (n + 1 ) ))) (PreH7 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH8 : (0 <= c1)) (PreH9 : (c1 < n)) (PreH10 : (0 <= c2)) (PreH11 : (c2 < n)) (PreH12 : (rep_matrix l n (n + 1 ) M )) (PreH13 : (mat_mod zp n (n + 1 ) M )),
-  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
   **  (store_Z retval 0 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * (n + 1 ) ) l )
@@ -800,9 +676,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (c2 < n) ”
   &&  “ (rep_matrix l n (n + 1 ) M ) ”
   &&  “ (mat_mod zp n (n + 1 ) M ) ”
-  &&  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  &&  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
   **  (store_Z retval 0 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * (n + 1 ) ) l )
@@ -845,7 +721,7 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
   &&  (store_Z tmp1 ztmp1 )
-  **  (store_Z (aug + (((i * cols ) + c1 ) * sizeof( "__mpz_struct" ))) ((@Znth Z) (((i * cols ) + c1 )) (lcur) (0)) )
+  **  (store_Z (aug + (((i * cols ) + c1 ) * sizeof( struct "__mpz_struct" ))) ((@Znth Z) (((i * cols ) + c1 )) (lcur) (0)) )
   **  (mpz_missing_i aug ((i * cols ) + c1 ) 0 (n * cols ) lcur )
   **  (store_Z tmp2 ztmp2 )
   **  (store_Z p zp )
@@ -888,7 +764,7 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
   &&  (store_Z tmp2 ztmp2 )
-  **  (store_Z (aug + (((i * cols ) + c2 ) * sizeof( "__mpz_struct" ))) ((@Znth Z) (((i * cols ) + c2 )) (lcur) (0)) )
+  **  (store_Z (aug + (((i * cols ) + c2 ) * sizeof( struct "__mpz_struct" ))) ((@Znth Z) (((i * cols ) + c2 )) (lcur) (0)) )
   **  (mpz_missing_i aug ((i * cols ) + c2 ) 0 (n * cols ) lcur )
   **  (store_Z tmp1 ((@Znth Z) (((i * cols ) + c1 )) (lcur) (0)) )
   **  (store_Z p zp )
@@ -930,7 +806,7 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  (store_Z (aug + (((i * cols ) + c1 ) * sizeof( "__mpz_struct" ))) ((@Znth Z) (((i * cols ) + c1 )) (lcur) (0)) )
+  &&  (store_Z (aug + (((i * cols ) + c1 ) * sizeof( struct "__mpz_struct" ))) ((@Znth Z) (((i * cols ) + c1 )) (lcur) (0)) )
   **  (store_Z tmp2 ((@Znth Z) (((i * (n + 1 ) ) + c2 )) (lcur) (0)) )
   **  (mpz_missing_i aug ((i * cols ) + c1 ) 0 (n * cols ) lcur )
   **  (store_Z tmp1 ((@Znth Z) (((i * cols ) + c1 )) (lcur) (0)) )
@@ -975,7 +851,7 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  (store_Z (aug + (idx2 * sizeof( "__mpz_struct" ))) ((@Znth Z) (idx2) (lmid) (0)) )
+  &&  (store_Z (aug + (idx2 * sizeof( struct "__mpz_struct" ))) ((@Znth Z) (idx2) (lmid) (0)) )
   **  (store_Z tmp1 ((@Znth Z) (((i * cols ) + c1 )) (lcur) (0)) )
   **  (mpz_missing_i aug idx2 0 (n * cols ) lmid )
   **  (store_Z tmp2 ((@Znth Z) (idx2) (lcur) (0)) )
@@ -1148,9 +1024,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
 
 Definition col_swap_mod_gmp_partial_solve_wit_13 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (lcur: (@list Z)) (ztmp1: Z) (tmp1: Z) (tmp2: Z) (cols: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i >= n)) (PreH2 : (aug <> 0)) (PreH3 : (tmp1 <> 0)) (PreH4 : (tmp2 <> 0)) (PreH5 : (cols = (n + 1 ))) (PreH6 : (cols = (n + 1 ))) (PreH7 : (0 <= n)) (PreH8 : (n <= 256)) (PreH9 : (0 <= (n * cols ))) (PreH10 : ((n * cols ) <= INT_MAX)) (PreH11 : (0 <= c1)) (PreH12 : (c1 < n)) (PreH13 : (0 <= c2)) (PreH14 : (c2 < n)) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (i >= n)) (PreH18 : (0 <= ((i * cols ) + c2 ))) (PreH19 : (((i * cols ) + c2 ) < (n * cols ))) (PreH20 : (INT_MIN <= (i * cols ))) (PreH21 : ((i * cols ) <= INT_MAX)) (PreH22 : (INT_MIN <= ((i * cols ) + c1 ))) (PreH23 : (((i * cols ) + c1 ) <= INT_MAX)) (PreH24 : (INT_MIN <= ((i * cols ) + c2 ))) (PreH25 : (((i * cols ) + c2 ) <= INT_MAX)) (PreH26 : (rep_matrix l n cols M )) (PreH27 : (mat_mod zp n cols M )) (PreH28 : (col_swap_prefix lcur n cols M c1 c2 i )),
-  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z tmp1 ztmp1 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
@@ -1183,9 +1059,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z tmp1 ztmp1 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
@@ -1193,9 +1069,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
 
 Definition col_swap_mod_gmp_partial_solve_wit_14 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (lcur: (@list Z)) (ztmp1: Z) (tmp1: Z) (tmp2: Z) (cols: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i >= n)) (PreH2 : (aug <> 0)) (PreH3 : (tmp1 <> 0)) (PreH4 : (tmp2 <> 0)) (PreH5 : (cols = (n + 1 ))) (PreH6 : (cols = (n + 1 ))) (PreH7 : (0 <= n)) (PreH8 : (n <= 256)) (PreH9 : (0 <= (n * cols ))) (PreH10 : ((n * cols ) <= INT_MAX)) (PreH11 : (0 <= c1)) (PreH12 : (c1 < n)) (PreH13 : (0 <= c2)) (PreH14 : (c2 < n)) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (i >= n)) (PreH18 : (i >= n)) (PreH19 : (INT_MIN <= (i * cols ))) (PreH20 : ((i * cols ) <= INT_MAX)) (PreH21 : (INT_MIN <= ((i * cols ) + c1 ))) (PreH22 : (((i * cols ) + c1 ) <= INT_MAX)) (PreH23 : (INT_MIN <= ((i * cols ) + c2 ))) (PreH24 : (((i * cols ) + c2 ) <= INT_MAX)) (PreH25 : (rep_matrix l n cols M )) (PreH26 : (mat_mod zp n cols M )) (PreH27 : (col_swap_prefix lcur n cols M c1 c2 i )),
-  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z tmp1 ztmp1 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
@@ -1227,9 +1103,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z tmp1 ztmp1 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
@@ -1237,9 +1113,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
 
 Definition col_swap_mod_gmp_partial_solve_wit_15 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (lcur: (@list Z)) (ztmp1: Z) (tmp1: Z) (tmp2: Z) (cols: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i >= n)) (PreH2 : (aug <> 0)) (PreH3 : (tmp1 <> 0)) (PreH4 : (tmp2 <> 0)) (PreH5 : (cols = (n + 1 ))) (PreH6 : (cols = (n + 1 ))) (PreH7 : (0 <= n)) (PreH8 : (n <= 256)) (PreH9 : (0 <= (n * cols ))) (PreH10 : ((n * cols ) <= INT_MAX)) (PreH11 : (0 <= c1)) (PreH12 : (c1 < n)) (PreH13 : (0 <= c2)) (PreH14 : (c2 < n)) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= ((i * cols ) + c1 ))) (PreH18 : (((i * cols ) + c1 ) < (n * cols ))) (PreH19 : (0 <= ((i * cols ) + c2 ))) (PreH20 : (((i * cols ) + c2 ) < (n * cols ))) (PreH21 : (INT_MIN <= (i * cols ))) (PreH22 : ((i * cols ) <= INT_MAX)) (PreH23 : (INT_MIN <= ((i * cols ) + c1 ))) (PreH24 : (((i * cols ) + c1 ) <= INT_MAX)) (PreH25 : (INT_MIN <= ((i * cols ) + c2 ))) (PreH26 : (((i * cols ) + c2 ) <= INT_MAX)) (PreH27 : (rep_matrix l n cols M )) (PreH28 : (mat_mod zp n cols M )) (PreH29 : (col_swap_prefix lcur n cols M c1 c2 i )),
-  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z tmp1 ztmp1 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
@@ -1273,9 +1149,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z tmp1 ztmp1 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
@@ -1283,9 +1159,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
 
 Definition col_swap_mod_gmp_partial_solve_wit_16 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (lcur: (@list Z)) (ztmp1: Z) (tmp1: Z) (tmp2: Z) (cols: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i >= n)) (PreH2 : (aug <> 0)) (PreH3 : (tmp1 <> 0)) (PreH4 : (tmp2 <> 0)) (PreH5 : (cols = (n + 1 ))) (PreH6 : (cols = (n + 1 ))) (PreH7 : (0 <= n)) (PreH8 : (n <= 256)) (PreH9 : (0 <= (n * cols ))) (PreH10 : ((n * cols ) <= INT_MAX)) (PreH11 : (0 <= c1)) (PreH12 : (c1 < n)) (PreH13 : (0 <= c2)) (PreH14 : (c2 < n)) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= ((i * cols ) + c1 ))) (PreH18 : (((i * cols ) + c1 ) < (n * cols ))) (PreH19 : (i >= n)) (PreH20 : (INT_MIN <= (i * cols ))) (PreH21 : ((i * cols ) <= INT_MAX)) (PreH22 : (INT_MIN <= ((i * cols ) + c1 ))) (PreH23 : (((i * cols ) + c1 ) <= INT_MAX)) (PreH24 : (INT_MIN <= ((i * cols ) + c2 ))) (PreH25 : (((i * cols ) + c2 ) <= INT_MAX)) (PreH26 : (rep_matrix l n cols M )) (PreH27 : (mat_mod zp n cols M )) (PreH28 : (col_swap_prefix lcur n cols M c1 c2 i )),
-  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z tmp1 ztmp1 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
@@ -1318,9 +1194,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z tmp1 ztmp1 )
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
@@ -1484,9 +1360,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
 
 Definition col_swap_mod_gmp_partial_solve_wit_21 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (lcur: (@list Z)) (tmp1: Z) (tmp2: Z) (cols: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i >= n)) (PreH2 : (aug <> 0)) (PreH3 : (tmp1 <> 0)) (PreH4 : (tmp2 <> 0)) (PreH5 : (cols = (n + 1 ))) (PreH6 : (cols = (n + 1 ))) (PreH7 : (0 <= n)) (PreH8 : (n <= 256)) (PreH9 : (0 <= (n * cols ))) (PreH10 : ((n * cols ) <= INT_MAX)) (PreH11 : (0 <= c1)) (PreH12 : (c1 < n)) (PreH13 : (0 <= c2)) (PreH14 : (c2 < n)) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (i >= n)) (PreH18 : (0 <= ((i * cols ) + c2 ))) (PreH19 : (((i * cols ) + c2 ) < (n * cols ))) (PreH20 : (INT_MIN <= (i * cols ))) (PreH21 : ((i * cols ) <= INT_MAX)) (PreH22 : (INT_MIN <= ((i * cols ) + c1 ))) (PreH23 : (((i * cols ) + c1 ) <= INT_MAX)) (PreH24 : (INT_MIN <= ((i * cols ) + c2 ))) (PreH25 : (((i * cols ) + c2 ) <= INT_MAX)) (PreH26 : (rep_matrix l n cols M )) (PreH27 : (mat_mod zp n cols M )) (PreH28 : (col_swap_prefix lcur n cols M c1 c2 i )),
-  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
 |--
@@ -1518,18 +1394,18 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition col_swap_mod_gmp_partial_solve_wit_22 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (lcur: (@list Z)) (tmp1: Z) (tmp2: Z) (cols: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i >= n)) (PreH2 : (aug <> 0)) (PreH3 : (tmp1 <> 0)) (PreH4 : (tmp2 <> 0)) (PreH5 : (cols = (n + 1 ))) (PreH6 : (cols = (n + 1 ))) (PreH7 : (0 <= n)) (PreH8 : (n <= 256)) (PreH9 : (0 <= (n * cols ))) (PreH10 : ((n * cols ) <= INT_MAX)) (PreH11 : (0 <= c1)) (PreH12 : (c1 < n)) (PreH13 : (0 <= c2)) (PreH14 : (c2 < n)) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (i >= n)) (PreH18 : (i >= n)) (PreH19 : (INT_MIN <= (i * cols ))) (PreH20 : ((i * cols ) <= INT_MAX)) (PreH21 : (INT_MIN <= ((i * cols ) + c1 ))) (PreH22 : (((i * cols ) + c1 ) <= INT_MAX)) (PreH23 : (INT_MIN <= ((i * cols ) + c2 ))) (PreH24 : (((i * cols ) + c2 ) <= INT_MAX)) (PreH25 : (rep_matrix l n cols M )) (PreH26 : (mat_mod zp n cols M )) (PreH27 : (col_swap_prefix lcur n cols M c1 c2 i )),
-  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
 |--
@@ -1560,18 +1436,18 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition col_swap_mod_gmp_partial_solve_wit_23 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (lcur: (@list Z)) (tmp1: Z) (tmp2: Z) (cols: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i >= n)) (PreH2 : (aug <> 0)) (PreH3 : (tmp1 <> 0)) (PreH4 : (tmp2 <> 0)) (PreH5 : (cols = (n + 1 ))) (PreH6 : (cols = (n + 1 ))) (PreH7 : (0 <= n)) (PreH8 : (n <= 256)) (PreH9 : (0 <= (n * cols ))) (PreH10 : ((n * cols ) <= INT_MAX)) (PreH11 : (0 <= c1)) (PreH12 : (c1 < n)) (PreH13 : (0 <= c2)) (PreH14 : (c2 < n)) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= ((i * cols ) + c1 ))) (PreH18 : (((i * cols ) + c1 ) < (n * cols ))) (PreH19 : (0 <= ((i * cols ) + c2 ))) (PreH20 : (((i * cols ) + c2 ) < (n * cols ))) (PreH21 : (INT_MIN <= (i * cols ))) (PreH22 : ((i * cols ) <= INT_MAX)) (PreH23 : (INT_MIN <= ((i * cols ) + c1 ))) (PreH24 : (((i * cols ) + c1 ) <= INT_MAX)) (PreH25 : (INT_MIN <= ((i * cols ) + c2 ))) (PreH26 : (((i * cols ) + c2 ) <= INT_MAX)) (PreH27 : (rep_matrix l n cols M )) (PreH28 : (mat_mod zp n cols M )) (PreH29 : (col_swap_prefix lcur n cols M c1 c2 i )),
-  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
 |--
@@ -1604,18 +1480,18 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
 .
 
 Definition col_swap_mod_gmp_partial_solve_wit_24 :=
 forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z) (lcur: (@list Z)) (tmp1: Z) (tmp2: Z) (cols: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i >= n)) (PreH2 : (aug <> 0)) (PreH3 : (tmp1 <> 0)) (PreH4 : (tmp2 <> 0)) (PreH5 : (cols = (n + 1 ))) (PreH6 : (cols = (n + 1 ))) (PreH7 : (0 <= n)) (PreH8 : (n <= 256)) (PreH9 : (0 <= (n * cols ))) (PreH10 : ((n * cols ) <= INT_MAX)) (PreH11 : (0 <= c1)) (PreH12 : (c1 < n)) (PreH13 : (0 <= c2)) (PreH14 : (c2 < n)) (PreH15 : (0 <= i)) (PreH16 : (i <= n)) (PreH17 : (0 <= ((i * cols ) + c1 ))) (PreH18 : (((i * cols ) + c1 ) < (n * cols ))) (PreH19 : (i >= n)) (PreH20 : (INT_MIN <= (i * cols ))) (PreH21 : ((i * cols ) <= INT_MAX)) (PreH22 : (INT_MIN <= ((i * cols ) + c1 ))) (PreH23 : (((i * cols ) + c1 ) <= INT_MAX)) (PreH24 : (INT_MIN <= ((i * cols ) + c2 ))) (PreH25 : (((i * cols ) + c2 ) <= INT_MAX)) (PreH26 : (rep_matrix l n cols M )) (PreH27 : (mat_mod zp n cols M )) (PreH28 : (col_swap_prefix lcur n cols M c1 c2 i )),
-  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
 |--
@@ -1647,9 +1523,9 @@ forall (M: matrix) (l: (@list Z)) (zp: Z) (n: Z) (p: Z) (aug: Z) (c1: Z) (c2: Z)
   &&  “ (rep_matrix l n cols M ) ”
   &&  “ (mat_mod zp n cols M ) ”
   &&  “ (col_swap_prefix lcur n cols M c1 c2 i ) ”
-  &&  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((tmp1)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (tmp1) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z p zp )
   **  (mpz_array aug (n * cols ) lcur )
 .

@@ -1,77 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P083_938E_max_history_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P083_938E_max_history_c_program_spec.
+Import P083_938E_max_history_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P083_938E_max_history_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i64)%ctype :=
-  fun F =>
-ALL (values: (@list Z)),
-HoareFun ([ * i32; i32], i64)%ctype
-  (fun '((_ as a), (_ as n)) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 1000000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
-  &&  “ (n = ((@Zlength Z) (values))) ”
-  &&  (IntArray.full a n values )))
-  (fun '((_ as a), (_ as n)) retval =>
-  (EX (a_after: (@list Z)) ,
-  “ (Spec values retval ) ”
-  &&  “ (Permutation values a_after ) ”
-  &&  (IntArray.full a n a_after )))
-  F.
-End solver.
-Module power.
-Definition default : naive_C_Rules.Spec ([i64; i64], i64)%ctype :=
-  fun F =>
-HoareFun ([i64; i64], i64)%ctype
-  (fun '((_ as b), (_ as e)) =>
-  (“ (0 <= b) ”
-  &&  “ (b < 1000000007) ”
-  &&  “ (0 <= e) ”
-  &&  “ (e <= 1000000007) ”
-  &&  emp))
-  (fun '((_ as b), (_ as e)) retval =>
-  (“ (0 <= retval) ”
-  &&  “ (retval < 1000000007) ”
-  &&  “ (ModPower b e retval ) ”
-  &&  emp))
-  F.
-End power.
-Module quicksort.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 1000000) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (mono_nondec l1 ) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End quicksort.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module power.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "power" ) ) Specs.power.default.
-End power.
-Module quicksort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quicksort" ) ) Specs.quicksort.default.
-End quicksort.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function power -----*)
 

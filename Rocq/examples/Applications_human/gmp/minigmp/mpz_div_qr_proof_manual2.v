@@ -8,6 +8,8 @@ Local Open Scope sac.
 
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpz_div_qr_proof_manual1.
 
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_div_qr_c_program.
+
 (* Proof stage 2. *)
 Lemma proof_of_mpz_div_qr_entail_wit_21_2_r_eq_n_read0_q : mpz_div_qr_entail_wit_21_2_r_eq_n_read0_q.
 Proof.

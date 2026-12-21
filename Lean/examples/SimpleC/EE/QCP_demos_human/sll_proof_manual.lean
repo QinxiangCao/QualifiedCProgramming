@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_human.sll_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -34,6 +36,7 @@ theorem proof_of_length_entail_wit_1_split_goal_2 : SimpleC.EE.QCP_demos_human.s
 
 theorem proof_of_length_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_human.sll_goal.length_return_wit_1_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero p_2 l2 (by assumption))
   pureIntros
   subst l2 l
@@ -42,6 +45,7 @@ theorem proof_of_length_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_human.s
 
 theorem proof_of_length_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_goal.length_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l
   exact sllseg_sll p p_2 l1 l2
 
@@ -51,6 +55,7 @@ theorem proof_of_reverse_entail_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_human.
 
 theorem proof_of_reverse_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_human.sll_goal.reverse_return_wit_1_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero v l2 (by assumption))
   pureIntros
   subst_vars
@@ -59,6 +64,7 @@ theorem proof_of_reverse_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_human.
 
 theorem proof_of_reverse_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_goal.reverse_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero v l2 (by assumption))
   pureIntros
   subst_vars
@@ -71,6 +77,7 @@ theorem proof_of_reverse_alter_style1_entail_wit_1_split_goal_1 : SimpleC.EE.QCP
 
 theorem proof_of_reverse_alter_style1_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_human.sll_goal.reverse_alter_style1_return_wit_1_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero v l2 (by assumption))
   pureIntros
   subst_vars
@@ -79,6 +86,7 @@ theorem proof_of_reverse_alter_style1_return_wit_1_split_goal_1 : SimpleC.EE.QCP
 
 theorem proof_of_reverse_alter_style1_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_goal.reverse_alter_style1_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero v l2 (by assumption))
   pureIntros
   subst_vars
@@ -91,6 +99,7 @@ theorem proof_of_reverse_alter_style2_entail_wit_1_split_goal_1 : SimpleC.EE.QCP
 
 theorem proof_of_reverse_alter_style2_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_human.sll_goal.reverse_alter_style2_return_wit_1_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero v_inv l2 (by assumption))
   pureIntros
   subst_vars
@@ -99,6 +108,7 @@ theorem proof_of_reverse_alter_style2_return_wit_1_split_goal_1 : SimpleC.EE.QCP
 
 theorem proof_of_reverse_alter_style2_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_goal.reverse_alter_style2_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero v_inv l2 (by assumption))
   pureIntros
   subst_vars
@@ -112,6 +122,7 @@ theorem proof_of_reverse_alter_style3_entail_wit_4_split_goal_1 : SimpleC.EE.QCP
 
 theorem proof_of_reverse_alter_style3_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_human.sll_goal.reverse_alter_style3_return_wit_1_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero v l2 (by assumption))
   pureIntros
   subst_vars
@@ -120,6 +131,7 @@ theorem proof_of_reverse_alter_style3_return_wit_1_split_goal_1 : SimpleC.EE.QCP
 
 theorem proof_of_reverse_alter_style3_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_goal.reverse_alter_style3_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero v l2 (by assumption))
   pureIntros
   subst_vars
@@ -128,6 +140,7 @@ theorem proof_of_reverse_alter_style3_return_wit_1_split_goal_spatial : SimpleC.
 
 theorem proof_of_append_return_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_human.sll_goal.append_return_wit_2_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l1 (by assumption))
   pureIntros
   subst_vars
@@ -136,6 +149,7 @@ theorem proof_of_append_return_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_human.s
 
 theorem proof_of_append_return_wit_2_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_goal.append_return_wit_2_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l1 (by assumption))
   pureIntros
   subst_vars
@@ -144,6 +158,7 @@ theorem proof_of_append_return_wit_2_split_goal_spatial : SimpleC.EE.QCP_demos_h
 
 theorem proof_of_append_long_return_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_human.sll_goal.append_long_return_wit_2_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero xn l1b (by assumption))
   pureIntros
   subst_vars
@@ -152,6 +167,7 @@ theorem proof_of_append_long_return_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_hu
 
 theorem proof_of_append_long_return_wit_2_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_goal.append_long_return_wit_2_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero xn l1b (by assumption))
   pureIntros
   subst_vars
@@ -160,6 +176,7 @@ theorem proof_of_append_long_return_wit_2_split_goal_spatial : SimpleC.EE.QCP_de
 
 theorem proof_of_append_long_return_wit_3_split_goal_1 : SimpleC.EE.QCP_demos_human.sll_goal.append_long_return_wit_3_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l1 (by assumption))
   pureIntros
   subst_vars
@@ -168,6 +185,7 @@ theorem proof_of_append_long_return_wit_3_split_goal_1 : SimpleC.EE.QCP_demos_hu
 
 theorem proof_of_append_long_return_wit_3_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_goal.append_long_return_wit_3_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l1 (by assumption))
   pureIntros
   subst_vars
@@ -176,6 +194,7 @@ theorem proof_of_append_long_return_wit_3_split_goal_spatial : SimpleC.EE.QCP_de
 
 theorem proof_of_append_2p_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_goal.append_2p_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero pt_v l1b PreH2)
   pureIntros
   subst l1b
@@ -324,6 +343,7 @@ theorem proof_of_reverse_alter_style3_return_wit_1 : SimpleC.EE.QCP_demos_human.
 theorem proof_of_append_entail_wit_2 : SimpleC.EE.QCP_demos_human.sll_goal.append_entail_wit_2 := by
   left
   pre_process
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst t_next
   sep_apply (sllseg_len1 t t_data u PreH4)
   sep_apply (sllseg_sllseg x_2 t u l1a [t_data])
@@ -335,6 +355,7 @@ theorem proof_of_append_entail_wit_2 : SimpleC.EE.QCP_demos_human.sll_goal.appen
 theorem proof_of_append_return_wit_1 : SimpleC.EE.QCP_demos_human.sll_goal.append_return_wit_1 := by
   left
   pre_process
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero u l1b (by assumption))
   pureIntros
   subst l1b
@@ -363,6 +384,7 @@ theorem proof_of_append_return_wit_2 : SimpleC.EE.QCP_demos_human.sll_goal.appen
 theorem proof_of_append_long_entail_wit_2 : SimpleC.EE.QCP_demos_human.sll_goal.append_long_entail_wit_2 := by
   left
   pre_process
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst t_next
   sep_apply (sllseg_len1 t b u PreH5)
   sep_apply (sllseg_sllseg x_2 t u l1a [b])
@@ -374,6 +396,7 @@ theorem proof_of_append_long_entail_wit_2 : SimpleC.EE.QCP_demos_human.sll_goal.
 theorem proof_of_append_long_return_wit_1 : SimpleC.EE.QCP_demos_human.sll_goal.append_long_return_wit_1 := by
   left
   pre_process
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero u l1c (by assumption))
   pureIntros
   subst l1c
@@ -423,6 +446,7 @@ theorem proof_of_append_2p_entail_wit_1 : SimpleC.EE.QCP_demos_human.sll_goal.ap
 theorem proof_of_append_2p_entail_wit_2 : SimpleC.EE.QCP_demos_human.sll_goal.append_2p_entail_wit_2 := by
   left
   pre_process
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_not_zero pt_v l1b PreH2)
   Intros q a xs
   sep_apply (sllbseg_len1 pt pt_v a PreH2)
@@ -445,6 +469,7 @@ theorem proof_of_append_2p_return_wit_1 : SimpleC.EE.QCP_demos_human.sll_goal.ap
 theorem proof_of_length_entail_wit_2 : SimpleC.EE.QCP_demos_human.sll_goal.length_entail_wit_2 := by
   left
   pre_process
+  letI : CEnv := sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sllseg_len1 p_2 p_data p_next PreH5)
   sep_apply (sllseg_sllseg p p_2 p_next l1 [p_data])
   Exists (l1 ++ [p_data]) l3

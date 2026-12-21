@@ -6,16 +6,20 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open vec_goal vec_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
 
-private theorem ptr_size_Z_eq_sizeof : ptr_size_Z = sizeof(PTR) := by
+private theorem ptr_size_Z_eq_sizeof :
+    letI : CEnv := vec_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
+    ptr_size_Z = sizeof(PTR) := by
   rfl
 
 theorem proof_of_veci_new_return_wit_1 : veci_new_return_wit_1 := by
@@ -51,11 +55,12 @@ theorem proof_of_veci_new_which_implies_wit_1 : veci_new_which_implies_wit_1 := 
 theorem proof_of_veci_delete_return_wit_1_split_goal_spatial : veci_delete_return_wit_1_split_goal_spatial := by
   unfold veci_delete_return_wit_1_split_goal_spatial
   intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  letI : CEnv := vec_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold veci_shell
   split_pure_spatial
-  · sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # "veci_t") ->ₛ "size")) (Zlength xs))
-    sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # "veci_t") ->ₛ "cap")) cap)
-    sep_apply (store_ptr_undef_store_ptr naive_C_Rules (&((v_pre # "veci_t") ->ₛ "ptr")) buf)
+  · sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # struct "veci_t") ->ₛ "size")) (Zlength xs))
+    sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # struct "veci_t") ->ₛ "cap")) cap)
+    sep_apply (store_ptr_undef_store_ptr naive_C_Rules (&((v_pre # struct "veci_t") ->ₛ "ptr")) buf)
     cancel
   · dump_pre_spatial
     exact PreH5
@@ -157,6 +162,7 @@ theorem proof_of_veci_size_which_implies_wit_1 : veci_size_which_implies_wit_1 :
 theorem proof_of_veci_resize_return_wit_1_split_goal_spatial : veci_resize_return_wit_1_split_goal_spatial := by
   unfold veci_resize_return_wit_1_split_goal_spatial
   intro xs buf cap v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  letI : CEnv := vec_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold veci_raw veci_header veci_buffer
   have hlen : Zlength (sublist 0 k_pre xs) = k_pre := by
     simpa only [Int.sub_zero] using ListLib.Zlength_sublist 0 k_pre xs (by omega) PreH13
@@ -384,6 +390,7 @@ theorem proof_of_veci_push_which_implies_wit_2 : veci_push_which_implies_wit_2 :
   unfold veci_push_which_implies_wit_2
   left
   intro xs buf cap v_pre curbuf_2 curcap_2 e PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  letI : CEnv := vec_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   refine Automation.exp_right_rule (CRules := naive_C_Rules) curbuf_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) curcap_2 ?_
   unfold veci_raw veci_header veci_buffer
@@ -432,11 +439,12 @@ theorem proof_of_vecp_new_which_implies_wit_1 : vecp_new_which_implies_wit_1 := 
 theorem proof_of_vecp_delete_return_wit_1_split_goal_spatial : vecp_delete_return_wit_1_split_goal_spatial := by
   unfold vecp_delete_return_wit_1_split_goal_spatial
   intro xs v_pre buf cap PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  letI : CEnv := vec_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold vecp_shell
   split_pure_spatial
-  · sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # "vecp_t") ->ₛ "size")) (Zlength xs))
-    sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # "vecp_t") ->ₛ "cap")) cap)
-    sep_apply (store_ptr_undef_store_ptr naive_C_Rules (&((v_pre # "vecp_t") ->ₛ "ptr")) buf)
+  · sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # struct "vecp_t") ->ₛ "size")) (Zlength xs))
+    sep_apply (store_int_undef_store_int naive_C_Rules (&((v_pre # struct "vecp_t") ->ₛ "cap")) cap)
+    sep_apply (store_ptr_undef_store_ptr naive_C_Rules (&((v_pre # struct "vecp_t") ->ₛ "ptr")) buf)
     cancel
   · dump_pre_spatial
     exact PreH5
@@ -543,6 +551,7 @@ theorem proof_of_vecp_size_which_implies_wit_1 : vecp_size_which_implies_wit_1 :
 theorem proof_of_vecp_resize_return_wit_1_split_goal_spatial : vecp_resize_return_wit_1_split_goal_spatial := by
   unfold vecp_resize_return_wit_1_split_goal_spatial
   intro xs buf cap v_pre k_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  letI : CEnv := vec_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold vecp_raw vecp_header vecp_buffer
   simp only [ptr_size_Z_eq_sizeof]
   have hlen : Zlength (sublist 0 k_pre xs) = k_pre := by
@@ -778,6 +787,7 @@ theorem proof_of_vecp_push_which_implies_wit_2 : vecp_push_which_implies_wit_2 :
   unfold vecp_push_which_implies_wit_2
   left
   intro xs buf cap v_pre curbuf_2 curcap_2 e PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  letI : CEnv := vec_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   refine Automation.exp_right_rule (CRules := naive_C_Rules) curbuf_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) curcap_2 ?_
   unfold vecp_raw vecp_header vecp_buffer

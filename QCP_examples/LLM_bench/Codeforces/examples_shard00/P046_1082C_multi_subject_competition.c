@@ -20,7 +20,7 @@ static int cmp_candidate(const void *x, const void *y)
 }
 
 /* QCP_INSERT_BEGIN:P046_1082C_multi_subject_competition.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Spec : Z -> list (Z*Z) -> Z -> Prop)
@@ -29,7 +29,7 @@ static int cmp_candidate(const void *x, const void *y)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_lib */
 /* QCP_INSERT_END:P046_1082C_multi_subject_competition.support */
-/*@ Extern Coq
+/*@ Extern
       (Int64Array::full : Z -> Z -> list Z -> Assertion)
       (CandidatesSorted : list (Z*Z) -> Prop)
       (CompetitionOuterState : list (Z*Z) -> Z -> list Z -> Prop)

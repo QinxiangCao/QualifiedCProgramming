@@ -1,70 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_rshift_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module mpn_rshift.
-Definition shifted : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
-  fun F =>
-ALL (l_up: (@list Z)),
-ALL (off: Z),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
-  (“ (n > 0) ”
-  &&  “ ((n + off ) <= INT_MAX) ”
-  &&  “ (off >= 0) ”
-  &&  “ (1 <= cnt) ”
-  &&  “ (cnt < 32) ”
-  &&  “ (up = (rp + (off * sizeof(UINT)))) ”
-  &&  “ (((@Zlength Z) (l_up)) = (n + off )) ”
-  &&  “ (list_within_bound UINT_MOD l_up ) ”
-  &&  (UIntArray.full rp (n + off ) l_up )))
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
-  (EX (l_out: (@list Z)) ,
-  “ (((@Zlength Z) (l_out)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_out ) ”
-  &&  “ (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) ((32 - cnt ))) )) (32))) ”
-  &&  “ ((list_to_Z (UINT_MOD) (((@sublist Z) (off) ((off + n )) (l_up)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) ((32 - cnt ))) ) )) ”
-  &&  (UIntArray.seg rp 0 n l_out )
-  **  (UIntArray.seg rp n (n + off ) ((@sublist Z) (n) ((n + off )) (l_up)) )))
-  F.
-Definition inplace : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
-  fun F =>
-ALL (l_up: (@list Z)),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
-  (“ (rp = up) ”
-  &&  “ (n > 0) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (1 <= cnt) ”
-  &&  “ (cnt < 32) ”
-  &&  “ (((@Zlength Z) (l_up)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_up ) ”
-  &&  (UIntArray.full up n l_up )))
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
-  (EX (l_out: (@list Z)) ,
-  “ (((@Zlength Z) (l_out)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_out ) ”
-  &&  “ (retval = (unsigned_last_nbits ((((@Znth Z) (0) (l_up) (0)) * (Z.pow (2) ((32 - cnt ))) )) (32))) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_up)) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) ((32 - cnt ))) ) )) ”
-  &&  (UIntArray.full rp n l_out )))
-  F.
-End mpn_rshift.
-End Specs.
-
-Module FnPtrSpec.
-Module mpn_rshift.
-Definition shifted : Assertion :=
-  func_ptr_spec ( &( "mpn_rshift" ) ) Specs.mpn_rshift.shifted.
-Definition inplace : Assertion :=
-  func_ptr_spec ( &( "mpn_rshift" ) ) Specs.mpn_rshift.inplace.
-End mpn_rshift.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_rshift_c_program_spec.
+Import mpn_rshift_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function mpn_rshift -----*)
 
@@ -1057,56 +1001,6 @@ forall (l_up: (@list Z)) (off: Z) (rp: Z) (up: Z) (n: Z)  (PreH1 : (off >= 0)) (
   **  (UIntArray.seg up 0 1 ((@sublist Z) (off) ((off + 1 )) (l_up)) )
   **  (UIntArray.seg rp (off + 1 ) (n + off ) ((@sublist Z) ((off + 1 )) ((n + off )) (l_up)) )
 .
-
-(* Shallow FunAssertion specs for mpn_rshift. *)
-Definition mpn_rshift_sig : FuncSig := ([ * u32;  * u32; i32; u32], u32)%ctype.
-
-Definition mpn_rshift_shifted : naive_C_Rules.Spec mpn_rshift_sig :=
-  fun F =>
-ALL (l_up: (@list Z)),
-ALL (off: Z),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
-  (“ (n > 0) ”
-  &&  “ ((n + off ) <= INT_MAX) ”
-  &&  “ (off >= 0) ”
-  &&  “ (1 <= cnt) ”
-  &&  “ (cnt < 32) ”
-  &&  “ (up = (rp + (off * sizeof(UINT)))) ”
-  &&  “ (((@Zlength Z) (l_up)) = (n + off )) ”
-  &&  “ (list_within_bound UINT_MOD l_up ) ”
-  &&  (UIntArray.full rp (n + off ) l_up )))
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
-  (EX (l_out: (@list Z)) ,
-  “ (((@Zlength Z) (l_out)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_out ) ”
-  &&  “ (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) ((32 - cnt ))) )) (32))) ”
-  &&  “ ((list_to_Z (UINT_MOD) (((@sublist Z) (off) ((off + n )) (l_up)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) ((32 - cnt ))) ) )) ”
-  &&  (UIntArray.seg rp 0 n l_out )
-  **  (UIntArray.seg rp n (n + off ) ((@sublist Z) (n) ((n + off )) (l_up)) )))
-  F.
-
-Definition mpn_rshift_inplace : naive_C_Rules.Spec mpn_rshift_sig :=
-  fun F =>
-ALL (l_up: (@list Z)),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
-  (“ (rp = up) ”
-  &&  “ (n > 0) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (1 <= cnt) ”
-  &&  “ (cnt < 32) ”
-  &&  “ (((@Zlength Z) (l_up)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_up ) ”
-  &&  (UIntArray.full up n l_up )))
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
-  (EX (l_out: (@list Z)) ,
-  “ (((@Zlength Z) (l_out)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_out ) ”
-  &&  “ (retval = (unsigned_last_nbits ((((@Znth Z) (0) (l_up) (0)) * (Z.pow (2) ((32 - cnt ))) )) (32))) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_up)) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) ((32 - cnt ))) ) )) ”
-  &&  (UIntArray.full rp n l_out )))
-  F.
 
 Definition mpn_rshift_shifted_entail_inplace :=
 forall (l_up: (@list Z)) (rp: Z) (up: Z) (n: Z) (cnt: Z) ,

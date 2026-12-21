@@ -111,7 +111,7 @@ static u64 dfs(u64 rem, int at)
     return ans;
 }
 /* QCP_INSERT_BEGIN:P093_541D_super_j.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Prop)
       (UInt64Array::full_shape : Z -> Z -> Assertion)
 */

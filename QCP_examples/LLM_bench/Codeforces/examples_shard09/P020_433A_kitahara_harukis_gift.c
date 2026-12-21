@@ -13,7 +13,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis
 
 // #include <stdio.h>
 #include "string.h"
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (SolverReturnBridge : Z -> Z -> Prop)
       (PrefixUnitTotal : list Z -> Z -> Z -> Prop)

@@ -3,6 +3,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_c_program.
 Local Open Scope sac.
 Lemma proof_of_mpz_mul_return_wit_1_r_eq_op2 : mpz_mul_return_wit_1_r_eq_op2.
 Proof.

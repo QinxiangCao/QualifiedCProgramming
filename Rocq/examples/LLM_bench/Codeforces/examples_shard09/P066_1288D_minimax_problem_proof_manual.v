@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P066_1288D_minimax_problem_c_program.
+#[local] Existing Instance P066_1288D_minimax_problem_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P066_1288D_minimax_problem_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P066_1288D_minimax_problem_proof_auto.
 Import naive_C_Rules.
@@ -49,6 +51,11 @@ Proof.
   destruct Hm as [-> | [-> | [-> | [-> | [-> | [-> | [-> | ->]]]]]]]; vm_compute; discriminate.
 Qed.
 
+Lemma proof_of_feasible_safety_wit_2_split_goal_3 : feasible_safety_wit_2_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
 Lemma proof_of_feasible_safety_wit_2_split_goal_4 : feasible_safety_wit_2_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -58,9 +65,6 @@ Lemma proof_of_feasible_safety_wit_2_split_goal_5 : feasible_safety_wit_2_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
-
-Lemma proof_of_feasible_safety_wit_2_split_goal_3 : feasible_safety_wit_2_split_goal_3.
-Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
 
 Lemma proof_of_feasible_safety_wit_2 : feasible_safety_wit_2.
 Proof.
@@ -90,6 +94,11 @@ Proof.
   destruct Hj as [-> | [-> | [-> | [-> | [-> | [-> | [-> | ->]]]]]]]; vm_compute; discriminate.
 Qed.
 
+Lemma proof_of_feasible_safety_wit_15_split_goal_3 : feasible_safety_wit_15_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
 Lemma proof_of_feasible_safety_wit_15_split_goal_4 : feasible_safety_wit_15_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -99,9 +108,6 @@ Lemma proof_of_feasible_safety_wit_15_split_goal_5 : feasible_safety_wit_15_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
-
-Lemma proof_of_feasible_safety_wit_15_split_goal_3 : feasible_safety_wit_15_split_goal_3.
-Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
 
 Lemma proof_of_feasible_safety_wit_15 : feasible_safety_wit_15.
 Proof.
@@ -116,39 +122,7 @@ Qed.
 Lemma proof_of_feasible_entail_wit_1 : feasible_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hshape_rec :
-    forall (storeA : addr -> Z -> Z -> Assertion) k array_addr lo hi,
-      store_undef_array_rec (fun array_addr lo => EX element : Z, storeA array_addr lo element)
-        array_addr lo hi k
-      |-- EX l : list Z, store_array_rec storeA array_addr lo hi l).
-  {
-    intros storeA k.
-    induction k as [|k IH]; intros array_addr lo hi; simpl.
-    - Exists (@nil Z).
-      simpl.
-      split_pure_spatial.
-      + Intros_p Hlohi.
-        cancel.
-      + Intros_p Hlohi2.
-        split_pures; dump_pre_spatial; auto.
-    - Intros element.
-      sep_apply_l_atomic (IH array_addr (lo + 1) hi).
-      Intros l.
-      Exists (element :: l).
-      simpl.
-      cancel.
-  }
-  assert (Hshape_full :
-    forall array_addr array_len,
-      IntArray.full_shape array_addr array_len
-      |-- EX l : list Z, IntArray.full array_addr array_len l).
-  {
-    intros array_addr array_len.
-    unfold IntArray.full_shape, IntArray.full,
-      store_undef_array, store_array.
-    apply Hshape_rec.
-  }
-  sep_apply_l_atomic (Hshape_full rep 256).
+  sep_apply_l_atomic (IntArray.full_shape_to_full rep 256).
   Intros reps.
   prop_apply_p (IntArray.full_Zlength rep 256 reps).
   Intros_p Hreps_length.
@@ -251,7 +225,7 @@ Proof.
   dump_pre_spatial.
   rewrite Z.shiftl_1_l.
   rewrite (Znth_indep rows i (inhabitant : list Z) (nil : list Z)) in PreH3 by lia.
-    eapply row_mask_set_next__row_mask_step; eauto; lia.
+  eapply row_mask_set_next__row_mask_step; eauto; lia.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_5_1_split_goal_2 : feasible_entail_wit_5_1_split_goal_2.
@@ -260,14 +234,14 @@ Proof.
   dump_pre_spatial.
   rewrite Z.shiftl_1_l.
   rewrite (Znth_indep rows i (inhabitant : list Z) (nil : list Z)) in PreH3 by lia.
-    pose proof (row_mask_set_next__row_mask_step
-      rows x i j mask ltac:(lia) PreH29 ltac:(lia)) as Hnext.
-    unfold RowMaskPrefix in Hnext.
-    destruct Hnext as [[_ Hmask_bound] _].
-    rewrite Z.shiftl_1_l.
-    assert (2 ^ (j + 1) <= 2 ^ m).
-    { apply Z.pow_le_mono_r; lia. }
-    lia.
+  pose proof (row_mask_set_next__row_mask_step
+    rows x i j mask ltac:(lia) PreH29 ltac:(lia)) as Hnext.
+  unfold RowMaskPrefix in Hnext.
+  destruct Hnext as [[_ Hmask_bound] _].
+  rewrite Z.shiftl_1_l.
+  assert (2 ^ (j + 1) <= 2 ^ m).
+  { apply Z.pow_le_mono_r; lia. }
+  lia.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_5_1_split_goal_3 : feasible_entail_wit_5_1_split_goal_3.
@@ -276,8 +250,8 @@ Proof.
   dump_pre_spatial.
   rewrite Z.shiftl_1_l.
   apply Z.lor_nonneg. split.
-    + unfold RowMaskPrefix in PreH29. lia.
-    + apply Z.pow_nonneg; lia.
+  - unfold RowMaskPrefix in PreH29. lia.
+  - apply Z.pow_nonneg; lia.
 Qed.
 
 Lemma proof_of_feasible_entail_wit_5_1_split_goal_4 : feasible_entail_wit_5_1_split_goal_4.
@@ -591,11 +565,15 @@ Proof.
       subst uj.
       Exists reps (Znth s reps 0) (Znth u reps 0).
       split_pure_spatial.
-      * unfold IntArray.full, store_array.
-        simpl store_array_rec.
-        replace (bi + 0) with bi by lia.
-        replace (bj + 0) with bj by lia.
-        LLM_pre_process ltac:(lia || int_auto).
+      * rewrite (IntArray.full_unfold bi 1 nil (Znth s reps 0 + 1)).
+        rewrite (IntArray.full_unfold bj 1 nil (Znth u reps 0 + 1)).
+        rewrite !IntArray.seg_empty.
+        split_pure_spatial.
+        -- cancel (IntArray.full rep 256 reps).
+           cancel (IntArray2.full a n m rows).
+           cancel (bi # Int |-> (Znth s reps 0 + 1)).
+           cancel (bj # Int |-> (Znth u reps 0 + 1)).
+        -- split_pures; dump_pre_spatial; reflexivity.
       * split_pures.
         -- dump_pre_spatial. lia.
         -- dump_pre_spatial. lia.
@@ -911,16 +889,16 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists (None :: nil) (None :: nil).
   split_pure_spatial.
-  - repeat rewrite IntArray.mixed_full_unfold.
-    cbn [IntArray.mixedstoreA].
-    repeat rewrite IntArray.mixed_seg_empty.
-    replace (&( "ci" ) + 0 * sizeof(INT)) with (&( "ci" )) by lia.
-    replace (&( "cj" ) + 0 * sizeof(INT)) with (&( "cj" )) by lia.
+  - change (IntArray.mixed_full (&("ci")) 1 [None])
+      with (IntArray.undef_full (&("ci")) 1).
+    change (IntArray.mixed_full (&("cj")) 1 [None])
+      with (IntArray.undef_full (&("cj")) 1).
+    rewrite (IntArray.undef_full_unfold (&("ci")) 0 (@nil Z)) by lia.
+    rewrite (IntArray.undef_full_unfold (&("cj")) 0 (@nil Z)) by lia.
+    rewrite !IntArray.undef_seg_empty.
+    asrt_simpl.
     cancel (&( "ci" ) # Int |->_).
     cancel (&( "cj" ) # Int |->_).
-    split_pure_spatial.
-    + cancel.
-    + split_pures; dump_pre_spatial; reflexivity.
   - split_pures; dump_pre_spatial; reflexivity.
 Qed.
 

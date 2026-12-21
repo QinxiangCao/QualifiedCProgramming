@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.union_find_err_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -12,9 +14,6 @@ open SimpleC.EE.QCP_demos_LLM.union_find_err_rel_lib
 
 open MonadLib
 open scoped MonadNotation
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
-private theorem array_context_eq : proofRules.IntArray = naive_C_Rules.IntArray := rfl
 private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem write_bind_step {A : Type} (s : uf_state) (x y : Int)
@@ -140,17 +139,16 @@ theorem proof_of_uf_find_c_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.union_find_er
     | constructor
 
 theorem proof_of_uf_find_c_entail_wit_4 : SimpleC.EE.QCP_demos_LLM.union_find_err_rel_goal.uf_find_c_entail_wit_4 := by
-  unfold union_find_err_rel_goal.uf_find_c_entail_wit_4
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (intArray.full_Zlength parent n (replace_Znth x r ps1))
   Intros_p hlen
   rw [Zlength_replace_Znth] at hlen
   have hw := find_write_safe__find_steps _ x r X PreH8
   rw [uf_state_of_set_parent_replace n ps1 rs x r (by omega) hlen] at hw
   Exists ps1
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 theorem proof_of_uf_find_c_return_wit_2 : SimpleC.EE.QCP_demos_LLM.union_find_err_rel_goal.uf_find_c_return_wit_2 := by
   right
@@ -208,10 +206,7 @@ theorem proof_of_uf_union_c_entail_wit_6 : SimpleC.EE.QCP_demos_LLM.union_find_e
     | constructor
 
 theorem proof_of_uf_union_c_entail_wit_7 : SimpleC.EE.QCP_demos_LLM.union_find_err_rel_goal.uf_union_c_entail_wit_7 := by
-  unfold union_find_err_rel_goal.uf_union_c_entail_wit_7
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (intArray.full_Zlength parent n (replace_Znth ry rx ps2))
   Intros_p hlen
   rw [Zlength_replace_Znth] at hlen
@@ -220,13 +215,12 @@ theorem proof_of_uf_union_c_entail_wit_7 : SimpleC.EE.QCP_demos_LLM.union_find_e
   have hw := write_step _ ry rx X PreH11
   rw [uf_state_of_set_parent_replace n ps2 rs2 ry rx (by omega) hlen] at hw
   Exists ps2 rs2
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 theorem proof_of_uf_union_c_entail_wit_8 : SimpleC.EE.QCP_demos_LLM.union_find_err_rel_goal.uf_union_c_entail_wit_8 := by
-  unfold union_find_err_rel_goal.uf_union_c_entail_wit_8
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (intArray.full_Zlength parent n (replace_Znth rx ry ps2))
   Intros_p hlen
   rw [Zlength_replace_Znth] at hlen
@@ -236,13 +230,12 @@ theorem proof_of_uf_union_c_entail_wit_8 : SimpleC.EE.QCP_demos_LLM.union_find_e
   have hw := write_step _ rx ry X PreH12
   rw [uf_state_of_set_parent_replace n ps2 rs2 rx ry (by omega) hlen] at hw
   Exists ps2 rs2
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 theorem proof_of_uf_union_c_entail_wit_9 : SimpleC.EE.QCP_demos_LLM.union_find_err_rel_goal.uf_union_c_entail_wit_9 := by
-  unfold union_find_err_rel_goal.uf_union_c_entail_wit_9
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (intArray.full_Zlength parent n (replace_Znth rx ry ps2))
   Intros_p hlen
   rw [Zlength_replace_Znth] at hlen
@@ -254,20 +247,21 @@ theorem proof_of_uf_union_c_entail_wit_9 : SimpleC.EE.QCP_demos_LLM.union_find_e
   rw [uf_state_of_set_parent_replace n ps2 rs2 rx ry (by omega) hlen] at hw
   have hb := bump_rank_bound__union_updates n (replace_Znth rx ry ps2) rs2 ry X (by omega) hw
   Exists ps2 rs2
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 theorem proof_of_uf_union_c_entail_wit_10 : SimpleC.EE.QCP_demos_LLM.union_find_err_rel_goal.uf_union_c_entail_wit_10 := by
-  unfold union_find_err_rel_goal.uf_union_c_entail_wit_10
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (intArray.full_Zlength rank n (replace_Znth ry (ry_rank+1) rs2))
   Intros_p hlen
   rw [Zlength_replace_Znth] at hlen
   have hw := bump_step _ ry X PreH9
   rw [uf_state_of_inc_rank_replace n (replace_Znth rx ry ps2) rs2 ry (by omega) hlen, ← PreH7] at hw
   Exists ps2 rs2
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 theorem proof_of_uf_union_c_partial_solve_wit_2_pure : SimpleC.EE.QCP_demos_LLM.union_find_err_rel_goal.uf_union_c_partial_solve_wit_2_pure := by
   right

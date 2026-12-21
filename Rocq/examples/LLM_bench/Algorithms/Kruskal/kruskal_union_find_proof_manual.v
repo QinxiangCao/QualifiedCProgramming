@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.EE.LLM_bench.Algorithms.Kruskal Require Import kruskal_union_find_goal.
+From SimpleC.EE.LLM_bench.Algorithms.Kruskal Require Import kruskal_union_find_c_program kruskal_union_find_goal.
 From SimpleC.EE.LLM_bench.Algorithms.Kruskal Require Import kruskal_union_find_proof_auto.
 Import naive_C_Rules.
 From MonadLib Require Export MonadLib.
@@ -928,11 +928,11 @@ Proof.
     + cancel (IntArray.full u m l_u_2).
       cancel (IntArray.full v m l_v_2).
       cancel (IntArray.full w m l_w_2).
-      cancel ((&((retval) # "mst_tree" ->ₛ "ru")) # Ptr |-> retval_ru_2).
+      cancel ((&((retval) # struct "mst_tree" ->ₛ "ru")) # Ptr |-> retval_ru_2).
       cancel (IntArray.full retval_ru_2 (n - 1) lru_2).
-      cancel ((&((retval) # "mst_tree" ->ₛ "rv")) # Ptr |-> retval_rv_2).
+      cancel ((&((retval) # struct "mst_tree" ->ₛ "rv")) # Ptr |-> retval_rv_2).
       cancel (IntArray.full retval_rv_2 (n - 1) lrv_2).
-      cancel ((&((retval) # "mst_tree" ->ₛ "rw")) # Ptr |-> retval_rw_2).
+      cancel ((&((retval) # struct "mst_tree" ->ₛ "rw")) # Ptr |-> retval_rw_2).
       cancel (IntArray.full retval_rw_2 (n - 1) lrw_2).
     + dump_pre_spatial.
       pose proof

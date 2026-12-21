@@ -3,7 +3,7 @@
 #include "sll_def.h"
 #include "safeexec_def.h"
 
-/*@ Extern Coq 
+/*@ Extern
                (maketuple: list Z -> list Z ->  ((list Z) * (list Z)))
                (merge_rel: list Z -> list Z -> program unit (list Z))
                (merge_from_mid_rel: list Z -> list Z -> list Z -> program unit (list Z))

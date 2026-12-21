@@ -1,3 +1,4 @@
+import SimpleC.SL.CNotation
 import SimpleC.SL.SeparationLogic
 import SimpleC.SL.CArch
 import AUXLib.ListLib.LengthCompat
@@ -10,9 +11,11 @@ open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion SimpleC.SL.Separatio
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+
+variable [CEnv]
 export SimpleC.SL.CArch.Arch32 (ptr_size ptr_size_Z addr_max_unsigned)
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
 
 def vec_alloc_ok (stride cap : Int) : Prop :=
   0 < stride ∧ 0 ≤ cap ∧ (0 ≤ cap * stride ∧ cap * stride ≤ Int.max_unsigned)
@@ -31,9 +34,9 @@ noncomputable def veci_buffer (buf : addr) (xs : List Int) (cap : Int) : Asserti
   intArray.full buf (Zlength xs) xs ** intArray.undef_seg buf (Zlength xs) cap
 
 noncomputable def veci_header (v : addr) (len cap : Int) (buf : addr) : Assertion :=
-  ((&((v # "veci_t") ->ₛ "size")) # INT |-> len) **
-  ((&((v # "veci_t") ->ₛ "cap")) # INT |-> cap) **
-  ((&((v # "veci_t") ->ₛ "ptr")) # PTR |-> buf)
+  ((&((v # struct "veci_t") ->ₛ "size")) # INT |-> len) **
+  ((&((v # struct "veci_t") ->ₛ "cap")) # INT |-> cap) **
+  ((&((v # struct "veci_t") ->ₛ "ptr")) # PTR |-> buf)
 
 noncomputable def veci_raw (v buf : addr) (cap : Int) (xs : List Int) : Assertion :=
   “ v ≠ 0 ∧ buf ≠ 0 ∧ 0 ≤ Zlength xs ∧ Zlength xs ≤ cap ∧
@@ -45,17 +48,17 @@ noncomputable def store_veci (v : addr) (xs : List Int) : Assertion :=
 
 noncomputable def veci_shell (v : addr) : Assertion :=
   “ v ≠ 0 ” &&
-  (((&((v # "veci_t") ->ₛ "size")) # INT |->_) **
-   ((&((v # "veci_t") ->ₛ "cap")) # INT |->_) **
-   ((&((v # "veci_t") ->ₛ "ptr")) # PTR |->_))
+  (((&((v # struct "veci_t") ->ₛ "size")) # INT |->_) **
+   ((&((v # struct "veci_t") ->ₛ "cap")) # INT |->_) **
+   ((&((v # struct "veci_t") ->ₛ "ptr")) # PTR |->_))
 
 noncomputable def vecp_buffer (buf : addr) (xs : List Int) (cap : Int) : Assertion :=
   ptrArray.full buf (Zlength xs) xs ** ptrArray.undef_seg buf (Zlength xs) cap
 
 noncomputable def vecp_header (v : addr) (len cap : Int) (buf : addr) : Assertion :=
-  ((&((v # "vecp_t") ->ₛ "size")) # INT |-> len) **
-  ((&((v # "vecp_t") ->ₛ "cap")) # INT |-> cap) **
-  ((&((v # "vecp_t") ->ₛ "ptr")) # PTR |-> buf)
+  ((&((v # struct "vecp_t") ->ₛ "size")) # INT |-> len) **
+  ((&((v # struct "vecp_t") ->ₛ "cap")) # INT |-> cap) **
+  ((&((v # struct "vecp_t") ->ₛ "ptr")) # PTR |-> buf)
 
 noncomputable def vecp_raw (v buf : addr) (cap : Int) (xs : List Int) : Assertion :=
   “ v ≠ 0 ∧ buf ≠ 0 ∧ 0 ≤ Zlength xs ∧ Zlength xs ≤ cap ∧
@@ -67,9 +70,9 @@ noncomputable def store_vecp (v : addr) (xs : List Int) : Assertion :=
 
 noncomputable def vecp_shell (v : addr) : Assertion :=
   “ v ≠ 0 ” &&
-  (((&((v # "vecp_t") ->ₛ "size")) # INT |->_) **
-   ((&((v # "vecp_t") ->ₛ "cap")) # INT |->_) **
-   ((&((v # "vecp_t") ->ₛ "ptr")) # PTR |->_))
+  (((&((v # struct "vecp_t") ->ₛ "size")) # INT |->_) **
+   ((&((v # struct "vecp_t") ->ₛ "cap")) # INT |->_) **
+   ((&((v # struct "vecp_t") ->ₛ "ptr")) # PTR |->_))
 
 theorem veci_buffer_truncate__resize_prefix (buf : addr) (xs : List Int) (cap k : Int)
     (hk : 0 ≤ k ∧ k ≤ Zlength xs) (hc : Zlength xs ≤ cap) :

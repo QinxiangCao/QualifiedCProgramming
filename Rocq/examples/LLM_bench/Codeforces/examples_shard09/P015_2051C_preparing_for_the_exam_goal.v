@@ -1,46 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P015_2051C_preparing_for_the_exam_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P015_2051C_preparing_for_the_exam_c_program_spec.
+Import P015_2051C_preparing_for_the_exam_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P015_2051C_preparing_for_the_exam_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i32;  * i8;  * i32; i32;  * i8], void)%ctype :=
-  fun F =>
-ALL (missing: (@list Z)),
-ALL (known_questions: (Z -> Prop)),
-ALL (known_flags: (@list Z)),
-HoareFun ([i32;  * i8;  * i32; i32;  * i8], void)%ctype
-  (fun '((_ as n), ((_ as known), ((_ as a), ((_ as m), (_ as res))))) =>
-  (“ (Pre n missing known_questions ) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n <= 300000) ”
-  &&  “ (1 <= m) ”
-  &&  “ (m <= n) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> ((1 <= (Znth i missing 0)) /\ ((Znth i missing 0) <= n))) ”
-  &&  “ forall (q : Z), ((known_questions q ) -> ((1 <= q) /\ (q <= n))) ”
-  &&  “ (m = ((@Zlength Z) (missing))) ”
-  &&  “ (KnownFlagsBridge n known_questions known_flags ) ”
-  &&  (CharArray.full known (n + 1 ) known_flags )
-  **  (IntArray.full a m missing )
-  **  (CharArray.undef_full res (m + 1 ) )))
-  (fun '((_ as n), ((_ as known), ((_ as a), ((_ as m), (_ as res))))) (_ : unit) =>
-  (EX (out: (@list Z))  (result_bytes: (@list Z)) ,
-  “ (Spec n missing known_questions out ) ”
-  &&  “ (ResultStringBridge out result_bytes ) ”
-  &&  (CharArray.full known (n + 1 ) known_flags )
-  **  (IntArray.full a m missing )
-  **  (CharArray.full res (m + 1 ) result_bytes )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

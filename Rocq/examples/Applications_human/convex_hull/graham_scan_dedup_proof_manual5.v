@@ -8,6 +8,7 @@ Local Open Scope monad.
 From AUXLib Require Import Idents relations.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 Local Open Scope sac.
+#[local] Existing Instance PointCEnv.
 
 Require Import SimpleC.EE.Applications_human.convex_hull.graham_scan_dedup_proof_manual1.
 Require Import SimpleC.EE.Applications_human.convex_hull.graham_scan_dedup_proof_manual2.
@@ -519,8 +520,7 @@ Proof.
     unique_n (point_mk gx gy) (sublist 1 unique_n pts_out)).
   sep_apply_l_atomic (PointArray.seg_to_full pts 1 unique_n
     (sublist 1 unique_n pts_out)).
-  replace (pts + 1 * sizeof("Point"))
-    with (pts + 1 * sizeof("Point")) by lia.
+  change (sizeof(struct "Point")) with (sizeof("Point")).
   sep_apply_l_atomic (PointArray.undef_full_split_to_undef_seg
     hull unique_n n).
   1:{ dump_pre_spatial; lia. }
@@ -769,6 +769,7 @@ Proof.
       exact Hr.
   }
   Exists ((pivot0 :: tail_sorted) ++ suffix) hull_out.
+  change (sizeof(struct "Point")) with (sizeof("Point")).
   replace (pts + 1 * sizeof("Point"))
     with (pts + sizeof("Point")) by ring.
   sep_apply_l_atomic (point_array_cons_full pts unique_n pivot0 tail_sorted).

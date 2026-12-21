@@ -24,8 +24,8 @@
 
 ## 验证接口
 
-void P1018(int *digits, int n, int k, int *dp, int *candidate, int *answer)
+void P1018(int *digits, int n, int k, int dp[][41][40], int *candidate, int *answer)
 
-digits 保存 n 个从左到右的数码。dp 有 8×41×40 个 int，candidate 和 answer 各有 40 个 int，各数组互不重叠。工作数组由调用者分配，初值任意。answer 按最低位在前保存精确答案的 40 位十进制数码，可在打印时去除高位零。全零结果打印为 0。
+digits 保存 n 个从左到右的数码。dp 是按段数、前缀长度、十进制位存放的 `int[8][41][40]`，candidate 和 answer 各有 40 个 int，各数组互不重叠。工作数组由调用者分配，初值任意。answer 按最低位在前保存精确答案的 40 位十进制数码，可在打印时去除高位零。全零结果打印为 0。
 
 使用高精度动态规划，验证目标包含最大乘积的数学最优性、高精度运算正确性、数组访问和机器整数安全。

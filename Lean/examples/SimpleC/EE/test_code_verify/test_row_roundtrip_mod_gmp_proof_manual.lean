@@ -1,6 +1,8 @@
 import SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -108,61 +110,16 @@ theorem proof_of_test_row_roundtrip_mod_gmp_return_wit_1 : SimpleC.EE.test_code_
     first | assumption | rfl | omega | (solve | intro;assumption) | (solve | simp only[INT_MAX,INT_MIN];omega)
   exact ⟨inverse_scale_value,factor_value_2,M,M_2,M_3,M_4,after_inverse_scale_matrix,left_matrix,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hsp state hh⟩
 
-private noncomputable def canonical_test_row_roundtrip_mod_gmp_partial_solve_wit_2_pure : Prop :=  (
-forall (original_matrix : matrix) (original_entries : (List Int)) (modulus : Int) (scale_value : Int) (factor_value : Int) (n : Int) (p : Int) (aug : Int) (row1 : Int) (row2 : Int) (scale : Int) (factor : Int) (retval : Int) ,
-forall (PreH1 : ((n * (n + 1)) > (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (p ≠ (0 : Int))) (PreH4 : (aug ≠ (0 : Int))) (PreH5 : (scale ≠ (0 : Int))) (PreH6 : (factor ≠ (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n <= 256)) (PreH9 : ( AUXLib.Prime.prime  modulus)) (PreH10 : ((0 : Int) <= row1)) (PreH11 : (row1 < n)) (PreH12 : ((0 : Int) <= row2)) (PreH13 : (row2 < n)) (PreH14 : (row1 ≠ row2)) (PreH15 : ((0 : Int) < scale_value)) (PreH16 : (scale_value < modulus)) (PreH17 : ((0 : Int) <= factor_value)) (PreH18 : (factor_value < modulus)) (PreH19 : ((0 : Int) <= (n * (n + 1)))) (PreH20 : ((n * (n + 1)) <= INT_MAX)) (PreH21 : (((n * (n + 1)) * mpz_sizeof) <= UINT_MAX)) (PreH22 : (rep_matrix original_entries n (n + 1) original_matrix)) (PreH23 : (mat_mod modulus n (n + 1) original_matrix)) ,
-  ((( &( "inverse_factor" ) )) # Ptr |->_)
-  ** ((( &( "inverse_scale" ) )) # Ptr |->_)
-  ** (mpz_array aug (n * (n + 1)) original_entries)
-  ** (mpz_array retval (n * (n + 1)) original_entries)
-  ** ((( &( "work" ) )) # Ptr |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** ((( &( "aug" ) )) # Ptr |-> (aug))
-  ** ((( &( "row1" ) )) # Int |-> (row1))
-  ** ((( &( "row2" ) )) # Int |-> (row2))
-  ** ((( &( "scale" ) )) # Ptr |-> (scale))
-  ** ((( &( "factor" ) )) # Ptr |-> (factor))
-  ** (store_Z p modulus)
-  ** (store_Z scale scale_value)
-  ** (store_Z factor factor_value)
-|--
-  “ (( &( "inverse_scale" ) ) ≠ ( &( "inverse_factor" ) )) ” &&
-  “ (( &( "inverse_factor" ) ) ≠ (0 : Int)) ” &&
-  “ (( &( "inverse_scale" ) ) ≠ (0 : Int)) ”
-) ∨
-(
-forall (original_matrix : matrix) (original_entries : (List Int)) (modulus : Int) (scale_value : Int) (factor_value : Int) (n : Int) (p : Int) (aug : Int) (row1 : Int) (row2 : Int) (scale : Int) (factor : Int) (retval : Int) ,
-forall (PreH1 : (row2 <= INT_MAX)) (PreH2 : (row1 <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (row2 >= INT_MIN)) (PreH5 : (row1 >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : ((n * (n + 1)) > (0 : Int))) (PreH8 : (retval ≠ (0 : Int))) (PreH9 : (p ≠ (0 : Int))) (PreH10 : (aug ≠ (0 : Int))) (PreH11 : (scale ≠ (0 : Int))) (PreH12 : (factor ≠ (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n <= 256)) (PreH15 : ( AUXLib.Prime.prime  modulus)) (PreH16 : ((0 : Int) <= row1)) (PreH17 : (row1 < n)) (PreH18 : ((0 : Int) <= row2)) (PreH19 : (row2 < n)) (PreH20 : (row1 ≠ row2)) (PreH21 : ((0 : Int) < scale_value)) (PreH22 : (scale_value < modulus)) (PreH23 : ((0 : Int) <= factor_value)) (PreH24 : (factor_value < modulus)) (PreH25 : ((0 : Int) <= (n * (n + 1)))) (PreH26 : ((n * (n + 1)) <= INT_MAX)) (PreH27 : (((n * (n + 1)) * mpz_sizeof) <= UINT_MAX)) (PreH28 : (rep_matrix original_entries n (n + 1) original_matrix)) (PreH29 : (mat_mod modulus n (n + 1) original_matrix)) ,
-  ((( &( "inverse_factor" ) )) # Ptr |->_)
-  ** ((( &( "inverse_scale" ) )) # Ptr |->_)
-  ** (mpz_array aug (n * (n + 1)) original_entries)
-  ** (mpz_array retval (n * (n + 1)) original_entries)
-  ** ((( &( "work" ) )) # Ptr |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** ((( &( "aug" ) )) # Ptr |-> (aug))
-  ** ((( &( "row1" ) )) # Int |-> (row1))
-  ** ((( &( "row2" ) )) # Int |-> (row2))
-  ** ((( &( "scale" ) )) # Ptr |-> (scale))
-  ** ((( &( "factor" ) )) # Ptr |-> (factor))
-  ** (store_Z p modulus)
-  ** (store_Z scale scale_value)
-  ** (store_Z factor factor_value)
-|--
-  “ (( &( "inverse_scale" ) ) ≠ (0 : Int)) ” &&
-  “ (( &( "inverse_factor" ) ) ≠ (0 : Int)) ” &&
-  “ (( &( "inverse_scale" ) ) ≠ ( &( "inverse_factor" ) )) ”
-)
-
 theorem proof_of_test_row_roundtrip_mod_gmp_partial_solve_wit_2_pure : SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_goal.test_row_roundtrip_mod_gmp_partial_solve_wit_2_pure := by
-  change canonical_test_row_roundtrip_mod_gmp_partial_solve_wit_2_pure
-  unfold canonical_test_row_roundtrip_mod_gmp_partial_solve_wit_2_pure
+  unfold SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_goal.test_row_roundtrip_mod_gmp_partial_solve_wit_2_pure
+  letI : CEnv := SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   intro original_matrix original_entries modulus scale_value factor_value n p aug row1 row2 scale factor retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
   intro state hh
-  have haddr1:=SimpleC.SL.CNotation.addr_of_LE_var_not_zero "inverse_scale"
-  have haddr2:=SimpleC.SL.CNotation.addr_of_LE_var_not_zero "inverse_factor"
+  have haddr1 := test_row_roundtrip_mod_gmp_c_program.addr_of_LE_var_not_zero
+    programVariables.variable_address programVariables.variable_type "inverse_scale"
+  have haddr2 := test_row_roundtrip_mod_gmp_c_program.addr_of_LE_var_not_zero
+    programVariables.variable_address programVariables.variable_type "inverse_factor"
   have hneq:(&("inverse_scale"))≠(&("inverse_factor")):=by
     have hd : ((( &( "inverse_factor" ) )) # Ptr |->_)
   ** ((( &( "inverse_scale" ) )) # Ptr |->_)
@@ -209,56 +166,9 @@ theorem proof_of_test_row_roundtrip_mod_gmp_partial_solve_wit_2_pure : SimpleC.E
   have hp10 : (( &( "inverse_scale" ) ) ≠ (0 : Int)) := by
     first | assumption | rfl | omega | (solve | intro;assumption) | (solve | simp only[INT_MAX,INT_MIN];omega)
   repeat' (first | assumption | apply And.intro)
-private noncomputable def canonical_test_row_roundtrip_mod_gmp_partial_solve_wit_4_pure : Prop :=  (
-forall (original_matrix : matrix) (original_entries : (List Int)) (modulus : Int) (scale_value : Int) (factor_value : Int) (n : Int) (p : Int) (aug : Int) (row1 : Int) (row2 : Int) (scale : Int) (factor : Int) (inverse_scale_value : Int) (inverse_factor_value : Int) (swapped_matrix : matrix) (retval : Int) (inverse_scale_ptr : Int) (inverse_factor_ptr : Int) (result_entries : (List Int)) ,
-forall (PreH1 : (swapped_matrix = (matrix_row_swap (original_matrix) (row1) (row2)))) (PreH2 : (rep_matrix result_entries n (n + 1) swapped_matrix)) (PreH3 : (inverse_scale_ptr ≠ (0 : Int))) (PreH4 : (inverse_factor_ptr ≠ (0 : Int))) (PreH5 : (mod_inverse_spec modulus scale_value inverse_scale_value)) (PreH6 : ((0 : Int) <= inverse_scale_value)) (PreH7 : (inverse_scale_value < modulus)) (PreH8 : ((0 : Int) <= inverse_factor_value)) (PreH9 : (inverse_factor_value < modulus)) (PreH10 : ((Z.rem (factor_value + inverse_factor_value) modulus) = (0 : Int))) (PreH11 : ((factor_value = (0 : Int)) -> (inverse_factor_value = (0 : Int)))) (PreH12 : ((factor_value ≠ (0 : Int)) -> (inverse_factor_value = (modulus - factor_value)))) (PreH13 : ((n * (n + 1)) > (0 : Int))) (PreH14 : (retval ≠ (0 : Int))) (PreH15 : (p ≠ (0 : Int))) (PreH16 : (aug ≠ (0 : Int))) (PreH17 : (scale ≠ (0 : Int))) (PreH18 : (factor ≠ (0 : Int))) (PreH19 : (2 <= n)) (PreH20 : (n <= 256)) (PreH21 : ( AUXLib.Prime.prime  modulus)) (PreH22 : ((0 : Int) <= row1)) (PreH23 : (row1 < n)) (PreH24 : ((0 : Int) <= row2)) (PreH25 : (row2 < n)) (PreH26 : (row1 ≠ row2)) (PreH27 : ((0 : Int) < scale_value)) (PreH28 : (scale_value < modulus)) (PreH29 : ((0 : Int) <= factor_value)) (PreH30 : (factor_value < modulus)) (PreH31 : ((0 : Int) <= (n * (n + 1)))) (PreH32 : ((n * (n + 1)) <= INT_MAX)) (PreH33 : (((n * (n + 1)) * mpz_sizeof) <= UINT_MAX)) (PreH34 : (rep_matrix original_entries n (n + 1) original_matrix)) (PreH35 : (mat_mod modulus n (n + 1) original_matrix)) ,
-  (store_Z p modulus)
-  ** (mpz_array retval (n * (n + 1)) result_entries)
-  ** (store_Z scale scale_value)
-  ** (store_Z factor factor_value)
-  ** ((( &( "inverse_scale" ) )) # Ptr |-> (inverse_scale_ptr))
-  ** ((( &( "inverse_factor" ) )) # Ptr |-> (inverse_factor_ptr))
-  ** (store_Z inverse_scale_ptr inverse_scale_value)
-  ** (store_Z inverse_factor_ptr inverse_factor_value)
-  ** (mpz_array aug (n * (n + 1)) original_entries)
-  ** ((( &( "work" ) )) # Ptr |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** ((( &( "aug" ) )) # Ptr |-> (aug))
-  ** ((( &( "row1" ) )) # Int |-> (row1))
-  ** ((( &( "row2" ) )) # Int |-> (row2))
-  ** ((( &( "scale" ) )) # Ptr |-> (scale))
-  ** ((( &( "factor" ) )) # Ptr |-> (factor))
-|--
-  “ (mat_mod modulus n (n + 1) swapped_matrix) ”
-) ∨
-(
-forall (original_matrix : matrix) (original_entries : (List Int)) (modulus : Int) (scale_value : Int) (factor_value : Int) (n : Int) (p : Int) (aug : Int) (row1 : Int) (row2 : Int) (scale : Int) (factor : Int) (inverse_scale_value : Int) (inverse_factor_value : Int) (swapped_matrix : matrix) (retval : Int) (inverse_scale_ptr : Int) (inverse_factor_ptr : Int) (result_entries : (List Int)) ,
-forall (PreH1 : (row2 <= INT_MAX)) (PreH2 : (row1 <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (row2 >= INT_MIN)) (PreH5 : (row1 >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : (swapped_matrix = (matrix_row_swap (original_matrix) (row1) (row2)))) (PreH8 : (rep_matrix result_entries n (n + 1) swapped_matrix)) (PreH9 : (inverse_scale_ptr ≠ (0 : Int))) (PreH10 : (inverse_factor_ptr ≠ (0 : Int))) (PreH11 : (mod_inverse_spec modulus scale_value inverse_scale_value)) (PreH12 : ((0 : Int) <= inverse_scale_value)) (PreH13 : (inverse_scale_value < modulus)) (PreH14 : ((0 : Int) <= inverse_factor_value)) (PreH15 : (inverse_factor_value < modulus)) (PreH16 : ((Z.rem (factor_value + inverse_factor_value) modulus) = (0 : Int))) (PreH17 : ((factor_value = (0 : Int)) -> (inverse_factor_value = (0 : Int)))) (PreH18 : ((factor_value ≠ (0 : Int)) -> (inverse_factor_value = (modulus - factor_value)))) (PreH19 : ((n * (n + 1)) > (0 : Int))) (PreH20 : (retval ≠ (0 : Int))) (PreH21 : (p ≠ (0 : Int))) (PreH22 : (aug ≠ (0 : Int))) (PreH23 : (scale ≠ (0 : Int))) (PreH24 : (factor ≠ (0 : Int))) (PreH25 : (2 <= n)) (PreH26 : (n <= 256)) (PreH27 : ( AUXLib.Prime.prime  modulus)) (PreH28 : ((0 : Int) <= row1)) (PreH29 : (row1 < n)) (PreH30 : ((0 : Int) <= row2)) (PreH31 : (row2 < n)) (PreH32 : (row1 ≠ row2)) (PreH33 : ((0 : Int) < scale_value)) (PreH34 : (scale_value < modulus)) (PreH35 : ((0 : Int) <= factor_value)) (PreH36 : (factor_value < modulus)) (PreH37 : ((0 : Int) <= (n * (n + 1)))) (PreH38 : ((n * (n + 1)) <= INT_MAX)) (PreH39 : (((n * (n + 1)) * mpz_sizeof) <= UINT_MAX)) (PreH40 : (rep_matrix original_entries n (n + 1) original_matrix)) (PreH41 : (mat_mod modulus n (n + 1) original_matrix)) ,
-  (store_Z p modulus)
-  ** (mpz_array retval (n * (n + 1)) result_entries)
-  ** (store_Z scale scale_value)
-  ** (store_Z factor factor_value)
-  ** ((( &( "inverse_scale" ) )) # Ptr |-> (inverse_scale_ptr))
-  ** ((( &( "inverse_factor" ) )) # Ptr |-> (inverse_factor_ptr))
-  ** (store_Z inverse_scale_ptr inverse_scale_value)
-  ** (store_Z inverse_factor_ptr inverse_factor_value)
-  ** (mpz_array aug (n * (n + 1)) original_entries)
-  ** ((( &( "work" ) )) # Ptr |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** ((( &( "aug" ) )) # Ptr |-> (aug))
-  ** ((( &( "row1" ) )) # Int |-> (row1))
-  ** ((( &( "row2" ) )) # Int |-> (row2))
-  ** ((( &( "scale" ) )) # Ptr |-> (scale))
-  ** ((( &( "factor" ) )) # Ptr |-> (factor))
-|--
-  “ (mat_mod modulus n (n + 1) swapped_matrix) ”
-)
-
 theorem proof_of_test_row_roundtrip_mod_gmp_partial_solve_wit_4_pure : SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_goal.test_row_roundtrip_mod_gmp_partial_solve_wit_4_pure := by
-  change canonical_test_row_roundtrip_mod_gmp_partial_solve_wit_4_pure
-  unfold canonical_test_row_roundtrip_mod_gmp_partial_solve_wit_4_pure
+  unfold SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_goal.test_row_roundtrip_mod_gmp_partial_solve_wit_4_pure
+  letI : CEnv := SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   intro original_matrix original_entries modulus scale_value factor_value n p aug row1 row2 scale factor inverse_scale_value inverse_factor_value swapped_matrix retval inverse_scale_ptr inverse_factor_ptr result_entries H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   intro state hh
@@ -301,58 +211,9 @@ theorem proof_of_test_row_roundtrip_mod_gmp_partial_solve_wit_4_pure : SimpleC.E
   have hp13 : (mat_mod modulus n (n + 1) swapped_matrix) := by
     first | assumption | rfl | omega | (solve | intro;assumption) | (solve | simp only[INT_MAX,INT_MIN];omega)
   repeat' (first | assumption | apply And.intro)
-private noncomputable def canonical_test_row_roundtrip_mod_gmp_partial_solve_wit_8_pure : Prop :=  (
-forall (original_matrix : matrix) (original_entries : (List Int)) (modulus : Int) (scale_value : Int) (factor_value : Int) (n : Int) (p : Int) (aug : Int) (row1 : Int) (row2 : Int) (scale : Int) (factor : Int) (inverse_scale_value : Int) (inverse_factor_value : Int) (swapped_matrix : matrix) (scaled_matrix : matrix) (eliminated_matrix : matrix) (after_inverse_elimination_matrix : matrix) (retval : Int) (inverse_scale_ptr : Int) (inverse_factor_ptr : Int) (result_entries : (List Int)) (result_entries_2 : (List Int)) (result_entries_3 : (List Int)) (eliminated_matrix_2 : matrix) (result_entries_4 : (List Int)) ,
-forall (PreH1 : (after_inverse_elimination_matrix = (matrix_row_elim_mod (modulus) (eliminated_matrix) (row1) (row2) (inverse_factor_value)))) (PreH2 : (eliminated_matrix_2 = (matrix_row_elim_mod (modulus) (eliminated_matrix) (row1) (row2) (inverse_factor_value)))) (PreH3 : (rep_matrix result_entries_4 n (n + 1) eliminated_matrix_2)) (PreH4 : (mat_mod modulus n (n + 1) eliminated_matrix_2)) (PreH5 : (eliminated_matrix = (matrix_row_elim_mod (modulus) (scaled_matrix) (row1) (row2) (factor_value)))) (PreH6 : (rep_matrix result_entries_3 n (n + 1) eliminated_matrix)) (PreH7 : (mat_mod modulus n (n + 1) eliminated_matrix)) (PreH8 : (scaled_matrix = (matrix_row_scale_mod (modulus) (swapped_matrix) (row1) (scale_value)))) (PreH9 : (rep_matrix result_entries_2 n (n + 1) scaled_matrix)) (PreH10 : (mat_mod modulus n (n + 1) scaled_matrix)) (PreH11 : (swapped_matrix = (matrix_row_swap (original_matrix) (row1) (row2)))) (PreH12 : (rep_matrix result_entries n (n + 1) swapped_matrix)) (PreH13 : (inverse_scale_ptr ≠ (0 : Int))) (PreH14 : (inverse_factor_ptr ≠ (0 : Int))) (PreH15 : (mod_inverse_spec modulus scale_value inverse_scale_value)) (PreH16 : ((0 : Int) <= inverse_scale_value)) (PreH17 : (inverse_scale_value < modulus)) (PreH18 : ((0 : Int) <= inverse_factor_value)) (PreH19 : (inverse_factor_value < modulus)) (PreH20 : ((Z.rem (factor_value + inverse_factor_value) modulus) = (0 : Int))) (PreH21 : ((factor_value = (0 : Int)) -> (inverse_factor_value = (0 : Int)))) (PreH22 : ((factor_value ≠ (0 : Int)) -> (inverse_factor_value = (modulus - factor_value)))) (PreH23 : ((n * (n + 1)) > (0 : Int))) (PreH24 : (retval ≠ (0 : Int))) (PreH25 : (p ≠ (0 : Int))) (PreH26 : (aug ≠ (0 : Int))) (PreH27 : (scale ≠ (0 : Int))) (PreH28 : (factor ≠ (0 : Int))) (PreH29 : (2 <= n)) (PreH30 : (n <= 256)) (PreH31 : ( AUXLib.Prime.prime  modulus)) (PreH32 : ((0 : Int) <= row1)) (PreH33 : (row1 < n)) (PreH34 : ((0 : Int) <= row2)) (PreH35 : (row2 < n)) (PreH36 : (row1 ≠ row2)) (PreH37 : ((0 : Int) < scale_value)) (PreH38 : (scale_value < modulus)) (PreH39 : ((0 : Int) <= factor_value)) (PreH40 : (factor_value < modulus)) (PreH41 : ((0 : Int) <= (n * (n + 1)))) (PreH42 : ((n * (n + 1)) <= INT_MAX)) (PreH43 : (((n * (n + 1)) * mpz_sizeof) <= UINT_MAX)) (PreH44 : (rep_matrix original_entries n (n + 1) original_matrix)) (PreH45 : (mat_mod modulus n (n + 1) original_matrix)) ,
-  (store_Z p modulus)
-  ** (store_Z inverse_factor_ptr inverse_factor_value)
-  ** (mpz_array retval (n * (n + 1)) result_entries_4)
-  ** (store_Z factor factor_value)
-  ** (store_Z scale scale_value)
-  ** ((( &( "inverse_scale" ) )) # Ptr |-> (inverse_scale_ptr))
-  ** ((( &( "inverse_factor" ) )) # Ptr |-> (inverse_factor_ptr))
-  ** (store_Z inverse_scale_ptr inverse_scale_value)
-  ** (mpz_array aug (n * (n + 1)) original_entries)
-  ** ((( &( "work" ) )) # Ptr |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** ((( &( "aug" ) )) # Ptr |-> (aug))
-  ** ((( &( "row1" ) )) # Int |-> (row1))
-  ** ((( &( "row2" ) )) # Int |-> (row2))
-  ** ((( &( "scale" ) )) # Ptr |-> (scale))
-  ** ((( &( "factor" ) )) # Ptr |-> (factor))
-|--
-  “ (mat_mod modulus n (n + 1) (matrix_row_elim_mod (modulus) ((matrix_row_elim_mod (modulus) ((matrix_row_scale_mod (modulus) (swapped_matrix) (row1) (scale_value))) (row1) (row2) (factor_value))) (row1) (row2) (inverse_factor_value))) ” &&
-  “ (rep_matrix result_entries_4 n (n + 1) (matrix_row_elim_mod (modulus) ((matrix_row_elim_mod (modulus) ((matrix_row_scale_mod (modulus) (swapped_matrix) (row1) (scale_value))) (row1) (row2) (factor_value))) (row1) (row2) (inverse_factor_value))) ”
-) ∨
-(
-forall (original_matrix : matrix) (original_entries : (List Int)) (modulus : Int) (scale_value : Int) (factor_value : Int) (n : Int) (p : Int) (aug : Int) (row1 : Int) (row2 : Int) (scale : Int) (factor : Int) (inverse_scale_value : Int) (inverse_factor_value : Int) (swapped_matrix : matrix) (scaled_matrix : matrix) (eliminated_matrix : matrix) (after_inverse_elimination_matrix : matrix) (retval : Int) (inverse_scale_ptr : Int) (inverse_factor_ptr : Int) (result_entries : (List Int)) (result_entries_2 : (List Int)) (result_entries_3 : (List Int)) (eliminated_matrix_2 : matrix) (result_entries_4 : (List Int)) ,
-forall (PreH1 : (row2 <= INT_MAX)) (PreH2 : (row1 <= INT_MAX)) (PreH3 : (n <= INT_MAX)) (PreH4 : (row2 >= INT_MIN)) (PreH5 : (row1 >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : (after_inverse_elimination_matrix = (matrix_row_elim_mod (modulus) (eliminated_matrix) (row1) (row2) (inverse_factor_value)))) (PreH8 : (eliminated_matrix_2 = (matrix_row_elim_mod (modulus) (eliminated_matrix) (row1) (row2) (inverse_factor_value)))) (PreH9 : (rep_matrix result_entries_4 n (n + 1) eliminated_matrix_2)) (PreH10 : (mat_mod modulus n (n + 1) eliminated_matrix_2)) (PreH11 : (eliminated_matrix = (matrix_row_elim_mod (modulus) (scaled_matrix) (row1) (row2) (factor_value)))) (PreH12 : (rep_matrix result_entries_3 n (n + 1) eliminated_matrix)) (PreH13 : (mat_mod modulus n (n + 1) eliminated_matrix)) (PreH14 : (scaled_matrix = (matrix_row_scale_mod (modulus) (swapped_matrix) (row1) (scale_value)))) (PreH15 : (rep_matrix result_entries_2 n (n + 1) scaled_matrix)) (PreH16 : (mat_mod modulus n (n + 1) scaled_matrix)) (PreH17 : (swapped_matrix = (matrix_row_swap (original_matrix) (row1) (row2)))) (PreH18 : (rep_matrix result_entries n (n + 1) swapped_matrix)) (PreH19 : (inverse_scale_ptr ≠ (0 : Int))) (PreH20 : (inverse_factor_ptr ≠ (0 : Int))) (PreH21 : (mod_inverse_spec modulus scale_value inverse_scale_value)) (PreH22 : ((0 : Int) <= inverse_scale_value)) (PreH23 : (inverse_scale_value < modulus)) (PreH24 : ((0 : Int) <= inverse_factor_value)) (PreH25 : (inverse_factor_value < modulus)) (PreH26 : ((Z.rem (factor_value + inverse_factor_value) modulus) = (0 : Int))) (PreH27 : ((factor_value = (0 : Int)) -> (inverse_factor_value = (0 : Int)))) (PreH28 : ((factor_value ≠ (0 : Int)) -> (inverse_factor_value = (modulus - factor_value)))) (PreH29 : ((n * (n + 1)) > (0 : Int))) (PreH30 : (retval ≠ (0 : Int))) (PreH31 : (p ≠ (0 : Int))) (PreH32 : (aug ≠ (0 : Int))) (PreH33 : (scale ≠ (0 : Int))) (PreH34 : (factor ≠ (0 : Int))) (PreH35 : (2 <= n)) (PreH36 : (n <= 256)) (PreH37 : ( AUXLib.Prime.prime  modulus)) (PreH38 : ((0 : Int) <= row1)) (PreH39 : (row1 < n)) (PreH40 : ((0 : Int) <= row2)) (PreH41 : (row2 < n)) (PreH42 : (row1 ≠ row2)) (PreH43 : ((0 : Int) < scale_value)) (PreH44 : (scale_value < modulus)) (PreH45 : ((0 : Int) <= factor_value)) (PreH46 : (factor_value < modulus)) (PreH47 : ((0 : Int) <= (n * (n + 1)))) (PreH48 : ((n * (n + 1)) <= INT_MAX)) (PreH49 : (((n * (n + 1)) * mpz_sizeof) <= UINT_MAX)) (PreH50 : (rep_matrix original_entries n (n + 1) original_matrix)) (PreH51 : (mat_mod modulus n (n + 1) original_matrix)) ,
-  (store_Z p modulus)
-  ** (store_Z inverse_factor_ptr inverse_factor_value)
-  ** (mpz_array retval (n * (n + 1)) result_entries_4)
-  ** (store_Z factor factor_value)
-  ** (store_Z scale scale_value)
-  ** ((( &( "inverse_scale" ) )) # Ptr |-> (inverse_scale_ptr))
-  ** ((( &( "inverse_factor" ) )) # Ptr |-> (inverse_factor_ptr))
-  ** (store_Z inverse_scale_ptr inverse_scale_value)
-  ** (mpz_array aug (n * (n + 1)) original_entries)
-  ** ((( &( "work" ) )) # Ptr |-> (retval))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** ((( &( "aug" ) )) # Ptr |-> (aug))
-  ** ((( &( "row1" ) )) # Int |-> (row1))
-  ** ((( &( "row2" ) )) # Int |-> (row2))
-  ** ((( &( "scale" ) )) # Ptr |-> (scale))
-  ** ((( &( "factor" ) )) # Ptr |-> (factor))
-|--
-  “ (rep_matrix result_entries_4 n (n + 1) (matrix_row_elim_mod (modulus) ((matrix_row_elim_mod (modulus) (scaled_matrix) (row1) (row2) (factor_value))) (row1) (row2) (inverse_factor_value))) ” &&
-  “ (mat_mod modulus n (n + 1) (matrix_row_elim_mod (modulus) ((matrix_row_elim_mod (modulus) (scaled_matrix) (row1) (row2) (factor_value))) (row1) (row2) (inverse_factor_value))) ”
-)
-
 theorem proof_of_test_row_roundtrip_mod_gmp_partial_solve_wit_8_pure : SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_goal.test_row_roundtrip_mod_gmp_partial_solve_wit_8_pure := by
-  change canonical_test_row_roundtrip_mod_gmp_partial_solve_wit_8_pure
-  unfold canonical_test_row_roundtrip_mod_gmp_partial_solve_wit_8_pure
+  unfold SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_goal.test_row_roundtrip_mod_gmp_partial_solve_wit_8_pure
+  letI : CEnv := SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   intro original_matrix original_entries modulus scale_value factor_value n p aug row1 row2 scale factor inverse_scale_value factor_value_2 M M_2 M_3 after_inverse_elimination_matrix retval inverse_scale_ptr factor_2 entries entries_2 entries_3 eliminated_matrix result_entries H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45
   intro state hh

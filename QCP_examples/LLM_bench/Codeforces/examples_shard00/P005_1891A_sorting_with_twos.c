@@ -5,7 +5,7 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P005_1891A_sorting_with_twos.support */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (IntArray::undef_seg : Z -> Z -> Z -> Assertion)
       (Spec : list Z -> Z -> Prop)

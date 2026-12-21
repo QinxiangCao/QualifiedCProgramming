@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.paint_house_ii Require Import paint_house_ii_goal.
+From SimpleC.EE.LLM_bench.Algorithms.paint_house_ii Require Import paint_house_ii_c_program.
+#[local] Existing Instance paint_house_ii_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.paint_house_ii Require Import paint_house_ii_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_lib.
@@ -487,9 +489,13 @@ Proof.
   rewrite (Znth_indep costs_l i inhabitant nil Hi).
   pose proof (IntPtrArray2.missing_i_merge_to_full
     costs i n row_ptr costs_l (Znth i costs_l nil) ltac:(lia)) as Hmerge.
-  rewrite replace_Znth_Znth in Hmerge.
+  rewrite replace_Znth_Znth in Hmerge by lia.
+  change IntPtrArray2.ElemArray.full with IntArray.full in Hmerge.
   sep_apply_r_atomic Hmerge.
-  unfold StorePtrAsElement.storeA, IntArray.full, IntPtrArray2.ElemArray.full.
+  cancel (IntPtrArray2.missing_i costs n i row_ptr costs_l).
+  cancel (IntArray.full row_ptr (Zlength (Znth i costs_l nil)) (Znth i costs_l nil)).
+  replace (costs + i * ptr_size_Z) with (costs + i * 4)
+    by (rewrite ptr_size_Z_eq_4; lia).
   cancel.
 Qed.
 

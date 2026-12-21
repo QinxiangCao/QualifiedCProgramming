@@ -7,7 +7,7 @@ typedef struct
     int to, next;
 } Edge;
 /* QCP_INSERT_BEGIN:P092_1495D_bfs_trees.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Pre : Z -> list (Z * Z) -> Prop)

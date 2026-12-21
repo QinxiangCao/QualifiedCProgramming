@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -278,7 +279,7 @@ Proof.
       unfold PtrArray.seg, stats_propagate_scan; msat_cancel_sound.
       fold (stats_inspects (ms_stats Mscan)).
       rewrite <- HMroute, Hbinary, Hframe; msat_cancel_sound.
-      rewrite <- !msat_dot_field_addr_arrow; unfold stats_inspects.
+      unfold stats_inspects.
       lazymatch goal with
       | |- ?A |-- ?B => unify A B; change (A |-- A)
       end; cancel.
@@ -313,7 +314,7 @@ Proof.
       unfold replace_Znth; msat_cancel_sound.
       fold (stats_inspects (ms_stats Mscan)).
       rewrite <- HMroute, Hbinary, Hframe; msat_cancel_sound.
-      rewrite <- !msat_dot_field_addr_arrow; unfold stats_inspects.
+      unfold stats_inspects.
       lazymatch goal with
       | |- ?A |-- ?B => unify A B; change (A |-- A)
       end; cancel.

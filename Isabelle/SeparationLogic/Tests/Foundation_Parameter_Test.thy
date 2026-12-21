@@ -17,14 +17,13 @@ ML \<open>
   val _ = check_exact @{locale CEndianSig}
     [("n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"})];
-  val _ = check_exact @{locale c_size_parameters} [];
-  val _ = check_exact @{locale c_layout_operations} [("ptr_size", @{typ int})];
-  val _ = check_exact @{locale CNotationSig}
-    [("arch_ptr_size", @{typ nat}), ("arch_ptr_align", @{typ int}),
-     ("arch_addr_max_unsigned", @{typ int})];
-  val _ = if Sign.the_const_type thy @{const_name CNotation.eval_addr_expr}
-      = @{typ "rvalue_expr \<Rightarrow> addr"} then ()
-    else error "Fixed evaluator type changed";
+  val _ = check_exact @{locale CEnv} [("env", @{typ c_env})];
+  val _ = if Sign.the_const_type thy @{const_name eval_addr_expr_with_env}
+      = @{typ "c_env \<Rightarrow> rvalue_expr \<Rightarrow> addr"} then ()
+    else error "Environment evaluator type changed";
+  val _ = if Sign.the_const_type thy @{const_name sizeof_front_end_type_with_env}
+      = @{typ "c_env \<Rightarrow> front_end_type \<Rightarrow> int"} then ()
+    else error "Environment sizeof type changed";
   val _ = check @{locale CArchSig}
     [("ptr_size", @{typ nat}), ("ptr_align", @{typ int}), ("addr_max_unsigned", @{typ int})];
   val _ = check @{locale CEndianSig_Internal}
@@ -35,22 +34,10 @@ ML \<open>
      ("merge_short", @{typ "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"}),
      ("merge_int", @{typ "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"}),
      ("merge_int64", @{typ "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"})];
-  val _ = check @{locale c_size_parameters_Internal}
-    [("sizeof_struct_type", @{typ "string \<Rightarrow> int"}),
-     ("sizeof_union_type", @{typ "string \<Rightarrow> int"}),
-     ("sizeof_enum_type", @{typ "string \<Rightarrow> int"}),
-     ("sizeof_alias_type", @{typ "string \<Rightarrow> int"})];
-  val _ = check @{locale c_layout_operations_Internal}
-    [("eval_addr_expr", @{typ "rvalue_expr \<Rightarrow> int"}),
-     ("rvalue_expr_equiv", @{typ "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"}),
-     ("lvalue_expr_equiv", @{typ "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"})];
 \<close>
 
-context TestNotations_Internal
-begin
-lemma source_test_module_architecture: "sizeof_front_end_type FET_ptr = 4"
-  by (simp add: c_layout_operations_Internal.sizeof_front_end_type_def
-    c_size_parameters_Internal.sizeof_front_end_type_of_ptr_size.simps Arch32.ptr_size_def)
-end
+interpretation source_test_env: CEnv EmptyCEnv .
+lemma source_test_module_architecture: "source_test_env.sizeof_front_end_type FET_ptr = 4"
+  by (simp add: sizeof_front_end_type_with_env_def EmptyCEnv_def emptyCEnvOfPtrSize_def)
 
 end

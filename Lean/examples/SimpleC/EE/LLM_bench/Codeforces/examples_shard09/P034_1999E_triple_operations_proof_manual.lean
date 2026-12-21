@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_safety_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= (Z.quot i 3))) (PreH2 : ((Z.quot i 3) < i)) (PreH3 : (q <= INT_MAX)) (PreH4 : (q >= INT_MIN)) (PreH5 : (i < 200005)) (PreH6 : (1 <= q)) (PreH7 : (q <= 10000)) (PreH8 : (((@Zlength Int) (ls)) = q)) (PreH9 : (((@Zlength Int) (rs)) = q)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= 200005)) (PreH13 : (TripleTablesPrefix fvs pres i)) ,
@@ -67,6 +70,7 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   constructor <;> change _≤_ <;> simp only[Int.sub_zero] <;> simp only[INT_MAX,INT_MIN] <;> omega
 
 private noncomputable def canonical_solver_safety_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= (Z.quot i 3))) (PreH2 : ((Z.quot i 3) < i)) (PreH3 : (q <= INT_MAX)) (PreH4 : (q >= INT_MIN)) (PreH5 : (i < 200005)) (PreH6 : (1 <= q)) (PreH7 : (q <= 10000)) (PreH8 : (((@Zlength Int) (ls)) = q)) (PreH9 : (((@Zlength Int) (rs)) = q)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= 200005)) (PreH13 : (TripleTablesPrefix fvs pres i)) ,
@@ -119,6 +123,7 @@ theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _≤_ <;> simp only[Int.sub_zero,he] <;> omega
 
 private noncomputable def canonical_solver_safety_wit_19 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
@@ -169,6 +174,7 @@ theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _≤_ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_20 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
@@ -219,6 +225,7 @@ theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _≤_ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_21 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
@@ -269,6 +276,7 @@ theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _≤_ <;> omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) ,
 forall (PreH1 : (1 <= q)) (PreH2 : (q <= 10000)) (PreH3 : (((@Zlength Int) (ls)) = q)) (PreH4 : (((@Zlength Int) (rs)) = q)) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < q)) -> (((1 <= (Znth i ls (0 : Int))) ∧ ((Znth i ls (0 : Int)) < (Znth i rs (0 : Int)))) ∧ ((Znth i rs (0 : Int)) <= 200000)))) ,
@@ -321,6 +329,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_1
   right
   intro ls rs q H1 H2 H3 H4 H5 H6 H7 H8 H9
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   refine ⟨[0],[0],H5,H6,H7,H8,H9,?_,?_,tables_initial,?_⟩
   · exact le_refl (1:Nat)
@@ -331,6 +340,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
       (naive_C_Rules.Int64Array.seg_single (&("pre")) 0 0)) state hc
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 200005)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= 200005)) (PreH9 : (TripleTablesPrefix fvs pres i)) ,
@@ -395,6 +405,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   · change 0≤Z.quot i 3;rw[hq];omega
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= (Z.quot i 3))) (PreH2 : ((Z.quot i 3) < i)) (PreH3 : (q <= INT_MAX)) (PreH4 : (q >= INT_MIN)) (PreH5 : (i < 200005)) (PreH6 : (1 <= q)) (PreH7 : (q <= 10000)) (PreH8 : (((@Zlength Int) (ls)) = q)) (PreH9 : (((@Zlength Int) (rs)) = q)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH11 : (1 <= i)) (PreH12 : (i <= 200005)) (PreH13 : (TripleTablesPrefix fvs pres i)) ,
@@ -447,6 +458,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact tables_snoc fvs pres i H13 H5
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 200005)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= 200005)) (PreH9 : (TripleTablesPrefix fvs pres i)) ,
@@ -501,6 +513,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨outputs_initial ls rs,tables_closed_form fvs pres hb,hb,H9,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i < q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,
@@ -550,6 +563,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨outputs_snoc ls rs outs i _ H12 hs,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (ls : (List Int)) (rs : (List Int)) (q : Int) (l : Int) (r : Int) (out : Int) (fvs : (List Int)) (pres : (List Int)) (outs : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= q)) (PreH2 : (1 <= q)) (PreH3 : (q <= 10000)) (PreH4 : (((@Zlength Int) (ls)) = q)) (PreH5 : (((@Zlength Int) (rs)) = q)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> (((1 <= (Znth k ls (0 : Int))) ∧ ((Znth k ls (0 : Int)) < (Znth k rs (0 : Int)))) ∧ ((Znth k rs (0 : Int)) <= 200000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= q)) (PreH9 : (TripleTablesPrefix fvs pres 200005)) (PreH10 : (TripleTablesBridge fvs pres)) (PreH11 : (TripleClosedFormBridge fvs pres)) (PreH12 : (TripleOutputsPrefix ls rs outs i)) ,

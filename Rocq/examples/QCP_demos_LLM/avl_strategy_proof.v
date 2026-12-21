@@ -1,3 +1,6 @@
+From AUXLib Require Import int_auto.
+From SimpleC.EE.QCP_demos_LLM Require Import avl_c_program.
+#[local] Existing Instance avl_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import StrategyPrelude.
 From SimpleC.EE.QCP_demos_LLM Require Import avl_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import avl_shape.
@@ -7,45 +10,47 @@ Local Open Scope string.
 
 Lemma avl_strategy0_correctness : avl_strategy0.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   Intros_p H0.
   subst tr1.
   cancel.
 Qed.
 
 Lemma avl_strategy9_correctness : avl_strategy9.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma avl_strategy12_correctness : avl_strategy12.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma avl_strategy7_correctness : avl_strategy7.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   cbn [poly_store poly_undef_store].
   unfold single_tree_node.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+  cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+  cancel (&(p # struct "tree" ->ₛ "height") # UChar |-> h).
+  cancel (&(p # struct "tree" ->ₛ "lchild") # Ptr |-> l).
+  cancel (&(p # struct "tree" ->ₛ "rchild") # Ptr |-> r).
 Qed.
 
 Lemma avl_strategy8_correctness : avl_strategy8.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   cbn [poly_store poly_undef_store].
   unfold single_tree_node.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+  cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+  cancel (&(p # struct "tree" ->ₛ "height") # UChar |-> h).
+  cancel (&(p # struct "tree" ->ₛ "lchild") # Ptr |-> l).
+  cancel (&(p # struct "tree" ->ₛ "rchild") # Ptr |-> r).
 Qed.
 
 Lemma avl_strategy1_correctness : avl_strategy1.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   destruct tr.
   - simpl.
     Intros_p H0.
@@ -69,12 +74,13 @@ Proof.
     split_pures.
     split_pure_spatial.
     + unfold single_tree_node.
-      cancel.
-      cancel.
-      cancel.
-      cancel.
-      cancel.
-      cancel.
+      cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+      cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+      cancel (&(p # struct "tree" ->ₛ "height") # UChar |-> h).
+      cancel (&(p # struct "tree" ->ₛ "lchild") # Ptr |-> l).
+      cancel (&(p # struct "tree" ->ₛ "rchild") # Ptr |-> r).
+      cancel (store_tree l tr1).
+      cancel (store_tree r tr2).
     + split_pures.
       * dump_pre_spatial.
         exact H.
@@ -84,7 +90,7 @@ Qed.
 
 Lemma avl_strategy2_correctness : avl_strategy2.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   split_pure_spatial.
   - Intros_r tr.
     Intros_r tr1.
@@ -106,8 +112,13 @@ Proof.
     Exists h.
     split_pure_spatial.
     + unfold single_tree_node.
-      cancel.
-      cancel.
+      cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+      cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+      cancel (&(p # struct "tree" ->ₛ "height") # UChar |-> h).
+      cancel (&(p # struct "tree" ->ₛ "lchild") # Ptr |-> l).
+      cancel (&(p # struct "tree" ->ₛ "rchild") # Ptr |-> r).
+      cancel (store_tree l tr1).
+      cancel (store_tree r tr2).
     + dump_pre_spatial.
       exact H.
   - dump_pre_spatial.
@@ -116,7 +127,7 @@ Qed.
 
 Lemma avl_strategy3_correctness : avl_strategy3.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   destruct tr.
   - simpl.
     split_pure_spatial.
@@ -138,7 +149,7 @@ Qed.
 
 Lemma avl_strategy4_correctness : avl_strategy4.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   split_pure_spatial.
   - Intros_r tr.
     apply_sepcon_adjoint.
@@ -156,7 +167,7 @@ Qed.
 
 Lemma avl_strategy10_correctness : avl_strategy10.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   unfold store_tree_shape.
   Intros tr.
   Exists tr.
@@ -167,7 +178,7 @@ Qed.
 
 Lemma avl_strategy11_correctness : avl_strategy11.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   unfold store_tree_shape.
   Exists tr.
   cancel.
@@ -175,7 +186,7 @@ Qed.
 
 Lemma avl_strategy13_correctness : avl_strategy13.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   unfold store_non_empty_tree.
   Intros_p H.
   split_pure_spatial.
@@ -186,7 +197,7 @@ Qed.
 
 Lemma avl_strategy15_correctness : avl_strategy15.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   split_pure_spatial.
   - apply_sepcon_adjoint.
     cancel.
@@ -201,7 +212,7 @@ Qed.
 
 Lemma avl_strategy16_correctness : avl_strategy16.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   split_pure_spatial.
   - Intros_r tr.
     Intros_r tr1.
@@ -223,7 +234,13 @@ Proof.
     Exists h.
     split_pure_spatial.
     + unfold single_tree_node.
-      repeat cancel.
+      cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+      cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+      cancel (&(p # struct "tree" ->ₛ "height") # UChar |-> h).
+      cancel (&(p # struct "tree" ->ₛ "lchild") # Ptr |-> l).
+      cancel (&(p # struct "tree" ->ₛ "rchild") # Ptr |-> r).
+      cancel (store_tree l tr1).
+      cancel (store_tree r tr2).
     + dump_pre_spatial.
       exact H.
   - dump_pre_spatial.
@@ -232,7 +249,7 @@ Qed.
 
 Lemma avl_strategy17_correctness : avl_strategy17.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   Intros_p H.
   subst tr.
   simpl.
@@ -244,29 +261,31 @@ Qed.
 
 Lemma avl_strategy5_correctness : avl_strategy5.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   cbn [poly_store poly_undef_store].
   unfold single_tree_node.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+  cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+  cancel (&(p # struct "tree" ->ₛ "height") # UChar |-> h).
+  cancel (&(p # struct "tree" ->ₛ "lchild") # Ptr |-> l).
+  cancel (&(p # struct "tree" ->ₛ "rchild") # Ptr |-> r).
 Qed.
 
 Lemma avl_strategy6_correctness : avl_strategy6.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   cbn [poly_store poly_undef_store].
   unfold single_tree_node.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+  cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+  cancel (&(p # struct "tree" ->ₛ "height") # UChar |-> h).
+  cancel (&(p # struct "tree" ->ₛ "lchild") # Ptr |-> l).
+  cancel (&(p # struct "tree" ->ₛ "rchild") # Ptr |-> r).
 Qed.
 
 Lemma avl_strategy25_correctness : avl_strategy25.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   cbn [poly_store poly_undef_store].
   prop_apply (valid_store_uchar p).
   Intros.
@@ -281,7 +300,7 @@ Qed.
 
 Lemma avl_strategy26_correctness : avl_strategy26.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   cbn [poly_store poly_undef_store].
   prop_apply (valid_store_uchar p).
   Intros.

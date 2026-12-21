@@ -1,47 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
-Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_lib.
-Local Open Scope sac.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P029_690D1_the_wall_easy_c_program.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i8.[105]; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (_ : Inhabited (@list Z)),
-ALL (grid_data: (@list (@list Z))),
-ALL (grid_mem: (@list (@list (@option Z)))),
-HoareFun ([ * i8.[105]; i32; i32], i32)%ctype
-  (fun '((_ as grid), ((_ as r), (_ as c))) =>
-  (“ (1 <= r) ”
-  &&  “ (r <= 100) ”
-  &&  “ (1 <= c) ”
-  &&  “ (c <= 100) ”
-  &&  “ (((@Zlength (@list Z)) (grid_data)) = r) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < r)) -> (((@Zlength Z) ((Znth i grid_data inhabitant))) = c)) ”
-  &&  “ forall (i : Z), forall (j : Z), (((((0 <= i) /\ (i < r)) /\ (0 <= j)) /\ (j < c)) -> ((((@Znth Z) (j) (((@Znth (@list Z)) (i) (grid_data) ((@nil Z)))) (0)) = 66) \/ (((@Znth Z) (j) (((@Znth (@list Z)) (i) (grid_data) ((@nil Z)))) (0)) = 46))) ”
-  &&  “ (((@Zlength (@list (@option Z))) (grid_mem)) = r) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < r)) -> (((((@Zlength (@option Z)) (((@Znth (@list (@option Z))) (i) (grid_mem) ((@nil (@option Z)))))) = 105) /\ forall (j : Z), (((0 <= j) /\ (j < c)) -> (((@Znth (@option Z)) (j) (((@Znth (@list (@option Z))) (i) (grid_mem) ((@nil (@option Z))))) ((@None Z))) = ((@Some Z) (((@Znth Z) (j) (((@Znth (@list Z)) (i) (grid_data) ((@nil Z)))) (0))))))) /\ (((@Znth (@option Z)) (c) (((@Znth (@list (@option Z))) (i) (grid_mem) ((@nil (@option Z))))) ((@None Z))) = ((@Some Z) (0))))) ”
-  &&  (CharArray2.mixed_full grid r 105 grid_mem )))
-  (fun '((_ as grid), ((_ as r), (_ as c))) retval =>
-  (“ (Spec r c grid_data retval ) ”
-  &&  (CharArray2.mixed_full grid r 105 grid_mem )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P029_690D1_the_wall_easy_c_program_spec.
+Import P029_690D1_the_wall_easy_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
+Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_lib.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

@@ -16,7 +16,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P002_1382A_common_subseque
 // #include <stdio.h>
 #include "string.h"
 
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> option (list Z) -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P002_1382A_common_subsequence_lib */

@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -49,6 +51,7 @@ private theorem empty_matrix (p:Int) : emp |-- naive_C_Rules.IntPtrArray2.full p
 
 
 private theorem append_matrix_row (p i rp:Int) (rows:List (List Int)) (row:List Int) (hi:0≤i) :
+    letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
     naive_C_Rules.IntPtrArray2.full p i rows ** ((p+i*sizeof(PTR)) # Ptr |-> rp) **
       naive_C_Rules.IntArray.full rp (Zlength row) row |--
     naive_C_Rules.IntPtrArray2.full p (i+1) (rows++[row]) := by
@@ -1230,6 +1233,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_15_1_boot : Simp
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_15_1_boot
   right
   intro matrix g src X n graph l_visited l_lowcost0 l_lowcost l_vertex_parent l_edge_parent0 l_edge_parent s s_after u v row_ptr j i minIndex min PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hm:adjacency_matrix_model n matrix g 1000000000:=PreH9
   have hj:j=n:=by omega
@@ -1318,6 +1322,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_15_2_boot : Simp
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_15_2_boot
   right
   intro matrix g src X n graph l_visited l_lowcost0 l_lowcost l_vertex_parent l_edge_parent0 l_edge_parent s s_after row_ptr j i minIndex min PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hm:adjacency_matrix_model n matrix g 1000000000:=PreH9
   have hj:j=n:=by omega
@@ -1638,6 +1643,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_10_2_boot : Simp
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_10_2_boot
   left
   intro matrix g src X n graph l_visited l_lowcost l_vertex_parent l_edge_parent s j i min minIndex visited lowcost vertex_parent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hm_heap:
     ((( &( "j" ) )) # Int |-> (j))
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -1743,6 +1749,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_11_2_boot : Simp
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_11_2_boot
   left
   intro matrix g src X n graph l_visited l_lowcost l_vertex_parent l_edge_parent s u v i minIndex min visited lowcost vertex_parent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hm_heap:
     (naive_C_Rules.IntArray.full visited n ((@replace_Znth Int) (minIndex) (1) (l_visited)))
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -2374,6 +2381,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_19_1_running : S
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_19_1_running
   left
   intro matrix g src X n graph l_visited l_lowcost l_vertex_parent l_edge_parent s_after i minIndex min l_visited_2 l_lowcost_2 l_vertex_parent_2 l_edge_parent_2 s i_2 visited lowcost vertex_parent retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.PtrArray.undef_full retval n)
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (naive_C_Rules.IntArray.full visited n l_visited_2)
@@ -2420,6 +2428,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_19_2_running : S
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_19_2_running
   left
   intro matrix g src X n graph l_visited l_lowcost l_vertex_parent l_edge_parent s_after i minIndex min l_visited_2 l_lowcost_2 l_vertex_parent_2 l_edge_parent_2 s i_2 visited lowcost vertex_parent retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.PtrArray.undef_full retval n)
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (naive_C_Rules.IntArray.full visited n l_visited_2)
@@ -2466,6 +2475,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_20_running : Sim
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_20_running
   left
   intro matrix g src X n graph result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg i mst visited lowcost vertex_parent retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (((mst + (i * sizeof(PTR)))) # Ptr |-> (retval))
   ** (naive_C_Rules.PtrArray.undef_seg mst (i + 1) n)
   ** (naive_C_Rules.IntArray.undef_full retval n)
@@ -2506,14 +2516,13 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_20_running : Sim
   sep_apply (naive_C_Rules.IntArray.undef_full_to_undef_seg retval n)
   Exists result_matrix retval ([] : List Int) l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg
   entailer!
-  sep_apply_right (naive_C_Rules.IntArray.seg_empty retval 0 0).2
-  entailer!
 
 
 theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_21_running : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_21_running := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_21_running
   left
   intro matrix g src X n graph result_matrix row_ptr row_prefix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg j i mst visited lowcost vertex_parent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.seg row_ptr (0 : Int) (j + 1) (row_prefix ++ (1000000000 :: (@List.nil Int))))
   ** (naive_C_Rules.IntArray.undef_seg row_ptr (j + 1) n)
   ** (naive_C_Rules.IntPtrArray2.full mst i result_matrix)
@@ -2565,6 +2574,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_22_running : Sim
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_22_running
   left
   intro matrix g src X n graph result_matrix row_ptr row_prefix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg j i mst visited lowcost vertex_parent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntPtrArray2.full mst i result_matrix)
   ** (naive_C_Rules.PtrArray.undef_seg mst (i + 1) n)
   ** (((mst + (i * sizeof(PTR)))) # Ptr |-> (row_ptr))
@@ -2621,6 +2631,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_23_running : Sim
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_23_running
   left
   intro matrix g src X n graph result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg i mst visited lowcost vertex_parent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.PtrArray.undef_seg mst i n)
   ** (naive_C_Rules.IntPtrArray2.full mst i result_matrix)
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -2665,6 +2676,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_24_running : Sim
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_24_running
   left
   intro matrix g src X n graph result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg i mst visited lowcost vertex_parent __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full vertex_parent n l_vertex_parent)
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (naive_C_Rules.IntPtrArray2.full mst n result_matrix)
@@ -2715,6 +2727,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_25_running : Sim
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_25_running
   left
   intro matrix g src X n graph result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg row_ptr i p mst visited lowcost vertex_parent __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full row_ptr n (Znth p matrix __default))
   ** (naive_C_Rules.IntPtrArray2.missing_i graph n p row_ptr matrix)
   ** (((graph + (p * sizeof(PTR)))) # Ptr |-> (row_ptr))
@@ -2773,6 +2786,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_26_running : Sim
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_26_running
   left
   intro matrix g src X n graph result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg mst_row i p w mst visited lowcost vertex_parent __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full mst_row n ((@replace_Znth Int) (i) (w) ((Znth p result_matrix __default))))
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (naive_C_Rules.IntPtrArray2.missing_i mst n p mst_row result_matrix)
@@ -2833,6 +2847,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_27_running : Sim
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_27_running
   left
   intro matrix g src X n graph result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg mst_row i p w mst visited lowcost vertex_parent __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full mst_row n ((@replace_Znth Int) (p) (w) ((Znth i (set_matrix_entry (result_matrix) (p) (i) (w)) __default))))
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (naive_C_Rules.IntPtrArray2.missing_i mst n i mst_row (set_matrix_entry (result_matrix) (p) (i) (w)))
@@ -2889,6 +2904,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_28_1_running : S
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_28_1_running
   left
   intro matrix g src X n graph result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg i p w mst visited lowcost vertex_parent __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (naive_C_Rules.IntPtrArray2.full mst n (set_undirected_matrix_entry (result_matrix) (p) (i) (w)))
   ** (naive_C_Rules.IntArray.full visited n l_visited)
@@ -2924,6 +2940,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_28_2_running : S
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_28_2_running
   left
   intro matrix g src X n graph result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg i mst visited lowcost vertex_parent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full vertex_parent n l_vertex_parent)
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (naive_C_Rules.IntPtrArray2.full mst n result_matrix)
@@ -2966,6 +2983,7 @@ theorem proof_of_prim_adjacency_matrix_return_matrix_entail_wit_28_3_running : S
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal.prim_adjacency_matrix_return_matrix_entail_wit_28_3_running
   left
   intro matrix g src X n graph result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg i mst visited lowcost vertex_parent PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full vertex_parent n l_vertex_parent)
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (naive_C_Rules.IntPtrArray2.full mst n result_matrix)

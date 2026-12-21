@@ -8,17 +8,17 @@
 
 
 
-/*@ Extern Coq (permutation : list Z -> list Z -> Prop) */
-/*@ Extern Coq (increasing : list Z -> Prop) */
-/*@ Extern Coq (same_outside_range : list Z -> list Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (partitioned_at : list Z -> Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (sorted_range : list Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (partition_scan_inv : list Z -> list Z -> Z -> Z -> Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (strict_increasing : list Z -> Prop) */
-/*@ Extern Coq (dedup_scan_inv : list Z -> list Z -> list Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (discretize_result : list Z -> list Z -> Z -> Prop) */
-/*@ Extern Coq (query_forward_result : list Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (query_forward_search_inv : list Z -> Z -> Z -> Z -> Z -> Prop) */
+/*@ Extern (permutation : list Z -> list Z -> Prop) */
+/*@ Extern (increasing : list Z -> Prop) */
+/*@ Extern (same_outside_range : list Z -> list Z -> Z -> Z -> Prop) */
+/*@ Extern (partitioned_at : list Z -> Z -> Z -> Z -> Prop) */
+/*@ Extern (sorted_range : list Z -> Z -> Z -> Prop) */
+/*@ Extern (partition_scan_inv : list Z -> list Z -> Z -> Z -> Z -> Z -> Z -> Prop) */
+/*@ Extern (strict_increasing : list Z -> Prop) */
+/*@ Extern (dedup_scan_inv : list Z -> list Z -> list Z -> Z -> Z -> Prop) */
+/*@ Extern (discretize_result : list Z -> list Z -> Z -> Prop) */
+/*@ Extern (query_forward_result : list Z -> Z -> Z -> Prop) */
+/*@ Extern (query_forward_search_inv : list Z -> Z -> Z -> Z -> Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.discretize.discretize_lib */
 
 void swap(int *arr, int i, int j)

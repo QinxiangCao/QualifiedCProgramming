@@ -1,0 +1,112 @@
+From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.CoreLang Require Import CTypes.
+Import SimpleCtypeNotations.
+From SimpleC.EE.QCP_demos_LLM Require Export bst_insert_rec_c_program.
+Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_LLM.bst_lib.
+Import get_right_most.
+Module Export ProgramPredicates := bst_insert_rec_c_program.RecordPredicates(naive_C_Rules).
+Import ListNotations.
+Local Open Scope Z_scope.
+Local Open Scope list_scope.
+Local Open Scope sac_scope.
+Module Specs.
+Module insert.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
+Context {layout_RecordLayouttree : @RecordLayouttree CEnv bst_insert_rec_c_program.ProgramArch.pointer_model}.
+Definition low_level_spec : naive_C_Rules.Spec ([ * struct "tree"; i32; i32],  * struct "tree")%ctype :=
+  fun F =>
+ALL (tr: tree),
+HoareFun ([ * struct "tree"; i32; i32],  * struct "tree")%ctype
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
+  (“ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  (store_tree b tr )))
+  (fun '((_ as b), ((_ as x), (_ as value))) retval =>
+  ((store_tree retval (tree_insert (x) (value) (tr)) )))
+  F.
+Definition high_level_spec : naive_C_Rules.Spec ([ * struct "tree"; i32; i32],  * struct "tree")%ctype :=
+  fun F =>
+ALL (m: mapping),
+HoareFun ([ * struct "tree"; i32; i32],  * struct "tree")%ctype
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
+  (“ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  (Bst.store_map b m )))
+  (fun '((_ as b), ((_ as x), (_ as value))) retval =>
+  ((Bst.store_map retval (map_insert (x) (value) (m)) )))
+  F.
+End WithCEnv.
+End insert.
+Module malloc_tree_node.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
+Context {layout_RecordLayouttree : @RecordLayouttree CEnv bst_insert_rec_c_program.ProgramArch.pointer_model}.
+Definition default : naive_C_Rules.Spec ([],  * struct "tree")%ctype :=
+  fun F =>
+HoareFun ([],  * struct "tree")%ctype
+  (fun _ =>
+  (TT && emp ))
+  (fun _ retval =>
+  (“ (retval <> 0) ”
+  &&  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "key")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "value")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |->_)))
+  F.
+End WithCEnv.
+End malloc_tree_node.
+End Specs.
+
+Module FnPtrSpec.
+Module insert.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
+Context {layout_RecordLayouttree : @RecordLayouttree CEnv bst_insert_rec_c_program.ProgramArch.pointer_model}.
+Definition low_level_spec : Assertion :=
+  func_ptr_spec ( &( "insert" ) ) Specs.insert.low_level_spec.
+Definition high_level_spec : Assertion :=
+  func_ptr_spec ( &( "insert" ) ) Specs.insert.high_level_spec.
+End WithCEnv.
+End insert.
+Module malloc_tree_node.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
+Context {layout_RecordLayouttree : @RecordLayouttree CEnv bst_insert_rec_c_program.ProgramArch.pointer_model}.
+Definition default : Assertion :=
+  func_ptr_spec ( &( "malloc_tree_node" ) ) Specs.malloc_tree_node.default.
+End WithCEnv.
+End malloc_tree_node.
+End FnPtrSpec.
+
+Section NamedFunctionSpecs.
+Context {CEnv : CNotation.CEnv}.
+Context {layout_RecordLayouttree : @RecordLayouttree CEnv bst_insert_rec_c_program.ProgramArch.pointer_model}.
+Definition insert_sig : FuncSig := ([ * struct "tree"; i32; i32],  * struct "tree")%ctype.
+
+Definition insert_low_level_spec : naive_C_Rules.Spec insert_sig :=
+  fun F =>
+ALL (tr: tree),
+HoareFun ([ * struct "tree"; i32; i32],  * struct "tree")%ctype
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
+  (“ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  (store_tree b tr )))
+  (fun '((_ as b), ((_ as x), (_ as value))) retval =>
+  ((store_tree retval (tree_insert (x) (value) (tr)) )))
+  F.
+
+Definition insert_high_level_spec : naive_C_Rules.Spec insert_sig :=
+  fun F =>
+ALL (m: mapping),
+HoareFun ([ * struct "tree"; i32; i32],  * struct "tree")%ctype
+  (fun '((_ as b), ((_ as x), (_ as value))) =>
+  (“ (INT_MIN <= x) ”
+  &&  “ (x <= INT_MAX) ”
+  &&  (Bst.store_map b m )))
+  (fun '((_ as b), ((_ as x), (_ as value))) retval =>
+  ((Bst.store_map retval (map_insert (x) (value) (m)) )))
+  F.
+
+End NamedFunctionSpecs.

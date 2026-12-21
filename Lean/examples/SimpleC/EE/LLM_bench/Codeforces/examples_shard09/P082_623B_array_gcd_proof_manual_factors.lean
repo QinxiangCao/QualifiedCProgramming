@@ -11,6 +11,9 @@ set_option Elab.async false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 open AUXLib CF09P082 SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
@@ -344,6 +347,7 @@ theorem proof_of_add_factors_partial_solve_wit_5_pure : SimpleC.EE.LLM_bench.Cod
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_goal.add_factors_partial_solve_wit_5_pure
   left
   intro v0 k0 pre primes nprime fs all v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full primes 256 ((@replace_Znth Int) ((k0 + ((@Zlength Int) (fs)))) (v) (all)))
   ** ((( &( "primes" ) )) # Ptr |-> (primes))
   ** ((( &( "nprime" ) )) # Ptr |-> (nprime))

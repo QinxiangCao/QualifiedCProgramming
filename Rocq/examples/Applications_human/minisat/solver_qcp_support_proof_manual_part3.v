@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_support_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -54,7 +55,7 @@ Local Ltac msat_order_select_sift_close_current
       Exists (replace_Znth i x sift_heap_now) (replace_Znth x i sift_orderpos_now)
         sift_seed_value_now sift_seed_shadow_now;
       rewrite <- (Zlength_replace_Znth sift_heap_now i x);
-      sep_apply (Veci.rep_intro &(s_pre # "solver_t" ->ₛ "order") order_ptr (replace_Znth i x sift_heap_now) order_cap _ _ _ eq_refl eq_refl eq_refl ltac:(rewrite Zlength_replace_Znth; lia) ltac:(lia) ltac:(vec_buf_solve));
+      sep_apply (Veci.rep_intro &(s_pre # struct "solver_t" ->ₛ "order") order_ptr (replace_Znth i x sift_heap_now) order_cap _ _ _ eq_refl eq_refl eq_refl ltac:(rewrite Zlength_replace_Znth; lia) ltac:(lia) ltac:(vec_buf_solve));
       ((Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]))
   end.
 
@@ -88,7 +89,7 @@ Local Ltac msat_reducedb_remove_current_model_first nn FF AA AI MM ww ii jj ss l
   let Hlearnnext := fresh "Hlearnnext" in
   match goal with
   | _ : vec_buf_ok ?cp ?lr |- _ =>
-      sep_apply (Vecp.rep_ptr_intro &(ss # "solver_t" ->ₛ "learnts") lr ww cp _ _ _ eq_refl eq_refl eq_refl);
+      sep_apply (Vecp.rep_ptr_intro &(ss # struct "solver_t" ->ₛ "learnts") lr ww cp _ _ _ eq_refl eq_refl eq_refl);
       [ | pose proof (Zlength_nonneg ww); first [lia | vec_buf_solve] .. ]
   end;
   bind_fact (msolver_inv nn FF AA AI MM) as Hinv;
@@ -150,8 +151,8 @@ Local Ltac msat_reducedb_remove_current_model_first nn FF AA AI MM ww ii jj ss l
     rewrite (solver_db_mutation_frame_at_remove_learnt__reducedb
       ss MM lp (Znth (ii - 0) ww 0) wm st);
     unfold msolver_remove_clause, msolver_propagation_overlay, msolver_propagation_update;
-    cbn;
-    unfold db_nil, solver_wlists_handle, PtrArray.seg;
+    unfold db_nil, solver_wlists_handle;
+    cbn -[PtrArray.seg store_float];
     eval_ptr_size;
     msat_manual_entailer_with ltac:(int_auto) ].
 
@@ -162,7 +163,7 @@ Proof.
   try subst retval_3. try subst retval_2. try subst retval_2.
   assert (Hlen : Zlength (db_words (ms_learnt M0)) = Zlength words_sorted) by lia.
   rewrite ?Hlen.
-  sep_apply (Vecp.rep_ptr_intro &(s # "solver_t" ->ₛ "learnts") p words_sorted cap _ _ _ eq_refl eq_refl eq_refl);
+  sep_apply (Vecp.rep_ptr_intro &(s # struct "solver_t" ->ₛ "learnts") p words_sorted cap _ _ _ eq_refl eq_refl eq_refl);
     [ | first [lia | vec_buf_solve] .. ].
   subst Msorted.
   Exists (msolver_reorder_learnts M0 db_sorted) words_sorted.
@@ -191,7 +192,7 @@ Proof.
     lia. }
   sep_apply_l_atomic (PtrArray.full_to_seg learnts (Zlength words) nw).
   rewrite <- Hnl.
-  sep_apply (Vecp.rep_ptr_intro &(s # "solver_t" ->ₛ "learnts") learnts nw cap
+  sep_apply (Vecp.rep_ptr_intro &(s # struct "solver_t" ->ₛ "learnts") learnts nw cap
     _ _ _ eq_refl eq_refl eq_refl
     ltac:(pose proof (Zlength_nonneg nw); lia) ltac:(lia) ltac:(vec_buf_solve)).
   subst nw.
@@ -215,7 +216,8 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_reducedb_safety_wit_10 : solver_reducedb_safety_wit_10.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_reducedb_safety_wit_8 : solver_reducedb_safety_wit_8.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   msat_reducedb_open_state.
@@ -226,6 +228,7 @@ Proof.
   - dump_pre_spatial. lia.
   - dump_pre_spatial. lia.
 Qed.
+*)
 
 
 
@@ -386,7 +389,7 @@ Proof.
   Intros_p Hpre.
   destruct Hpre as [Hsize [Hpos Hmod]].
   split_pure_spatial.
-  - cancel (IntArray.undef_seg &( c # "clause_t" ->ₛ "lits") 0 size).
+  - cancel (IntArray.undef_seg &( c # struct "clause_t" ->ₛ "lits") 0 size).
     cancel.
   - split_pures; dump_pre_spatial.
     + lia.
@@ -456,10 +459,12 @@ Qed.
 
 
 
-Lemma proof_of_order_select_safety_wit_34 : order_select_safety_wit_34.
+(* Already provided by the generated auto proof.
+Lemma proof_of_order_select_safety_wit_33 : order_select_safety_wit_33.
 Proof.
   msat_order_select_sift_child_bound size.
 Qed.
+*)
 
 
 Lemma proof_of_order_select_which_implies_wit_1 : order_select_which_implies_wit_1.
@@ -602,7 +607,7 @@ assert (Hnd : NoDup (map lit_var_c cn_words)).
    cancel (Vecp.rep (solver_selected_vec s cn_sel)
      (db_words (solver_selected_db cn_sel cn_M))).
    cancel (clause_db_rep (solver_selected_db cn_sel cn_M)).
-   cancel (&( s # "solver_t" ->ₛ "size") # Int |-> cn_n).
+   cancel (&( s # struct "solver_t" ->ₛ "size") # Int |-> cn_n).
    msat_entailer_with ltac:(lia || tauto).
  - dump_pre_spatial. tauto.
 Qed.

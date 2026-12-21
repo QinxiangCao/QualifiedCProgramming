@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal
 set_option maxHeartbeats 180000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -627,6 +629,7 @@ theorem proof_of_pull_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.pull_entail_wit_1
   left
   intro N PP SP CP LP pr su ct ln xs ys v H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hz:=zero_prefix N v (xs++ys) pr su ct
   have hf:=refl_frame N v 0 pr su ct
@@ -743,6 +746,7 @@ theorem proof_of_pull_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.pull_entail_wit_2
   left
   intro N PP SP CP LP pr su ct ln xs ys v pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hbn:0≤b*4*N:=mul_nonneg (mul_nonneg (by omega) (by omega)) (by omega)
   have hreadL (a:List Int) (value:Int):Znth (b*4*N+v*2) (replace_Znth (b*4*N+v) value a) 0=Znth (b*4*N+v*2) a 0:=
@@ -935,6 +939,7 @@ theorem proof_of_pull_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.pull_entail_wit_3_1
   left
   intro N PP SP CP LP pr su ct ln xs ys v pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hbn:0≤b*4*N:=mul_nonneg (mul_nonneg (by omega) (by omega)) (by omega)
   have hreadL (a:List Int) (value:Int):Znth (b*4*N+v*2) (replace_Znth (b*4*N+v) value a) 0=Znth (b*4*N+v*2) a 0:=
@@ -1123,6 +1128,7 @@ theorem proof_of_pull_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.pull_entail_wit_3_2
   left
   intro N PP SP CP LP pr su ct ln xs ys v pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hbn:0≤b*4*N:=mul_nonneg (mul_nonneg (by omega) (by omega)) (by omega)
   have hreadL (a:List Int) (value:Int):Znth (b*4*N+v*2) (replace_Znth (b*4*N+v) value a) 0=Znth (b*4*N+v*2) a 0:=
@@ -1311,6 +1317,7 @@ theorem proof_of_pull_entail_wit_3_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.pull_entail_wit_3_3
   left
   intro N PP SP CP LP pr su ct ln xs ys v pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hbn:0≤b*4*N:=mul_nonneg (mul_nonneg (by omega) (by omega)) (by omega)
   have hreadL (a:List Int) (value:Int):Znth (b*4*N+v*2) (replace_Znth (b*4*N+v) value a) 0=Znth (b*4*N+v*2) a 0:=
@@ -1499,6 +1506,7 @@ theorem proof_of_pull_entail_wit_3_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.pull_entail_wit_3_4
   left
   intro N PP SP CP LP pr su ct ln xs ys v pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hbn:0≤b*4*N:=mul_nonneg (mul_nonneg (by omega) (by omega)) (by omega)
   have hreadL (a:List Int) (value:Int):Znth (b*4*N+v*2) (replace_Znth (b*4*N+v) value a) 0=Znth (b*4*N+v*2) a 0:=
@@ -1687,6 +1695,7 @@ theorem proof_of_pull_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.pull_return_wit_1
   left
   intro N PP SP CP LP pr su ct ln xs ys v pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hbn:0≤b*4*N:=mul_nonneg (mul_nonneg (by omega) (by omega)) (by omega)
   have hreadL (a:List Int) (value:Int):Znth (b*4*N+v*2) (replace_Znth (b*4*N+v) value a) 0=Znth (b*4*N+v*2) a 0:=
@@ -1738,6 +1747,7 @@ theorem proof_of_build_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.build_entail_wit_1
   left
   intro N PP SP CP LP xs pr su ct ln v l r a H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hz:=zero_prefix N v (sublist l r xs) pr su ct
   have hf:=refl_frame N v 0 pr su ct
@@ -1859,6 +1869,7 @@ theorem proof_of_build_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.build_entail_wit_2_1
   left
   intro N PP SP CP LP xs pr su ct ln v l r a pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsingle:sublist l r xs=[Znth l xs 0]:=by
     have he:r=l+1:=by omega
@@ -2048,6 +2059,7 @@ theorem proof_of_build_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.build_entail_wit_2_2
   left
   intro N PP SP CP LP xs pr su ct ln v l r a pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsingle:sublist l r xs=[Znth l xs 0]:=by
     have he:r=l+1:=by omega
@@ -2184,6 +2196,7 @@ theorem proof_of_build_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.build_return_wit_1
   left
   intro N PP SP CP LP xs pr su ct ln v l r a pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:b=17:=by omega
   subst b
@@ -2237,6 +2250,7 @@ theorem proof_of_build_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.build_return_wit_2
   left
   intro N PP SP CP LP xs pr su ct ln v l r a pr_2 su_2 ct_2 ln_2 pr_3 su_3 ct_3 ln_3 pr1 su1 ct1 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hquot:Z.quot (l+r) 2=(l+r)/2:=Int.tdiv_eq_ediv_of_nonneg (by omega)
   have hmul:v*2=2*v:=by omega
@@ -2400,6 +2414,7 @@ theorem proof_of_build_partial_solve_wit_7_pure : SimpleC.EE.LLM_bench.Codeforce
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.build_partial_solve_wit_7_pure
   left
   intro N PP SP CP LP xs pr su ct ln v l r a pr1 su1 ct1 ln1 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hquot:Z.quot (l+r) 2=(l+r)/2:=Int.tdiv_eq_ediv_of_nonneg (by omega)
   have hmul:v*2=2*v:=by omega
@@ -2601,6 +2616,7 @@ theorem proof_of_update_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.update_entail_wit_1
   left
   intro N PP SP CP LP xs pr su ct ln v l r p x H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hz:=zero_prefix N v (sublist l r (replace_Znth p x xs)) pr su ct
   have hf:=refl_frame N v 0 pr su ct
@@ -2729,6 +2745,7 @@ theorem proof_of_update_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.update_entail_wit_2
   left
   intro N PP SP CP LP xs pr su ct ln v l r p x pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsingle:sublist l r (replace_Znth p x xs)=[x]:=by
     have he:p=l:=by omega
@@ -2919,6 +2936,7 @@ theorem proof_of_update_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.update_return_wit_1
   left
   intro N PP SP CP LP xs pr su ct ln v l r p x pr1 su1 ct1 b H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:b=17:=by omega
   subst b
@@ -2968,6 +2986,7 @@ theorem proof_of_update_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.update_return_wit_2
   left
   intro N PP SP CP LP xs pr su ct ln v l r p x pr_2 su_2 ct_2 pr1 su1 ct1 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hquot:Z.quot (l+r) 2=(l+r)/2:=Int.tdiv_eq_ediv_of_nonneg (by omega)
   have hmul:v*2=2*v:=by omega
@@ -3038,6 +3057,7 @@ theorem proof_of_update_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.update_return_wit_3
   left
   intro N PP SP CP LP xs pr su ct ln v l r p x pr_2 su_2 ct_2 pr1 su1 ct1 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hquot:Z.quot (l+r) 2=(l+r)/2:=Int.tdiv_eq_ediv_of_nonneg (by omega)
   have hmul:v*2=2*v:=by omega
@@ -3476,28 +3496,30 @@ theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_17
   left
   intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all b p v ans a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hpow:=power_bound b (by omega)
   have hshift:Z.shiftl 1 b=Z.pow 2 b:=shift_one b (by omega)
   have hcast:signed_last_nbits (Z.pow 2 b) 32=Z.pow 2 b:=(Int_signed_eq _ (by change -2147483648≤_ ∧ _≤2147483647;omega)).symm
-  have hshiftcast:(Z.shiftl 1 b)=Z.pow 2 b:=by rw[hshift]
+  have hshiftcast:signed_last_nbits (Z.shiftl 1 b) 32=Z.pow 2 b:=by rw[hshift,hcast]
   have hlength:Zlength (replace_Znth p v xs_2)=size:=by rw[Zlength_replace_Znth];assumption
   have hc:=root_count size b (replace_Znth p v xs_2) pr su ct ln hlength (by omega) H26
   have hw:=tree_weighted_bound size (b+1) (replace_Znth p v xs_2) pr su ct ln (by omega) hlength (by omega) H26 H27
-  have hstep:ans+Znth (b*4*size+1) ct 0*(Z.shiftl 1 b)=P073Weighted (replace_Znth p v xs_2) (b+1):=by
+  have hstep:ans+Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32=P073Weighted (replace_Znth p v xs_2) (b+1):=by
     rw[weighted_step _ b (by omega),hc,hshiftcast,H29]
   have hpositive:0≤Znth (b*4*size+1) ct 0:=(H27.1 (b*4*size+1) (by constructor <;> nlinarith)).2.2.1
-  have hprod:0≤Znth (b*4*size+1) ct 0*(Z.shiftl 1 b):=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
-  have hp0 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) <= 9223372036854775807) := by
+  have hprod:0≤Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32:=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
+  have hp0 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32)))) <= 9223372036854775807) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp1 : ((-9223372036854775808) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b)))) := by
+  have hp1 : ((-9223372036854775808) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32))))) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
+  rw [hshiftcast, ← hshift] at hp0 hp1
   repeat' (first | assumption | apply And.intro)
 
 
@@ -3505,28 +3527,30 @@ theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_18
   left
   intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all b p v ans a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hpow:=power_bound b (by omega)
   have hshift:Z.shiftl 1 b=Z.pow 2 b:=shift_one b (by omega)
   have hcast:signed_last_nbits (Z.pow 2 b) 32=Z.pow 2 b:=(Int_signed_eq _ (by change -2147483648≤_ ∧ _≤2147483647;omega)).symm
-  have hshiftcast:(Z.shiftl 1 b)=Z.pow 2 b:=by rw[hshift]
+  have hshiftcast:signed_last_nbits (Z.shiftl 1 b) 32=Z.pow 2 b:=by rw[hshift,hcast]
   have hlength:Zlength (replace_Znth p v xs_2)=size:=by rw[Zlength_replace_Znth];assumption
   have hc:=root_count size b (replace_Znth p v xs_2) pr su ct ln hlength (by omega) H26
   have hw:=tree_weighted_bound size (b+1) (replace_Znth p v xs_2) pr su ct ln (by omega) hlength (by omega) H26 H27
-  have hstep:ans+Znth (b*4*size+1) ct 0*(Z.shiftl 1 b)=P073Weighted (replace_Znth p v xs_2) (b+1):=by
+  have hstep:ans+Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32=P073Weighted (replace_Znth p v xs_2) (b+1):=by
     rw[weighted_step _ b (by omega),hc,hshiftcast,H29]
   have hpositive:0≤Znth (b*4*size+1) ct 0:=(H27.1 (b*4*size+1) (by constructor <;> nlinarith)).2.2.1
-  have hprod:0≤Znth (b*4*size+1) ct 0*(Z.shiftl 1 b):=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
-  have hp0 : (((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b)) <= 9223372036854775807) := by
+  have hprod:0≤Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32:=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
+  have hp0 : (((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32))) <= 9223372036854775807) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp1 : ((-9223372036854775808) <= ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) := by
+  have hp1 : ((-9223372036854775808) <= ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32)))) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
+  rw [hshiftcast, ← hshift] at hp0 hp1
   repeat' (first | assumption | apply And.intro)
 
 
@@ -3534,18 +3558,48 @@ theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_safety_wit_19
   left
   intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all b p v ans a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
-  have hpow := power_bound b (by omega)
-  have hshift : Z.shiftl 1 b = Z.pow 2 b := shift_one b (by omega)
-  change Z.shiftl 1 b ≤ 2147483647 ∧ -2147483648 ≤ Z.shiftl 1 b ∧ (0 : Int) ≤ 1 ∧ b ≤ 31 ∧ 0 ≤ b
-  rw [hshift]
-  omega
+  have hpow:=power_bound b (by omega)
+  have hshift:Z.shiftl 1 b=Z.pow 2 b:=shift_one b (by omega)
+  have hcast:signed_last_nbits (Z.pow 2 b) 32=Z.pow 2 b:=(Int_signed_eq _ (by change -2147483648≤_ ∧ _≤2147483647;omega)).symm
+  have hshiftcast:signed_last_nbits (Z.shiftl 1 b) 32=Z.pow 2 b:=by rw[hshift,hcast]
+  have hlength:Zlength (replace_Znth p v xs_2)=size:=by rw[Zlength_replace_Znth];assumption
+  have hc:=root_count size b (replace_Znth p v xs_2) pr su ct ln hlength (by omega) H26
+  have hw:=tree_weighted_bound size (b+1) (replace_Znth p v xs_2) pr su ct ln (by omega) hlength (by omega) H26 H27
+  have hstep:ans+Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32=P073Weighted (replace_Znth p v xs_2) (b+1):=by
+    rw[weighted_step _ b (by omega),hc,hshiftcast,H29]
+  have hpositive:0≤Znth (b*4*size+1) ct 0:=(H27.1 (b*4*size+1) (by constructor <;> nlinarith)).2.2.1
+  have hprod:0≤Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32:=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
+  have hp0 : ((signed_last_nbits ((1 * (Z.pow (2) (b)))) (32)) <= INT_MAX) := by
+    try simp only[hquot,hmul]
+    try simp only[Int.one_mul,hcast]
+    try simp only[hreadL,hreadR]
+    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
+  have hp1 : ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (b)))) (32))) := by
+    try simp only[hquot,hmul]
+    try simp only[Int.one_mul,hcast]
+    try simp only[hreadL,hreadR]
+    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
+  have hp2 : (b <= 31) := by
+    try simp only[hquot,hmul]
+    try simp only[Int.one_mul,hcast]
+    try simp only[hreadL,hreadR]
+    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
+  have hp3 : ((0 : Int) <= b) := by
+    try simp only[hquot,hmul]
+    try simp only[Int.one_mul,hcast]
+    try simp only[hreadL,hreadR]
+    first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
+  rw [Int.one_mul, hcast, ← hshift] at hp0 hp1
+  exact ⟨hp0, hp1, (show (0 : Int) ≤ 1 by decide), hp2, hp3⟩
 
 
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_1
   left
   intro initial_a updates positions_data values_data size input m positions values out __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hinput:∀k,0≤k ∧ k<size→0≤Znth k initial_a 0 ∧ Znth k initial_a 0≤100000:=by
     intro k hk;exact H5 k (by omega)
@@ -3635,6 +3689,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_2
   left
   intro initial_a updates positions_data values_data size input m positions values out original retval __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsp:
     (naive_C_Rules.IntArray.undef_full retval size)
@@ -3736,6 +3791,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_3
   left
   intro initial_a updates positions_data values_data size input m positions values out original i a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have happ:sublist 0 i original++[Znth i original 0]=sublist 0 (i+1) original:=by
     rw[sublist_split 0 (i+1) i original (by omega) (by omega),sublist_single 0 i original (by omega)]
@@ -3837,6 +3893,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_4
   left
   intro initial_a updates positions_data values_data size input m positions values out original i a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:i=size:=by omega
   have hf:sublist 0 i original=original:=sublist_self original i (by omega)
@@ -3930,6 +3987,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_5
   left
   intro initial_a updates positions_data values_data size input m positions values out original a retval retval_2 retval_3 retval_4 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hlay:=root_layout size (by omega)
   obtain ⟨hz,hbuf⟩:=zero_buffers size 1 0 size (by omega)
@@ -4047,6 +4105,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_6
   left
   intro initial_a updates positions_data values_data size input m positions values out xs PP SP CP LP all a pr1 su1 ct1 ln1 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hh0:=history_init xs updates
   have hsp:
@@ -4185,6 +4244,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_7
   left
   intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all a pr1 su1 ct1 __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hu:=H19 i (by omega)
   have hw:P073Weighted (replace_Znth (Znth i positions_data 0) (Znth i values_data 0) xs_2) 0=0:=range_empty _ _ _ (by omega)
@@ -4380,18 +4440,19 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_8
   left
   intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all b p v ans a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hpow:=power_bound b (by omega)
   have hshift:Z.shiftl 1 b=Z.pow 2 b:=shift_one b (by omega)
   have hcast:signed_last_nbits (Z.pow 2 b) 32=Z.pow 2 b:=(Int_signed_eq _ (by change -2147483648≤_ ∧ _≤2147483647;omega)).symm
-  have hshiftcast:(Z.shiftl 1 b)=Z.pow 2 b:=by rw[hshift]
+  have hshiftcast:signed_last_nbits (Z.shiftl 1 b) 32=Z.pow 2 b:=by rw[hshift,hcast]
   have hlength:Zlength (replace_Znth p v xs_2)=size:=by rw[Zlength_replace_Znth];assumption
   have hc:=root_count size b (replace_Znth p v xs_2) pr su ct ln hlength (by omega) H26
   have hw:=tree_weighted_bound size (b+1) (replace_Znth p v xs_2) pr su ct ln (by omega) hlength (by omega) H26 H27
-  have hstep:ans+Znth (b*4*size+1) ct 0*(Z.shiftl 1 b)=P073Weighted (replace_Znth p v xs_2) (b+1):=by
+  have hstep:ans+Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32=P073Weighted (replace_Znth p v xs_2) (b+1):=by
     rw[weighted_step _ b (by omega),hc,hshiftcast,H29]
   have hpositive:0≤Znth (b*4*size+1) ct 0:=(H27.1 (b*4*size+1) (by constructor <;> nlinarith)).2.2.1
-  have hprod:0≤Znth (b*4*size+1) ct 0*(Z.shiftl 1 b):=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
+  have hprod:0≤Znth (b*4*size+1) ct 0*signed_last_nbits (Z.shiftl 1 b) 32:=by rw[hshiftcast];exact mul_nonneg hpositive hpow.1
   have hsp:
     (naive_C_Rules.Int64Array.full CP (68 * size) ct)
   ** (naive_C_Rules.IntArray.full input size xs)
@@ -4560,23 +4621,24 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp27 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) = (P073Weighted (((@replace_Znth Int) (p) (v) (xs_2))) ((b + 1)))) := by
+  have hp27 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32)))) = (P073Weighted (((@replace_Znth Int) (p) (v) (xs_2))) ((b + 1)))) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp28 : ((0 : Int) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b)))) := by
+  have hp28 : ((0 : Int) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32))))) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
-  have hp29 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) <= 655361553550000) := by
+  have hp29 : ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (signed_last_nbits ((Z.shiftl 1 b)) (32)))) <= 655361553550000) := by
     try simp only[hquot,hmul]
     try simp only[Int.one_mul,hcast]
     try simp only[hreadL,hreadR]
     first | assumption | rfl | omega | (norm_num only[INT_MAX,INT_MIN,INT64_MAX,INT64_MIN]; omega) | nlinarith
   have hp30 : (((b + 1) < 17) -> (((0 : Int) <= ((((b + 1) * 4) * size) + 1)) ∧ (((((b + 1) * 4) * size) + 1) < (68 * size)))) := by
     intro hlt;exact packed_bounds size (b+1) 1 (by omega) (by omega) (by omega)
+  rw [hshiftcast, ← hshift] at hp27 hp28 hp29
   exact ⟨pr,su,ct,ln,PP,SP,CP,LP,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hsp heap hh⟩
 
 
@@ -4584,6 +4646,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_entail_wit_9
   left
   intro initial_a updates positions_data values_data size input m positions values out xs xs_2 completed pr su ct ln PP SP CP LP i all b p v ans a __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hu:=H24 i (by omega)
   have hread:Znth i updates (0,0)=Znth i updates __default:=Znth_indep updates i (0,0) __default (by omega)
@@ -4732,6 +4795,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal.solver_return_wit_1
   left
   intro initial_a updates positions_data values_data size input m positions values out xs contents contents_2 contents_3 contents_4 contents_5 result i all __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hi:i=m:=by omega
   have hhist:P073History initial_a updates (Zlength updates) contents result:=by rw[←H2,H12,←hi];exact H20

@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_support_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -59,7 +60,7 @@ Proof.
   | |- _ |-- _ && _ => apply _derivable1_andp_intros
   end.
   2: {
-    prop_apply_p (store_int_range (&(s # "solver_t" ->ₛ "size")) n).
+    prop_apply_p (store_int_range (&(s # struct "solver_t" ->ₛ "size")) n).
     Intros_p Hn.
     dump_pre_spatial.
     change Int.max_signed with 2147483647 in Hn.
@@ -109,7 +110,7 @@ Lemma proof_of_clause_new_which_implies_wit_2 : clause_new_which_implies_wit_2.
 Proof.
 LLM_pre_process ltac:(lia).
   copy_fact ( endvar = begin + Zlength cn_words * sizeof ( INT ) ) as H_endvar.
-  rewrite sizeof_int in *.
+  change (sizeof(INT)) with 4 in *.
   split_pure_spatial.
   - cancel.
   - dump_pre_spatial.
@@ -222,7 +223,7 @@ Proof.
   sep_apply_l_atomic (IntArray.full_to_seg orderpos_ptr n op).
   sep_apply_l_atomic (IntArray.full_to_seg heap (Zlength sift_heap_now) hp).
   rewrite <- Hheaplen.
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "order") heap hp cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "order") heap hp cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   Exists hp op sift_seed_value_now sift_seed_shadow_now.
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
 Qed.
@@ -250,20 +251,22 @@ Proof.
   sep_apply_l_atomic (IntArray.full_to_seg orderpos_ptr n op).
   sep_apply_l_atomic (IntArray.full_to_seg heap (Zlength sift_heap_now) hp).
   rewrite <- Hheaplen.
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "order") heap hp cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "order") heap hp cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   Exists hp op sift_seed_value_now sift_seed_shadow_now.
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
 Qed.
 
 
 
-Lemma proof_of_order_select_safety_wit_30 : order_select_safety_wit_30.
+(* Already provided by the generated auto proof.
+Lemma proof_of_order_select_safety_wit_29 : order_select_safety_wit_29.
 Proof.
   msat_order_select_sift_child_bound size.
 Qed.
+*)
 
 
-Lemma proof_of_order_select_safety_wit_31 : order_select_safety_wit_31.
+Lemma proof_of_order_select_safety_wit_30 : order_select_safety_wit_30.
 Proof.
   msat_order_select_sift_child_bound size.
 Qed.
@@ -308,7 +311,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   prop_apply_p (DoubleArray.seg_Zlength activity_ptr 0 n activity0).
   Intros_p Hactlen.
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "order") p heap0 cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "order") p heap0 cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   bind_fact ( order_update_pre n v heap0 orderpos0 ) as H_order_update_pre.
   bind_fact ( 0 <= Znth (Znth v orderpos0 (-1)) heap0 0 ) as H_Znth.
   bind_fact ( Znth (Znth v orderpos0 (-1)) heap0 0 < n ) as H_Znth_2.
@@ -414,7 +417,7 @@ Proof.
   sep_apply_l_atomic (PtrArray.full_to_seg learnts (Zlength words)
     (replace_Znth j (Znth (i - 0) words 0) words)).
   rewrite <- (Zlength_replace_Znth words j (Znth (i - 0) words 0)).
-  sep_apply (Vecp.rep_ptr_intro &(s # "solver_t" ->ₛ "learnts") learnts
+  sep_apply (Vecp.rep_ptr_intro &(s # struct "solver_t" ->ₛ "learnts") learnts
     (replace_Znth j (Znth (i - 0) words 0) words)
     cap _ _ _ eq_refl eq_refl eq_refl).
   2: { rewrite ?Zlength_replace_Znth; first [lia | vec_buf_solve]. }
@@ -509,4 +512,43 @@ Proof.
   split_pure_spatial.
   - msat_cancel_sound; lazymatch goal with |- ?A |-- ?B => unify A B; change (A |-- A) end; cancel.
   - split_pures; dump_pre_spatial; solve [auto | lia].
+Qed.
+
+Lemma proof_of_order_select_safety_wit_31 : order_select_safety_wit_31.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  match goal with H : order_select_sift_inv _ _ _ _ _ _ _ _ _ _ _ |- _ =>
+    destruct H as [Hcap [_ [_ [_ [_ [_ [_ Hhole]]]]]]]
+  end.
+  destruct Hhole as [_ [Hlen [_ [_ [Hnd [Hall _]]]]]].
+  rewrite Forall_forall in Hall.
+  pose proof (NoDup_Z_bounded_length _ n ltac:(lia) Hnd Hall) as Hbound.
+  rewrite <- Zlength_correct in Hbound.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_order_select_safety_wit_35 : order_select_safety_wit_35.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  match goal with H : order_select_sift_inv _ _ _ _ _ _ _ _ _ _ _ |- _ =>
+    destruct H as [Hcap [_ [_ [_ [_ [_ [_ Hhole]]]]]]]
+  end.
+  destruct Hhole as [_ [Hlen [_ [_ [Hnd [Hall _]]]]]].
+  rewrite Forall_forall in Hall.
+  pose proof (NoDup_Z_bounded_length _ n ltac:(lia) Hnd Hall) as Hbound.
+  rewrite <- Zlength_correct in Hbound.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_order_select_safety_wit_39 : order_select_safety_wit_39.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  match goal with H : order_select_sift_inv _ _ _ _ _ _ _ _ _ _ _ |- _ =>
+    destruct H as [Hcap [_ [_ [_ [_ [_ [_ Hhole]]]]]]]
+  end.
+  destruct Hhole as [_ [Hlen [_ [_ [Hnd [Hall _]]]]]].
+  rewrite Forall_forall in Hall.
+  pose proof (NoDup_Z_bounded_length _ n ltac:(lia) Hnd Hall) as Hbound.
+  rewrite <- Zlength_correct in Hbound.
+  split_pures; dump_pre_spatial; lia.
 Qed.

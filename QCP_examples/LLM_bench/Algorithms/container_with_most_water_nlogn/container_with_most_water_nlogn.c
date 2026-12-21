@@ -3,7 +3,7 @@ import SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container
 open SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_lib
 */
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Z::le : Z -> Z -> Prop)
       (Z::ge : Z -> Z -> Prop)

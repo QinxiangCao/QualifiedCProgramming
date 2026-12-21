@@ -17,18 +17,6 @@ Proof.
 Qed.
 
 
-Lemma verified_memchr_entail_wit_2 : memchr_entail_wit_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  split_pure_spatial.
-  - cancel.
-  - split_pures; dump_pre_spatial; try assumption; try lia.
-    intros k Hk.
-    destruct (Z.eq_dec k i) as [Heq | Hneq].
-    + subst k. exact PreH1.
-    + apply PreH11. lia.
-Qed.
-
 Lemma proof_of_memchr_return_wit_1_split_goal_1 : memchr_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -61,3 +49,14 @@ Proof.
   Goal_apply proof_of_memchr_return_wit_2_split_goal_1.
 Qed.
 
+Lemma verified_memchr_entail_wit_2 : memchr_entail_wit_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  split_pure_spatial.
+  - cancel.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros k Hk.
+    destruct (Z.eq_dec k i) as [Heq | Hneq].
+    + subst k. exact PreH1.
+    + apply PreH11. lia.
+Qed.

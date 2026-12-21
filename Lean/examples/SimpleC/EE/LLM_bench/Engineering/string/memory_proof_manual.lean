@@ -2,6 +2,8 @@ import SimpleC.EE.LLM_bench.Engineering.string.memory_goal
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.string.memory_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.stdlib.string_lib
 
 private theorem read_append_left (xs ys : List Int) (k : Int)
@@ -147,9 +149,7 @@ private noncomputable abbrev charArray := naive_C_Rules.CharArray
 
 private theorem char_full_single (p v : Int) :
     charArray.full p 1 [v] |-- p # Char |-> v := by
-  sep_apply (charArray.full_to_seg p 1 [v])
-  unfold SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.seg
-  simp only [store_array_rec, Int.zero_mul, Int.add_zero]
+  rel_rw [charArray.full_unfold p 1 [] v, charArray.seg_empty p 1 1]
   entailer!
 
 private theorem char_single_full (p v : Int) :
@@ -237,7 +237,6 @@ theorem proof_of_memcpy_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.m
 
 theorem proof_of_memmove_entail_wit_1_1 : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_1_1 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_1_1
-  simp only [char_context_eq]
   right
   intro memory base source destination mode dest0 src0 n0 dest src n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hsrc : src0 = base+source := by omega
@@ -248,7 +247,6 @@ theorem proof_of_memmove_entail_wit_1_1 : SimpleC.EE.LLM_bench.Engineering.strin
 
 theorem proof_of_memmove_entail_wit_1_2 : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_1_2 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_1_2
-  simp only [char_context_eq]
   right
   intro bytes mode dest0 src0 n0 dest src n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   subst dest src n
@@ -257,7 +255,6 @@ theorem proof_of_memmove_entail_wit_1_2 : SimpleC.EE.LLM_bench.Engineering.strin
 
 theorem proof_of_memmove_entail_wit_2_1 : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_2_1 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_2_1
-  simp only [char_context_eq]
   right
   intro memory base source destination mode dest0 src0 n0 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   simp only [PreH12,PreH13,buffer_view]
@@ -268,7 +265,6 @@ theorem proof_of_memmove_entail_wit_2_1 : SimpleC.EE.LLM_bench.Engineering.strin
 
 theorem proof_of_memmove_entail_wit_3_1 : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_3_1 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_3_1
-  simp only [char_context_eq]
   right
   intro memory base source destination mode dest0 src0 n0 i value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   simp only [PreH11,PreH12,buffer_view]
@@ -288,7 +284,6 @@ theorem proof_of_memmove_entail_wit_3_2 : SimpleC.EE.LLM_bench.Engineering.strin
 
 theorem proof_of_memmove_entail_wit_4_1 : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_4_1 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_4_1
-  simp only [char_context_eq]
   right
   intro memory base source destination mode dest0 src0 n0 dest src n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
   have hsrc : src0 = base+source := by omega
@@ -300,7 +295,6 @@ theorem proof_of_memmove_entail_wit_4_1 : SimpleC.EE.LLM_bench.Engineering.strin
 
 theorem proof_of_memmove_entail_wit_4_2 : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_4_2 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_4_2
-  simp only [char_context_eq]
   right
   intro bytes mode dest0 src0 n0 dest src n PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   subst dest src n
@@ -310,7 +304,6 @@ theorem proof_of_memmove_entail_wit_4_2 : SimpleC.EE.LLM_bench.Engineering.strin
 
 theorem proof_of_memmove_entail_wit_5_1 : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_5_1 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_5_1
-  simp only [char_context_eq]
   right
   intro memory base source destination mode dest0 src0 n0 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   simp only [PreH12,PreH13,buffer_view]
@@ -330,7 +323,6 @@ theorem proof_of_memmove_entail_wit_5_2 : SimpleC.EE.LLM_bench.Engineering.strin
 
 theorem proof_of_memmove_entail_wit_6_1 : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_6_1 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_6_1
-  simp only [char_context_eq]
   right
   intro memory base source destination mode dest0 src0 n0 i value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
   simp only [PreH11,PreH12,buffer_view]
@@ -345,7 +337,6 @@ theorem proof_of_memmove_entail_wit_6_1 : SimpleC.EE.LLM_bench.Engineering.strin
 
 theorem proof_of_memmove_entail_wit_6_2 : SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_6_2 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.memory_goal.memmove_entail_wit_6_2
-  simp only [char_context_eq]
   right
   intro bytes mode dest0 n0 i value PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
   rw [PreH8,ascii_cast bytes i PreH6 ⟨by assumption,by omega⟩]

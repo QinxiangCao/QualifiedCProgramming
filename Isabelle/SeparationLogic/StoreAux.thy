@@ -24,8 +24,6 @@ locale StoreLib_Operations_Internal = DerivedPred_Operations_Internal arch_ptr_s
 locale StoreLibSig_Internal = DerivedPredSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned
   join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes
   endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
-  sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr
-  rvalue_expr_equiv lvalue_expr_equiv
   + StoreLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned
   join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes
   endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
@@ -42,13 +40,6 @@ locale StoreLibSig_Internal = DerivedPredSig_Internal arch_ptr_size arch_ptr_ali
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
 
 context StoreLibSig_Internal
 begin
@@ -4501,9 +4492,6 @@ sublocale retained?: StoreLibSig_Internal arch_ptr_size arch_ptr_align arch_addr
     "CEndian_Operations.merge_short endian_n_bytes_to_Z"
     "CEndian_Operations.merge_int endian_n_bytes_to_Z"
     "CEndian_Operations.merge_int64 endian_n_bytes_to_Z"
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr
-    CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   by unfold_locales
 
 end

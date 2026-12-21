@@ -401,7 +401,7 @@ qed
 
 lemma proof_of_maxAreaLinear_return_wit_1_split_goal_1: "vc.maxAreaLinear_return_wit_1_split_goal_1"
   proof (intro allI impI)
-  fix l :: "int list" and heightSize_pre left right maximumArea :: int
+  fix l :: "int list" and heightSize_pre :: int and left :: int and right :: int and maximumArea :: int
   assume exit: "left \<ge> right"
     and size: "2 \<le> heightSize_pre"
     and size_max: "heightSize_pre \<le> 100000"
@@ -565,3 +565,4 @@ lemma proof_of_maxAreaLinear_return_wit_1 [container_with_most_water_linear_goal
 end
 
 end
+

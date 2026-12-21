@@ -1,4 +1,4 @@
-#include "solver_qcp_def.h"
+#include "solver_qcp_internal.h"
 
 // Focus a readable/writable double cell from a live segment.
 id : 12

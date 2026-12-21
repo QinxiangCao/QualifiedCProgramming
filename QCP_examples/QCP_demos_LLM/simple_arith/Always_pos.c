@@ -4,7 +4,7 @@
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.simple_arith.Apos_lib */
 /*@ Import Isabelle imports Always_pos_lib */
 
-/*@ Extern Coq (Always_pos: Z -> Z -> Z -> Z) */
+/*@ Extern (Always_pos: Z -> Z -> Z -> Z) */
 
 int Always_positive_simple(int a,int b, int c)
 /*@ Require

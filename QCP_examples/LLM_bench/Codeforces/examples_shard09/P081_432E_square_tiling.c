@@ -20,23 +20,23 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_li
 
 /* QCP_INSERT_BEGIN:shard09-P081-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> list(list Z) -> Prop)
       (concat : {A} -> list(list A) -> list A)
 */
 /* QCP_INSERT_END:shard09-P081-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (NeighborConflict : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (LeastLegalColor : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (CanPlace : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (CanonicalGrid : list Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (ZeroPrefix : list Z -> Z -> Prop)
       (NoConflictBelow : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (EmptySquarePrefix : list Z -> Z -> Z -> Z -> Z -> Z -> Prop)
@@ -48,12 +48,12 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_li
       (PaintRectanglePrefix : list Z -> list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (CommittedFrontierState : Z -> Z -> Z -> list Z -> Prop)
       (ChosenSquareState : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (SettledSquareState : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (GreedyPlacementTrace : Z -> Z -> Z -> list Z -> Prop)
 */

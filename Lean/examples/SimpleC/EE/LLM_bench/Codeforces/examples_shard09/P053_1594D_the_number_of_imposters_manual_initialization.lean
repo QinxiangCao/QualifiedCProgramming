@@ -5,40 +5,23 @@ set_option linter.style.nameCheck false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 2000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib MaxMinLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-
-private theorem shape_rec (storeA : Int → Int → Int → SacContext.rules.expr)
-    (k : Nat) (x lo hi : Int) :
-    store_undef_array_rec SacContext.rules (fun x lo => EX a : Int, storeA x lo a) x lo hi k |--
-      EX l : List Int, store_array_rec SacContext.rules storeA x lo hi l := by
-  induction k generalizing lo with
-  | zero =>
-    simp only [store_undef_array_rec]
-    Intros_p he
-    Exists ([] : List Int)
-    simp only [store_array_rec]
-    split_pure_spatial
-    · cancel
-    · split_pures <;> dump_pre_spatial
-      all_goals solve | assumption | rfl | trivial
-  | succ k ih =>
-    simp only [store_undef_array_rec]
-    Intros a
-    sep_apply (ih (lo+1))
-    Intros l
-    Exists (a::l)
-    simp only [store_array_rec]
-    cancel
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem shape_full (x n : Int) :
     intArray.full_shape x n |-- EX l : List Int, intArray.full x n l := by
-  apply shape_rec
+  sep_apply (intArray.full_shape_to_full x n)
+  Intros values
+  Exists values
+  cancel
 
 theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
   unfold solver_entail_wit_1

@@ -375,10 +375,6 @@ Qed.
 Lemma proof_of_solver_which_implies_wit_1_split_goal_spatial : solver_which_implies_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  rewrite staged_output_init.
-  sep_apply_l_atomic (Array2Convert.int_undef_full_to_mixed_full out 3 3).
-  unfold Array2Convert.undef_rows.
-  cancel.
 Qed.
 
 Lemma proof_of_solver_which_implies_wit_1 : solver_which_implies_wit_1.

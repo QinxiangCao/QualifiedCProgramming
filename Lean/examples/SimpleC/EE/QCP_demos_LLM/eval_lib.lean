@@ -1,3 +1,5 @@
+import SimpleC.EE.QCP_demos_LLM.eval_c_program
+import SimpleC.EE.QCP_demos_human.eval_c_program
 import AUXLib.ListLib
 import SimpleC.SL.SeparationLogic
 
@@ -88,35 +90,37 @@ def BinOpID : binop → Int
   | .T_mod => 4 | .T_lt => 5 | .T_gt => 6 | .T_le => 7
   | .T_ge => 8 | .T_eq => 9 | .T_ne => 10 | .T_and => 11 | .T_or => 12
 
+variable [CEnv] [SacArchContext]
+
 noncomputable def store_expr (p : Int) : expr → Assertion
-  | .EConst v => (&(p # "expr" ->ₛ "t") # INT |-> 0) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "CONST") .ₛ "value") # INT |-> v)
-  | .EVar name => (&(p # "expr" ->ₛ "t") # INT |-> 1) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "VAR") .ₛ "name") # INT |-> name)
+  | .EConst v => (&(p # struct "expr" ->ₛ "t") # INT |-> 0) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "CONST") .ₛ "value") # INT |-> v)
+  | .EVar name => (&(p # struct "expr" ->ₛ "t") # INT |-> 1) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "VAR") .ₛ "name") # INT |-> name)
   | .EBinop op e1 e2 => EX p1 : Int, EX p2 : Int,
-      (&(p # "expr" ->ₛ "t") # INT |-> 2) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "op") # INT |-> BinOpID op) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "left") # PTR |-> p1) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "right") # PTR |-> p2) **
+      (&(p # struct "expr" ->ₛ "t") # INT |-> 2) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "op") # INT |-> BinOpID op) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "left") # PTR |-> p1) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "right") # PTR |-> p2) **
       store_expr p1 e1 ** store_expr p2 e2
   | .EUnop op e => EX p1 : Int,
-      (&(p # "expr" ->ₛ "t") # INT |-> 3) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "UNOP") .ₛ "op") # INT |-> UnOpID op) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "UNOP") .ₛ "arg") # PTR |-> p1) ** store_expr p1 e
+      (&(p # struct "expr" ->ₛ "t") # INT |-> 3) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "UNOP") .ₛ "op") # INT |-> UnOpID op) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "UNOP") .ₛ "arg") # PTR |-> p1) ** store_expr p1 e
 
 noncomputable def store_expr_aux (p t : Int) : expr → Assertion
   | .EConst v => “ t = 0 ” &&
-      (&(((p # "expr" ->ₛ "d") .ₛ "CONST") .ₛ "value") # INT |-> v)
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "CONST") .ₛ "value") # INT |-> v)
   | .EVar name => “ t = 1 ” &&
-      (&(((p # "expr" ->ₛ "d") .ₛ "VAR") .ₛ "name") # INT |-> name)
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "VAR") .ₛ "name") # INT |-> name)
   | .EBinop op e1 e2 => EX p1 : Int, EX p2 : Int,
       “ t = 2 ” &&
-      (&(((p # "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "op") # INT |-> BinOpID op) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "left") # PTR |-> p1) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "right") # PTR |-> p2) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "op") # INT |-> BinOpID op) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "left") # PTR |-> p1) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "BINOP") .ₛ "right") # PTR |-> p2) **
       store_expr p1 e1 ** store_expr p2 e2
   | .EUnop op e => EX p1 : Int,
       “ t = 3 ” &&
-      (&(((p # "expr" ->ₛ "d") .ₛ "UNOP") .ₛ "op") # INT |-> UnOpID op) **
-      (&(((p # "expr" ->ₛ "d") .ₛ "UNOP") .ₛ "arg") # PTR |-> p1) ** store_expr p1 e
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "UNOP") .ₛ "op") # INT |-> UnOpID op) **
+      (&(((p # struct "expr" ->ₛ "d") .ₛ "UNOP") .ₛ "arg") # PTR |-> p1) ** store_expr p1 e
 end SimpleC.EE.QCP_demos_LLM

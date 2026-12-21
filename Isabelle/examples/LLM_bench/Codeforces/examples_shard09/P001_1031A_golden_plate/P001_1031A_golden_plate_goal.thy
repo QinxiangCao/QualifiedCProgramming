@@ -4,13 +4,15 @@ begin
 
 named_theorems P001_1031A_golden_plate_goal_vc_proofs "Primary VC proofs"
 
-locale P001_1031A_golden_plate_goal_Operations = QCP32BE_Operations 
+locale P001_1031A_golden_plate_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
@@ -21,10 +23,10 @@ abbreviation solver_safety_wit_1 :: "bool" where
       (h <= 100) \<longrightarrow>
       (1 <= k) \<longrightarrow>
       (((*) (4::int) k :: int) <= ((min w h :: int) + 1)) \<longrightarrow>
-      ((  (undef_store_int64 &(''total''))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''total''))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_2 :: "bool" where
@@ -36,11 +38,11 @@ abbreviation solver_safety_wit_2 :: "bool" where
       (h <= 100) \<longrightarrow>
       (1 <= k) \<longrightarrow>
       (((*) (4::int) k :: int) <= ((min w h :: int) + 1)) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (store_int64 &(''total'') 0)
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') 0)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_3 :: "bool" where
@@ -59,13 +61,13 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (undef_store_int64 &(''H''))
-  ** (store_int64 &(''W'') (w - (4 * i)))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((h - (4 * i)) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''H''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''W'') (w - (4 * i)))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((h - (4 * i)) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (h - (4 * i)))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_4 :: "bool" where
@@ -84,13 +86,13 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (undef_store_int64 &(''H''))
-  ** (store_int64 &(''W'') (w - (4 * i)))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((4 * i) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''H''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''W'') (w - (4 * i)))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((4 * i) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (4 * i))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_5 :: "bool" where
@@ -109,13 +111,13 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (undef_store_int64 &(''H''))
-  ** (store_int64 &(''W'') (w - (4 * i)))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((4::int) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''H''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''W'') (w - (4 * i)))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((4::int) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>(((-9223372036854775808::int)) <= 4)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_6 :: "bool" where
@@ -134,12 +136,12 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (undef_store_int64 &(''W''))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((w - (4 * i)) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''W''))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((w - (4 * i)) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (w - (4 * i)))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_7 :: "bool" where
@@ -158,12 +160,12 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (undef_store_int64 &(''W''))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((4 * i) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''W''))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((4 * i) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (4 * i))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_8 :: "bool" where
@@ -182,12 +184,12 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (undef_store_int64 &(''W''))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((4::int) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''W''))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((4::int) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>(((-9223372036854775808::int)) <= 4)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_9 :: "bool" where
@@ -206,13 +208,13 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (store_int64 &(''H'') (h - (4 * i)))
-  ** (store_int64 &(''W'') (w - (4 * i)))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((total + ((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4)) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''H'') (h - (4 * i)))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''W'') (w - (4 * i)))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((total + ((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4)) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (total + ((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4)))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_10 :: "bool" where
@@ -231,13 +233,13 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (store_int64 &(''H'') (h - (4 * i)))
-  ** (store_int64 &(''W'') (w - (4 * i)))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>(((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''H'') (h - (4 * i)))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''W'') (w - (4 * i)))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>(((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= ((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_11 :: "bool" where
@@ -256,13 +258,13 @@ abbreviation solver_safety_wit_11 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (store_int64 &(''H'') (h - (4 * i)))
-  ** (store_int64 &(''W'') (w - (4 * i)))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>((2 * ((w - (4 * i)) + (h - (4 * i)))) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''H'') (h - (4 * i)))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''W'') (w - (4 * i)))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>((2 * ((w - (4 * i)) + (h - (4 * i)))) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (2 * ((w - (4 * i)) + (h - (4 * i)))))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_12 :: "bool" where
@@ -281,13 +283,13 @@ abbreviation solver_safety_wit_12 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (store_int64 &(''H'') (h - (4 * i)))
-  ** (store_int64 &(''W'') (w - (4 * i)))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>(((w - (4 * i)) + (h - (4 * i))) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''H'') (h - (4 * i)))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''W'') (w - (4 * i)))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>(((w - (4 * i)) + (h - (4 * i))) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= ((w - (4 * i)) + (h - (4 * i))))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_13 :: "bool" where
@@ -306,13 +308,13 @@ abbreviation solver_safety_wit_13 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (store_int64 &(''H'') (h - (4 * i)))
-  ** (store_int64 &(''W'') (w - (4 * i)))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''H'') (h - (4 * i)))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''W'') (w - (4 * i)))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_14 :: "bool" where
@@ -331,13 +333,13 @@ abbreviation solver_safety_wit_14 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (store_int64 &(''H'') (h - (4 * i)))
-  ** (store_int64 &(''W'') (w - (4 * i)))
-  ** (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') total)) |-- (  \<lceil>(4 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''H'') (h - (4 * i)))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''W'') (w - (4 * i)))
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') total)) |-- (  \<lceil>(4 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 4)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_15 :: "bool" where
@@ -356,11 +358,11 @@ abbreviation solver_safety_wit_15 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') (total + ((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4)))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') (total + ((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4)))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_16 :: "bool" where
@@ -379,11 +381,11 @@ abbreviation solver_safety_wit_16 :: "bool" where
       (total = (((2 * i) * ((w + h) - 2)) - ((8 * i) * (i - 1)))) \<longrightarrow>
       (0 <= total) \<longrightarrow>
       (total <= 10000) \<longrightarrow>
-      ((  (&(''w'') # INT |-> w)
-  ** (&(''h'') # INT |-> h)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''total'') (total + ((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4)))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''w'') # INT |-> w)
+  ** ((cenv_variable_address qcp_selected_env ''h'') # INT |-> h)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''total'') (total + ((2 * ((w - (4 * i)) + (h - (4 * i)))) - 4)))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_entail_wit_1 :: "bool" where

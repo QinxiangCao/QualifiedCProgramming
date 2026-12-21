@@ -3,19 +3,19 @@ theory poly_sll_proof_manual
 begin
 
 context
-  fixes sreverse_x5f_safety_x5f_wit_x5f_1_type_st422 :: "'sreverse_x5f_safety_x5f_wit_x5f_1_st422 itself"
-    and sreverse_x5f_entail_x5f_wit_x5f_1_type_st422 :: "'sreverse_x5f_entail_x5f_wit_x5f_1_st422 itself"
-    and sreverse_x5f_entail_x5f_wit_x5f_2_type_soriginal_x5f_t422 :: "'sreverse_x5f_entail_x5f_wit_x5f_2_soriginal_x5f_t422 itself"
-    and sreverse_x5f_entail_x5f_wit_x5f_2_type_sprocessed_x5f_t422 :: "'sreverse_x5f_entail_x5f_wit_x5f_2_sprocessed_x5f_t422 itself"
-    and sreverse_x5f_entail_x5f_wit_x5f_2_x5f_split_x5f_goal_x5f_1_type_st422 :: "'sreverse_x5f_entail_x5f_wit_x5f_2_x5f_split_x5f_goal_x5f_1_st422 itself"
-    and sreverse_x5f_entail_x5f_wit_x5f_3_type_st422 :: "'sreverse_x5f_entail_x5f_wit_x5f_3_st422 itself"
-    and sreverse_x5f_entail_x5f_wit_x5f_4_type_soriginal_x5f_t422 :: "'sreverse_x5f_entail_x5f_wit_x5f_4_soriginal_x5f_t422 itself"
-    and sreverse_x5f_entail_x5f_wit_x5f_4_type_sprocessed_x5f_t422 :: "'sreverse_x5f_entail_x5f_wit_x5f_4_sprocessed_x5f_t422 itself"
-    and sreverse_x5f_entail_x5f_wit_x5f_4_x5f_split_x5f_goal_x5f_1_type_st422 :: "'sreverse_x5f_entail_x5f_wit_x5f_4_x5f_split_x5f_goal_x5f_1_st422 itself"
-    and sreverse_x5f_return_x5f_wit_x5f_1_type_soriginal_x5f_t422 :: "'sreverse_x5f_return_x5f_wit_x5f_1_soriginal_x5f_t422 itself"
-    and sreverse_x5f_return_x5f_wit_x5f_1_type_sprocessed_x5f_t422 :: "'sreverse_x5f_return_x5f_wit_x5f_1_sprocessed_x5f_t422 itself"
-    and sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_1_type_st422 :: "'sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_1_st422 itself"
-    and sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_spatial_type_st422 :: "'sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_spatial_st422 itself"
+  fixes sreverse_x5f_safety_x5f_wit_x5f_1_type_st472 :: "'sreverse_x5f_safety_x5f_wit_x5f_1_st472 itself"
+    and sreverse_x5f_entail_x5f_wit_x5f_1_type_st472 :: "'sreverse_x5f_entail_x5f_wit_x5f_1_st472 itself"
+    and sreverse_x5f_entail_x5f_wit_x5f_2_type_soriginal_x5f_t472 :: "'sreverse_x5f_entail_x5f_wit_x5f_2_soriginal_x5f_t472 itself"
+    and sreverse_x5f_entail_x5f_wit_x5f_2_type_sprocessed_x5f_t472 :: "'sreverse_x5f_entail_x5f_wit_x5f_2_sprocessed_x5f_t472 itself"
+    and sreverse_x5f_entail_x5f_wit_x5f_2_x5f_split_x5f_goal_x5f_1_type_st472 :: "'sreverse_x5f_entail_x5f_wit_x5f_2_x5f_split_x5f_goal_x5f_1_st472 itself"
+    and sreverse_x5f_entail_x5f_wit_x5f_3_type_st472 :: "'sreverse_x5f_entail_x5f_wit_x5f_3_st472 itself"
+    and sreverse_x5f_entail_x5f_wit_x5f_4_type_soriginal_x5f_t472 :: "'sreverse_x5f_entail_x5f_wit_x5f_4_soriginal_x5f_t472 itself"
+    and sreverse_x5f_entail_x5f_wit_x5f_4_type_sprocessed_x5f_t472 :: "'sreverse_x5f_entail_x5f_wit_x5f_4_sprocessed_x5f_t472 itself"
+    and sreverse_x5f_entail_x5f_wit_x5f_4_x5f_split_x5f_goal_x5f_1_type_st472 :: "'sreverse_x5f_entail_x5f_wit_x5f_4_x5f_split_x5f_goal_x5f_1_st472 itself"
+    and sreverse_x5f_return_x5f_wit_x5f_1_type_soriginal_x5f_t472 :: "'sreverse_x5f_return_x5f_wit_x5f_1_soriginal_x5f_t472 itself"
+    and sreverse_x5f_return_x5f_wit_x5f_1_type_sprocessed_x5f_t472 :: "'sreverse_x5f_return_x5f_wit_x5f_1_sprocessed_x5f_t472 itself"
+    and sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_1_type_st472 :: "'sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_1_st472 itself"
+    and sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_spatial_type_st472 :: "'sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_spatial_st472 itself"
     and spoly_x5f_sll_x5f_strategy9_type_sA :: "'spoly_x5f_sll_x5f_strategy9_sA itself"
     and spoly_x5f_sll_x5f_strategy8_type_sA :: "'spoly_x5f_sll_x5f_strategy8_sA itself"
     and spoly_x5f_sll_x5f_strategy12_type_sA :: "'spoly_x5f_sll_x5f_strategy12_sA itself"
@@ -39,13 +39,13 @@ unbundle qcp_integer_notation
 unbundle qcp_c_notation
 unbundle qcp_typed_store
 
-lemma proof_of_reverse_entail_wit_2_split_goal_1: "vc.reverse_entail_wit_2_split_goal_1 TYPE('sreverse_x5f_entail_x5f_wit_x5f_2_x5f_split_x5f_goal_x5f_1_st422)"
+lemma proof_of_reverse_entail_wit_2_split_goal_1: "vc.reverse_entail_wit_2_split_goal_1 TYPE('sreverse_x5f_entail_x5f_wit_x5f_2_x5f_split_x5f_goal_x5f_1_st472)"
   by simp
 
-lemma proof_of_reverse_entail_wit_4_split_goal_1: "vc.reverse_entail_wit_4_split_goal_1 TYPE('sreverse_x5f_entail_x5f_wit_x5f_4_x5f_split_x5f_goal_x5f_1_st422)"
+lemma proof_of_reverse_entail_wit_4_split_goal_1: "vc.reverse_entail_wit_4_split_goal_1 TYPE('sreverse_x5f_entail_x5f_wit_x5f_4_x5f_split_x5f_goal_x5f_1_st472)"
   by (simp add: append_assoc)
 
-lemma proof_of_reverse_return_wit_1_split_goal_1: "vc.reverse_return_wit_1_split_goal_1 TYPE('sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_1_st422)"
+lemma proof_of_reverse_return_wit_1_split_goal_1: "vc.reverse_return_wit_1_split_goal_1 TYPE('sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_1_st472)"
   apply (intro allI impI)
   subgoal for storeA l l1 l2 v
     by (cases l2; auto simp: poly_sll_lib.QCP32BE_Operations.sll.simps
@@ -53,7 +53,7 @@ lemma proof_of_reverse_return_wit_1_split_goal_1: "vc.reverse_return_wit_1_split
         DerivedNamesSig.coq_prop_def DerivedNamesSig.andp_def)
   done
 
-lemma proof_of_reverse_return_wit_1_split_goal_spatial: "vc.reverse_return_wit_1_split_goal_spatial TYPE('sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_spatial_st422)"
+lemma proof_of_reverse_return_wit_1_split_goal_spatial: "vc.reverse_return_wit_1_split_goal_spatial TYPE('sreverse_x5f_return_x5f_wit_x5f_1_x5f_split_x5f_goal_x5f_spatial_st472)"
   apply (intro allI impI)
   subgoal for storeA l l1 l2 v
     by (cases l2; auto simp: poly_sll_lib.QCP32BE_Operations.sll.simps
@@ -62,12 +62,12 @@ lemma proof_of_reverse_return_wit_1_split_goal_spatial: "vc.reverse_return_wit_1
         DerivedNamesSig.truep_def)
   done
 
-lemma proof_of_reverse_entail_wit_2 [poly_sll_goal_vc_proofs]: "vc.reverse_entail_wit_2 TYPE('sreverse_x5f_entail_x5f_wit_x5f_2_soriginal_x5f_t422) TYPE('sreverse_x5f_entail_x5f_wit_x5f_2_sprocessed_x5f_t422)"
+lemma proof_of_reverse_entail_wit_2 [poly_sll_goal_vc_proofs]: "vc.reverse_entail_wit_2 TYPE('sreverse_x5f_entail_x5f_wit_x5f_2_soriginal_x5f_t472) TYPE('sreverse_x5f_entail_x5f_wit_x5f_2_sprocessed_x5f_t472)"
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises H for l p_pre w v
   proof -
-    have split: "vc.reverse_entail_wit_2_split_goal_1 TYPE('sreverse_x5f_entail_x5f_wit_x5f_2_sprocessed_x5f_t422)"
+    have split: "vc.reverse_entail_wit_2_split_goal_1 TYPE('sreverse_x5f_entail_x5f_wit_x5f_2_sprocessed_x5f_t472)"
       by (rule poly_sll_proof_manual.proof_of_reverse_entail_wit_2_split_goal_1)
     have pure: "l = rev [] @ l"
       by (rule split[rule_format, OF H(1) H(2)])
@@ -78,12 +78,12 @@ lemma proof_of_reverse_entail_wit_2 [poly_sll_goal_vc_proofs]: "vc.reverse_entai
   qed
   done
 
-lemma proof_of_reverse_entail_wit_4 [poly_sll_goal_vc_proofs]: "vc.reverse_entail_wit_4 TYPE('sreverse_x5f_entail_x5f_wit_x5f_4_soriginal_x5f_t422) TYPE('sreverse_x5f_entail_x5f_wit_x5f_4_sprocessed_x5f_t422)"
+lemma proof_of_reverse_entail_wit_4 [poly_sll_goal_vc_proofs]: "vc.reverse_entail_wit_4 TYPE('sreverse_x5f_entail_x5f_wit_x5f_4_soriginal_x5f_t472) TYPE('sreverse_x5f_entail_x5f_wit_x5f_4_sprocessed_x5f_t472)"
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises H for l l1 l2 x xs v
   proof -
-    have split: "vc.reverse_entail_wit_4_split_goal_1 TYPE('sreverse_x5f_entail_x5f_wit_x5f_4_sprocessed_x5f_t422)"
+    have split: "vc.reverse_entail_wit_4_split_goal_1 TYPE('sreverse_x5f_entail_x5f_wit_x5f_4_sprocessed_x5f_t472)"
       by (rule poly_sll_proof_manual.proof_of_reverse_entail_wit_4_split_goal_1)
     have pure: "l = rev (x # l1) @ xs"
       by (rule split[rule_format, OF H(1) H(2) H(3)])
@@ -94,11 +94,11 @@ lemma proof_of_reverse_entail_wit_4 [poly_sll_goal_vc_proofs]: "vc.reverse_entai
   qed
   done
 
-lemma proof_of_reverse_return_wit_1 [poly_sll_goal_vc_proofs]: "vc.reverse_return_wit_1 TYPE('sreverse_x5f_return_x5f_wit_x5f_1_soriginal_x5f_t422) TYPE('sreverse_x5f_return_x5f_wit_x5f_1_sprocessed_x5f_t422)"
+lemma proof_of_reverse_return_wit_1 [poly_sll_goal_vc_proofs]: "vc.reverse_return_wit_1 TYPE('sreverse_x5f_return_x5f_wit_x5f_1_soriginal_x5f_t472) TYPE('sreverse_x5f_return_x5f_wit_x5f_1_sprocessed_x5f_t472)"
   proof -
-  have P: "vc.reverse_return_wit_1_split_goal_1 TYPE('sreverse_x5f_return_x5f_wit_x5f_1_sprocessed_x5f_t422)"
+  have P: "vc.reverse_return_wit_1_split_goal_1 TYPE('sreverse_x5f_return_x5f_wit_x5f_1_sprocessed_x5f_t472)"
     by (rule poly_sll_proof_manual.proof_of_reverse_return_wit_1_split_goal_1)
-  have S: "vc.reverse_return_wit_1_split_goal_spatial TYPE('sreverse_x5f_return_x5f_wit_x5f_1_sprocessed_x5f_t422)"
+  have S: "vc.reverse_return_wit_1_split_goal_spatial TYPE('sreverse_x5f_return_x5f_wit_x5f_1_sprocessed_x5f_t472)"
     by (rule poly_sll_proof_manual.proof_of_reverse_return_wit_1_split_goal_spatial)
   show ?thesis
     apply (rule disjI2)

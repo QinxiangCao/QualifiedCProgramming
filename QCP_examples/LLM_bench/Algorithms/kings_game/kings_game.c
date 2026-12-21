@@ -7,8 +7,8 @@ open SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_lib
 
 
 
-/*@ Extern Coq (minister :: *) */
-/*@ Extern Coq
+/*@ Extern (minister :: *) */
+/*@ Extern
       (mk_minister : Z -> Z -> minister)
       (default_minister : minister)
       (minister_left : minister -> Z)

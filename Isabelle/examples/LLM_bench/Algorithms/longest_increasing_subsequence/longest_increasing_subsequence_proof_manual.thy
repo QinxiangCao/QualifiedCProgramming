@@ -101,23 +101,10 @@ lemma proof_of_lengthOfLIS_entail_wit_4_split_goal_1: "vc.lengthOfLIS_entail_wit
     by (rule lis_table_pure[OF lis_inner_progress_complete__inner_transitions[OF F]])
 qed
 
-lemma proof_of_lengthOfLIS_entail_wit_4_split_goal_2: "(\<forall> (l::(int list)) (numsSize_pre::int) (d_2::(int list)) (ans::int) (j::int) (i::int).
-      ((j >= i) \<longrightarrow>
-      (1 <= numsSize_pre) \<longrightarrow>
-      (numsSize_pre <= 100000) \<longrightarrow>
-      ((Zlength l) = numsSize_pre) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i < numsSize_pre) \<longrightarrow>
-      (0 <= j) \<longrightarrow>
-      (j <= i) \<longrightarrow>
-      (1 <= ans) \<longrightarrow>
-      (ans <= numsSize_pre) \<longrightarrow>
-      (LISBestSoFar l i ans) \<longrightarrow>
-      ((Zlength d_2) = (i + 1)) \<longrightarrow>
-      (\<forall> k_2::int. (((0 <= k_2) & (k_2 < (i + 1))) \<longrightarrow> ((1 <= (Znth k_2 d_2 0)) & ((Znth k_2 d_2 0) <= (k_2 + 1))))) \<longrightarrow>
-      (LISInnerProgress l d_2 i j) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < (i + 1))) \<longrightarrow> ((1 <= (Znth k d_2 0)) & ((Znth k d_2 0) <= (k + 1)))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_lengthOfLIS_entail_wit_4_split_goal_2: "vc.lengthOfLIS_entail_wit_4_split_goal_2"
   by auto
+*)
 
 lemma proof_of_lengthOfLIS_entail_wit_5_1_split_goal_1: "vc.lengthOfLIS_entail_wit_5_1_split_goal_1"
   proof (intro allI impI)
@@ -138,21 +125,10 @@ lemma proof_of_lengthOfLIS_entail_wit_5_1_split_goal_1: "vc.lengthOfLIS_entail_w
     using F H(1) unfolding LISBestSoFarFacts_def LISBestSoFar_def by auto
 qed
 
-lemma proof_of_lengthOfLIS_entail_wit_5_1_split_goal_2: "(\<forall> (l::(int list)) (numsSize_pre::int) (d_2::(int list)) (i::int) (ans::int).
-      (((Znth (i - 0) d_2 0) > ans) \<longrightarrow>
-      (1 <= numsSize_pre) \<longrightarrow>
-      (numsSize_pre <= 100000) \<longrightarrow>
-      ((Zlength l) = numsSize_pre) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i < numsSize_pre) \<longrightarrow>
-      (1 <= ans) \<longrightarrow>
-      (ans <= numsSize_pre) \<longrightarrow>
-      (LISBestSoFar l i ans) \<longrightarrow>
-      ((Zlength d_2) = (i + 1)) \<longrightarrow>
-      (\<forall> k_2::int. (((0 <= k_2) & (k_2 < (i + 1))) \<longrightarrow> ((1 <= (Znth k_2 d_2 0)) & ((Znth k_2 d_2 0) <= (k_2 + 1))))) \<longrightarrow>
-      (LISDPTablePrefix l d_2 (i + 1)) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < (i + 1))) \<longrightarrow> ((1 <= (Znth k d_2 0)) & ((Znth k d_2 0) <= (k + 1)))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_lengthOfLIS_entail_wit_5_1_split_goal_2: "vc.lengthOfLIS_entail_wit_5_1_split_goal_2"
   by auto
+*)
 
 lemma proof_of_lengthOfLIS_entail_wit_5_2_split_goal_1: "vc.lengthOfLIS_entail_wit_5_2_split_goal_1"
   proof (intro allI impI)
@@ -182,21 +158,10 @@ lemma proof_of_lengthOfLIS_entail_wit_5_2_split_goal_1: "vc.lengthOfLIS_entail_w
   qed
 qed
 
-lemma proof_of_lengthOfLIS_entail_wit_5_2_split_goal_2: "(\<forall> (l::(int list)) (numsSize_pre::int) (d_2::(int list)) (i::int) (ans::int).
-      (((Znth (i - 0) d_2 0) <= ans) \<longrightarrow>
-      (1 <= numsSize_pre) \<longrightarrow>
-      (numsSize_pre <= 100000) \<longrightarrow>
-      ((Zlength l) = numsSize_pre) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i < numsSize_pre) \<longrightarrow>
-      (1 <= ans) \<longrightarrow>
-      (ans <= numsSize_pre) \<longrightarrow>
-      (LISBestSoFar l i ans) \<longrightarrow>
-      ((Zlength d_2) = (i + 1)) \<longrightarrow>
-      (\<forall> k_2::int. (((0 <= k_2) & (k_2 < (i + 1))) \<longrightarrow> ((1 <= (Znth k_2 d_2 0)) & ((Znth k_2 d_2 0) <= (k_2 + 1))))) \<longrightarrow>
-      (LISDPTablePrefix l d_2 (i + 1)) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < (i + 1))) \<longrightarrow> ((1 <= (Znth k d_2 0)) & ((Znth k d_2 0) <= (k + 1)))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_lengthOfLIS_entail_wit_5_2_split_goal_2: "vc.lengthOfLIS_entail_wit_5_2_split_goal_2"
   by auto
+*)
 
 lemma proof_of_lengthOfLIS_entail_wit_6_split_goal_1: "vc.lengthOfLIS_entail_wit_6_split_goal_1"
   proof (intro allI impI)
@@ -208,7 +173,7 @@ lemma proof_of_lengthOfLIS_entail_wit_6_split_goal_1: "vc.lengthOfLIS_entail_wit
   have E: "i=n" using H(1,6) by linarith
   have P: "LISLength l ans" using H(2,4,12) E unfolding LISBestSoFar_def LISLength_def by auto
   show "DerivedNamesSig.derivable1 (DerivedNamesSig.sepcon FunAssertion.SL.join
-      (IntArray.seg (CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))) 0 i d) (IntArray.undef_seg (CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))) i 100000))
+      (IntArray.seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') 0 i d) (IntArray.undef_seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') i 100000))
       (DerivedNamesSig.coq_prop (LISLength l ans))"
     using P unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by auto
 qed
@@ -220,7 +185,7 @@ lemma proof_of_lengthOfLIS_entail_wit_6_split_goal_spatial: "vc.lengthOfLIS_enta
     "0 \<le> i" "i \<le> n" "1 \<le> ans" "ans \<le> n" "Zlength d = i"
     "\<forall>k. 0 \<le> k \<and> k < i \<longrightarrow> 1 \<le> Znth k d 0 \<and> Znth k d 0 \<le> k+1"
     "LISDPTablePrefix l d i" "LISBestSoFar l i ans"
-  let ?x = "CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))"
+  let ?x = "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"
   have W: "IntArray.seg ?x 0 i d \<subseteq> IntArray.undef_seg ?x 0 i"
     using IntArray.seg_to_undef_seg[of ?x 0 i d]
     unfolding DerivedNamesSig.derivable1_def by auto
@@ -378,112 +343,90 @@ lemma proof_of_lengthOfLIS_entail_wit_3_3 [longest_increasing_subsequence_goal_v
 lemma proof_of_lengthOfLIS_entail_wit_4 [longest_increasing_subsequence_goal_vc_proofs]: "vc.lengthOfLIS_entail_wit_4"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for l n d i j ans
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4 arg5
   proof -
-    note A0 = proof_of_lengthOfLIS_entail_wit_4_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=d], THEN spec[where x=i], THEN spec[where x=j], THEN spec[where x=ans]]
-    note A1 = mp[OF A0 H(1)]
-    note A2 = mp[OF A1 H(2)]
-    note A3 = mp[OF A2 H(3)]
-    note A4 = mp[OF A3 H(4)]
-    note A5 = mp[OF A4 H(5)]
-    note A6 = mp[OF A5 H(6)]
-    note A7 = mp[OF A6 H(7)]
-    note A8 = mp[OF A7 H(8)]
-    note A9 = mp[OF A8 H(9)]
-    note A10 = mp[OF A9 H(10)]
-    note A11 = mp[OF A10 H(11)]
-    note A12 = mp[OF A11 H(12)]
-    note A13 = mp[OF A12 H(13)]
-    note A14 = mp[OF A13 H(14)]
-    note B0 = proof_of_lengthOfLIS_entail_wit_4_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=d], THEN spec[where x=ans], THEN spec[where x=j], THEN spec[where x=i]]
-    note B1 = mp[OF B0 H(1)]
-    note B2 = mp[OF B1 H(2)]
-    note B3 = mp[OF B2 H(3)]
-    note B4 = mp[OF B3 H(4)]
-    note B5 = mp[OF B4 H(5)]
-    note B6 = mp[OF B5 H(6)]
-    note B7 = mp[OF B6 H(7)]
-    note B8 = mp[OF B7 H(8)]
-    note B9 = mp[OF B8 H(9)]
-    note B10 = mp[OF B9 H(10)]
-    note B11 = mp[OF B10 H(11)]
-    note B12 = mp[OF B11 H(12)]
-    note B13 = mp[OF B12 H(13)]
-    note B14 = mp[OF B13 H(14)]
-    show ?thesis using A14 B14
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
+    note S0 = proof_of_lengthOfLIS_entail_wit_4_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN spec[where x=arg5],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)],
+      THEN mp[OF _ H(14)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
 lemma proof_of_lengthOfLIS_entail_wit_5_1 [longest_increasing_subsequence_goal_vc_proofs]: "vc.lengthOfLIS_entail_wit_5_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for l n d i ans
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4
   proof -
-    note A0 = proof_of_lengthOfLIS_entail_wit_5_1_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=d], THEN spec[where x=i], THEN spec[where x=ans]]
-    note A1 = mp[OF A0 H(1)]
-    note A2 = mp[OF A1 H(2)]
-    note A3 = mp[OF A2 H(3)]
-    note A4 = mp[OF A3 H(4)]
-    note A5 = mp[OF A4 H(5)]
-    note A6 = mp[OF A5 H(6)]
-    note A7 = mp[OF A6 H(7)]
-    note A8 = mp[OF A7 H(8)]
-    note A9 = mp[OF A8 H(9)]
-    note A10 = mp[OF A9 H(10)]
-    note A11 = mp[OF A10 H(11)]
-    note A12 = mp[OF A11 H(12)]
-    note B0 = proof_of_lengthOfLIS_entail_wit_5_1_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=d], THEN spec[where x=i], THEN spec[where x=ans]]
-    note B1 = mp[OF B0 H(1)]
-    note B2 = mp[OF B1 H(2)]
-    note B3 = mp[OF B2 H(3)]
-    note B4 = mp[OF B3 H(4)]
-    note B5 = mp[OF B4 H(5)]
-    note B6 = mp[OF B5 H(6)]
-    note B7 = mp[OF B6 H(7)]
-    note B8 = mp[OF B7 H(8)]
-    note B9 = mp[OF B8 H(9)]
-    note B10 = mp[OF B9 H(10)]
-    note B11 = mp[OF B10 H(11)]
-    note B12 = mp[OF B11 H(12)]
-    show ?thesis using A12 B12
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
+    note S0 = proof_of_lengthOfLIS_entail_wit_5_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
 lemma proof_of_lengthOfLIS_entail_wit_5_2 [longest_increasing_subsequence_goal_vc_proofs]: "vc.lengthOfLIS_entail_wit_5_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for l n d i ans
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4
   proof -
-    note A0 = proof_of_lengthOfLIS_entail_wit_5_2_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=d], THEN spec[where x=i], THEN spec[where x=ans]]
-    note A1 = mp[OF A0 H(1)]
-    note A2 = mp[OF A1 H(2)]
-    note A3 = mp[OF A2 H(3)]
-    note A4 = mp[OF A3 H(4)]
-    note A5 = mp[OF A4 H(5)]
-    note A6 = mp[OF A5 H(6)]
-    note A7 = mp[OF A6 H(7)]
-    note A8 = mp[OF A7 H(8)]
-    note A9 = mp[OF A8 H(9)]
-    note A10 = mp[OF A9 H(10)]
-    note A11 = mp[OF A10 H(11)]
-    note A12 = mp[OF A11 H(12)]
-    note B0 = proof_of_lengthOfLIS_entail_wit_5_2_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=d], THEN spec[where x=i], THEN spec[where x=ans]]
-    note B1 = mp[OF B0 H(1)]
-    note B2 = mp[OF B1 H(2)]
-    note B3 = mp[OF B2 H(3)]
-    note B4 = mp[OF B3 H(4)]
-    note B5 = mp[OF B4 H(5)]
-    note B6 = mp[OF B5 H(6)]
-    note B7 = mp[OF B6 H(7)]
-    note B8 = mp[OF B7 H(8)]
-    note B9 = mp[OF B8 H(9)]
-    note B10 = mp[OF B9 H(10)]
-    note B11 = mp[OF B10 H(11)]
-    note B12 = mp[OF B11 H(12)]
-    show ?thesis using A12 B12
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
+    note S0 = proof_of_lengthOfLIS_entail_wit_5_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -526,3 +469,4 @@ lemma proof_of_lengthOfLIS_entail_wit_6 [longest_increasing_subsequence_goal_vc_
 end
 
 end
+

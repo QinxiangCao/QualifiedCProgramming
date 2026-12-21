@@ -14,7 +14,7 @@
 /* QCP_INSERT_BEGIN:shard03-P005-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P005_1900A_cover_in_water_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
 */
 

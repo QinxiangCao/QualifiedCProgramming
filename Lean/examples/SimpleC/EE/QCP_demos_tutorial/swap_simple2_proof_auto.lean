@@ -4,7 +4,13 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_tutorial.swap_simple2_proof_auto
 
-theorem proof_of_swap_int_pair_partial_solve_wit_1 : SimpleC.EE.QCP_demos_tutorial.swap_simple2_goal.swap_int_pair_partial_solve_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.QCP_demos_tutorial.swap_simple2_goal.swap_simple2_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_swap_int_pair_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_tutorial.swap_simple2_goal.swap_int_pair_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
 

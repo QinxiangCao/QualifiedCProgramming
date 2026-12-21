@@ -23,7 +23,7 @@
  * into verified helpers. A zero-length early return avoids pointer casts.
  */
 #include "memmove_loops.h"
-/*@ Extern Coq
+/*@ Extern
  (UCharArray::full : Z -> Z -> list Z -> Assertion)
  (UCharArray::undef_full : Z -> Z -> Assertion)
 */
@@ -109,12 +109,3 @@ void *memmove(void *dest, const void *src, unsigned long long n)
 }
 
 /* Lean stdlib goal-model support: source-linked definitions only. */
-/*@ Import Lean import SimpleC.stdlib.glibc.memmove_contract_lib */
-/*@ Import Lean import SimpleC.stdlib.glibc.memmove_lib */
-/*@ Import Lean import SimpleC.stdlib.glibc.memmove_model */
-/*@ Printing Lean Name mm_access := SimpleC.stdlib.glibc.memmove_lib.mm_access */
-/*@ Printing Lean Name mm_cells := SimpleC.stdlib.glibc.memmove_lib.mm_cells */
-/*@ Printing Lean Name mm_forward_ok := SimpleC.stdlib.glibc.memmove_contract_lib.mm_forward_ok */
-/*@ Printing Lean Name mm_memory := SimpleC.stdlib.glibc.memmove_model.mm_memory */
-/*@ Printing Lean Name mm_separated := SimpleC.stdlib.glibc.memmove_lib.mm_separated */
-/*@ Printing Lean Name mm_snapshot := SimpleC.stdlib.glibc.memmove_model.mm_snapshot */

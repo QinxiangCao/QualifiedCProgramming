@@ -1,42 +1,19 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.QCP_demos_human.eval_lib.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_human Require Import eval_c_program.
 From SimpleC.EE.QCP_demos_human Require Import eval_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import eval_strategy_proof.
-
-Module Specs.
-Module eval.
-Definition default : naive_C_Rules.Spec ([ * struct "expr";  * i32], i32)%ctype :=
-  fun F =>
-ALL (e0: expr),
-ALL (l: (@list Z)),
-HoareFun ([ * struct "expr";  * i32], i32)%ctype
-  (fun '((_ as e), (_ as var_value)) =>
-  (“ (safe_eval e0 l ) ”
-  &&  (store_expr e e0 )
-  **  (IntArray.full var_value 100 l )))
-  (fun '((_ as e), (_ as var_value)) retval =>
-  (“ (retval = (expr_eval (e0) (l))) ”
-  &&  (store_expr e e0 )
-  **  (IntArray.full var_value 100 l )))
-  F.
-End eval.
-End Specs.
-
-Module FnPtrSpec.
-Module eval.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "eval" ) ) Specs.eval.default.
-End eval.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_human Require Import eval_c_program_spec.
+Import eval_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_human.eval_lib.
+Local Open Scope sac_scope.
 
 (*----- Function eval -----*)
 
 Definition eval_safety_wit_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -48,7 +25,7 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_
 Definition eval_safety_wit_2 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 <> e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -60,7 +37,7 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_
 Definition eval_safety_wit_3 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 <> e_t)) (PreH3 : (1 <> e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -72,11 +49,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_
 Definition eval_safety_wit_4 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (2 = 2)) (PreH2 : (e0 = (EBinop (op) (e1) (e2)))) (PreH3 : (v = (BinOpID (op)))) (PreH4 : (safe_eval e0 l )) (PreH5 : (0 <> e_t)) (PreH6 : (1 <> e_t)) (PreH7 : (2 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -91,10 +68,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (1 <= INT_MAX) ”
@@ -107,10 +84,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (0 <= INT_MAX) ”
@@ -122,10 +99,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -136,11 +113,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 Definition eval_safety_wit_8 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v <> 11)) (PreH2 : (2 = 2)) (PreH3 : (e0 = (EBinop (op) (e1) (e2)))) (PreH4 : (v = (BinOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -154,10 +131,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -171,10 +148,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (1 <= INT_MAX) ”
@@ -187,10 +164,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (0 <= INT_MAX) ”
@@ -205,10 +182,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (0 <= INT_MAX) ”
@@ -224,10 +201,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval + retval_2 ) <= INT_MAX) ”
@@ -241,10 +218,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval + retval_2 ) <= INT_MAX) ”
@@ -259,10 +236,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval + retval_2 ) <= INT_MAX) ”
@@ -276,10 +253,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((INT_MIN) <= (retval + retval_2 )) ”
@@ -293,10 +270,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (1 <= INT_MAX) ”
@@ -312,10 +289,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval - retval_2 ) <= INT_MAX) ”
@@ -329,10 +306,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval - retval_2 ) <= INT_MAX) ”
@@ -347,10 +324,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval - retval_2 ) <= INT_MAX) ”
@@ -364,10 +341,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((INT_MIN) <= (retval - retval_2 )) ”
@@ -381,10 +358,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (2 <= INT_MAX) ”
@@ -400,10 +377,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval * retval_2 ) <= INT_MAX) ”
@@ -417,10 +394,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval * retval_2 ) <= INT_MAX) ”
@@ -435,10 +412,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval * retval_2 ) <= INT_MAX) ”
@@ -452,10 +429,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((INT_MIN) <= (retval * retval_2 )) ”
@@ -469,10 +446,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (3 <= INT_MAX) ”
@@ -488,10 +465,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval <> (INT_MIN)) \/ (retval_2 <> (-1))) ”
@@ -505,10 +482,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval <> (INT_MIN)) \/ (retval_2 <> (-1))) ”
@@ -523,10 +500,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval <> (INT_MIN)) \/ (retval_2 <> (-1))) ”
@@ -540,10 +517,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (retval_2 <> 0) ”
@@ -557,10 +534,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (4 <= INT_MAX) ”
@@ -576,10 +553,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval <> (INT_MIN)) \/ (retval_2 <> (-1))) ”
@@ -593,10 +570,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval <> (INT_MIN)) \/ (retval_2 <> (-1))) ”
@@ -611,10 +588,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ ((retval <> (INT_MIN)) \/ (retval_2 <> (-1))) ”
@@ -628,10 +605,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (retval_2 <> 0) ”
@@ -645,10 +622,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (5 <= INT_MAX) ”
@@ -663,10 +640,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (6 <= INT_MAX) ”
@@ -681,10 +658,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (7 <= INT_MAX) ”
@@ -699,10 +676,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (8 <= INT_MAX) ”
@@ -717,10 +694,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (9 <= INT_MAX) ”
@@ -735,10 +712,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (10 <= INT_MAX) ”
@@ -754,10 +731,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ False ”
@@ -770,10 +747,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ False ”
@@ -787,10 +764,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (store_expr v_2 e1 )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ False ”
@@ -799,7 +776,7 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 Definition eval_safety_wit_29 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 <> e_t)) (PreH3 : (1 <> e_t)) (PreH4 : (2 <> e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -811,9 +788,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_
 Definition eval_safety_wit_30 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z)  (PreH1 : (3 = 3)) (PreH2 : (e0 = (EUnop (op) (e1)))) (PreH3 : (v = (UnOpID (op)))) (PreH4 : (safe_eval e0 l )) (PreH5 : (0 <> e_t)) (PreH6 : (1 <> e_t)) (PreH7 : (2 <> e_t)) (PreH8 : (3 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -828,9 +805,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (retval <> (INT_MIN)) ”
@@ -840,9 +817,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (retval <> (INT_MIN)) ”
@@ -853,9 +830,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
   “ (retval <> (INT_MIN)) ”
@@ -865,7 +842,7 @@ Definition eval_safety_wit_32 :=
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 <> e_t)) (PreH3 : (1 <> e_t)) (PreH4 : (2 <> e_t)) (PreH5 : (3 <> e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -875,7 +852,7 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 <> e_t)) (PreH3 : (1 <> e_t)) (PreH4 : (2 <> e_t)) (PreH5 : (3 <> e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -886,7 +863,7 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_
 Definition eval_safety_wit_32_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 <> e_t)) (PreH3 : (1 <> e_t)) (PreH4 : (2 <> e_t)) (PreH5 : (3 <> e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -899,9 +876,9 @@ Definition eval_return_wit_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (retval = (expr_eval (e1) (l)))) (PreH2 : (v <> 1)) (PreH3 : (e0 = (EUnop (op) (e1)))) (PreH4 : (v = (UnOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 <> e_t)) (PreH9 : (3 = e_t)),
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   “ ((-retval) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -910,9 +887,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (retval = (expr_eval (e1) (l)))) (PreH6 : (v <> 1)) (PreH7 : (e0 = (EUnop (op) (e1)))) (PreH8 : (v = (UnOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 <> e_t)) (PreH13 : (3 = e_t)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   “ ((-retval) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -921,9 +898,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v
 Definition eval_return_wit_1_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (retval = (expr_eval (e1) (l)))) (PreH6 : (v <> 1)) (PreH7 : (e0 = (EUnop (op) (e1)))) (PreH8 : (v = (UnOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 <> e_t)) (PreH13 : (3 = e_t)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   “ ((-retval) = (expr_eval (e0) (l))) ”
 .
@@ -931,9 +908,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v
 Definition eval_return_wit_1_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (retval = (expr_eval (e1) (l)))) (PreH6 : (v <> 1)) (PreH7 : (e0 = (EUnop (op) (e1)))) (PreH8 : (v = (UnOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 <> e_t)) (PreH13 : (3 = e_t)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   (store_expr e e0 )
 .
@@ -943,9 +920,9 @@ Definition eval_return_wit_2 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = (expr_eval (e1) (l)))) (PreH3 : (v = 1)) (PreH4 : (e0 = (EUnop (op) (e1)))) (PreH5 : (v = (UnOpID (op)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 <> e_t)) (PreH8 : (1 <> e_t)) (PreH9 : (2 <> e_t)) (PreH10 : (3 = e_t)),
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -954,9 +931,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (retval <> 0)) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 1)) (PreH8 : (e0 = (EUnop (op) (e1)))) (PreH9 : (v = (UnOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 <> e_t)) (PreH14 : (3 = e_t)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -965,9 +942,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v
 Definition eval_return_wit_2_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (retval <> 0)) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 1)) (PreH8 : (e0 = (EUnop (op) (e1)))) (PreH9 : (v = (UnOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 <> e_t)) (PreH14 : (3 = e_t)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
 .
@@ -975,9 +952,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v
 Definition eval_return_wit_2_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (retval <> 0)) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 1)) (PreH8 : (e0 = (EUnop (op) (e1)))) (PreH9 : (v = (UnOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 <> e_t)) (PreH14 : (3 = e_t)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   (store_expr e e0 )
 .
@@ -987,9 +964,9 @@ Definition eval_return_wit_3 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = (expr_eval (e1) (l)))) (PreH3 : (v = 1)) (PreH4 : (e0 = (EUnop (op) (e1)))) (PreH5 : (v = (UnOpID (op)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 <> e_t)) (PreH8 : (1 <> e_t)) (PreH9 : (2 <> e_t)) (PreH10 : (3 = e_t)),
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -998,9 +975,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (retval = 0)) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 1)) (PreH8 : (e0 = (EUnop (op) (e1)))) (PreH9 : (v = (UnOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 <> e_t)) (PreH14 : (3 = e_t)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1009,9 +986,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v
 Definition eval_return_wit_3_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (retval = 0)) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 1)) (PreH8 : (e0 = (EUnop (op) (e1)))) (PreH9 : (v = (UnOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 <> e_t)) (PreH14 : (3 = e_t)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
 .
@@ -1019,9 +996,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v
 Definition eval_return_wit_3_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (retval = 0)) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 1)) (PreH8 : (e0 = (EUnop (op) (e1)))) (PreH9 : (v = (UnOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 <> e_t)) (PreH14 : (3 = e_t)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 |--
   (store_expr e e0 )
 .
@@ -1032,10 +1009,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1045,10 +1022,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 <> v)) (PreH26 : (10 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1058,10 +1035,10 @@ Definition eval_return_wit_4_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 <> v)) (PreH26 : (10 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
 .
@@ -1070,10 +1047,10 @@ Definition eval_return_wit_4_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 <> v)) (PreH26 : (10 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1084,10 +1061,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1097,10 +1074,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <> retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 <> v)) (PreH26 : (10 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1110,10 +1087,10 @@ Definition eval_return_wit_5_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <> retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 <> v)) (PreH26 : (10 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
 .
@@ -1122,10 +1099,10 @@ Definition eval_return_wit_5_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <> retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 <> v)) (PreH26 : (10 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1136,10 +1113,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1149,10 +1126,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <> retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1162,10 +1139,10 @@ Definition eval_return_wit_6_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <> retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
 .
@@ -1174,10 +1151,10 @@ Definition eval_return_wit_6_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <> retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1188,10 +1165,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1201,10 +1178,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1214,10 +1191,10 @@ Definition eval_return_wit_7_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
 .
@@ -1226,10 +1203,10 @@ Definition eval_return_wit_7_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 <> v)) (PreH25 : (9 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1240,10 +1217,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1253,10 +1230,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval < retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1266,10 +1243,10 @@ Definition eval_return_wit_8_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval < retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
 .
@@ -1278,10 +1255,10 @@ Definition eval_return_wit_8_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval < retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1292,10 +1269,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1305,10 +1282,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval >= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1318,10 +1295,10 @@ Definition eval_return_wit_9_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval >= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
 .
@@ -1330,10 +1307,10 @@ Definition eval_return_wit_9_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval >= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 <> v)) (PreH24 : (8 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1344,10 +1321,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1357,10 +1334,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval > retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1370,10 +1347,10 @@ Definition eval_return_wit_10_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval > retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
 .
@@ -1382,10 +1359,10 @@ Definition eval_return_wit_10_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval > retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1396,10 +1373,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1409,10 +1386,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1422,10 +1399,10 @@ Definition eval_return_wit_11_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
 .
@@ -1434,10 +1411,10 @@ Definition eval_return_wit_11_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 <> v)) (PreH23 : (7 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1448,10 +1425,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1461,10 +1438,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1474,10 +1451,10 @@ Definition eval_return_wit_12_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
 .
@@ -1486,10 +1463,10 @@ Definition eval_return_wit_12_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval <= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1500,10 +1477,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1513,10 +1490,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval > retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1526,10 +1503,10 @@ Definition eval_return_wit_13_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval > retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
 .
@@ -1538,10 +1515,10 @@ Definition eval_return_wit_13_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval > retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 <> v)) (PreH22 : (6 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1552,10 +1529,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1565,10 +1542,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval >= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1578,10 +1555,10 @@ Definition eval_return_wit_14_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval >= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
 .
@@ -1590,10 +1567,10 @@ Definition eval_return_wit_14_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval >= retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1604,10 +1581,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1617,10 +1594,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval < retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1630,10 +1607,10 @@ Definition eval_return_wit_15_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval < retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
 .
@@ -1642,10 +1619,10 @@ Definition eval_return_wit_15_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval < retval_2)) (PreH6 : (retval_2 = (expr_eval (e2) (l)))) (PreH7 : (retval = (expr_eval (e1) (l)))) (PreH8 : (v <> 12)) (PreH9 : (v <> 11)) (PreH10 : (e0 = (EBinop (op) (e1) (e2)))) (PreH11 : (v = (BinOpID (op)))) (PreH12 : (safe_eval e0 l )) (PreH13 : (0 <> e_t)) (PreH14 : (1 <> e_t)) (PreH15 : (2 = e_t)) (PreH16 : (0 <> v)) (PreH17 : (1 <> v)) (PreH18 : (2 <> v)) (PreH19 : (3 <> v)) (PreH20 : (4 <> v)) (PreH21 : (5 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1656,10 +1633,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval % ( retval_2 ) ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1669,10 +1646,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 <> v)) (PreH17 : (2 <> v)) (PreH18 : (3 <> v)) (PreH19 : (4 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval % ( retval_2 ) ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1682,10 +1659,10 @@ Definition eval_return_wit_16_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 <> v)) (PreH17 : (2 <> v)) (PreH18 : (3 <> v)) (PreH19 : (4 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval % ( retval_2 ) ) = (expr_eval (e0) (l))) ”
 .
@@ -1694,10 +1671,10 @@ Definition eval_return_wit_16_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 <> v)) (PreH17 : (2 <> v)) (PreH18 : (3 <> v)) (PreH19 : (4 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1708,10 +1685,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval ÷ retval_2 ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1721,10 +1698,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 <> v)) (PreH17 : (2 <> v)) (PreH18 : (3 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval ÷ retval_2 ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1734,10 +1711,10 @@ Definition eval_return_wit_17_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 <> v)) (PreH17 : (2 <> v)) (PreH18 : (3 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval ÷ retval_2 ) = (expr_eval (e0) (l))) ”
 .
@@ -1746,10 +1723,10 @@ Definition eval_return_wit_17_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 <> v)) (PreH17 : (2 <> v)) (PreH18 : (3 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1760,10 +1737,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval * retval_2 ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1773,10 +1750,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 <> v)) (PreH17 : (2 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval * retval_2 ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1786,10 +1763,10 @@ Definition eval_return_wit_18_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 <> v)) (PreH17 : (2 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval * retval_2 ) = (expr_eval (e0) (l))) ”
 .
@@ -1798,10 +1775,10 @@ Definition eval_return_wit_18_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 <> v)) (PreH17 : (2 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1812,10 +1789,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval - retval_2 ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1825,10 +1802,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval - retval_2 ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1838,10 +1815,10 @@ Definition eval_return_wit_19_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval - retval_2 ) = (expr_eval (e0) (l))) ”
 .
@@ -1850,10 +1827,10 @@ Definition eval_return_wit_19_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 <> v)) (PreH16 : (1 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1864,10 +1841,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval + retval_2 ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1877,10 +1854,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval + retval_2 ) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1890,10 +1867,10 @@ Definition eval_return_wit_20_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ ((retval + retval_2 ) = (expr_eval (e0) (l))) ”
 .
@@ -1902,10 +1879,10 @@ Definition eval_return_wit_20_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v <> 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (0 = v)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1916,10 +1893,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1929,10 +1906,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (retval = 0)) (PreH16 : (retval_2 = 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1942,10 +1919,10 @@ Definition eval_return_wit_21_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (retval = 0)) (PreH16 : (retval_2 = 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
 .
@@ -1954,10 +1931,10 @@ Definition eval_return_wit_21_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (retval = 0)) (PreH16 : (retval_2 = 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -1968,10 +1945,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1981,10 +1958,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (retval = 0)) (PreH16 : (retval_2 <> 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -1994,10 +1971,10 @@ Definition eval_return_wit_22_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (retval = 0)) (PreH16 : (retval_2 <> 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
 .
@@ -2006,10 +1983,10 @@ Definition eval_return_wit_22_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 12)) (PreH8 : (v <> 11)) (PreH9 : (e0 = (EBinop (op) (e1) (e2)))) (PreH10 : (v = (BinOpID (op)))) (PreH11 : (safe_eval e0 l )) (PreH12 : (0 <> e_t)) (PreH13 : (1 <> e_t)) (PreH14 : (2 = e_t)) (PreH15 : (retval = 0)) (PreH16 : (retval_2 <> 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -2019,10 +1996,10 @@ Definition eval_return_wit_23 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (retval = (expr_eval (e1) (l)))) (PreH2 : (v = 12)) (PreH3 : (v <> 11)) (PreH4 : (e0 = (EBinop (op) (e1) (e2)))) (PreH5 : (v = (BinOpID (op)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 <> e_t)) (PreH8 : (1 <> e_t)) (PreH9 : (2 = e_t)) (PreH10 : (retval <> 0)),
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   “ (1 = (expr_eval (e0) (l))) ”
@@ -2032,10 +2009,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = (expr_eval (e1) (l)))) (PreH6 : (v = 12)) (PreH7 : (v <> 11)) (PreH8 : (e0 = (EBinop (op) (e1) (e2)))) (PreH9 : (v = (BinOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 = e_t)) (PreH14 : (retval <> 0)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   “ (1 = (expr_eval (e0) (l))) ”
@@ -2045,10 +2022,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: bino
 Definition eval_return_wit_23_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = (expr_eval (e1) (l)))) (PreH6 : (v = 12)) (PreH7 : (v <> 11)) (PreH8 : (e0 = (EBinop (op) (e1) (e2)))) (PreH9 : (v = (BinOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 = e_t)) (PreH14 : (retval <> 0)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   “ (1 = (expr_eval (e0) (l))) ”
@@ -2057,10 +2034,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: bino
 Definition eval_return_wit_23_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = (expr_eval (e1) (l)))) (PreH6 : (v = 12)) (PreH7 : (v <> 11)) (PreH8 : (e0 = (EBinop (op) (e1) (e2)))) (PreH9 : (v = (BinOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 = e_t)) (PreH14 : (retval <> 0)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   (store_expr e e0 )
@@ -2071,10 +2048,10 @@ Definition eval_return_wit_24 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (retval = (expr_eval (e1) (l)))) (PreH2 : (v = 11)) (PreH3 : (e0 = (EBinop (op) (e1) (e2)))) (PreH4 : (v = (BinOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 = e_t)) (PreH9 : (retval = 0)),
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   “ (0 = (expr_eval (e0) (l))) ”
@@ -2084,10 +2061,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = (expr_eval (e1) (l)))) (PreH6 : (v = 11)) (PreH7 : (e0 = (EBinop (op) (e1) (e2)))) (PreH8 : (v = (BinOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 = e_t)) (PreH13 : (retval = 0)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   “ (0 = (expr_eval (e0) (l))) ”
@@ -2097,10 +2074,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: bino
 Definition eval_return_wit_24_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = (expr_eval (e1) (l)))) (PreH6 : (v = 11)) (PreH7 : (e0 = (EBinop (op) (e1) (e2)))) (PreH8 : (v = (BinOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 = e_t)) (PreH13 : (retval = 0)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   “ (0 = (expr_eval (e0) (l))) ”
@@ -2109,10 +2086,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: bino
 Definition eval_return_wit_24_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval = (expr_eval (e1) (l)))) (PreH6 : (v = 11)) (PreH7 : (e0 = (EBinop (op) (e1) (e2)))) (PreH8 : (v = (BinOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 = e_t)) (PreH13 : (retval = 0)),
   (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   (store_expr e e0 )
@@ -2124,10 +2101,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -2137,10 +2114,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 11)) (PreH8 : (e0 = (EBinop (op) (e1) (e2)))) (PreH9 : (v = (BinOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 = e_t)) (PreH14 : (retval <> 0)) (PreH15 : (retval_2 = 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -2150,10 +2127,10 @@ Definition eval_return_wit_25_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 11)) (PreH8 : (e0 = (EBinop (op) (e1) (e2)))) (PreH9 : (v = (BinOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 = e_t)) (PreH14 : (retval <> 0)) (PreH15 : (retval_2 = 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (0 = (expr_eval (e0) (l))) ”
 .
@@ -2162,10 +2139,10 @@ Definition eval_return_wit_25_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 11)) (PreH8 : (e0 = (EBinop (op) (e1) (e2)))) (PreH9 : (v = (BinOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 = e_t)) (PreH14 : (retval <> 0)) (PreH15 : (retval_2 = 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -2176,10 +2153,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -2189,10 +2166,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 11)) (PreH8 : (e0 = (EBinop (op) (e1) (e2)))) (PreH9 : (v = (BinOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 = e_t)) (PreH14 : (retval <> 0)) (PreH15 : (retval_2 <> 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -2202,10 +2179,10 @@ Definition eval_return_wit_26_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 11)) (PreH8 : (e0 = (EBinop (op) (e1) (e2)))) (PreH9 : (v = (BinOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 = e_t)) (PreH14 : (retval <> 0)) (PreH15 : (retval_2 <> 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   “ (1 = (expr_eval (e0) (l))) ”
 .
@@ -2214,10 +2191,10 @@ Definition eval_return_wit_26_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z) (retval_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (retval_2 = (expr_eval (e2) (l)))) (PreH6 : (retval = (expr_eval (e1) (l)))) (PreH7 : (v = 11)) (PreH8 : (e0 = (EBinop (op) (e1) (e2)))) (PreH9 : (v = (BinOpID (op)))) (PreH10 : (safe_eval e0 l )) (PreH11 : (0 <> e_t)) (PreH12 : (1 <> e_t)) (PreH13 : (2 = e_t)) (PreH14 : (retval <> 0)) (PreH15 : (retval_2 <> 0)),
   (store_expr v_3 e2 )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 |--
   (store_expr e e0 )
 .
@@ -2226,8 +2203,8 @@ Definition eval_return_wit_27 :=
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < 100)) (PreH3 : (e0 = (EVar (n)))) (PreH4 : (safe_eval e0 l )) (PreH5 : (0 <> e_t)) (PreH6 : (1 = e_t)),
   (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 1)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 1)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
 |--
   “ ((Znth n l 0) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -2235,8 +2212,8 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (n: Z)  (PreH1 :
 ) \/
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (n: Z)  (PreH1 : (n <= INT_MAX)) (PreH2 : (1 <= INT_MAX)) (PreH3 : (n >= INT_MIN)) (PreH4 : (1 >= INT_MIN)) (PreH5 : (0 <= n)) (PreH6 : (n < 100)) (PreH7 : (e0 = (EVar (n)))) (PreH8 : (safe_eval e0 l )) (PreH9 : (0 <> e_t)) (PreH10 : (1 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 1)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 1)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
 |--
   “ ((Znth n l 0) = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -2244,16 +2221,16 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (n: Z)  (PreH1 : (n <= INT_MAX)
 
 Definition eval_return_wit_27_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (n: Z)  (PreH1 : (n <= INT_MAX)) (PreH2 : (1 <= INT_MAX)) (PreH3 : (n >= INT_MIN)) (PreH4 : (1 >= INT_MIN)) (PreH5 : (0 <= n)) (PreH6 : (n < 100)) (PreH7 : (e0 = (EVar (n)))) (PreH8 : (safe_eval e0 l )) (PreH9 : (0 <> e_t)) (PreH10 : (1 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 1)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 1)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
 |--
   “ ((Znth n l 0) = (expr_eval (e0) (l))) ”
 .
 
 Definition eval_return_wit_27_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (n: Z)  (PreH1 : (n <= INT_MAX)) (PreH2 : (1 <= INT_MAX)) (PreH3 : (n >= INT_MIN)) (PreH4 : (1 >= INT_MIN)) (PreH5 : (0 <= n)) (PreH6 : (n < 100)) (PreH7 : (e0 = (EVar (n)))) (PreH8 : (safe_eval e0 l )) (PreH9 : (0 <> e_t)) (PreH10 : (1 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 1)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 1)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
 |--
   (store_expr e e0 )
 .
@@ -2261,8 +2238,8 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (n: Z)  (PreH1 : (n <= INT_MAX)
 Definition eval_return_wit_28 :=
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (n: Z)  (PreH1 : (0 = 0)) (PreH2 : (e0 = (EConst (n)))) (PreH3 : (safe_eval e0 l )) (PreH4 : (0 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 0)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 0)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
   **  (IntArray.full var_value 100 l )
 |--
   “ (n = (expr_eval (e0) (l))) ”
@@ -2271,8 +2248,8 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (n: Z)  (PreH1 :
 ) \/
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (n: Z)  (PreH1 : (n <= INT_MAX)) (PreH2 : (0 <= INT_MAX)) (PreH3 : (n >= INT_MIN)) (PreH4 : (0 >= INT_MIN)) (PreH5 : (e0 = (EConst (n)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 0)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 0)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
 |--
   “ (n = (expr_eval (e0) (l))) ”
   &&  (store_expr e e0 )
@@ -2280,16 +2257,16 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (n: Z)  (PreH1 : (n <= INT_MAX)
 
 Definition eval_return_wit_28_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (n: Z)  (PreH1 : (n <= INT_MAX)) (PreH2 : (0 <= INT_MAX)) (PreH3 : (n >= INT_MIN)) (PreH4 : (0 >= INT_MIN)) (PreH5 : (e0 = (EConst (n)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 0)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 0)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
 |--
   “ (n = (expr_eval (e0) (l))) ”
 .
 
 Definition eval_return_wit_28_split_goal_spatial :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (n: Z)  (PreH1 : (n <= INT_MAX)) (PreH2 : (0 <= INT_MAX)) (PreH3 : (n >= INT_MIN)) (PreH4 : (0 >= INT_MIN)) (PreH5 : (e0 = (EConst (n)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 0)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 0)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
 |--
   (store_expr e e0 )
 .
@@ -2306,21 +2283,21 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z)  (PreH1 : (safe_eval e0 l
 
 Definition eval_partial_solve_wit_2 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  (IntArray.full var_value 100 l )
 |--
   “ (0 = 0) ”
   &&  “ (safe_eval e0 l ) ”
   &&  “ (0 = e_t) ”
-  &&  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 0)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 0)
   **  (store_expr_aux e 0 e0 )
   **  (IntArray.full var_value 100 l )
 .
 
 Definition eval_partial_solve_wit_3 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 <> e_t)) (PreH3 : (1 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  (IntArray.full var_value 100 l )
 |--
@@ -2329,15 +2306,15 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_
   &&  “ (safe_eval e0 l ) ”
   &&  “ (0 <> e_t) ”
   &&  “ (1 = e_t) ”
-  &&  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 1)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 1)
   **  (store_expr_aux e 1 e0 )
   **  (IntArray.full var_value 100 l )
 .
 
 Definition eval_partial_solve_wit_4 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (n: Z)  (PreH1 : (0 <= n)) (PreH2 : (n < 100)) (PreH3 : (1 = 1)) (PreH4 : (e0 = (EVar (n)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 1)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 1)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
   **  (IntArray.full var_value 100 l )
 |--
   “ (0 <= n) ”
@@ -2348,13 +2325,13 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (n: Z)  (PreH1 :
   &&  “ (1 = e_t) ”
   &&  (((var_value + (n * sizeof(INT)))) # Int  |-> (Znth n l 0))
   **  (IntArray.missing_i var_value n 0 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 1)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 1)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
 .
 
 Definition eval_partial_solve_wit_5 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 <> e_t)) (PreH3 : (1 <> e_t)) (PreH4 : (2 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  (IntArray.full var_value 100 l )
 |--
@@ -2363,7 +2340,7 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_
   &&  “ (0 <> e_t) ”
   &&  “ (1 <> e_t) ”
   &&  “ (2 = e_t) ”
-  &&  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
   **  (store_expr_aux e 2 e0 )
   **  (IntArray.full var_value 100 l )
 .
@@ -2372,11 +2349,11 @@ Definition eval_partial_solve_wit_6_pure :=
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v = 11)) (PreH2 : (2 = 2)) (PreH3 : (e0 = (EBinop (op) (e1) (e2)))) (PreH4 : (v = (BinOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2386,11 +2363,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (v = 11)) (PreH6 : (e0 = (EBinop (op) (e1) (e2)))) (PreH7 : (v = (BinOpID (op)))) (PreH8 : (safe_eval e0 l )) (PreH9 : (0 <> e_t)) (PreH10 : (1 <> e_t)) (PreH11 : (2 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2401,11 +2378,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 Definition eval_partial_solve_wit_6_pure_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (v = 11)) (PreH6 : (e0 = (EBinop (op) (e1) (e2)))) (PreH7 : (v = (BinOpID (op)))) (PreH8 : (safe_eval e0 l )) (PreH9 : (0 <> e_t)) (PreH10 : (1 <> e_t)) (PreH11 : (2 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2415,11 +2392,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 
 Definition eval_partial_solve_wit_6_aux :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v = 11)) (PreH2 : (2 = 2)) (PreH3 : (e0 = (EBinop (op) (e1) (e2)))) (PreH4 : (v = (BinOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
 |--
@@ -2433,10 +2410,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   &&  “ (2 = e_t) ”
   &&  (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 .
 
@@ -2448,10 +2425,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -2462,10 +2439,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -2477,10 +2454,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -2491,10 +2468,10 @@ Definition eval_partial_solve_wit_7_aux :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (retval = (expr_eval (e1) (l)))) (PreH2 : (v = 11)) (PreH3 : (e0 = (EBinop (op) (e1) (e2)))) (PreH4 : (v = (BinOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 = e_t)) (PreH9 : (retval <> 0)),
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   “ (safe_eval e2 l ) ”
@@ -2510,10 +2487,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   &&  (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 .
 
 Definition eval_partial_solve_wit_7 := eval_partial_solve_wit_7_pure -> eval_partial_solve_wit_7_aux.
@@ -2522,11 +2499,11 @@ Definition eval_partial_solve_wit_8_pure :=
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v = 12)) (PreH2 : (v <> 11)) (PreH3 : (2 = 2)) (PreH4 : (e0 = (EBinop (op) (e1) (e2)))) (PreH5 : (v = (BinOpID (op)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 <> e_t)) (PreH8 : (1 <> e_t)) (PreH9 : (2 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2536,11 +2513,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (v = 12)) (PreH6 : (v <> 11)) (PreH7 : (e0 = (EBinop (op) (e1) (e2)))) (PreH8 : (v = (BinOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2551,11 +2528,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 Definition eval_partial_solve_wit_8_pure_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (v = 12)) (PreH6 : (v <> 11)) (PreH7 : (e0 = (EBinop (op) (e1) (e2)))) (PreH8 : (v = (BinOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2565,11 +2542,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 
 Definition eval_partial_solve_wit_8_aux :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v = 12)) (PreH2 : (v <> 11)) (PreH3 : (2 = 2)) (PreH4 : (e0 = (EBinop (op) (e1) (e2)))) (PreH5 : (v = (BinOpID (op)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 <> e_t)) (PreH8 : (1 <> e_t)) (PreH9 : (2 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
 |--
@@ -2584,10 +2561,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   &&  “ (2 = e_t) ”
   &&  (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 .
 
@@ -2599,10 +2576,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -2613,10 +2590,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -2628,10 +2605,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -2642,10 +2619,10 @@ Definition eval_partial_solve_wit_9_aux :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (retval = (expr_eval (e1) (l)))) (PreH2 : (v = 12)) (PreH3 : (v <> 11)) (PreH4 : (e0 = (EBinop (op) (e1) (e2)))) (PreH5 : (v = (BinOpID (op)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 <> e_t)) (PreH8 : (1 <> e_t)) (PreH9 : (2 = e_t)) (PreH10 : (retval = 0)),
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   “ (safe_eval e2 l ) ”
@@ -2662,10 +2639,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   &&  (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 .
 
 Definition eval_partial_solve_wit_9 := eval_partial_solve_wit_9_pure -> eval_partial_solve_wit_9_aux.
@@ -2675,11 +2652,11 @@ Definition eval_partial_solve_wit_10_pure :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v <> 12)) (PreH2 : (v <> 11)) (PreH3 : (2 = 2)) (PreH4 : (e0 = (EBinop (op) (e1) (e2)))) (PreH5 : (v = (BinOpID (op)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 <> e_t)) (PreH8 : (1 <> e_t)) (PreH9 : (2 = e_t)),
   ((( &( "left_val" ) )) # Int  |->_)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2690,11 +2667,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (v <> 12)) (PreH6 : (v <> 11)) (PreH7 : (e0 = (EBinop (op) (e1) (e2)))) (PreH8 : (v = (BinOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 = e_t)),
   ((( &( "left_val" ) )) # Int  |->_)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2706,11 +2683,11 @@ Definition eval_partial_solve_wit_10_pure_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (2 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (2 >= INT_MIN)) (PreH5 : (v <> 12)) (PreH6 : (v <> 11)) (PreH7 : (e0 = (EBinop (op) (e1) (e2)))) (PreH8 : (v = (BinOpID (op)))) (PreH9 : (safe_eval e0 l )) (PreH10 : (0 <> e_t)) (PreH11 : (1 <> e_t)) (PreH12 : (2 = e_t)),
   ((( &( "left_val" ) )) # Int  |->_)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2720,11 +2697,11 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
 
 Definition eval_partial_solve_wit_10_aux :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z)  (PreH1 : (v <> 12)) (PreH2 : (v <> 11)) (PreH3 : (2 = 2)) (PreH4 : (e0 = (EBinop (op) (e1) (e2)))) (PreH5 : (v = (BinOpID (op)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 <> e_t)) (PreH8 : (1 <> e_t)) (PreH9 : (2 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
 |--
@@ -2739,10 +2716,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   &&  “ (2 = e_t) ”
   &&  (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 .
 
@@ -2756,10 +2733,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (IntArray.full var_value 100 l )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -2772,10 +2749,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (IntArray.full var_value 100 l )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -2789,10 +2766,10 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   **  (IntArray.full var_value 100 l )
   **  ((( &( "left_val" ) )) # Int  |-> retval)
   **  ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
 |--
@@ -2803,10 +2780,10 @@ Definition eval_partial_solve_wit_11_aux :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: expr) (op: binop) (v: Z) (v_2: Z) (v_3: Z) (retval: Z)  (PreH1 : (retval = (expr_eval (e1) (l)))) (PreH2 : (v <> 12)) (PreH3 : (v <> 11)) (PreH4 : (e0 = (EBinop (op) (e1) (e2)))) (PreH5 : (v = (BinOpID (op)))) (PreH6 : (safe_eval e0 l )) (PreH7 : (0 <> e_t)) (PreH8 : (1 <> e_t)) (PreH9 : (2 = e_t)),
   (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 |--
   “ (safe_eval e2 l ) ”
@@ -2822,17 +2799,17 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (e1: expr) (e2: 
   &&  (store_expr v_3 e2 )
   **  (IntArray.full var_value 100 l )
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
 .
 
 Definition eval_partial_solve_wit_11 := eval_partial_solve_wit_11_pure -> eval_partial_solve_wit_11_aux.
 
 Definition eval_partial_solve_wit_12 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_eval e0 l )) (PreH2 : (0 <> e_t)) (PreH3 : (1 <> e_t)) (PreH4 : (2 <> e_t)) (PreH5 : (3 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  (IntArray.full var_value 100 l )
 |--
@@ -2842,7 +2819,7 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z)  (PreH1 : (safe_
   &&  “ (1 <> e_t) ”
   &&  “ (2 <> e_t) ”
   &&  “ (3 = e_t) ”
-  &&  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
   **  (store_expr_aux e 3 e0 )
   **  (IntArray.full var_value 100 l )
 .
@@ -2851,9 +2828,9 @@ Definition eval_partial_solve_wit_13_pure :=
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z)  (PreH1 : (v = 1)) (PreH2 : (3 = 3)) (PreH3 : (e0 = (EUnop (op) (e1)))) (PreH4 : (v = (UnOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 <> e_t)) (PreH9 : (3 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2863,9 +2840,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (v = 1)) (PreH6 : (e0 = (EUnop (op) (e1)))) (PreH7 : (v = (UnOpID (op)))) (PreH8 : (safe_eval e0 l )) (PreH9 : (0 <> e_t)) (PreH10 : (1 <> e_t)) (PreH11 : (2 <> e_t)) (PreH12 : (3 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2876,9 +2853,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
 Definition eval_partial_solve_wit_13_pure_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (v = 1)) (PreH6 : (e0 = (EUnop (op) (e1)))) (PreH7 : (v = (UnOpID (op)))) (PreH8 : (safe_eval e0 l )) (PreH9 : (0 <> e_t)) (PreH10 : (1 <> e_t)) (PreH11 : (2 <> e_t)) (PreH12 : (3 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2888,9 +2865,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
 
 Definition eval_partial_solve_wit_13_aux :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z)  (PreH1 : (v = 1)) (PreH2 : (3 = 3)) (PreH3 : (e0 = (EUnop (op) (e1)))) (PreH4 : (v = (UnOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 <> e_t)) (PreH9 : (3 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
 |--
@@ -2905,9 +2882,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
   &&  “ (3 = e_t) ”
   &&  (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 .
 
 Definition eval_partial_solve_wit_13 := eval_partial_solve_wit_13_pure -> eval_partial_solve_wit_13_aux.
@@ -2916,9 +2893,9 @@ Definition eval_partial_solve_wit_14_pure :=
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z)  (PreH1 : (v <> 1)) (PreH2 : (3 = 3)) (PreH3 : (e0 = (EUnop (op) (e1)))) (PreH4 : (v = (UnOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 <> e_t)) (PreH9 : (3 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2928,9 +2905,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (v <> 1)) (PreH6 : (e0 = (EUnop (op) (e1)))) (PreH7 : (v = (UnOpID (op)))) (PreH8 : (safe_eval e0 l )) (PreH9 : (0 <> e_t)) (PreH10 : (1 <> e_t)) (PreH11 : (2 <> e_t)) (PreH12 : (3 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2941,9 +2918,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
 Definition eval_partial_solve_wit_14_pure_split_goal_1 :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (3 <= INT_MAX)) (PreH3 : (v >= INT_MIN)) (PreH4 : (3 >= INT_MIN)) (PreH5 : (v <> 1)) (PreH6 : (e0 = (EUnop (op) (e1)))) (PreH7 : (v = (UnOpID (op)))) (PreH8 : (safe_eval e0 l )) (PreH9 : (0 <> e_t)) (PreH10 : (1 <> e_t)) (PreH11 : (2 <> e_t)) (PreH12 : (3 = e_t)),
   ((( &( "e" ) )) # Ptr  |-> e)
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
   **  ((( &( "var_value" ) )) # Ptr  |-> var_value)
   **  (IntArray.full var_value 100 l )
@@ -2953,9 +2930,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
 
 Definition eval_partial_solve_wit_14_aux :=
 forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: expr) (v: Z) (v_2: Z)  (PreH1 : (v <> 1)) (PreH2 : (3 = 3)) (PreH3 : (e0 = (EUnop (op) (e1)))) (PreH4 : (v = (UnOpID (op)))) (PreH5 : (safe_eval e0 l )) (PreH6 : (0 <> e_t)) (PreH7 : (1 <> e_t)) (PreH8 : (2 <> e_t)) (PreH9 : (3 = e_t)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
 |--
@@ -2970,9 +2947,9 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (var_value: Z) (e_t: Z) (op: unop) (e1: 
   &&  “ (3 = e_t) ”
   &&  (store_expr v_2 e1 )
   **  (IntArray.full var_value 100 l )
-  **  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> 3)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> 3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
 .
 
 Definition eval_partial_solve_wit_14 := eval_partial_solve_wit_14_pure -> eval_partial_solve_wit_14_aux.
@@ -2983,7 +2960,7 @@ forall (e0: expr) (e: Z) ,
   (store_expr e e0 )
 |--
   EX (e_t: Z) ,
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
 ) \/
 (
@@ -2991,21 +2968,21 @@ forall (e0: expr) (e: Z) ,
   (store_expr e e0 )
 |--
   EX (e_t: Z) ,
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
 ).
 
 Definition eval_which_implies_wit_2 :=
 (
 forall (e0: expr) (e: Z) (e_t: Z)  (PreH1 : (e_t = 0)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
 |--
   EX (n: Z) ,
   “ (e_t = 0) ”
   &&  “ (e0 = (EConst (n))) ”
-  &&  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
 ) \/
 (
 forall (e0: expr) (e: Z) (e_t: Z)  (PreH1 : (e_t = 0)),
@@ -3014,13 +2991,13 @@ forall (e0: expr) (e: Z) (e_t: Z)  (PreH1 : (e_t = 0)),
   EX (n: Z) ,
   “ (e_t = 0) ”
   &&  “ (e0 = (EConst (n))) ”
-  &&  ((&((e)  # "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int  |-> n)
 ).
 
 Definition eval_which_implies_wit_3 :=
 (
 forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (var_value: Z)  (PreH1 : (e_t = 1)) (PreH2 : (safe_eval e0 l )),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
   **  (IntArray.full var_value 100 l )
 |--
@@ -3029,8 +3006,8 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z) (var_value: Z)  (PreH1 : (e_t =
   &&  “ (n < 100) ”
   &&  “ (e_t = 1) ”
   &&  “ (e0 = (EVar (n))) ”
-  &&  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
   **  (IntArray.full var_value 100 l )
 ) \/
 (
@@ -3042,24 +3019,24 @@ forall (e0: expr) (l: (@list Z)) (e: Z) (e_t: Z)  (PreH1 : (e_t = 1)) (PreH2 : (
   &&  “ (n < 100) ”
   &&  “ (e_t = 1) ”
   &&  “ (e0 = (EVar (n))) ”
-  &&  ((&((e)  # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int  |-> n)
 ).
 
 Definition eval_which_implies_wit_4 :=
 (
 forall (e0: expr) (e: Z) (e_t: Z)  (PreH1 : (e_t = 2)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
 |--
   EX (e1: expr)  (e2: expr)  (op: binop)  (v: Z)  (v_2: Z)  (v_3: Z) ,
   “ (e_t = 2) ”
   &&  “ (e0 = (EBinop (op) (e1) (e2))) ”
   &&  “ (v = (BinOpID (op))) ”
-  &&  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_3)
   **  (store_expr v_3 e2 )
 ) \/
 (
@@ -3069,26 +3046,26 @@ forall (e0: expr) (e: Z) (e_t: Z)  (PreH1 : (e_t = 2)),
   EX (e1: expr)  (e2: expr)  (op: binop)  (v: Z)  (v_2: Z) ,
   “ (e_t = 2) ”
   &&  “ (e0 = (EBinop (op) (e1) (e2))) ”
-  &&  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> (BinOpID (op)))
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int  |-> (BinOpID (op)))
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr  |-> v)
   **  (store_expr v e1 )
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_2)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr  |-> v_2)
   **  (store_expr v_2 e2 )
 ).
 
 Definition eval_which_implies_wit_5 :=
 (
 forall (e0: expr) (e: Z) (e_t: Z)  (PreH1 : (e_t = 3)),
-  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
+  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
   **  (store_expr_aux e e_t e0 )
 |--
   EX (op: unop)  (e1: expr)  (v: Z)  (v_2: Z) ,
   “ (e_t = 3) ”
   &&  “ (e0 = (EUnop (op) (e1))) ”
   &&  “ (v = (UnOpID (op))) ”
-  &&  ((&((e)  # "expr" ->ₛ "t")) # Int  |-> e_t)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "t")) # Int  |-> e_t)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> v)
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v_2)
   **  (store_expr v_2 e1 )
 ) \/
 (
@@ -3098,8 +3075,8 @@ forall (e0: expr) (e: Z) (e_t: Z)  (PreH1 : (e_t = 3)),
   EX (op: unop)  (e1: expr)  (v: Z) ,
   “ (e_t = 3) ”
   &&  “ (e0 = (EUnop (op) (e1))) ”
-  &&  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> (UnOpID (op)))
-  **  ((&((e)  # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v)
+  &&  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "op")) # Int  |-> (UnOpID (op)))
+  **  ((&(((RE_const (e) (FET_struct "expr"))) ->ₛ "d" .ₛ "UNOP" .ₛ "arg")) # Ptr  |-> v)
   **  (store_expr v e1 )
 ).
 

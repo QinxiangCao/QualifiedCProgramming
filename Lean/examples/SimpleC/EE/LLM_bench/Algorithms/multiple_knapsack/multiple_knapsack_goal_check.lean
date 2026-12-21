@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_go
 open SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_proof_auto
 open SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_goal.VC_Correct (programVariables := programVariables) where
   proof_of_multipleKnapsack_safety_wit_1 := SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_proof_auto.proof_of_multipleKnapsack_safety_wit_1
   proof_of_multipleKnapsack_safety_wit_2 := SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_proof_auto.proof_of_multipleKnapsack_safety_wit_2
   proof_of_multipleKnapsack_safety_wit_3 := SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_proof_auto.proof_of_multipleKnapsack_safety_wit_3

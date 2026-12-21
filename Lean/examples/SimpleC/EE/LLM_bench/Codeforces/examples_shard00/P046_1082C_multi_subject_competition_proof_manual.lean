@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_safety_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
 forall (__default : (Int × Int)),
@@ -63,6 +66,7 @@ theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   constructor <;> change _≤_ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_17 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
 forall (__default : (Int × Int)),
@@ -108,50 +112,6 @@ theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples
   have ht:=H25 (j+1-i) (by omega)
   constructor <;> change _≤_ <;> omega
 
-private noncomputable def canonical_solver_entail_wit_1 : Prop :=
-  (
-forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (retval : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (Permutation students sorted)) (PreH2 : (CandidatesSorted sorted)) (PreH3 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH4 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((Znth (2 * i) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth i sorted __default)))) ∧ ((Znth ((2 * i) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth i sorted __default))))))) (PreH6 : (retval ≠ (0 : Int))) (PreH7 : (1 <= ((@Zlength (Int × Int)) (students)))) (PreH8 : (((@Zlength (Int × Int)) (students)) <= 100000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100000)) (PreH11 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i students __default)))) ∧ (((@Prod.fst Int Int) ((Znth i students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth i students __default)))) ∧ (((@Prod.snd Int Int) ((Znth i students __default))) <= 10000))))) (PreH12 : (n = ((@Zlength (Int × Int)) (students)))) (PreH13 : (((@Zlength Int) (raw)) = (2 * n))) (PreH14 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((Znth (2 * i) raw (0 : Int)) = ((@Prod.fst Int Int) ((Znth i students __default)))) ∧ ((Znth ((2 * i) + 1) raw (0 : Int)) = ((@Prod.snd Int Int) ((Znth i students __default))))))) ,
-  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted)
-  ** (naive_C_Rules.Int64Array.full retval (n + 1) ((@repeat_Z Int) ((0 : Int)) ((n + 1))))
-|--
-  EX sorted_2 : (List (Int × Int)), EX raw_sorted_2 : (List Int), EX totals : (List Int),
-  “ (retval ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength (Int × Int)) (students))) ” &&
-  “ (((@Zlength Int) (raw)) = (2 * n)) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 100000) ” &&
-  “ (1 <= m) ” &&
-  “ (m <= 100000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ (Permutation students sorted_2) ” &&
-  “ (CandidatesSorted sorted_2) ” &&
-  “ (((@Zlength (Int × Int)) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (raw_sorted_2)) = (2 * n)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted_2 (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted_2 (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted_2 __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted_2 __default))) <= 10000)))) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= n) ” &&
-  “ (CompetitionOuterState sorted_2 (0 : Int) totals) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= ((0 : Int) * 10000)))) ”
-  &&  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted_2)
-  ** (naive_C_Rules.Int64Array.full retval (n + 1) totals)
-) ∨
-(
-forall (students : (List (Int × Int))) (raw : (List Int)) (n : Int) (m : Int) (retval : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (Permutation students sorted)) (PreH2 : (CandidatesSorted sorted)) (PreH3 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH4 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((Znth (2 * i) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth i sorted __default)))) ∧ ((Znth ((2 * i) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth i sorted __default))))))) (PreH6 : (retval ≠ (0 : Int))) (PreH7 : (1 <= ((@Zlength (Int × Int)) (students)))) (PreH8 : (((@Zlength (Int × Int)) (students)) <= 100000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100000)) (PreH11 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i students __default)))) ∧ (((@Prod.fst Int Int) ((Znth i students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth i students __default)))) ∧ (((@Prod.snd Int Int) ((Znth i students __default))) <= 10000))))) (PreH12 : (n = ((@Zlength (Int × Int)) (students)))) (PreH13 : (((@Zlength Int) (raw)) = (2 * n))) (PreH14 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((Znth (2 * i) raw (0 : Int)) = ((@Prod.fst Int Int) ((Znth i students __default)))) ∧ ((Znth ((2 * i) + 1) raw (0 : Int)) = ((@Prod.snd Int Int) ((Znth i students __default))))))) ,
-  TT && emp 
-|--
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k <= ((@Zlength (Int × Int)) (sorted)))) -> (((0 : Int) <= (Znth k ((@repeat_Z Int) ((0 : Int)) ((((@Zlength (Int × Int)) (sorted)) + 1))) (0 : Int))) ∧ ((Znth k ((@repeat_Z Int) ((0 : Int)) ((((@Zlength (Int × Int)) (sorted)) + 1))) (0 : Int)) <= ((0 : Int) * 10000)))) ” &&
-  “ (CompetitionOuterState sorted (0 : Int) ((@repeat_Z Int) ((0 : Int)) ((n + 1)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (sorted)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (sorted)))) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default)))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (sorted)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_1
   left
@@ -186,56 +146,6 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   Exists sorted raw_sorted (repeat_Z (0 : Int) (n+1))
   entailer!
 
-private noncomputable def canonical_solver_entail_wit_2 : Prop :=
-  (
-forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (i < n)) (PreH2 : (total ≠ (0 : Int))) (PreH3 : (n = ((@Zlength (Int × Int)) (students)))) (PreH4 : (((@Zlength Int) (raw)) = (2 * n))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH10 : (Permutation students sorted)) (PreH11 : (CandidatesSorted sorted)) (PreH12 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH13 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (CompetitionOuterState sorted i totals)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (i * 10000))))) ,
-  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals)
-|--
-  EX sorted_2 : (List (Int × Int)), EX raw_sorted_2 : (List Int), EX totals_2 : (List Int),
-  “ (total ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength (Int × Int)) (students))) ” &&
-  “ (((@Zlength Int) (raw)) = (2 * n)) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 100000) ” &&
-  “ (1 <= m) ” &&
-  “ (m <= 100000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ (Permutation students sorted_2) ” &&
-  “ (CandidatesSorted sorted_2) ” &&
-  “ (((@Zlength (Int × Int)) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (raw_sorted_2)) = (2 * n)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted_2 (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted_2 (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted_2 __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted_2 __default))) <= 10000)))) ” &&
-  “ ((0 : Int) <= i) ” &&
-  “ (i < n) ” &&
-  “ (i <= i) ” &&
-  “ (i <= n) ” &&
-  “ (((-10000) * (i - i)) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= (10000 * (i - i))) ” &&
-  “ (CompetitionInnerState sorted_2 i i (0 : Int) totals_2) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals_2 (0 : Int))) ∧ ((Znth k totals_2 (0 : Int)) <= (i * 10000)))) ” &&
-  “ forall (k : Int), ((((i - i) < k) ∧ (k <= n)) -> ((Znth k totals_2 (0 : Int)) <= (i * 10000))) ”
-  &&  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted_2)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals_2)
-) ∨
-(
-forall (students : (List (Int × Int))) (raw : (List Int)) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (i < n)) (PreH2 : (total ≠ (0 : Int))) (PreH3 : (n = ((@Zlength (Int × Int)) (students)))) (PreH4 : (((@Zlength Int) (raw)) = (2 * n))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH10 : (Permutation students sorted)) (PreH11 : (CandidatesSorted sorted)) (PreH12 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH13 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (CompetitionOuterState sorted i totals)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (i * 10000))))) ,
-  TT && emp 
-|--
-  “ forall (k : Int), ((((i - i) < k) ∧ (k <= ((@Zlength (Int × Int)) (students)))) -> ((Znth k totals (0 : Int)) <= (i * 10000))) ” &&
-  “ (CompetitionInnerState students i i (0 : Int) totals) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k students __default)))))) ” &&
-  “ (CandidatesSorted students) ” &&
-  “ (Permutation students students) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_2 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_2
   left
@@ -262,59 +172,6 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   rcases hPure with ⟨hPure0, hPure1, hPure2, hPure3, hPure4, hPure5, hPure6, hPure7, hPure8, hPure9, hPure10⟩
   Exists sorted raw_sorted totals
   entailer!
-
-private noncomputable def canonical_solver_entail_wit_3_1 : Prop :=
-  (
-forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) > (0 : Int))) (PreH2 : ((Znth (2 * j) raw_sorted (0 : Int)) = (Znth (2 * i) raw_sorted (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (total ≠ (0 : Int))) (PreH5 : (n = ((@Zlength (Int × Int)) (students)))) (PreH6 : (((@Zlength Int) (raw)) = (2 * n))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH12 : (Permutation students sorted)) (PreH13 : (CandidatesSorted sorted)) (PreH14 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH15 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i < n)) (PreH20 : (i <= j)) (PreH21 : (j <= n)) (PreH22 : (((-10000) * (j - i)) <= «prefix»)) (PreH23 : («prefix» <= (10000 * (j - i)))) (PreH24 : (CompetitionInnerState sorted i j «prefix» totals)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (j * 10000))))) (PreH26 : forall (k : Int), ((((j - i) < k) ∧ (k <= n)) -> ((Znth k totals (0 : Int)) <= (i * 10000)))) ,
-  (naive_C_Rules.Int64Array.full total (n + 1) ((@replace_Znth Int) (((j + 1) - i)) (((Znth ((j + 1) - i) totals (0 : Int)) + («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))))) (totals)))
-  ** (naive_C_Rules.IntArray.full a (2 * n) raw_sorted)
-|--
-  EX sorted_2 : (List (Int × Int)), EX raw_sorted_2 : (List Int), EX totals_2 : (List Int),
-  “ (total ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength (Int × Int)) (students))) ” &&
-  “ (((@Zlength Int) (raw)) = (2 * n)) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 100000) ” &&
-  “ (1 <= m) ” &&
-  “ (m <= 100000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ (Permutation students sorted_2) ” &&
-  “ (CandidatesSorted sorted_2) ” &&
-  “ (((@Zlength (Int × Int)) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (raw_sorted_2)) = (2 * n)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted_2 (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted_2 (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted_2 __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted_2 __default))) <= 10000)))) ” &&
-  “ ((0 : Int) <= i) ” &&
-  “ (i < n) ” &&
-  “ (i <= (j + 1)) ” &&
-  “ ((j + 1) <= n) ” &&
-  “ (((-10000) * ((j + 1) - i)) <= («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int)))) ” &&
-  “ ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) <= (10000 * ((j + 1) - i))) ” &&
-  “ (CompetitionInnerState sorted_2 i (j + 1) («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) totals_2) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals_2 (0 : Int))) ∧ ((Znth k totals_2 (0 : Int)) <= ((j + 1) * 10000)))) ” &&
-  “ forall (k : Int), (((((j + 1) - i) < k) ∧ (k <= n)) -> ((Znth k totals_2 (0 : Int)) <= (i * 10000))) ”
-  &&  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted_2)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals_2)
-) ∨
-(
-forall (students : (List (Int × Int))) (raw : (List Int)) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) > (0 : Int))) (PreH2 : ((Znth (2 * j) raw_sorted (0 : Int)) = (Znth (2 * i) raw_sorted (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (total ≠ (0 : Int))) (PreH5 : (n = ((@Zlength (Int × Int)) (students)))) (PreH6 : (((@Zlength Int) (raw)) = (2 * n))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH12 : (Permutation students sorted)) (PreH13 : (CandidatesSorted sorted)) (PreH14 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH15 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i < n)) (PreH20 : (i <= j)) (PreH21 : (j <= n)) (PreH22 : (((-10000) * (j - i)) <= «prefix»)) (PreH23 : («prefix» <= (10000 * (j - i)))) (PreH24 : (CompetitionInnerState sorted i j «prefix» totals)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (j * 10000))))) (PreH26 : forall (k : Int), ((((j - i) < k) ∧ (k <= n)) -> ((Znth k totals (0 : Int)) <= (i * 10000)))) ,
-  TT && emp 
-|--
-  “ forall (k : Int), (((((j + 1) - i) < k) ∧ (k <= ((@Zlength (Int × Int)) (students)))) -> ((Znth k ((@replace_Znth Int) (((j + 1) - i)) (((Znth ((j + 1) - i) totals (0 : Int)) + («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))))) (totals)) (0 : Int)) <= (i * 10000))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k <= ((@Zlength (Int × Int)) (students)))) -> (((0 : Int) <= (Znth k ((@replace_Znth Int) (((j + 1) - i)) (((Znth ((j + 1) - i) totals (0 : Int)) + («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))))) (totals)) (0 : Int))) ∧ ((Znth k ((@replace_Znth Int) (((j + 1) - i)) (((Znth ((j + 1) - i) totals (0 : Int)) + («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))))) (totals)) (0 : Int)) <= ((j + 1) * 10000)))) ” &&
-  “ (CompetitionInnerState students i (j + 1) («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) ((@replace_Znth Int) (((j + 1) - i)) (((Znth ((j + 1) - i) totals (0 : Int)) + («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))))) (totals))) ” &&
-  “ ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) <= (10000 * ((j + 1) - i))) ” &&
-  “ (((-10000) * ((j + 1) - i)) <= («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k students __default)))))) ” &&
-  “ (CandidatesSorted students) ” &&
-  “ (Permutation students students) ”
-  &&  emp
-)
 
 theorem proof_of_solver_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_3_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_3_1
@@ -370,58 +227,6 @@ theorem proof_of_solver_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.example
   Exists sorted raw_sorted (replace_Znth (j+1-i) (Znth (j+1-i) totals 0 + («prefix» + Znth (2*j+1) raw_sorted 0)) totals)
   entailer!
 
-private noncomputable def canonical_solver_entail_wit_3_2 : Prop :=
-  (
-forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) <= (0 : Int))) (PreH2 : ((Znth (2 * j) raw_sorted (0 : Int)) = (Znth (2 * i) raw_sorted (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (total ≠ (0 : Int))) (PreH5 : (n = ((@Zlength (Int × Int)) (students)))) (PreH6 : (((@Zlength Int) (raw)) = (2 * n))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH12 : (Permutation students sorted)) (PreH13 : (CandidatesSorted sorted)) (PreH14 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH15 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i < n)) (PreH20 : (i <= j)) (PreH21 : (j <= n)) (PreH22 : (((-10000) * (j - i)) <= «prefix»)) (PreH23 : («prefix» <= (10000 * (j - i)))) (PreH24 : (CompetitionInnerState sorted i j «prefix» totals)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (j * 10000))))) (PreH26 : forall (k : Int), ((((j - i) < k) ∧ (k <= n)) -> ((Znth k totals (0 : Int)) <= (i * 10000)))) ,
-  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals)
-|--
-  EX sorted_2 : (List (Int × Int)), EX raw_sorted_2 : (List Int), EX totals_2 : (List Int),
-  “ (total ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength (Int × Int)) (students))) ” &&
-  “ (((@Zlength Int) (raw)) = (2 * n)) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 100000) ” &&
-  “ (1 <= m) ” &&
-  “ (m <= 100000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ (Permutation students sorted_2) ” &&
-  “ (CandidatesSorted sorted_2) ” &&
-  “ (((@Zlength (Int × Int)) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (raw_sorted_2)) = (2 * n)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted_2 (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted_2 (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted_2 __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted_2 __default))) <= 10000)))) ” &&
-  “ ((0 : Int) <= i) ” &&
-  “ (i < n) ” &&
-  “ (i <= (j + 1)) ” &&
-  “ ((j + 1) <= n) ” &&
-  “ (((-10000) * ((j + 1) - i)) <= («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int)))) ” &&
-  “ ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) <= (10000 * ((j + 1) - i))) ” &&
-  “ (CompetitionInnerState sorted_2 i (j + 1) («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) totals_2) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals_2 (0 : Int))) ∧ ((Znth k totals_2 (0 : Int)) <= ((j + 1) * 10000)))) ” &&
-  “ forall (k : Int), (((((j + 1) - i) < k) ∧ (k <= n)) -> ((Znth k totals_2 (0 : Int)) <= (i * 10000))) ”
-  &&  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted_2)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals_2)
-) ∨
-(
-forall (students : (List (Int × Int))) (raw : (List Int)) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((«prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) <= (0 : Int))) (PreH2 : ((Znth (2 * j) raw_sorted (0 : Int)) = (Znth (2 * i) raw_sorted (0 : Int)))) (PreH3 : (j < n)) (PreH4 : (total ≠ (0 : Int))) (PreH5 : (n = ((@Zlength (Int × Int)) (students)))) (PreH6 : (((@Zlength Int) (raw)) = (2 * n))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (1 <= m)) (PreH10 : (m <= 100000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH12 : (Permutation students sorted)) (PreH13 : (CandidatesSorted sorted)) (PreH14 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH15 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH18 : ((0 : Int) <= i)) (PreH19 : (i < n)) (PreH20 : (i <= j)) (PreH21 : (j <= n)) (PreH22 : (((-10000) * (j - i)) <= «prefix»)) (PreH23 : («prefix» <= (10000 * (j - i)))) (PreH24 : (CompetitionInnerState sorted i j «prefix» totals)) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (j * 10000))))) (PreH26 : forall (k : Int), ((((j - i) < k) ∧ (k <= n)) -> ((Znth k totals (0 : Int)) <= (i * 10000)))) ,
-  TT && emp 
-|--
-  “ forall (k : Int), (((((j + 1) - i) < k) ∧ (k <= ((@Zlength (Int × Int)) (students)))) -> ((Znth k totals (0 : Int)) <= (i * 10000))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k <= ((@Zlength (Int × Int)) (students)))) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= ((j + 1) * 10000)))) ” &&
-  “ (CompetitionInnerState students i (j + 1) («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int))) totals) ” &&
-  “ (((-10000) * ((j + 1) - i)) <= («prefix» + (Znth ((2 * j) + 1) raw_sorted (0 : Int)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k students __default)))))) ” &&
-  “ (CandidatesSorted students) ” &&
-  “ (Permutation students students) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_3_2 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_3_2
   left
@@ -466,50 +271,6 @@ theorem proof_of_solver_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.example
   Exists sorted raw_sorted totals
   entailer!
 
-private noncomputable def canonical_solver_entail_wit_4_1 : Prop :=
-  (
-forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (j >= n)) (PreH2 : (total ≠ (0 : Int))) (PreH3 : (n = ((@Zlength (Int × Int)) (students)))) (PreH4 : (((@Zlength Int) (raw)) = (2 * n))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH10 : (Permutation students sorted)) (PreH11 : (CandidatesSorted sorted)) (PreH12 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH13 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : (i <= j)) (PreH19 : (j <= n)) (PreH20 : (((-10000) * (j - i)) <= «prefix»)) (PreH21 : («prefix» <= (10000 * (j - i)))) (PreH22 : (CompetitionInnerState sorted i j «prefix» totals)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (j * 10000))))) (PreH24 : forall (k : Int), ((((j - i) < k) ∧ (k <= n)) -> ((Znth k totals (0 : Int)) <= (i * 10000)))) ,
-  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals)
-|--
-  EX sorted_2 : (List (Int × Int)), EX raw_sorted_2 : (List Int), EX totals_2 : (List Int),
-  “ (total ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength (Int × Int)) (students))) ” &&
-  “ (((@Zlength Int) (raw)) = (2 * n)) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 100000) ” &&
-  “ (1 <= m) ” &&
-  “ (m <= 100000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ (Permutation students sorted_2) ” &&
-  “ (CandidatesSorted sorted_2) ” &&
-  “ (((@Zlength (Int × Int)) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (raw_sorted_2)) = (2 * n)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted_2 (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted_2 (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted_2 __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted_2 __default))) <= 10000)))) ” &&
-  “ ((0 : Int) <= j) ” &&
-  “ (j <= n) ” &&
-  “ (CompetitionOuterState sorted_2 j totals_2) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals_2 (0 : Int))) ∧ ((Znth k totals_2 (0 : Int)) <= (j * 10000)))) ”
-  &&  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted_2)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals_2)
-) ∨
-(
-forall (students : (List (Int × Int))) (raw : (List Int)) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (j >= n)) (PreH2 : (total ≠ (0 : Int))) (PreH3 : (n = ((@Zlength (Int × Int)) (students)))) (PreH4 : (((@Zlength Int) (raw)) = (2 * n))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH10 : (Permutation students sorted)) (PreH11 : (CandidatesSorted sorted)) (PreH12 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH13 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : (i <= j)) (PreH19 : (j <= n)) (PreH20 : (((-10000) * (j - i)) <= «prefix»)) (PreH21 : («prefix» <= (10000 * (j - i)))) (PreH22 : (CompetitionInnerState sorted i j «prefix» totals)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (j * 10000))))) (PreH24 : forall (k : Int), ((((j - i) < k) ∧ (k <= n)) -> ((Znth k totals (0 : Int)) <= (i * 10000)))) ,
-  TT && emp 
-|--
-  “ (CompetitionOuterState students j totals) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k students __default)))))) ” &&
-  “ (CandidatesSorted students) ” &&
-  “ (Permutation students students) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_4_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_4_1
   left
@@ -531,50 +292,6 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
   rcases hPure with ⟨hPure0, hPure1, hPure2, hPure3, hPure4, hPure5, hPure6, hPure7⟩
   Exists sorted raw_sorted totals
   entailer!
-
-private noncomputable def canonical_solver_entail_wit_4_2 : Prop :=
-  (
-forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((Znth (2 * j) raw_sorted (0 : Int)) ≠ (Znth (2 * i) raw_sorted (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (total ≠ (0 : Int))) (PreH4 : (n = ((@Zlength (Int × Int)) (students)))) (PreH5 : (((@Zlength Int) (raw)) = (2 * n))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH11 : (Permutation students sorted)) (PreH12 : (CandidatesSorted sorted)) (PreH13 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH14 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : (i <= j)) (PreH20 : (j <= n)) (PreH21 : (((-10000) * (j - i)) <= «prefix»)) (PreH22 : («prefix» <= (10000 * (j - i)))) (PreH23 : (CompetitionInnerState sorted i j «prefix» totals)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (j * 10000))))) (PreH25 : forall (k : Int), ((((j - i) < k) ∧ (k <= n)) -> ((Znth k totals (0 : Int)) <= (i * 10000)))) ,
-  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals)
-|--
-  EX sorted_2 : (List (Int × Int)), EX raw_sorted_2 : (List Int), EX totals_2 : (List Int),
-  “ (total ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength (Int × Int)) (students))) ” &&
-  “ (((@Zlength Int) (raw)) = (2 * n)) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 100000) ” &&
-  “ (1 <= m) ” &&
-  “ (m <= 100000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ (Permutation students sorted_2) ” &&
-  “ (CandidatesSorted sorted_2) ” &&
-  “ (((@Zlength (Int × Int)) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (raw_sorted_2)) = (2 * n)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted_2 (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted_2 (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted_2 __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted_2 __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted_2 __default))) <= 10000)))) ” &&
-  “ ((0 : Int) <= j) ” &&
-  “ (j <= n) ” &&
-  “ (CompetitionOuterState sorted_2 j totals_2) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals_2 (0 : Int))) ∧ ((Znth k totals_2 (0 : Int)) <= (j * 10000)))) ”
-  &&  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted_2)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals_2)
-) ∨
-(
-forall (students : (List (Int × Int))) (raw : (List Int)) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) (j : Int) («prefix» : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((Znth (2 * j) raw_sorted (0 : Int)) ≠ (Znth (2 * i) raw_sorted (0 : Int)))) (PreH2 : (j < n)) (PreH3 : (total ≠ (0 : Int))) (PreH4 : (n = ((@Zlength (Int × Int)) (students)))) (PreH5 : (((@Zlength Int) (raw)) = (2 * n))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH11 : (Permutation students sorted)) (PreH12 : (CandidatesSorted sorted)) (PreH13 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH14 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i < n)) (PreH19 : (i <= j)) (PreH20 : (j <= n)) (PreH21 : (((-10000) * (j - i)) <= «prefix»)) (PreH22 : («prefix» <= (10000 * (j - i)))) (PreH23 : (CompetitionInnerState sorted i j «prefix» totals)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (j * 10000))))) (PreH25 : forall (k : Int), ((((j - i) < k) ∧ (k <= n)) -> ((Znth k totals (0 : Int)) <= (i * 10000)))) ,
-  TT && emp 
-|--
-  “ (CompetitionOuterState students j totals) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Int × Int)) (students)))) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k students __default)))))) ” &&
-  “ (CandidatesSorted students) ” &&
-  “ (Permutation students students) ”
-  &&  emp
-)
 
 theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_4_2 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_4_2
@@ -602,55 +319,6 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
   rcases hPure with ⟨hPure0, hPure1, hPure2, hPure3, hPure4, hPure5, hPure6, hPure7⟩
   Exists sorted raw_sorted totals
   entailer!
-
-private noncomputable def canonical_solver_entail_wit_5 : Prop :=
-  (
-forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (i >= n)) (PreH2 : (total ≠ (0 : Int))) (PreH3 : (n = ((@Zlength (Int × Int)) (students)))) (PreH4 : (((@Zlength Int) (raw)) = (2 * n))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH10 : (Permutation students sorted)) (PreH11 : (CandidatesSorted sorted)) (PreH12 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH13 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (CompetitionOuterState sorted i totals)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (i * 10000))))) ,
-  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals)
-|--
-  EX sorted_2 : (List (Int × Int)), EX raw_sorted_2 : (List Int), EX totals_2 : (List Int),
-  “ (total ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength (Int × Int)) (students))) ” &&
-  “ (((@Zlength Int) (raw)) = (2 * n)) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 100000) ” &&
-  “ (1 <= m) ” &&
-  “ (m <= 100000) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000)))) ” &&
-  “ (Permutation students sorted_2) ” &&
-  “ (CandidatesSorted sorted_2) ” &&
-  “ (((@Zlength (Int × Int)) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (raw_sorted_2)) = (2 * n)) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((Znth (2 * p) raw_sorted_2 (0 : Int)) = ((@Prod.fst Int Int) ((Znth p sorted_2 __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted_2 (0 : Int)) = ((@Prod.snd Int Int) ((Znth p sorted_2 __default)))))) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p sorted_2 __default)))) ∧ (((@Prod.fst Int Int) ((Znth p sorted_2 __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p sorted_2 __default)))) ∧ (((@Prod.snd Int Int) ((Znth p sorted_2 __default))) <= 10000)))) ” &&
-  “ (1 <= 1) ” &&
-  “ (1 <= (n + 1)) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= (n * 10000)) ” &&
-  “ (CompetitionOuterState sorted_2 n totals_2) ” &&
-  “ (CompetitionAnswerPrefix totals_2 n (1 - 1) (0 : Int)) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p <= n)) -> (((0 : Int) <= (Znth p totals_2 (0 : Int))) ∧ ((Znth p totals_2 (0 : Int)) <= (n * 10000)))) ”
-  &&  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted_2)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals_2)
-) ∨
-(
-forall (students : (List (Int × Int))) (raw : (List Int)) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (i : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (i >= n)) (PreH2 : (total ≠ (0 : Int))) (PreH3 : (n = ((@Zlength (Int × Int)) (students)))) (PreH4 : (((@Zlength Int) (raw)) = (2 * n))) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k students __default)))) ∧ (((@Prod.fst Int Int) ((Znth k students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k students __default)))) ∧ (((@Prod.snd Int Int) ((Znth k students __default))) <= 10000))))) (PreH10 : (Permutation students sorted)) (PreH11 : (CandidatesSorted sorted)) (PreH12 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH13 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((Znth (2 * k) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ ((Znth ((2 * k) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth k sorted __default))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth k sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth k sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth k sorted __default))) <= 10000))))) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (CompetitionOuterState sorted i totals)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k <= n)) -> (((0 : Int) <= (Znth k totals (0 : Int))) ∧ ((Znth k totals (0 : Int)) <= (i * 10000))))) ,
-  TT && emp 
-|--
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p <= ((@Zlength (Int × Int)) (students)))) -> (((0 : Int) <= (Znth p totals (0 : Int))) ∧ ((Znth p totals (0 : Int)) <= (((@Zlength (Int × Int)) (students)) * 10000)))) ” &&
-  “ (CompetitionAnswerPrefix totals n (1 - 1) (0 : Int)) ” &&
-  “ (CompetitionOuterState students n totals) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000)))) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < ((@Zlength (Int × Int)) (students)))) -> (((Znth (2 * p) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth p students __default)))))) ” &&
-  “ (CandidatesSorted students) ” &&
-  “ (Permutation students students) ”
-  &&  emp
-)
 
 theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_5 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_5
@@ -691,54 +359,6 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   Exists sorted raw_sorted totals
   entailer!
 
-private noncomputable def canonical_solver_entail_wit_6_1 : Prop :=
-  (
-forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (k : Int) (answer : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((Znth k totals (0 : Int)) > answer)) (PreH2 : (k <= n)) (PreH3 : (total ≠ (0 : Int))) (PreH4 : (n = ((@Zlength (Int × Int)) (students)))) (PreH5 : (((@Zlength Int) (raw)) = (2 * n))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000))))) (PreH11 : (Permutation students sorted)) (PreH12 : (CandidatesSorted sorted)) (PreH13 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH14 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((Znth (2 * p) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth p sorted __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth p sorted __default))))))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth p sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth p sorted __default))) <= 10000))))) (PreH17 : (1 <= k)) (PreH18 : (k <= (n + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (n * 10000))) (PreH21 : (CompetitionOuterState sorted n totals)) (PreH22 : (CompetitionAnswerPrefix totals n (k - 1) answer)) (PreH23 : forall (p : Int), ((((0 : Int) <= p) ∧ (p <= n)) -> (((0 : Int) <= (Znth p totals (0 : Int))) ∧ ((Znth p totals (0 : Int)) <= (n * 10000))))) ,
-  (naive_C_Rules.Int64Array.full total (n + 1) totals)
-  ** (naive_C_Rules.IntArray.full a (2 * n) raw_sorted)
-|--
-  EX sorted_2 : (List (Int × Int)), EX raw_sorted_2 : (List Int), EX totals_2 : (List Int),
-  “ (total ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength (Int × Int)) (students))) ” &&
-  “ (((@Zlength Int) (raw)) = (2 * n)) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 100000) ” &&
-  “ (1 <= m) ” &&
-  “ (m <= 100000) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000)))) ” &&
-  “ (Permutation students sorted_2) ” &&
-  “ (CandidatesSorted sorted_2) ” &&
-  “ (((@Zlength (Int × Int)) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (raw_sorted_2)) = (2 * n)) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((Znth (2 * p) raw_sorted_2 (0 : Int)) = ((@Prod.fst Int Int) ((Znth p sorted_2 __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted_2 (0 : Int)) = ((@Prod.snd Int Int) ((Znth p sorted_2 __default)))))) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p sorted_2 __default)))) ∧ (((@Prod.fst Int Int) ((Znth p sorted_2 __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p sorted_2 __default)))) ∧ (((@Prod.snd Int Int) ((Znth p sorted_2 __default))) <= 10000)))) ” &&
-  “ (1 <= (k + 1)) ” &&
-  “ ((k + 1) <= (n + 1)) ” &&
-  “ ((0 : Int) <= (Znth k totals (0 : Int))) ” &&
-  “ ((Znth k totals (0 : Int)) <= (n * 10000)) ” &&
-  “ (CompetitionOuterState sorted_2 n totals_2) ” &&
-  “ (CompetitionAnswerPrefix totals_2 n ((k + 1) - 1) (Znth k totals (0 : Int))) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p <= n)) -> (((0 : Int) <= (Znth p totals_2 (0 : Int))) ∧ ((Znth p totals_2 (0 : Int)) <= (n * 10000)))) ”
-  &&  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted_2)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals_2)
-) ∨
-(
-forall (students : (List (Int × Int))) (raw : (List Int)) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (k : Int) (answer : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((Znth k totals (0 : Int)) > answer)) (PreH2 : (k <= n)) (PreH3 : (total ≠ (0 : Int))) (PreH4 : (n = ((@Zlength (Int × Int)) (students)))) (PreH5 : (((@Zlength Int) (raw)) = (2 * n))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000))))) (PreH11 : (Permutation students sorted)) (PreH12 : (CandidatesSorted sorted)) (PreH13 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH14 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((Znth (2 * p) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth p sorted __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth p sorted __default))))))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth p sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth p sorted __default))) <= 10000))))) (PreH17 : (1 <= k)) (PreH18 : (k <= (n + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (n * 10000))) (PreH21 : (CompetitionOuterState sorted n totals)) (PreH22 : (CompetitionAnswerPrefix totals n (k - 1) answer)) (PreH23 : forall (p : Int), ((((0 : Int) <= p) ∧ (p <= n)) -> (((0 : Int) <= (Znth p totals (0 : Int))) ∧ ((Znth p totals (0 : Int)) <= (n * 10000))))) ,
-  TT && emp 
-|--
-  “ (CompetitionAnswerPrefix totals n ((k + 1) - 1) (Znth k totals (0 : Int))) ” &&
-  “ (CompetitionOuterState students n totals) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000)))) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < ((@Zlength (Int × Int)) (students)))) -> (((Znth (2 * p) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth p students __default)))))) ” &&
-  “ (CandidatesSorted students) ” &&
-  “ (Permutation students students) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_6_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_6_1
   left
@@ -775,54 +395,6 @@ theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.example
   Exists sorted raw_sorted totals
   entailer!
 
-private noncomputable def canonical_solver_entail_wit_6_2 : Prop :=
-  (
-forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (k : Int) (answer : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((Znth k totals (0 : Int)) <= answer)) (PreH2 : (k <= n)) (PreH3 : (total ≠ (0 : Int))) (PreH4 : (n = ((@Zlength (Int × Int)) (students)))) (PreH5 : (((@Zlength Int) (raw)) = (2 * n))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000))))) (PreH11 : (Permutation students sorted)) (PreH12 : (CandidatesSorted sorted)) (PreH13 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH14 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((Znth (2 * p) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth p sorted __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth p sorted __default))))))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth p sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth p sorted __default))) <= 10000))))) (PreH17 : (1 <= k)) (PreH18 : (k <= (n + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (n * 10000))) (PreH21 : (CompetitionOuterState sorted n totals)) (PreH22 : (CompetitionAnswerPrefix totals n (k - 1) answer)) (PreH23 : forall (p : Int), ((((0 : Int) <= p) ∧ (p <= n)) -> (((0 : Int) <= (Znth p totals (0 : Int))) ∧ ((Znth p totals (0 : Int)) <= (n * 10000))))) ,
-  (naive_C_Rules.Int64Array.full total (n + 1) totals)
-  ** (naive_C_Rules.IntArray.full a (2 * n) raw_sorted)
-|--
-  EX sorted_2 : (List (Int × Int)), EX raw_sorted_2 : (List Int), EX totals_2 : (List Int),
-  “ (total ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength (Int × Int)) (students))) ” &&
-  “ (((@Zlength Int) (raw)) = (2 * n)) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 100000) ” &&
-  “ (1 <= m) ” &&
-  “ (m <= 100000) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000)))) ” &&
-  “ (Permutation students sorted_2) ” &&
-  “ (CandidatesSorted sorted_2) ” &&
-  “ (((@Zlength (Int × Int)) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (raw_sorted_2)) = (2 * n)) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((Znth (2 * p) raw_sorted_2 (0 : Int)) = ((@Prod.fst Int Int) ((Znth p sorted_2 __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted_2 (0 : Int)) = ((@Prod.snd Int Int) ((Znth p sorted_2 __default)))))) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p sorted_2 __default)))) ∧ (((@Prod.fst Int Int) ((Znth p sorted_2 __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p sorted_2 __default)))) ∧ (((@Prod.snd Int Int) ((Znth p sorted_2 __default))) <= 10000)))) ” &&
-  “ (1 <= (k + 1)) ” &&
-  “ ((k + 1) <= (n + 1)) ” &&
-  “ ((0 : Int) <= answer) ” &&
-  “ (answer <= (n * 10000)) ” &&
-  “ (CompetitionOuterState sorted_2 n totals_2) ” &&
-  “ (CompetitionAnswerPrefix totals_2 n ((k + 1) - 1) answer) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p <= n)) -> (((0 : Int) <= (Znth p totals_2 (0 : Int))) ∧ ((Znth p totals_2 (0 : Int)) <= (n * 10000)))) ”
-  &&  (naive_C_Rules.IntArray.full a (2 * n) raw_sorted_2)
-  ** (naive_C_Rules.Int64Array.full total (n + 1) totals_2)
-) ∨
-(
-forall (students : (List (Int × Int))) (raw : (List Int)) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (k : Int) (answer : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : ((Znth k totals (0 : Int)) <= answer)) (PreH2 : (k <= n)) (PreH3 : (total ≠ (0 : Int))) (PreH4 : (n = ((@Zlength (Int × Int)) (students)))) (PreH5 : (((@Zlength Int) (raw)) = (2 * n))) (PreH6 : (1 <= n)) (PreH7 : (n <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000))))) (PreH11 : (Permutation students sorted)) (PreH12 : (CandidatesSorted sorted)) (PreH13 : (((@Zlength (Int × Int)) (sorted)) = n)) (PreH14 : (((@Zlength Int) (raw_sorted)) = (2 * n))) (PreH15 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((Znth (2 * p) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth p sorted __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth p sorted __default))))))) (PreH16 : forall (p : Int), ((((0 : Int) <= p) ∧ (p < n)) -> (((1 <= ((@Prod.fst Int Int) ((Znth p sorted __default)))) ∧ (((@Prod.fst Int Int) ((Znth p sorted __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p sorted __default)))) ∧ (((@Prod.snd Int Int) ((Znth p sorted __default))) <= 10000))))) (PreH17 : (1 <= k)) (PreH18 : (k <= (n + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (n * 10000))) (PreH21 : (CompetitionOuterState sorted n totals)) (PreH22 : (CompetitionAnswerPrefix totals n (k - 1) answer)) (PreH23 : forall (p : Int), ((((0 : Int) <= p) ∧ (p <= n)) -> (((0 : Int) <= (Znth p totals (0 : Int))) ∧ ((Znth p totals (0 : Int)) <= (n * 10000))))) ,
-  TT && emp 
-|--
-  “ (CompetitionAnswerPrefix totals n ((k + 1) - 1) answer) ” &&
-  “ (CompetitionOuterState students n totals) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < ((@Zlength (Int × Int)) (students)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ (((@Prod.fst Int Int) ((Znth p students __default))) <= m)) ∧ (((-10000) <= ((@Prod.snd Int Int) ((Znth p students __default)))) ∧ (((@Prod.snd Int Int) ((Znth p students __default))) <= 10000)))) ” &&
-  “ forall (p : Int), ((((0 : Int) <= p) ∧ (p < ((@Zlength (Int × Int)) (students)))) -> (((Znth (2 * p) raw_sorted (0 : Int)) = ((@Prod.fst Int Int) ((Znth p students __default)))) ∧ ((Znth ((2 * p) + 1) raw_sorted (0 : Int)) = ((@Prod.snd Int Int) ((Znth p students __default)))))) ” &&
-  “ (CandidatesSorted students) ” &&
-  “ (Permutation students students) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_6_2 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_goal.solver_entail_wit_6_2
   left
@@ -854,6 +426,7 @@ theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P046_1082C_multi_subject_competition_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (students : (List (Int × Int))) (raw : (List Int)) (a : Int) (n : Int) (m : Int) (sorted : (List (Int × Int))) (raw_sorted : (List Int)) (totals : (List Int)) (total : Int) (k : Int) (answer : Int) ,
 forall (__default : (Int × Int)),

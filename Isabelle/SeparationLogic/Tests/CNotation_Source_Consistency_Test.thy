@@ -3,10 +3,13 @@ theory CNotation_Source_Consistency_Test
 begin
 
 text \<open>
-  Source obligations used: eval_addr; symmetry/transitivity of rvalue_expr_equiv;
+  Historical rejected-interface obligations: unconditional AST normalization;
+  symmetry/transitivity of rvalue_expr_equiv;
   LE_arrow_field_congr, RE_addr_of_congr and eval_addr_expr_congr (composed into
   field_congr); addr_of_arrow_field_inv; injectivity of RE_const in its type tag.
-  Distinct tags are supplied by FET_bool and FET_int. No axioms are added here.
+  These abstract counterarguments are not the current CEnv contract. Current
+  eval_addr is an address equality, and equivalence also preserves object type.
+  No axioms are added here.
 \<close>
 
 lemma typed_address_axioms_conflict:

@@ -883,7 +883,7 @@ Proof.
 Qed.
 
 
-Lemma activity_state_undef : forall c learnt size,
+Lemma activity_state_undef {cenv_inst : CNotation.CEnv} : forall c learnt size,
   activity_state c learnt size |-- activity_undef c learnt size.
 Proof.
   intros c learnt size. unfold activity_state, activity_undef. destruct learnt.

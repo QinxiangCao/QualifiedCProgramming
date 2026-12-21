@@ -10,6 +10,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance solve_basis_into_col_gmp_c_program.ProgramCEnv.
 
 (* Lemma proof_of_solve_basis_into_col_gmp_return_wit_1_split_goal_1 :
   solve_basis_into_col_gmp_return_wit_1_split_goal_1.

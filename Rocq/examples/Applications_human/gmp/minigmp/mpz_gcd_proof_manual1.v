@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_gcd_c_program.
 
 Lemma proof_of_mpz_gcd_entail_wit_1 : mpz_gcd_entail_wit_1.
 Proof.
@@ -302,7 +303,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   unfold store_Z at 2.
   Intros gptr gsize gcap.
-  prop_apply (store_int_range (&(g # "__mpz_struct" ->ₛ"_mp_alloc")) gcap).
+  prop_apply (store_int_range (&(g # struct "__mpz_struct" ->ₛ"_mp_alloc")) gcap).
   Intros.
   Exists tu_v tv_v qv rv.
   Exists gptr gsize gcap.

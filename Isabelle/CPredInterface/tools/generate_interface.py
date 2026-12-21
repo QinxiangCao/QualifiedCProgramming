@@ -20,29 +20,37 @@ ISA=LIB.parent
 source=(ISA/'SeparationLogic/ArrayLib.thy').read_text(encoding='utf-8')
 header=source.split('locale ArrayLibSig_Operations_Internal = ',1)[1].split('\n\nlocale ArrayLibSig',1)[0]
 params=re.findall(r'(?:\bfor|\band)\s+(\w+)\s*::',header.split('\n  for ',1)[1].join(['for ', '']))
-assert len(params)==21,params
+assert len(params)==14,params
 tuple_=' '.join(params)
-core=' '.join(params[:14])
-cnames=' '.join(params[14:])
+core=tuple_
 decl='  for '+header.split('\n  for ',1)[1].rstrip()
-out=['theory IsabellePrinterPrelude\n  imports Printer_Integer Printer_Indexed_Values "SimpleC_SL.SimpleCSeparationLogic"\nbegin\nML_file "Printer_External_Syntax.ML"\nnamed_theorems qcp_strategy_proofs "Independently proved strategy correctness conditions"\ninterpretation source_memory: FunAssertion.SL by unfold_locales',
+out=['theory IsabellePrinterPrelude\n  imports Printer_Integer Printer_Indexed_Values "SimpleC_SL.SimpleCSeparationLogic"\n    "SimpleC_PredModule.RecordCellLaws" "SimpleC_PredModule.RecordElementByteBridge"\n    "SimpleC_PredModule.RecordArrayInitializedByteBridge"\nbegin\nML_file "Printer_External_Syntax.ML"\nnamed_theorems qcp_strategy_proofs "Independently proved strategy correctness conditions"\ninterpretation source_memory: FunAssertion.SL by unfold_locales',
      'locale QCP_Operations_Internal = ArrayLibSig_Operations_Internal '+tuple_+'\n'+decl+'\nbegin']
 out += [
     'abbreviation (input) qcp_sac_sepcon where "qcp_sac_sepcon \\<equiv> sepcon"',
     'abbreviation (input) qcp_sac_wand where "qcp_sac_wand \\<equiv> wand"',
     'abbreviation (input) qcp_sac_emp where "qcp_sac_emp \\<equiv> emp"']
 tags=['Bool','Char','UChar','Short','UShort','Int','UInt','Int64','UInt64','Int128','UInt128','Ptr']
+scalar_cells={tag:(str(width),store) for tag,width,store in [
+    ('Bool',1,'bool'),('Char',1,'char'),('UChar',1,'uchar'),
+    ('Short',2,'short'),('UShort',2,'ushort'),('Int',4,'int'),('UInt',4,'uint'),
+    ('Int64',8,'int64'),('UInt64',8,'uint64'),('Int128',16,'int128'),('UInt128',16,'uint128'),
+    ('Float',4,'float'),('Double',8,'double'),('LongDouble',16,'long_double')]}
+scalar_cells['Ptr']=('ptr_size_Z','ptr')
+def cell_arguments(tag):
+    size,store=scalar_cells[tag]
+    return size+' store_'+store+' undef_store_'+store
 for tag in tags:
     out+=['sublocale '+tag+'Cell: Store'+tag+'AsElement_Internal '+tuple_+' by unfold_locales']
 for tag in tags:
-    actual=core+' '+tag+'Cell.sizeA '+tag+'Cell.storeA '+tag+'Cell.undefstoreA'
+    actual=core+' '+cell_arguments(tag)
     for suffix,locale in [('', 'ArrayLib_Operations_Internal'),('2','Array2Lib_Operations_Internal'),('3','Array3Lib_Operations_Internal')]:
         out+=['sublocale '+tag+'Array'+suffix+': '+locale+' '+actual+' by unfold_locales']
 for tag in tags:
-    out+=['sublocale '+tag+'PtrArray2: PtrArray2Lib_Operations_Internal '+tuple_+' '+tag+'Cell.sizeA '+tag+'Cell.storeA '+tag+'Cell.undefstoreA by unfold_locales']
+    out+=['sublocale '+tag+'PtrArray2: PtrArray2Lib_Operations_Internal '+tuple_+' '+cell_arguments(tag)+' by unfold_locales']
 for tag in ['Float','Double','LongDouble']:
     out+=['sublocale '+tag+'Cell: Store'+tag+'AsElement_Internal '+tuple_+' by unfold_locales']
-    actual=core+' '+tag+'Cell.sizeA '+tag+'Cell.storeA '+tag+'Cell.undefstoreA'
+    actual=core+' '+cell_arguments(tag)
     for suffix,locale in [('', 'ArrayLib_Operations_Internal'),('2','Array2Lib_Operations_Internal'),('3','Array3Lib_Operations_Internal')]:
         out+=['sublocale '+tag+'Array'+suffix+': '+locale+' '+actual+' by unfold_locales']
 out+=['sublocale strings?: StringLib_Operations_Internal '+tuple_+'\n  by unfold_locales']
@@ -159,14 +167,11 @@ for bits in [32,64]:
           'CArch.'+endian+'.'+p for p in ['bytes_eqm','n_bytes_to_Z','Z_to_n_bytes','merge_n_bytes','merge_short','merge_int','merge_int64']])
         # Endian byte equality is the eighth operation; the common tuple contains 14 fixed operations.
         assert len(actual.split())==14
-        remaining=' '.join(params[14:])
         for kind in ['Operations','Rules']:
-            fixes=decl[decl.index('    and sizeof_struct_type'):].replace('    and sizeof_struct_type','  for sizeof_struct_type',1)
-            out+=['locale '+name+'_'+kind+'_Internal = QCP_'+kind+'_Internal '+actual+' '+remaining+'\n'+fixes]
-        fixed=' '.join('CNotation.'+p for p in params[14:])
-        out+=['locale '+name+'_Operations = '+name+'_Operations_Internal '+fixed,
+            out+=['locale '+name+'_'+kind+'_Internal = QCP_'+kind+'_Internal '+actual]
+        out+=['locale '+name+'_Operations = '+name+'_Operations_Internal',
               'locale '+name+'_Rules = '+name+'_Operations\nbegin\n'
-              'sublocale rules?: '+name+'_Rules_Internal '+fixed+'\n  by unfold_locales\nend']
+              'sublocale rules?: '+name+'_Rules_Internal\n  by unfold_locales\nend']
         profiles[name]=dict(bits=bits,endian='big' if endian=='BigEndian' else 'little',
                             operations=name+'_Operations',laws=name+'_Rules',model='FunAssertion.SL.model',
                             literal_pool_module='SimpleCSeparationLogic.naive_C_Rules'+str(bits))
@@ -175,7 +180,7 @@ for bits in [32,64]:
             'abbreviation GlobalStrings where "GlobalStrings \\<equiv> '+pool+'.GlobalStrings"\n'
             'abbreviation GlobalStrings_missing where "GlobalStrings_missing \\<equiv> '+pool+'.GlobalStrings_missing"\nend',
             'locale '+name+'_String_Rules = '+name+'_Rules + '+name+'_String_Operations\nbegin\n'
-            'sublocale strings?: StringLibSig_Internal '+actual+' '+fixed+' '+pool+'.GlobalStrings '+pool+'.GlobalStrings_missing\n'
+            'sublocale strings?: StringLibSig_Internal '+actual+' '+pool+'.GlobalStrings '+pool+'.GlobalStrings_missing\n'
             '  using '+pool+'.literal_pool_contract\n'
             '  by unfold_locales (auto simp: StringLibSig_Internal_axioms_def)\nend']
 out+=['end']

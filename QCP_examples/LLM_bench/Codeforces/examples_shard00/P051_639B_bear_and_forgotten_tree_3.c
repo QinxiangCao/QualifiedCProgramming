@@ -5,7 +5,7 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P051_639B_bear_and_forgotten_tree_3.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Spec : Z -> Z -> Z -> option (list (Z * Z)) -> Prop)

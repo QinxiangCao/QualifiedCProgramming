@@ -1,7 +1,13 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.graph_matrix_lib.
-Local Open Scope sac.
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition graph_matrix_strategy2 :=
   forall (j : Z) (n : Z) (i : Z) (size : Z) (rows : (@list (@list Z))) (model : ((@list (@list Z)) -> Prop)) (p : Z) `((@Inhabited (@list Z))),

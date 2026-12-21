@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_matrix_2Darray_goal.
+From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_matrix_2Darray_c_program.
+#[local] Existing Instance DFS_adjacency_matrix_2Darray_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_matrix_2Darray_proof_auto.
 Import naive_C_Rules.
 From MonadLib Require Export MonadLib.
@@ -90,15 +92,15 @@ Proof.
   - dump_pre_spatial. lia.
   - Intros row_ptr.
     Exists visited_set1 values1 row_ptr.
-    unfold StorePtrAsElement.storeA.
-    change (IntPtrArray2.ElemArray.full row_ptr
-      (Zlength (Znth vertex rows nil))
-      (Znth vertex rows nil))
-      with (IntArray.full row_ptr
-        (Zlength (Znth vertex rows nil))
-        (Znth vertex rows nil)).
     split_pure_spatial.
-    + sepcon_assoc_change. cancel.
+    + cancel (IntPtrArray2.missing_i matrix vertex_count_2 vertex row_ptr rows).
+      cancel ((matrix + vertex * sizeof(PTR)) # Ptr |-> row_ptr).
+      cancel (IntArray.full visited_2 vertex_count_2 values1).
+      change (IntArray.full row_ptr (Zlength (Znth vertex rows nil))
+        (Znth vertex rows nil) |--
+        IntArray.full row_ptr (Zlength (Znth vertex rows nil))
+        (Znth vertex rows nil)).
+      cancel.
     + split_pures; dump_pre_spatial; first [assumption | reflexivity | lia].
 Qed. 
 
@@ -108,18 +110,20 @@ Proof.
   Exists scan_visited_set scan_values.
   pose proof (IntPtrArray2.missing_i_merge_to_full
     matrix vertex vertex_count_2 row_ptr rows
-    (Znth vertex rows nil)) as Hmerge.
-  unfold StorePtrAsElement.storeA in Hmerge.
+    (Znth vertex rows nil) ltac:(lia)) as Hmerge.
   change (IntPtrArray2.ElemArray.full row_ptr
     (Zlength (Znth vertex rows nil))
       (Znth vertex rows nil)) with
     (IntArray.full row_ptr
       (Zlength (Znth vertex rows nil))
       (Znth vertex rows nil)) in Hmerge.
-  sep_apply Hmerge; try lia.
-  rewrite replace_Znth_Znth by lia.
+  rewrite replace_Znth_Znth in Hmerge by lia.
   split_pure_spatial.
-  - cancel.
+  - sep_apply_r_atomic Hmerge.
+    cancel (IntPtrArray2.missing_i matrix vertex_count_2 vertex row_ptr rows).
+    cancel (IntArray.full row_ptr (Zlength (Znth vertex rows nil))
+      (Znth vertex rows nil)).
+    cancel.
   - split_pures; dump_pre_spatial; first [assumption | reflexivity | lia].
 Qed. 
 

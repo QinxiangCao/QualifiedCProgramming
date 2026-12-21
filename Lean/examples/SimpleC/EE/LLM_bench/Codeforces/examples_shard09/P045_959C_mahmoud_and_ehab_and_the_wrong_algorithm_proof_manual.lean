@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n >= 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,
@@ -163,6 +166,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨[1,1,1,2,2],[2,3,4,5,6],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (eu : Int) (ev : Int) (v : Int) (m : Int) (us : (List Int)) (vs : (List Int)) ,
 forall (PreH1 : (v <= n)) (PreH2 : (6 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (7 <= v)) (PreH5 : (v <= (n + 1))) (PreH6 : (m = (v - 2))) (PreH7 : (((@Zlength Int) (us)) = m)) (PreH8 : (((@Zlength Int) (vs)) = m)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> (((((i = 3) ∨ (i = 4)) -> ((Znth i us (0 : Int)) = 2)) ∧ (((i ≠ 3) ∧ (i ≠ 4)) -> ((Znth i us (0 : Int)) = 1))) ∧ ((Znth i vs (0 : Int)) = (i + 2))))) ,
@@ -234,6 +238,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨us++[1],vs++[v],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hsp heap hh⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (eu : Int) (ev : Int) (v : Int) (m : Int) (us : (List Int)) (vs : (List Int)) ,
 forall (__default : (Int × Int)),
@@ -315,6 +320,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨(some (double_edges n),some (star_edges n)),double_edges n,us,vs,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hsp heap hh⟩
 
 private noncomputable def canonical_solver_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (eu : Int) (ev : Int) ,
 forall (PreH1 : (n < 6)) (PreH2 : (2 <= n)) (PreH3 : (n <= 100000)) ,

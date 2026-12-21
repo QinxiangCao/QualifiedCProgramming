@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.typeinfer Require Import typeinfer_c_program.
 From SimpleC.EE.Applications_human.typeinfer Require Import typeinfer_goal.
 From SimpleC.EE.Applications_human.typeinfer Require Import typeinfer_lib.
 From SimpleC.EE.Applications_human.typeinfer Require Import sound_pv.
@@ -14,7 +15,7 @@ Proof.
   subst.
   unfold store_type.
   split_pure_spatial.
-  - cancel.
+  - simpl. cancel.
   - split_pures; dump_pre_spatial; assumption.
 Qed.
 
@@ -41,7 +42,7 @@ Proof.
   subst.
   unfold store_type.
   split_pure_spatial.
-  - cancel.
+  - simpl. cancel.
   - split_pures; dump_pre_spatial; assumption.
 Qed.
 
@@ -60,7 +61,7 @@ Proof.
   subst.
   unfold store_type.
   split_pure_spatial.
-  - cancel.
+  - simpl. cancel.
   - split_pures; dump_pre_spatial; assumption.
 Qed.
 
@@ -86,7 +87,7 @@ Proof.
   subst.
   unfold store_type.
   split_pure_spatial.
-  - cancel.
+  - simpl. cancel.
   - split_pures; dump_pre_spatial; assumption.
 Qed.
 
@@ -117,14 +118,10 @@ Lemma proof_of_atype_unify2_return_wit_8_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
-  simpl store_type.
+  cbn [store_type].
   Exists t1_from t1_to.
   Exists t2_from t2_to.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  simpl. repeat progress cancel.
 Qed.
 
 Lemma proof_of_atype_unify2_return_wit_8 : atype_unify2_return_wit_8.
@@ -150,13 +147,10 @@ Lemma proof_of_atype_unify2_return_wit_6_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
-  simpl store_type.
+  cbn [store_type].
   Exists t1_from t1_to.
   Exists t2_from t2_to.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  simpl. repeat progress cancel.
 Qed.
 
 Lemma proof_of_atype_unify2_return_wit_6 : atype_unify2_return_wit_6.
@@ -171,13 +165,10 @@ Lemma proof_of_atype_unify2_return_wit_7_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
-  simpl store_type.
+  cbn [store_type].
   Exists t1_from t1_to.
   Exists t2_from t2_to.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  simpl. repeat progress cancel.
 Qed.
 
 Lemma proof_of_atype_unify2_return_wit_7 : atype_unify2_return_wit_7.
@@ -191,14 +182,10 @@ Lemma proof_of_atype_unify2_return_wit_5_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
-  simpl store_type.
+  cbn [store_type].
   Exists t1_tfn t1_rand.
   Exists t2_tfn t2_rand.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  simpl. repeat progress cancel.
 Qed.
 
 Lemma proof_of_atype_unify2_return_wit_5 : atype_unify2_return_wit_5.
@@ -224,13 +211,10 @@ Lemma proof_of_atype_unify2_return_wit_3_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
-  simpl store_type.
+  cbn [store_type].
   Exists t1_tfn t1_rand.
   Exists t2_tfn t2_rand.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  simpl. repeat progress cancel.
 Qed.
 
 Lemma proof_of_atype_unify2_return_wit_3 : atype_unify2_return_wit_3.
@@ -245,13 +229,10 @@ Lemma proof_of_atype_unify2_return_wit_4_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
-  simpl store_type.
+  cbn [store_type].
   Exists t1_tfn t1_rand.
   Exists t2_tfn t2_rand.
-  cancel.
-  cancel.
-  cancel.
-  cancel.
+  simpl. repeat progress cancel.
 Qed.
 
 Lemma proof_of_atype_unify2_return_wit_4 : atype_unify2_return_wit_4.
@@ -274,9 +255,8 @@ Lemma proof_of_atype_unify2_return_wit_2_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
-  unfold store_type.
-  cancel.
-  cancel.
+  cbn [store_type].
+  simpl. repeat progress cancel.
 Qed.
 
 Lemma proof_of_atype_unify2_return_wit_2 : atype_unify2_return_wit_2.
@@ -291,9 +271,8 @@ Lemma proof_of_atype_unify2_return_wit_1_split_goal_spatial :
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
-  unfold store_type.
-  cancel.
-  cancel.
+  cbn [store_type].
+  simpl. repeat progress cancel.
 Qed.
 
 Lemma proof_of_atype_unify2_return_wit_1 : atype_unify2_return_wit_1.
@@ -320,7 +299,7 @@ Proof.
     Intros_p Hlo.
     Intros_p Hhi.
     split_pure_spatial.
-    - cancel.
+    - simpl. cancel.
     - repeat split_pures; dump_pre_spatial; auto.
   + unfold store_type_aux.
     Intros_p Htag.
@@ -351,7 +330,7 @@ Proof.
     Intros_p Hlo.
     Intros_p Hhi.
     split_pure_spatial.
-    - cancel.
+    - simpl. cancel.
     - repeat split_pures; dump_pre_spatial; auto.
   + unfold store_type_aux.
     Intros_p Htag.
@@ -383,9 +362,9 @@ Lemma helper_1 : forall t1 tr1,
   |-- EX (t1_to : Z) (tr1_to : TypeTree) (t1_from : Z) (tr1_from : TypeTree),
     “ tr1 = TArrow tr1_from tr1_to ” &&
     “ 1 = 1 ” &&
-    &( t1 # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> t1_from **
+    &( t1 # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> t1_from **
     store_type t1_from tr1_from **
-    &( t1 # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> t1_to **
+    &( t1 # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> t1_to **
     store_type t1_to tr1_to.
 Proof.
   intros.
@@ -399,9 +378,7 @@ Proof.
   + Intros p1 p2.
     Exists p2 tr1_2 p1 tr1_1.
     split_pure_spatial.
-    - cancel.
-      cancel.
-      cancel.
+    - simpl. repeat progress cancel.
     - repeat split_pures; dump_pre_spatial; auto.
 Qed.
 
@@ -410,9 +387,9 @@ Lemma helper_2: forall t1 tr1,
   |-- EX (t1_tfn : Z) (tr1_tfn : TypeTree) (t1_rand : Z) (tr1_rand : TypeTree),
     “ tr1 = TApply tr1_tfn tr1_rand ” &&
     “ 2 = 2 ” &&
-    &( t1 # "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> t1_tfn **
+    &( t1 # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> t1_tfn **
     store_type t1_tfn tr1_tfn **
-    &( t1 # "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> t1_rand **
+    &( t1 # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> t1_rand **
     store_type t1_rand tr1_rand.
 Proof.
   intros.
@@ -424,9 +401,7 @@ Proof.
   + Intros p1 p2.
     Exists p1 tr1_1 p2 tr1_2.
     split_pure_spatial.
-    - cancel.
-      cancel.
-      cancel.
+    - simpl. repeat progress cancel.
     - repeat split_pures; dump_pre_spatial; auto.
   + Intros p1 p2.
     exfalso; lia.
@@ -463,14 +438,14 @@ Qed.
 
 Lemma last: forall t1 t1_t tr1,
   t1_t <> 3 -> t1_t <> 2 -> t1_t <> 1 ->
-  &( t1 # "atype" ->ₛ "t") # Int |-> t1_t **
+  &( t1 # struct "atype" ->ₛ "t") # Int |-> t1_t **
   store_type_aux t1 t1_t tr1
   |--
     EX (n : Z),
     “ t1_t = 0 ” &&
     “ tr1 = TAtom n ” &&
-    &( t1 # "atype" ->ₛ "t") # Int |-> t1_t **
-    &( t1 # "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name") # Int |-> n.
+    &( t1 # struct "atype" ->ₛ "t") # Int |-> t1_t **
+    &( t1 # struct "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name") # Int |-> n.
 Proof.
   intros.
   destruct tr1.
@@ -481,7 +456,7 @@ Proof.
     Exists n.
     Intros_p Htag.
     split_pure_spatial.
-    - cancel.
+    - simpl. cancel.
     - repeat split_pures; dump_pre_spatial; auto.
   + simpl store_type_aux.
     Intros p1 p2.

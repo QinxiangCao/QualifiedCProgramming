@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2001.P1025 Require Import p1025_c_program.
+From SimpleC.EE.LLM_bench.NOIP.y2001.P1025 Require Import p1025_c_program_spec.
+Import p1025_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.NOIP.y2001.P1025.p1025_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function count_partitions -----*)
 

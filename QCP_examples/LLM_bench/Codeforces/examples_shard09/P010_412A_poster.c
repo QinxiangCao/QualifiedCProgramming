@@ -12,11 +12,11 @@
 // #include <stdio.h>
 #include "array2_ext_def.h"
 
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> list (Z*Z) -> Prop)
       (SolverOutputBridge : Z -> list (Z*Z) -> Z -> list(list Z) -> list(list Z) -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (LeftAction : Z * Z)
       (RightAction : Z * Z)
       (PrintAction : Z -> Z * Z)

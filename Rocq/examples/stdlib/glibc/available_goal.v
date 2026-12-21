@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.stdlib.glibc Require Import available_c_program.
+From SimpleC.EE.stdlib.glibc Require Import available_c_program_spec.
+Import available_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.stdlib.glibc.two_way_dynamic_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function available -----*)
 

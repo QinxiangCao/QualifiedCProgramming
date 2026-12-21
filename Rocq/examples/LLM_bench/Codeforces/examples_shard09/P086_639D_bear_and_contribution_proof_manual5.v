@@ -9,45 +9,13 @@ From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P086_639D_b
 Lemma proof_of_solver_entail_wit_1_1 : solver_entail_wit_1_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hshape_rec :
-    forall (storeA : addr -> Z -> Z -> Assertion) local_k x lo hi,
-      store_undef_array_rec (fun x lo => EX a : Z, storeA x lo a)
-        x lo hi local_k
-      |-- EX l : list Z, store_array_rec storeA x lo hi l).
-  {
-    intros storeA local_k.
-    induction local_k as [|local_k IH]; intros x lo hi; simpl.
-    - Exists (@nil Z).
-      simpl.
-      split_pure_spatial.
-      + Intros_p Hlohi.
-        cancel.
-      + Intros_p Hlohi2.
-        split_pures; dump_pre_spatial; auto.
-    - Intros a.
-      sep_apply_l_atomic (IH x (lo + 1) hi).
-      Intros l.
-      Exists (a :: l).
-      simpl.
-      cancel.
-  }
-  assert (Hshape_full :
-    forall x local_n,
-      Int64Array.full_shape x local_n
-      |-- EX l : list Z, Int64Array.full x local_n l).
-  {
-    intros x local_n.
-    unfold Int64Array.full_shape, Int64Array.full,
-      store_undef_array, store_array.
-    apply Hshape_rec.
-  }
-  sep_apply_l_atomic (Hshape_full shifted n).
+  sep_apply_l_atomic (Int64Array.full_shape_to_full shifted n).
   Intros sh.
-  sep_apply_l_atomic (Hshape_full cand_t n).
+  sep_apply_l_atomic (Int64Array.full_shape_to_full cand_t n).
   Intros ct.
-  sep_apply_l_atomic (Hshape_full cand_base n).
+  sep_apply_l_atomic (Int64Array.full_shape_to_full cand_base n).
   Intros cb.
-  sep_apply_l_atomic (Hshape_full heap n).
+  sep_apply_l_atomic (Int64Array.full_shape_to_full heap n).
   Intros hl.
   prop_apply_p (Int64Array.full_Zlength shifted n sh).
   Intros_p Hsh.
@@ -69,45 +37,13 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_2 : solver_entail_wit_1_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hshape_rec :
-    forall (storeA : addr -> Z -> Z -> Assertion) local_k x lo hi,
-      store_undef_array_rec (fun x lo => EX a : Z, storeA x lo a)
-        x lo hi local_k
-      |-- EX l : list Z, store_array_rec storeA x lo hi l).
-  {
-    intros storeA local_k.
-    induction local_k as [|local_k IH]; intros x lo hi; simpl.
-    - Exists (@nil Z).
-      simpl.
-      split_pure_spatial.
-      + Intros_p Hlohi.
-        cancel.
-      + Intros_p Hlohi2.
-        split_pures; dump_pre_spatial; auto.
-    - Intros a.
-      sep_apply_l_atomic (IH x (lo + 1) hi).
-      Intros l.
-      Exists (a :: l).
-      simpl.
-      cancel.
-  }
-  assert (Hshape_full :
-    forall x local_n,
-      Int64Array.full_shape x local_n
-      |-- EX l : list Z, Int64Array.full x local_n l).
-  {
-    intros x local_n.
-    unfold Int64Array.full_shape, Int64Array.full,
-      store_undef_array, store_array.
-    apply Hshape_rec.
-  }
-  sep_apply_l_atomic (Hshape_full shifted n).
+  sep_apply_l_atomic (Int64Array.full_shape_to_full shifted n).
   Intros sh.
-  sep_apply_l_atomic (Hshape_full cand_t n).
+  sep_apply_l_atomic (Int64Array.full_shape_to_full cand_t n).
   Intros ct.
-  sep_apply_l_atomic (Hshape_full cand_base n).
+  sep_apply_l_atomic (Int64Array.full_shape_to_full cand_base n).
   Intros cb.
-  sep_apply_l_atomic (Hshape_full heap n).
+  sep_apply_l_atomic (Int64Array.full_shape_to_full heap n).
   Intros hl.
   prop_apply_p (Int64Array.full_Zlength shifted n sh).
   Intros_p Hsh.

@@ -12,7 +12,7 @@
 /* QCP_INSERT_BEGIN:shard03-P008-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P008_1927B_following_the_string_lib */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> Prop)
       (Spec : list Z -> list Z -> Prop)
 */

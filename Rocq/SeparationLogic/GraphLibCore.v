@@ -1,6 +1,7 @@
 From Stdlib Require Import ZArith List Lia.
 From AUXLib Require Import ListLib.
-From SimpleC.SL Require Import Mem CommonAssertion StoreAux ArrayLib Array2Lib PtrArray2Lib.
+From SimpleC.SL Require Import Mem CommonAssertion StoreAux.
+From SimpleC.SL.PredModule Require Import ArrayLib Array2Lib PtrArray2Lib.
 Require Import Logic.LogicGenerator.demo932.Interface.
 
 Import ListNotations.
@@ -23,7 +24,7 @@ Local Open Scope list.
   to a mutable matrix state.
 
   Current public graph-model support is intentionally small: the assertion
-  layer is polymorphic over the element store, and the pure graph layer provides
+  layer is polymorphic over the element cell, and the pure graph layer provides
   the boolean adjacency-matrix model used by DFS.  Weighted graph matrix models
   can be added later when Floyd/Dijkstra are moved to a shared pure model.
 *)
@@ -77,7 +78,7 @@ Module Type MATRIX_LAYOUT_STORE.
   Parameter Inline layout_rep : addr -> Layout -> Assertion.
 End MATRIX_LAYOUT_STORE.
 
-Module MatrixLayoutStore (ES : ELEMENT_STORE).
+Module MatrixLayoutStore (ES : ELEMENT_CELL).
 Import ES.
 Module CellArray2 := Array2Lib ES.
 
@@ -96,7 +97,7 @@ Definition layout_rep (matrix : addr) (layout : Layout) : Assertion :=
 
 End MatrixLayoutStore.
 
-Module MatrixRowsRepLib (ES : ELEMENT_STORE).
+Module MatrixRowsRepLib (ES : ELEMENT_CELL).
 Import ES.
 Module CellArray2 := Array2Lib ES.
 
@@ -178,7 +179,7 @@ Qed.
 
 End MatrixRowsRepLib.
 
-Module MatrixPtrRowsRepLib (ES : ELEMENT_STORE).
+Module MatrixPtrRowsRepLib (ES : ELEMENT_CELL).
 Import ES.
 Module CellPtrArray2 := PtrArray2Lib ES.
 

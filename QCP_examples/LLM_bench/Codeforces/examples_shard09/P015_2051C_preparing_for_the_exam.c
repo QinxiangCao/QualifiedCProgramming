@@ -11,7 +11,7 @@
 
 // #include <stdio.h>
 // #include <string.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list Z -> (Z -> Prop) -> Prop)
       (Spec : Z -> list Z -> (Z -> Prop) -> list Z -> Prop)
       (KnownFlagsBridge : Z -> (Z -> Prop) -> list Z -> Prop)

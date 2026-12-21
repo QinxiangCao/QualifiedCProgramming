@@ -5,7 +5,7 @@
 #include "available.h"
 #include "verification_stdlib.h"
 #include "verification_list.h"
-/*@ Extern Coq (UCharArray::full : Z -> Z -> list Z -> Assertion)
+/*@ Extern (UCharArray::full : Z -> Z -> list Z -> Assertion)
                (UCharArray::missing_i: Z -> Z -> Z -> Z -> list Z -> Assertion)
                (UCharArray::seg: Z -> Z -> Z -> list Z -> Assertion)
                (UCharArray::undef_full: Z -> Z -> Assertion)
@@ -18,9 +18,9 @@
 #include "int_array_def.h"
 #include "safeexecE_two_way_def.h"
 
-/*@ Extern Coq addr := Z */
+/*@ Extern addr := Z */
 
-/*@ Extern Coq (ATrue: {A} -> A -> Prop)
+/*@ Extern (ATrue: {A} -> A -> Prop)
                 (maketuple: {A} {B} -> A -> B -> (A * B))
                 (applyf: {A} {B} -> (A -> B) -> A -> B)
                 (critical_factorization_spec: list Z -> (Z * Z) -> Prop)
@@ -988,7 +988,6 @@ two_way_long_needle(const unsigned char *haystack, probe_size_t haystack_len,
 
 /* Lean stdlib goal-model support: source-linked definitions only. */
 /*@ Import Lean import MonadLib.MonadErr.monadesafe_lib */
-/*@ Import Lean import SimpleC.stdlib.glibc.two_way_dynamic_lib */
 /*@ Import Lean import SimpleC.stdlib.glibc.two_way_rel_lib */
 /*@ Printing Lean Name ATrue := MonadLib.ATrue */
 /*@ Printing Lean Name applyf := SimpleC.stdlib.glibc.two_way_rel_lib.applyf */
@@ -1015,8 +1014,6 @@ two_way_long_needle(const unsigned char *haystack, probe_size_t haystack_len,
 /*@ Printing Lean Name second_loop_bind := SimpleC.stdlib.glibc.two_way_rel_lib.second_loop_bind */
 /*@ Printing Lean Name shift_table_build_prefix := SimpleC.stdlib.glibc.two_way_rel_lib.shift_table_build_prefix */
 /*@ Printing Lean Name shift_table_sound := SimpleC.stdlib.glibc.two_way_rel_lib.shift_table_sound */
-/*@ Printing Lean Name tw_nonzero_bytes := SimpleC.stdlib.glibc.two_way_dynamic_lib.tw_nonzero_bytes */
-/*@ Printing Lean Name tw_terminator := SimpleC.stdlib.glibc.two_way_dynamic_lib.tw_terminator */
 /*@ Printing Lean Name two_way_generic_after_factorization := SimpleC.stdlib.glibc.two_way_rel_lib.two_way_generic_after_factorization */
 /*@ Printing Lean Name two_way_generic_prog := SimpleC.stdlib.glibc.two_way_rel_lib.two_way_generic_prog */
 /*@ Printing Lean Name uchar_ptr_option_repr := SimpleC.stdlib.glibc.two_way_rel_lib.uchar_ptr_option_repr */

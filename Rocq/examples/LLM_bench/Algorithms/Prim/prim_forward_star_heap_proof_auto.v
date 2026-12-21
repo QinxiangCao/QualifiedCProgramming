@@ -1,11 +1,19 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_heap_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_heap_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_heap_c_program_spec.
+Import prim_forward_star_heap_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 From SimpleC.Verification Require Import SafeExecPrelude.
 Require Import SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_lib.
 Require Import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_lib.
 From ListLib.Base Require Import Positional.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_prim_forward_star_heap_safety_wit_1 : prim_forward_star_heap_safety_wit_1.
 Proof. Admitted.

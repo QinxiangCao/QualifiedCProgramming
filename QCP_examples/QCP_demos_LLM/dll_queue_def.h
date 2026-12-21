@@ -13,7 +13,7 @@ struct queue {
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.dll_queue_lib */
 /*@ Import Isabelle imports "Strategy_dll_queue.dll_queue_lib" */
 
-/*@ Extern Coq (store_queue : Z -> list Z -> Assertion)
+/*@ Extern (store_queue : Z -> list Z -> Assertion)
                (dllseg: Z -> Z -> Z -> Z -> list Z -> Assertion)
  */
 

@@ -1,9 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.minigmp Require Import gmp_c_program.
 From SimpleC.EE.Applications_human.minigmp Require Import gmp_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.minigmp Require Import gmp_c_program_spec.
+Import gmp_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.minigmp.GmpAux SimpleC.EE.Applications_human.minigmp.GmpNumber.
 Import Aux.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_gmp_abs_safety_wit_1 : gmp_abs_safety_wit_1.
 Proof. Admitted.

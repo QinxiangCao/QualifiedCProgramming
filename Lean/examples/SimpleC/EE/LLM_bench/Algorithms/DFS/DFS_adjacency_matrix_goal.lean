@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program
+import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program_spec
 import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_lib
 import MonadLib.StateRelMonad.safeexec_lib
 import SimpleC.EE.QCP_demos_LLM.graph_matrix_lib
@@ -11,82 +12,92 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program
 open SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_lib
 open MonadLib MonadLib.StateRelMonad
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance DFS_adjacency_matrix_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def dfs_adjacency_matrix_safety_wit_1 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (values : (List Int)) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : (ZSimpleGraph.vertex_valid g vertex)) (PreH7 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set)) (DFSAdjacencyMatrix.dfs_program (g) (vertex)) X)) (PreH8 : (ZSimpleGraph.visited_values g values visited_set)) ,
   ((( &( "matrix" ) )) # Ptr |-> (matrix))
@@ -99,7 +110,8 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def dfs_adjacency_matrix_safety_wit_2 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (values : (List Int)) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : (ZSimpleGraph.vertex_valid g vertex)) (PreH7 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set)) (DFSAdjacencyMatrix.dfs_program (g) (vertex)) X)) (PreH8 : (ZSimpleGraph.visited_values g values visited_set)) ,
   ((( &( "neighbor" ) )) # Int |->_)
@@ -113,7 +125,8 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dfs_adjacency_matrix_safety_wit_3 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -143,7 +156,8 @@ forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimple
   “ ((INT_MIN) <= ((vertex * vertex_count_2) + neighbor)) ”
 )
 
-noncomputable def dfs_adjacency_matrix_safety_wit_3_split_goal_1 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
   ((( &( "matrix" ) )) # Ptr |-> (matrix))
@@ -156,7 +170,8 @@ forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimple
 |--
   “ (((vertex * vertex_count_2) + neighbor) <= INT_MAX) ”
 
-noncomputable def dfs_adjacency_matrix_safety_wit_3_split_goal_2 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
   ((( &( "matrix" ) )) # Ptr |-> (matrix))
@@ -169,7 +184,8 @@ forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimple
 |--
   “ ((INT_MIN) <= ((vertex * vertex_count_2) + neighbor)) ”
 
-noncomputable def dfs_adjacency_matrix_safety_wit_4 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -199,7 +215,8 @@ forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimple
   “ ((INT_MIN) <= (vertex * vertex_count_2)) ”
 )
 
-noncomputable def dfs_adjacency_matrix_safety_wit_4_split_goal_1 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
   ((( &( "matrix" ) )) # Ptr |-> (matrix))
@@ -212,7 +229,8 @@ forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimple
 |--
   “ ((vertex * vertex_count_2) <= INT_MAX) ”
 
-noncomputable def dfs_adjacency_matrix_safety_wit_4_split_goal_2 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_4_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
   ((( &( "matrix" ) )) # Ptr |-> (matrix))
@@ -225,7 +243,8 @@ forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimple
 |--
   “ ((INT_MIN) <= (vertex * vertex_count_2)) ”
 
-noncomputable def dfs_adjacency_matrix_safety_wit_5 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (DFSAdjacencyMatrix.adjacency_matrix_model g rows)) (PreH2 : (neighbor < vertex_count_2)) (PreH3 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH4 : ((0 : Int) < vertex_count_2)) (PreH5 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH6 : ((0 : Int) <= vertex)) (PreH7 : (vertex < vertex_count_2)) (PreH8 : (ZSimpleGraph.vertex_valid g vertex)) (PreH9 : ((0 : Int) <= neighbor)) (PreH10 : (neighbor <= vertex_count_2)) (PreH11 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH12 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH13 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH14 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -242,7 +261,8 @@ forall (PreH1 : (DFSAdjacencyMatrix.adjacency_matrix_model g rows)) (PreH2 : (ne
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dfs_adjacency_matrix_safety_wit_6 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (neighbor) ((Znth vertex rows __default)) ((0 : Int))) ≠ (0 : Int))) (PreH2 : (DFSAdjacencyMatrix.adjacency_matrix_model g rows)) (PreH3 : (neighbor < vertex_count_2)) (PreH4 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH5 : ((0 : Int) < vertex_count_2)) (PreH6 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH7 : ((0 : Int) <= vertex)) (PreH8 : (vertex < vertex_count_2)) (PreH9 : (ZSimpleGraph.vertex_valid g vertex)) (PreH10 : ((0 : Int) <= neighbor)) (PreH11 : (neighbor <= vertex_count_2)) (PreH12 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH13 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH14 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH15 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -259,7 +279,8 @@ forall (PreH1 : (((@Znth Int) (neighbor) ((Znth vertex rows __default)) ((0 : In
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dfs_adjacency_matrix_safety_wit_7 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set2 : (Int -> Prop)) (values2 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : ((0 : Int) <= neighbor)) (PreH7 : (neighbor < vertex_count_2)) (PreH8 : (ZSimpleGraph.vertex_valid g vertex)) (PreH9 : (DFSAdjacencyMatrix.processed_neighbors g vertex (neighbor + 1) visited_set2)) (PreH10 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set2)) (PreH11 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set2)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH12 : (ZSimpleGraph.visited_values g values2 visited_set2)) ,
   ((( &( "matrix" ) )) # Ptr |-> (matrix))
@@ -273,7 +294,8 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   “ ((neighbor + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (neighbor + 1)) ”
 
-noncomputable def dfs_adjacency_matrix_safety_wit_8 : Prop :=
+noncomputable def dfs_adjacency_matrix_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set2 : (Int -> Prop)) (values2 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : ((0 : Int) <= neighbor)) (PreH7 : (neighbor < vertex_count_2)) (PreH8 : (ZSimpleGraph.vertex_valid g vertex)) (PreH9 : (DFSAdjacencyMatrix.processed_neighbors g vertex (neighbor + 1) visited_set2)) (PreH10 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set2)) (PreH11 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set2)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH12 : (ZSimpleGraph.visited_values g values2 visited_set2)) ,
   ((( &( "matrix" ) )) # Ptr |-> (matrix))
@@ -287,7 +309,8 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def dfs_adjacency_matrix_entail_wit_1 : Prop :=
+noncomputable def dfs_adjacency_matrix_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : (ZSimpleGraph.vertex_valid g vertex)) (PreH5 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set)) (DFSAdjacencyMatrix.dfs_program (g) (vertex)) X)) ,
@@ -325,7 +348,8 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   ** (intArray.full visited_2 vertex_count_2 values)
 )
 
-noncomputable def dfs_adjacency_matrix_entail_wit_2 : Prop :=
+noncomputable def dfs_adjacency_matrix_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (values : (List Int)) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : (ZSimpleGraph.vertex_valid g vertex)) (PreH7 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set)) (DFSAdjacencyMatrix.dfs_program (g) (vertex)) X)) (PreH8 : (ZSimpleGraph.visited_values g values visited_set)) ,
@@ -363,7 +387,8 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   &&  emp
 )
 
-noncomputable def dfs_adjacency_matrix_entail_wit_3 : Prop :=
+noncomputable def dfs_adjacency_matrix_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
@@ -419,7 +444,8 @@ forall (PreH1 : (((@Znth Int) (neighbor) ((Znth vertex rows __default)) ((0 : In
   ** (DFSAdjacencyMatrix.visited visited_2 g call_visited_set)
 )
 
-noncomputable def dfs_adjacency_matrix_entail_wit_4_1 : Prop :=
+noncomputable def dfs_adjacency_matrix_entail_wit_4_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (call_visited_set : (Int -> Prop)) (neighbor : Int) (bind_visited_set : (Int -> Prop)) ,
 forall (PreH1 : (DFSAdjacencyMatrix.visited_extension call_visited_set bind_visited_set)) (PreH2 : (bind_visited_set neighbor)) (PreH3 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (bind_visited_set)) ((@applyf Unit ( MonadLib.StateRelMonad.M  (Int -> Prop) Unit)) ((DFSAdjacencyMatrix.dfs_continue (g) (vertex))) ( Unit.unit )) X)) (PreH4 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH5 : ((0 : Int) < vertex_count_2)) (PreH6 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH7 : ((0 : Int) <= vertex)) (PreH8 : (vertex < vertex_count_2)) (PreH9 : ((0 : Int) <= neighbor)) (PreH10 : (neighbor < vertex_count_2)) (PreH11 : (ZSimpleGraph.vertex_valid g vertex)) (PreH12 : (ZSimpleGraph.vertex_valid g neighbor)) (PreH13 : (ZSimpleGraph.graph_step g vertex neighbor)) (PreH14 : ¬((call_visited_set neighbor))) (PreH15 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor call_visited_set)) (PreH16 : (DFSAdjacencyMatrix.visited_extension visited_set call_visited_set)) ,
@@ -465,7 +491,8 @@ forall (PreH1 : (DFSAdjacencyMatrix.visited_extension call_visited_set bind_visi
   ** (intArray.full visited_2 vertex_count_2 values2)
 )
 
-noncomputable def dfs_adjacency_matrix_entail_wit_4_2 : Prop :=
+noncomputable def dfs_adjacency_matrix_entail_wit_4_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
@@ -515,7 +542,8 @@ forall (PreH1 : (((@Znth Int) (neighbor) ((Znth vertex rows __default)) ((0 : In
   &&  (GraphMatrixFlat.store_graph vertex_count_2 (DFSAdjacencyMatrix.adjacency_matrix_model (g)) matrix rows)
 )
 
-noncomputable def dfs_adjacency_matrix_entail_wit_4_3 : Prop :=
+noncomputable def dfs_adjacency_matrix_entail_wit_4_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
@@ -565,7 +593,8 @@ forall (PreH1 : (((@Znth Int) (neighbor) ((Znth vertex rows __default)) ((0 : In
   &&  (GraphMatrixFlat.store_graph vertex_count_2 (DFSAdjacencyMatrix.adjacency_matrix_model (g)) matrix rows)
 )
 
-noncomputable def dfs_adjacency_matrix_entail_wit_5 : Prop :=
+noncomputable def dfs_adjacency_matrix_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set2 : (Int -> Prop)) (values2 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : ((0 : Int) <= neighbor)) (PreH7 : (neighbor < vertex_count_2)) (PreH8 : (ZSimpleGraph.vertex_valid g vertex)) (PreH9 : (DFSAdjacencyMatrix.processed_neighbors g vertex (neighbor + 1) visited_set2)) (PreH10 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set2)) (PreH11 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set2)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH12 : (ZSimpleGraph.visited_values g values2 visited_set2)) ,
@@ -603,7 +632,8 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   &&  emp
 )
 
-noncomputable def dfs_adjacency_matrix_return_wit_1 : Prop :=
+noncomputable def dfs_adjacency_matrix_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor >= vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -631,7 +661,8 @@ forall (PreH1 : (neighbor >= vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpl
   ** (DFSAdjacencyMatrix.visited visited_2 g low_visited_set)
 )
 
-noncomputable def dfs_adjacency_matrix_partial_solve_wit_1 : Prop :=
+noncomputable def dfs_adjacency_matrix_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (values : (List Int)) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : (ZSimpleGraph.vertex_valid g vertex)) (PreH7 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set)) (DFSAdjacencyMatrix.dfs_program (g) (vertex)) X)) (PreH8 : (ZSimpleGraph.visited_values g values visited_set)) ,
   (GraphMatrixFlat.store_graph vertex_count_2 (DFSAdjacencyMatrix.adjacency_matrix_model (g)) matrix rows)
@@ -649,7 +680,8 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   ** (intArray.missing_i visited_2 vertex (0 : Int) vertex_count_2 values)
   ** (GraphMatrixFlat.store_graph vertex_count_2 (DFSAdjacencyMatrix.adjacency_matrix_model (g)) matrix rows)
 
-noncomputable def dfs_adjacency_matrix_partial_solve_wit_2 : Prop :=
+noncomputable def dfs_adjacency_matrix_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -675,7 +707,8 @@ forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimple
   ** (intArray2.missing_i matrix vertex (0 : Int) vertex_count_2 vertex_count_2 rows)
   ** (intArray.full visited_2 vertex_count_2 values1)
 
-noncomputable def dfs_adjacency_matrix_partial_solve_wit_3 : Prop :=
+noncomputable def dfs_adjacency_matrix_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (neighbor) ((Znth vertex rows __default)) ((0 : Int))) ≠ (0 : Int))) (PreH2 : (DFSAdjacencyMatrix.adjacency_matrix_model g rows)) (PreH3 : (neighbor < vertex_count_2)) (PreH4 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH5 : ((0 : Int) < vertex_count_2)) (PreH6 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH7 : ((0 : Int) <= vertex)) (PreH8 : (vertex < vertex_count_2)) (PreH9 : (ZSimpleGraph.vertex_valid g vertex)) (PreH10 : ((0 : Int) <= neighbor)) (PreH11 : (neighbor <= vertex_count_2)) (PreH12 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH13 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH14 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH15 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -705,7 +738,8 @@ forall (PreH1 : (((@Znth Int) (neighbor) ((Znth vertex rows __default)) ((0 : In
   ** (intArray.missing_i (matrix + ((vertex * vertex_count_2) * sizeof(INT))) neighbor (0 : Int) vertex_count_2 (Znth vertex rows __default))
   ** (intArray2.missing_i matrix vertex (0 : Int) vertex_count_2 vertex_count_2 rows)
 
-noncomputable def dfs_adjacency_matrix_partial_solve_wit_4 : Prop :=
+noncomputable def dfs_adjacency_matrix_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (call_visited_set : (Int -> Prop)) (neighbor : Int) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : ((0 : Int) <= neighbor)) (PreH7 : (neighbor < vertex_count_2)) (PreH8 : (ZSimpleGraph.vertex_valid g vertex)) (PreH9 : (ZSimpleGraph.vertex_valid g neighbor)) (PreH10 : (ZSimpleGraph.graph_step g vertex neighbor)) (PreH11 : ¬((call_visited_set neighbor))) (PreH12 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor call_visited_set)) (PreH13 : (DFSAdjacencyMatrix.visited_extension visited_set call_visited_set)) (PreH14 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (call_visited_set)) ((@MonadLib.bind ( MonadLib.StateRelMonad.M  (Int -> Prop)) _ Unit Unit) ((DFSAdjacencyMatrix.dfs_program (g) (neighbor))) ((DFSAdjacencyMatrix.dfs_continue (g) (vertex)))) X)) ,
   (GraphMatrixFlat.store_graph vertex_count_2 (DFSAdjacencyMatrix.adjacency_matrix_model (g)) matrix rows)
@@ -733,7 +767,8 @@ forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0
   &&  (GraphMatrixFlat.store_graph vertex_count_2 (DFSAdjacencyMatrix.adjacency_matrix_model (g)) matrix rows)
   ** (DFSAdjacencyMatrix.visited visited_2 g call_visited_set)
 
-noncomputable def dfs_adjacency_matrix_low_level_spec_entail_bind_spec : Prop :=
+noncomputable def dfs_adjacency_matrix_low_level_spec_entail_bind_spec [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (B : Type) (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (c : (Unit -> ( MonadLib.StateRelMonad.M  (Int -> Prop) (B)))) (X : ((B) -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) ,
   (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ” &&
   “ ((0 : Int) < vertex_count_2) ” &&
@@ -769,7 +804,8 @@ noncomputable def dfs_adjacency_matrix_low_level_spec_entail_bind_spec : Prop :=
   &&  (GraphMatrixFlat.store_graph vertex_count_2 (DFSAdjacencyMatrix.adjacency_matrix_model (g)) matrix rows)
   ** (DFSAdjacencyMatrix.visited visited_2 g bind_visited_set)))
 
-noncomputable def dfs_adjacency_matrix_low_level_spec_entail_high_level_spec : Prop :=
+noncomputable def dfs_adjacency_matrix_low_level_spec_entail_high_level_spec [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (initial_visited_set : (Int -> Prop)) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) ,
   (EX rows_2 : (List (List Int)),
   “ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ” &&
@@ -806,28 +842,28 @@ noncomputable def dfs_adjacency_matrix_low_level_spec_entail_high_level_spec : P
   ** (DFSAdjacencyMatrix.visited visited_2 g high_visited_set)))
 
 
-structure VC_Correct : Type where
-  proof_of_dfs_adjacency_matrix_safety_wit_1 : dfs_adjacency_matrix_safety_wit_1
-  proof_of_dfs_adjacency_matrix_safety_wit_2 : dfs_adjacency_matrix_safety_wit_2
-  proof_of_dfs_adjacency_matrix_safety_wit_5 : dfs_adjacency_matrix_safety_wit_5
-  proof_of_dfs_adjacency_matrix_safety_wit_6 : dfs_adjacency_matrix_safety_wit_6
-  proof_of_dfs_adjacency_matrix_safety_wit_7 : dfs_adjacency_matrix_safety_wit_7
-  proof_of_dfs_adjacency_matrix_safety_wit_8 : dfs_adjacency_matrix_safety_wit_8
-  proof_of_dfs_adjacency_matrix_partial_solve_wit_1 : dfs_adjacency_matrix_partial_solve_wit_1
-  proof_of_dfs_adjacency_matrix_partial_solve_wit_2 : dfs_adjacency_matrix_partial_solve_wit_2
-  proof_of_dfs_adjacency_matrix_partial_solve_wit_3 : dfs_adjacency_matrix_partial_solve_wit_3
-  proof_of_dfs_adjacency_matrix_partial_solve_wit_4 : dfs_adjacency_matrix_partial_solve_wit_4
-  proof_of_dfs_adjacency_matrix_safety_wit_3 : dfs_adjacency_matrix_safety_wit_3
-  proof_of_dfs_adjacency_matrix_safety_wit_4 : dfs_adjacency_matrix_safety_wit_4
-  proof_of_dfs_adjacency_matrix_entail_wit_1 : dfs_adjacency_matrix_entail_wit_1
-  proof_of_dfs_adjacency_matrix_entail_wit_2 : dfs_adjacency_matrix_entail_wit_2
-  proof_of_dfs_adjacency_matrix_entail_wit_3 : dfs_adjacency_matrix_entail_wit_3
-  proof_of_dfs_adjacency_matrix_entail_wit_4_1 : dfs_adjacency_matrix_entail_wit_4_1
-  proof_of_dfs_adjacency_matrix_entail_wit_4_2 : dfs_adjacency_matrix_entail_wit_4_2
-  proof_of_dfs_adjacency_matrix_entail_wit_4_3 : dfs_adjacency_matrix_entail_wit_4_3
-  proof_of_dfs_adjacency_matrix_entail_wit_5 : dfs_adjacency_matrix_entail_wit_5
-  proof_of_dfs_adjacency_matrix_return_wit_1 : dfs_adjacency_matrix_return_wit_1
-  proof_of_dfs_adjacency_matrix_low_level_spec_entail_bind_spec : dfs_adjacency_matrix_low_level_spec_entail_bind_spec
-  proof_of_dfs_adjacency_matrix_low_level_spec_entail_high_level_spec : dfs_adjacency_matrix_low_level_spec_entail_high_level_spec
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_dfs_adjacency_matrix_safety_wit_1 : dfs_adjacency_matrix_safety_wit_1 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_safety_wit_2 : dfs_adjacency_matrix_safety_wit_2 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_safety_wit_5 : dfs_adjacency_matrix_safety_wit_5 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_safety_wit_6 : dfs_adjacency_matrix_safety_wit_6 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_safety_wit_7 : dfs_adjacency_matrix_safety_wit_7 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_safety_wit_8 : dfs_adjacency_matrix_safety_wit_8 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_partial_solve_wit_1 : dfs_adjacency_matrix_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_partial_solve_wit_2 : dfs_adjacency_matrix_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_partial_solve_wit_3 : dfs_adjacency_matrix_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_partial_solve_wit_4 : dfs_adjacency_matrix_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_safety_wit_3 : dfs_adjacency_matrix_safety_wit_3 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_safety_wit_4 : dfs_adjacency_matrix_safety_wit_4 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_entail_wit_1 : dfs_adjacency_matrix_entail_wit_1 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_entail_wit_2 : dfs_adjacency_matrix_entail_wit_2 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_entail_wit_3 : dfs_adjacency_matrix_entail_wit_3 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_entail_wit_4_1 : dfs_adjacency_matrix_entail_wit_4_1 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_entail_wit_4_2 : dfs_adjacency_matrix_entail_wit_4_2 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_entail_wit_4_3 : dfs_adjacency_matrix_entail_wit_4_3 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_entail_wit_5 : dfs_adjacency_matrix_entail_wit_5 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_return_wit_1 : dfs_adjacency_matrix_return_wit_1 (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_low_level_spec_entail_bind_spec : dfs_adjacency_matrix_low_level_spec_entail_bind_spec (programVariables := programVariables)
+  proof_of_dfs_adjacency_matrix_low_level_spec_entail_high_level_spec : dfs_adjacency_matrix_low_level_spec_entail_high_level_spec (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_goal

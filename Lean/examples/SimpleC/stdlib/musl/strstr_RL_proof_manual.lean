@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.stdlib.musl.strstr_RL_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 example : SimpleC.stdlib.musl.strstr_RL_goal.twobyte_strstr_safety_wit_1_split_goal_1 := by
   sorry
 

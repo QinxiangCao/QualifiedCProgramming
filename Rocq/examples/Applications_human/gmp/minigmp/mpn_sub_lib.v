@@ -1,8 +1,9 @@
 Require Export SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 
 
-From Stdlib Require Import ZArith List Psatz.
-Lemma mpd_partition__partition : forall p v n m,
+Require Import Coq.ZArith.ZArith Coq.Lists.List Coq.micromega.Psatz.
+Import SeparationLogic CommonAssertion naive_C_Rules.
+Lemma mpd_partition__partition {CEnv : CNotation.CEnv} : forall p v n m,
   (0 <= n <= m)%Z ->
   SeparationLogic.naive_C_Rules.derivable1 (mpd_store_Z UINT_MOD p v m)
    (SeparationLogic.naive_C_Rules.exp (fun hi =>
@@ -11,9 +12,8 @@ Lemma mpd_partition__partition : forall p v n m,
       (SeparationLogic.naive_C_Rules.coq_prop (v = lo + hi * UINT_MOD ^ n)%Z)
       (SeparationLogic.naive_C_Rules.sepcon
        (mpd_store_Z UINT_MOD p lo n)
-       (mpd_store_Z UINT_MOD (p + n * SeparationLogic.naive_C_Rules.sizeof_front_end_type CNotation.FET_uint)%Z hi (m-n)%Z))))).
+       (mpd_store_Z UINT_MOD (p + n * CNotation.sizeof_front_end_type CNotation.FET_uint)%Z hi (m-n)%Z))))).
 Proof.
-  Import SeparationLogic CommonAssertion naive_C_Rules.
   Local Open Scope Z_scope.
   Local Open Scope sac.
   intros p v n m Hnm.
@@ -47,5 +47,6 @@ Proof.
     Hhi eq_refl Bhi).
   Exists (list_to_Z UINT_MOD (Positional.sublist n m data))
          (list_to_Z UINT_MOD (Positional.sublist 0 n data)).
+  change (CNotation.sizeof_front_end_type CNotation.FET_uint) with 4.
   split_pure_spatial; [cancel | dump_pre_spatial; exact Heq].
 Qed.

@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -227,7 +228,7 @@ Proof.
     (ms_tagged Mstats) (ms_tags Mstats)
     (replace_Znth (Znth i (ms_tagged Mstats) 0) 0 tags_now)).
   { eapply analyze_clear_step__analyze; eauto. }
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "tagged") tagged (ms_tagged Mstats) cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "tagged") tagged (ms_tagged Mstats) cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   destruct (Z.eq_dec (i + 1) (Zlength (ms_tagged Mstats))) as [Heq | Hneq].
   - Left. Exists (replace_Znth (Znth i (ms_tagged Mstats) 0) 0 tags_now).
     sep_apply_l_atomic (CharArray.missing_i_merge_to_seg
@@ -556,7 +557,7 @@ Proof.
   pose proof (Zlength_nonneg stack_after) as Hstack_after_nonneg.
   rewrite H_retval_4, <- H_stack_after.
   Exists tags_now tagged_now stack_after (v :: done).
-  sep_apply (Veci.rep_ptr_rep &(s # "solver_t" ->ₛ "stack") p stack_after).
+  sep_apply (Veci.rep_ptr_rep &(s # struct "solver_t" ->ₛ "stack") p stack_after).
   msat_restore_array_read PtrArray.missing_i_merge_to_seg
     reasons_ptr (lit_var_c (tag_lit (Znth v (ms_reason_words M0) 0))) lrm_n (ms_reason_words M0).
   msat_restore_array_read IntArray.missing_i_merge_to_seg

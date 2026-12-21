@@ -20,7 +20,7 @@ static int cmp_desc(const void *x, const void *y)
     return (b > a) - (b < a);
 }
 /* QCP_INSERT_BEGIN:P061_2042C_competitive_fishing.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Z -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
       (IntArray::full : Z -> Z -> list Z -> Assertion)

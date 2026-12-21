@@ -1,98 +1,100 @@
 From SimpleC.Verification Require Import StrategyPrelude.
-From SimpleC.EE.QCP_demos_human Require Import sll_strategy_goal.
+From AUXLib Require Import int_auto.
+From SimpleC.EE.QCP_demos_human Require Import sll_strategy_goal sll_c_program.
+#[local] Existing Instance sll_c_program.ProgramCEnv | 0.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_human.sll_lib.
 Local Open Scope sac.
 
 Lemma sll_strategy3_correctness : sll_strategy3.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   simpl sll.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy4_correctness : sll_strategy4.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   simpl sll.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy5_correctness : sll_strategy5.
-  pre_process_default.
-  entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   subst; simpl.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy6_correctness : sll_strategy6.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   Intros.
   subst.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy14_correctness : sll_strategy14.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   Intros.
   subst.
   simpl.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy15_correctness : sll_strategy15.  
-  pre_process_default.
-  Intros; subst; simpl; entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  Intros; subst; simpl; Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy16_correctness : sll_strategy16.
-  pre_process_default.
-  Intros; subst; simpl; entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  Intros; subst; simpl; Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy17_correctness : sll_strategy17.
-  pre_process_default.
-  Intros; subst; simpl; entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  Intros; subst; simpl; Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy18_correctness : sll_strategy18.
-  pre_process_default.
-  entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   Intros_r l2.
   Intros_r v0.
-  rewrite <- derivable1_wand_sepcon_adjoint.
-  entailer!.
+  apply_sepcon_adjoint.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   subst.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy19_correctness : sll_strategy19.
-  pre_process_default.
-  entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   Intros_r l2.
   Intros_r r.
-  rewrite <- derivable1_wand_sepcon_adjoint.
-  entailer!.
+  apply_sepcon_adjoint.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   subst.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy20_correctness : sll_strategy20.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   rewrite <- logic_equiv_coq_prop_or.
   Intros.
   assert (p = 0) by (destruct H;congruence).
   clear H.
   subst p.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   Intros_r_any.
-  rewrite <- derivable1_wand_sepcon_adjoint.
-  entailer!.
+  apply_sepcon_adjoint.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   subst x.
   cbn [sll].
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy21_correctness : sll_strategy21.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   simpl.
   rewrite <- logic_equiv_coq_prop_or.
   Intros.
@@ -100,78 +102,80 @@ Lemma sll_strategy21_correctness : sll_strategy21.
   sep_apply sll_not_zero; [ | tauto].
   Intros y a l0.
   Exists a y l0.
+  simpl eval_addr_expr.
   rewrite <- logic_equiv_coq_prop_or.
-  entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  apply_sepcon_adjoint.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy22_correctness : sll_strategy22.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   simpl.
   rewrite <- logic_equiv_coq_prop_or.
   Intros.
   assert (p <> 0) by (destruct H; congruence).
   Exists (d :: l0).
   rewrite <- logic_equiv_coq_prop_or.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   cbn [sll].
   Exists q.
-  entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
-  entailer!.
+  simpl eval_addr_expr.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  apply_sepcon_adjoint.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy7_correctness : sll_strategy7.
-  pre_process_default.
-  Intros; subst; entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  Intros; subst; Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy10_correctness : sll_strategy10.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   simpl.
   Intros y.
   Exists y.
-  entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  apply_sepcon_adjoint.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy11_correctness : sll_strategy11.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   simpl.
   Exists y.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy8_correctness : sll_strategy8.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   rewrite <- (logic_equiv_coq_prop_or (p <> 0) (0 <> p)).
   Intros.
   sep_apply (sll_not_zero p); [ | destruct H; intuition].
   Intros y a l0.
   Exists a l0.
   rewrite <- (logic_equiv_coq_prop_or (p <> 0) (0 <> p)).
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   simpl.
   Exists y.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   Intros_r x.
-  rewrite <- derivable1_wand_sepcon_adjoint.
-  entailer!.
+  apply_sepcon_adjoint.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_strategy9_correctness : sll_strategy9.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   rewrite <- (logic_equiv_coq_prop_or (p <> 0) (0 <> p)).
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   Intros_r l.
   Intros_r x.
   Intros_r l0.
-  rewrite <- derivable1_wand_sepcon_adjoint.
-  entailer!.
+  apply_sepcon_adjoint.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
   subst.
-  entailer!.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 

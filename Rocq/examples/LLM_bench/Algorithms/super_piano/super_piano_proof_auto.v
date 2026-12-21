@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.super_piano Require Import super_piano_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.super_piano Require Import super_piano_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.super_piano Require Import super_piano_c_program_spec.
+Import super_piano_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_build_prefix_safety_wit_1 : build_prefix_safety_wit_1.
 Proof. Admitted.

@@ -1,70 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_init_set_ui_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module mpz_init_set_ui.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"; u32], void)%ctype :=
-  fun F =>
-ALL (x0: Z),
-HoareFun ([ * struct "__mpz_struct"; u32], void)%ctype
-  (fun '((_ as r), (_ as x)) =>
-  (“ (x = x0) ”
-  &&  “ (0 <= x0) ”
-  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
-  (fun '((_ as r), (_ as x)) (_ : unit) =>
-  ((store_Z r x0 )))
-  F.
-End mpz_init_set_ui.
-Module mpz_set_ui.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"; u32], void)%ctype :=
-  fun F =>
-ALL (old: Z),
-ALL (x0: Z),
-HoareFun ([ * struct "__mpz_struct"; u32], void)%ctype
-  (fun '((_ as r), (_ as x)) =>
-  (“ (x = x0) ”
-  &&  “ (0 <= x0) ”
-  &&  (store_Z r old )))
-  (fun '((_ as r), (_ as x)) (_ : unit) =>
-  ((store_Z r x0 )))
-  F.
-End mpz_set_ui.
-Module mpz_init.
-Definition abs : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun x =>
-  (((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)))
-  (fun x (_ : unit) =>
-  ((store_Z x 0 )))
-  F.
-End mpz_init.
-End Specs.
-
-Module FnPtrSpec.
-Module mpz_init_set_ui.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpz_init_set_ui" ) ) Specs.mpz_init_set_ui.default.
-End mpz_init_set_ui.
-Module mpz_set_ui.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpz_set_ui" ) ) Specs.mpz_set_ui.default.
-End mpz_set_ui.
-Module mpz_init.
-Definition abs : Assertion :=
-  func_ptr_spec ( &( "mpz_init" ) ) Specs.mpz_init.abs.
-End mpz_init.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_init_set_ui_c_program_spec.
+Import mpz_init_set_ui_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function mpz_init_set_ui -----*)
 
@@ -77,15 +21,15 @@ forall (x0: Z) (r: Z) (x: Z)  (PreH1 : (x = x0)) (PreH2 : (0 <= x0)),
 
 Definition mpz_init_set_ui_partial_solve_wit_1 :=
 forall (x0: Z) (r: Z) (x: Z)  (PreH1 : (x = x0)) (PreH2 : (0 <= x0)),
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
 |--
   “ (x = x0) ”
   &&  “ (0 <= x0) ”
-  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  &&  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
 .
 
 Definition mpz_init_set_ui_partial_solve_wit_2 :=

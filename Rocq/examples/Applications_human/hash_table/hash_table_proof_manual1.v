@@ -1,9 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.EE.Applications_human.hash_table Require Import hash_table_def.
+From SimpleC.EE.Applications_human.hash_table Require Import hash_table_c_program.
 From SimpleC.EE.Applications_human.hash_table Require Import hash_table_goal.
 From SimpleC.EE.Applications_human.hash_table Require Import hash_table_proof_auto.
 Import naive_C_Rules.
 From SimpleC.EE.Applications_human.hash_table Require Import hash_table_lib.
+From SimpleC.EE.Applications_human.hash_table Require Import hash_table_proof_lib.
 Local Open Scope sac.
 
 Lemma proof_of_entails_emp_unfold_return_wit_1_split_goal_spatial : entails_emp_unfold_return_wit_1_split_goal_spatial.
@@ -142,6 +143,7 @@ Proof.
   assert (Zlength (zeros capacity) = capacity) as Hlen2.
   { unfold zeros. rewrite Zlength_correct, repeat_length. lia. }
   unfold ht_specs.
+  repeat rewrite eval_addr_expr_spec. cbn.
   entailer_with ltac:(idtac).
   - rewrite (ht_bucket_chains_zeros_repeat_nil storeK storeV capacity).
     entailer_with ltac:(idtac).

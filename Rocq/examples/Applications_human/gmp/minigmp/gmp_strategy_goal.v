@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := gmp_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition gmp_strategy20 :=
   forall (q : Z) (p : Z) (y : Z) (l1 : (@list Z)) (x : Z),
@@ -57,40 +65,40 @@ Definition gmp_strategy2 :=
       (“ ((Zabs size) <= cap) ”) &&
       (“ (same_sign n size) ”) &&
       emp **
-      ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_size") size)) **
-      ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_alloc") cap)) **
-      ((poly_store FET_ptr &( ((x)) # "__mpz_struct" ->ₛ "_mp_d") ptr)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_size"))) size)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_alloc"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_d"))) ptr)) **
       ((mpd_store_Z_compact (UINT_MOD) ptr (Zabs n) (Zabs size))) **
       ((UIntArray.undef_seg ptr (Zabs size) cap))
       ) ** (
       ALL (y : Z),
         TT &&
         emp **
-        ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_size") y) || (poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_alloc") y) || (poly_store FET_ptr &( ((x)) # "__mpz_struct" ->ₛ "_mp_d") y)) -*
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_alloc"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_d"))) y)) -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_size") y) || (poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_alloc") y) || (poly_store FET_ptr &( ((x)) # "__mpz_struct" ->ₛ "_mp_d") y))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_alloc"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_d"))) y))
         ).
 
 Definition gmp_strategy3 :=
   forall (y : Z) (x : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_size") y) || (poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_alloc") y) || (poly_store FET_ptr &( ((x)) # "__mpz_struct" ->ₛ "_mp_d") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_alloc"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_d"))) y))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_size") y) || (poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_alloc") y) || (poly_store FET_ptr &( ((x)) # "__mpz_struct" ->ₛ "_mp_d") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_alloc"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_d"))) y))
     ) ** (
     ALL (size : Z) (n : Z) (cap : Z) (ptr : Z),
       TT &&
       (“ ((Zabs size) <= cap) ”) &&
       (“ (same_sign n size) ”) &&
       emp **
-      ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_size") size)) **
-      ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_alloc") cap)) **
-      ((poly_store FET_ptr &( ((x)) # "__mpz_struct" ->ₛ "_mp_d") ptr)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_size"))) size)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_alloc"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_d"))) ptr)) **
       ((mpd_store_Z_compact (UINT_MOD) ptr (Zabs n) (Zabs size))) **
       ((UIntArray.undef_seg ptr (Zabs size) cap)) -*
       TT &&
@@ -110,19 +118,19 @@ Definition gmp_strategy4 :=
       (“ ((Zabs size) <= cap) ”) &&
       (“ (same_sign n size) ”) &&
       emp **
-      ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_size") old_size)) **
-      ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_alloc") cap)) **
-      ((poly_store FET_ptr &( ((x)) # "__mpz_struct" ->ₛ "_mp_d") ptr)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_size"))) old_size)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_alloc"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_d"))) ptr)) **
       ((mpd_store_Z_compact (UINT_MOD) ptr (Zabs n) (Zabs size))) **
       ((UIntArray.undef_seg ptr (Zabs size) cap))
       ) ** (
       ALL (y : Z),
         TT &&
         emp **
-        ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_size") y) || (poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_alloc") y) || (poly_store FET_ptr &( ((x)) # "__mpz_struct" ->ₛ "_mp_d") y)) -*
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_alloc"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_d"))) y)) -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_size") y) || (poly_store FET_int &( ((x)) # "__mpz_struct" ->ₛ "_mp_alloc") y) || (poly_store FET_ptr &( ((x)) # "__mpz_struct" ->ₛ "_mp_d") y))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_alloc"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "__mpz_struct")) "_mp_d"))) y))
         ).
 
 Definition gmp_strategy21 :=

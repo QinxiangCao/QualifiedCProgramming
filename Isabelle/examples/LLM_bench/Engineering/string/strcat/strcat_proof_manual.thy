@@ -16,6 +16,10 @@ unbundle qcp_typed_store
 
 local_setup \<open>Printer_External_Syntax.bind [("store_string", "(Stdlib_StringLib.store_string CharArray.full)"), ("valid_string", "Stdlib_StringLib.valid_string")]\<close>
 
+lemma selected_size_char:
+  "sizeof_for_arch CArch.Arch32.ptr_size strcat_c_program.ProgramCEnv FET_char = 1"
+  by (simp add: scalar_sizes_for_arch CArch.Arch32.ptr_size_def)
+
 lemma proof_of_strcat_safety_wit_3_split_goal_1: "vc.strcat_safety_wit_3_split_goal_1"
   unfolding 
     DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
@@ -54,20 +58,16 @@ lemma proof_of_strcat_entail_wit_1_split_goal_2: "vc.strcat_entail_wit_1_split_g
 
 lemma proof_of_strcat_entail_wit_2_split_goal_1: "vc.strcat_entail_wit_2_split_goal_1"
   apply (intro allI impI)
-  subgoal premises h for dst src i k
-  proof -
-    have low: "0 \<le> i" by (fact h(5))
-    have top: "i \<le> Stdlib_StringLib.string_length dst"
-      using h(6) by (simp add: Stdlib_StringLib.string_length_def StringLibSig.string_length_def)
-    have nz: "Znth i (Stdlib_StringLib.c_string dst) 0 \<noteq> 0"
-      using h(1) by (simp add: Stdlib_StringLib.c_string_def StringLibSig.c_string_def)
-    have lt: "i < Stdlib_StringLib.string_length dst"
-      by (rule Stdlib_StringLib.c_string_nonzero_index_lt[OF low top nz])
-    have current: "Znth i dst 0 \<noteq> 0"
-      using Stdlib_StringLib.c_string_Znth_inside[OF low lt, where d=0] h(1)
-      by (simp add: Stdlib_StringLib.c_string_def StringLibSig.c_string_def)
-    have h_cases: "k < i \<or> k = i" using h(8) by linarith
-    show ?thesis using h(7,8) current h_cases by blast
+  subgoal premises H for str src i k
+  proof (cases "k = i")
+    case True
+    have lt: "i < Stdlib_StringLib.string_length str"
+      by (rule Stdlib_StringLib.c_string_nonzero_index_lt[OF H(5,6,1)])
+    show ?thesis using H(1) True Stdlib_StringLib.c_string_Znth_inside[OF H(5) lt, where d=0] by simp
+  next
+    case False
+    have B: "0 \<le> k \<and> k < i" using H(8) False by linarith
+    show ?thesis by (rule H(7)[THEN spec, THEN mp, OF B])
   qed
   done
 
@@ -109,6 +109,7 @@ lemma proof_of_strcat_entail_wit_4_split_goal_1: "vc.strcat_entail_wit_4_split_g
   done
 
 lemma proof_of_strcat_entail_wit_5_split_goal_spatial: "vc.strcat_entail_wit_5_split_goal_spatial"
+  unfolding selected_size_char
   apply (intro allI impI)
   subgoal premises h for dst src dest i j
   proof -
@@ -138,7 +139,7 @@ lemma proof_of_strcat_entail_wit_5_split_goal_spatial: "vc.strcat_entail_wit_5_s
         by (simp add: pre[unfolded Zlength_def]
             Stdlib_StringLib.helper_sublist_app_last_Z[unfolded Zlength_def]
             rules.stdlib_char_singleton StoreCharAsElement_Internal.sizeA_def
-            CNotation.c_layout_operations_Internal.sizeof_char)
+            mult_1_right)
     qed
     have split: "DerivedNamesSig.derivable1
         (CharArray.full dest (Zlength ?xs+1) (?xs@[0]))
@@ -146,11 +147,12 @@ lemma proof_of_strcat_entail_wit_5_split_goal_spatial: "vc.strcat_entail_wit_5_s
           (store_char (dest + Zlength ?xs) 0))"
       by (rule split_rule)
     show ?thesis using split[unfolded len]
-      by (simp only: eq add.assoc CNotation.c_layout_operations_Internal.sizeof_char mult_1_right)
+      by (simp only: eq add.assoc mult_1_right)
   qed
   done
 
 lemma proof_of_strcat_return_wit_1_split_goal_spatial: "vc.strcat_return_wit_1_split_goal_spatial"
+  unfolding selected_size_char
   apply (intro allI impI)
   subgoal premises h for dst src dest i j
   proof -
@@ -169,7 +171,7 @@ lemma proof_of_strcat_return_wit_1_split_goal_spatial: "vc.strcat_return_wit_1_s
         (store_char (dest+(Stdlib_StringLib.string_length dst+j)) 0))
       (CharArray.full dest (Stdlib_StringLib.string_length dst+j+1) ((dst@src)@[0]))"
       using rules.helper_chararray_full_snoc[OF nonneg, where p=dest and l="dst@src" and a=0]
-      by (simp add: CNotation.c_layout_operations_Internal.sizeof_char)
+      by (simp add: mult_1_right)
     have unit: "(DerivedNamesSig.sepcon FunAssertion.SL.join)
       ((DerivedNamesSig.sepcon FunAssertion.SL.join) (CharArray.full dest (Stdlib_StringLib.string_length dst+j) (dst@src))
         (store_char (dest+(Stdlib_StringLib.string_length dst+j)) 0))
@@ -179,13 +181,13 @@ lemma proof_of_strcat_return_wit_1_split_goal_spatial: "vc.strcat_return_wit_1_s
       using SimpleCSeparationLogic.source_function_memory.derivable1_sepcon_emp_l SimpleCSeparationLogic.source_function_memory.derivable1_sepcon_emp_r
       unfolding DerivedNamesSig.derivable1_def by auto
     show ?thesis
-      apply (simp only: CNotation.c_layout_operations_Internal.sizeof_char mult_1_right)
+      apply (simp only: mult_1_right)
       apply (subst prefix)
       apply (subst empty)
       apply (subst unit)
       using merge idx
       by (simp add: Stdlib_StringLib.string_length_def Stdlib_StringLib.c_string_def
-          CNotation.c_layout_operations_Internal.sizeof_char)
+          mult_1_right)
   qed
   done
 
@@ -197,20 +199,16 @@ lemma proof_of_strncat_entail_wit_1_split_goal_2: "vc.strncat_entail_wit_1_split
 
 lemma proof_of_strncat_entail_wit_2_split_goal_1: "vc.strncat_entail_wit_2_split_goal_1"
   apply (intro allI impI)
-  subgoal premises h for dst src n i k
-  proof -
-    have low: "0 \<le> i" by (fact h(7))
-    have top: "i \<le> Stdlib_StringLib.string_length dst"
-      using h(8) by (simp add: Stdlib_StringLib.string_length_def StringLibSig.string_length_def)
-    have nz: "Znth i (Stdlib_StringLib.c_string dst) 0 \<noteq> 0"
-      using h(1) by (simp add: Stdlib_StringLib.c_string_def StringLibSig.c_string_def)
-    have lt: "i < Stdlib_StringLib.string_length dst"
-      by (rule Stdlib_StringLib.c_string_nonzero_index_lt[OF low top nz])
-    have current: "Znth i dst 0 \<noteq> 0"
-      using Stdlib_StringLib.c_string_Znth_inside[OF low lt, where d=0] h(1)
-      by (simp add: Stdlib_StringLib.c_string_def StringLibSig.c_string_def)
-    have h_cases: "k < i \<or> k = i" using h(10) by linarith
-    show ?thesis using h(9,10) current h_cases by blast
+  subgoal premises H for str src n i k
+  proof (cases "k = i")
+    case True
+    have lt: "i < Stdlib_StringLib.string_length str"
+      by (rule Stdlib_StringLib.c_string_nonzero_index_lt[OF H(7,8,1)])
+    show ?thesis using H(1) True Stdlib_StringLib.c_string_Znth_inside[OF H(7) lt, where d=0] by simp
+  next
+    case False
+    have B: "0 \<le> k \<and> k < i" using H(10) False by linarith
+    show ?thesis by (rule H(9)[THEN spec, THEN mp, OF B])
   qed
   done
 
@@ -257,6 +255,7 @@ lemma proof_of_strncat_entail_wit_4_split_goal_1: "vc.strncat_entail_wit_4_split
   done
 
 lemma proof_of_strncat_entail_wit_4_split_goal_spatial: "vc.strncat_entail_wit_4_split_goal_spatial"
+  unfolding selected_size_char
   apply (intro allI impI)
   subgoal premises h for dst src dest n i j
   proof -
@@ -289,13 +288,14 @@ lemma proof_of_strncat_entail_wit_4_split_goal_spatial: "vc.strncat_entail_wit_4
         (DerivedNamesSig.sepcon FunAssertion.SL.join (store_char (dest+Zlength ?xs) 0)
           (CharArray.full dest (Zlength ?xs) ?xs))"
       using split
-      by (simp only: missing zero ArrayLib.StoreCharAsElement_Internal.storeA_def
-          CNotation.c_layout_operations_Internal.sizeof_char mult_1_right)
+      by (simp only: missing zero ArrayLib.StoreCharAsElement_Internal.cell_def StoreCharAsElement_Internal.sizeA_def
+          mult_1_right)
+    have swap: "DerivedNamesSig.sepcon FunAssertion.SL.join P Q =
+        DerivedNamesSig.sepcon FunAssertion.SL.join Q P" for P Q
+      unfolding DerivedNamesSig.sepcon_def
+      by (rule set_eqI; auto intro: FunAssertion.SL.join_comm)
     show ?thesis
-      using exposed[unfolded len] SimpleCSeparationLogic.source_function_memory.join_comm
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def
-      by (simp only: eq add.assoc mem_Collect_eq
-          CNotation.c_layout_operations_Internal.sizeof_char mult_1_right; blast)
+      using exposed[unfolded len] by (simp only: eq add.assoc mult_1_right swap)
   qed
   done
 
@@ -352,37 +352,62 @@ lemma proof_of_strcat_entail_wit_1 [strcat_goal_vc_proofs]: "vc.strcat_entail_wi
 lemma proof_of_strcat_entail_wit_2 [strcat_goal_vc_proofs]: "vc.strcat_entail_wit_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises h for dst src i
+  subgoal premises H for arg0 arg1 arg2
   proof -
-    have bound: "i + 1 \<le> Stdlib_StringLib.string_length dst"
-      by (rule proof_of_strcat_entail_wit_2_split_goal_2[ rule_format (no_asm), where src_str=src and dst_str=dst and i=i]; fact h)
-    have prefix: "\<forall>k::int. 0 \<le> k \<and> k < i + 1 \<longrightarrow> Znth k dst 0 \<noteq> 0"
-      using proof_of_strcat_entail_wit_2_split_goal_1[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=i]] h by blast
-    show ?thesis using bound prefix
-      by (auto simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def mem_Collect_eq)
+    note S0 = proof_of_strcat_entail_wit_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)]]
+    note S1 = proof_of_strcat_entail_wit_2_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)]]
+    show ?thesis using S0 S1
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
 lemma proof_of_strcat_entail_wit_3 [strcat_goal_vc_proofs]: "vc.strcat_entail_wit_3"
+  unfolding selected_size_char
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises h for dst src dest i
   proof -
-    note s1 = proof_of_strcat_entail_wit_3_split_goal_1[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=i]]
+    note s1 = proof_of_strcat_entail_wit_3_split_goal_1
+      [ THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=i]]
     note f1 = s1[rule_format (no_asm), OF h]
-    note s2 = proof_of_strcat_entail_wit_3_split_goal_2[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=i]]
+    note s2 = proof_of_strcat_entail_wit_3_split_goal_2
+      [ THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=i]]
     note f2 = s2[rule_format (no_asm), OF h]
-    note s3 = proof_of_strcat_entail_wit_3_split_goal_3[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=i]]
+    note s3 = proof_of_strcat_entail_wit_3_split_goal_3
+      [ THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=i]]
     note f3 = s3[rule_format (no_asm), OF h]
-    note s4 = proof_of_strcat_entail_wit_3_split_goal_spatial[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=i]]
+    note s4 = proof_of_strcat_entail_wit_3_split_goal_spatial
+      [ THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=i]]
     note f4 = s4[rule_format (no_asm), OF h]
     show ?thesis using f1 f2 f3 f4
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def by blast
+        DerivedNamesSig.coq_prop_def by (blast 6)
   qed
   done
 
 lemma proof_of_strcat_entail_wit_4 [strcat_goal_vc_proofs]: "vc.strcat_entail_wit_4"
+  unfolding selected_size_char
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises h for dst_str src_str i j
@@ -397,13 +422,15 @@ lemma proof_of_strcat_entail_wit_4 [strcat_goal_vc_proofs]: "vc.strcat_entail_wi
   done
 
 lemma proof_of_strcat_entail_wit_5 [strcat_goal_vc_proofs]: "vc.strcat_entail_wit_5"
+  unfolding selected_size_char
   apply (rule disjI2)
-  using proof_of_strcat_entail_wit_5_split_goal_spatial
+  using proof_of_strcat_entail_wit_5_split_goal_spatial[unfolded selected_size_char]
   by assumption
 
 lemma proof_of_strcat_return_wit_1 [strcat_goal_vc_proofs]: "vc.strcat_return_wit_1"
+  unfolding selected_size_char
   apply (rule disjI2)
-  using proof_of_strcat_return_wit_1_split_goal_spatial
+  using proof_of_strcat_return_wit_1_split_goal_spatial[unfolded selected_size_char]
 
   by assumption
 
@@ -426,50 +453,86 @@ lemma proof_of_strncat_entail_wit_1 [strcat_goal_vc_proofs]: "vc.strncat_entail_
 lemma proof_of_strncat_entail_wit_2 [strcat_goal_vc_proofs]: "vc.strncat_entail_wit_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises h for dst src n i
+  subgoal premises H for arg0 arg1 arg2 arg3
   proof -
-    have bound: "i + 1 \<le> Stdlib_StringLib.string_length dst"
-      by (rule proof_of_strncat_entail_wit_2_split_goal_2[rule_format (no_asm), where n=n and src_str=src and dst_str=dst and i=i]; fact h)
-    have prefix: "\<forall>k::int. 0 \<le> k \<and> k < i + 1 \<longrightarrow> Znth k dst 0 \<noteq> 0"
-      using proof_of_strncat_entail_wit_2_split_goal_1[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=n], THEN spec[where x=i]] h by blast
-    show ?thesis using bound prefix
-      by (auto simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def mem_Collect_eq)
+    note S0 = proof_of_strncat_entail_wit_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)]]
+    note S1 = proof_of_strncat_entail_wit_2_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)]]
+    show ?thesis using S0 S1
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
 lemma proof_of_strncat_entail_wit_3 [strcat_goal_vc_proofs]: "vc.strncat_entail_wit_3"
+  unfolding selected_size_char
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises h for dst src dest n i
   proof -
-    note s1 = proof_of_strncat_entail_wit_3_split_goal_1[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i]]
+    note s1 = proof_of_strncat_entail_wit_3_split_goal_1
+      [THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i]]
     note f1 = s1[rule_format (no_asm), OF h]
-    note s2 = proof_of_strncat_entail_wit_3_split_goal_2[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i]]
+    note s2 = proof_of_strncat_entail_wit_3_split_goal_2
+      [THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i]]
     note f2 = s2[rule_format (no_asm), OF h]
-    note s3 = proof_of_strncat_entail_wit_3_split_goal_3[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i]]
+    note s3 = proof_of_strncat_entail_wit_3_split_goal_3
+      [THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i]]
     note f3 = s3[rule_format (no_asm), OF h]
-    note s4 = proof_of_strncat_entail_wit_3_split_goal_spatial[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i]]
+    note s4 = proof_of_strncat_entail_wit_3_split_goal_spatial
+      [THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i]]
     note f4 = s4[rule_format (no_asm), OF h]
     show ?thesis using f1 f2 f3 f4
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def by blast
+        DerivedNamesSig.coq_prop_def by (blast 6)
   qed
   done
 
 lemma proof_of_strncat_entail_wit_4 [strcat_goal_vc_proofs]: "vc.strncat_entail_wit_4"
+  unfolding selected_size_char
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises h for dst src dest n i j
   proof -
-    note bound = proof_of_strncat_entail_wit_4_split_goal_1[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i], THEN spec[where x=j],  rule_format (no_asm), OF h]
-    note spatial = proof_of_strncat_entail_wit_4_split_goal_spatial[THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest], THEN spec[where x=n], THEN spec[where x=i], THEN spec[where x=j],  rule_format (no_asm), OF h]
+    note bound = proof_of_strncat_entail_wit_4_split_goal_1
+      [THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest],
+       THEN spec[where x=n], THEN spec[where x=i], THEN spec[where x=j], rule_format (no_asm), OF h]
+    note spatial = proof_of_strncat_entail_wit_4_split_goal_spatial[unfolded selected_size_char,
+       THEN spec[where x=dst], THEN spec[where x=src], THEN spec[where x=dest],
+       THEN spec[where x=n], THEN spec[where x=i], THEN spec[where x=j], rule_format (no_asm), OF h]
     show ?thesis using bound spatial
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-      by blast
+      by (blast 6)
   qed
   done
 
 lemma proof_of_strncat_return_wit_1 [strcat_goal_vc_proofs]: "vc.strncat_return_wit_1"
+  unfolding selected_size_char
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises h for ds ss dest src n i j
@@ -491,21 +554,38 @@ lemma proof_of_strncat_return_wit_1 [strcat_goal_vc_proofs]: "vc.strncat_return_
       (Stdlib_StringLib.store_string CharArray.full dest ?out)"
       unfolding Stdlib_StringLib.store_string_def len Stdlib_StringLib.c_string_def
       using rules.helper_chararray_full_snoc[OF nonneg, where p=dest and l="?out" and a=0]
-      by (simp add: CNotation.c_layout_operations_Internal.sizeof_char append_assoc)
+      by (simp add: mult_1_right append_assoc)
+    have frame: "DerivedNamesSig.derivable1
+        (DerivedNamesSig.sepcon FunAssertion.SL.join A F)
+        (DerivedNamesSig.sepcon FunAssertion.SL.join B F)"
+      if ent: "DerivedNamesSig.derivable1 A B" for A B F
+      unfolding DerivedNamesSig.derivable1_def
+      apply (intro allI impI)
+      subgoal premises G for z
+      proof -
+        obtain x y where J: "FunAssertion.SL.join x y z" and X: "x \<in> A" and Y: "y \<in> F"
+          using G unfolding DerivedNamesSig.sepcon_def by auto
+        have X': "x \<in> B"
+          by (rule ent[unfolded DerivedNamesSig.derivable1_def, rule_format, OF X])
+        show ?thesis using J X' Y unfolding DerivedNamesSig.sepcon_def by auto
+      qed
+      done
     show ?thesis
       unfolding idx DerivedNamesSig.derivable1_def DerivedNamesSig.exp_def
       apply (intro allI impI)
       apply (rule CollectI)
       apply (rule exI[where x="?out"])
-      using merge content
-      unfolding len DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def
-        DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def CNotation.c_layout_operations_Internal.sizeof_char
-        mult_1_right mem_Collect_eq
-      by blast
+      unfolding len DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def mult_1_right mem_Collect_eq
+      apply (rule conjI, rule conjI, rule content, rule refl)
+      apply (rule frame[OF frame[OF merge],
+        unfolded DerivedNamesSig.derivable1_def, rule_format])
+      apply assumption
+      done
   qed
   done
 
 lemma proof_of_strncat_return_wit_2 [strcat_goal_vc_proofs]: "vc.strncat_return_wit_2"
+  unfolding selected_size_char
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises h for ds ss dest src n i j
@@ -526,17 +606,33 @@ lemma proof_of_strncat_return_wit_2 [strcat_goal_vc_proofs]: "vc.strncat_return_
       (Stdlib_StringLib.store_string CharArray.full dest (ds@ss))"
       unfolding Stdlib_StringLib.store_string_def len Stdlib_StringLib.c_string_def
       using rules.helper_chararray_full_snoc[OF nonneg, where p=dest and l="ds@ss" and a=0]
-      by (simp add: CNotation.c_layout_operations_Internal.sizeof_char append_assoc)
+      by (simp add: mult_1_right append_assoc)
+    have frame: "DerivedNamesSig.derivable1
+        (DerivedNamesSig.sepcon FunAssertion.SL.join A F)
+        (DerivedNamesSig.sepcon FunAssertion.SL.join B F)"
+      if ent: "DerivedNamesSig.derivable1 A B" for A B F
+      unfolding DerivedNamesSig.derivable1_def
+      apply (intro allI impI)
+      subgoal premises G for z
+      proof -
+        obtain x y where J: "FunAssertion.SL.join x y z" and X: "x \<in> A" and Y: "y \<in> F"
+          using G unfolding DerivedNamesSig.sepcon_def by auto
+        have X': "x \<in> B"
+          by (rule ent[unfolded DerivedNamesSig.derivable1_def, rule_format, OF X])
+        show ?thesis using J X' Y unfolding DerivedNamesSig.sepcon_def by auto
+      qed
+      done
     show ?thesis
       unfolding prefix DerivedNamesSig.derivable1_def DerivedNamesSig.exp_def
       apply (intro allI impI)
       apply (rule CollectI)
       apply (rule exI[where x="ds@ss"])
-      using merge content
-      unfolding len DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def
-        DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def CNotation.c_layout_operations_Internal.sizeof_char
-        mult_1_right mem_Collect_eq
-      by blast
+      unfolding len DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def mult_1_right mem_Collect_eq
+      apply (rule conjI, rule conjI, rule content, rule refl)
+      apply (rule frame[OF frame[OF merge],
+        unfolded DerivedNamesSig.derivable1_def, rule_format])
+      apply assumption
+      done
   qed
   done
 

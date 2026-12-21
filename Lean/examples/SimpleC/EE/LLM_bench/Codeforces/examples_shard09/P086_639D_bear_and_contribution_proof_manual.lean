@@ -4,41 +4,51 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P086_639D_bear_and_contribution_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P086_639D_bear_and_contribution_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P086_639D_bear_and_contribution_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
 
-private theorem shape_rec (storeA : Int → Int → Int → SacContext.rules.expr)
-    (k : Nat) (x lo hi : Int) :
-    store_undef_array_rec SacContext.rules (fun x lo => EX a : Int, storeA x lo a) x lo hi k |--
-      EX l : List Int, store_array_rec SacContext.rules storeA x lo hi l := by
-  induction k generalizing lo with
-  | zero =>
-    simp only [store_undef_array_rec]
-    Intros_p he
-    Exists ([] : List Int)
-    simp only [store_array_rec]
-    split_pure_spatial
-    · cancel <;> try exact fun _ h => h
-    · split_pures <;> dump_pre_spatial
-      all_goals solve | assumption | rfl | trivial
-  | succ k ih =>
-    simp only [store_undef_array_rec]
-    Intros a
-    sep_apply (ih (lo+1))
-    Intros l
-    Exists (a::l)
-    simp only [store_array_rec]
-    cancel <;> try exact fun _ h => h
+theorem proof_of_solver_safety_wit_39 : solver_safety_wit_39 := by
+  LLM_pre_process (omega)
+  have hs := PreH25 i (by omega)
+  have hr := rem5_shift_bounds__solver_safety_cand_b (j - Znth i sh 0)
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_45 : solver_safety_wit_45 := by
+  LLM_pre_process (omega)
+  have hs := PreH24 i (by omega)
+  have hr := rem5_shift_bounds__solver_safety_cand_b (j - Znth i sh 0)
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_64 : solver_safety_wit_64 := by
+  LLM_pre_process (omega)
+  have ht := (PreH34 i (by omega)).1.1
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_70 : solver_safety_wit_70 := by
+  LLM_pre_process (omega)
+  have ht := (PreH36 i (by omega)).1.1
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_76 : solver_safety_wit_76 := by
+  LLM_pre_process (omega)
+  have ht := (PreH33 i (by omega)).1.1
+  split_pures <;> dump_pre_spatial <;> omega
+
+private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
 
 private theorem shape_full (x n : Int) :
     int64Array.full_shape x n |-- EX l : List Int, int64Array.full x n l := by
-  apply shape_rec
+  sep_apply (int64Array.full_shape_to_full x n)
+  Intros values
+  Exists values
+  cancel
 
 private theorem prefix_length (l : List Int) (n : Int) (hn : 0 ≤ n ∧ n ≤ Zlength l) :
     Zlength (sublist 0 n l) = n := by

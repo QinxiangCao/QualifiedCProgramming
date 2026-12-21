@@ -1,315 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.mergeablelist.sll_project_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_c_program.
 From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_strategy_goal.
 From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_strategy_proof.
-
-Module Specs.
-Module sllb2array.
-Definition default : naive_C_Rules.Spec ([ * struct "sllb";  *  * u32], u32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "sllb";  *  * u32], u32)%ctype
-  (fun '((_ as box), (_ as out_array)) =>
-  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
-  &&  (sllb_sll box l )
-  **  ((out_array) # Ptr  |->_)))
-  (fun '((_ as box), (_ as out_array)) retval =>
-  (EX (arr_ret: Z) ,
-  (sllb_sll box l )
-  **  ((out_array) # Ptr  |-> arr_ret)
-  **  (UIntArray.full_shape arr_ret ((@Zlength Z) (l)) )))
-  F.
-End sllb2array.
-Module sll2array.
-Definition default : naive_C_Rules.Spec ([ * struct "sll";  *  * u32], u32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "sll";  *  * u32], u32)%ctype
-  (fun '((_ as head), (_ as out_array)) =>
-  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
-  &&  (sll head l )
-  **  ((out_array) # Ptr  |->_)))
-  (fun '((_ as head), (_ as out_array)) retval =>
-  (EX (arr_ret: Z) ,
-  (sll head l )
-  **  ((out_array) # Ptr  |-> arr_ret)
-  **  (UIntArray.full_shape arr_ret ((@Zlength Z) (l)) )))
-  F.
-End sll2array.
-Module new_uint_array.
-Definition default : naive_C_Rules.Spec ([u32],  * u32)%ctype :=
-  fun F =>
-ALL (n0: Z),
-HoareFun ([u32],  * u32)%ctype
-  (fun n =>
-  (“ (n = n0) ”
-  &&  emp))
-  (fun n retval =>
-  ((UIntArray.undef_seg retval 0 n0 )))
-  F.
-End new_uint_array.
-Module sll_length.
-Definition default : naive_C_Rules.Spec ([ * struct "sll"], u32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "sll"], u32)%ctype
-  (fun head =>
-  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
-  &&  (sll head l )))
-  (fun head retval =>
-  (“ (retval = ((@Zlength Z) (l))) ”
-  &&  (sll head l )))
-  F.
-End sll_length.
-Module app_list_box.
-Definition default : naive_C_Rules.Spec ([ * struct "sllb";  * struct "sllb"],  * struct "sllb")%ctype :=
-  fun F =>
-ALL (l1: (@list Z)),
-ALL (l2: (@list Z)),
-HoareFun ([ * struct "sllb";  * struct "sllb"],  * struct "sllb")%ctype
-  (fun '((_ as b1), (_ as b2)) =>
-  ((sllb b1 l1 )
-  **  (sllb b2 l2 )))
-  (fun '((_ as b1), (_ as b2)) retval =>
-  ((sllb retval ((@app Z) (l1) (l2)) )))
-  F.
-End app_list_box.
-Module free_list_box.
-Definition default : naive_C_Rules.Spec ([ * struct "sllb"], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "sllb"], void)%ctype
-  (fun box =>
-  ((sllb box l )))
-  (fun box (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_list_box.
-Module free_sllb.
-Definition default : naive_C_Rules.Spec ([ * struct "sllb"], void)%ctype :=
-  fun F =>
-HoareFun ([ * struct "sllb"], void)%ctype
-  (fun p =>
-  (EX (x: Z)  (y: Z) ,
-  ((&((p)  # "sllb" ->ₛ "head")) # Ptr  |-> x)
-  **  ((&((p)  # "sllb" ->ₛ "ptail")) # Ptr  |-> y)))
-  (fun p (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_sllb.
-Module map_list_box.
-Definition default : naive_C_Rules.Spec ([ * struct "sllb"; u32],  * struct "sllb")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "sllb"; u32],  * struct "sllb")%ctype
-  (fun '((_ as box), (_ as x)) =>
-  ((sllb_sll box l )))
-  (fun '((_ as box), (_ as x)) retval =>
-  ((sllb_sll retval (map_mult (x) (l)) )))
-  F.
-End map_list_box.
-Module cons_list_box.
-Definition default : naive_C_Rules.Spec ([u32;  * struct "sllb"],  * struct "sllb")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (pt: Z),
-HoareFun ([u32;  * struct "sllb"],  * struct "sllb")%ctype
-  (fun '((_ as data), (_ as box)) =>
-(orp
-  (“ (box <> 0) ”
-  &&  “ (pt = &((box)  # "sllb" ->ₛ "head")) ”
-  &&  “ (l = (@nil Z)) ”
-  &&  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
-  **  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
-  **  ((pt) # Ptr  |-> 0))
-  (“ (box <> 0) ”
-  &&  “ (pt <> &((box)  # "sllb" ->ₛ "head")) ”
-  &&  “ (l <> (@nil Z)) ”
-  &&  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
-  **  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
-  **  ((pt) # Ptr  |-> 0))))
-  (fun '((_ as data), (_ as box)) retval =>
-  (EX (pt_new: Z) ,
-  “ (retval <> 0) ”
-  &&  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt_new)
-  **  (sllbseg &((retval)  # "sllb" ->ₛ "head") pt_new ((@cons Z) (data) (l)) )
-  **  ((pt_new) # Ptr  |-> 0)))
-  F.
-End cons_list_box.
-Module nil_list_box.
-Definition default : naive_C_Rules.Spec ([],  * struct "sllb")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "sllb")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "sllb" ->ₛ "head")) # Ptr  |-> 0)
-  **  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> &((retval)  # "sllb" ->ₛ "head"))))
-  F.
-End nil_list_box.
-Module new_sllb.
-Definition default : naive_C_Rules.Spec ([],  * struct "sllb")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "sllb")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "sllb" ->ₛ "head")) # Ptr  |-> 0)
-  **  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)))
-  F.
-End new_sllb.
-Module map_list.
-Definition default : naive_C_Rules.Spec ([ * struct "sll"; u32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "sll"; u32], void)%ctype
-  (fun '((_ as head), (_ as x)) =>
-  ((sll head l )))
-  (fun '((_ as head), (_ as x)) (_ : unit) =>
-  ((sll head (map_mult (x) (l)) )))
-  F.
-End map_list.
-Module free_list.
-Definition default : naive_C_Rules.Spec ([ * struct "sll"], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "sll"], void)%ctype
-  (fun head =>
-  ((sll head l )))
-  (fun head (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_list.
-Module free_list_node.
-Definition default : naive_C_Rules.Spec ([ * struct "sll"], void)%ctype :=
-  fun F =>
-HoareFun ([ * struct "sll"], void)%ctype
-  (fun p =>
-  (EX (d: Z)  (n: Z) ,
-  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> d)
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> n)))
-  (fun p (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_list_node.
-Module cons_list.
-Definition default : naive_C_Rules.Spec ([u32;  * struct "sll"],  * struct "sll")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (pt: Z),
-HoareFun ([u32;  * struct "sll"],  * struct "sll")%ctype
-  (fun '((_ as data), (_ as next)) =>
-  ((sll_pt next pt l )))
-  (fun '((_ as data), (_ as next)) retval =>
-(orp
-  (EX (pt_new: Z) ,
-  “ (l <> (@nil Z)) ”
-  &&  “ (pt_new = pt) ”
-  &&  (sll_pt retval pt_new ((@cons Z) (data) (l)) ))
-  (EX (pt_new_2: Z) ,
-  “ (l = (@nil Z)) ”
-  &&  “ (pt_new_2 = &((retval)  # "sll" ->ₛ "next")) ”
-  &&  (sll_pt retval pt_new_2 ((@cons Z) (data) (l)) ))))
-  F.
-End cons_list.
-Module new_list_node.
-Definition default : naive_C_Rules.Spec ([],  * struct "sll")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "sll")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "sll" ->ₛ "data")) # UInt  |-> 0)
-  **  ((&((retval)  # "sll" ->ₛ "next")) # Ptr  |-> 0)))
-  F.
-End new_list_node.
-Module nil_list.
-Definition default : naive_C_Rules.Spec ([],  * struct "sll")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "sll")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  ((sll retval (@nil Z) )))
-  F.
-End nil_list.
-End Specs.
-
-Module FnPtrSpec.
-Module sllb2array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "sllb2array" ) ) Specs.sllb2array.default.
-End sllb2array.
-Module sll2array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "sll2array" ) ) Specs.sll2array.default.
-End sll2array.
-Module new_uint_array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "new_uint_array" ) ) Specs.new_uint_array.default.
-End new_uint_array.
-Module sll_length.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "sll_length" ) ) Specs.sll_length.default.
-End sll_length.
-Module app_list_box.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "app_list_box" ) ) Specs.app_list_box.default.
-End app_list_box.
-Module free_list_box.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_list_box" ) ) Specs.free_list_box.default.
-End free_list_box.
-Module free_sllb.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_sllb" ) ) Specs.free_sllb.default.
-End free_sllb.
-Module map_list_box.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "map_list_box" ) ) Specs.map_list_box.default.
-End map_list_box.
-Module cons_list_box.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "cons_list_box" ) ) Specs.cons_list_box.default.
-End cons_list_box.
-Module nil_list_box.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "nil_list_box" ) ) Specs.nil_list_box.default.
-End nil_list_box.
-Module new_sllb.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "new_sllb" ) ) Specs.new_sllb.default.
-End new_sllb.
-Module map_list.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "map_list" ) ) Specs.map_list.default.
-End map_list.
-Module free_list.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_list" ) ) Specs.free_list.default.
-End free_list.
-Module free_list_node.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_list_node" ) ) Specs.free_list_node.default.
-End free_list_node.
-Module cons_list.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "cons_list" ) ) Specs.cons_list.default.
-End cons_list.
-Module new_list_node.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "new_list_node" ) ) Specs.new_list_node.default.
-End new_list_node.
-Module nil_list.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "nil_list" ) ) Specs.nil_list.default.
-End nil_list.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_c_program_spec.
+Import sll_project_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.mergeablelist.sll_project_lib.
+Local Open Scope sac_scope.
 
 (*----- Function nil_list -----*)
 
@@ -330,8 +27,8 @@ Definition nil_list_return_wit_1 :=
 
 Definition cons_list_return_wit_1 :=
 forall (l: (@list Z)) (pt: Z) (data: Z) (next: Z) (retval: Z)  (PreH1 : (retval <> 0)),
-  ((&((retval)  # "sll" ->ₛ "data")) # UInt  |-> data)
-  **  ((&((retval)  # "sll" ->ₛ "next")) # Ptr  |-> next)
+  ((&(((RE_const (retval) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> data)
+  **  ((&(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> next)
   **  (sll_pt next pt l )
 |--
   (EX (pt_new: Z) ,
@@ -341,7 +38,7 @@ forall (l: (@list Z)) (pt: Z) (data: Z) (next: Z) (retval: Z)  (PreH1 : (retval 
   ||
   (EX (pt_new_2: Z) ,
   “ (l = (@nil Z)) ”
-  &&  “ (pt_new_2 = &((retval)  # "sll" ->ₛ "next")) ”
+  &&  “ (pt_new_2 = &(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next")) ”
   &&  (sll_pt retval pt_new_2 ((@cons Z) (data) (l)) ))
 .
 
@@ -402,14 +99,14 @@ forall (l_rest: (@list Z)) (head: Z)  (PreH1 : (head <> 0)),
 
 Definition free_list_partial_solve_wit_2 :=
 forall (l_rest: (@list Z)) (head: Z) (l_rest_new: (@list Z)) (head_data: Z) (head_next: Z)  (PreH1 : (l_rest = ((@cons Z) (head_data) (l_rest_new)))) (PreH2 : (head <> 0)),
-  ((&((head)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
-  **  ((&((head)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> head_next)
   **  (sll head_next l_rest_new )
 |--
   “ (l_rest = ((@cons Z) (head_data) (l_rest_new))) ”
   &&  “ (head <> 0) ”
-  &&  ((&((head)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
-  **  ((&((head)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  &&  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> head_next)
   **  (sll head_next l_rest_new )
 .
 
@@ -420,8 +117,8 @@ forall (l_rest: (@list Z)) (head: Z)  (PreH1 : (head <> 0)),
 |--
   EX (l_rest_new: (@list Z))  (head_data: Z)  (head_next: Z) ,
   “ (l_rest = ((@cons Z) (head_data) (l_rest_new))) ”
-  &&  ((&((head)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
-  **  ((&((head)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  &&  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> head_next)
   **  (sll head_next l_rest_new )
 ) \/
 (
@@ -430,8 +127,8 @@ forall (l_rest: (@list Z)) (head: Z)  (PreH1 : (head <> 0)),
 |--
   EX (l_rest_new: (@list Z))  (head_data: Z)  (head_next: Z) ,
   “ (l_rest = ((@cons Z) (head_data) (l_rest_new))) ”
-  &&  ((&((head)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
-  **  ((&((head)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  &&  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> head_next)
   **  (sll head_next l_rest_new )
 ).
 
@@ -472,9 +169,9 @@ forall (l: (@list Z)) (x: Z) ,
 Definition map_list_entail_wit_2 :=
 (
 forall (l: (@list Z)) (head: Z) (x: Z) (l1: (@list Z)) (l2: (@list Z)) (p: Z) (l2_new: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l2_new)))) (PreH2 : (p <> 0)) (PreH3 : (l = ((@app Z) (l1) (l2)))),
-  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> (unsigned_last_nbits ((x * p_data )) (32)))
+  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> (unsigned_last_nbits ((x * p_data )) (32)))
   **  (sllseg head p (map_mult (x) (l1)) )
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l2_new )
 |--
   EX (l1_2: (@list Z))  (l2_2: (@list Z)) ,
@@ -484,9 +181,9 @@ forall (l: (@list Z)) (head: Z) (x: Z) (l1: (@list Z)) (l2: (@list Z)) (p: Z) (l
 ) \/
 (
 forall (l: (@list Z)) (head: Z) (x: Z) (l1: (@list Z)) (l2: (@list Z)) (p: Z) (l2_new: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : ((unsigned_last_nbits ((x * p_data )) (32)) <= UINT_MAX)) (PreH2 : ((unsigned_last_nbits ((x * p_data )) (32)) >= 0)) (PreH3 : (l2 = ((@cons Z) (p_data) (l2_new)))) (PreH4 : (p <> 0)) (PreH5 : (l = ((@app Z) (l1) (l2)))),
-  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> (unsigned_last_nbits ((x * p_data )) (32)))
+  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> (unsigned_last_nbits ((x * p_data )) (32)))
   **  (sllseg head p (map_mult (x) (l1)) )
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
 |--
   EX (l1_2: (@list Z)) ,
   “ (l = ((@app Z) (l1_2) (l2_new))) ”
@@ -538,9 +235,9 @@ forall (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (x: Z) (p: Z) (head: Z)  (
 |--
   EX (l2_new: (@list Z))  (p_data: Z)  (p_next: Z) ,
   “ (l2 = ((@cons Z) (p_data) (l2_new))) ”
-  &&  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> p_data)
+  &&  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> p_data)
   **  (sllseg head p (map_mult (x) (l1)) )
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l2_new )
 ) \/
 (
@@ -549,8 +246,8 @@ forall (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (p: Z)  (PreH1 : (l = ((@a
 |--
   EX (l2_new: (@list Z))  (p_data: Z)  (p_next: Z) ,
   “ (l2 = ((@cons Z) (p_data) (l2_new))) ”
-  &&  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> p_data)
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  &&  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> p_data)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l2_new )
 ).
 
@@ -559,12 +256,12 @@ forall (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (p: Z)  (PreH1 : (l = ((@a
 Definition nil_list_box_return_wit_1 :=
 forall (retval: Z) (retval_2: Z)  (PreH1 : (retval <> 0)),
   (sll retval_2 (@nil Z) )
-  **  ((&((retval)  # "sllb" ->ₛ "head")) # Ptr  |-> retval_2)
-  **  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> &((retval)  # "sllb" ->ₛ "head"))
+  **  ((&(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> &(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "head"))
 |--
   “ (retval <> 0) ”
-  &&  ((&((retval)  # "sllb" ->ₛ "head")) # Ptr  |-> 0)
-  **  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> &((retval)  # "sllb" ->ₛ "head"))
+  &&  ((&(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> &(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "head"))
 .
 
 Definition nil_list_box_partial_solve_wit_1 :=
@@ -575,195 +272,195 @@ Definition nil_list_box_partial_solve_wit_1 :=
 
 Definition nil_list_box_partial_solve_wit_2 :=
 forall (retval: Z)  (PreH1 : (retval <> 0)),
-  ((&((retval)  # "sllb" ->ₛ "head")) # Ptr  |-> 0)
-  **  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  ((&(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
 |--
   “ (retval <> 0) ”
-  &&  ((&((retval)  # "sllb" ->ₛ "head")) # Ptr  |-> 0)
-  **  ((&((retval)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  &&  ((&(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
 .
 
 (*----- Function cons_list_box -----*)
 
 Definition cons_list_box_safety_wit_1 :=
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (h: Z) (retval: Z) (pt_new: Z)  (PreH1 : ((@nil Z) <> (@nil Z))) (PreH2 : (pt_new = &((box)  # "sllb" ->ₛ "head"))) (PreH3 : (box <> 0)) (PreH4 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH5 : (l = (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (h: Z) (retval: Z) (pt_new: Z)  (PreH1 : ((@nil Z) <> (@nil Z))) (PreH2 : (pt_new = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH3 : (box <> 0)) (PreH4 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH5 : (l = (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) ((@nil Z))) )
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
   **  ((( &( "data" ) )) # UInt  |-> data)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 |--
   “ False ”
 .
 
 Definition cons_list_box_safety_wit_2 :=
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (h: Z) (retval: Z) (pt_new: Z)  (PreH1 : (l = (@nil Z))) (PreH2 : (pt_new = &((retval)  # "sll" ->ₛ "next"))) (PreH3 : (box <> 0)) (PreH4 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH5 : (l <> (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (h: Z) (retval: Z) (pt_new: Z)  (PreH1 : (l = (@nil Z))) (PreH2 : (pt_new = &(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next"))) (PreH3 : (box <> 0)) (PreH4 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH5 : (l <> (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) (l)) )
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
   **  ((( &( "data" ) )) # UInt  |-> data)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 |--
   “ False ”
 .
 
 Definition cons_list_box_safety_wit_3 :=
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH2 : (l <> (@nil Z))) (PreH3 : (pt_new = pt)) (PreH4 : (box <> 0)) (PreH5 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH6 : (l <> (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH2 : (l <> (@nil Z))) (PreH3 : (pt_new = pt)) (PreH4 : (box <> 0)) (PreH5 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH6 : (l <> (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) (l)) )
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> retval)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> retval)
   **  ((( &( "data" ) )) # UInt  |-> data)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 |--
   “ False ”
 .
 
 Definition cons_list_box_safety_wit_4 :=
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH2 : ((@nil Z) = (@nil Z))) (PreH3 : (pt_new = &((retval)  # "sll" ->ₛ "next"))) (PreH4 : (box <> 0)) (PreH5 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH6 : (l = (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH2 : ((@nil Z) = (@nil Z))) (PreH3 : (pt_new = &(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next"))) (PreH4 : (box <> 0)) (PreH5 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH6 : (l = (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) ((@nil Z))) )
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> retval)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> retval)
   **  ((( &( "data" ) )) # UInt  |-> data)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 |--
   “ False ”
 .
 
 Definition cons_list_box_return_wit_1 :=
 (
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH2 : ((@nil Z) = (@nil Z))) (PreH3 : (pt_new = &((retval)  # "sll" ->ₛ "next"))) (PreH4 : (box <> 0)) (PreH5 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH6 : (l = (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH2 : ((@nil Z) = (@nil Z))) (PreH3 : (pt_new = &(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next"))) (PreH4 : (box <> 0)) (PreH5 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH6 : (l = (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) ((@nil Z))) )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> retval)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> &((retval)  # "sll" ->ₛ "next"))
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> retval)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> &(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next"))
 |--
   EX (pt_new_2: Z) ,
   “ (box <> 0) ”
-  &&  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt_new_2)
-  **  (sllbseg &((box)  # "sllb" ->ₛ "head") pt_new_2 ((@cons Z) (data) (l)) )
+  &&  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt_new_2)
+  **  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt_new_2 ((@cons Z) (data) (l)) )
   **  ((pt_new_2) # Ptr  |-> 0)
 ) \/
 (
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH2 : (pt_new = &((retval)  # "sll" ->ₛ "next"))) (PreH3 : (box <> 0)) (PreH4 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH5 : (l = (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH2 : (pt_new = &(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next"))) (PreH3 : (box <> 0)) (PreH4 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH5 : (l = (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) ((@nil Z))) )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> retval)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> retval)
 |--
-  (sllbseg &((box)  # "sllb" ->ₛ "head") &((retval)  # "sll" ->ₛ "next") ((@cons Z) (data) (l)) )
-  **  ((&((retval)  # "sll" ->ₛ "next")) # Ptr  |-> 0)
+  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") &(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next") ((@cons Z) (data) (l)) )
+  **  ((&(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> 0)
 ).
 
 Definition cons_list_box_return_wit_1_split_goal_spatial :=
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH2 : (pt_new = &((retval)  # "sll" ->ₛ "next"))) (PreH3 : (box <> 0)) (PreH4 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH5 : (l = (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH2 : (pt_new = &(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next"))) (PreH3 : (box <> 0)) (PreH4 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH5 : (l = (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) ((@nil Z))) )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> retval)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> retval)
 |--
-  (sllbseg &((box)  # "sllb" ->ₛ "head") &((retval)  # "sll" ->ₛ "next") ((@cons Z) (data) (l)) )
-  **  ((&((retval)  # "sll" ->ₛ "next")) # Ptr  |-> 0)
+  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") &(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next") ((@cons Z) (data) (l)) )
+  **  ((&(((RE_const (retval) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> 0)
 .
 
 Definition cons_list_box_return_wit_2 :=
 (
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH2 : (l <> (@nil Z))) (PreH3 : (pt_new = pt)) (PreH4 : (box <> 0)) (PreH5 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH6 : (l <> (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH2 : (l <> (@nil Z))) (PreH3 : (pt_new = pt)) (PreH4 : (box <> 0)) (PreH5 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH6 : (l <> (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) (l)) )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> retval)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> retval)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 |--
   EX (pt_new_2: Z) ,
   “ (box <> 0) ”
-  &&  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt_new_2)
-  **  (sllbseg &((box)  # "sllb" ->ₛ "head") pt_new_2 ((@cons Z) (data) (l)) )
+  &&  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt_new_2)
+  **  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt_new_2 ((@cons Z) (data) (l)) )
   **  ((pt_new_2) # Ptr  |-> 0)
 ) \/
 (
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH2 : (l <> (@nil Z))) (PreH3 : (pt_new = pt)) (PreH4 : (box <> 0)) (PreH5 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH6 : (l <> (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH2 : (l <> (@nil Z))) (PreH3 : (pt_new = pt)) (PreH4 : (box <> 0)) (PreH5 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH6 : (l <> (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) (l)) )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> retval)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> retval)
 |--
-  (sllbseg &((box)  # "sllb" ->ₛ "head") pt ((@cons Z) (data) (l)) )
+  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt ((@cons Z) (data) (l)) )
   **  ((pt) # Ptr  |-> 0)
 ).
 
 Definition cons_list_box_return_wit_2_split_goal_spatial :=
-forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH2 : (l <> (@nil Z))) (PreH3 : (pt_new = pt)) (PreH4 : (box <> 0)) (PreH5 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH6 : (l <> (@nil Z))),
+forall (l: (@list Z)) (pt: Z) (data: Z) (box: Z) (retval: Z) (pt_new: Z)  (PreH1 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH2 : (l <> (@nil Z))) (PreH3 : (pt_new = pt)) (PreH4 : (box <> 0)) (PreH5 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH6 : (l <> (@nil Z))),
   (sll_pt retval pt_new ((@cons Z) (data) (l)) )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> retval)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> retval)
 |--
-  (sllbseg &((box)  # "sllb" ->ₛ "head") pt ((@cons Z) (data) (l)) )
+  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt ((@cons Z) (data) (l)) )
   **  ((pt) # Ptr  |-> 0)
 .
 
 Definition cons_list_box_partial_solve_wit_1 :=
-forall (l: (@list Z)) (pt: Z) (box: Z)  (PreH1 : (box <> 0)) (PreH2 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH3 : (l <> (@nil Z))),
-  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
-  **  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
+forall (l: (@list Z)) (pt: Z) (box: Z)  (PreH1 : (box <> 0)) (PreH2 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH3 : (l <> (@nil Z))),
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
+  **  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt l )
   **  ((pt) # Ptr  |-> 0)
 |--
   “ (box <> 0) ”
-  &&  “ (pt <> &((box)  # "sllb" ->ₛ "head")) ”
+  &&  “ (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) ”
   &&  “ (l <> (@nil Z)) ”
-  &&  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
+  &&  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt l )
   **  ((pt) # Ptr  |-> 0)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 .
 
 Definition cons_list_box_partial_solve_wit_2 :=
-forall (l: (@list Z)) (pt: Z) (box: Z)  (PreH1 : (box <> 0)) (PreH2 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH3 : (l = (@nil Z))),
-  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
-  **  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
+forall (l: (@list Z)) (pt: Z) (box: Z)  (PreH1 : (box <> 0)) (PreH2 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH3 : (l = (@nil Z))),
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
+  **  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt l )
   **  ((pt) # Ptr  |-> 0)
 |--
   “ (box <> 0) ”
-  &&  “ (pt = &((box)  # "sllb" ->ₛ "head")) ”
+  &&  “ (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) ”
   &&  “ (l = (@nil Z)) ”
-  &&  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
+  &&  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt l )
   **  ((pt) # Ptr  |-> 0)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 .
 
 Definition cons_list_box_partial_solve_wit_3 :=
-forall (l: (@list Z)) (pt: Z) (box: Z) (h: Z)  (PreH1 : (box <> 0)) (PreH2 : (pt = &((box)  # "sllb" ->ₛ "head"))) (PreH3 : (l = (@nil Z))),
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
+forall (l: (@list Z)) (pt: Z) (box: Z) (h: Z)  (PreH1 : (box <> 0)) (PreH2 : (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH3 : (l = (@nil Z))),
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
   **  (sll_pt h pt l )
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 |--
   “ (box <> 0) ”
-  &&  “ (pt = &((box)  # "sllb" ->ₛ "head")) ”
+  &&  “ (pt = &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) ”
   &&  “ (l = (@nil Z)) ”
-  &&  (sll_pt h &((box)  # "sllb" ->ₛ "head") (@nil Z) )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  &&  (sll_pt h &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") (@nil Z) )
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 .
 
 Definition cons_list_box_partial_solve_wit_4 :=
-forall (l: (@list Z)) (pt: Z) (box: Z) (h: Z)  (PreH1 : (box <> 0)) (PreH2 : (pt <> &((box)  # "sllb" ->ₛ "head"))) (PreH3 : (l <> (@nil Z))),
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
+forall (l: (@list Z)) (pt: Z) (box: Z) (h: Z)  (PreH1 : (box <> 0)) (PreH2 : (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head"))) (PreH3 : (l <> (@nil Z))),
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
   **  (sll_pt h pt l )
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 |--
   “ (box <> 0) ”
-  &&  “ (pt <> &((box)  # "sllb" ->ₛ "head")) ”
+  &&  “ (pt <> &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) ”
   &&  “ (l <> (@nil Z)) ”
   &&  (sll_pt h pt l )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 .
 
 Definition cons_list_box_which_implies_wit_1 :=
 (
 forall (l: (@list Z)) (pt: Z) (box: Z) ,
-  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
+  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt l )
   **  ((pt) # Ptr  |-> 0)
 |--
   EX (h: Z) ,
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
   **  (sll_pt h pt l )
 ) \/
 (
 forall (l: (@list Z)) (pt: Z) (box: Z) ,
-  (sllbseg &((box)  # "sllb" ->ₛ "head") pt l )
+  (sllbseg &(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head") pt l )
   **  ((pt) # Ptr  |-> 0)
 |--
   EX (h: Z) ,
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
   **  (sll_pt h pt l )
 ).
 
@@ -772,8 +469,8 @@ forall (l: (@list Z)) (pt: Z) (box: Z) ,
 Definition map_list_box_return_wit_1 :=
 forall (l: (@list Z)) (box: Z) (x: Z) (h: Z)  (PreH1 : (box <> 0)),
   (sll h (map_mult (x) (l)) )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
 |--
   (sllb_sll box (map_mult (x) (l)) )
 .
@@ -787,14 +484,14 @@ forall (l: (@list Z)) (box: Z) ,
 
 Definition map_list_box_partial_solve_wit_2 :=
 forall (l: (@list Z)) (box: Z) (h: Z)  (PreH1 : (box <> 0)),
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
   **  (sll h l )
 |--
   “ (box <> 0) ”
   &&  (sll h l )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
 .
 
 Definition map_list_box_which_implies_wit_1 :=
@@ -803,8 +500,8 @@ forall (l: (@list Z)) (box: Z) ,
 |--
   EX (h: Z) ,
   “ (box <> 0) ”
-  &&  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  &&  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
   **  (sll h l )
 .
 
@@ -825,22 +522,22 @@ forall (l: (@list Z)) (box: Z) ,
 
 Definition free_list_box_partial_solve_wit_2 :=
 forall (l: (@list Z)) (box: Z) (h: Z) (pt: Z) ,
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
   **  (sll h l )
 |--
   (sll h l )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 .
 
 Definition free_list_box_partial_solve_wit_3 :=
 forall (box: Z) (h: Z) (pt: Z) ,
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 |--
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
 .
 
 Definition free_list_box_which_implies_wit_1 :=
@@ -848,8 +545,8 @@ forall (l: (@list Z)) (box: Z) ,
   (sllb box l )
 |--
   EX (h: Z)  (pt: Z) ,
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt)
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt)
   **  (sll h l )
 .
 
@@ -861,11 +558,11 @@ forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)
   **  ((( &( "h2" ) )) # Ptr  |-> h2)
   **  ((( &( "b1" ) )) # Ptr  |-> b1)
   **  ((( &( "b2" ) )) # Ptr  |-> b2)
-  **  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt1)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  **  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt1)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
-  **  ((&((b2)  # "sllb" ->ₛ "head")) # Ptr  |-> h2)
-  **  ((&((b2)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
   **  (sll_pt h2 pt2 l2 )
 |--
   “ (0 <= INT_MAX) ”
@@ -875,8 +572,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)
 Definition app_list_box_return_wit_1 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)  (PreH1 : (h2 <> 0)) (PreH2 : (b1 <> 0)) (PreH3 : (b2 <> 0)),
-  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
   **  (sll_pt h2 pt2 l2 )
 |--
@@ -884,8 +581,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)
 ) \/
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)  (PreH1 : (h2 <> 0)) (PreH2 : (b1 <> 0)) (PreH3 : (b2 <> 0)),
-  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
   **  (sll_pt h2 pt2 l2 )
 |--
@@ -894,8 +591,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)
 
 Definition app_list_box_return_wit_1_split_goal_spatial :=
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)  (PreH1 : (h2 <> 0)) (PreH2 : (b1 <> 0)) (PreH3 : (b2 <> 0)),
-  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
   **  (sll_pt h2 pt2 l2 )
 |--
@@ -905,8 +602,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)
 Definition app_list_box_return_wit_2 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)  (PreH1 : (h2 = 0)) (PreH2 : (b1 <> 0)) (PreH3 : (b2 <> 0)),
-  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt1)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt1)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
   **  (sll_pt h2 pt2 l2 )
 |--
@@ -914,8 +611,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)
 ) \/
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)  (PreH1 : (h2 = 0)) (PreH2 : (b1 <> 0)) (PreH3 : (b2 <> 0)),
-  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt1)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt1)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
   **  (sll_pt h2 pt2 l2 )
 |--
@@ -924,8 +621,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)
 
 Definition app_list_box_return_wit_2_split_goal_spatial :=
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)  (PreH1 : (h2 = 0)) (PreH2 : (b1 <> 0)) (PreH3 : (b2 <> 0)),
-  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt1)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt1)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
   **  (sll_pt h2 pt2 l2 )
 |--
@@ -943,40 +640,40 @@ forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) ,
 
 Definition app_list_box_partial_solve_wit_2 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)  (PreH1 : (h2 <> 0)) (PreH2 : (b1 <> 0)) (PreH3 : (b2 <> 0)),
-  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
-  **  ((&((b2)  # "sllb" ->ₛ "head")) # Ptr  |-> h2)
-  **  ((&((b2)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
   **  (sll_pt h2 pt2 l2 )
 |--
   “ (h2 <> 0) ”
   &&  “ (b1 <> 0) ”
   &&  “ (b2 <> 0) ”
-  &&  ((&((b2)  # "sllb" ->ₛ "head")) # Ptr  |-> h2)
-  **  ((&((b2)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
-  **  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  &&  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
   **  (sll_pt h2 pt2 l2 )
 .
 
 Definition app_list_box_partial_solve_wit_3 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (pt1: Z) (h2: Z) (pt2: Z)  (PreH1 : (h2 = 0)) (PreH2 : (b1 <> 0)) (PreH3 : (b2 <> 0)),
-  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt1)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt1)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
-  **  ((&((b2)  # "sllb" ->ₛ "head")) # Ptr  |-> h2)
-  **  ((&((b2)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
   **  (sll_pt h2 pt2 l2 )
 |--
   “ (h2 = 0) ”
   &&  “ (b1 <> 0) ”
   &&  “ (b2 <> 0) ”
-  &&  ((&((b2)  # "sllb" ->ₛ "head")) # Ptr  |-> h2)
-  **  ((&((b2)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
-  **  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt1)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  &&  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt1)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> h2)
   **  (sll_pt h2 pt2 l2 )
 .
@@ -990,20 +687,20 @@ forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) ,
   EX (pt1: Z)  (h2: Z)  (pt2: Z) ,
   “ (b1 <> 0) ”
   &&  “ (b2 <> 0) ”
-  &&  ((&((b1)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt1)
-  **  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt1 l1 )
+  &&  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt1)
+  **  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt1 l1 )
   **  ((pt1) # Ptr  |-> 0)
-  **  ((&((b2)  # "sllb" ->ₛ "head")) # Ptr  |-> h2)
-  **  ((&((b2)  # "sllb" ->ₛ "ptail")) # Ptr  |-> pt2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h2)
+  **  ((&(((RE_const (b2) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> pt2)
   **  (sll_pt h2 pt2 l2 )
 ) \/
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (h: Z) (pt: Z) (h_2: Z) (pt_2: Z)  (PreH1 : (b2 <> 0)) (PreH2 : (b1 <> 0)),
   (sll h_2 l2 )
   **  (sll h l1 )
-  **  ((&((b1)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
 |--
-  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt l1 )
+  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt l1 )
   **  ((pt) # Ptr  |-> 0)
   **  (sll_pt h_2 pt_2 l2 )
 ).
@@ -1012,9 +709,9 @@ Definition app_list_box_which_implies_wit_1_split_goal_spatial :=
 forall (l1: (@list Z)) (l2: (@list Z)) (b1: Z) (b2: Z) (h: Z) (pt: Z) (h_2: Z) (pt_2: Z)  (PreH1 : (b2 <> 0)) (PreH2 : (b1 <> 0)),
   (sll h_2 l2 )
   **  (sll h l1 )
-  **  ((&((b1)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
 |--
-  (sllbseg &((b1)  # "sllb" ->ₛ "head") pt l1 )
+  (sllbseg &(((RE_const (b1) (FET_struct "sllb"))) ->ₛ "head") pt l1 )
   **  ((pt) # Ptr  |-> 0)
   **  (sll_pt h_2 pt_2 l2 )
 .
@@ -1034,8 +731,8 @@ forall (l: (@list Z)) (head: Z)  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)),
 Definition sll_length_safety_wit_2 :=
 forall (l: (@list Z)) (head: Z) (l1: (@list Z)) (l2: (@list Z)) (len: Z) (head_2: Z) (l3: (@list Z)) (head_data: Z) (head_next: Z)  (PreH1 : (l2 = ((@cons Z) (head_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (len = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (head_2 <> 0)),
   ((( &( "head" ) )) # Ptr  |-> head_2)
-  **  ((&((head_2)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
-  **  ((&((head_2)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  **  ((&(((RE_const (head_2) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&(((RE_const (head_2) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> head_next)
   **  (sll head_next l3 )
   **  ((( &( "len" ) )) # UInt  |-> len)
   **  (sllseg head head_2 l1 )
@@ -1072,8 +769,8 @@ forall (l: (@list Z))  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)),
 Definition sll_length_entail_wit_2 :=
 (
 forall (l: (@list Z)) (head: Z) (l1: (@list Z)) (l2: (@list Z)) (len: Z) (head_2: Z) (l3: (@list Z)) (head_data: Z) (head_next: Z)  (PreH1 : (l2 = ((@cons Z) (head_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (len = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (head_2 <> 0)),
-  ((&((head_2)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
-  **  ((&((head_2)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  ((&(((RE_const (head_2) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&(((RE_const (head_2) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> head_next)
   **  (sll head_next l3 )
   **  (sllseg head head_2 l1 )
 |--
@@ -1086,8 +783,8 @@ forall (l: (@list Z)) (head: Z) (l1: (@list Z)) (l2: (@list Z)) (len: Z) (head_2
 ) \/
 (
 forall (l: (@list Z)) (head: Z) (l1: (@list Z)) (l2: (@list Z)) (len: Z) (head_2: Z) (l3: (@list Z)) (head_data: Z) (head_next: Z)  (PreH1 : (head_data <= UINT_MAX)) (PreH2 : (head_data >= 0)) (PreH3 : (l2 = ((@cons Z) (head_data) (l3)))) (PreH4 : (l = ((@app Z) (l1) (l2)))) (PreH5 : (len = ((@Zlength Z) (l1)))) (PreH6 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH7 : (head_2 <> 0)),
-  ((&((head_2)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
-  **  ((&((head_2)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  ((&(((RE_const (head_2) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&(((RE_const (head_2) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> head_next)
   **  (sllseg head head_2 l1 )
 |--
   EX (l1_2: (@list Z)) ,
@@ -1152,8 +849,8 @@ forall (l2: (@list Z)) (head: Z)  (PreH1 : (head <> 0)),
 |--
   EX (l3: (@list Z))  (head_data: Z)  (head_next: Z) ,
   “ (l2 = ((@cons Z) (head_data) (l3))) ”
-  &&  ((&((head)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
-  **  ((&((head)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  &&  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> head_next)
   **  (sll head_next l3 )
 ) \/
 (
@@ -1162,8 +859,8 @@ forall (l2: (@list Z)) (head: Z)  (PreH1 : (head <> 0)),
 |--
   EX (l3: (@list Z))  (head_data: Z)  (head_next: Z) ,
   “ (l2 = ((@cons Z) (head_data) (l3))) ”
-  &&  ((&((head)  # "sll" ->ₛ "data")) # UInt  |-> head_data)
-  **  ((&((head)  # "sll" ->ₛ "next")) # Ptr  |-> head_next)
+  &&  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> head_data)
+  **  ((&(((RE_const (head) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> head_next)
   **  (sll head_next l3 )
 ).
 
@@ -1189,10 +886,10 @@ forall (l: (@list Z)) (head: Z) (out_array: Z) (retval: Z) (l1: (@list Z)) (l2: 
   (UIntArray.seg_shape arr 0 (i + 1 ) )
   **  (UIntArray.undef_seg arr (i + 1 ) len )
   **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> p_data)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> p_data)
   **  ((( &( "i" ) )) # UInt  |-> i)
   **  ((( &( "len" ) )) # UInt  |-> len)
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  (sllseg head p l1 )
   **  ((( &( "arr" ) )) # Ptr  |-> arr)
@@ -1249,8 +946,8 @@ Definition sll2array_entail_wit_2 :=
 forall (l: (@list Z)) (head: Z) (out_array: Z) (retval: Z) (l1: (@list Z)) (l2: (@list Z)) (i: Z) (len: Z) (p: Z) (arr: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH2 : (i < len)) (PreH3 : (l = ((@app Z) (l1) (l2)))) (PreH4 : (i = ((@Zlength Z) (l1)))) (PreH5 : (len = ((@Zlength Z) (l)))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (retval = ((@Zlength Z) (l)))) (PreH9 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH10 : (p <> 0)),
   (UIntArray.seg_shape arr 0 (i + 1 ) )
   **  (UIntArray.undef_seg arr (i + 1 ) len )
-  **  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> p_data)
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> p_data)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  (sllseg head p l1 )
   **  ((out_array) # Ptr  |->_)
@@ -1271,8 +968,8 @@ forall (l: (@list Z)) (head: Z) (out_array: Z) (retval: Z) (l1: (@list Z)) (l2: 
 ) \/
 (
 forall (l: (@list Z)) (head: Z) (retval: Z) (l1: (@list Z)) (l2: (@list Z)) (i: Z) (len: Z) (p: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (p_data <= UINT_MAX)) (PreH2 : (p_data >= 0)) (PreH3 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH4 : (i < len)) (PreH5 : (l = ((@app Z) (l1) (l2)))) (PreH6 : (i = ((@Zlength Z) (l1)))) (PreH7 : (len = ((@Zlength Z) (l)))) (PreH8 : (0 <= i)) (PreH9 : (i <= len)) (PreH10 : (retval = ((@Zlength Z) (l)))) (PreH11 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH12 : (p <> 0)),
-  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> p_data)
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> p_data)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sllseg head p l1 )
 |--
   EX (l1_2: (@list Z)) ,
@@ -1426,8 +1123,8 @@ Definition sll2array_partial_solve_wit_3 := sll2array_partial_solve_wit_3_pure -
 
 Definition sll2array_partial_solve_wit_4 :=
 forall (l: (@list Z)) (head: Z) (out_array: Z) (retval: Z) (l1: (@list Z)) (l2: (@list Z)) (i: Z) (len: Z) (p: Z) (arr: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH2 : (i < len)) (PreH3 : (l = ((@app Z) (l1) (l2)))) (PreH4 : (i = ((@Zlength Z) (l1)))) (PreH5 : (len = ((@Zlength Z) (l)))) (PreH6 : (0 <= i)) (PreH7 : (i <= len)) (PreH8 : (retval = ((@Zlength Z) (l)))) (PreH9 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH10 : (p <> 0)),
-  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> p_data)
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> p_data)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  (sllseg head p l1 )
   **  (UIntArray.seg_shape arr 0 i )
@@ -1446,8 +1143,8 @@ forall (l: (@list Z)) (head: Z) (out_array: Z) (retval: Z) (l1: (@list Z)) (l2: 
   &&  “ (p <> 0) ”
   &&  (((arr + (i * sizeof(UINT)))) # UInt  |->_)
   **  (UIntArray.undef_seg arr (i + 1 ) len )
-  **  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> p_data)
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> p_data)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  (sllseg head p l1 )
   **  (UIntArray.seg_shape arr 0 i )
@@ -1465,8 +1162,8 @@ forall (l: (@list Z)) (head: Z) (l1: (@list Z)) (l2: (@list Z)) (p: Z) (i: Z) (l
   EX (l3: (@list Z))  (p_data: Z)  (p_next: Z) ,
   “ (l2 = ((@cons Z) (p_data) (l3))) ”
   &&  “ (i < len) ”
-  &&  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> p_data)
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  &&  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> p_data)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  (sllseg head p l1 )
   **  (UIntArray.seg_shape arr 0 i )
@@ -1479,8 +1176,8 @@ forall (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (p: Z) (i: Z) (len: Z)  (P
   EX (l3: (@list Z))  (p_data: Z)  (p_next: Z) ,
   “ (l2 = ((@cons Z) (p_data) (l3))) ”
   &&  “ (i < len) ”
-  &&  ((&((p)  # "sll" ->ₛ "data")) # UInt  |-> p_data)
-  **  ((&((p)  # "sll" ->ₛ "next")) # Ptr  |-> p_next)
+  &&  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "data")) # UInt  |-> p_data)
+  **  ((&(((RE_const (p) (FET_struct "sll"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
 ).
 
@@ -1491,8 +1188,8 @@ forall (l: (@list Z)) (box: Z) (out_array: Z) (h: Z) (arr_ret: Z)  (PreH1 : (box
   (sll h l )
   **  ((out_array) # Ptr  |-> arr_ret)
   **  (UIntArray.full_shape arr_ret ((@Zlength Z) (l)) )
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
 |--
   EX (arr_ret_2: Z) ,
   (sllb_sll box l )
@@ -1512,8 +1209,8 @@ forall (l: (@list Z)) (box: Z) (out_array: Z)  (PreH1 : (((@Zlength Z) (l)) <= I
 
 Definition sllb2array_partial_solve_wit_2 :=
 forall (l: (@list Z)) (box: Z) (out_array: Z) (h: Z)  (PreH1 : (box <> 0)) (PreH2 : (((@Zlength Z) (l)) <= INT_MAX)),
-  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
   **  (sll h l )
   **  ((out_array) # Ptr  |->_)
 |--
@@ -1522,8 +1219,8 @@ forall (l: (@list Z)) (box: Z) (out_array: Z) (h: Z)  (PreH1 : (box <> 0)) (PreH
   &&  “ (((@Zlength Z) (l)) <= INT_MAX) ”
   &&  (sll h l )
   **  ((out_array) # Ptr  |->_)
-  **  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
 .
 
 Definition sllb2array_which_implies_wit_1 :=
@@ -1532,8 +1229,8 @@ forall (l: (@list Z)) (box: Z) ,
 |--
   EX (h: Z) ,
   “ (box <> 0) ”
-  &&  ((&((box)  # "sllb" ->ₛ "head")) # Ptr  |-> h)
-  **  ((&((box)  # "sllb" ->ₛ "ptail")) # Ptr  |-> 0)
+  &&  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "head")) # Ptr  |-> h)
+  **  ((&(((RE_const (box) (FET_struct "sllb"))) ->ₛ "ptail")) # Ptr  |-> 0)
   **  (sll h l )
 .
 

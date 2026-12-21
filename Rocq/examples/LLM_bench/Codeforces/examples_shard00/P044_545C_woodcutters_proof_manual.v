@@ -92,12 +92,6 @@ Proof.
   apply PrefixFellingState_init__prefix_transitions; auto; lia.
 Qed.
 
-
-
-
-
-
-
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.

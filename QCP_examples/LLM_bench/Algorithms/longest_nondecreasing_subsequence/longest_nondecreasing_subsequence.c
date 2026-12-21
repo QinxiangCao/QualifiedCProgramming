@@ -5,7 +5,7 @@
 
 
 
-/*@ Extern Coq
+/*@ Extern
       (LNDSLength : list Z -> Z -> Prop)
       (LNDTailsRepresentation : list Z -> Z -> Prop)
       (LNDTailsRealizability : list Z -> Z -> list Z -> Z -> Prop)

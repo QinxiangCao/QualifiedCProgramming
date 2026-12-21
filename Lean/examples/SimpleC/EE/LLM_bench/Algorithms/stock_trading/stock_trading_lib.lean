@@ -1764,8 +1764,8 @@ open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.Separa
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
 
 theorem merge_cell (p n m r c v : Int) (rows : List (List Int)) (d : List Int)
     (hr : 0 ≤ r ∧ r < n) (hc : 0 ≤ c ∧ c < m) :

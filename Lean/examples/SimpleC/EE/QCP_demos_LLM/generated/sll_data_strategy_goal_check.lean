@@ -2,7 +2,16 @@ import SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_proof
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal_check
 
-def sll_data_Strategy_Correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def sll_data_Strategy_Correctness [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_Strategy_Correct (programVariables := programVariables) where
   sll_data_strategy3_correctness := SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_proof.sll_data_strategy3_correctness
   sll_data_strategy4_correctness := SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_proof.sll_data_strategy4_correctness
   sll_data_strategy5_correctness := SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_proof.sll_data_strategy5_correctness

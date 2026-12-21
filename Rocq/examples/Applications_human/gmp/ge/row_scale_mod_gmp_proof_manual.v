@@ -10,6 +10,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance row_scale_mod_gmp_c_program.ProgramCEnv.
 Set Default Goal Selector "!".
 
 Lemma proof_of_row_scale_mod_gmp_entail_wit_1_split_goal_1 : row_scale_mod_gmp_entail_wit_1_split_goal_1.
@@ -137,7 +138,7 @@ Proof.
   destruct H as [_ Hvalid_aug].
   unfold valid_ptr_value in Hvalid_aug.
   dump_pre_spatial.
-  change (sizeof ("__mpz_struct")) with mpz_sizeof.
+  change (sizeof (struct "__mpz_struct")) with mpz_sizeof.
   rewrite mpz_sizeof_eq_12.
   lia.
 Qed.

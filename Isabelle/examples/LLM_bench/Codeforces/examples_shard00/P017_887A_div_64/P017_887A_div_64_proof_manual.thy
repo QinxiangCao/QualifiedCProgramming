@@ -15,13 +15,10 @@ unbundle qcp_typed_store
 lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_goal_1"
   by (simp add: Positional.sublist_def P017_887A_div_64_lib.PrefixScan_def)
 
-lemma legacy_solver_entail_wit_1_split_goal_2__retired:
-  "(\<forall> (text::(int list)).
-      ((1 <= (Zlength text)) \<longrightarrow>
-      ((Zlength text) <= 100) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < (Zlength text))) \<longrightarrow> (((Znth i text 0) = 48) | ((Znth i text 0) = 49)))) \<longrightarrow>
-      (\<forall> j::int. (((0 <= j) & (j < (Zlength text))) \<longrightarrow> (((Znth j text 0) = 48) | ((Znth j text 0) = 49))))))"
-  by blast
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
+  by (blast 6)
+*)
 
 lemma proof_of_solver_entail_wit_2_1_split_goal_1: "vc.solver_entail_wit_2_1_split_goal_1"
   proof -
@@ -62,7 +59,7 @@ lemma proof_of_solver_entail_wit_2_2_split_goal_1: "vc.solver_entail_wit_2_2_spl
     have scan_index: "i < Zlength source_text \<and> Znth i (source_text @ [0]) 0 = Znth i source_text 0"
       by (rule terminator_nonzero_index__prefix_scan_transitions[OF bounds h(12)])
     have inside: "0 \<le> i \<and> i < Zlength source_text" using h scan_index by auto
-    have bit: "Znth i source_text 0 = 48 \<or> Znth i source_text 0 = 49" using h(4) inside by blast
+    have bit: "Znth i source_text 0 = 48 \<or> Znth i source_text 0 = 49" using h(4) inside by (blast 6)
     have digit: "Znth i source_text 0 = 48" using h(1) scan_index bit by auto
     have seen: "seen_one = 1" using h(7,8,13) by linarith
     have scan: "PrefixScan (sublist 0 i source_text) 1 zeros" using h(11) seen by simp
@@ -94,7 +91,7 @@ lemma proof_of_solver_entail_wit_2_3_split_goal_1: "vc.solver_entail_wit_2_3_spl
     have scan_index: "i < Zlength source_text \<and> Znth i (source_text @ [0]) 0 = Znth i source_text 0"
       by (rule terminator_nonzero_index__prefix_scan_transitions[OF bounds h(12)])
     have inside: "0 \<le> i \<and> i < Zlength source_text" using h scan_index by auto
-    have bit: "Znth i source_text 0 = 48 \<or> Znth i source_text 0 = 49" using h(4) inside by blast
+    have bit: "Znth i source_text 0 = 48 \<or> Znth i source_text 0 = 49" using h(4) inside by (blast 6)
     have digit: "Znth i source_text 0 = 48" using h(1) scan_index bit by auto
     have scan: "PrefixScan (sublist 0 i source_text) 0 zeros" using h(11,13) by simp
     show ?thesis by (rule prefix_scan_append_zero_unseen__prefix_scan_transitions[OF inside digit scan])
@@ -123,7 +120,7 @@ lemma proof_of_solver_return_wit_1_split_goal_1: "vc.solver_return_wit_1_split_g
   proof -
     have bounds: "0 \<le> i \<and> i \<le> Zlength source_text" using h by auto
     have full: "sublist 0 i source_text = source_text"
-      using terminator_full_prefix__final_spec[OF bounds h(4) h(12)] by blast
+      using terminator_full_prefix__final_spec[OF bounds h(4) h(12)] by (blast 6)
     have scan: "PrefixScan source_text seen_one zeros" using h(11) full by simp
     have impossible: "\<not> (\<exists>indices digits. ChosenBinaryDigits source_text indices digits \<and>
       BinaryValue digits > 0 \<and> 64 dvd BinaryValue digits)"
@@ -131,7 +128,7 @@ lemma proof_of_solver_return_wit_1_split_goal_1: "vc.solver_return_wit_1_split_g
       assume "\<exists>indices digits. ChosenBinaryDigits source_text indices digits \<and>
         BinaryValue digits > 0 \<and> 64 dvd BinaryValue digits"
       then obtain indices digits where chosen: "ChosenBinaryDigits source_text indices digits"
-        and pos: "BinaryValue digits > 0" and div: "64 dvd BinaryValue digits" by blast
+        and pos: "BinaryValue digits > 0" and div: "64 dvd BinaryValue digits" by (blast 6)
       have "6 \<le> zeros"
         by (rule chosen_divisible64_forces_six_source_zeros__final_spec[OF h(4) chosen pos div scan])
       then show False using h(1) by simp
@@ -149,11 +146,11 @@ lemma proof_of_solver_return_wit_2_split_goal_1: "vc.solver_return_wit_2_split_g
   proof -
     have bounds: "0 \<le> i \<and> i \<le> Zlength source_text" using h by auto
     have full: "sublist 0 i source_text = source_text"
-      using terminator_full_prefix__final_spec[OF bounds h(4) h(12)] by blast
+      using terminator_full_prefix__final_spec[OF bounds h(4) h(12)] by (blast 6)
     have scan: "PrefixScan source_text seen_one zeros" using h(11) full by simp
     obtain indices where chosen: "ChosenBinaryDigits source_text indices [49,48,48,48,48,48,48]"
       and val: "BinaryValue [49,48,48,48,48,48,48] = 64"
-      using six_source_zeros_choose_64__final_spec[OF scan h(1)] by blast
+      using six_source_zeros_choose_64__final_spec[OF scan h(1)] by (blast 6)
     have witness: "\<exists>indices digits. ChosenBinaryDigits source_text indices digits \<and>
       BinaryValue digits > 0 \<and> 64 dvd BinaryValue digits"
       apply (rule exI[where x=indices])
@@ -167,13 +164,16 @@ qed
 lemma proof_of_solver_entail_wit_1 [P017_887A_div_64_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises h for source_text
+  subgoal premises H for arg0
   proof -
-    note first = proof_of_solver_entail_wit_1_split_goal_1[THEN spec, where x=source_text]
-    show ?thesis
-      using first h
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
-      by blast
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -232,12 +232,8 @@ lemma proof_of_solver_return_wit_1 [P017_887A_div_64_goal_vc_proofs]: "vc.solver
   apply (intro allI impI)
   subgoal premises h for source_text i seen_one zeros
   proof -
-    note split = proof_of_solver_return_wit_1_split_goal_1
-    note at_text = spec[where x=source_text, OF split]
-    note at_i = spec[where x=i, OF at_text]
-    note at_seen = spec[where x=seen_one, OF at_i]
-    note at_zeros = spec[where x=zeros, OF at_seen]
-    have pure: "Spec source_text 0" using at_zeros h by blast
+    have pure: "Spec source_text 0"
+      by (rule proof_of_solver_return_wit_1_split_goal_1[rule_format (no_asm), OF h])
     show ?thesis using pure
       by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
   qed
@@ -251,12 +247,8 @@ lemma proof_of_solver_return_wit_2 [P017_887A_div_64_goal_vc_proofs]: "vc.solver
   apply (intro allI impI)
   subgoal premises h for source_text i seen_one zeros
   proof -
-    note split = proof_of_solver_return_wit_2_split_goal_1
-    note at_text = spec[where x=source_text, OF split]
-    note at_i = spec[where x=i, OF at_text]
-    note at_seen = spec[where x=seen_one, OF at_i]
-    note at_zeros = spec[where x=zeros, OF at_seen]
-    have pure: "Spec source_text 1" using at_zeros h by blast
+    have pure: "Spec source_text 1"
+      by (rule proof_of_solver_return_wit_2_split_goal_1[rule_format (no_asm), OF h])
     show ?thesis using pure
       by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
   qed
@@ -266,3 +258,4 @@ qed
 end
 
 end
+

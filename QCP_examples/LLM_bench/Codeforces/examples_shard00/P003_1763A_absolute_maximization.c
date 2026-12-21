@@ -7,13 +7,13 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P003_1763A_absolute_maximi
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P003_1763A_absolute_maximization.support */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (IntArray::undef_seg : Z -> Z -> Z -> Assertion)
       (Spec : list Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P003_1763A_absolute_maximization_lib */
-/*@ Extern Coq
+/*@ Extern
       (BitwiseScanState : list Z -> Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:P003_1763A_absolute_maximization.support */

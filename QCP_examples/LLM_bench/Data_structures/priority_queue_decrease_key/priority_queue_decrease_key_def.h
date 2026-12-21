@@ -2,8 +2,8 @@
 #include "verification_list.h"
 #include "int_array_def.h"
 
-/*@ Extern Coq (partial_map :: *) */
-/*@ Extern Coq
+/*@ Extern (partial_map :: *) */
+/*@ Extern
       (heap_capacity : Z)
       (heap_item : Z -> Z -> Z * Z)
       (item_key : Z * Z -> Z)

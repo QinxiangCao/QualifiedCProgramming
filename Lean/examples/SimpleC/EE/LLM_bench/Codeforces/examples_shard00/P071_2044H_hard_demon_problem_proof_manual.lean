@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -20,6 +22,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_rect_safety_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (bound : Int) (p : Int) (stride : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) ,
 forall (PreH1 : ((0 : Int) <= ((x2 * stride) + y2))) (PreH2 : (((x2 * stride) + y2) < (stride * stride))) (PreH3 : ((0 : Int) <= (((x1 - 1) * stride) + y2))) (PreH4 : ((((x1 - 1) * stride) + y2) < (stride * stride))) (PreH5 : ((0 : Int) <= (((x2 * stride) + y1) - 1))) (PreH6 : ((((x2 * stride) + y1) - 1) < (stride * stride))) (PreH7 : ((0 : Int) <= ((((x1 - 1) * stride) + y1) - 1))) (PreH8 : (((((x1 - 1) * stride) + y1) - 1) < (stride * stride))) (PreH9 : (2 <= stride)) (PreH10 : (stride <= 2001)) (PreH11 : (1 <= x1)) (PreH12 : (x1 <= x2)) (PreH13 : (x2 < stride)) (PreH14 : (1 <= y1)) (PreH15 : (y1 <= y2)) (PreH16 : (y2 < stride)) (PreH17 : ((0 : Int) <= bound)) (PreH18 : (bound <= 4002000000000000)) (PreH19 : (((@Zlength Int) (values)) = (stride * stride))) (PreH20 : (RectanglesBounded values stride bound)) (PreH21 : (RectIntermediatesSafe values stride)) ,
@@ -63,6 +66,7 @@ theorem proof_of_rect_safety_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_rect_safety_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (bound : Int) (p : Int) (stride : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) ,
 forall (PreH1 : ((0 : Int) <= ((x2 * stride) + y2))) (PreH2 : (((x2 * stride) + y2) < (stride * stride))) (PreH3 : ((0 : Int) <= (((x1 - 1) * stride) + y2))) (PreH4 : ((((x1 - 1) * stride) + y2) < (stride * stride))) (PreH5 : ((0 : Int) <= (((x2 * stride) + y1) - 1))) (PreH6 : ((((x2 * stride) + y1) - 1) < (stride * stride))) (PreH7 : ((0 : Int) <= ((((x1 - 1) * stride) + y1) - 1))) (PreH8 : (((((x1 - 1) * stride) + y1) - 1) < (stride * stride))) (PreH9 : (2 <= stride)) (PreH10 : (stride <= 2001)) (PreH11 : (1 <= x1)) (PreH12 : (x1 <= x2)) (PreH13 : (x2 < stride)) (PreH14 : (1 <= y1)) (PreH15 : (y1 <= y2)) (PreH16 : (y2 < stride)) (PreH17 : ((0 : Int) <= bound)) (PreH18 : (bound <= 4002000000000000)) (PreH19 : (((@Zlength Int) (values)) = (stride * stride))) (PreH20 : (RectanglesBounded values stride bound)) (PreH21 : (RectIntermediatesSafe values stride)) ,
@@ -106,6 +110,7 @@ theorem proof_of_rect_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_rect_safety_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (bound : Int) (p : Int) (stride : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) ,
 forall (PreH1 : ((0 : Int) <= ((x2 * stride) + y2))) (PreH2 : (((x2 * stride) + y2) < (stride * stride))) (PreH3 : ((0 : Int) <= (((x1 - 1) * stride) + y2))) (PreH4 : ((((x1 - 1) * stride) + y2) < (stride * stride))) (PreH5 : ((0 : Int) <= (((x2 * stride) + y1) - 1))) (PreH6 : ((((x2 * stride) + y1) - 1) < (stride * stride))) (PreH7 : ((0 : Int) <= ((((x1 - 1) * stride) + y1) - 1))) (PreH8 : (((((x1 - 1) * stride) + y1) - 1) < (stride * stride))) (PreH9 : (2 <= stride)) (PreH10 : (stride <= 2001)) (PreH11 : (1 <= x1)) (PreH12 : (x1 <= x2)) (PreH13 : (x2 < stride)) (PreH14 : (1 <= y1)) (PreH15 : (y1 <= y2)) (PreH16 : (y2 < stride)) (PreH17 : ((0 : Int) <= bound)) (PreH18 : (bound <= 4002000000000000)) (PreH19 : (((@Zlength Int) (values)) = (stride * stride))) (PreH20 : (RectanglesBounded values stride bound)) (PreH21 : (RectIntermediatesSafe values stride)) ,
@@ -149,6 +154,7 @@ theorem proof_of_rect_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_rect_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (bound : Int) (p : Int) (stride : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) ,
 forall (PreH1 : (2 <= stride)) (PreH2 : (stride <= 2001)) (PreH3 : (1 <= x1)) (PreH4 : (x1 <= x2)) (PreH5 : (x2 < stride)) (PreH6 : (1 <= y1)) (PreH7 : (y1 <= y2)) (PreH8 : (y2 < stride)) (PreH9 : ((0 : Int) <= bound)) (PreH10 : (bound <= 4002000000000000)) (PreH11 : (((@Zlength Int) (values)) = (stride * stride))) (PreH12 : (RectanglesBounded values stride bound)) (PreH13 : (RectIntermediatesSafe values stride)) ,
@@ -215,6 +221,7 @@ theorem proof_of_rect_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   refine ⟨?_,?_,?_,?_,hh.2⟩ <;> change _< _ <;> omega
 
 private noncomputable def canonical_rect_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (bound : Int) (p : Int) (stride : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) ,
 forall (PreH1 : ((0 : Int) <= ((x2 * stride) + y2))) (PreH2 : (((x2 * stride) + y2) < (stride * stride))) (PreH3 : ((0 : Int) <= (((x1 - 1) * stride) + y2))) (PreH4 : ((((x1 - 1) * stride) + y2) < (stride * stride))) (PreH5 : ((0 : Int) <= (((x2 * stride) + y1) - 1))) (PreH6 : ((((x2 * stride) + y1) - 1) < (stride * stride))) (PreH7 : ((0 : Int) <= ((((x1 - 1) * stride) + y1) - 1))) (PreH8 : (((((x1 - 1) * stride) + y1) - 1) < (stride * stride))) (PreH9 : (2 <= stride)) (PreH10 : (stride <= 2001)) (PreH11 : (1 <= x1)) (PreH12 : (x1 <= x2)) (PreH13 : (x2 < stride)) (PreH14 : (1 <= y1)) (PreH15 : (y1 <= y2)) (PreH16 : (y2 < stride)) (PreH17 : ((0 : Int) <= bound)) (PreH18 : (bound <= 4002000000000000)) (PreH19 : (((@Zlength Int) (values)) = (stride * stride))) (PreH20 : (RectanglesBounded values stride bound)) (PreH21 : (RectIntermediatesSafe values stride)) ,
@@ -250,6 +257,7 @@ theorem proof_of_rect_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   exact ⟨hb.2,hb.1,rfl,hh.2⟩
 
 private noncomputable def canonical_solver_safety_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -330,6 +338,7 @@ theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -410,6 +419,7 @@ theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -490,6 +500,7 @@ theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_16 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -570,6 +581,7 @@ theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_17 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -650,6 +662,7 @@ theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_18 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -730,6 +743,7 @@ theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_19 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -810,6 +824,7 @@ theorem proof_of_solver_safety_wit_19 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_22 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -890,6 +905,7 @@ theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_23 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -970,6 +986,7 @@ theorem proof_of_solver_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_24 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -1050,6 +1067,7 @@ theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_25 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -1130,6 +1148,7 @@ theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_50 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -1227,6 +1246,7 @@ theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_51 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -1324,6 +1344,7 @@ theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_53 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -1421,6 +1442,7 @@ theorem proof_of_solver_safety_wit_53 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_54 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -1518,6 +1540,7 @@ theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_55 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -1615,6 +1638,7 @@ theorem proof_of_solver_safety_wit_55 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_56 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -1712,6 +1736,7 @@ theorem proof_of_solver_safety_wit_56 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -1767,6 +1792,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : (i <= n)) (PreH2 : (S = (n + 1))) (PreH3 : (cells = (S * S))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (1 <= q)) (PreH7 : (q <= 1000000)) (PreH8 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH9 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH10 : (MatrixValuesBounded matrix_data n)) (PreH11 : (QueriesBounded queries_data n)) (PreH12 : (RawQueriesEncode queries_data raw_queries)) (PreH13 : (1 <= i)) (PreH14 : (i <= (n + 1))) (PreH15 : (PrefixTables matrix_data sum_l row_l col_l n S (i * S))) ,
@@ -1822,6 +1848,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : (j <= n)) (PreH2 : (S = (n + 1))) (PreH3 : (cells = (S * S))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (1 <= q)) (PreH7 : (q <= 1000000)) (PreH8 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH9 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH10 : (MatrixValuesBounded matrix_data n)) (PreH11 : (QueriesBounded queries_data n)) (PreH12 : (RawQueriesEncode queries_data raw_queries)) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (1 <= j)) (PreH16 : (j <= (n + 1))) (PreH17 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -1910,6 +1937,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   nlinarith
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH2 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH3 : (cells <= UINT_MAX)) (PreH4 : (cells >= (0 : Int))) (PreH5 : (S <= INT_MAX)) (PreH6 : (q <= INT_MAX)) (PreH7 : (S >= INT_MIN)) (PreH8 : (q >= INT_MIN)) (PreH9 : (j <= n)) (PreH10 : (S = (n + 1))) (PreH11 : (cells = (S * S))) (PreH12 : (1 <= n)) (PreH13 : (n <= 2000)) (PreH14 : (1 <= q)) (PreH15 : (q <= 1000000)) (PreH16 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH17 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH18 : (MatrixValuesBounded matrix_data n)) (PreH19 : (QueriesBounded queries_data n)) (PreH20 : (RawQueriesEncode queries_data raw_queries)) (PreH21 : (1 <= i)) (PreH22 : (i <= n)) (PreH23 : (1 <= j)) (PreH24 : (j <= (n + 1))) (PreH25 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -2020,6 +2048,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   refine ⟨?_,?_,?_,?_,hh.2⟩ <;> change _< _ <;> omega
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : (j > n)) (PreH2 : (S = (n + 1))) (PreH3 : (cells = (S * S))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (1 <= q)) (PreH7 : (q <= 1000000)) (PreH8 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH9 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH10 : (MatrixValuesBounded matrix_data n)) (PreH11 : (QueriesBounded queries_data n)) (PreH12 : (RawQueriesEncode queries_data raw_queries)) (PreH13 : (1 <= i)) (PreH14 : (i <= n)) (PreH15 : (1 <= j)) (PreH16 : (j <= (n + 1))) (PreH17 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -2076,6 +2105,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨H17,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (j : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : ((0 : Int) <= ((((i * S) + j) - S) - 1))) (PreH2 : (((((i * S) + j) - S) - 1) < cells)) (PreH3 : ((0 : Int) <= (((i * S) + j) - S))) (PreH4 : ((((i * S) + j) - S) < cells)) (PreH5 : ((0 : Int) <= (((i * S) + j) - 1))) (PreH6 : ((((i * S) + j) - 1) < cells)) (PreH7 : ((0 : Int) <= ((i * S) + j))) (PreH8 : (((i * S) + j) < cells)) (PreH9 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) <= 9223372036854775807)) (PreH10 : ((Znth ((((i - 1) * n) + j) - 1) matrix_data (0 : Int)) >= (-9223372036854775808))) (PreH11 : (j <= INT_MAX)) (PreH12 : (n <= INT_MAX)) (PreH13 : (i <= INT_MAX)) (PreH14 : (j >= INT_MIN)) (PreH15 : (n >= INT_MIN)) (PreH16 : (i >= INT_MIN)) (PreH17 : ((0 : Int) <= ((((i - 1) * n) + j) - 1))) (PreH18 : (((((i - 1) * n) + j) - 1) < (n * n))) (PreH19 : (cells <= UINT_MAX)) (PreH20 : (cells >= (0 : Int))) (PreH21 : (S <= INT_MAX)) (PreH22 : (q <= INT_MAX)) (PreH23 : (S >= INT_MIN)) (PreH24 : (q >= INT_MIN)) (PreH25 : (j <= n)) (PreH26 : (S = (n + 1))) (PreH27 : (cells = (S * S))) (PreH28 : (1 <= n)) (PreH29 : (n <= 2000)) (PreH30 : (1 <= q)) (PreH31 : (q <= 1000000)) (PreH32 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH33 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH34 : (MatrixValuesBounded matrix_data n)) (PreH35 : (QueriesBounded queries_data n)) (PreH36 : (RawQueriesEncode queries_data raw_queries)) (PreH37 : (1 <= i)) (PreH38 : (i <= n)) (PreH39 : (1 <= j)) (PreH40 : (j <= (n + 1))) (PreH41 : (PrefixTables matrix_data sum_l row_l col_l n S ((i * S) + j))) ,
@@ -2133,6 +2163,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (i : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (S = (n + 1))) (PreH3 : (cells = (S * S))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (1 <= q)) (PreH7 : (q <= 1000000)) (PreH8 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH9 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH10 : (MatrixValuesBounded matrix_data n)) (PreH11 : (QueriesBounded queries_data n)) (PreH12 : (RawQueriesEncode queries_data raw_queries)) (PreH13 : (1 <= i)) (PreH14 : (i <= (n + 1))) (PreH15 : (PrefixTables matrix_data sum_l row_l col_l n S (i * S))) ,
@@ -2186,6 +2217,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (S : Int) (cells : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (PreH1 : (S = (n + 1))) (PreH2 : (cells = (S * S))) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (1 <= q)) (PreH6 : (q <= 1000000)) (PreH7 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH8 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH9 : (MatrixValuesBounded matrix_data n)) (PreH10 : (QueriesBounded queries_data n)) (PreH11 : (RawQueriesEncode queries_data raw_queries)) (PreH12 : (TablesReady matrix_data sum_l row_l col_l n S)) ,
@@ -2239,6 +2271,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨output_zero matrix_data n queries_data,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -2333,6 +2366,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   all_goals first | (change _ ≤ _;omega) | (change _< _;omega)
 
 private noncomputable def canonical_solver_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -2404,6 +2438,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨output_step matrix_data n queries_data result i _ __default hi H41 hv',hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) ,
 forall (PreH1 : (i >= q)) (PreH2 : (S = (n + 1))) (PreH3 : (cells = (S * S))) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (1 <= q)) (PreH7 : (q <= 1000000)) (PreH8 : (((@Zlength Int) (matrix_data)) = (n * n))) (PreH9 : (((@Zlength (((Int × Int) × Int) × Int)) (queries_data)) = q)) (PreH10 : (MatrixValuesBounded matrix_data n)) (PreH11 : (QueriesBounded queries_data n)) (PreH12 : (RawQueriesEncode queries_data raw_queries)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= q)) (PreH15 : (TablesReady matrix_data sum_l row_l col_l n S)) (PreH16 : (OutputPrefix matrix_data n queries_data result i)) ,
@@ -2438,6 +2473,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨output_complete matrix_data n queries_data result H16,hh.2⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_21_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) (retval_2 : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -2514,6 +2550,7 @@ theorem proof_of_solver_partial_solve_wit_21_pure : SimpleC.EE.LLM_bench.Codefor
   exact H52.1.2.2.1
 
 private noncomputable def canonical_solver_partial_solve_wit_22_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) (retval : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),
@@ -2588,6 +2625,7 @@ theorem proof_of_solver_partial_solve_wit_22_pure : SimpleC.EE.LLM_bench.Codefor
   exact H47.1.2.1
 
 private noncomputable def canonical_solver_partial_solve_wit_23_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P071_2044H_hard_demon_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix_data : (List Int)) (queries_data : (List (((Int × Int) × Int) × Int))) (raw_queries : (List Int)) (n : Int) (matrix : Int) (q : Int) (queries : Int) (out : Int) (sum_l : (List Int)) (row_l : (List Int)) (col_l : (List Int)) (result : (List Int)) (S : Int) (cells : Int) (i : Int) (x1 : Int) (y1 : Int) (x2 : Int) (y2 : Int) (sum : Int) (row : Int) (col : Int) ,
 forall (__default : (((Int × Int) × Int) × Int)),

@@ -11,6 +11,9 @@ set_option Elab.async false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 open AUXLib CF09P082 SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig

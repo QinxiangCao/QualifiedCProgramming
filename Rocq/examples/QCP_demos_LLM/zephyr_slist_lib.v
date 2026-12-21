@@ -40,6 +40,10 @@ Local Open Scope string.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 (* --------------------------------------------------------------------------
    1. Field cells
    
@@ -586,3 +590,5 @@ Proof.
   intros l m.
   unfold zephyr_slist. Exists (@nil addr). cancel.
 Qed.
+
+End WithCEnv.

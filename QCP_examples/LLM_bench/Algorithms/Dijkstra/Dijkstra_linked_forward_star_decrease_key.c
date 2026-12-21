@@ -16,9 +16,9 @@
 /*@ Import Coq Import DijkstraLinkedForwardStar */
 /*@ Import Coq Import DijkstraDecreaseKey */
 
-/*@ Extern Coq (G :: *) */
-/*@ Extern Coq (state :: *) */
-/*@ Extern Coq
+/*@ Extern (G :: *) */
+/*@ Extern (state :: *) */
+/*@ Extern
       (dijkstra_init_dist : Z -> Z -> list Z -> Prop)
       (dijkstra_shortest_dist : G -> Z -> list Z -> Prop)
       (nonnegative_edges : G -> Prop)

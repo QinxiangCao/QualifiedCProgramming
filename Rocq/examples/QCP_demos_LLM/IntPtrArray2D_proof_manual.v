@@ -151,10 +151,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (IntPtrArray2.missing_i_merge_to_full grid i grid_rows row_ptr rows
     (Znth i rows nil) ltac:(lia)) as Hmerge.
-  unfold StorePtrAsElement.storeA in Hmerge.
   change IntPtrArray2.ElemArray.full with IntArray.full in Hmerge.
-  sep_apply Hmerge.
-  rewrite replace_Znth_Znth by lia.
+  rewrite replace_Znth_Znth in Hmerge by lia.
+  sep_apply_r_atomic Hmerge.
   cancel.
 Qed.
 

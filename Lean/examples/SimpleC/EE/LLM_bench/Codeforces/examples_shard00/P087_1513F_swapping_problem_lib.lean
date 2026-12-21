@@ -1,4 +1,5 @@
 import SimpleC.SL.LeanPrinterPrelude
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program
 import AUXLib.MonotonicList
 import SumLib.ZRange
 import MaxMinLib.MaxMin
@@ -14,19 +15,21 @@ open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+variable [CEnv]
 noncomputable def store_segment (base i:Int) (s:Int×Int):Assertion:=
-  let p:=base+i*sizeof(struct "anonymous struct 1")
-  ((&((p # "anonymous struct 1") ->ₛ "l")) # Int |-> s.1) **
-  ((&((p # "anonymous struct 1") ->ₛ "r")) # Int |-> s.2)
+  let p:=base+i*sizeof("Seg")
+  ((&((p # "Seg") ->ₛ "l")) # Int |-> s.1) **
+  ((&((p # "Seg") ->ₛ "r")) # Int |-> s.2)
 noncomputable def undef_segment (base i:Int):Assertion:=
-  let p:=base+i*sizeof(struct "anonymous struct 1")
-  ((&((p # "anonymous struct 1") ->ₛ "l")) # Int |->_) **
-  ((&((p # "anonymous struct 1") ->ₛ "r")) # Int |->_)
+  let p:=base+i*sizeof("Seg")
+  ((&((p # "Seg") ->ₛ "l")) # Int |->_) **
+  ((&((p # "Seg") ->ₛ "r")) # Int |->_)
 namespace SegArray
 noncomputable def full (base n:Int) (xs:List (Int×Int)):Assertion:=naive_C_Rules.store_array store_segment base n xs
 noncomputable def undef_full (base n:Int):Assertion:=naive_C_Rules.store_undef_array undef_segment base n
 end SegArray
-noncomputable def SegmentAllocationSize (size capacity:Int):Prop:=size=capacity*sizeof(struct "anonymous struct 1")
+noncomputable def SegmentAllocationSize (size capacity:Int):Prop:=size=capacity*sizeof("Seg")
 
 def AtMostOneSwap (before after:List Int):Prop:=
   after=before ∨ ∃i j,0≤i ∧ i<Zlength before ∧ 0≤j ∧ j<Zlength before ∧
@@ -472,14 +475,14 @@ theorem final_spec (a b:List Int) (base best:Int) (hlen:Zlength b=Zlength a)
     intro after hs;rw[hval];exact lower after hs
 
 theorem segment_shift (base k i:Int) (s:Int×Int):
-    store_segment (base+k*sizeof(struct "anonymous struct 1")) (i-k) s=store_segment base i s:=by
+    store_segment (base+k*sizeof("Seg")) (i-k) s=store_segment base i s:=by
   unfold store_segment
-  have he:base+k*sizeof(struct "anonymous struct 1")+(i-k)*sizeof(struct "anonymous struct 1")=
-      base+i*sizeof(struct "anonymous struct 1"):=by ring
-  rw[he]
+  have he:base+k*sizeof("Seg")+(i-k)*sizeof("Seg")=
+      base+i*sizeof("Seg"):=by ring
+  simp only [he]
 theorem rec_rebase (base k lo hi:Int) (xs:List (Int×Int)):
     naive_C_Rules.logic_equiv (naive_C_Rules.store_array_rec store_segment base lo hi xs)
-      (naive_C_Rules.store_array_rec store_segment (base+k*sizeof(struct "anonymous struct 1")) (lo-k) (hi-k) xs):=by
+      (naive_C_Rules.store_array_rec store_segment (base+k*sizeof("Seg")) (lo-k) (hi-k) xs):=by
   induction xs generalizing lo with
   | nil=>
     constructor <;> intro st hh
@@ -488,8 +491,8 @@ theorem rec_rebase (base k lo hi:Int) (xs:List (Int×Int)):
   | cons x xs ih=>
     change naive_C_Rules.logic_equiv
       (store_segment base lo x ** naive_C_Rules.store_array_rec store_segment base (lo+1) hi xs)
-      (store_segment (base+k*sizeof(struct "anonymous struct 1")) (lo-k) x **
-        naive_C_Rules.store_array_rec store_segment (base+k*sizeof(struct "anonymous struct 1")) (lo-k+1) (hi-k) xs)
+      (store_segment (base+k*sizeof("Seg")) (lo-k) x **
+        naive_C_Rules.store_array_rec store_segment (base+k*sizeof("Seg")) (lo-k+1) (hi-k) xs)
     rw[segment_shift,show lo-k+1=(lo+1)-k from by omega]
     exact ⟨naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (fun _ hh=>hh) (ih (lo+1)).1,
       naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (fun _ hh=>hh) (ih (lo+1)).2⟩
@@ -501,7 +504,7 @@ theorem rec_append (base lo mid hi:Int) (xs ys:List (Int×Int)) (hlen:Zlength xs
     have he:mid=lo:=by change 0=mid-lo at hlen;omega
     subst mid
     change naive_C_Rules.logic_equiv (naive_C_Rules.store_array_rec store_segment base lo hi ys)
-      ((“lo=lo” && “([]:List (Int×Int))=[]” && emp) ** naive_C_Rules.store_array_rec store_segment base lo hi ys)
+      ((“lo=lo” && emp) ** naive_C_Rules.store_array_rec store_segment base lo hi ys)
     constructor <;> entailer!
   | cons x xs ih=>
     have hl:Zlength xs=mid-(lo+1):=by simp only[Zlength_cons] at hlen;omega
@@ -522,7 +525,7 @@ theorem segment_full_split (base n i:Int) (xs:List (Int×Int)) (d:Int×Int)
     (hlen:Zlength xs=n) (hi:0≤i ∧ i<n):
     SegArray.full base n xs |--
       SegArray.full base i (sublist 0 i xs) ** store_segment base i (Znth i xs d) **
-      SegArray.full (base+(i+1)*sizeof(struct "anonymous struct 1")) (n-i-1) (sublist (i+1) n xs):=by
+      SegArray.full (base+(i+1)*sizeof("Seg")) (n-i-1) (sublist (i+1) n xs):=by
   have hl:Zlength (sublist 0 i xs)=i:=by
     have hh:Zlength (sublist 0 i xs)=i-0:=ListLib.Zlength_sublist 0 i xs (by omega) (show i≤Zlength xs from by omega)
     simpa only[Int.sub_zero] using hh
@@ -541,7 +544,7 @@ theorem segment_full_split (base n i:Int) (xs:List (Int×Int)) (d:Int×Int)
 theorem segment_full_merge (base n i:Int) (xs:List (Int×Int)) (d:Int×Int)
     (hlen:Zlength xs=n) (hi:0≤i ∧ i<n):
     SegArray.full base i (sublist 0 i xs) ** store_segment base i (Znth i xs d) **
-      SegArray.full (base+(i+1)*sizeof(struct "anonymous struct 1")) (n-i-1) (sublist (i+1) n xs)
+      SegArray.full (base+(i+1)*sizeof("Seg")) (n-i-1) (sublist (i+1) n xs)
       |-- SegArray.full base n xs:=by
   have hl:Zlength (sublist 0 i xs)=i:=by
     have hh:Zlength (sublist 0 i xs)=i-0:=ListLib.Zlength_sublist 0 i xs (by omega) (show i≤Zlength xs from by omega)
@@ -551,7 +554,7 @@ theorem segment_full_merge (base n i:Int) (xs:List (Int×Int)) (d:Int×Int)
       sublist_split i n (i+1) xs (by omega) (by omega),sublist_single d i xs (by omega)]
     rfl
   unfold SegArray.full SimpleC.SL.SeparationLogic.AggregateRules.store_array SimpleC.SL.CommonAssertion.DerivedPredSig.store_array
-  have hrebase:naive_C_Rules.store_array_rec store_segment (base+(i+1)*sizeof(struct "anonymous struct 1")) 0 (n-i-1) (sublist (i+1) n xs)
+  have hrebase:naive_C_Rules.store_array_rec store_segment (base+(i+1)*sizeof("Seg")) 0 (n-i-1) (sublist (i+1) n xs)
       |-- naive_C_Rules.store_array_rec store_segment base (i+1) n (sublist (i+1) n xs):=by
     simpa only[Int.sub_self,show n-(i+1)=n-i-1 from by omega] using (rec_rebase base (i+1) (i+1) n (sublist (i+1) n xs)).2
   sep_apply hrebase
@@ -565,7 +568,7 @@ theorem segment_full_merge (base n i:Int) (xs:List (Int×Int)) (d:Int×Int)
 theorem segment_snoc (base n:Int) (xs:List (Int×Int)) (x:Int×Int) (hlen:Zlength xs=n):
     SegArray.full base n xs ** store_segment base n x |-- SegArray.full base (n+1) (xs++[x]):=by
   have hone:store_segment base n x |-- naive_C_Rules.store_array_rec store_segment base n (n+1) [x]:=by
-    change store_segment base n x |-- store_segment base n x ** (“n+1=n+1” && “([]:List (Int×Int))=[]” && emp)
+    change store_segment base n x |-- store_segment base n x ** (“n+1=n+1” && emp)
     entailer!
   unfold SegArray.full SimpleC.SL.SeparationLogic.AggregateRules.store_array SimpleC.SL.CommonAssertion.DerivedPredSig.store_array
   sep_apply hone
@@ -573,14 +576,14 @@ theorem segment_snoc (base n:Int) (xs:List (Int×Int)) (x:Int×Int) (hlen:Zlengt
   cancel
 
 theorem undef_segment_shift (base k i:Int):
-    undef_segment (base+k*sizeof(struct "anonymous struct 1")) (i-k)=undef_segment base i:=by
+    undef_segment (base+k*sizeof("Seg")) (i-k)=undef_segment base i:=by
   unfold undef_segment
-  have he:base+k*sizeof(struct "anonymous struct 1")+(i-k)*sizeof(struct "anonymous struct 1")=
-      base+i*sizeof(struct "anonymous struct 1"):=by ring
-  rw[he]
+  have he:base+k*sizeof("Seg")+(i-k)*sizeof("Seg")=
+      base+i*sizeof("Seg"):=by ring
+  simp only [he]
 theorem undef_rec_rebase (base k lo hi:Int) (count:Nat):
     naive_C_Rules.logic_equiv (naive_C_Rules.store_undef_array_rec undef_segment base lo hi count)
-      (naive_C_Rules.store_undef_array_rec undef_segment (base+k*sizeof(struct "anonymous struct 1")) (lo-k) (hi-k) count):=by
+      (naive_C_Rules.store_undef_array_rec undef_segment (base+k*sizeof("Seg")) (lo-k) (hi-k) count):=by
   induction count generalizing lo with
   | zero=>
     constructor <;> intro st hh
@@ -589,24 +592,24 @@ theorem undef_rec_rebase (base k lo hi:Int) (count:Nat):
   | succ count ih=>
     change naive_C_Rules.logic_equiv
       (undef_segment base lo ** naive_C_Rules.store_undef_array_rec undef_segment base (lo+1) hi count)
-      (undef_segment (base+k*sizeof(struct "anonymous struct 1")) (lo-k) **
-        naive_C_Rules.store_undef_array_rec undef_segment (base+k*sizeof(struct "anonymous struct 1")) (lo-k+1) (hi-k) count)
+      (undef_segment (base+k*sizeof("Seg")) (lo-k) **
+        naive_C_Rules.store_undef_array_rec undef_segment (base+k*sizeof("Seg")) (lo-k+1) (hi-k) count)
     rw[undef_segment_shift,show lo-k+1=(lo+1)-k from by omega]
     exact ⟨naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (fun _ hh=>hh) (ih (lo+1)).1,
       naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (fun _ hh=>hh) (ih (lo+1)).2⟩
 theorem undef_full_head (base n:Int) (hn:0<n):SegArray.undef_full base n |--
-    undef_segment base 0 ** SegArray.undef_full (base+sizeof(struct "anonymous struct 1")) (n-1):=by
+    undef_segment base 0 ** SegArray.undef_full (base+sizeof("Seg")) (n-1):=by
   unfold SegArray.undef_full SimpleC.SL.SeparationLogic.AggregateRules.store_undef_array SimpleC.SL.CommonAssertion.DerivedPredSig.store_undef_array
   have he:n.toNat=(n-1).toNat+1:=by omega
-  conv_lhs=>rw[he]
+  conv_lhs=>unfold SimpleC.SL.CommonAssertion.DerivedPredSig.indexed_undef_full;rw[he]
   change undef_segment base 0 ** naive_C_Rules.store_undef_array_rec undef_segment base 1 n (n-1).toNat |-- _
   have hh:= (undef_rec_rebase base 1 1 n (n-1).toNat).1
   simp only[Int.one_mul,Int.sub_self] at hh
   exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (fun _ hh=>hh) hh
 theorem segment_empty (base:Int):naive_C_Rules.logic_equiv (SegArray.full base 0 []) emp:=by
   constructor <;> intro st hh
-  · exact hh.2.2
-  · exact ⟨rfl,rfl,hh⟩
+  · exact hh.2
+  · exact ⟨rfl,hh⟩
 theorem undef_segment_empty (base:Int):naive_C_Rules.logic_equiv (SegArray.undef_full base 0) emp:=by
   constructor <;> intro st hh
   · exact hh.2

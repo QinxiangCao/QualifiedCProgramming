@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.Verification.BuiltIn.ptr_array_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -18,8 +20,7 @@ open scoped SimpleC.SL.SAC
 local instance ptr_arrayStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
 
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+private noncomputable abbrev proofRules : AggregateRules := naive_C_Rules
 
 theorem ptr_array_strategy1_correctness : SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy1 := by
   unfold SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy1
@@ -82,13 +83,11 @@ theorem ptr_array_strategy10_correctness : SimpleC.Verification.BuiltIn.ptr_arra
   unfold SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy10
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
-  exact fun h hs => (proofRules.PtrArray.seg_empty _ _ _).2 h ⟨rfl, hs⟩
 
 theorem ptr_array_strategy13_correctness : SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy13 := by
   unfold SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy13
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
-  exact fun h hs => (proofRules.PtrArray.full_empty _ 0).2 h ⟨rfl, hs⟩
 
 theorem ptr_array_strategy14_correctness : SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy14 := by
   unfold SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy14
@@ -136,21 +135,19 @@ theorem ptr_array_strategy16_correctness : SimpleC.Verification.BuiltIn.ptr_arra
   pre_process_default
   pureIntros
   subst_vars
-  prop_apply (proofRules.PtrArray.full_Zlength (p + i * sizeof(PTR)) n l)
+  prop_apply (proofRules.PtrArray.full_Zlength (p + i * SacArchContext.Arch.ptr_size_Z) n l)
   pureIntros
   have := Zlength_nonneg l
   sep_apply (proofRules.PtrArray.seg_single p (i - 1) v)
   sep_apply (proofRules.PtrArray.seg_to_full p (i - 1) (i - 1 + 1) [v])
   simp only [show i - 1 + 1 - (i - 1) = 1 by omega]
   have hmerge := proofRules.PtrArray.full_merge_to_full
-    (p + (i - 1) * sizeof(PTR)) 1 (n + 1) [v] l (by omega)
-  have haddr : (p + (i - 1) * sizeof(PTR)) + proofRules.PtrArray.elementStore.sizeA =
-      p + i * sizeof(PTR) := by
-    change (p + (i - 1) * sizeof(PTR)) + sizeof(PTR) = p + i * sizeof(PTR)
-    ring
+    (p + (i - 1) * SacArchContext.Arch.ptr_size_Z) 1 (n + 1) [v] l (by omega)
+  change proofRules.PtrArray.full (p + (i - 1) * SacArchContext.Arch.ptr_size_Z) 1 [v] **
+      proofRules.PtrArray.full (p + (i - 1) * SacArchContext.Arch.ptr_size_Z + 1 * SacArchContext.Arch.ptr_size_Z) (n + 1 - 1) l |-- _ at hmerge
+  have haddr : p + (i - 1) * SacArchContext.Arch.ptr_size_Z + SacArchContext.Arch.ptr_size_Z = p + i * SacArchContext.Arch.ptr_size_Z := by ring
   simp only [Int.one_mul, Int.add_sub_cancel, haddr] at hmerge
-  sep_apply hmerge
-  exact fun _ h => h
+  exact hmerge
 
 theorem ptr_array_strategy17_correctness : SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy17 := by
   unfold SimpleC.Verification.BuiltIn.ptr_array_strategy_goal.ptr_array_strategy17

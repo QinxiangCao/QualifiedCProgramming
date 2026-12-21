@@ -28,44 +28,6 @@ and lvalue_expr =
   | LE_array_subst lvalue_expr int
   | LE_dot_field lvalue_expr string
 
-consts eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-  sizeof_struct_type :: "string \<Rightarrow> int"
-  sizeof_union_type :: "string \<Rightarrow> int"
-  sizeof_enum_type :: "string \<Rightarrow> int"
-  sizeof_alias_type :: "string \<Rightarrow> int"
-  rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-  lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-
-locale c_size_parameters_Internal =
-  fixes sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-begin
-
-fun sizeof_front_end_type_of_ptr_size :: "int \<Rightarrow> front_end_type \<Rightarrow> int" where
-  "sizeof_front_end_type_of_ptr_size pointer_bytes (FET_struct x) = sizeof_struct_type x"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes (FET_union x) = sizeof_union_type x"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes (FET_enum x) = sizeof_enum_type x"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes (FET_alias x) = sizeof_alias_type x"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_bool = 1"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_int = 4"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_char = 1"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_int64 = 8"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_short = 2"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_uint = 4"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_uchar = 1"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_uint64 = 8"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_int128 = 16"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_uint128 = 16"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_ushort = 2"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_float = 4"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_double = 8"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_long_double = 16"
-| "sizeof_front_end_type_of_ptr_size pointer_bytes FET_ptr = pointer_bytes"
-
-end
-
 datatype (plugins del: "quickcheck") struct_or_union = Struct | Union
 datatype (plugins del: "quickcheck") composite_definition = Composite string struct_or_union "(string \<times> front_end_type) list"
 
@@ -81,231 +43,513 @@ struct
 end
 \<close>
 
-locale c_layout_operations_Internal = c_size_parameters_Internal sizeof_struct_type sizeof_union_type
-    sizeof_enum_type sizeof_alias_type
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int" +
-  fixes eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and ptr_size :: int
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
+text \<open>Program inputs are data, not arbitrary evaluator or equivalence axioms.
+  This environment is independent of the storage architecture and Rules locales.\<close>
 
-locale c_layout_Internal = c_layout_operations_Internal sizeof_struct_type sizeof_union_type
-    sizeof_enum_type sizeof_alias_type eval_addr_expr ptr_size
-    rvalue_expr_equiv lvalue_expr_equiv
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and ptr_size :: int
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool" +
-  assumes rvalue_expr_equiv_refl: "\<And>x :: rvalue_expr. rvalue_expr_equiv x x"
-    and lvalue_expr_equiv_refl: "\<And>x :: lvalue_expr. lvalue_expr_equiv x x"
-    and rvalue_expr_equiv_sym: "\<And>x y :: rvalue_expr. rvalue_expr_equiv x y \<Longrightarrow> rvalue_expr_equiv y x"
-    and lvalue_expr_equiv_sym: "\<And>x y :: lvalue_expr. lvalue_expr_equiv x y \<Longrightarrow> lvalue_expr_equiv y x"
-    and rvalue_expr_equiv_trans: "\<And>x y z :: rvalue_expr. rvalue_expr_equiv x y \<Longrightarrow> rvalue_expr_equiv y z \<Longrightarrow> rvalue_expr_equiv x z"
-    and lvalue_expr_equiv_trans: "\<And>x y z :: lvalue_expr. lvalue_expr_equiv x y \<Longrightarrow> lvalue_expr_equiv y z \<Longrightarrow> lvalue_expr_equiv x z"
+datatype (plugins del: "quickcheck") c_object_type =
+    COT_base front_end_type
+  | COT_array c_object_type int
 
-context c_layout_Internal
+fun array_element_type :: "c_object_type \<Rightarrow> c_object_type" where
+  "array_element_type (COT_base ty) = COT_base ty"
+| "array_element_type (COT_array elem n) = elem"
+
+text \<open>Lookups are partial.  In particular an absent offset is different from
+  a zero offset, including for the active member of a union.\<close>
+
+fun rvalue_expr_type_with_layout_opt ::
+  "(string \<Rightarrow> c_object_type) \<Rightarrow>
+   (c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option) \<Rightarrow>
+   rvalue_expr \<Rightarrow> c_object_type option"
+and lvalue_expr_type_with_layout_opt ::
+  "(string \<Rightarrow> c_object_type) \<Rightarrow>
+   (c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option) \<Rightarrow>
+   lvalue_expr \<Rightarrow> c_object_type option" where
+  "rvalue_expr_type_with_layout_opt vt ft (RE_const p ty) = Some (COT_base ty)"
+| "rvalue_expr_type_with_layout_opt vt ft (RE_add_pi p i) = rvalue_expr_type_with_layout_opt vt ft p"
+| "rvalue_expr_type_with_layout_opt vt ft (RE_sub_pi p i) = rvalue_expr_type_with_layout_opt vt ft p"
+| "rvalue_expr_type_with_layout_opt vt ft (RE_addr_of p) = lvalue_expr_type_with_layout_opt vt ft p"
+| "lvalue_expr_type_with_layout_opt vt ft (LE_var x) = Some (vt x)"
+| "lvalue_expr_type_with_layout_opt vt ft (LE_arrow_field p f) =
+    Option.bind (rvalue_expr_type_with_layout_opt vt ft p) (\<lambda>ty. ft ty f)"
+| "lvalue_expr_type_with_layout_opt vt ft (LE_array_subst p i) =
+    map_option array_element_type (lvalue_expr_type_with_layout_opt vt ft p)"
+| "lvalue_expr_type_with_layout_opt vt ft (LE_dot_field p f) =
+    Option.bind (lvalue_expr_type_with_layout_opt vt ft p) (\<lambda>ty. ft ty f)"
+
+fun sizeof_c_object_type_with_layout ::
+  "(front_end_type \<Rightarrow> int option) \<Rightarrow> c_object_type \<Rightarrow> int option" where
+  "sizeof_c_object_type_with_layout sz (COT_base ty) = sz ty"
+| "sizeof_c_object_type_with_layout sz (COT_array elem n) =
+    (if n < 0 then None else map_option (\<lambda>m. n * m) (sizeof_c_object_type_with_layout sz elem))"
+
+definition index_address ::
+  "addr option \<Rightarrow> int \<Rightarrow> int option \<Rightarrow> addr option" where
+  "index_address p i n = Option.bind p (\<lambda>x. map_option (\<lambda>size. x + i * size) n)"
+
+definition field_address_of ::
+  "(addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option) \<Rightarrow>
+   addr option \<Rightarrow> c_object_type option \<Rightarrow> string \<Rightarrow> addr option" where
+  "field_address_of fa p ty f = Option.bind p (\<lambda>x. Option.bind ty (\<lambda>t. fa x t f))"
+
+fun eval_addr_expr_with_layout_opt ::
+  "(front_end_type \<Rightarrow> int option) \<Rightarrow> (string \<Rightarrow> addr) \<Rightarrow>
+   (string \<Rightarrow> c_object_type) \<Rightarrow>
+   (c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option) \<Rightarrow>
+   (addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option) \<Rightarrow>
+   rvalue_expr \<Rightarrow> addr option"
+and eval_lvalue_expr_with_layout_opt ::
+  "(front_end_type \<Rightarrow> int option) \<Rightarrow> (string \<Rightarrow> addr) \<Rightarrow>
+   (string \<Rightarrow> c_object_type) \<Rightarrow>
+   (c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option) \<Rightarrow>
+   (addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option) \<Rightarrow>
+   lvalue_expr \<Rightarrow> addr option" where
+  "eval_addr_expr_with_layout_opt sz va vt ft fa (RE_const p ty) = Some p"
+| "eval_addr_expr_with_layout_opt sz va vt ft fa (RE_add_pi p i) =
+     index_address (eval_addr_expr_with_layout_opt sz va vt ft fa p) i
+       (Option.bind (rvalue_expr_type_with_layout_opt vt ft p) (sizeof_c_object_type_with_layout sz))"
+| "eval_addr_expr_with_layout_opt sz va vt ft fa (RE_sub_pi p i) =
+     index_address (eval_addr_expr_with_layout_opt sz va vt ft fa p) (-i)
+       (Option.bind (rvalue_expr_type_with_layout_opt vt ft p) (sizeof_c_object_type_with_layout sz))"
+| "eval_addr_expr_with_layout_opt sz va vt ft fa (RE_addr_of p) =
+     eval_lvalue_expr_with_layout_opt sz va vt ft fa p"
+| "eval_lvalue_expr_with_layout_opt sz va vt ft fa (LE_var x) = Some (va x)"
+| "eval_lvalue_expr_with_layout_opt sz va vt ft fa (LE_arrow_field p f) =
+     field_address_of fa (eval_addr_expr_with_layout_opt sz va vt ft fa p) (rvalue_expr_type_with_layout_opt vt ft p) f"
+| "eval_lvalue_expr_with_layout_opt sz va vt ft fa (LE_array_subst p i) =
+     index_address (eval_lvalue_expr_with_layout_opt sz va vt ft fa p) i
+       (Option.bind (map_option array_element_type (lvalue_expr_type_with_layout_opt vt ft p))
+         (sizeof_c_object_type_with_layout sz))"
+| "eval_lvalue_expr_with_layout_opt sz va vt ft fa (LE_dot_field p f) =
+     field_address_of fa (eval_lvalue_expr_with_layout_opt sz va vt ft fa p) (lvalue_expr_type_with_layout_opt vt ft p) f"
+
+record c_env =
+  cenv_ptr_size :: int
+  cenv_sizeof_struct_type :: "string \<Rightarrow> int option"
+  cenv_sizeof_union_type :: "string \<Rightarrow> int option"
+  cenv_sizeof_enum_type :: "string \<Rightarrow> int option"
+  cenv_sizeof_alias_type :: "string \<Rightarrow> int option"
+  cenv_variable_address :: "string \<Rightarrow> addr"
+  cenv_variable_type :: "string \<Rightarrow> c_object_type"
+  cenv_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+  cenv_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+
+record c_layout_fragment =
+  fragment_sizeof_struct_type :: "string \<Rightarrow> int option"
+  fragment_sizeof_union_type :: "string \<Rightarrow> int option"
+  fragment_sizeof_enum_type :: "string \<Rightarrow> int option"
+  fragment_sizeof_alias_type :: "string \<Rightarrow> int option"
+  fragment_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+  fragment_field_offset :: "c_object_type \<Rightarrow> string \<Rightarrow> int option"
+
+fun merge_option :: "'a option \<Rightarrow> 'a option \<Rightarrow> 'a option" where
+  "merge_option (Some x) y = Some x"
+| "merge_option None y = y"
+
+definition field_address_lookup ::
+  "(c_object_type \<Rightarrow> string \<Rightarrow> int option) \<Rightarrow>
+    addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option" where
+  "field_address_lookup lookup p ty f = map_option (\<lambda>offset. p + offset) (lookup ty f)"
+
+definition EmptyCTypeLayoutFragment :: c_layout_fragment where
+  "EmptyCTypeLayoutFragment = \<lparr>
+    fragment_sizeof_struct_type = (\<lambda>_. None),
+    fragment_sizeof_union_type = (\<lambda>_. None),
+    fragment_sizeof_enum_type = (\<lambda>_. None),
+    fragment_sizeof_alias_type = (\<lambda>_. None),
+    fragment_field_type = (\<lambda>_ _. None),
+    fragment_field_offset = (\<lambda>_ _. None) \<rparr>"
+
+definition MergeCTypeLayoutFragment ::
+  "c_layout_fragment \<Rightarrow> c_layout_fragment \<Rightarrow> c_layout_fragment" where
+  "MergeCTypeLayoutFragment l r = \<lparr>
+    fragment_sizeof_struct_type = (\<lambda>n. merge_option (fragment_sizeof_struct_type l n) (fragment_sizeof_struct_type r n)),
+    fragment_sizeof_union_type = (\<lambda>n. merge_option (fragment_sizeof_union_type l n) (fragment_sizeof_union_type r n)),
+    fragment_sizeof_enum_type = (\<lambda>n. merge_option (fragment_sizeof_enum_type l n) (fragment_sizeof_enum_type r n)),
+    fragment_sizeof_alias_type = (\<lambda>n. merge_option (fragment_sizeof_alias_type l n) (fragment_sizeof_alias_type r n)),
+    fragment_field_type = (\<lambda>ty f. merge_option (fragment_field_type l ty f) (fragment_field_type r ty f)),
+    fragment_field_offset = (\<lambda>ty f. merge_option (fragment_field_offset l ty f) (fragment_field_offset r ty f)) \<rparr>"
+
+definition emptyCEnvOfPtrSize :: "int \<Rightarrow> c_env" where
+  "emptyCEnvOfPtrSize n = \<lparr>
+    cenv_ptr_size = n,
+    cenv_sizeof_struct_type = (\<lambda>_. None),
+    cenv_sizeof_union_type = (\<lambda>_. None),
+    cenv_sizeof_enum_type = (\<lambda>_. None),
+    cenv_sizeof_alias_type = (\<lambda>_. None),
+    cenv_variable_address = (\<lambda>_. 0),
+    cenv_variable_type = (\<lambda>_. COT_base FET_int),
+    cenv_field_type = (\<lambda>_ _. None),
+    cenv_field_address = (\<lambda>_ _ _. None) \<rparr>"
+
+definition EmptyCEnv :: c_env where "EmptyCEnv = emptyCEnvOfPtrSize 4"
+
+fun sizeof_front_end_type_with_env_opt :: "c_env \<Rightarrow> front_end_type \<Rightarrow> int option" where
+  "sizeof_front_end_type_with_env_opt e (FET_struct n) = cenv_sizeof_struct_type e n"
+| "sizeof_front_end_type_with_env_opt e (FET_union n) = cenv_sizeof_union_type e n"
+| "sizeof_front_end_type_with_env_opt e (FET_enum n) = cenv_sizeof_enum_type e n"
+| "sizeof_front_end_type_with_env_opt e (FET_alias n) = cenv_sizeof_alias_type e n"
+| "sizeof_front_end_type_with_env_opt e FET_bool = Some 1"
+| "sizeof_front_end_type_with_env_opt e FET_int = Some 4"
+| "sizeof_front_end_type_with_env_opt e FET_char = Some 1"
+| "sizeof_front_end_type_with_env_opt e FET_int64 = Some 8"
+| "sizeof_front_end_type_with_env_opt e FET_short = Some 2"
+| "sizeof_front_end_type_with_env_opt e FET_uint = Some 4"
+| "sizeof_front_end_type_with_env_opt e FET_uchar = Some 1"
+| "sizeof_front_end_type_with_env_opt e FET_uint64 = Some 8"
+| "sizeof_front_end_type_with_env_opt e FET_int128 = Some 16"
+| "sizeof_front_end_type_with_env_opt e FET_uint128 = Some 16"
+| "sizeof_front_end_type_with_env_opt e FET_ushort = Some 2"
+| "sizeof_front_end_type_with_env_opt e FET_float = Some 4"
+| "sizeof_front_end_type_with_env_opt e FET_double = Some 8"
+| "sizeof_front_end_type_with_env_opt e FET_long_double = Some 16"
+| "sizeof_front_end_type_with_env_opt e FET_ptr = Some (cenv_ptr_size e)"
+
+definition sizeof_c_object_type_with_env_opt :: "c_env \<Rightarrow> c_object_type \<Rightarrow> int option" where
+  "sizeof_c_object_type_with_env_opt e = sizeof_c_object_type_with_layout (sizeof_front_end_type_with_env_opt e)"
+definition rvalue_expr_type_with_env_opt :: "c_env \<Rightarrow> rvalue_expr \<Rightarrow> c_object_type option" where
+  "rvalue_expr_type_with_env_opt e = rvalue_expr_type_with_layout_opt (cenv_variable_type e) (cenv_field_type e)"
+definition lvalue_expr_type_with_env_opt :: "c_env \<Rightarrow> lvalue_expr \<Rightarrow> c_object_type option" where
+  "lvalue_expr_type_with_env_opt e = lvalue_expr_type_with_layout_opt (cenv_variable_type e) (cenv_field_type e)"
+abbreviation field_address_with_env_opt where
+  "field_address_with_env_opt e p t f \<equiv>
+    (if cenv_field_type e t f = None then None else cenv_field_address e p t f)"
+definition eval_addr_expr_with_env_opt :: "c_env \<Rightarrow> rvalue_expr \<Rightarrow> addr option" where
+  "eval_addr_expr_with_env_opt e = eval_addr_expr_with_layout_opt (sizeof_front_end_type_with_env_opt e)
+    (cenv_variable_address e) (cenv_variable_type e) (cenv_field_type e) (field_address_with_env_opt e)"
+definition eval_lvalue_expr_with_env_opt :: "c_env \<Rightarrow> lvalue_expr \<Rightarrow> addr option" where
+  "eval_lvalue_expr_with_env_opt e = eval_lvalue_expr_with_layout_opt (sizeof_front_end_type_with_env_opt e)
+    (cenv_variable_address e) (cenv_variable_type e) (cenv_field_type e) (field_address_with_env_opt e)"
+text \<open>Public operations use a value at each lookup.  The partial versions
+  above retain absence, including the distinction between a zero offset and a
+  missing member.  Falling back at the current base, not at the outermost
+  expression, preserves offsets already computed in a nested lvalue.\<close>
+
+fun layout_value :: "'a \<Rightarrow> 'a option \<Rightarrow> 'a" where
+  "layout_value d None = d"
+| "layout_value d (Some x) = x"
+
+definition sizeof_front_end_type_with_env :: "c_env \<Rightarrow> front_end_type \<Rightarrow> int" where
+  "sizeof_front_end_type_with_env e t = layout_value 0 (sizeof_front_end_type_with_env_opt e t)"
+
+definition sizeof_c_object_type_with_env :: "c_env \<Rightarrow> c_object_type \<Rightarrow> int" where
+  "sizeof_c_object_type_with_env e t = layout_value 0 (sizeof_c_object_type_with_env_opt e t)"
+
+definition field_type_with_env :: "c_env \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> c_object_type" where
+  "field_type_with_env e t f = layout_value t (cenv_field_type e t f)"
+
+definition field_address_with_env :: "c_env \<Rightarrow> addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr" where
+  "field_address_with_env e p t f = layout_value p (field_address_with_env_opt e p t f)"
+
+fun rvalue_expr_type_with_layout ::
+  "(string \<Rightarrow> c_object_type) \<Rightarrow> (c_object_type \<Rightarrow> string \<Rightarrow> c_object_type) \<Rightarrow>
+   rvalue_expr \<Rightarrow> c_object_type"
+and lvalue_expr_type_with_layout ::
+  "(string \<Rightarrow> c_object_type) \<Rightarrow> (c_object_type \<Rightarrow> string \<Rightarrow> c_object_type) \<Rightarrow>
+   lvalue_expr \<Rightarrow> c_object_type" where
+  "rvalue_expr_type_with_layout vt ft (RE_const p ty) = COT_base ty"
+| "rvalue_expr_type_with_layout vt ft (RE_add_pi p i) = rvalue_expr_type_with_layout vt ft p"
+| "rvalue_expr_type_with_layout vt ft (RE_sub_pi p i) = rvalue_expr_type_with_layout vt ft p"
+| "rvalue_expr_type_with_layout vt ft (RE_addr_of p) = lvalue_expr_type_with_layout vt ft p"
+| "lvalue_expr_type_with_layout vt ft (LE_var x) = vt x"
+| "lvalue_expr_type_with_layout vt ft (LE_arrow_field p f) = ft (rvalue_expr_type_with_layout vt ft p) f"
+| "lvalue_expr_type_with_layout vt ft (LE_array_subst p i) = array_element_type (lvalue_expr_type_with_layout vt ft p)"
+| "lvalue_expr_type_with_layout vt ft (LE_dot_field p f) = ft (lvalue_expr_type_with_layout vt ft p) f"
+
+definition rvalue_expr_type_with_env :: "c_env \<Rightarrow> rvalue_expr \<Rightarrow> c_object_type" where
+  "rvalue_expr_type_with_env e = rvalue_expr_type_with_layout (cenv_variable_type e) (field_type_with_env e)"
+definition lvalue_expr_type_with_env :: "c_env \<Rightarrow> lvalue_expr \<Rightarrow> c_object_type" where
+  "lvalue_expr_type_with_env e = lvalue_expr_type_with_layout (cenv_variable_type e) (field_type_with_env e)"
+
+fun eval_addr_expr_with_layout ::
+  "(c_object_type \<Rightarrow> int) \<Rightarrow> (string \<Rightarrow> addr) \<Rightarrow> (string \<Rightarrow> c_object_type) \<Rightarrow>
+   (c_object_type \<Rightarrow> string \<Rightarrow> c_object_type) \<Rightarrow> (addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr) \<Rightarrow>
+   rvalue_expr \<Rightarrow> addr"
+and eval_lvalue_expr_with_layout ::
+  "(c_object_type \<Rightarrow> int) \<Rightarrow> (string \<Rightarrow> addr) \<Rightarrow> (string \<Rightarrow> c_object_type) \<Rightarrow>
+   (c_object_type \<Rightarrow> string \<Rightarrow> c_object_type) \<Rightarrow> (addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr) \<Rightarrow>
+   lvalue_expr \<Rightarrow> addr" where
+  "eval_addr_expr_with_layout sz va vt ft fa (RE_const p ty) = p"
+| "eval_addr_expr_with_layout sz va vt ft fa (RE_add_pi p i) =
+     eval_addr_expr_with_layout sz va vt ft fa p + i * sz (rvalue_expr_type_with_layout vt ft p)"
+| "eval_addr_expr_with_layout sz va vt ft fa (RE_sub_pi p i) =
+     eval_addr_expr_with_layout sz va vt ft fa p - i * sz (rvalue_expr_type_with_layout vt ft p)"
+| "eval_addr_expr_with_layout sz va vt ft fa (RE_addr_of p) = eval_lvalue_expr_with_layout sz va vt ft fa p"
+| "eval_lvalue_expr_with_layout sz va vt ft fa (LE_var x) = va x"
+| "eval_lvalue_expr_with_layout sz va vt ft fa (LE_arrow_field p f) =
+     fa (eval_addr_expr_with_layout sz va vt ft fa p) (rvalue_expr_type_with_layout vt ft p) f"
+| "eval_lvalue_expr_with_layout sz va vt ft fa (LE_array_subst p i) =
+     eval_lvalue_expr_with_layout sz va vt ft fa p + i * sz (array_element_type (lvalue_expr_type_with_layout vt ft p))"
+| "eval_lvalue_expr_with_layout sz va vt ft fa (LE_dot_field p f) =
+     fa (eval_lvalue_expr_with_layout sz va vt ft fa p) (lvalue_expr_type_with_layout vt ft p) f"
+
+definition eval_addr_expr_with_env :: "c_env \<Rightarrow> rvalue_expr \<Rightarrow> addr" where
+  "eval_addr_expr_with_env e = eval_addr_expr_with_layout (sizeof_c_object_type_with_env e)
+    (cenv_variable_address e) (cenv_variable_type e) (field_type_with_env e) (field_address_with_env e)"
+definition eval_lvalue_expr_with_env :: "c_env \<Rightarrow> lvalue_expr \<Rightarrow> addr" where
+  "eval_lvalue_expr_with_env e = eval_lvalue_expr_with_layout (sizeof_c_object_type_with_env e)
+    (cenv_variable_address e) (cenv_variable_type e) (field_type_with_env e) (field_address_with_env e)"
+
+lemma eval_variable_with_env [simp]:
+  "eval_addr_expr_with_env e (RE_addr_of (LE_var x)) = cenv_variable_address e x"
+  by (simp add: eval_addr_expr_with_env_def)
+
+lemma eval_field_with_env [simp]:
+  "eval_addr_expr_with_env e (RE_addr_of (LE_arrow_field (RE_const x ty) f)) =
+     field_address_with_env e x (COT_base ty) f"
+  by (simp add: eval_addr_expr_with_env_def)
+
+definition rvalue_expr_equiv_with_env :: "c_env \<Rightarrow> rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool" where
+  "rvalue_expr_equiv_with_env e x y \<longleftrightarrow>
+    eval_addr_expr_with_env e x = eval_addr_expr_with_env e y \<and>
+    rvalue_expr_type_with_env e x = rvalue_expr_type_with_env e y"
+definition lvalue_expr_equiv_with_env :: "c_env \<Rightarrow> lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool" where
+  "lvalue_expr_equiv_with_env e x y \<longleftrightarrow>
+    eval_lvalue_expr_with_env e x = eval_lvalue_expr_with_env e y \<and>
+    lvalue_expr_type_with_env e x = lvalue_expr_type_with_env e y"
+
+definition layout_matches :: "nat \<Rightarrow> c_env \<Rightarrow> bool" where
+  "layout_matches width e \<longleftrightarrow> width \<in> {4,8} \<and> cenv_ptr_size e = int width"
+
+definition check_layout :: "nat \<Rightarrow> c_env \<Rightarrow> 'a option \<Rightarrow> 'a option" where
+  "check_layout width e result = (if layout_matches width e then result else None)"
+
+lemma check_layout_success:
+  "check_layout width e result = Some x \<longleftrightarrow> layout_matches width e \<and> result = Some x"
+  by (simp add: check_layout_def)
+
+abbreviation checked_sizeof where
+  "checked_sizeof width e t \<equiv> check_layout width e (sizeof_front_end_type_with_env_opt e t)"
+abbreviation checked_field_type where
+  "checked_field_type width e t f \<equiv> check_layout width e (cenv_field_type e t f)"
+abbreviation checked_field_address where
+  "checked_field_address width e p t f \<equiv>
+    check_layout width e (field_address_with_env_opt e p t f)"
+abbreviation checked_eval_addr where
+  "checked_eval_addr width e r \<equiv>
+    (if rvalue_expr_type_with_env_opt e r = None then None
+     else check_layout width e (eval_addr_expr_with_env_opt e r))"
+
+lemma checked_eval_addr_success:
+  "checked_eval_addr width e r = Some p \<longleftrightarrow>
+   layout_matches width e \<and> rvalue_expr_type_with_env_opt e r \<noteq> None \<and>
+   eval_addr_expr_with_env_opt e r = Some p"
+  by (auto simp: check_layout_success split: if_splits)
+
+text \<open>Generated terms have a selected Rules architecture.  Pointer size
+  is its width even when the supplied environment belongs to another ABI.\<close>
+definition sizeof_for_arch :: "nat \<Rightarrow> c_env \<Rightarrow> front_end_type \<Rightarrow> int" where
+  "sizeof_for_arch width e t = (if t = FET_ptr then int width else
+     layout_value 0 (sizeof_front_end_type_with_env_opt (if layout_matches width e then e else EmptyCEnv) t))"
+
+definition field_address_for_arch :: "nat \<Rightarrow> c_env \<Rightarrow> addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr" where
+  "field_address_for_arch width e p t f = layout_value p (checked_field_address width e p t f)"
+
+lemma sizeof_for_arch_match:
+  "layout_matches width e \<Longrightarrow> sizeof_for_arch width e t = sizeof_front_end_type_with_env e t"
+  by (auto simp: sizeof_for_arch_def sizeof_front_end_type_with_env_def check_layout_def layout_matches_def)
+
+lemma scalar_sizes_for_arch:
+  "sizeof_for_arch width e FET_bool = 1"
+  "sizeof_for_arch width e FET_char = 1"
+  "sizeof_for_arch width e FET_uchar = 1"
+  "sizeof_for_arch width e FET_short = 2"
+  "sizeof_for_arch width e FET_ushort = 2"
+  "sizeof_for_arch width e FET_int = 4"
+  "sizeof_for_arch width e FET_uint = 4"
+  "sizeof_for_arch width e FET_int64 = 8"
+  "sizeof_for_arch width e FET_uint64 = 8"
+  "sizeof_for_arch width e FET_int128 = 16"
+  "sizeof_for_arch width e FET_uint128 = 16"
+  "sizeof_for_arch width e FET_float = 4"
+  "sizeof_for_arch width e FET_double = 8"
+  "sizeof_for_arch width e FET_long_double = 16"
+  "sizeof_for_arch width e FET_ptr = int width"
+  by (simp_all add: sizeof_for_arch_def)
+
+lemma field_address_for_arch_match:
+  "layout_matches width e \<Longrightarrow> field_address_for_arch width e p t f = field_address_with_env e p t f"
+  by (simp add: field_address_for_arch_def field_address_with_env_def check_layout_def)
+
+ML \<open>
+(* Local interpretations do not install the locale's abbreviations. Keep the
+   selected environment in the proof context via the interpretation morphism;
+   no theory-global environment or additional logical assumption is introduced. *)
+structure CNotation_Environment = Proof_Data
+(
+  type T = term option;
+  fun init _ = NONE;
+);
+\<close>
+
+locale CEnv = fixes env :: c_env
 begin
+
+declaration \<open>fn phi => Context.mapping I
+  (CNotation_Environment.put (SOME (Morphism.term phi @{term env})))\<close>
+
+abbreviation sizeof_struct_type where "sizeof_struct_type n \<equiv> layout_value 0 (cenv_sizeof_struct_type env n)"
+abbreviation sizeof_union_type where "sizeof_union_type n \<equiv> layout_value 0 (cenv_sizeof_union_type env n)"
+abbreviation sizeof_enum_type where "sizeof_enum_type n \<equiv> layout_value 0 (cenv_sizeof_enum_type env n)"
+abbreviation sizeof_alias_type where "sizeof_alias_type n \<equiv> layout_value 0 (cenv_sizeof_alias_type env n)"
+abbreviation field_type_opt where "field_type_opt \<equiv> cenv_field_type env"
+abbreviation field_address_opt where "field_address_opt \<equiv> field_address_with_env_opt env"
+abbreviation sizeof_front_end_type_opt where "sizeof_front_end_type_opt \<equiv> sizeof_front_end_type_with_env_opt env"
+abbreviation sizeof_c_object_type_opt where "sizeof_c_object_type_opt \<equiv> sizeof_c_object_type_with_env_opt env"
+abbreviation rvalue_expr_type_opt where "rvalue_expr_type_opt \<equiv> rvalue_expr_type_with_env_opt env"
+abbreviation lvalue_expr_type_opt where "lvalue_expr_type_opt \<equiv> lvalue_expr_type_with_env_opt env"
+abbreviation eval_addr_expr_opt where "eval_addr_expr_opt \<equiv> eval_addr_expr_with_env_opt env"
+abbreviation eval_lvalue_expr_opt where "eval_lvalue_expr_opt \<equiv> eval_lvalue_expr_with_env_opt env"
+abbreviation variable_address where "variable_address \<equiv> cenv_variable_address env"
+abbreviation variable_type where "variable_type \<equiv> cenv_variable_type env"
+abbreviation field_type where "field_type \<equiv> field_type_with_env env"
+abbreviation field_address where "field_address \<equiv> field_address_with_env env"
+abbreviation sizeof_front_end_type where "sizeof_front_end_type \<equiv> sizeof_front_end_type_with_env env"
+abbreviation sizeof_c_object_type where "sizeof_c_object_type \<equiv> sizeof_c_object_type_with_env env"
+abbreviation rvalue_expr_type where "rvalue_expr_type \<equiv> rvalue_expr_type_with_env env"
+abbreviation lvalue_expr_type where "lvalue_expr_type \<equiv> lvalue_expr_type_with_env env"
+abbreviation eval_addr_expr where "eval_addr_expr \<equiv> eval_addr_expr_with_env env"
+abbreviation eval_lvalue_expr where "eval_lvalue_expr \<equiv> eval_lvalue_expr_with_env env"
+abbreviation rvalue_expr_equiv where "rvalue_expr_equiv \<equiv> rvalue_expr_equiv_with_env env"
+abbreviation lvalue_expr_equiv where "lvalue_expr_equiv \<equiv> lvalue_expr_equiv_with_env env"
+
+lemma eval_addr_expr_spec:
+  "eval_addr_expr r = eval_addr_expr_with_layout sizeof_c_object_type
+     variable_address variable_type field_type field_address r"
+  by (simp add: eval_addr_expr_with_env_def)
+
+lemma eval_addr_expr_const: "eval_addr_expr (RE_const p ty) = p"
+  by (simp add: eval_addr_expr_with_env_def)
+lemma eval_addr_expr_add_pi:
+  "eval_addr_expr (RE_add_pi p i) = eval_addr_expr p + i * sizeof_c_object_type (rvalue_expr_type p)"
+  by (simp add: eval_addr_expr_with_env_def rvalue_expr_type_with_env_def)
+lemma eval_addr_expr_sub_pi:
+  "eval_addr_expr (RE_sub_pi p i) = eval_addr_expr p - i * sizeof_c_object_type (rvalue_expr_type p)"
+  by (simp add: eval_addr_expr_with_env_def rvalue_expr_type_with_env_def)
+lemma eval_addr_expr_addr_of: "eval_addr_expr (RE_addr_of p) = eval_lvalue_expr p"
+  by (simp add: eval_addr_expr_with_env_def eval_lvalue_expr_with_env_def)
+lemma eval_lvalue_expr_var: "eval_lvalue_expr (LE_var x) = (variable_address x)"
+  by (simp add: eval_lvalue_expr_with_env_def)
+lemma eval_lvalue_expr_arrow_field:
+  "eval_lvalue_expr (LE_arrow_field p f) = field_address (eval_addr_expr p) (rvalue_expr_type p) f"
+  by (simp add: eval_addr_expr_with_env_def eval_lvalue_expr_with_env_def rvalue_expr_type_with_env_def)
+lemma eval_lvalue_expr_array_subst:
+  "eval_lvalue_expr (LE_array_subst p i) = eval_lvalue_expr p + i * sizeof_c_object_type (array_element_type (lvalue_expr_type p))"
+  by (simp add: eval_lvalue_expr_with_env_def lvalue_expr_type_with_env_def)
+lemma eval_lvalue_expr_dot_field:
+  "eval_lvalue_expr (LE_dot_field p f) = field_address (eval_lvalue_expr p) (lvalue_expr_type p) f"
+  by (simp add: eval_lvalue_expr_with_env_def lvalue_expr_type_with_env_def)
 
 lemma rvalue_expr_equiv_equiv:
   "(\<forall>x. rvalue_expr_equiv x x) \<and>
-   (\<forall>x y. rvalue_expr_equiv x y \<longrightarrow> rvalue_expr_equiv y x) \<and>
-   (\<forall>x y z. rvalue_expr_equiv x y \<longrightarrow> rvalue_expr_equiv y z \<longrightarrow>
-      rvalue_expr_equiv x z)"
-  using rvalue_expr_equiv_refl rvalue_expr_equiv_sym rvalue_expr_equiv_trans by blast
-
+    (\<forall>x y. rvalue_expr_equiv x y \<longrightarrow> rvalue_expr_equiv y x) \<and>
+    (\<forall>x y z. rvalue_expr_equiv x y \<longrightarrow> rvalue_expr_equiv y z \<longrightarrow> rvalue_expr_equiv x z)"
+  unfolding rvalue_expr_equiv_with_env_def by auto
 lemma lvalue_expr_equiv_equiv:
   "(\<forall>x. lvalue_expr_equiv x x) \<and>
-   (\<forall>x y. lvalue_expr_equiv x y \<longrightarrow> lvalue_expr_equiv y x) \<and>
-   (\<forall>x y z. lvalue_expr_equiv x y \<longrightarrow> lvalue_expr_equiv y z \<longrightarrow>
-      lvalue_expr_equiv x z)"
-  using lvalue_expr_equiv_refl lvalue_expr_equiv_sym lvalue_expr_equiv_trans by blast
+    (\<forall>x y. lvalue_expr_equiv x y \<longrightarrow> lvalue_expr_equiv y x) \<and>
+    (\<forall>x y z. lvalue_expr_equiv x y \<longrightarrow> lvalue_expr_equiv y z \<longrightarrow> lvalue_expr_equiv x z)"
+  unfolding lvalue_expr_equiv_with_env_def by auto
 
-end
+lemma eval_addr_expr_congr:
+  "Proper (rvalue_expr_equiv \<Rightarrow>\<^sub>r (=)) eval_addr_expr"
+  by (auto simp: Proper_def respectful_def rvalue_expr_equiv_with_env_def)
+lemma LE_arrow_field_congr:
+  "Proper (rvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r lvalue_expr_equiv)) LE_arrow_field"
+  by (auto simp: Proper_def respectful_def rvalue_expr_equiv_with_env_def lvalue_expr_equiv_with_env_def
+      eval_lvalue_expr_arrow_field lvalue_expr_type_with_env_def rvalue_expr_type_with_env_def)
+lemma LE_array_subst_congr:
+  "Proper (lvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r lvalue_expr_equiv)) LE_array_subst"
+  by (auto simp: Proper_def respectful_def lvalue_expr_equiv_with_env_def
+      eval_lvalue_expr_array_subst lvalue_expr_type_with_env_def)
+lemma LE_dot_field_congr:
+  "Proper (lvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r lvalue_expr_equiv)) LE_dot_field"
+  by (auto simp: Proper_def respectful_def lvalue_expr_equiv_with_env_def
+      eval_lvalue_expr_dot_field lvalue_expr_type_with_env_def)
+lemma RE_add_pi_congr:
+  "Proper (rvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r rvalue_expr_equiv)) RE_add_pi"
+  by (auto simp: Proper_def respectful_def rvalue_expr_equiv_with_env_def
+      eval_addr_expr_add_pi rvalue_expr_type_with_env_def)
+lemma RE_sub_pi_congr:
+  "Proper (rvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r rvalue_expr_equiv)) RE_sub_pi"
+  by (auto simp: Proper_def respectful_def rvalue_expr_equiv_with_env_def
+      eval_addr_expr_sub_pi rvalue_expr_type_with_env_def)
+lemma RE_addr_of_congr:
+  "Proper (lvalue_expr_equiv \<Rightarrow>\<^sub>r rvalue_expr_equiv) RE_addr_of"
+  by (auto simp: Proper_def respectful_def rvalue_expr_equiv_with_env_def lvalue_expr_equiv_with_env_def
+      eval_addr_expr_addr_of rvalue_expr_type_with_env_def lvalue_expr_type_with_env_def)
 
-context c_layout_operations_Internal
-begin
+lemma sizeof_bool: "sizeof_front_end_type FET_bool = 1" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_int: "sizeof_front_end_type FET_int = 4" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_char: "sizeof_front_end_type FET_char = 1" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_int64: "sizeof_front_end_type FET_int64 = 8" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_short: "sizeof_front_end_type FET_short = 2" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_uint: "sizeof_front_end_type FET_uint = 4" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_uchar: "sizeof_front_end_type FET_uchar = 1" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_uint64: "sizeof_front_end_type FET_uint64 = 8" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_int128: "sizeof_front_end_type FET_int128 = 16" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_uint128: "sizeof_front_end_type FET_uint128 = 16" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_ushort: "sizeof_front_end_type FET_ushort = 2" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_float: "sizeof_front_end_type FET_float = 4" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_double: "sizeof_front_end_type FET_double = 8" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_long_double: "sizeof_front_end_type FET_long_double = 16" by (simp add: sizeof_front_end_type_with_env_def)
+lemma sizeof_ptr: "sizeof_front_end_type FET_ptr = (cenv_ptr_size env)" by (simp add: sizeof_front_end_type_with_env_def)
 
-definition sizeof_front_end_type :: "front_end_type \<Rightarrow> int" where
-  "sizeof_front_end_type ty = sizeof_front_end_type_of_ptr_size ptr_size ty"
+lemma eval_addr: "eval_addr_expr r = x \<Longrightarrow> eval_addr_expr (RE_const x ty) = eval_addr_expr r"
+  by (simp add: eval_addr_expr_const)
+lemma addr_of_array_subst:
+  "eval_addr_expr (RE_addr_of (LE_array_subst l i)) =
+    eval_addr_expr (RE_addr_of l) + i * sizeof_c_object_type (array_element_type (lvalue_expr_type l))"
+  by (simp add: eval_addr_expr_addr_of eval_lvalue_expr_array_subst)
+lemma addr_of_array_subst':
+  assumes "eval_addr_expr (RE_addr_of l) = x" "lvalue_expr_type l = ty"
+    "sizeof_c_object_type (array_element_type ty) = n"
+  shows "eval_addr_expr (RE_addr_of (LE_array_subst l i)) = (x + n * i)"
+  by (simp add: addr_of_array_subst assms mult.commute)
+lemma const_array_pi:
+  "eval_addr_expr (RE_add_pi (RE_const p ty) i) =
+    p + i * sizeof_front_end_type ty"
+  by (simp add: eval_addr_expr_add_pi eval_addr_expr_const
+      sizeof_c_object_type_with_env_def sizeof_c_object_type_with_env_opt_def sizeof_front_end_type_with_env_def rvalue_expr_type_with_env_def)
+lemma const_array_pi':
+  "sizeof_front_end_type ty = n \<Longrightarrow>
+   eval_addr_expr (RE_add_pi (RE_const p ty) i) = (p + n * i)"
+  by (simp add: const_array_pi mult.commute)
+lemma addr_of_arrow_field:
+  "eval_addr_expr (RE_addr_of (LE_dot_field l f)) =
+    eval_addr_expr (RE_addr_of (LE_arrow_field (RE_addr_of l) f))"
+  by (simp add: eval_addr_expr_addr_of eval_lvalue_expr_dot_field eval_lvalue_expr_arrow_field
+      rvalue_expr_type_with_env_def lvalue_expr_type_with_env_def)
 
-lemma sizeof_bool: "sizeof_front_end_type FET_bool = 1" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_int: "sizeof_front_end_type FET_int = 4" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_char: "sizeof_front_end_type FET_char = 1" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_int64: "sizeof_front_end_type FET_int64 = 8" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_short: "sizeof_front_end_type FET_short = 2" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_uint: "sizeof_front_end_type FET_uint = 4" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_uchar: "sizeof_front_end_type FET_uchar = 1" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_uint64: "sizeof_front_end_type FET_uint64 = 8" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_int128: "sizeof_front_end_type FET_int128 = 16" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_uint128: "sizeof_front_end_type FET_uint128 = 16" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_ushort: "sizeof_front_end_type FET_ushort = 2" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_float: "sizeof_front_end_type FET_float = 4" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_double: "sizeof_front_end_type FET_double = 8" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_long_double: "sizeof_front_end_type FET_long_double = 16" by (simp add: sizeof_front_end_type_def)
-lemma sizeof_ptr: "sizeof_front_end_type FET_ptr = ptr_size" by (simp add: sizeof_front_end_type_def)
-
-end
-
-locale c_notation_source_contract_Internal = c_layout_Internal sizeof_struct_type sizeof_union_type
-    sizeof_enum_type sizeof_alias_type eval_addr_expr ptr_size
-    rvalue_expr_equiv lvalue_expr_equiv
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and ptr_size :: int
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool" +
-  assumes LE_arrow_field_congr:
-      "Proper (rvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r lvalue_expr_equiv)) LE_arrow_field"
-    and LE_array_subst_congr:
-      "Proper (lvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r lvalue_expr_equiv)) LE_array_subst"
-    and LE_dot_field_congr:
-      "Proper (lvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r lvalue_expr_equiv)) LE_dot_field"
-    and RE_add_pi_congr:
-      "Proper (rvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r rvalue_expr_equiv)) RE_add_pi"
-    and RE_sub_pi_congr:
-      "Proper (rvalue_expr_equiv \<Rightarrow>\<^sub>r ((=) \<Rightarrow>\<^sub>r rvalue_expr_equiv)) RE_sub_pi"
-    and RE_addr_of_congr:
-      "Proper (lvalue_expr_equiv \<Rightarrow>\<^sub>r rvalue_expr_equiv) RE_addr_of"
-    and eval_addr_expr_congr:
-      "Proper (rvalue_expr_equiv \<Rightarrow>\<^sub>r (=)) eval_addr_expr"
-    and eval_addr: "rvalue_expr_equiv (RE_const (eval_addr_expr EvalR) EvalT) EvalR"
-    and addr_of_array_subst:
-      "rvalue_expr_equiv
-        (RE_const (eval_addr_expr (RE_addr_of ArrL) + ArrX * sizeof_front_end_type ArrT) ArrT)
-        (RE_addr_of (LE_array_subst ArrL ArrX))"
-    and addr_of_array_subst':
-      "\<And>ArrL' ArrX' ArrT'. rvalue_expr_equiv
-        (RE_const (eval_addr_expr (RE_addr_of ArrL') + sizeof_front_end_type ArrT' * ArrX') ArrT')
-        (RE_addr_of (LE_array_subst ArrL' ArrX'))"
-    and const_array_pi:
-      "rvalue_expr_equiv (RE_const (ConstP + ConstX * sizeof_front_end_type ConstT) ConstT)
-        (RE_add_pi (RE_const ConstP ConstT) ConstX)"
-    and const_array_pi':
-      "\<And>ConstP' ConstX' ConstT'. rvalue_expr_equiv (RE_const (ConstP' + sizeof_front_end_type ConstT' * ConstX') ConstT')
-        (RE_add_pi (RE_const ConstP' ConstT') ConstX')"
-    and addr_of_arrow_field:
-      "rvalue_expr_equiv (RE_addr_of (LE_dot_field FieldL FieldX))
-        (RE_addr_of (LE_arrow_field (RE_addr_of FieldL) FieldX))"
-    and addr_of_LE_var_not_zero:
-      "eval_addr_expr (RE_addr_of (LE_var VarName)) \<noteq> 0"
-
-locale CNotationSig_Internal =
-  c_notation_source_contract_Internal sizeof_struct_type sizeof_union_type
-    sizeof_enum_type sizeof_alias_type eval_addr_expr "int arch_ptr_size"
-    rvalue_expr_equiv lvalue_expr_equiv +
-  Arch: CArchSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and arch_ptr_size :: nat and arch_ptr_align :: int
-    and arch_addr_max_unsigned :: int
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-
-ML_file "Support/CNotation_Automation.ML"
-
-method_setup qcp_cnotation_rewrite = \<open>
-  Attrib.thms >> (fn facts => fn ctxt =>
-    let val [rule,arrow,array,dot,add,sub,addr,eval,rleft,rright,lleft,lright] = facts;
-        val laws = {arrow=arrow,array=array,dot=dot,add=add,sub=sub,addr=addr,
-          eval=eval,rleft=rleft,rright=rright,lleft=lleft,lright=lright}
-    in SIMPLE_METHOD' (Subgoal.FOCUS (fn {context,...} =>
-      REPEAT_DETERM (QCP_CNotation_Automation.rewrite_once laws context rule 1)) ctxt) end)
-\<close>
-
-method_setup qcp_cnotation_array = \<open>
-  Attrib.thms >> (fn facts => fn ctxt =>
-    let val [first,second,arrow,array,dot,add,sub,addr,eval,rleft,rright,lleft,lright] = facts;
-        val laws = {arrow=arrow,array=array,dot=dot,add=add,sub=sub,addr=addr,
-          eval=eval,rleft=rleft,rright=rright,lleft=lleft,lright=lright}
-    in SIMPLE_METHOD' (QCP_CNotation_Automation.const_array laws first second ctxt) end)
-\<close>
-
-context CNotationSig_Internal
-begin
-
-lemma qcp_rleft:
-  "rvalue_expr_equiv x y \<Longrightarrow> (rvalue_expr_equiv x z \<longleftrightarrow> rvalue_expr_equiv y z)"
-  using rvalue_expr_equiv_sym rvalue_expr_equiv_trans by blast
-lemma qcp_rright:
-  "rvalue_expr_equiv x y \<Longrightarrow> (rvalue_expr_equiv z x \<longleftrightarrow> rvalue_expr_equiv z y)"
-  using rvalue_expr_equiv_sym rvalue_expr_equiv_trans by blast
-lemma qcp_lleft:
-  "lvalue_expr_equiv x y \<Longrightarrow> (lvalue_expr_equiv x z \<longleftrightarrow> lvalue_expr_equiv y z)"
-  using lvalue_expr_equiv_sym lvalue_expr_equiv_trans by blast
-lemma qcp_lright:
-  "lvalue_expr_equiv x y \<Longrightarrow> (lvalue_expr_equiv z x \<longleftrightarrow> lvalue_expr_equiv z y)"
-  using lvalue_expr_equiv_sym lvalue_expr_equiv_trans by blast
-lemma qcp_array:
-  "rvalue_expr_equiv
-    (RE_const (p + i * sizeof_front_end_type (FET_alias name)) (FET_alias name))
-    (RE_add_pi (RE_const p (FET_alias name)) i)"
-  by (rule const_array_pi)
-lemma qcp_array':
-  "rvalue_expr_equiv
-    (RE_const (p + sizeof_front_end_type (FET_alias name) * i) (FET_alias name))
-    (RE_add_pi (RE_const p (FET_alias name)) i)"
-  by (rule const_array_pi')
-
-method qcp_source_rewrite uses r =
-  (qcp_cnotation_rewrite r LE_arrow_field_congr[proper_rule] LE_array_subst_congr[proper_rule]
-    LE_dot_field_congr[proper_rule] RE_add_pi_congr[proper_rule] RE_sub_pi_congr[proper_rule]
-    RE_addr_of_congr[proper_rule] eval_addr_expr_congr[proper_rule]
-    qcp_rleft qcp_rright qcp_lleft qcp_lright)
+lemma const_array_simpl_alias_rule:
+  assumes "sizeof_front_end_type (FET_alias name) = sz"
+  shows "eval_addr_expr (RE_addr_of (LE_arrow_field
+    (RE_const (p + i * sz) (FET_alias name)) f)) =
+   eval_addr_expr (RE_addr_of (LE_arrow_field
+    (RE_add_pi (RE_const p (FET_alias name)) i) f))"
+  by (simp add: eval_addr_expr_addr_of eval_lvalue_expr_arrow_field eval_addr_expr_const
+      const_array_pi assms rvalue_expr_type_with_env_def)
+lemma const_array_simpl_alias_rule':
+  assumes "sizeof_front_end_type (FET_alias name) = sz"
+  shows "eval_addr_expr (RE_addr_of (LE_arrow_field
+    (RE_const (p + sz * i) (FET_alias name)) f)) =
+   eval_addr_expr (RE_addr_of (LE_arrow_field
+    (RE_add_pi (RE_const p (FET_alias name)) i) f))"
+  by (simp add: eval_addr_expr_addr_of eval_lvalue_expr_arrow_field eval_addr_expr_const
+      const_array_pi assms rvalue_expr_type_with_env_def mult.commute)
 
 method const_array_simpl =
-  (qcp_cnotation_array qcp_array qcp_array' LE_arrow_field_congr[proper_rule] LE_array_subst_congr[proper_rule]
-    LE_dot_field_congr[proper_rule] RE_add_pi_congr[proper_rule] RE_sub_pi_congr[proper_rule]
-    RE_addr_of_congr[proper_rule] eval_addr_expr_congr[proper_rule]
-    qcp_rleft qcp_rright qcp_lleft qcp_lright)
-
+  (subst const_array_simpl_alias_rule | subst const_array_simpl_alias_rule')
 method csimpl =
-  (qcp_source_rewrite r: eval_addr;
-   qcp_source_rewrite r: addr_of_array_subst;
-   qcp_source_rewrite r: addr_of_array_subst';
-   qcp_source_rewrite r: addr_of_arrow_field;
+  (((subst addr_of_array_subst | subst addr_of_array_subst' | subst addr_of_arrow_field)+)?;
    (const_array_simpl)?)
 
 end
-
-text \<open>
-  Rocq's addr_of_arrow_field_inv is intentionally NOT an assumption or theorem
-  here. It concludes syntactic expression equality from equal field addresses.
-  Together with eval_addr and the congruence laws it entails False by constructor
-  disjointness. The user-authorized source exception is recorded in
-  SOURCE_INVENTORY.json; see CNOTATION_SOURCE_BLOCKER.md for the original
-  statement and the independently checked contradiction. No weaker axiom is
-  substituted. Source consumers must be proved independently or remain blocked.
-\<close>
 
 lemma RE_add_pi_inv_l: "RE_add_pi x i = RE_add_pi y i \<Longrightarrow> x = y" by simp
 lemma RE_add_pi_inv_r: "RE_add_pi x a = RE_add_pi x b \<Longrightarrow> a = b" by simp
 lemma RE_sub_pi_inv_l: "RE_sub_pi x i = RE_sub_pi y i \<Longrightarrow> x = y" by simp
 lemma RE_sub_pi_inv_r: "RE_sub_pi x a = RE_sub_pi x b \<Longrightarrow> a = b" by simp
-
-locale TestNotations_Internal = CNotationSig_Internal sizeof_struct_type sizeof_union_type
-    sizeof_enum_type sizeof_alias_type eval_addr_expr
-    Arch32.ptr_size Arch32.ptr_align Arch32.addr_max_unsigned
-    rvalue_expr_equiv lvalue_expr_equiv
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
 
 nonterminal qcp_c_lvalue and qcp_c_rvalue
 
@@ -385,123 +629,13 @@ syntax
   "_qcp_c_rtag_ptr" :: "qcp_c_rvalue \<Rightarrow> qcp_c_rvalue" ("_ # PTR" [61] 60)
   "_qcp_c_ltag_struct" :: "qcp_c_lvalue \<Rightarrow> logic \<Rightarrow> qcp_c_lvalue" ("_ # struct _" [61,1000] 60)
   "_qcp_c_rtag_struct" :: "qcp_c_rvalue \<Rightarrow> logic \<Rightarrow> qcp_c_rvalue" ("_ # struct _" [61,1000] 60)
+  "_qcp_c_ltag_union" :: "qcp_c_lvalue \<Rightarrow> logic \<Rightarrow> qcp_c_lvalue" ("_ # union _" [61,1000] 60)
+  "_qcp_c_rtag_union" :: "qcp_c_rvalue \<Rightarrow> logic \<Rightarrow> qcp_c_rvalue" ("_ # union _" [61,1000] 60)
   "_qcp_c_ltag_alias" :: "qcp_c_lvalue \<Rightarrow> logic \<Rightarrow> qcp_c_lvalue" ("_ # _" [61,1000] 60)
   "_qcp_c_rtag_alias" :: "qcp_c_rvalue \<Rightarrow> logic \<Rightarrow> qcp_c_rvalue" ("_ # _" [61,1000] 60)
 end
 
 hide_const (open) surface_lvalue
-
-text \<open>The fixed source contract combines the six source proof gaps and
-  fourteen retained source axioms. Architecture-dependent laws are available
-  only for a source CArchSig instance. The conflicting address inverse is absent.\<close>
-
-axiomatization where fixed_source_contract:
-  "CArchSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned \<Longrightarrow>
-   c_notation_source_contract_Internal
-     CNotation.sizeof_struct_type CNotation.sizeof_union_type
-     CNotation.sizeof_enum_type CNotation.sizeof_alias_type
-     CNotation.eval_addr_expr (int arch_ptr_size)
-     CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv"
-
-interpretation fixed32: c_notation_source_contract_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type
-  CNotation.sizeof_enum_type CNotation.sizeof_alias_type
-  CNotation.eval_addr_expr "int Arch32.ptr_size"
-  CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
-  by (rule fixed_source_contract[OF Arch32_instance.CArchSig_axioms])
-
-interpretation fixed64: c_notation_source_contract_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type
-  CNotation.sizeof_enum_type CNotation.sizeof_alias_type
-  CNotation.eval_addr_expr "int Arch64.ptr_size"
-  CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
-  by (rule fixed_source_contract[OF Arch64_instance.CArchSig_axioms])
-
-lemmas rvalue_expr_equiv_refl = fixed32.rvalue_expr_equiv_refl
-  and lvalue_expr_equiv_refl = fixed32.lvalue_expr_equiv_refl
-  and rvalue_expr_equiv_sym = fixed32.rvalue_expr_equiv_sym
-  and lvalue_expr_equiv_sym = fixed32.lvalue_expr_equiv_sym
-  and rvalue_expr_equiv_trans = fixed32.rvalue_expr_equiv_trans
-  and lvalue_expr_equiv_trans = fixed32.lvalue_expr_equiv_trans
-  and LE_arrow_field_congr = fixed32.LE_arrow_field_congr
-  and LE_array_subst_congr = fixed32.LE_array_subst_congr
-  and LE_dot_field_congr = fixed32.LE_dot_field_congr
-  and RE_add_pi_congr = fixed32.RE_add_pi_congr
-  and RE_sub_pi_congr = fixed32.RE_sub_pi_congr
-  and RE_addr_of_congr = fixed32.RE_addr_of_congr
-  and eval_addr_expr_congr = fixed32.eval_addr_expr_congr
-  and addr_of_LE_var_not_zero = fixed32.addr_of_LE_var_not_zero
-
-locale c_size_parameters = c_size_parameters_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type
-  CNotation.sizeof_enum_type CNotation.sizeof_alias_type
-
-locale c_layout_operations = c_layout_operations_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type
-  CNotation.sizeof_enum_type CNotation.sizeof_alias_type
-  CNotation.eval_addr_expr ptr_size
-  CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
-  for ptr_size :: int
-begin
-lemmas sizeof_front_end_type_def = sizeof_front_end_type_def
-end
-
-locale c_layout = c_layout_operations ptr_size for ptr_size :: int
-begin
-
-sublocale retained?: c_layout_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type
-  CNotation.sizeof_enum_type CNotation.sizeof_alias_type
-  CNotation.eval_addr_expr ptr_size
-  CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
-  by unfold_locales (fact rvalue_expr_equiv_refl lvalue_expr_equiv_refl
-      rvalue_expr_equiv_sym lvalue_expr_equiv_sym
-      rvalue_expr_equiv_trans lvalue_expr_equiv_trans)+
-
-end
-
-locale c_notation_source_contract =
-  Arch: CArchSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned +
-  c_layout_operations "int arch_ptr_size"
-  for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
-begin
-
-sublocale retained?: c_notation_source_contract_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type
-  CNotation.sizeof_enum_type CNotation.sizeof_alias_type
-  CNotation.eval_addr_expr "int arch_ptr_size"
-  CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
-  by (rule fixed_source_contract[OF Arch.CArchSig_axioms])
-
-end
-
-locale CNotationSig = c_notation_source_contract
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned
-  for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
-begin
-
-sublocale retained_sig?: CNotationSig_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type
-  CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned
-  CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
-  using fixed_source_contract[OF Arch.CArchSig_axioms] Arch.CArchSig_axioms
-  unfolding CNotationSig_Internal_def by blast
-
-lemmas eval_addr = eval_addr
-  and addr_of_array_subst = addr_of_array_subst
-  and addr_of_array_subst' = addr_of_array_subst'
-  and const_array_pi = const_array_pi
-  and const_array_pi' = const_array_pi'
-  and addr_of_arrow_field = addr_of_arrow_field
-
-end
-
-locale TestNotations
-begin
-sublocale source_notation?: CNotationSig Arch32.ptr_size Arch32.ptr_align Arch32.addr_max_unsigned
-  by unfold_locales
-end
 
 unbundle no proper_relation_syntax
 

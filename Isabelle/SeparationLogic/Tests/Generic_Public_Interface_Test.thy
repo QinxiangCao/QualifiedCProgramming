@@ -37,7 +37,7 @@ ML \<open>
      ("mstore_noninit", @{typ "addr \<Rightarrow> 'm Model_L"}),
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"})];
-  val _ = check @{locale Element_Store_Operations}
+  val _ = check @{locale Element_Cell_Operations}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
      ("arch_addr_max_unsigned", @{typ "int"}),
@@ -48,8 +48,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale ArrayLib_Operations}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -61,9 +61,9 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
-  val _ = check @{locale ELEMENT_STORE}
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
+  val _ = check @{locale ELEMENT_CELL}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
      ("arch_addr_max_unsigned", @{typ "int"}),
@@ -74,8 +74,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale ArrayLib}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -87,8 +87,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale ArrayLibSig_Operations}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -310,8 +310,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale Array2Lib}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -323,8 +323,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale Array2LibSig}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -356,8 +356,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale Array3Lib}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -369,8 +369,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale Array3LibSig}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -402,8 +402,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale PtrArray2Lib}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -415,8 +415,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale PtrArray2LibSig}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -500,8 +500,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale MatrixRowsRepLib}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -513,8 +513,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale MatrixPtrRowsRepLib}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -526,8 +526,8 @@ ML \<open>
      ("endian_n_bytes_to_Z", @{typ "nat \<Rightarrow> int list \<Rightarrow> int"}),
      ("endian_Z_to_n_bytes", @{typ "int \<Rightarrow> nat \<Rightarrow> int list"}),
      ("sizeA", @{typ "int"}),
-     ("storeA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
-     ("undefstoreA", @{typ "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"})];
+     ("cell", @{typ "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"}),
+     ("undef_cell", @{typ "addr \<Rightarrow> 'm Model_L"})];
   val _ = check @{locale GraphLibSig}
     [("arch_ptr_size", @{typ "nat"}),
      ("arch_ptr_align", @{typ "int"}),
@@ -573,19 +573,19 @@ context
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: "int"
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
-lemma ELEMENT_STORE_implementation_iff:
-  "ELEMENT_STORE arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA \<longleftrightarrow> ELEMENT_STORE_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA"
+lemma ELEMENT_CELL_implementation_iff:
+  "ELEMENT_CELL arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell \<longleftrightarrow> ELEMENT_CELL_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) sizeA cell undef_cell"
 proof
-  assume current: "ELEMENT_STORE arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA"
-  interpret C: ELEMENT_STORE arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA by (rule current)
-  show "ELEMENT_STORE_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA" by unfold_locales
+  assume current: "ELEMENT_CELL arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell"
+  interpret C: ELEMENT_CELL arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell by (rule current)
+  show "ELEMENT_CELL_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) sizeA cell undef_cell" by unfold_locales
 next
-  assume legacy: "ELEMENT_STORE_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA"
-  interpret L: ELEMENT_STORE_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA by (rule legacy)
+  assume legacy: "ELEMENT_CELL_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) sizeA cell undef_cell"
+  interpret L: ELEMENT_CELL_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell by (rule legacy)
   have endian: "CEndianSig_Internal byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes
       (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)
       (CEndian_Operations.merge_short endian_n_bytes_to_Z)
@@ -594,8 +594,8 @@ next
   have source: "CEndianSig endian_n_bytes_to_Z endian_Z_to_n_bytes"
     using endian canonical_endian_iff by blast
   interpret E: CEndianSig endian_n_bytes_to_Z endian_Z_to_n_bytes by (rule source)
-  show "ELEMENT_STORE arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA"
-    by unfold_locales (fact L.store_to_undefstore L.storeA_shift L.undefstoreA_shift L.store_to_align L.undefstore_to_align)+
+  show "ELEMENT_CELL arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell"
+    by unfold_locales (fact L.cell_to_undef L.cell_to_align L.undef_cell_to_align)+
 qed
 
 end
@@ -615,14 +615,14 @@ context
 begin
 
 lemma StringLibSig_implementation_iff:
-  "StringLibSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes GlobalStrings GlobalStrings_missing \<longleftrightarrow> StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv GlobalStrings GlobalStrings_missing"
+  "StringLibSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes GlobalStrings GlobalStrings_missing \<longleftrightarrow> StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) GlobalStrings GlobalStrings_missing"
 proof
   assume current: "StringLibSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes GlobalStrings GlobalStrings_missing"
   interpret C: StringLibSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes GlobalStrings GlobalStrings_missing by (rule current)
-  show "StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv GlobalStrings GlobalStrings_missing" by unfold_locales
+  show "StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) GlobalStrings GlobalStrings_missing" by unfold_locales
 next
-  assume legacy: "StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv GlobalStrings GlobalStrings_missing"
-  interpret L: StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv GlobalStrings GlobalStrings_missing by (rule legacy)
+  assume legacy: "StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z) (CEndian_Operations.merge_short endian_n_bytes_to_Z) (CEndian_Operations.merge_int endian_n_bytes_to_Z) (CEndian_Operations.merge_int64 endian_n_bytes_to_Z) GlobalStrings GlobalStrings_missing"
+  interpret L: StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" GlobalStrings GlobalStrings_missing by (rule legacy)
   have endian: "CEndianSig_Internal byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes
       (CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)
       (CEndian_Operations.merge_short endian_n_bytes_to_Z)

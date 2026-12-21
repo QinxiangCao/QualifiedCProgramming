@@ -689,13 +689,12 @@ Qed.
 Lemma verified_solver_entail_wit_6 : solver_entail_wit_6.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hprefix : forall k : Z, i <= k < j + 1 -> Znth k l1 0 = Znth i l1 0).
-  { intros k Hk.
-    destruct (Z.eq_dec k j) as [Heq | Hneq].
-    - subst k. exact PreH1.
-    - apply PreH14. lia. }
   Exists l1.
   split_pure_spatial.
-  - cancel.
-  - split_pures; dump_pre_spatial; try assumption; lia.
+  - cancel (IntArray.full a n l1).
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros q Hq.
+    destruct (Z.eq_dec q j) as [Heq | Hneq].
+    + subst q. exact PreH1.
+    + apply PreH14. lia.
 Qed.

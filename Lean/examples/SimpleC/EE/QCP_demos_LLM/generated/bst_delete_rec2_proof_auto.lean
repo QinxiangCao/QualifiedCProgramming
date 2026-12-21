@@ -4,37 +4,43 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_proof_auto
 
-theorem proof_of_get_pre_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_safety_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.bst_delete_rec2_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_get_pre_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_get_pre_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_partial_solve_wit_1 := by
+theorem proof_of_get_pre_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_delete_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_safety_wit_1 := by
+theorem proof_of_delete_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_delete_safety_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_safety_wit_2 := by
+theorem proof_of_delete_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_delete_partial_solve_wit_1_pure : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_1_pure := by
+theorem proof_of_delete_partial_solve_wit_1_pure [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_1_pure (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_delete_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_1 := by
+theorem proof_of_delete_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_delete_partial_solve_wit_2_pure : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_2_pure := by
+theorem proof_of_delete_partial_solve_wit_2_pure [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_2_pure (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_delete_partial_solve_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_2 := by
+theorem proof_of_delete_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_delete_partial_solve_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_3 := by
+theorem proof_of_delete_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_delete_partial_solve_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_4 := by
+theorem proof_of_delete_partial_solve_wit_4 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_delete_partial_solve_wit_5 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_5 := by
+theorem proof_of_delete_partial_solve_wit_5 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_partial_solve_wit_5 (programVariables := programVariables) := by
   sorry
 
 

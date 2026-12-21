@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -97,6 +98,7 @@ Proof.
   subst lvl_next.
   split_pure_spatial.
   - unfold solver_propagation_scan_core_at, stats_propagate_scan.
+    rewrite !msat_dot_field_addr_arrow.
     msat_cancel_sound.
     csimpl.
     cancel.
@@ -267,7 +269,6 @@ bind_fact ( i = begin + copy_src * sizeof ( PTR ) ) as H_i.
   destruct (Z.eq_dec copy_dst copy_src) as [Heq | Hneq].
   - subst copy_dst.
     Left; intros.
-    unfold StorePtrAsElement.storeA.
     sep_apply_l_atomic (PtrArray.full_split_to_missing_i begin copy_src
       (Zlength source_words) copy_memory 0).
     + dump_pre_spatial. lia.
@@ -314,8 +315,7 @@ bind_fact ( i = begin + copy_src * sizeof ( PTR ) ) as H_i.
                 with (Zlength source_words) by lia.
               rewrite (sublist_single 0 copy_src copy_memory) by lia.
               rewrite (sublist_single 0 copy_dst copy_memory) by lia.
-              unfold PtrArray.seg at 1 4.
-              simpl.
+              rewrite !PtrArray.seg_unfold, !PtrArray.seg_empty.
               (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
               rewrite H_i, H_j.
               cancel.
@@ -352,13 +352,12 @@ Proof.
   cancel.
   Exists scratch_base0 (retval_2 :: lit_neg_c p :: nil) tagged_enqueue_conflict_memory (ii + 1) (jj + 1).
   cancel.
-  unfold IntArray.full, IntArray.seg, store_array.
   split_pure_spatial.
   - rewrite H_retval_ptr, <- H_scratch_base0.
-    simpl.
+    rewrite IntArray.full_unfold, IntArray.seg_unfold, IntArray.seg_empty.
+    rewrite Z.mul_0_l, Z.add_0_r, Z.mul_1_l.
     split_pure_spatial.
     + cancel (solver_propagate_frame s Mscan).
-      simpl_nonptr_sizeof.
       cancel.
     + split_pures; dump_pre_spatial; reflexivity.
   - split_pures; dump_pre_spatial;
@@ -430,11 +429,16 @@ Qed.
 
 
 
+Section BinaryKeep1.
+(* Keep the nested stats address intact for msat_dot_field_addr_arrow. *)
+Local Arguments eval_addr_expr : simpl never.
+
 Lemma proof_of_solver_propagate_entail_wit_19_1_binary_keep : solver_propagate_entail_wit_19_1_binary_keep.
 Proof.
   LLM_pre_process ltac:(lia || int_auto). unfold stats_propagations, stats_inspects in *.
   msat_propagate_binary_keep.
 Qed.
+End BinaryKeep1.
 
 
 
@@ -465,7 +469,6 @@ Proof.
     cbn -[ptr_size_Z Znth Vecp.rep_ptr].
     cancel (solver_propagate_frame s Mnext).
     cancel.
-    csimpl. cancel.
   - split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
 Qed.
 

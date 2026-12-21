@@ -16,6 +16,10 @@ unbundle qcp_typed_store
 
 local_setup \<open>Printer_External_Syntax.bind [("sum", "ListLib.sum")]\<close>
 
+lemma selected_size_int:
+  "sizeof_for_arch CArch.Arch32.ptr_size SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance FET_int = 4"
+  by (simp add: scalar_sizes_for_arch CArch.Arch32.ptr_size_def)
+
 lemma proof_of_arr_sum_safety_wit_3_split_goal_1: "vc.arr_sum_safety_wit_3_split_goal_1"
   unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   apply (intro allI impI)
@@ -23,11 +27,11 @@ lemma proof_of_arr_sum_safety_wit_3_split_goal_1: "vc.arr_sum_safety_wit_3_split
   proof -
     have I: "0 \<le> i" "i < n" "n < 100" using H by linarith+
     have B: "\<forall>k. 0 \<le> k \<and> k < n \<longrightarrow> 0 \<le> Znth k l 0 \<and> Znth k l 0 < 100"
-      using H by blast
+      using H by (blast 6)
     have S: "0 \<le> ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 \<and>
       ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 < 10000"
       by (rule prefix_sum_bounds__plain_loops[OF I B])
-    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by blast
+    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by (blast 6)
     have U: "ret + Znth i l 0 \<le> INT_MAX" using S E by linarith
     show ?thesis using U by simp
   qed
@@ -40,11 +44,11 @@ lemma proof_of_arr_sum_safety_wit_3_split_goal_2: "vc.arr_sum_safety_wit_3_split
   proof -
     have I: "0 \<le> i" "i < n" "n < 100" using H by linarith+
     have B: "\<forall>k. 0 \<le> k \<and> k < n \<longrightarrow> 0 \<le> Znth k l 0 \<and> Znth k l 0 < 100"
-      using H by blast
+      using H by (blast 6)
     have S: "0 \<le> ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 \<and>
       ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 < 10000"
       by (rule prefix_sum_bounds__plain_loops[OF I B])
-    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by blast
+    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by (blast 6)
     have U: "INT_MIN \<le> ret + Znth i l 0" using S E by linarith
     show ?thesis using U by simp
   qed
@@ -65,11 +69,11 @@ lemma proof_of_arr_sum_do_while_safety_wit_8_split_goal_1: "vc.arr_sum_do_while_
   proof -
     have I: "0 \<le> i" "i < n" "n < 100" using H by linarith+
     have B: "\<forall>k. 0 \<le> k \<and> k < n \<longrightarrow> 0 \<le> Znth k l 0 \<and> Znth k l 0 < 100"
-      using H by blast
+      using H by (blast 6)
     have S: "0 \<le> ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 \<and>
       ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 < 10000"
       by (rule prefix_sum_bounds__plain_loops[OF I B])
-    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by blast
+    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by (blast 6)
     have U: "ret + Znth i l 0 \<le> INT_MAX" using S E by linarith
     show ?thesis using U by simp
   qed
@@ -82,11 +86,11 @@ lemma proof_of_arr_sum_do_while_safety_wit_8_split_goal_2: "vc.arr_sum_do_while_
   proof -
     have I: "0 \<le> i" "i < n" "n < 100" using H by linarith+
     have B: "\<forall>k. 0 \<le> k \<and> k < n \<longrightarrow> 0 \<le> Znth k l 0 \<and> Znth k l 0 < 100"
-      using H by blast
+      using H by (blast 6)
     have S: "0 \<le> ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 \<and>
       ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 < 10000"
       by (rule prefix_sum_bounds__plain_loops[OF I B])
-    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by blast
+    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by (blast 6)
     have U: "INT_MIN \<le> ret + Znth i l 0" using S E by linarith
     show ?thesis using U by simp
   qed
@@ -108,11 +112,11 @@ lemma proof_of_arr_sum_for_safety_wit_3_split_goal_1: "vc.arr_sum_for_safety_wit
   proof -
     have I: "0 \<le> i" "i < n" "n < 100" using H by linarith+
     have B: "\<forall>k. 0 \<le> k \<and> k < n \<longrightarrow> 0 \<le> Znth k l 0 \<and> Znth k l 0 < 100"
-      using H by blast
+      using H by (blast 6)
     have S: "0 \<le> ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 \<and>
       ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 < 10000"
       by (rule prefix_sum_bounds__plain_loops[OF I B])
-    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by blast
+    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by (blast 6)
     have U: "ret + Znth i l 0 \<le> INT_MAX" using S E by linarith
     show ?thesis using U by simp
   qed
@@ -125,11 +129,11 @@ lemma proof_of_arr_sum_for_safety_wit_3_split_goal_2: "vc.arr_sum_for_safety_wit
   proof -
     have I: "0 \<le> i" "i < n" "n < 100" using H by linarith+
     have B: "\<forall>k. 0 \<le> k \<and> k < n \<longrightarrow> 0 \<le> Znth k l 0 \<and> Znth k l 0 < 100"
-      using H by blast
+      using H by (blast 6)
     have S: "0 \<le> ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 \<and>
       ListLib.sum (Positional.sublist 0 i l) + Znth i l 0 < 10000"
       by (rule prefix_sum_bounds__plain_loops[OF I B])
-    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by blast
+    have E: "ret = ListLib.sum (Positional.sublist 0 i l)" using H by (blast 6)
     have U: "INT_MIN \<le> ret + Znth i l 0" using S E by linarith
     show ?thesis using U by simp
   qed
@@ -186,10 +190,11 @@ lemma proof_of_arr_sum_which_implies_entail_wit_2_split_goal_1: "vc.arr_sum_whic
 
 
 lemma proof_of_arr_sum_which_implies_which_implies_wit_2_split_goal_spatial: "vc.arr_sum_which_implies_which_implies_wit_2_split_goal_spatial"
+  unfolding selected_size_int
   apply (intro allI impI)
   subgoal premises H for l n i a
     using IntArray.missing_i_merge_to_full[OF H(3,4), of a "Znth i l 0" l]
-    by (simp add: StoreIntAsElement_Internal.storeA_def Positional.replace_Znth_Znth)
+    by (simp add: Positional.replace_Znth_Znth)
   done
 
 lemma proof_of_arr_sum_update_safety_wit_3_split_goal_1: "vc.arr_sum_update_safety_wit_3_split_goal_1"
@@ -264,6 +269,7 @@ lemma proof_of_arr_sum_update_which_implies_wit_1_split_goal_1: "vc.arr_sum_upda
   by (intro allI impI; rule sym; rule zeros_tail_read__update; assumption)
 
 lemma proof_of_arr_sum_pointer_safety_wit_4_split_goal_1: "vc.arr_sum_pointer_safety_wit_4_split_goal_1"
+  unfolding selected_size_int
   unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
   apply (intro allI impI)
   subgoal premises H for l n a i ret
@@ -280,6 +286,7 @@ lemma proof_of_arr_sum_pointer_safety_wit_4_split_goal_1: "vc.arr_sum_pointer_sa
   done
 
 lemma proof_of_arr_sum_pointer_safety_wit_4_split_goal_2: "vc.arr_sum_pointer_safety_wit_4_split_goal_2"
+  unfolding selected_size_int
   unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
   apply (intro allI impI)
   subgoal premises H for l n a i ret
@@ -299,6 +306,7 @@ lemma proof_of_arr_sum_pointer_entail_wit_1_split_goal_1: "vc.arr_sum_pointer_en
   by (simp add: ListLib.sum_def Positional.sublist_def)
 
 lemma proof_of_arr_sum_pointer_entail_wit_2_split_goal_1: "vc.arr_sum_pointer_entail_wit_2_split_goal_1"
+  unfolding selected_size_int
   apply (intro allI impI)
   subgoal premises H for l n a i ret
   proof
@@ -308,6 +316,7 @@ lemma proof_of_arr_sum_pointer_entail_wit_2_split_goal_1: "vc.arr_sum_pointer_en
   done
 
 lemma proof_of_arr_sum_pointer_entail_wit_3_split_goal_1: "vc.arr_sum_pointer_entail_wit_3_split_goal_1"
+  unfolding selected_size_int
   apply (intro allI impI)
   subgoal premises H for l n a i ret
     using prefix_step__which_pointer[OF H(3), of l] H(5) by linarith
@@ -340,7 +349,7 @@ lemma proof_of_arr_sum_entail_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_entail_wit
         [rule_format (no_asm), OF H])
     show ?thesis using S
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by blast
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by (blast 6)
   qed
   done
 
@@ -353,7 +362,7 @@ lemma proof_of_arr_sum_entail_wit_2 [sum_goal_vc_proofs]: "vc.arr_sum_entail_wit
       [rule_format (no_asm), OF H]
     show ?thesis using S
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by blast
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by (blast 6)
   qed
   done
 
@@ -369,7 +378,7 @@ lemma proof_of_arr_sum_return_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_return_wit
     proof -
       fix h assume M: "h \<in> IntArray.full a n l"
       have LEN: "Zlength l=n" using L M
-        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
+        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (blast 6)
       show "ret=ListLib.sum l" using H(4)
         by (simp only: I LEN[symmetric] prefix_full__plain_loops)
     qed
@@ -403,7 +412,7 @@ lemma proof_of_arr_sum_do_while_entail_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_d
       [rule_format (no_asm), OF H]
     show ?thesis using S
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by blast
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by (blast 6)
   qed
   done
 
@@ -417,7 +426,7 @@ lemma proof_of_arr_sum_do_while_entail_wit_2 [sum_goal_vc_proofs]: "vc.arr_sum_d
         [rule_format (no_asm), OF H])
     show ?thesis using S
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by blast
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by (blast 6)
   qed
   done
 
@@ -433,7 +442,7 @@ lemma proof_of_arr_sum_do_while_return_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_d
     proof -
       fix h assume M: "h \<in> IntArray.full a n l"
       have LEN: "Zlength l=n" using L M
-        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
+        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (blast 6)
       show "ret=ListLib.sum l" using H(4)
         by (simp only: I LEN[symmetric] prefix_full__plain_loops)
     qed
@@ -468,7 +477,7 @@ lemma proof_of_arr_sum_for_entail_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_for_en
         [rule_format (no_asm), OF H])
     show ?thesis using S
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by blast
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by (blast 6)
   qed
   done
 
@@ -481,7 +490,7 @@ lemma proof_of_arr_sum_for_entail_wit_2 [sum_goal_vc_proofs]: "vc.arr_sum_for_en
       [rule_format (no_asm), OF H]
     show ?thesis using S
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by blast
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by (blast 6)
   qed
   done
 
@@ -497,7 +506,7 @@ lemma proof_of_arr_sum_for_return_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_for_re
     proof -
       fix h assume M: "h \<in> IntArray.full a n l"
       have LEN: "Zlength l=n" using L M
-        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
+        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (blast 6)
       show "ret=ListLib.sum l" using H(4)
         by (simp only: I LEN[symmetric] prefix_full__plain_loops)
     qed
@@ -512,8 +521,10 @@ lemma proof_of_arr_sum_which_implies_safety_wit_3 [sum_goal_vc_proofs]: "vc.arr_
   apply (intro allI impI)
   subgoal premises H for l n a i ret
   proof -
-    note S0 = proof_of_arr_sum_which_implies_safety_wit_3_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
-    note S1 = proof_of_arr_sum_which_implies_safety_wit_3_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
+    note S0 = proof_of_arr_sum_which_implies_safety_wit_3_split_goal_1
+      [THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
+    note S1 = proof_of_arr_sum_which_implies_safety_wit_3_split_goal_2
+      [THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
     show ?thesis using S0 S1 H
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
@@ -540,7 +551,8 @@ lemma proof_of_arr_sum_which_implies_entail_wit_2 [sum_goal_vc_proofs]: "vc.arr_
   apply (intro allI impI)
   subgoal premises H for l n i ret
   proof -
-    note S0 = proof_of_arr_sum_which_implies_entail_wit_2_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=i], THEN spec[where x=ret]]
+    note S0 = proof_of_arr_sum_which_implies_entail_wit_2_split_goal_1
+      [THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=i], THEN spec[where x=ret]]
     show ?thesis using S0 H
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
@@ -560,7 +572,7 @@ lemma proof_of_arr_sum_which_implies_return_wit_1 [sum_goal_vc_proofs]: "vc.arr_
     proof -
       fix h assume M: "h \<in> IntArray.full a n l"
       have LEN: "Zlength l=n" using L M
-        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
+        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (blast 6)
       show "ret=ListLib.sum l" using H(4)
         by (simp only: I LEN[symmetric] prefix_full__which_pointer)
     qed
@@ -571,8 +583,9 @@ lemma proof_of_arr_sum_which_implies_return_wit_1 [sum_goal_vc_proofs]: "vc.arr_
   done
 
 lemma proof_of_arr_sum_which_implies_which_implies_wit_2 [sum_goal_vc_proofs]: "vc.arr_sum_which_implies_which_implies_wit_2"
+  unfolding selected_size_int
   apply (rule disjI2)
-  using proof_of_arr_sum_which_implies_which_implies_wit_2_split_goal_spatial
+  using proof_of_arr_sum_which_implies_which_implies_wit_2_split_goal_spatial[unfolded selected_size_int]
   by assumption
 
 lemma proof_of_arr_sum_update_safety_wit_3 [sum_goal_vc_proofs]: "vc.arr_sum_update_safety_wit_3"
@@ -628,6 +641,7 @@ lemma proof_of_arr_sum_update_return_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_upd
   done
 
 lemma proof_of_arr_sum_update_which_implies_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_update_which_implies_wit_1"
+  unfolding selected_size_int
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises H for l n i
@@ -640,12 +654,13 @@ lemma proof_of_arr_sum_update_which_implies_wit_1 [sum_goal_vc_proofs]: "vc.arr_
   done
 
 lemma proof_of_arr_sum_pointer_safety_wit_4 [sum_goal_vc_proofs]: "vc.arr_sum_pointer_safety_wit_4"
+  unfolding selected_size_int
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises H for l n a i ret
   proof -
-    note S0 = proof_of_arr_sum_pointer_safety_wit_4_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
-    note S1 = proof_of_arr_sum_pointer_safety_wit_4_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
+    note S0 = proof_of_arr_sum_pointer_safety_wit_4_split_goal_1[unfolded selected_size_int, THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
+    note S1 = proof_of_arr_sum_pointer_safety_wit_4_split_goal_2[unfolded selected_size_int, THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
     show ?thesis using S0 S1 H
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
@@ -668,11 +683,12 @@ lemma proof_of_arr_sum_pointer_entail_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_po
   done
 
 lemma proof_of_arr_sum_pointer_entail_wit_2 [sum_goal_vc_proofs]: "vc.arr_sum_pointer_entail_wit_2"
+  unfolding selected_size_int
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises H for l n a i ret
   proof -
-    note S0 = proof_of_arr_sum_pointer_entail_wit_2_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
+    note S0 = proof_of_arr_sum_pointer_entail_wit_2_split_goal_1[unfolded selected_size_int, THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
     show ?thesis using S0 H
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
@@ -681,11 +697,12 @@ lemma proof_of_arr_sum_pointer_entail_wit_2 [sum_goal_vc_proofs]: "vc.arr_sum_po
   done
 
 lemma proof_of_arr_sum_pointer_entail_wit_3 [sum_goal_vc_proofs]: "vc.arr_sum_pointer_entail_wit_3"
+  unfolding selected_size_int
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises H for l n a i ret
   proof -
-    note S0 = proof_of_arr_sum_pointer_entail_wit_3_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
+    note S0 = proof_of_arr_sum_pointer_entail_wit_3_split_goal_1[unfolded selected_size_int, THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=ret]]
     show ?thesis using S0 H
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
@@ -694,12 +711,13 @@ lemma proof_of_arr_sum_pointer_entail_wit_3 [sum_goal_vc_proofs]: "vc.arr_sum_po
   done
 
 lemma proof_of_arr_sum_pointer_return_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_pointer_return_wit_1"
+  unfolding selected_size_int
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises H for l n a i ret
   proof -
     have Q: "zquot ((a+n*4)-(a+i*4)) 4=0" using H(1)
-      by (simp add: c_layout_operations.sizeof_front_end_type_def)
+      by simp
     have I: "i=n" by (rule quotient_exit__which_pointer[OF H(2,3) Q])
     have L: "DerivedNamesSig.derivable1 (IntArray.full a n l) (DerivedNamesSig.coq_prop (Zlength l=n))"
       by (rule IntArray.full_Zlength)
@@ -707,7 +725,7 @@ lemma proof_of_arr_sum_pointer_return_wit_1 [sum_goal_vc_proofs]: "vc.arr_sum_po
     proof -
       fix h assume M: "h \<in> IntArray.full a n l"
       have LEN: "Zlength l=n" using L M
-        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
+        unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (blast 6)
       show "ret=ListLib.sum l" using H(4)
         by (simp only: I LEN[symmetric] prefix_full__which_pointer)
     qed

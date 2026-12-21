@@ -17,17 +17,17 @@ lean_lib SeparationLogic where
     `SimpleC.ASRT.PolyExpr_eq_rect, `SimpleC.ASRT.ExprDef, `SimpleC.ASRT.LocalDef, `SimpleC.ASRT.AsrtDefAux,
     `SimpleC.ASRT.PropDef, `SimpleC.ASRT.SepDef, `SimpleC.ASRT.AsrtDef,
     `SimpleC.CSE.AsrtDenote, `SimpleC.CSE.SoundLemma,
-    `SimpleC.Verification.StrategyPrelude, `SimpleC.Verification.VCPrelude, `SimpleC.Verification.SafeExecPrelude]
+    `SimpleC.Verification.StrategyPrelude, `SimpleC.Verification.VCPrelude, `SimpleC.Verification.SafeExecPrelude,
+    `SimpleC.SL.LeanPrinterPrelude]
 
 @[default_target]
 lean_lib SeparationLogicTests where
-  roots := #[`NewSourceMemoryTests, `VerificationPreludeTests, `SeparationLogicTests, `IntLibTests, `IntLibTacticTests, `FloatLibTests, `FloatLibSourceTests, `CArchTests,
-    `CNotationApiTests, `CoqBoolUpdateTests, `UnifyslBridgeTests, `CommonAssertionBinderFixture,
-    `CommonAssertionTests, `CommonAssertionArchTests, `FloatVCGoalTests, `FloatVCProofTests, `FloatStoreBackendTests,
-    `AssertionTests, `FunAssertionTests, `ConAssertionTests, `StoreAuxTests, `ArrayLibCoreTests,
-    `ArrayLibTests, `ArrayTailRegressionTests, `ArrayLiteralRegressionTests, `Array2LibCoreTests, `Array2LibTests, `Array3LibCoreTests,
+  -- The printer-facing compatibility surface is tested with the current CEnv/array API.
+  roots := #[`SeparationLogicTests, `IntLibTests, `IntLibTacticTests, `FloatLibTests, `CArchTests, `CNotationApiTests, `UnifyslBridgeTests, `CommonAssertionBinderFixture, `CommonAssertionTests, `IndexedArrayTests, `CommonAssertionArchTests, `FloatVCGoalTests, `FloatVCProofTests, `AssertionTests, `ConAssertionTests, `StoreAuxTests, `StoreAlignChunksTests, `ArrayLibCoreTests, `ArrayLibTests, `ArrayNotationTests, `ArrayHeadNotationTests, `ArrayByteBridgeTests, `ScalarByteBridgeTests, `ArrayUndefByteBridgeTests, `ByteBridgeIntegrationTests, `PredRulesSigTests, `GenericSllPredTests, `GenericDllPredTests, `SllCellTests, `DllCellTests, `SllPred32Tests, `BstKeyValueTests, `BstNodeStoreTests, `BstOrderedIntegrationTests, `BstPureTests, `BstPureContractTests, `BstMemoryTests, `BstPredTests, `BstFactsTests, `Array2LibCoreTests, `Array2LibTests, `Array3LibCoreTests, `FloatLibSourceTests, `CoqBoolUpdateTests, `FloatStoreBackendTests, `FunAssertionTests, `ArrayTailRegressionTests, `ArrayLiteralRegressionTests,
     `Array3LibTests, `ArrayArchitectureTests, `MapLibTests,
     `PtrArray2LibCoreTests, `PtrArray2LibTests, `StringLibTests,
     `HeapGraphContracts, `CSESoundContracts, `CriticalSTSTests, `SeparationLogicApiTests, `SeparationLogicAggregateTests,
-    `NestedCriticalSTSTests, `LeanPrinterApiTests,
-    `AutomationProbe]
+    `NestedCriticalSTSTests,
+    `AutomationProbe, `NewSourceMemoryTests, `VerificationPreludeTests,
+    `InitializedByteBridgeTests, `UnionMergePointerTests, `EndianBindingTests, `LeanPrinterApiTests,
+    `ArrayPublicCellContracts, `DefaultsPriorityFixture]

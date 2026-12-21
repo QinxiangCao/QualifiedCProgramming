@@ -15,7 +15,7 @@
 
 /* solver: pure. Returns 1 ("Yes") if t is reachable from s, else 0. */
 /* QCP_INSERT_BEGIN:P020_1994B_fun_game.support */
-/*@ Extern Coq
+/*@ Extern
       (CharArray::full : Z -> Z -> list Z -> Assertion)
       (CharArray::undef_seg : Z -> Z -> Z -> Assertion)
       (Spec : list Z -> list Z -> Z -> Prop)

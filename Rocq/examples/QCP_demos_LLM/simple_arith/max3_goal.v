@@ -1,35 +1,9 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM.simple_arith Require Import max3_c_program.
+From SimpleC.EE.QCP_demos_LLM.simple_arith Require Import max3_c_program_spec.
+Import max3_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
-Local Open Scope sac.
-
-Module Specs.
-Module max3.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32], i32)%ctype
-  (fun '((_ as x), ((_ as y), (_ as z))) =>
-  (“ (INT_MIN <= x) ”
-  &&  “ (x <= INT_MAX) ”
-  &&  “ (INT_MIN <= y) ”
-  &&  “ (y <= INT_MAX) ”
-  &&  “ (INT_MIN <= z) ”
-  &&  “ (z <= INT_MAX) ”
-  &&  emp))
-  (fun '((_ as x), ((_ as y), (_ as z))) retval =>
-  (“ (retval >= x) ”
-  &&  “ (retval >= y) ”
-  &&  “ (retval >= z) ”
-  &&  emp))
-  F.
-End max3.
-End Specs.
-
-Module FnPtrSpec.
-Module max3.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "max3" ) ) Specs.max3.default.
-End max3.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function max3 -----*)
 

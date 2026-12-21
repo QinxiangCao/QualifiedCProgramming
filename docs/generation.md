@@ -11,7 +11,7 @@ The Rocq Dune aliases and `scripts/generate.py` do not generate Isabelle files.
 
 ## Dune
 
-[Install the QCP binaries](../README.md) and use Python 3.10 or newer.
+[Install the QCP binaries](../README.md#install-qcp-binaries) and use Python 3.10 or newer.
 On Linux and macOS, make sure `python3` is on PATH. In Windows PowerShell,
 replace `dune` with `.\dune.cmd` in the commands below. It finds Python automatically.
 
@@ -129,9 +129,9 @@ Lake files for later proof work.
 
 All Python generators also respect `QCP_BIN_DIR`. Setting it pins the exact
 tool directory; missing tools are errors rather than falling back to an older
-local binary. Leave it unset to use the normal platform-tool selection. Install
-the tools into `bin/` using [the download instructions](../README.md)
-before generating examples; Git no longer includes the executables.
+local binary. Leave it unset to use the normal platform-tool selection.
+Before generating examples, [install the QCP binaries](../README.md#install-qcp-binaries)
+in `bin/`. Git no longer includes the executables.
 
 ### Lean case verification
 

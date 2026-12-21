@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.

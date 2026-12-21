@@ -5,8 +5,8 @@ begin
 text \<open>Matrix storage and graph views. Contiguous matrices and pointer-row
 matrices remain distinct; graph views use an arbitrary relation.\<close>
 
-locale GraphLibCoreSig_Internal = Array2LibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv +
-  PtrArray2LibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
+locale GraphLibCoreSig_Internal = Array2LibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 +
+  PtrArray2LibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -20,13 +20,6 @@ locale GraphLibCoreSig_Internal = Array2LibSig_Internal arch_ptr_size arch_ptr_a
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
 
 
 
@@ -44,7 +37,7 @@ locale GraphLibCoreSig = Array2LibSig arch_ptr_size arch_ptr_align arch_addr_max
 begin
 
 sublocale retained?: GraphLibCoreSig_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)"
   by unfold_locales
 
 end
@@ -86,7 +79,7 @@ type_synonym 'a Layout = "'a matrix_layout"
 setup \<open>Sign.parent_path\<close>
 
 locale MatrixLayoutStore_Internal =
-  CellArray2: Array2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+  CellArray2: Array2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -101,8 +94,8 @@ locale MatrixLayoutStore_Internal =
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 definition layout_size :: "'a matrix_layout \<Rightarrow> int" where
@@ -120,7 +113,7 @@ sublocale MATRIX_LAYOUT_STORE layout_size layout_rows layout_rep
 
 end
 
-locale MatrixLayoutStore = CellArray2: Array2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+locale MatrixLayoutStore = CellArray2: Array2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -131,19 +124,19 @@ locale MatrixLayoutStore = CellArray2: Array2Lib_Operations arch_ptr_size arch_p
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 sublocale retained?: MatrixLayoutStore_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA storeA undefstoreA
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end
 
 
 
-locale MatrixRowsRepLib_Internal = CellArray2: Array2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+locale MatrixRowsRepLib_Internal = CellArray2: Array2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -158,8 +151,8 @@ locale MatrixRowsRepLib_Internal = CellArray2: Array2Lib_Operations_Internal arc
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 notation CellArray2.andp (infixl "&&" 65)
@@ -198,7 +191,7 @@ lemma store_graph_intro:
 
 end
 
-locale MatrixRowsRepLib = CellArray2: Array2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+locale MatrixRowsRepLib = CellArray2: Array2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -209,19 +202,19 @@ locale MatrixRowsRepLib = CellArray2: Array2Lib_Operations arch_ptr_size arch_pt
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 sublocale retained?: MatrixRowsRepLib_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA storeA undefstoreA
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end
 
 
 
-locale MatrixPtrRowsRepLib_Internal = CellPtrArray2: PtrArray2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv sizeA storeA undefstoreA
+locale MatrixPtrRowsRepLib_Internal = CellPtrArray2: PtrArray2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -235,16 +228,9 @@ locale MatrixPtrRowsRepLib_Internal = CellPtrArray2: PtrArray2Lib_Operations_Int
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 notation CellPtrArray2.andp (infixl "&&" 65)
@@ -283,7 +269,7 @@ lemma store_graph_intro:
 
 end
 
-locale MatrixPtrRowsRepLib = CellPtrArray2: PtrArray2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+locale MatrixPtrRowsRepLib = CellPtrArray2: PtrArray2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -294,12 +280,12 @@ locale MatrixPtrRowsRepLib = CellPtrArray2: PtrArray2Lib_Operations arch_ptr_siz
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 sublocale retained?: MatrixPtrRowsRepLib_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end

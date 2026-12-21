@@ -1,10 +1,11 @@
 import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_proof_lib
 import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal
-import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_proof_auto
 
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 
 
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
@@ -14,6 +15,35 @@ open SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_lib
 open SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_proof_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_41 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_41 := by
+  LLM_pre_process (omega)
+  all_goals (split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega)
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_43 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_43 := by
+  LLM_pre_process (omega)
+  all_goals (split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega)
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_59 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_59 := by
+  LLM_pre_process (omega)
+  all_goals (split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega)
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_61 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_61 := by
+  LLM_pre_process (omega)
+  all_goals (split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega)
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_63 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_63 := by
+  LLM_pre_process (omega)
+  all_goals (split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega)
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_65 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_65 := by
+  LLM_pre_process (omega)
+  all_goals (split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega)
+
+theorem proof_of_andrew_build_from_sorted_safety_wit_67 : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.andrew_build_from_sorted_safety_wit_67 := by
+  LLM_pre_process (omega)
+  all_goals (split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega)
+
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 set_option maxHeartbeats 1000000

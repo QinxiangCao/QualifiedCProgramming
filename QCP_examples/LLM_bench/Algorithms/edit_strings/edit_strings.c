@@ -1,7 +1,7 @@
 /* The solver receives decoded binary digits in int arrays. The public
  * mathematical spec uses source character codes: adding 48 is only the
  * representation bridge, and does not compute the answer. */
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (eq : {A} -> A -> A -> Prop)
       (map : {A B} -> (A -> B) -> list A -> list B)

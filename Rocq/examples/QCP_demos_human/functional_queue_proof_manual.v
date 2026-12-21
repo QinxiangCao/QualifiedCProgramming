@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human Require Import functional_queue_c_program.
+#[local] Existing Instance functional_queue_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human Require Import functional_queue_goal.
 From SimpleC.EE.QCP_demos_human Require Import functional_queue_proof_auto.
 Import naive_C_Rules.
@@ -15,7 +17,9 @@ Proof.
   unfold store_queue.
   Exists q_l1 p_v l1 (x :: l2).
   split_pure_spatial.
-  - sepcon_assoc_change. cancel.
+  - cancel (sll q_l1 l1).
+    cancel (sll p_v (x :: l2)).
+    cancel.
   - dump_pre_spatial. simpl. rewrite PreH1. rewrite app_assoc. reflexivity.
 Qed.
 
@@ -26,7 +30,7 @@ Proof.
   Intros p1 p2 l1 l2.
   Exists l1 l2 p1 p2.
   split_pure_spatial.
-  - sepcon_assoc_change. cancel.
+  - cancel (sll p1 l1). cancel (sll p2 l2). cancel.
   - dump_pre_spatial. assumption.
 Qed.
 
@@ -103,7 +107,7 @@ Proof.
   Intros p1 p2 l1 l2.
   Exists l1 l2 p1 p2.
   split_pure_spatial.
-  - sepcon_assoc_change. cancel.
+  - cancel (sll p1 l1). cancel (sll p2 l2). cancel.
   - dump_pre_spatial. assumption.
 Qed.
 

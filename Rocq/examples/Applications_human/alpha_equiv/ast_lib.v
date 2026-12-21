@@ -1,6 +1,12 @@
-From Stdlib Require Import ZArith Bool List.
-From Corelib Require Import RelationClasses Morphisms.
-From Stdlib Require Import Psatz Permutation String.
+From SimpleC.EE.Applications_human.alpha_equiv Require Import ast_h_program.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Permutation.
+Require Import String.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From MonadLib.StateRelMonad Require Import StateRelMonad StateRelBasic StateRelHoare FixpointLib safeexec_lib.
@@ -11,7 +17,7 @@ Local Open Scope Z_scope.
 Local Open Scope sets.
 Import ListNotations.
 Local Open Scope list.
-From Stdlib Require Import String.
+Require Import String.
 Local Open Scope string.
 
 From SimpleC.EE.Applications_human Require Import super_poly_sll2.
@@ -91,6 +97,15 @@ Definition termtypeID (t: term) : Z :=
 (* Definition zlength {A: Type} (l: list A) : Z :=
   Z.of_nat (List.length l). *)
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_term : @ast_h_program.RecordLayoutterm cenv_inst ast_h_program.ProgramArch.pointer_model}.
+Context {layout_term_list : @ast_h_program.RecordLayoutterm_list cenv_inst ast_h_program.ProgramArch.pointer_model}.
+Context {layout_var_sub : @ast_h_program.RecordLayoutvar_sub cenv_inst ast_h_program.ProgramArch.pointer_model}.
+Context {layout_var_sub_list : @ast_h_program.RecordLayoutvar_sub_list cenv_inst ast_h_program.ProgramArch.pointer_model}.
+Context {layout_solve_res : @ast_h_program.RecordLayoutsolve_res cenv_inst ast_h_program.ProgramArch.pointer_model}.
+Context {layout_imply_prop : @ast_h_program.RecordLayoutimply_prop cenv_inst ast_h_program.ProgramArch.pointer_model}.
+
 Definition store_string (x: addr) (str: var_name): Assertion :=
   EX n: Z,
   “ x <> NULL ” &&
@@ -98,46 +113,46 @@ Definition store_string (x: addr) (str: var_name): Assertion :=
   CharArray.full x (Zlength (str ++ (all_zero_list n))) (str ++ (all_zero_list n)).
 
 Fixpoint store_term (x: addr) (t: term): Assertion :=
-  “ x <> NULL ” && &(x # "term" ->ₛ "type") # Int |-> termtypeID t **
+  “ x <> NULL ” && &(x # struct "term" ->ₛ "type") # Int |-> termtypeID t **
   match t with
     | TermVar var => EX y: addr,
-                    &(x # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y **
+                    &(x # struct "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y **
                     store_string y var
-    | TermConst ctype content => &(x # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID ctype **
-                                &(x # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> content
+    | TermConst ctype content => &(x # struct "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID ctype **
+                                &(x # struct "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> content
     | TermApply lt rt => EX y z: addr,
-                        &(x # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y **
-                        &(x # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z **
+                        &(x # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y **
+                        &(x # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z **
                         store_term y lt ** store_term z rt
     | TermQuant qtype qvar body => EX y z: addr,
-                                  &(x # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qtype **
-                                  &(x # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
-                                  &(x # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z **
+                                  &(x # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qtype **
+                                  &(x # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
+                                  &(x # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z **
                                   store_string y qvar ** store_term z body
   end.
 
 Definition store_term' (x: addr) (t: term): Assertion :=
   match t with
     | TermVar var => EX y: addr,
-                      &(x # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y **
+                      &(x # struct "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y **
                       store_string y var
-    | TermConst ctype content => &(x # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID ctype **
-                                 &(x # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> content
+    | TermConst ctype content => &(x # struct "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID ctype **
+                                 &(x # struct "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> content
     | TermApply lt rt => EX y z: addr,
-                          &(x # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y **
-                          &(x # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z **
+                          &(x # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y **
+                          &(x # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z **
                           store_term y lt ** store_term z rt
     | TermQuant qtype qvar body => EX y z: addr,
-                                    &(x # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qtype **
-                                    &(x # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
-                                    &(x # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z **
+                                    &(x # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qtype **
+                                    &(x # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
+                                    &(x # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z **
                                     store_string y qvar ** store_term z body
   end.
 
 Lemma store_term_unfold: forall x t,
   store_term x t |--
   “ x <> NULL ” &&
-  &(x # "term" ->ₛ "type") # Int |-> termtypeID t **
+  &(x # struct "term" ->ₛ "type") # Int |-> termtypeID t **
   store_term' x t.
 Proof.
   intros.
@@ -147,7 +162,7 @@ Qed.
 
 Lemma store_term_fold: forall x t,
   “ x <> NULL ” &&
-  &(x # "term" ->ₛ "type") # Int |-> termtypeID t **
+  &(x # struct "term" ->ₛ "type") # Int |-> termtypeID t **
   store_term' x t |--
   store_term x t.
 Proof.
@@ -197,7 +212,7 @@ Qed.
 
 Lemma store_term_fold_out: forall x t,
   x <> 0 ->
-  &(x # "term" ->ₛ "type") # Int |-> termtypeID t **
+  &(x # struct "term" ->ₛ "type") # Int |-> termtypeID t **
   store_term' x t |--
   store_term x t.
 Proof.
@@ -223,7 +238,7 @@ Lemma store_term'_Var: forall x t,
   store_term' x t |--
   EX var, “ t = TermVar var ” && “ x <> NULL ” &&
   EX y: addr,
-    &(x # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y **
+    &(x # struct "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y **
     store_string y var.
 Proof.
   intros.
@@ -239,8 +254,8 @@ Lemma store_term'_Const: forall x t,
   x <> NULL ->
   store_term' x t |--
   EX ctype content, “ t = TermConst ctype content ” && “ x <> NULL ” &&
-  &(x # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID ctype **
-  &(x # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> content.
+  &(x # struct "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID ctype **
+  &(x # struct "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> content.
 Proof.
   intros.
   unfold store_term'.
@@ -256,8 +271,8 @@ Lemma store_term'_Apply: forall x t,
   store_term' x t |--
   EX lt rt, “ t = TermApply lt rt ” && “ x <> NULL ” &&
   EX y z: addr,
-    &(x # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y **
-    &(x # "term" ->ₛ "content" .ₛ "Apply" .ₛ  "right") # Ptr |-> z **
+    &(x # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y **
+    &(x # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ  "right") # Ptr |-> z **
     store_term y lt ** store_term z rt.
 Proof.
   intros.
@@ -274,9 +289,9 @@ Lemma store_term'_Quant: forall x t,
   store_term' x t |--
   EX qtype qvar body, “ t = TermQuant qtype qvar body ” && “ x <> NULL ” &&
   EX y z: addr,
-    &(x # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qtype **
-    &(x # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
-    &(x # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z **
+    &(x # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qtype **
+    &(x # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
+    &(x # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z **
     store_string y qvar ** store_term z body.
 Proof.
   intros.
@@ -290,7 +305,7 @@ Qed.
 Definition store_term_cell (x: addr) (t: term): Assertion :=
   “ x <> NULL ” &&
   EX y: addr,
-    &(x # "term_list" ->ₛ "element") # Ptr |-> y **
+    &(x # struct "term_list" ->ₛ "element") # Ptr |-> y **
     store_term y t.
 
 Definition sll_term_list (x: addr) (l: term_list): Assertion :=
@@ -317,8 +332,8 @@ Definition store_var_sub (x: addr) (v: var_sub): Assertion :=
   match v with
     | VarSub name term => “ x <> NULL ” &&
                           EX y z: addr,
-                           &(x # "var_sub" ->ₛ "var") # Ptr |-> y **
-                           &(x # "var_sub" ->ₛ "sub_term") # Ptr |-> z **
+                           &(x # struct "var_sub" ->ₛ "var") # Ptr |-> y **
+                           &(x # struct "var_sub" ->ₛ "sub_term") # Ptr |-> z **
                            store_string y name ** store_term z term
   end.
 
@@ -326,7 +341,7 @@ Definition store_var_sub (x: addr) (v: var_sub): Assertion :=
 Definition store_var_sub_cell (x: addr) (v: var_sub): Assertion :=
   “ x <> NULL ” &&
   EX y: addr, 
-    &(x # "var_sub_list" ->ₛ "cur") # Ptr |-> y **
+    &(x # struct "var_sub_list" ->ₛ "cur") # Ptr |-> y **
     store_var_sub y v.
 
 Definition sll_var_sub_list (x: addr) (l: var_sub_list): Assertion :=
@@ -340,10 +355,10 @@ Definition sllbseg_var_sub_list (x: addr) (y: addr) (l: var_sub_list): Assertion
 
 Lemma sll_var_sub_list_fold: forall x y l0 sy sz sv st n,
   x <> NULL -> y <> NULL ->
-  &(x # "var_sub_list" ->ₛ "cur") # Ptr |-> y **
-  &(y # "var_sub" ->ₛ "var") # Ptr |-> sy **
-  &(y # "var_sub" ->ₛ "sub_term") # Ptr |-> sz **
-  &(x # "var_sub_list" ->ₛ "next") # Ptr |-> n **
+  &(x # struct "var_sub_list" ->ₛ "cur") # Ptr |-> y **
+  &(y # struct "var_sub" ->ₛ "var") # Ptr |-> sy **
+  &(y # struct "var_sub" ->ₛ "sub_term") # Ptr |-> sz **
+  &(x # struct "var_sub_list" ->ₛ "next") # Ptr |-> n **
   store_term sz st ** store_string sy sv ** sll_var_sub_list n l0 |--
   sll_var_sub_list x ((VarSub sv st) :: l0).
 Proof.
@@ -365,9 +380,9 @@ Lemma sll_var_sub_list_unfold: forall lis l,
   sll_var_sub_list lis l |--
   EX n c vs l0 ,
   “ l = vs :: l0 ” &&
-  &(lis # "var_sub_list" ->ₛ "cur") # Ptr |-> c **
+  &(lis # struct "var_sub_list" ->ₛ "cur") # Ptr |-> c **
   store_var_sub c vs **
-  &(lis # "var_sub_list" ->ₛ "next") # Ptr |-> n ** 
+  &(lis # struct "var_sub_list" ->ₛ "next") # Ptr |-> n ** 
   sll_var_sub_list n l0.
 Proof.
   intros.
@@ -400,29 +415,29 @@ Definition restypeID (sr : solve_res) : Z :=
   end.
 
 Definition store_solve_res (x: addr) (sr: solve_res): Assertion :=
-  “ x <> NULL ” && &(x # "solve_res" ->ₛ "type") # Int |-> restypeID sr **
+  “ x <> NULL ” && &(x # struct "solve_res" ->ₛ "type") # Int |-> restypeID sr **
   match sr with
-    | SRBool ans => &(x # "solve_res" ->ₛ "d" .ₛ "ans") # Int |-> ans
+    | SRBool ans => &(x # struct "solve_res" ->ₛ "d" .ₛ "ans") # Int |-> ans
     | SRTList l => EX y: addr,
-                   &(x # "solve_res" ->ₛ "d" .ₛ "list") # Ptr |-> y **
+                   &(x # struct "solve_res" ->ₛ "d" .ₛ "list") # Ptr |-> y **
                    sll_term_list y l
   end.
 
 Definition store_solve_res' (x: addr) (sr: solve_res): Assertion :=
   match sr with
-    | SRBool ans => “ x <> NULL ” && &(x # "solve_res" ->ₛ "d" .ₛ "ans") # Int |-> ans
+    | SRBool ans => “ x <> NULL ” && &(x # struct "solve_res" ->ₛ "d" .ₛ "ans") # Int |-> ans
     | SRTList l => “ x <> NULL ” && EX y: addr,
-                   &(x # "solve_res" ->ₛ "d" .ₛ "list") # Ptr |-> y **
+                   &(x # struct "solve_res" ->ₛ "d" .ₛ "list") # Ptr |-> y **
                    sll_term_list y l
   end.
 
 Axiom store_solve_res'_equiv : forall x v, 
-  &(x # "solve_res" ->ₛ "d" .ₛ "ans") # Int |-> v --||-- 
-  &(x # "solve_res" ->ₛ "d" .ₛ "list") # Ptr |-> v.
+  &(x # struct "solve_res" ->ₛ "d" .ₛ "ans") # Int |-> v --||-- 
+  &(x # struct "solve_res" ->ₛ "d" .ₛ "list") # Ptr |-> v.
 
 Lemma store_solve_res_unfold: forall x sr,
   store_solve_res x sr |--
-  &(x # "solve_res" ->ₛ "type") # Int |-> restypeID sr **
+  &(x # struct "solve_res" ->ₛ "type") # Int |-> restypeID sr **
   store_solve_res' x sr.
 Proof.
   intros.
@@ -431,7 +446,7 @@ Proof.
 Qed.
 
 Lemma store_solve_res_fold: forall x sr,
-  &(x # "solve_res" ->ₛ "type") # Int |-> restypeID sr **
+  &(x # struct "solve_res" ->ₛ "type") # Int |-> restypeID sr **
   store_solve_res' x sr |--
   store_solve_res x sr.
 Proof.
@@ -444,7 +459,7 @@ Lemma store_solve_res'_Bool: forall x sr,
   restypeID sr = 0%Z ->
   store_solve_res' x sr |--
   EX ans, “ sr = SRBool ans ” && “ x <> NULL ” &&
-  &(x # "solve_res" ->ₛ "d" .ₛ "ans") # Int |-> ans.
+  &(x # struct "solve_res" ->ₛ "d" .ₛ "ans") # Int |-> ans.
 Proof.
   intros.
   unfold store_solve_res'.
@@ -459,7 +474,7 @@ Lemma store_solve_res'_List: forall x sr,
   store_solve_res' x sr |--
   EX l, “ sr = SRTList l ” && “ x <> NULL ” &&
   EX y: addr,
-    &(x # "solve_res" ->ₛ "d" .ₛ "list") # Ptr |-> y **
+    &(x # struct "solve_res" ->ₛ "d" .ₛ "list") # Ptr |-> y **
     sll_term_list y l.
 Proof.
   intros.
@@ -477,8 +492,8 @@ Inductive ImplyProp : Type :=
 
 Definition store_ImplyProp (x y z: addr) (assum concl: term): Assertion :=
   “ x <> NULL ” &&
-  &(x # "imply_prop" ->ₛ "assum") # Ptr |-> y **
-  &(x # "imply_prop" ->ₛ "concl") # Ptr |-> z **
+  &(x # struct "imply_prop" ->ₛ "assum") # Ptr |-> y **
+  &(x # struct "imply_prop" ->ₛ "concl") # Ptr |-> z **
   store_term y assum ** store_term z concl.
 
 (* about list Z *)
@@ -663,20 +678,20 @@ Fixpoint store_partial_quant (rt fin: addr) (pq: partial_quant) : Assertion :=
   | NQuant => “ rt = fin ” && emp
   | PQuant qt x t => EX y z: addr,
                 “ rt <> NULL ” && 
-                &(rt # "term" ->ₛ "type") # Int |-> 3 ** 
-                &(rt # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt **
-                &(rt # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
-                &(rt # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z **
+                &(rt # struct "term" ->ₛ "type") # Int |-> 3 ** 
+                &(rt # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt **
+                &(rt # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
+                &(rt # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z **
                 store_string y x ** store_partial_quant z fin t
   end.
 
 Lemma store_partial_quant_fold: forall thm_pre retval_2 retval pq qt qvar qterm y,
   thm_pre <> NULL ->
   store_partial_quant retval_2 retval pq ** 
-  &( thm_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt qvar qterm) **
-  &( thm_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt **
-  &( thm_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
-  &( thm_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> retval_2 ** 
+  &( thm_pre # struct "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt qvar qterm) **
+  &( thm_pre # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt **
+  &( thm_pre # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
+  &( thm_pre # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> retval_2 ** 
   store_string y qvar
   |-- store_partial_quant thm_pre retval (PQuant qt qvar pq).
 Proof.
@@ -803,10 +818,10 @@ Definition thm_subst_allres_rel (thm: term) (l: var_sub_list) (pq: partial_quant
 Lemma store_sub_thm_res_fold: forall retval_2 retval st sv qterm l0 thm_pre qt qvar y,
   thm_pre <> NULL ->
   store_sub_thm_res retval_2 retval (term_subst_t st sv qterm) l0 **
-  &( thm_pre # "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt qvar qterm) **
-  &( thm_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt **
-  &( thm_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
-  &( thm_pre # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> retval_2 **
+  &( thm_pre # struct "term" ->ₛ "type") # Int |-> termtypeID (TermQuant qt qvar qterm) **
+  &( thm_pre # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qt **
+  &( thm_pre # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y **
+  &( thm_pre # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> retval_2 **
   store_string y qvar |--
   store_sub_thm_res thm_pre retval (TermQuant qt qvar qterm) (VarSub sv st :: l0).
 Proof.
@@ -934,7 +949,7 @@ Qed.
 
 Lemma store_term_cell_fold: forall x y t,
   x <> NULL ->
-  &(x # "term_list" ->ₛ "element") # Ptr |-> y **
+  &(x # struct "term_list" ->ₛ "element") # Ptr |-> y **
   store_term y t |--
   store_term_cell x t.
 Proof.
@@ -948,7 +963,7 @@ Lemma sllbseg_one: forall a y retval,
   retval <> NULL ->
   y # Ptr |-> retval **
   store_term_cell retval a |--
-  sllbseg_term_list y &(retval # "term_list" ->ₛ "next") (a::nil).
+  sllbseg_term_list y &(retval # struct "term_list" ->ₛ "next") (a::nil).
 Proof.
   unfold sllbseg_term_list, sllbseg.
   intros.
@@ -987,4 +1002,6 @@ Proof.
   sep_apply (sllseg_0_sll store_term_cell).
   entailer!.
 Qed.
+
+End WithCEnv.
 

@@ -7,7 +7,7 @@ struct queue {
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.sll_queue_lib */
 /*@ Import Isabelle imports "Strategy_sll_queue.sll_queue_lib" */
 
-/*@ Extern Coq (store_queue : Z -> list Z -> Assertion)
+/*@ Extern (store_queue : Z -> list Z -> Assertion)
  */
 
 /*@ include strategies "sll_queue.strategies" */

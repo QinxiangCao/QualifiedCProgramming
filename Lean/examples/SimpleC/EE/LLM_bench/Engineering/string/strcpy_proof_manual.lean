@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.string.strcpy_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic SimpleC.stdlib.string_lib
@@ -10,9 +12,7 @@ open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
-private noncomputable abbrev proofRules : AggregateRules := { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
-private theorem char_context_eq : proofRules.CharArray = naive_C_Rules.CharArray := rfl
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
 
 private theorem copied_prefix_succ (xs : List Int) (i : Int)
     (hlo : 0 ≤ i) (hhi : i < string_length xs) :
@@ -91,5 +91,11 @@ theorem proof_of_strncpy_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.
   have he : i = n := by omega
   subst i
   exact ⟨out, PreH7, hs⟩
+
+theorem proof_of_strcpy_safety_wit_5 : SimpleC.EE.LLM_bench.Engineering.string.strcpy_goal.strcpy_safety_wit_5 := by
+  unfold SimpleC.EE.LLM_bench.Engineering.string.strcpy_goal.strcpy_safety_wit_5
+  intros
+  intro state hh
+  exact ⟨(show (0 : Int) ≤ 2147483647 by decide), (show -2147483648 ≤ (0 : Int) by decide)⟩
 
 end SimpleC.EE.LLM_bench.Engineering.string.strcpy_proof_manual

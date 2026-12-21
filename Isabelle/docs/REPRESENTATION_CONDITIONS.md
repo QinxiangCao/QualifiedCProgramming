@@ -55,10 +55,15 @@ composition or a unique unit cannot replace a general separation algebra.
   It must not be reintroduced through a rule, interpretation, or automation.
 - The public `all_list` type and its two constructors have no HOL logical
   representation. Rename's typed-term ML list is internal automation data.
-- CNotation's evaluator, four named-type sizes, and two expression equivalences
-  are fixed constants. `CNotation.fixed_source_contract` assumes the source
-  contract for each lawful architecture, including the six source equivalence
-  proof gaps. These facts are not independently established or a concrete ABI.
+- CNotation's evaluator, type computation and expression equivalences are
+  definitions parameterized by `c_env`. Named-type sizes, variable operations
+  and field operations are data in that environment. Generated program
+  environments use the frontend's parsed sizes and field offsets; layout
+  interpretations require proofs from these definitions, not an additional
+  `fixed_source_contract` axiom. Default Rules environments retain unconstrained
+  variable/field operations and return `None` for named-type sizes. The
+  checked interface rejects width mismatches and missing layouts rather than
+  returning a zero size or the unchanged base address.
 - GlobalStrings' source contract forces the relevant assertion family to be
   empty. It does not provide a usable concrete string pool.
   Each of `CRules32/64`, `naiver_C_Rules32/64`, `naive_C_Rules32/64` and
@@ -66,8 +71,11 @@ composition or a unique unit cannot replace a general separation algebra.
   source laws through `literal_pool_contract`. BE and LE printer profiles share the source naive
   pool and its contract at the same architecture.
   The generic `StringLibSig` retains explicit pool operations and requirements.
-- Layout and address interpretation are abstract. Diagnostic models do not
-  establish a C ABI or a connection to concrete C execution.
+- Generated layout data is not a cross-kernel proof of the frontend ABI or a
+  connection to concrete C execution. A header parsed under different macro
+  contexts cannot be shared merely because its source hash matches: ownership
+  checks also compare canonical parsed definitions. This check is an identity
+  guard, not evidence that a strategy or program satisfies its specification.
 - Printer floating-point literals follow source normalization; they do not
   preserve every original NaN payload or negative-zero bit pattern.
 - Tag-indexed storage uses tagged values and validity guards at the original
@@ -85,8 +93,8 @@ composition or a unique unit cannot replace a general separation algebra.
 ## Proof status
 
 `project` retains registered external-auto trust; `strict` rejects placeholders
-and oracles throughout the required proof dependencies. The fixed CNotation
-source contract and the eight fixed source literal-pool contracts remain imported
-axiom dependencies in either mode. Neither proves the
+and oracles throughout the required proof dependencies. The eight fixed source
+literal-pool contracts remain imported axiom dependencies in either mode;
+the old CNotation source-contract axiom has been removed. Neither mode proves the
 VC generator or consistency of all source assumptions. See
 [Validation](VALIDATION.md) and the [printer reference](ISABELLE_PRINTER_INTERFACE.md).

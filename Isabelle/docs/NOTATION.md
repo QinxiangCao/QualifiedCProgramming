@@ -180,15 +180,17 @@ Printer 的 `qcp_c_notation` 局部复用 `simplec_c_notation`，不叠加另一
 ### 6.1 CNotation 表面语法
 
 此语法由 `simplec_c_notation` bundle 提供；sizeof 和地址求值还要求对应的实际 operation context。
-printer 默认只启用 `qcp_c_notation`，保留变量地址的 `&(''i'')`；字段地址明确调用
-`eval_addr_expr (RE_addr_of (...))`，sizeof 明确调用现有 operation。
+printer 在选定的 `qcp_selected_env` 下，用 `field_address_for_arch` 和 `sizeof_for_arch`
+打印字段地址和大小，指针大小取自当前架构。普通查询直接返回值；缺失的大小为 0，
+字段地址回退到当前基址，字段类型回退到所属对象类型。需要区分缺失和合法偏移 0 时使用
+`*_opt`，需要同时检查架构时使用 `checked_*`。
 它不改变上述通用 bundle 的含义，避免较大生成公式反复展开重合的 C 表达式解析路径。
 
 | 含义 | Rocq 对照 | Isabelle 显示 | Isabelle plain 编码 | 展开形式／条件 |
 | --- | --- | --- | --- | --- |
 | 空指针 | `NULL`（常量） | `NULL` | `NULL` | CNotation.NULL |
 | 基本类型大小 | `sizeof(INT)`、`sizeof(BOOL)` 等 | `sizeof(INT)`、`sizeof(BOOL)` 等 | `sizeof(INT)`、`sizeof(BOOL)` 等 | `sizeof_front_end_type FET_int`、FET_bool 等 |
-| 命名类型大小 | `sizeof(struct n)`、`sizeof(union n)`、`sizeof(n)` | `sizeof(struct n)`、`sizeof(union n)`、`sizeof(n)` | `sizeof(struct n)`、`sizeof(union n)`、`sizeof(n)` | FET_struct／FET_union／FET_alias；需要实际 layout |
+| 命名类型大小 | `sizeof(struct n)`、`sizeof(union n)`、`sizeof(n)` | `sizeof(struct n)`、`sizeof(union n)`、`sizeof(n)` | `sizeof(struct n)`、`sizeof(union n)`、`sizeof(n)` | FET_struct／FET_union／FET_alias；未知大小为 0 |
 | 类型标签 | `p # INT`、`p # BOOL` 等 | `p # INT`、`p # BOOL` 等 | `p # INT`、`p # BOOL` 等 | `RE_const p FET_int`、FET_bool 等 |
 | 命名类型标签 | `p # struct n`、`p # n` | `p # struct n`、`p # n` | `p # struct n`、`p # n` | `RE_const p (FET_struct n)`／FET_alias |
 | 指针字段 | `p ->ₛ f`（custom lvalue entry） | `p ->ₛ f` | `p ->ₛ f` | `LE_arrow_field p f`；ₛ 为当前原始 Unicode token |
@@ -356,8 +358,8 @@ Rocq 对照列区分原有记号、标准库／项目函数和目标端新增适
 | `Permutation c c'` | `mset c = mset c'` | 同左，ASCII | 保留重复次数的置换；[双向桥接证明](../cdcllib/Support/SAT_Permutation.thy) |
 | `a.(assignment)` | `assignment a` | 同左，ASCII | 当前 CDCL record 的字段投影 |
 
-源依据为 [sat_shared_lib.v](../../Rocq/examples/Applications_human/cdcllib/sat_shared_lib.v) 和
-[cdcl_shared_lib.v](../../Rocq/examples/Applications_human/cdcllib/cdcl_shared_lib.v)。`Pos/Neg` 为构造器，不是逻辑否定的替代记号。
+源依据为 [sat_shared_lib.v](../../Rocq/cdcllib/sat_shared_lib.v) 和
+[cdcl_shared_lib.v](../../Rocq/cdcllib/cdcl_shared_lib.v)。`Pos/Neg` 为构造器，不是逻辑否定的替代记号。
 
 ## 13. Algorithms
 

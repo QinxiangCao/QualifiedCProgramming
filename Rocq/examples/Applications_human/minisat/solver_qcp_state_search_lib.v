@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_h_program solver_qcp_h_program solver_qcp_internal_h_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.minisat Require Export solver_qcp_support_lib.
 Import naive_C_Rules.
@@ -7,6 +8,14 @@ Local Open Scope list.
 Local Open Scope sac.
 
 (** ===== group: solver_reducedb ===== *)
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
+
 Lemma rem_zero_mod_zero__reducedb : forall x : Z,
   0 <= x -> x % 2 = 0 -> x mod 2 = 0.
 Proof.
@@ -1626,7 +1635,7 @@ Qed.
 
 Lemma stats_without_decisions_update_join__search : forall p st,
   stats_without_decisions_rep p st **
-    &(p # "stats_t" ->ₛ "decisions") # UInt64 |->
+    &(p # struct "stats_t" ->ₛ "decisions") # UInt64 |->
       unsigned_last_nbits (stats_decisions st + 1) 64 |--
   stats_rep p (search_decision_stats_update st).
 Proof.
@@ -1651,7 +1660,7 @@ Proof.
   unfold MiniSatTarget.lo64, MiniSatTarget.two64, unsigned_last_nbits.
   replace (2 ^ 64) with 18446744073709551616 by reflexivity.
   split_pure_spatial.
-  - cancel (&( p # "stats_t" ->ₛ "starts") # UInt64 |-> Znth 0 st 0).
+  - cancel (&( p # struct "stats_t" ->ₛ "starts") # UInt64 |-> Znth 0 st 0).
     cancel.
   - dump_pre_spatial.
     rewrite Zlength_replace_Znth. exact Hlen.
@@ -1664,53 +1673,31 @@ Lemma solver_search_select_join_rep_levels_at__search :
   Mselected = msolver_search_select Mdb orderpos_now order_now seed_now
     (search_decision_stats_update (ms_stats Mdb)) ->
   solver_shape Mselected ->
-  (&(s # "solver_t" ->ₛ "size") # Int |-> ms_size Mdb **
-   &(s # "solver_t" ->ₛ "random_seed") # Double |-> seed_now **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "decisions") # UInt64
+  (&(s # struct "solver_t" ->ₛ "size") # Int |-> ms_size Mdb **
+   &(s # struct "solver_t" ->ₛ "random_seed") # Double |-> seed_now **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "decisions") # UInt64
      |-> unsigned_last_nbits (stats_decisions (ms_stats Mdb) + 1) 64 **
-   &(s # "solver_t" ->ₛ "activity") # Ptr |-> activity_ptr **
+   &(s # struct "solver_t" ->ₛ "activity") # Ptr |-> activity_ptr **
    DoubleArray.seg activity_ptr 0 (ms_size Mdb) (ms_activity Mdb) **
-   &(s # "solver_t" ->ₛ "assigns") # Ptr |-> assigns_select **
+   &(s # struct "solver_t" ->ₛ "assigns") # Ptr |-> assigns_select **
    CharArray.seg assigns_select 0 (ms_size Mdb)
      (mt_assigns (ms_core Mdb)) **
-   &(s # "solver_t" ->ₛ "orderpos") # Ptr |-> orderpos_ptr **
+   &(s # struct "solver_t" ->ₛ "orderpos") # Ptr |-> orderpos_ptr **
    IntArray.seg orderpos_ptr 0 (ms_size Mdb) orderpos_now **
-   Veci.rep &(s # "solver_t" ->ₛ "order") order_now **
+   Veci.rep &(s # struct "solver_t" ->ₛ "order") order_now **
    solver_search_order_frame_at s Mdb levels activity_ptr assigns_select
      orderpos_ptr wl) |--
   solver_rep_levels_wl_at s Mselected wl levels.
 Proof.
   intros Mdb Mselected activity_ptr assigns_select orderpos_ptr s levels wl
     seed_now orderpos_now order_now HM Hshape_selected.
-  assert (Hdecisions_addr :
-    &(s # "solver_t" ->ₛ "stats" .ₛ "decisions") =
-    &(&(s # "solver_t" ->ₛ "stats") ->ₛ "decisions"))
-    by (csimpl; reflexivity).
-  assert (Hdecisions_typed :
-    eval_addr_expr (RE_addr_of
-      (LE_arrow_field
-        (RE_addr_of (LE_arrow_field
-          (RE_const s (FET_alias "solver_t")) "stats"))
-        "decisions")) =
-    eval_addr_expr (RE_addr_of
-      (LE_arrow_field
-        (RE_const
-          (eval_addr_expr (RE_addr_of (LE_arrow_field
-            (RE_const s (FET_alias "solver_t")) "stats")))
-          (FET_alias "stats_t"))
-        "decisions")))
-    by (csimpl; reflexivity).
   unfold solver_search_order_frame_at.
   Intros rsn trl tgs.
-  rewrite Hdecisions_addr, Hdecisions_typed.
-  
-  
-  sep_apply_l_atomic
-    (stats_without_decisions_update_join__search
-      (eval_addr_expr
-        (RE_addr_of
-          (LE_arrow_field (RE_const s (FET_alias "solver_t")) "stats")))
-      (ms_stats Mdb)).
+  rewrite msat_dot_field_addr_arrow.
+  pose proof (stats_without_decisions_update_join__search
+      &(s # struct "solver_t" ->ₛ "stats") (ms_stats Mdb)) as Hstats.
+  simpl eval_addr_expr in Hstats |- *.
+  sep_apply_l_atomic Hstats.
   unfold solver_rep_levels_wl_at.
   Exists activity_ptr assigns_select orderpos_ptr rsn trl tgs.
   unfold solver_nonlevel_rep_at, solver_nonlevel_rep_nostats_at, solver_scalars_rep,
@@ -1735,7 +1722,7 @@ Qed.
 Lemma solver_rep_levels_at_assume_focus__search : forall s M levels wl,
   solver_rep_levels_wl_at s M wl levels |--
   EX asg : Z,
-    &(s # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
+    &(s # struct "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
     enqueue_state_at s asg levels (ms_size M) (ms_cap M) (ms_qtail M)
       (mt_assigns (ms_core M)) (mt_levels (ms_core M))
       (ms_reason_words M) (mt_trail (ms_core M))
@@ -2387,8 +2374,7 @@ Proof.
     rewrite Htrailq.
     (* Re-normalize architecture aliases introduced by the representation
    unfolds before closing the entailment. *)
-    unfold DoubleArray.seg, IntArray.seg, CharArray.seg, PtrArray.seg,
-      StoreDoubleAsElement.storeA, store_double, bits_of_double_value.
+    unfold DoubleArray.seg, IntArray.seg, CharArray.seg, PtrArray.seg, store_double, bits_of_double_value.
     cbn.
     msat_entailer_with lia.
 Qed.
@@ -2414,7 +2400,7 @@ Lemma solver_simplify_pre_split__simplify :
         “ Zlength (mt_lim (ms_core M)) = 0 ” &&
         “ ms_capacity_root_propagation_pending M = 0 ” &&
         “ msolver_seed_shadow M ” &&
-        Veci.rep &(s # "solver_t" ->ₛ "trail_lim")
+        Veci.rep &(s # struct "solver_t" ->ₛ "trail_lim")
           (mt_lim (ms_core M)) **
         solver_simplify_lim_frame_at s M asg lvl wl.
 Proof.
@@ -2429,7 +2415,7 @@ Qed.
 
 Lemma solver_simplify_lim_join_rep_levels__simplify :
   forall s M asg lvl wl,
-    Veci.rep &(s # "solver_t" ->ₛ "trail_lim")
+    Veci.rep &(s # struct "solver_t" ->ₛ "trail_lim")
       (mt_lim (ms_core M)) **
     solver_simplify_lim_frame_at s M asg lvl wl |--
     solver_rep_levels_wl_at s M wl lvl.
@@ -2461,10 +2447,10 @@ Lemma solver_rep_assigns_simplify_control_split__simplify :
   forall s M asg lvl wl,
     solver_rep_assigns_levels_at s M asg lvl wl |--
       EX rsn : Z,
-        &(s # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
-        &(s # "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
-        &(s # "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
-        &(s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+        &(s # struct "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
+        &(s # struct "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
+        &(s # struct "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
+        &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
         solver_simplify_control_frame_at s M asg lvl rsn wl.
 Proof.
   intros s M asg lvl wl.
@@ -2479,10 +2465,10 @@ Qed.
 
 Lemma solver_simplify_control_join_rep_assigns__simplify :
   forall s M asg lvl rsn wl,
-    &(s # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
-    &(s # "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
-    &(s # "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
-    &(s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+    &(s # struct "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
+    &(s # struct "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
+    &(s # struct "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
+    &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
     solver_simplify_control_frame_at s M asg lvl rsn wl |--
     solver_rep_assigns_levels_at s M asg lvl wl.
 Proof.
@@ -2499,10 +2485,10 @@ Qed.
 
 Lemma solver_simplify_control_join_rep_reasons__simplify :
   forall s M asg lvl rsn wl,
-    &(s # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
-    &(s # "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
-    &(s # "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
-    &(s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+    &(s # struct "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
+    &(s # struct "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
+    &(s # struct "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
+    &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
     solver_simplify_control_frame_at s M asg lvl rsn wl |--
     solver_rep_reasons_levels_wl_at s M rsn lvl wl.
 Proof.
@@ -2575,9 +2561,9 @@ Lemma solver_rep_reasons_simplify_open :
         Vecp.rep (solver_selected_vec s db_type)
           (db_words (solver_selected_db db_type M)) **
         clause_db_rep (solver_selected_db db_type M) **
-        &(s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+        &(s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
         CharArray.seg asg 0 (ms_size M) (mt_assigns (ms_core M)) **
-        Veci.rep &(s # "solver_t" ->ₛ "trail_lim") [] **
+        Veci.rep &(s # struct "solver_t" ->ₛ "trail_lim") [] **
         solver_simplify_db_rest_at s db_type M reasons lvl wl asg.
 Proof.
   intros s M db_type reasons lvl wl Hlim.
@@ -3312,8 +3298,7 @@ Proof.
     cancel.
     rewrite Hdrain.
     rewrite Htrailq.
-    unfold DoubleArray.seg, IntArray.seg, CharArray.seg, PtrArray.seg,
-      StoreDoubleAsElement.storeA, store_double, bits_of_double_value.
+    unfold DoubleArray.seg, IntArray.seg, CharArray.seg, PtrArray.seg, store_double, bits_of_double_value.
     cbn.
     msat_entailer_with lia.
 Qed.
@@ -3933,3 +3918,5 @@ Proof.
         -- exact Hnonneg.
 Qed.
 
+
+End WithCEnv.

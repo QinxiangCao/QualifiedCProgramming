@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P059_1468J_road_reform_c_program.
+#[local] Existing Instance P059_1468J_road_reform_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P059_1468J_road_reform_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P059_1468J_road_reform_proof_auto.
 Import naive_C_Rules.
@@ -76,12 +78,10 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
- unfold sublist. simpl. unfold EdgeArray.full at 3. unfold store_array. simpl store_array_rec.
- replace (retval + 0 * sizeof_front_end_type (FET_alias "anonymous struct 1")) with retval by ring.
- replace (m - 0) with m by lia.
- repeat rewrite Z.add_0_r.
- Intros.
- try split_pure_spatial; try cancel; try (split_pures; dump_pre_spatial; auto).
+ unfold sublist. simpl. unfold EdgeArray.full at 3.
+ unfold store_array, indexed_full. rewrite indexed_seg_empty.
+ rewrite ?Z.mul_0_l, ?Z.add_0_r, ?Z.sub_0_r.
+ LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
@@ -94,12 +94,21 @@ Qed.
 Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
+ replace (sizeof(struct "anonymous P059_1468J_road_reform struct 1"))
+   with (sizeof("Edge")) by reflexivity.
  sep_apply (edge_array_access__edge_access_exit input m roads i inhabitant ltac:(lia)).
- sep_apply (edge_undef_head__edge_access_exit (e+i*sizeof_front_end_type (FET_alias "anonymous struct 1")) (m-i) ltac:(lia)).
+ sep_apply (edge_undef_head__edge_access_exit (e+i*sizeof("Edge")) (m-i) ltac:(lia)).
  unfold store_road_edge, undef_road_edge, RoadU, RoadV, RoadW.
- destruct (Znth i roads inhabitant) as [[u v] w]. simpl.
- replace (e + i * sizeof_front_end_type (FET_alias "anonymous struct 1") + 0 * sizeof_front_end_type (FET_alias "anonymous struct 1")) with (e + i * sizeof_front_end_type (FET_alias "anonymous struct 1")) by ring.
- replace (e + (i+1) * sizeof_front_end_type (FET_alias "anonymous struct 1")) with (e + i * sizeof_front_end_type (FET_alias "anonymous struct 1") + sizeof_front_end_type (FET_alias "anonymous struct 1")) by ring.
+ destruct (Znth i roads inhabitant) as [[u v] w].
+cbn [fst snd].
+ replace (e + i * sizeof("Edge") + 0 * sizeof("Edge")) with (e + i * sizeof("Edge")) by ring.
+ replace (e + (i+1) * sizeof("Edge")) with (e + i * sizeof("Edge") + sizeof("Edge")) by ring.
+ rewrite !eval_addr_expr_alias_Edge_u_461_424,
+   !eval_addr_expr_alias_Edge_v_461_423,
+   !eval_addr_expr_alias_Edge_w_461_422,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
  repeat rewrite Z.add_0_r.
  Intros.
  try split_pure_spatial; try cancel; try (split_pures; dump_pre_spatial; auto).
@@ -155,13 +164,32 @@ Proof.
 LLM_pre_process ltac:(lia || int_auto).
  assert (Hi : 0 <= i < Zlength roads) by lia.
  rewrite (Znth_indep roads i inhabitant (0,0,0) Hi) in *.
- pose proof (edge_fold__copy_minimum input i (Znth i roads (0,0,0))) as Hfold1. cbn zeta in Hfold1. sep_apply Hfold1.
- pose proof (edge_fold__copy_minimum e i (Znth i roads (0,0,0))) as Hfold2. cbn zeta in Hfold2. sep_apply Hfold2.
- unfold EdgeArray.missing_i, EdgeArray.full.
- sep_apply (store_array_missing_i_merge_to_array _ store_road_edge input i m (Znth i roads (0,0,0)) roads ltac:(lia)).
+ replace sizeof(struct "anonymous P059_1468J_road_reform struct 1")
+   with sizeof("Edge") by reflexivity.
+ rewrite !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
+ pose proof (edge_fold__copy_minimum input i (Znth i roads (0,0,0))) as Hfold1.
+ pose proof (edge_fold__copy_minimum e i (Znth i roads (0,0,0))) as Hfold2.
+ cbn zeta in Hfold1, Hfold2.
+ rewrite eval_addr_expr_alias_Edge_u_461_424,
+   eval_addr_expr_alias_Edge_v_461_423,
+   eval_addr_expr_alias_Edge_w_461_422 in Hfold1, Hfold2.
+ sep_apply Hfold1.
+ sep_apply Hfold2.
+ pose proof (indexed_missing_i_merge_to_full _ (store_road_edge input)
+   i m (Znth i roads (0,0,0)) roads ltac:(lia)) as Hmerge.
+ change (store_road_edge input i (Znth i roads (0,0,0)) **
+   EdgeArray.missing_i input i 0 m roads |--
+   EdgeArray.full input m (replace_Znth i (Znth i roads (0,0,0)) roads)) in Hmerge.
+ sep_apply Hmerge.
  rewrite replace_Znth_Znth by lia.
- unfold store_array.
- sep_apply (append_rec__copy_minimum (sublist 0 i roads) e 0 i (Znth i roads (0,0,0))).
+ pose proof (append_rec__copy_minimum (sublist 0 i roads) e 0 i
+   (Znth i roads (0,0,0))) as Happend.
+ change (EdgeArray.full e i (sublist 0 i roads) **
+   store_road_edge e i (Znth i roads (0,0,0)) |--
+   EdgeArray.full e (i+1) (sublist 0 i roads ++ [Znth i roads (0,0,0)])) in Happend.
+ sep_apply Happend.
  rewrite (sublist_split 0 (i+1) i roads) by lia.
  rewrite (sublist_single (0,0,0) i roads) by lia.
  replace (m-i-1) with (m-(i+1)) by lia.
@@ -231,13 +259,32 @@ Proof.
 LLM_pre_process ltac:(lia || int_auto).
  assert (Hi : 0 <= i < Zlength roads) by lia.
  rewrite (Znth_indep roads i inhabitant (0,0,0) Hi) in *.
- pose proof (edge_fold__copy_minimum input i (Znth i roads (0,0,0))) as Hfold1. cbn zeta in Hfold1. sep_apply Hfold1.
- pose proof (edge_fold__copy_minimum e i (Znth i roads (0,0,0))) as Hfold2. cbn zeta in Hfold2. sep_apply Hfold2.
- unfold EdgeArray.missing_i, EdgeArray.full.
- sep_apply (store_array_missing_i_merge_to_array _ store_road_edge input i m (Znth i roads (0,0,0)) roads ltac:(lia)).
+ replace sizeof(struct "anonymous P059_1468J_road_reform struct 1")
+   with sizeof("Edge") by reflexivity.
+ rewrite !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
+ pose proof (edge_fold__copy_minimum input i (Znth i roads (0,0,0))) as Hfold1.
+ pose proof (edge_fold__copy_minimum e i (Znth i roads (0,0,0))) as Hfold2.
+ cbn zeta in Hfold1, Hfold2.
+ rewrite eval_addr_expr_alias_Edge_u_461_424,
+   eval_addr_expr_alias_Edge_v_461_423,
+   eval_addr_expr_alias_Edge_w_461_422 in Hfold1, Hfold2.
+ sep_apply Hfold1.
+ sep_apply Hfold2.
+ pose proof (indexed_missing_i_merge_to_full _ (store_road_edge input)
+   i m (Znth i roads (0,0,0)) roads ltac:(lia)) as Hmerge.
+ change (store_road_edge input i (Znth i roads (0,0,0)) **
+   EdgeArray.missing_i input i 0 m roads |--
+   EdgeArray.full input m (replace_Znth i (Znth i roads (0,0,0)) roads)) in Hmerge.
+ sep_apply Hmerge.
  rewrite replace_Znth_Znth by lia.
- unfold store_array.
- sep_apply (append_rec__copy_minimum (sublist 0 i roads) e 0 i (Znth i roads (0,0,0))).
+ pose proof (append_rec__copy_minimum (sublist 0 i roads) e 0 i
+   (Znth i roads (0,0,0))) as Happend.
+ change (EdgeArray.full e i (sublist 0 i roads) **
+   store_road_edge e i (Znth i roads (0,0,0)) |--
+   EdgeArray.full e (i+1) (sublist 0 i roads ++ [Znth i roads (0,0,0)])) in Happend.
+ sep_apply Happend.
  rewrite (sublist_split 0 (i+1) i roads) by lia.
  rewrite (sublist_single (0,0,0) i roads) by lia.
  replace (m-i-1) with (m-(i+1)) by lia.
@@ -312,13 +359,32 @@ Proof.
 LLM_pre_process ltac:(lia || int_auto).
  assert (Hi : 0 <= i < Zlength roads) by lia.
  rewrite (Znth_indep roads i inhabitant (0,0,0) Hi) in *.
- pose proof (edge_fold__copy_minimum input i (Znth i roads (0,0,0))) as Hfold1. cbn zeta in Hfold1. sep_apply Hfold1.
- pose proof (edge_fold__copy_minimum e i (Znth i roads (0,0,0))) as Hfold2. cbn zeta in Hfold2. sep_apply Hfold2.
- unfold EdgeArray.missing_i, EdgeArray.full.
- sep_apply (store_array_missing_i_merge_to_array _ store_road_edge input i m (Znth i roads (0,0,0)) roads ltac:(lia)).
+ replace sizeof(struct "anonymous P059_1468J_road_reform struct 1")
+   with sizeof("Edge") by reflexivity.
+ rewrite !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
+ pose proof (edge_fold__copy_minimum input i (Znth i roads (0,0,0))) as Hfold1.
+ pose proof (edge_fold__copy_minimum e i (Znth i roads (0,0,0))) as Hfold2.
+ cbn zeta in Hfold1, Hfold2.
+ rewrite eval_addr_expr_alias_Edge_u_461_424,
+   eval_addr_expr_alias_Edge_v_461_423,
+   eval_addr_expr_alias_Edge_w_461_422 in Hfold1, Hfold2.
+ sep_apply Hfold1.
+ sep_apply Hfold2.
+ pose proof (indexed_missing_i_merge_to_full _ (store_road_edge input)
+   i m (Znth i roads (0,0,0)) roads ltac:(lia)) as Hmerge.
+ change (store_road_edge input i (Znth i roads (0,0,0)) **
+   EdgeArray.missing_i input i 0 m roads |--
+   EdgeArray.full input m (replace_Znth i (Znth i roads (0,0,0)) roads)) in Hmerge.
+ sep_apply Hmerge.
  rewrite replace_Znth_Znth by lia.
- unfold store_array.
- sep_apply (append_rec__copy_minimum (sublist 0 i roads) e 0 i (Znth i roads (0,0,0))).
+ pose proof (append_rec__copy_minimum (sublist 0 i roads) e 0 i
+   (Znth i roads (0,0,0))) as Happend.
+ change (EdgeArray.full e i (sublist 0 i roads) **
+   store_road_edge e i (Znth i roads (0,0,0)) |--
+   EdgeArray.full e (i+1) (sublist 0 i roads ++ [Znth i roads (0,0,0)])) in Happend.
+ sep_apply Happend.
  rewrite (sublist_split 0 (i+1) i roads) by lia.
  rewrite (sublist_single (0,0,0) i roads) by lia.
  replace (m-i-1) with (m-(i+1)) by lia.
@@ -395,13 +461,32 @@ Proof.
 LLM_pre_process ltac:(lia || int_auto).
  assert (Hi : 0 <= i < Zlength roads) by lia.
  rewrite (Znth_indep roads i inhabitant (0,0,0) Hi) in *.
- pose proof (edge_fold__copy_minimum input i (Znth i roads (0,0,0))) as Hfold1. cbn zeta in Hfold1. sep_apply Hfold1.
- pose proof (edge_fold__copy_minimum e i (Znth i roads (0,0,0))) as Hfold2. cbn zeta in Hfold2. sep_apply Hfold2.
- unfold EdgeArray.missing_i, EdgeArray.full.
- sep_apply (store_array_missing_i_merge_to_array _ store_road_edge input i m (Znth i roads (0,0,0)) roads ltac:(lia)).
+ replace sizeof(struct "anonymous P059_1468J_road_reform struct 1")
+   with sizeof("Edge") by reflexivity.
+ rewrite !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
+ pose proof (edge_fold__copy_minimum input i (Znth i roads (0,0,0))) as Hfold1.
+ pose proof (edge_fold__copy_minimum e i (Znth i roads (0,0,0))) as Hfold2.
+ cbn zeta in Hfold1, Hfold2.
+ rewrite eval_addr_expr_alias_Edge_u_461_424,
+   eval_addr_expr_alias_Edge_v_461_423,
+   eval_addr_expr_alias_Edge_w_461_422 in Hfold1, Hfold2.
+ sep_apply Hfold1.
+ sep_apply Hfold2.
+ pose proof (indexed_missing_i_merge_to_full _ (store_road_edge input)
+   i m (Znth i roads (0,0,0)) roads ltac:(lia)) as Hmerge.
+ change (store_road_edge input i (Znth i roads (0,0,0)) **
+   EdgeArray.missing_i input i 0 m roads |--
+   EdgeArray.full input m (replace_Znth i (Znth i roads (0,0,0)) roads)) in Hmerge.
+ sep_apply Hmerge.
  rewrite replace_Znth_Znth by lia.
- unfold store_array.
- sep_apply (append_rec__copy_minimum (sublist 0 i roads) e 0 i (Znth i roads (0,0,0))).
+ pose proof (append_rec__copy_minimum (sublist 0 i roads) e 0 i
+   (Znth i roads (0,0,0))) as Happend.
+ change (EdgeArray.full e i (sublist 0 i roads) **
+   store_road_edge e i (Znth i roads (0,0,0)) |--
+   EdgeArray.full e (i+1) (sublist 0 i roads ++ [Znth i roads (0,0,0)])) in Happend.
+ sep_apply Happend.
  rewrite (sublist_split 0 (i+1) i roads) by lia.
  rewrite (sublist_single (0,0,0) i roads) by lia.
  replace (m-i-1) with (m-(i+1)) by lia.
@@ -444,7 +529,7 @@ Proof.
  LLM_pre_process ltac:(lia || int_auto).
  assert (i = m) by lia. subst i. rewrite sublist_self by lia.
  replace (m-m) with 0 by lia.
- unfold EdgeArray.undef_full, store_undef_array. simpl store_undef_array_rec.
+ rewrite EdgeArray.undef_full_empty.
  repeat rewrite Z.add_0_r.
  Intros.
  try split_pure_spatial; try cancel; try (split_pures; dump_pre_spatial; auto).
@@ -470,10 +555,20 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.
-  aggressive_pre_process.
-  - apply derivable1_andp_elim1.
-  - apply dump_spatial_left. lia.
-  - apply dump_spatial_left. reflexivity.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold P059_1468J_road_reform_c_program_spec.FnPtrSpec.cmp_edge.default.
+  rewrite (func_ptr_spec_nonzero (&("cmp_edge"))
+    P059_1468J_road_reform_c_program_spec.Specs.cmp_edge.default).
+  Intros.
+  Exists sorted sorted_raw order (@nil Z).
+  rewrite (IntArray.full_empty retval 0).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg retval n).
+  split_pure_spatial.
+  - cancel (EdgeArray.full input m roads).
+    cancel (EdgeArray.full e m sorted).
+    cancel.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    reflexivity.
 Qed.
 
 Lemma proof_of_solver_entail_wit_6_split_goal_1 : solver_entail_wit_6_split_goal_1.
@@ -557,7 +652,19 @@ Proof.
  LLM_pre_process ltac:(lia || int_auto).
  sep_apply (edge_array_access__edge_access_exit e m sorted_roads i inhabitant ltac:(lia)).
  unfold store_road_edge, RoadU, RoadV, RoadW.
- destruct (Znth i sorted_roads inhabitant) as [[u v] w]. simpl. sepcon_assoc_change. cancel.
+ destruct (Znth i sorted_roads inhabitant) as [[u v] w].
+ cbn [fst snd].
+ replace sizeof(struct "anonymous P059_1468J_road_reform struct 1")
+   with sizeof("Edge") by reflexivity.
+ rewrite !eval_addr_expr_alias_Edge_u_461_424,
+   !eval_addr_expr_alias_Edge_v_461_423,
+   !eval_addr_expr_alias_Edge_w_461_422,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+   !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
+ cancel (EdgeArray.full input m roads).
+ cancel (EdgeArray.missing_i e i 0 m sorted_roads).
+ cancel.
 Qed.
 
 
@@ -783,15 +890,11 @@ Qed.
 Lemma proof_of_solver_partial_solve_wit_2_pure_split_goal_1 : solver_partial_solve_wit_2_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  unfold EdgeAllocationSize. ring.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure.
 Proof.
-  unfold solver_partial_solve_wit_2_pure.
-  right.
-  exact proof_of_solver_partial_solve_wit_2_pure_split_goal_1.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 

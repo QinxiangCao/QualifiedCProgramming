@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance mpn_submul_1_c_program.ProgramCEnv.
 
 Lemma proof_of_mpn_submul_1_entail_wit_1_split_goal_1 :
   mpn_submul_1_entail_wit_1_split_goal_1.

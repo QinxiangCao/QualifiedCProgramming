@@ -13,12 +13,12 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P022_705B_spider_man_lib
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> Prop)
       (SolverReturnBridge : Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P022_705B_spider_man_lib */
-/*@ Extern Coq
+/*@ Extern
       (NextParity : Z -> Z -> Z -> Prop)
       (SpiderPrefixState : list Z -> list Z -> Z -> Prop)
 */

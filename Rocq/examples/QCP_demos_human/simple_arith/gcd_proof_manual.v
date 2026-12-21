@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human.simple_arith Require Import gcd_c_program.
+#[local] Existing Instance gcd_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human.simple_arith Require Import gcd_goal.
 From SimpleC.EE.QCP_demos_human.simple_arith Require Import gcd_proof_auto.
 Import naive_C_Rules.

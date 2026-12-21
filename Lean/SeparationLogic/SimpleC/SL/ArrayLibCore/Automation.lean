@@ -15,19 +15,19 @@ variable {DePredSig : DerivedPredSig Arch Endian CRules}
 variable {SLibSig : SimpleC.SL.StoreAux.StoreLibSig Arch Endian CRules DePredSig}
 
 private theorem undef_full_unfold_auto
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x n : Int) (h : n >= 0) :
-    CRules.logic_equiv (undef_full ES x (n + 1))
-      (CRules.sepcon (ES.undefstoreA x 0) (undef_seg ES x 1 (n + 1))) :=
-  undef_full_unfold ES x n [] h
+    CRules.logic_equiv (undef_full EC x (n + 1))
+      (CRules.sepcon (EC.undef_cell x) (undef_seg EC x 1 (n + 1))) :=
+  undef_full_unfold EC x n [] h
 
 private theorem full_shape_unfold_auto
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x n : Int) (h : n >= 0) :
-    CRules.logic_equiv (full_shape ES x (n + 1))
-      (CRules.exp ES.A fun a =>
-        CRules.sepcon (ES.storeA x 0 a) (seg_shape ES x 1 (n + 1))) :=
-  full_shape_unfold ES x n [] h
+    CRules.logic_equiv (full_shape EC x (n + 1))
+      (CRules.exp EC.A fun a =>
+        CRules.sepcon (EC.cell x a) (seg_shape EC x 1 (n + 1))) :=
+  full_shape_unfold EC x n [] h
 
 end SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib
 

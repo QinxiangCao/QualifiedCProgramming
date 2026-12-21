@@ -5,7 +5,7 @@
 
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.minisat.vec_qcp_lib */
 
-/*@ Extern Coq
+/*@ Extern
       (vec_buf_ok : Z -> Z -> Prop)
       (UndefStructPredveci_t : Z -> Assertion)
       (UndefStructPredvecp_t : Z -> Assertion)

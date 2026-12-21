@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P024_1104B_game_with_string_c_program.
+#[local] Existing Instance P024_1104B_game_with_string_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P024_1104B_game_with_string_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P024_1104B_game_with_string_proof_auto.

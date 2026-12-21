@@ -7,6 +7,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.exgcd_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig

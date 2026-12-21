@@ -8,7 +8,7 @@
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_lib */
 /*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
 /*@ Import Lean open SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_lib */
-/*@ Extern Coq 
+/*@ Extern
                (maketuple: list Z -> list Z ->  ((list Z) * (list Z)))
                (merge_rel: list Z -> list Z -> program unit (list Z))
                (merge_from_mid_rel: list Z -> list Z -> list Z -> program unit (list Z))

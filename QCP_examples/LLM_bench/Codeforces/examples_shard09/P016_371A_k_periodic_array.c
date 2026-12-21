@@ -10,14 +10,14 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list Z -> Prop)
       (Spec : Z -> list Z -> Z -> Prop)
 */
 /* Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_lib */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_lib */
 
-/*@ Extern Coq
+/*@ Extern
       (PrefixCost : Z -> Z -> list Z -> Z -> Prop)
       (ResidueScan : Z -> Z -> Z -> list Z -> Z -> Z -> Prop)
 */

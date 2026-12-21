@@ -6,7 +6,9 @@ namespace SimpleC.EE.QCP_demos_tutorial.branch_destruct_goal_check
 open SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto
 open SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_manual
 
-def VC_Correctness : SimpleC.EE.QCP_demos_tutorial.branch_destruct_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.QCP_demos_tutorial.branch_destruct_goal.VC_Correct (programVariables := programVariables) where
   proof_of_example_safety_wit_1 := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_safety_wit_1
   proof_of_example_safety_wit_2_Less := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_safety_wit_2_Less
   proof_of_example_safety_wit_3_Less25 := SimpleC.EE.QCP_demos_tutorial.branch_destruct_proof_auto.proof_of_example_safety_wit_3_Less25

@@ -1,7 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.klibc_qsort Require Import
-  qsort_lib sort_jobs_def sort_jobs_lib sort_jobs_goal.
-From SimpleC.EE.Applications_human.klibc_qsort Require qsort_proof_manual.
+  qsort_lib sort_jobs_c_program_spec sort_jobs_lib sort_jobs_goal.
+Import sort_jobs_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Local Open Scope sac.
 Local Open Scope Z_scope.
@@ -40,11 +40,13 @@ Proof.
 Qed.
 
 Local Ltac finish_job_cmp_return :=
-  unfold StructPredJob;
-  entailer_with ltac:(lia || int_auto); unfold compare_job;
+  split_pure_spatial;
+  [ unfold StructPredJob, StructPaddingJob; elim_emp;
+    repeat rewrite eval_addr_expr_spec; cbn; cancel
+  | dump_pre_spatial; unfold compare_job;
   repeat match goal with
   | |- context [Z.ltb ?x ?y] => destruct (Z.ltb_spec x y)
-  end; lia.
+  end; lia ].
 
 Lemma proof_of_cmp_job_priority_return_wit_1 : cmp_job_priority_return_wit_1.
 Proof.
@@ -98,9 +100,3 @@ Proof.
     Exists sorted_rows. entailer_with ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_qsort_default_entail_pure_bytes : qsort_default_entail_pure_bytes.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  etransitivity; [|apply qsort_proof_manual.proof_of_qsort_default_entail_pure_bytes].
-  entailer_with ltac:(lia || int_auto).
-Qed.

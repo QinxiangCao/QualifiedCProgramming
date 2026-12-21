@@ -2,7 +2,16 @@ import SimpleC.Verification.BuiltIn.string_literal_strategy_proof
 
 namespace SimpleC.Verification.BuiltIn.string_literal_strategy_goal_check
 
-def string_literal_Strategy_Correctness : SimpleC.Verification.BuiltIn.string_literal_strategy_goal.string_literal_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def string_literal_Strategy_Correctness [programVariables : CEnv] : SimpleC.Verification.BuiltIn.string_literal_strategy_goal.string_literal_Strategy_Correct (programVariables := programVariables) where
   string_literal_strategy1_correctness := SimpleC.Verification.BuiltIn.string_literal_strategy_proof.string_literal_strategy1_correctness
   string_literal_strategy3_correctness := SimpleC.Verification.BuiltIn.string_literal_strategy_proof.string_literal_strategy3_correctness
   string_literal_strategy5_correctness := SimpleC.Verification.BuiltIn.string_literal_strategy_proof.string_literal_strategy5_correctness

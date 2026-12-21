@@ -3,7 +3,7 @@
 // #include <stdlib.h>
 
 /* QCP_INSERT_BEGIN:P002_1747A_two_groups.support */
-/*@ Extern Coq
+/*@ Extern
       (Int64Array::full : Z -> Z -> list Z -> Assertion)
       (Int64Array::undef_seg : Z -> Z -> Z -> Assertion)
       (Spec : list Z -> Z -> Prop)

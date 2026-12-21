@@ -1,7 +1,7 @@
-Set Default Timeout 10.
-
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack Require Import multiple_knapsack_goal.
+From SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack Require Import multiple_knapsack_c_program.
+#[local] Existing Instance multiple_knapsack_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack Require Import multiple_knapsack_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_lib.
@@ -9,6 +9,8 @@ Local Open Scope sac.
 Local Opaque IntArray.full IntArray.seg IntArray.undef_full IntArray.undef_seg.
 
 From AUXLib Require Import MonotonicList.
+
+Set Default Timeout 10.
 
 (* Convert the public Forall/sublist form to the indexed form used by the
    existing queue helper proofs. This does not add assumptions. *)
@@ -1061,7 +1063,7 @@ Proof.
     sep_apply (IntArray.full_to_undef_full (&( "q_val" )) (capacity + 1) qval_l).
     sep_apply (IntArray.undef_full_to_undef_seg (&( "q_val" )) (capacity + 1)).
     sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "q_val" )) 0 (capacity + 1) 1001 ltac:(lia)).
-    simpl. rewrite !Z.add_0_r. cancel.
+    simpl. cancel.
   - dump_pre_spatial.
     assert (i = n) by lia. subst i.
     eapply MKDPTable_final_capacity_implies_MultipleKnapsackAnswer;

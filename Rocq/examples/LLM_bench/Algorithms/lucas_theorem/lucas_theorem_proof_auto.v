@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.lucas_theorem Require Import lucas_theorem_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.lucas_theorem Require Import lucas_theorem_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.lucas_theorem Require Import lucas_theorem_c_program_spec.
+Import lucas_theorem_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.lucas_theorem.lucas_theorem_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_binomial_digit_mod_prime_safety_wit_1 : binomial_digit_mod_prime_safety_wit_1.
 Proof. Admitted.

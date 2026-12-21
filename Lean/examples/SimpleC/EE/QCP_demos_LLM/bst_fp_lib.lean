@@ -1,3 +1,4 @@
+import SimpleC.SL.CNotation
 import SimpleC.EE.QCP_demos_LLM.bst_base_lib
 
 set_option maxHeartbeats 4000000
@@ -94,18 +95,21 @@ theorem min_value_as_min_node (keyDefault valueDefault : Int)
 abbrev map_insert := Map.insert
 abbrev map_delete := Map.delete
 
-noncomputable abbrev tree_key_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "tree")) "key")
-noncomputable abbrev tree_value_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "tree")) "value")
-noncomputable abbrev tree_left_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "tree")) "left")
-noncomputable abbrev tree_right_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "tree")) "right")
-noncomputable abbrev tree_father_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "tree")) "father")
+section TreePredicates
+variable [CEnv] [SacArchContext]
 
-def store_tree (p p_fa : addr) : tree -> Assertion
+noncomputable abbrev tree_key_addr (p : Int) : addr :=
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "tree")) "key")
+noncomputable abbrev tree_value_addr (p : Int) : addr :=
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "tree")) "value")
+noncomputable abbrev tree_left_addr (p : Int) : addr :=
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "tree")) "left")
+noncomputable abbrev tree_right_addr (p : Int) : addr :=
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "tree")) "right")
+noncomputable abbrev tree_father_addr (p : Int) : addr :=
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "tree")) "father")
+
+noncomputable def store_tree (p p_fa : addr) : tree -> Assertion
   | .empty => “ p = NULL ” && emp
   | .make_tree l k v r =>
       “ p ≠ NULL ” && “ INT_MIN <= k /\ k <= INT_MAX ” &&
@@ -117,7 +121,7 @@ def store_tree (p p_fa : addr) : tree -> Assertion
         store_ptr naive_C_Rules (tree_father_addr p) p_fa **
         store_tree pl p l ** store_tree pr p r)
 
-def store_ptb (p2 p2_root p_fa p_root_fa : addr) : partial_tree -> Assertion
+noncomputable def store_ptb (p2 p2_root p_fa p_root_fa : addr) : partial_tree -> Assertion
   | [] => “ p2 = p2_root ” && “ p_fa = p_root_fa ” && emp
   | LH k v tr :: pt =>
       EX p2_fa : addr, EX p_bro : addr, EX p_gfa : addr,
@@ -145,9 +149,11 @@ def store_ptb (p2 p2_root p_fa p_root_fa : addr) : partial_tree -> Assertion
 attribute [irreducible] store_tree store_ptb
 
 namespace Bst
-def store_map (p : addr) (m : mapping) : Assertion :=
+noncomputable def store_map (p : addr) (m : mapping) : Assertion :=
   EX tr : tree, “ SearchTree tr ” && “ Abs tr m ” && store_tree p 0 tr
 end Bst
+
+end TreePredicates
 
 theorem insert_SearchTree (tr : tree) (k v : Int) (h : SearchTree tr) :
     SearchTree (tree_insert k v tr) := IntFacts.insert_SearchTree tr k v h
@@ -164,6 +170,9 @@ theorem delete_Abs (tr : tree) (m : mapping) (k : Int)
     (hst : SearchTree tr) (habs : Abs tr m) :
     Abs (tree_delete k tr) (map_delete k m) :=
   IntFacts.swap_delete_Abs tr m k hst habs
+
+section TreeFacts
+variable [CEnv] [SacArchContext]
 
 theorem store_ptb_LH (p2_fa p_fa p_bro p_gfa k v : Int) (tr : tree)
     (hp : p_fa ≠ NULL) (hk : INT_MIN <= k /\ k <= INT_MAX) :
@@ -310,6 +319,8 @@ theorem store_ptb_store_tree (p2_root p2 p p_fa p_root_fa : Int)
           Intros p_root
           Exists p_root
           entailer!
+
+end TreeFacts
 
 end SimpleC.EE.QCP_demos_LLM.bst_fp_lib
 

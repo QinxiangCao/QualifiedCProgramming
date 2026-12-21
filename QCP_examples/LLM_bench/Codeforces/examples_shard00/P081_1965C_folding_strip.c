@@ -5,15 +5,15 @@
 // #include <stdio.h>
 // #include <stdlib.h>
 /* QCP_INSERT_BEGIN:P081_1965C_folding_strip.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
 */
-/*@ Extern Coq
+/*@ Extern
       (SpecEdges : list Z -> Z -> Prop)
       (FoldPrefixState : list Z -> Z -> Z -> Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (SpecAlternatingEdges : list Z -> Z -> Prop)
       (FoldPrefixAlternatingState : list Z -> Z -> Z -> Z -> Z -> Prop)
 */

@@ -1,34 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.majority_element Require Import majority_element_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.majority_element Require Import majority_element_c_program_spec.
+Import majority_element_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.majority_element.majority_element_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module majorityElement.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as nums), (_ as numsSize)) =>
-  (EX (x: Z) ,
-  “ (IsMajorityElement x l ) ”
-  &&  “ (1 <= numsSize) ”
-  &&  “ (numsSize <= 50000) ”
-  &&  “ (((@Zlength Z) (l)) = numsSize) ”
-  &&  (IntArray.full nums numsSize l )))
-  (fun '((_ as nums), (_ as numsSize)) retval =>
-  (“ (IsMajorityElement retval l ) ”
-  &&  (IntArray.full nums numsSize l )))
-  F.
-End majorityElement.
-End Specs.
-
-Module FnPtrSpec.
-Module majorityElement.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "majorityElement" ) ) Specs.majorityElement.default.
-End majorityElement.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function majorityElement -----*)
 

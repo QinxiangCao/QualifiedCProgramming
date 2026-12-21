@@ -4,13 +4,15 @@ begin
 
 named_theorems array2_char_strategy_goal_vc_proofs "Primary VC proofs"
 
-locale array2_char_strategy_goal_Operations = QCP32BE_Operations 
+locale array2_char_strategy_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation array2_char_strategy1 :: "bool" where
   "array2_char_strategy1 \<equiv>
@@ -24,12 +26,12 @@ abbreviation array2_char_strategy1 :: "bool" where
         ((CharArray2.full (sp) (sn) (sm) (srows))))) |--
       ((TT && (emp **
         ((CharArray2.missing_i (sp) (si) ((0::int)) (sn) (sm) (srows))) **
-        ((CharArray.missing_i ((sp + ((si * sm) * sizeof(CHAR)))) (sj) ((0::int)) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) **
+        ((CharArray.missing_i ((sp + ((si * sm) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char))))) (sj) ((0::int)) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) **
       ((ALL sv::int.
       (TT &&
         (\<lceil>(sv = (Znth (sj) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))) ((0::int)) :: int))\<rceil>\<^sub>p) && (emp)) -*
       (TT && (emp **
-        ((poly_store FET_char (((sp + ((si * sm) * sizeof(CHAR))) + (sj * sizeof(CHAR)))) (sv))))))))))"
+        ((poly_store FET_char (((sp + ((si * sm) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) + (sj * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char))))) (sv))))))))))"
 
 abbreviation array2_char_strategy6 :: "bool" where
   "array2_char_strategy6 \<equiv>
@@ -43,12 +45,12 @@ abbreviation array2_char_strategy6 :: "bool" where
         ((CharArray2.full (sp) (sn) (sm) (srows))))) |--
       ((TT && (emp **
         ((CharArray2.missing_i (sp) (si) ((0::int)) (sn) (sm) (srows))) **
-        ((CharArray.missing_i ((sp + ((si * sm) * sizeof(CHAR)))) (sj) ((0::int)) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) **
+        ((CharArray.missing_i ((sp + ((si * sm) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char))))) (sj) ((0::int)) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) **
       ((ALL sv::int.
       (TT &&
         (\<lceil>(sv = (Znth (sj) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))) ((0::int)) :: int))\<rceil>\<^sub>p) && (emp)) -*
       (TT && (emp **
-        ((poly_store FET_char ((sp + (((si * sm) + sj) * sizeof(CHAR)))) (sv))))))))))"
+        ((poly_store FET_char ((sp + (((si * sm) + sj) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char))))) (sv))))))))))"
 
 abbreviation array2_char_strategy7 :: "bool" where
   "array2_char_strategy7 \<equiv>
@@ -63,12 +65,12 @@ abbreviation array2_char_strategy7 :: "bool" where
         ((CharArray2.full (sp) (sn) (sm) (srows))))) |--
       ((TT && (emp **
         ((CharArray2.missing_i (sp) (si) ((0::int)) (sn) (sm) (srows))) **
-        ((CharArray.missing_i ((sp + (si * (sizeof(CHAR) * sw)))) (sj) ((0::int)) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) **
+        ((CharArray.missing_i ((sp + (si * ((sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)) * sw)))) (sj) ((0::int)) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) **
       ((ALL sv::int.
       (TT &&
         (\<lceil>(sv = (Znth (sj) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))) ((0::int)) :: int))\<rceil>\<^sub>p) && (emp)) -*
       (TT && (emp **
-        ((poly_store FET_char (((sp + (si * (sizeof(CHAR) * sw))) + (sj * sizeof(CHAR)))) (sv))))))))))"
+        ((poly_store FET_char (((sp + (si * ((sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)) * sw))) + (sj * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char))))) (sv))))))))))"
 
 abbreviation array2_char_strategy4 :: "bool" where
   "array2_char_strategy4 \<equiv>
@@ -102,7 +104,7 @@ abbreviation array2_char_strategy2 :: "bool" where
         (\<lceil>(si < sn)\<rceil>\<^sub>p) &&
        (emp **
         ((CharArray2.missing_i (sp) (si) ((0::int)) (sn) (sm) (srows))) **
-        ((CharArray.full ((sp + ((si * sm) * sizeof(CHAR)))) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) |--
+        ((CharArray.full ((sp + ((si * sm) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char))))) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) |--
       ((TT && (emp **
         ((CharArray2.full (sp) (sn) (sm) (srows))))) **
       ((TT && (emp)) -*
@@ -117,7 +119,7 @@ abbreviation array2_char_strategy8 :: "bool" where
         (\<lceil>(sw = sm)\<rceil>\<^sub>p) &&
        (emp **
         ((CharArray2.missing_i (sp) (si) ((0::int)) (sn) (sm) (srows))) **
-        ((CharArray.full ((sp + (si * (sizeof(CHAR) * sw)))) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) |--
+        ((CharArray.full ((sp + (si * ((sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)) * sw)))) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) |--
       ((TT && (emp **
         ((CharArray2.full (sp) (sn) (sm) (srows))))) **
       ((TT && (emp)) -*
@@ -131,7 +133,7 @@ abbreviation array2_char_strategy9 :: "bool" where
         (\<lceil>(si < sn)\<rceil>\<^sub>p) &&
        (emp **
         ((CharArray2.missing_i (sp) (si) ((0::int)) (sn) (sm) (srows))) **
-        ((CharArray.full ((sp + ((si * sm) * sizeof(CHAR)))) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) |--
+        ((CharArray.full ((sp + ((si * sm) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char))))) (sm) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))))) |--
       ((TT && (emp **
         ((CharArray2.full (sp) (sn) (sm) (srows))))) **
       ((TT && (emp)) -*

@@ -1,35 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.integer_divide Require Import integer_divide_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.integer_divide Require Import integer_divide_c_program_spec.
+Import integer_divide_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module divide.
-Definition default : naive_C_Rules.Spec ([i32;  * i32], void)%ctype :=
-  fun F =>
-ALL (original: Z),
-HoareFun ([i32;  * i32], void)%ctype
-  (fun '((_ as n), (_ as p)) =>
-  (“ (n = original) ”
-  &&  “ (1 <= original) ”
-  &&  “ (original <= INT_MAX) ”
-  &&  (IntArray.undef_full p original )))
-  (fun '((_ as n), (_ as p)) (_ : unit) =>
-  (EX (factors: (@list Z)) ,
-  “ (PrimeFactorization original factors ) ”
-  &&  (IntArray.undef_seg p 0 1 )
-  **  (IntArray.seg p 1 (1 + ((@Zlength Z) (factors)) ) factors )
-  **  (IntArray.undef_seg p (1 + ((@Zlength Z) (factors)) ) original )))
-  F.
-End divide.
-End Specs.
-
-Module FnPtrSpec.
-Module divide.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "divide" ) ) Specs.divide.default.
-End divide.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function divide -----*)
 

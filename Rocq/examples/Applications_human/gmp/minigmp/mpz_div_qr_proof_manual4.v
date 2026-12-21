@@ -12,6 +12,8 @@ Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpz_div_qr_proof_manual
 
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpz_div_qr_proof_manual3.
 
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_div_qr_c_program.
+
 (* Proof stage 4. *)
 Set Default Goal Selector "!".
 

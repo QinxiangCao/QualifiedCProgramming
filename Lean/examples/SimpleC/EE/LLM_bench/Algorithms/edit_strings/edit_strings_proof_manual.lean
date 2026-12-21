@@ -5,13 +5,15 @@ set_option maxHeartbeats 800000
 set_option maxRecDepth 8000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.edit_strings.edit_strings_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open edit_strings_goal edit_strings_lib EditStringsProofInternal
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 local macro "finish_entail" : tactic => `(tactic| (
   split_pure_spatial
   · cancel
@@ -43,6 +45,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_1 : max_edit_string_matches_
   unfold max_edit_string_matches_entail_wit_1
   right
   intro s1_l s2_l t1_l t2_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.undef_full_split_to_undef_seg ( &( "cnt21" ) ) n_pre 100000 (by omega))
   sep_apply (intArray.undef_full_split_to_undef_seg ( &( "cnt20" ) ) n_pre 100000 (by omega))
   sep_apply (intArray.undef_full_split_to_undef_seg ( &( "cnt11" ) ) n_pre 100000 (by omega))
@@ -311,6 +314,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_3_1 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_3_1
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt10" ) )) (i) ((replace_Znth ((0 : Int)) (((Znth ((0 : Int) - (0 : Int)) c10_2 (0 : Int)) + 1)) (c10_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -343,6 +347,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_3_2 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_3_2
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt11" ) )) (i) ((replace_Znth ((0 : Int)) (((Znth ((0 : Int) - (0 : Int)) c11_2 (0 : Int)) + 1)) (c11_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -375,6 +380,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_4_1 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_4_1
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.seg_Zlength (( &( "seg1" ) )) ((0 : Int)) ((i + 1)) ((sg1 ++ ((Znth ((i - 1) - (0 : Int)) sg1 (0 : Int)) :: (@List.nil Int)))))
   Intros_p hlength_0
   simp only [Zlength_app,Zlength_cons,Zlength_nil,Int.sub_zero] at hlength_0
@@ -392,6 +398,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_4_2 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_4_2
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.seg_Zlength (( &( "seg1" ) )) ((0 : Int)) ((i + 1)) ((sg1 ++ (i :: (@List.nil Int)))))
   Intros_p hlength_0
   simp only [Zlength_app,Zlength_cons,Zlength_nil,Int.sub_zero] at hlength_0
@@ -409,6 +416,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_4_3 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_4_3
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.seg_Zlength (( &( "seg1" ) )) ((0 : Int)) ((i + 1)) ((sg1 ++ (i :: (@List.nil Int)))))
   Intros_p hlength_0
   simp only [Zlength_app,Zlength_cons,Zlength_nil,Int.sub_zero] at hlength_0
@@ -426,6 +434,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_5_1 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_5_1
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 c10_2 c11_2 c20_2 c21_2 i block1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt10" ) )) (n_pre) ((replace_Znth (block1) (((Znth block1 c10_2 (0 : Int)) + 1)) (c10_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -451,6 +460,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_5_2 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_5_2
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 c10_2 c11_2 c20_2 c21_2 i block1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt11" ) )) (n_pre) ((replace_Znth (block1) (((Znth block1 c11_2 (0 : Int)) + 1)) (c11_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -476,6 +486,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_6_1 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_6_1
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt20" ) )) (n_pre) ((replace_Znth ((0 : Int)) (((Znth (0 : Int) c20_2 (0 : Int)) + 1)) (c20_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -504,6 +515,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_6_2 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_6_2
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt21" ) )) (n_pre) ((replace_Znth ((0 : Int)) (((Znth (0 : Int) c21_2 (0 : Int)) + 1)) (c21_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -532,6 +544,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_7_1 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_7_1
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2 c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.seg_Zlength (( &( "seg2" ) )) ((0 : Int)) ((i + 1)) ((sg2 ++ ((Znth ((i - 1) - (0 : Int)) sg2 (0 : Int)) :: (@List.nil Int)))))
   Intros_p hlength_0
   simp only [Zlength_app,Zlength_cons,Zlength_nil,Int.sub_zero] at hlength_0
@@ -549,6 +562,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_7_2 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_7_2
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2 c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.seg_Zlength (( &( "seg2" ) )) ((0 : Int)) ((i + 1)) ((sg2 ++ (i :: (@List.nil Int)))))
   Intros_p hlength_0
   simp only [Zlength_app,Zlength_cons,Zlength_nil,Int.sub_zero] at hlength_0
@@ -566,6 +580,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_7_3 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_7_3
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2 c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.seg_Zlength (( &( "seg2" ) )) ((0 : Int)) ((i + 1)) ((sg2 ++ (i :: (@List.nil Int)))))
   Intros_p hlength_0
   simp only [Zlength_app,Zlength_cons,Zlength_nil,Int.sub_zero] at hlength_0
@@ -583,6 +598,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_8_1 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_8_1
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 i block2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt20" ) )) (n_pre) ((replace_Znth (block2) (((Znth block2 c20_2 (0 : Int)) + 1)) (c20_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -608,6 +624,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_8_2 : max_edit_string_matche
   unfold max_edit_string_matches_entail_wit_8_2
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 i block2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt21" ) )) (n_pre) ((replace_Znth (block2) (((Znth block2 c21_2 (0 : Int)) + 1)) (c21_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -633,6 +650,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_9 : max_edit_string_matches_
   unfold max_edit_string_matches_entail_wit_9
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (s1_pre) (n_pre) (s1_l))
   Intros_p hlength_0
   prop_apply (intArray.full_Zlength (s2_pre) (n_pre) (s2_l))
@@ -690,6 +708,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_11_1 : max_edit_string_match
   unfold max_edit_string_matches_entail_wit_11_1
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 rest_2 prefix1_2 prefix2_2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt20" ) )) (n_pre) ((replace_Znth (b) (((Znth b c20_2 (0 : Int)) - 1)) (c20_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -733,6 +752,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_11_2 : max_edit_string_match
   unfold max_edit_string_matches_entail_wit_11_2
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 rest_2 prefix1_2 prefix2_2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt21" ) )) (n_pre) ((replace_Znth (b) (((Znth b c21_2 (0 : Int)) - 1)) (c21_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -776,6 +796,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_11_3 : max_edit_string_match
   unfold max_edit_string_matches_entail_wit_11_3
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 rest_2 prefix1_2 prefix2_2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt21" ) )) (n_pre) ((replace_Znth (b) (((Znth b c21_2 (0 : Int)) - 1)) (c21_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -819,6 +840,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_11_4 : max_edit_string_match
   unfold max_edit_string_matches_entail_wit_11_4
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 rest_2 prefix1_2 prefix2_2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt21" ) )) (n_pre) ((replace_Znth (b) (((Znth b c21_2 (0 : Int)) - 1)) (c21_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -862,6 +884,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_11_5 : max_edit_string_match
   unfold max_edit_string_matches_entail_wit_11_5
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 rest_2 prefix1_2 prefix2_2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt21" ) )) (n_pre) ((replace_Znth (b) (((Znth b c21_2 (0 : Int)) - 1)) (c21_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -905,6 +928,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_11_6 : max_edit_string_match
   unfold max_edit_string_matches_entail_wit_11_6
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 rest_2 prefix1_2 prefix2_2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt20" ) )) (n_pre) ((replace_Znth (b) (((Znth b c20_2 (0 : Int)) - 1)) (c20_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -948,6 +972,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_11_7 : max_edit_string_match
   unfold max_edit_string_matches_entail_wit_11_7
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1_2 sg2_2 c10_2 c11_2 c20_2 c21_2 rest_2 prefix1_2 prefix2_2 i ans a b PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "cnt20" ) )) (n_pre) ((replace_Znth (b) (((Znth b c20_2 (0 : Int)) - 1)) (c20_2))))
   Intros_p hlength_0
   simp only [Zlength_replace_Znth] at hlength_0
@@ -991,6 +1016,7 @@ theorem proof_of_max_edit_string_matches_entail_wit_12 : max_edit_string_matches
   unfold max_edit_string_matches_entail_wit_12
   left
   intro s1_l s2_l t1_l t2_l s1_pre s2_pre t1_pre t2_pre n_pre sg1 sg2 c10 c11 c20 c21 rest prefix1 prefix2 i ans PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  letI : CEnv := edit_strings_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (( &( "seg1" ) )) (n_pre) (sg1))
   Intros_p hlength_4
   prop_apply (intArray.full_Zlength (( &( "seg2" ) )) (n_pre) (sg2))

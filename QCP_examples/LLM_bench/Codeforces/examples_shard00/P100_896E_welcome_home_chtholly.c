@@ -191,7 +191,7 @@ static long long apply_op2(int l, int r, int x)
  * quadruples (op[i], ql[i], qr[i], qx[i]). Builds the sqrt decomposition itself,
  * writes one answer per op-2 into out and returns the number of answers. */
 /* QCP_INSERT_BEGIN:P100_896E_welcome_home_chtholly.support */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (Int64Array::full : Z -> Z -> list Z -> Assertion)
       (Int64Array::undef_full : Z -> Z -> Assertion)

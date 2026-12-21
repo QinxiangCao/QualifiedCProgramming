@@ -1,9 +1,24 @@
 import SimpleC.EE.LLM_bench.Algorithms.quicksort_func_ptr.quicksort_goal
-import SimpleC.EE.LLM_bench.Algorithms.quicksort_func_ptr.quicksort_proof_auto
 
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.quicksort_func_ptr.quicksort_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+section
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+local instance : SacContext := SimpleC.EE.LLM_bench.Algorithms.quicksort_func_ptr.quicksort_goal.quicksort_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_partition_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.quicksort_func_ptr.quicksort_goal.partition_safety_wit_12 := by
+  LLM_pre_process (first | omega | decide)
+  intro state hh
+  have hn : n < 2147483648 := hh.1.2.2.1.2.2
+  change i + 1 ≤ 2147483647 ∧ -2147483648 ≤ i + 1
+  omega
+end
 
 theorem proof_of_compare_int_return_wit_1_split_goal_1 : SimpleC.EE.LLM_bench.Algorithms.quicksort_func_ptr.quicksort_goal.compare_int_return_wit_1_split_goal_1 := by
   intro x y hxy hyx

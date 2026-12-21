@@ -4,13 +4,15 @@ begin
 
 named_theorems matrix_chain_multiplication_goal_vc_proofs "Primary VC proofs"
 
-locale matrix_chain_multiplication_goal_Operations = QCP32BE_Operations 
+locale matrix_chain_multiplication_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all")]\<close>
 
@@ -23,11 +25,11 @@ abbreviation matrixChainMinCost_safety_wit_1 :: "bool" where
       ((Zlength dimensions_l) = (matrix_count + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (IntArray.undef_full &(''cost'') (64::int))
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** (IntArray.undef_full (cenv_variable_address qcp_selected_env ''cost'') (64::int))
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -44,14 +46,14 @@ abbreviation matrixChainMinCost_safety_wit_2 :: "bool" where
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       ((Zlength cost_l) = i) \<longrightarrow>
       (Forall ((=) (0::int) :: (int => bool)) cost_l) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.seg &(''cost'') (0::int) i cost_l)
-  ** (IntArray.undef_seg &(''cost'') i (matrix_count * matrix_count))
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((matrix_count * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) i cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') i (matrix_count * matrix_count))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((matrix_count * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (matrix_count * matrix_count))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_3 :: "bool" where
@@ -68,14 +70,14 @@ abbreviation matrixChainMinCost_safety_wit_3 :: "bool" where
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       ((Zlength cost_l) = i) \<longrightarrow>
       (Forall ((=) (0::int) :: (int => bool)) cost_l) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.seg &(''cost'') (0::int) i cost_l)
-  ** (IntArray.undef_seg &(''cost'') i (matrix_count * matrix_count))
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) i cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') i (matrix_count * matrix_count))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_4 :: "bool" where
@@ -92,14 +94,14 @@ abbreviation matrixChainMinCost_safety_wit_4 :: "bool" where
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       ((Zlength cost_l) = i) \<longrightarrow>
       (Forall ((=) (0::int) :: (int => bool)) cost_l) \<longrightarrow>
-      ((  (IntArray.seg &(''cost'') (0::int) (i + 1) (cost_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''cost'') (i + 1) (matrix_count * matrix_count))
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''i'') # INT |-> i)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) (i + 1) (cost_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (i + 1) (matrix_count * matrix_count))
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_5 :: "bool" where
@@ -116,14 +118,14 @@ abbreviation matrixChainMinCost_safety_wit_5 :: "bool" where
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       ((Zlength cost_l) = i) \<longrightarrow>
       (Forall ((=) (0::int) :: (int => bool)) cost_l) \<longrightarrow>
-      ((  (IntArray.seg &(''cost'') (0::int) (i + 1) (cost_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''cost'') (i + 1) (matrix_count * matrix_count))
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''i'') # INT |-> i)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) (i + 1) (cost_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (i + 1) (matrix_count * matrix_count))
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_6 :: "bool" where
@@ -140,14 +142,14 @@ abbreviation matrixChainMinCost_safety_wit_6 :: "bool" where
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       ((Zlength cost_l) = i) \<longrightarrow>
       (Forall ((=) (0::int) :: (int => bool)) cost_l) \<longrightarrow>
-      ((  (&(''chain_length'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
+      ((  ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.seg &(''cost'') (0::int) i cost_l)
-  ** (IntArray.undef_seg &(''cost'') i (matrix_count * matrix_count))
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) i cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') i (matrix_count * matrix_count))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_7 :: "bool" where
@@ -167,14 +169,14 @@ abbreviation matrixChainMinCost_safety_wit_7 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length) \<longrightarrow>
-      ((  (&(''left'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
+      ((  ((cenv_variable_address qcp_selected_env ''left'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_8 :: "bool" where
@@ -195,14 +197,14 @@ abbreviation matrixChainMinCost_safety_wit_8 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + chain_length) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + chain_length) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left + chain_length))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_9 :: "bool" where
@@ -224,15 +226,15 @@ abbreviation matrixChainMinCost_safety_wit_9 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''right'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
+      ((  ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left + chain_length) - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left + chain_length) - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((left + chain_length) - 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_10 :: "bool" where
@@ -254,15 +256,15 @@ abbreviation matrixChainMinCost_safety_wit_10 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''right'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
+      ((  ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + chain_length) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + chain_length) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left + chain_length))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_11 :: "bool" where
@@ -284,15 +286,15 @@ abbreviation matrixChainMinCost_safety_wit_11 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''right'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
+      ((  ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_12 :: "bool" where
@@ -337,15 +339,15 @@ abbreviation matrixChainMinCost_safety_wit_12 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_13 :: "bool" where
@@ -390,15 +392,15 @@ abbreviation matrixChainMinCost_safety_wit_13 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_14 :: "bool" where
@@ -443,15 +445,15 @@ abbreviation matrixChainMinCost_safety_wit_14 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((right + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((right + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (right + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_15 :: "bool" where
@@ -496,15 +498,15 @@ abbreviation matrixChainMinCost_safety_wit_15 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_16 :: "bool" where
@@ -549,15 +551,15 @@ abbreviation matrixChainMinCost_safety_wit_16 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_17 :: "bool" where
@@ -601,16 +603,16 @@ abbreviation matrixChainMinCost_safety_wit_17 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_18 :: "bool" where
@@ -654,16 +656,16 @@ abbreviation matrixChainMinCost_safety_wit_18 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((left + 1) * matrix_count) + right) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((left + 1) * matrix_count) + right) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((left + 1) * matrix_count) + right))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_19 :: "bool" where
@@ -707,16 +709,16 @@ abbreviation matrixChainMinCost_safety_wit_19 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left + 1) * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left + 1) * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((left + 1) * matrix_count))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_20 :: "bool" where
@@ -760,16 +762,16 @@ abbreviation matrixChainMinCost_safety_wit_20 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_21 :: "bool" where
@@ -813,16 +815,16 @@ abbreviation matrixChainMinCost_safety_wit_21 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left * matrix_count) + left) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left * matrix_count) + left) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((left * matrix_count) + left))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_22 :: "bool" where
@@ -866,16 +868,16 @@ abbreviation matrixChainMinCost_safety_wit_22 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left * matrix_count))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_23 :: "bool" where
@@ -919,16 +921,16 @@ abbreviation matrixChainMinCost_safety_wit_23 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_24 :: "bool" where
@@ -973,15 +975,15 @@ abbreviation matrixChainMinCost_safety_wit_24 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_25 :: "bool" where
@@ -1026,15 +1028,15 @@ abbreviation matrixChainMinCost_safety_wit_25 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_26 :: "bool" where
@@ -1078,17 +1080,17 @@ abbreviation matrixChainMinCost_safety_wit_26 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''split'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''split'') # INT |->_)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |-> (((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))))
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> (((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))))
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_27 :: "bool" where
@@ -1132,17 +1134,17 @@ abbreviation matrixChainMinCost_safety_wit_27 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''split'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''split'') # INT |->_)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''best'') # INT |-> (((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))))
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> (((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))))
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_28 :: "bool" where
@@ -1191,17 +1193,17 @@ abbreviation matrixChainMinCost_safety_wit_28 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((Znth ((left * matrix_count) + split) cost_l 0) + (Znth (((split + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (split + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((Znth ((left * matrix_count) + split) cost_l 0) + (Znth (((split + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (split + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((Znth ((left * matrix_count) + split) cost_l 0) + (Znth (((split + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (split + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_29 :: "bool" where
@@ -1250,17 +1252,17 @@ abbreviation matrixChainMinCost_safety_wit_29 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((Znth left dimensions_l 0) * (Znth (split + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((Znth left dimensions_l 0) * (Znth (split + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((Znth left dimensions_l 0) * (Znth (split + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_30 :: "bool" where
@@ -1309,17 +1311,17 @@ abbreviation matrixChainMinCost_safety_wit_30 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((right + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((right + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (right + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_31 :: "bool" where
@@ -1368,17 +1370,17 @@ abbreviation matrixChainMinCost_safety_wit_31 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((Znth left dimensions_l 0) * (Znth (split + 1) dimensions_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((Znth left dimensions_l 0) * (Znth (split + 1) dimensions_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((Znth left dimensions_l 0) * (Znth (split + 1) dimensions_l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_32 :: "bool" where
@@ -1427,17 +1429,17 @@ abbreviation matrixChainMinCost_safety_wit_32 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((split + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((split + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (split + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_33 :: "bool" where
@@ -1485,18 +1487,18 @@ abbreviation matrixChainMinCost_safety_wit_33 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((Znth ((left * matrix_count) + split) cost_l 0) + (Znth (((split + 1) * matrix_count) + right) cost_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((Znth ((left * matrix_count) + split) cost_l 0) + (Znth (((split + 1) * matrix_count) + right) cost_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((Znth ((left * matrix_count) + split) cost_l 0) + (Znth (((split + 1) * matrix_count) + right) cost_l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_34 :: "bool" where
@@ -1544,18 +1546,18 @@ abbreviation matrixChainMinCost_safety_wit_34 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((split + 1) * matrix_count) + right) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((((split + 1) * matrix_count) + right) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((split + 1) * matrix_count) + right))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_35 :: "bool" where
@@ -1603,18 +1605,18 @@ abbreviation matrixChainMinCost_safety_wit_35 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((split + 1) * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((split + 1) * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((split + 1) * matrix_count))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_36 :: "bool" where
@@ -1662,18 +1664,18 @@ abbreviation matrixChainMinCost_safety_wit_36 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((split + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((split + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (split + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_37 :: "bool" where
@@ -1721,18 +1723,18 @@ abbreviation matrixChainMinCost_safety_wit_37 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
+      ((  ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left * matrix_count) + split) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left * matrix_count) + split) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((left * matrix_count) + split))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_38 :: "bool" where
@@ -1780,18 +1782,18 @@ abbreviation matrixChainMinCost_safety_wit_38 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
+      ((  ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left * matrix_count))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_39 :: "bool" where
@@ -1839,18 +1841,18 @@ abbreviation matrixChainMinCost_safety_wit_39 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_40 :: "bool" where
@@ -1899,17 +1901,17 @@ abbreviation matrixChainMinCost_safety_wit_40 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_41 :: "bool" where
@@ -1958,17 +1960,17 @@ abbreviation matrixChainMinCost_safety_wit_41 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''candidate'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_42 :: "bool" where
@@ -2000,17 +2002,17 @@ abbreviation matrixChainMinCost_safety_wit_42 :: "bool" where
       (MatrixChainSplitCandidate dimensions_l cost_l matrix_count left right split candidate) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> candidate)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> candidate)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((split + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((split + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (split + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_43 :: "bool" where
@@ -2042,17 +2044,17 @@ abbreviation matrixChainMinCost_safety_wit_43 :: "bool" where
       (MatrixChainSplitCandidate dimensions_l cost_l matrix_count left right split candidate) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> candidate)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> candidate)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_44 :: "bool" where
@@ -2084,17 +2086,17 @@ abbreviation matrixChainMinCost_safety_wit_44 :: "bool" where
       (MatrixChainSplitCandidate dimensions_l cost_l matrix_count left right split candidate) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((split + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((split + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (split + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_45 :: "bool" where
@@ -2126,17 +2128,17 @@ abbreviation matrixChainMinCost_safety_wit_45 :: "bool" where
       (MatrixChainSplitCandidate dimensions_l cost_l matrix_count left right split candidate) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''split'') # INT |-> split)
-  ** (&(''best'') # INT |-> best)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''split'') # INT |-> split)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_46 :: "bool" where
@@ -2165,16 +2167,16 @@ abbreviation matrixChainMinCost_safety_wit_46 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best) \<longrightarrow>
       (MatrixChainIntervalMinimum dimensions_l left right best) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''best'') # INT |-> best)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left * matrix_count) + right) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(((left * matrix_count) + right) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((left * matrix_count) + right))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_47 :: "bool" where
@@ -2203,16 +2205,16 @@ abbreviation matrixChainMinCost_safety_wit_47 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best) \<longrightarrow>
       (MatrixChainIntervalMinimum dimensions_l left right best) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''best'') # INT |-> best)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''best'') # INT |-> best)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left * matrix_count) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left * matrix_count))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_48 :: "bool" where
@@ -2241,14 +2243,14 @@ abbreviation matrixChainMinCost_safety_wit_48 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best) \<longrightarrow>
       (MatrixChainIntervalMinimum dimensions_l left right best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) (replace_Znth ((left * matrix_count) + right) best cost_l :: (int list)))
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (replace_Znth ((left * matrix_count) + right) best cost_l :: (int list)))
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_49 :: "bool" where
@@ -2277,14 +2279,14 @@ abbreviation matrixChainMinCost_safety_wit_49 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best) \<longrightarrow>
       (MatrixChainIntervalMinimum dimensions_l left right best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) (replace_Znth ((left * matrix_count) + right) best cost_l :: (int list)))
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
-  ** (&(''left'') # INT |-> left)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (replace_Znth ((left * matrix_count) + right) best cost_l :: (int list)))
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_50 :: "bool" where
@@ -2306,13 +2308,13 @@ abbreviation matrixChainMinCost_safety_wit_50 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((chain_length + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((chain_length + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (chain_length + 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_51 :: "bool" where
@@ -2334,13 +2336,13 @@ abbreviation matrixChainMinCost_safety_wit_51 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
-  ** (&(''chain_length'') # INT |-> chain_length)
+      ((  ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''chain_length'') # INT |-> chain_length)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_52 :: "bool" where
@@ -2360,13 +2362,13 @@ abbreviation matrixChainMinCost_safety_wit_52 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length) \<longrightarrow>
-      ((  (&(''result'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
+      ((  ((cenv_variable_address qcp_selected_env ''result'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((matrix_count - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>((matrix_count - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (matrix_count - 1))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_safety_wit_53 :: "bool" where
@@ -2386,13 +2388,13 @@ abbreviation matrixChainMinCost_safety_wit_53 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length) \<longrightarrow>
-      ((  (&(''result'') # INT |->_)
-  ** (&(''dimensions'') # PTR |-> dimensions)
-  ** (&(''matrix_count'') # INT |-> matrix_count)
-  ** (&(''width'') # INT |-> matrix_count)
+      ((  ((cenv_variable_address qcp_selected_env ''result'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dimensions'') # PTR |-> dimensions)
+  ** ((cenv_variable_address qcp_selected_env ''matrix_count'') # INT |-> matrix_count)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_entail_wit_1 :: "bool" where
@@ -2405,7 +2407,7 @@ abbreviation matrixChainMinCost_entail_wit_1 :: "bool" where
       ((Zlength dimensions_l) = (matrix_count + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''cost'') (64::int))
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''cost'') (64::int))
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)) |-- (  EX cost_l::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
@@ -2418,9 +2420,9 @@ abbreviation matrixChainMinCost_entail_wit_1 :: "bool" where
   \<lceil>((Zlength cost_l) = 0)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((=) (0::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.seg &(''cost'') (0::int) (0::int) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (0::int) (matrix_count * matrix_count))
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) (0::int) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) (matrix_count * matrix_count))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int).
       ((1 <= matrix_count) \<longrightarrow>
@@ -2429,10 +2431,10 @@ abbreviation matrixChainMinCost_entail_wit_1 :: "bool" where
       ((Zlength dimensions_l) = (matrix_count + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''cost'') (64::int))) |-- (  \<lceil>(Forall ((=) (0::int) :: (int => bool)) ([] :: int list))\<rceil>\<^sub>p &&
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''cost'') (64::int))) |-- (  \<lceil>(Forall ((=) (0::int) :: (int => bool)) ([] :: int list))\<rceil>\<^sub>p &&
   \<lceil>((Zlength ([] :: int list)) = 0)\<rceil>\<^sub>p
-  &&  (IntArray.undef_seg &(''cost'') (0::int) (matrix_count * matrix_count))
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int)))))))"
+  &&  (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) (matrix_count * matrix_count))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int)))))))"
 
 abbreviation matrixChainMinCost_entail_wit_1_split_goal_1 :: "bool" where
   "matrixChainMinCost_entail_wit_1_split_goal_1 \<equiv>
@@ -2443,7 +2445,7 @@ abbreviation matrixChainMinCost_entail_wit_1_split_goal_1 :: "bool" where
       ((Zlength dimensions_l) = (matrix_count + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''cost'') (64::int))) |-- (  \<lceil>(Forall ((=) (0::int) :: (int => bool)) ([] :: int list))\<rceil>\<^sub>p))))"
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''cost'') (64::int))) |-- (  \<lceil>(Forall ((=) (0::int) :: (int => bool)) ([] :: int list))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_entail_wit_1_split_goal_2 :: "bool" where
   "matrixChainMinCost_entail_wit_1_split_goal_2 \<equiv>
@@ -2454,7 +2456,7 @@ abbreviation matrixChainMinCost_entail_wit_1_split_goal_2 :: "bool" where
       ((Zlength dimensions_l) = (matrix_count + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''cost'') (64::int))) |-- (  \<lceil>((Zlength ([] :: int list)) = 0)\<rceil>\<^sub>p))))"
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''cost'') (64::int))) |-- (  \<lceil>((Zlength ([] :: int list)) = 0)\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_entail_wit_1_split_goal_spatial :: "bool" where
   "matrixChainMinCost_entail_wit_1_split_goal_spatial \<equiv>
@@ -2465,8 +2467,8 @@ abbreviation matrixChainMinCost_entail_wit_1_split_goal_spatial :: "bool" where
       ((Zlength dimensions_l) = (matrix_count + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''cost'') (64::int))) |-- (  (IntArray.undef_seg &(''cost'') (0::int) (matrix_count * matrix_count))
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''cost'') (64::int))) |-- (  (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) (matrix_count * matrix_count))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_entail_wit_2 :: "bool" where
   "matrixChainMinCost_entail_wit_2 \<equiv>
@@ -2483,10 +2485,10 @@ abbreviation matrixChainMinCost_entail_wit_2 :: "bool" where
       (Forall ((>=) (100::int) :: (int => bool)) dimensions_l) \<longrightarrow>
       ((Zlength cost_l) = i) \<longrightarrow>
       (Forall ((=) (0::int) :: (int => bool)) cost_l) \<longrightarrow>
-      ((  (IntArray.seg &(''cost'') (0::int) (i + 1) (cost_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''cost'') (i + 1) (matrix_count * matrix_count))
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) (i + 1) (cost_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (i + 1) (matrix_count * matrix_count))
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>((Zlength dimensions_l) = (matrix_count + 1))\<rceil>\<^sub>p &&
@@ -2498,9 +2500,9 @@ abbreviation matrixChainMinCost_entail_wit_2 :: "bool" where
   \<lceil>((Zlength cost_l_2) = (i + 1))\<rceil>\<^sub>p &&
   \<lceil>(Forall ((=) (0::int) :: (int => bool)) cost_l_2)\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.seg &(''cost'') (0::int) (i + 1) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (i + 1) (matrix_count * matrix_count))
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) (i + 1) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (i + 1) (matrix_count * matrix_count))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (i::int).
       ((i < (matrix_count * matrix_count)) \<longrightarrow>
@@ -2566,9 +2568,9 @@ abbreviation matrixChainMinCost_entail_wit_3 :: "bool" where
       ((Zlength cost_l) = i) \<longrightarrow>
       (Forall ((=) (0::int) :: (int => bool)) cost_l) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.seg &(''cost'') (0::int) i cost_l)
-  ** (IntArray.undef_seg &(''cost'') i (matrix_count * matrix_count))
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) i cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') i (matrix_count * matrix_count))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>((Zlength dimensions_l) = (matrix_count + 1))\<rceil>\<^sub>p &&
@@ -2583,8 +2585,8 @@ abbreviation matrixChainMinCost_entail_wit_3 :: "bool" where
   \<lceil>((1::int) <= 2)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLengthsComplete dimensions_l cost_l_2 matrix_count (2::int))\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (i::int).
       ((i >= (matrix_count * matrix_count)) \<longrightarrow>
@@ -2670,8 +2672,8 @@ abbreviation matrixChainMinCost_entail_wit_4 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>((Zlength dimensions_l) = (matrix_count + 1))\<rceil>\<^sub>p &&
@@ -2688,8 +2690,8 @@ abbreviation matrixChainMinCost_entail_wit_4 :: "bool" where
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLeftComplete dimensions_l cost_l_2 matrix_count chain_length (0::int))\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int).
       ((chain_length <= matrix_count) \<longrightarrow>
@@ -2749,8 +2751,8 @@ abbreviation matrixChainMinCost_entail_wit_5 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
@@ -2790,8 +2792,8 @@ abbreviation matrixChainMinCost_entail_wit_5 :: "bool" where
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLeftComplete dimensions_l cost_l_2 matrix_count chain_length left)\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int) (left::int).
       (((left + chain_length) <= matrix_count) \<longrightarrow>
@@ -3119,8 +3121,8 @@ abbreviation matrixChainMinCost_entail_wit_6 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
@@ -3144,8 +3146,8 @@ abbreviation matrixChainMinCost_entail_wit_6 :: "bool" where
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count matrix_count chain_length left (left + 1) (((Znth ((left * matrix_count) + left) cost_l 0) + (Znth (((left + 1) * matrix_count) + right) cost_l 0)) + (((Znth left dimensions_l 0) * (Znth (left + 1) dimensions_l 0)) * (Znth (right + 1) dimensions_l 0))))\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int) (left::int) (right::int).
       ((1 <= matrix_count) \<longrightarrow>
@@ -3304,8 +3306,8 @@ abbreviation matrixChainMinCost_entail_wit_7 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
@@ -3349,8 +3351,8 @@ abbreviation matrixChainMinCost_entail_wit_7 :: "bool" where
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count matrix_count chain_length left split best)\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int) (left::int) (right::int) (split::int) (best::int).
       ((split < right) \<longrightarrow>
@@ -3773,8 +3775,8 @@ abbreviation matrixChainMinCost_entail_wit_8 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
@@ -3801,8 +3803,8 @@ abbreviation matrixChainMinCost_entail_wit_8 :: "bool" where
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count matrix_count chain_length left split best)\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int) (left::int) (right::int) (split::int) (best::int).
       ((1 <= matrix_count) \<longrightarrow>
@@ -3976,8 +3978,8 @@ abbreviation matrixChainMinCost_entail_wit_9_1 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
@@ -4001,8 +4003,8 @@ abbreviation matrixChainMinCost_entail_wit_9_1 :: "bool" where
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count matrix_count chain_length left (split + 1) candidate)\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int) (left::int) (right::int) (split::int) (best::int) (candidate::int).
       ((candidate < best) \<longrightarrow>
@@ -4096,8 +4098,8 @@ abbreviation matrixChainMinCost_entail_wit_9_2 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
@@ -4121,8 +4123,8 @@ abbreviation matrixChainMinCost_entail_wit_9_2 :: "bool" where
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count matrix_count chain_length left (split + 1) best)\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int) (left::int) (right::int) (split::int) (best::int) (candidate::int).
       ((candidate >= best) \<longrightarrow>
@@ -4213,8 +4215,8 @@ abbreviation matrixChainMinCost_entail_wit_10 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
@@ -4239,8 +4241,8 @@ abbreviation matrixChainMinCost_entail_wit_10 :: "bool" where
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l_2 matrix_count matrix_count chain_length left right best)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainIntervalMinimum dimensions_l left right best)\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int) (left::int) (right::int) (split::int) (best::int).
       ((split >= right) \<longrightarrow>
@@ -4382,9 +4384,9 @@ abbreviation matrixChainMinCost_entail_wit_11 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best) \<longrightarrow>
       (MatrixChainIntervalMinimum dimensions_l left right best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) (replace_Znth ((left * matrix_count) + right) best cost_l :: (int list)))
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (replace_Znth ((left * matrix_count) + right) best cost_l :: (int list)))
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>((Zlength dimensions_l) = (matrix_count + 1))\<rceil>\<^sub>p &&
@@ -4401,8 +4403,8 @@ abbreviation matrixChainMinCost_entail_wit_11 :: "bool" where
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLeftComplete dimensions_l cost_l_2 matrix_count chain_length (left + 1))\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int) (left::int) (right::int) (best::int).
       ((1 <= matrix_count) \<longrightarrow>
@@ -4567,8 +4569,8 @@ abbreviation matrixChainMinCost_entail_wit_12 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  EX cost_l_2::(int list).
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>((Zlength dimensions_l) = (matrix_count + 1))\<rceil>\<^sub>p &&
@@ -4583,8 +4585,8 @@ abbreviation matrixChainMinCost_entail_wit_12 :: "bool" where
   \<lceil>(1 <= (chain_length + 1))\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLengthsComplete dimensions_l cost_l_2 matrix_count (chain_length + 1))\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l_2)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int) (left::int).
       (((left + chain_length) > matrix_count) \<longrightarrow>
@@ -4645,13 +4647,13 @@ abbreviation matrixChainMinCost_entail_wit_13 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (&(''width'') # INT |-> matrix_count)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> matrix_count)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(MatrixChainOptimalCost dimensions_l matrix_count (Znth (matrix_count - 1) cost_l 0))\<rceil>\<^sub>p
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(MatrixChainOptimalCost dimensions_l matrix_count (Znth (matrix_count - 1) cost_l 0))\<rceil>\<^sub>p
   &&  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_full &(''cost'') (64::int))
-  ** (&(''width'') # INT |->_)))))) \<or>
+  ** (IntArray.undef_full (cenv_variable_address qcp_selected_env ''cost'') (64::int))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |->_)))))) \<or>
 (
 (\<forall> (dimensions_l::(int list)) (matrix_count::int) (cost_l::(int list)) (chain_length::int).
       ((chain_length > matrix_count) \<longrightarrow>
@@ -4668,9 +4670,9 @@ abbreviation matrixChainMinCost_entail_wit_13 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(MatrixChainOptimalCost dimensions_l matrix_count (Znth (matrix_count - 1) cost_l 0))\<rceil>\<^sub>p
-  &&  (IntArray.undef_full &(''cost'') (64::int)))))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(MatrixChainOptimalCost dimensions_l matrix_count (Znth (matrix_count - 1) cost_l 0))\<rceil>\<^sub>p
+  &&  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''cost'') (64::int)))))))"
 
 abbreviation matrixChainMinCost_entail_wit_13_split_goal_1 :: "bool" where
   "matrixChainMinCost_entail_wit_13_split_goal_1 \<equiv>
@@ -4689,8 +4691,8 @@ abbreviation matrixChainMinCost_entail_wit_13_split_goal_1 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(MatrixChainOptimalCost dimensions_l matrix_count (Znth (matrix_count - 1) cost_l 0))\<rceil>\<^sub>p))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(MatrixChainOptimalCost dimensions_l matrix_count (Znth (matrix_count - 1) cost_l 0))\<rceil>\<^sub>p))))"
 
 abbreviation matrixChainMinCost_entail_wit_13_split_goal_spatial :: "bool" where
   "matrixChainMinCost_entail_wit_13_split_goal_spatial \<equiv>
@@ -4709,8 +4711,8 @@ abbreviation matrixChainMinCost_entail_wit_13_split_goal_spatial :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  (IntArray.undef_full &(''cost'') (64::int))))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''cost'') (64::int))))))"
 
 abbreviation matrixChainMinCost_return_wit_1 :: "bool" where
   "matrixChainMinCost_return_wit_1 \<equiv>
@@ -4734,9 +4736,9 @@ abbreviation matrixChainMinCost_partial_solve_wit_1 :: "bool" where
       ((Zlength cost_l) = i) \<longrightarrow>
       (Forall ((=) (0::int) :: (int => bool)) cost_l) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.seg &(''cost'') (0::int) i cost_l)
-  ** (IntArray.undef_seg &(''cost'') i (matrix_count * matrix_count))
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(i < (matrix_count * matrix_count))\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) i cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') i (matrix_count * matrix_count))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(i < (matrix_count * matrix_count))\<rceil>\<^sub>p &&
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>((Zlength dimensions_l) = (matrix_count + 1))\<rceil>\<^sub>p &&
@@ -4747,11 +4749,11 @@ abbreviation matrixChainMinCost_partial_solve_wit_1 :: "bool" where
   \<lceil>(Forall ((>=) (100::int) :: (int => bool)) dimensions_l)\<rceil>\<^sub>p &&
   \<lceil>((Zlength cost_l) = i)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((=) (0::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p
-  &&  ((&(''cost'') + (i * sizeof(INT))) # INT |->_)
-  ** (IntArray.undef_seg &(''cost'') (i + 1) (matrix_count * matrix_count))
+  &&  (((cenv_variable_address qcp_selected_env ''cost'') + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (i + 1) (matrix_count * matrix_count))
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.seg &(''cost'') (0::int) i cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''cost'') (0::int) i cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_2 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_2 \<equiv>
@@ -4795,8 +4797,8 @@ abbreviation matrixChainMinCost_partial_solve_wit_2 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -4834,10 +4836,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_2 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left)\<rceil>\<^sub>p
-  &&  ((&(''cost'') + (((left * matrix_count) + left) * sizeof(INT))) # INT |-> (Znth ((left * matrix_count) + left) cost_l 0))
-  ** (IntArray.missing_i &(''cost'') ((left * matrix_count) + left) (0::int) (matrix_count * matrix_count) cost_l)
+  &&  (((cenv_variable_address qcp_selected_env ''cost'') + (((left * matrix_count) + left) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth ((left * matrix_count) + left) cost_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''cost'') ((left * matrix_count) + left) (0::int) (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_3 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_3 \<equiv>
@@ -4880,9 +4882,9 @@ abbreviation matrixChainMinCost_partial_solve_wit_3 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -4920,10 +4922,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_3 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left)\<rceil>\<^sub>p
-  &&  ((&(''cost'') + ((((left + 1) * matrix_count) + right) * sizeof(INT))) # INT |-> (Znth (((left + 1) * matrix_count) + right) cost_l 0))
-  ** (IntArray.missing_i &(''cost'') (((left + 1) * matrix_count) + right) (0::int) (matrix_count * matrix_count) cost_l)
+  &&  (((cenv_variable_address qcp_selected_env ''cost'') + ((((left + 1) * matrix_count) + right) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (((left + 1) * matrix_count) + right) cost_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''cost'') (((left + 1) * matrix_count) + right) (0::int) (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_4 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_4 \<equiv>
@@ -4966,9 +4968,9 @@ abbreviation matrixChainMinCost_partial_solve_wit_4 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -5006,10 +5008,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_4 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left)\<rceil>\<^sub>p
-  &&  ((dimensions + (left * sizeof(INT))) # INT |-> (Znth left dimensions_l 0))
+  &&  ((dimensions + (left * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth left dimensions_l 0))
   ** (IntArray.missing_i dimensions left (0::int) (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_5 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_5 \<equiv>
@@ -5053,8 +5055,8 @@ abbreviation matrixChainMinCost_partial_solve_wit_5 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -5092,10 +5094,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_5 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left)\<rceil>\<^sub>p
-  &&  ((dimensions + ((left + 1) * sizeof(INT))) # INT |-> (Znth (left + 1) dimensions_l 0))
+  &&  ((dimensions + ((left + 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (left + 1) dimensions_l 0))
   ** (IntArray.missing_i dimensions (left + 1) (0::int) (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_6 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_6 \<equiv>
@@ -5139,8 +5141,8 @@ abbreviation matrixChainMinCost_partial_solve_wit_6 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -5178,10 +5180,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_6 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLeftComplete dimensions_l cost_l matrix_count chain_length left)\<rceil>\<^sub>p
-  &&  ((dimensions + ((right + 1) * sizeof(INT))) # INT |-> (Znth (right + 1) dimensions_l 0))
+  &&  ((dimensions + ((right + 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (right + 1) dimensions_l 0))
   ** (IntArray.missing_i dimensions (right + 1) (0::int) (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_7 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_7 \<equiv>
@@ -5229,8 +5231,8 @@ abbreviation matrixChainMinCost_partial_solve_wit_7 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -5272,10 +5274,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_7 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best)\<rceil>\<^sub>p
-  &&  ((&(''cost'') + (((left * matrix_count) + split) * sizeof(INT))) # INT |-> (Znth ((left * matrix_count) + split) cost_l 0))
-  ** (IntArray.missing_i &(''cost'') ((left * matrix_count) + split) (0::int) (matrix_count * matrix_count) cost_l)
+  &&  (((cenv_variable_address qcp_selected_env ''cost'') + (((left * matrix_count) + split) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth ((left * matrix_count) + split) cost_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''cost'') ((left * matrix_count) + split) (0::int) (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_8 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_8 \<equiv>
@@ -5322,9 +5324,9 @@ abbreviation matrixChainMinCost_partial_solve_wit_8 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -5366,10 +5368,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_8 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best)\<rceil>\<^sub>p
-  &&  ((&(''cost'') + ((((split + 1) * matrix_count) + right) * sizeof(INT))) # INT |-> (Znth (((split + 1) * matrix_count) + right) cost_l 0))
-  ** (IntArray.missing_i &(''cost'') (((split + 1) * matrix_count) + right) (0::int) (matrix_count * matrix_count) cost_l)
+  &&  (((cenv_variable_address qcp_selected_env ''cost'') + ((((split + 1) * matrix_count) + right) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (((split + 1) * matrix_count) + right) cost_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''cost'') (((split + 1) * matrix_count) + right) (0::int) (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_9 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_9 \<equiv>
@@ -5416,9 +5418,9 @@ abbreviation matrixChainMinCost_partial_solve_wit_9 :: "bool" where
       (Forall ((>=) (7000000::int) :: (int => bool)) cost_l) \<longrightarrow>
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
-      ((  (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -5460,10 +5462,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_9 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best)\<rceil>\<^sub>p
-  &&  ((dimensions + (left * sizeof(INT))) # INT |-> (Znth left dimensions_l 0))
+  &&  ((dimensions + (left * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth left dimensions_l 0))
   ** (IntArray.missing_i dimensions left (0::int) (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_10 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_10 \<equiv>
@@ -5511,8 +5513,8 @@ abbreviation matrixChainMinCost_partial_solve_wit_10 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -5554,10 +5556,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_10 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best)\<rceil>\<^sub>p
-  &&  ((dimensions + ((split + 1) * sizeof(INT))) # INT |-> (Znth (split + 1) dimensions_l 0))
+  &&  ((dimensions + ((split + 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (split + 1) dimensions_l 0))
   ** (IntArray.missing_i dimensions (split + 1) (0::int) (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_11 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_11 \<equiv>
@@ -5605,8 +5607,8 @@ abbreviation matrixChainMinCost_partial_solve_wit_11 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -5648,10 +5650,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_11 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left split best)\<rceil>\<^sub>p
-  &&  ((dimensions + ((right + 1) * sizeof(INT))) # INT |-> (Znth (right + 1) dimensions_l 0))
+  &&  ((dimensions + ((right + 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (right + 1) dimensions_l 0))
   ** (IntArray.missing_i dimensions (right + 1) (0::int) (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_12 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_12 \<equiv>
@@ -5680,8 +5682,8 @@ abbreviation matrixChainMinCost_partial_solve_wit_12 :: "bool" where
       (MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best) \<longrightarrow>
       (MatrixChainIntervalMinimum dimensions_l left right best) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>(2 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(chain_length <= matrix_count)\<rceil>\<^sub>p &&
@@ -5704,10 +5706,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_12 :: "bool" where
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainSplitMinimum dimensions_l cost_l matrix_count matrix_count chain_length left right best)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainIntervalMinimum dimensions_l left right best)\<rceil>\<^sub>p
-  &&  ((&(''cost'') + (((left * matrix_count) + right) * sizeof(INT))) # INT |->_)
-  ** (IntArray.missing_i &(''cost'') ((left * matrix_count) + right) (0::int) (matrix_count * matrix_count) cost_l)
+  &&  (((cenv_variable_address qcp_selected_env ''cost'') + (((left * matrix_count) + right) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''cost'') ((left * matrix_count) + right) (0::int) (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 abbreviation matrixChainMinCost_partial_solve_wit_13 :: "bool" where
   "matrixChainMinCost_partial_solve_wit_13 \<equiv>
@@ -5727,8 +5729,8 @@ abbreviation matrixChainMinCost_partial_solve_wit_13 :: "bool" where
       (1 <= chain_length) \<longrightarrow>
       (MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length) \<longrightarrow>
       ((  (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.full &(''cost'') (matrix_count * matrix_count) cost_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(chain_length > matrix_count)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) cost_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))) |-- (  \<lceil>(chain_length > matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(1 <= matrix_count)\<rceil>\<^sub>p &&
   \<lceil>(matrix_count <= 8)\<rceil>\<^sub>p &&
   \<lceil>((Zlength dimensions_l) = (matrix_count + 1))\<rceil>\<^sub>p &&
@@ -5742,10 +5744,10 @@ abbreviation matrixChainMinCost_partial_solve_wit_13 :: "bool" where
   \<lceil>(Forall ((>=) (7000000::int) :: (int => bool)) cost_l)\<rceil>\<^sub>p &&
   \<lceil>(1 <= chain_length)\<rceil>\<^sub>p &&
   \<lceil>(MatrixChainLengthsComplete dimensions_l cost_l matrix_count chain_length)\<rceil>\<^sub>p
-  &&  ((&(''cost'') + ((matrix_count - 1) * sizeof(INT))) # INT |-> (Znth (matrix_count - 1) cost_l 0))
-  ** (IntArray.missing_i &(''cost'') (matrix_count - 1) (0::int) (matrix_count * matrix_count) cost_l)
+  &&  (((cenv_variable_address qcp_selected_env ''cost'') + ((matrix_count - 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (matrix_count - 1) cost_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''cost'') (matrix_count - 1) (0::int) (matrix_count * matrix_count) cost_l)
   ** (IntArray.full dimensions (matrix_count + 1) dimensions_l)
-  ** (IntArray.undef_seg &(''cost'') (matrix_count * matrix_count) (64::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''cost'') (matrix_count * matrix_count) (64::int))))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["IntArray.missing_i", "MatrixChainOptimalCost", "replace_Znth", "MatrixChainIntervalMinimum", "MatrixChainSplitCandidate", "MatrixChainSplitMinimum", "MatrixChainLeftComplete", "MatrixChainLengthsComplete", "IntArray.undef_seg", "IntArray.seg", "(=)", "IntArray.full", "IntArray.undef_full", "(>=)", "(<=)", "List.list_all", "Zlength"]\<close>
 

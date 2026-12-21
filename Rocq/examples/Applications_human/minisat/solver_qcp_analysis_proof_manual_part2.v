@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -65,9 +66,9 @@ Proof.  LLM_pre_process ltac:(lia || int_auto).
   cbv [solver_analyze_frame_cells].
   Intros asg.
   assert (Hbinary_nonneg_keep :
-    (&(s # "solver_t" ->ₛ "binary")) # Ptr |-> ms_binary Mdone |--
+    (&(s # struct "solver_t" ->ₛ "binary")) # Ptr |-> ms_binary Mdone |--
       “ 0 <= ms_binary Mdone ” &&
-      (&(s # "solver_t" ->ₛ "binary")) # Ptr |-> ms_binary Mdone).
+      (&(s # struct "solver_t" ->ₛ "binary")) # Ptr |-> ms_binary Mdone).
   { unfold store_ptr, valid_ptr_value. unfold_arch. (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]). }
   sep_apply Hbinary_nonneg_keep.
   Intros_p Hbinary_nonneg.
@@ -81,10 +82,10 @@ Proof.  LLM_pre_process ltac:(lia || int_auto).
   set (AA := activity_state c is_learnt2 (Zlength clause_words2)).
   set (AS := IntArray.seg lits 0 (Zlength clause_words2) clause_words2).
   set (AR := analysis_clause_remainder Mdone c is_learnt2 clause_words2).
-  set (ST := stats_analyze_frame &(s # "solver_t" ->ₛ "stats") (ms_stats Mdone)).
-  set (SM := &(s # "solver_t" ->ₛ "stats" .ₛ "max_literals")
+  set (ST := stats_analyze_frame &(s # struct "solver_t" ->ₛ "stats") (ms_stats Mdone)).
+  set (SM := &(s # struct "solver_t" ->ₛ "stats" .ₛ "max_literals")
     # UInt64 |-> stats_max_literals (ms_stats Mdone)).
-  set (SO := &(s # "solver_t" ->ₛ "stats" .ₛ "tot_literals")
+  set (SO := &(s # struct "solver_t" ->ₛ "stats" .ₛ "tot_literals")
     # UInt64 |-> stats_tot_literals (ms_stats Mdone)).
   assert (Hfocus_atoms : AH ** AA ** AS ** AR |--
     clause_db_rep (ms_prob Mdone) **
@@ -92,7 +93,7 @@ Proof.  LLM_pre_process ltac:(lia || int_auto).
     binary_scratch_rep (ms_binary Mdone) (ms_binary_lits Mdone))
     by exact Hfocus_close.
   assert (Hstats_atoms : ST ** SM ** SO |--
-    stats_rep &(s # "solver_t" ->ₛ "stats") (ms_stats Mdone))
+    stats_rep &(s # struct "solver_t" ->ₛ "stats") (ms_stats Mdone))
     by exact Hstats_close.
   lazymatch goal with
   | |- ?P |-- _ =>
@@ -151,7 +152,7 @@ Proof.
   prop_rewrite (store_int_range (&("l")) l).
   prop_rewrite (store_uint_range (&("minl")) minl).
   prop_rewrite (store_int_range (&("top")) top).
-  prop_rewrite (store_int_range (&(s # "solver_t" ->ₛ "size")) lrm_n).
+  prop_rewrite (store_int_range (&(s # struct "solver_t" ->ₛ "size")) lrm_n).
   Intros.
   replace (i - 0) with i in * by lia.
   split_pure_spatial.
@@ -426,7 +427,7 @@ Lemma proof_of_solver_lit_removable_safety_wit_8 : solver_lit_removable_safety_w
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply (Veci.rep_ptr_bounds
-    (&((s) # "solver_t" ->ₛ "stack")) p stack_now).
+    (&((s) # struct "solver_t" ->ₛ "stack")) p stack_now).
   Intros.
   split_pures.
   all: dump_pre_spatial; lia.
@@ -726,7 +727,8 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_59_learnt : solver_analyze_safety_wit_59_learnt.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_analyze_safety_wit_46_learnt : solver_analyze_safety_wit_46_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures.
@@ -734,9 +736,11 @@ Proof.
    msat_analyze_bound_scan_index_by_nodup anz_n Ccur j Hinv clause_words2.
  - dump_pre_spatial. lia.
 Qed.
+*)
 
 
-Lemma proof_of_solver_analyze_safety_wit_89 : solver_analyze_safety_wit_89.
+(* Retired VC; the current solver_analyze_safety_wit_65_learnt is in the generated auto proof.
+Lemma proof_of_solver_analyze_safety_wit_65 : solver_analyze_safety_wit_65.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   assert (Hmask :
@@ -757,6 +761,7 @@ Proof.
     split; lia. }
   msat_manual_entailer_with ltac:(lia).
 Qed.
+*)
 
 
 Lemma proof_of_solver_analyze_which_implies_wit_18 : solver_analyze_which_implies_wit_18.
@@ -849,14 +854,14 @@ Proof.
     rewrite Hvec.
     cancel.
     set (P8 :=
-      &(s # "solver_t" ->ₛ "wlists") # Ptr |-> anz_wl **
-      &(s # "solver_t" ->ₛ "activity") # Ptr |-> act **
-      &(s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
-      &(s # "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
-      &(s # "solver_t" ->ₛ "reasons") # Ptr |-> reasons **
-      &(s # "solver_t" ->ₛ "trail") # Ptr |-> trail **
-      &(s # "solver_t" ->ₛ "binary") # Ptr |-> ms_binary Mmin_done **
-      &(s # "solver_t" ->ₛ "tags") # Ptr |-> tags).
+      &(s # struct "solver_t" ->ₛ "wlists") # Ptr |-> anz_wl **
+      &(s # struct "solver_t" ->ₛ "activity") # Ptr |-> act **
+      &(s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+      &(s # struct "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
+      &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> reasons **
+      &(s # struct "solver_t" ->ₛ "trail") # Ptr |-> trail **
+      &(s # struct "solver_t" ->ₛ "binary") # Ptr |-> ms_binary Mmin_done **
+      &(s # struct "solver_t" ->ₛ "tags") # Ptr |-> tags).
     set (A0tail :=
       PtrArray.seg reasons 0 (ms_size Mmin_done)
         (ms_reason_words Mmin_done) **
@@ -873,7 +878,7 @@ Proof.
       IntArray.undef_seg opos (ms_size Mmin_done) (ms_cap Mmin_done) **
       A0tail).
     set (L0 :=
-      &(s # "solver_t" ->ₛ "levels") # Ptr |-> levels **
+      &(s # struct "solver_t" ->ₛ "levels") # Ptr |-> levels **
       IntArray.seg levels 0 (ms_size Mmin_done)
         (mt_levels (ms_core Mmin_done)) **
       IntArray.undef_seg levels (ms_size Mmin_done) (ms_cap Mmin_done)).
@@ -889,15 +894,6 @@ Proof.
     { unfold stats_upd.
       exact (proj2 (proj2 (stats_pair_update_slots (ms_stats Mmin_done)
         max_lits tot_lits Hstats_len))). }
-    set (stats_ptr := &(s # "solver_t" ->ₛ "stats")).
-    assert (Hmax_addr :
-        &(s # "solver_t" ->ₛ "stats" .ₛ "max_literals") =
-        &(stats_ptr # "stats_t" ->ₛ "max_literals"))
-      by (unfold stats_ptr; csimpl; reflexivity).
-    assert (Htot_addr :
-        &(s # "solver_t" ->ₛ "stats" .ₛ "tot_literals") =
-        &(stats_ptr # "stats_t" ->ₛ "tot_literals"))
-      by (unfold stats_ptr; csimpl; reflexivity).
     unfold stats_rep, stats_analyze_frame, stats_starts, stats_decisions, stats_propagations, stats_inspects,
       stats_conflicts, stats_clauses, stats_clauses_literals, stats_learnts,
       stats_learnts_literals, stats_max_literals, stats_tot_literals.
@@ -907,12 +903,10 @@ Proof.
     msat_cancel_sound.
 
     rewrite Htrail.
-    rewrite Hmax_addr, Htot_addr.
     unfold P8, A0, A0tail, L0, solver_ptrs_rep,
       solver_var_arrays_rep.
     unfold DoubleArray.seg, IntArray.seg, PtrArray.seg, CharArray.seg.
-    unfold StoreDoubleAsElement.storeA, StoreIntAsElement.storeA,
-      StorePtrAsElement.storeA, StoreCharAsElement.storeA.
+
     unfold store_double.
     unfold bits_of_double_value.
     cbn.
@@ -987,6 +981,95 @@ Proof.
       lrm_n M0 v c Cnext H_removable_reason_focus H_is_tag) as Hrange;
     destruct Hrange as [Hlo Hhi];
     msat_manual_entailer_with ltac:(lia).
+Qed.
+
+Lemma proof_of_solver_analyze_safety_wit_49_learnt : solver_analyze_safety_wit_49_learnt.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (store_int_range (clause_hdr_addr c)
+    (clause_hdr_word is_learnt2 (Zlength clause_words2))).
+  Intros_p Hbound.
+  change Int.max_signed with INT_MAX in Hbound.
+  unfold clause_hdr_word in *.
+  destruct is_learnt2; split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_analyze_safety_wit_57_learnt : solver_analyze_safety_wit_57_learnt.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (store_int_range (clause_hdr_addr c)
+    (clause_hdr_word is_learnt2 (Zlength clause_words2))).
+  Intros_p Hbound.
+  change Int.max_signed with INT_MAX in Hbound.
+  unfold clause_hdr_word in *.
+  destruct is_learnt2; split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_analyze_safety_wit_59_learnt : solver_analyze_safety_wit_59_learnt.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (store_int_range (clause_hdr_addr c)
+    (clause_hdr_word is_learnt2 (Zlength clause_words2))).
+  Intros_p Hbound.
+  change Int.max_signed with INT_MAX in Hbound.
+  unfold clause_hdr_word in *.
+  destruct is_learnt2; split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_analyze_safety_wit_63_learnt : solver_analyze_safety_wit_63_learnt.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (store_int_range (clause_hdr_addr c)
+    (clause_hdr_word is_learnt2 (Zlength clause_words2))).
+  Intros_p Hbound.
+  change Int.max_signed with INT_MAX in Hbound.
+  unfold clause_hdr_word in *.
+  destruct is_learnt2; split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_analyze_safety_wit_69_learnt : solver_analyze_safety_wit_69_learnt.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (store_int_range (clause_hdr_addr c)
+    (clause_hdr_word is_learnt2 (Zlength clause_words2))).
+  Intros_p Hbound.
+  change Int.max_signed with INT_MAX in Hbound.
+  unfold clause_hdr_word in *.
+  destruct is_learnt2; split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_analyze_safety_wit_73_learnt : solver_analyze_safety_wit_73_learnt.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (store_int_range (clause_hdr_addr c)
+    (clause_hdr_word is_learnt2 (Zlength clause_words2))).
+  Intros_p Hbound.
+  change Int.max_signed with INT_MAX in Hbound.
+  unfold clause_hdr_word in *.
+  destruct is_learnt2; split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_analyze_safety_wit_81 : solver_analyze_safety_wit_81.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  prop_apply_p (store_int_range (&("cnt")) cnt).
+  Intros_p Hcnt.
+  change Int.max_signed with INT_MAX in Hcnt.
+  unfold analyze_backward_scan_inv in PreH10.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_analyze_safety_wit_89 : solver_analyze_safety_wit_89.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  change 31 with (Z.ones 5).
+  rewrite Z.land_ones by lia.
+  change (Z.ones 5) with 31.
+  change (2 ^ 5) with 32.
+  match goal with |- context [?x mod 32] =>
+    pose proof (Z.mod_pos_bound x 32 ltac:(lia)) as Hmask
+  end.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 

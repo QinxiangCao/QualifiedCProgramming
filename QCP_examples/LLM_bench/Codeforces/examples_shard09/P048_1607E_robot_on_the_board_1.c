@@ -16,14 +16,14 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P048_1607E_robot_on_the_bo
 
 /* QCP_INSERT_BEGIN:shard09-P048-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P048_1607E_robot_on_the_board_1_lib */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A B} -> A * B -> A)
       (snd : {A B} -> A * B -> B)
       (Spec : Z -> Z -> list Z -> Z*Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P048-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (PrefixWindow : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (WindowFits : Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (OptimalPrefixWindow : Z -> Z -> list Z -> Z -> Z -> Z -> Z -> Prop)

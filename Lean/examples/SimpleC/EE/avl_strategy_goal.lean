@@ -11,6 +11,8 @@ open scoped SimpleC.SL.SAC
 
 local instance avl_strategy_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [CEnv]
+
 def avl_strategy0 : Prop :=
   forall (p : Int) (tr0 : tree),
     TT && emp ** store_tree p tr0 |--
@@ -46,11 +48,11 @@ def avl_strategy26 : Prop :=
 def avl_strategy7 : Prop :=
   forall (l v k h r p : Int),
     TT && emp **
-      naive_C_Rules.poly_store FET_int (&((p # "tree") ->ₛ "key")) k **
-      naive_C_Rules.poly_store FET_int (&((p # "tree") ->ₛ "value")) v **
-      naive_C_Rules.poly_store FET_uchar (&((p # "tree") ->ₛ "height")) h **
-      naive_C_Rules.poly_store FET_ptr (&((p # "tree") ->ₛ "lchild")) l **
-      naive_C_Rules.poly_store FET_ptr (&((p # "tree") ->ₛ "rchild")) r |--
+      naive_C_Rules.poly_store FET_int (&((p # struct "tree") ->ₛ "key")) k **
+      naive_C_Rules.poly_store FET_int (&((p # struct "tree") ->ₛ "value")) v **
+      naive_C_Rules.poly_store FET_uchar (&((p # struct "tree") ->ₛ "height")) h **
+      naive_C_Rules.poly_store FET_ptr (&((p # struct "tree") ->ₛ "lchild")) l **
+      naive_C_Rules.poly_store FET_ptr (&((p # struct "tree") ->ₛ "rchild")) r |--
       (TT && emp ** single_tree_node p k v h l r) **
         ((TT && emp) -* (TT && emp))
 
@@ -61,11 +63,11 @@ def avl_strategy8 : Prop :=
         ALL h : Int, ALL k : Int,
           (TT && emp ** single_tree_node p k v h l r) -*
             (TT && emp **
-              naive_C_Rules.poly_store FET_int (&((p # "tree") ->ₛ "key")) k **
-              naive_C_Rules.poly_store FET_int (&((p # "tree") ->ₛ "value")) v **
-              naive_C_Rules.poly_store FET_uchar (&((p # "tree") ->ₛ "height")) h **
-              naive_C_Rules.poly_store FET_ptr (&((p # "tree") ->ₛ "lchild")) l **
-              naive_C_Rules.poly_store FET_ptr (&((p # "tree") ->ₛ "rchild")) r))
+              naive_C_Rules.poly_store FET_int (&((p # struct "tree") ->ₛ "key")) k **
+              naive_C_Rules.poly_store FET_int (&((p # struct "tree") ->ₛ "value")) v **
+              naive_C_Rules.poly_store FET_uchar (&((p # struct "tree") ->ₛ "height")) h **
+              naive_C_Rules.poly_store FET_ptr (&((p # struct "tree") ->ₛ "lchild")) l **
+              naive_C_Rules.poly_store FET_ptr (&((p # struct "tree") ->ₛ "rchild")) r))
 
 def avl_strategy1 : Prop :=
   forall (p : Int) (tr : tree),
@@ -148,11 +150,11 @@ def avl_strategy5 : Prop :=
   forall (p v l r h k : Int),
     TT && emp ** single_tree_node p k v h l r |--
       (TT && emp **
-        naive_C_Rules.poly_store FET_int (&((p # "tree") ->ₛ "key")) k **
-        naive_C_Rules.poly_store FET_int (&((p # "tree") ->ₛ "value")) v **
-        naive_C_Rules.poly_store FET_uchar (&((p # "tree") ->ₛ "height")) h **
-        naive_C_Rules.poly_store FET_ptr (&((p # "tree") ->ₛ "lchild")) l **
-        naive_C_Rules.poly_store FET_ptr (&((p # "tree") ->ₛ "rchild")) r) **
+        naive_C_Rules.poly_store FET_int (&((p # struct "tree") ->ₛ "key")) k **
+        naive_C_Rules.poly_store FET_int (&((p # struct "tree") ->ₛ "value")) v **
+        naive_C_Rules.poly_store FET_uchar (&((p # struct "tree") ->ₛ "height")) h **
+        naive_C_Rules.poly_store FET_ptr (&((p # struct "tree") ->ₛ "lchild")) l **
+        naive_C_Rules.poly_store FET_ptr (&((p # struct "tree") ->ₛ "rchild")) r) **
       ((TT && emp) -* (TT && emp))
 
 def avl_strategy6 : Prop :=
@@ -160,11 +162,11 @@ def avl_strategy6 : Prop :=
     (TT && emp) **
       (ALL l : Int, ALL v : Int, ALL k : Int, ALL h : Int, ALL r : Int, ALL p : Int,
         (TT && emp **
-          naive_C_Rules.poly_store FET_int (&((p # "tree") ->ₛ "key")) k **
-          naive_C_Rules.poly_store FET_int (&((p # "tree") ->ₛ "value")) v **
-          naive_C_Rules.poly_store FET_uchar (&((p # "tree") ->ₛ "height")) h **
-          naive_C_Rules.poly_store FET_ptr (&((p # "tree") ->ₛ "lchild")) l **
-          naive_C_Rules.poly_store FET_ptr (&((p # "tree") ->ₛ "rchild")) r) -*
+          naive_C_Rules.poly_store FET_int (&((p # struct "tree") ->ₛ "key")) k **
+          naive_C_Rules.poly_store FET_int (&((p # struct "tree") ->ₛ "value")) v **
+          naive_C_Rules.poly_store FET_uchar (&((p # struct "tree") ->ₛ "height")) h **
+          naive_C_Rules.poly_store FET_ptr (&((p # struct "tree") ->ₛ "lchild")) l **
+          naive_C_Rules.poly_store FET_ptr (&((p # struct "tree") ->ₛ "rchild")) r) -*
         (TT && emp ** single_tree_node p k v h l r))
 
 structure avl_Strategy_Correct : Type where

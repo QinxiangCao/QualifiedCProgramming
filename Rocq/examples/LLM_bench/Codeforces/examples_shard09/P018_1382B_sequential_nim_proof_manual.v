@@ -186,8 +186,6 @@ Proof.
     + dump_pre_spatial. exact Hbridge.
 Qed.
 
-(* The generated auto module owns the interface field.  Keep a checked proof
-   of the complete current entailment independently of that auto placeholder. *)
 Lemma verified_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).

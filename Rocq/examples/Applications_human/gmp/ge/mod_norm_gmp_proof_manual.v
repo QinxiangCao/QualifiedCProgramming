@@ -10,6 +10,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance mod_norm_gmp_c_program.ProgramCEnv.
 
 Lemma proof_of_mod_norm_gmp_entail_wit_1_1 : mod_norm_gmp_entail_wit_1_1.
 Proof.

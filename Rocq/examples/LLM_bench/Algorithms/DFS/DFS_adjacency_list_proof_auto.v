@@ -1,12 +1,20 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_list_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_list_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_list_c_program_spec.
+Import DFS_adjacency_list_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 From SimpleC.Verification Require Import SafeExecPrelude.
 Require Import SimpleC.EE.QCP_demos_LLM.sll_lib.
 Require Import Algorithms.DFS.DFS.
 Require Import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_list_lib.
 Import ZSimpleGraph.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_dfs_adjacency_list_safety_wit_1 : dfs_adjacency_list_safety_wit_1.
 Proof. Admitted.

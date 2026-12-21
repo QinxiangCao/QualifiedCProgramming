@@ -7,13 +7,13 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magne
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P030_1113B_sasha_and_magnetic_machines.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magnetic_machines_lib */
 /* QCP_INSERT_END:P030_1113B_sasha_and_magnetic_machines.support */
-/*@ Extern Coq
+/*@ Extern
       (PrefixSummary : list Z -> Z -> Z -> Z -> Prop)
       (SearchMinimum : list Z -> Z -> Z -> Z -> Z -> Z -> Prop)
 */

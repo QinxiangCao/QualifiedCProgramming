@@ -2,7 +2,7 @@ theory StringLib imports "./ArrayLib" "HOL-Library.Code_Target_Nat" begin
 
 text \<open>Rocq mirror: SeparationLogic/StringLib.v. HOL string is an 8-bit char list, not Unicode text.\<close>
 
-locale StringLib_Operations_Internal = ArrayLibSig_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
+locale StringLib_Operations_Internal = ArrayLibSig_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -16,19 +16,12 @@ locale StringLib_Operations_Internal = ArrayLibSig_Operations_Internal arch_ptr_
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
 begin
 
-sublocale CharElement: StoreCharAsElement_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
+sublocale CharElement: StoreCharAsElement_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   by unfold_locales
 
-sublocale CharArray: ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 CharElement.sizeA CharElement.storeA CharElement.undefstoreA
+sublocale CharArray: ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 1 store_char undef_store_char
   by unfold_locales
 
 end
@@ -46,15 +39,15 @@ locale StringLib_Operations = ArrayLibSig_Operations arch_ptr_size arch_ptr_alig
 begin
 
 sublocale retained?: StringLib_Operations_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)"
   by unfold_locales
 
 end
 
 
 
-locale StringLib_Properties_Internal = ArrayLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv +
-  StringLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
+locale StringLib_Properties_Internal = ArrayLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 +
+  StringLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -68,13 +61,6 @@ locale StringLib_Properties_Internal = ArrayLibSig_Internal arch_ptr_size arch_p
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
 
 
 
@@ -92,7 +78,7 @@ locale StringLib_Properties = ArrayLibSig arch_ptr_size arch_ptr_align arch_addr
 begin
 
 sublocale retained?: StringLib_Properties_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)"
   by unfold_locales
 
 end
@@ -170,7 +156,7 @@ text \<open>Source semantic limitation: GlobalStrings_split quantifies over inva
 The paired STRING_GLOBALS_COLLAPSE_DIAGNOSTIC proves that GlobalStrings is forced empty.
 The contract is satisfiable by empty families; these are retained source laws, not a usable finite literal-pool implementation.\<close>
 
-locale StringLibSig_Internal = StringLib_Properties_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
+locale StringLibSig_Internal = StringLib_Properties_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -183,14 +169,7 @@ locale StringLibSig_Internal = StringLib_Properties_Internal arch_ptr_size arch_
     and endian_merge_short :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
-      int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool" +
+      int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool" +
   fixes GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> 'm Model_L"
     and GlobalStrings_missing ::
       "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> 'm Model_L"
@@ -234,7 +213,7 @@ locale StringLibSig = StringLib_Properties arch_ptr_size arch_ptr_align arch_add
 begin
 
 sublocale retained?: StringLibSig_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv GlobalStrings GlobalStrings_missing
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" GlobalStrings GlobalStrings_missing
   by unfold_locales (fact GlobalStrings_split GlobalStrings_merge GlobalStrings_missing_split GlobalStrings_missing_merge GlobalStrings_split_existing)+
 
 end
@@ -274,7 +253,7 @@ lemma string_char_array_split_support:
   assumes "0 \<le> i" "i < n"
   shows "(CharArray.full x n s) |-- ((store_char (x+i) (Znth i s 0)) \<star>\<^sub>p (CharArray.missing_i x i 0 n s))"
   using CharArray.full_split_to_missing_i[OF assms, of x s 0]
-  by (simp add: CharElement.storeA_def cnote.sizeof_char)
+  by (simp add: CharElement.cell_def CharElement.sizeA_def)
 
 lemma store_string_length:
   "(store_string x s) |-- (\<lceil>(int (length (StringLibSig.c_string s)) = StringLibSig.string_length s+1)\<rceil>\<^sub>p)"

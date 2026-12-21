@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -20,36 +22,26 @@ set_option linter.unusedVariables false
 open SimpleC.EE.LLM_bench.Codeforces.Array2
 open SimpleC.SL.Array2LibCore.Array2LibCoreSig
 
-private theorem undef_rows (x lo hi width : Int) (count : Nat) :
-    naive_C_Rules.derivable1
-      (naive_C_Rules.store_undef_array_rec (Array2Lib.undef_row_store naive_C_Rules.IntArray2.elementStore width) x lo hi count)
-      (naive_C_Rules.store_array_rec (Array2Lib.mixed_row_store naive_C_Rules.IntArray2.elementStore width) x lo hi
-        (List.replicate count (List.replicate width.toNat (none : Option Int)))) := by
-  induction count generalizing lo with
-  | zero =>
-    intro state hh
-    exact ⟨hh.1,rfl,hh.2⟩
-  | succ count ih =>
-    exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
-      (naive_C_Rules.IntArray.undef_full_to_mixed_full
-        (Array2Lib.row_addr naive_C_Rules.IntArray2.elementStore x width lo) width)
-      (ih (lo+1))
-
 private theorem single_mixed_out (m c:Int) (row:List (Option Int)) :
     naive_C_Rules.IntArray2.mixed_full m 1 c [row] |-- naive_C_Rules.IntArray.mixed_full m c row := by
   change (naive_C_Rules.IntArray.mixed_full (m+0*c*4) c row **
-    (“ (0+1: Int)=1 ” && “ ([]:List (List (Option Int)))=[] ” && emp)) |-- _
+    (“ (0+1: Int)=1 ” && emp)) |-- _
   simp only[Int.zero_mul,Int.add_zero]
-  entailer!
+  Intros_p he
+  cancel
 
 private theorem single_full_in (m c:Int) (row:List Int) :
     naive_C_Rules.IntArray.full m c row |-- naive_C_Rules.IntArray2.full m 1 c [row] := by
   change _ |-- (naive_C_Rules.IntArray.full (m+0*c*4) c row **
-    (“ (0+1: Int)=1 ” && “ ([]:List (List Int))=[] ” && emp))
+    (“ (0+1: Int)=1 ” && emp))
   simp only[Int.zero_mul,Int.add_zero]
-  entailer!
+  split_pure_spatial
+  · cancel
+  · dump_pre_spatial
+    rfl
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) ,
 forall (__default : (List (Option Int))),
@@ -92,6 +84,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (r = 1)) (PreH2 : (2 <= c)) (PreH3 : (c <= 500)) (PreH4 : (ConstructionPrefix r c rows (0 : Int))) ,
@@ -116,6 +109,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
@@ -160,6 +154,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨[replace_Znth (j-1) (some (j+1)) (Znth 0 rows __default)],rfl,(by change 1≤j+1;omega),(by change j+1≤c+1;omega),(by change 0≤j;omega),H1,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) ,
 forall (PreH1 : (r ≠ 1)) (PreH2 : (ConstructionPrefix r c rows (0 : Int))) (PreH3 : (r ≠ 1)) (PreH4 : (1 <= r)) (PreH5 : (r <= 500)) (PreH6 : (1 <= c)) (PreH7 : (c <= 500)) ,
@@ -195,6 +190,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   simpa only[Int.sub_self,Int.zero_mul] using (show ConstructionPrefix r c rows 0 ∧ naive_C_Rules.emp state from ⟨H2,hh.2⟩)
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) ,
 forall (PreH1 : (i <= r)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= (r + 1))) (PreH8 : ((0 : Int) <= ((i - 1) * c))) (PreH9 : (((i - 1) * c) <= (r * c))) (PreH10 : ((r * c) <= 250000)) (PreH11 : (ConstructionPrefix r c rows ((i - 1) * c))) ,
@@ -234,6 +230,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨by simpa only[Int.sub_self,Int.add_zero] using H11,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j > c)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= r)) (PreH8 : (1 <= j)) (PreH9 : (j <= (c + 1))) (PreH10 : ((0 : Int) <= (((i - 1) * c) + (j - 1)))) (PreH11 : ((((i - 1) * c) + (j - 1)) <= (r * c))) (PreH12 : ((r * c) <= 250000)) (PreH13 : (1 <= ((c + i) * j))) (PreH14 : ((j <= c) -> (((c + i) * j) <= 500000))) (PreH15 : (ConstructionPrefix r c rows (((i - 1) * c) + (j - 1)))) ,
@@ -274,6 +271,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨H15,H11,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (__default : (List (Option Int))),
@@ -349,6 +347,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (i : Int) ,
 forall (PreH1 : (i > r)) (PreH2 : (2 <= r)) (PreH3 : (r <= 500)) (PreH4 : (1 <= c)) (PreH5 : (c <= 500)) (PreH6 : (1 <= i)) (PreH7 : (i <= (r + 1))) (PreH8 : ((0 : Int) <= ((i - 1) * c))) (PreH9 : (((i - 1) * c) <= (r * c))) (PreH10 : ((r * c) <= 250000)) (PreH11 : (ConstructionPrefix r c rows ((i - 1) * c))) ,
@@ -384,6 +383,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨ConstructionMatrix r c,hp,matrix_spec r c ⟨by omega,H3⟩ ⟨H4,H5⟩ (Or.inl (by omega)),hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
@@ -428,6 +428,7 @@ theorem proof_of_solver_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_return_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) ,
 forall (PreH1 : (c = 1)) (PreH2 : (r = 1)) (PreH3 : (1 <= r)) (PreH4 : (r <= 500)) (PreH5 : (1 <= c)) (PreH6 : (c <= 500)) ,
@@ -456,6 +457,7 @@ theorem proof_of_solver_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨one_by_one_spec,hh.2⟩
 
 private noncomputable def canonical_solver_which_implies_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (r : Int) (c : Int) (m : Int) ,
   (naive_C_Rules.IntArray2.undef_full m r c)
@@ -481,6 +483,12 @@ theorem proof_of_solver_which_implies_wit_1 : SimpleC.EE.LLM_bench.Codeforces.ex
   intro state hh
   refine ⟨StagedConstruction r c 0,rfl,?_⟩
   rw[staged_zero]
-  exact undef_rows m 0 r c r.toNat state hh
+  exact naive_C_Rules.IntArray2.undef_full_to_mixed_full m r c state hh
+
+theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_goal.solver_safety_wit_28 := by
+  intro r c m rows i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  have hlo : 0 ≤ (c + i) * j := mul_nonneg (by omega) (by omega)
+  have hhi : (c + i) * j ≤ 1000 * 500 := mul_le_mul (by omega) (by omega) (by omega) (by decide)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_proof_manual

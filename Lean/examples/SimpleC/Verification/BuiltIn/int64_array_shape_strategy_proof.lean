@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.Verification.BuiltIn.int64_array_shape_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -18,12 +20,12 @@ open scoped SimpleC.SL.SAC
 local instance int64_array_shapeStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
 
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+private noncomputable abbrev proofRules : AggregateRules := naive_C_Rules
 
 theorem int64_array_shape_strategy1_correctness : SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy1 := by
   unfold SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy1
   pre_process_default
+  simp only [sizeof_int64]
   pureIntros
   subst_vars
   sep_apply (proofRules.Int64Array.full_shape_split_to_missing_i_shape p i n (by omega))
@@ -39,6 +41,7 @@ theorem int64_array_shape_strategy1_correctness : SimpleC.Verification.BuiltIn.i
 theorem int64_array_shape_strategy3_correctness : SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy3 := by
   unfold SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy3
   pre_process_default
+  simp only [sizeof_int64]
   pureIntros
   subst_vars
   sep_apply (proofRules.Int64Array.seg_shape_split_to_missing_i_shape p x x y (by omega))
@@ -104,6 +107,7 @@ theorem int64_array_shape_strategy10_correctness : SimpleC.Verification.BuiltIn.
 theorem int64_array_shape_strategy2_correctness : SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy2 := by
   unfold SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy2
   pre_process_default
+  simp only [sizeof_int64]
   pureIntros
   subst_vars
   sep_apply (proofRules.Int64Array.missing_i_shape_merge_to_full_shape p i n v (by omega))
@@ -113,6 +117,7 @@ theorem int64_array_shape_strategy2_correctness : SimpleC.Verification.BuiltIn.i
 theorem int64_array_shape_strategy4_correctness : SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy4 := by
   unfold SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy4
   pre_process_default
+  simp only [sizeof_int64]
   pureIntros
   subst_vars
   sep_apply (proofRules.Int64Array.seg_shape_single p i v)
@@ -125,6 +130,7 @@ theorem int64_array_shape_strategy4_correctness : SimpleC.Verification.BuiltIn.i
 theorem int64_array_shape_strategy5_correctness : SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy5 := by
   unfold SimpleC.Verification.BuiltIn.int64_array_shape_strategy_goal.int64_array_shape_strategy5
   pre_process_default
+  simp only [sizeof_int64]
   pureIntros
   subst_vars
   sep_apply (proofRules.Int64Array.seg_shape_single p z v)

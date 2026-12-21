@@ -1,7 +1,18 @@
-From SimpleC.Verification Require Import VCPrelude.
-From AUXLib Require Import Idents.
+Require Import Stdlib.ZArith.ZArith.
+Require Import Stdlib.Bool.Bool.
+Require Import Stdlib.Strings.String.
+Require Import Stdlib.Strings.Ascii.
+Require Import Stdlib.Lists.List.
+Require Import Corelib.Classes.RelationClasses.
+Require Import Corelib.Classes.Morphisms.
+Require Import Stdlib.micromega.Psatz.
+Require Import Stdlib.Sorting.Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
+Require Import SetsClass.SetsClass. Import SetsNotation.
+From SimpleC.SL Require Import Mem SeparationLogic.
 From SimpleC.EE.LLM_bench.NOIP.y2000.P1017 Require Import P1017_goal.
 From SimpleC.EE.LLM_bench.NOIP.y2000.P1017 Require Import P1017_proof_auto.
+Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
 Local Open Scope string_scope.
@@ -59,33 +70,8 @@ Qed.
 Lemma proof_of_P1017_entail_wit_1 : P1017_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hvalues : forall (k : nat) (lo : Z),
-    IntArray.seg_shape digits lo (lo + Z.of_nat k) |--
-      EX l, IntArray.seg digits lo (lo + Z.of_nat k) l).
-  {
-    induction k as [|k IH]; intro lo.
-    - rewrite Z.add_0_r, IntArray.seg_shape_empty.
-      Exists (@nil Z).
-      rewrite IntArray.seg_empty.
-      split_pure_spatial; [cancel|].
-      split_pures; dump_pre_spatial; reflexivity.
-    - sep_apply_l_atomic (IntArray.seg_shape_unfold digits lo
-        (lo + Z.of_nat (S k)) ltac:(lia)).
-      Intros d.
-      replace (lo + Z.of_nat (S k)) with
-        ((lo + 1) + Z.of_nat k) by lia.
-      sep_apply (IH (lo + 1)).
-      Intros tail.
-      Exists (d :: tail).
-      rewrite IntArray.seg_unfold.
-      cancel.
-  }
-  sep_apply (IntArray.full_shape_to_seg_shape digits 32).
-  sep_apply (Hvalues 32%nat 0).
+  sep_apply_l_atomic (IntArray.full_shape_to_full digits 32).
   Intros contents.
-  sep_apply (IntArray.seg_to_full digits 0 32 contents).
-  replace (digits + 0 * sizeof(INT)) with digits by lia.
-  replace (32 - 0) with 32 by lia.
   Exists contents.
   split_pure_spatial.
   - cancel.
@@ -138,7 +124,7 @@ Proof.
   Exists (replace_Znth len (Z.rem n_2 base - base) contents).
   split_pure_spatial; [cancel|].
   split_pures; dump_pre_spatial; tauto.
-Qed. 
+Qed.
 
 Lemma proof_of_P1017_entail_wit_2_2_split_goal_1 : P1017_entail_wit_2_2_split_goal_1.
 Proof. Abort.
@@ -182,7 +168,7 @@ Proof.
   Exists (replace_Znth len (Z.rem n_2 base - base) contents).
   split_pure_spatial; [cancel|].
   split_pures; dump_pre_spatial; tauto.
-Qed. 
+Qed.
 
 Lemma proof_of_P1017_entail_wit_2_3_split_goal_1 : P1017_entail_wit_2_3_split_goal_1.
 Proof. Abort.
@@ -226,7 +212,7 @@ Proof.
   Exists (replace_Znth len (Z.rem n_2 base) contents).
   split_pure_spatial; [cancel|].
   split_pures; dump_pre_spatial; tauto.
-Qed. 
+Qed.
 
 Lemma proof_of_P1017_entail_wit_2_4_split_goal_1 : P1017_entail_wit_2_4_split_goal_1.
 Proof. Abort.
@@ -270,7 +256,7 @@ Proof.
   Exists (replace_Znth len (Z.rem n_2 base) contents).
   split_pure_spatial; [cancel|].
   split_pures; dump_pre_spatial; tauto.
-Qed. 
+Qed.
 
 Lemma proof_of_P1017_return_wit_1_split_goal_1 : P1017_return_wit_1_split_goal_1.
 Proof. Abort.

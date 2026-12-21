@@ -16,33 +16,15 @@ lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_g
   unfolding UnknownPrefixSummary_def
   by (intro allI impI; auto)
 
-lemma legacy_solver_entail_wit_1_split_goal_2__retired:
-  "(\<forall> (known_flags::(int list)) (known_questions::(int => bool)) (missing::(int list)) (n_pre::int) (m_pre::int).
-      ((Pre n_pre missing known_questions) \<longrightarrow>
-      (2 <= n_pre) \<longrightarrow>
-      (n_pre <= 300000) \<longrightarrow>
-      (1 <= m_pre) \<longrightarrow>
-      (m_pre <= n_pre) \<longrightarrow>
-      (\<forall> i_2::int. (((0 <= i_2) & (i_2 < m_pre)) \<longrightarrow> ((1 <= (Znth i_2 missing 0)) & ((Znth i_2 missing 0) <= n_pre)))) \<longrightarrow>
-      (\<forall> q::int. ((known_questions q) \<longrightarrow> ((1 <= q) & (q <= n_pre)))) \<longrightarrow>
-      (m_pre = (Zlength missing)) \<longrightarrow>
-      (KnownFlagsBridge n_pre known_questions known_flags) \<longrightarrow>
-      (\<forall> x::int. ((known_questions x) \<longrightarrow> ((1 <= x) & (x <= n_pre))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
   by auto
+*)
 
-lemma legacy_solver_entail_wit_1_split_goal_3__retired:
-  "(\<forall> (known_flags::(int list)) (known_questions::(int => bool)) (missing::(int list)) (n_pre::int) (m_pre::int).
-      ((Pre n_pre missing known_questions) \<longrightarrow>
-      (2 <= n_pre) \<longrightarrow>
-      (n_pre <= 300000) \<longrightarrow>
-      (1 <= m_pre) \<longrightarrow>
-      (m_pre <= n_pre) \<longrightarrow>
-      (\<forall> i_2::int. (((0 <= i_2) & (i_2 < m_pre)) \<longrightarrow> ((1 <= (Znth i_2 missing 0)) & ((Znth i_2 missing 0) <= n_pre)))) \<longrightarrow>
-      (\<forall> q::int. ((known_questions q) \<longrightarrow> ((1 <= q) & (q <= n_pre)))) \<longrightarrow>
-      (m_pre = (Zlength missing)) \<longrightarrow>
-      (KnownFlagsBridge n_pre known_questions known_flags) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < m_pre)) \<longrightarrow> ((1 <= (Znth i missing 0)) & ((Znth i missing 0) <= n_pre))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_3: "vc.solver_entail_wit_1_split_goal_3"
   by auto
+*)
 
 lemma proof_of_solver_entail_wit_2_1_split_goal_1: "vc.solver_entail_wit_2_1_split_goal_1"
   apply (intro allI impI)
@@ -50,8 +32,8 @@ lemma proof_of_solver_entail_wit_2_1_split_goal_1: "vc.solver_entail_wit_2_1_spl
   proof -
     have range: "1 \<le> q \<and> q \<le> n" using H(2,11) by simp
     have bridge: "(known q \<and> Znth q flags 0 \<noteq> 0) \<or> (\<not> known q \<and> Znth q flags 0 = 0)"
-      using H(18) range unfolding KnownFlagsBridge_def by blast
-    have nk: "\<not> known q" using bridge H(1) by blast
+      using H(18) range unfolding KnownFlagsBridge_def by (blast 6)
+    have nk: "\<not> known q" using bridge H(1) by (blast 6)
     show ?thesis by (rule unknown_prefix_summary_unknown_step__prefix_scan[OF range H(17) nk])
   qed
   done
@@ -62,8 +44,8 @@ lemma proof_of_solver_entail_wit_2_2_split_goal_1: "vc.solver_entail_wit_2_2_spl
   proof -
     have range: "1 \<le> q \<and> q \<le> n" using H(2,11) by simp
     have bridge: "(known q \<and> Znth q flags 0 \<noteq> 0) \<or> (\<not> known q \<and> Znth q flags 0 = 0)"
-      using H(18) range unfolding KnownFlagsBridge_def by blast
-    have k: "known q" using bridge H(1) by blast
+      using H(18) range unfolding KnownFlagsBridge_def by (blast 6)
+    have k: "known q" using bridge H(1) by (blast 6)
     show ?thesis by (rule unknown_prefix_summary_known_step__prefix_scan[OF range H(17) k])
   qed
   done
@@ -71,12 +53,26 @@ lemma proof_of_solver_entail_wit_2_2_split_goal_1: "vc.solver_entail_wit_2_2_spl
 lemma proof_of_solver_entail_wit_1 [P015_2051C_preparing_for_the_exam_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4
   proof -
-    note S1 = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), OF H]
-    show ?thesis using S1
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-          DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -215,3 +211,4 @@ lemma proof_of_solver_return_wit_1 [P015_2051C_preparing_for_the_exam_goal_vc_pr
 end
 
 end
+

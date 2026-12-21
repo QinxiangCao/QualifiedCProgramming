@@ -322,7 +322,6 @@ Proof.
     prop_apply (UCharArray.full_Zlength haystack_pre haystack_len_pre hay0_low_level_spec).
     prop_apply (UCharArray.full_Zlength needle_pre needle_len_pre needle0_low_level_spec).
     Intros.
-    rewrite sizeof_uchar.
     replace (needle_pre + i * 1 + 1 * 1) with (needle_pre + (i + 1) * 1) by lia.
     replace (haystack_pre + (i + j) * 1 + 1 * 1) with (haystack_pre + (i + 1 + j) * 1) by lia.
     (first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; auto; try lia] | cancel]).
@@ -381,7 +380,6 @@ Proof.
     prop_apply (UCharArray.full_Zlength haystack_pre haystack_len_pre hay0_low_level_spec).
     prop_apply (UCharArray.full_Zlength needle_pre needle_len_pre needle0_low_level_spec).
     Intros.
-    rewrite sizeof_uchar.
     replace (needle_pre + i * 1 - 1 * 1) with (needle_pre + (i - 1) * 1) by lia.
     replace (haystack_pre + (i + j) * 1 - 1 * 1) with (haystack_pre + (i - 1 + j) * 1) by lia.
     (first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; auto; try lia] | cancel]).
@@ -542,7 +540,6 @@ Qed.
 Lemma proof_of_two_way_short_needle_entail_wit_8 : two_way_short_needle_entail_wit_8.
 Proof.
     pre_process. (first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; auto; try lia] | cancel]).
-    rewrite sizeof_uchar.
     replace (haystack_pre + (suffix + j) * 1 + 1 * 1)
         with (haystack_pre + (suffix + j + 1) * 1) by lia.
     (first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; auto; try lia] | cancel]).
@@ -555,7 +552,7 @@ Proof.
     prop_apply (UCharArray.full_Zlength needle_pre needle_len_pre needle0_low_level_spec).
     Intros.
     (first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; auto; try lia] | cancel]).
-    - rewrite sizeof_uchar.
+    -
       replace (haystack_pre + (suffix + j + 1) * 1 + 1 * 1)
           with (haystack_pre + (suffix + (j + 1) + 1) * 1) by lia.
       (first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; auto; try lia] | cancel]).
@@ -645,7 +642,6 @@ Proof.
     prop_apply (UCharArray.full_Zlength haystack_pre haystack_len_pre hay0_low_level_spec).
     prop_apply (UCharArray.full_Zlength needle_pre needle_len_pre needle0_low_level_spec).
     Intros.
-    rewrite sizeof_uchar.
     replace (needle_pre + i * 1 + 1 * 1) with (needle_pre + (i + 1) * 1) by lia.
     replace (haystack_pre + (i + j) * 1 + 1 * 1) with (haystack_pre + (i + 1 + j) * 1) by lia.
     (first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; auto; try lia] | cancel]).
@@ -701,7 +697,6 @@ Proof.
     prop_apply (UCharArray.full_Zlength haystack_pre haystack_len_pre hay0_low_level_spec).
     prop_apply (UCharArray.full_Zlength needle_pre needle_len_pre needle0_low_level_spec).
     Intros.
-    rewrite sizeof_uchar.
     replace (needle_pre + i * 1 - 1 * 1) with (needle_pre + (i - 1) * 1) by lia.
     replace (haystack_pre + (i + j) * 1 - 1 * 1) with (haystack_pre + (i - 1 + j) * 1) by lia.
     (first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; auto; try lia] | cancel]).
@@ -847,7 +842,6 @@ Proof.
     safe_choice_l Hexec; [| lia].
     unfold uchar_ptr_option_repr.
     unfold NULL.
-    rewrite sizeof_uchar.
     destruct (Z.eq_dec (haystack_pre + j * 1) 0) as [Hnull | Hnonnull].
     - lia.
     - replace (haystack_pre + j * 1 - haystack_pre) with j by lia.
@@ -929,7 +923,6 @@ Proof.
     prog_nf in Hexec.
     unfold uchar_ptr_option_repr.
     unfold NULL.
-    rewrite sizeof_uchar.
     destruct (Z.eq_dec (haystack_pre + j * 1) 0) as [Hnull | Hnonnull].
     - lia.
     - replace (haystack_pre + j * 1 - haystack_pre) with j by lia.
@@ -1007,7 +1000,9 @@ Proof.
   prop_apply (UCharArray.full_Zlength needle_pre needle_len_pre needle0_low_level_spec).
   Intros.
   split_pure_spatial.
-  - unfold IntArray.full, IntArray.seg, store_array; cancel.
+  - sep_apply_l_atomic (IntArray.seg_to_full (&("shift_table")) 0 256 (repeat_Z needle_len_pre 256)).
+    rewrite Z.mul_0_l, Z.add_0_r, Z.sub_0_r.
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
   unfold shift_table_build_prefix.
   repeat split; try lia; try apply Zlength_nonneg;
@@ -1279,9 +1274,9 @@ Proof.
   Exists table_2.
   split_pure_spatial.
   - replace (needle_pre + (i + 1) * sizeof(UCHAR))
-      with (needle_pre + i * sizeof(UCHAR) + 1 * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
+      with (needle_pre + i * sizeof(UCHAR) + 1 * sizeof(UCHAR)) by lia.
     replace (haystack_pre + (i + 1 + j) * sizeof(UCHAR))
-      with (haystack_pre + (i + j) * sizeof(UCHAR) + 1 * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
+      with (haystack_pre + (i + j) * sizeof(UCHAR) + 1 * sizeof(UCHAR)) by lia.
     cancel; try reflexivity.
   - split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
     + match goal with HH : safeExec _ _ _ |- _ => rename HH into Hsafe end.
@@ -1340,9 +1335,9 @@ Proof.
   Exists table_2.
   split_pure_spatial.
   - replace (needle_pre + i * sizeof(UCHAR) - 1 * sizeof(UCHAR))
-      with (needle_pre + (i - 1) * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
+      with (needle_pre + (i - 1) * sizeof(UCHAR)) by lia.
     replace (haystack_pre + (i + j) * sizeof(UCHAR) - 1 * sizeof(UCHAR))
-      with (haystack_pre + (i - 1 + j) * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
+      with (haystack_pre + (i - 1 + j) * sizeof(UCHAR)) by lia.
     cancel; try reflexivity.
   - split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
     + match goal with HH : safeExec _ _ _ |- _ => rename HH into Hsafe end.
@@ -1713,10 +1708,10 @@ Proof.
   first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia; revgoals] | cancel].
   - replace (needle_pre + (i + 1) * sizeof(UCHAR))
       with (needle_pre + i * sizeof(UCHAR) + 1 * sizeof(UCHAR))
-      by (rewrite sizeof_uchar; lia).
+      by lia.
     replace (haystack_pre + (i + 1 + j) * sizeof(UCHAR))
       with (haystack_pre + (i + j) * sizeof(UCHAR) + 1 * sizeof(UCHAR))
-      by (rewrite sizeof_uchar; lia).
+      by lia.
     first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia; revgoals] | cancel].
   - match goal with Hs : safeExec _ _ _ |- _ => rename Hs into Hexec end.
     unfold generic_match_from_right in Hexec at 1; prog_nf in Hexec.
@@ -1780,10 +1775,10 @@ Proof.
   first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia; revgoals] | cancel].
   - replace (needle_pre + i * sizeof(UCHAR) - 1 * sizeof(UCHAR))
       with (needle_pre + (i - 1) * sizeof(UCHAR))
-      by (rewrite sizeof_uchar; lia).
+      by lia.
     replace (haystack_pre + (i + j) * sizeof(UCHAR) - 1 * sizeof(UCHAR))
       with (haystack_pre + (i - 1 + j) * sizeof(UCHAR))
-      by (rewrite sizeof_uchar; lia).
+      by lia.
     first [split_pure_spatial; [try cancel | split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia; revgoals] | cancel].
     cancel (&("pneedle") # Ptr |-> (needle_pre + (i - 1) * sizeof(UCHAR))).
     cancel (&("phaystack") # Ptr |-> (haystack_pre + (i - 1 + j) * sizeof(UCHAR))).
@@ -1986,7 +1981,6 @@ Proof.
   unfold break in Hexec.
   prog_nf in Hexec.
   unfold uchar_ptr_option_repr.
-  rewrite sizeof_uchar.
   destruct (Z.eq_dec (haystack_pre + j * 1) NULL) as [Heq | Hneq].
   - change (haystack_pre + j * 1 = 0) in Heq.
     lia.
@@ -2014,7 +2008,6 @@ Proof.
   unfold break in Hexec.
   prog_nf in Hexec.
   unfold uchar_ptr_option_repr.
-  rewrite sizeof_uchar.
   destruct (Z.eq_dec (haystack_pre + j * 1) NULL) as [Heq | Hneq].
   - change (haystack_pre + j * 1 = 0) in Heq.
     lia.

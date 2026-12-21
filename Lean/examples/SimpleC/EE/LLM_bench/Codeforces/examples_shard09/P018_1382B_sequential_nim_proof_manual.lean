@@ -1,9 +1,10 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P018_1382B_sequential_nim_goal
-import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P018_1382B_sequential_nim_proof_auto
 
 set_option maxHeartbeats 2000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P018_1382B_sequential_nim_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -52,21 +53,14 @@ theorem proof_of_solver_entail_wit_3_2 : solver_entail_wit_3_2 := by
     exact proof_of_solver_entail_wit_3_2_split_goal_1 piles n c h1 h2 h3 h4 h5 h6 h7 h8 h9
 
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
-  unfold solver_entail_wit_2
   intro piles a n c H1 H2 H3 H4 H5 H6 H7 H8 H9
-  have hp : ∀ k, 0 ≤ k ∧ k < c + 1 → Znth k piles 0 = 1 := by
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | exact True.intro | rfl | omega | skip
     intro k hk
     by_cases he : k = c
     · subst k; exact H1
     · exact H9 k ⟨hk.1,by omega⟩
-  split_pure_spatial
-  · cancel
-  · split_pures <;> dump_pre_spatial
-    all_goals first
-      | assumption
-      | exact hp
-      | (change 0 ≤ c + 1; omega)
-      | (change c + 1 ≤ n; omega)
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1

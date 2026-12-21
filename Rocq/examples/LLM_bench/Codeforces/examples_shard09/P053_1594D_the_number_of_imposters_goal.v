@@ -1,58 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P053_1594D_the_number_of_imposters_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P053_1594D_the_number_of_imposters_c_program_spec.
+Import P053_1594D_the_number_of_imposters_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32;  * i32;  * i32;  * i32;  * i32], i64)%ctype :=
-  fun F =>
-ALL (_ : Inhabited ((Z * Z) * Z)),
-ALL (comments: (@list ((Z * Z) * Z))),
-ALL (comment_sources: (@list Z)),
-ALL (comment_targets: (@list Z)),
-ALL (comment_kinds: (@list Z)),
-HoareFun ([i32; i32;  * i32;  * i32;  * i32;  * i32;  * i32;  * i32;  * i32;  * i32;  * i32], i64)%ctype
-  (fun '((_ as n), ((_ as m), ((_ as comment_u), ((_ as comment_v), ((_ as comment_diff), ((_ as head), ((_ as nxt), ((_ as to), ((_ as wt), ((_ as color), (_ as stack_))))))))))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 200000) ”
-  &&  “ (m <= 500000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> ((((((1 <= ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i comments inhabitant)))))) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i comments inhabitant))))) <= n)) /\ (1 <= ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i comments inhabitant))))))) /\ (((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i comments inhabitant))))) <= n)) /\ (((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i comments inhabitant))))) <> ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i comments inhabitant))))))) /\ ((((@snd (Z * Z) Z) ((Znth i comments inhabitant))) = 0) \/ (((@snd (Z * Z) Z) ((Znth i comments inhabitant))) = 1)))) ”
-  &&  “ (m = ((@Zlength ((Z * Z) * Z)) (comments))) ”
-  &&  “ (((@Zlength Z) (comment_sources)) = m) ”
-  &&  “ (((@Zlength Z) (comment_targets)) = m) ”
-  &&  “ (((@Zlength Z) (comment_kinds)) = m) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < m)) -> ((((Znth i comment_sources 0) = ((@fst Z Z) (((@fst (Z * Z) Z) ((Znth i comments inhabitant)))))) /\ ((Znth i comment_targets 0) = ((@snd Z Z) (((@fst (Z * Z) Z) ((Znth i comments inhabitant))))))) /\ ((Znth i comment_kinds 0) = ((@snd (Z * Z) Z) ((Znth i comments inhabitant)))))) ”
-  &&  (IntArray.full comment_u m comment_sources )
-  **  (IntArray.full comment_v m comment_targets )
-  **  (IntArray.full comment_diff m comment_kinds )
-  **  (IntArray.full_shape head (n + 1 ) )
-  **  (IntArray.full_shape nxt (2 * m ) )
-  **  (IntArray.full_shape to (2 * m ) )
-  **  (IntArray.full_shape wt (2 * m ) )
-  **  (IntArray.full_shape color (n + 1 ) )
-  **  (IntArray.full_shape stack_ (n + 1 ) )))
-  (fun '((_ as n), ((_ as m), ((_ as comment_u), ((_ as comment_v), ((_ as comment_diff), ((_ as head), ((_ as nxt), ((_ as to), ((_ as wt), ((_ as color), (_ as stack_))))))))))) retval =>
-  (“ (Spec n comments retval ) ”
-  &&  (IntArray.full_shape comment_u m )
-  **  (IntArray.full_shape comment_v m )
-  **  (IntArray.full_shape comment_diff m )
-  **  (IntArray.full_shape head (n + 1 ) )
-  **  (IntArray.full_shape nxt (2 * m ) )
-  **  (IntArray.full_shape to (2 * m ) )
-  **  (IntArray.full_shape wt (2 * m ) )
-  **  (IntArray.full_shape color (n + 1 ) )
-  **  (IntArray.full_shape stack_ (n + 1 ) )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

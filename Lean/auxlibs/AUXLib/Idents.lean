@@ -10,6 +10,9 @@ inductive positive : Type where
 
 export positive (xH xO xI)
 
+-- The source Defaults interface chooses the constructive positive value 1.
+instance positive_inhabited : Inhabited positive := ⟨positive.xH⟩
+
 abbrev ident := positive
 
 def ident_eq_dec (x y : ident) : Decidable (x = y) :=

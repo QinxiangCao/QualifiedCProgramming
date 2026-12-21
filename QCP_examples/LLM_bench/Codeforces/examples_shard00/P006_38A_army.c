@@ -9,7 +9,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P006_38A_army_lib
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P006_38A_army.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Z -> Z -> Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (IntArray::undef_seg : Z -> Z -> Z -> Assertion)

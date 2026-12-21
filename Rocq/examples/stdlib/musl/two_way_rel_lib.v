@@ -665,7 +665,7 @@ Proof.
     lia.
   - rewrite UCharArray.full_unfold.
     sep_apply (UCharArray.seg_to_full x 1 n l).
-    prop_apply (store_uchar_range (x + 0 * sizeof(UCHAR)) a).
+    prop_apply (store_uchar_range x a).
     prop_apply (IH (x + 1 * sizeof(UCHAR)) (n - 1)).
     Intros.
     entailer!.

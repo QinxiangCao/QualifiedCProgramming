@@ -12,7 +12,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_l
  */
 
 // #include <stdio.h>
-/*@ Extern Coq 
+/*@ Extern
         (Pre : list Z -> Prop)
         (Spec : list Z -> Z -> Prop)
 */

@@ -1,17 +1,32 @@
 import SimpleC.EE.LLM_bench.Algorithms.zero_one_knapsack.zero_one_knapsack_goal
-import SimpleC.EE.LLM_bench.Algorithms.zero_one_knapsack.zero_one_knapsack_proof_auto
 
 set_option maxHeartbeats 4000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.zero_one_knapsack.zero_one_knapsack_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open zero_one_knapsack_goal zero_one_knapsack_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+
+theorem proof_of_zeroOneKnapsack_safety_wit_35 : zeroOneKnapsack_safety_wit_35 := by
+  LLM_pre_process (omega)
+  have hw : 0 ≤ width := by omega
+  have hlo := Int.mul_nonneg (show 0 ≤ n by omega) hw
+  have hhi := Int.mul_le_mul_of_nonneg_right (show n ≤ 300 by omega) hw
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_zeroOneKnapsack_safety_wit_36 : zeroOneKnapsack_safety_wit_36 := by
+  LLM_pre_process (omega)
+  have hw : 0 ≤ width := by omega
+  have hlo := Int.mul_nonneg (show 0 ≤ n by omega) hw
+  have hhi := Int.mul_le_mul_of_nonneg_right (show n ≤ 300 by omega) hw
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 
 attribute [local irreducible]
@@ -101,6 +116,7 @@ theorem proof_of_zeroOneKnapsack_entail_wit_1 : zeroOneKnapsack_entail_wit_1 := 
     omega
   have htotal : 0 ≤ (n_pre+1)*(capacity_pre+1) ∧ (n_pre+1)*(capacity_pre+1) ≤ 90601 := by
     constructor <;> nlinarith
+  letI : CEnv := zero_one_knapsack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.undef_full_split_to_undef_seg (&("dp")) ((n_pre+1)*(capacity_pre+1)) 90601 htotal)
   Exists ([] : List Int)
   simp only [Int.zero_mul]
@@ -242,6 +258,7 @@ theorem proof_of_zeroOneKnapsack_entail_wit_8 : zeroOneKnapsack_entail_wit_8 := 
   Exists dp_l_2
   subst i
   rw [hw]
+  letI : CEnv := zero_one_knapsack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
     (intArray.undef_seg_empty (&("dp")) ((n_pre+1)*(capacity_pre+1)))).1)
   split_pure_spatial
@@ -268,6 +285,7 @@ theorem proof_of_zeroOneKnapsack_entail_wit_6_1 : zeroOneKnapsack_entail_wit_6_1
   have hdp0 := PreH27
   have hdp1 := PreH28
   have hrow := PreH29
+  letI : CEnv := zero_one_knapsack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength weights_pre n_pre weights_l)
   Intros_p weights_length
   prop_apply (intArray.full_Zlength values_pre n_pre values_l)
@@ -314,6 +332,7 @@ theorem proof_of_zeroOneKnapsack_entail_wit_6_2 : zeroOneKnapsack_entail_wit_6_2
   have hdp0 := PreH28
   have hdp1 := PreH29
   have hrow := PreH30
+  letI : CEnv := zero_one_knapsack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength weights_pre n_pre weights_l)
   Intros_p weights_length
   prop_apply (intArray.full_Zlength values_pre n_pre values_l)
@@ -362,6 +381,7 @@ theorem proof_of_zeroOneKnapsack_entail_wit_6_3 : zeroOneKnapsack_entail_wit_6_3
   have hdp0 := PreH44
   have hdp1 := PreH45
   have hrow := PreH46
+  letI : CEnv := zero_one_knapsack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength weights_pre n_pre weights_l)
   Intros_p weights_length
   prop_apply (intArray.full_Zlength values_pre n_pre values_l)
@@ -414,6 +434,7 @@ theorem proof_of_zeroOneKnapsack_entail_wit_6_4 : zeroOneKnapsack_entail_wit_6_4
   have hdp0 := PreH44
   have hdp1 := PreH45
   have hrow := PreH46
+  letI : CEnv := zero_one_knapsack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength weights_pre n_pre weights_l)
   Intros_p weights_length
   prop_apply (intArray.full_Zlength values_pre n_pre values_l)
@@ -466,6 +487,7 @@ theorem proof_of_zeroOneKnapsack_entail_wit_6_5 : zeroOneKnapsack_entail_wit_6_5
   have hdp0 := PreH39
   have hdp1 := PreH40
   have hrow := PreH41
+  letI : CEnv := zero_one_knapsack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength weights_pre n_pre weights_l)
   Intros_p weights_length
   prop_apply (intArray.full_Zlength values_pre n_pre values_l)

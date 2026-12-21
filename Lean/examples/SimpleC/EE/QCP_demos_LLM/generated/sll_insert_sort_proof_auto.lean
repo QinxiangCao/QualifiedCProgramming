@@ -4,25 +4,31 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_proof_auto
 
-theorem proof_of_insertion_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_safety_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.sll_insert_sort_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_insertion_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_insertion_entail_wit_3_2 : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_entail_wit_3_2 := by
+theorem proof_of_insertion_entail_wit_3_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_entail_wit_3_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_insertion_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_partial_solve_wit_1 := by
+theorem proof_of_insertion_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_insertion_sort_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_sort_safety_wit_1 := by
+theorem proof_of_insertion_sort_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_sort_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_insertion_sort_safety_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_sort_safety_wit_2 := by
+theorem proof_of_insertion_sort_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_sort_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_insertion_sort_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_sort_partial_solve_wit_1 := by
+theorem proof_of_insertion_sort_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_sort_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_insertion_sort_partial_solve_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_sort_partial_solve_wit_2 := by
+theorem proof_of_insertion_sort_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.sll_insert_sort_goal.insertion_sort_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
 

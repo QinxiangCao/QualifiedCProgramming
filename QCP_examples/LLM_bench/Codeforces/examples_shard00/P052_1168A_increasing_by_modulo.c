@@ -8,7 +8,7 @@
 static int n, m, *a;
 
 /* QCP_INSERT_BEGIN:P052_1168A_increasing_by_modulo.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Z -> Prop)
       (Feasible : Z -> list Z -> Z -> Prop)
       (GreedyPrefixState : Z -> list Z -> Z -> Z -> Z -> Prop)

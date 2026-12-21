@@ -14,6 +14,8 @@ open scoped SimpleC.SL.SAC
 
 local instance avl_strategy_proofSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [CEnv]
+
 theorem avl_strategy0_correctness : avl_strategy0 := by
   pre_process_default
   entailer!

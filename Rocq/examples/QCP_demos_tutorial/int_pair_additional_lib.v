@@ -13,8 +13,14 @@ Local Open Scope list.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Definition store_int_pair_x_only (p: addr) (x: Z): Assertion :=
-  &(p # "int_pair" ->ₛ "a") # Int |-> x.
+  &(p # struct "int_pair" ->ₛ "a") # Int |-> x.
 
 Definition store_int_pair_y_only (p: addr) (y: Z): Assertion :=
-  &(p # "int_pair" ->ₛ "b") # Int |-> y.
+  &(p # struct "int_pair" ->ₛ "b") # Int |-> y.
+
+End WithCEnv.

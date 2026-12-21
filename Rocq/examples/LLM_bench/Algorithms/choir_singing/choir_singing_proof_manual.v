@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.choir_singing Require Import choir_singing_goal.
+From SimpleC.EE.LLM_bench.Algorithms.choir_singing Require Import choir_singing_c_program.
+#[local] Existing Instance choir_singing_c_program.ProgramCEnv | 0.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.choir_singing.choir_singing_lib.
 Local Open Scope sac.
@@ -67,8 +69,7 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   Exists (@nil Z) (@nil Z).
   split_pure_spatial.
-  - rewrite (IntArray.seg_empty (&( "dp_left" )) 0 0).
-    rewrite (IntArray.seg_empty (&( "dp_right" )) 0 0).
+  - rewrite !IntArray.seg_empty.
     sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&( "dp_left" )) numsSize 100 ltac:(lia)).
     sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&( "dp_right" )) numsSize 100 ltac:(lia)).
     LLM_pre_process ltac:(lia || int_auto).

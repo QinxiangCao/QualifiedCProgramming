@@ -2,7 +2,7 @@
 #include "int_array_def.h"
 #include "array2_def.h"
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Forall2 : {A B} -> (A -> B -> Prop) -> list A -> list B -> Prop)
       (map : {A B} -> (A -> B) -> list A -> list B)

@@ -186,3 +186,4 @@ lemma proof_of_rob_return_wit_1 [house_robber_goal_vc_proofs]: "vc.rob_return_wi
 end
 
 end
+

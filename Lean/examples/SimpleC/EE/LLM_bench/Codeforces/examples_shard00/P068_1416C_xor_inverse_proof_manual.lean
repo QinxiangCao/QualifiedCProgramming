@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -23,9 +25,9 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 private noncomputable abbrev Row (x i : Int) (values : List Int) :=
-  naive_C_Rules.Int64Array2.row_store 2 x i values
+  naive_C_Rules.Int64Array2.row_at x 2 i values
 private noncomputable abbrev Rows (x lo hi : Int) (values : List (List Int)) :=
-  naive_C_Rules.store_array_rec Row x lo hi values
+  naive_C_Rules.indexed_seg (Row x) lo hi values
 
 private theorem rows_split (x lo mid hi : Int) (left right : List (List Int))
     (hlen:Zlength left=mid-lo) :
@@ -34,8 +36,13 @@ private theorem rows_split (x lo mid hi : Int) (left right : List (List Int))
   | nil =>
     have he:mid=lo:=by simp only[Zlength_nil] at hlen;omega
     subst mid
-    change Rows x lo hi right |-- (“ (lo=lo) ” && “ (([]:List (List Int))=[]) ” && emp) ** Rows x lo hi right
-    entailer!
+    change Rows x lo hi right |-- (“ (lo=lo) ” && emp) ** Rows x lo hi right
+    pureIntros
+    solve
+    | cancel
+    | split_pure_spatial
+      · cancel
+      · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
   | cons v left ih =>
     have ht:Zlength left=mid-(lo+1):=by simp only[Zlength_cons] at hlen;omega
     change Row x lo v ** Rows x (lo+1) hi (left++right) |-- (Row x lo v ** Rows x (lo+1) mid left) ** Rows x mid hi right
@@ -49,8 +56,13 @@ private theorem rows_merge (x lo mid hi : Int) (left right : List (List Int))
   | nil =>
     have he:mid=lo:=by simp only[Zlength_nil] at hlen;omega
     subst mid
-    change (“ (lo=lo) ” && “ (([]:List (List Int))=[]) ” && emp) ** Rows x lo hi right |-- Rows x lo hi right
-    entailer!
+    change (“ (lo=lo) ” && emp) ** Rows x lo hi right |-- Rows x lo hi right
+    pureIntros
+    solve
+    | cancel
+    | split_pure_spatial
+      · cancel
+      · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
   | cons v left ih =>
     have ht:Zlength left=mid-(lo+1):=by simp only[Zlength_cons] at hlen;omega
     change (Row x lo v ** Rows x (lo+1) mid left) ** Rows x mid hi right |-- Row x lo v ** Rows x (lo+1) hi (left++right)
@@ -63,7 +75,7 @@ private theorem rows_rebase (x lo hi shift : Int) (values : List (List Int)) :
   | nil =>
     funext heap
     apply propext
-    change (lo=hi ∧ ([]:List (List Int))=[] ∧ emp heap) ↔ (lo-shift=hi-shift ∧ ([]:List (List Int))=[] ∧ emp heap)
+    change (lo=hi ∧ emp heap) ↔ (lo-shift=hi-shift ∧ emp heap)
     constructor <;> rintro ⟨h,hr⟩ <;> exact ⟨by omega,hr⟩
   | cons row rows ih =>
     change (Row x lo row ** Rows x (lo+1) hi rows)=(Row (x+shift*16) (lo-shift) row ** Rows (x+shift*16) (lo-shift+1) (hi-shift) rows)
@@ -95,10 +107,15 @@ private theorem row_two_split (p : Int) (row : List Int) (hlen:Zlength row=2) :
         change (tail.length:Int)=0 at he
         omega
       subst tail
-      change naive_C_Rules.store_int64 (p+0*8) a ** (naive_C_Rules.store_int64 (p+1*8) b ** (“ ((0:Int)+1+1=2) ” && “ (([]:List Int)=[]) ” && emp)) |--
+      change naive_C_Rules.store_int64 (p+0*8) a ** (naive_C_Rules.store_int64 (p+1*8) b ** (“ ((0:Int)+1+1=2) ” && emp)) |--
         naive_C_Rules.store_int64 p a ** naive_C_Rules.store_int64 (p+8) b
       simp only[Int.zero_mul,Int.add_zero,Int.one_mul]
-      entailer!
+      pureIntros
+      solve
+      | cancel
+      | split_pure_spatial
+        · cancel
+        · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
 
 private theorem row_two_merge (p : Int) (row : List Int) (hlen:Zlength row=2) :
     naive_C_Rules.store_int64 p (Znth 0 row 0) ** naive_C_Rules.store_int64 (p+8) (Znth 1 row 0) |-- naive_C_Rules.Int64Array.full p 2 row := by
@@ -115,9 +132,14 @@ private theorem row_two_merge (p : Int) (row : List Int) (hlen:Zlength row=2) :
         omega
       subst tail
       change naive_C_Rules.store_int64 p a ** naive_C_Rules.store_int64 (p+8) b |--
-        naive_C_Rules.store_int64 (p+0*8) a ** (naive_C_Rules.store_int64 (p+1*8) b ** (“ ((0:Int)+1+1=2) ” && “ (([]:List Int)=[]) ” && emp))
+        naive_C_Rules.store_int64 (p+0*8) a ** (naive_C_Rules.store_int64 (p+1*8) b ** (“ ((0:Int)+1+1=2) ” && emp))
       simp only[Int.zero_mul,Int.add_zero,Int.one_mul]
-      entailer!
+      pureIntros
+      solve
+      | cancel
+      | split_pure_spatial
+        · cancel
+        · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
 
 private theorem rows_decompose (rows : List (List Int)) (bit n : Int) (hlen:Zlength rows=n) (hb:0 ≤ bit ∧ bit < n) :
     rows=sublist 0 bit rows++Znth bit rows []::sublist (bit+1) n rows := by
@@ -159,13 +181,13 @@ theorem cost_row_merge (x bit : Int) (costs : List (List Int)) (hlen:Zlength cos
   have he:=rows_decompose costs bit 30 hlen hb
   conv_rhs => rw[he]
   have hp:Zlength (sublist 0 bit costs)=bit-0:=ListLib.Zlength_sublist 0 bit costs (by omega) (show bit ≤ Zlength costs by omega)
-  apply naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ (rows_merge x 0 bit 30 (sublist 0 bit costs) (Znth bit costs []::sublist (bit+1) 30 costs) hp)
+  sep_apply_right (rows_merge x 0 bit 30 (sublist 0 bit costs) (Znth bit costs []::sublist (bit+1) 30 costs) hp)
   change _ |-- Rows x 0 bit (sublist 0 bit costs) ** (Row x bit (Znth bit costs []) ** Rows x (bit+1) 30 (sublist (bit+1) 30 costs))
   cancel
 
 
-private noncomputable abbrev URow (x i : Int) := naive_C_Rules.Int64Array2.undef_row_store 2 x i
-private noncomputable abbrev URows (x lo hi : Int) (count : Nat) := naive_C_Rules.store_undef_array_rec URow x lo hi count
+private noncomputable abbrev URow (x i : Int) := naive_C_Rules.Int64Array2.undef_row_at x 2 i
+private noncomputable abbrev URows (x lo hi : Int) (count : Nat) := naive_C_Rules.indexed_undef_seg (URow x) lo hi count
 
 private theorem urows_rebase (x lo hi shift : Int) (count : Nat) :
     URows x lo hi count=URows (x+shift*16) (lo-shift) (hi-shift) count := by
@@ -194,31 +216,51 @@ theorem cost_undef_head (x n : Int) (hn:0 < n) :
   simp only[Int.zero_mul,Int.add_zero,Int.one_mul,Int.sub_self]
   change (naive_C_Rules.undef_store_int64 (x+0*8) ** (naive_C_Rules.undef_store_int64 (x+1*8) ** (“ ((0:Int)+1+1=2) ” && emp))) ** _ |-- _
   simp only[Int.zero_mul,Int.add_zero,Int.one_mul]
-  entailer!
+  pureIntros
+  solve
+  | cancel
+  | split_pure_spatial
+    · cancel
+    · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
 
 theorem cost_full_empty (x : Int) : emp |-- naive_C_Rules.Int64Array2.full x 0 2 [] := by
-  change emp |-- “ ((0:Int)=0) ” && “ (([]:List (List Int))=[]) ” && emp
-  entailer!
+  change emp |-- “ ((0:Int)=0) ” && emp
+  pureIntros
+  solve
+  | cancel
+  | split_pure_spatial
+    · cancel
+    · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
 
 theorem cost_undef_empty (x : Int) : naive_C_Rules.Int64Array2.undef_full x 0 2 |-- emp := by
   change (“ ((0:Int)=0) ” && emp) |-- emp
-  entailer!
+  pureIntros
+  solve
+  | cancel
+  | split_pure_spatial
+    · cancel
+    · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
 
 theorem cost_full_snoc (x n : Int) (rows : List (List Int)) (row : List Int) (hlen:Zlength rows=n) :
     naive_C_Rules.Int64Array2.full x n 2 rows ** naive_C_Rules.Int64Array.full (x+n*16) 2 row |--
       naive_C_Rules.Int64Array2.full x (n+1) 2 (rows++[row]) := by
   change Rows x 0 n rows ** naive_C_Rules.Int64Array.full (x+n*16) 2 row |-- Rows x 0 (n+1) (rows++[row])
   rw[←row_normalize]
-  apply naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ (rows_merge x 0 n (n+1) rows [row] (by omega))
-  change _ |-- Rows x 0 n rows ** (Row x n row ** (“ (n+1=n+1) ” && “ (([]:List (List Int))=[]) ” && emp))
-  entailer!
+  sep_apply_right (rows_merge x 0 n (n+1) rows [row] (by omega))
+  change _ |-- Rows x 0 n rows ** (Row x n row ** (“ (n+1=n+1) ” && emp))
+  pureIntros
+  solve
+  | cancel
+  | split_pure_spatial
+    · cancel
+    · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | trivial
 
 
 theorem cost_full_zero_eq (x : Int) : naive_C_Rules.Int64Array2.full x 0 2 []=naive_C_Rules.emp := by
   funext heap
   apply propext
-  change ((0:Int)=0 ∧ ([]:List (List Int))=[] ∧ naive_C_Rules.emp heap) ↔ naive_C_Rules.emp heap
-  exact ⟨fun h=>h.2.2,fun h=>⟨rfl,rfl,h⟩⟩
+  change ((0:Int)=0 ∧ naive_C_Rules.emp heap) ↔ naive_C_Rules.emp heap
+  exact ⟨fun h=>h.2,fun h=>⟨rfl,h⟩⟩
 
 private theorem cell_default (costs : List (List Int)) (bit choice : Int) (d : List Int)
     (hl:Zlength costs=30) (hb:0 ≤ bit ∧ bit < 30) : CostAt costs bit choice=Znth choice (Znth bit costs d) 0 := by
@@ -226,6 +268,7 @@ private theorem cell_default (costs : List (List Int)) (bit choice : Int) (d : L
   rw[Znth_indep costs bit [] d (by rw[hl];exact hb)]
 
 private noncomputable def canonical_solve_safety_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -287,6 +330,7 @@ theorem proof_of_solve_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -348,6 +392,7 @@ theorem proof_of_solve_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
@@ -422,6 +467,7 @@ forall (PreH1 : ((r - l) > 1)) (PreH2 : (bit >= (0 : Int))) (PreH3 : ((0 : Int) 
 theorem proof_of_solve_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_entail_wit_1 := by
   change canonical_solve_entail_wit_1
   unfold canonical_solve_entail_wit_1
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro n_total capacity before scratch cost_before l r bit __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
   have hrows:∀ b,0 ≤ b ∧ b < 30  →  Zlength (Znth b cost_before [])=2:=by
@@ -479,6 +525,7 @@ theorem proof_of_solve_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨cost_before,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_2_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -536,6 +583,7 @@ forall (PreH1 : (i  <  r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 
 theorem proof_of_solve_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_entail_wit_2_1 := by
   change canonical_solve_entail_wit_2_1
   unfold canonical_solve_entail_wit_2_1
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   intro n_total a_p tmp_p capacity before scratch cost_before l r bit current_costs i zeros ones __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   let updated:=replace_Znth bit (replace_Znth 1 (CostAt current_costs bit 1+zeros) (Znth bit current_costs [])) current_costs
@@ -614,6 +662,7 @@ theorem proof_of_solve_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨updated,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_2_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -671,6 +720,7 @@ forall (PreH1 : (i  <  r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 
 theorem proof_of_solve_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_entail_wit_2_2 := by
   change canonical_solve_entail_wit_2_2
   unfold canonical_solve_entail_wit_2_2
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   intro n_total a_p tmp_p capacity before scratch cost_before l r bit current_costs i zeros ones __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   let updated:=replace_Znth bit (replace_Znth 0 (CostAt current_costs bit 0+ones) (Znth bit current_costs [])) current_costs
@@ -747,6 +797,7 @@ theorem proof_of_solve_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨updated,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -817,6 +868,7 @@ forall (PreH1 : ((Znth 1 (Znth bit current_costs __default) (0 : Int)) <= 922337
 theorem proof_of_solve_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_entail_wit_3 := by
   change canonical_solve_entail_wit_3
   unfold canonical_solve_entail_wit_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro n_total capacity before scratch cost_before l r bit current_costs i zeros ones __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
   have he:i=r:=by omega
@@ -869,6 +921,7 @@ theorem proof_of_solve_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨current_costs,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i  <  r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit  <  30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
@@ -930,6 +983,7 @@ theorem proof_of_solve_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) (PreH2 : (i  <  r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit  <  30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
@@ -988,6 +1042,7 @@ theorem proof_of_solve_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hp0,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= p)) (PreH8 : (p <= i)) (PreH9 : ((0 : Int) <= bit)) (PreH10 : (bit  <  30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (((@Zlength Int) (before)) = n_total)) (PreH14 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH16 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH17 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH18 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
@@ -1053,6 +1108,7 @@ theorem proof_of_solve_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i  <  r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit  <  30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -1145,6 +1201,7 @@ theorem proof_of_solve_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_7_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p  <  r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i  <  r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit  <  30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -1211,6 +1268,7 @@ theorem proof_of_solve_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_7_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i  <  r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit  <  30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
@@ -1273,6 +1331,7 @@ theorem proof_of_solve_entail_wit_7_2 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hp0,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1373,6 +1432,7 @@ forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 :
 theorem proof_of_solve_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_entail_wit_8 := by
   change canonical_solve_entail_wit_8
   unfold canonical_solve_entail_wit_8
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro n_total a_p tmp_p capacity before cost_before l r bit counted_costs scratch_current i mid p zeros ones __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   have he:i=r:=by omega
@@ -1466,6 +1526,7 @@ theorem proof_of_solve_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨counted_costs,scratch_current,before,partition,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (counted_costs : (List (List Int))) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1568,6 +1629,7 @@ theorem proof_of_solve_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨partitioned,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1676,6 +1738,7 @@ forall (PreH1 : ((Znth (i - l) partitioned (0 : Int)) <= INT_MAX)) (PreH2 : ((Zn
 theorem proof_of_solve_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_entail_wit_10 := by
   change canonical_solve_entail_wit_10
   unfold canonical_solve_entail_wit_10
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro n_total a_p tmp_p capacity before cost_before l r bit counted_costs scratch_current current partitioned i mid zeros p ones __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36
   have hsp:
@@ -1766,6 +1829,7 @@ theorem proof_of_solve_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨counted_costs,scratch_current,current,partitioned,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (value : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1866,6 +1930,7 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= i)) (PreH3 : (i  <  r)) (PreH4 
 theorem proof_of_solve_entail_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_entail_wit_11 := by
   change canonical_solve_entail_wit_11
   unfold canonical_solve_entail_wit_11
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro n_total a_p tmp_p capacity before cost_before l r bit counted_costs scratch_current current partitioned i mid zeros p value ones __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35
   have hcopy:=partition_copy_step before current partitioned l r i value ⟨H1,H2⟩ H3 (by omega) H29 H35
@@ -1948,6 +2013,7 @@ theorem proof_of_solve_entail_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨counted_costs,scratch_current,(replace_Znth i value current),partitioned,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (cost_before_2 : (List (List Int))) (scratch : (List (Option Int))) (before_2 : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
@@ -2038,6 +2104,7 @@ forall (PreH1 : (SolveEffect before_2 after cost_before_2 cost_after l mid (bit 
 theorem proof_of_solve_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_entail_wit_12 := by
   change canonical_solve_entail_wit_12
   unfold canonical_solve_entail_wit_12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro n_total a_p tmp_p capacity before cost_before l r bit cost_before_2 scratch before_2 partitioned i mid zeros p ones after scratch_after cost_after __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36
   prop_apply (naive_C_Rules.IntArray.mixed_full_Zlength tmp_p (Zlength before_2) scratch_after)
@@ -2151,10 +2218,11 @@ theorem proof_of_solve_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples_
   ** (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) 30 2 first_cost) := by
     intro heap hh
     exact ⟨before_2,partitioned,scratch,cost_before_2,after,scratch_after,cost_after,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hsp heap hh⟩
-  apply naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ hresult
-  solve | cancel | entailer!
+  sep_apply_right hresult
+  cancel
 
 private noncomputable def canonical_solve_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
@@ -2210,6 +2278,7 @@ theorem proof_of_solve_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
@@ -2265,6 +2334,7 @@ theorem proof_of_solve_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_return_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (before_2 : (List Int)) (scratch : (List (Option Int))) (cost_before_2 : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
@@ -2307,6 +2377,7 @@ forall (PreH1 : (SolveEffect before_2 after cost_before_2 cost_after mid r (bit 
 theorem proof_of_solve_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_return_wit_3 := by
   change canonical_solve_return_wit_3
   unfold canonical_solve_return_wit_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro n_total a_p tmp_p capacity before cost_before l r bit partition_before partitioned partition_scratch counted_costs before_2 scratch cost_before_2 mid zeros p ones after scratch_after cost_after __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30
   have hbeforelen:=H28.1
@@ -2332,6 +2403,7 @@ theorem proof_of_solve_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨after,scratch_after,cost_after,hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_solve_partial_solve_wit_9_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -2394,54 +2466,9 @@ theorem proof_of_solve_partial_solve_wit_9_pure : SimpleC.EE.LLM_bench.Codeforce
   intro heap hh
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_solve_partial_solve_wit_10_pure : Prop :=
-  (
-forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
-forall (__default : (List Int)),
-forall (__default_2 : (Option Int)),
-forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= mid)) (PreH3 : (mid <= r)) (PreH4 : (r <= n_total)) (PreH5 : (n_total <= 300000)) (PreH6 : (mid = (l + zeros))) (PreH7 : (p = r)) (PreH8 : ((0 : Int) <= bit)) (PreH9 : (bit < 30)) (PreH10 : ((0 : Int) <= capacity)) (PreH11 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH12 : ((-1) <= (bit - 1))) (PreH13 : ((bit - 1) < 30)) (PreH14 : (((@Zlength Int) (partition_before)) = n_total)) (PreH15 : (((@Zlength Int) (partitioned)) = (r - l))) (PreH16 : (((@Zlength (Option Int)) (partition_scratch)) = n_total)) (PreH17 : (((@Zlength Int) (first_after)) = n_total)) (PreH18 : (((@Zlength (Option Int)) (first_scratch)) = n_total)) (PreH19 : (((@Zlength (List Int)) (first_cost)) = 30)) (PreH20 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b first_cost __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b first_cost __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b first_cost __default) (0 : Int)))))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k first_after (0 : Int))) ∧ ((Znth k first_after (0 : Int)) <= 1000000000)))) (PreH22 : forall (k : Int), (((l <= k) ∧ (k < r)) -> ((Znth k partition_scratch __default_2) = ((@Option.some Int) ((Znth (k - l) partitioned (0 : Int))))))) (PreH23 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH24 : (StablePartitionPrefix before partition_scratch l r bit r p 1)) (PreH25 : (PartitionCopyBack before partition_before partitioned l r r)) (PreH26 : (SolveEffect partition_before first_after counted_costs first_cost l mid (bit - 1))) (PreH27 : (CostBound first_cost ((capacity + ((r - l) * (r - l))) + ((bit * (mid - l)) * (mid - l))))) ,
-  ((( &( "l" ) )) # Int |-> (l))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "bit" ) )) # Int |-> (bit))
-  ** ((( &( "mid" ) )) # Int |-> (mid))
-  ** ((( &( "zeros" ) )) # Int64 |-> (zeros))
-  ** ((( &( "p" ) )) # Int |-> (p))
-  ** ((( &( "ones" ) )) # Int64 |-> (ones))
-  ** ((( &( "a" ) )) # Ptr |-> (a_p))
-  ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
-  ** (naive_C_Rules.IntArray.full a_p ((@Zlength Int) (first_after)) first_after)
-  ** (naive_C_Rules.IntArray.mixed_full tmp_p ((@Zlength Int) (first_after)) first_scratch)
-  ** (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) 30 2 first_cost)
-|--
-  “ forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (first_after)))) -> (((0 : Int) <= (Znth i first_after (0 : Int))) ∧ ((Znth i first_after (0 : Int)) <= 1000000000))) ” &&
-  “ ((((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l))) + ((((bit - 1) + 1) * (r - (l + zeros))) * (r - (l + zeros)))) <= 9223372036854775807) ” &&
-  “ ((0 : Int) <= ((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l)))) ”
-) ∨
-(
-forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
-forall (__default : (List Int)),
-forall (__default_2 : (Option Int)),
-forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 9223372036854775807)) (PreH3 : (ones >= (-9223372036854775808))) (PreH4 : (zeros >= (-9223372036854775808))) (PreH5 : (p <= INT_MAX)) (PreH6 : (mid <= INT_MAX)) (PreH7 : (bit <= INT_MAX)) (PreH8 : (r <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (p >= INT_MIN)) (PreH11 : (mid >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (r >= INT_MIN)) (PreH14 : (l >= INT_MIN)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= mid)) (PreH17 : (mid <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (mid = (l + zeros))) (PreH21 : (p = r)) (PreH22 : ((0 : Int) <= bit)) (PreH23 : (bit < 30)) (PreH24 : ((0 : Int) <= capacity)) (PreH25 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH26 : ((-1) <= (bit - 1))) (PreH27 : ((bit - 1) < 30)) (PreH28 : (((@Zlength Int) (partition_before)) = n_total)) (PreH29 : (((@Zlength Int) (partitioned)) = (r - l))) (PreH30 : (((@Zlength (Option Int)) (partition_scratch)) = n_total)) (PreH31 : (((@Zlength Int) (first_after)) = n_total)) (PreH32 : (((@Zlength (Option Int)) (first_scratch)) = n_total)) (PreH33 : (((@Zlength (List Int)) (first_cost)) = 30)) (PreH34 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b first_cost __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b first_cost __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b first_cost __default) (0 : Int)))))) (PreH35 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k first_after (0 : Int))) ∧ ((Znth k first_after (0 : Int)) <= 1000000000)))) (PreH36 : forall (k : Int), (((l <= k) ∧ (k < r)) -> ((Znth k partition_scratch __default_2) = ((@Option.some Int) ((Znth (k - l) partitioned (0 : Int))))))) (PreH37 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH38 : (StablePartitionPrefix before partition_scratch l r bit r p 1)) (PreH39 : (PartitionCopyBack before partition_before partitioned l r r)) (PreH40 : (SolveEffect partition_before first_after counted_costs first_cost l mid (bit - 1))) (PreH41 : (CostBound first_cost ((capacity + ((r - l) * (r - l))) + ((bit * (mid - l)) * (mid - l))))) ,
-  ((( &( "l" ) )) # Int |-> (l))
-  ** ((( &( "r" ) )) # Int |-> (r))
-  ** ((( &( "bit" ) )) # Int |-> (bit))
-  ** ((( &( "mid" ) )) # Int |-> (mid))
-  ** ((( &( "zeros" ) )) # Int64 |-> (zeros))
-  ** ((( &( "p" ) )) # Int |-> (p))
-  ** ((( &( "ones" ) )) # Int64 |-> (ones))
-  ** ((( &( "a" ) )) # Ptr |-> (a_p))
-  ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
-  ** (naive_C_Rules.IntArray.full a_p ((@Zlength Int) (first_after)) first_after)
-  ** (naive_C_Rules.IntArray.mixed_full tmp_p ((@Zlength Int) (first_after)) first_scratch)
-  ** (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) 30 2 first_cost)
-|--
-  “ ((0 : Int) <= ((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l)))) ” &&
-  “ ((((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l))) + ((((bit - 1) + 1) * (r - (l + zeros))) * (r - (l + zeros)))) <= 9223372036854775807) ” &&
-  “ forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (first_after)))) -> (((0 : Int) <= (Znth i first_after (0 : Int))) ∧ ((Znth i first_after (0 : Int)) <= 1000000000))) ”
-)
-
 theorem proof_of_solve_partial_solve_wit_10_pure : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_partial_solve_wit_10_pure := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solve_partial_solve_wit_10_pure
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro n_total a_p tmp_p capacity before cost_before l r bit partition_before partitioned partition_scratch counted_costs first_after first_scratch first_cost mid zeros p ones __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41
   have hbudget:=recursive_budget capacity bit (mid-l) (r-mid) (by omega) (by omega) (by omega)
@@ -2458,6 +2485,7 @@ theorem proof_of_solve_partial_solve_wit_10_pure : SimpleC.EE.LLM_bench.Codeforc
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_safety_wit_20 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -2530,80 +2558,22 @@ theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro heap hh
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_solver_safety_wit_22 : Prop :=
-(
-forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int))  <  (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b  <  30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x  <  1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
-  ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "out_inv" ) )) # Ptr |-> (out_inv))
-  ** ((( &( "out_x" ) )) # Ptr |-> (out_x))
-  ** ((( &( "b" ) )) # Int |-> (b))
-  ** ((( &( "inv" ) )) # Int64 |-> ((inv + (Znth 1 (Znth b costs __default) (0 : Int)))))
-  ** ((( &( "x" ) )) # Int |-> (x))
-  ** (naive_C_Rules.IntArray.full input n input_values)
-  ** (naive_C_Rules.IntArray.full a_p n current)
-  ** (naive_C_Rules.IntArray.mixed_full tmp_p n tmp_cells)
-  ** (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) b 2 ((@sublist (List Int)) ((0 : Int)) (b) (costs)))
-  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + ((0 : Int) * sizeof(INT64)))) # Int64 |-> ((Znth (0 : Int) (Znth b costs __default) (0 : Int))))
-  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + (1 * sizeof(INT64)))) # Int64 |-> ((Znth 1 (Znth b costs __default) (0 : Int))))
-  ** (naive_C_Rules.Int64Array2.full (( &( "cost" ) ) + ((b + 1) * (sizeof(INT64) * 2))) ((30 - b) - 1) 2 ((@sublist (List Int)) ((b + 1)) (30) (costs)))
-  ** ((( &( "a" ) )) # Ptr |-> (a_p))
-  ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
-  ** ((out_inv) # Int64 |->_)
-  ** ((out_x) # Int |->_)
-|--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (b)))) (32)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (b)))) (32))) ” &&
-  “ (b <= 31) ” &&
-  “ ((0 : Int) <= b) ”
-) ∨
-(
-forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int))  <  (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b  <  30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x  <  1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
-  ((( &( "input" ) )) # Ptr |-> (input))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "out_inv" ) )) # Ptr |-> (out_inv))
-  ** ((( &( "out_x" ) )) # Ptr |-> (out_x))
-  ** ((( &( "b" ) )) # Int |-> (b))
-  ** ((( &( "inv" ) )) # Int64 |-> ((inv + (Znth 1 (Znth b costs __default) (0 : Int)))))
-  ** ((( &( "x" ) )) # Int |-> (x))
-  ** (naive_C_Rules.IntArray.full input n input_values)
-  ** (naive_C_Rules.IntArray.full a_p n current)
-  ** (naive_C_Rules.IntArray.mixed_full tmp_p n tmp_cells)
-  ** (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) b 2 ((@sublist (List Int)) ((0 : Int)) (b) (costs)))
-  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + ((0 : Int) * sizeof(INT64)))) # Int64 |-> ((Znth (0 : Int) (Znth b costs __default) (0 : Int))))
-  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + (1 * sizeof(INT64)))) # Int64 |-> ((Znth 1 (Znth b costs __default) (0 : Int))))
-  ** (naive_C_Rules.Int64Array2.full (( &( "cost" ) ) + ((b + 1) * (sizeof(INT64) * 2))) ((30 - b) - 1) 2 ((@sublist (List Int)) ((b + 1)) (30) (costs)))
-  ** ((( &( "a" ) )) # Ptr |-> (a_p))
-  ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
-  ** ((out_inv) # Int64 |->_)
-  ** ((out_x) # Int |->_)
-|--
-  “ ((signed_last_nbits ((1 * (Z.pow (2) (b)))) (32)) <= INT_MAX) ” &&
-  “ ((INT_MIN) <= (signed_last_nbits ((1 * (Z.pow (2) (b)))) (32))) ” &&
-  “ (b <= 31) ” &&
-  “ ((0 : Int) <= b) ”
-)
-
 theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_safety_wit_22 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_safety_wit_22
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro input_values input n out_inv out_x a_p tmp_p current tmp_cells costs b inv x __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
-  have hl := pow_two_le 0 b (by omega) H5
-  have hu := pow_two_le b 30 H5 (by omega)
-  change 1 ≤ Z.pow 2 b at hl
-  change Z.pow 2 b ≤ 1073741824 at hu
-  intro heap hh
-  rw [shift_one b H5]
-  refine ⟨?_, ?_, (show (0 : Int) ≤ 1 from by decide), ?_, H5⟩
-  · change Z.pow 2 b ≤ 2147483647; omega
-  · change -2147483648 ≤ Z.pow 2 b; omega
-  · change b ≤ 31; omega
+  have hlo := pow_two_le 0 b (by omega) (by omega)
+  have hhi := pow_two_le b 30 (by omega) (by omega)
+  change (1 : Int) ≤ Z.pow 2 b at hlo
+  change Z.pow 2 b ≤ 1073741824 at hhi
+  rw [shift_one b (by omega)]
+  have h31 : Z.pow 2 31 = 2147483648 := by decide
+  rw [h31]
+  split_pures <;> dump_pre_spatial <;> omega
 
 private noncomputable def canonical_solver_safety_wit_24 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -2676,56 +2646,16 @@ theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples
   intro heap hh
   exact ⟨hp0,hp1⟩
 
-private noncomputable def canonical_solver_entail_wit_1 : Prop :=
-  (
-forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (retval : Int) (cells : (List (Option Int))) (retval_2 : Int) (cells_2 : (List (Option Int))) ,
-forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cells_2)) = n)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (((@Zlength (Option Int)) (cells)) = n)) (PreH5 : (1 <= ((@Zlength Int) (input_values)))) (PreH6 : (((@Zlength Int) (input_values)) <= 300000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (input_values)))) ,
-  (naive_C_Rules.IntArray.mixed_full retval_2 n cells_2)
-  ** (naive_C_Rules.IntArray.mixed_full retval n cells)
-  ** (naive_C_Rules.IntArray.full input n input_values)
-  ** (naive_C_Rules.Int64Array2.undef_full ( &( "cost" ) ) 30 2)
-  ** ((( &( "a" ) )) # Ptr |-> (retval))
-  ** ((( &( "tmp" ) )) # Ptr |-> (retval_2))
-  ** ((out_inv) # Int64 |->_)
-  ** ((out_x) # Int |->_)
-|--
-  EX a_p : Int, EX tmp_p : Int, EX a_cells : (List (Option Int)), EX tmp_cells : (List (Option Int)),
-  “ (n = ((@Zlength Int) (input_values))) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 300000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000))) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= n) ” &&
-  “ (((@Zlength (Option Int)) (a_cells)) = n) ” &&
-  “ (((@Zlength (Option Int)) (tmp_cells)) = n) ” &&
-  “ (InputCopyPrefix input_values a_cells (0 : Int)) ”
-  &&  (naive_C_Rules.IntArray.full input n input_values)
-  ** (naive_C_Rules.IntArray.mixed_full a_p n a_cells)
-  ** (naive_C_Rules.IntArray.mixed_full tmp_p n tmp_cells)
-  ** (naive_C_Rules.Int64Array2.undef_full ( &( "cost" ) ) 30 2)
-  ** ((( &( "a" ) )) # Ptr |-> (a_p))
-  ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
-  ** ((out_inv) # Int64 |->_)
-  ** ((out_x) # Int |->_)
-) ∨
-(
-forall (input_values : (List Int)) (n : Int) (retval : Int) (cells : (List (Option Int))) (retval_2 : Int) (cells_2 : (List (Option Int))) ,
-forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cells_2)) = n)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (((@Zlength (Option Int)) (cells)) = n)) (PreH5 : (1 <= ((@Zlength Int) (input_values)))) (PreH6 : (((@Zlength Int) (input_values)) <= 300000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (input_values)))) ,
-  TT && emp 
-|--
-  “ (InputCopyPrefix input_values cells (0 : Int)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength (Option Int)) (cells_2)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000))) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_1
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro input_values n retval cells retval_2 cells_2 H1 H2 H3 H4 H5 H6 H7 H8
   intro heap hh
   exact ⟨input_copy_init input_values cells, hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (PreH1 : (i  <  n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength (Option Int)) (a_cells)) = n)) (PreH9 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH10 : (InputCopyPrefix input_values a_cells i)) ,
@@ -2785,6 +2715,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (__default : (List Int)),
@@ -2845,6 +2776,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3
 theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_3 := by
   change canonical_solver_entail_wit_3
   unfold canonical_solver_entail_wit_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro input_values n a_p a_cells tmp_cells i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10
   have he:i=Zlength input_values:=by omega
@@ -2890,6 +2822,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨(List.replicate 30 [none,none]),[],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
@@ -2954,6 +2887,7 @@ forall (PreH1 : (b  <  30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (Pre
 theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_4 := by
   change canonical_solver_entail_wit_4
   unfold canonical_solver_entail_wit_4
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   intro input_values input n out_inv out_x a_p tmp_p tmp_cells cost_cells zero_rows b __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   have hsp:
@@ -2983,7 +2917,8 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
     have he:( &( "cost" ) )+b*16+16=( &( "cost" ) )+(b+1)*16:=by omega
     simp only[Int.zero_mul,Int.add_zero,Int.one_mul,he]
     cancel
-    exact naive_C_Rules.toContext.derivable1_refl _
+    change _ |-- naive_C_Rules.Int64Array2.undef_full (( &( "cost" ) )+(b+1)*16) (30-b-1) 2
+    cancel
   have hp0 : (n = ((@Zlength Int) (input_values))) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
   have hp1 : (1 <= n) := by
@@ -3008,6 +2943,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨a_p,tmp_p,tmp_cells,cost_cells,zero_rows,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
@@ -3072,6 +3008,7 @@ forall (PreH1 : ((0 : Int) <= 9223372036854775807)) (PreH2 : ((0 : Int) >= (-922
 theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_5 := by
   change canonical_solver_entail_wit_5
   unfold canonical_solver_entail_wit_5
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro input_values n tmp_cells cost_cells zero_rows b __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   have hz:=zero_cost_step cost_cells b ⟨H7,H8⟩ H12
@@ -3117,6 +3054,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨(replace_Znth b [some 0,some 0] cost_cells),(zero_rows++[[0,0]]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
@@ -3177,6 +3115,7 @@ forall (PreH1 : (b >= 30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH
 theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_6 := by
   change canonical_solver_entail_wit_6
   unfold canonical_solver_entail_wit_6
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro input_values n a_p tmp_p tmp_cells cost_cells zero_rows b __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
   have he:b=30:=by omega
@@ -3222,6 +3161,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨tmp_cells,zero_rows,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
@@ -3274,6 +3214,7 @@ forall (PreH1 : (SolveEffect input_values after cost_before cost_after (0 : Int)
 theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_7 := by
   change canonical_solver_entail_wit_7
   unfold canonical_solver_entail_wit_7
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   intro input_values input n out_inv out_x a_p tmp_p scratch cost_before after scratch_after cost_after __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   have hlen_resource :
@@ -3287,7 +3228,9 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   ** ((out_x) # Int |->_)
     |-- “ Zlength scratch_after = Zlength input_values ” := by
     prop_apply (naive_C_Rules.IntArray.mixed_full_Zlength tmp_p (Zlength input_values) scratch_after)
-    entailer!
+    pureIntros
+    dump_pre_spatial
+    assumption
   intro heap hh
   have hscratch := hlen_resource heap hh
   change Zlength scratch_after = Zlength input_values at hscratch
@@ -3346,6 +3289,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨a_p,tmp_p,after,scratch_after,cost_after,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -3416,6 +3360,7 @@ forall (PreH1 : (b  <  30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (Pre
 theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_8 := by
   change canonical_solver_entail_wit_8
   unfold canonical_solver_entail_wit_8
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro input_values n current tmp_cells costs b inv x __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
   have hr:=(H15.1.2.1 b (by omega))
@@ -3458,85 +3403,15 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   intro heap hh
   exact ⟨costs,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp heap hh⟩
 
-private noncomputable def canonical_solver_entail_wit_9_1 : Prop :=
-(
-forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int))  <  (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b  <  30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x  <  1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
-  (naive_C_Rules.IntArray.full input n input_values)
-  ** (naive_C_Rules.IntArray.full a_p n current)
-  ** (naive_C_Rules.IntArray.mixed_full tmp_p n tmp_cells)
-  ** (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) b 2 ((@sublist (List Int)) ((0 : Int)) (b) (costs)))
-  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + ((0 : Int) * sizeof(INT64)))) # Int64 |-> ((Znth (0 : Int) (Znth b costs __default) (0 : Int))))
-  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + (1 * sizeof(INT64)))) # Int64 |-> ((Znth 1 (Znth b costs __default) (0 : Int))))
-  ** (naive_C_Rules.Int64Array2.full (( &( "cost" ) ) + ((b + 1) * (sizeof(INT64) * 2))) ((30 - b) - 1) 2 ((@sublist (List Int)) ((b + 1)) (30) (costs)))
-  ** ((( &( "a" ) )) # Ptr |-> (a_p))
-  ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
-  ** ((out_inv) # Int64 |->_)
-  ** ((out_x) # Int |->_)
-|--
-  EX a_p_2 : Int, EX tmp_p_2 : Int, EX current_2 : (List Int), EX tmp_cells_2 : (List (Option Int)), EX costs_2 : (List (List Int)),
-  “ (n = ((@Zlength Int) (input_values))) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 300000) ” &&
-  “ ((0 : Int) <= (b + 1)) ” &&
-  “ ((b + 1) <= 30) ” &&
-  “ ((0 : Int) <= (inv + (Znth 1 (Znth b costs __default) (0 : Int)))) ” &&
-  “ ((inv + (Znth 1 (Znth b costs __default) (0 : Int))) <= 90000000000) ” &&
-  “ ((0 : Int) <= (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) ” &&
-  “ ((Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))  <  1073741824) ” &&
-  “ (((@Zlength Int) (current_2)) = n) ” &&
-  “ (((@Zlength (Option Int)) (tmp_cells_2)) = n) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k current_2 (0 : Int))) ∧ ((Znth k current_2 (0 : Int)) <= 1000000000))) ” &&
-  “ (XorChoicePrefix input_values costs_2 (b + 1) (inv + (Znth 1 (Znth b costs __default) (0 : Int))) (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) ”
-  &&  (naive_C_Rules.IntArray.full input n input_values)
-  ** (naive_C_Rules.IntArray.full a_p_2 n current_2)
-  ** (naive_C_Rules.IntArray.mixed_full tmp_p_2 n tmp_cells_2)
-  ** (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) 30 2 costs_2)
-  ** ((( &( "a" ) )) # Ptr |-> (a_p_2))
-  ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p_2))
-  ** ((out_inv) # Int64 |->_)
-  ** ((out_x) # Int |->_)
-) ∨
-(
-forall (input_values : (List Int)) (n : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) <= 9223372036854775807)) (PreH2 : ((Znth (0 : Int) (Znth b costs __default) (0 : Int)) <= 9223372036854775807)) (PreH3 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (-9223372036854775808))) (PreH4 : ((Znth (0 : Int) (Znth b costs __default) (0 : Int)) >= (-9223372036854775808))) (PreH5 : ((Znth 1 (Znth b costs __default) (0 : Int))  <  (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH6 : (n = ((@Zlength Int) (input_values)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 300000)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b  <  30)) (PreH11 : ((0 : Int) <= inv)) (PreH12 : (inv <= 90000000000)) (PreH13 : ((0 : Int) <= x)) (PreH14 : (x  <  1073741824)) (PreH15 : (((@Zlength Int) (current)) = n)) (PreH16 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH19 : (XorChoicePrefix input_values costs b inv x)) ,
-  (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) b 2 ((@sublist (List Int)) ((0 : Int)) (b) (costs)))
-  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + ((0 : Int) * sizeof(INT64)))) # Int64 |-> ((Znth (0 : Int) (Znth b costs __default) (0 : Int))))
-  ** ((((( &( "cost" ) ) + (b * (sizeof(INT64) * 2))) + (1 * sizeof(INT64)))) # Int64 |-> ((Znth 1 (Znth b costs __default) (0 : Int))))
-  ** (naive_C_Rules.Int64Array2.full (( &( "cost" ) ) + ((b + 1) * (sizeof(INT64) * 2))) ((30 - b) - 1) 2 ((@sublist (List Int)) ((b + 1)) (30) (costs)))
-|--
-  EX costs_2 : (List (List Int)),
-  “ (n = ((@Zlength Int) (input_values))) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 300000) ” &&
-  “ ((0 : Int) <= (b + 1)) ” &&
-  “ ((b + 1) <= 30) ” &&
-  “ ((0 : Int) <= (inv + (Znth 1 (Znth b costs __default) (0 : Int)))) ” &&
-  “ ((inv + (Znth 1 (Znth b costs __default) (0 : Int))) <= 90000000000) ” &&
-  “ ((0 : Int) <= (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) ” &&
-  “ ((Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))  <  1073741824) ” &&
-  “ (((@Zlength Int) (current)) = n) ” &&
-  “ (((@Zlength (Option Int)) (tmp_cells)) = n) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000))) ” &&
-  “ (XorChoicePrefix input_values costs_2 (b + 1) (inv + (Znth 1 (Znth b costs __default) (0 : Int))) (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) ”
-  &&  (naive_C_Rules.Int64Array2.full ( &( "cost" ) ) 30 2 costs_2)
-)
-
 theorem proof_of_solver_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_9_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_9_1
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro input_values n current tmp_cells costs b inv x __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
-  have hshift : signed_last_nbits (Z.shiftl 1 b) 32 = Z.shiftl 1 b :=
-    (signed_shift_one b ⟨H9, H10⟩).trans (shift_one b H9).symm
-  rw [← hshift]
   have h0:=cell_default costs b 0 __default H19.1.1 ⟨H9,H10⟩
   have h1:=cell_default costs b 1 __default H19.1.1 ⟨H9,H10⟩
   have hstep:=choice_step_one input_values costs b inv x ⟨H9,H10⟩ H19 (by rw[h0,h1];exact H5)
-  rw[h1] at hstep
+  rw[h1, signed_shift_one b ⟨H9,H10⟩, ← shift_one b H9] at hstep
   have hbounds:=choice_count_bounds input_values costs (b+1) _ _ (by intro k hk;apply H17;omega) (by omega) hstep
   rw[←H6] at hbounds
   have hnbound:n*n ≤ 90000000000:=by nlinarith only[H7,H8]
@@ -3563,9 +3438,9 @@ theorem proof_of_solver_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.example
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
   have hp6 : ((inv + (Znth 1 (Znth b costs __default) (0 : Int))) <= 90000000000) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
-  have hp7 : ((0 : Int) <= (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) := by
+  have hp7 : ((0 : Int) <= (Z.lor x (Z.shiftl 1 b))) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
-  have hp8 : ((Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))  <  1073741824) := by
+  have hp8 : ((Z.lor x (Z.shiftl 1 b))  <  1073741824) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
   have hp9 : (((@Zlength Int) (current)) = n) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
@@ -3575,12 +3450,13 @@ theorem proof_of_solver_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.example
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
   have hp12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000))) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
-  have hp13 : (XorChoicePrefix input_values (costs) (b + 1) (inv + (Znth 1 (Znth b costs __default) (0 : Int))) (Z.lor x (signed_last_nbits ((Z.shiftl 1 b)) (32)))) := by
+  have hp13 : (XorChoicePrefix input_values (costs) (b + 1) (inv + (Znth 1 (Znth b costs __default) (0 : Int))) (Z.lor x (Z.shiftl 1 b))) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
   intro heap hh
   exact ⟨costs,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -3651,6 +3527,7 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) <= 9223372036854775
 theorem proof_of_solver_entail_wit_9_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_9_2 := by
   change canonical_solver_entail_wit_9_2
   unfold canonical_solver_entail_wit_9_2
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro input_values n current tmp_cells costs b inv x __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
   have h0:=cell_default costs b 0 __default H19.1.1 ⟨H9,H10⟩
@@ -3701,6 +3578,7 @@ theorem proof_of_solver_entail_wit_9_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨costs,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (PreH1 : (b >= 30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b <= 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x  <  1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k  <  n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3744,12 +3622,15 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal.solver_entail_wit_10
   right
   intro input_values n current tmp_cells costs b inv x H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
-  have he:b=30:=by omega
-  have hs:=choice_complete_spec input_values costs inv x (by intro k hk;apply H13;omega) (he ▸ H15)
-  intro heap hh
-  exact ⟨hs, hh.2⟩
+  have he : b = 30 := by omega
+  have hs := choice_complete_spec input_values costs inv x (by intro k hk; apply H13; omega) (he ▸ H15)
+  split_pure_spatial
+  · cancel
+  · dump_pre_spatial
+    exact hs
 
 private noncomputable def canonical_solver_partial_solve_wit_5_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) ,
 forall (__default : (List Int)),

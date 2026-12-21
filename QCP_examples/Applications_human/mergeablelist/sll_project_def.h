@@ -10,7 +10,7 @@ struct sllb {
 
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.mergeablelist.sll_project_lib */
 
-/*@ Extern Coq (nil : {A} -> list A)
+/*@ Extern (nil : {A} -> list A)
                (cons : {A} -> A -> list A -> list A)
                (app : {A} -> list A -> list A -> list A)
                (rev : {A} -> list A -> list A)
@@ -24,7 +24,7 @@ struct sllb {
                (map_mult : Z -> list Z -> list Z)
 */
 
-/*@ Extern Coq (UIntArray::full : Z -> Z -> list Z -> Assertion)
+/*@ Extern (UIntArray::full : Z -> Z -> list Z -> Assertion)
                (UIntArray::missing_i : Z -> Z -> Z -> Z -> list Z -> Assertion)
                (UIntArray::undef_full : Z -> Z -> Assertion)
                (UIntArray::undef_seg : Z -> Z -> Z -> Assertion)

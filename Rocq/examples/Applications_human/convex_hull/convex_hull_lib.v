@@ -6,8 +6,10 @@ Require Import ListLib.General.Length.
 From compcert.lib Require Import Integers.
 From AUXLib Require Import int_auto Feq Idents ListLib VMap relations Axioms.
 Require Import SetsClass.SetsClass. Import SetsNotation.
-From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
+From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.SL.PredModule Require Import ArrayLib.
 From SimpleC.EE.Applications_human.convex_hull Require Export Geo_Point.
+From SimpleC.EE.Applications_human.convex_hull Require convex_hull_def_h_program.
 From SimpleC.EE.Applications_human.convex_hull Require Import Geo_Vec Point_Order Graham_Scan Maximality Graham_Scan_M Reversal.
 From SimpleC.EE.Applications_human.convex_hull Require Andrew_Monotone_Chain.
 From SimpleC.EE.Applications_human.convex_hull Require Andrew_Monotone_Chain_M.
@@ -33,15 +35,20 @@ Notation Point := point.
 Notation "p '.(x)'" := (point_x p) (at level 1).
 Notation "p '.(y)'" := (point_y p) (at level 1).
 
-Axiom sizeof_point : sizeof_front_end_type (FET_alias "Point") = 8.
+Definition PointCEnv : CEnv := convex_hull_def_h_program.ProgramCEnv.
+#[export] Existing Instance PointCEnv | 0.
+#[export] Hint Resolve PointCEnv : typeclass_instances.
+
+Lemma sizeof_point : sizeof_front_end_type (FET_alias "Point") = 8.
+Proof. reflexivity. Qed.
 
 Definition store_point (p : addr) (pt : Point) : Assertion :=
-  (&((p) # "Point" ->ₛ "x") # Int |-> pt.(x)) **
-  (&((p) # "Point" ->ₛ "y") # Int |-> pt.(y)).
+  (&((p) # struct "Point" ->ₛ "x") # Int |-> pt.(x)) **
+  (&((p) # struct "Point" ->ₛ "y") # Int |-> pt.(y)).
 
 Definition undef_point (p : addr) : Assertion :=
-  (&((p) # "Point" ->ₛ "x") # Int |->_) **
-  (&((p) # "Point" ->ₛ "y") # Int |->_).
+  (&((p) # struct "Point" ->ₛ "x") # Int |->_) **
+  (&((p) # struct "Point" ->ₛ "y") # Int |->_).
   
 
 
@@ -2010,8 +2017,8 @@ Proof.
 Qed.
 
 Lemma store_point_fold : forall p pt,
-  (&((p) # "Point" ->ₛ "x") # Int |-> point_x pt) **
-  (&((p) # "Point" ->ₛ "y") # Int |-> point_y pt)
+  (&((p) # struct "Point" ->ₛ "x") # Int |-> point_x pt) **
+  (&((p) # struct "Point" ->ₛ "y") # Int |-> point_y pt)
   |-- store_point p pt.
 Proof.
   intros.
@@ -2186,16 +2193,22 @@ Proof.
   reflexivity.
 Qed.
 
-Module StorePointAsElement <: ELEMENT_STORE.
+Module StorePointAsElement <: ELEMENT_CELL.
   Definition A := Point.
 
-  Definition storeA (base : addr) (lo : Z) (a : Point) : Assertion :=
-    store_point (base + lo * sizeof("Point")) a.
+  Definition cell (p : addr) (a : Point) : Assertion :=
+    store_point p a.
 
-  Definition undefstoreA (base : addr) (lo : Z) : Assertion :=
-    undef_point (base + lo * sizeof("Point")).
+  Definition undef_cell (p : addr) : Assertion :=
+    undef_point p.
 
   Definition sizeA := sizeof("Point").
+
+  Definition storeA (base : addr) (lo : Z) (a : Point) : Assertion :=
+    cell (base + lo * sizeA) a.
+
+  Definition undefstoreA (base : addr) (lo : Z) : Assertion :=
+    undef_cell (base + lo * sizeA).
 
   Lemma store_point_to_align : forall p pt,
     store_point p pt |-- store_align_n sizeA.
@@ -2203,9 +2216,9 @@ Module StorePointAsElement <: ELEMENT_STORE.
     intros.
     unfold store_point, sizeA.
     sep_apply (store_int_align4
-      (&((p) # "Point" ->ₛ "x")) (point_x pt)).
+      (&((p) # struct "Point" ->ₛ "x")) (point_x pt)).
     sep_apply (store_int_align4
-      (&((p) # "Point" ->ₛ "y")) (point_y pt)).
+      (&((p) # struct "Point" ->ₛ "y")) (point_y pt)).
     sep_apply (store_align4_merge 1 1).
     replace (1 + 1) with 2 by lia.
     sep_apply (store_align4_to_store_align 2).
@@ -2220,9 +2233,9 @@ Module StorePointAsElement <: ELEMENT_STORE.
     intros.
     unfold undef_point, sizeA.
     sep_apply (undef_store_int_align4
-      (&((p) # "Point" ->ₛ "x"))).
+      (&((p) # struct "Point" ->ₛ "x"))).
     sep_apply (undef_store_int_align4
-      (&((p) # "Point" ->ₛ "y"))).
+      (&((p) # struct "Point" ->ₛ "y"))).
     sep_apply (store_align4_merge 1 1).
     replace (1 + 1) with 2 by lia.
     sep_apply (store_align4_to_store_align 2).
@@ -2233,6 +2246,13 @@ Module StorePointAsElement <: ELEMENT_STORE.
 
   Lemma store_to_undefstore : forall base lo a,
     storeA base lo a |-- undefstoreA base lo.
+  Proof.
+    intros.
+    apply store_point_to_undef_point.
+  Qed.
+
+  Lemma cell_to_undef : forall p a,
+    cell p a |-- undef_cell p.
   Proof.
     intros.
     apply store_point_to_undef_point.
@@ -2265,18 +2285,40 @@ Module StorePointAsElement <: ELEMENT_STORE.
     apply store_point_to_align.
   Qed.
 
+  Lemma cell_to_align : forall p a, cell p a |-- store_align_n sizeA.
+  Proof.
+    intros.
+    unfold cell.
+    apply store_point_to_align.
+  Qed.
+
   Lemma undefstore_to_align : forall base lo, undefstoreA base lo |-- store_align_n sizeA.
   Proof.
     intros.
     unfold undefstoreA, sizeA.
     apply undef_point_to_align.
   Qed.
+
+  Lemma undef_cell_to_align : forall p, undef_cell p |-- store_align_n sizeA.
+  Proof.
+    intros.
+    unfold undef_cell.
+    apply undef_point_to_align.
+  Qed.
+
+  Lemma sizeA_valid : 0 < sizeA < Int.max_unsigned.
+  Proof.
+    unfold sizeA.
+    rewrite sizeof_point.
+    replace Int.max_unsigned with 4294967295 by reflexivity.
+    lia.
+  Qed.
 End StorePointAsElement.
 
 Lemma point_array_undef_point_unfold : forall base i,
   StorePointAsElement.undefstoreA base i |--
-  &( ((base + i * sizeof ( "Point" ))) # "Point" ->ₛ "x") # Int |->_ **
-  &( ((base + i * sizeof ( "Point" ))) # "Point" ->ₛ "y") # Int |->_.
+  &( ((base + i * sizeof ( "Point" ))) # struct "Point" ->ₛ "x") # Int |->_ **
+  &( ((base + i * sizeof ( "Point" ))) # struct "Point" ->ₛ "y") # Int |->_.
 Proof.
   intros.
   unfold StorePointAsElement.undefstoreA, undef_point.

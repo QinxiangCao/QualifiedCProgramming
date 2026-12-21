@@ -1,4 +1,6 @@
-From Stdlib Require Import ZArith List Relation_Operators.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Lists.List.
+Require Import Coq.Relations.Relation_Operators.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Local Open Scope Z_scope.
 
@@ -41,7 +43,7 @@ Definition Spec (n k : Z) (roads : list (Z * Z * Z)) (out : Z) : Prop :=
         (snd (fst candidate)) (snd candidate))
     snd out.
 
-From Stdlib Require Import Permutation.
+Require Import Coq.Sorting.Permutation.
 Require AUXLib.ListLib.
 Import ListNotations.
 
@@ -220,8 +222,12 @@ Qed.
     It deliberately uses the same opaque structure-size and field-address
     operations as symbolic execution.  Consequently no numeric layout axiom
     (such as [sizeof Edge = 16]) is needed. *)
-From Stdlib Require Import String.
-From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
+Require Import Coq.Strings.String.
+From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.SL.PredModule Require Import ArrayLib.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import
+  P059_1468J_road_reform_c_program.
+#[local] Existing Instance P059_1468J_road_reform_c_program.ProgramCEnv | 0.
 
 Import naive_C_Rules.
 Local Open Scope sac.
@@ -229,16 +235,16 @@ Local Open Scope string_scope.
 
 Definition store_road_edge
     (base : addr) (i : Z) (road : Z * Z * Z) : Assertion :=
-  let p := base + i * sizeof_front_end_type (FET_alias "anonymous struct 1") in
-  (&((p) # "anonymous struct 1" ->ₛ "u") # Int |-> (RoadU road - 1)) **
-  (&((p) # "anonymous struct 1" ->ₛ "v") # Int |-> (RoadV road - 1)) **
-  (&((p) # "anonymous struct 1" ->ₛ "w") # Int64 |-> RoadW road).
+  let p := base + i * sizeof_front_end_type (FET_alias "Edge") in
+  (&((p) # "Edge" ->ₛ "u") # Int |-> (RoadU road - 1)) **
+  (&((p) # "Edge" ->ₛ "v") # Int |-> (RoadV road - 1)) **
+  (&((p) # "Edge" ->ₛ "w") # Int64 |-> RoadW road).
 
 Definition undef_road_edge (base : addr) (i : Z) : Assertion :=
-  let p := base + i * sizeof_front_end_type (FET_alias "anonymous struct 1") in
-  (&((p) # "anonymous struct 1" ->ₛ "u") # Int |->_) **
-  (&((p) # "anonymous struct 1" ->ₛ "v") # Int |->_) **
-  (&((p) # "anonymous struct 1" ->ₛ "w") # Int64 |->_).
+  let p := base + i * sizeof_front_end_type (FET_alias "Edge") in
+  (&((p) # "Edge" ->ₛ "u") # Int |->_) **
+  (&((p) # "Edge" ->ₛ "v") # Int |->_) **
+  (&((p) # "Edge" ->ₛ "w") # Int64 |->_).
 
 Module EdgeArray.
 
@@ -248,7 +254,7 @@ Definition full
 
 Definition missing_i
     (base : addr) (i lo hi : Z) (roads : list (Z * Z * Z)) : Assertion :=
-  store_array_missing_i_rec store_road_edge base i lo hi roads.
+  indexed_missing_i (store_road_edge base) i lo hi roads.
 
 Definition undef_full (base : addr) (n : Z) : Assertion :=
   store_undef_array undef_road_edge base n.
@@ -258,19 +264,30 @@ Definition undef_missing_i
   store_undef_array_missing_i_rec undef_road_edge base i lo hi
     (Z.to_nat (hi - lo)).
 
+Lemma undef_full_empty : forall base,
+  undef_full base 0 --||-- emp.
+Proof.
+  intros base.
+  unfold undef_full, store_undef_array, indexed_undef_full.
+  rewrite indexed_undef_seg_empty.
+  split.
+  - Intros. cancel.
+  - split_pure_spatial; [cancel | dump_pre_spatial; reflexivity].
+Qed.
+
 End EdgeArray.
 
 (** The allocation/sort boundary uses the same opaque front-end size that
     indexes [store_road_edge].  This avoids both an unsupported C typedef in
     annotation syntax and any numeric record-layout assumption. *)
 Definition EdgeAllocationSize (size cap : Z) : Prop :=
-  size = cap * sizeof_front_end_type (FET_alias "anonymous struct 1").
+  size = cap * sizeof_front_end_type (FET_alias "Edge").
 
 (** Exact no-wrap condition for the 32-bit [size_t] model used by the
     generated allocation call.  The record size remains QCP's opaque
     front-end size; no concrete ABI layout is assumed. *)
 Definition EdgeAllocationFits (cap : Z) : Prop :=
-  0 <= cap * sizeof_front_end_type (FET_alias "anonymous struct 1") < 2 ^ 32.
+  0 <= cap * sizeof_front_end_type (FET_alias "Edge") < 2 ^ 32.
 
 (** The C expression casts [cap] to the 32-bit unsigned [size_t] model and
     then performs unsigned multiplication.  Under the frozen no-wrap
@@ -282,7 +299,7 @@ Lemma edge_allocation_fits_size :
     EdgeAllocationSize
       (unsigned_last_nbits
         (unsigned_last_nbits cap 32 *
-          sizeof_front_end_type (FET_alias "anonymous struct 1")) 32)
+          sizeof_front_end_type (FET_alias "Edge")) 32)
       cap.
 Proof.
   intros cap Hcap Hfits.
@@ -290,7 +307,7 @@ Proof.
   unfold EdgeAllocationSize.
   rewrite (unsigned_last_nbits_eq cap 32 Hcap).
   rewrite (unsigned_last_nbits_eq
-    (cap * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+    (cap * sizeof_front_end_type (FET_alias "Edge"))
     32 Hfits).
   reflexivity.
 Qed.
@@ -306,7 +323,8 @@ Definition DSURootsPreserved (before after : list Z) : Prop :=
     Znth root after 0 = root.
 
 
-From Stdlib Require Import Lia Psatz PropExtensionality.
+Require Import Coq.micromega.Lia.
+Require Import Coq.micromega.Psatz Coq.Logic.PropExtensionality.
 Lemma root_self__kruskal_transition : forall p x r,
   ParentRoot p x r -> ParentRoot p r r.
 Proof.
@@ -356,9 +374,9 @@ Lemma edge_close__kruskal_transition : forall base i m roads (d : Z*Z*Z),
   |-- EdgeArray.full base m roads.
 Proof.
   intros base i m roads d Hi.
-  unfold EdgeArray.missing_i, EdgeArray.full.
-  sep_apply (store_array_missing_i_merge_to_array _ store_road_edge base i m (Znth i roads d) roads Hi).
-  rewrite replace_Znth_Znth. cancel.
+  pose proof (store_array_missing_i_merge_to_array _ (store_road_edge base)
+    i m (Znth i roads d) roads Hi) as Hmerge.
+  rewrite replace_Znth_Znth in Hmerge. exact Hmerge.
 Qed.
 Lemma fixed_reach__kruskal_transition : forall parents x y,
   Znth x parents 0 = x -> clos_refl_trans (ParentStep parents) x y -> y=x.
@@ -1828,15 +1846,14 @@ Lemma append_rec__copy_minimum : forall l base lo hi a,
  store_array_rec store_road_edge base lo hi l ** store_road_edge base hi a
  |-- store_array_rec store_road_edge base lo (hi+1) (l ++ [a]).
 Proof.
- induction l; intros; simpl.
- - Intros. subst. simpl. split_pure_spatial; [cancel|split_pures; dump_pre_spatial; auto].
- - sep_apply (IHl base (lo+1) hi a0). cancel.
+  intros l base lo hi a.
+  apply (indexed_seg_append (store_road_edge base) lo hi l a).
 Qed.
 Lemma edge_fold__copy_minimum : forall (base : addr) (i : Z) (road : Z*Z*Z),
-let p := base+i*sizeof_front_end_type (FET_alias "anonymous struct 1") in
- (&((p) # "anonymous struct 1" ->ₛ "u") # Int |-> (fst (fst road)-1)) **
- (&((p) # "anonymous struct 1" ->ₛ "v") # Int |-> (snd (fst road)-1)) **
- (&((p) # "anonymous struct 1" ->ₛ "w") # Int64 |-> snd road)
+let p := base+i*sizeof_front_end_type (FET_alias "Edge") in
+ (&((p) # "Edge" ->ₛ "u") # Int |-> (fst (fst road)-1)) **
+ (&((p) # "Edge" ->ₛ "v") # Int |-> (snd (fst road)-1)) **
+ (&((p) # "Edge" ->ₛ "w") # Int64 |-> snd road)
  |-- store_road_edge base i road.
 Proof. intros base i [[u v] w]. unfold store_road_edge, RoadU, RoadV, RoadW. simpl. cancel. Qed.
 Lemma closest_nonnegative__copy_minimum : forall k roads i c,
@@ -1973,34 +1990,32 @@ Lemma edge_array_access__edge_access_exit : forall base m roads i d,
  EdgeArray.missing_i base i 0 m roads ** store_road_edge base i (Znth i roads d).
 Proof.
  intros. unfold EdgeArray.full, EdgeArray.missing_i.
- sep_apply (store_array_split_to_missing_i _ store_road_edge base i m roads d H).
+ sep_apply (store_array_split_to_missing_i _ (store_road_edge base) i m roads d H).
+ cancel (store_road_edge base i (Znth i roads d)).
  cancel.
 Qed.
 Lemma edge_undef_shift__edge_access_exit : forall count base lo hi off,
- store_undef_array_rec undef_road_edge base lo hi count =
+ store_undef_array_rec undef_road_edge base lo hi count |--
  store_undef_array_rec undef_road_edge
- (base + off * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+ (base + off * sizeof_front_end_type (FET_alias "Edge"))
  (lo-off) (hi-off) count.
 Proof.
- induction count; intros; simpl.
- - replace (lo = hi) with (lo-off = hi-off) by (apply propositional_extensionality; lia). reflexivity.
- - rewrite (IHcount base (lo+1) hi off).
-   replace (lo + 1 - off) with (lo - off + 1) by lia.
-   unfold undef_road_edge.
-   replace (base + off * sizeof_front_end_type (FET_alias "anonymous struct 1") + (lo-off) * sizeof_front_end_type (FET_alias "anonymous struct 1")) with
-     (base + lo * sizeof_front_end_type (FET_alias "anonymous struct 1")) by ring.
-   reflexivity.
+ intros count base lo hi off.
+ apply indexed_undef_seg_reindex. intros i.
+ unfold undef_road_edge.
+ replace (base + off * sizeof_front_end_type (FET_alias "Edge") + (i-off) * sizeof_front_end_type (FET_alias "Edge")) with
+   (base + i * sizeof_front_end_type (FET_alias "Edge")) by ring.
+ reflexivity.
 Qed.
 Lemma edge_undef_head__edge_access_exit : forall base len,
  0 < len -> EdgeArray.undef_full base len |--
  undef_road_edge base 0 ** EdgeArray.undef_full
- (base + sizeof_front_end_type (FET_alias "anonymous struct 1")) (len-1).
+ (base + sizeof_front_end_type (FET_alias "Edge")) (len-1).
 Proof.
  intros base len Hlen. unfold EdgeArray.undef_full, store_undef_array.
- replace (Z.to_nat len) with (S (Z.to_nat (len-1))) by lia.
- cbn [store_undef_array_rec].
- rewrite (edge_undef_shift__edge_access_exit (Z.to_nat (len-1)) base (0+1) len 1).
- replace (0+1-1) with 0 by lia.
- replace (base + 1 * sizeof_front_end_type (FET_alias "anonymous struct 1")) with (base + sizeof_front_end_type (FET_alias "anonymous struct 1")) by ring.
- cancel.
+ rewrite indexed_undef_full_unfold by lia.
+ cancel (undef_road_edge base 0).
+ replace (base + sizeof_front_end_type (FET_alias "Edge")) with
+   (base + 1 * sizeof_front_end_type (FET_alias "Edge")) by ring.
+ apply (edge_undef_shift__edge_access_exit (Z.to_nat (len-1)) base 1 len 1).
 Qed.

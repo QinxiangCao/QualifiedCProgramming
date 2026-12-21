@@ -45,11 +45,7 @@ lemma signed_byte_boundary:
   "unsigned_last_nbits (-1) 8 = 255 \<and> signed_last_nbits 255 8 = -1"
   by (simp add: unsigned_last_nbits_def signed_last_nbits_def pow2_def zpow_def)
 
-interpretation source32: CNotationSig_Internal
-  "\<lambda>_. 0" "\<lambda>_. 0" "\<lambda>_. 0" "\<lambda>_. 0"
-  "\<lambda>_. 1" 4 4 "Int.max_unsigned" "\<lambda>_ _. True" "\<lambda>_ _. True"
-  by unfold_locales (auto simp: Proper_def respectful_def Int.max_unsigned_def Int.modulus_def
-      intro!: exI[where x="2::nat"])
+interpretation source32: CEnv "emptyCEnvOfPtrSize 4" .
 
 lemma alignment8_support:
   fixes p :: int
@@ -58,18 +54,12 @@ lemma alignment8_support:
   using Arch64.ptr_aligned_aligned_4[of p] assms
   by (simp add: Arch64.aligned_def Arch64.ptr_align_def)
 
-interpretation source64: CNotationSig_Internal
-  "\<lambda>_. 0" "\<lambda>_. 0" "\<lambda>_. 0" "\<lambda>_. 0"
-  "\<lambda>_. 1" 8 8 "Int64.max_unsigned" "\<lambda>_ _. True" "\<lambda>_ _. True"
-  by unfold_locales (auto simp: Proper_def respectful_def Int.max_unsigned_def Int.modulus_def
-      Int64.max_unsigned_def Int64.modulus_def intro: alignment8_support
-      intro!: exI[where x="3::nat"])
+interpretation source64: CEnv "emptyCEnvOfPtrSize 8" .
 
 lemma architecture_instances_separate:
   "source32.sizeof_front_end_type FET_ptr = 4 \<and>
    source64.sizeof_front_end_type FET_ptr = 8"
-  by (simp add: c_layout_operations_Internal.sizeof_front_end_type_def
-      c_size_parameters_Internal.sizeof_front_end_type_of_ptr_size.simps)
+  by (simp add: sizeof_front_end_type_with_env_def emptyCEnvOfPtrSize_def)
 
 ML \<open>
   val _ = List.app (fn th => if Thm.nprems_of th = 0 then ()

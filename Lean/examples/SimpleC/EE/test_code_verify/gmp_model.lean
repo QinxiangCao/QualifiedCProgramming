@@ -1,3 +1,4 @@
+import SimpleC.EE.test_code_verify.gmp_def_h_program
 import SimpleC.SL.LeanPrinterPrelude
 import AUXLib.Prime
 import SumLib.Sum
@@ -22,7 +23,9 @@ noncomputable def mpd_store_Z_compact (base ptr n size:Int):Assertion:=
   EX data:List Int,
     “list_to_Z base data=n ∧ data.getLastD 1≥1 ∧ list_within_bound base data” &&
     “size=Zlength data” && naive_C_Rules.UIntArray.full ptr (Zlength data) data
-noncomputable def store_Z (x n:Int):Assertion:=
+noncomputable def store_Z [programVariables : CEnv] (x n:Int):Assertion:=
+  letI : CEnv := gmp_def_h_program.ProgramCEnv
+    programVariables.variable_address programVariables.variable_type
   EX ptr:Int,EX size:Int,EX cap:Int,
     “|size|≤cap” && “same_sign n size” &&
     mpd_store_Z_compact UINT_MOD ptr |n| |size| ** naive_C_Rules.UIntArray.undef_seg ptr |size| cap **

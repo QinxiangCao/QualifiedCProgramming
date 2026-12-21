@@ -4,7 +4,7 @@ begin
 
 named_theorems multiinv_examples_goal_vc_proofs "Primary VC proofs"
 
-locale multiinv_examples_goal_Operations = QCP32BE_Operations 
+locale multiinv_examples_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,12 +12,14 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation example_safety_wit_1 :: "bool" where
   "example_safety_wit_1 \<equiv>
     (\<forall> (x::int) (y::int).
       ((x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(50 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(50 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 50)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_2_neq :: "bool" where
@@ -26,8 +28,8 @@ abbreviation example_safety_wit_2_neq :: "bool" where
       ((x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(100 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(100 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 100)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_3_neq :: "bool" where
@@ -37,8 +39,8 @@ abbreviation example_safety_wit_3_neq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_4_neq :: "bool" where
   "example_safety_wit_4_neq \<equiv>
@@ -50,8 +52,8 @@ abbreviation example_safety_wit_4_neq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(50 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(50 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 50)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_5_neq :: "bool" where
@@ -65,8 +67,8 @@ abbreviation example_safety_wit_5_neq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>((x_2 + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>((x_2 + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x_2 + 1))\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_6_neq :: "bool" where
@@ -80,8 +82,8 @@ abbreviation example_safety_wit_6_neq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_7_neq :: "bool" where
@@ -95,8 +97,8 @@ abbreviation example_safety_wit_7_neq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>((x_2 + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>((x_2 + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x_2 + 1))\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_8_neq :: "bool" where
@@ -110,8 +112,8 @@ abbreviation example_safety_wit_8_neq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_9_neq :: "bool" where
@@ -125,8 +127,8 @@ abbreviation example_safety_wit_9_neq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> (x_2 + 1))
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>((y + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> (x_2 + 1))
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>((y + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (y + 1))\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_10_neq :: "bool" where
@@ -140,8 +142,8 @@ abbreviation example_safety_wit_10_neq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> (x_2 + 1))
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> (x_2 + 1))
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_11_eq :: "bool" where
@@ -159,8 +161,8 @@ abbreviation example_safety_wit_11_eq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> (x_3 + 1))
-  ** (&(''y'') # INT |-> y_2)) |-- (  \<lceil>((y_2 + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> (x_3 + 1))
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y_2)) |-- (  \<lceil>((y_2 + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (y_2 + 1))\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_12_eq :: "bool" where
@@ -178,8 +180,8 @@ abbreviation example_safety_wit_12_eq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> (x_3 + 1))
-  ** (&(''y'') # INT |-> y_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> (x_3 + 1))
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_13_eq :: "bool" where
@@ -197,8 +199,8 @@ abbreviation example_safety_wit_13_eq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_3)
-  ** (&(''y'') # INT |-> y_2)) |-- (  \<lceil>((x_3 + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_3)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y_2)) |-- (  \<lceil>((x_3 + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x_3 + 1))\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_14_eq :: "bool" where
@@ -216,8 +218,8 @@ abbreviation example_safety_wit_14_eq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_3)
-  ** (&(''y'') # INT |-> y_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_3)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_15_eq :: "bool" where
@@ -233,8 +235,8 @@ abbreviation example_safety_wit_15_eq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_3)
-  ** (&(''y'') # INT |-> y_2)) |-- (  \<lceil>(100 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_3)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y_2)) |-- (  \<lceil>(100 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 100)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_16_eq :: "bool" where
@@ -251,8 +253,8 @@ abbreviation example_safety_wit_16_eq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_3)
-  ** (&(''y'') # INT |-> y_2)) |-- (  \<lceil>(50 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_3)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y_2)) |-- (  \<lceil>(50 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 50)\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_17_eq :: "bool" where
@@ -270,8 +272,8 @@ abbreviation example_safety_wit_17_eq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_3)
-  ** (&(''y'') # INT |-> y_2)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_3)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y_2)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_18_eq :: "bool" where
   "example_safety_wit_18_eq \<equiv>
@@ -288,8 +290,8 @@ abbreviation example_safety_wit_18_eq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_3)
-  ** (&(''y'') # INT |-> y_2)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_3)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y_2)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation example_entail_wit_1_neq :: "bool" where
   "example_entail_wit_1_neq \<equiv>
@@ -307,16 +309,16 @@ abbreviation example_entail_wit_2_neq :: "bool" where
       (x_2 <= 50) \<longrightarrow>
       (y = 50) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(x_2 >= INT_MIN)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(x_2 >= INT_MIN)\<rceil>\<^sub>p &&
   \<lceil>(y <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(y >= INT_MIN)\<rceil>\<^sub>p &&
   \<lceil>(x_2 < 100)\<rceil>\<^sub>p &&
   \<lceil>(x_2 <= 50)\<rceil>\<^sub>p &&
   \<lceil>(y = 50)\<rceil>\<^sub>p &&
   \<lceil>(x < 50)\<rceil>\<^sub>p
-  &&  (&(''x'') # INT |-> x_2)
-  ** (&(''y'') # INT |-> y)))))"
+  &&  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)))))"
 
 abbreviation example_entail_wit_3_eq :: "bool" where
   "example_entail_wit_3_eq \<equiv>
@@ -406,7 +408,7 @@ abbreviation unmatched_safety_wit_1_skip :: "bool" where
   "unmatched_safety_wit_1_skip \<equiv>
     (\<forall> (x::int).
       ((x = 1) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation unmatched_safety_wit_2_skip :: "bool" where
@@ -414,14 +416,14 @@ abbreviation unmatched_safety_wit_2_skip :: "bool" where
     (\<forall> (x::int).
       ((x = 0) \<longrightarrow>
       (x = 1) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation unmatched_safety_wit_3_enter :: "bool" where
   "unmatched_safety_wit_3_enter \<equiv>
     (\<forall> (x::int) (x_2::int).
       ((x_2 = 0) \<longrightarrow>
       (x = 0) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation unmatched_safety_wit_4_enter :: "bool" where
@@ -430,7 +432,7 @@ abbreviation unmatched_safety_wit_4_enter :: "bool" where
       ((x_2 ~= 0) \<longrightarrow>
       (x_2 = 0) \<longrightarrow>
       (x = 0) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation unmatched_safety_wit_5_enter :: "bool" where
   "unmatched_safety_wit_5_enter \<equiv>
@@ -438,7 +440,7 @@ abbreviation unmatched_safety_wit_5_enter :: "bool" where
       ((x_2 = 0) \<longrightarrow>
       (x_2 = 0) \<longrightarrow>
       (x = 0) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation unmatched_safety_wit_6_skip :: "bool" where
@@ -446,7 +448,7 @@ abbreviation unmatched_safety_wit_6_skip :: "bool" where
     (\<forall> (x::int).
       ((x ~= 0) \<longrightarrow>
       (x = 1) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation unmatched_entail_wit_1_enter :: "bool" where

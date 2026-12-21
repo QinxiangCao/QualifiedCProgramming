@@ -4,22 +4,28 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_human.sll_queue_proof_auto
 
-theorem proof_of_enqueue_partial_solve_wit_1 : SimpleC.EE.QCP_demos_human.sll_queue_goal.enqueue_partial_solve_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.QCP_demos_human.sll_queue_goal.sll_queue_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_enqueue_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.sll_queue_goal.enqueue_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_enqueue_partial_solve_wit_2 : SimpleC.EE.QCP_demos_human.sll_queue_goal.enqueue_partial_solve_wit_2 := by
+theorem proof_of_enqueue_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.sll_queue_goal.enqueue_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_dequeue_partial_solve_wit_1 : SimpleC.EE.QCP_demos_human.sll_queue_goal.dequeue_partial_solve_wit_1 := by
+theorem proof_of_dequeue_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.sll_queue_goal.dequeue_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_dequeue_partial_solve_wit_2 : SimpleC.EE.QCP_demos_human.sll_queue_goal.dequeue_partial_solve_wit_2 := by
+theorem proof_of_dequeue_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.sll_queue_goal.dequeue_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_init_empty_queue_partial_solve_wit_1 : SimpleC.EE.QCP_demos_human.sll_queue_goal.init_empty_queue_partial_solve_wit_1 := by
+theorem proof_of_init_empty_queue_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.sll_queue_goal.init_empty_queue_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_init_empty_queue_partial_solve_wit_2 : SimpleC.EE.QCP_demos_human.sll_queue_goal.init_empty_queue_partial_solve_wit_2 := by
+theorem proof_of_init_empty_queue_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.sll_queue_goal.init_empty_queue_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
 

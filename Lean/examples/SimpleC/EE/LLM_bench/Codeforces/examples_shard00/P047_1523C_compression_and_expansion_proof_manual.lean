@@ -1,17 +1,18 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_goal
-import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 600
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P047_1523C_compression_and_expansion_goal P047_1523C_compression_and_expansion_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem split_cell (ptr i n : Int) (cells : List (Option Int)) (default : Option Int) (v : Int)
     (hi : 0≤i ∧ i<n) (hv : Znth i cells default=some v) :
@@ -70,6 +71,7 @@ theorem proof_of_solver_entail_wit_1 : solver_entail_wit_1 := by
     all_goals have hl := hitems.1; omega
 
 theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold solver_entail_wit_2
   right
   intro last_numbers n_pre items_2 cells_2 active_2 flat_data_2 lengths_data_2 line depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
@@ -90,6 +92,7 @@ theorem proof_of_solver_entail_wit_2 : solver_entail_wit_2 := by
   · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | tauto
 
 theorem proof_of_solver_entail_wit_4 : solver_entail_wit_4 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold solver_entail_wit_4
   right
   intro last_numbers n_pre items_2 cells_2 active_2 target_2 flat_data_2 lengths_data_2 line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
@@ -128,6 +131,7 @@ theorem proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1 := by
       (rw [ha,←PreH14]; exact hcells)
 
 theorem proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold solver_entail_wit_5_2
   right
   intro last_numbers n_pre items_2 cells_2 active_2 target flat_data_2 lengths_data_2 line x depth total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
@@ -170,17 +174,22 @@ theorem proof_of_solver_entail_wit_6 : solver_entail_wit_6 := by
       (rw [←PreH13]; exact PreH21) | rfl
 
 theorem proof_of_solver_entail_wit_7 : solver_entail_wit_7 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold solver_entail_wit_7
   intro last_numbers values n_pre flat lengths items_2 cells_2 active_2 flat_before_2 flat_data_2 lengths_data_2 line depth i total __default__App_option_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
   have hc := PreH27 i (by omega)
-  sep_apply (split_cell (&("stack")) i 1005 cells_2 __default__App_option_Z (Znth i active_2 0) (by omega) hc)
-  Intros
-  Exists items_2 cells_2 active_2 flat_before_2 flat_data_2 lengths_data_2
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) cells_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) active_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) flat_before_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) flat_data_2 ?_
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) lengths_data_2 ?_
+  sep_apply (split_cell (&("stack")) i 1005 cells_2 __default__App_option_Z _ (by omega) hc)
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first | assumption | omega
-
+    all_goals try simp only [←PreH11,←PreH4]
+    all_goals solve | assumption | omega | rfl | (rw [←PreH15]; exact PreH27) | (rw [←PreH20])
 
 theorem proof_of_solver_entail_wit_8 : solver_entail_wit_8 := by
   unfold solver_entail_wit_8
@@ -225,12 +234,11 @@ theorem proof_of_solver_entail_wit_10 : solver_entail_wit_10 := by
     intro k hk
     rw [Znth_indep items_2 k __default__List_Z [] (by omega)]
     exact hn k (by omega)
-  intro heap hh
-  refine ⟨items_2, hf, PreH7, ?_, congrArg Zlength hf, ?_, ?_, hh.2⟩
-  · change Zlength items_2 = Zlength last_numbers; omega
-  · change Zlength lengths_data_2 = Zlength last_numbers; omega
-  · intro k hk
-    exact hnd k (by omega)
+  refine Automation.exp_right_rule (CRules := naive_C_Rules) items_2 ?_
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial
+    all_goals first | assumption | omega | exact congrArg Zlength hf | (simpa only [PreH4] using hnd)
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   unfold solver_return_wit_1

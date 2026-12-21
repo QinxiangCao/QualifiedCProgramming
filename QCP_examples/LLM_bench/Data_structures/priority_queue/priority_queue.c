@@ -1,5 +1,5 @@
-/*@ Extern Coq (multiset :: * => *) */
-/*@ Extern Coq
+/*@ Extern (multiset :: * => *) */
+/*@ Extern
       (heap_capacity : Z)
       (list_to_multiset : {A} -> list A -> multiset A)
       (multiset_size : {A} -> multiset A -> Z)

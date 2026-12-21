@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_list_c_program.
+#[local] Existing Instance DFS_adjacency_list_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_list_goal.
 From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_list_proof_auto.
@@ -157,13 +159,15 @@ Proof.
           apply ZSimpleGraph.step_iff. exact Hedge.
         - exact Hnot_visited. }
     exact Hsafe. }
+  replace (visited_2 + neighbor * sizeof (INT))
+    with (visited_2 + neighbor * 4) by lia.
   sep_apply (IntArray.missing_i_merge_to_full
     visited_2 neighbor (ZSimpleGraph.vertex_count g)
     (Znth neighbor read_values 0) read_values); try lia.
   rewrite replace_Znth_Znth by lia.
   assert (Hnode :
-    (&(edge_value # "list" ->ₛ "data") # Int |-> neighbor) **
-    (&(edge_value # "list" ->ₛ "next") # Ptr |-> next) **
+    (&(edge_value # struct "list" ->ₛ "data") # Int |-> neighbor) **
+    (&(edge_value # struct "list" ->ₛ "next") # Ptr |-> next) **
     DFSAdjacencyList.addressed_sll next rest_addrs rest |--
     DFSAdjacencyList.addressed_sll edge_value
       (edge_value :: rest_addrs) (neighbor :: rest)).
@@ -239,8 +243,8 @@ Proof.
     EX next,
       DFSAdjacencyList.addressed_sllseg row_head edge_value
         done_addrs done **
-      (&(edge_value # "list" ->ₛ "data") # Int |-> neighbor) **
-      (&(edge_value # "list" ->ₛ "next") # Ptr |-> next) **
+      (&(edge_value # struct "list" ->ₛ "data") # Int |-> neighbor) **
+      (&(edge_value # struct "list" ->ₛ "next") # Ptr |-> next) **
       DFSAdjacencyList.addressed_sll next rest_addrs rest).
   { rewrite <- PreH14, <- PreH15, <- PreH16.
     rewrite PreH17, PreH18.
@@ -277,6 +281,8 @@ Proof.
     intros v Hv. apply in_app_or in Hv. destruct Hv as [Hv | Hv].
     - apply PreH20. exact Hv.
     - simpl in Hv. destruct Hv as [-> | []]. exact Hneighbor_visited. }
+  replace (visited_2 + neighbor * sizeof (INT))
+    with (visited_2 + neighbor * 4) by lia.
   sep_apply (IntArray.missing_i_merge_to_full
     visited_2 neighbor vertex_count_2
     (Znth neighbor read_values 0) read_values); try lia.
@@ -289,8 +295,8 @@ Lemma proof_of_dfs_adjacency_list_entail_wit_9 : dfs_adjacency_list_entail_wit_9
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   assert (Hsingle :
-    (&(edge_value # "list" ->ₛ "data") # Int |-> neighbor) **
-    (&(edge_value # "list" ->ₛ "next") # Ptr |-> next) |--
+    (&(edge_value # struct "list" ->ₛ "data") # Int |-> neighbor) **
+    (&(edge_value # struct "list" ->ₛ "next") # Ptr |-> next) |--
     DFSAdjacencyList.addressed_sllseg edge_value next
       (edge_value :: nil) (neighbor :: nil)).
   { simpl DFSAdjacencyList.addressed_sllseg.

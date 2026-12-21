@@ -1,42 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.zero_one_knapsack Require Import zero_one_knapsack_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.zero_one_knapsack Require Import zero_one_knapsack_c_program_spec.
+Import zero_one_knapsack_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.zero_one_knapsack.zero_one_knapsack_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module zeroOneKnapsack.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (weights_l: (@list Z)),
-ALL (values_l: (@list Z)),
-HoareFun ([ * i32;  * i32; i32; i32], i32)%ctype
-  (fun '((_ as weights), ((_ as values), ((_ as n), (_ as capacity)))) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 300) ”
-  &&  “ (0 <= capacity) ”
-  &&  “ (capacity <= 300) ”
-  &&  “ (((@Zlength Z) (weights_l)) = n) ”
-  &&  “ (((@Zlength Z) (values_l)) = n) ”
-  &&  “ ((@Forall Z) (Z.le (1)) weights_l ) ”
-  &&  “ ((@Forall Z) (Z.ge ((capacity + 1 ))) weights_l ) ”
-  &&  “ ((@Forall Z) (Z.le (0)) values_l ) ”
-  &&  “ ((@Forall Z) (Z.ge (10000)) values_l ) ”
-  &&  (IntArray.full weights n weights_l )
-  **  (IntArray.full values n values_l )))
-  (fun '((_ as weights), ((_ as values), ((_ as n), (_ as capacity)))) retval =>
-  (“ (KnapsackMaxValue weights_l values_l n capacity retval ) ”
-  &&  (IntArray.full weights n weights_l )
-  **  (IntArray.full values n values_l )))
-  F.
-End zeroOneKnapsack.
-End Specs.
-
-Module FnPtrSpec.
-Module zeroOneKnapsack.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "zeroOneKnapsack" ) ) Specs.zeroOneKnapsack.default.
-End zeroOneKnapsack.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function zeroOneKnapsack -----*)
 

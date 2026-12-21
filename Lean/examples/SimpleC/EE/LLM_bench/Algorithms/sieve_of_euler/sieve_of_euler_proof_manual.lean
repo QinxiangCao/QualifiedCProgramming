@@ -5,6 +5,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -12,8 +14,7 @@ open sieve_of_euler_goal sieve_of_euler_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 
-private noncomputable abbrev intArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.full
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.seg
@@ -24,6 +25,7 @@ theorem proof_of_get_prime_entail_wit_1 : get_prime_entail_wit_1 := by
   unfold get_prime_entail_wit_1
   right
   intro prime0 n_pre PreH1 PreH2 PreH3
+  letI : CEnv := sieve_of_euler_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.undef_full_split_to_undef_seg (&("flag")) (n_pre+1) 46341 ⟨by omega, by omega⟩)
   sep_apply (intArray.undef_seg_split_to_undef_seg (&("flag")) 0 2 (n_pre+1) ⟨by omega, by omega⟩)
   split_pure_spatial
@@ -212,6 +214,7 @@ theorem proof_of_get_prime_entail_wit_12 : get_prime_entail_wit_12 := by
     exact (PreH8.1 k hk).1 (by omega)
   have hr : EulerSieveResult n_pre tot flag_l prime_l := ⟨hflags, hprefix⟩
   Exists flag_l
+  letI : CEnv := sieve_of_euler_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (intArray.seg_to_undef_seg (&("flag")) 2 (n_pre+1) flag_l)
     sep_apply (intArray.undef_seg_merge_to_undef_seg (&("flag")) 0 2 (n_pre+1) ⟨by omega, by omega⟩)

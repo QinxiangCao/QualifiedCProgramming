@@ -16,6 +16,7 @@
 
 #include "vec_qcp_runtime.h"
 #include "vec_qcp_def.h"
+/*@ Import Coq Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_lib */
 
 #ifdef MINISAT_QCP_NATIVE_RUNTIME
 #include <limits.h>
@@ -28,7 +29,7 @@ struct clause_t;
 struct vecp_t;
 struct solver_t;
 
-/*@ Extern Coq
+/*@ Extern
       (solver_storage_undef : Z -> Assertion)
       (solver_initial_layout : Z -> Z -> Assertion)
       (MiniSatClause::undef : Z -> bool -> Z -> Assertion)

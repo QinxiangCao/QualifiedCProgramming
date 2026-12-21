@@ -4,13 +4,15 @@ begin
 
 named_theorems ptr_array2_strategy_goal_vc_proofs "Primary VC proofs"
 
-locale ptr_array2_strategy_goal_Operations = QCP32BE_Operations 
+locale ptr_array2_strategy_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation ptr_array2_strategy1 :: "bool" where
   "ptr_array2_strategy1 \<equiv>
@@ -28,7 +30,7 @@ abbreviation ptr_array2_strategy1 :: "bool" where
       (TT &&
         (\<lceil>(sv = srow_x5f_ptr)\<rceil>\<^sub>p) && (emp)) -*
       (TT && (emp **
-        ((poly_store FET_ptr ((sp + (si * sizeof(PTR)))) (sv)))))))))))"
+        ((poly_store FET_ptr ((sp + (si * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr))))) (sv)))))))))))"
 
 abbreviation ptr_array2_strategy4 :: "bool" where
   "ptr_array2_strategy4 \<equiv>
@@ -63,7 +65,7 @@ abbreviation ptr_array2_strategy2 :: "bool" where
        (emp **
         ((CharPtrArray2.missing_i (sp) (sn) (si) (srow_x5f_ptr) (srows))) **
         ((CharArray.full (srow_x5f_ptr) ((Zlength ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))) :: int)) ((Znth (si) (srows) (s_x5f__x5f_default_x5f_app1_x5f_Z))))) **
-        ((poly_store FET_ptr ((sp + (si * sizeof(PTR)))) (srow_x5f_ptr))))) |--
+        ((poly_store FET_ptr ((sp + (si * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr))))) (srow_x5f_ptr))))) |--
       ((TT && (emp **
         ((CharPtrArray2.full (sp) (sn) (srows))))) **
       ((TT && (emp)) -*

@@ -3,12 +3,13 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_set_ui_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_set_ui_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+#[local] Existing Instance mpz_set_ui_c_program.ProgramCEnv.
 Local Open Scope sac.
 
 Lemma proof_of_mpz_set_ui_entail_wit_1 : mpz_set_ui_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) cap).
+  prop_apply (store_int_range (&(r # struct "__mpz_struct" ->ₛ "_mp_alloc")) cap).
   Intros_p Hcap_range.
   Exists ptr size cap.
   sep_apply

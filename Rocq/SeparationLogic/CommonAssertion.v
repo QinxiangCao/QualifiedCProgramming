@@ -132,15 +132,50 @@ Definition aligned_4 (x : Z) : Prop := x mod 4 = 0.
 
 Definition aligned_8 (x : Z) : Prop := x mod 8 = 0.
 
-Module Type DerivedPredSig (ArchImpl : CArchSig) (Endian : CEndianSig) (CRules: SeparationLogicSig).
+Module Type DerivedPredSig
+  (ArchImpl : CArchSig)
+  (Endian : CEndianSig)
+  (CRules: SeparationLogicSig).
 
 Arguments CRules.exp {A}.
 
-Local Set Warnings "-notation-overridden".
-Include CNotationSig ArchImpl.
-Local Set Warnings "notation-overridden".
-
+Module Arch := CArch ArchImpl.
 Include Arch.
+
+Notation "'sizeof' ( 'PTR' )" := ptr_size_Z (at level 1).
+
+Parameter default_variable_address : string -> addr.
+Parameter default_variable_type : string -> c_object_type.
+Definition CEnvInstance : CEnv := {|
+  layout_pointer_bytes := None;
+  sizeof_struct_type := EmptyCTypeLayoutFragment.sizeof_struct_type;
+  sizeof_union_type := EmptyCTypeLayoutFragment.sizeof_union_type;
+  sizeof_enum_type := EmptyCTypeLayoutFragment.sizeof_enum_type;
+  sizeof_alias_type := EmptyCTypeLayoutFragment.sizeof_alias_type;
+  variable_address := default_variable_address;
+  variable_type := default_variable_type;
+  lookup_field_type := EmptyCTypeLayoutFragment.field_type;
+  lookup_field_address := field_address_lookup EmptyCTypeLayoutFragment.field_offset
+|}.
+
+#[export] Existing Instance CEnvInstance | 1000.
+
+Lemma sizeof_ptr_pos : 0 < sizeof(PTR).
+Proof. change (0 < Arch.ptr_size_Z). apply Arch.ptr_size_pos. Qed.
+
+Ltac normalize_ptr_size :=
+  rewrite ?sizeof_ptr in *; cbn [pointer_bytes pointer_model] in *.
+
+Ltac simpl_nonptr_sizeof :=
+  rewrite ?sizeof_bool, ?sizeof_int, ?sizeof_char, ?sizeof_int64,
+    ?sizeof_short, ?sizeof_uint, ?sizeof_uchar, ?sizeof_uint64,
+    ?sizeof_int128, ?sizeof_uint128, ?sizeof_ushort, ?sizeof_float,
+    ?sizeof_double, ?sizeof_long_double in *.
+
+Ltac eval_ptr_size :=
+  normalize_ptr_size;
+  cbn [Arch.ptr_size_Z Arch.ptr_size] in *.
+
 Include CEndian Endian.
 
 Ltac unfold_arch :=
@@ -331,37 +366,75 @@ Definition dup_data_at_error (x : addr) :=
 
 Definition dup_data_at_error_prop : Prop := True.
 
-Fixpoint store_array_rec {A : Type} (storeA : addr -> Z -> A -> CRules.expr) (x: addr) (lo hi: Z) (l: list A): CRules.expr :=
+(*
+  Address-independent folds over an integer index interval.  Array libraries
+  supply the addressing policy by instantiating [P]; the fold itself knows
+  nothing about base addresses or element sizes.
+*)
+Fixpoint indexed_seg {A : Type}
+    (P : Z -> A -> CRules.expr) (lo hi : Z) (l : list A) : CRules.expr :=
   match l with
-  | nil     => “ lo = hi ” && “ l = nil ” && emp
-  | a :: l0 => storeA x lo a ** store_array_rec storeA x (lo + 1) hi l0
+  | nil => “ lo = hi ” && emp
+  | a :: l0 => P lo a ** indexed_seg P (lo + 1) hi l0
   end.
 
-Fixpoint store_array_missing_i_rec {A : Type} (storeA : addr -> Z -> A -> CRules.expr) (x: addr) (i lo hi: Z) (l: list A): CRules.expr :=
+Fixpoint indexed_missing_i {A : Type}
+    (P : Z -> A -> CRules.expr) (i lo hi : Z) (l : list A) : CRules.expr :=
   match l with
-  | nil     => “ False ”
-  | a :: l0 => “ i = lo ” && store_array_rec storeA x (lo + 1) hi l0 ||
-               “ i > lo ” && storeA x lo a ** store_array_missing_i_rec storeA x i (lo + 1) hi l0
+  | nil => “ False ”
+  | a :: l0 => “ i = lo ” && indexed_seg P (lo + 1) hi l0 ||
+               “ i > lo ” && P lo a ** indexed_missing_i P i (lo + 1) hi l0
   end.
 
-Definition store_array {A : Type} (storeA : addr -> Z -> A -> CRules.expr) (x: addr) (n: Z) (l: list A): CRules.expr :=
-  store_array_rec storeA x 0 n l.
+Definition indexed_full {A : Type}
+    (P : Z -> A -> CRules.expr) (n : Z) (l : list A) : CRules.expr :=
+  indexed_seg P 0 n l.
 
-Fixpoint store_undef_array_rec (storeA : addr -> Z -> CRules.expr) (x: addr) (lo hi: Z) (n: nat): CRules.expr :=
+Fixpoint indexed_undef_seg
+    (P : Z -> CRules.expr) (lo hi : Z) (n : nat) : CRules.expr :=
   match n with 
-    | O => “ lo = hi ” && emp 
-    | S n' => storeA x lo ** store_undef_array_rec storeA x (lo + 1) hi n'
+  | O => “ lo = hi ” && emp
+  | S n' => P lo ** indexed_undef_seg P (lo + 1) hi n'
   end.
 
-Fixpoint store_undef_array_missing_i_rec (storeA : addr -> Z -> CRules.expr) (x: addr) (i lo hi: Z) (n: nat): CRules.expr :=
+Fixpoint indexed_undef_missing_i
+    (P : Z -> CRules.expr) (i lo hi : Z) (n : nat) : CRules.expr :=
   match n with 
-    | O => “ False ”
-    | S n' => “ i = lo ” && store_undef_array_rec storeA x (lo + 1) hi n' ||
-               “ i > lo ” && storeA x lo ** store_undef_array_missing_i_rec storeA x i (lo + 1) hi n'
+  | O => “ False ”
+  | S n' => “ i = lo ” && indexed_undef_seg P (lo + 1) hi n' ||
+            “ i > lo ” && P lo ** indexed_undef_missing_i P i (lo + 1) hi n'
   end.
 
-Definition store_undef_array (storeA : addr -> Z -> CRules.expr) (x: addr) (n: Z): CRules.expr :=
-  store_undef_array_rec storeA x 0 n (Z.to_nat n).
+Definition indexed_undef_full
+    (P : Z -> CRules.expr) (n : Z) : CRules.expr :=
+  indexed_undef_seg P 0 n (Z.to_nat n).
+
+(* Compatibility wrappers for clients which still pass a base address and an
+   already-indexed predicate.  New array definitions use [indexed_*]
+   directly. *)
+Definition store_array_rec {A : Type}
+    (storeA : addr -> Z -> A -> CRules.expr) (x : addr) :=
+  indexed_seg (storeA x).
+
+Definition store_array_missing_i_rec {A : Type}
+    (storeA : addr -> Z -> A -> CRules.expr) (x : addr) :=
+  indexed_missing_i (storeA x).
+
+Definition store_array {A : Type}
+    (storeA : addr -> Z -> A -> CRules.expr) (x : addr) :=
+  indexed_full (storeA x).
+
+Definition store_undef_array_rec
+    (storeA : addr -> Z -> CRules.expr) (x : addr) :=
+  indexed_undef_seg (storeA x).
+
+Definition store_undef_array_missing_i_rec
+    (storeA : addr -> Z -> CRules.expr) (x : addr) :=
+  indexed_undef_missing_i (storeA x).
+
+Definition store_undef_array
+    (storeA : addr -> Z -> CRules.expr) (x : addr) :=
+  indexed_undef_full (storeA x).
 
 Fixpoint store_align4_list (l : list Z) := 
   match l with 
@@ -481,15 +554,6 @@ Notation "x # 'Ptr' |->_" := (undef_store_ptr x) (at level 25, no associativity)
 
 Notation "x # ty |-> v" := (poly_store ty x v) (at level 25, no associativity) : sac_scope.
 Notation "x # ty |->_" := (poly_undef_store ty x) (at level 25, no associativity) : sac_scope.
-
-(*TODO: to be rewrite *)
-Definition struct_padding (x : lvalue_expr) (struct_name : string) : CRules.expr := emp.
-
-Definition union_padding (x : lvalue_expr) (union_name field_name : string) : CRules.expr := emp.
-
-Notation " 'Padding' x struct_name " := (struct_padding x struct_name) (at level 25, no associativity) : sac_scope.
-
-Notation " 'Padding' x union_name . field_name " := (union_padding x union_name field_name) (at level 25, no associativity) : sac_scope.
 
 Import CRules.
 

@@ -8,14 +8,14 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_l
 #include "string.h"
 
 /* QCP_INSERT_BEGIN:P013_1744C_traffic_light.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list Z -> Prop)
       (Spec : Z -> list Z -> Z -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
       (CharArray::undef_seg : Z -> Z -> Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_lib */
-/*@ Extern Coq
+/*@ Extern
       (TrafficScanState : Z -> list Z -> Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:P013_1744C_traffic_light.support */

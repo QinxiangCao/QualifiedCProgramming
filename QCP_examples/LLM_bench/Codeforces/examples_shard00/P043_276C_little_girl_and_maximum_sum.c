@@ -14,7 +14,7 @@ static int cmp_ll(const void *x, const void *y)
 }
 
 /* QCP_INSERT_BEGIN:P043_276C_little_girl_and_maximum_sum.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Spec : list Z -> list (Z*Z) -> Z -> Prop)
@@ -24,7 +24,7 @@ static int cmp_ll(const void *x, const void *y)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_lib */
 /* QCP_INSERT_END:P043_276C_little_girl_and_maximum_sum.support */
-/*@ Extern Coq
+/*@ Extern
       (increasing : list Z -> Prop)
       (DifferencePrefix : list (Z*Z) -> Z -> Z -> list Z -> Prop)
       (CoveragePrefixState : list (Z*Z) -> Z -> Z -> list Z -> Prop)

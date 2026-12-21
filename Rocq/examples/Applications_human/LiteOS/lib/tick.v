@@ -20,6 +20,10 @@ Local Open Scope sac.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Import DLL.
 
+Import CNotation.
+Section WithTickLayout.
+Context {CEnv : CNotation.CEnv}.
+
 (******************************** tick模块表示谓词 *******************************)
 
 Definition storeUndefTickSetting: Assertion :=
@@ -161,6 +165,8 @@ Definition tick_init_tset (att : archTickTimer) (archTickAddr : addr) : Assertio
     &("g_cyclesPerTick") # UInt |->_ **
     &("g_sysTimerIsInit") # UInt |-> 0 **
     &("g_sysTickTimer") # Ptr |-> archTickAddr.
+
+End WithTickLayout.
 
 Definition timercheck_ret(att: archTickTimer) (sg: StableGlobVars) : Z :=
   if Z_lt_dec att.(freqNum) 100 then 5

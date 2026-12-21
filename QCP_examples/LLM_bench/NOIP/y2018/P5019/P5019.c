@@ -2,7 +2,7 @@
 /*@ Import Lean open SimpleC.EE.LLM_bench.NOIP.y2018.P5019.P5019_lib */
 /* NOIP 2018 P5019: Road Paving. */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.NOIP.y2018.P5019.P5019_lib */
-/*@ Extern Coq
+/*@ Extern
       (MinimumRoadDays : list Z -> Z -> Prop)
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Z::le : Z -> Z -> Prop)

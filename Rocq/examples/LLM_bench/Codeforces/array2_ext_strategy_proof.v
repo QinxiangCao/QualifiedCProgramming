@@ -27,18 +27,22 @@ Proof.
                (p + i * m * sizeof (INT)) j m
                (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
             (Znth i rows inhabitant)).
   Intros_r v.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   Intros_p Hval.
   Intros_p Hdef.
   subst v.
   rewrite (Array2.mixed_def_val _ _ Hdef).
-  unfold IntArray.mixedstoreA.
   replace (p + i * m * sizeof (INT) + j * 4) with (p + i * m * sizeof (INT) + j * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
+  cancel.
+  change (((p + i * m * sizeof(INT) + j * sizeof(INT)) # Int |->
+    Array2.mixed_val (Znth i rows inhabitant) j) |--
+    ((p + i * m * sizeof(INT) + j * sizeof(INT)) # Int |->
+    Array2.mixed_val (Znth i rows inhabitant) j)).
   cancel.
 Qed.
 
@@ -57,18 +61,22 @@ Proof.
                (p + i * m * sizeof (INT)) j m
                (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
             (Znth i rows inhabitant)).
   Intros_r v.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   Intros_p Hval.
   Intros_p Hdef.
   subst v.
   rewrite (Array2.mixed_def_val _ _ Hdef).
-  unfold IntArray.mixedstoreA.
   replace (p + (i * m + j) * sizeof (INT)) with (p + i * m * sizeof (INT) + j * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
+  cancel.
+  change (((p + i * m * sizeof(INT) + j * sizeof(INT)) # Int |->
+    Array2.mixed_val (Znth i rows inhabitant) j) |--
+    ((p + i * m * sizeof(INT) + j * sizeof(INT)) # Int |->
+    Array2.mixed_val (Znth i rows inhabitant) j)).
   cancel.
 Qed.
 
@@ -91,14 +99,18 @@ Proof.
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
             (Znth i rows nil)).
   Intros_r v.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   Intros_p Hval.
   Intros_p Hdef.
   subst v.
   rewrite (Array2.mixed_def_val _ _ Hdef).
-  unfold IntArray.mixedstoreA.
   replace (p + i * m * sizeof (INT) + j * 4) with (p + i * m * sizeof (INT) + j * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
+  cancel.
+  change (((p + i * m * sizeof(INT) + j * sizeof(INT)) # Int |->
+    Array2.mixed_val (Znth i rows nil) j) |--
+    ((p + i * m * sizeof(INT) + j * sizeof(INT)) # Int |->
+    Array2.mixed_val (Znth i rows nil) j)).
   cancel.
 Qed.
 
@@ -118,12 +130,12 @@ Proof.
                (Znth i rows inhabitant) None); try lia.
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
             (Znth i rows inhabitant)).
-  apply derivable1s_wand_sepcon_adjoint.
-  sep_apply (IntArray.mixedstoreA_to_undefstoreA
+  apply_sepcon_adjoint.
+  sep_apply (IntArray.mixed_at_to_undef_at
                (p + i * m * sizeof (INT)) j
                (Znth j (Znth i rows inhabitant) None)).
   replace (p + i * m * sizeof (INT) + j * 4) with (p + i * m * sizeof (INT) + j * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   cancel.
 Qed.
 
@@ -142,15 +154,15 @@ Proof.
                (p + i * m * sizeof (INT)) j m
                (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
             (Znth i rows inhabitant)).
-  apply derivable1s_wand_sepcon_adjoint.
-  sep_apply (IntArray.mixedstoreA_to_undefstoreA
+  apply_sepcon_adjoint.
+  sep_apply (IntArray.mixed_at_to_undef_at
                (p + i * m * sizeof (INT)) j
                (Znth j (Znth i rows inhabitant) None)).
   replace (p + (i * m + j) * 4) with (p + i * m * sizeof (INT) + j * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   replace (p + (i * m + j) * sizeof (INT))
     with (p + i * m * sizeof (INT) + j * sizeof (INT)) by nia.
   cancel.
@@ -166,7 +178,7 @@ Proof.
                    | Z.neg y' => Z.neg (xO (xO y'))
                    end)
     with (p + i * w * sizeof (INT))
-    by (rewrite sizeof_int; destruct w; lia).
+    by (destruct w; lia).
   subst w.
   prop_apply (IntArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (IntArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
@@ -183,12 +195,12 @@ Proof.
     with (p + i * m * sizeof (INT)) by nia.
   cancel (IntArray.mixed_missing_i (p + i * m * sizeof (INT)) j 0 m
             (Znth i rows inhabitant)).
-  apply derivable1s_wand_sepcon_adjoint.
-  sep_apply (IntArray.mixedstoreA_to_undefstoreA
+  apply_sepcon_adjoint.
+  sep_apply (IntArray.mixed_at_to_undef_at
                (p + i * m * sizeof (INT)) j
                (Znth j (Znth i rows inhabitant) None)).
   replace (p + i * m * sizeof (INT) + j * 4) with (p + i * m * sizeof (INT) + j * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   cancel.
 Qed.
 
@@ -200,7 +212,7 @@ Proof.
   change (IntArray2.ElemArray.mixed_full (IntArray2.row_addr p m i) m row)
     with (IntArray.mixed_full (p + i * m * sizeof (INT)) m row) in Hm.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
 Qed.
@@ -215,7 +227,7 @@ Proof.
                    | Z.neg y' => Z.neg (xO (xO y'))
                    end)
     with (p + i * w * sizeof (INT))
-    by (rewrite sizeof_int; destruct w; lia).
+    by (destruct w; lia).
   subst w.
   unfold Array2.replace_mixed_row.
   pose proof (IntArray2.mixed_missing_i_merge_to_mixed_full p i n m rows row) as Hm.
@@ -235,7 +247,7 @@ Proof.
   change (IntArray2.ElemArray.mixed_full (IntArray2.row_addr p m i) m row)
     with (IntArray.mixed_full (p + i * m * sizeof (INT)) m row) in Hm.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
 Qed.
@@ -247,10 +259,10 @@ Proof.
   change (IntArray2.ElemArray.undef_full (IntArray2.row_addr p m i) m)
     with (IntArray.undef_full (p + i * m * sizeof (INT)) m) in Hm.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   asrt_simpl.
   cancel.
 Qed.
@@ -262,10 +274,10 @@ Proof.
   change (IntArray2.ElemArray.undef_full (IntArray2.row_addr p m i) m)
     with (IntArray.undef_full (p + i * m * sizeof (INT)) m) in Hm.
   replace (p + i * m * 4) with (p + i * m * sizeof (INT))
-    by (rewrite sizeof_int; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   asrt_simpl.
   cancel.
 Qed.
@@ -280,7 +292,7 @@ Proof.
                    | Z.neg y' => Z.neg (xO (xO y'))
                    end)
     with (p + i * w * sizeof (INT))
-    by (rewrite sizeof_int; destruct w; lia).
+    by (destruct w; lia).
   subst w.
   pose proof (IntArray2.undef_full_split_to_undef_missing_i p i n m) as Hm.
   change (IntArray2.ElemArray.undef_full (IntArray2.row_addr p m i) m)
@@ -289,7 +301,7 @@ Proof.
   replace (p + i * (m * sizeof (INT)))
     with (p + i * m * sizeof (INT)) by nia.
   cancel.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   asrt_simpl.
   cancel.
 Qed.
@@ -325,7 +337,7 @@ Proof.
   change (CharArray2.ElemArray.full (CharArray2.row_addr p m i) m row)
     with (CharArray.full (p + i * m * sizeof (CHAR)) m row) in Hm.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
 Qed.
@@ -340,7 +352,7 @@ Proof.
                    | Z.neg y' => Z.neg y'
                    end)
     with (p + i * w * sizeof (CHAR))
-    by (rewrite sizeof_char; destruct w; lia).
+    by (destruct w; lia).
   subst w.
   unfold Array2.replace_row.
   pose proof (CharArray2.missing_i_merge_to_full p i n m rows row) as Hm.
@@ -360,7 +372,7 @@ Proof.
   change (CharArray2.ElemArray.full (CharArray2.row_addr p m i) m row)
     with (CharArray.full (p + i * m * sizeof (CHAR)) m row) in Hm.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
 Qed.
@@ -380,18 +392,22 @@ Proof.
                (p + i * m * sizeof (CHAR)) j m
                (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
             (Znth i rows inhabitant)).
   Intros_r v.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   Intros_p Hval.
   Intros_p Hdef.
   subst v.
   rewrite (Array2.mixed_def_val _ _ Hdef).
-  unfold CharArray.mixedstoreA.
   replace (p + i * m * sizeof (CHAR) + j * 1) with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
+  cancel.
+  change (((p + i * m * sizeof(CHAR) + j * sizeof(CHAR)) # Char |->
+    Array2.mixed_val (Znth i rows inhabitant) j) |--
+    ((p + i * m * sizeof(CHAR) + j * sizeof(CHAR)) # Char |->
+    Array2.mixed_val (Znth i rows inhabitant) j)).
   cancel.
 Qed.
 
@@ -410,20 +426,24 @@ Proof.
                (p + i * m * sizeof (CHAR)) j m
                (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
             (Znth i rows inhabitant)).
   Intros_r v.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   Intros_p Hval.
   Intros_p Hdef.
   subst v.
   rewrite (Array2.mixed_def_val _ _ Hdef).
-  unfold CharArray.mixedstoreA.
   replace (p + (i * m + j) * 1) with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   replace (p + (i * m + j) * sizeof (CHAR))
     with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR)) by nia.
+  cancel.
+  change (((p + i * m * sizeof(CHAR) + j * sizeof(CHAR)) # Char |->
+    Array2.mixed_val (Znth i rows inhabitant) j) |--
+    ((p + i * m * sizeof(CHAR) + j * sizeof(CHAR)) # Char |->
+    Array2.mixed_val (Znth i rows inhabitant) j)).
   cancel.
 Qed.
 
@@ -437,7 +457,7 @@ Proof.
                    | Z.neg y' => Z.neg y'
                    end)
     with (p + i * w * sizeof (CHAR))
-    by (rewrite sizeof_char; destruct w; lia).
+    by (destruct w; lia).
   subst w.
   prop_apply (CharArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
@@ -455,14 +475,18 @@ Proof.
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
             (Znth i rows inhabitant)).
   Intros_r v.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   Intros_p Hval.
   Intros_p Hdef.
   subst v.
   rewrite (Array2.mixed_def_val _ _ Hdef).
-  unfold CharArray.mixedstoreA.
   replace (p + i * m * sizeof (CHAR) + j * 1) with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
+  cancel.
+  change (((p + i * m * sizeof(CHAR) + j * sizeof(CHAR)) # Char |->
+    Array2.mixed_val (Znth i rows inhabitant) j) |--
+    ((p + i * m * sizeof(CHAR) + j * sizeof(CHAR)) # Char |->
+    Array2.mixed_val (Znth i rows inhabitant) j)).
   cancel.
 Qed.
 
@@ -481,15 +505,15 @@ Proof.
                (p + i * m * sizeof (CHAR)) j m
                (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
             (Znth i rows inhabitant)).
-  apply derivable1s_wand_sepcon_adjoint.
-  sep_apply (CharArray.mixedstoreA_to_undefstoreA
+  apply_sepcon_adjoint.
+  sep_apply (CharArray.mixed_at_to_undef_at
                (p + i * m * sizeof (CHAR)) j
                (Znth j (Znth i rows inhabitant) None)).
   replace (p + i * m * sizeof (CHAR) + j * 1) with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   cancel.
 Qed.
 
@@ -508,15 +532,15 @@ Proof.
                (p + i * m * sizeof (CHAR)) j m
                (Znth i rows inhabitant) None); try lia.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
             (Znth i rows inhabitant)).
-  apply derivable1s_wand_sepcon_adjoint.
-  sep_apply (CharArray.mixedstoreA_to_undefstoreA
+  apply_sepcon_adjoint.
+  sep_apply (CharArray.mixed_at_to_undef_at
                (p + i * m * sizeof (CHAR)) j
                (Znth j (Znth i rows inhabitant) None)).
   replace (p + (i * m + j) * 1) with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   replace (p + (i * m + j) * sizeof (CHAR))
     with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR)) by nia.
   cancel.
@@ -532,7 +556,7 @@ Proof.
                    | Z.neg y' => Z.neg y'
                    end)
     with (p + i * w * sizeof (CHAR))
-    by (rewrite sizeof_char; destruct w; lia).
+    by (destruct w; lia).
   subst w.
   prop_apply (CharArray2.mixed_full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.mixed_full_split_to_mixed_missing_i p i n m rows); try lia.
@@ -549,12 +573,12 @@ Proof.
     with (p + i * m * sizeof (CHAR)) by nia.
   cancel (CharArray.mixed_missing_i (p + i * m * sizeof (CHAR)) j 0 m
             (Znth i rows inhabitant)).
-  apply derivable1s_wand_sepcon_adjoint.
-  sep_apply (CharArray.mixedstoreA_to_undefstoreA
+  apply_sepcon_adjoint.
+  sep_apply (CharArray.mixed_at_to_undef_at
                (p + i * m * sizeof (CHAR)) j
                (Znth j (Znth i rows inhabitant) None)).
   replace (p + i * m * sizeof (CHAR) + j * 1) with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   cancel.
 Qed.
 
@@ -566,7 +590,7 @@ Proof.
   change (CharArray2.ElemArray.mixed_full (CharArray2.row_addr p m i) m row)
     with (CharArray.mixed_full (p + i * m * sizeof (CHAR)) m row) in Hm.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
 Qed.
@@ -581,7 +605,7 @@ Proof.
                    | Z.neg y' => Z.neg y'
                    end)
     with (p + i * w * sizeof (CHAR))
-    by (rewrite sizeof_char; destruct w; lia).
+    by (destruct w; lia).
   subst w.
   unfold Array2.replace_mixed_row.
   pose proof (CharArray2.mixed_missing_i_merge_to_mixed_full p i n m rows row) as Hm.
@@ -601,7 +625,7 @@ Proof.
   change (CharArray2.ElemArray.mixed_full (CharArray2.row_addr p m i) m row)
     with (CharArray.mixed_full (p + i * m * sizeof (CHAR)) m row) in Hm.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
 Qed.
@@ -613,10 +637,10 @@ Proof.
   change (CharArray2.ElemArray.undef_full (CharArray2.row_addr p m i) m)
     with (CharArray.undef_full (p + i * m * sizeof (CHAR)) m) in Hm.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   asrt_simpl.
   cancel.
 Qed.
@@ -628,10 +652,10 @@ Proof.
   change (CharArray2.ElemArray.undef_full (CharArray2.row_addr p m i) m)
     with (CharArray.undef_full (p + i * m * sizeof (CHAR)) m) in Hm.
   replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; nia).
+    by (nia).
   sep_apply Hm; try lia.
   cancel.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   asrt_simpl.
   cancel.
 Qed.
@@ -646,7 +670,7 @@ Proof.
                    | Z.neg y' => Z.neg y'
                    end)
     with (p + i * w * sizeof (CHAR))
-    by (rewrite sizeof_char; destruct w; lia).
+    by (destruct w; lia).
   subst w.
   pose proof (CharArray2.undef_full_split_to_undef_missing_i p i n m) as Hm.
   change (CharArray2.ElemArray.undef_full (CharArray2.row_addr p m i) m)
@@ -655,7 +679,7 @@ Proof.
   replace (p + i * (m * sizeof (CHAR)))
     with (p + i * m * sizeof (CHAR)) by nia.
   cancel.
-  apply derivable1s_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   asrt_simpl.
   cancel.
 Qed.

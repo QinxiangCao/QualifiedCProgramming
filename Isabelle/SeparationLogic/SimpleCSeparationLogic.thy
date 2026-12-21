@@ -4,15 +4,15 @@ theory SimpleCSeparationLogic
 begin
 
 text \<open>Rocq SeparationLogic/SeparationLogic.v. The source modules fix
-their memory model, architecture and endian operations. CNotation operations are fixed source constants. The source modules own
+their memory model, architecture and endian operations. Program CEnv interpretation is independent of these generic Rules. The source modules own
 fixed literal-pool constants with their five inherited source laws; generic
 assemblies retain selectable operations. The assembly helper is structural support, not a source target.\<close>
 
 locale SimpleC_Rules_Assembly =
-  Array3LibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv +
-  PtrArray2LibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv +
-  MapLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv +
-  StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv GlobalStrings GlobalStrings_missing
+  Array3LibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 +
+  PtrArray2LibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 +
+  MapLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 +
+  StringLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 GlobalStrings GlobalStrings_missing
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -26,28 +26,14 @@ locale SimpleC_Rules_Assembly =
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
     and GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> 'm Model_L"
     and GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> 'm Model_L"
 
 interpretation source_memory: Assertion.SL by unfold_locales
 
 locale CRules32_Internal = SimpleC_Rules_Assembly
-  CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned Assertion.SL.join Assertion.SL.is_unit Assertion.SL.mstore Assertion.SL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv GlobalStrings GlobalStrings_missing
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-    and GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (Mem.mem) set"
+  CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned Assertion.SL.join Assertion.SL.is_unit Assertion.SL.mstore Assertion.SL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 GlobalStrings GlobalStrings_missing
+  for GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (Mem.mem) set"
     and GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> (Mem.mem) set"
 begin
 
@@ -76,14 +62,26 @@ end
 
 setup \<open>Sign.mandatory_path "CRules32"\<close>
 
+consts default_variable_address :: "string \<Rightarrow> addr"
+consts default_variable_type :: "string \<Rightarrow> c_object_type"
+consts default_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+consts default_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+
+interpretation default_env: ArchDefaultCEnv CArch.Arch32.ptr_size
+  CRules32.default_variable_address CRules32.default_variable_type
+  CRules32.default_field_type CRules32.default_field_address .
+
+definition CEnvInstance :: c_env where
+  "CEnvInstance = ArchDefaultCEnv.CEnvInstance CArch.Arch32.ptr_size
+    CRules32.default_variable_address CRules32.default_variable_type
+    CRules32.default_field_type CRules32.default_field_address"
+
 consts GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (Mem.mem) set"
 consts GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> (Mem.mem) set"
 
 axiomatization where literal_pool_contract:
-  "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+  "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
     Assertion.SL.join Assertion.SL.is_unit Assertion.SL.mstore
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type
     CRules32.GlobalStrings CRules32.GlobalStrings_missing"
 
 setup \<open>Sign.parent_path\<close>
@@ -92,7 +90,6 @@ locale CRules32
 begin
 
 sublocale retained?: CRules32_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   CRules32.GlobalStrings CRules32.GlobalStrings_missing
   using CRules32.literal_pool_contract
   by unfold_locales (auto simp: StringLibSig_Internal_axioms_def)
@@ -102,15 +99,8 @@ end
 locale CRules = CRules32
 
 locale CRules64_Internal = SimpleC_Rules_Assembly
-  CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned Assertion.SL.join Assertion.SL.is_unit Assertion.SL.mstore Assertion.SL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv GlobalStrings GlobalStrings_missing
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-    and GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (Mem.mem) set"
+  CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned Assertion.SL.join Assertion.SL.is_unit Assertion.SL.mstore Assertion.SL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 GlobalStrings GlobalStrings_missing
+  for GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (Mem.mem) set"
     and GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> (Mem.mem) set"
 begin
 
@@ -141,14 +131,26 @@ end
 
 setup \<open>Sign.mandatory_path "CRules64"\<close>
 
+consts default_variable_address :: "string \<Rightarrow> addr"
+consts default_variable_type :: "string \<Rightarrow> c_object_type"
+consts default_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+consts default_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+
+interpretation default_env: ArchDefaultCEnv CArch.Arch64.ptr_size
+  CRules64.default_variable_address CRules64.default_variable_type
+  CRules64.default_field_type CRules64.default_field_address .
+
+definition CEnvInstance :: c_env where
+  "CEnvInstance = ArchDefaultCEnv.CEnvInstance CArch.Arch64.ptr_size
+    CRules64.default_variable_address CRules64.default_variable_type
+    CRules64.default_field_type CRules64.default_field_address"
+
 consts GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (Mem.mem) set"
 consts GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> (Mem.mem) set"
 
 axiomatization where literal_pool_contract:
-  "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+  "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
     Assertion.SL.join Assertion.SL.is_unit Assertion.SL.mstore
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type
     CRules64.GlobalStrings CRules64.GlobalStrings_missing"
 
 setup \<open>Sign.parent_path\<close>
@@ -157,7 +159,6 @@ locale CRules64
 begin
 
 sublocale retained?: CRules64_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   CRules64.GlobalStrings CRules64.GlobalStrings_missing
   using CRules64.literal_pool_contract
   by unfold_locales (auto simp: StringLibSig_Internal_axioms_def)
@@ -165,15 +166,8 @@ sublocale retained?: CRules64_Internal
 end
 
 locale naiver_C_Rules32_Internal = SimpleC_Rules_Assembly
-  CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned ConAssertion.naive_CSL.join ConAssertion.naive_CSL.is_unit ConAssertion.naive_CSL.mstore ConAssertion.naive_CSL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv GlobalStrings GlobalStrings_missing
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-    and GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
+  CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned ConAssertion.naive_CSL.join ConAssertion.naive_CSL.is_unit ConAssertion.naive_CSL.mstore ConAssertion.naive_CSL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 GlobalStrings GlobalStrings_missing
+  for GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
     and GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
 begin
 sublocale sts?: ConAssertion.STS_naive by unfold_locales
@@ -183,14 +177,26 @@ end
 
 setup \<open>Sign.mandatory_path "naiver_C_Rules32"\<close>
 
+consts default_variable_address :: "string \<Rightarrow> addr"
+consts default_variable_type :: "string \<Rightarrow> c_object_type"
+consts default_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+consts default_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+
+interpretation default_env: ArchDefaultCEnv CArch.Arch32.ptr_size
+  naiver_C_Rules32.default_variable_address naiver_C_Rules32.default_variable_type
+  naiver_C_Rules32.default_field_type naiver_C_Rules32.default_field_address .
+
+definition CEnvInstance :: c_env where
+  "CEnvInstance = ArchDefaultCEnv.CEnvInstance CArch.Arch32.ptr_size
+    naiver_C_Rules32.default_variable_address naiver_C_Rules32.default_variable_type
+    naiver_C_Rules32.default_field_type naiver_C_Rules32.default_field_address"
+
 consts GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
 consts GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
 
 axiomatization where literal_pool_contract:
-  "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+  "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
     ConAssertion.naive_CSL.join ConAssertion.naive_CSL.is_unit ConAssertion.naive_CSL.mstore
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type
     naiver_C_Rules32.GlobalStrings naiver_C_Rules32.GlobalStrings_missing"
 
 setup \<open>Sign.parent_path\<close>
@@ -199,7 +205,6 @@ locale naiver_C_Rules32
 begin
 
 sublocale retained?: naiver_C_Rules32_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   naiver_C_Rules32.GlobalStrings naiver_C_Rules32.GlobalStrings_missing
   using naiver_C_Rules32.literal_pool_contract
   by unfold_locales (auto simp: StringLibSig_Internal_axioms_def)
@@ -207,15 +212,8 @@ sublocale retained?: naiver_C_Rules32_Internal
 end
 
 locale naiver_C_Rules64_Internal = SimpleC_Rules_Assembly
-  CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned ConAssertion.naive_CSL.join ConAssertion.naive_CSL.is_unit ConAssertion.naive_CSL.mstore ConAssertion.naive_CSL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv GlobalStrings GlobalStrings_missing
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-    and GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
+  CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned ConAssertion.naive_CSL.join ConAssertion.naive_CSL.is_unit ConAssertion.naive_CSL.mstore ConAssertion.naive_CSL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 GlobalStrings GlobalStrings_missing
+  for GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
     and GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
 begin
 sublocale sts?: ConAssertion.STS_naive by unfold_locales
@@ -225,14 +223,26 @@ end
 
 setup \<open>Sign.mandatory_path "naiver_C_Rules64"\<close>
 
+consts default_variable_address :: "string \<Rightarrow> addr"
+consts default_variable_type :: "string \<Rightarrow> c_object_type"
+consts default_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+consts default_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+
+interpretation default_env: ArchDefaultCEnv CArch.Arch64.ptr_size
+  naiver_C_Rules64.default_variable_address naiver_C_Rules64.default_variable_type
+  naiver_C_Rules64.default_field_type naiver_C_Rules64.default_field_address .
+
+definition CEnvInstance :: c_env where
+  "CEnvInstance = ArchDefaultCEnv.CEnvInstance CArch.Arch64.ptr_size
+    naiver_C_Rules64.default_variable_address naiver_C_Rules64.default_variable_type
+    naiver_C_Rules64.default_field_type naiver_C_Rules64.default_field_address"
+
 consts GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
 consts GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> ((unit,unit) ConAssertion.Lstate) set"
 
 axiomatization where literal_pool_contract:
-  "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+  "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
     ConAssertion.naive_CSL.join ConAssertion.naive_CSL.is_unit ConAssertion.naive_CSL.mstore
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type
     naiver_C_Rules64.GlobalStrings naiver_C_Rules64.GlobalStrings_missing"
 
 setup \<open>Sign.parent_path\<close>
@@ -241,7 +251,6 @@ locale naiver_C_Rules64
 begin
 
 sublocale retained?: naiver_C_Rules64_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   naiver_C_Rules64.GlobalStrings naiver_C_Rules64.GlobalStrings_missing
   using naiver_C_Rules64.literal_pool_contract
   by unfold_locales (auto simp: StringLibSig_Internal_axioms_def)
@@ -249,15 +258,8 @@ sublocale retained?: naiver_C_Rules64_Internal
 end
 
 locale naive_C_Rules32_Internal = SimpleC_Rules_Assembly
-  CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv GlobalStrings GlobalStrings_missing
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-    and GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> FunAssertion.SL.model set"
+  CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 GlobalStrings GlobalStrings_missing
+  for GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> FunAssertion.SL.model set"
     and GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> FunAssertion.SL.model set"
 begin
 
@@ -293,14 +295,27 @@ text \<open>Each parameter-free source module owns its literal-pool constants.
 
 setup \<open>Sign.mandatory_path "naive_C_Rules32"\<close>
 
+consts default_variable_address :: "string \<Rightarrow> addr"
+consts default_variable_type :: "string \<Rightarrow> c_object_type"
+consts default_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+consts default_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+
+interpretation default_env: ArchDefaultCEnv CArch.Arch32.ptr_size
+  naive_C_Rules32.default_variable_address naive_C_Rules32.default_variable_type
+  naive_C_Rules32.default_field_type naive_C_Rules32.default_field_address .
+
+definition CEnvInstance :: c_env where
+  "CEnvInstance = ArchDefaultCEnv.CEnvInstance CArch.Arch32.ptr_size
+    naive_C_Rules32.default_variable_address naive_C_Rules32.default_variable_type
+    naive_C_Rules32.default_field_type naive_C_Rules32.default_field_address"
+
+
 consts GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (FunAssertion.SL.model) set"
 consts GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> (FunAssertion.SL.model) set"
 
 axiomatization where literal_pool_contract:
-  "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+  "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type
     naive_C_Rules32.GlobalStrings naive_C_Rules32.GlobalStrings_missing"
 
 setup \<open>Sign.parent_path\<close>
@@ -309,7 +324,6 @@ locale naive_C_Rules32
 begin
 
 sublocale retained?: naive_C_Rules32_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   naive_C_Rules32.GlobalStrings naive_C_Rules32.GlobalStrings_missing
   using naive_C_Rules32.literal_pool_contract
   by unfold_locales (auto simp: StringLibSig_Internal_axioms_def)
@@ -321,15 +335,8 @@ locale naive_C_Rules_Internal = naive_C_Rules32_Internal
 locale naive_C_Rules = naive_C_Rules32
 
 locale naive_C_Rules64_Internal = SimpleC_Rules_Assembly
-  CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv GlobalStrings GlobalStrings_missing
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-    and GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> FunAssertion.SL.model set"
+  CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit CArch.BigEndian.bytes_eqm CArch.BigEndian.n_bytes_to_Z CArch.BigEndian.Z_to_n_bytes CArch.BigEndian.merge_n_bytes CArch.BigEndian.merge_short CArch.BigEndian.merge_int CArch.BigEndian.merge_int64 GlobalStrings GlobalStrings_missing
+  for GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> FunAssertion.SL.model set"
     and GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> FunAssertion.SL.model set"
 begin
 
@@ -360,14 +367,27 @@ end
 
 setup \<open>Sign.mandatory_path "naive_C_Rules64"\<close>
 
+consts default_variable_address :: "string \<Rightarrow> addr"
+consts default_variable_type :: "string \<Rightarrow> c_object_type"
+consts default_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+consts default_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+
+interpretation default_env: ArchDefaultCEnv CArch.Arch64.ptr_size
+  naive_C_Rules64.default_variable_address naive_C_Rules64.default_variable_type
+  naive_C_Rules64.default_field_type naive_C_Rules64.default_field_address .
+
+definition CEnvInstance :: c_env where
+  "CEnvInstance = ArchDefaultCEnv.CEnvInstance CArch.Arch64.ptr_size
+    naive_C_Rules64.default_variable_address naive_C_Rules64.default_variable_type
+    naive_C_Rules64.default_field_type naive_C_Rules64.default_field_address"
+
+
 consts GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (FunAssertion.SL.model) set"
 consts GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> (FunAssertion.SL.model) set"
 
 axiomatization where literal_pool_contract:
-  "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+  "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type
     naive_C_Rules64.GlobalStrings naive_C_Rules64.GlobalStrings_missing"
 
 setup \<open>Sign.parent_path\<close>
@@ -376,7 +396,6 @@ locale naive_C_Rules64
 begin
 
 sublocale retained?: naive_C_Rules64_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   naive_C_Rules64.GlobalStrings naive_C_Rules64.GlobalStrings_missing
   using naive_C_Rules64.literal_pool_contract
   by unfold_locales (auto simp: StringLibSig_Internal_axioms_def)
@@ -384,15 +403,8 @@ sublocale retained?: naive_C_Rules64_Internal
 end
 
 locale Snaive_C_Rules32_Internal = SimpleC_Rules_Assembly
-  CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit CArch.LittleEndian.bytes_eqm CArch.LittleEndian.n_bytes_to_Z CArch.LittleEndian.Z_to_n_bytes CArch.LittleEndian.merge_n_bytes CArch.LittleEndian.merge_short CArch.LittleEndian.merge_int CArch.LittleEndian.merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv GlobalStrings GlobalStrings_missing
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-    and GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> FunAssertion.SL.model set"
+  CArch.Arch32.ptr_size CArch.Arch32.ptr_align CArch.Arch32.addr_max_unsigned FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit CArch.LittleEndian.bytes_eqm CArch.LittleEndian.n_bytes_to_Z CArch.LittleEndian.Z_to_n_bytes CArch.LittleEndian.merge_n_bytes CArch.LittleEndian.merge_short CArch.LittleEndian.merge_int CArch.LittleEndian.merge_int64 GlobalStrings GlobalStrings_missing
+  for GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> FunAssertion.SL.model set"
     and GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> FunAssertion.SL.model set"
 begin
 
@@ -421,14 +433,27 @@ end
 
 setup \<open>Sign.mandatory_path "Snaive_C_Rules32"\<close>
 
+consts default_variable_address :: "string \<Rightarrow> addr"
+consts default_variable_type :: "string \<Rightarrow> c_object_type"
+consts default_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+consts default_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+
+interpretation default_env: ArchDefaultCEnv CArch.Arch32.ptr_size
+  Snaive_C_Rules32.default_variable_address Snaive_C_Rules32.default_variable_type
+  Snaive_C_Rules32.default_field_type Snaive_C_Rules32.default_field_address .
+
+definition CEnvInstance :: c_env where
+  "CEnvInstance = ArchDefaultCEnv.CEnvInstance CArch.Arch32.ptr_size
+    Snaive_C_Rules32.default_variable_address Snaive_C_Rules32.default_variable_type
+    Snaive_C_Rules32.default_field_type Snaive_C_Rules32.default_field_address"
+
+
 consts GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (FunAssertion.SL.model) set"
 consts GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> (FunAssertion.SL.model) set"
 
 axiomatization where literal_pool_contract:
-  "StringLibSig_Internal_axioms CArch.Arch32.ptr_size CArch.Arch32.addr_max_unsigned
+  "StringLibSig_Internal_axioms CArch.Arch32.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type
     Snaive_C_Rules32.GlobalStrings Snaive_C_Rules32.GlobalStrings_missing"
 
 setup \<open>Sign.parent_path\<close>
@@ -437,7 +462,6 @@ locale Snaive_C_Rules32
 begin
 
 sublocale retained?: Snaive_C_Rules32_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   Snaive_C_Rules32.GlobalStrings Snaive_C_Rules32.GlobalStrings_missing
   using Snaive_C_Rules32.literal_pool_contract
   by unfold_locales (auto simp: StringLibSig_Internal_axioms_def)
@@ -447,15 +471,8 @@ end
 locale Snaive_C_Rules = Snaive_C_Rules32
 
 locale Snaive_C_Rules64_Internal = SimpleC_Rules_Assembly
-  CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit CArch.LittleEndian.bytes_eqm CArch.LittleEndian.n_bytes_to_Z CArch.LittleEndian.Z_to_n_bytes CArch.LittleEndian.merge_n_bytes CArch.LittleEndian.merge_short CArch.LittleEndian.merge_int CArch.LittleEndian.merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv GlobalStrings GlobalStrings_missing
-  for sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
-    and GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> FunAssertion.SL.model set"
+  CArch.Arch64.ptr_size CArch.Arch64.ptr_align CArch.Arch64.addr_max_unsigned FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore FunAssertion.SL.mstore_noninit CArch.LittleEndian.bytes_eqm CArch.LittleEndian.n_bytes_to_Z CArch.LittleEndian.Z_to_n_bytes CArch.LittleEndian.merge_n_bytes CArch.LittleEndian.merge_short CArch.LittleEndian.merge_int CArch.LittleEndian.merge_int64 GlobalStrings GlobalStrings_missing
+  for GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> FunAssertion.SL.model set"
     and GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> FunAssertion.SL.model set"
 begin
 
@@ -486,14 +503,27 @@ end
 
 setup \<open>Sign.mandatory_path "Snaive_C_Rules64"\<close>
 
+consts default_variable_address :: "string \<Rightarrow> addr"
+consts default_variable_type :: "string \<Rightarrow> c_object_type"
+consts default_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+consts default_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+
+interpretation default_env: ArchDefaultCEnv CArch.Arch64.ptr_size
+  Snaive_C_Rules64.default_variable_address Snaive_C_Rules64.default_variable_type
+  Snaive_C_Rules64.default_field_type Snaive_C_Rules64.default_field_address .
+
+definition CEnvInstance :: c_env where
+  "CEnvInstance = ArchDefaultCEnv.CEnvInstance CArch.Arch64.ptr_size
+    Snaive_C_Rules64.default_variable_address Snaive_C_Rules64.default_variable_type
+    Snaive_C_Rules64.default_field_type Snaive_C_Rules64.default_field_address"
+
+
 consts GlobalStrings :: "(string \<Rightarrow> addr) \<Rightarrow> (FunAssertion.SL.model) set"
 consts GlobalStrings_missing :: "(string \<Rightarrow> addr) \<Rightarrow> string list \<Rightarrow> (FunAssertion.SL.model) set"
 
 axiomatization where literal_pool_contract:
-  "StringLibSig_Internal_axioms CArch.Arch64.ptr_size CArch.Arch64.addr_max_unsigned
+  "StringLibSig_Internal_axioms CArch.Arch64.addr_max_unsigned
     FunAssertion.SL.join FunAssertion.SL.is_unit FunAssertion.SL.mstore
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type
     Snaive_C_Rules64.GlobalStrings Snaive_C_Rules64.GlobalStrings_missing"
 
 setup \<open>Sign.parent_path\<close>
@@ -502,16 +532,11 @@ locale Snaive_C_Rules64
 begin
 
 sublocale retained?: Snaive_C_Rules64_Internal
-  CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   Snaive_C_Rules64.GlobalStrings Snaive_C_Rules64.GlobalStrings_missing
   using Snaive_C_Rules64.literal_pool_contract
   by unfold_locales (auto simp: StringLibSig_Internal_axioms_def)
 
 end
-
-consts field_address :: "int \<Rightarrow> string \<Rightarrow> string \<Rightarrow> int"
-
-locale Field_Address_Operations
 
 definition should_be_equal :: "'a \<Rightarrow> 'a \<Rightarrow> bool" where
   "should_be_equal x y \<longleftrightarrow> True"

@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import array_cases_c_program.
+#[local] Existing Instance array_cases_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import array_cases_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import array_cases_proof_auto.
 Import naive_C_Rules.
@@ -561,8 +563,8 @@ Proof.
   Exists (Znth i l 0).
   split_pure_spatial.
   - rewrite PreH2.
-    cancel (&(retval # "list" ->ₛ "data") # Int |-> Znth i l 0).
-    cancel (&(retval # "list" ->ₛ "next") # Ptr |-> 0).
+    cancel (&(retval # struct "list" ->ₛ "data") # Int |-> Znth i l 0).
+    cancel (&(retval # struct "list" ->ₛ "next") # Ptr |-> 0).
     sep_apply (sllseg_len1 tail v retval ltac:(unfold NULL; lia)).
     sep_apply (sllseg_sllseg head tail retval (sublist 0 (i - 1) l) (v :: nil)).
     assert (Hsubl : sublist 0 (i + 1 - 1) l = sublist 0 (i - 1) l ++ v :: nil).

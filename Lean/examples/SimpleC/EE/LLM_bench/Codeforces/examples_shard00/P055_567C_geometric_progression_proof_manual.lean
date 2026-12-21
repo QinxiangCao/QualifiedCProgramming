@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -26,6 +28,7 @@ private theorem current_key (values keys:List Int) (i r:Int) (hu:UniqueKeys valu
   exact lower_key keys _ r hl ⟨j,hj,he.symm⟩ hu.1
 
 private noncomputable def canonical_cmp_ll_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (vx : Int) (vy : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (vx >= vy)) (PreH2 : (vx <= vy)) ,
@@ -53,6 +56,7 @@ theorem proof_of_cmp_ll_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨Or.inr (Or.inl ⟨by omega,rfl⟩),hh.2⟩
 
 private noncomputable def canonical_cmp_ll_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (vx : Int) (vy : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (vx < vy)) (PreH2 : (vx <= vy)) ,
@@ -80,6 +84,7 @@ theorem proof_of_cmp_ll_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨Or.inl ⟨H1,rfl⟩,hh.2⟩
 
 private noncomputable def canonical_cmp_ll_return_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (vx : Int) (vy : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (vx >= vy)) (PreH2 : (vx > vy)) ,
@@ -107,6 +112,7 @@ theorem proof_of_cmp_ll_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨Or.inr (Or.inr ⟨H2,rfl⟩),hh.2⟩
 
 private noncomputable def canonical_lower_bound_ll_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (x : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 200000)) (PreH4 : (increasing values)) ,
@@ -141,6 +147,7 @@ theorem proof_of_lower_bound_ll_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.e
   exact ⟨(fun j hj=>by omega),(fun j hj=>by omega),hh.2⟩
 
 private noncomputable def canonical_lower_bound_ll_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (l : Int) (r : Int) ,
 forall (PreH1 : (l < r)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= l)) (PreH6 : (l <= r)) (PreH7 : (r <= n)) (PreH8 : (increasing values)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < l)) -> ((Znth i values (0 : Int)) < x))) (PreH10 : forall (i : Int), (((r <= i) ∧ (i < n)) -> (x <= (Znth i values (0 : Int))))) ,
@@ -199,6 +206,7 @@ theorem proof_of_lower_bound_ll_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.e
   exact ⟨(by change _<n;omega),(by change 0≤_;omega),hh.2⟩
 
 private noncomputable def canonical_lower_bound_ll_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (l : Int) (r : Int) ,
 forall (PreH1 : ((Znth ((Z.quot (l + r) 2) - (0 : Int)) values (0 : Int)) < x)) (PreH2 : ((0 : Int) <= (Z.quot (l + r) 2))) (PreH3 : ((Z.quot (l + r) 2) < n)) (PreH4 : (x <= 9223372036854775807)) (PreH5 : (x >= (-9223372036854775808))) (PreH6 : (r <= INT_MAX)) (PreH7 : (l <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (r >= INT_MIN)) (PreH10 : (l >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (l < r)) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : ((0 : Int) <= n)) (PreH15 : (n <= 200000)) (PreH16 : ((0 : Int) <= l)) (PreH17 : (l <= r)) (PreH18 : (r <= n)) (PreH19 : (increasing values)) (PreH20 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < l)) -> ((Znth i values (0 : Int)) < x))) (PreH21 : forall (i : Int), (((r <= i) ∧ (i < n)) -> (x <= (Znth i values (0 : Int))))) ,
@@ -236,6 +244,7 @@ theorem proof_of_lower_bound_ll_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces
   exact ⟨hp,(by change _≤r;omega),hh.2⟩
 
 private noncomputable def canonical_lower_bound_ll_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (l : Int) (r : Int) ,
 forall (PreH1 : ((Znth ((Z.quot (l + r) 2) - (0 : Int)) values (0 : Int)) >= x)) (PreH2 : ((0 : Int) <= (Z.quot (l + r) 2))) (PreH3 : ((Z.quot (l + r) 2) < n)) (PreH4 : (x <= 9223372036854775807)) (PreH5 : (x >= (-9223372036854775808))) (PreH6 : (r <= INT_MAX)) (PreH7 : (l <= INT_MAX)) (PreH8 : (n <= INT_MAX)) (PreH9 : (r >= INT_MIN)) (PreH10 : (l >= INT_MIN)) (PreH11 : (n >= INT_MIN)) (PreH12 : (l < r)) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : ((0 : Int) <= n)) (PreH15 : (n <= 200000)) (PreH16 : ((0 : Int) <= l)) (PreH17 : (l <= r)) (PreH18 : (r <= n)) (PreH19 : (increasing values)) (PreH20 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < l)) -> ((Znth i values (0 : Int)) < x))) (PreH21 : forall (i : Int), (((r <= i) ∧ (i < n)) -> (x <= (Znth i values (0 : Int))))) ,
@@ -273,6 +282,7 @@ theorem proof_of_lower_bound_ll_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces
   exact ⟨(fun j hj=>hp j (by omega)),hm.1,hh.2⟩
 
 private noncomputable def canonical_lower_bound_ll_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (x : Int) (l : Int) (r : Int) ,
 forall (PreH1 : (l >= r)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= l)) (PreH6 : (l <= r)) (PreH7 : (r <= n)) (PreH8 : (increasing values)) (PreH9 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < l)) -> ((Znth i values (0 : Int)) < x))) (PreH10 : forall (i : Int), (((r <= i) ∧ (i < n)) -> (x <= (Znth i values (0 : Int))))) ,
@@ -300,6 +310,7 @@ theorem proof_of_lower_bound_ll_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.e
   exact ⟨⟨⟨H5,by omega⟩,H9,(fun j hj=>H10 j (by omega))⟩,hh.2⟩
 
 private noncomputable def canonical_solver_safety_wit_32 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -371,6 +382,7 @@ theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _≤_ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_33 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -445,48 +457,14 @@ theorem proof_of_solver_safety_wit_33 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hn:0≤Znth retval left_data 0*Znth retval_2 (replace_Znth ix (Znth ix right_data 0-1) right_data) 0 := mul_nonneg hleft.1 hright.1
   constructor <;> change _≤_ <;> omega
 
-private noncomputable def canonical_solver_entail_wit_1 : Prop :=
-(
-forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= k)) (PreH4 : (k <= 200000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((-1000000000) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) ,
-  (naive_C_Rules.Int64Array.undef_full retval_2 n)
-  ** (naive_C_Rules.Int64Array.undef_full retval n)
-  ** (naive_C_Rules.Int64Array.full input n values)
-|--
-  “ (retval ≠ (0 : Int)) ” &&
-  “ (retval_2 ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength Int) (values))) ” &&
-  “ (1 <= k) ” &&
-  “ (k <= 200000) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 200000) ” &&
-  “ forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000))) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= n) ”
-  &&  (naive_C_Rules.Int64Array.full input n values)
-  ** (naive_C_Rules.Int64Array.seg retval (0 : Int) (0 : Int) ((@sublist Int) ((0 : Int)) ((0 : Int)) (values)))
-  ** (naive_C_Rules.Int64Array.undef_seg retval (0 : Int) n)
-  ** (naive_C_Rules.Int64Array.seg retval_2 (0 : Int) (0 : Int) ((@sublist Int) ((0 : Int)) ((0 : Int)) (values)))
-  ** (naive_C_Rules.Int64Array.undef_seg retval_2 (0 : Int) n)
-) ∨
-(
-forall (values : (List Int)) (n : Int) (k : Int) (retval : Int) (retval_2 : Int) ,
-forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= k)) (PreH4 : (k <= 200000)) (PreH5 : (1 <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> (((-1000000000) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) ,
-  TT && emp 
-|--
-  “ (((@sublist Int) ((0 : Int)) ((0 : Int)) (values)) = (@List.nil Int)) ” &&
-  “ (((@sublist Int) ((0 : Int)) ((0 : Int)) (values)) = (@List.nil Int)) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_entail_wit_1 := by
-  change canonical_solver_entail_wit_1
-  unfold canonical_solver_entail_wit_1
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_entail_wit_1
   right
   intro values n k retval retval_2 H1 H2 H3 H4 H5 H6 H7 H8 state hh
-  exact ⟨rfl,rfl,hh.2⟩
+  exact ⟨rfl, rfl, hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (a : Int) (vals : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= 200000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) ,
@@ -531,6 +509,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨he,he,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (a : Int) (vals : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= 200000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) ,
@@ -571,65 +550,14 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   rw[he]
   exact ⟨sublist_self values _ rfl,sublist_self values _ rfl,hh.2⟩
 
-private noncomputable def canonical_solver_entail_wit_4 : Prop :=
-  (
-forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (a : Int) (vals : Int) (sorted : (List Int)) ,
-forall (PreH1 : (Permutation values sorted)) (PreH2 : (increasing sorted)) (PreH3 : (((@Zlength Int) (sorted)) = n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) ,
-  (naive_C_Rules.Int64Array.full vals n sorted)
-  ** (naive_C_Rules.Int64Array.full input n values)
-  ** (naive_C_Rules.Int64Array.full a n values)
-|--
-  EX sorted_2 : (List Int), EX storage : (List Int),
-  “ (a ≠ (0 : Int)) ” &&
-  “ (vals ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength Int) (values))) ” &&
-  “ (1 <= k) ” &&
-  “ (k <= 200000) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 200000) ” &&
-  “ forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000))) ” &&
-  “ (((@Zlength Int) (sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (storage)) = n) ” &&
-  “ (Permutation values sorted_2) ” &&
-  “ (increasing sorted_2) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= n) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ (CompressionState sorted_2 (0 : Int) (0 : Int) storage) ”
-  &&  (naive_C_Rules.Int64Array.full input n values)
-  ** (naive_C_Rules.Int64Array.full a n values)
-  ** (naive_C_Rules.Int64Array.full vals n storage)
-) ∨
-(
-forall (values : (List Int)) (n : Int) (k : Int) (a : Int) (vals : Int) (sorted : (List Int)) ,
-forall (PreH1 : (Permutation values sorted)) (PreH2 : (increasing sorted)) (PreH3 : (((@Zlength Int) (sorted)) = n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) ,
-  TT && emp 
-|--
-  “ (CompressionState sorted (0 : Int) (0 : Int) sorted) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_entail_wit_4 := by
-  change canonical_solver_entail_wit_4
-  unfold canonical_solver_entail_wit_4
-  left
-  intro values input n k a vals sorted H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11
-  have hPure :
-    ((((@Zlength Int) (sorted)) = ((@Zlength Int) (sorted)))) ∧
-    ((Permutation values sorted)) ∧
-    ((increasing sorted)) ∧
-    (((0 : Int) <= (0 : Int))) ∧
-    (((0 : Int) <= ((@Zlength Int) (sorted)))) ∧
-    (((0 : Int) <= (0 : Int))) ∧
-    (((0 : Int) <= (0 : Int))) ∧
-    ((CompressionState sorted (0 : Int) (0 : Int) sorted)) ∧ True := by
-    exact ⟨rfl,H1,H2,(by change (0:Int)≤0;omega),(by change 0≤_;omega),(by change (0:Int)≤0;omega),(by change (0:Int)≤0;omega),compression_initial sorted,True.intro⟩
-  rcases hPure with ⟨hPure0, hPure1, hPure2, hPure3, hPure4, hPure5, hPure6, hPure7, hPure8⟩
-  Exists sorted sorted
-  entailer!
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_entail_wit_4
+  right
+  intro values n k a vals sorted H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 state hh
+  exact ⟨compression_initial sorted, hh.2.1⟩
 
 private noncomputable def canonical_solver_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
 forall (PreH1 : (i = (0 : Int))) (PreH2 : (i < n)) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (vals ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH11 : (((@Zlength Int) (sorted)) = n)) (PreH12 : (((@Zlength Int) (storage)) = n)) (PreH13 : (Permutation values sorted)) (PreH14 : (increasing sorted)) (PreH15 : ((0 : Int) <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= un)) (PreH18 : (un <= i)) (PreH19 : (CompressionState sorted i un storage)) ,
@@ -695,6 +623,7 @@ theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
 forall (PreH1 : ((Znth i storage (0 : Int)) ≠ (Znth (i - 1) storage (0 : Int)))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (storage)) = n)) (PreH14 : (Permutation values sorted)) (PreH15 : (increasing sorted)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= un)) (PreH19 : (un <= i)) (PreH20 : (CompressionState sorted i un storage)) ,
@@ -759,6 +688,7 @@ theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_5_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
 forall (PreH1 : ((Znth i storage (0 : Int)) = (Znth (i - 1) storage (0 : Int)))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i < n)) (PreH4 : (a ≠ (0 : Int))) (PreH5 : (vals ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (storage)) = n)) (PreH14 : (Permutation values sorted)) (PreH15 : (increasing sorted)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : ((0 : Int) <= un)) (PreH19 : (un <= i)) (PreH20 : (CompressionState sorted i un storage)) ,
@@ -820,6 +750,7 @@ theorem proof_of_solver_entail_wit_5_3 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (storage : (List Int)) (a : Int) (vals : Int) (i : Int) (un : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (1 <= k)) (PreH6 : (k <= 200000)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH10 : (((@Zlength Int) (sorted)) = n)) (PreH11 : (((@Zlength Int) (storage)) = n)) (PreH12 : (Permutation values sorted)) (PreH13 : (increasing sorted)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= n)) (PreH16 : ((0 : Int) <= un)) (PreH17 : (un <= i)) (PreH18 : (CompressionState sorted i un storage)) ,
@@ -896,6 +827,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (a : Int) (vals : Int) (un : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (vals ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : (((@Zlength Int) (sorted)) = n)) (PreH13 : (((@Zlength Int) (keys)) = un)) (PreH14 : (((@Zlength Int) (tail)) = (n - un))) (PreH15 : (Permutation values sorted)) (PreH16 : (increasing sorted)) (PreH17 : (UniqueKeys sorted keys)) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH19 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) ,
@@ -979,6 +911,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= un)) (PreH3 : (LowerBoundResult keys (Znth i values (0 : Int)) retval)) (PreH4 : (i < n)) (PreH5 : (a ≠ (0 : Int))) (PreH6 : (vals ≠ (0 : Int))) (PreH7 : (left ≠ (0 : Int))) (PreH8 : (right ≠ (0 : Int))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (1 <= k)) (PreH11 : (k <= 200000)) (PreH12 : (1 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (1 <= un)) (PreH15 : (un <= n)) (PreH16 : (((@Zlength Int) (sorted)) = n)) (PreH17 : (((@Zlength Int) (keys)) = un)) (PreH18 : (((@Zlength Int) (tail)) = (n - un))) (PreH19 : (((@Zlength Int) (left_data)) = un)) (PreH20 : (((@Zlength Int) (right_data)) = un)) (PreH21 : (Permutation values sorted)) (PreH22 : (increasing sorted)) (PreH23 : (UniqueKeys sorted keys)) (PreH24 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH26 : ((0 : Int) <= i)) (PreH27 : (i <= n)) (PreH28 : (RightBuildState values i keys right_data)) (PreH29 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH30 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
@@ -1061,6 +994,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (index : Int) ,
 forall (PreH1 : (a ≠ (0 : Int))) (PreH2 : (vals ≠ (0 : Int))) (PreH3 : (left ≠ (0 : Int))) (PreH4 : (right ≠ (0 : Int))) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (1 <= k)) (PreH7 : (k <= 200000)) (PreH8 : (1 <= n)) (PreH9 : (n <= 200000)) (PreH10 : (1 <= un)) (PreH11 : (un <= n)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (((@Zlength Int) (sorted)) = n)) (PreH15 : (((@Zlength Int) (keys)) = un)) (PreH16 : (((@Zlength Int) (tail)) = (n - un))) (PreH17 : (((@Zlength Int) (left_data)) = un)) (PreH18 : (((@Zlength Int) (right_data)) = un)) (PreH19 : (Permutation values sorted)) (PreH20 : (increasing sorted)) (PreH21 : (UniqueKeys sorted keys)) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH23 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH24 : ((0 : Int) <= index)) (PreH25 : (index < un)) (PreH26 : (KeyAt keys (Znth i values (0 : Int)) index)) (PreH27 : (RightBuildState values i keys right_data)) (PreH28 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH29 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
@@ -1145,6 +1079,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : (((@Zlength Int) (sorted)) = n)) (PreH14 : (((@Zlength Int) (keys)) = un)) (PreH15 : (((@Zlength Int) (tail)) = (n - un))) (PreH16 : (((@Zlength Int) (left_data)) = un)) (PreH17 : (((@Zlength Int) (right_data)) = un)) (PreH18 : (Permutation values sorted)) (PreH19 : (increasing sorted)) (PreH20 : (UniqueKeys sorted keys)) (PreH21 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i <= n)) (PreH25 : (RightBuildState values i keys right_data)) (PreH26 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH27 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
@@ -1236,6 +1171,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= un)) (PreH3 : (LowerBoundResult keys (Znth i values (0 : Int)) retval)) (PreH4 : (i < n)) (PreH5 : (a ≠ (0 : Int))) (PreH6 : (vals ≠ (0 : Int))) (PreH7 : (left ≠ (0 : Int))) (PreH8 : (right ≠ (0 : Int))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (1 <= k)) (PreH11 : (k <= 200000)) (PreH12 : (1 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (1 <= un)) (PreH15 : (un <= n)) (PreH16 : (((@Zlength Int) (sorted)) = n)) (PreH17 : (((@Zlength Int) (keys)) = un)) (PreH18 : (((@Zlength Int) (tail)) = (n - un))) (PreH19 : (((@Zlength Int) (left_data)) = un)) (PreH20 : (((@Zlength Int) (right_data)) = un)) (PreH21 : (Permutation values sorted)) (PreH22 : (increasing sorted)) (PreH23 : (UniqueKeys sorted keys)) (PreH24 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH26 : ((0 : Int) <= i)) (PreH27 : (i <= n)) (PreH28 : ((0 : Int) <= ans)) (PreH29 : (ans <= ((n * n) * n))) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1326,6 +1262,7 @@ theorem proof_of_solver_entail_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_12_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) = ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1425,6 +1362,7 @@ theorem proof_of_solver_entail_wit_12_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_12_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 >= un)) (PreH2 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH3 : (retval < un)) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= un)) (PreH6 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= un)) (PreH9 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH10 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH11 : (a ≠ (0 : Int))) (PreH12 : (vals ≠ (0 : Int))) (PreH13 : (left ≠ (0 : Int))) (PreH14 : (right ≠ (0 : Int))) (PreH15 : (n = ((@Zlength Int) (values)))) (PreH16 : (1 <= k)) (PreH17 : (k <= 200000)) (PreH18 : (1 <= n)) (PreH19 : (n <= 200000)) (PreH20 : (1 <= un)) (PreH21 : (un <= n)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i < n)) (PreH24 : ((0 : Int) <= ans)) (PreH25 : (ans <= ((n * n) * n))) (PreH26 : (((@Zlength Int) (sorted)) = n)) (PreH27 : (((@Zlength Int) (keys)) = un)) (PreH28 : (((@Zlength Int) (tail)) = (n - un))) (PreH29 : (((@Zlength Int) (left_data)) = un)) (PreH30 : (((@Zlength Int) (right_data)) = un)) (PreH31 : (Permutation values sorted)) (PreH32 : (increasing sorted)) (PreH33 : (UniqueKeys sorted keys)) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH36 : ((0 : Int) <= ix)) (PreH37 : (ix < un)) (PreH38 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH39 : (CountingState k values i keys left_data right_data ans)) (PreH40 : (1 <= (Znth ix right_data (0 : Int)))) (PreH41 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1515,6 +1453,7 @@ theorem proof_of_solver_entail_wit_12_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_12_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval >= un)) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= un)) (PreH4 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH5 : ((0 : Int) <= retval)) (PreH6 : (retval <= un)) (PreH7 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH8 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH9 : (a ≠ (0 : Int))) (PreH10 : (vals ≠ (0 : Int))) (PreH11 : (left ≠ (0 : Int))) (PreH12 : (right ≠ (0 : Int))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (1 <= k)) (PreH15 : (k <= 200000)) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : (1 <= un)) (PreH19 : (un <= n)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= ans)) (PreH23 : (ans <= ((n * n) * n))) (PreH24 : (((@Zlength Int) (sorted)) = n)) (PreH25 : (((@Zlength Int) (keys)) = un)) (PreH26 : (((@Zlength Int) (tail)) = (n - un))) (PreH27 : (((@Zlength Int) (left_data)) = un)) (PreH28 : (((@Zlength Int) (right_data)) = un)) (PreH29 : (Permutation values sorted)) (PreH30 : (increasing sorted)) (PreH31 : (UniqueKeys sorted keys)) (PreH32 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH34 : ((0 : Int) <= ix)) (PreH35 : (ix < un)) (PreH36 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH37 : (CountingState k values i keys left_data right_data ans)) (PreH38 : (1 <= (Znth ix right_data (0 : Int)))) (PreH39 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH40 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1605,6 +1544,7 @@ theorem proof_of_solver_entail_wit_12_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_12_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval - (0 : Int)) keys (0 : Int)) ≠ (Z.quot (Znth i values (0 : Int)) k))) (PreH2 : (retval < un)) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= un)) (PreH5 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH6 : ((0 : Int) <= retval)) (PreH7 : (retval <= un)) (PreH8 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH9 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH10 : (a ≠ (0 : Int))) (PreH11 : (vals ≠ (0 : Int))) (PreH12 : (left ≠ (0 : Int))) (PreH13 : (right ≠ (0 : Int))) (PreH14 : (n = ((@Zlength Int) (values)))) (PreH15 : (1 <= k)) (PreH16 : (k <= 200000)) (PreH17 : (1 <= n)) (PreH18 : (n <= 200000)) (PreH19 : (1 <= un)) (PreH20 : (un <= n)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= ans)) (PreH24 : (ans <= ((n * n) * n))) (PreH25 : (((@Zlength Int) (sorted)) = n)) (PreH26 : (((@Zlength Int) (keys)) = un)) (PreH27 : (((@Zlength Int) (tail)) = (n - un))) (PreH28 : (((@Zlength Int) (left_data)) = un)) (PreH29 : (((@Zlength Int) (right_data)) = un)) (PreH30 : (Permutation values sorted)) (PreH31 : (increasing sorted)) (PreH32 : (UniqueKeys sorted keys)) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH35 : ((0 : Int) <= ix)) (PreH36 : (ix < un)) (PreH37 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH38 : (CountingState k values i keys left_data right_data ans)) (PreH39 : (1 <= (Znth ix right_data (0 : Int)))) (PreH40 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH41 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH42 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1696,6 +1636,7 @@ theorem proof_of_solver_entail_wit_12_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_12_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((Znth (retval_2 - (0 : Int)) keys (0 : Int)) ≠ ((Znth i values (0 : Int)) * k))) (PreH2 : (retval_2 < un)) (PreH3 : ((Znth (retval - (0 : Int)) keys (0 : Int)) = (Z.quot (Znth i values (0 : Int)) k))) (PreH4 : (retval < un)) (PreH5 : ((0 : Int) <= retval_2)) (PreH6 : (retval_2 <= un)) (PreH7 : (LowerBoundResult keys ((Znth i values (0 : Int)) * k) retval_2)) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= un)) (PreH10 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH11 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH12 : (a ≠ (0 : Int))) (PreH13 : (vals ≠ (0 : Int))) (PreH14 : (left ≠ (0 : Int))) (PreH15 : (right ≠ (0 : Int))) (PreH16 : (n = ((@Zlength Int) (values)))) (PreH17 : (1 <= k)) (PreH18 : (k <= 200000)) (PreH19 : (1 <= n)) (PreH20 : (n <= 200000)) (PreH21 : (1 <= un)) (PreH22 : (un <= n)) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i < n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (((@Zlength Int) (sorted)) = n)) (PreH28 : (((@Zlength Int) (keys)) = un)) (PreH29 : (((@Zlength Int) (tail)) = (n - un))) (PreH30 : (((@Zlength Int) (left_data)) = un)) (PreH31 : (((@Zlength Int) (right_data)) = un)) (PreH32 : (Permutation values sorted)) (PreH33 : (increasing sorted)) (PreH34 : (UniqueKeys sorted keys)) (PreH35 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH37 : ((0 : Int) <= ix)) (PreH38 : (ix < un)) (PreH39 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH40 : (CountingState k values i keys left_data right_data ans)) (PreH41 : (1 <= (Znth ix right_data (0 : Int)))) (PreH42 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH43 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH44 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1787,6 +1728,7 @@ theorem proof_of_solver_entail_wit_12_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_12_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
 forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) ≠ (0 : Int))) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= ((n * n) * n))) (PreH17 : (((@Zlength Int) (sorted)) = n)) (PreH18 : (((@Zlength Int) (keys)) = un)) (PreH19 : (((@Zlength Int) (tail)) = (n - un))) (PreH20 : (((@Zlength Int) (left_data)) = un)) (PreH21 : (((@Zlength Int) (right_data)) = un)) (PreH22 : (Permutation values sorted)) (PreH23 : (increasing sorted)) (PreH24 : (UniqueKeys sorted keys)) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH27 : ((0 : Int) <= ix)) (PreH28 : (ix < un)) (PreH29 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : (1 <= (Znth ix right_data (0 : Int)))) (PreH32 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1877,6 +1819,7 @@ theorem proof_of_solver_entail_wit_12_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : (((@Zlength Int) (sorted)) = n)) (PreH14 : (((@Zlength Int) (keys)) = un)) (PreH15 : (((@Zlength Int) (tail)) = (n - un))) (PreH16 : (((@Zlength Int) (left_data)) = un)) (PreH17 : (((@Zlength Int) (right_data)) = un)) (PreH18 : (Permutation values sorted)) (PreH19 : (increasing sorted)) (PreH20 : (UniqueKeys sorted keys)) (PreH21 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i <= n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (CountingState k values i keys left_data right_data ans)) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH29 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -1930,6 +1873,7 @@ theorem proof_of_solver_entail_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_partial_solve_wit_17_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : (((@Zlength Int) (sorted)) = n)) (PreH14 : (((@Zlength Int) (keys)) = un)) (PreH15 : (((@Zlength Int) (tail)) = (n - un))) (PreH16 : (((@Zlength Int) (left_data)) = un)) (PreH17 : (((@Zlength Int) (right_data)) = un)) (PreH18 : (Permutation values sorted)) (PreH19 : (increasing sorted)) (PreH20 : (UniqueKeys sorted keys)) (PreH21 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i <= n)) (PreH25 : (RightBuildState values i keys right_data)) (PreH26 : (left_data = ((@repeat_Z Int) ((0 : Int)) (un)))) (PreH27 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= i)))) ,
@@ -1983,6 +1927,7 @@ theorem proof_of_solver_partial_solve_wit_17_pure : SimpleC.EE.LLM_bench.Codefor
   exact H28.1
 
 private noncomputable def canonical_solver_partial_solve_wit_21_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : (((@Zlength Int) (sorted)) = n)) (PreH14 : (((@Zlength Int) (keys)) = un)) (PreH15 : (((@Zlength Int) (tail)) = (n - un))) (PreH16 : (((@Zlength Int) (left_data)) = un)) (PreH17 : (((@Zlength Int) (right_data)) = un)) (PreH18 : (Permutation values sorted)) (PreH19 : (increasing sorted)) (PreH20 : (UniqueKeys sorted keys)) (PreH21 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH22 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH23 : ((0 : Int) <= i)) (PreH24 : (i <= n)) (PreH25 : ((0 : Int) <= ans)) (PreH26 : (ans <= ((n * n) * n))) (PreH27 : (CountingState k values i keys left_data right_data ans)) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH29 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -2038,6 +1983,7 @@ theorem proof_of_solver_partial_solve_wit_21_pure : SimpleC.EE.LLM_bench.Codefor
   exact H30.1
 
 private noncomputable def canonical_solver_partial_solve_wit_27_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) ,
 forall (PreH1 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (vals ≠ (0 : Int))) (PreH4 : (left ≠ (0 : Int))) (PreH5 : (right ≠ (0 : Int))) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (1 <= k)) (PreH8 : (k <= 200000)) (PreH9 : (1 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= un)) (PreH12 : (un <= n)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < n)) (PreH15 : ((0 : Int) <= ans)) (PreH16 : (ans <= ((n * n) * n))) (PreH17 : (((@Zlength Int) (sorted)) = n)) (PreH18 : (((@Zlength Int) (keys)) = un)) (PreH19 : (((@Zlength Int) (tail)) = (n - un))) (PreH20 : (((@Zlength Int) (left_data)) = un)) (PreH21 : (((@Zlength Int) (right_data)) = un)) (PreH22 : (Permutation values sorted)) (PreH23 : (increasing sorted)) (PreH24 : (UniqueKeys sorted keys)) (PreH25 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH26 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH27 : ((0 : Int) <= ix)) (PreH28 : (ix < un)) (PreH29 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH30 : (CountingState k values i keys left_data right_data ans)) (PreH31 : (1 <= (Znth ix right_data (0 : Int)))) (PreH32 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH33 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH34 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -2099,6 +2045,7 @@ theorem proof_of_solver_partial_solve_wit_27_pure : SimpleC.EE.LLM_bench.Codefor
   exact H40.1
 
 private noncomputable def canonical_solver_partial_solve_wit_28_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (input : Int) (n : Int) (k : Int) (sorted : (List Int)) (keys : (List Int)) (tail : (List Int)) (left_data : (List Int)) (right_data : (List Int)) (a : Int) (vals : Int) (left : Int) (right : Int) (un : Int) (i : Int) (ans : Int) (ix : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= un)) (PreH3 : (LowerBoundResult keys (Z.quot (Znth i values (0 : Int)) k) retval)) (PreH4 : ((Z.rem (Znth i values (0 : Int)) k) = (0 : Int))) (PreH5 : (a ≠ (0 : Int))) (PreH6 : (vals ≠ (0 : Int))) (PreH7 : (left ≠ (0 : Int))) (PreH8 : (right ≠ (0 : Int))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (1 <= k)) (PreH11 : (k <= 200000)) (PreH12 : (1 <= n)) (PreH13 : (n <= 200000)) (PreH14 : (1 <= un)) (PreH15 : (un <= n)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < n)) (PreH18 : ((0 : Int) <= ans)) (PreH19 : (ans <= ((n * n) * n))) (PreH20 : (((@Zlength Int) (sorted)) = n)) (PreH21 : (((@Zlength Int) (keys)) = un)) (PreH22 : (((@Zlength Int) (tail)) = (n - un))) (PreH23 : (((@Zlength Int) (left_data)) = un)) (PreH24 : (((@Zlength Int) (right_data)) = un)) (PreH25 : (Permutation values sorted)) (PreH26 : (increasing sorted)) (PreH27 : (UniqueKeys sorted keys)) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((-1000000000) <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000000)))) (PreH29 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((-1000000000) <= (Znth j keys (0 : Int))) ∧ ((Znth j keys (0 : Int)) <= 1000000000)))) (PreH30 : ((0 : Int) <= ix)) (PreH31 : (ix < un)) (PreH32 : (KeyAt keys (Znth i values (0 : Int)) ix)) (PreH33 : (CountingState k values i keys left_data right_data ans)) (PreH34 : (1 <= (Znth ix right_data (0 : Int)))) (PreH35 : ((Znth ix right_data (0 : Int)) <= (n - i))) (PreH36 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j left_data (0 : Int))) ∧ ((Znth j left_data (0 : Int)) <= i)))) (PreH37 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < un)) -> (((0 : Int) <= (Znth j right_data (0 : Int))) ∧ ((Znth j right_data (0 : Int)) <= (n - i))))) ,
@@ -2160,5 +2107,25 @@ theorem proof_of_solver_partial_solve_wit_28_pure : SimpleC.EE.LLM_bench.Codefor
   right
   intro values input n k sorted keys tail left_data right_data a vals left right un i ans ix retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 state hh
   exact H45.1
+
+theorem proof_of_solver_safety_wit_38 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_safety_wit_38 := by
+  intro values input n k sorted keys tail left_data right_data a vals left right un i ans ix retval retval_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  have hcount := PreH40 ix (by omega)
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_40 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_safety_wit_40 := by
+  intro values input n k sorted keys tail left_data right_data a vals left right un i ans ix retval retval_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42
+  have hcount := PreH41 ix (by omega)
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_safety_wit_42 := by
+  intro values input n k sorted keys tail left_data right_data a vals left right un i ans ix retval retval_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44
+  have hcount := PreH43 ix (by omega)
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_44 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_goal.solver_safety_wit_44 := by
+  intro values input n k sorted keys tail left_data right_data a vals left right un i ans ix PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34
+  have hcount := PreH33 ix (by omega)
+  split_pures <;> dump_pre_spatial <;> omega
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_proof_manual

@@ -3,44 +3,40 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 1000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P081_432E_square_tiling_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+
+theorem proof_of_solver_safety_wit_38_colour_found : solver_safety_wit_38_colour_found := by
+  LLM_pre_process (omega)
+  have hlo := Int.mul_nonneg (show 0 ≤ r by omega) (show 0 ≤ m by omega)
+  have hhi := Int.mul_le_mul_of_nonneg_right (show r ≤ 100 by omega) (show 0 ≤ m by omega)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_solver_safety_wit_39_colour_found : solver_safety_wit_39_colour_found := by
+  LLM_pre_process (omega)
+  have hlo := Int.mul_nonneg (show 0 ≤ r by omega) (show 0 ≤ m by omega)
+  have hhi := Int.mul_le_mul_of_nonneg_right (show r ≤ 100 by omega) (show 0 ≤ m by omega)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
 local infixl:70 " /ᶻ " => Z.div
 local infixl:70 " mod " => Z.modulo
 
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-
-private theorem shape_rec (storeA : Int → Int → Int → SacContext.rules.expr)
-    (k : Nat) (x lo hi : Int) :
-    store_undef_array_rec SacContext.rules (fun x lo => EX a : Int, storeA x lo a) x lo hi k |--
-      EX l : List Int, store_array_rec SacContext.rules storeA x lo hi l := by
-  induction k generalizing lo with
-  | zero =>
-    simp only [store_undef_array_rec]
-    Intros_p he
-    Exists ([] : List Int)
-    simp only [store_array_rec]
-    split_pure_spatial
-    · cancel
-    · split_pures <;> dump_pre_spatial
-      all_goals solve | assumption | rfl | trivial
-  | succ k ih =>
-    simp only [store_undef_array_rec]
-    Intros a
-    sep_apply (ih (lo+1))
-    Intros l
-    Exists (a::l)
-    simp only [store_array_rec]
-    cancel
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
 
 private theorem shape_full (x n : Int) :
     charArray.full_shape x n |-- EX l : List Int, charArray.full x n l := by
-  apply shape_rec
+  sep_apply (charArray.full_shape_to_full x n)
+  Intros values
+  Exists values
+  cancel
 
 theorem proof_of_solver_safety_wit_20_split_goal_1 : solver_safety_wit_20_split_goal_1 := by
   intro n_pre m_pre g_pre i j t c grid available PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20

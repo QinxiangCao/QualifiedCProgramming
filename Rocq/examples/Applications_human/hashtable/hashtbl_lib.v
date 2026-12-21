@@ -4,6 +4,7 @@ From Stdlib Require Import Psatz Permutation String.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_c_program.
 Require Import SimpleC.StdLib.string_lib.
 Require Import Logic.LogicGenerator.demo932.Interface.
 From compcert.lib Require Import Integers.
@@ -16,6 +17,7 @@ Local Open Scope string.
 
 Import naive_C_Rules.
 Local Open Scope sac.
+#[local] Existing Instance hashtbl_c_program.ProgramCEnv.
 
 (** ********* Hash and finite-map model ********* *)
 
@@ -153,9 +155,9 @@ Fixpoint sll (x: addr) (l: list addr): Assertion :=
   match l with
     | nil      => “ x = NULL ” && emp
     | x0 :: l0 => “ x <> NULL ” && “ x = x0 ” &&
-                  “ &(x # "blist" ->ₛ "next") <> NULL ” &&
+                  “ &(x # struct "blist" ->ₛ "next") <> NULL ” &&
                   EX y: addr,
-                   &(x # "blist" ->ₛ "next") # Ptr |-> y **
+                   &(x # struct "blist" ->ₛ "next") # Ptr |-> y **
                    sll y l0
   end.
 
@@ -163,9 +165,9 @@ Fixpoint sllseg (x y: addr) (l: list addr): Assertion :=
   match l with
     | nil      => “ x = y ” && emp
     | x0 :: l0 => “ x <> NULL ” && “ x = x0 ” &&
-                  “ &(x # "blist" ->ₛ "next") <> NULL ” &&
+                  “ &(x # struct "blist" ->ₛ "next") <> NULL ” &&
                   EX z: addr,
-                    &(x # "blist" ->ₛ "next") # Ptr |-> z **
+                    &(x # struct "blist" ->ₛ "next") # Ptr |-> z **
                     sllseg z y l0
   end.
 
@@ -174,7 +176,7 @@ Fixpoint sllbseg (x y: addr) (l: list addr): Assertion :=
     | nil      => “ x <> NULL ” && “ x = y ” && emp
     | x0 :: l0 => “ x <> NULL ” && “ x0 <> NULL ” &&
                     x # Ptr |-> x0 **
-                    sllbseg (&(x0 # "blist" ->ₛ "next")) y l0
+                    sllbseg (&(x0 # struct "blist" ->ₛ "next")) y l0
   end.
 
 Fixpoint dll (x x_up: addr) (l: list addr): Assertion :=
@@ -182,8 +184,8 @@ Fixpoint dll (x x_up: addr) (l: list addr): Assertion :=
     | nil      => “ x = NULL ” && emp
     | x0 :: l0 => “ x <> NULL ” && “ x = x0 ” &&
                   EX x_down: addr,
-                    &(x # "blist" ->ₛ "down") # Ptr |-> x_down **
-                    &(x # "blist" ->ₛ "up") # Ptr |-> x_up **
+                    &(x # struct "blist" ->ₛ "down") # Ptr |-> x_down **
+                    &(x # struct "blist" ->ₛ "up") # Ptr |-> x_up **
                     dll x_down x l0
   end.
 
@@ -193,8 +195,8 @@ Fixpoint dllseg (x y x_up y_up: addr) (l: list addr): Assertion :=
                   emp
     | x0 :: l0 => “ x <> NULL ” && “ x = x0 ” &&
                   EX x_down: addr,
-                    &(x # "blist" ->ₛ "down") # Ptr |-> x_down **
-                    &(x # "blist" ->ₛ "up") # Ptr |-> x_up **
+                    &(x # struct "blist" ->ₛ "down") # Ptr |-> x_down **
+                    &(x # struct "blist" ->ₛ "up") # Ptr |-> x_up **
                     dllseg x_down y x y_up l0
   end.
 
@@ -218,15 +220,15 @@ Definition store_map_missing_first_i_Z {B: Type}
 
 Definition store_name (k: list Z) (p: addr): Assertion :=
   EX key_addr: addr,
-    &(p # "blist" ->ₛ "key") # Ptr |-> key_addr **
+    &(p # struct "blist" ->ₛ "key") # Ptr |-> key_addr **
     store_string key_addr k.
 
 Definition store_val (p v: Z): Assertion :=
-  &(p # "blist" ->ₛ "val") # UInt |-> v.
+  &(p # struct "blist" ->ₛ "val") # UInt |-> v.
 
 Lemma ptr_string_name:
   forall p key_addr k,
-    &(p # "blist" ->ₛ "key") # Ptr |-> key_addr **
+    &(p # struct "blist" ->ₛ "key") # Ptr |-> key_addr **
     store_string key_addr k |-- store_name k p.
 Proof.
   intros.
@@ -308,7 +310,7 @@ Definition map_fun {A B C: Type} (m: A -> option B) (f: B -> C): A -> option C :
 Definition node_value_map
              (m_node: list Z -> option addr)
              (m_value: list Z -> option addr): Prop :=
-  m_value = map_fun m_node (fun p => &(p # "blist" ->ₛ "val")).
+  m_value = map_fun m_node (fun p => &(p # struct "blist" ->ₛ "val")).
 
 Definition store_hash_skeleton (x: addr) (m: list Z -> option addr): Assertion :=
   EX (m0: list Z -> option addr) (l lh: list addr)
@@ -318,9 +320,9 @@ Definition store_hash_skeleton (x: addr) (m: list Z -> option addr): Assertion :
     “ repr_all_heads lh b ” &&
     “ contain_all_correct_addrs m0 b ” &&
     “ bucket_cells_nonnull bucks ” &&
-    &(x # "hashtbl" ->ₛ "top") # Ptr |-> top **
+    &(x # struct "hashtbl" ->ₛ "top") # Ptr |-> top **
     dll top NULL l **  (** permission of top & down*)
-    &(x # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks ** (** permission of bucks pointer *)
+    &(x # struct "hashtbl" ->ₛ "bucks") # Ptr |-> bucks ** (** permission of bucks pointer *)
     PtrArray.full bucks NBUCK lh ** (** permission of bucks array *)
     store_map store_sll b **  (** permission of next *)
     store_map store_name m0.  (** permission of key *)
@@ -395,7 +397,7 @@ Lemma sll_not_zero: forall x l,
   sll x l |--
     EX y l0,
       “ l = x :: l0 ” &&
-      &(x # "blist" ->ₛ "next") # Ptr |-> y **
+      &(x # struct "blist" ->ₛ "next") # Ptr |-> y **
       sll y l0.
 Proof.
   intros x l Hx.
@@ -403,7 +405,7 @@ Proof.
   - simpl sll.
     Intros_p Hnull.
     contradiction.
-  - simpl sll.
+  - cbn [sll].
     Intros.
     Intros y.
     Exists y l.
@@ -447,12 +449,12 @@ Qed.
 
 Lemma sllseg_len1: forall x y,
   x <> NULL ->
-  &(x # "blist" ->ₛ "next") <> NULL ->
-  &(x # "blist" ->ₛ "next") # Ptr |-> y |--
+  &(x # struct "blist" ->ₛ "next") <> NULL ->
+  &(x # struct "blist" ->ₛ "next") # Ptr |-> y |--
   sllseg x y [x].
 Proof.
   intros x y Hx Hnext.
-  simpl sllseg.
+  cbn [sllseg].
   Exists y.
   fold (sllseg y y nil).
   rewrite sllseg_nil_equiv.
@@ -520,7 +522,7 @@ Lemma sllbseg_2_sllseg: forall x y z l,
   EX y': addr, x # Ptr |-> y' ** sllseg y' z l.
 Proof.
   intros x y z l.
-  revert x; induction l as [|a l IH]; intros x; simpl.
+  revert x; induction l as [|a l IH]; intros x; cbn [sllbseg sllseg].
   - Intros.
     subst x.
     Exists z.
@@ -530,9 +532,9 @@ Proof.
     + dump_pre_spatial. reflexivity.
   - Intros.
     prop_apply_p
-      (sllbseg_start_nonnull (&(a # "blist" ->ₛ "next")) y l).
+      (sllbseg_start_nonnull (&(a # struct "blist" ->ₛ "next")) y l).
     Intros_p Hnext.
-    sep_apply_l_atomic (IH (&(a # "blist" ->ₛ "next"))).
+    sep_apply_l_atomic (IH (&(a # struct "blist" ->ₛ "next"))).
     Intros y'.
     Exists a y'.
     split_pure_spatial.
@@ -546,9 +548,9 @@ Qed.
 Lemma sllbseg_len1: forall (x y: addr),
   x <> NULL ->
   y <> 0 ->
-  &(y # "blist" ->ₛ "next") <> NULL ->
+  &(y # struct "blist" ->ₛ "next") <> NULL ->
   x # Ptr |-> y  |--
-  sllbseg x (&( y # "blist" ->ₛ "next")) [y].
+  sllbseg x (&( y # struct "blist" ->ₛ "next")) [y].
 Proof.
   intros x y Hx Hy Hnext.
   simpl.
@@ -636,12 +638,12 @@ Qed.
 
 
 Lemma sllseg_not_in: forall x x' y z l,
-  &(x # "blist" ->ₛ "next") # Ptr |-> x' **
+  &(x # struct "blist" ->ₛ "next") # Ptr |-> x' **
   sllseg y z l |--
   “ ~ In x l ”.
 Proof.
   intros x x' y z l.
-  revert y; induction l as [|a l IH]; intros y; simpl.
+  revert y; induction l as [|a l IH]; intros y; cbn [sllseg In].
   - dump_pre_spatial.
     intros Hin.
     inversion Hin.
@@ -651,7 +653,7 @@ Proof.
     Intros_p Htail.
     destruct (Z.eq_dec y x) as [Heq | Hneq].
     + subst y.
-      prop_apply (dup_store_ptr (&(x # "blist" ->ₛ "next")) x' y').
+      prop_apply (dup_store_ptr (&(x # struct "blist" ->ₛ "next")) x' y').
       Intros_p Hfalse.
       contradiction.
     + dump_pre_spatial.
@@ -666,7 +668,7 @@ Lemma sllseg_nodup: forall x y l,
   sllseg x y l |-- “ NoDup l ”.
 Proof.
   intros x y l.
-  revert x; induction l as [|a l IH]; intros x; simpl.
+  revert x; induction l as [|a l IH]; intros x; cbn [sllseg].
   - dump_pre_spatial.
     constructor.
   - Intros x'.
@@ -709,12 +711,12 @@ Qed.
 
 Lemma dllseg_len1: forall (x x_up x_down: addr),
   x <> NULL ->
-  &(x # "blist" ->ₛ "down") # Ptr |-> x_down **
-  &(x # "blist" ->ₛ "up") # Ptr |-> x_up |--
+  &(x # struct "blist" ->ₛ "down") # Ptr |-> x_down **
+  &(x # struct "blist" ->ₛ "up") # Ptr |-> x_up |--
   dllseg x x_down x_up x [x].
 Proof.
   intros x x_up x_down Hx.
-  simpl dllseg.
+  cbn [dllseg].
   Exists x_down.
   fold (dllseg x_down x_down x x nil).
   rewrite dllseg_nil_equiv.
@@ -779,8 +781,8 @@ Lemma dllseg_head_neq: forall x y x_up y_up l,
   dllseg x y x_up y_up l |--
   EX z l0,
     “ l = x :: l0 ” &&
-    &(x # "blist" ->ₛ "down") # Ptr |-> z **
-    &(x # "blist" ->ₛ "up") # Ptr |-> x_up **
+    &(x # struct "blist" ->ₛ "down") # Ptr |-> z **
+    &(x # struct "blist" ->ₛ "up") # Ptr |-> x_up **
     dllseg z y x y_up l0.
 Proof.
   intros x y x_up y_up l Hxy.
@@ -788,7 +790,7 @@ Proof.
   - simpl dllseg.
     Intros_p Heq.
     contradiction.
-  - simpl dllseg.
+  - cbn [dllseg].
     Intros z0.
     Exists z0 l.
     split_pure_spatial.
@@ -805,11 +807,11 @@ Lemma dllseg_head_neq_destruct_tail_aux: forall x y x_up y_up l,
     “ y_up <> 0 ” &&
     “ l = (l0 ++ y_up :: nil)%list ” &&
     dllseg x y_up x_up z l0 **
-    &(y_up # "blist" ->ₛ "down") # Ptr |-> y **
-    &(y_up # "blist" ->ₛ "up") # Ptr |-> z.
+    &(y_up # struct "blist" ->ₛ "down") # Ptr |-> y **
+    &(y_up # struct "blist" ->ₛ "up") # Ptr |-> z.
 Proof.
   intros x y x_up y_up l.
-  revert x x_up; induction l as [|a l IH]; intros x x_up; simpl.
+  revert x x_up; induction l as [|a l IH]; intros x x_up; cbn [dllseg].
   - Left.
     repeat (split_pure_spatial || split_pures).
     + Intros_p Hxy.
@@ -832,7 +834,7 @@ Proof.
         Intros_p Hl.
         subst y.
         subst y_up.
-        simpl dllseg.
+        cbn [dllseg].
         repeat (split_pure_spatial || split_pures).
         -- repeat cancel.
         -- dump_pre_spatial. reflexivity.
@@ -856,9 +858,9 @@ Proof.
       Right.
       Exists z (a :: l0).
       repeat (split_pure_spatial || split_pures).
-      * cancel (&(y_up # "blist" ->ₛ "down") # Ptr |-> y).
-        cancel (&(y_up # "blist" ->ₛ "up") # Ptr |-> z).
-        simpl dllseg.
+      * cancel (&(y_up # struct "blist" ->ₛ "down") # Ptr |-> y).
+        cancel (&(y_up # struct "blist" ->ₛ "up") # Ptr |-> z).
+        cbn [dllseg].
         Exists z0.
         split_pure_spatial.
         -- repeat cancel.
@@ -877,8 +879,8 @@ Lemma dllseg_head_neq_destruct_tail: forall x y x_up y_up l,
     “ y_up <> 0 ” &&
     “ l = (l0 ++ y_up :: nil)%list ” &&
     dllseg x y_up x_up z l0 **
-    &(y_up # "blist" ->ₛ "down") # Ptr |-> y **
-    &(y_up # "blist" ->ₛ "up") # Ptr |-> z.
+    &(y_up # struct "blist" ->ₛ "down") # Ptr |-> y **
+    &(y_up # struct "blist" ->ₛ "up") # Ptr |-> z.
 Proof.
   intros x y x_up y_up l Hxy.
   sep_apply dllseg_head_neq_destruct_tail_aux.
@@ -911,8 +913,8 @@ Lemma dll_not_zero: forall x x_up l,
   dll x x_up l |--
     EX y l0,
       “ l = x :: l0 ” &&
-      &(x # "blist" ->ₛ "down") # Ptr |-> y **
-      &(x # "blist" ->ₛ "up") # Ptr |-> x_up **
+      &(x # struct "blist" ->ₛ "down") # Ptr |-> y **
+      &(x # struct "blist" ->ₛ "up") # Ptr |-> x_up **
       dll y x l0.
 Proof.
   intros x x_up l Hx.
@@ -920,7 +922,7 @@ Proof.
   - simpl dll.
     Intros_p Hnull.
     contradiction.
-  - simpl dll.
+  - cbn [dll].
     Intros y.
     Exists y l.
     split_pure_spatial.
@@ -943,8 +945,8 @@ Proof.
   - Intros z.
     Exists z.
     split_pure_spatial.
-    + cancel (&(x # "blist" ->ₛ "down") # Ptr |-> z).
-      cancel (&(x # "blist" ->ₛ "up") # Ptr |-> x_up).
+    + cancel (&(x # struct "blist" ->ₛ "down") # Ptr |-> z).
+      cancel (&(x # struct "blist" ->ₛ "up") # Ptr |-> x_up).
       apply IH.
     + split_pures.
       all: dump_pre_spatial; assumption.
@@ -992,12 +994,12 @@ Proof.
 Qed.
 
 Lemma dllseg_not_in: forall x x_down y z y_up z_up l,
-  &(x # "blist" ->ₛ "down") # Ptr |-> x_down **
+  &(x # struct "blist" ->ₛ "down") # Ptr |-> x_down **
   dllseg y z y_up z_up l |--
   “ ~ In x l ”.
 Proof.
   intros x x_down y z y_up z_up l.
-  revert y y_up; induction l as [|a l IH]; intros y y_up; simpl.
+  revert y y_up; induction l as [|a l IH]; intros y y_up; cbn [dllseg In].
   - dump_pre_spatial.
     intros Hin.
     inversion Hin.
@@ -1006,7 +1008,7 @@ Proof.
     destruct (Z.eq_dec y x) as [Heq | Hneq].
     + subst y.
       prop_apply
-        (dup_store_ptr (&(x # "blist" ->ₛ "down")) x_down y_down).
+        (dup_store_ptr (&(x # struct "blist" ->ₛ "down")) x_down y_down).
       Intros_p Hfalse.
       contradiction.
     + prop_apply (IH y_down y).
@@ -1021,7 +1023,7 @@ Lemma dllseg_nodup: forall x y x_up y_up l,
   dllseg x y x_up y_up l |-- “ NoDup l ”.
 Proof.
   intros x y x_up y_up l.
-  revert x x_up; induction l as [|a l IH]; intros x x_up; simpl.
+  revert x x_up; induction l as [|a l IH]; intros x x_up; cbn [dllseg].
   - dump_pre_spatial. constructor.
   - Intros x_down.
     prop_apply (IH x_down x).
@@ -1144,16 +1146,15 @@ Proof.
     subst p.
     Exists i_v.
     cancel.
-  - simpl sllbseg.
-    simpl.
+  - cbn [sllbseg app sll].
     Intros_p Hp.
     Intros_p Ha.
     prop_apply_p
       (sllbseg_start_nonnull
-        (&(a # "blist" ->ₛ "next")) i l_prev).
+        (&(a # struct "blist" ->ₛ "next")) i l_prev).
     Intros_p Hnext.
     sep_apply_l_atomic
-      (IH (&(a # "blist" ->ₛ "next")) i i_v l_res).
+      (IH (&(a # struct "blist" ->ₛ "next")) i i_v l_res).
     Intros p_tail.
     Exists a.
     Exists p_tail.
@@ -1171,13 +1172,13 @@ Qed.
 Lemma sll_head_append: 
 forall head p0 l,
   head <> 0 ->
-  &(head # "blist" ->ₛ "next") <> NULL ->
-  &( head # "blist" ->ₛ "next") # Ptr |-> p0 **
+  &(head # struct "blist" ->ₛ "next") <> NULL ->
+  &( head # struct "blist" ->ₛ "next") # Ptr |-> p0 **
   sll p0 l
   |-- sll head (head::l).
 Proof.
   intros head p0 l Hhead Hnext.
-  simpl sll.
+  cbn [sll].
   Exists p0.
   split_pure_spatial.
   - repeat cancel.
@@ -1700,12 +1701,12 @@ Qed.
 Lemma dll_singleton_from_fields :
   forall x,
     x <> NULL ->
-    &(x # "blist" ->ₛ "down") # Ptr |-> NULL **
-    &(x # "blist" ->ₛ "up") # Ptr |-> NULL
+    &(x # struct "blist" ->ₛ "down") # Ptr |-> NULL **
+    &(x # struct "blist" ->ₛ "up") # Ptr |-> NULL
     |-- dll x NULL (x :: nil).
 Proof.
   intros x Hx.
-  simpl dll.
+  cbn [dll].
   Exists NULL.
   fold (dll NULL x nil).
   rewrite dll_nil_equiv.
@@ -1796,9 +1797,9 @@ Lemma store_map_store_sll_update_at_idx :
          (idx new: Z) (l_idx: list addr),
     0 <= idx < NBUCK ->
     new <> NULL ->
-    &(new # "blist" ->ₛ "next") <> NULL ->
+    &(new # struct "blist" ->ₛ "next") <> NULL ->
     b idx = Some (Znth idx lh 0, l_idx) ->
-    &(new # "blist" ->ₛ "next") # Ptr |-> Znth idx lh 0 **
+    &(new # struct "blist" ->ₛ "next") # Ptr |-> Znth idx lh 0 **
     store_map store_sll b
     |-- store_map store_sll (b' b idx new).
 Proof.
@@ -1816,7 +1817,7 @@ Proof.
   sep_apply Hmiss.
   (* 本桶内容更新为 new :: l_idx *)
   assert (Hsll :
-            &(new # "blist" ->ₛ "next") # Ptr |-> old_head **
+            &(new # struct "blist" ->ₛ "next") # Ptr |-> old_head **
             store_sll idx (old_head, l_idx)
             |-- store_sll idx (new, new :: l_idx)).
   { unfold store_sll.
@@ -2230,10 +2231,10 @@ Qed.
 
 Lemma sll_next_not_in__clear_transition :
   forall l p v h,
-    &(p # "blist" ->ₛ "next") # Ptr |-> v ** sll h l |--
+    &(p # struct "blist" ->ₛ "next") # Ptr |-> v ** sll h l |--
     “ ~ In p l ”.
 Proof.
-  induction l as [|a l IH]; intros p v h; simpl sll.
+  induction l as [|a l IH]; intros p v h; cbn [sll].
   - dump_pre_spatial.
     intros [].
   - Intros next.
@@ -2243,7 +2244,7 @@ Proof.
     destruct (Z.eq_dec h p) as [Heq | Hneq].
     + subst h.
       prop_apply_p
-        (dup_store_ptr (&(p # "blist" ->ₛ "next")) v next).
+        (dup_store_ptr (&(p # struct "blist" ->ₛ "next")) v next).
       Intros_p Hfalse.
       contradiction.
     + dump_pre_spatial.
@@ -2260,7 +2261,7 @@ Lemma sll_nodup__clear_transition :
 Proof.
   intros h l.
   revert h.
-  induction l as [|a l IH]; intros h; simpl sll.
+  induction l as [|a l IH]; intros h; cbn [sll].
   - dump_pre_spatial.
     constructor.
   - Intros next.
@@ -2308,7 +2309,7 @@ Proof.
     unfold store_name.
     Intros key_addr1 key_addr2.
     prop_apply_p
-      (dup_store_ptr (&(p # "blist" ->ₛ "key")) key_addr1 key_addr2).
+      (dup_store_ptr (&(p # struct "blist" ->ₛ "key")) key_addr1 key_addr2).
     Intros_p Hfalse.
     contradiction.
 Qed.
@@ -2858,9 +2859,11 @@ Proof.
           |-> Znth (i + 1) (replace_Znth i 0 lh) 0).
       cancel
         (sll (Znth (i + 1) (replace_Znth i 0 lh) 0) li_next).
-      cancel.
-      unfold derivable1.
-      auto.
+      change
+        (store_map_missing_first_i_Z store_sll b_next (i + 1) |--
+         store_map_missing_first_i_Z store_sll b_next (i + 1)).
+      cancel
+        (store_map_missing_first_i_Z store_sll b_next (i + 1)).
     + dump_pre_spatial.
       exact
         (conj Hcontain_next
@@ -2892,7 +2895,7 @@ Qed.
 
 Lemma ptr_string_name__findref_traversal :
   forall p key_addr k,
-    &(p # "blist" ->ₛ "key") # Ptr |-> key_addr **
+    &(p # struct "blist" ->ₛ "key") # Ptr |-> key_addr **
     store_string key_addr k |--
     store_name k p.
 Proof.
@@ -2905,13 +2908,13 @@ Qed.
 Lemma sllbseg_snoc__findref_traversal :
   forall x y p l,
     p <> 0 ->
-    &(p # "blist" ->ₛ "next") <> 0 ->
+    &(p # struct "blist" ->ₛ "next") <> 0 ->
     sllbseg x y l ** y # Ptr |-> p |--
-    sllbseg x &(p # "blist" ->ₛ "next") (l ++ p :: nil).
+    sllbseg x &(p # struct "blist" ->ₛ "next") (l ++ p :: nil).
 Proof.
   intros x y p l Hp Hpnext.
   revert x.
-  induction l as [|a l IH]; intros x; simpl sllbseg.
+  induction l as [|a l IH]; intros x; cbn [app sllbseg].
   - Intros_p Hx.
     Intros_p Hxy.
     subst x.
@@ -2928,7 +2931,7 @@ Proof.
         reflexivity.
   - Intros_p Hx.
     Intros_p Ha.
-    sep_apply_l_atomic (IH (&(a # "blist" ->ₛ "next"))).
+    sep_apply_l_atomic (IH (&(a # struct "blist" ->ₛ "next"))).
     split_pure_spatial.
     + cancel.
     + split_pures.
@@ -3000,13 +3003,13 @@ Lemma sllbseg_slot_null__findref_results :
 Proof.
   intros x y l.
   revert x.
-  induction l as [|a l IH]; intros x; simpl sllbseg.
+  induction l as [|a l IH]; intros x; cbn [app sllbseg].
   - Intros_p Hx.
     Intros_p Hxy.
     subst x.
     Exists 0.
     split_pure_spatial.
-    + simpl sll.
+    + cbn [app sll].
       split_pure_spatial.
       * cancel.
       * dump_pre_spatial.
@@ -3015,12 +3018,12 @@ Proof.
       exact Hx.
   - Intros_p Hx.
     Intros_p Ha.
-    sep_apply_l_atomic (IH (&(a # "blist" ->ₛ "next"))).
+    sep_apply_l_atomic (IH (&(a # struct "blist" ->ₛ "next"))).
     Intros head.
     rename H into Hnext.
     Exists a.
     split_pure_spatial.
-    + simpl sll.
+    + cbn [app sll].
       Exists head.
       split_pure_spatial.
       * normalize.
@@ -3044,7 +3047,7 @@ Lemma sllbseg_slot_sll__findref_results :
 Proof.
   intros x y z l1.
   revert x.
-  induction l1 as [|a l1 IH]; intros x l2; simpl sllbseg.
+  induction l1 as [|a l1 IH]; intros x l2; cbn [app sllbseg].
   - Intros_p Hx.
     Intros_p Hxy.
     subst x.
@@ -3056,12 +3059,12 @@ Proof.
       exact Hx.
   - Intros_p Hx.
     Intros_p Ha.
-    sep_apply_l_atomic (IH (&(a # "blist" ->ₛ "next")) l2).
+    sep_apply_l_atomic (IH (&(a # struct "blist" ->ₛ "next")) l2).
     Intros head.
     rename H into Hnext.
     Exists a.
     split_pure_spatial.
-    + simpl sll.
+    + cbn [app sll].
       Exists head.
       split_pure_spatial.
       * normalize.
@@ -3080,12 +3083,12 @@ Qed.
 Lemma sll_cons_fold__findref_results :
   forall p next tail,
     p <> 0 ->
-    &(p # "blist" ->ₛ "next") <> 0 ->
-    &(p # "blist" ->ₛ "next") # Ptr |-> next ** sll next tail |--
+    &(p # struct "blist" ->ₛ "next") <> 0 ->
+    &(p # struct "blist" ->ₛ "next") # Ptr |-> next ** sll next tail |--
     sll p (p :: tail).
 Proof.
   intros p next tail Hp Hnext.
-  simpl sll.
+  cbn [app sll].
   Exists next.
   split_pure_spatial.
   - cancel.
@@ -3161,7 +3164,7 @@ Lemma node_value_map_lookup__findref_returns :
   forall (m_node m_value : list Z -> option addr) (k : list Z) (p : addr),
     node_value_map m_node m_value ->
     m_node k = Some p ->
-    m_value k = Some &(p # "blist" ->ₛ "val").
+    m_value k = Some &(p # struct "blist" ->ₛ "val").
 Proof.
   intros m_node m_value k p Hmap Hlookup.
   unfold node_value_map in Hmap.
@@ -3220,8 +3223,8 @@ Proof.
       Exists x_down.
       split_pure_spatial.
       * subst x.
-        cancel (&(p # "blist" ->ₛ "down") # Ptr |-> x_down).
-        cancel (&(p # "blist" ->ₛ "up") # Ptr |-> x_up).
+        cancel (&(p # struct "blist" ->ₛ "down") # Ptr |-> x_down).
+        cancel (&(p # struct "blist" ->ₛ "up") # Ptr |-> x_up).
         cancel (dll x_down p tail).
       * split_pures.
         all: dump_pre_spatial.
@@ -3239,11 +3242,11 @@ Proof.
       simpl dll.
       Exists p_down.
       split_pure_spatial.
-      * cancel (&(x # "blist" ->ₛ "down") # Ptr |-> x_down).
-        cancel (&(x # "blist" ->ₛ "up") # Ptr |-> x_up).
+      * cancel (&(x # struct "blist" ->ₛ "down") # Ptr |-> x_down).
+        cancel (&(x # struct "blist" ->ₛ "up") # Ptr |-> x_up).
         cancel (dllseg x_down p x dl_prev dl_up).
-        cancel (&(p # "blist" ->ₛ "down") # Ptr |-> p_down).
-        cancel (&(p # "blist" ->ₛ "up") # Ptr |-> dl_prev).
+        cancel (&(p # struct "blist" ->ₛ "down") # Ptr |-> p_down).
+        cancel (&(p # struct "blist" ->ₛ "up") # Ptr |-> dl_prev).
         cancel (dll p_down p dl_tail).
       * split_pures.
         all: dump_pre_spatial.
@@ -3278,8 +3281,8 @@ Proof.
     simpl dllseg.
     Exists x_down.
     split_pure_spatial.
-    + cancel (&(x # "blist" ->ₛ "down") # Ptr |-> x_down).
-      cancel (&(x # "blist" ->ₛ "up") # Ptr |-> x_up).
+    + cancel (&(x # struct "blist" ->ₛ "down") # Ptr |-> x_down).
+      cancel (&(x # struct "blist" ->ₛ "up") # Ptr |-> x_up).
       cancel (dllseg x_down 0 x y_up tail).
     + split_pures.
       all: dump_pre_spatial.
@@ -3289,8 +3292,8 @@ Qed.
 Lemma dll_cons_from_fields__remove_entails :
   forall x x_up x_down tail,
     x <> NULL ->
-    &(x # "blist" ->ₛ "down") # Ptr |-> x_down **
-    &(x # "blist" ->ₛ "up") # Ptr |-> x_up **
+    &(x # struct "blist" ->ₛ "down") # Ptr |-> x_down **
+    &(x # struct "blist" ->ₛ "up") # Ptr |-> x_up **
     dll x_down x tail |--
       dll x x_up (x :: tail).
 Proof.
@@ -3298,8 +3301,8 @@ Proof.
   simpl dll.
   Exists x_down.
   split_pure_spatial.
-  - cancel (&(x # "blist" ->ₛ "down") # Ptr |-> x_down).
-    cancel (&(x # "blist" ->ₛ "up") # Ptr |-> x_up).
+  - cancel (&(x # struct "blist" ->ₛ "down") # Ptr |-> x_down).
+    cancel (&(x # struct "blist" ->ₛ "up") # Ptr |-> x_up).
     cancel (dll x_down x tail).
   - split_pures.
     all: dump_pre_spatial.
@@ -3328,8 +3331,8 @@ Proof.
     simpl dll.
     Exists x_down.
     split_pure_spatial.
-    + cancel (&(x # "blist" ->ₛ "down") # Ptr |-> x_down).
-      cancel (&(x # "blist" ->ₛ "up") # Ptr |-> x_up).
+    + cancel (&(x # struct "blist" ->ₛ "down") # Ptr |-> x_down).
+      cancel (&(x # struct "blist" ->ₛ "up") # Ptr |-> x_up).
       cancel (dll x_down x (tail ++ l2)%list).
     + split_pures.
       all: dump_pre_spatial.
@@ -3345,7 +3348,7 @@ Lemma dllseg_dll_loop_invariants__remove_entails :
 Proof.
   intros top itv dl_prev dl_up dl_down.
   destruct dl_up as [|a tail].
-  - simpl dllseg.
+  - cbn [app dllseg].
     Intros_p Htop.
     Intros_p Hprev.
     dump_pre_spatial.
@@ -3354,24 +3357,24 @@ Proof.
       split; congruence.
     + intros Hnil.
       contradiction.
-  - simpl dllseg.
+  - cbn [app dllseg].
     Intros top_down.
     rename H into Htop_nonnull.
     rename H0 into Hhead.
     destruct (Z.eq_dec top itv) as [Heq | Hneq].
     + subst itv.
       destruct dl_down as [|b rest].
-      * simpl dll.
+      * cbn [app dll].
         Intros_p Hzero.
         contradiction.
-      * simpl dll.
+      * cbn [app dll].
         Intros itv_down.
         rename H into Hitv_nonnull.
         rename H0 into Hitv_head.
         subst a b.
         prop_apply_p
           (dup_store_ptr
-            (&(top # "blist" ->ₛ "down")) top_down itv_down).
+            (&(top # struct "blist" ->ₛ "down")) top_down itv_down).
         Intros_p Hfalse.
         contradiction.
     + dump_pre_spatial.
@@ -3427,7 +3430,7 @@ Lemma proof_of_hashtbl_remove_partial_solve_wit_3_pure_split_goal_1_adapter__rem
     l0 = (l_prev ++ l_res)%list ->
     (&( "b" ) # Ptr |-> itv) **
     ((&( "ind" ) # UInt |-> ind) **
-    ((&(h_pre # "hashtbl" ->ₛ "bucks") # Ptr |-> h_pre_bucks) **
+    ((&(h_pre # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_pre_bucks) **
     ((&( "h" ) # Ptr |-> h_pre) **
     ((&( "key" ) # Ptr |-> key_pre) **
     ((&( "removed" ) # Ptr |-> removed_pre) **
@@ -3439,7 +3442,7 @@ Lemma proof_of_hashtbl_remove_partial_solve_wit_3_pure_split_goal_1_adapter__rem
     ((store_string key_pre k) **
     ((PtrArray.missing_i h_pre_bucks ind 0 NBUCK lh) **
     ((store_map store_name m1_node) **
-    ((&(h_pre # "hashtbl" ->ₛ "top") # Ptr |-> top) **
+    ((&(h_pre # struct "hashtbl" ->ₛ "top") # Ptr |-> top) **
     ((dllseg top itv 0 dl_prev dl_up) **
     ((dll itv dl_prev dl_down) **
     ((removed_pre # Int |->_) **
@@ -3527,23 +3530,21 @@ Proof.
   intros p i l_prev.
   revert p i.
   induction l_prev as [|a l_prev IH]; intros p i i_v l_res.
-  - simpl sllbseg.
-    simpl.
+  - cbn [app sllbseg sll].
     Intros_p Hp.
     Intros_p Hpi.
     subst p.
     Exists i_v.
     cancel.
-  - simpl sllbseg.
-    simpl.
+  - cbn [app sllbseg sll].
     Intros_p Hp.
     Intros_p Ha.
     prop_apply_p
       (sllbseg_start_nonnull__remove_absent
-        (&(a # "blist" ->ₛ "next")) i l_prev).
+        (&(a # struct "blist" ->ₛ "next")) i l_prev).
     Intros_p Hnext.
     sep_apply_l_atomic
-      (IH (&(a # "blist" ->ₛ "next")) i i_v l_res).
+      (IH (&(a # struct "blist" ->ₛ "next")) i i_v l_res).
     Intros p_tail.
     Exists a.
     Exists p_tail.
@@ -3605,22 +3606,20 @@ Proof.
   intros p i l_prev.
   revert p i.
   induction l_prev as [|a l_prev IH]; intros p i i_v l_res.
-  - simpl sllbseg.
-    simpl.
+  - cbn [app sllbseg sll].
     Intros_p Hp.
     Intros_p Hpi.
     subst p.
     Exists i_v.
     cancel.
-  - simpl sllbseg.
-    simpl.
+  - cbn [app sllbseg sll].
     Intros_p Hp.
     Intros_p Ha.
     prop_apply_p
       (sllbseg_start_nonnull__remove_absent
-        (&(a # "blist" ->ₛ "next")) i l_prev).
+        (&(a # struct "blist" ->ₛ "next")) i l_prev).
     Intros_p Hnext.
-    sep_apply (IH (&(a # "blist" ->ₛ "next")) i i_v l_res).
+    sep_apply (IH (&(a # struct "blist" ->ₛ "next")) i i_v l_res).
     Intros p_tail.
     Exists a.
     Exists p_tail.
@@ -3889,9 +3888,13 @@ Proof.
   Intros new_head.
   normalize.
   Exists new_head.
-  sep_apply_l_atomic
-    (PtrArray.missing_i_merge_to_full
-      h_bucks ind NBUCK new_head lh Hind).
+  pose proof (PtrArray.missing_i_merge_to_full
+    h_bucks ind NBUCK new_head lh Hind) as Hmerge_bucket.
+  change ((h_bucks + ind * sizeof(PTR)) # Ptr |-> new_head **
+    PtrArray.missing_i h_bucks ind 0 NBUCK lh |--
+    PtrArray.full h_bucks NBUCK (replace_Znth ind new_head lh))
+    in Hmerge_bucket.
+  sep_apply_l_atomic Hmerge_bucket.
   set (b_new :=
     fun j => if Z.eq_dec j ind
              then Some (new_head, (l_prev ++ l_res)%list) else b j).
@@ -3911,12 +3914,12 @@ Proof.
     (store_map_merge
       store_sll ind (new_head, (l_prev ++ l_res)%list) b_new Hb_new)
     as Hmerge.
-  cbn [store_sll] in Hmerge.
+  change (store_sll ind (new_head, (l_prev ++ l_res)%list))
+    with (sll new_head (l_prev ++ l_res)%list) in Hmerge.
   sep_apply_l_atomic Hmerge.
-  unfold b_new.
-  cancel.
-  unfold derivable1.
-  auto.
+  cancel (PtrArray.full h_bucks NBUCK (replace_Znth ind new_head lh)).
+  change (store_map store_sll b_new |-- store_map store_sll b_new).
+  cancel (store_map store_sll b_new).
 Qed.
 
 Lemma rebuild_removed_node_spatial__remove_success_returns :
@@ -3962,7 +3965,7 @@ Qed.
 
 Lemma dll_exposed_down_not_in__remove_success_returns :
   forall l p v h h_up,
-    &(p # "blist" ->ₛ "down") # Ptr |-> v **
+    &(p # struct "blist" ->ₛ "down") # Ptr |-> v **
     dll h h_up l |--
     “ ~ In p l ”.
 Proof.
@@ -3974,7 +3977,7 @@ Proof.
     destruct (Z.eq_dec h p) as [Heq | Hneq].
     + subst h.
       prop_apply_p
-        (dup_store_ptr (&(p # "blist" ->ₛ "down")) v h_down).
+        (dup_store_ptr (&(p # struct "blist" ->ₛ "down")) v h_down).
       Intros_p Hfalse.
       contradiction.
     + prop_apply_p (IH p v h_down h).
@@ -3989,7 +3992,7 @@ Qed.
 
 Lemma dll_exposed_down_not_in_frame__remove_success_returns :
   forall l p v h h_up P,
-    &(p # "blist" ->ₛ "down") # Ptr |-> v **
+    &(p # struct "blist" ->ₛ "down") # Ptr |-> v **
     (dll h h_up l ** P) |--
     “ ~ In p l ”.
 Proof.
@@ -4007,9 +4010,9 @@ Lemma expose_removed_down_with_dll__remove_success_returns :
     A ** (B ** (C ** (D **
       (dll h h_up l **
        (E ** (F ** (G ** (H **
-        (&(p # "blist" ->ₛ "down") # Ptr |-> v ** P))))))))) |--
+        (&(p # struct "blist" ->ₛ "down") # Ptr |-> v ** P))))))))) |--
     “ ~ In p l ” &&
-    (&(p # "blist" ->ₛ "down") # Ptr |-> v **
+    (&(p # struct "blist" ->ₛ "down") # Ptr |-> v **
      (dll h h_up l **
       (A ** (B ** (C ** (D ** (E ** (F ** (G ** (H ** P)))))))))).
 Proof.
@@ -4017,7 +4020,7 @@ Proof.
   set (R := A ** (B ** (C ** (D **
     (E ** (F ** (G ** (H ** P))))))) : Assertion).
   split_pure_spatial.
-  - cancel (&(p # "blist" ->ₛ "down") # Ptr |-> v).
+  - cancel (&(p # struct "blist" ->ₛ "down") # Ptr |-> v).
     cancel (dll h h_up l).
     unfold R.
     cancel A.
@@ -4086,13 +4089,13 @@ Qed.
 Lemma dll_cons__remove_success_returns :
   forall x x_up x_down l,
     x <> 0 ->
-    &(x # "blist" ->ₛ "down") # Ptr |-> x_down **
-    &(x # "blist" ->ₛ "up") # Ptr |-> x_up **
+    &(x # struct "blist" ->ₛ "down") # Ptr |-> x_down **
+    &(x # struct "blist" ->ₛ "up") # Ptr |-> x_up **
     dll x_down x l |--
     dll x x_up (x :: l).
 Proof.
   intros x x_up x_down l Hx.
-  simpl dll.
+  cbn [app dll].
   Exists x_down.
   split_pure_spatial.
   - repeat cancel.
@@ -4113,12 +4116,12 @@ Qed.
 Lemma dll_singleton__remove_success_returns :
   forall x x_up,
     x <> 0 ->
-    &(x # "blist" ->ₛ "down") # Ptr |-> 0 **
-    &(x # "blist" ->ₛ "up") # Ptr |-> x_up |--
+    &(x # struct "blist" ->ₛ "down") # Ptr |-> 0 **
+    &(x # struct "blist" ->ₛ "up") # Ptr |-> x_up |--
     dll x x_up (x :: nil).
 Proof.
   intros x x_up Hx.
-  simpl dll.
+  cbn [app dll].
   Exists 0.
   split_pure_spatial.
   - repeat cancel.
@@ -4140,8 +4143,8 @@ Lemma dllseg_singleton__remove_success_returns :
   forall x y x_up y_up l,
     y <> 0 ->
     dllseg x y x_up y_up l **
-    (&(y # "blist" ->ₛ "down") # Ptr |-> 0 **
-     &(y # "blist" ->ₛ "up") # Ptr |-> y_up) |--
+    (&(y # struct "blist" ->ₛ "down") # Ptr |-> 0 **
+     &(y # struct "blist" ->ₛ "up") # Ptr |-> y_up) |--
     dll x x_up ((l ++ y :: nil)%list).
 Proof.
   intros x y x_up y_up l Hy.
@@ -4156,8 +4159,8 @@ Lemma dllseg_singleton_frame__remove_success_returns :
   forall x y x_up y_up l {P : Assertion},
     y <> 0 ->
     dllseg x y x_up y_up l **
-    (&(y # "blist" ->ₛ "down") # Ptr |-> 0 **
-     (&(y # "blist" ->ₛ "up") # Ptr |-> y_up ** P)) |--
+    (&(y # struct "blist" ->ₛ "down") # Ptr |-> 0 **
+     (&(y # struct "blist" ->ₛ "up") # Ptr |-> y_up ** P)) |--
     dll x x_up ((l ++ y :: nil)%list) ** P.
 Proof.
   intros x y x_up y_up l P Hy.
@@ -4172,8 +4175,8 @@ Lemma dllseg_singleton_four_frames__remove_success_returns :
     y <> 0 ->
     A ** (B ** (C ** (D **
       (dllseg x y x_up y_up l **
-       (&(y # "blist" ->ₛ "down") # Ptr |-> 0 **
-        (&(y # "blist" ->ₛ "up") # Ptr |-> y_up ** P)))))) |--
+       (&(y # struct "blist" ->ₛ "down") # Ptr |-> 0 **
+        (&(y # struct "blist" ->ₛ "up") # Ptr |-> y_up ** P)))))) |--
     A ** (B ** (C ** (D **
       (dll x x_up ((l ++ y :: nil)%list) ** P)))).
 Proof.
@@ -4207,14 +4210,14 @@ Lemma merge_store_name_at__remove_success_returns :
   forall (m : list Z -> option addr) k p key_addr,
     m k = Some p ->
     store_map_missing_i store_name m k **
-    &(p # "blist" ->ₛ "key") # Ptr |-> key_addr **
+    &(p # struct "blist" ->ₛ "key") # Ptr |-> key_addr **
     store_string key_addr k |--
     store_map store_name m.
 Proof.
   intros m k p key_addr Hlookup.
   sep_apply_r_atomic (store_map_merge store_name k p m Hlookup).
   assert (Hname:
-    &(p # "blist" ->ₛ "key") # Ptr |-> key_addr **
+    &(p # struct "blist" ->ₛ "key") # Ptr |-> key_addr **
     store_string key_addr k |-- store_name k p).
   { unfold store_name.
     Exists key_addr.
@@ -4287,15 +4290,15 @@ Qed.
 
 Lemma down_fields_distinct__remove_success_returns :
   forall (p q p_down q_down : addr),
-    &(p # "blist" ->ₛ "down") # Ptr |-> p_down **
-    &(q # "blist" ->ₛ "down") # Ptr |-> q_down |--
+    &(p # struct "blist" ->ₛ "down") # Ptr |-> p_down **
+    &(q # struct "blist" ->ₛ "down") # Ptr |-> q_down |--
     “ p <> q ”.
 Proof.
   intros p q p_down q_down.
   destruct (Z.eq_dec p q) as [Heq | Hneq].
   - subst q.
     prop_apply_p
-      (dup_store_ptr (&(p # "blist" ->ₛ "down")) p_down q_down).
+      (dup_store_ptr (&(p # struct "blist" ->ₛ "down")) p_down q_down).
     Intros_p Hfalse.
     contradiction.
   - dump_pre_spatial.
@@ -4304,7 +4307,7 @@ Qed.
 
 Lemma dllseg_not_in_from_down_field__remove_success_returns :
   forall (p p_down x y x_up y_up : addr) (l : list addr),
-    &(p # "blist" ->ₛ "down") # Ptr |-> p_down **
+    &(p # struct "blist" ->ₛ "down") # Ptr |-> p_down **
     dllseg x y x_up y_up l |-- “ ~ In p l ”.
 Proof.
   intros p p_down x y x_up y_up l.
@@ -4314,7 +4317,7 @@ Qed.
 Lemma dllseg_down_not_in_right__remove_success_returns :
   forall (p p_down x y x_up y_up : addr) (l : list addr),
     dllseg x y x_up y_up l **
-    &(p # "blist" ->ₛ "down") # Ptr |-> p_down |--
+    &(p # struct "blist" ->ₛ "down") # Ptr |-> p_down |--
     “ ~ In p l ”.
 Proof.
   intros p p_down x y x_up y_up l.
@@ -4343,10 +4346,10 @@ Qed.
 
 Lemma dllseg_endpoint_not_in_from_down_field__remove_success_returns :
   forall (p p_down x y x_up y_up y_down : addr) (l : list addr),
-    (&(p # "blist" ->ₛ "down") # Ptr |-> p_down **
-     &(y # "blist" ->ₛ "down") # Ptr |-> y_down) **
+    (&(p # struct "blist" ->ₛ "down") # Ptr |-> p_down **
+     &(y # struct "blist" ->ₛ "down") # Ptr |-> y_down) **
     (dllseg x y x_up y_up l **
-     &(y # "blist" ->ₛ "up") # Ptr |-> y_up) |--
+     &(y # struct "blist" ->ₛ "up") # Ptr |-> y_up) |--
     “ ~ In p ((l ++ y :: nil)%list) ”.
 Proof.
   intros p p_down x y x_up y_up y_down l.
@@ -4426,7 +4429,7 @@ Proof.
   intros cell slot l_prev.
   revert cell.
   induction l_prev as [|p l_prev IH]; intros cell next l_tail.
-  - simpl sllbseg.
+  - cbn [app sllbseg].
     Intros_p Hcell.
     Intros_p Heq.
     subst slot.
@@ -4436,20 +4439,20 @@ Proof.
     + cancel.
     + dump_pre_spatial.
       exact Hcell.
-  - simpl sllbseg.
+  - cbn [app sllbseg].
     Intros_p Hcell.
     Intros_p Hp.
     sep_apply_l_atomic
-      (IH (&(p # "blist" ->ₛ "next")) next l_tail).
+      (IH (&(p # struct "blist" ->ₛ "next")) next l_tail).
     Intros head.
     rename H into Hnext_cell.
     Exists p.
     simpl app.
-    simpl sll.
+    cbn [app sll].
     Exists head.
     split_pure_spatial.
     + cancel (cell # Ptr |-> p).
-      cancel (&(p # "blist" ->ₛ "next") # Ptr |-> head).
+      cancel (&(p # struct "blist" ->ₛ "next") # Ptr |-> head).
       cancel (sll head ((l_prev ++ l_tail)%list)).
     + split_pures.
       * dump_pre_spatial. exact Hcell.
@@ -4491,7 +4494,7 @@ Qed.
 
 Lemma dll_not_in_from_down_field__remove_success_returns :
   forall (p p_down x x_up : addr) (l : list addr),
-    &(p # "blist" ->ₛ "down") # Ptr |-> p_down **
+    &(p # struct "blist" ->ₛ "down") # Ptr |-> p_down **
     dll x x_up l |-- “ ~ In p l ”.
 Proof.
   intros p p_down x x_up l.
@@ -4504,28 +4507,28 @@ Lemma remove_return_spatial_reorder__remove_success_returns :
          (k : list Z) (m_uint : addr -> option Z)
          (m_node : list Z -> option addr)
          (b : Z -> option (addr * list addr)) (lh : list addr),
-    &(itv # "blist" ->ₛ "key") # Ptr |-> key_addr **
+    &(itv # struct "blist" ->ₛ "key") # Ptr |-> key_addr **
     (store_string key_addr k **
      (store_string key_pre k **
-      (&(itv # "blist" ->ₛ "val") # UInt |-> val **
-       (&(itv # "blist" ->ₛ "up") # Ptr |-> dl_prev **
+      (&(itv # struct "blist" ->ₛ "val") # UInt |-> val **
+       (&(itv # struct "blist" ->ₛ "up") # Ptr |-> dl_prev **
         (removed # Int |-> 1 **
          (store_map store_uint m_uint **
           (store_map store_name m_node **
            (store_map store_sll b **
             (PtrArray.full h_bucks 211 lh **
-             &(itv # "blist" ->ₛ "down") # Ptr |-> b_down))))))))) |--
+             &(itv # struct "blist" ->ₛ "down") # Ptr |-> b_down))))))))) |--
     PtrArray.full h_bucks 211 lh **
     (store_map store_sll b **
      (store_map store_name m_node **
       (store_string key_pre k **
        (removed # Int |-> 1 **
         (store_map store_uint m_uint **
-         (&(itv # "blist" ->ₛ "key") # Ptr |-> key_addr **
+         (&(itv # struct "blist" ->ₛ "key") # Ptr |-> key_addr **
           (store_string key_addr k **
-            (&(itv # "blist" ->ₛ "up") # Ptr |-> dl_prev **
-             (&(itv # "blist" ->ₛ "down") # Ptr |-> b_down **
-              &(itv # "blist" ->ₛ "val") # UInt |-> val))))))))).
+            (&(itv # struct "blist" ->ₛ "up") # Ptr |-> dl_prev **
+             (&(itv # struct "blist" ->ₛ "down") # Ptr |-> b_down **
+              &(itv # struct "blist" ->ₛ "val") # UInt |-> val))))))))).
 Proof.
   intros.
   cancel (PtrArray.full h_bucks 211 lh).
@@ -4534,11 +4537,11 @@ Proof.
   cancel (store_string key_pre k).
   cancel (removed # Int |-> 1).
   cancel (store_map store_uint m_uint).
-  cancel (&(itv # "blist" ->ₛ "key") # Ptr |-> key_addr).
+  cancel (&(itv # struct "blist" ->ₛ "key") # Ptr |-> key_addr).
   cancel (store_string key_addr k).
-  cancel (&(itv # "blist" ->ₛ "up") # Ptr |-> dl_prev).
-  cancel (&(itv # "blist" ->ₛ "down") # Ptr |-> b_down).
-  cancel (&(itv # "blist" ->ₛ "val") # UInt |-> val).
+  cancel (&(itv # struct "blist" ->ₛ "up") # Ptr |-> dl_prev).
+  cancel (&(itv # struct "blist" ->ₛ "down") # Ptr |-> b_down).
+  cancel (&(itv # struct "blist" ->ₛ "val") # UInt |-> val).
 Qed.
 
 Lemma remove_return_terminal_spatial_reorder__remove_success_returns :
@@ -4546,12 +4549,12 @@ Lemma remove_return_terminal_spatial_reorder__remove_success_returns :
          (k : list Z) (m_uint : addr -> option Z)
          (m_node : list Z -> option addr)
          (b : Z -> option (addr * list addr)) (lh : list addr),
-    &(itv # "blist" ->ₛ "key") # Ptr |-> key_addr **
+    &(itv # struct "blist" ->ₛ "key") # Ptr |-> key_addr **
     (store_string key_addr k **
      (store_string key_pre k **
-      (&(itv # "blist" ->ₛ "val") # UInt |-> val **
-       (&(itv # "blist" ->ₛ "down") # Ptr |-> b_down **
-        (&(itv # "blist" ->ₛ "up") # Ptr |-> dl_prev **
+      (&(itv # struct "blist" ->ₛ "val") # UInt |-> val **
+       (&(itv # struct "blist" ->ₛ "down") # Ptr |-> b_down **
+        (&(itv # struct "blist" ->ₛ "up") # Ptr |-> dl_prev **
          (removed # Int |-> 1 **
           (store_map store_uint m_uint **
            (store_map store_name m_node **
@@ -4563,11 +4566,11 @@ Lemma remove_return_terminal_spatial_reorder__remove_success_returns :
       (store_string key_pre k **
        (removed # Int |-> 1 **
         (store_map store_uint m_uint **
-         (&(itv # "blist" ->ₛ "key") # Ptr |-> key_addr **
+         (&(itv # struct "blist" ->ₛ "key") # Ptr |-> key_addr **
           (store_string key_addr k **
-           (&(itv # "blist" ->ₛ "up") # Ptr |-> dl_prev **
-            (&(itv # "blist" ->ₛ "down") # Ptr |-> b_down **
-             &(itv # "blist" ->ₛ "val") # UInt |-> val))))))))).
+           (&(itv # struct "blist" ->ₛ "up") # Ptr |-> dl_prev **
+            (&(itv # struct "blist" ->ₛ "down") # Ptr |-> b_down **
+             &(itv # struct "blist" ->ₛ "val") # UInt |-> val))))))))).
 Proof.
   intros.
   cancel (PtrArray.full h_bucks 211 lh).
@@ -4576,11 +4579,11 @@ Proof.
   cancel (store_string key_pre k).
   cancel (removed # Int |-> 1).
   cancel (store_map store_uint m_uint).
-  cancel (&(itv # "blist" ->ₛ "key") # Ptr |-> key_addr).
+  cancel (&(itv # struct "blist" ->ₛ "key") # Ptr |-> key_addr).
   cancel (store_string key_addr k).
-  cancel (&(itv # "blist" ->ₛ "up") # Ptr |-> dl_prev).
-  cancel (&(itv # "blist" ->ₛ "down") # Ptr |-> b_down).
-  cancel (&(itv # "blist" ->ₛ "val") # UInt |-> val).
+  cancel (&(itv # struct "blist" ->ₛ "up") # Ptr |-> dl_prev).
+  cancel (&(itv # struct "blist" ->ₛ "down") # Ptr |-> b_down).
+  cancel (&(itv # struct "blist" ->ₛ "val") # UInt |-> val).
 Qed.
 
 Lemma dllseg_cons_unfold__remove_traversal :
@@ -4588,8 +4591,8 @@ Lemma dllseg_cons_unfold__remove_traversal :
     dllseg x y x_up y_up (a :: l) |--
       “ x <> NULL ” && “ x = a ” &&
       EX x_down,
-        &(x # "blist" ->ₛ "down") # Ptr |-> x_down **
-        &(x # "blist" ->ₛ "up") # Ptr |-> x_up **
+        &(x # struct "blist" ->ₛ "down") # Ptr |-> x_down **
+        &(x # struct "blist" ->ₛ "up") # Ptr |-> x_up **
         dllseg x_down y x y_up l.
 Proof.
   intros.
@@ -4601,26 +4604,26 @@ Qed.
 Lemma dllseg_split_last__remove_setup_extraction :
   forall top top_next b top_up dl_prev dl_up_tail,
     top <> 0 ->
-    &(top # "blist" ->ₛ "down") # Ptr |-> top_next **
-    &(top # "blist" ->ₛ "up") # Ptr |-> top_up **
+    &(top # struct "blist" ->ₛ "down") # Ptr |-> top_next **
+    &(top # struct "blist" ->ₛ "up") # Ptr |-> top_up **
     dllseg top_next b top dl_prev dl_up_tail |--
       EX dl_prev_prev dl_up_prefix,
         “ (top :: dl_up_tail)%list =
           (dl_up_prefix ++ dl_prev :: nil)%list ” &&
         dllseg top dl_prev top_up dl_prev_prev dl_up_prefix **
-        &(dl_prev # "blist" ->ₛ "down") # Ptr |-> b **
-        &(dl_prev # "blist" ->ₛ "up") # Ptr |-> dl_prev_prev.
+        &(dl_prev # struct "blist" ->ₛ "down") # Ptr |-> b **
+        &(dl_prev # struct "blist" ->ₛ "up") # Ptr |-> dl_prev_prev.
 Proof.
   intros top top_next b top_up dl_prev dl_up_tail.
   revert top top_next top_up.
   induction dl_up_tail as [|a tail IH];
     intros top top_next top_up Htop.
-  - simpl dllseg.
+  - cbn [app dllseg].
     Intros_p Hnext.
     Intros_p Hprev.
     Exists top_up (@nil addr).
     simpl app.
-    simpl dllseg.
+    cbn [app dllseg].
     split_pure_spatial.
     + subst top_next dl_prev.
       cancel.
@@ -4642,7 +4645,7 @@ Proof.
     Intros dl_prev_prev dl_up_prefix.
     Exists dl_prev_prev (top :: dl_up_prefix).
     simpl app.
-    simpl dllseg.
+    cbn [app dllseg].
     Exists top_next.
     split_pure_spatial.
     + normalize; repeat cancel.
@@ -4749,7 +4752,7 @@ Lemma node_value_map_insert__add_final :
     node_value_map m_node m_value ->
     node_value_map
       (KP.insert_map m_node k p)
-      (KP.insert_map m_value k (&(p # "blist" ->ₛ "val"))).
+      (KP.insert_map m_value k (&(p # struct "blist" ->ₛ "val"))).
 Proof.
   intros m_node m_value k p Hmap.
   unfold node_value_map in *.
@@ -4828,15 +4831,15 @@ Lemma dll_prepend_nonempty__add_final :
   forall (new old old_down : addr) (tail : list addr),
     new <> NULL ->
     old <> NULL ->
-    &(old # "blist" ->ₛ "down") # Ptr |-> old_down **
-    &(old # "blist" ->ₛ "up") # Ptr |-> new **
+    &(old # struct "blist" ->ₛ "down") # Ptr |-> old_down **
+    &(old # struct "blist" ->ₛ "up") # Ptr |-> new **
     dll old_down old tail **
-    &(new # "blist" ->ₛ "down") # Ptr |-> old **
-    &(new # "blist" ->ₛ "up") # Ptr |-> NULL
+    &(new # struct "blist" ->ₛ "down") # Ptr |-> old **
+    &(new # struct "blist" ->ₛ "up") # Ptr |-> NULL
     |-- dll new NULL (new :: old :: tail).
 Proof.
   intros new old old_down tail Hnew Hold.
-  simpl dll.
+  cbn [app dll].
   Exists old old_down.
   normalize.
   split_pure_spatial.
@@ -4872,7 +4875,7 @@ Lemma map_composable_node_value_lookup__find_traversal :
     node_value_map m_node m_value ->
     map_composable m_value m2 ->
     m_node k = Some p ->
-    exists v, m2 (&(p # "blist" ->ₛ "val")) = Some v.
+    exists v, m2 (&(p # struct "blist" ->ₛ "val")) = Some v.
 Proof.
   intros m_node m_value m2 k p Hnode Hcompose Hlookup.
   unfold node_value_map in Hnode.
@@ -4933,7 +4936,7 @@ Proof.
     unfold store_name.
     Intros key_addr1 key_addr2.
     sep_apply_l_atomic
-      (dup_store_ptr (&(p # "blist" ->ₛ "key")) key_addr1 key_addr2).
+      (dup_store_ptr (&(p # struct "blist" ->ₛ "key")) key_addr1 key_addr2).
     Intros_p Hfalse; contradiction.
   - dump_pre_spatial; exact Hdiff.
 Qed.
@@ -5141,4 +5144,3 @@ Proof.
         unfold update_b0_at in Hb0.
         destruct (Z.eq_dec j ind); [contradiction | exact Hb0].
 Qed.
-

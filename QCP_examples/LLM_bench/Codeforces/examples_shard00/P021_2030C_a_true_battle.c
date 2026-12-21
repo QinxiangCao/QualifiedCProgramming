@@ -8,7 +8,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P021_2030C_a_true_battle_l
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P021_2030C_a_true_battle.support */
-/*@ Extern Coq
+/*@ Extern
       (CharArray::full : Z -> Z -> list Z -> Assertion)
       (CharArray::undef_seg : Z -> Z -> Z -> Assertion)
       (Spec : list Z -> Z -> Prop)

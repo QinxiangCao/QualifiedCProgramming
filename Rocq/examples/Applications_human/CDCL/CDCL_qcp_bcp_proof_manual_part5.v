@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_proof_auto.
@@ -77,8 +78,7 @@ Proof.
     pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - assert (Hb : b = true) by
     (first [ eapply assigns_one_replaced_zero_false__bcp_assignment_summary_d
@@ -324,8 +324,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - assert (Hb : b = false) by
     (first [ eapply assigns_one_replaced_zero_false__bcp_assignment_summary_d
@@ -558,8 +557,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - split.
     + intro Hconflict.
@@ -704,8 +702,7 @@ Proof.
     pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - let advance bval :=
     assert (Hb : b = bval) by

@@ -4,13 +4,15 @@ import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P022_705B_spider_man_pro
 set_option maxHeartbeats 2000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P022_705B_spider_man_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P022_705B_spider_man_goal P022_705B_spider_man_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
 
 theorem proof_of_next_parity_return_wit_1_split_goal_1 : next_parity_return_wit_1_split_goal_1 := by

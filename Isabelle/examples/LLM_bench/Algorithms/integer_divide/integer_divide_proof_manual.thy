@@ -57,12 +57,12 @@ lemma proof_of_divide_entail_wit_1 [integer_divide_goal_vc_proofs]: "vc.divide_e
       fix m
       obtain u where U: "FunAssertion.SL.is_unit u"
         and J: "FunAssertion.SL.join m u m"
-        using FunAssertion.SL.unit_join[rule_format, of m] by blast
+        using FunAssertion.SL.unit_join[rule_format, of m] by (blast 6)
       show "m \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
           (IntArray.undef_seg p 0 1) (DerivedNamesSig.emp FunAssertion.SL.is_unit) \<longleftrightarrow>
           m \<in> IntArray.undef_seg p 0 1"
         unfolding DerivedNamesSig.sepcon_def DerivedNamesSig.emp_def
-        using U J FunAssertion.SL.unit_spec by blast
+        using U J FunAssertion.SL.unit_spec by (blast 6)
     qed
     show ?thesis
       using SP FP H
@@ -88,7 +88,7 @@ lemma proof_of_divide_entail_wit_3_2 [integer_divide_goal_vc_proofs]: "vc.divide
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.orp_def
       DerivedNamesSig.exp_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
     by (simp add: sep_assoc__division[OF PR]
-      sep_comm__division[OF PR] sep_left_comm__division[OF PR]; blast)
+      sep_comm__division[OF PR] sep_left_comm__division[OF PR]; blast 6)
   qed
   done
 
@@ -138,7 +138,7 @@ lemma proof_of_divide_entail_wit_4_2 [integer_divide_goal_vc_proofs]: "vc.divide
             add.assoc)
       next
         case False
-        have iq: "i \<le> zquot n i" using cases False by blast
+        have iq: "i \<le> zquot n i" using cases False by (blast 6)
         show ?thesis
           apply (rule disjI2)
           apply (rule exI[where x="factors @ [i]"])
@@ -216,3 +216,5 @@ lemma proof_of_divide_return_wit_2 [integer_divide_goal_vc_proofs]: "vc.divide_r
 end
 
 end
+
+

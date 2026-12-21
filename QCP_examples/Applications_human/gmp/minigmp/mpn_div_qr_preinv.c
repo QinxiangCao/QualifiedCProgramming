@@ -1,6 +1,6 @@
 #include "gmp/minigmp/gmp_def.h"
 
-/*@ Extern Coq (optional_q_undef : Z -> Z -> Assertion)
+/*@ Extern (optional_q_undef : Z -> Z -> Assertion)
                (optional_q_full : Z -> Z -> list Z -> Assertion) */
 
 unsigned int mpn_div_qr_1_preinv(unsigned int *qp, unsigned int *np,

@@ -181,14 +181,10 @@ theorem undef_uint_array_strategy21_correctness : undef_uint_array_strategy21 :=
   pre_process_default
   sep_apply (uintArray.undef_full_split_to_undef_seg p 1 n)
   all_goals try (constructor <;> omega)
-  entailer!
-  rw [show (1 : Int) = 0 + 1 by omega]
-  try rel_rw [uintArray.undef_seg_unfold p 0 (0 + 1) (by omega)]
-  all_goals try omega
-  rw [Int.zero_mul]
-  try rel_rw [uintArray.undef_seg_empty p (0 + 1)]
-  simp only [store_undef_array_rec, Int.zero_add, Int.add_zero, Int.zero_mul] at *
-  simp only [undef_store_bytes, store_bytes_noninit]
+  rel_rw [uintArray.undef_seg_unfold p 0 1 (by omega)]
+  simp only [Int.zero_add]
+  rel_rw [uintArray.undef_seg_empty p 1]
+  simp only [Int.zero_mul, Int.add_zero]
   entailer!
   pre_process_default
 
@@ -196,14 +192,10 @@ theorem undef_uint_array_strategy22_correctness : undef_uint_array_strategy22 :=
   pre_process_default
   sep_apply (intArray.undef_full_split_to_undef_seg p 1 n)
   all_goals try (constructor <;> omega)
-  entailer!
-  rw [show (1 : Int) = 0 + 1 by omega]
-  try rel_rw [intArray.undef_seg_unfold p 0 (0 + 1) (by omega)]
-  all_goals try omega
-  rw [Int.zero_mul]
-  try rel_rw [intArray.undef_seg_empty p (0 + 1)]
-  simp only [store_undef_array_rec, Int.zero_add, Int.add_zero, Int.zero_mul] at *
-  simp only [undef_store_bytes, store_bytes_noninit]
+  rel_rw [intArray.undef_seg_unfold p 0 1 (by omega)]
+  simp only [Int.zero_add]
+  rel_rw [intArray.undef_seg_empty p 1]
+  simp only [Int.zero_mul, Int.add_zero]
   entailer!
   pre_process_default
 

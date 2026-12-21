@@ -6,7 +6,7 @@ open SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_lib
 
 
 
-/*@ Extern Coq
+/*@ Extern
       (Forall2 : {A B} -> (A -> B -> Prop) -> list A -> list B -> Prop)
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Z::le : Z -> Z -> Prop)

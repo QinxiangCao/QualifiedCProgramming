@@ -15,19 +15,10 @@ unbundle qcp_typed_store
 lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_goal_1"
   by (simp only: weak_door_count_empty__count_transitions; simp)
 
-lemma legacy_solver_entail_wit_1_split_goal_2__retired:
-  "(\<forall> (durability::(int list)) (n_pre::int) (x_pre::int) (y_pre::int).
-      ((x_pre <= y_pre) \<longrightarrow>
-      (1 <= x_pre) \<longrightarrow>
-      (x_pre <= 100000) \<longrightarrow>
-      (1 <= y_pre) \<longrightarrow>
-      (y_pre <= 100000) \<longrightarrow>
-      (1 <= n_pre) \<longrightarrow>
-      (n_pre <= 100) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < n_pre)) \<longrightarrow> ((1 <= (Znth i durability 0)) & ((Znth i durability 0) <= 100000)))) \<longrightarrow>
-      (n_pre = (Zlength durability)) \<longrightarrow>
-      (\<forall> j::int. (((0 <= j) & (j < n_pre)) \<longrightarrow> ((1 <= (Znth j durability 0)) & ((Znth j durability 0) <= 100000))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
   by blast
+*)
 
 lemma proof_of_solver_entail_wit_2_1_split_goal_1: "vc.solver_entail_wit_2_1_split_goal_1"
   apply (intro allI impI)
@@ -69,12 +60,25 @@ lemma proof_of_solver_return_wit_2_split_goal_1: "vc.solver_return_wit_2_split_g
 lemma proof_of_solver_entail_wit_1 [P024_1102C_doors_breaking_and_repairing_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises H for arg0 arg1 arg2 arg3
   proof -
-    note S1 = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), OF H]
-    show ?thesis using S1
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-          DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -84,7 +88,7 @@ lemma proof_of_solver_entail_wit_2_1 [P024_1102C_doors_breaking_and_repairing_go
   subgoal premises H for durability n_pre x_pre y_pre i cnt
   proof -
     have E: "cnt + 1 = WeakDoorCount x_pre (sublist 0 (i+1) durability)"
-      using proof_of_solver_entail_wit_2_1_split_goal_1[THEN spec[where x=durability], THEN spec[where x=n_pre], THEN spec[where x=x_pre], THEN spec[where x=y_pre], THEN spec[where x=i], THEN spec[where x=cnt]] H by blast
+      using proof_of_solver_entail_wit_2_1_split_goal_1[THEN spec[where x=durability], THEN spec[where x=n_pre], THEN spec[where x=x_pre], THEN spec[where x=y_pre], THEN spec[where x=i], THEN spec[where x=cnt]] H by (blast 6)
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
       using E by auto
@@ -97,7 +101,7 @@ lemma proof_of_solver_entail_wit_2_2 [P024_1102C_doors_breaking_and_repairing_go
   subgoal premises H for durability n_pre x_pre y_pre i cnt
   proof -
     have E: "cnt = WeakDoorCount x_pre (sublist 0 (i+1) durability)"
-      using proof_of_solver_entail_wit_2_2_split_goal_1[THEN spec[where x=durability], THEN spec[where x=n_pre], THEN spec[where x=x_pre], THEN spec[where x=y_pre], THEN spec[where x=i], THEN spec[where x=cnt]] H by blast
+      using proof_of_solver_entail_wit_2_2_split_goal_1[THEN spec[where x=durability], THEN spec[where x=n_pre], THEN spec[where x=x_pre], THEN spec[where x=y_pre], THEN spec[where x=i], THEN spec[where x=cnt]] H by (blast 6)
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
       using E by auto
@@ -113,7 +117,7 @@ lemma proof_of_solver_return_wit_1 [P024_1102C_doors_breaking_and_repairing_goal
       using proof_of_solver_return_wit_1_split_goal_1
         [THEN spec, of durability, THEN spec, of n_pre, THEN spec, of x_pre,
          THEN spec, of y_pre, THEN spec, of i, THEN spec, of cnt] H
-      by blast
+      by (blast 6)
     show ?thesis
       by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
           DerivedNamesSig.coq_prop_def S)
@@ -129,7 +133,7 @@ lemma proof_of_solver_return_wit_2 [P024_1102C_doors_breaking_and_repairing_goal
       using proof_of_solver_return_wit_2_split_goal_1
         [THEN spec, of durability, THEN spec, of n_pre, THEN spec, of x_pre,
          THEN spec, of y_pre] H
-      by blast
+      by (blast 6)
     show ?thesis
       by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
           DerivedNamesSig.coq_prop_def S)
@@ -139,3 +143,4 @@ lemma proof_of_solver_return_wit_2 [P024_1102C_doors_breaking_and_repairing_goal
 end
 
 end
+

@@ -8,32 +8,31 @@
 /*@ Import Lean open KruskalUnionFind */
 /*@ Import Lean open SumLib */
 
-/*@ Extern Coq (G :: *) */
-/*@ Extern Coq (KruskalEnv : G -> Prop) */
-/*@ Extern Coq (Zrange : Z -> Z -> list Z) */
-/*@ Extern Coq (Permutation : list Z -> list Z -> Prop) */
-/*@ Extern Coq (array_graph : Z -> Z -> list Z -> list Z -> list Z -> G -> Prop) */
-/*@ Extern Coq (edge_arrays_ordered_by : Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (after_sorted_edge_of_input : Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (same_outside_edge_arrays_range : list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (edge_arrays_partitioned_by_weight_at : list Z -> Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (edge_arrays_range_sorted_by_weight : list Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (St :: *) */
-/*@ Extern Coq (kruskal_scan_state : G -> list Z -> Z -> Z -> St -> Prop) */
-/*@ Extern Coq (kruskal_scan_phase : G -> St -> Z -> Prop) */
-/*@ Extern Coq (output_prefix_matches_state : G -> Z -> list Z -> list Z -> list Z -> St -> Prop) */
-/*@ Extern Coq (initStPred : G -> St -> Prop) */
-/*@ Extern Coq (KruskalProg : G -> program St unit) */
-/*@ Extern Coq (kruskal_state_is : St -> St -> Prop) */
-/*@ Extern Coq (kruskal_state_graph_matches : G -> St -> Prop) */
-/*@ Extern Coq (union_find_connectivity_matches_state : G -> St -> (Z -> Z) -> Prop) */
-/*@ Extern Coq (selected_edge_is_min_edge : G -> list Z -> Z -> St -> Z -> Prop) */
-/*@ Extern Coq (selected_edge_pair : G -> Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (selected_edge_add_to_mst : St -> St -> Z -> Z -> Z -> Prop) */
-/*@ Extern Coq (return_is_mst : G -> G -> Prop) */
-/*@ Extern Coq (kruskal_result_graph_matches_array : list Z -> list Z -> list Z -> G -> G -> Prop) */
+/*@ Extern (G :: *) */
+/*@ Extern (KruskalEnv : G -> Prop) */
+/*@ Extern (Zrange : Z -> Z -> list Z) */
+/*@ Extern (Permutation : list Z -> list Z -> Prop) */
+/*@ Extern (array_graph : Z -> Z -> list Z -> list Z -> list Z -> G -> Prop) */
+/*@ Extern (edge_arrays_ordered_by : Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Prop) */
+/*@ Extern (after_sorted_edge_of_input : Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Prop) */
+/*@ Extern (same_outside_edge_arrays_range : list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Z -> Z -> Prop) */
+/*@ Extern (edge_arrays_partitioned_by_weight_at : list Z -> Z -> Z -> Z -> Prop) */
+/*@ Extern (edge_arrays_range_sorted_by_weight : list Z -> Z -> Z -> Prop) */
+/*@ Extern (St :: *) */
+/*@ Extern (kruskal_scan_state : G -> list Z -> Z -> Z -> St -> Prop) */
+/*@ Extern (kruskal_scan_phase : G -> St -> Z -> Prop) */
+/*@ Extern (output_prefix_matches_state : G -> Z -> list Z -> list Z -> list Z -> St -> Prop) */
+/*@ Extern (initStPred : G -> St -> Prop) */
+/*@ Extern (KruskalProg : G -> program St unit) */
+/*@ Extern (kruskal_state_is : St -> St -> Prop) */
+/*@ Extern (kruskal_state_graph_matches : G -> St -> Prop) */
+/*@ Extern (union_find_connectivity_matches_state : G -> St -> (Z -> Z) -> Prop) */
+/*@ Extern (selected_edge_is_min_edge : G -> list Z -> Z -> St -> Z -> Prop) */
+/*@ Extern (selected_edge_pair : G -> Z -> Z -> Z -> Prop) */
+/*@ Extern (selected_edge_add_to_mst : St -> St -> Z -> Z -> Z -> Prop) */
+/*@ Extern (return_is_mst : G -> G -> Prop) */
+/*@ Extern (kruskal_result_graph_matches_array : list Z -> list Z -> list Z -> G -> G -> Prop) */
 /*@ Import Coq Local Open Scope monad */
-/*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_lib */
 /*@ Import Coq Require Import ListLib.Base.Positional */
 /*@ Import Coq From SumLib Require Import ZRange */
 

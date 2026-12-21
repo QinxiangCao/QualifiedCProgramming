@@ -63,8 +63,14 @@ session SimpleC_SL_Tests in Tests = SimpleC_SL +
     CArch_Source_Statements_Test
     CArch_Operations_Test
     Element_Store_Contract_Test
+    Array_Cell_Indexed_Test
+    Array_Scalar_Notation_Test
+    Array_Dimension_Cell_Test
     Storage_Public_Interface_Test
     Generic_Public_Interface_Test
+    Rule_Assembly_Test
+    StringLib_Mirror_Test
+    Automation_Test
     
     
     

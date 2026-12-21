@@ -1,9 +1,17 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.gmp.fme Require Import safeexec_fme_gmp_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.fme.fme_gmp_lib.
 Local Open Scope monad.
-Local Open Scope sac.
+Module Export StrategyPredicates := safeexec_fme_gmp_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition safeexec_fme_gmp_strategy3 :=
   forall (Sigma : Type) (A : Type) (x : (@ MonadErr.M  Sigma A)),

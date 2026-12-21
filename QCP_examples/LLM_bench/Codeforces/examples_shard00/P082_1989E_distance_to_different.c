@@ -14,20 +14,20 @@ void free(void *ptr)
 #define MOD 998244353LL
 #define AT(a, i, j) (a)[(size_t)(i) * W + (j)]
 /* QCP_INSERT_BEGIN:P082_1989E_distance_to_different.support */
-/*@ Extern Coq
+/*@ Extern
       (Zmin : Z -> Z -> Z)
       (Spec : Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_lib */
 /*@ Import Lean open CF00P082 */
-/*@ Extern Coq
+/*@ Extern
       (P082InitState : Z -> Z -> Z -> list Z -> list Z -> Prop)
       (P082ColumnsState : Z -> Z -> Z -> list Z -> list Z -> Prop)
       (P082ColumnProgress : Z -> Z -> Z -> Z -> list Z -> list Z -> Prop)
       (P082FinalValue : Z -> Z -> list Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (P082SemanticInit : Z -> Z -> Z -> list Z -> list Z -> Prop)
       (P082SemanticColumns : Z -> Z -> Z -> list Z -> list Z -> Prop)
       (P082SemanticProgress : Z -> Z -> Z -> Z -> list Z -> list Z -> Prop)

@@ -6,7 +6,7 @@
 
 #include "int_array_def.h"
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (eq : {A} -> A -> A -> Prop)
       (PrefixDigitSum : Z -> Z -> Prop)

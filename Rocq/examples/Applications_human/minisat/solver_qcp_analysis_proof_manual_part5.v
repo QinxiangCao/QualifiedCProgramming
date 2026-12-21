@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -83,12 +84,19 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_45_learnt : solver_analyze_safety_wit_45_learnt.
+Lemma proof_of_solver_analyze_safety_wit_39_learnt : solver_analyze_safety_wit_39_learnt.
 Proof.
- LLM_pre_process ltac:(lia || int_auto).
- split_pures.
- - dump_pre_spatial. msat_analyze_bound_scan_index_by_nodup anz_n Ccur j Hinv clause_words2.
- - dump_pre_spatial. lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof PreH13 as Hscan.
+  unfold analyze_clause_scan_inv in Hscan.
+  destruct Hscan as (_ & _ & _ & _ & _ & _ & _ & Hcnt & _ & _ & _ & Hperm & _).
+  pose proof (Zlength_perm_eq Z _ _ Hperm) as Hlen.
+  unfold analyze_tags in Hlen.
+  rewrite !Zlength_app in Hlen.
+  pose proof (Zlength_nonneg Sscan).
+  pose proof (Zlength_nonneg Rscan).
+  pose proof (Zlength_nonneg (map literal_var learnt_scan)).
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 
@@ -147,7 +155,7 @@ Proof.
     (ms_tags M0) tags_scan tagged_scan
     (replace_Znth (Znth j tagged_scan 0) 0 tags_rollback)).
   { eapply removable_rollback_step__lit_removable; eauto. }
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "tagged") tagged tagged_scan cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "tagged") tagged tagged_scan cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   sep_apply_l_atomic
     (CharArray.missing_i_merge_to_full tags_ptr
       (Znth j tagged_scan 0) lrm_n 0 tags_rollback).
@@ -222,7 +230,7 @@ Proof.
   - pose proof (Zlength_nonneg stack_after) as Hstack_after_nonneg.
     rewrite H_retval_4, <- H_stack_after.
     Exists tags_now tagged_now stack_after (v :: done).
-    sep_apply (Veci.rep_ptr_rep &(s # "solver_t" ->ₛ "stack") p stack_after).
+    sep_apply (Veci.rep_ptr_rep &(s # struct "solver_t" ->ₛ "stack") p stack_after).
     msat_restore_array_read PtrArray.missing_i_merge_to_seg
       reasons_ptr (lit_var_c (tag_lit (Znth v (ms_reason_words M0) 0))) lrm_n (ms_reason_words M0).
     msat_restore_array_read IntArray.missing_i_merge_to_seg
@@ -264,7 +272,7 @@ Qed.
 Lemma proof_of_solver_lit_removable_which_implies_wit_6_split_goal_spatial : solver_lit_removable_which_implies_wit_6_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold removable_reason_array_hole, StorePtrAsElement.storeA.
+  unfold removable_reason_array_hole.
   prop_apply_p
     (ptrarray_missing_i_index_range__lit_removable
       reasons_ptr v 0 lrm_n (ms_reason_words M0)).
@@ -823,7 +831,7 @@ Proof.
   Intros act asg opos.
   sep_apply peel_scalars_size.
   sep_apply (Veci.rep_rep_ptr
-    (&(s # "solver_t" ->ₛ "tagged")) (ms_tagged Mstats)).
+    (&(s # struct "solver_t" ->ₛ "tagged")) (ms_tagged Mstats)).
   Intros tagged_ptr.
   Exists tagged_ptr act asg opos.
   pose proof (Zlength_nonneg (ms_tagged Mstats)).

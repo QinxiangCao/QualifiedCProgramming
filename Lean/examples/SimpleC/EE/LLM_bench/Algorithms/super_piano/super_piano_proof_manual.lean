@@ -5,13 +5,15 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open super_piano_goal super_piano_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem annotation_nth_bounds (l : List Int)
     (hl : Forall (fun z => -1000 ≤ z) l) (hu : Forall (fun z => z ≤ 1000) l) :
@@ -699,6 +701,7 @@ theorem proof_of_superPiano_entail_wit_1 : superPiano_entail_wit_1 := by
   intro l arr_pre n_pre k_pre L_pre R_pre ps_2 ans_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
   Exists ps_2 ans_2
   simp only [Int.zero_mul, Int.add_zero]
+  letI : CEnv := super_piano_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (scratch_split ( &( "prefix" ) ) (n_pre + 1) 100001 ⟨by omega, by omega⟩)
   sep_apply (scratch_split ( &( "st" ) ) ((n_pre + 1) * 17) 1700017 ⟨by omega, by omega⟩)
   sep_apply (scratch_split ( &( "heap_value" ) ) ((n_pre + k_pre) + 1) 200000 ⟨by omega, by omega⟩)
@@ -731,6 +734,7 @@ theorem proof_of_superPiano_entail_wit_15 : superPiano_entail_wit_15 := by
   have hanswer := frontier_state_complete_implies_answer ps_2 n_pre L_pre R_pre k_pre chosen total (sublist 0 hsize slots) (by simpa only [show t = k_pre by omega] using PreH21)
   Exists ps_2
   simp only [Int.zero_mul, Int.add_zero]
+  letI : CEnv := super_piano_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (scratch_cleanup ( &( "prefix" ) ) (n_pre + 1) 100001 ps_2 ⟨by omega, by omega⟩)
   sep_apply (scratch_cleanup ( &( "st" ) ) ((n_pre + 1) * 17) 1700017 st_slots ⟨by omega, by omega⟩)
   sep_apply (scratch_cleanup ( &( "heap_value" ) ) (heap_cap) 200000 vals ⟨by omega, by omega⟩)

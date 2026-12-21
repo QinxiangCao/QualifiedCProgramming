@@ -8,6 +8,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -472,14 +474,8 @@ theorem proof_of_prim_forward_star_heap_entail_wit_14 : SimpleC.EE.LLM_bench.Alg
   Exists ([] : List Int) ([] : List Int) (repeat_Z (-1 : Int) n)
   entailer!
 
-  change naive_C_Rules.IntArray.undef_seg heap_cost 0 heap_capacity_2 **
-    (naive_C_Rules.IntArray.undef_seg heap_vertex 0 heap_capacity_2 **
-    naive_C_Rules.IntArray.seg heap_pos 0 n (repeat_Z (-1) n)) |--
-    naive_C_Rules.IntArray.full heap_cost 0 [] **
-    (naive_C_Rules.IntArray.undef_seg heap_cost 0 heap_capacity_2 **
-    (naive_C_Rules.IntArray.full heap_vertex 0 [] **
-    (naive_C_Rules.IntArray.undef_seg heap_vertex 0 heap_capacity_2 **
-    naive_C_Rules.IntArray.full heap_pos n (repeat_Z (-1) n))))
+  change emp |-- naive_C_Rules.IntArray.full heap_cost 0 [] **
+    naive_C_Rules.IntArray.full heap_vertex 0 []
   sep_apply_right (naive_C_Rules.IntArray.full_empty heap_cost 0).2
   sep_apply_right (naive_C_Rules.IntArray.full_empty heap_vertex 0).2
   entailer!
@@ -568,64 +564,7 @@ theorem proof_of_prim_forward_star_heap_entail_wit_17 : SimpleC.EE.LLM_bench.Alg
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_entail_wit_17
   left
   intro lf lt lw g src X from_arr to_arr weight_arr n m queue_map_empty queue_map l_first l_link l_from_new l_to_new l_weight_new l_lowcost l_visited l_edge_parent queue_map_before queue_map_2 s heap_capacity_2 chosen heap_size minIndex min out_u out_v out_wt from_new to_new weight_new first link lowcost visited edge_parent heap_pos heap_vertex heap_cost PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
-  change ((( &( "minIndex" ) )) # Int |-> (minIndex))
-  ** (naive_C_Rules.IntArray.full from_arr m lf)
-  ** (naive_C_Rules.IntArray.full to_arr m lt)
-  ** (naive_C_Rules.IntArray.full weight_arr m lw)
-  ** (naive_C_Rules.IntArray.undef_full out_u (n - 1))
-  ** (naive_C_Rules.IntArray.undef_full out_v (n - 1))
-  ** (naive_C_Rules.IntArray.undef_full out_wt (n - 1))
-  ** (naive_C_Rules.IntArray.full from_new (2 * m) l_from_new)
-  ** (naive_C_Rules.IntArray.full to_new (2 * m) l_to_new)
-  ** (naive_C_Rules.IntArray.full weight_new (2 * m) l_weight_new)
-  ** (naive_C_Rules.IntArray.missing_i first minIndex (0 : Int) n l_first)
-  ** (((first + (minIndex * sizeof(INT)))) # Int |-> (((@Znth Int) (minIndex) (l_first) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.full link (2 * m) l_link)
-  ** (naive_C_Rules.IntArray.full lowcost n l_lowcost)
-  ** (naive_C_Rules.IntArray.missing_i visited minIndex (0 : Int) n l_visited)
-  ** (((visited + (minIndex * sizeof(INT)))) # Int |-> (1))
-  ** (naive_C_Rules.IntArray.full edge_parent n l_edge_parent)
-  ** (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map_2 heap_size)
-|--
-  EX selected : Int, EX l_first_2 : (List Int), EX l_link_2 : (List Int), EX l_from_new_2 : (List Int), EX l_to_new_2 : (List Int), EX l_weight_new_2 : (List Int), EX l_lowcost_2 : (List Int), EX l_visited_2 : (List Int), EX l_edge_parent_2 : (List Int), EX l_lowcost_cur : (List Int), EX l_edge_parent_cur : (List Int), EX queue_map_before_2 : partial_map, EX queue_map_cur : partial_map, EX s_2 : St, EX s_after : St,
-  “ (2 <= n) ” &&
-  “ (n < INT_MAX) ” &&
-  “ (1 <= m) ” &&
-  “ (((2 * m) + 2) < INT_MAX) ” &&
-  “ (((4 * m) + 6) < INT_MAX) ” &&
-  “ (((2 * m) + 2) <= 100000) ” &&
-  “ (src = (0 : Int)) ” &&
-  “ (heap_capacity_2 = ((2 * m) + 2)) ” &&
-  “ (1 <= (chosen + 1)) ” &&
-  “ ((chosen + 1) <= n) ” &&
-  “ ((0 : Int) <= heap_size) ” &&
-  “ (heap_size <= heap_capacity_2) ” &&
-  “ ((0 : Int) <= selected) ” &&
-  “ (selected < n) ” &&
-  “ (prim_heap_scan_state g src (chosen + 1) s_2 s_after l_from_new_2 l_first_2 l_link_2 l_to_new_2 l_weight_new_2 l_lowcost_2 ((@replace_Znth Int) (selected) (1) (l_visited_2)) l_edge_parent_2 l_lowcost_cur l_edge_parent_cur ((@Znth Int) (minIndex) (l_first) ((0 : Int))) selected min queue_map_before_2 l_lowcost_cur l_edge_parent_cur queue_map_cur X) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lf) ((0 : Int)))) ∧ (((@Znth Int) (k) (lf) ((0 : Int))) < n))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lt) ((0 : Int)))) ∧ (((@Znth Int) (k) (lt) ((0 : Int))) < n))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((0 : Int) <= ((@Znth Int) (k) (lw) ((0 : Int)))) ∧ (((@Znth Int) (k) (lw) ((0 : Int))) < 1000000000))) ” &&
-  “ (array_graph n m lf lt lw g) ” &&
-  “ (PrimEnv g src) ” &&
-  “ (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2) ” &&
-  “ (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2) ”
-  &&  (naive_C_Rules.IntArray.full from_arr m lf)
-  ** (naive_C_Rules.IntArray.full to_arr m lt)
-  ** (naive_C_Rules.IntArray.full weight_arr m lw)
-  ** (naive_C_Rules.IntArray.undef_full out_u (n - 1))
-  ** (naive_C_Rules.IntArray.undef_full out_v (n - 1))
-  ** (naive_C_Rules.IntArray.undef_full out_wt (n - 1))
-  ** (naive_C_Rules.IntArray.full from_new (2 * m) l_from_new_2)
-  ** (naive_C_Rules.IntArray.full to_new (2 * m) l_to_new_2)
-  ** (naive_C_Rules.IntArray.full weight_new (2 * m) l_weight_new_2)
-  ** (naive_C_Rules.IntArray.full first n l_first_2)
-  ** (naive_C_Rules.IntArray.full link (2 * m) l_link_2)
-  ** (naive_C_Rules.IntArray.full lowcost n l_lowcost_cur)
-  ** (naive_C_Rules.IntArray.full visited n ((@replace_Znth Int) (selected) (1) (l_visited_2)))
-  ** (naive_C_Rules.IntArray.full edge_parent n l_edge_parent_cur)
-  ** (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map_cur heap_size)
-  ** ((( &( "minIndex" ) )) # Int |->_)
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hmerge_first : ((first + minIndex * sizeof(INT)) # Int |-> (Znth minIndex l_first 0)) **
       naive_C_Rules.IntArray.missing_i first minIndex 0 n l_first |--
       naive_C_Rules.IntArray.full first n (replace_Znth minIndex (Znth minIndex l_first 0) l_first) :=
@@ -938,73 +877,6 @@ theorem proof_of_prim_forward_star_heap_entail_wit_21_1 : SimpleC.EE.LLM_bench.A
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_entail_wit_21_1
   left
   intro lf lt lw g src X from_arr to_arr weight_arr n m queue_map_empty l_first l_link l_from_new l_to_new l_weight_new l_lowcost l_visited l_edge_parent queue_map s heap_capacity_2 chosen heap_size out_u out_v out_wt from_new to_new weight_new first link lowcost visited edge_parent heap_pos heap_vertex heap_cost PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
-  change ((( &( "chosen" ) )) # Int |-> (chosen))
-  ** (naive_C_Rules.IntArray.full from_arr m lf)
-  ** (naive_C_Rules.IntArray.full to_arr m lt)
-  ** (naive_C_Rules.IntArray.full weight_arr m lw)
-  ** (naive_C_Rules.IntArray.undef_full out_u (n - 1))
-  ** (naive_C_Rules.IntArray.undef_full out_v (n - 1))
-  ** (naive_C_Rules.IntArray.undef_full out_wt (n - 1))
-  ** (naive_C_Rules.IntArray.full from_new (2 * m) l_from_new)
-  ** (naive_C_Rules.IntArray.full to_new (2 * m) l_to_new)
-  ** (naive_C_Rules.IntArray.full weight_new (2 * m) l_weight_new)
-  ** (naive_C_Rules.IntArray.full first n l_first)
-  ** (naive_C_Rules.IntArray.full link (2 * m) l_link)
-  ** (naive_C_Rules.IntArray.full lowcost n l_lowcost)
-  ** (naive_C_Rules.IntArray.full visited n l_visited)
-  ** (naive_C_Rules.IntArray.full edge_parent n l_edge_parent)
-  ** (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map heap_size)
-|--
-  EX l_first_2 : (List Int), EX l_link_2 : (List Int), EX l_from_new_2 : (List Int), EX l_to_new_2 : (List Int), EX l_weight_new_2 : (List Int), EX l_lowcost_2 : (List Int), EX l_visited_2 : (List Int), EX l_edge_parent_2 : (List Int), EX l_out_u : (List Int), EX l_out_v : (List Int), EX l_out_wt : (List Int), EX queue_map_2 : partial_map, EX s_2 : St, EX rg : G,
-  “ (2 <= n) ” &&
-  “ (n < INT_MAX) ” &&
-  “ (1 <= m) ” &&
-  “ (((2 * m) + 2) < INT_MAX) ” &&
-  “ (((4 * m) + 6) < INT_MAX) ” &&
-  “ (((2 * m) + 2) <= 100000) ” &&
-  “ (src = (0 : Int)) ” &&
-  “ (heap_capacity_2 = ((2 * m) + 2)) ” &&
-  “ (1 <= 1) ” &&
-  “ (1 <= n) ” &&
-  “ ((0 : Int) <= (n - 1)) ” &&
-  “ ((0 : Int) = (1 - 1)) ” &&
-  “ forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n))) ” &&
-  “ forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n))) ” &&
-  “ forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000))) ” &&
-  “ (array_graph n m lf lt lw g) ” &&
-  “ (PrimEnv g src) ” &&
-  “ (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2) ” &&
-  “ (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2) ” &&
-  “ (prim_heap_done_state g src s_2 l_lowcost_2 l_visited_2 l_edge_parent_2 queue_map_2 X) ” &&
-  “ (growing_subgraph_state g s_2) ” &&
-  “ (visited_matches_state g s_2 l_visited_2) ” &&
-  “ ((state_vertex_count (s_2)) = n) ” &&
-  “ (selected_edges_match_state g src s_2 l_edge_parent_2) ” &&
-  “ (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000) ” &&
-  “ (prim_state_graph_matches rg s_2) ” &&
-  “ (prim_result_graph_matches_array_prefix n (0 : Int) l_out_u l_out_v l_out_wt g rg l_edge_parent_2 l_from_new_2 l_to_new_2 l_weight_new_2) ” &&
-  “ forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent_2) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent_2) ((0 : Int))) < (2 * m)))) ” &&
-  “ ((1 < n) -> (((0 : Int) <= ((@Znth Int) (1) (l_edge_parent_2) ((0 : Int)))) ∧ (((@Znth Int) (1) (l_edge_parent_2) ((0 : Int))) < (2 * m)))) ” &&
-  “ ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X) ”
-  &&  ((( &( "chosen" ) )) # Int |-> (n))
-  ** (naive_C_Rules.IntArray.full from_arr m lf)
-  ** (naive_C_Rules.IntArray.full to_arr m lt)
-  ** (naive_C_Rules.IntArray.full weight_arr m lw)
-  ** (naive_C_Rules.IntArray.seg out_u (0 : Int) (0 : Int) l_out_u)
-  ** (naive_C_Rules.IntArray.undef_seg out_u (0 : Int) (n - 1))
-  ** (naive_C_Rules.IntArray.seg out_v (0 : Int) (0 : Int) l_out_v)
-  ** (naive_C_Rules.IntArray.undef_seg out_v (0 : Int) (n - 1))
-  ** (naive_C_Rules.IntArray.seg out_wt (0 : Int) (0 : Int) l_out_wt)
-  ** (naive_C_Rules.IntArray.undef_seg out_wt (0 : Int) (n - 1))
-  ** (naive_C_Rules.IntArray.full from_new (2 * m) l_from_new_2)
-  ** (naive_C_Rules.IntArray.full to_new (2 * m) l_to_new_2)
-  ** (naive_C_Rules.IntArray.full weight_new (2 * m) l_weight_new_2)
-  ** (naive_C_Rules.IntArray.full first n l_first_2)
-  ** (naive_C_Rules.IntArray.full link (2 * m) l_link_2)
-  ** (naive_C_Rules.IntArray.full lowcost n l_lowcost_2)
-  ** (naive_C_Rules.IntArray.full visited n l_visited_2)
-  ** (naive_C_Rules.IntArray.full edge_parent n l_edge_parent_2)
-  ** (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map_2 heap_size)
   have hi : chosen = n := by omega
   subst chosen
   sep_apply (keep_array_length lowcost n l_lowcost)
@@ -1037,73 +909,6 @@ theorem proof_of_prim_forward_star_heap_entail_wit_21_2 : SimpleC.EE.LLM_bench.A
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_entail_wit_21_2
   left
   intro lf lt lw g src X from_arr to_arr weight_arr n m queue_map_empty l_first l_link l_from_new l_to_new l_weight_new l_lowcost l_visited l_edge_parent queue_map s heap_capacity_2 chosen heap_size out_u out_v out_wt from_new to_new weight_new first link lowcost visited edge_parent heap_pos heap_vertex heap_cost PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
-  change ((( &( "chosen" ) )) # Int |-> (chosen))
-  ** (naive_C_Rules.IntArray.full from_arr m lf)
-  ** (naive_C_Rules.IntArray.full to_arr m lt)
-  ** (naive_C_Rules.IntArray.full weight_arr m lw)
-  ** (naive_C_Rules.IntArray.undef_full out_u (n - 1))
-  ** (naive_C_Rules.IntArray.undef_full out_v (n - 1))
-  ** (naive_C_Rules.IntArray.undef_full out_wt (n - 1))
-  ** (naive_C_Rules.IntArray.full from_new (2 * m) l_from_new)
-  ** (naive_C_Rules.IntArray.full to_new (2 * m) l_to_new)
-  ** (naive_C_Rules.IntArray.full weight_new (2 * m) l_weight_new)
-  ** (naive_C_Rules.IntArray.full first n l_first)
-  ** (naive_C_Rules.IntArray.full link (2 * m) l_link)
-  ** (naive_C_Rules.IntArray.full lowcost n l_lowcost)
-  ** (naive_C_Rules.IntArray.full visited n l_visited)
-  ** (naive_C_Rules.IntArray.full edge_parent n l_edge_parent)
-  ** (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map heap_size)
-|--
-  EX l_first_2 : (List Int), EX l_link_2 : (List Int), EX l_from_new_2 : (List Int), EX l_to_new_2 : (List Int), EX l_weight_new_2 : (List Int), EX l_lowcost_2 : (List Int), EX l_visited_2 : (List Int), EX l_edge_parent_2 : (List Int), EX l_out_u : (List Int), EX l_out_v : (List Int), EX l_out_wt : (List Int), EX queue_map_2 : partial_map, EX s_2 : St, EX rg : G,
-  “ (2 <= n) ” &&
-  “ (n < INT_MAX) ” &&
-  “ (1 <= m) ” &&
-  “ (((2 * m) + 2) < INT_MAX) ” &&
-  “ (((4 * m) + 6) < INT_MAX) ” &&
-  “ (((2 * m) + 2) <= 100000) ” &&
-  “ (src = (0 : Int)) ” &&
-  “ (heap_capacity_2 = ((2 * m) + 2)) ” &&
-  “ (1 <= 1) ” &&
-  “ (1 <= n) ” &&
-  “ ((0 : Int) <= (n - 1)) ” &&
-  “ ((0 : Int) = (1 - 1)) ” &&
-  “ forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lf) ((0 : Int)))) ∧ (((@Znth Int) (a) (lf) ((0 : Int))) < n))) ” &&
-  “ forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lt) ((0 : Int)))) ∧ (((@Znth Int) (a) (lt) ((0 : Int))) < n))) ” &&
-  “ forall (a : Int), ((((0 : Int) <= a) ∧ (a < m)) -> (((0 : Int) <= ((@Znth Int) (a) (lw) ((0 : Int)))) ∧ (((@Znth Int) (a) (lw) ((0 : Int))) < 1000000000))) ” &&
-  “ (array_graph n m lf lt lw g) ” &&
-  “ (PrimEnv g src) ” &&
-  “ (directed_array_graph g l_from_new_2 l_to_new_2 l_weight_new_2) ” &&
-  “ (first_link_matches_vertex_directed_edges g l_from_new_2 l_first_2 l_link_2) ” &&
-  “ (prim_heap_done_state g src s_2 l_lowcost_2 l_visited_2 l_edge_parent_2 queue_map_2 X) ” &&
-  “ (growing_subgraph_state g s_2) ” &&
-  “ (visited_matches_state g s_2 l_visited_2) ” &&
-  “ ((state_vertex_count (s_2)) = n) ” &&
-  “ (selected_edges_match_state g src s_2 l_edge_parent_2) ” &&
-  “ (lowcost_parent_match g s_2 l_lowcost_2 l_edge_parent_2 1000000000) ” &&
-  “ (prim_state_graph_matches rg s_2) ” &&
-  “ (prim_result_graph_matches_array_prefix n (0 : Int) l_out_u l_out_v l_out_wt g rg l_edge_parent_2 l_from_new_2 l_to_new_2 l_weight_new_2) ” &&
-  “ forall (v : Int), (((1 <= v) ∧ (v < n)) -> (((0 : Int) <= ((@Znth Int) (v) (l_edge_parent_2) ((0 : Int)))) ∧ (((@Znth Int) (v) (l_edge_parent_2) ((0 : Int))) < (2 * m)))) ” &&
-  “ ((1 < n) -> (((0 : Int) <= ((@Znth Int) (1) (l_edge_parent_2) ((0 : Int)))) ∧ (((@Znth Int) (1) (l_edge_parent_2) ((0 : Int))) < (2 * m)))) ” &&
-  “ ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_2)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X) ”
-  &&  ((( &( "chosen" ) )) # Int |-> (n))
-  ** (naive_C_Rules.IntArray.full from_arr m lf)
-  ** (naive_C_Rules.IntArray.full to_arr m lt)
-  ** (naive_C_Rules.IntArray.full weight_arr m lw)
-  ** (naive_C_Rules.IntArray.seg out_u (0 : Int) (0 : Int) l_out_u)
-  ** (naive_C_Rules.IntArray.undef_seg out_u (0 : Int) (n - 1))
-  ** (naive_C_Rules.IntArray.seg out_v (0 : Int) (0 : Int) l_out_v)
-  ** (naive_C_Rules.IntArray.undef_seg out_v (0 : Int) (n - 1))
-  ** (naive_C_Rules.IntArray.seg out_wt (0 : Int) (0 : Int) l_out_wt)
-  ** (naive_C_Rules.IntArray.undef_seg out_wt (0 : Int) (n - 1))
-  ** (naive_C_Rules.IntArray.full from_new (2 * m) l_from_new_2)
-  ** (naive_C_Rules.IntArray.full to_new (2 * m) l_to_new_2)
-  ** (naive_C_Rules.IntArray.full weight_new (2 * m) l_weight_new_2)
-  ** (naive_C_Rules.IntArray.full first n l_first_2)
-  ** (naive_C_Rules.IntArray.full link (2 * m) l_link_2)
-  ** (naive_C_Rules.IntArray.full lowcost n l_lowcost_2)
-  ** (naive_C_Rules.IntArray.full visited n l_visited_2)
-  ** (naive_C_Rules.IntArray.full edge_parent n l_edge_parent_2)
-  ** (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map_2 heap_size)
   have hi : chosen = n := by omega
   subst chosen
   sep_apply (keep_array_length lowcost n l_lowcost)
@@ -1234,147 +1039,22 @@ theorem proof_of_prim_forward_star_heap_partial_solve_wit_38_pure : SimpleC.EE.L
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_partial_solve_wit_38_pure
   right
   intro lf lt lw g src X from_arr to_arr weight_arr n m queue_map_empty l_first l_link l_from_new l_to_new l_weight_new queue_map_initial heap_capacity_2 heap_size out_u out_v out_wt from_new to_new weight_new first link lowcost visited edge_parent heap_pos heap_vertex heap_cost PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  change ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "heap_capacity" ) )) # Int |-> (heap_capacity_2))
-  ** ((( &( "heap_size" ) )) # Int |-> (heap_size))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** (naive_C_Rules.IntArray.full from_arr m lf)
-  ** (naive_C_Rules.IntArray.full to_arr m lt)
-  ** (naive_C_Rules.IntArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (naive_C_Rules.IntArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (naive_C_Rules.IntArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (naive_C_Rules.IntArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (naive_C_Rules.IntArray.full from_new (2 * m) l_from_new)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (naive_C_Rules.IntArray.full to_new (2 * m) l_to_new)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (naive_C_Rules.IntArray.full weight_new (2 * m) l_weight_new)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (naive_C_Rules.IntArray.full first n l_first)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (naive_C_Rules.IntArray.full link (2 * m) l_link)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (naive_C_Rules.IntArray.full lowcost n ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (naive_C_Rules.IntArray.full visited n ((@repeat_Z Int) ((0 : Int)) (n)))
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (naive_C_Rules.IntArray.full edge_parent n ((@repeat_Z Int) ((-1)) (n)))
-  ** ((( &( "heap_pos" ) )) # Ptr |-> (heap_pos))
-  ** ((( &( "heap_vertex" ) )) # Ptr |-> (heap_vertex))
-  ** ((( &( "heap_cost" ) )) # Ptr |-> (heap_cost))
-  ** (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map_empty heap_size)
-|--
-  “ (((2 * m) + 2) <= heap_capacity) ”
-  unfold heap_capacity
-  entailer!
+  intro _ _
+  exact PreH14
 
 
 theorem proof_of_prim_forward_star_heap_partial_solve_wit_39_pure : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_partial_solve_wit_39_pure := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_partial_solve_wit_39_pure
   right
   intro lf lt lw g src X from_arr to_arr weight_arr n m queue_map_empty queue_map l_first l_link l_from_new l_to_new l_weight_new l_lowcost l_visited l_edge_parent s heap_capacity_2 chosen heap_size out_u out_v out_wt from_new to_new weight_new first link lowcost visited edge_parent heap_pos heap_vertex heap_cost PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33
-  change ((( &( "min" ) )) # Int |->_)
-  ** ((( &( "minIndex" ) )) # Int |->_)
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "heap_capacity" ) )) # Int |-> (heap_capacity_2))
-  ** ((( &( "chosen" ) )) # Int |-> (chosen))
-  ** ((( &( "heap_size" ) )) # Int |-> (heap_size))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** (naive_C_Rules.IntArray.full from_arr m lf)
-  ** (naive_C_Rules.IntArray.full to_arr m lt)
-  ** (naive_C_Rules.IntArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (naive_C_Rules.IntArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (naive_C_Rules.IntArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (naive_C_Rules.IntArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (naive_C_Rules.IntArray.full from_new (2 * m) l_from_new)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** (naive_C_Rules.IntArray.full to_new (2 * m) l_to_new)
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** (naive_C_Rules.IntArray.full weight_new (2 * m) l_weight_new)
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (naive_C_Rules.IntArray.full first n l_first)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (naive_C_Rules.IntArray.full link (2 * m) l_link)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** (naive_C_Rules.IntArray.full lowcost n l_lowcost)
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** (naive_C_Rules.IntArray.full visited n l_visited)
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** (naive_C_Rules.IntArray.full edge_parent n l_edge_parent)
-  ** ((( &( "heap_pos" ) )) # Ptr |-> (heap_pos))
-  ** ((( &( "heap_vertex" ) )) # Ptr |-> (heap_vertex))
-  ** ((( &( "heap_cost" ) )) # Ptr |-> (heap_cost))
-  ** (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map heap_size)
-|--
-  “ (((2 * m) + 2) <= heap_capacity) ”
-  unfold heap_capacity
-  entailer!
+  intro _ _
+  exact PreH18
 
 
 theorem proof_of_prim_forward_star_heap_partial_solve_wit_46_pure : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_partial_solve_wit_46_pure := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_partial_solve_wit_46_pure
   right
   intro lf lt lw g src X from_arr to_arr weight_arr n m queue_map_empty queue_map queue_map_cur current_edge selected l_first l_link l_from_new l_to_new l_weight_new l_lowcost l_visited l_edge_parent l_lowcost_cur l_edge_parent_cur queue_map_before s s_after heap_capacity_2 chosen heap_size min out_u out_v out_wt from_new to_new weight_new first link lowcost visited edge_parent heap_pos heap_vertex heap_cost PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47
-  change (naive_C_Rules.IntArray.full edge_parent n ((@replace_Znth Int) ((Znth current_edge l_to_new (0 : Int))) (current_edge) (l_edge_parent_cur)))
-  ** (naive_C_Rules.IntArray.full lowcost n ((@replace_Znth Int) ((Znth current_edge l_to_new (0 : Int))) ((Znth current_edge l_weight_new (0 : Int))) (l_lowcost_cur)))
-  ** (naive_C_Rules.IntArray.full visited n ((@replace_Znth Int) (selected) (1) (l_visited)))
-  ** (naive_C_Rules.IntArray.full weight_new (2 * m) l_weight_new)
-  ** ((( &( "edge_weight" ) )) # Int |-> ((Znth current_edge l_weight_new (0 : Int))))
-  ** (naive_C_Rules.IntArray.full to_new (2 * m) l_to_new)
-  ** ((( &( "to_node" ) )) # Int |-> ((Znth current_edge l_to_new (0 : Int))))
-  ** ((( &( "n" ) )) # Int |-> (n))
-  ** ((( &( "m" ) )) # Int |-> (m))
-  ** ((( &( "heap_capacity" ) )) # Int |-> (heap_capacity_2))
-  ** ((( &( "chosen" ) )) # Int |-> (chosen))
-  ** ((( &( "heap_size" ) )) # Int |-> (heap_size))
-  ** ((( &( "cur_edge" ) )) # Int |-> (current_edge))
-  ** ((( &( "from_arr" ) )) # Ptr |-> (from_arr))
-  ** ((( &( "to_arr" ) )) # Ptr |-> (to_arr))
-  ** ((( &( "weight_arr" ) )) # Ptr |-> (weight_arr))
-  ** ((( &( "min" ) )) # Int |-> (min))
-  ** (naive_C_Rules.IntArray.full from_arr m lf)
-  ** (naive_C_Rules.IntArray.full to_arr m lt)
-  ** (naive_C_Rules.IntArray.full weight_arr m lw)
-  ** ((( &( "out_u" ) )) # Ptr |-> (out_u))
-  ** (naive_C_Rules.IntArray.undef_full out_u (n - 1))
-  ** ((( &( "out_v" ) )) # Ptr |-> (out_v))
-  ** (naive_C_Rules.IntArray.undef_full out_v (n - 1))
-  ** ((( &( "out_wt" ) )) # Ptr |-> (out_wt))
-  ** (naive_C_Rules.IntArray.undef_full out_wt (n - 1))
-  ** ((( &( "from_new" ) )) # Ptr |-> (from_new))
-  ** (naive_C_Rules.IntArray.full from_new (2 * m) l_from_new)
-  ** ((( &( "to_new" ) )) # Ptr |-> (to_new))
-  ** ((( &( "weight_new" ) )) # Ptr |-> (weight_new))
-  ** ((( &( "first" ) )) # Ptr |-> (first))
-  ** (naive_C_Rules.IntArray.full first n l_first)
-  ** ((( &( "link" ) )) # Ptr |-> (link))
-  ** (naive_C_Rules.IntArray.full link (2 * m) l_link)
-  ** ((( &( "lowcost" ) )) # Ptr |-> (lowcost))
-  ** ((( &( "visited" ) )) # Ptr |-> (visited))
-  ** ((( &( "edge_parent" ) )) # Ptr |-> (edge_parent))
-  ** ((( &( "heap_pos" ) )) # Ptr |-> (heap_pos))
-  ** ((( &( "heap_vertex" ) )) # Ptr |-> (heap_vertex))
-  ** ((( &( "heap_cost" ) )) # Ptr |-> (heap_cost))
-  ** (store_heap heap_cost heap_vertex heap_pos n heap_capacity_2 queue_map_cur heap_size)
-  ** ((( &( "minIndex" ) )) # Int |->_)
-|--
-  “ (heap_size < ((2 * m) + 2)) ” &&
-  “ (((2 * m) + 2) <= heap_capacity) ” &&
-  “ (partial_map_update_or_add_pre queue_map_cur (Znth current_edge l_to_new (0 : Int)) (Znth current_edge l_weight_new (0 : Int))) ”
   sep_apply (keep_heap_bound heap_cost heap_vertex heap_pos n heap_capacity_2 heap_size queue_map_cur)
   pureIntros
   have hn := connected_array_graph_vertex_count_le_twice_edges PreH44 PreH45.prim_connected (by omega)
@@ -1412,5 +1092,11 @@ theorem proof_of_prim_forward_star_heap_low_level_spec_entail_high_level_spec : 
   Exists lfirst llink llow lvis ledge retu retv retwt
   entailer!
 
+
+theorem proof_of_prim_forward_star_heap_safety_wit_105 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_105 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_prim_forward_star_heap_safety_wit_107 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_goal.prim_forward_star_heap_safety_wit_107 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
 
 end SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_proof_manual

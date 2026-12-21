@@ -2,6 +2,8 @@ import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P027_1800D_remove_two_le
 import AUXLib.MonotonicList
 set_option maxHeartbeats 200000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P027_1800D_remove_two_letters_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P027_1800D_remove_two_letters_lib
 

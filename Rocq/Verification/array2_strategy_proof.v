@@ -16,13 +16,13 @@ Proof.
   - rewrite (Znth_indep rows i inhabitant nil) by lia.
     sep_apply_l_atomic
       (IntArray.full_split_to_missing_i
-        (p + i * m * sizeof_front_end_type FET_int)
+        (p + i * m * sizeof(INT))
         j m (Znth i rows nil) 0).
     + dump_pre_spatial.
       lia.
     + cancel (IntArray2.missing_i p i 0 n m rows).
       cancel (IntArray.missing_i
-        (p + i * m * sizeof_front_end_type FET_int)
+        (p + i * m * sizeof(INT))
         j 0 m (Znth i rows nil)).
       Intros_r v.
       apply_sepcon_adjoint.

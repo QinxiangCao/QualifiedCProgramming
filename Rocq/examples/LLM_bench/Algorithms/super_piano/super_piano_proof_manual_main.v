@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_c_program.
+#[local] Existing Instance super_piano_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.super_piano Require Import super_piano_goal.
 From SimpleC.EE.LLM_bench.Algorithms.super_piano Require Import super_piano_proof_auto.
@@ -137,7 +139,7 @@ Proof.
     remember 1700017 as sparse_capacity eqn:Hsparse_capacity in *.
     remember 200000 as heap_capacity eqn:Hheap_capacity in *.
     clear Hprefix_capacity Hsparse_capacity Hheap_capacity.
-    simpl. rewrite !Z.add_0_r.
+    simpl.
     sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&( "prefix" )) (n+1) prefix_capacity ltac:(lia)).
     sep_apply_l_atomic (IntArray.undef_seg_to_undef_full (&( "prefix" )) 0 (n+1)).
     sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&( "st" )) ((n+1)*17) sparse_capacity ltac:(lia)).
@@ -152,7 +154,7 @@ Proof.
     sep_apply_l_atomic (IntArray.undef_seg_to_undef_full (&( "heap_hi" )) 0 (n+k+1)).
     sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&( "heap_best" )) (n+k+1) heap_capacity ltac:(lia)).
     sep_apply_l_atomic (IntArray.undef_seg_to_undef_full (&( "heap_best" )) 0 (n+k+1)).
-    simpl. rewrite !Z.add_0_r, !Z.sub_0_r. piano_cancel.
+    simpl. rewrite !Z.sub_0_r. piano_cancel.
   - LLM_pre_process ltac:(lia || nia || int_auto).
 Qed.
 
@@ -481,7 +483,7 @@ Proof.
     remember 1700017 as sparse_capacity eqn:Hsparse_capacity in *.
     remember 200000 as heap_capacity eqn:Hheap_capacity in *.
     clear Hprefix_capacity Hsparse_capacity Hheap_capacity.
-    simpl. rewrite !Z.add_0_r.
+    rewrite !Z.mul_0_l, !Z.add_0_r.
     sep_apply_l_atomic (IntArray.full_to_undef_full (&( "prefix" )) (n+1) ps).
     sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "prefix" )) (n+1)).
     sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "prefix" )) 0 (n+1) prefix_capacity ltac:(lia)).
@@ -503,7 +505,7 @@ Proof.
     sep_apply_l_atomic (IntArray.full_to_undef_full (&( "heap_best" )) heap_cap bests).
     sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "heap_best" )) heap_cap).
     sep_apply_l_atomic (IntArray.undef_seg_merge_to_undef_full (&( "heap_best" )) 0 heap_cap heap_capacity ltac:(lia)).
-    simpl. rewrite !Z.add_0_r, !Z.sub_0_r. piano_cancel.
+    simpl. rewrite !Z.sub_0_r. piano_cancel.
   - piano_split_pures; dump_pre_spatial; try assumption; try lia.
     assert (t = k) by lia. subst t.
     eapply frontier_state_complete_implies_answer. eassumption.

@@ -1,123 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.QCP_demos_tutorial.pos_int_pair_lib.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_c_program.
 From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_strategy_goal.
 From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_strategy_proof.
-
-Module Specs.
-Module swap2.
-Definition default : naive_C_Rules.Spec ([ * struct "int_pair"], void)%ctype :=
-  fun F =>
-ALL (x: Z),
-ALL (y: Z),
-HoareFun ([ * struct "int_pair"], void)%ctype
-  (fun p =>
-  ((store_pos_int_pair p x y )))
-  (fun p (_ : unit) =>
-  ((store_pos_int_pair p y x )))
-  F.
-End swap2.
-Module swap.
-Definition default : naive_C_Rules.Spec ([ * struct "int_pair"], void)%ctype :=
-  fun F =>
-ALL (x: Z),
-ALL (y: Z),
-HoareFun ([ * struct "int_pair"], void)%ctype
-  (fun p =>
-  ((store_pos_int_pair p x y )))
-  (fun p (_ : unit) =>
-  ((store_pos_int_pair p y x )))
-  F.
-End swap.
-Module slow_sub.
-Definition default : naive_C_Rules.Spec ([ * struct "int_pair"], void)%ctype :=
-  fun F =>
-ALL (x: Z),
-ALL (y: Z),
-HoareFun ([ * struct "int_pair"], void)%ctype
-  (fun p =>
-  (“ (x >= y) ”
-  &&  (store_pos_int_pair p x y )))
-  (fun p (_ : unit) =>
-  ((store_pos_int_pair p (x - y ) 0 )))
-  F.
-End slow_sub.
-Module getx.
-Definition default : naive_C_Rules.Spec ([ * struct "int_pair"], i32)%ctype :=
-  fun F =>
-ALL (x: Z),
-ALL (y: Z),
-HoareFun ([ * struct "int_pair"], i32)%ctype
-  (fun p =>
-  ((store_pos_int_pair p x y )))
-  (fun p retval =>
-  (“ (retval >= 0) ”
-  &&  (store_pos_int_pair p x y )))
-  F.
-End getx.
-Module diffx2.
-Definition default : naive_C_Rules.Spec ([ * struct "int_pair";  * struct "int_pair"], i32)%ctype :=
-  fun F =>
-ALL (px: Z),
-ALL (py: Z),
-ALL (qx: Z),
-ALL (qy: Z),
-HoareFun ([ * struct "int_pair";  * struct "int_pair"], i32)%ctype
-  (fun '((_ as p), (_ as q)) =>
-  ((store_pos_int_pair p px py )
-  **  (store_pos_int_pair q qx qy )))
-  (fun '((_ as p), (_ as q)) retval =>
-  (“ (retval = (px - qx )) ”
-  &&  (store_pos_int_pair p px py )
-  **  (store_pos_int_pair q qx qy )))
-  F.
-End diffx2.
-Module diffx1.
-Definition default : naive_C_Rules.Spec ([ * struct "int_pair";  * struct "int_pair"], i32)%ctype :=
-  fun F =>
-ALL (px: Z),
-ALL (py: Z),
-ALL (qx: Z),
-ALL (qy: Z),
-HoareFun ([ * struct "int_pair";  * struct "int_pair"], i32)%ctype
-  (fun '((_ as p), (_ as q)) =>
-  ((store_pos_int_pair p px py )
-  **  (store_pos_int_pair q qx qy )))
-  (fun '((_ as p), (_ as q)) retval =>
-  (“ (retval = (px - qx )) ”
-  &&  (store_pos_int_pair p px py )
-  **  (store_pos_int_pair q qx qy )))
-  F.
-End diffx1.
-End Specs.
-
-Module FnPtrSpec.
-Module swap2.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "swap2" ) ) Specs.swap2.default.
-End swap2.
-Module swap.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "swap" ) ) Specs.swap.default.
-End swap.
-Module slow_sub.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "slow_sub" ) ) Specs.slow_sub.default.
-End slow_sub.
-Module getx.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "getx" ) ) Specs.getx.default.
-End getx.
-Module diffx2.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "diffx2" ) ) Specs.diffx2.default.
-End diffx2.
-Module diffx1.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "diffx1" ) ) Specs.diffx1.default.
-End diffx1.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_c_program_spec.
+Import pos_int_pair_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_tutorial.pos_int_pair_lib.
+Local Open Scope sac_scope.
 
 (*----- Function diffx1 -----*)
 
@@ -177,7 +66,7 @@ forall (px: Z) (py: Z) (qx: Z) (qy: Z) (p: Z) (q: Z)  (PreH1 : (qy <= INT_MAX)) 
   &&  “ (py >= 0) ”
   &&  “ (qx >= 0) ”
   &&  “ (px >= 0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> px)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |-> px)
   **  (store_pos_int_pair_y_only p px py )
   **  (store_pos_int_pair q qx qy )
 .
@@ -195,7 +84,7 @@ forall (px: Z) (py: Z) (qx: Z) (qy: Z) (p: Z) (q: Z)  (PreH1 : (qy <= INT_MAX)) 
   &&  “ (py >= 0) ”
   &&  “ (qx >= 0) ”
   &&  “ (px >= 0) ”
-  &&  ((&((q)  # "int_pair" ->ₛ "a")) # Int  |-> qx)
+  &&  ((&(((RE_const (q) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |-> qx)
   **  (store_pos_int_pair_y_only q qx qy )
   **  (store_pos_int_pair p px py )
 .
@@ -250,7 +139,7 @@ forall (px: Z) (py: Z) (qx: Z) (qy: Z) (p: Z) (q: Z)  (PreH1 : (px >= 0)) (PreH2
   &&  “ (qx >= 0) ”
   &&  “ (px <= INT_MAX) ”
   &&  “ (qx <= INT_MAX) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> px)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |-> px)
   **  (store_pos_int_pair_y_only p px py )
   **  (store_pos_int_pair q qx qy )
 .
@@ -264,7 +153,7 @@ forall (px: Z) (py: Z) (qx: Z) (qy: Z) (p: Z) (q: Z)  (PreH1 : (px >= 0)) (PreH2
   &&  “ (qx >= 0) ”
   &&  “ (px <= INT_MAX) ”
   &&  “ (qx <= INT_MAX) ”
-  &&  ((&((q)  # "int_pair" ->ₛ "a")) # Int  |-> qx)
+  &&  ((&(((RE_const (q) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |-> qx)
   **  (store_pos_int_pair_y_only q qx qy )
   **  (store_pos_int_pair p px py )
 .
@@ -283,7 +172,7 @@ Definition getx_partial_solve_wit_1 :=
 forall (x: Z) (y: Z) (p: Z) ,
   (store_pos_int_pair p x y )
 |--
-  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> x)
+  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |-> x)
   **  (store_pos_int_pair_y_only p x y )
 .
 
@@ -444,7 +333,7 @@ forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (x >= y)) (PreH2 : (x0 >= 
   &&  “ (y0 >= 0) ”
   &&  “ ((x - x0 ) = (y - y0 )) ”
   &&  “ (x >= x0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y0)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "b")) # Int  |-> y0)
   **  (store_pos_int_pair_x_only p x0 y0 )
 .
 
@@ -458,7 +347,7 @@ forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= 
   &&  “ (y0 >= 0) ”
   &&  “ ((x - x0 ) = (y - y0 )) ”
   &&  “ (x >= x0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> x0)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |-> x0)
   **  (store_pos_int_pair_y_only p x0 y0 )
 .
 
@@ -472,7 +361,7 @@ forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= 
   &&  “ (y0 >= 0) ”
   &&  “ ((x - x0 ) = (y - y0 )) ”
   &&  “ (x >= x0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |->_)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |->_)
   **  (store_pos_int_pair_y_only p x0 y0 )
 .
 
@@ -486,7 +375,7 @@ forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= 
   &&  “ (y0 >= 0) ”
   &&  “ ((x - x0 ) = (y - y0 )) ”
   &&  “ (x >= x0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y0)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "b")) # Int  |-> y0)
   **  (store_pos_int_pair_x_only p (x0 - 1 ) y0 )
 .
 
@@ -500,7 +389,7 @@ forall (x: Z) (y: Z) (p: Z) (x0: Z) (y0: Z)  (PreH1 : (y0 <> 0)) (PreH2 : (x >= 
   &&  “ (y0 >= 0) ”
   &&  “ ((x - x0 ) = (y - y0 )) ”
   &&  “ (x >= x0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |->_)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "b")) # Int  |->_)
   **  (store_pos_int_pair_x_only p (x0 - 1 ) y0 )
 .
 
@@ -513,16 +402,16 @@ forall (x: Z) (y: Z) (p: Z) ,
 |--
   “ (y >= 0) ”
   &&  “ (x >= 0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y)
-  **  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> x)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "b")) # Int  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |-> x)
   **  ((( &( "p" ) )) # Ptr  |-> p)
 .
 
 Definition swap_entail_wit_2 :=
 forall (x: Z) (y: Z) (p: Z)  (PreH1 : (y >= 0)) (PreH2 : (x >= 0)),
   ((( &( "temp" ) )) # Int  |-> x)
-  **  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> x)
-  **  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "b")) # Int  |-> x)
+  **  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |-> y)
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (y >= 0) ”
@@ -565,7 +454,7 @@ forall (x: Z) (y: Z) (p: Z)  (PreH1 : (x >= 0)) (PreH2 : (y >= 0)),
 |--
   “ (x >= 0) ”
   &&  “ (y >= 0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |-> x)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |-> x)
   **  (store_pos_int_pair_y_only p x y )
 .
 
@@ -575,7 +464,7 @@ forall (x: Z) (y: Z) (p: Z)  (PreH1 : (x >= 0)) (PreH2 : (y >= 0)),
 |--
   “ (x >= 0) ”
   &&  “ (y >= 0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |-> y)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "b")) # Int  |-> y)
   **  (store_pos_int_pair_x_only p x y )
 .
 
@@ -585,7 +474,7 @@ forall (x: Z) (y: Z) (p: Z)  (PreH1 : (x >= 0)) (PreH2 : (y >= 0)),
 |--
   “ (x >= 0) ”
   &&  “ (y >= 0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "a")) # Int  |->_)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "a")) # Int  |->_)
   **  (store_pos_int_pair_y_only p x y )
 .
 
@@ -595,7 +484,7 @@ forall (x: Z) (y: Z) (p: Z)  (PreH1 : (x >= 0)) (PreH2 : (y >= 0)),
 |--
   “ (x >= 0) ”
   &&  “ (y >= 0) ”
-  &&  ((&((p)  # "int_pair" ->ₛ "b")) # Int  |->_)
+  &&  ((&(((RE_const (p) (FET_struct "int_pair"))) ->ₛ "b")) # Int  |->_)
   **  (store_pos_int_pair_x_only p y y )
 .
 

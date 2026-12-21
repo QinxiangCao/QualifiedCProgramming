@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.Floyd Require Import Floyd_adjacency_matrix_ptr_c_program.
+#[local] Existing Instance Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.Floyd Require Import Floyd_adjacency_matrix_ptr_goal.
 From SimpleC.EE.LLM_bench.Algorithms.Floyd Require Import Floyd_adjacency_matrix_ptr_proof_auto.
 Import naive_C_Rules.
@@ -154,10 +156,12 @@ Proof.
   - sep_apply_r_atomic (GraphMatrixPtr.store_graph_intro 10 matrix_rows_model dist dist_j PreH1).
     pose proof (IntPtrArray2.missing_i_merge_to_full dist k 10 row_k_ptr dist_j
       (Znth k dist_j inhabitant) ltac:(lia)) as Hmerge.
-    rewrite replace_Znth_Znth in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
+    rewrite replace_Znth_Znth in Hmerge by
+      (unfold matrix_shape, FloydGraph.matrix_shape, FloydGraph.max_vertices in PreH23; lia).
     change IntPtrArray2.ElemArray.full with IntArray.full in Hmerge.
-    sep_apply_l_atomic Hmerge.
+    sep_apply_r_atomic Hmerge.
+    cancel (IntArray.full row_k_ptr (Zlength (Znth k dist_j inhabitant))
+      (Znth k dist_j inhabitant)).
     cancel.
   - split_pures; dump_pre_spatial; auto; try lia.
 Qed.
@@ -170,21 +174,22 @@ Proof.
     (Zlength (Znth i dist_j (@inhabitant _ H0)))
     (Znth k (Znth i dist_j (@inhabitant _ H0)) 0)
     (Znth i dist_j (@inhabitant _ H0)) ltac:(lia)) as Hcell.
-  unfold StoreIntAsElement.storeA in Hcell.
   sep_apply_l_atomic Hcell.
   rewrite replace_Znth_Znth by lia.
   pose proof (IntPtrArray2.missing_i_merge_to_full
     dist i 10 row_ptr dist_j (Znth i dist_j (@inhabitant _ H0)) ltac:(lia)) as Hrow.
-  unfold StorePtrAsElement.storeA in Hrow.
   change (IntPtrArray2.ElemArray.full row_ptr
     (Zlength (Znth i dist_j (@inhabitant _ H0))) (Znth i dist_j (@inhabitant _ H0))) with
     (IntArray.full row_ptr (Zlength (Znth i dist_j (@inhabitant _ H0)))
       (Znth i dist_j (@inhabitant _ H0))) in Hrow.
-  sep_apply_l_atomic Hrow.
-  rewrite replace_Znth_Znth by lia.
+  rewrite replace_Znth_Znth in Hrow by lia.
   Exists dist_j.
   split_pure_spatial.
   - sep_apply_r_atomic (GraphMatrixPtr.store_graph_intro 10 matrix_rows_model dist dist_j PreH1).
+    sep_apply_r_atomic Hrow.
+    cancel (IntPtrArray2.missing_i dist 10 i row_ptr dist_j).
+    cancel (IntArray.full row_ptr (Zlength (Znth i dist_j (@inhabitant _ H0)))
+      (Znth i dist_j (@inhabitant _ H0))).
     cancel.
   - split_pures; dump_pre_spatial; auto; try lia.
 Qed.
@@ -197,21 +202,22 @@ Proof.
     (Zlength (Znth i dist_j (@inhabitant _ H0)))
     (Znth j (Znth i dist_j (@inhabitant _ H0)) 0)
     (Znth i dist_j (@inhabitant _ H0)) ltac:(lia)) as Hcell.
-  unfold StoreIntAsElement.storeA in Hcell.
   sep_apply_l_atomic Hcell.
   rewrite replace_Znth_Znth by lia.
   pose proof (IntPtrArray2.missing_i_merge_to_full
     dist i 10 row_ptr dist_j (Znth i dist_j (@inhabitant _ H0)) ltac:(lia)) as Hrow.
-  unfold StorePtrAsElement.storeA in Hrow.
   change (IntPtrArray2.ElemArray.full row_ptr
     (Zlength (Znth i dist_j (@inhabitant _ H0))) (Znth i dist_j (@inhabitant _ H0))) with
     (IntArray.full row_ptr (Zlength (Znth i dist_j (@inhabitant _ H0)))
       (Znth i dist_j (@inhabitant _ H0))) in Hrow.
-  sep_apply_l_atomic Hrow.
-  rewrite replace_Znth_Znth by lia.
+  rewrite replace_Znth_Znth in Hrow by lia.
   Exists dist_j.
   split_pure_spatial.
   - sep_apply_r_atomic (GraphMatrixPtr.store_graph_intro 10 matrix_rows_model dist dist_j PreH1).
+    sep_apply_r_atomic Hrow.
+    cancel (IntPtrArray2.missing_i dist 10 i row_ptr dist_j).
+    cancel (IntArray.full row_ptr (Zlength (Znth i dist_j (@inhabitant _ H0)))
+      (Znth i dist_j (@inhabitant _ H0))).
     cancel.
   - split_pures; dump_pre_spatial; auto; try lia.
 Qed.
@@ -234,10 +240,12 @@ Proof.
     pose proof (IntPtrArray2.missing_i_merge_to_full dist i 10
       row_ptr dist_j (replace_Znth j (dik + dkj)
         (Znth i dist_j inhabitant)) ltac:(lia)) as Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
     change IntPtrArray2.ElemArray.full with IntArray.full in Hmerge.
     rewrite Zlength_replace_Znth in Hmerge.
-    sep_apply_l_atomic Hmerge.
+    sep_apply_r_atomic Hmerge.
+    cancel (IntPtrArray2.missing_i dist 10 i row_ptr dist_j).
+    cancel (IntArray.full row_ptr (Zlength (Znth i dist_j inhabitant))
+      (replace_Znth j (dik + dkj) (Znth i dist_j inhabitant))).
     cancel.
   - unfold floyd_j_i_k_from in PreH27 at 1.
     prog_nf in PreH27.

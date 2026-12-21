@@ -1,4 +1,4 @@
-From Stdlib Require Export ZArith List.
+Require Export Stdlib.ZArith.ZArith Stdlib.Lists.List.
 Require Export AUXLib.ListLib.
 Require Export SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
 Require Export MaxMinLib.MaxMin MaxMinLib.Interface.
@@ -37,10 +37,20 @@ Definition ProductTableProgress (digits table : list Z) (n pieces endpoint : Z) 
     (pieces < p \/ p = pieces /\ endpoint < e) ->
     BigValue (sublist ((p*41+e)*40) ((p*41+e)*40+40) table) = 0).
 
+(* All earlier planes and the current plane's completed rows contain zeros. *)
+Definition ProductTableCleared
+    (cubes : list (list (list Z))) (plane row : Z) : Prop :=
+  forall p r, 0 <= p < 8 -> 0 <= r < 41 ->
+    p < plane \/ p = plane /\ r < row ->
+    Forall (Z.eq 0) (Znth r (Znth p cubes []) []).
+
+
 
 From Stdlib Require Import Lia Psatz.
+Require Import Stdlib.micromega.Psatz.
 From Stdlib Require Import Lia Psatz Ring.
 From Stdlib Require Import Lia.
+Require Import Stdlib.micromega.Lia.
 Lemma empty_big__append_semantics : BigValue [] = 0.
 Proof. unfold BigValue, sum_range. change (Sum.sum (fun i:Z => 0<=i<0) (fun i => Znth i [] 0*10^i)=0). apply sum_Z_range_empty; lia. Qed.
 Lemma digit_at__append_semantics (P:Z->Prop) l i :
@@ -1262,4 +1272,452 @@ Proof.
   intros H. unfold sublist.
   apply forall_skipn__append_arithmetic.
   apply forall_firstn__append_arithmetic. exact H.
+Qed.
+
+
+Lemma p1018_chunk_length__cut_update {A B : Type}
+    (f : A -> list B) (chunks : list A) (width : Z) :
+  Forall (fun chunk => Zlength (f chunk) = width) chunks ->
+  Zlength (concat (map f chunks)) = Zlength chunks * width.
+Proof.
+  intros Hchunks; induction Hchunks.
+  - reflexivity.
+  - change (Zlength (f x ++ concat (map f l)) = Zlength (x :: l) * width).
+    rewrite Zlength_app, H, IHHchunks, Zlength_cons. ring.
+Qed.
+Lemma p1018_chunk_context__cut_update {A B : Type}
+    (f : A -> list B) (chunks : list A) (i width : Z) (default : A) :
+  Forall (fun chunk => Zlength (f chunk) = width) chunks ->
+  0 <= i < Zlength chunks ->
+  exists prefix suffix,
+    Zlength prefix = i * width /\
+    Zlength suffix = (Zlength chunks - i - 1) * width /\
+    concat (map f chunks) = prefix ++ f (Znth i chunks default) ++ suffix /\
+    forall value : A,
+      concat (map f (replace_Znth i value chunks)) = prefix ++ f value ++ suffix.
+Proof.
+  revert i. induction chunks as [|head tail IH]; intros i Hshape Hi.
+  - change (0 <= i < 0) in Hi; lia.
+  - apply Forall_cons_iff in Hshape. destruct Hshape as [Hhead Htail].
+    rewrite Zlength_cons in Hi.
+    destruct (Z.eq_dec i 0) as [->|Hnz].
+    + exists [], (concat (map f tail)).
+      rewrite Zlength_cons, (p1018_chunk_length__cut_update f tail width Htail).
+      rewrite Znth0_cons.
+      repeat split; try ring; reflexivity.
+    + destruct (IH (i - 1) Htail ltac:(lia)) as [prefix [suffix [Hprefix [Hsuffix [Hflat Hupdate]]]]].
+      exists (f head ++ prefix), suffix.
+      rewrite Znth_cons by lia.
+      split; [rewrite Zlength_app, Hhead, Hprefix; ring|].
+      split; [rewrite Hsuffix, Zlength_cons; ring|].
+      split.
+      * change (f head ++ concat (map f tail) =
+          (f head ++ prefix) ++ f (Znth (i-1) tail default) ++ suffix).
+        rewrite Hflat, app_assoc. reflexivity.
+      * intro value. rewrite replace_Znth_cons by lia.
+        change (f head ++ concat (map f (replace_Znth (i-1) value tail)) =
+          (f head ++ prefix) ++ f value ++ suffix).
+        rewrite Hupdate, app_assoc. reflexivity.
+Qed.
+Lemma p1018_concat_planes__cut_update (cubes : list (list (list Z))) :
+  concat (concat cubes) = concat (map (@concat Z) cubes).
+Proof.
+  induction cubes as [|plane cubes IH]; [reflexivity|].
+  change (concat (plane ++ concat cubes) = concat plane ++ concat (map (@concat Z) cubes)).
+  now rewrite concat_app, IH.
+Qed.
+Lemma p1018_rectangular_context__cut_update (cubes : list (list (list Z)))
+    (p r : Z) (plane_default : list (list Z)) (row_default : list Z) :
+  Zlength cubes = 8 ->
+  (forall i, 0 <= i < 8 -> Zlength (Znth i cubes plane_default) = 41) ->
+  (forall i j, 0 <= i < 8 -> 0 <= j < 41 ->
+      Zlength (Znth j (Znth i cubes plane_default) row_default) = 40) ->
+  0 <= p < 8 -> 0 <= r < 41 ->
+  exists prefix suffix,
+    Zlength prefix = (p*41+r)*40 /\
+    Zlength suffix = 13120-(p*41+r)*40-40 /\
+    concat (concat cubes) = prefix ++ Znth r (Znth p cubes plane_default) row_default ++ suffix /\
+    forall value,
+      concat (concat (replace_Znth p
+        (replace_Znth r value (Znth p cubes plane_default)) cubes)) = prefix ++ value ++ suffix.
+Proof.
+  intros Hc Hp Hr Hpi Hri.
+  assert (Hplane : Forall (fun plane => Zlength (concat plane) = 41*40) cubes).
+  { apply (proj2 (Forall_Znth _ plane_default _)).
+    intros i Hi. rewrite Hc in Hi.
+    pose proof (Hp i Hi) as Hlen.
+    assert (Hrows : Forall (fun row => Zlength row = 40) (Znth i cubes plane_default)).
+    { apply (proj2 (Forall_Znth _ row_default _)).
+      intros j Hj. apply Hr; lia. }
+    pose proof (p1018_chunk_length__cut_update (fun row : list Z => row) _ 40 Hrows) as H.
+    rewrite map_id in H. rewrite H, Hlen. reflexivity. }
+  assert (Hrows : Forall (fun row => Zlength row = 40) (Znth p cubes plane_default)).
+  { apply (proj2 (Forall_Znth _ row_default _)).
+    intros j Hj. specialize (Hp p Hpi). apply Hr; lia. }
+  destruct (p1018_chunk_context__cut_update (@concat Z) cubes p (41*40) plane_default
+    Hplane ltac:(lia)) as [earlier [later [Hearly [Hlate [Hflat Hreplace]]]]].
+  destruct (p1018_chunk_context__cut_update (fun row : list Z => row)
+    (Znth p cubes plane_default) r 40 row_default Hrows ltac:(specialize (Hp p Hpi); lia))
+    as [before [after [Hbefore [Hafter [Hrow Hrow_replace]]]]].
+  rewrite map_id in Hrow.
+  exists (earlier ++ before), (after ++ later).
+  split; [rewrite Zlength_app, Hearly, Hbefore; lia|].
+  split; [rewrite Zlength_app, Hafter, Hlate, Hc, (Hp p Hpi); lia|].
+  split.
+  - rewrite p1018_concat_planes__cut_update, Hflat, Hrow. now rewrite !app_assoc.
+  - intro value. specialize (Hrow_replace value). rewrite map_id in Hrow_replace.
+    rewrite p1018_concat_planes__cut_update, Hreplace, Hrow_replace.
+    now rewrite !app_assoc.
+Qed.
+Lemma p1018_view_sublist__cut_update (before row after : list Z) :
+  let lo := Zlength before in
+  let hi := lo + Zlength row in
+  let total := hi + Zlength after in
+  sublist 0 lo (before ++ row ++ after) = before /\
+  sublist lo hi (before ++ row ++ after) = row /\
+  sublist hi total (before ++ row ++ after) = after.
+Proof.
+  cbn zeta. split; [apply sublist_app_exact1|].
+  split.
+  - rewrite (sublist_split_app_r _ _ (Zlength before)) by (try reflexivity; pose proof (Zlength_nonneg row); lia).
+    replace (Zlength before - Zlength before) with 0 by lia.
+    replace (Zlength before + Zlength row - Zlength before) with (Zlength row) by lia.
+    apply sublist_app_exact1.
+  - rewrite app_assoc.
+    rewrite (sublist_split_app_r _ _ (Zlength (before ++ row))) by
+      (try reflexivity; rewrite Zlength_app; pose proof (Zlength_nonneg after); lia).
+    rewrite Zlength_app.
+    replace (Zlength before + Zlength row - (Zlength before + Zlength row)) with 0 by lia.
+    replace (Zlength before + Zlength row + Zlength after - (Zlength before + Zlength row))
+      with (Zlength after) by lia.
+    apply sublist_self. reflexivity.
+Qed.
+Lemma p1018_rectangular_flat_block__cut_update (cubes : list (list (list Z)))
+    (p r : Z) (plane_default : list (list Z)) (row_default : list Z) :
+  Zlength cubes = 8 ->
+  (forall i, 0 <= i < 8 -> Zlength (Znth i cubes plane_default) = 41) ->
+  (forall i j, 0 <= i < 8 -> 0 <= j < 41 ->
+      Zlength (Znth j (Znth i cubes plane_default) row_default) = 40) ->
+  0 <= p < 8 -> 0 <= r < 41 ->
+  Zlength (concat (concat cubes)) = 13120 /\
+  sublist ((p*41+r)*40) ((p*41+r)*40+40) (concat (concat cubes)) =
+    Znth r (Znth p cubes plane_default) row_default /\
+  forall value,
+    concat (concat (replace_Znth p
+      (replace_Znth r value (Znth p cubes plane_default)) cubes)) =
+    sublist 0 ((p*41+r)*40) (concat (concat cubes)) ++ value ++
+    sublist ((p*41+r)*40+40) 13120 (concat (concat cubes)).
+Proof.
+  intros Hc Hp Hr Hpi Hri.
+  destruct (p1018_rectangular_context__cut_update cubes p r plane_default row_default
+    Hc Hp Hr Hpi Hri) as [before [after [Hbefore [Hafter [Hflat Hreplace]]]]].
+  specialize (Hr p r Hpi Hri).
+  destruct (p1018_view_sublist__cut_update before (Znth r (Znth p cubes plane_default) row_default) after)
+    as [Hl [Hm Hh]].
+  rewrite Hbefore, Hr in Hm, Hh. rewrite Hbefore in Hl.
+  replace ((p * 41 + r) * 40 + 40 + Zlength after) with 13120 in Hh by lia.
+  rewrite Hflat.
+  split; [rewrite !Zlength_app; lia|].
+  split; [exact Hm|].
+  intro value. rewrite Hreplace, Hl, Hh. reflexivity.
+Qed.
+Lemma p1018_replace_width__cut_update {A : Type} (values : list A) i value :
+  Zlength (replace_Znth i value values) = Zlength values.
+Proof.
+  unfold replace_Znth. generalize (Z.to_nat i) as n; clear i.
+  induction values as [|x tail IH]; intros [|n]; simpl;
+    try reflexivity.
+  rewrite !Zlength_cons, IH. reflexivity.
+Qed.
+Lemma p1018_recover_old_shape__cut_update (cubes : list (list (list Z)))
+    (p r : Z) (block : list Z) (plane_default : list (list Z)) (row_default : list Z) :
+  let updated := replace_Znth p (replace_Znth r block (Znth p cubes plane_default)) cubes in
+  0 <= p < 8 -> 0 <= r < 41 ->
+  Zlength (Znth r (Znth p cubes plane_default) row_default) = 40 ->
+  Zlength updated = 8 ->
+  (forall i, 0 <= i < 8 -> Zlength (Znth i updated plane_default) = 41) ->
+  (forall i j, 0 <= i < 8 -> 0 <= j < 41 ->
+      Zlength (Znth j (Znth i updated plane_default) row_default) = 40) ->
+  Zlength cubes = 8 /\
+  (forall i, 0 <= i < 8 -> Zlength (Znth i cubes plane_default) = 41) /\
+  (forall i j, 0 <= i < 8 -> 0 <= j < 41 ->
+      Zlength (Znth j (Znth i cubes plane_default) row_default) = 40).
+Proof.
+  cbn zeta. intros Hp Hr Hold Hlen Hplane Hrow.
+  rewrite p1018_replace_width__cut_update in Hlen.
+  split; [exact Hlen|]. split.
+  - intros i Hi. specialize (Hplane i Hi).
+    destruct (Z.eq_dec i p) as [->|Hne].
+    + rewrite Znth_replace_Znth_Same, p1018_replace_width__cut_update in Hplane by lia.
+      exact Hplane.
+    + rewrite Znth_replace_Znth_Diff in Hplane by lia. exact Hplane.
+  - intros i j Hi Hj. specialize (Hrow i j Hi Hj).
+    destruct (Z.eq_dec i p) as [->|Hne].
+    + rewrite Znth_replace_Znth_Same in Hrow by lia.
+      destruct (Z.eq_dec j r) as [->|Hjne]; [exact Hold|].
+      pose proof (Hplane p Hp) as Hwidth.
+      rewrite Znth_replace_Znth_Same, p1018_replace_width__cut_update in Hwidth by lia.
+      rewrite Znth_replace_Znth_Diff in Hrow by lia. exact Hrow.
+    + rewrite Znth_replace_Znth_Diff in Hrow by lia. exact Hrow.
+Qed.
+Lemma init_concat_width__table_init {A : Type} (rows : list (list A)) w :
+  Forall (fun row => Zlength row = w) rows ->
+  Zlength (concat rows) = Zlength rows * w.
+Proof.
+  intros H; induction H as [|row rows Hr Hrs IH].
+  - rewrite !Zlength_nil; lia.
+  - simpl concat. rewrite Zlength_app, Zlength_cons, Hr, IH. lia.
+Qed.
+Lemma init_forall_concat__table_init {A : Type} (P : A -> Prop) rows :
+  Forall (Forall P) rows -> Forall P (concat rows).
+Proof.
+  intros H; induction H; simpl concat.
+  - constructor.
+  - apply Forall_app. auto.
+Qed.
+Lemma init_seed_flatten__table_init (cube : list (list (list Z))) dp dr :
+  Zlength cube = 8 ->
+  let updated := replace_Znth 0
+    (replace_Znth 0 (replace_Znth 0 1 (Znth 0 (Znth 0 cube dp) dr)) (Znth 0 cube dp)) cube in
+  Forall (fun plane => Zlength plane = 41 /\ Forall (fun row => Zlength row = 40) plane) updated ->
+  Forall (fun plane => Zlength plane = 41 /\ Forall (fun row => Zlength row = 40) plane) cube /\
+  concat (concat updated) = replace_Znth 0 1 (concat (concat cube)).
+Proof.
+  intros Hcount updated Hnew. unfold updated in Hnew |- *.
+  destruct cube as [|plane rest]; [rewrite Zlength_nil in Hcount; lia|].
+  rewrite !Znth0_cons in *.
+  destruct plane as [|row rows].
+  - cbn [replace_Znth replace_nth] in Hnew.
+    inversion Hnew as [|a b [Hn Hw] Htail]; subst a b.
+    rewrite Zlength_nil in Hn; lia.
+  - rewrite !Znth0_cons in *.
+    cbn [replace_Znth replace_nth] in Hnew |- *.
+    inversion Hnew as [|a b [Hn Hw] Htail]; subst a b.
+    inversion Hw as [|a b Hrow Hrows]; subst a b.
+    rewrite Zlength_replace_Znth in Hrow.
+    split.
+    + constructor; [split; [rewrite Zlength_cons in *; lia|constructor; assumption]|assumption].
+    + destruct row as [|d ds]; [rewrite Zlength_nil in Hrow; lia|].
+      change (concat (((1::ds)::rows) ++ concat rest) =
+        replace_nth 0%nat (concat (((d::ds)::rows) ++ concat rest)) 1).
+      rewrite !concat_app. reflexivity.
+Qed.
+Lemma init_rectangular_size__table_init (cube : list (list (list Z))) :
+  Zlength cube = 8 ->
+  Forall (fun plane => Zlength plane = 41 /\ Forall (fun row => Zlength row = 40) plane) cube ->
+  Zlength (concat (concat cube)) = 13120.
+Proof.
+  intros Hn Hshape.
+  assert (Hplanes : Forall (fun plane => Zlength plane = 41) cube).
+  { apply Forall_forall; intros plane Hin.
+    exact (proj1 (proj1 (Forall_forall _ _) Hshape plane Hin)). }
+  assert (Hrows : Forall (Forall (fun row => Zlength row = 40)) cube).
+  { apply Forall_forall; intros plane Hin.
+    exact (proj2 (proj1 (Forall_forall _ _) Hshape plane Hin)). }
+  pose proof (init_concat_width__table_init cube 41 Hplanes) as Hl.
+  rewrite init_concat_width__table_init with (w:=40).
+  - lia.
+  - apply init_forall_concat__table_init. exact Hrows.
+Qed.
+Lemma init_clear_rows__table_init (cube : list (list (list Z))) :
+  Zlength cube = 8 ->
+  Forall (fun plane => Zlength plane = 41 /\ Forall (fun row => Zlength row = 40) plane) cube ->
+  ProductTableCleared cube 8 0 ->
+  Forall (Forall (Forall (eq 0))) cube.
+Proof.
+  intros Hlen Hshape Hclear.
+  apply Forall_forall; intros plane Hp.
+  destruct (In_nth cube plane nil Hp) as [p [Hpl HpEq]].
+  assert (Hplane : Znth (Z.of_nat p) cube nil = plane).
+  { unfold Znth. rewrite Nat2Z.id. exact HpEq. }
+  pose proof (proj1 (proj1 (Forall_forall _ _) Hshape plane Hp)) as Hplen.
+  apply Forall_forall; intros row Hr.
+  destruct (In_nth plane row nil Hr) as [r [Hrl HrEq]].
+  assert (Hrow : Znth (Z.of_nat r) plane nil = row).
+  { unfold Znth. rewrite Nat2Z.id. exact HrEq. }
+  rewrite Zlength_correct in Hlen, Hplen.
+  specialize (Hclear (Z.of_nat p) (Z.of_nat r) ltac:(lia) ltac:(lia) ltac:(lia)).
+  rewrite Hplane, Hrow in Hclear. exact Hclear.
+Qed.
+Lemma cube_row_forall__candidate (P : Z -> Prop) cube p r dp dr :
+  0 <= p < Zlength cube ->
+  0 <= r < Zlength (Znth p cube dp) ->
+  Forall P (concat (concat cube)) ->
+  Forall P (Znth r (Znth p cube dp) dr).
+Proof.
+  intros Hp Hr Hall.
+  apply Forall_forall; intros x Hx.
+  apply (proj1 (Forall_forall _ _) Hall x).
+  apply in_concat. exists (Znth r (Znth p cube dp) dr).
+  split; [|exact Hx].
+  apply in_concat. exists (Znth p cube dp).
+  split; apply Znth_In_Zlength; assumption.
+Qed.
+Lemma concat_uniform_length__candidate {A : Type} (ls : list (list A)) w :
+  Forall (fun row => Zlength row = w) ls ->
+  Zlength (concat ls) = Zlength ls * w.
+Proof.
+  intros H; induction H as [|row rows Hrow Hrows IH].
+  - rewrite !Zlength_nil; lia.
+  - simpl concat. rewrite Zlength_app, Zlength_cons, Hrow, IH. lia.
+Qed.
+Lemma concat_uniform_block__candidate {A : Type} (ls : list (list A)) w i d :
+  Forall (fun row => Zlength row = w) ls ->
+  0 <= w -> 0 <= i < Zlength ls ->
+  sublist (i*w) (i*w+w) (concat ls) = Znth i ls d.
+Proof.
+  intros H Hw. revert i.
+  induction H as [|row rows Hrow Hrows IH]; intros i Hi.
+  - rewrite Zlength_nil in Hi; lia.
+  - rewrite Zlength_cons in Hi. simpl concat.
+    destruct (Z.eq_dec i 0) as [->|Hnz].
+    + rewrite Znth0_cons. replace (0*w+w) with (Zlength row) by lia.
+      apply sublist_app_exact1.
+    + rewrite Znth_cons by lia.
+      rewrite (sublist_split_app_r _ _ w row (concat rows)) by (try assumption; nia).
+      replace (i*w-w) with ((i-1)*w) by ring.
+      replace (i*w+w-w) with ((i-1)*w+w) by ring.
+      apply IH. lia.
+Qed.
+Lemma cube_row_block__candidate (cube : list (list (list Z))) p r dp dr :
+  Forall (fun plane => Zlength plane = 41 /\
+    Forall (fun row => Zlength row = 40) plane) cube ->
+  0 <= p < Zlength cube -> 0 <= r < 41 ->
+  sublist ((p*41+r)*40) ((p*41+r)*40+40) (concat (concat cube)) =
+  Znth r (Znth p cube dp) dr.
+Proof.
+  intros H. revert p.
+  induction H as [|plane planes [Hlen Hrows] Hplanes IH]; intros p Hp Hr.
+  - rewrite Zlength_nil in Hp; lia.
+  - rewrite Zlength_cons in Hp.
+    change (concat (concat (plane::planes))) with (concat (plane ++ concat planes)). rewrite concat_app.
+    pose proof (concat_uniform_length__candidate plane 40 Hrows) as Hflat.
+    destruct (Z.eq_dec p 0) as [->|Hnz].
+    + rewrite Znth0_cons.
+      change (sublist (r*40) (r*40+40)
+        (concat plane ++ concat (concat planes)) = Znth r plane dr).
+      rewrite sublist_split_app_l by lia.
+      apply concat_uniform_block__candidate; try lia; assumption.
+    + rewrite Znth_cons by lia.
+      rewrite (sublist_split_app_r _ _ (41*40) (concat plane) (concat (concat planes))) by lia.
+      replace ((p*41+r)*40-41*40) with (((p-1)*41+r)*40) by ring.
+      replace ((p*41+r)*40+40-41*40) with (((p-1)*41+r)*40+40) by ring.
+      apply IH; lia.
+Qed.
+Lemma table_concat_length__table_exits {A : Type} (rows : list (list A)) width :
+  Forall (fun row => Zlength row = width) rows ->
+  Zlength (concat rows) = Zlength rows * width.
+Proof.
+  intros H; induction H as [|row rows Hr Hrs IH].
+  - rewrite !Zlength_nil; lia.
+  - simpl concat. rewrite Zlength_app, Zlength_cons, Hr, IH. lia.
+Qed.
+Lemma table_concat_row__table_exits {A : Type} (rows : list (list A)) width index default :
+  0 <= width -> Forall (fun row => Zlength row = width) rows ->
+  0 <= index < Zlength rows ->
+  sublist (index*width) (index*width+width) (concat rows) = Znth index rows default.
+Proof.
+  intros Hw Hr. revert index.
+  induction Hr as [|row rows Hrow Hrows IH]; intros index Hi.
+  - rewrite Zlength_nil in Hi; lia.
+  - rewrite Zlength_cons in Hi. simpl concat.
+    destruct (Z.eq_dec index 0) as [->|Hneq].
+    + rewrite Znth0_cons.
+      replace (0*width+width) with (Zlength row) by lia.
+      apply sublist_app_exact1.
+    + rewrite Znth_cons by lia.
+      rewrite (sublist_split_app_r _ _ width row (concat rows)) by (try assumption; nia).
+      replace (index*width-width) with ((index-1)*width) by ring.
+      replace (index*width+width-width) with ((index-1)*width+width) by ring.
+      apply IH. lia.
+Qed.
+Lemma p1018_progress_flat_block__table_exits (cube : list (list (list Z))) p r plane_default row_default :
+  Forall (fun plane => Zlength plane = 41 /\
+    Forall (fun row => Zlength row = 40) plane) cube ->
+  0 <= p < Zlength cube -> 0 <= r < 41 ->
+  sublist ((p*41+r)*40) ((p*41+r)*40+40) (concat (concat cube)) =
+  Znth r (Znth p cube plane_default) row_default.
+Proof.
+  intros H. revert p.
+  induction H as [|plane tail [Hcount Hrows] Htail IH]; intros p Hp Hr.
+  - rewrite Zlength_nil in Hp; lia.
+  - rewrite Zlength_cons in Hp.
+    change (concat (concat (plane::tail))) with (concat (plane ++ concat tail)).
+    rewrite concat_app.
+    pose proof (table_concat_length__table_exits plane 40 Hrows) as Hflat.
+    destruct (Z.eq_dec p 0) as [->|Hnz].
+    + rewrite Znth0_cons.
+      change (sublist (r*40) (r*40+40) (concat plane ++ concat (concat tail)) = Znth r plane row_default).
+      rewrite sublist_split_app_l by lia.
+      apply table_concat_row__table_exits; try lia; assumption.
+    + rewrite Znth_cons by lia.
+      rewrite (sublist_split_app_r _ _ (41*40) (concat plane) (concat (concat tail))) by lia.
+      replace ((p*41+r)*40-41*40) with (((p-1)*41+r)*40) by ring.
+      replace ((p*41+r)*40+40-41*40) with (((p-1)*41+r)*40+40) by ring.
+      apply IH; lia.
+Qed.
+Lemma result_concat_length__final_result (rows : list (list Z)) :
+  Forall (fun row => Zlength row = 40) rows ->
+  Zlength (concat rows) = Zlength rows * 40.
+Proof.
+  intros H; induction H as [|row rows Hrow Hrows IH].
+  - rewrite !Zlength_nil; lia.
+  - simpl concat. rewrite Zlength_app, Zlength_cons, Hrow, IH. lia.
+Qed.
+Lemma result_plane_row__final_result (rows : list (list Z)) r d :
+  Forall (fun row => Zlength row = 40) rows ->
+  0 <= r < Zlength rows ->
+  sublist (r*40) (r*40+40) (concat rows) = Znth r rows d.
+Proof.
+  intros H. revert r.
+  induction H as [|row rows Hrow Hrows IH]; intros r Hr.
+  - rewrite Zlength_nil in Hr; lia.
+  - rewrite Zlength_cons in Hr. simpl concat.
+    destruct (Z.eq_dec r 0) as [->|Hnz].
+    + rewrite Znth0_cons.
+      replace (0*40+40) with (Zlength row) by lia.
+      apply sublist_app_exact1.
+    + rewrite Znth_cons by lia.
+      rewrite (sublist_split_app_r _ _ 40 row (concat rows)) by lia.
+      replace (r*40-40) with ((r-1)*40) by ring.
+      replace (r*40+40-40) with ((r-1)*40+40) by ring.
+      apply IH. lia.
+Qed.
+Lemma p1018_result_flat_block__final_result (cube : list (list (list Z))) p r dplane drow :
+  Forall (fun plane => Zlength plane = 41 /\
+    Forall (fun row => Zlength row = 40) plane) cube ->
+  0 <= p < Zlength cube -> 0 <= r < 41 ->
+  sublist ((p*41+r)*40) ((p*41+r)*40+40) (concat (concat cube)) =
+  Znth r (Znth p cube dplane) drow.
+Proof.
+  intros H. revert p.
+  induction H as [|plane planes [Hn Hrows] Hplanes IH]; intros p Hp Hr.
+  - rewrite Zlength_nil in Hp; lia.
+  - rewrite Zlength_cons in Hp.
+    change (concat (concat (plane::planes))) with (concat (plane ++ concat planes)).
+    rewrite concat_app.
+    pose proof (result_concat_length__final_result plane Hrows) as Hlen.
+    destruct (Z.eq_dec p 0) as [->|Hnz].
+    + rewrite Znth0_cons.
+      change (sublist (r*40) (r*40+40) (concat plane ++ concat (concat planes)) = Znth r plane drow).
+      rewrite sublist_split_app_l by lia.
+      apply result_plane_row__final_result; try lia; assumption.
+    + rewrite Znth_cons by lia.
+      rewrite (sublist_split_app_r _ _ (41*40) (concat plane) (concat (concat planes))) by lia.
+      replace ((p*41+r)*40-41*40) with (((p-1)*41+r)*40) by ring.
+      replace ((p*41+r)*40+40-41*40) with (((p-1)*41+r)*40+40) by ring.
+      apply IH; lia.
+Qed.
+Lemma result_digit_membership__final_result (P : Z -> Prop) cube p r dp dr :
+  0 <= p < Zlength cube ->
+  0 <= r < Zlength (Znth p cube dp) ->
+  Forall P (concat (concat cube)) ->
+  Forall P (Znth r (Znth p cube dp) dr).
+Proof.
+  intros Hp Hr Hall.
+  apply Forall_forall; intros x Hx.
+  apply (proj1 (Forall_forall _ _) Hall x).
+  apply in_concat. exists (Znth r (Znth p cube dp) dr). split; [|exact Hx].
+  apply in_concat. exists (Znth p cube dp).
+  split; apply Znth_In_Zlength; assumption.
 Qed.

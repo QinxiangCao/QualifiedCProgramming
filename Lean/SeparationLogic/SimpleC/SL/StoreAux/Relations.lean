@@ -688,7 +688,7 @@ theorem dup_undef_store_ptr (CRules : SeparationLogicSig) (x : Int) :
       (CRules.sepcon (undef_store_ptr CRules x) (undef_store_ptr CRules x))
       (CRules.coq_prop False) := by
   intro state ⟨s1, s2, hj, h1, h2⟩
-  have hp : 0 < (DerivedPredSig.sizeof_front_end_type Arch FET_ptr).toNat := by
+  have hp : 0 < (Arch.ptr_size_Z).toNat := by
     have h := Arch.ptr_size_pos
     change 0 < Arch.ptr_size
     change 0 < (Arch.ptr_size : Int) at h

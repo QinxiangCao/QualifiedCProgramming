@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication.matrix_chain_multiplication_c_program.
+#[local] Existing Instance matrix_chain_multiplication_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication Require Import matrix_chain_multiplication_goal.
 Import naive_C_Rules.

@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_cost_safety_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (sorted : (List Int)) (a : Int) (n : Int) (m : Int) (i : Int) (need : Int) ,
 forall (PreH1 : ((Znth i sorted (0 : Int)) < m)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 2000000000)) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : ( AUXLib.mono_nondec  sorted)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((Z.quot n 2) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= need)) (PreH14 : (need <= ((i - (Z.quot n 2)) * 2000000000))) (PreH15 : (MedianCostPrefix sorted m i need)) ,
@@ -57,6 +60,7 @@ theorem proof_of_cost_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   exact h
 
 private noncomputable def canonical_cost_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (sorted : (List Int)) (a : Int) (n : Int) (m : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 200000)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= 2000000000)) (PreH5 : (((@Zlength Int) (sorted)) = n)) (PreH6 : ( AUXLib.mono_nondec  sorted)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i sorted (0 : Int))) ∧ ((Znth i sorted (0 : Int)) <= 1000000000)))) ,
@@ -99,6 +103,7 @@ theorem proof_of_cost_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   exact ⟨prefix_init sorted m,(show Z.div (Zlength sorted) 2≤n by omega),hb.1,hh.2⟩
 
 private noncomputable def canonical_cost_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (sorted : (List Int)) (a : Int) (n : Int) (m : Int) (i : Int) (need : Int) ,
 forall (PreH1 : ((Znth i sorted (0 : Int)) < m)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 2000000000)) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : ( AUXLib.mono_nondec  sorted)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((Z.quot n 2) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= need)) (PreH14 : (need <= ((i - (Z.quot n 2)) * 2000000000))) (PreH15 : (MedianCostPrefix sorted m i need)) ,
@@ -137,6 +142,7 @@ theorem proof_of_cost_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   exact ⟨prefix_step sorted m i need (by omega) H1 H15,hh.2⟩
 
 private noncomputable def canonical_cost_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (sorted : (List Int)) (a : Int) (n : Int) (m : Int) (i : Int) (need : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : ((0 : Int) <= m)) (PreH5 : (m <= 2000000000)) (PreH6 : (((@Zlength Int) (sorted)) = n)) (PreH7 : ( AUXLib.mono_nondec  sorted)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : ((Z.quot n 2) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= need)) (PreH13 : (need <= ((i - (Z.quot n 2)) * 2000000000))) (PreH14 : (MedianCostPrefix sorted m i need)) ,
@@ -171,6 +177,7 @@ theorem proof_of_cost_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨H14,hh.2⟩
 
 private noncomputable def canonical_cost_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (sorted : (List Int)) (a : Int) (n : Int) (m : Int) (i : Int) (need : Int) ,
 forall (PreH1 : ((Znth i sorted (0 : Int)) >= m)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : ((0 : Int) <= m)) (PreH6 : (m <= 2000000000)) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : ( AUXLib.mono_nondec  sorted)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : ((Z.quot n 2) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= need)) (PreH14 : (need <= ((i - (Z.quot n 2)) * 2000000000))) (PreH15 : (MedianCostPrefix sorted m i need)) ,
@@ -204,6 +211,7 @@ theorem proof_of_cost_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨prefix_zero_tail sorted m i need H8 (by omega) H1 H15,hh.2⟩
 
 private noncomputable def canonical_solver_safety_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (sorted : (List Int)) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo < hi)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (Pre k values)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (sorted)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH10 : (Permutation values sorted)) (PreH11 : ( AUXLib.mono_nondec  sorted)) (PreH12 : (1 <= lo)) (PreH13 : (lo <= hi)) (PreH14 : (hi <= 2000000000)) (PreH15 : (MedianSearchBounds values k lo hi)) ,
@@ -243,6 +251,7 @@ theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact h
 
 private noncomputable def canonical_solver_safety_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (sorted : (List Int)) (lo : Int) (hi : Int) (retval : Int) ,
 forall (PreH1 : (retval > k)) (PreH2 : (retval = (MedianRaiseCost (sorted) ((lo + (Z.quot ((hi - lo) + 1) 2)))))) (PreH3 : (lo < hi)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre k values)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (sorted)) = n)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values sorted)) (PreH13 : ( AUXLib.mono_nondec  sorted)) (PreH14 : (1 <= lo)) (PreH15 : (lo <= hi)) (PreH16 : (hi <= 2000000000)) (PreH17 : (MedianSearchBounds values k lo hi)) ,
@@ -282,6 +291,7 @@ theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact h
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (l1 : (List Int)) ,
 forall (PreH1 : (Permutation values l1)) (PreH2 : ( AUXLib.mono_nondec  l1)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (Pre k values)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) ,
@@ -325,6 +335,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨(show Z.quot n 2<n by omega),(show 0≤Z.quot n 2 by omega),hs.2,hs.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (sorted : (List Int)) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (Pre k values)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation values sorted)) (PreH10 : ( AUXLib.mono_nondec  sorted)) (PreH11 : ((0 : Int) <= (Z.quot n 2))) (PreH12 : ((Z.quot n 2) < n)) ,
@@ -366,6 +377,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨search_initial values sorted k H9 H10 (by omega) ⟨by omega,H2⟩ (fun i hi=>(H8 i (by omega)).2),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (sorted : (List Int)) (lo : Int) (hi : Int) (retval : Int) ,
 forall (PreH1 : (retval <= k)) (PreH2 : (retval = (MedianRaiseCost (sorted) ((lo + (Z.quot ((hi - lo) + 1) 2)))))) (PreH3 : (lo < hi)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre k values)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (sorted)) = n)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values sorted)) (PreH13 : ( AUXLib.mono_nondec  sorted)) (PreH14 : (1 <= lo)) (PreH15 : (lo <= hi)) (PreH16 : (hi <= 2000000000)) (PreH17 : (MedianSearchBounds values k lo hi)) ,
@@ -409,6 +421,7 @@ theorem proof_of_solver_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hs,hb.2,(show 1≤lo+Z.quot (hi-lo+1) 2 by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (sorted : (List Int)) (lo : Int) (hi : Int) (retval : Int) ,
 forall (PreH1 : (retval > k)) (PreH2 : (retval = (MedianRaiseCost (sorted) ((lo + (Z.quot ((hi - lo) + 1) 2)))))) (PreH3 : (lo < hi)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre k values)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (sorted)) = n)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH12 : (Permutation values sorted)) (PreH13 : ( AUXLib.mono_nondec  sorted)) (PreH14 : (1 <= lo)) (PreH15 : (lo <= hi)) (PreH16 : (hi <= 2000000000)) (PreH17 : (MedianSearchBounds values k lo hi)) ,
@@ -452,6 +465,7 @@ theorem proof_of_solver_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hs,(show lo+Z.quot (hi-lo+1) 2-1≤2000000000 by omega),(show lo≤lo+Z.quot (hi-lo+1) 2-1 by omega),hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (sorted : (List Int)) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo >= hi)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (Pre k values)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (sorted)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH10 : (Permutation values sorted)) (PreH11 : ( AUXLib.mono_nondec  sorted)) (PreH12 : (1 <= lo)) (PreH13 : (lo <= hi)) (PreH14 : (hi <= 2000000000)) (PreH15 : (MedianSearchBounds values k lo hi)) ,
@@ -479,6 +493,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨search_complete values k lo hi H15 H1,hh.2⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_3_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (sorted : (List Int)) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo < hi)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (Pre k values)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (sorted)) = n)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted (0 : Int))) ∧ ((Znth j sorted (0 : Int)) <= 1000000000)))) (PreH10 : (Permutation values sorted)) (PreH11 : ( AUXLib.mono_nondec  sorted)) (PreH12 : (1 <= lo)) (PreH13 : (lo <= hi)) (PreH14 : (hi <= 2000000000)) (PreH15 : (MedianSearchBounds values k lo hi)) ,

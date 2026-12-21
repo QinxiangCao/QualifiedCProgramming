@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_LLM.IntPtrArray2D_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -11,11 +13,6 @@ open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
-private theorem array_context_eq : proofRules.IntArray = naive_C_Rules.IntArray := rfl
-private theorem ptr_context_eq : proofRules.IntPtrArray2 = naive_C_Rules.IntPtrArray2 := rfl
-
 private theorem quot_bounds (s c : Int) (hs : 0 < s) (hc : 0 < c) :
     0 <= Z.quot (s-1) c ∧ Z.quot (s-1) c <= s-1 := by
   constructor
@@ -98,9 +95,9 @@ theorem proof_of_max_fill_entail_wit_4_split_goal_4 : SimpleC.EE.QCP_demos_LLM.I
   omega
 
 theorem proof_of_max_fill_entail_wit_5_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.IntPtrArray2D_goal.max_fill_entail_wit_5_split_goal_spatial := by
-  unfold SimpleC.EE.QCP_demos_LLM.IntPtrArray2D_goal.max_fill_entail_wit_5_split_goal_spatial
-  simp only [array_context_eq, ptr_context_eq]
-  pre_process
+  intro rows grid grid_rows grid_cols capacity row_ptr j i sum out __default
+  intros
+  letI : CEnv := IntPtrArray2D_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hmerge := naive_C_Rules.IntPtrArray2.missing_i_merge_to_full
     grid i grid_rows row_ptr rows (Znth i rows []) (by omega)
   change (((grid+i*sizeof(PTR)) # Ptr |-> row_ptr) **

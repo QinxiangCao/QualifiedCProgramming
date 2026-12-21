@@ -6,13 +6,15 @@ import ListLib.General.Length
 set_option maxHeartbeats 4000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication.matrix_chain_multiplication_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open matrix_chain_multiplication_goal matrix_chain_multiplication_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 private theorem candidate_upper (dims table : List Int) (n len l k : Int)
     (hn : n ≤ 8) (hlen : 2 ≤ len) (hl : 0 ≤ l) (hfit : l+len ≤ n)
     (hk : l ≤ k ∧ k < l+len-1)
@@ -1047,6 +1049,7 @@ theorem proof_of_matrixChainMinCost_entail_wit_1 : matrixChainMinCost_entail_wit
   unfold matrixChainMinCost_entail_wit_1
   right
   intro dims n hn hnmax hd hd' hb hu
+  letI : CEnv := matrix_chain_multiplication_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (intArray.undef_full_split_to_undef_seg (&("cost")) (n*n) 64 (by constructor <;> nlinarith))
     cancel
@@ -1086,6 +1089,7 @@ theorem proof_of_matrixChainMinCost_entail_wit_13 : matrixChainMinCost_entail_wi
   have hc := hdone n 0 (n-1) ⟨hn, hlen⟩ (by omega) (by omega) (by omega)
   have hresult : MatrixChainOptimalCost dims n (Znth (n-1) table 0) := by
     simpa only [Int.zero_mul, Int.zero_add] using hc
+  letI : CEnv := matrix_chain_multiplication_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (intArray.full_to_undef_full (&("cost")) (n*n) table)
     sep_apply (intArray.undef_full_to_undef_seg (&("cost")) (n*n))

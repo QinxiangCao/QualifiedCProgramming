@@ -1,79 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import bubble_sort_c_program.
+From SimpleC.EE.QCP_demos_LLM Require Import bubble_sort_c_program_spec.
+Import bubble_sort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.bubble_sort_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module bubble_sort_alter1.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (n >= 0) ”
-  &&  “ (n <= 100000) ”
-  &&  “ (((@Zlength Z) (l)) = n) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (increasing l1 ) ”
-  &&  “ (((@Zlength Z) (l1)) = n) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End bubble_sort_alter1.
-Module bubble_sort_alter.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (n >= 0) ”
-  &&  “ (n <= 100000) ”
-  &&  “ (((@Zlength Z) (l)) = n) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (increasing l1 ) ”
-  &&  “ (((@Zlength Z) (l1)) = n) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End bubble_sort_alter.
-Module bubble_sort.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (n >= 0) ”
-  &&  “ (n <= 100000) ”
-  &&  “ (((@Zlength Z) (l)) = n) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (increasing l1 ) ”
-  &&  “ (((@Zlength Z) (l1)) = n) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End bubble_sort.
-End Specs.
-
-Module FnPtrSpec.
-Module bubble_sort_alter1.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "bubble_sort_alter1" ) ) Specs.bubble_sort_alter1.default.
-End bubble_sort_alter1.
-Module bubble_sort_alter.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "bubble_sort_alter" ) ) Specs.bubble_sort_alter.default.
-End bubble_sort_alter.
-Module bubble_sort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "bubble_sort" ) ) Specs.bubble_sort.default.
-End bubble_sort.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function bubble_sort -----*)
 

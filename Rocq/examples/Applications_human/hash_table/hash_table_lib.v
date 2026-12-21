@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.hash_table Require Import hash_table_h_program.
 Require Import ListLib.Base.Positional.
 From SimpleC.Common Require Import CTypes.
 From SimpleC.CoreLang Require Import CTypes.
@@ -15,6 +16,7 @@ Import List.
 Import ListLib.Base.Positional.
 Import naive_C_Rules.
 Local Open Scope sac.
+#[local] Existing Instance hash_table_h_program.ProgramCEnv.
 
 (* Reduce a function-pointer entailment to refinement of the contract. *)
 Ltac derive_func_ptr_spec :=
@@ -198,9 +200,9 @@ Fixpoint ht_chain_seg (p q : Z) (bucket : list (K * V)) :=
   | (k, v) :: rest =>
       “ p <> 0 ” &&
       EX key val next : Z,
-        &(p # "ht_node" ->ₛ "key") # Ptr |-> key **
-        &(p # "ht_node" ->ₛ "val") # Ptr |-> val **
-        &(p # "ht_node" ->ₛ "next") # Ptr |-> next **
+        &(p # struct "ht_node" ->ₛ "key") # Ptr |-> key **
+        &(p # struct "ht_node" ->ₛ "val") # Ptr |-> val **
+        &(p # struct "ht_node" ->ₛ "next") # Ptr |-> next **
         storeK key k **
         storeV val v **
         ht_chain_seg next q rest
@@ -217,11 +219,11 @@ Fixpoint ht_chain_bseg
       EX node key val : Z,
         “ node <> 0 ” &&
         slot # Ptr |-> node **
-        &(node # "ht_node" ->ₛ "key") # Ptr |-> key **
-        &(node # "ht_node" ->ₛ "val") # Ptr |-> val **
+        &(node # struct "ht_node" ->ₛ "key") # Ptr |-> key **
+        &(node # struct "ht_node" ->ₛ "val") # Ptr |-> val **
         storeK key k **
         storeV val v **
-        ht_chain_bseg (&(node # "ht_node" ->ₛ "next")) end_slot rest
+        ht_chain_bseg (&(node # struct "ht_node" ->ₛ "next")) end_slot rest
   end.
 
 Definition ht_chain_value_hole
@@ -235,9 +237,9 @@ Definition ht_chain_value_hole
       key_eq query_k hit_k /\
       hit_node <> 0 ” &&
     ht_chain_seg p hit_node pre **
-    &(hit_node # "ht_node" ->ₛ "key") # Ptr |-> key **
-    &(hit_node # "ht_node" ->ₛ "val") # Ptr |-> value **
-    &(hit_node # "ht_node" ->ₛ "next") # Ptr |-> next **
+    &(hit_node # struct "ht_node" ->ₛ "key") # Ptr |-> key **
+    &(hit_node # struct "ht_node" ->ₛ "val") # Ptr |-> value **
+    &(hit_node # struct "ht_node" ->ₛ "next") # Ptr |-> next **
     storeK key hit_k **
     ht_chain next post.
 
@@ -282,12 +284,12 @@ Definition ht_store
     “ 0 < cap /\
       Zlength ptrs = cap /\
       Zlength buckets = cap ” &&
-    &(h # "hashtbl" ->ₛ "hash") # Ptr |-> hash **
-    &(h # "hashtbl" ->ₛ "equal") # Ptr |-> equal **
-    &(h # "hashtbl" ->ₛ "key_free") # Ptr |-> key_free **
-    &(h # "hashtbl" ->ₛ "value_free") # Ptr |-> value_free **
-    &(h # "hashtbl" ->ₛ "capacity") # UInt |-> cap **
-    &(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks **
+    &(h # struct "hashtbl" ->ₛ "hash") # Ptr |-> hash **
+    &(h # struct "hashtbl" ->ₛ "equal") # Ptr |-> equal **
+    &(h # struct "hashtbl" ->ₛ "key_free") # Ptr |-> key_free **
+    &(h # struct "hashtbl" ->ₛ "value_free") # Ptr |-> value_free **
+    &(h # struct "hashtbl" ->ₛ "capacity") # UInt |-> cap **
+    &(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> bucks **
     PtrArray.full bucks cap ptrs **
     ht_bucket_chains ptrs buckets.
 
@@ -300,12 +302,12 @@ Definition ht_store_value_hole
     “ 0 < cap /\
       Zlength ptrs = cap /\
       Zlength buckets = cap ” &&
-    &(h # "hashtbl" ->ₛ "hash") # Ptr |-> hash **
-    &(h # "hashtbl" ->ₛ "equal") # Ptr |-> equal **
-    &(h # "hashtbl" ->ₛ "key_free") # Ptr |-> key_free **
-    &(h # "hashtbl" ->ₛ "value_free") # Ptr |-> value_free **
-    &(h # "hashtbl" ->ₛ "capacity") # UInt |-> cap **
-    &(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks **
+    &(h # struct "hashtbl" ->ₛ "hash") # Ptr |-> hash **
+    &(h # struct "hashtbl" ->ₛ "equal") # Ptr |-> equal **
+    &(h # struct "hashtbl" ->ₛ "key_free") # Ptr |-> key_free **
+    &(h # struct "hashtbl" ->ₛ "value_free") # Ptr |-> value_free **
+    &(h # struct "hashtbl" ->ₛ "capacity") # UInt |-> cap **
+    &(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> bucks **
     PtrArray.full bucks cap ptrs **
     ht_bucket_chains_value_hole key_eq query_k idx value ptrs buckets.
 
@@ -319,12 +321,12 @@ Definition ht_store_node_ref_hole
       0 <= idx < cap /\
       Zlength ptrs = cap /\
       Zlength buckets = cap ” &&
-    &(h # "hashtbl" ->ₛ "hash") # Ptr |-> hash **
-    &(h # "hashtbl" ->ₛ "equal") # Ptr |-> equal **
-    &(h # "hashtbl" ->ₛ "key_free") # Ptr |-> key_free **
-    &(h # "hashtbl" ->ₛ "value_free") # Ptr |-> value_free **
-    &(h # "hashtbl" ->ₛ "capacity") # UInt |-> cap **
-    &(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks **
+    &(h # struct "hashtbl" ->ₛ "hash") # Ptr |-> hash **
+    &(h # struct "hashtbl" ->ₛ "equal") # Ptr |-> equal **
+    &(h # struct "hashtbl" ->ₛ "key_free") # Ptr |-> key_free **
+    &(h # struct "hashtbl" ->ₛ "value_free") # Ptr |-> value_free **
+    &(h # struct "hashtbl" ->ₛ "capacity") # UInt |-> cap **
+    &(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> bucks **
     PtrArray.missing_i bucks idx 0 cap ptrs **
     ht_bucket_chains_except idx ptrs buckets **
     ht_chain_node_ref_hole
@@ -410,9 +412,9 @@ Qed.
 Lemma ht_chain_cons
     node key val next k v rest :
   node <> 0 ->
-  &(node # "ht_node" ->ₛ "key") # Ptr |-> key **
-  &(node # "ht_node" ->ₛ "val") # Ptr |-> val **
-  &(node # "ht_node" ->ₛ "next") # Ptr |-> next **
+  &(node # struct "ht_node" ->ₛ "key") # Ptr |-> key **
+  &(node # struct "ht_node" ->ₛ "val") # Ptr |-> val **
+  &(node # struct "ht_node" ->ₛ "next") # Ptr |-> next **
   storeK key k ** storeV val v ** ht_chain next rest |--
   ht_chain node ((k, v) :: rest).
 Proof.
@@ -428,9 +430,9 @@ Lemma ht_chain_nonnull_unfold
   EX cur_k : K, EX cur_v : V,
   EX rest_tail : list (K * V),
     “ bucket = (cur_k, cur_v) :: rest_tail ” &&
-    &(node # "ht_node" ->ₛ "key") # Ptr |-> cur_key **
-    &(node # "ht_node" ->ₛ "val") # Ptr |-> cur_val **
-    &(node # "ht_node" ->ₛ "next") # Ptr |-> cur_next **
+    &(node # struct "ht_node" ->ₛ "key") # Ptr |-> cur_key **
+    &(node # struct "ht_node" ->ₛ "val") # Ptr |-> cur_val **
+    &(node # struct "ht_node" ->ₛ "next") # Ptr |-> cur_next **
     storeK cur_key cur_k **
     storeV cur_val cur_v **
     ht_chain cur_next rest_tail.
@@ -1288,16 +1290,16 @@ Lemma ht_chain_seg_snoc
     (cur_k : K) (cur_v : V) pre :
   cur <> 0 ->
   ht_chain_seg p cur pre **
-  &(cur # "ht_node" ->ₛ "key") # Ptr |-> cur_key **
-  &(cur # "ht_node" ->ₛ "val") # Ptr |-> cur_val **
-  &(cur # "ht_node" ->ₛ "next") # Ptr |-> cur_next **
+  &(cur # struct "ht_node" ->ₛ "key") # Ptr |-> cur_key **
+  &(cur # struct "ht_node" ->ₛ "val") # Ptr |-> cur_val **
+  &(cur # struct "ht_node" ->ₛ "next") # Ptr |-> cur_next **
   storeK cur_key cur_k **
   storeV cur_val cur_v |--
   ht_chain_seg p cur_next (pre ++ (cur_k, cur_v) :: nil).
 Proof.
   intros Hcur.
   revert p.
-  induction pre as [| [head_k head_v] rest IH]; intros p; simpl.
+  induction pre as [| [head_k head_v] rest IH]; intros p; cbn [app ht_chain_seg].
   - Intros.
     Exists cur_key cur_val cur_next.
     subst.
@@ -1342,9 +1344,9 @@ Lemma ht_chain_seg_hit_value_hole
   key_eq query_k hit_k ->
   hit_node <> 0 ->
   ht_chain_seg p hit_node pre **
-  &(hit_node # "ht_node" ->ₛ "key") # Ptr |-> hit_key **
-  &(hit_node # "ht_node" ->ₛ "val") # Ptr |-> hit_val **
-  &(hit_node # "ht_node" ->ₛ "next") # Ptr |-> hit_next **
+  &(hit_node # struct "ht_node" ->ₛ "key") # Ptr |-> hit_key **
+  &(hit_node # struct "ht_node" ->ₛ "val") # Ptr |-> hit_val **
+  &(hit_node # struct "ht_node" ->ₛ "next") # Ptr |-> hit_next **
   storeK hit_key hit_k **
   ht_chain hit_next post |--
   ht_chain_value_hole key_eq query_k p hit_val
@@ -1361,11 +1363,11 @@ Lemma ht_chain_bseg_len1
     slot node key val (k : K) (v : V) :
   node <> 0 ->
   slot # Ptr |-> node **
-  &(node # "ht_node" ->ₛ "key") # Ptr |-> key **
-  &(node # "ht_node" ->ₛ "val") # Ptr |-> val **
+  &(node # struct "ht_node" ->ₛ "key") # Ptr |-> key **
+  &(node # struct "ht_node" ->ₛ "val") # Ptr |-> val **
   storeK key k **
   storeV val v |--
-  ht_chain_bseg slot (&(node # "ht_node" ->ₛ "next")) ((k, v) :: nil).
+  ht_chain_bseg slot (&(node # struct "ht_node" ->ₛ "next")) ((k, v) :: nil).
 Proof.
   intros Hnode.
   simpl.
@@ -1380,10 +1382,10 @@ Lemma ht_chain_bseg_app
   ht_chain_bseg start finish (l1 ++ l2).
 Proof.
   revert start.
-  induction l1 as [| [k v] rest IH]; simpl; intros start.
+  induction l1 as [| [k v] rest IH]; cbn [app ht_chain_bseg]; intros start.
   - Intros. subst start. cancel.
   - Intros node key val.
-    sep_apply (IH (&(node # "ht_node" ->ₛ "next"))).
+    sep_apply (IH (&(node # struct "ht_node" ->ₛ "next"))).
     Exists node key val.
     LLM_pre_process ltac:(intuition congruence).
 Qed.
@@ -1393,17 +1395,17 @@ Lemma ht_chain_bseg_snoc
   node <> 0 ->
   ht_chain_bseg start slot pre **
   slot # Ptr |-> node **
-  &(node # "ht_node" ->ₛ "key") # Ptr |-> key **
-  &(node # "ht_node" ->ₛ "val") # Ptr |-> val **
+  &(node # struct "ht_node" ->ₛ "key") # Ptr |-> key **
+  &(node # struct "ht_node" ->ₛ "val") # Ptr |-> val **
   storeK key k **
   storeV val v |--
-  ht_chain_bseg start (&(node # "ht_node" ->ₛ "next"))
+  ht_chain_bseg start (&(node # struct "ht_node" ->ₛ "next"))
     (pre ++ (k, v) :: nil).
 Proof.
   intros Hnode.
   sep_apply (ht_chain_bseg_len1 slot node key val k v).
   - sep_apply (ht_chain_bseg_app start slot
-      (&(node # "ht_node" ->ₛ "next")) pre ((k, v) :: nil)).
+      (&(node # struct "ht_node" ->ₛ "next")) pre ((k, v) :: nil)).
     cancel.
   - exact Hnode.
 Qed.
@@ -1413,25 +1415,25 @@ Lemma ht_chain_bseg_snoc_keep_next
   node <> 0 ->
   ht_chain_bseg start slot pre **
   slot # Ptr |-> node **
-  &(node # "ht_node" ->ₛ "key") # Ptr |-> key **
-  &(node # "ht_node" ->ₛ "val") # Ptr |-> val **
-  &(node # "ht_node" ->ₛ "next") # Ptr |-> next **
+  &(node # struct "ht_node" ->ₛ "key") # Ptr |-> key **
+  &(node # struct "ht_node" ->ₛ "val") # Ptr |-> val **
+  &(node # struct "ht_node" ->ₛ "next") # Ptr |-> next **
   storeK key k **
   storeV val v |--
-  &(node # "ht_node" ->ₛ "next") # Ptr |-> next **
-  ht_chain_bseg start (&(node # "ht_node" ->ₛ "next"))
+  &(node # struct "ht_node" ->ₛ "next") # Ptr |-> next **
+  ht_chain_bseg start (&(node # struct "ht_node" ->ₛ "next"))
     (pre ++ (k, v) :: nil).
 Proof.
   intros Hnode.
   revert start.
-  induction pre as [| [head_k head_v] rest IH]; simpl; intros start.
+  induction pre as [| [head_k head_v] rest IH]; cbn [app ht_chain_bseg]; intros start.
   - Intros.
     subst start.
     Exists node key val.
     LLM_pre_process ltac:(intuition congruence).
   - Intros head_node head_key head_val.
     Exists head_node head_key head_val.
-    sep_apply (IH (&(head_node # "ht_node" ->ₛ "next"))).
+    sep_apply (IH (&(head_node # struct "ht_node" ->ₛ "next"))).
     LLM_pre_process ltac:(intuition congruence).
 Qed.
 
@@ -1444,14 +1446,14 @@ Lemma ht_chain_bseg_2_chain_seg
     ht_chain_seg head end_node pre.
 Proof.
   revert start_slot.
-  induction pre as [| [k v] rest IH]; simpl; intros start_slot.
+  induction pre as [| [k v] rest IH]; cbn [ht_chain_bseg ht_chain_seg]; intros start_slot.
   - Intros.
     subst start_slot.
     Exists end_node.
     LLM_pre_process ltac:(intuition congruence).
   - Intros node key val.
     Exists node.
-    sep_apply (IH (&(node # "ht_node" ->ₛ "next"))).
+    sep_apply (IH (&(node # struct "ht_node" ->ₛ "next"))).
     Intros next.
     Exists key val next.
     LLM_pre_process ltac:(intuition congruence).
@@ -1494,8 +1496,12 @@ Proof.
   sep_apply (ht_chain_bseg_2_chain
     (bucks + idx * sizeof(PTR)) slot node pre post).
   Intros head; Exists head.
-  change (sizeof(PTR)) with ptr_size_Z.
-  sep_apply (PtrArray.missing_i_merge_to_full bucks idx cap head ptrs).
+  pose proof (PtrArray.missing_i_merge_to_full bucks idx cap head ptrs Hidx)
+    as Hmerge_bucket.
+  change ((bucks + idx * sizeof(PTR)) # Ptr |-> head **
+    PtrArray.missing_i bucks idx 0 cap ptrs |--
+    PtrArray.full bucks cap (replace_Znth idx head ptrs)) in Hmerge_bucket.
+  sep_apply_l_atomic Hmerge_bucket.
   sep_apply (ht_bucket_chains_merge_replace_Znth
     idx ptrs buckets head (pre ++ post)).
   all: LLM_pre_process ltac:(intuition congruence); try lia.

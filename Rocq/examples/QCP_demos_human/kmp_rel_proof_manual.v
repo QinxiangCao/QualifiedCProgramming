@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human Require Import kmp_rel_c_program.
+#[local] Existing Instance kmp_rel_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human Require Import kmp_rel_goal.
 From SimpleC.EE.QCP_demos_human Require Import kmp_rel_proof_auto.
 Import naive_C_Rules.
@@ -155,7 +157,6 @@ Proof.
     apply Zlength_nil_inv in Hnil; subst l0.
     cbn.
     Intros_p Hzero.
-    Intros_p Hnil_eq.
     cancel.
   - dump_pre_spatial.
     apply string_Zlength in Hstr.
@@ -205,8 +206,6 @@ Proof.
   split_pure_spatial.
   - rewrite IntArray.full_unfold.
     sep_apply_l_atomic (IntArray.seg_to_full (vnext + i * sizeof(INT)) 1 (n-i) l1).
-    unfold StoreIntAsElement.storeA, StoreIntAsElement.sizeA.
-    replace (vnext + i * sizeof(INT) + 0 * sizeof(INT)) with (vnext + i * sizeof(INT)) by lia.
     replace (vnext + i * sizeof(INT) + 1 * sizeof(INT)) with (vnext + (i+1) * sizeof(INT)) by lia.
     replace (n-i-1) with (n-(i+1)) by lia.
     cancel.
@@ -421,8 +420,7 @@ Proof.
   prop_apply CharArray.full_Zlength; Intros.
   prop_apply IntArray.full_Zlength; Intros.
   apply string_Zlength in H2.
-  apply safeExec_bind in H as (X' & H7 & H8).
-  Exists str0 vnext0 n m X'.
+  Exists str0 vnext0 n m (fun r => weakestpre (f r) X).
   split_pure_spatial.
   - cancel (IntArray.full vnext m vnext0).
     cancel (CharArray.full str (n + 1) (str0 ++ 0 :: nil)).
@@ -432,11 +430,20 @@ Proof.
     split_pure_spatial.
     + cancel.
     + split_pures.
-      * dump_pre_spatial. apply H8. exact H.
-      * dump_pre_spatial. exact H4.
-      * dump_pre_spatial. exact H5.
+      * dump_pre_spatial. unfold applyf.
+        match goal with Hret : safeExec _ (ret _) _ |- _ =>
+          destruct Hret as [st [Hpre Hwp]];
+          unfold safe in Hwp; rewrite wp_ret in Hwp;
+          exists st; split; assumption
+        end.
+      * dump_pre_spatial. assumption.
+      * dump_pre_spatial. assumption.
   - split_pures.
-    + dump_pre_spatial. exact H7.
+    + dump_pre_spatial.
+      destruct H as [st [Hpre Hwp]].
+      unfold safe in Hwp.
+      rewrite wp_bind in Hwp.
+      exists st. split; assumption.
     + dump_pre_spatial. exact H0.
     + dump_pre_spatial. exact H1.
 Qed.

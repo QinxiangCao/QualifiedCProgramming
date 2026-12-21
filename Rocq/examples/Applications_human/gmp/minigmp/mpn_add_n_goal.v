@@ -1,78 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_add_n_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module mpn_add_n.
-Definition non_alias : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], u32)%ctype :=
-  fun F =>
-ALL (val_a: Z),
-ALL (val_b: Z),
-HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
-  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
-  (“ (n >= 0) ”
-  &&  (mpd_store_Z UINT_MOD ap val_a n )
-  **  (mpd_store_Z UINT_MOD bp val_b n )
-  **  (UIntArray.undef_full rp n )))
-  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
-  (EX (val_r_out: Z) ,
-  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a + val_b )) ”
-  &&  (mpd_store_Z UINT_MOD ap val_a n )
-  **  (mpd_store_Z UINT_MOD bp val_b n )
-  **  (mpd_store_Z UINT_MOD rp val_r_out n )))
-  F.
-Definition rp_eq_bp : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], u32)%ctype :=
-  fun F =>
-ALL (val_a: Z),
-ALL (val_b: Z),
-HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
-  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
-  (“ (rp = bp) ”
-  &&  “ (n >= 0) ”
-  &&  (mpd_store_Z UINT_MOD ap val_a n )
-  **  (mpd_store_Z UINT_MOD bp val_b n )))
-  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
-  (EX (val_r_out: Z) ,
-  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a + val_b )) ”
-  &&  “ (rp = bp) ”
-  &&  (mpd_store_Z UINT_MOD ap val_a n )
-  **  (mpd_store_Z UINT_MOD rp val_r_out n )))
-  F.
-Definition rp_eq_ap : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], u32)%ctype :=
-  fun F =>
-ALL (val_a: Z),
-ALL (val_b: Z),
-HoareFun ([ * u32;  * u32;  * u32; i32], u32)%ctype
-  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) =>
-  (“ (rp = ap) ”
-  &&  “ (n >= 0) ”
-  &&  (mpd_store_Z UINT_MOD ap val_a n )
-  **  (mpd_store_Z UINT_MOD bp val_b n )))
-  (fun '((_ as rp), ((_ as ap), ((_ as bp), (_ as n)))) retval =>
-  (EX (val_r_out: Z) ,
-  “ ((val_r_out + (retval * (Z.pow (UINT_MOD) (n)) ) ) = (val_a + val_b )) ”
-  &&  “ (rp = ap) ”
-  &&  (mpd_store_Z UINT_MOD rp val_r_out n )
-  **  (mpd_store_Z UINT_MOD bp val_b n )))
-  F.
-End mpn_add_n.
-End Specs.
-
-Module FnPtrSpec.
-Module mpn_add_n.
-Definition non_alias : Assertion :=
-  func_ptr_spec ( &( "mpn_add_n" ) ) Specs.mpn_add_n.non_alias.
-Definition rp_eq_bp : Assertion :=
-  func_ptr_spec ( &( "mpn_add_n" ) ) Specs.mpn_add_n.rp_eq_bp.
-Definition rp_eq_ap : Assertion :=
-  func_ptr_spec ( &( "mpn_add_n" ) ) Specs.mpn_add_n.rp_eq_ap.
-End mpn_add_n.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_add_n_c_program_spec.
+Import mpn_add_n_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function mpn_add_n -----*)
 

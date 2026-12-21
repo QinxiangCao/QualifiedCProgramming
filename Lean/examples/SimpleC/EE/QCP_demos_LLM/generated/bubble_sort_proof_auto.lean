@@ -1,277 +1,283 @@
+import SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_proof_manual
 import SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal
 
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_proof_auto
 
-theorem proof_of_bubble_sort_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_1 := by
-  sorry
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
 
-theorem proof_of_bubble_sort_safety_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_2 := by
-  sorry
+local instance : SacContext := SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 
-theorem proof_of_bubble_sort_safety_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_3 := by
+theorem proof_of_bubble_sort_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_4 := by
+theorem proof_of_bubble_sort_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_5 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_5 := by
+theorem proof_of_bubble_sort_safety_wit_3 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_6 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_6 := by
+theorem proof_of_bubble_sort_safety_wit_4 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_7 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_7 := by
+theorem proof_of_bubble_sort_safety_wit_5 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_8 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_8 := by
+theorem proof_of_bubble_sort_safety_wit_6 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_9 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_9 := by
+theorem proof_of_bubble_sort_safety_wit_7 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_10 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_10 := by
+theorem proof_of_bubble_sort_safety_wit_8 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_11 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_11 := by
+theorem proof_of_bubble_sort_safety_wit_9 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_9 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_12 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_12 := by
+theorem proof_of_bubble_sort_safety_wit_10 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_10 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_13 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_13 := by
+theorem proof_of_bubble_sort_safety_wit_11 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_11 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_14 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_14 := by
+theorem proof_of_bubble_sort_safety_wit_12 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_12 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_15 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_15 := by
+theorem proof_of_bubble_sort_safety_wit_13 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_13 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_16 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_16 := by
+theorem proof_of_bubble_sort_safety_wit_14 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_14 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_17 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_17 := by
+theorem proof_of_bubble_sort_safety_wit_15 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_15 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_18 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_18 := by
+theorem proof_of_bubble_sort_safety_wit_16 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_16 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_19 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_19 := by
+theorem proof_of_bubble_sort_safety_wit_17 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_17 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_20 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_20 := by
+theorem proof_of_bubble_sort_safety_wit_18 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_18 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_21 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_21 := by
+theorem proof_of_bubble_sort_safety_wit_19 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_19 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_safety_wit_22 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_22 := by
-  sorry
+theorem proof_of_bubble_sort_safety_wit_20 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_20 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
 
-theorem proof_of_bubble_sort_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_1 := by
-  sorry
+export SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_proof_manual (proof_of_bubble_sort_safety_wit_21)
 
-theorem proof_of_bubble_sort_partial_solve_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_2 := by
-  sorry
+theorem proof_of_bubble_sort_safety_wit_22 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_22 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
 
-theorem proof_of_bubble_sort_partial_solve_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_3 := by
+theorem proof_of_bubble_sort_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_partial_solve_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_4 := by
+theorem proof_of_bubble_sort_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_partial_solve_wit_5 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_5 := by
+theorem proof_of_bubble_sort_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_partial_solve_wit_6 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_6 := by
+theorem proof_of_bubble_sort_partial_solve_wit_4 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_1 := by
+theorem proof_of_bubble_sort_partial_solve_wit_5 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_2_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_2_zero := by
+theorem proof_of_bubble_sort_partial_solve_wit_6 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_partial_solve_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_3_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_3_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_4_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_4_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_2_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_2_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_5_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_5_zero := by
+theorem proof_of_bubble_sort_alter_safety_wit_3_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_3_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_6_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_6_zero := by
+theorem proof_of_bubble_sort_alter_safety_wit_4_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_4_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_7_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_7_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_5_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_5_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_8_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_8_zero := by
+theorem proof_of_bubble_sort_alter_safety_wit_6_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_6_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_9_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_9_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_7_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_7_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_10_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_10_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_8_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_8_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_11_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_11_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_9_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_9_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_12_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_12_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_10_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_10_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_13_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_13_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_11_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_11_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_14_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_14_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_12_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_12_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_15_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_15_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_13_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_13_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_16_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_16_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_14_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_14_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_17_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_17_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_15_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_15_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_18_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_18_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_16_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_16_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_19_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_19_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_17_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_17_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_20_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_20_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_18_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_18_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_21_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_21_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_19_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_19_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_22_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_22_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_20_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_20_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_23_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_23_normal := by
+theorem proof_of_bubble_sort_alter_safety_wit_21_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_21_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_safety_wit_24_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_24_normal := by
-  sorry
+theorem proof_of_bubble_sort_alter_safety_wit_22_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_22_normal (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
 
-theorem proof_of_bubble_sort_alter_entail_wit_1_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_entail_wit_1_zero := by
-  sorry
+theorem proof_of_bubble_sort_alter_safety_wit_23_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_23_normal (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
 
-theorem proof_of_bubble_sort_alter_partial_solve_wit_1_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_1_normal := by
-  sorry
+theorem proof_of_bubble_sort_alter_safety_wit_24_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_safety_wit_24_normal (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
 
-theorem proof_of_bubble_sort_alter_partial_solve_wit_2_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_2_normal := by
+theorem proof_of_bubble_sort_alter_entail_wit_1_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_entail_wit_1_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_partial_solve_wit_3_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_3_normal := by
+theorem proof_of_bubble_sort_alter_partial_solve_wit_1_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_1_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_partial_solve_wit_4_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_4_normal := by
+theorem proof_of_bubble_sort_alter_partial_solve_wit_2_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_2_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_partial_solve_wit_5_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_5_normal := by
+theorem proof_of_bubble_sort_alter_partial_solve_wit_3_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_3_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter_partial_solve_wit_6_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_6_normal := by
+theorem proof_of_bubble_sort_alter_partial_solve_wit_4_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_4_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_1 := by
+theorem proof_of_bubble_sort_alter_partial_solve_wit_5_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_5_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_2_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_2_zero := by
+theorem proof_of_bubble_sort_alter_partial_solve_wit_6_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_partial_solve_wit_6_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_3_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_3_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_4_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_4_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_2_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_2_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_5_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_5_zero := by
+theorem proof_of_bubble_sort_alter1_safety_wit_3_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_3_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_6_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_6_zero := by
+theorem proof_of_bubble_sort_alter1_safety_wit_4_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_4_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_7_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_7_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_5_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_5_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_8_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_8_zero := by
+theorem proof_of_bubble_sort_alter1_safety_wit_6_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_6_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_9_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_9_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_7_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_7_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_10_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_10_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_8_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_8_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_11_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_11_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_9_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_9_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_12_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_12_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_10_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_10_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_13_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_13_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_11_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_11_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_14_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_14_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_12_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_12_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_15_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_15_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_13_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_13_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_16_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_16_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_14_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_14_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_17_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_17_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_15_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_15_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_18_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_18_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_16_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_16_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_19_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_19_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_17_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_17_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_20_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_20_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_18_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_18_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_21_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_21_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_19_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_19_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_22_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_22_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_20_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_20_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_23_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_23_normal := by
+theorem proof_of_bubble_sort_alter1_safety_wit_21_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_21_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_safety_wit_24_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_24_normal := by
-  sorry
+theorem proof_of_bubble_sort_alter1_safety_wit_22_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_22_normal (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_bubble_sort_alter1_safety_wit_23_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_23_normal (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_bubble_sort_alter1_safety_wit_24_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_safety_wit_24_normal (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
 
-theorem proof_of_bubble_sort_alter1_entail_wit_1_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_entail_wit_1_zero := by
+theorem proof_of_bubble_sort_alter1_entail_wit_1_zero [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_entail_wit_1_zero (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_partial_solve_wit_1_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_1_normal := by
+theorem proof_of_bubble_sort_alter1_partial_solve_wit_1_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_1_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_partial_solve_wit_2_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_2_normal := by
+theorem proof_of_bubble_sort_alter1_partial_solve_wit_2_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_2_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_partial_solve_wit_3_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_3_normal := by
+theorem proof_of_bubble_sort_alter1_partial_solve_wit_3_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_3_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_partial_solve_wit_4_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_4_normal := by
+theorem proof_of_bubble_sort_alter1_partial_solve_wit_4_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_4_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_partial_solve_wit_5_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_5_normal := by
+theorem proof_of_bubble_sort_alter1_partial_solve_wit_5_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_5_normal (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_bubble_sort_alter1_partial_solve_wit_6_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_6_normal := by
+theorem proof_of_bubble_sort_alter1_partial_solve_wit_6_normal [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_partial_solve_wit_6_normal (programVariables := programVariables) := by
   sorry
 
 

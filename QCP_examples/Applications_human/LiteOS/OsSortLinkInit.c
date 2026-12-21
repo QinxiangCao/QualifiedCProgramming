@@ -1,7 +1,7 @@
 
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.LiteOS.lib.glob_vars_and_defs */
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.LiteOS.lib.Los_Verify_State_def*/
-/*@ Extern Coq (nil : {A} -> list A)
+/*@ Extern (nil : {A} -> list A)
 
                (cons : {A} -> A -> list A -> list A)
 
@@ -20,17 +20,17 @@
                (replace_Znth: {A} -> Z -> A -> list A -> list A)
 
  */
-/*@ Extern Coq addr := Z */
-/*@ Extern Coq TaskID := Z */
-/*@ Extern Coq SwtmrID := Z */
-/*@ Extern Coq Record StableGlobVars {
+/*@ Extern addr := Z */
+/*@ Extern TaskID := Z */
+/*@ Extern SwtmrID := Z */
+/*@ Extern Record StableGlobVars {
   g_taskCBArray: Z;
   g_swtmrCBArray: Z;
   g_allSem: Z;
   g_allQueue: Z;
 }
 */
-/*@ Extern Coq Record tickState {
+/*@ Extern Record tickState {
   ts_period : Z;
   ts_val : Z;
   ts_ctrl : Z;
@@ -39,18 +39,18 @@
   ts_oldTimeBase : Z;
   ts_timeBaseUpdate : Z;
 } */
-/*@ Extern Coq Record archTickTimer {
+/*@ Extern Record archTickTimer {
   freqNum : Z;
   irqNum : Z;
   periodMax : Z;
 } */
-/*@ Extern Coq (sortedLinkNode :: * => *) */
-/*@ Extern Coq (DL_Node :: * => *) */
-/*@ Extern Coq (sl_data: {A} -> sortedLinkNode A -> A)
+/*@ Extern (sortedLinkNode :: * => *) */
+/*@ Extern (DL_Node :: * => *) */
+/*@ Extern (sl_data: {A} -> sortedLinkNode A -> A)
                (responseTime: {A} -> sortedLinkNode A -> Z)*/
-/*@ Extern Coq (data: {A} -> DL_Node A -> A)
+/*@ Extern (data: {A} -> DL_Node A -> A)
                (ptr: {A} -> DL_Node A -> Z)*/
-/*@ Extern Coq (storesortedLinkNode: {A} -> (Z -> A -> Assertion) -> Z -> sortedLinkNode A -> Assertion)
+/*@ Extern (storesortedLinkNode: {A} -> (Z -> A -> Assertion) -> Z -> sortedLinkNode A -> Assertion)
                (task_store: StableGlobVars -> Z -> TaskID -> Assertion)
                (storesortedLinkTaskNode: (StableGlobVars -> Z -> TaskID -> Assertion) -> StableGlobVars -> Z -> sortedLinkNode TaskID -> Assertion)
                (store_sorted_dll: {A} -> (Z -> A -> Assertion)  -> Z -> list (DL_Node(sortedLinkNode A)) -> Assertion)
@@ -71,15 +71,15 @@
                (ULLONG_MAX : Z)
                (obtian_first_pointer: {A} -> Z -> list (DL_Node(sortedLinkNode A)) -> Z)
 */
-/*@ Extern Coq (eq_dec: Z -> Z -> Prop) */
-/*@ Extern Coq (Build_DL_Node: {A} -> A -> Z -> DL_Node A)
+/*@ Extern (eq_dec: Z -> Z -> Prop) */
+/*@ Extern (Build_DL_Node: {A} -> A -> Z -> DL_Node A)
                (store_dll: {A} -> (Z -> A -> Assertion) -> Z -> list (DL_Node A) -> Assertion)
                (dllseg: {A} -> (Z -> A -> Assertion) -> Z -> Z -> Z -> Z-> list (DL_Node A) -> Assertion)
                (dllseg_shift: {A} -> (Z -> A -> Assertion) -> Z -> Z-> list (DL_Node A) -> Assertion)
                (dll_para: {A} -> (Z -> A -> Assertion) -> Prop)
                (dllseg_shift_rev: {A} -> (Z -> A -> Assertion) -> Z -> Z-> list (DL_Node A) -> Assertion)
 */
-/*@ Extern Coq (nil : {A} -> list A)
+/*@ Extern (nil : {A} -> list A)
                (cons : {A} -> A -> list A -> list A)
                (app : {A} -> list A -> list A -> list A)
                (increasing: list Z -> Prop)

@@ -8,7 +8,7 @@
 
 /*@ Import Isabelle imports P010_48A_rock_paper_scissors_lib */
 
-/*@ Extern Coq
+/*@ Extern
       (rock : list Z)
       (paper : list Z)
       (scissors : list Z)
@@ -50,7 +50,7 @@ static int beats(const char g[3][16], int ia, int ib)
 }
 
 /* QCP_INSERT_BEGIN:P010_48A_rock_paper_scissors.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> list Z -> list Z -> Prop)
       (Spec : list Z -> list Z -> list Z -> list Z -> Prop)
 */

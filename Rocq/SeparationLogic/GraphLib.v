@@ -1,6 +1,7 @@
 From Stdlib Require Import ZArith List.
 From AUXLib Require Import ListLib.
-From SimpleC.SL Require Import Mem CommonAssertion StoreAux ArrayLib Array2Lib PtrArray2Lib.
+From SimpleC.SL Require Import Mem CommonAssertion StoreAux.
+From SimpleC.SL.PredModule Require Import ArrayLib Array2Lib PtrArray2Lib.
 Require Export GraphLibCore.
 Require Import Logic.LogicGenerator.demo932.Interface.
 
@@ -14,7 +15,7 @@ Local Open Scope list.
   [GraphLibCore.v] contains the generic templates.  This file exposes the
   concrete int-matrix instances currently used by DFS/Floyd.  Additional C cell
   types can be recovered by applying [MatrixRowsRepLib], [MatrixPtrRowsRepLib],
-  or [MatrixLayoutStore] to the corresponding [ELEMENT_STORE].
+  or [MatrixLayoutStore] to the corresponding [ELEMENT_CELL].
 *)
 
 Module Type GraphLibSig

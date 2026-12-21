@@ -5,8 +5,8 @@
 
 
 /* Mathematical progress excludes the vote counter bounds, which are explicit below. */
-/*@ Extern Coq (IsMajorityElement : Z -> list Z -> Prop) */
-/*@ Extern Coq (MajorityOnReduced : Z -> Z -> Z -> list Z -> Prop) */
+/*@ Extern (IsMajorityElement : Z -> list Z -> Prop) */
+/*@ Extern (MajorityOnReduced : Z -> Z -> Z -> list Z -> Prop) */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.majority_element.majority_element_lib */
 

@@ -1,36 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.bubble_sort Require Import bubble_sort_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.bubble_sort Require Import bubble_sort_c_program_spec.
+Import bubble_sort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module sortArray.
-Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32],  * i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32;  * i32],  * i32)%ctype
-  (fun '((_ as nums), ((_ as numsSize), (_ as returnSize))) =>
-  (“ (((@Zlength Z) (l)) = numsSize) ”
-  &&  “ (1 <= numsSize) ”
-  &&  “ (numsSize <= 50000) ”
-  &&  (IntArray.full nums numsSize l )
-  **  ((returnSize) # Int  |->_)))
-  (fun '((_ as nums), ((_ as numsSize), (_ as returnSize))) retval =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (increasing l1 ) ”
-  &&  (IntArray.full retval numsSize l1 )
-  **  ((returnSize) # Int  |-> numsSize)))
-  F.
-End sortArray.
-End Specs.
-
-Module FnPtrSpec.
-Module sortArray.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "sortArray" ) ) Specs.sortArray.default.
-End sortArray.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function sortArray -----*)
 

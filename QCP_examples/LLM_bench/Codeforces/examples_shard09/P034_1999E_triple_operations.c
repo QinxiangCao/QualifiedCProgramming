@@ -15,12 +15,12 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> Z -> Prop)
       (Spec : Z -> Z -> Z -> Prop)
       (TripleTablesBridge : list Z -> list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (TripleTablesPrefix : list Z -> list Z -> Z -> Prop)
       (TripleOutputsPrefix : list Z -> list Z -> list Z -> Z -> Prop)
       (IntArray::seg : Z -> Z -> Z -> list Z -> Assertion)
@@ -28,7 +28,7 @@
       (Int64Array::seg : Z -> Z -> Z -> list Z -> Assertion)
       (Int64Array::undef_seg : Z -> Z -> Z -> Assertion)
 */
-/*@ Extern Coq
+/*@ Extern
       (TripleClosedFormBridge : list Z -> list Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P034_1999E_triple_operations_lib */

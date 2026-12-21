@@ -6,13 +6,15 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 5000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers.concatenating_numbers_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open concatenating_numbers_goal concatenating_numbers_lib
 open scoped SimpleC.SL.SAC CoqZ
 open SimpleC.EE.LLM_bench.Algorithms.decimal_digits
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 private noncomputable abbrev array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
 local instance : SacContext := ⟨naive_C_Rules⟩
 -- Keep array assertions symbolic during spatial tactic matching.
@@ -478,6 +480,7 @@ theorem proof_of_quicksort_numbers_entail_wit_6_1 : quicksort_numbers_entail_wit
   have hc := ConcatCompareOutcome_zero__compare_outcome rows1_2 lens1_2 scan high_pre position PreH27 (by
     rw [concat_item_digits_Zlength__compare_outcome rows1_2 lens1_2 count_pre number_width_pre scan high_pre PreH25 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩]
     omega)
+  letI : CEnv := concatenating_numbers_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_int_undef_store_int naive_C_Rules (&("position")) position)
   Exists rows1_2 lens1_2 flat1_2
   Intros_p hvalid0
@@ -517,6 +520,7 @@ theorem proof_of_quicksort_numbers_entail_wit_6_2 : quicksort_numbers_entail_wit
     rw [concat_item_digits_Zlength__compare_outcome rows1_2 lens1_2 count_pre number_width_pre scan high_pre PreH27 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩]
     omega) (by rw [←PreH25,←PreH26]; exact PreH1)
   rw [←PreH25,←PreH26] at hc
+  letI : CEnv := concatenating_numbers_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_int_undef_store_int naive_C_Rules (&("position")) position)
   Exists rows1_2 lens1_2 flat1_2
   Intros_p hvalid0
@@ -633,6 +637,7 @@ theorem proof_of_quicksort_numbers_entail_wit_9_1 : quicksort_numbers_entail_wit
   have hpivot : pivot_length=Znth high_pre (swap_Znth 0 boundary scan lens1_2) 0 := by
     rw [Znth_swap_Znth_diff__scan_advance Int 0 boundary scan high_pre lens1_2 ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ ⟨by omega,by omega⟩ (by omega) (by omega)]
     exact PreH16
+  letI : CEnv := concatenating_numbers_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_int_undef_store_int naive_C_Rules (&("comparison")) comparison)
   Exists rows_now (swap_Znth 0 boundary scan lens1_2) flat_now
   Intros_p hvalid0
@@ -818,6 +823,7 @@ theorem proof_of_quicksort_numbers_entail_wit_13 : quicksort_numbers_entail_wit_
   have hsum : sum after=sum lens := by
     rw [hea,sum_swap_Znth__pivot_finalization lens1_2 pivot high_pre ⟨by omega,by omega⟩ ⟨by omega,by omega⟩]
     exact PreH21
+  letI : CEnv := concatenating_numbers_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_int_undef_store_int naive_C_Rules (&("pivot_length")) pivot_length)
   Exists rows_now (replace_Znth pivot pivot_length (replace_Znth high_pre (Znth pivot lens1_2 0) lens1_2)) flat_now
   Intros_p hvalid0
@@ -1337,14 +1343,13 @@ theorem proof_of_concatenating_numbers_return_wit_1 : concatenating_numbers_retu
   have hdata := decimal_rows_concat_unique rows1_2 flat1 count_pre number_width_pre (by omega) hwidth PreH10 PreH26.1 PreH26.2.2
   Exists lens1_2 rows1_2 output_2
   rw [hresult]
-  sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp (intArray.undef_seg_empty result_pre (sum lens))).1)
+  sep_apply (intArray.undef_seg_empty result_pre (sum lens)).1
   sep_apply (intArray.seg_to_full result_pre 0 (sum lens) output_2)
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
   rw [hdata]
   sep_apply (decimal_rows_unflatten rows1_2 numbers_pre count_pre number_width_pre (by omega) hwidth PreH10)
   split_pure_spatial
   · cancel
-    try exact naive_C_Rules.toContext.derivable1_refl _
   · split_pures <;> dump_pre_spatial
     all_goals first
     | (solve | apply annotation_rows_length; assumption)

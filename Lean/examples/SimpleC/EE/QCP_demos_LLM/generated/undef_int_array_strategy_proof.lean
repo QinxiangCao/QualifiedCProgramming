@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -17,13 +19,13 @@ open scoped SimpleC.SL.SAC
 
 local instance undef_int_arrayStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+private noncomputable abbrev proofRules : AggregateRules := naive_C_Rules
 
 
 theorem undef_int_array_strategy1_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy1 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy1
   pre_process_default
+  simp only [sizeof_int]
   pureIntros
   subst_vars
   sep_apply (proofRules.IntArray.undef_full_split_to_undef_missing_i p i n (by omega))
@@ -43,6 +45,7 @@ theorem undef_int_array_strategy2_correctness : SimpleC.EE.QCP_demos_LLM.generat
 theorem undef_int_array_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy3 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy3
   pre_process_default
+  simp only [sizeof_int]
   pureIntros
   subst_vars
   sep_apply (proofRules.IntArray.undef_seg_split_to_undef_missing_i p x x y (by omega))
@@ -54,6 +57,7 @@ theorem undef_int_array_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generat
 theorem undef_int_array_strategy4_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy4 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy4
   pre_process_default
+  simp only [sizeof_int]
   pureIntros
   subst_vars
   sep_apply (proofRules.IntArray.undef_seg_split_to_undef_missing_i p x i y (by omega))
@@ -150,6 +154,7 @@ theorem undef_int_array_strategy14_correctness : SimpleC.EE.QCP_demos_LLM.genera
 theorem undef_int_array_strategy15_correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy15 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_strategy15
   pre_process_default
+  simp only [sizeof_int]
   pureIntros
   subst_vars
   sep_apply (proofRules.IntArray.undef_full_split_to_undef_missing_i p 0 n (by omega))

@@ -7,7 +7,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P024_1104B_game_with_strin
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P024_1104B_game_with_string.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (PrefixGameState : list Z -> list Z -> Z -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)

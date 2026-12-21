@@ -13,6 +13,7 @@ The native `sac_c_parser` project provides:
 | `SymExec/IsabellePrint/IsabelleOutput.c` | Source annotations, file layout, manifests, and regeneration protection |
 | `SymExec/IsabellePrint/IsabelleSacPrinter.c` | Program expressions, assertions, and VCs |
 | `SymExec/IsabellePrint/IsabelleStrategyPrinter.c` | Strategy patterns and correctness conditions |
+| `SymExec/IsabellePrint/IsabelleRecordDefPrinter.c` | Header owners, record datatypes/predicates, parsed layout and program CEnv |
 | `SymExec/Paras.c` | Command-line options and backend selection |
 
 The QCP repository provides [CPredInterface](../CPredInterface/README.md),
@@ -62,6 +63,8 @@ theory file names.
 | `--arch 32\|64`, `--endian big\|little` | Choose width and endianness |
 | `--gen-and-backup` | Deliberately back up and replace generated files |
 | `--no-strategy-gen` | Omit generated strategy correctness requirements; rules may still execute |
+| `--def-file-name <name>` | Explicit current-input definition theory name |
+| `--isabelle-header-owner <header>=<Session.theory>@<sha256>` | Reuse a qualified header owner with its canonical parsed-definition fingerprint |
 
 Selecting Isabelle disables default Rocq output. Conflicting explicit backend
 requests fail before output. Rocq-specific `--CRules`, `--coq-logic-path`, and
@@ -86,8 +89,8 @@ accepted; conflicts are errors. Name selection uses the Isabelle override, then
 an existing Coq name mapping, then the builtin translation or original name.
 Use imported external names directly. Add `Printing Isabelle Name` only for
 a different target name, an actual ambiguity, or a required partial application
-to genuine operation parameters. Predicates defined in a fixed profile already
-use its CNotation operations. Check that short names
+to genuine operation parameters. Storage profiles do not choose a program CEnv;
+reusable record predicates retain their environment argument. Check that short names
 resolve to the intended constants in the generated context.
 
 The native backend and Isabelle checker validate the resulting terms. An unknown
@@ -128,7 +131,7 @@ notation, ML and other commands count as content even without helper lemmas.
 Generated operation and proof contexts enable `qcp_sac`, `qcp_typed_store`,
 `qcp_c_notation`, and `qcp_integer_notation` locally. C notation reuses
 `simplec_c_notation`. Examples include
-`&(p # ''pair'' ->ₛ ''a'')`, `&(p # ''outer'' ->ₛ ''a'' .ₛ ''b'')`,
+`&(p # struct ''pair'' ->ₛ ''a'')`, `&(p # struct ''outer'' ->ₛ ''a'' .ₛ ''b'')`,
 `sizeof(INT)`, and `sizeof(''alias'')`. The alias form retains `FET_alias`, not
 `FET_struct`. Array sizes retain their recursive multiplication by length.
 
@@ -163,13 +166,28 @@ their scopes. `--isabelle-explicit-types` also retains expression annotations.
 Each profile provides `<profile>_Operations` and `<profile>_Rules`.
 Define VCs using operations without unrelated laws. Prove and assemble them
 using the matching rule instance. Each of the four profiles fixes its architecture,
-memory and endian operations and selects the global CNotation constants; its public
+memory and endian operations; its public
 operation and rule contexts have no parameters or law assumptions. Parameterized
 `_Internal` interfaces support library proofs, not generated case parameters.
 
-Layout and address interpretation remain abstract constants subject to the source
-CNotation contract, including its six source proof gaps. They are not a concrete
-ABI or diagnostic implementation. Other memory models require their own registration.
+`CEnv env` independently selects layout and address operations. Its evaluator,
+type computation and equivalences are definitions, not global contract axioms.
+Without named-type definitions the printer selects the Rules' default CEnv;
+otherwise it selects the generated program CEnv. A header's generic predicates
+and layout locales do not globally choose that environment. The generated C
+definition imports header-owned nominal datatypes and proves applicable layout
+interpretations from frontend sizes, types and offsets. This does not establish
+frontend ABI correctness. Other memory models require their own registration.
+
+`sizeof_front_end_type`, `field_address`, `field_type` and `eval_addr_expr`
+are total. Missing sizes use zero. A missing field retains its immediate base
+and enclosing type, so an earlier, successful nested offset is preserved.
+Use the corresponding `_opt` query to distinguish absence from offset zero;
+`checked_*` additionally checks the selected ABI. Generated terms call
+`sizeof_for_arch` and `field_address_for_arch` with the Rules width and
+`qcp_selected_env`; pointer size is always the Rules width. `RecordLayout`
+proves concrete sizes and offsets, but does not guard ordinary predicates
+or add existential layout witnesses to goals or strategy rules.
 
 The `_String` profile variants select `naive_C_Rules32.GlobalStrings` or
 `naive_C_Rules64.GlobalStrings` and the corresponding missing-literal operation.
@@ -201,8 +219,8 @@ selected model's assertion type.
 | Addresses | `Mem.addr`, `CNotation.addr` | Integer representation, not implicit word truncation |
 | C tags | `CNotation.front_end_type` | Preserve the selected FET constructor |
 | Address expressions | `CNotation.lvalue_expr`, `rvalue_expr` | Preserve LE/RE structure and operand order |
-| Address evaluation | `CNotation.eval_addr_expr e` | Fixed abstract source operation |
-| Size | Current `sizeof_front_end_type ty` | Uses fixed named-type sizes and the selected architecture |
+| Address evaluation | `eval_addr_expr_with_env env e`, or current `eval_addr_expr e` | Defined recursively from the selected CEnv |
+| Size | `sizeof_front_end_type_with_env env ty`, or current `sizeof_front_end_type ty` | Uses the selected CEnv; storage architecture remains independent |
 | Integer/pointer store | `CommonAssertion.DerivedPred_Operations.store_int/store_ptr` | Address before value |
 | Uninitialized integer | `CommonAssertion.SimpleC_Store_Operations.undef_store_int` | No value argument |
 | Bit-pattern store | `CommonAssertion.DerivedPred_Operations.poly_store` | Tag, address, integer bits |
@@ -325,7 +343,8 @@ problems. General first-class type quantification, arbitrary dependent results,
 and public `all_list` values require additional representations. Strings preserve
 source bytes, not Unicode substitution or bytes already lost by the frontend.
 Floating-point output follows source normalization, not full raw-bit preservation.
-GlobalStrings and abstract addresses retain their source-contract limitations.
+GlobalStrings retains its source-contract limitation. Default variable addresses remain unconstrained; generated program variable
+addresses are nonzero but are not tied to a running C program.
 
 These conditions are detailed in [Representation conditions](REPRESENTATION_CONDITIONS.md).
 Generation and proof checking do not establish frontend or VC-generator correctness.

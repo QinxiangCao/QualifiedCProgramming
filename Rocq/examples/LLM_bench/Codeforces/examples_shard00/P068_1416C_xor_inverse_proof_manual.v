@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P068_1416C_xor_inverse_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P068_1416C_xor_inverse_c_program.
+#[local] Existing Instance P068_1416C_xor_inverse_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P068_1416C_xor_inverse_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib.
@@ -170,56 +172,16 @@ Proof.
   split_pure_spatial.
   - cancel (IntArray.full a_p n_total before).
     cancel (IntArray.mixed_full tmp_p n_total scratch).
-    unfold Int64Array2.full, store_array.
-    sep_apply_l_atomic
-      (store_array_rec_split_to_rec__solve_counting
-         (list Z) (Int64Array2.row_store 2) ( &( "cost" ) )
-         0 bit 30 cost_before ltac:(lia)).
-    replace (bit - 0) with bit by lia.
-    replace (30 - 0) with 30 by lia.
-    sep_apply_l_atomic
-      (store_array_rec_split_to_rec__solve_counting
-         (list Z) (Int64Array2.row_store 2) ( &( "cost" ) )
-         bit (bit + 1) 30
-         (sublist bit 30 cost_before) ltac:(lia)).
-    replace (bit + 1 - bit) with 1 by lia.
-    rewrite !Zsublist_Zsublist by lia.
-    replace (0 + bit) with bit by lia.
-    replace (1 + bit) with (bit + 1) by lia.
-    replace (30 - bit + bit) with 30 by lia.
-    rewrite (sublist_single inhabitant bit cost_before) by lia.
     pose proof (PreH15 bit ltac:(lia)) as Hrow_shape.
     destruct Hrow_shape as [[Hrow_len Hrow_nonneg0] Hrow_nonneg1].
-    remember (Znth bit cost_before inhabitant) as row
-      eqn:Hrow.
-    rewrite Zlength_correct in Hrow_len.
-    change (Z.of_nat (length row) = Z.of_nat 2%nat) in Hrow_len.
-    apply Nat2Z.inj in Hrow_len.
-    destruct row as [|v0 row]; simpl in Hrow_len; [discriminate |].
-    destruct row as [|v1 row]; simpl in Hrow_len; [discriminate |].
-    destruct row as [|v2 row]; [| simpl in Hrow_len; discriminate].
-    cbn [store_array_rec].
-    unfold Int64Array2.row_store, Int64Array2.row_addr,
-      Int64Array2.ElemArray.full, store_array.
-    cbn [store_array_rec].
     sep_apply_l_atomic
-      (int64array2_rec_shift__solve_counting
-         ( &( "cost" ) ) 2 (bit + 1) (bit + 1) 30
-         (sublist (bit + 1) 30 cost_before)).
-    unfold Int64Array2.row_store, Int64Array2.row_addr,
-      Int64Array2.ElemArray.full, store_array.
-    rewrite sizeof_int64 in *.
-    rewrite Znth0_cons, Znth_cons by lia.
-    rewrite Znth0_cons.
-    replace (( &( "cost" ) ) + bit * 2 * 8 + 0 * 8) with
-      (( &( "cost" ) ) + bit * (8 * 2) + 0 * 8) by ring.
-    replace (( &( "cost" ) ) + bit * 2 * 8 + (0 + 1) * 8) with
-      (( &( "cost" ) ) + bit * (8 * 2) + 1 * 8) by ring.
-    replace (( &( "cost" ) ) + (bit + 1) * (2 * 8)) with
-      (( &( "cost" ) ) + (bit + 1) * (8 * 2)) by ring.
-    replace (bit + 1 - (bit + 1)) with 0 by lia.
-    replace (30 - (bit + 1)) with (30 - bit - 1) by lia.
-    LLM_pre_process ltac:(lia || int_auto).
+      (int64_cost_table_expose__solver_choice_loop
+        (&("cost")) cost_before bit inhabitant PreH11 ltac:(lia) Hrow_len).
+    cancel.
+    change (2 * 8) with 16.
+    change (0 * 8) with 0.
+    change (1 * 8) with 8.
+    cancel.
   - split_pures.
     all: try (dump_pre_spatial; lia).
     all: try (dump_pre_spatial; exact PreH16).
@@ -365,57 +327,12 @@ Proof.
     cancel ((( &( "tmp" ) )) # Ptr |-> tmp_p).
     rewrite (Znth_default_irrelevant__solve_counting
       (list Z) current_costs bit inhabitant nil) by lia.
-    remember (Znth bit current_costs nil) as row eqn:Hrow.
-    rewrite Zlength_correct in Hrow_len.
-    change (Z.of_nat (length row) = Z.of_nat 2%nat) in Hrow_len.
-    apply Nat2Z.inj in Hrow_len.
-    destruct row as [|v0 row]; simpl in Hrow_len; [discriminate |].
-    destruct row as [|v1 row]; simpl in Hrow_len; [discriminate |].
-    destruct row as [|v2 row]; [| simpl in Hrow_len; discriminate].
-    rewrite Znth0_cons, Znth_cons by lia. rewrite Znth0_cons.
-    replace (( &( "cost" ) ) + bit * (2 * sizeof (INT64))) with
-      (Int64Array2.row_addr ( &( "cost" ) ) 2 bit) by
-      (unfold Int64Array2.row_addr; rewrite sizeof_int64; nia).
-    sep_apply_l_atomic
-      (int64array2_row_cells_merge__solve_counting
-        (Int64Array2.row_addr ( &( "cost" ) ) 2 bit)
-        (v0 :: v1 :: nil) v0 v1 eq_refl).
-    unfold Int64Array2.full, store_array.
-    sep_apply_l_atomic
-      (int64array2_rec_shift__solve_counting
-        (( &( "cost" ) ) + (bit + 1) * (8 * 2))
-        2 (-(bit + 1)) 0 (30 - bit - 1)
-        (sublist (bit + 1) 30 current_costs)).
-    replace (( &( "cost" ) ) + (bit + 1) * (8 * 2) +
-      -(bit + 1) * (2 * sizeof (INT64))) with ( &( "cost" ) ) by
-      (rewrite sizeof_int64; lia).
-    replace (0 - -(bit + 1)) with (bit + 1) by lia.
-    replace (30 - bit - 1 - -(bit + 1)) with 30 by lia.
-    sep_apply_l_atomic
-      (int64array2_pieces_merge__solve_counting
-        ( &( "cost" ) ) bit (sublist 0 bit current_costs)
-        (v0 :: v1 :: nil) (sublist (bit + 1) 30 current_costs)).
-    assert (Hreconstruct :
-      sublist 0 bit current_costs ++
-        (v0 :: v1 :: nil) :: sublist (bit + 1) 30 current_costs =
-      current_costs).
-    {
-      rewrite Hrow.
-      change
-        (sublist 0 bit current_costs ++
-         (Znth bit current_costs nil :: nil) ++
-         sublist (bit + 1) 30 current_costs = current_costs).
-      rewrite <- (sublist_single nil bit current_costs) by lia.
-      rewrite app_assoc.
-      rewrite <- (sublist_split 0 (bit + 1) bit current_costs)
-        by lia.
-      rewrite <- (sublist_split 0 30 (bit + 1) current_costs) by lia.
-      rewrite sublist_self by lia.
-      reflexivity.
-    }
-    rewrite Hreconstruct.
-    unfold Int64Array2.full, store_array.
-    reflexivity.
+    change (2 * sizeof(INT64)) with 16.
+    change (0 * sizeof(INT64)) with 0.
+    change (1 * sizeof(INT64)) with 8.
+    sep_apply_l_atomic (int64_cost_table_merge__solver_choice_loop
+      (&("cost")) current_costs bit nil Hcurrent_len ltac:(lia) Hrow_len).
+    cancel.
   - split_pures.
     all: try (dump_pre_spatial; lia).
     all: try (dump_pre_spatial; exact PreH13).
@@ -668,12 +585,15 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists counted_costs scratch_current current partitioned.
   split_pure_spatial.
-  - sep_apply_l_atomic
+  - pose proof
       (IntArray.mixed_full_split_to_mixed_missing_i
         tmp_p i (Zlength current) scratch_current
-        inhabitant ltac:(lia)).
-    rewrite (PreH28 i ltac:(lia)).
-    unfold IntArray.mixedstoreA. simpl.
+        inhabitant ltac:(lia)) as Hsplit.
+    rewrite (PreH28 i ltac:(lia)) in Hsplit.
+    change (IntArray.mixed_full tmp_p (Zlength current) scratch_current |--
+      (tmp_p + i * sizeof(INT)) # Int |-> Znth (i - l) partitioned 0 **
+      IntArray.mixed_missing_i tmp_p i 0 (Zlength current) scratch_current) in Hsplit.
+    sep_apply_l_atomic Hsplit.
     repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia;
       try solve [apply PreH28; lia];
@@ -685,13 +605,16 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists counted_costs scratch_current current partitioned.
   split_pure_spatial.
-  - fold (IntArray.mixedstoreA tmp_p i
-      (Some (Znth (i - l) partitioned 0))).
-    sep_apply_l_atomic
+  - pose proof
       (IntArray.mixed_missing_i_merge_to_mixed_full
         tmp_p i (Zlength current)
         (Some (Znth (i - l) partitioned 0)) scratch_current
-        ltac:(lia)).
+        ltac:(lia)) as Hmerge.
+    change ((tmp_p + i * sizeof(INT)) # Int |-> Znth (i - l) partitioned 0 **
+      IntArray.mixed_missing_i tmp_p i 0 (Zlength current) scratch_current |--
+      IntArray.mixed_full tmp_p (Zlength current)
+        (replace_Znth i (Some (Znth (i - l) partitioned 0)) scratch_current)) in Hmerge.
+    sep_apply_l_atomic Hmerge.
     rewrite <- PreH28, replace_Znth_Znth by lia.
     repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia;
@@ -910,12 +833,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   rewrite Z.shiftl_mul_pow2 by lia.
-  rewrite Z.mul_1_l.
-  pose proof (Z.pow_pos_nonneg 2 b ltac:(lia) ltac:(lia)) as Hpositive.
-  pose proof (Z.pow_le_mono_r 2 b 29 ltac:(lia) ltac:(lia)) as Hupper.
-  change (2 ^ b <= 536870912) in Hupper.
-  change (-2147483648 <= 2 ^ b) || change (2 ^ b <= 2147483647).
-  lia.
+  assert (HB : 2 ^ b < 2 ^ 30) by (apply Z.pow_lt_mono_r; lia).
+  change (2 ^ b < 1073741824) in HB.
+  change (1 * 2 ^ b <= 2147483647). lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_22_split_goal_2 : solver_safety_wit_22_split_goal_2.
@@ -923,12 +843,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   rewrite Z.shiftl_mul_pow2 by lia.
-  rewrite Z.mul_1_l.
-  pose proof (Z.pow_pos_nonneg 2 b ltac:(lia) ltac:(lia)) as Hpositive.
-  pose proof (Z.pow_le_mono_r 2 b 29 ltac:(lia) ltac:(lia)) as Hupper.
-  change (2 ^ b <= 536870912) in Hupper.
-  change (-2147483648 <= 2 ^ b) || change (2 ^ b <= 2147483647).
-  lia.
+  pose proof (Z.pow_nonneg 2 b ltac:(lia)) as HB.
+  change (-2147483648 <= 1 * 2 ^ b). lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_22_split_goal_3 : solver_safety_wit_22_split_goal_3.
@@ -1031,10 +947,16 @@ Proof.
   Exists a_p tmp_p tmp_cells (repeat (repeat (@None Z) 2) 30) (@nil (list Z)).
   replace ( &( "cost" ) + 0 * (2 * sizeof(INT64))) with ( &( "cost" )) by lia.
   replace (30 - 0) with 30 by lia.
-  unfold Int64Array2.full at 1.
-  cbn [store_array store_array_rec].
+  change (Int64Array2.full (&( "cost" )) 0 2 nil) with ( “ 0 = 0 ” && emp ).
   split_pure_spatial.
-  - repeat progress cancel.
+  - cancel (IntArray.full input n input_values).
+    cancel (IntArray.full a_p n input_values).
+    cancel (IntArray.mixed_full tmp_p n tmp_cells).
+    cancel (Int64Array2.undef_full (&( "cost" )) 30 2).
+    cancel ((&( "a" )) # Ptr |-> a_p).
+    cancel ((&( "tmp" )) # Ptr |-> tmp_p).
+    cancel (out_inv # Int64 |->_).
+    cancel (out_x # Int |->_).
   - split_pures; dump_pre_spatial; try assumption; try lia; try reflexivity.
     unfold ZeroCostPrefix.
     split; [reflexivity |]. split.
@@ -1111,9 +1033,10 @@ Proof.
       zero_rows inhabitant).
     - lia.
     - intros bit Hbit. apply PreH10. lia. }
-  unfold Int64Array2.undef_full, store_undef_array.
-  replace (Z.to_nat (30 - 30)) with 0%nat by lia.
-  cbn [store_undef_array_rec].
+  match goal with
+  | |- context [Int64Array2.undef_full ?base (30 - 30) 2] =>
+      change (Int64Array2.undef_full base (30 - 30) 2) with (“0 = 0” && emp)
+  end.
   Intros_p Hempty.
   Exists a_p tmp_p tmp_cells zero_rows.
   split_pure_spatial.
@@ -1199,10 +1122,8 @@ Proof.
   Exists a_p tmp_p current tmp_cells costs.
   pose proof (xor_choice_prefix_bounds__solver_choice_loop _ _ _ _ _ Hprefix ltac:(lia)) as [Hinv Hx].
   pose proof (bit_mask_singleton_bounds__solver_choice_loop x b ltac:(lia) Hx) as [Hshift [Hlor Hlorbound]].
-  rewrite Hshift in Hlor, Hlorbound.
-  assert (Hraw : Z.shiftl 1 b = 2 ^ b).
-  { rewrite Z.shiftl_mul_pow2 by lia. apply Z.mul_1_l. }
-  rewrite Hraw, Hlor.
+  rewrite Hshift in Hlor.
+  rewrite Z.shiftl_1_l, Hlor.
   pose proof (xor_choice_prefix_step_one__solver_choice_loop _ _ _ _ _ Hprefix ltac:(lia) ltac:(unfold CostAt; lia)) as Hnext.
   pose proof (xor_choice_prefix_bounds__solver_choice_loop _ _ _ _ _ Hnext ltac:(lia)) as [Hnewinv Hnewx].
   unfold CostAt in Hnext, Hnewinv.

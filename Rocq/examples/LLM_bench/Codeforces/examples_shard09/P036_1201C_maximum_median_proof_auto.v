@@ -1,9 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P036_1201C_maximum_median_c_program.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P036_1201C_maximum_median_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P036_1201C_maximum_median_c_program_spec.
+Import P036_1201C_maximum_median_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_cost_safety_wit_1 : cost_safety_wit_1.
 Proof. Admitted.

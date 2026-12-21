@@ -1,7 +1,7 @@
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib */
 
 /*@
-  Extern Coq (Zabs : Z -> Z)
+  Extern (Zabs : Z -> Z)
              (Zgcd : Z -> Z -> Z)
              (Zmax : Z -> Z -> Z)
              (Z::max : Z -> Z -> Z)
@@ -27,21 +27,21 @@
              (UINT_MOD : Z)
 */
 
-/*@ Extern Coq (store_Z : Z -> Z -> Assertion)
+/*@ Extern (store_Z : Z -> Z -> Assertion)
                (store_Z_dummy : Z -> Z -> Assertion)
                (store_Z_read0 : Z -> Z -> Assertion)
                (optional_store_Z : Z -> Z -> Assertion)
                (optional_q_undef : Z -> Z -> Assertion)
                (optional_q_full : Z -> Z -> list Z -> Assertion) */
 
-/*@ Extern Coq (div_inverse_slot : Z -> Assertion)
+/*@ Extern (div_inverse_slot : Z -> Assertion)
                (store_div_inverse : Z -> Z -> Z -> Assertion)
                (store_preinv_divisor : Z -> Z -> Z -> Z -> Assertion)
                (valid_mpz_div_round_mode : Z -> Prop)
                (mpz_div_qr_math : Z -> Z -> Z -> Z -> Z -> Prop)
                (mpz_div_qr_ret_ok : Z -> Z -> Prop) */
 
-/*@ Extern Coq (mpn_common_scan_found : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
+/*@ Extern (mpn_common_scan_found : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
                (mpn_scan1_found : list Z -> Z -> Z -> Z -> Z -> Prop)
                (gmp_scan_limb : Z -> Z -> Z)
                (mpn_common_scan_target : list Z -> Z -> Z -> Z -> Z -> Z -> Prop)

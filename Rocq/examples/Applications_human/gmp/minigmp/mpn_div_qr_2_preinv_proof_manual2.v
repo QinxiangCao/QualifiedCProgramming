@@ -11,6 +11,7 @@ Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
 
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpn_div_qr_2_preinv_proof_manual1.
+#[local] Existing Instance mpn_div_qr_2_preinv_c_program.ProgramCEnv.
 
 Lemma proof_of_mpn_div_qr_2_preinv_return_wit_1 : mpn_div_qr_2_preinv_return_wit_1.
 Proof.

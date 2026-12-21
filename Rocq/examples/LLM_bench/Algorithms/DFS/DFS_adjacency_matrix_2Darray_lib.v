@@ -138,20 +138,32 @@ Lemma matrix_ptr_split_merge__dfs_2darray :
     (row_ptr + j * sizeof (INT)) # Int
       |-> Znth j (Znth i rows d) 0 **
     IntArray.missing_i row_ptr j 0 n (Znth i rows d) **
-    StorePtrAsElement.storeA matrix i row_ptr **
+    (matrix + i * sizeof(PTR)) # Ptr |-> row_ptr **
     IntPtrArray2.missing_i matrix n i row_ptr rows
     |-- IntPtrArray2.full matrix n rows.
 Proof.
   intros matrix n rows i j row_ptr d Hi Hj.
-  prop_apply (IntArray.missing_i_Zlength row_ptr j 0 n (Znth i rows d)).
-  Intros.
-  sep_apply (IntArray.missing_i_merge_to_full row_ptr j n (Znth j (Znth i rows d) 0) (Znth i rows d) Hj).
-  rewrite replace_Znth_Znth.
+  prop_apply (IntArray.missing_i_Zlength
+    row_ptr j 0 n (Znth i rows d)).
+  Intros. rename H into Hrowlen.
+  sep_apply (IntArray.missing_i_merge_to_full
+    row_ptr j n
+    (Znth j (Znth i rows d) 0) (Znth i rows d)); try lia.
+  rewrite replace_Znth_Znth by lia.
   replace n with (Zlength (Znth i rows d)) at 1 by lia.
-  pose proof (IntPtrArray2.missing_i_merge_to_full matrix i n row_ptr rows (Znth i rows d) Hi) as Hmerge_rows.
-  rewrite replace_Znth_Znth in Hmerge_rows.
-  sep_apply_r_atomic Hmerge_rows.
-  Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
+  change (sizeof (PTR)) with ptr_size_Z.
+  change (IntArray.full row_ptr (Zlength (Znth i rows d))
+    (Znth i rows d)) with
+    (IntPtrArray2.ElemArray.full row_ptr
+      (Zlength (Znth i rows d)) (Znth i rows d)).
+  replace (IntPtrArray2.full matrix n rows) with
+    (IntPtrArray2.full matrix n
+      (replace_Znth i (Znth i rows d) rows)).
+  - sep_apply (IntPtrArray2.missing_i_merge_to_full matrix i n row_ptr rows
+      (Znth i rows d)); try lia.
+    cancel.
+  - rewrite replace_Znth_Znth by lia.
+    reflexivity.
 Qed.
 
 Lemma adjacency_matrix_model_row_length__dfs_2darray_core :

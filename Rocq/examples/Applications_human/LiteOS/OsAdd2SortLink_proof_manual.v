@@ -6,6 +6,8 @@ Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.tick_backup.
 Local Open Scope sac.
 
+#[local] Existing Instance OsAdd2SortLink_c_program.ProgramCEnv.
+
 Lemma proof_of_OsAdd2SortLink_partial_solve_wit_2_pure_split_goal_1 :
     OsAdd2SortLink_partial_solve_wit_2_pure_split_goal_1.
 Proof.
@@ -37,9 +39,11 @@ Proof.
     intros.
     unfold storesortedLinkTaskNode.
     Intros y.
-    apply sortlink_arrow_field_inv_equiv in H.
-    setoid_rewrite H.
-    simpl.
+    rewrite !eval_addr_expr_spec in H.
+    cbn in H.
+    assert (node = y) by lia.
+    subst y.
+    repeat rewrite eval_addr_expr_spec. cbn.
     cancel.
 Qed.
 
@@ -57,7 +61,7 @@ Proof.
     subst node_responseTime.
     unfold storesortedLinkTaskNode.
     Exists node.
-    simpl.
+    repeat rewrite eval_addr_expr_spec. cbn.
     split_pure_spatial.
     - cancel.
     - dump_pre_spatial.
@@ -80,7 +84,7 @@ Proof.
     simpl.
     unfold store_task_sorted_dll.
     Exists Z a t (fun (p : addr) (taskID : glob_vars_and_defs.TaskID) =>
-    “ p = &( ((glob_vars_and_defs.g_taskCBArray sg) # "LosTaskCB" + taskID) ->ₛ "sortList") ” &&
+    “ p = glob_vars_and_defs.task_sort_link sg taskID ” &&
     emp) l.
     Intros x.
     csimpl.
@@ -95,17 +99,10 @@ Proof.
     unfold storesortedLinkTaskNode.
     Intros y.
     unfold task_store.
-    apply sortlink_arrow_field_inv_equiv in H1.
-    (* Keep semantic rewriting local to field addresses; the full goal contains
-       nested higher-order spatial predicates. *)
-    lazymatch type of H1 with
-    | rvalue_expr_equiv ?x ?y =>
-      assert (Hfields : forall F,
-        eval_addr_expr (RE_addr_of (LE_arrow_field x F)) =
-        eval_addr_expr (RE_addr_of (LE_arrow_field y F)))
-        by (intro F; setoid_rewrite H1; reflexivity)
-    end.
-    rewrite !Hfields.
+    rewrite !eval_addr_expr_spec in H1.
+    cbn in H1.
+    assert (sortList = y) as Hbase by lia.
+    rewrite Hbase.
     unfold storesortedLinkNode.
     Exists y.
     csimpl.
@@ -114,7 +111,7 @@ Proof.
     Intros_p H2.
     split_pure_spatial.
     - cancel.
-      cancel (&( y # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> t).
+      repeat rewrite eval_addr_expr_spec. cbn. repeat progress cancel.
       rewrite <- derivable1_wand_sepcon_adjoint.
       Intros l1_2 l2_2.
       Exists l1_2 l2_2.
@@ -123,7 +120,7 @@ Proof.
       csimpl.
       andp_lift (“ l = l1_2 ++ l2_2 ”).
       split_pure_spatial.
-      + cancel.
+      + repeat rewrite eval_addr_expr_spec. cbn. cancel.
       + split_pures.
         * dump_pre_spatial.
           assumption.

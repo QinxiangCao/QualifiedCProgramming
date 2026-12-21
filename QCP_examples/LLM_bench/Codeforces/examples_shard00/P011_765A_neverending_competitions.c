@@ -8,7 +8,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P011_765A_neverending_comp
 #include "array2_ext_def.h"
 
 /* QCP_INSERT_BEGIN:P011_765A_neverending_competitions.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Pre : list Z -> list (list Z * list Z) -> Prop)

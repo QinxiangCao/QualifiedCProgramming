@@ -114,14 +114,10 @@ theorem ptr_array_strategy13_correctness : ptr_array_strategy13 := by
   sep_apply (ptrArray.undef_seg_merge_to_undef_full p 0 m n)
   all_goals try (constructor <;> omega)
   all_goals try omega
-  change
-    SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_full
-        ptrArray.elementStore (p + 0 * naive_C_Rules.Arch.ptr_size_Z) (n - 0) |--
-      ptrArray.undef_full p n
-  fold_arch
-  conv in (p + 0 * _) => rw [Int.zero_mul, Int.add_zero]
-  conv in (n - 0) => rw [Int.sub_zero]
-  entailer!
+  change ptrArray.undef_full (p + 0 * naive_C_Rules.Arch.ptr_size_Z) (n - 0) |--
+    ptrArray.undef_full p n
+  rw [Int.zero_mul, Int.add_zero, Int.sub_zero]
+  cancel
 
 theorem ptr_array_strategy2_correctness : ptr_array_strategy2 := by
   pre_process_default

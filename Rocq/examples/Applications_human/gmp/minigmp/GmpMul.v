@@ -18,6 +18,10 @@ Import naive_C_Rules.
 Local Open Scope sac.
 Import SumLib.Sum.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Definition mpz_mul_sign (sign a b: Z) : Prop :=
   (sign = 0 /\ same_sign a b) \/
   (sign = 1 /\ ((a < 0 /\ b > 0) \/ (a > 0 /\ b < 0))).
@@ -146,16 +150,16 @@ Lemma two_store_Z_fields_total_limb_bound :
     same_sign a size1 ->
     Zabs size2 <= cap2 ->
     same_sign b size2 ->
-    &(x1 # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size1 **
+    &(x1 # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> size1 **
     UIntArray.undef_seg p1 (Zabs size1) cap1 **
     mpd_store_Z_compact UINT_MOD p1 (Zabs a) (Zabs size1) **
-    &(x1 # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> p1 **
-    &(x1 # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap1 **
-    &(x2 # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size2 **
+    &(x1 # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> p1 **
+    &(x1 # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap1 **
+    &(x2 # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> size2 **
     UIntArray.undef_seg p2 (Zabs size2) cap2 **
     mpd_store_Z_compact UINT_MOD p2 (Zabs b) (Zabs size2) **
-    &(x2 # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> p2 **
-    &(x2 # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap2
+    &(x2 # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> p2 **
+    &(x2 # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap2
     |-- “ Zabs size1 + Zabs size2 <= INT_MAX ”.
 Proof.
   intros x1 x2 p1 p2 a b size1 size2 cap1 cap2
@@ -480,3 +484,5 @@ Proof.
     apply Hhead.
     exact Hcompact.
 Qed.
+
+End WithCEnv.

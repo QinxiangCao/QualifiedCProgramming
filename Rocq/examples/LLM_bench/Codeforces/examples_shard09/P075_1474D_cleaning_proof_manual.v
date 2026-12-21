@@ -538,77 +538,9 @@ Qed.
 Lemma proof_of_solver_entail_wit_7 : solver_entail_wit_7.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hmat64 : forall x lo hi,
-    lo <= hi ->
-    Int64Array.seg_shape x lo hi |--
-      EX l : list Z,
-        “ Zlength l = hi - lo ” && Int64Array.seg x lo hi l).
-  {
-    intros x lo hi Hbound.
-    unfold Int64Array.seg_shape, Int64Array.seg.
-    set (len := Z.to_nat (hi - lo)).
-    assert (Hlen : len = Z.to_nat (hi - lo)) by lia.
-    clearbody len. generalize dependent lo. revert hi.
-    induction len; intros; simpl in *.
-    - Exists (@nil Z).
-      simpl.
-      LLM_pre_process ltac:(lia || int_auto).
-      split_pure_spatial.
-      + cancel.
-      + split_pures; dump_pre_spatial.
-        * rewrite Zlength_nil. lia.
-        * lia.
-        * reflexivity.
-    - Intros x0.
-      assert (Htail : len = Z.to_nat (hi - (lo + 1))).
-      { replace (Z.to_nat (hi - lo)) with
-          (S (Z.to_nat (hi - (lo + 1)))) in Hlen by lia.
-        inversion Hlen. reflexivity. }
-      sep_apply_l_atomic (IHlen hi (lo + 1) ltac:(lia) Htail).
-      Intros tail.
-      Exists (x0 :: tail).
-      simpl.
-      split_pure_spatial.
-      + cancel.
-      + dump_pre_spatial. rewrite Zlength_cons. lia.
-  }
-  assert (Hmat8 : forall x lo hi,
-    lo <= hi ->
-    CharArray.seg_shape x lo hi |--
-      EX l : list Z,
-        “ Zlength l = hi - lo ” && CharArray.seg x lo hi l).
-  {
-    intros x lo hi Hbound.
-    unfold CharArray.seg_shape, CharArray.seg.
-    set (len := Z.to_nat (hi - lo)).
-    assert (Hlen : len = Z.to_nat (hi - lo)) by lia.
-    clearbody len. generalize dependent lo. revert hi.
-    induction len; intros; simpl in *.
-    - Exists (@nil Z).
-      simpl.
-      LLM_pre_process ltac:(lia || int_auto).
-      split_pure_spatial.
-      + cancel.
-      + split_pures; dump_pre_spatial.
-        * rewrite Zlength_nil. lia.
-        * lia.
-        * reflexivity.
-    - Intros x0.
-      assert (Htail : len = Z.to_nat (hi - (lo + 1))).
-      { replace (Z.to_nat (hi - lo)) with
-          (S (Z.to_nat (hi - (lo + 1)))) in Hlen by lia.
-        inversion Hlen. reflexivity. }
-      sep_apply_l_atomic (IHlen hi (lo + 1) ltac:(lia) Htail).
-      Intros tail.
-      Exists (x0 :: tail).
-      simpl.
-      split_pure_spatial.
-      + cancel.
-      + dump_pre_spatial. rewrite Zlength_cons. lia.
-  }
-  sep_apply_l_atomic (Hmat64 suf 0 (i + 1) ltac:(lia)).
+  sep_apply_l_atomic (Int64Array.seg_shape_to_seg suf 0 (i + 1)).
   Intros suf_prefix.
-  sep_apply_l_atomic (Hmat8 oksuf 0 (i + 1) ltac:(lia)).
+  sep_apply_l_atomic (CharArray.seg_shape_to_seg oksuf 0 (i + 1)).
   Intros oksuf_prefix.
   Exists pre_values okpre_values suf_values oksuf_values suf_prefix oksuf_prefix.
   split_pure_spatial.

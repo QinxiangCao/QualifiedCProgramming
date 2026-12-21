@@ -221,7 +221,7 @@ proof -
     unfolding logic_equiv_def derivable1_def andp_def coq_prop_def by auto
   have unfold: "CharArray.full p 1 [a] = sepcon (store_char p a) emp"
     using CharArray.full_unfold[of p 1 a "[]", simplified tail]
-    unfolding logic_equiv_def derivable1_def StoreCharAsElement_Internal.storeA_def
+    unfolding logic_equiv_def derivable1_def
     by auto
   show ?thesis using logic_equiv_sepcon_emp[of "store_char p a"]
     unfolding logic_equiv_def derivable1_def by (auto simp: unfold)
@@ -237,10 +237,10 @@ lemma helper_chararray_point_to_full_single:
 
 lemma helper_chararray_full_snoc:
   assumes "0 \<le> n"
-  shows "sepcon (CharArray.full p n l) (store_char (p+n*cnote.sizeof_front_end_type FET_char) a)
+  shows "sepcon (CharArray.full p n l) (store_char (p+n) a)
     |-- CharArray.full p (n+1) (l@[a])"
   using CharArray.full_merge_to_full[of n "n+1" p l "[a]"] assms
-  by (simp add: stdlib_char_singleton StoreCharAsElement_Internal.sizeA_def)
+  by (simp add: stdlib_char_singleton)
 
 end
 
@@ -529,7 +529,7 @@ begin
 lemma char_buffer_seg_view:
   "CharArray.seg (base+offset) (-offset) (extent-offset) contents --||-- CharArray.full base extent contents"
   using CharArray.seg_0_shift[of "base+offset" "-offset" "extent-offset" contents]
-  by (simp add: StoreCharAsElement_Internal.sizeA_def cnote.sizeof_char CharArray.seg_def CharArray.full_def store_array_def)
+  by (simp add: CharArray.seg_def CharArray.full_def store_array_def)
 
 end
 

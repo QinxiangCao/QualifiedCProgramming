@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_support_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -54,7 +55,7 @@ Local Ltac msat_order_select_sift_close_current
       Exists (replace_Znth i x sift_heap_now) (replace_Znth x i sift_orderpos_now)
         sift_seed_value_now sift_seed_shadow_now;
       rewrite <- (Zlength_replace_Znth sift_heap_now i x);
-      sep_apply (Veci.rep_intro &(s_pre # "solver_t" ->ₛ "order") order_ptr (replace_Znth i x sift_heap_now) order_cap _ _ _ eq_refl eq_refl eq_refl ltac:(rewrite Zlength_replace_Znth; lia) ltac:(lia) ltac:(vec_buf_solve));
+      sep_apply (Veci.rep_intro &(s_pre # struct "solver_t" ->ₛ "order") order_ptr (replace_Znth i x sift_heap_now) order_cap _ _ _ eq_refl eq_refl eq_refl ltac:(rewrite Zlength_replace_Znth; lia) ltac:(lia) ltac:(vec_buf_solve));
       ((Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]))
   end.
 
@@ -88,7 +89,7 @@ Local Ltac msat_reducedb_remove_current_model_first nn FF AA AI MM ww ii jj ss l
   let Hlearnnext := fresh "Hlearnnext" in
   match goal with
   | _ : vec_buf_ok ?cp ?lr |- _ =>
-      sep_apply (Vecp.rep_ptr_intro &(ss # "solver_t" ->ₛ "learnts") lr ww cp _ _ _ eq_refl eq_refl eq_refl);
+      sep_apply (Vecp.rep_ptr_intro &(ss # struct "solver_t" ->ₛ "learnts") lr ww cp _ _ _ eq_refl eq_refl eq_refl);
       [ | pose proof (Zlength_nonneg ww); first [lia | vec_buf_solve] .. ]
   end;
   bind_fact (msolver_inv nn FF AA AI MM) as Hinv;
@@ -339,7 +340,7 @@ assert (Hnd : NoDup (map lit_var_c cn_words)).
    cancel (Vecp.rep (solver_selected_vec s cn_sel)
      (db_words (solver_selected_db cn_sel cn_M))).
    cancel (clause_db_rep (solver_selected_db cn_sel cn_M)).
-   cancel (&( s # "solver_t" ->ₛ "size") # Int |-> cn_n).
+   cancel (&( s # struct "solver_t" ->ₛ "size") # Int |-> cn_n).
    cancel.
  - dump_pre_spatial. tauto.
 Qed.
@@ -388,7 +389,7 @@ Proof.
   sep_apply_l_atomic (IntArray.full_to_seg heap
     (Zlength sift_heap_now) heap').
   rewrite <- Hheaplen.
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   assert (Hsz2 : size = Zlength sift_heap_now) by lia.
   assert (Hsz : Zlength heap' = size) by lia.
   sep_apply
@@ -458,7 +459,7 @@ Proof.
   Exists (replace_Znth i x heap_now) (replace_Znth x i orderpos_now).
   replace (Zlength heap_now) with (Zlength (replace_Znth i x heap_now))
     by apply Zlength_replace_Znth.
-  sep_apply (Veci.rep_intro &(s # "solver_t" ->ₛ "order") heap (replace_Znth i x heap_now) cap _ _ _ eq_refl eq_refl eq_refl); [| rewrite ?Zlength_replace_Znth; first [lia | vec_buf_solve] ..].
+  sep_apply (Veci.rep_intro &(s # struct "solver_t" ->ₛ "order") heap (replace_Znth i x heap_now) cap _ _ _ eq_refl eq_refl eq_refl); [| rewrite ?Zlength_replace_Znth; first [lia | vec_buf_solve] ..].
   msat_manual_entailer_with ltac:(lia).
 Qed.
 

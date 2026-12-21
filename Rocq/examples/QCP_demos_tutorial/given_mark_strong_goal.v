@@ -1,6 +1,9 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_tutorial Require Import given_mark_strong_c_program.
+From SimpleC.EE.QCP_demos_tutorial Require Import given_mark_strong_c_program_spec.
+Import given_mark_strong_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function bounded_power_of_two -----*)
 

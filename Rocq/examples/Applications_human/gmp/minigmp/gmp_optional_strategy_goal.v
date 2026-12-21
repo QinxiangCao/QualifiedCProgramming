@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := gmp_optional_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition gmp_optional_strategy1 :=
   forall (x : Z) (z : Z),

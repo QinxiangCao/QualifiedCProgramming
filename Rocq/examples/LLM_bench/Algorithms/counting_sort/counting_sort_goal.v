@@ -1,36 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.counting_sort Require Import counting_sort_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.counting_sort Require Import counting_sort_c_program_spec.
+Import counting_sort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module sort.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (input: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as a), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 100) ”
-  &&  “ (((@Zlength Z) (input)) = n) ”
-  &&  “ ((@Forall Z) (Z.le (0)) input ) ”
-  &&  “ ((@Forall Z) (Z.gt (100)) input ) ”
-  &&  (IntArray.full a n input )))
-  (fun '((_ as a), (_ as n)) (_ : unit) =>
-  (EX (output: (@list Z)) ,
-  “ (Permutation input output ) ”
-  &&  “ (increasing output ) ”
-  &&  (IntArray.full a n output )))
-  F.
-End sort.
-End Specs.
-
-Module FnPtrSpec.
-Module sort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "sort" ) ) Specs.sort.default.
-End sort.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function sort -----*)
 

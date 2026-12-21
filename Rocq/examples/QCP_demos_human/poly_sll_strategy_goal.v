@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.QCP_demos_human Require Import poly_sll_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_human.poly_sll_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := poly_sll_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition poly_sll_strategy1 :=
   forall (A : Type) (storeA : (Z -> (A -> Assertion))) (l : (@list A)) (x : Z),
@@ -175,9 +183,9 @@ Definition poly_sll_strategy10 :=
       (
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "list" ->ₛ "data") h)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "data"))) h)) **
       ((storeA h x)) **
-      ((poly_store FET_ptr &( ((p)) # "list" ->ₛ "next") y)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "next"))) y)) **
       ((sll storeA y l))
       ) ** (
       TT &&
@@ -198,9 +206,9 @@ Definition poly_sll_strategy11 :=
     TT &&
     (“ (p <> 0) ”) &&
     emp **
-    ((poly_store FET_ptr &( ((p)) # "list" ->ₛ "data") h)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "data"))) h)) **
     ((storeA h x)) **
-    ((poly_store FET_ptr &( ((p)) # "list" ->ₛ "next") y)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "next"))) y)) **
     ((sll storeA y l)) -*
     TT &&
     emp **

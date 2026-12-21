@@ -9,7 +9,7 @@ typedef struct
     int l, r;
 } Seg;
 
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Permutation : list (Z * Z) -> list (Z * Z) -> Prop)
@@ -265,13 +265,13 @@ static int overlap(Seg *a, int na, Seg *b, int nb)
     return best;
 }
 /* QCP_INSERT_BEGIN:P087_1513F_swapping_problem.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_lib */
 /* QCP_INSERT_END:P087_1513F_swapping_problem.support */
-/*@ Extern Coq
+/*@ Extern
       (IncreasingIntervals : list Z -> list Z -> Z -> list (Z * Z))
       (DecreasingIntervals : list Z -> list Z -> Z -> list (Z * Z))
 */

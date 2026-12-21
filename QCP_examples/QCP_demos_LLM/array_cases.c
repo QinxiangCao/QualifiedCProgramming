@@ -3,7 +3,7 @@
 
 #include "sll_def.h"
 
-/*@ Extern Coq (sum : list Z -> Z) */
+/*@ Extern (sum : list Z -> Z) */
 
 unsigned int arr_sum(int n, unsigned int *a)
 /*@ With l

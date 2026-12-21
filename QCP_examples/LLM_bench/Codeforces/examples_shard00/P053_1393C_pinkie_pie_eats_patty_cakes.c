@@ -10,7 +10,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P053_1393C_pinkie_pie_eats
 typedef unsigned long size_t;
 
 /* QCP_INSERT_BEGIN:P053_1393C_pinkie_pie_eats_patty_cakes.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> Prop)
       (Spec : list Z -> Z -> Prop)
       (CountPrefix : list Z -> Z -> list Z -> Prop)

@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating
 open SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_proof_auto
 open SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_goal.VC_Correct (programVariables := programVariables) where
   proof_of_compare_concatenated_order_safety_wit_2 := SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_proof_auto.proof_of_compare_concatenated_order_safety_wit_2
   proof_of_compare_concatenated_order_safety_wit_3 := SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_proof_auto.proof_of_compare_concatenated_order_safety_wit_3
   proof_of_compare_concatenated_order_safety_wit_4 := SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_proof_auto.proof_of_compare_concatenated_order_safety_wit_4

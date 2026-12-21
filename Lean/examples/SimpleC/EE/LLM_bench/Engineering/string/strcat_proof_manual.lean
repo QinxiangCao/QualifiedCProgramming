@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Engineering.string.strcat_goal
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Engineering.string.strcat_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
@@ -14,9 +16,7 @@ private noncomputable abbrev charArray := naive_C_Rules.CharArray
 
 private theorem char_full_single (p v : Int) :
     charArray.full p 1 [v] |-- p # Char |-> v := by
-  sep_apply (charArray.full_to_seg p 1 [v])
-  unfold SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.seg
-  simp only [store_array_rec, Int.zero_mul, Int.add_zero]
+  rel_rw [charArray.full_unfold p 1 [] v, charArray.seg_empty p 1 1]
   entailer!
 
 private theorem char_single_full (p v : Int) :
@@ -124,7 +124,6 @@ theorem proof_of_strcat_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.s
 
 theorem proof_of_strcat_entail_wit_3 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_entail_wit_3 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_entail_wit_3
-  simp only [char_context_eq]
   right
   intro dst_str src_str dest i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   have he := c_string_zero_index_eq_length dst_str i (by assumption) (by assumption) (by assumption) (by assumption)
@@ -140,7 +139,6 @@ theorem proof_of_strcat_entail_wit_4 : SimpleC.EE.LLM_bench.Engineering.string.s
 
 theorem proof_of_strcat_entail_wit_5 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_entail_wit_5 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_entail_wit_5
-  simp only [char_context_eq]
   right
   intro dst_str src_str dest i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
   exact concat_step dst_str src_str dest j ⟨by assumption, by assumption⟩
@@ -175,7 +173,6 @@ theorem proof_of_strncat_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.
 
 theorem proof_of_strncat_entail_wit_3 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strncat_entail_wit_3 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strncat_entail_wit_3
-  simp only [char_context_eq]
   right
   intro dst_str src_str dest n i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
   have he := c_string_zero_index_eq_length dst_str i (by assumption) (by assumption) (by assumption) (by assumption)
@@ -186,7 +183,6 @@ theorem proof_of_strncat_entail_wit_3 : SimpleC.EE.LLM_bench.Engineering.string.
 
 theorem proof_of_strncat_entail_wit_4 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strncat_entail_wit_4 := by
   unfold SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strncat_entail_wit_4
-  simp only [char_context_eq]
   right
   intro dst_str src_str dest n i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
   have hj := c_string_nonzero_index_lt src_str j (by assumption) (by assumption) (by assumption)
@@ -233,5 +229,32 @@ theorem proof_of_strncat_return_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.
   simp only [SimpleC.stdlib.string_lib.string_length, Zlength_app, SimpleC.stdlib.string_lib.c_string]
   sep_apply (char_full_snoc dest (Zlength dst_str+Zlength src_str) (dst_str++src_str) 0 (by have := Zlength_nonneg dst_str; have := Zlength_nonneg src_str; omega))
   entailer!
+
+theorem proof_of_strcat_safety_wit_7 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_safety_wit_7 := by
+  unfold SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_safety_wit_7
+  intro dst_str src_str dest src i j _ _ hlen hi hj0 hj state hh
+  have hdst := string_length_nonneg dst_str
+  simp only [INT_MAX] at hlen
+  exact ⟨(show i + j ≤ 2147483647 by omega), (show -2147483648 ≤ i + j by omega)⟩
+
+theorem proof_of_strcat_safety_wit_10 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_safety_wit_10 := by
+  unfold SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_safety_wit_10
+  intro dst_str src_str dest src i j _ _ hlen hi hj0 hj state hh
+  have hdst := string_length_nonneg dst_str
+  simp only [INT_MAX] at hlen
+  exact ⟨(show i + (j + 1) ≤ 2147483647 by omega), (show -2147483648 ≤ i + (j + 1) by omega)⟩
+
+theorem proof_of_strncat_safety_wit_10 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strncat_safety_wit_10 := by
+  unfold SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strncat_safety_wit_10
+  intro dst_str src_str dest src n i j _ hj _ _ _ _ hlen hi hj0 _ _ state hh
+  have hdst := string_length_nonneg dst_str
+  simp only [INT_MAX] at hlen
+  exact ⟨(show i + (j + 1) ≤ 2147483647 by omega), (show -2147483648 ≤ i + (j + 1) by omega)⟩
+
+theorem proof_of_strcat_safety_wit_11 : SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_safety_wit_11 := by
+  unfold SimpleC.EE.LLM_bench.Engineering.string.strcat_goal.strcat_safety_wit_11
+  intros
+  intro state hh
+  exact ⟨(show (0 : Int) ≤ 2147483647 by decide), (show -2147483648 ≤ (0 : Int) by decide)⟩
 
 end SimpleC.EE.LLM_bench.Engineering.string.strcat_proof_manual

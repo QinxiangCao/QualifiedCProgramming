@@ -123,11 +123,11 @@ Definition row_rep
     (rows : list (list Z))
     : Assertion :=
   “ model rows ” &&
-  ((matrix + row_index * sizeof (PTR)) # Ptr |-> row_ptr) **
-  IntArray.full row_ptr
-    (Zlength (Znth row_index rows nil))
-    (Znth row_index rows nil) **
-  IntPtrArray2.missing_i matrix row_count row_index row_ptr rows.
+  IntPtrArray2.missing_i matrix row_count row_index row_ptr rows **
+  (IntArray.full row_ptr
+     (Zlength (Znth row_index rows nil))
+     (Znth row_index rows nil) **
+   (matrix + row_index * sizeof (PTR)) # Ptr |-> row_ptr).
 
 Lemma store_graph_elim_matrix :
   forall row_count model matrix rows,
@@ -215,7 +215,6 @@ Proof.
   - Intros row_ptr.
     Exists row_ptr.
     unfold row_rep.
-    unfold StorePtrAsElement.storeA.
     change (IntPtrArray2.ElemArray.full row_ptr
       (Zlength (Znth row_index rows nil))
       (Znth row_index rows nil)) with
@@ -229,7 +228,10 @@ Proof.
       cancel (IntArray.full row_ptr
         (Zlength (Znth row_index rows nil))
         (Znth row_index rows nil)).
-      cancel.
+      change (sizeof (PTR)) with 4.
+      replace (matrix + row_index * ptr_size_Z) with (matrix + row_index * 4)
+        by (rewrite ptr_size_Z_eq_4; lia).
+      cancel ((matrix + row_index * 4) # Ptr |-> row_ptr).
     + dump_pre_spatial.
       exact Hmodel.
 Qed.
@@ -259,11 +261,9 @@ Proof.
   prop_apply
     (missing_i_rows_Zlength matrix row_count row_index row_ptr rows).
   Intros.
-  pose proof
-    (IntPtrArray2.missing_i_merge_to_full
-      matrix row_index row_count row_ptr rows
-      (Znth row_index rows nil)) as Hmerge.
-  unfold StorePtrAsElement.storeA in Hmerge.
+  pose proof (IntPtrArray2.missing_i_merge_to_full
+    matrix row_index row_count row_ptr rows
+    (Znth row_index rows nil)) as Hmerge.
   change (IntPtrArray2.ElemArray.full row_ptr
     (Zlength (Znth row_index rows nil))
     (Znth row_index rows nil)) with

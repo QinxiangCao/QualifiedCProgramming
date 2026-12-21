@@ -3,6 +3,9 @@ CONFIGURE
 
 # QCP executables are downloaded separately; see README.md.
 /bin/
+qcp-*-binary.zip
+qcp-*-binary.tar.gz
+.qcp-*.part
 
 # Object files, in general
 *.glob

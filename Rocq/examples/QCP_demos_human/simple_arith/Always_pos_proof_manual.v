@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human.simple_arith Require Import Always_pos_c_program.
+#[local] Existing Instance Always_pos_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human.simple_arith Require Import Always_pos_goal.
 From SimpleC.EE.QCP_demos_human.simple_arith Require Import Always_pos_proof_auto.
 Import naive_C_Rules.

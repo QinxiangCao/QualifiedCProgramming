@@ -4,13 +4,15 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 8000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Data_structures.priority_queue.priority_queue_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open priority_queue_goal priority_queue_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem cell_to_seg (p i value : Int) :
     ((p+i*sizeof(INT)) # Int |-> value) |-- intArray.seg p i (i+1) [value] := by

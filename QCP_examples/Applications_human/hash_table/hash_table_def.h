@@ -1,7 +1,7 @@
 #pragma once
 
 /*@ Import Coq From SimpleC.EE.Applications_human.hash_table Require Import hash_table_lib */
-/*@ Extern Coq
+/*@ Extern
   (ht_hash_spec : {K} -> (Z -> K -> Assertion) -> (K -> Z) -> Z -> FpSpec)
   (ht_equal_spec : {K} -> (Z -> K -> Assertion) -> (K -> K -> Prop) -> Z -> FpSpec)
   (ht_free_spec : {A} -> (Z -> A -> Assertion) -> Z -> FpSpec)

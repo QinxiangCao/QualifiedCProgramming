@@ -6,7 +6,7 @@
 // #include <stdlib.h>
 
 /* QCP_INSERT_BEGIN:P034_303A_lucky_permutation_triple.support */
-/*@ Extern Coq
+/*@ Extern
       (pair : {A} {B} -> A -> B -> A * B)
       (Spec : Z -> option (list Z * list Z * list Z) -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
@@ -14,7 +14,7 @@
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P034_303A_lucky_permutation_triple_lib */
 /* QCP_INSERT_END:P034_303A_lucky_permutation_triple.support */
-/*@ Extern Coq
+/*@ Extern
       (IdentityRange : Z -> list Z -> Prop)
       (TwiceModRange : Z -> Z -> list Z -> Prop)
 */

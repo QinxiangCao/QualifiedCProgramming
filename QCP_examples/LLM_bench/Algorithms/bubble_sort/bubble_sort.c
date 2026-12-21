@@ -4,9 +4,9 @@
 
 
 
-/*@ Extern Coq (Permutation : list Z -> list Z -> Prop) */
-/*@ Extern Coq (increasing : list Z -> Prop) */
-/*@ Extern Coq (prefix_suffix_sorted : list Z -> list Z -> Prop) */
+/*@ Extern (Permutation : list Z -> list Z -> Prop) */
+/*@ Extern (increasing : list Z -> Prop) */
+/*@ Extern (prefix_suffix_sorted : list Z -> list Z -> Prop) */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.bubble_sort.bubble_sort_lib */
 

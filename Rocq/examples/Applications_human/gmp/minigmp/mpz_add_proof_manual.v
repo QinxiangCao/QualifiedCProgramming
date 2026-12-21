@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_add_proof_auto
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_add_c_program.
 
 Lemma proof_of_mpz_add_safety_wit_4_nonalias_split_goal_1 : mpz_add_safety_wit_4_nonalias_split_goal_1.
 Proof.
@@ -63,7 +64,7 @@ Proof.
   subst r.
   unfold store_Z_with_old_size, store_Z.
   Intros ptr old_size local_cap bptr bsize bcap.
-  prop_apply (store_int_range (&(a # "__mpz_struct" ->ₛ "_mp_alloc")) local_cap).
+  prop_apply (store_int_range (&(a # struct "__mpz_struct" ->ₛ "_mp_alloc")) local_cap).
   Intros.
   change Int.min_signed with (-2147483648) in *.
   change Int.max_signed with 2147483647 in *.
@@ -86,7 +87,7 @@ Proof.
   subst r.
   unfold store_Z_with_old_size, store_Z.
   Intros ptr old_size local_cap bptr bsize bcap.
-  prop_apply (store_int_range (&(a # "__mpz_struct" ->ₛ "_mp_alloc")) local_cap).
+  prop_apply (store_int_range (&(a # struct "__mpz_struct" ->ₛ "_mp_alloc")) local_cap).
   Intros.
   change Int.min_signed with (-2147483648) in *.
   change Int.max_signed with 2147483647 in *.

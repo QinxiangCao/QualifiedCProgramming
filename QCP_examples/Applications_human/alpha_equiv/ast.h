@@ -8,16 +8,16 @@
 /*@ Import Coq  Require Import malloc */
 /*@ Import Coq  Require Import super_poly_sll2 */
 
-/*@ Extern Coq (term :: *) */
-/*@ Extern Coq (partial_quant :: *) */
-/*@ Extern Coq (var_sub :: *) */
-/*@ Extern Coq (solve_res :: *) */
-/*@ Extern Coq (ImplyProp :: *) */
-/*@ Extern Coq (var_name :: *)*/
-/*@ Extern Coq (const_type :: *)*/
-/*@ Extern Coq (quant_type :: *)*/
-/*@ Extern Coq (term_type :: *)*/
-/*@ Extern Coq (CImpl : const_type) 
+/*@ Extern (term :: *) */
+/*@ Extern (partial_quant :: *) */
+/*@ Extern (var_sub :: *) */
+/*@ Extern (solve_res :: *) */
+/*@ Extern (ImplyProp :: *) */
+/*@ Extern (var_name :: *)*/
+/*@ Extern (const_type :: *)*/
+/*@ Extern (quant_type :: *)*/
+/*@ Extern (term_type :: *)*/
+/*@ Extern (CImpl : const_type)
                (makepair: term -> list term ->  (term * (list term)))
                (store_string : Z -> list Z -> Assertion)
                (store_term : Z -> term -> Assertion)

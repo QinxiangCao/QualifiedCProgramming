@@ -5,6 +5,7 @@ From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_lib.
 Import naive_C_Rules.
 Local Open Scope sac.
 Local Open Scope string.
+#[local] Existing Instance hashtbl_c_program.ProgramCEnv.
 
 Lemma hashtbl_strategy0_correctness : hashtbl_strategy0.
 Proof.
@@ -78,7 +79,7 @@ Proof.
   entailer!.
   Intros_r l2.
   Intros_r v2.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
   subst.
   reflexivity.
@@ -89,7 +90,7 @@ Proof.
   pre_process_default.
   entailer!.
   Intros_r l2 r.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
   subst.
   reflexivity.
@@ -105,7 +106,7 @@ Proof.
   subst p.
   entailer!.
   Intros_r l.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
   rewrite H.
   simpl sll.
@@ -143,19 +144,19 @@ Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
   rewrite <- logic_equiv_coq_prop_or.
-  Intros.
-  sep_apply (sll_not_zero p l).
-  - Intros q l0.
-    Exists p q l0.
-    entailer!.
-    rewrite <- logic_equiv_coq_prop_or.
-    entailer!.
+  Intros_p Hnz.
+  assert (Hp : p <> NULL) by (unfold NULL; destruct Hnz; congruence).
+  sep_apply_l_atomic (sll_not_zero p l Hp).
+  Intros q l0.
+  Exists p q l0.
+  rewrite <- logic_equiv_coq_prop_or.
+  split_pure_spatial.
+  - cancel (sll q l0).
+    cancel (&(p # struct "blist" ->ₛ "next") # Ptr |-> q).
+    apply_sepcon_adjoint.
+    Intros.
     cancel.
-    rewrite <- derivable1_wand_sepcon_adjoint.
-    entailer!.
-  - assert (p <> 0) by (destruct H; congruence).
-    unfold NULL.
-    congruence.
+  - split_pures; dump_pre_spatial; auto.
 Qed.
 
 
@@ -183,8 +184,7 @@ Proof.
   Exists down l0.
   rewrite <- logic_equiv_coq_prop_or.
   entailer!.
-  cancel.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
@@ -199,11 +199,11 @@ Proof.
   Exists (p :: l0).
   rewrite <- logic_equiv_coq_prop_or.
   entailer!.
-  simpl dll.
+  cbn [dll].
   unfold NULL.
   Exists down.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
@@ -251,7 +251,7 @@ Proof.
   Intros x0.
   Exists x0.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
@@ -273,7 +273,7 @@ Proof.
   Intros z l0.
   Exists z l0.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
   
@@ -297,7 +297,7 @@ Proof.
       easy.
     - apply derivable1s_allp_r.
       intros.
-      rewrite <- derivable1_wand_sepcon_adjoint.
+      apply_sepcon_adjoint.
       entailer!.
 Qed.
 
@@ -310,6 +310,6 @@ Proof.
   intros.
   apply derivable1s_allp_r.
   intros.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.

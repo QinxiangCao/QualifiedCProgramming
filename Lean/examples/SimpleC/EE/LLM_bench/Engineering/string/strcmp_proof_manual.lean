@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.string.strcmp_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic SimpleC.stdlib.string_lib
@@ -41,12 +43,6 @@ theorem proof_of_strcmp_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.s
   have hlt2 := c_string_nonzero_index_lt str2 i (by assumption) (by assumption) (by rw [← he]; exact hn)
   have hle1 : i + 1 ≤ string_length str1 := by omega
   have hle2 : i + 1 ≤ string_length str2 := by omega
-  have hp : ∀ k : Int, 0 ≤ k ∧ k < i + 1 → Znth k (c_string str1) 0 = Znth k (c_string str2) 0 := by
-    intro k hk
-    by_cases hki : k = i
-    · subst k; exact he
-    · have hk' : 0 ≤ k ∧ k < i := by omega
-      exact (by assumption : ∀ k : Int, 0 ≤ k ∧ k < i → Znth k (c_string str1) 0 = Znth k (c_string str2) 0) k hk'
   exact ⟨hle2, hle1, hs.2⟩
 
 theorem proof_of_strcmp_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_return_wit_1 := by
@@ -97,12 +93,6 @@ theorem proof_of_strncmp_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.
   have hlt2 := c_string_nonzero_index_lt str2 i (by assumption) (by assumption) (by rw [← he]; exact hn)
   have hle1 : i + 1 ≤ string_length str1 := by omega
   have hle2 : i + 1 ≤ string_length str2 := by omega
-  have hp : ∀ k : Int, 0 ≤ k ∧ k < i + 1 → Znth k (c_string str1) 0 = Znth k (c_string str2) 0 := by
-    intro k hk
-    by_cases hki : k = i
-    · subst k; exact he
-    · have hk' : 0 ≤ k ∧ k < i := by omega
-      exact (by assumption : ∀ k : Int, 0 ≤ k ∧ k < i → Znth k (c_string str1) 0 = Znth k (c_string str2) 0) k hk'
   exact ⟨hle2, hle1, hs.2⟩
 
 theorem proof_of_strncmp_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_return_wit_1 := by
@@ -140,5 +130,17 @@ theorem proof_of_strncmp_return_wit_3 : SimpleC.EE.LLM_bench.Engineering.string.
     refine ⟨by omega, ?_, ?_⟩
     · first | rfl | omega
     · first | exact Or.inl (by assumption) | exact Or.inr (by assumption)
+
+theorem proof_of_strcmp_safety_wit_4 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_safety_wit_4 := by
+  unfold SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strcmp_safety_wit_4
+  intros
+  intro state hh
+  exact ⟨(show (1 : Int) ≤ 2147483647 by decide), (show -2147483648 ≤ (1 : Int) by decide)⟩
+
+theorem proof_of_strncmp_safety_wit_8 : SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_safety_wit_8 := by
+  unfold SimpleC.EE.LLM_bench.Engineering.string.strcmp_goal.strncmp_safety_wit_8
+  intros
+  intro state hh
+  exact ⟨(show (0 : Int) ≤ 2147483647 by decide), (show -2147483648 ≤ (0 : Int) by decide)⟩
 
 end SimpleC.EE.LLM_bench.Engineering.string.strcmp_proof_manual

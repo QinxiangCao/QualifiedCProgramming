@@ -1,0 +1,6 @@
+session SimpleC_PredModule = SimpleC_SL +
+  options [quick_and_dirty = false, threads = 1, parallel_proofs = 0]
+  theories
+    RecordCellLaws
+    RecordElementByteBridge
+    RecordArrayInitializedByteBridge

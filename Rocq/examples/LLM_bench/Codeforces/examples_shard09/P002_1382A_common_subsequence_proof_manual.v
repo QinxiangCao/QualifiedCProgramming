@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P002_1382A_common_subsequence_c_program.
+#[local] Existing Instance P002_1382A_common_subsequence_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P002_1382A_common_subsequence_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P002_1382A_common_subsequence_proof_auto.
@@ -9,9 +11,6 @@ Local Open Scope sac.
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  simpl.
-  rewrite Z.add_0_r.
-  cancel (CharArray.undef_full &( "seen") 1001).
 Qed.
 
 
@@ -29,7 +28,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists (repeat_Z 0 1001).
   simpl.
-  rewrite Z.add_0_r.
   split_pure_spatial.
   - cancel (CharArray.full &( "seen") 1001 (repeat_Z 0 1001)).
     cancel (IntArray.full a n left).
@@ -208,7 +206,6 @@ Proof.
         pose proof (Zlength_nonneg ys). lia.
     + dump_pre_spatial. reflexivity.
 Qed.
-
 
 Lemma verified_solver_entail_wit_5 : solver_entail_wit_5.
 Proof.

@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -296,12 +297,19 @@ Qed.
 
 
 
-Lemma proof_of_solver_analyze_safety_wit_49_learnt : solver_analyze_safety_wit_49_learnt.
+Lemma proof_of_solver_analyze_safety_wit_41_learnt : solver_analyze_safety_wit_41_learnt.
 Proof.
- LLM_pre_process ltac:(lia || int_auto).
- split_pures.
- - dump_pre_spatial. msat_analyze_bound_scan_index_by_nodup anz_n Ccur j Hinv clause_words2.
- - dump_pre_spatial. lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof PreH13 as Hscan.
+  unfold analyze_clause_scan_inv in Hscan.
+  destruct Hscan as (_ & _ & _ & _ & _ & _ & _ & Hcnt & _ & _ & _ & Hperm & _).
+  pose proof (Zlength_perm_eq Z _ _ Hperm) as Hlen.
+  unfold analyze_tags in Hlen.
+  rewrite !Zlength_app in Hlen.
+  pose proof (Zlength_nonneg Sscan).
+  pose proof (Zlength_nonneg Rscan).
+  pose proof (Zlength_nonneg (map literal_var learnt_scan)).
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 
@@ -353,7 +361,7 @@ Lemma proof_of_solver_lit_removable_return_wit_3 : solver_lit_removable_return_w
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply (Veci.rep_ptr_open
-    &(s # "solver_t" ->ₛ "tagged") tagged (sublist 0 top tagged_now)).
+    &(s # struct "solver_t" ->ₛ "tagged") tagged (sublist 0 top tagged_now)).
   Intros tagged_cap_rb.
   pose proof (Zlength_nonneg tagged_now) as H_Zlength.
   bind_fact ( analysis_cancel_ready lrm_n lrm_F lrm_A_arr lrm_K M0 lrm_focus ) as H_analysis_cancel_ready.
@@ -408,11 +416,13 @@ Qed.
 
 
 
-Lemma proof_of_solver_lit_removable_safety_wit_38 : solver_lit_removable_safety_wit_38.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_lit_removable_safety_wit_35 : solver_lit_removable_safety_wit_35.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold clause_hdr_word in PreH11.
   split_pures; dump_pre_spatial; destruct is_learnt_now; lia.
 Qed.
+*)
 
 

@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_proof_auto.
@@ -135,8 +136,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - pose proof Hmix as Hlens.
     unfold mixed_clause_summaries in Hlens.
@@ -284,8 +284,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - pose proof Hmix as Hlens.
     unfold mixed_clause_summaries in Hlens.
@@ -380,8 +379,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - (match goal with
   | Hprefix : bcp_conflict_prefix ?conflict ?local_i ?states,
@@ -569,8 +567,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - (match goal with
   | Hprefix : bcp_conflict_prefix ?conflict ?local_i ?states,

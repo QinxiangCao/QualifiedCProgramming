@@ -11,7 +11,7 @@
 
 // #include <stdio.h>
 #include "array2_ext_def.h"
-/*@ Extern Coq
+/*@ Extern
       (Spec : list (list Z) -> list (list Z) -> Prop)
       (lights_di : list Z)
       (lights_dj : list Z)

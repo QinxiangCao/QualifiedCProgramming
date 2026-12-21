@@ -7,7 +7,7 @@
 #include "string.h"
 
 /* QCP_INSERT_BEGIN:P036_1705C_mark_and_his_unfinished_essay.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Pre : list Z -> list (Z * Z) -> list Z -> Prop)
@@ -19,7 +19,7 @@
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_lib */
 /* QCP_INSERT_END:P036_1705C_mark_and_his_unfinished_essay.support */
-/*@ Extern Coq
+/*@ Extern
       (Z::pow : Z -> Z -> Z)
       (CopyPasteStates : list Z -> list (Z * Z) -> list (list Z) -> Prop)
       (StateLengthsPrefix : list (list Z) -> Z -> list Z -> Prop)

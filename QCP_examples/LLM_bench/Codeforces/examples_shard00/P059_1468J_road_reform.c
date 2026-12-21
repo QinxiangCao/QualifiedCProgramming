@@ -10,7 +10,7 @@ typedef struct
     long long w;
 } Edge;
 /* QCP_INSERT_BEGIN:P059_1468J_road_reform.support */
-/*@ Extern Coq
+/*@ Extern
       (ztriple_1 : Z * Z * Z -> Z)
       (ztriple_2 : Z * Z * Z -> Z)
       (ztriple_3 : Z * Z * Z -> Z)
@@ -22,14 +22,14 @@ typedef struct
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_lib */
 /* QCP_INSERT_END:P059_1468J_road_reform.support */
 
-/*@ Extern Coq
+/*@ Extern
       (EdgeArray::full : Z -> Z -> list (Z * Z * Z) -> Assertion)
       (EdgeArray::missing_i : Z -> Z -> Z -> Z -> list (Z * Z * Z) -> Assertion)
       (EdgeArray::undef_full : Z -> Z -> Assertion)
       (EdgeArray::undef_missing_i : Z -> Z -> Z -> Z -> Assertion)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (EdgeBlock : Z * Z * Z -> list Z -> Prop)
       (RoadCompareResult : Z * Z * Z -> Z * Z * Z -> Z -> Prop)
       (RoadEncoding : list (Z * Z * Z) -> list Z -> Prop)
@@ -40,21 +40,21 @@ typedef struct
       (IntArray::undef_seg : Z -> Z -> Z -> Assertion)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (FindProgress : Z -> list (Z * Z * Z) -> list Z -> Z -> Z -> list Z -> Prop)
       (ClosestRoadPrefix : Z -> list (Z * Z * Z) -> Z -> Z -> Prop)
       (KruskalPrefixState : Z -> Z -> list (Z * Z * Z) -> list (Z * Z * Z) -> list Z -> Z -> list Z -> Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (EdgeAllocationSize : Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (EdgeAllocationFits : Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (DSURootsPreserved : list Z -> list Z -> Prop)
 */
 

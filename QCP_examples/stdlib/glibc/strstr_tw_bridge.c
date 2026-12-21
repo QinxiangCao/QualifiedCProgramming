@@ -4,7 +4,7 @@
 #include "verification_stdlib.h"
 #include "verification_list.h"
 /*@ Import Coq Require Import SimpleC.EE.stdlib.glibc.strstr_tw_bridge_lib */
-/*@ Extern Coq
+/*@ Extern
  (UCharArray::full : Z -> Z -> list Z -> Assertion)
  (sublist : {A} -> Z -> Z -> list A -> list A)
  (gs_inputs : list Z -> Z -> Z -> Z -> Z -> Z -> Prop)

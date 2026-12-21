@@ -1,16 +1,20 @@
 theory functional_queue_strategy_goal
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_sll.sll_lib" "functional_queue_lib"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_sll.sll_lib" "functional_queue_lib" "functional_queue_c_program"
 begin
 
 named_theorems functional_queue_strategy_goal_vc_proofs "Primary VC proofs"
 
-locale functional_queue_strategy_goal_Operations = QCP32BE_Operations 
+locale functional_queue_strategy_goal_Operations = QCP32BE_Operations  + CEnv functional_queue_c_program.ProgramCEnv
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> functional_queue_c_program.ProgramCEnv"
+
+local_setup \<open>Printer_External_Syntax.bind [("StructPredqueue", "(functional_queue_def_h_program.StructPredqueue functional_queue_c_program.ProgramCEnv)"), ("UndefStructPredqueue", "(functional_queue_def_h_program.UndefStructPredqueue functional_queue_c_program.ProgramCEnv)"), ("StructPaddingqueue", "functional_queue_def_h_program.StructPaddingqueue"), ("zero_record_queue", "functional_queue_def_h_program.zero_record_queue"), ("make_record_queue", "functional_queue_def_h_program.make_record_queue"), ("queue_l1", "functional_queue_def_h_program.queue_l1"), ("queue_l2", "functional_queue_def_h_program.queue_l2"), ("StructPredlist", "(sll_def_h_program.StructPredlist functional_queue_c_program.ProgramCEnv)"), ("UndefStructPredlist", "(sll_def_h_program.UndefStructPredlist functional_queue_c_program.ProgramCEnv)"), ("StructPaddinglist", "sll_def_h_program.StructPaddinglist"), ("zero_record_list", "sll_def_h_program.zero_record_list"), ("make_record_list", "sll_def_h_program.make_record_list"), ("list_data", "sll_def_h_program.list_data"), ("list_next", "sll_def_h_program.list_next")]\<close>
 
 abbreviation functional_queue_strategy0 :: "bool" where
   "functional_queue_strategy0 \<equiv>

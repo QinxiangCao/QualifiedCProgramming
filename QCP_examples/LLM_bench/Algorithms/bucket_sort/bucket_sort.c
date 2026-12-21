@@ -1,6 +1,6 @@
-/*@ Extern Coq (Permutation : list Z -> list Z -> Prop) */
-/*@ Extern Coq (increasing : list Z -> Prop) */
-/*@ Extern Coq
+/*@ Extern (Permutation : list Z -> list Z -> Prop) */
+/*@ Extern (increasing : list Z -> Prop) */
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Z::le : Z -> Z -> Prop)
       (Z::ge : Z -> Z -> Prop)

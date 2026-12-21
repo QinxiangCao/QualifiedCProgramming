@@ -12,6 +12,7 @@ Local Open Scope sac.
 
 
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_gcd_proof_manual1.
+#[local] Existing Instance mpz_gcd_c_program.ProgramCEnv.
 
 Lemma proof_of_mpz_gcd_entail_wit_8_1 : mpz_gcd_entail_wit_8_1.
 Proof.
@@ -107,9 +108,9 @@ Proof.
     split_pure_spatial.
     + cancel (mpd_store_Z_compact UINT_MOD ptr (Zabs 0) 0).
       cancel (UIntArray.undef_seg ptr 0 cap_3).
-      cancel (&(retval # "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
-      cancel (&(retval # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap_3).
-      cancel (&(retval # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
+      cancel (&(retval # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
+      cancel (&(retval # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap_3).
+      cancel (&(retval # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
     + repeat split_pures; dump_pre_spatial;
         try lia; try apply same_sign_refl.
   - repeat split_pures; dump_pre_spatial;
@@ -159,9 +160,9 @@ Proof.
     split_pure_spatial.
     + cancel (mpd_store_Z_compact UINT_MOD ptr (Zabs 0) 0).
       cancel (UIntArray.undef_seg ptr 0 cap_3).
-      cancel (&(retval # "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
-      cancel (&(retval # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap_3).
-      cancel (&(retval # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
+      cancel (&(retval # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
+      cancel (&(retval # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap_3).
+      cancel (&(retval # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
     + repeat split_pures; dump_pre_spatial;
         try lia; try apply same_sign_refl.
   - repeat split_pures; dump_pre_spatial;
@@ -210,9 +211,9 @@ Proof.
     split_pure_spatial.
     + cancel (mpd_store_Z_compact UINT_MOD ptr (Zabs 0) 0).
       cancel (UIntArray.undef_seg ptr 0 cap_3).
-      cancel (&(retval # "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
-      cancel (&(retval # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap_3).
-      cancel (&(retval # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
+      cancel (&(retval # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
+      cancel (&(retval # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap_3).
+      cancel (&(retval # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
     + repeat split_pures; dump_pre_spatial;
         try lia; try apply same_sign_refl.
   - repeat split_pures; dump_pre_spatial;

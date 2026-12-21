@@ -43,11 +43,7 @@ elab_rules : command
       let allowedAxioms := #[
         ``propext,
         ``Classical.choice,
-        ``Quot.sound,
-        ``SimpleC.SL.CNotation.sizeof_struct_type,
-        ``SimpleC.SL.CNotation.sizeof_union_type,
-        ``SimpleC.SL.CNotation.sizeof_enum_type,
-        ``SimpleC.SL.CNotation.sizeof_alias_type]
+        ``Quot.sound]
       for name in names do
         for axiomName in (← collectAxioms name) do
           unless allowedAxioms.contains axiomName do
@@ -57,6 +53,7 @@ elab_rules : command
 #check PtrArray2LibSig
 #check PtrArray2LibSig.canonical
 #check PtrArray2Facade
+#check BoolPtrArray2
 #check CharPtrArray2
 #check UCharPtrArray2
 #check ShortPtrArray2
@@ -68,8 +65,8 @@ elab_rules : command
 #check PtrPtrArray2
 #check PtrArray2Facade.A
 #check PtrArray2Facade.sizeA
-#check PtrArray2Facade.storeA
-#check PtrArray2Facade.undefstoreA
+#check PtrArray2Facade.cell
+#check PtrArray2Facade.undef_cell
 #check PtrArray2Facade.remove_Znth
 #check PtrArray2Facade.replace_nth_decomp
 #check PtrArray2Facade.replace_Znth_decomp
@@ -106,6 +103,7 @@ elab_rules : command
   PtrArray2LibSig,
   PtrArray2LibSig.canonical,
   PtrArray2Facade,
+  BoolPtrArray2,
   CharPtrArray2,
   UCharPtrArray2,
   ShortPtrArray2,
@@ -117,8 +115,8 @@ elab_rules : command
   PtrPtrArray2,
   PtrArray2Facade.A,
   PtrArray2Facade.sizeA,
-  PtrArray2Facade.storeA,
-  PtrArray2Facade.undefstoreA,
+  PtrArray2Facade.cell,
+  PtrArray2Facade.undef_cell,
   PtrArray2Facade.remove_Znth,
   PtrArray2Facade.replace_nth_decomp,
   PtrArray2Facade.replace_Znth_decomp,
@@ -150,13 +148,17 @@ elab_rules : command
   PtrArray2Facade.missing_i_merge_to_full,
   PtrArray2Facade.mixed_full_split_to_mixed_missing_i,
   PtrArray2Facade.mixed_missing_i_merge_to_mixed_full
-] => 3336548420295697916
+] => 8354183901220612872
 
 section
 
 variable {CRules : SeparationLogicSig}
 variable {DePredSig : DerivedPredSigCompat.Sig CRules}
 variable {SLibSig : StoreLibSigCompat CRules DePredSig}
+
+example : (BoolPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
+example : (BoolPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
+    SimpleC.SL.ArrayLib.ArrayLibSig.StoreBoolAsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
 
 example : (CharPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
 example : (UCharPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
@@ -168,23 +170,23 @@ example : (Int64PtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := 
 example : (UInt64PtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
 example : (PtrPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
 
-example : (CharPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementStore =
+example : (CharPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
     StoreCharAsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
-example : (UCharPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementStore =
+example : (UCharPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
     StoreUCharAsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
-example : (ShortPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementStore =
+example : (ShortPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
     StoreShortAsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
-example : (UShortPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementStore =
+example : (UShortPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
     StoreUShortAsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
-example : (IntPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementStore =
+example : (IntPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
     StoreIntAsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
-example : (UIntPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementStore =
+example : (UIntPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
     StoreUIntAsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
-example : (Int64PtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementStore =
+example : (Int64PtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
     StoreInt64AsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
-example : (UInt64PtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementStore =
+example : (UInt64PtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
     StoreUInt64AsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
-example : (PtrPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementStore =
+example : (PtrPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
     StorePtrAsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
 
 example : (IntPtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).remove_Znth (-1) [1, 2, 3] = [2, 3] := by

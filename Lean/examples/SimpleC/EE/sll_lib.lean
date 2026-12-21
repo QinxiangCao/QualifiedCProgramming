@@ -1,3 +1,4 @@
+import SimpleC.SL.CNotation
 import SimpleC.SL.SeparationLogic
 
 set_option maxHeartbeats 2000000
@@ -16,11 +17,13 @@ open scoped SimpleC.SL.SAC
 
 local instance sll_libSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [CEnv]
+
 noncomputable abbrev data_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "list")) "data")
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "list")) "data")
 
 noncomputable abbrev next_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "list")) "next")
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "list")) "next")
 
 private theorem join_pair_pair_reassoc
     (p d n s pd ns result : SacContext.rules.model)
@@ -42,7 +45,7 @@ private theorem join_pair_pair_reassoc
     SacContext.rules.toContext.join_comm s dn dns hsdn,
     hpdns⟩
 
-def sll (x : addr) : List Int -> Assertion
+noncomputable def sll (x : addr) : List Int -> Assertion
   | [] => “ x = NULL ” && emp
   | a :: l0 =>
       “ x ≠ NULL ” &&
@@ -51,7 +54,7 @@ def sll (x : addr) : List Int -> Assertion
           store_ptr naive_C_Rules (next_addr x) y **
           sll y l0)
 
-def sllseg (x y : addr) : List Int -> Assertion
+noncomputable def sllseg (x y : addr) : List Int -> Assertion
   | [] => “ x = y ” && emp
   | a :: l0 =>
       “ x ≠ NULL ” &&
@@ -60,7 +63,7 @@ def sllseg (x y : addr) : List Int -> Assertion
           store_ptr naive_C_Rules (next_addr x) z **
           sllseg z y l0)
 
-def sllbseg (x y : addr) : List Int -> Assertion
+noncomputable def sllbseg (x y : addr) : List Int -> Assertion
   | [] => “ x = y ” && emp
   | a :: l0 =>
       EX z : addr,
@@ -89,9 +92,9 @@ theorem sll_not_zero (x : addr) (l : List Int) (hx : x ≠ NULL) :
       EX y : addr, EX a : Int, EX l0 : List Int,
         “ l = a :: l0 ” &&
         store_int naive_C_Rules
-          (addr_notation (LE_arrow_field (RE_const x (FET_alias "list")) "data")) a **
+          (addr_notation (LE_arrow_field (RE_const x (FET_struct "list")) "data")) a **
         store_ptr naive_C_Rules
-          (addr_notation (LE_arrow_field (RE_const x (FET_alias "list")) "next")) y **
+          (addr_notation (LE_arrow_field (RE_const x (FET_struct "list")) "next")) y **
         sll y l0 := by
   cases l with
   | nil =>
@@ -134,9 +137,9 @@ theorem sll_not_zero' (x : addr) (l : List Int) (hx : x ≠ NULL) :
 
 theorem sllseg_len1 (x : addr) (a : Int) (y : addr) (hx : x ≠ NULL) :
     store_int naive_C_Rules
-        (addr_notation (LE_arrow_field (RE_const x (FET_alias "list")) "data")) a **
+        (addr_notation (LE_arrow_field (RE_const x (FET_struct "list")) "data")) a **
       store_ptr naive_C_Rules
-        (addr_notation (LE_arrow_field (RE_const x (FET_alias "list")) "next")) y |--
+        (addr_notation (LE_arrow_field (RE_const x (FET_struct "list")) "next")) y |--
       sllseg x y [a] := by
   rw [sllseg.eq_2]
   refine coq_prop_andp_right naive_C_Rules (x ≠ NULL) _ _ ?_ hx
@@ -245,9 +248,9 @@ theorem sllbseg_2_sllseg (x y z : addr) (l : List Int) :
 theorem sllbseg_len1 (x y : addr) (a : Int) (hy : y ≠ 0) :
     store_ptr naive_C_Rules x y **
       store_int naive_C_Rules
-        (addr_notation (LE_arrow_field (RE_const y (FET_alias "list")) "data")) a |--
+        (addr_notation (LE_arrow_field (RE_const y (FET_struct "list")) "data")) a |--
       sllbseg x
-        (addr_notation (LE_arrow_field (RE_const y (FET_alias "list")) "next")) [a] := by
+        (addr_notation (LE_arrow_field (RE_const y (FET_struct "list")) "next")) [a] := by
   rw [sllbseg.eq_2]
   apply exp_right_exists
   refine ⟨y, ?_⟩

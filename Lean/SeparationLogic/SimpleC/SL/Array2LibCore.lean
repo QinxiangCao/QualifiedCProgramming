@@ -33,21 +33,21 @@ def canonical (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicS
 
 private theorem store_array_rec_to_undef_array_rec_with_length
     (CRules : SeparationLogicSig) (B : Type)
-    (storeB : addr -> Int -> B -> CRules.expr)
-    (undefB : addr -> Int -> CRules.expr)
-    (storeB_to_undefB : forall x lo b,
-      CRules.derivable1 (storeB x lo b) (undefB x lo))
-    (x lo hi : Int) (l : List B) (hlen : Zlength l = hi - lo) :
-    CRules.derivable1 (store_array_rec CRules storeB x lo hi l)
-      (store_undef_array_rec CRules undefB x lo hi (hi - lo).toNat) := by
+    (P : Int -> B -> CRules.expr)
+    (U : Int -> CRules.expr)
+    (P_to_U : forall lo b,
+      CRules.derivable1 (P lo b) (U lo))
+    (lo hi : Int) (l : List B) (hlen : Zlength l = hi - lo) :
+    CRules.derivable1 (indexed_seg CRules P lo hi l)
+      (indexed_undef_seg CRules U lo hi (hi - lo).toNat) := by
   induction l generalizing lo with
   | nil =>
       have hzero : (hi - lo).toNat = 0 := by
         rw [← hlen]
         simp
-      simp only [store_array_rec, hzero, store_undef_array_rec]
+      simp only [indexed_seg, hzero, indexed_undef_seg]
       intro _ hs
-      exact ⟨hs.1, hs.2.2⟩
+      exact ⟨hs.1, hs.2⟩
   | cons b l ih =>
       have hcount : (hi - lo).toNat = Nat.succ l.length := by
         rw [← hlen]
@@ -59,55 +59,55 @@ private theorem store_array_rec_to_undef_array_rec_with_length
         rw [← htail]
         simp [Zlength]
       have ihTail : CRules.derivable1
-          (store_array_rec CRules storeB x (lo + 1) hi l)
-          (store_undef_array_rec CRules undefB x (lo + 1) hi l.length) := by
+          (indexed_seg CRules P (lo + 1) hi l)
+          (indexed_undef_seg CRules U (lo + 1) hi l.length) := by
         simpa only [htailCount] using ih (lo := lo + 1) htail
-      simp only [store_array_rec, hcount, store_undef_array_rec]
+      simp only [indexed_seg, hcount, indexed_undef_seg]
       exact CRules.toContext.derivable1_sepcon_mono _ _ _ _
-        (storeB_to_undefB x lo b) ihTail
+        (P_to_U lo b) ihTail
 
 theorem store_array_rec_to_undef_array_rec
     (CRules : SeparationLogicSig) (B : Type)
-    (storeB : addr -> Int -> B -> CRules.expr)
-    (undefB : addr -> Int -> CRules.expr)
-    (storeB_to_undefB : forall x lo b,
-      CRules.derivable1 (storeB x lo b) (undefB x lo))
-    (x lo hi : Int) (l : List B) :
-    CRules.derivable1 (store_array_rec CRules storeB x lo hi l)
-      (store_undef_array_rec CRules undefB x lo hi (hi - lo).toNat) := by
+    (P : Int -> B -> CRules.expr)
+    (U : Int -> CRules.expr)
+    (P_to_U : forall lo b,
+      CRules.derivable1 (P lo b) (U lo))
+    (lo hi : Int) (l : List B) :
+    CRules.derivable1 (indexed_seg CRules P lo hi l)
+      (indexed_undef_seg CRules U lo hi (hi - lo).toNat) := by
   intro state hs
-  have hlen := store_array_rec_Zlength CRules B storeB x lo hi l state hs
+  have hlen := store_array_rec_Zlength CRules B P lo hi l state hs
   change Zlength l = hi - lo at hlen
   exact store_array_rec_to_undef_array_rec_with_length
-    CRules B storeB undefB storeB_to_undefB x lo hi l hlen state hs
+    CRules B P U P_to_U lo hi l hlen state hs
 
 theorem store_array_to_undef_array
     (CRules : SeparationLogicSig) (B : Type)
-    (storeB : addr -> Int -> B -> CRules.expr)
-    (undefB : addr -> Int -> CRules.expr)
-    (storeB_to_undefB : forall x lo b,
-      CRules.derivable1 (storeB x lo b) (undefB x lo))
-    (x n : Int) (l : List B) :
-    CRules.derivable1 (store_array CRules storeB x n l)
-      (store_undef_array CRules undefB x n) := by
-  simpa only [store_array, store_undef_array, Int.sub_zero] using
-    store_array_rec_to_undef_array_rec CRules B storeB undefB
-      storeB_to_undefB x 0 n l
+    (P : Int -> B -> CRules.expr)
+    (U : Int -> CRules.expr)
+    (P_to_U : forall lo b,
+      CRules.derivable1 (P lo b) (U lo))
+    (n : Int) (l : List B) :
+    CRules.derivable1 (indexed_full CRules P n l)
+      (indexed_undef_full CRules U n) := by
+  simpa only [indexed_full, indexed_undef_full, Int.sub_zero] using
+    store_array_rec_to_undef_array_rec CRules B P U
+      P_to_U 0 n l
 
 private theorem store_undef_array_rec_split_to_missing_i_aux
     (CRules : SeparationLogicSig)
-    (undefB : addr -> Int -> CRules.expr)
-    (x lo i hi : Int) (len : Nat)
+    (U : Int -> CRules.expr)
+    (lo i hi : Int) (len : Nat)
     (hlen : len = (hi - lo).toNat) (hiRange : lo <= i ∧ i < hi) :
-    CRules.derivable1 (store_undef_array_rec CRules undefB x lo hi len)
-      (CRules.sepcon (undefB x i)
-        (store_undef_array_missing_i_rec CRules undefB x i lo hi len)) := by
+    CRules.derivable1 (indexed_undef_seg CRules U lo hi len)
+      (CRules.sepcon (U i)
+        (indexed_undef_missing_i CRules U i lo hi len)) := by
   induction len generalizing lo with
   | zero =>
       omega
   | succ len ih =>
       have htailLen : len = (hi - (lo + 1)).toNat := by omega
-      simp only [store_undef_array_rec, store_undef_array_missing_i_rec]
+      simp only [indexed_undef_seg, indexed_undef_missing_i]
       by_cases heq : i = lo
       · subst i
         exact CRules.toContext.derivable1_sepcon_mono _ _ _ _
@@ -122,9 +122,9 @@ private theorem store_undef_array_rec_split_to_missing_i_aux
             (CRules.toContext.derivable1_refl _) hTail) ?_
         refine CRules.toContext.derivable1_trans _ _ _
           (Automation.logic_equiv_sepcon_swap_rule CRules
-            (undefB x lo) (undefB x i)
-            (store_undef_array_missing_i_rec CRules undefB
-              x i (lo + 1) hi len)).left ?_
+            (U lo) (U i)
+            (indexed_undef_missing_i CRules U
+              i (lo + 1) hi len)).left ?_
         exact CRules.toContext.derivable1_sepcon_mono _ _ _ _
           (CRules.toContext.derivable1_refl _)
           (Automation.orp_intros_right
@@ -133,25 +133,25 @@ private theorem store_undef_array_rec_split_to_missing_i_aux
 
 theorem store_undef_array_rec_split_to_missing_i
     (CRules : SeparationLogicSig)
-    (undefB : addr -> Int -> CRules.expr)
-    (x lo i hi : Int) (h : lo <= i ∧ i < hi) :
+    (U : Int -> CRules.expr)
+    (lo i hi : Int) (h : lo <= i ∧ i < hi) :
     CRules.derivable1
-      (store_undef_array_rec CRules undefB x lo hi (hi - lo).toNat)
-      (CRules.sepcon (undefB x i)
-        (store_undef_array_missing_i_rec CRules undefB
-          x i lo hi (hi - lo).toNat)) :=
-  store_undef_array_rec_split_to_missing_i_aux CRules undefB
-    x lo i hi (hi - lo).toNat rfl h
+      (indexed_undef_seg CRules U lo hi (hi - lo).toNat)
+      (CRules.sepcon (U i)
+        (indexed_undef_missing_i CRules U
+          i lo hi (hi - lo).toNat)) :=
+  store_undef_array_rec_split_to_missing_i_aux CRules U
+    lo i hi (hi - lo).toNat rfl h
 
 theorem store_undef_array_split_to_missing_i
     (CRules : SeparationLogicSig)
-    (undefB : addr -> Int -> CRules.expr)
-    (x i n : Int) (h : 0 <= i ∧ i < n) :
-    CRules.derivable1 (store_undef_array CRules undefB x n)
-      (CRules.sepcon (undefB x i)
-        (store_undef_array_missing_i_rec CRules undefB x i 0 n n.toNat)) := by
-  simpa only [store_undef_array, Int.sub_zero] using
-    store_undef_array_rec_split_to_missing_i CRules undefB x 0 i n h
+    (U : Int -> CRules.expr)
+    (i n : Int) (h : 0 <= i ∧ i < n) :
+    CRules.derivable1 (indexed_undef_full CRules U n)
+      (CRules.sepcon (U i)
+        (indexed_undef_missing_i CRules U i 0 n n.toNat)) := by
+  simpa only [indexed_undef_full, Int.sub_zero] using
+    store_undef_array_rec_split_to_missing_i CRules U 0 i n h
 
 namespace Array2Lib
 
@@ -160,190 +160,349 @@ variable {CRules : SeparationLogicSig}
 variable {DePredSig : DerivedPredSig Arch Endian CRules}
 variable {SLibSig : StoreLibSig Arch Endian CRules DePredSig}
 
-/-- Coq `Module ElemArray := ArrayLib ES`, represented as a transparent
+/-- Coq `Module ElemArray := ArrayLib EC`, represented as a transparent
 first-class view so the complete migrated `ArrayFacade` API remains available. -/
-abbrev ElemArray (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) :
+abbrev ElemArray (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) :
     SimpleC.SL.ArrayLib.ArrayLibSig.ArrayFacade
       Arch Endian CRules DePredSig SLibSig :=
-  ⟨ES⟩
+  ⟨EC⟩
 
-def row_addr (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+def row_addr (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x : addr) (m i : Int) : addr :=
-  x + i * m * ES.sizeA
+  x + i * m * EC.sizeA
 
-def row_store (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (m : Int) (x : addr) (i : Int) (row : List ES.A) : CRules.expr :=
-  (ElemArray ES).full (row_addr ES x m i) m row
+def row_at (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x : addr) (m i : Int) (row : List EC.A) : CRules.expr :=
+  (ElemArray EC).full (row_addr EC x m i) m row
 
-def mixed_row_store (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (m : Int) (x : addr) (i : Int) (row : List (Option ES.A)) : CRules.expr :=
-  (ElemArray ES).mixed_full (row_addr ES x m i) m row
+def mixed_row_at (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x : addr) (m i : Int) (row : List (Option EC.A)) : CRules.expr :=
+  (ElemArray EC).mixed_full (row_addr EC x m i) m row
 
-def undef_row_store (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (m : Int) (x : addr) (i : Int) : CRules.expr :=
-  (ElemArray ES).undef_full (row_addr ES x m i) m
+def undef_row_at (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x : addr) (m i : Int) : CRules.expr :=
+  (ElemArray EC).undef_full (row_addr EC x m i) m
 
-def full (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x : addr) (n m : Int) (rows : List (List ES.A)) : CRules.expr :=
-  store_array CRules (row_store ES m) x n rows
+theorem row_at_shift (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x m shift i : Int) (row : List EC.A) :
+    row_at EC (x + shift * (m * EC.sizeA)) m (i - shift) row =
+      row_at EC x m i row := by
+  unfold row_at row_addr
+  have h : x + shift * (m * EC.sizeA) + (i - shift) * m * EC.sizeA =
+      x + i * m * EC.sizeA := by ring
+  rw [h]
 
-def missing_i (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x : addr) (i lo hi m : Int) (rows : List (List ES.A)) : CRules.expr :=
-  store_array_missing_i_rec CRules (row_store ES m) x i lo hi rows
+theorem undef_row_at_shift (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x m shift i : Int) :
+    undef_row_at EC (x + shift * (m * EC.sizeA)) m (i - shift) =
+      undef_row_at EC x m i := by
+  unfold undef_row_at row_addr
+  have h : x + shift * (m * EC.sizeA) + (i - shift) * m * EC.sizeA =
+      x + i * m * EC.sizeA := by ring
+  rw [h]
 
-def mixed_full (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x : addr) (n m : Int) (rows : List (List (Option ES.A))) : CRules.expr :=
-  store_array CRules (mixed_row_store ES m) x n rows
+def full (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x : addr) (n m : Int) (rows : List (List EC.A)) : CRules.expr :=
+  indexed_full CRules (row_at EC x m) n rows
 
-def mixed_missing_i (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+def missing_i (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x : addr) (i lo hi m : Int) (rows : List (List EC.A)) : CRules.expr :=
+  indexed_missing_i CRules (row_at EC x m) i lo hi rows
+
+def mixed_full (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x : addr) (n m : Int) (rows : List (List (Option EC.A))) : CRules.expr :=
+  indexed_full CRules (mixed_row_at EC x m) n rows
+
+def mixed_missing_i (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x : addr) (i lo hi m : Int)
-    (rows : List (List (Option ES.A))) : CRules.expr :=
-  store_array_missing_i_rec CRules (mixed_row_store ES m) x i lo hi rows
+    (rows : List (List (Option EC.A))) : CRules.expr :=
+  indexed_missing_i CRules (mixed_row_at EC x m) i lo hi rows
 
-def undef_full (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+def undef_full (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x : addr) (n m : Int) : CRules.expr :=
-  store_undef_array CRules (undef_row_store ES m) x n
+  indexed_undef_full CRules (undef_row_at EC x m) n
 
-def undef_missing_i (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+def undef_missing_i (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x : addr) (i lo hi m : Int) : CRules.expr :=
-  store_undef_array_missing_i_rec CRules (undef_row_store ES m)
-    x i lo hi (hi - lo).toNat
+  indexed_undef_missing_i CRules (undef_row_at EC x m)
+    i lo hi (hi - lo).toNat
 
-theorem full_Zlength (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n m : Int) (rows : List (List ES.A)) :
-    CRules.derivable1 (full ES x n m rows)
+theorem full_Zlength (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n m : Int) (rows : List (List EC.A)) :
+    CRules.derivable1 (full EC x n m rows)
       (CRules.coq_prop (Zlength rows = n)) := by
-  exact store_array_Zlength CRules (List ES.A) (row_store ES m) x n rows
+  exact store_array_Zlength CRules (List EC.A) (row_at EC x m) n rows
 
-theorem mixed_full_Zlength (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n m : Int) (rows : List (List (Option ES.A))) :
-    CRules.derivable1 (mixed_full ES x n m rows)
+theorem mixed_full_Zlength (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n m : Int) (rows : List (List (Option EC.A))) :
+    CRules.derivable1 (mixed_full EC x n m rows)
       (CRules.coq_prop (Zlength rows = n)) := by
-  exact store_array_Zlength CRules (List (Option ES.A))
-    (mixed_row_store ES m) x n rows
+  exact store_array_Zlength CRules (List (Option EC.A))
+    (mixed_row_at EC x m) n rows
 
-theorem missing_i_Zlength (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i lo hi m : Int) (rows : List (List ES.A)) :
-    CRules.derivable1 (missing_i ES x i lo hi m rows)
+theorem missing_i_Zlength (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i lo hi m : Int) (rows : List (List EC.A)) :
+    CRules.derivable1 (missing_i EC x i lo hi m rows)
       (CRules.coq_prop (Zlength rows = hi - lo)) := by
-  exact store_array_missing_i_rec_Zlength CRules (List ES.A)
-    (row_store ES m) x i lo hi rows
+  exact store_array_missing_i_rec_Zlength CRules (List EC.A)
+    (row_at EC x m) i lo hi rows
 
 theorem mixed_missing_i_Zlength
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i lo hi m : Int) (rows : List (List (Option ES.A))) :
-    CRules.derivable1 (mixed_missing_i ES x i lo hi m rows)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i lo hi m : Int) (rows : List (List (Option EC.A))) :
+    CRules.derivable1 (mixed_missing_i EC x i lo hi m rows)
       (CRules.coq_prop (Zlength rows = hi - lo)) := by
-  exact store_array_missing_i_rec_Zlength CRules (List (Option ES.A))
-    (mixed_row_store ES m) x i lo hi rows
+  exact store_array_missing_i_rec_Zlength CRules (List (Option EC.A))
+    (mixed_row_at EC x m) i lo hi rows
 
-theorem full_valid (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n m : Int) (rows : List (List ES.A)) :
-    CRules.derivable1 (full ES x n m rows) (CRules.coq_prop (0 <= n)) := by
-  exact store_array_valid CRules (List ES.A) (row_store ES m) x n rows
+theorem full_valid (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n m : Int) (rows : List (List EC.A)) :
+    CRules.derivable1 (full EC x n m rows) (CRules.coq_prop (0 <= n)) := by
+  exact store_array_valid CRules (List EC.A) (row_at EC x m) n rows
 
-theorem mixed_full_valid (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n m : Int) (rows : List (List (Option ES.A))) :
-    CRules.derivable1 (mixed_full ES x n m rows)
+theorem mixed_full_valid (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n m : Int) (rows : List (List (Option EC.A))) :
+    CRules.derivable1 (mixed_full EC x n m rows)
       (CRules.coq_prop (0 <= n)) := by
-  exact store_array_valid CRules (List (Option ES.A))
-    (mixed_row_store ES m) x n rows
+  exact store_array_valid CRules (List (Option EC.A))
+    (mixed_row_at EC x m) n rows
 
-theorem row_store_to_undef_row_store
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x m i : Int) (row : List ES.A) :
-    CRules.derivable1 (row_store ES m x i row) (undef_row_store ES m x i) := by
-  exact ArrayLib.full_to_undef_full ES (row_addr ES x m i) m row
+theorem row_at_to_undef_row_at
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x m i : Int) (row : List EC.A) :
+    CRules.derivable1 (row_at EC x m i row) (undef_row_at EC x m i) := by
+  exact ArrayLib.full_to_undef_full EC (row_addr EC x m i) m row
 
-theorem mixed_row_store_to_undef_row_store
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x m i : Int) (row : List (Option ES.A)) :
-    CRules.derivable1 (mixed_row_store ES m x i row)
-      (undef_row_store ES m x i) := by
-  exact ArrayLib.mixed_full_to_undef_full ES (row_addr ES x m i) m row
+theorem mixed_row_at_to_undef_row_at
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x m i : Int) (row : List (Option EC.A)) :
+    CRules.derivable1 (mixed_row_at EC x m i row)
+      (undef_row_at EC x m i) := by
+  exact ArrayLib.mixed_full_to_undef_full EC (row_addr EC x m i) m row
 
 theorem full_split_to_missing_i
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i n m : Int) (rows : List (List ES.A)) (h : 0 <= i ∧ i < n) :
-    CRules.derivable1 (full ES x n m rows)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i n m : Int) (rows : List (List EC.A)) (h : 0 <= i ∧ i < n) :
+    CRules.derivable1 (full EC x n m rows)
       (CRules.sepcon
-        (ArrayLib.full ES (row_addr ES x m i) m (Znth i rows []))
-        (missing_i ES x i 0 n m rows)) := by
-  exact store_array_split_to_missing_i CRules (List ES.A)
-    (row_store ES m) x i n rows [] h
+        (ArrayLib.full EC (row_addr EC x m i) m (Znth i rows []))
+        (missing_i EC x i 0 n m rows)) := by
+  exact store_array_split_to_missing_i CRules (List EC.A)
+    (row_at EC x m) i n rows [] h
 
 theorem missing_i_merge_to_full
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i n m : Int) (rows : List (List ES.A)) (row : List ES.A)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i n m : Int) (rows : List (List EC.A)) (row : List EC.A)
     (h : 0 <= i ∧ i < n) :
     CRules.derivable1
-      (CRules.sepcon (ArrayLib.full ES (row_addr ES x m i) m row)
-        (missing_i ES x i 0 n m rows))
-      (full ES x n m (replace_Znth i row rows)) := by
-  exact store_array_missing_i_merge_to_array CRules (List ES.A)
-    (row_store ES m) x i n row rows h
+      (CRules.sepcon (ArrayLib.full EC (row_addr EC x m i) m row)
+        (missing_i EC x i 0 n m rows))
+      (full EC x n m (replace_Znth i row rows)) := by
+  exact store_array_missing_i_merge_to_array CRules (List EC.A)
+    (row_at EC x m) i n row rows h
 
 theorem mixed_full_split_to_mixed_missing_i
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i n m : Int) (rows : List (List (Option ES.A)))
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i n m : Int) (rows : List (List (Option EC.A)))
     (h : 0 <= i ∧ i < n) :
-    CRules.derivable1 (mixed_full ES x n m rows)
+    CRules.derivable1 (mixed_full EC x n m rows)
       (CRules.sepcon
-        (ArrayLib.mixed_full ES (row_addr ES x m i) m (Znth i rows []))
-        (mixed_missing_i ES x i 0 n m rows)) := by
-  exact store_array_split_to_missing_i CRules (List (Option ES.A))
-    (mixed_row_store ES m) x i n rows [] h
+        (ArrayLib.mixed_full EC (row_addr EC x m i) m (Znth i rows []))
+        (mixed_missing_i EC x i 0 n m rows)) := by
+  exact store_array_split_to_missing_i CRules (List (Option EC.A))
+    (mixed_row_at EC x m) i n rows [] h
 
 theorem mixed_missing_i_merge_to_mixed_full
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i n m : Int) (rows : List (List (Option ES.A)))
-    (row : List (Option ES.A)) (h : 0 <= i ∧ i < n) :
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i n m : Int) (rows : List (List (Option EC.A)))
+    (row : List (Option EC.A)) (h : 0 <= i ∧ i < n) :
     CRules.derivable1
       (CRules.sepcon
-        (ArrayLib.mixed_full ES (row_addr ES x m i) m row)
-        (mixed_missing_i ES x i 0 n m rows))
-      (mixed_full ES x n m (replace_Znth i row rows)) := by
-  exact store_array_missing_i_merge_to_array CRules (List (Option ES.A))
-    (mixed_row_store ES m) x i n row rows h
+        (ArrayLib.mixed_full EC (row_addr EC x m i) m row)
+        (mixed_missing_i EC x i 0 n m rows))
+      (mixed_full EC x n m (replace_Znth i row rows)) := by
+  exact store_array_missing_i_merge_to_array CRules (List (Option EC.A))
+    (mixed_row_at EC x m) i n row rows h
 
 theorem undef_full_split_to_undef_missing_i
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x i n m : Int) (h : 0 <= i ∧ i < n) :
-    CRules.derivable1 (undef_full ES x n m)
-      (CRules.sepcon (ArrayLib.undef_full ES (row_addr ES x m i) m)
-        (undef_missing_i ES x i 0 n m)) := by
-  simpa only [undef_full, undef_row_store, undef_missing_i, Int.sub_zero] using
+    CRules.derivable1 (undef_full EC x n m)
+      (CRules.sepcon (ArrayLib.undef_full EC (row_addr EC x m i) m)
+        (undef_missing_i EC x i 0 n m)) := by
+  simpa only [undef_full, undef_row_at, undef_missing_i, Int.sub_zero] using
     store_undef_array_split_to_missing_i CRules
-      (undef_row_store ES m) x i n h
+      (undef_row_at EC x m) i n h
 
 theorem full_to_undef_full
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n m : Int) (rows : List (List ES.A)) :
-    CRules.derivable1 (full ES x n m rows) (undef_full ES x n m) := by
-  exact store_array_to_undef_array CRules (List ES.A)
-    (row_store ES m) (undef_row_store ES m)
-    (fun x i row => row_store_to_undef_row_store ES x m i row) x n rows
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n m : Int) (rows : List (List EC.A)) :
+    CRules.derivable1 (full EC x n m rows) (undef_full EC x n m) := by
+  exact store_array_to_undef_array CRules (List EC.A)
+    (row_at EC x m) (undef_row_at EC x m)
+    (fun i row => row_at_to_undef_row_at EC x m i row) n rows
 
 theorem mixed_full_to_undef_full
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n m : Int) (rows : List (List (Option ES.A))) :
-    CRules.derivable1 (mixed_full ES x n m rows) (undef_full ES x n m) := by
-  exact store_array_to_undef_array CRules (List (Option ES.A))
-    (mixed_row_store ES m) (undef_row_store ES m)
-    (fun x i row => mixed_row_store_to_undef_row_store ES x m i row) x n rows
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n m : Int) (rows : List (List (Option EC.A))) :
+    CRules.derivable1 (mixed_full EC x n m rows) (undef_full EC x n m) := by
+  exact store_array_to_undef_array CRules (List (Option EC.A))
+    (mixed_row_at EC x m) (undef_row_at EC x m)
+    (fun i row => mixed_row_at_to_undef_row_at EC x m i row) n rows
 
-theorem undef_full_valid (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+theorem undef_full_valid (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x n m : Int) :
-    CRules.derivable1 (undef_full ES x n m) (CRules.coq_prop (0 <= n)) := by
+    CRules.derivable1 (undef_full EC x n m) (CRules.coq_prop (0 <= n)) := by
   intro _ hs
   change 0 <= n
   by_cases hn : 0 <= n
   · exact hn
   · have hzero : n.toNat = 0 := by omega
-    simp only [undef_full, store_undef_array, hzero,
-      store_undef_array_rec] at hs
+    simp only [undef_full, indexed_undef_full, hzero,
+      indexed_undef_seg] at hs
     change 0 = n ∧ _ at hs
     omega
+
+private theorem undef_rows_to_mixed
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (k : Nat) (x lo hi m : Int) :
+    CRules.derivable1 (indexed_undef_seg CRules (undef_row_at EC x m) lo hi k)
+      (indexed_seg CRules (mixed_row_at EC x m) lo hi
+        (List.replicate k (List.replicate m.toNat none))) := by
+  induction k generalizing lo with
+  | zero => exact CRules.toContext.derivable1_refl _
+  | succ k ih =>
+      simp only [indexed_undef_seg, List.replicate_succ, indexed_seg]
+      exact CRules.toContext.derivable1_sepcon_mono _ _ _ _
+        (ArrayLib.undef_full_to_mixed_full EC (row_addr EC x m lo) m)
+        (ih (lo + 1))
+
+theorem undef_full_to_mixed_full
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x n m : Int) :
+    CRules.derivable1 (undef_full EC x n m)
+      (mixed_full EC x n m (List.replicate n.toNat (List.replicate m.toNat none))) :=
+  undef_rows_to_mixed EC n.toNat x 0 n m
+
+private theorem mixed_rows_to_rows
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (rows : List (List EC.A)) (x lo hi m : Int) :
+    CRules.derivable1
+      (indexed_seg CRules (mixed_row_at EC x m) lo hi
+        (rows.map (List.map Option.some)))
+      (indexed_seg CRules (row_at EC x m) lo hi rows) := by
+  induction rows generalizing lo with
+  | nil => exact CRules.toContext.derivable1_refl _
+  | cons row rows ih =>
+      simp only [List.map_cons, indexed_seg]
+      exact CRules.toContext.derivable1_sepcon_mono _ _ _ _
+        (ArrayLib.mixed_full_to_full EC (row_addr EC x m lo) m row)
+        (ih (lo + 1))
+
+theorem mixed_full_to_full
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n m : Int) (rows : List (List EC.A)) :
+    CRules.derivable1 (mixed_full EC x n m (rows.map (List.map Option.some)))
+      (full EC x n m rows) :=
+  mixed_rows_to_rows EC rows x 0 n m
+
+private theorem rows_flatten
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (rows : List (List EC.A)) (x lo hi m : Int)
+    (hlen : Zlength rows = hi - lo) (hm : 0 ≤ m) :
+    CRules.derivable1 (indexed_seg CRules (row_at EC x m) lo hi rows)
+      (ArrayLib.full EC (row_addr EC x m lo) ((hi - lo) * m) rows.flatten) := by
+  induction rows generalizing lo with
+  | nil =>
+      intro st hs
+      apply (ArrayLib.full_empty EC (row_addr EC x m lo) ((hi - lo) * m)).right st
+      have heq : lo = hi := hs.1
+      exact ⟨by change (hi - lo) * m = 0; rw [heq]; ring, hs.2⟩
+  | cons row rows ih =>
+      have htlen : Zlength rows = hi - (lo + 1) := by
+        rw [Zlength_cons] at hlen
+        omega
+      have hnonneg := Zlength_nonneg rows
+      have hbounds : 0 ≤ m ∧ m ≤ (hi - lo) * m := by
+        constructor
+        · exact hm
+        · nlinarith
+      have haddr : row_addr EC x m (lo + 1) = row_addr EC x m lo + m * EC.sizeA := by
+        unfold row_addr
+        ring
+      have hsize : (hi - (lo + 1)) * m = (hi - lo) * m - m := by ring
+      have htail := ih (lo + 1) htlen
+      rw [haddr, hsize] at htail
+      exact CRules.toContext.derivable1_trans _ _ _
+        (CRules.toContext.derivable1_sepcon_mono _ _ _ _
+          (CRules.toContext.derivable1_refl _) htail)
+        (ArrayLib.full_merge_to_full EC (row_addr EC x m lo) m ((hi - lo) * m)
+          row rows.flatten hbounds)
+
+theorem full_flatten
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n m : Int) (rows : List (List EC.A)) (hm : 0 ≤ m) :
+    CRules.derivable1 (full EC x n m rows)
+      (ArrayLib.full EC x (n * m) rows.flatten) := by
+  intro st hs
+  have hlen : Zlength rows = n := full_Zlength EC x n m rows st hs
+  have h := rows_flatten EC rows x 0 n m (by omega) hm st hs
+  simpa only [row_addr, Int.zero_mul, Int.add_zero, Int.sub_zero] using h
+
+private theorem rows_concat_length
+    (rows : List (List A)) (m : Int) (hrows : Forall (fun row => Zlength row = m) rows) :
+    Zlength rows.flatten = Zlength rows * m := by
+  induction hrows with
+  | nil => simp only [List.flatten_nil, Zlength_nil, Int.zero_mul]
+  | @cons row rows hr _ ih =>
+      simp only [List.flatten_cons, Zlength_app, Zlength_cons, hr, ih]
+      ring
+
+private theorem rows_unflatten
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (rows : List (List EC.A)) (x lo m : Int)
+    (hrows : Forall (fun row => Zlength row = m) rows) (hm : 0 ≤ m) :
+    CRules.derivable1
+      (ArrayLib.full EC (row_addr EC x m lo) (Zlength rows * m) rows.flatten)
+      (indexed_seg CRules (row_at EC x m) lo (lo + Zlength rows) rows) := by
+  induction hrows generalizing lo with
+  | nil =>
+      intro st hs
+      have he := (ArrayLib.full_empty EC (row_addr EC x m lo) (Zlength ([] : List (List EC.A)) * m)).left st hs
+      exact ⟨by change lo = lo + Zlength ([] : List (List EC.A)); simp, he.2⟩
+  | @cons row rows hr hrows ih =>
+      have htlen := rows_concat_length rows m hrows
+      have hnonneg := Zlength_nonneg rows
+      have hsplit := ArrayLib.full_split_to_full EC (row_addr EC x m lo) m
+        ((Zlength rows + 1) * m) (row ++ rows.flatten) (by constructor; exact hm; nlinarith)
+      have hfirst : sublist 0 m (row ++ rows.flatten) = row := by
+        rw [← hr]
+        exact sublist_app_exact1 row rows.flatten
+      have hsecond : sublist m ((Zlength rows + 1) * m) (row ++ rows.flatten) = rows.flatten := by
+        rw [sublist_split_app_r m ((Zlength rows + 1) * m) m row rows.flatten hr
+          (by constructor; rfl; nlinarith)]
+        rw [Int.sub_self]
+        apply sublist_self
+        nlinarith
+      have haddr : row_addr EC x m lo + m * EC.sizeA = row_addr EC x m (lo + 1) := by
+        unfold row_addr
+        ring
+      have hsize : (Zlength rows + 1) * m - m = Zlength rows * m := by ring
+      rw [hfirst, hsecond, haddr, hsize] at hsplit
+      have h := CRules.toContext.derivable1_trans _ _ _ hsplit
+        (CRules.toContext.derivable1_sepcon_mono _ _ _ _
+          (CRules.toContext.derivable1_refl _) (ih (lo + 1)))
+      have hend : lo + (Zlength rows + 1) = lo + 1 + Zlength rows := by omega
+      simpa only [List.flatten_cons, Zlength_cons, indexed_seg, hend, row_at] using h
+
+theorem full_unflatten
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n m : Int) (rows : List (List EC.A))
+    (hlen : Zlength rows = n) (hrows : Forall (fun row => Zlength row = m) rows)
+    (hm : 0 ≤ m) :
+    CRules.derivable1 (ArrayLib.full EC x (n * m) rows.flatten)
+      (full EC x n m rows) := by
+  have h := rows_unflatten EC rows x 0 m hrows hm
+  simpa only [row_addr, Int.zero_mul, Int.add_zero, Int.zero_add, hlen] using h
 
 end Array2Lib
 

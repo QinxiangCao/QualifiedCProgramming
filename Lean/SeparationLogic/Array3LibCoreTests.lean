@@ -41,14 +41,7 @@ elab_rules : command
       let actual <- apiTypeHash names
       unless actual = expected.toUInt64 do
         throwError "Array3 core API type hash changed: expected {expected}, got {actual}"
-      let allowedAxioms := #[
-        ``propext,
-        ``Classical.choice,
-        ``Quot.sound,
-        ``SimpleC.SL.CNotation.sizeof_struct_type,
-        ``SimpleC.SL.CNotation.sizeof_union_type,
-        ``SimpleC.SL.CNotation.sizeof_enum_type,
-        ``SimpleC.SL.CNotation.sizeof_alias_type]
+      let allowedAxioms := #[``propext, ``Classical.choice, ``Quot.sound]
       for name in names do
         for axiomName in (← collectAxioms name) do
           unless allowedAxioms.contains axiomName do
@@ -59,9 +52,9 @@ elab_rules : command
 #check Array3LibCoreSig.canonical
 #check PlaneArray
 #check plane_addr
-#check plane_store
-#check mixed_plane_store
-#check undef_plane_store
+#check plane_at
+#check mixed_plane_at
+#check undef_plane_at
 #check full
 #check missing_i
 #check mixed_full
@@ -74,8 +67,8 @@ elab_rules : command
 #check mixed_missing_i_Zlength
 #check full_valid
 #check mixed_full_valid
-#check plane_store_to_undef_plane_store
-#check mixed_plane_store_to_undef_plane_store
+#check plane_at_to_undef_plane_at
+#check mixed_plane_at_to_undef_plane_at
 #check full_split_to_missing_i
 #check missing_i_merge_to_full
 #check mixed_full_split_to_mixed_missing_i
@@ -90,9 +83,9 @@ elab_rules : command
   Array3LibCoreSig.canonical,
   PlaneArray,
   plane_addr,
-  plane_store,
-  mixed_plane_store,
-  undef_plane_store,
+  plane_at,
+  mixed_plane_at,
+  undef_plane_at,
   full,
   missing_i,
   mixed_full,
@@ -105,8 +98,8 @@ elab_rules : command
   mixed_missing_i_Zlength,
   full_valid,
   mixed_full_valid,
-  plane_store_to_undef_plane_store,
-  mixed_plane_store_to_undef_plane_store,
+  plane_at_to_undef_plane_at,
+  mixed_plane_at_to_undef_plane_at,
   full_split_to_missing_i,
   missing_i_merge_to_full,
   mixed_full_split_to_mixed_missing_i,
@@ -115,7 +108,7 @@ elab_rules : command
   full_to_undef_full,
   mixed_full_to_undef_full,
   undef_full_valid
-] => 9284154030120932449
+] => 9955276580252755538
 
 noncomputable section
 
@@ -136,22 +129,35 @@ example : plane_addr TestElement 10 2 3 4 = 106 := rfl
 
 example (x n m k : Int) (planes : List (List (List Int))) :
     full TestElement x n m k planes =
-      store_array SL (plane_store TestElement m k) x n planes := rfl
+      indexed_full SL (plane_at TestElement x m k) n planes := rfl
+
+example (x n m k : Int) (planes : List (List (List (Option Int)))) :
+    mixed_full TestElement x n m k planes =
+      indexed_full SL (mixed_plane_at TestElement x m k) n planes := rfl
+
+example (x n m k : Int) :
+    undef_full TestElement x n m k =
+      indexed_undef_full SL (undef_plane_at TestElement x m k) n := rfl
+
+example (x i lo hi m k : Int) :
+    undef_missing_i TestElement x i lo hi m k =
+      indexed_undef_missing_i SL (undef_plane_at TestElement x m k)
+        i lo hi (hi - lo).toNat := rfl
 
 example (x i m k : Int) (plane : List (List (Option Int))) :
-    mixed_plane_store TestElement m k x i plane =
+    mixed_plane_at TestElement x m k i plane =
       Array2Lib.mixed_full TestElement (plane_addr TestElement x m k i) m k plane := rfl
 
 example (x i lo hi m k : Int) (planes : List (List (List Int))) :
     missing_i TestElement x i lo hi m k planes =
-      store_array_missing_i_rec SL (plane_store TestElement m k)
-        x i lo hi planes := rfl
+      indexed_missing_i SL (plane_at TestElement x m k)
+        i lo hi planes := rfl
 
 example (x i lo hi m k : Int)
     (planes : List (List (List (Option Int)))) :
     mixed_missing_i TestElement x i lo hi m k planes =
-      store_array_missing_i_rec SL (mixed_plane_store TestElement m k)
-        x i lo hi planes := rfl
+      indexed_missing_i SL (mixed_plane_at TestElement x m k)
+        i lo hi planes := rfl
 
 example (x m k : Int) :
     undef_full TestElement x (-1) m k =
@@ -159,8 +165,8 @@ example (x m k : Int) :
 
 example (x i m k : Int) :
     undef_missing_i TestElement x i 3 1 m k =
-      store_undef_array_missing_i_rec SL (undef_plane_store TestElement m k)
-        x i 3 1 0 := rfl
+      indexed_undef_missing_i SL (undef_plane_at TestElement x m k)
+        i 3 1 0 := rfl
 
 example (x i n m k : Int) (planes : List (List (List Int)))
     (h : 0 <= i ∧ i < n) :
@@ -206,14 +212,14 @@ example (x i n m k : Int) (h : 0 <= i ∧ i < n) :
   undef_full_split_to_undef_missing_i TestElement x i n m k h
 
 example (x m k i : Int) (plane : List (List Int)) :
-    SL.derivable1 (plane_store TestElement m k x i plane)
-      (undef_plane_store TestElement m k x i) :=
-  plane_store_to_undef_plane_store TestElement x m k i plane
+    SL.derivable1 (plane_at TestElement x m k i plane)
+      (undef_plane_at TestElement x m k i) :=
+  plane_at_to_undef_plane_at TestElement x m k i plane
 
 example (x m k i : Int) (plane : List (List (Option Int))) :
-    SL.derivable1 (mixed_plane_store TestElement m k x i plane)
-      (undef_plane_store TestElement m k x i) :=
-  mixed_plane_store_to_undef_plane_store TestElement x m k i plane
+    SL.derivable1 (mixed_plane_at TestElement x m k i plane)
+      (undef_plane_at TestElement x m k i) :=
+  mixed_plane_at_to_undef_plane_at TestElement x m k i plane
 
 example (x n m k : Int) (planes : List (List (List Int))) :
     SL.derivable1 (full TestElement x n m k planes)

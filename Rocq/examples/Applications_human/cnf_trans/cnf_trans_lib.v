@@ -1,6 +1,12 @@
-From Stdlib Require Import ZArith Bool List.
-From Corelib Require Import RelationClasses Morphisms.
-From Stdlib Require Import Psatz Permutation String.
+From SimpleC.EE.Applications_human.cnf_trans Require Import cnf_trans_h_program smt_lang_h_program.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Permutation.
+Require Import String.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -9,7 +15,7 @@ Local Open Scope Z_scope.
 Local Open Scope sets.
 Import ListNotations.
 Local Open Scope list.
-From Stdlib Require Import String.
+Require Import String.
 Local Open Scope string.
 
 Import naive_C_Rules.
@@ -22,6 +28,16 @@ From SimpleC.EE.Applications_human.cnf_trans Require Import smt_lang_lib.
 Notation "'cnf_list_cell'" := (list Z) (at level 0, only parsing).
 
 Notation "'cnf_list'" := (list (list Z)) (at level 0, only parsing).
+
+Notation "x <>? y" := (negb (Z.eqb x y)) (at level 70).
+Notation "x ==? y" := (Z.eq_dec x y) (at level 70).
+
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
+Context {layout_cnf_list : @cnf_trans_h_program.RecordLayoutcnf_list CEnv cnf_trans_h_program.ProgramArch.pointer_model}.
+Context {layout_PreData : @cnf_trans_h_program.RecordLayoutPreData CEnv cnf_trans_h_program.ProgramArch.pointer_model}.
+Context {layout_SmtProp : @smt_lang_h_program.RecordLayoutSmtProp CEnv smt_lang_h_program.ProgramArch.pointer_model}.
+Context {layout_SmtProplist : @smt_lang_h_program.RecordLayoutSmtProplist CEnv smt_lang_h_program.ProgramArch.pointer_model}.
 
 (* Inductive PreData : Type :=
   | PD (cnf_res: cnf_list) (prop_cnt: Z) (clause_cnt: Z): PreData. *)
@@ -36,15 +52,15 @@ Definition store_clause (x: addr) (clause: list Z): Assertion :=
 
 Definition store_cnf_list_cell (x: addr) (clause: list Z): Assertion :=
  “ x <> NULL ” && EX y: addr,
-  &(x # "cnf_list" ->ₛ "size") # Int |-> 3%Z **
-  &(x # "cnf_list" ->ₛ "clause") # Ptr |-> y **
+  &(x # struct "cnf_list" ->ₛ "size") # Int |-> 3%Z **
+  &(x # struct "cnf_list" ->ₛ "clause") # Ptr |-> y **
   IntArray.full y 3%Z clause.
 
 (* Module cnf_list_store_lists. *)
 Lemma store_cnf_list_fold: forall x clause y,
   x <> NULL ->
-  &(x # "cnf_list" ->ₛ "size") # Int |-> 3%Z **
-  &(x # "cnf_list" ->ₛ "clause") # Ptr |-> y **
+  &(x # struct "cnf_list" ->ₛ "size") # Int |-> 3%Z **
+  &(x # struct "cnf_list" ->ₛ "clause") # Ptr |-> y **
   IntArray.full y 3%Z clause |--
   store_cnf_list_cell x clause.
 Proof.
@@ -128,16 +144,14 @@ Definition store_predata (x: addr) (cnf_res: cnf_list) (prop_cnt clause_cnt: Z):
  “ x <> NULL ” && “ Zlength cnf_res = clause_cnt ” &&
  “ prop_cnt_inf cnf_res <= prop_cnt ” &&
   EX y: addr,
-    &(x # "PreData" ->ₛ "cnf_res") # Ptr |-> y **
-    &(x # "PreData" ->ₛ "prop_cnt") # Int |-> prop_cnt **
-    &(x # "PreData" ->ₛ "clause_cnt") # Int |-> clause_cnt **
+    &(x # struct "PreData" ->ₛ "cnf_res") # Ptr |-> y **
+    &(x # struct "PreData" ->ₛ "prop_cnt") # Int |-> prop_cnt **
+    &(x # struct "PreData" ->ₛ "clause_cnt") # Int |-> clause_cnt **
     sll_cnf_list y cnf_res.
 
 (* Definition  (l: list Z): cnf_list_cell :=
   CNFCell 3 l. *)
 
-Notation "x <>? y" := (negb (Z.eqb x y)) (at level 70).
-Notation "x ==? y" := (Z.eq_dec x y) (at level 70).
 
 (* Import smt_lang_enums1. *)
 
@@ -653,6 +667,8 @@ Proof.
   simpl.
   reflexivity.
 Qed.
+
+End WithCEnv.
 
 Lemma replace_1st:
   forall (a b c v: Z),

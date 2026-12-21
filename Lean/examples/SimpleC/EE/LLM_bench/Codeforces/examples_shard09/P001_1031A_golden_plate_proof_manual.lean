@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P001_1031A_golden_plate_goal
 set_option maxHeartbeats 200000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P001_1031A_golden_plate_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P001_1031A_golden_plate_lib
 
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P001_1031A_golden_plate_goal.solver_entail_wit_1 := by

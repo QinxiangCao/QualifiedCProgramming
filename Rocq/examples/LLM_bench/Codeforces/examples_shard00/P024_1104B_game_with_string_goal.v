@@ -1,34 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P024_1104B_game_with_string_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P024_1104B_game_with_string_c_program_spec.
+Import P024_1104B_game_with_string_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P024_1104B_game_with_string_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i8], i32)%ctype :=
-  fun F =>
-ALL (text: (@list Z)),
-HoareFun ([ * i8], i32)%ctype
-  (fun s =>
-  (“ (1 <= ((@Zlength Z) (text))) ”
-  &&  “ (((@Zlength Z) (text)) <= 100000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (text)))) -> ((97 <= (Znth i text 0)) /\ ((Znth i text 0) <= 122))) ”
-  &&  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
-  **  (CharArray.undef_full ( &( "stack" ) ) 100005 )))
-  (fun s retval =>
-  (“ (Spec text retval ) ”
-  &&  (CharArray.full s (((@Zlength Z) (text)) + 1 ) ((@app Z) (text) (((@cons Z) (0) ((@nil Z))))) )
-  **  (CharArray.undef_full ( &( "stack" ) ) 100005 )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

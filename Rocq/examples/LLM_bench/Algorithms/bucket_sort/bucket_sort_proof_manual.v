@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.bucket_sort Require Import bucket_sort_goal.
+From SimpleC.EE.LLM_bench.Algorithms.bucket_sort Require Import bucket_sort_c_program.
+#[local] Existing Instance bucket_sort_c_program.ProgramCEnv | 0.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_lib.
 Local Open Scope sac.

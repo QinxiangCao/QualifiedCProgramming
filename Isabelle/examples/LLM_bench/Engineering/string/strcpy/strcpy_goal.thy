@@ -1,16 +1,18 @@
 theory strcpy_goal
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_string.Stdlib_StringLib" "Strategy_string.string_strategy_goal"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_string.Stdlib_StringLib" "Strategy_string.string_strategy_goal" "strcpy_c_program"
 begin
 
 named_theorems strcpy_goal_vc_proofs "Primary VC proofs"
 
-locale strcpy_goal_Operations = QCP32BE_Operations 
+locale strcpy_goal_Operations = QCP32BE_Operations  + CEnv strcpy_c_program.ProgramCEnv
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> strcpy_c_program.ProgramCEnv"
 
 local_setup \<open>Printer_External_Syntax.bind [("store_string", "(Stdlib_StringLib.store_string CharArray.full)"), ("valid_string", "Stdlib_StringLib.valid_string")]\<close>
 
@@ -19,9 +21,9 @@ abbreviation strcpy_safety_wit_1 :: "bool" where
     (\<forall> (src_str::(int list)) (dest::int) (src::int).
       ((valid_string src_str) \<longrightarrow>
       ((string_length src_str :: int) < INT_MAX) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
   ** (CharArray.undef_full dest ((string_length src_str :: int) + 1))
   ** (store_string src src_str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -33,9 +35,9 @@ abbreviation strcpy_safety_wit_2 :: "bool" where
       ((string_length src_str :: int) < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (string_length src_str :: int)) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
   ** (CharArray.full dest i (sublist (0::int) i src_str :: (int list)))
   ** (CharArray.undef_seg dest i ((string_length src_str :: int) + 1))
   ** (store_string src src_str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -52,9 +54,9 @@ abbreviation strcpy_safety_wit_3 :: "bool" where
       ((  (CharArray.full dest (i + 1) ((sublist (0::int) i src_str :: (int list)) @ ((Znth i (c_string src_str :: (int list)) 0) # ([] :: int list))))
   ** (CharArray.undef_seg dest (i + 1) ((string_length src_str :: int) + 1))
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation strcpy_safety_wit_4 :: "bool" where
@@ -68,9 +70,9 @@ abbreviation strcpy_safety_wit_4 :: "bool" where
       ((  (CharArray.full dest (i + 1) ((sublist (0::int) i src_str :: (int list)) @ ((Znth i (c_string src_str :: (int list)) 0) # ([] :: int list))))
   ** (CharArray.undef_seg dest (i + 1) ((string_length src_str :: int) + 1))
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation strcpy_safety_wit_5 :: "bool" where
@@ -81,9 +83,9 @@ abbreviation strcpy_safety_wit_5 :: "bool" where
       ((string_length src_str :: int) < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (string_length src_str :: int)) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
   ** (CharArray.full dest i (sublist (0::int) i src_str :: (int list)))
   ** (CharArray.undef_seg dest i ((string_length src_str :: int) + 1))
   ** (store_string src src_str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -224,7 +226,7 @@ abbreviation strcpy_partial_solve_wit_1 :: "bool" where
   \<lceil>((string_length src_str :: int) < INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= (string_length src_str :: int))\<rceil>\<^sub>p
-  &&  (undef_store_char (dest + (i * sizeof(CHAR))))
+  &&  (undef_store_char (dest + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))))
   ** (CharArray.undef_seg dest (i + 1) ((string_length src_str :: int) + 1))
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
   ** (CharArray.full dest i (sublist (0::int) i src_str :: (int list)))))))"
@@ -244,7 +246,7 @@ abbreviation strcpy_partial_solve_wit_2 :: "bool" where
   \<lceil>((string_length src_str :: int) < INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= (string_length src_str :: int))\<rceil>\<^sub>p
-  &&  (undef_store_char (dest + (i * sizeof(CHAR))))
+  &&  (undef_store_char (dest + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))))
   ** (CharArray.undef_seg dest (i + 1) ((string_length src_str :: int) + 1))
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
   ** (CharArray.full dest i (sublist (0::int) i src_str :: (int list)))))))"
@@ -255,10 +257,10 @@ abbreviation strncpy_safety_wit_1 :: "bool" where
       ((valid_string src_str) \<longrightarrow>
       (0 <= n) \<longrightarrow>
       (n < INT_MAX) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (CharArray.undef_full dest n)
   ** (store_string src src_str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -273,10 +275,10 @@ abbreviation strncpy_safety_wit_2 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (i <= (string_length src_str :: int)) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (CharArray.full dest i (sublist (0::int) i src_str :: (int list)))
   ** (CharArray.undef_seg dest i n)
   ** (store_string src src_str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -296,10 +298,10 @@ abbreviation strncpy_safety_wit_3 :: "bool" where
       ((  (CharArray.full dest (i + 1) ((sublist (0::int) i src_str :: (int list)) @ ((Znth i (c_string src_str :: (int list)) 0) # ([] :: int list))))
   ** (CharArray.undef_seg dest (i + 1) n)
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation strncpy_safety_wit_4 :: "bool" where
@@ -316,10 +318,10 @@ abbreviation strncpy_safety_wit_4 :: "bool" where
       ((  (CharArray.full dest (i + 1) ((sublist (0::int) i src_str :: (int list)) @ ((Znth i (c_string src_str :: (int list)) 0) # ([] :: int list))))
   ** (CharArray.undef_seg dest (i + 1) n)
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation strncpy_safety_wit_5 :: "bool" where
@@ -333,10 +335,10 @@ abbreviation strncpy_safety_wit_5 :: "bool" where
       (i <= n) \<longrightarrow>
       (strncpy_content src_str i out) \<longrightarrow>
       ((i < n) \<longrightarrow> ((string_length src_str :: int) <= i)) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (CharArray.full dest i out)
   ** (CharArray.undef_seg dest i n)
   ** (store_string src src_str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -356,10 +358,10 @@ abbreviation strncpy_safety_wit_6 :: "bool" where
       ((  (CharArray.full dest (i + 1) (out @ ((0::int) # ([] :: int list))))
   ** (CharArray.undef_seg dest (i + 1) n)
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation strncpy_safety_wit_7 :: "bool" where
@@ -376,10 +378,10 @@ abbreviation strncpy_safety_wit_7 :: "bool" where
       ((  (CharArray.full dest (i + 1) (out @ ((0::int) # ([] :: int list))))
   ** (CharArray.undef_seg dest (i + 1) n)
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''dest'') # PTR |-> dest)
-  ** (&(''src'') # PTR |-> src)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''dest'') # PTR |-> dest)
+  ** ((cenv_variable_address qcp_selected_env ''src'') # PTR |-> src)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation strncpy_entail_wit_1 :: "bool" where
@@ -705,7 +707,7 @@ abbreviation strncpy_partial_solve_wit_1 :: "bool" where
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
   \<lceil>(i <= (string_length src_str :: int))\<rceil>\<^sub>p
-  &&  (undef_store_char (dest + (i * sizeof(CHAR))))
+  &&  (undef_store_char (dest + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))))
   ** (CharArray.undef_seg dest (i + 1) n)
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
   ** (CharArray.full dest i (sublist (0::int) i src_str :: (int list)))))))"
@@ -731,7 +733,7 @@ abbreviation strncpy_partial_solve_wit_2 :: "bool" where
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
   \<lceil>(strncpy_content src_str i out)\<rceil>\<^sub>p &&
   \<lceil>((i < n) \<longrightarrow> ((string_length src_str :: int) <= i))\<rceil>\<^sub>p
-  &&  (undef_store_char (dest + (i * sizeof(CHAR))))
+  &&  (undef_store_char (dest + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))))
   ** (CharArray.undef_seg dest (i + 1) n)
   ** (CharArray.full src ((string_length src_str :: int) + 1) (c_string src_str :: (int list)))
   ** (CharArray.full dest i out)))))"
@@ -740,7 +742,7 @@ ML_val \<open>Printer_External_Syntax.check @{context} ["strncpy_content", "Char
 
 end
 
-locale VC_Correct = QCP32BE_Rules  + strcpy_goal_Operations  + string_strategy_goal.string_Strategy_Correct 
+locale VC_Correct = QCP32BE_Rules  + strcpy_goal_Operations  + qcp_strategy_1: string_strategy_goal.string_Strategy_Correct 
 +
   assumes proof_of_strcpy_safety_wit_1: "strcpy_safety_wit_1"
   and proof_of_strcpy_safety_wit_2: "strcpy_safety_wit_2"

@@ -1,3 +1,5 @@
+import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_c_program
+import SimpleC.SL.CNotation
 import SimpleC.SL.LeanPrinterPrelude
 import SumLib.ZRange
 import AUXLib.MonotonicList
@@ -22,16 +24,33 @@ def pointf_get_y (p : PointF) : fp32 := p.pointf_y
 def default_pointf : PointF := pointf_mk fp32_zero fp32_zero
 instance : Inhabited PointF := ⟨default_pointf⟩
 
-/-- Same layout assumption as Rocq's sizeof_PointF; the current printer uses
-    the struct name directly. Two single-precision fields occupy eight bytes. -/
-axiom sizeof_PointF : sizeof(struct "PointF") = 8
+class PointFSize [env : CEnv] [arch : SacArchContext] : Prop where
+  size_eq : @sizeof_front_end_type? env arch (FET_struct "PointF") = some 8
+
+instance (va : String → addr) (vt : String → c_object_type) :
+    @PointFSize (convex_hull_float_def_h_program.ProgramCEnv va vt) ⟨SimpleC.SL.CArch.Arch32⟩ :=
+  @PointFSize.mk (convex_hull_float_def_h_program.ProgramCEnv va vt) ⟨SimpleC.SL.CArch.Arch32⟩
+    (convex_hull_float_def_h_program.sizeof_struct_PointF_1 va vt)
+
+instance (va : String → addr) (vt : String → c_object_type) :
+    @PointFSize (convex_hull_float_c_program.ProgramCEnv va vt) ⟨SimpleC.SL.CArch.Arch32⟩ :=
+  @PointFSize.mk (convex_hull_float_c_program.ProgramCEnv va vt) ⟨SimpleC.SL.CArch.Arch32⟩
+    (convex_hull_float_c_program.sizeof_struct_PointF_1 va vt)
+
+variable [CEnv] [SacArchContext] [PointFSize]
+
+
+theorem sizeof_PointF : sizeof(struct "PointF") = 8 := by
+  change (sizeof_front_end_type? (FET_struct "PointF")).getD 0 = 8
+  rw [PointFSize.size_eq]
+  rfl
 
 noncomputable def store_pointf (p : Int) (pt : PointF) : Assertion :=
-  (&(p # "PointF" ->ₛ "x") # Float |-> pt.pointf_x) **
-  (&(p # "PointF" ->ₛ "y") # Float |-> pt.pointf_y)
+  (&(p # struct "PointF" ->ₛ "x") # Float |-> pt.pointf_x) **
+  (&(p # struct "PointF" ->ₛ "y") # Float |-> pt.pointf_y)
 noncomputable def undef_pointf (p : Int) : Assertion :=
-  (&(p # "PointF" ->ₛ "x") # Float |->_) **
-  (&(p # "PointF" ->ₛ "y") # Float |->_)
+  (&(p # struct "PointF" ->ₛ "x") # Float |->_) **
+  (&(p # struct "PointF" ->ₛ "y") # Float |->_)
 noncomputable def store_pointf_x_bits (p bits : Int) : Assertion :=
   (p # Float |-> fp32_of_bits bits)
 noncomputable def store_pointf_y_bits (p bits : Int) : Assertion :=
@@ -44,36 +63,28 @@ private noncomputable abbrev proofRules : AggregateRules :=
   { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
 
 noncomputable def StorePointFAsElement :
-    SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ELEMENT_STORE
+    SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ELEMENT_CELL
       SacContext.arch SacContext.endian SacContext.rules proofRules.derivedPredSig proofRules.storeLibSig where
   A := PointF
   sizeA := sizeof(struct "PointF")
-  storeA base i pt := store_pointf (base+i*sizeof(struct "PointF")) pt
-  undefstoreA base i := undef_pointf (base+i*sizeof(struct "PointF"))
-  store_to_undefstore := by
-    intro base i pt
+  cell := store_pointf
+  undef_cell := undef_pointf
+  cell_to_undef := by
+    intro base pt
     unfold store_pointf undef_pointf
     sep_apply proofRules.store_float_undef_store_float
     sep_apply proofRules.store_float_undef_store_float
     cancel
-  storeA_shift := by
-    intro base n i pt
-    rw [show base+n*sizeof(struct "PointF")+i*sizeof(struct "PointF") = base+(i+n)*sizeof(struct "PointF") from by ring]
-    exact ⟨fun _ h=>h,fun _ h=>h⟩
-  undefstoreA_shift := by
-    intro base n i
-    rw [show base+n*sizeof(struct "PointF")+i*sizeof(struct "PointF") = base+(i+n)*sizeof(struct "PointF") from by ring]
-    exact ⟨fun _ h=>h,fun _ h=>h⟩
-  store_to_align := by
-    intro base i pt
+  cell_to_align := by
+    intro base pt
     unfold store_pointf
     rw [sizeof_PointF]
     sep_apply proofRules.store_float_align4
     sep_apply proofRules.store_float_align4
     sep_apply (proofRules.store_align4_merge 1 1)
     exact proofRules.store_align4_to_store_align (1+1)
-  undefstore_to_align := by
-    intro base i
+  undef_cell_to_align := by
+    intro base
     unfold undef_pointf
     rw [sizeof_PointF]
     sep_apply proofRules.undef_store_float_align4
@@ -119,7 +130,7 @@ theorem pointf_array_seg_snoc_store (p lo hi : Int) (l : List PointF) (a : Point
 theorem pointf_array_store_undef_tail_to_undef_seg (p lo hi : Int) (a : PointF)
     (hb : lo < hi) : store_pointf (p+lo*sizeof(struct "PointF")) a ** PointFArray.undef_seg p (lo+1) hi |--
       PointFArray.undef_seg p lo hi := by
-  have hu := StorePointFAsElement.store_to_undefstore p lo a
+  have hu := StorePointFAsElement.cell_to_undef (p+lo*sizeof(struct "PointF")) a
   change store_pointf (p+lo*sizeof(struct "PointF")) a |-- undef_pointf (p+lo*sizeof(struct "PointF")) at hu
   sep_apply hu
   have hs := PointFArray.undef_seg_single p lo

@@ -8,78 +8,88 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_goal
 
 open AUXLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC.SL.SAC
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance array2_ext_strategy_goalSacContext : SacContext := ⟨naive_C_Rules⟩
+
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
+
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
+
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
 
-local instance array2_extStrategyGoalSacContext : SacContext := { CRules := naive_C_Rules }
-
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
-
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
-
-
-noncomputable def array2_ext_strategy1 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -92,7 +102,7 @@ noncomputable def array2_ext_strategy1 : Prop :=
     TT &&
     emp **
     ((intArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((intArray.mixed_missing_i (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((intArray.mixed_missing_i (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
     ALL v : Int, 
 (
@@ -102,11 +112,12 @@ noncomputable def array2_ext_strategy1 : Prop :=
       emp) -* (
       TT &&
       emp **
-      ((((p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) + j * (CNotationContext.sizeof_front_end_type FET_int)) # INT |-> (v))))
+      ((((p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |-> (v))))
       )
 
-noncomputable def array2_ext_strategy2 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -119,7 +130,7 @@ noncomputable def array2_ext_strategy2 : Prop :=
     TT &&
     emp **
     ((intArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((intArray.mixed_missing_i (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((intArray.mixed_missing_i (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
     ALL v : Int, 
 (
@@ -129,11 +140,12 @@ noncomputable def array2_ext_strategy2 : Prop :=
       emp) -* (
       TT &&
       emp **
-      (((p + ((i * m) + j) * (CNotationContext.sizeof_front_end_type FET_int)) # INT |-> (v))))
+      (((p + ((i * m) + j) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |-> (v))))
       )
 
-noncomputable def array2_ext_strategy3 : Prop :=
-  forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -147,7 +159,7 @@ noncomputable def array2_ext_strategy3 : Prop :=
     TT &&
     emp **
     ((intArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((intArray.mixed_missing_i (p + i * ((CNotationContext.sizeof_front_end_type FET_int) * w)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((intArray.mixed_missing_i (p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_int) * w)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
     ALL v : Int, 
 (
@@ -157,11 +169,12 @@ noncomputable def array2_ext_strategy3 : Prop :=
       emp) -* (
       TT &&
       emp **
-      ((((p + i * ((CNotationContext.sizeof_front_end_type FET_int) * w)) + j * (CNotationContext.sizeof_front_end_type FET_int)) # INT |-> (v))))
+      ((((p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_int) * w)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |-> (v))))
       )
 
-noncomputable def array2_ext_strategy4 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -174,18 +187,19 @@ noncomputable def array2_ext_strategy4 : Prop :=
     TT &&
     emp **
     ((intArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((intArray.mixed_missing_i (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((intArray.mixed_missing_i (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
 (
     TT &&
     emp) -* (
     TT &&
     emp **
-    ((((p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) + j * (CNotationContext.sizeof_front_end_type FET_int)) # INT |->_)))
+    ((((p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |->_)))
     )
 
-noncomputable def array2_ext_strategy5 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -198,18 +212,19 @@ noncomputable def array2_ext_strategy5 : Prop :=
     TT &&
     emp **
     ((intArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((intArray.mixed_missing_i (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((intArray.mixed_missing_i (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
 (
     TT &&
     emp) -* (
     TT &&
     emp **
-    (((p + ((i * m) + j) * (CNotationContext.sizeof_front_end_type FET_int)) # INT |->_)))
+    (((p + ((i * m) + j) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |->_)))
     )
 
-noncomputable def array2_ext_strategy6 : Prop :=
-  forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -223,18 +238,19 @@ noncomputable def array2_ext_strategy6 : Prop :=
     TT &&
     emp **
     ((intArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((intArray.mixed_missing_i (p + i * ((CNotationContext.sizeof_front_end_type FET_int) * w)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((intArray.mixed_missing_i (p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_int) * w)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
 (
     TT &&
     emp) -* (
     TT &&
     emp **
-    ((((p + i * ((CNotationContext.sizeof_front_end_type FET_int) * w)) + j * (CNotationContext.sizeof_front_end_type FET_int)) # INT |->_)))
+    ((((p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_int) * w)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |->_)))
     )
 
-noncomputable def array2_ext_strategy13 : Prop :=
-  forall (p : Int) (m : Int) (rows : (@List (@List (@Option Int)))) (n : Int),
+noncomputable def array2_ext_strategy13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (p : Int) (m : Int) (rows : (List (List (@Option Int)))) (n : Int),
     TT &&
     emp **
     ((intArray2.mixed_full p n m rows))
@@ -243,7 +259,7 @@ noncomputable def array2_ext_strategy13 : Prop :=
     TT &&
     emp
     ) ** (
-    ALL l : (@List (@List Int)), 
+    ALL l : (List (List Int)), 
 (
       TT &&
       (“ (rows = ( SimpleC.EE.LLM_bench.Codeforces.Array2.some_rows  l)) ”) &&
@@ -253,8 +269,9 @@ noncomputable def array2_ext_strategy13 : Prop :=
       ((intArray2.full p n m l)))
       )
 
-noncomputable def array2_ext_strategy14 : Prop :=
-  forall (p : Int) (m : Int) (rows : (@List (@List (@Option Int)))) (n : Int),
+noncomputable def array2_ext_strategy14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (p : Int) (m : Int) (rows : (List (List (@Option Int)))) (n : Int),
     TT &&
     emp **
     ((intArray2.mixed_full p n m rows))
@@ -271,8 +288,9 @@ noncomputable def array2_ext_strategy14 : Prop :=
     ((intArray2.undef_full p n m)))
     )
 
-noncomputable def array2_ext_strategy15 : Prop :=
-  forall (p : Int) (m : Int) (rows : (@List (@List Int))) (n : Int),
+noncomputable def array2_ext_strategy15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (p : Int) (m : Int) (rows : (List (List Int))) (n : Int),
     TT &&
     emp **
     ((intArray2.full p n m rows))
@@ -289,8 +307,9 @@ noncomputable def array2_ext_strategy15 : Prop :=
     ((intArray2.undef_full p n m)))
     )
 
-noncomputable def array2_ext_strategy19 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -303,7 +322,7 @@ noncomputable def array2_ext_strategy19 : Prop :=
     TT &&
     emp **
     ((charArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((charArray.mixed_missing_i (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((charArray.mixed_missing_i (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
     ALL v : Int, 
 (
@@ -313,11 +332,12 @@ noncomputable def array2_ext_strategy19 : Prop :=
       emp) -* (
       TT &&
       emp **
-      ((((p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) + j * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v))))
+      ((((p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |-> (v))))
       )
 
-noncomputable def array2_ext_strategy20 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -330,7 +350,7 @@ noncomputable def array2_ext_strategy20 : Prop :=
     TT &&
     emp **
     ((charArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((charArray.mixed_missing_i (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((charArray.mixed_missing_i (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
     ALL v : Int, 
 (
@@ -340,11 +360,12 @@ noncomputable def array2_ext_strategy20 : Prop :=
       emp) -* (
       TT &&
       emp **
-      (((p + ((i * m) + j) * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v))))
+      (((p + ((i * m) + j) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |-> (v))))
       )
 
-noncomputable def array2_ext_strategy21 : Prop :=
-  forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -358,7 +379,7 @@ noncomputable def array2_ext_strategy21 : Prop :=
     TT &&
     emp **
     ((charArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((charArray.mixed_missing_i (p + i * ((CNotationContext.sizeof_front_end_type FET_char) * w)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((charArray.mixed_missing_i (p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_char) * w)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
     ALL v : Int, 
 (
@@ -368,11 +389,12 @@ noncomputable def array2_ext_strategy21 : Prop :=
       emp) -* (
       TT &&
       emp **
-      ((((p + i * ((CNotationContext.sizeof_front_end_type FET_char) * w)) + j * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |-> (v))))
+      ((((p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_char) * w)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |-> (v))))
       )
 
-noncomputable def array2_ext_strategy22 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -385,18 +407,19 @@ noncomputable def array2_ext_strategy22 : Prop :=
     TT &&
     emp **
     ((charArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((charArray.mixed_missing_i (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((charArray.mixed_missing_i (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
 (
     TT &&
     emp) -* (
     TT &&
     emp **
-    ((((p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) + j * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |->_)))
+    ((((p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |->_)))
     )
 
-noncomputable def array2_ext_strategy23 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -409,18 +432,19 @@ noncomputable def array2_ext_strategy23 : Prop :=
     TT &&
     emp **
     ((charArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((charArray.mixed_missing_i (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((charArray.mixed_missing_i (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
 (
     TT &&
     emp) -* (
     TT &&
     emp **
-    (((p + ((i * m) + j) * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |->_)))
+    (((p + ((i * m) + j) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |->_)))
     )
 
-noncomputable def array2_ext_strategy24 : Prop :=
-  forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (__default_app1_app1_Z : (@List (@Option Int))) (p : Int) (rows : (@List (@List (@Option Int)))),
+noncomputable def array2_ext_strategy24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (__default_app1_app1_Z : (List (@Option Int))) (p : Int) (rows : (List (List (@Option Int)))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -434,18 +458,19 @@ noncomputable def array2_ext_strategy24 : Prop :=
     TT &&
     emp **
     ((charArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((charArray.mixed_missing_i (p + i * ((CNotationContext.sizeof_front_end_type FET_char) * w)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
+    ((charArray.mixed_missing_i (p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_char) * w)) j (0 : Int) m (Znth i rows __default_app1_app1_Z)))
     ) ** (
 (
     TT &&
     emp) -* (
     TT &&
     emp **
-    ((((p + i * ((CNotationContext.sizeof_front_end_type FET_char) * w)) + j * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |->_)))
+    ((((p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_char) * w)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |->_)))
     )
 
-noncomputable def array2_ext_strategy31 : Prop :=
-  forall (p : Int) (m : Int) (rows : (@List (@List (@Option Int)))) (n : Int),
+noncomputable def array2_ext_strategy31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (p : Int) (m : Int) (rows : (List (List (@Option Int)))) (n : Int),
     TT &&
     emp **
     ((charArray2.mixed_full p n m rows))
@@ -454,7 +479,7 @@ noncomputable def array2_ext_strategy31 : Prop :=
     TT &&
     emp
     ) ** (
-    ALL l : (@List (@List Int)), 
+    ALL l : (List (List Int)), 
 (
       TT &&
       (“ (rows = ( SimpleC.EE.LLM_bench.Codeforces.Array2.some_rows  l)) ”) &&
@@ -464,8 +489,9 @@ noncomputable def array2_ext_strategy31 : Prop :=
       ((charArray2.full p n m l)))
       )
 
-noncomputable def array2_ext_strategy32 : Prop :=
-  forall (p : Int) (m : Int) (rows : (@List (@List (@Option Int)))) (n : Int),
+noncomputable def array2_ext_strategy32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (p : Int) (m : Int) (rows : (List (List (@Option Int)))) (n : Int),
     TT &&
     emp **
     ((charArray2.mixed_full p n m rows))
@@ -482,8 +508,9 @@ noncomputable def array2_ext_strategy32 : Prop :=
     ((charArray2.undef_full p n m)))
     )
 
-noncomputable def array2_ext_strategy33 : Prop :=
-  forall (p : Int) (m : Int) (rows : (@List (@List Int))) (n : Int),
+noncomputable def array2_ext_strategy33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (p : Int) (m : Int) (rows : (List (List Int))) (n : Int),
     TT &&
     emp **
     ((charArray2.full p n m rows))
@@ -500,14 +527,15 @@ noncomputable def array2_ext_strategy33 : Prop :=
     ((charArray2.undef_full p n m)))
     )
 
-noncomputable def array2_ext_strategy7 : Prop :=
-  forall (i : Int) (n : Int) (rows : (@List (@List (@Option Int)))) (m : Int) (p : Int) (row : (@List (@Option Int))),
+noncomputable def array2_ext_strategy7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (i : Int) (n : Int) (rows : (List (List (@Option Int)))) (m : Int) (p : Int) (row : (List (@Option Int))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((intArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((intArray.mixed_full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) m row))
+    ((intArray.mixed_full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) m row))
     |--
     (
     TT &&
@@ -521,15 +549,16 @@ noncomputable def array2_ext_strategy7 : Prop :=
     emp)
     )
 
-noncomputable def array2_ext_strategy8 : Prop :=
-  forall (w : Int) (m : Int) (n : Int) (i : Int) (rows : (@List (@List (@Option Int)))) (p : Int) (row : (@List (@Option Int))),
+noncomputable def array2_ext_strategy8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (w : Int) (m : Int) (n : Int) (i : Int) (rows : (List (List (@Option Int)))) (p : Int) (row : (List (@Option Int))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     (“ (w = m) ”) &&
     emp **
     ((intArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((intArray.mixed_full (p + i * ((CNotationContext.sizeof_front_end_type FET_int) * w)) m row))
+    ((intArray.mixed_full (p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_int) * w)) m row))
     |--
     (
     TT &&
@@ -543,14 +572,15 @@ noncomputable def array2_ext_strategy8 : Prop :=
     emp)
     )
 
-noncomputable def array2_ext_strategy9 : Prop :=
-  forall (i : Int) (n : Int) (rows : (@List (@List (@Option Int)))) (m : Int) (p : Int) (row : (@List (@Option Int))),
+noncomputable def array2_ext_strategy9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (i : Int) (n : Int) (rows : (List (List (@Option Int)))) (m : Int) (p : Int) (row : (List (@Option Int))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((intArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((intArray.mixed_full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) m row))
+    ((intArray.mixed_full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) m row))
     |--
     (
     TT &&
@@ -564,14 +594,15 @@ noncomputable def array2_ext_strategy9 : Prop :=
     emp)
     )
 
-noncomputable def array2_ext_strategy25 : Prop :=
-  forall (i : Int) (n : Int) (rows : (@List (@List (@Option Int)))) (m : Int) (p : Int) (row : (@List (@Option Int))),
+noncomputable def array2_ext_strategy25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (i : Int) (n : Int) (rows : (List (List (@Option Int)))) (m : Int) (p : Int) (row : (List (@Option Int))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((charArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((charArray.mixed_full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) m row))
+    ((charArray.mixed_full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) m row))
     |--
     (
     TT &&
@@ -585,15 +616,16 @@ noncomputable def array2_ext_strategy25 : Prop :=
     emp)
     )
 
-noncomputable def array2_ext_strategy26 : Prop :=
-  forall (w : Int) (m : Int) (n : Int) (i : Int) (rows : (@List (@List (@Option Int)))) (p : Int) (row : (@List (@Option Int))),
+noncomputable def array2_ext_strategy26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (w : Int) (m : Int) (n : Int) (i : Int) (rows : (List (List (@Option Int)))) (p : Int) (row : (List (@Option Int))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     (“ (w = m) ”) &&
     emp **
     ((charArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((charArray.mixed_full (p + i * ((CNotationContext.sizeof_front_end_type FET_char) * w)) m row))
+    ((charArray.mixed_full (p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_char) * w)) m row))
     |--
     (
     TT &&
@@ -607,14 +639,15 @@ noncomputable def array2_ext_strategy26 : Prop :=
     emp)
     )
 
-noncomputable def array2_ext_strategy27 : Prop :=
-  forall (i : Int) (n : Int) (rows : (@List (@List (@Option Int)))) (m : Int) (p : Int) (row : (@List (@Option Int))),
+noncomputable def array2_ext_strategy27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (i : Int) (n : Int) (rows : (List (List (@Option Int)))) (m : Int) (p : Int) (row : (List (@Option Int))),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((charArray2.mixed_missing_i p i (0 : Int) n m rows)) **
-    ((charArray.mixed_full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) m row))
+    ((charArray.mixed_full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) m row))
     |--
     (
     TT &&
@@ -628,8 +661,9 @@ noncomputable def array2_ext_strategy27 : Prop :=
     emp)
     )
 
-noncomputable def array2_ext_strategy10 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (p : Int),
+noncomputable def array2_ext_strategy10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (p : Int),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -642,19 +676,20 @@ noncomputable def array2_ext_strategy10 : Prop :=
     TT &&
     emp **
     ((intArray2.undef_missing_i p i (0 : Int) n m)) **
-    ((intArray.undef_full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) m))
+    ((intArray.undef_full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) m))
     ) ** (
 (
     TT &&
     emp **
-    ((((p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) + j * (CNotationContext.sizeof_front_end_type FET_int)) # INT |->_))) -* (
+    ((((p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |->_))) -* (
     TT &&
     emp **
-    ((((p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) + j * (CNotationContext.sizeof_front_end_type FET_int)) # INT |->_)))
+    ((((p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |->_)))
     )
 
-noncomputable def array2_ext_strategy11 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (p : Int),
+noncomputable def array2_ext_strategy11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (p : Int),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -667,19 +702,20 @@ noncomputable def array2_ext_strategy11 : Prop :=
     TT &&
     emp **
     ((intArray2.undef_missing_i p i (0 : Int) n m)) **
-    ((intArray.undef_full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_int)) m))
+    ((intArray.undef_full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) m))
     ) ** (
 (
     TT &&
     emp **
-    (((p + ((i * m) + j) * (CNotationContext.sizeof_front_end_type FET_int)) # INT |->_))) -* (
+    (((p + ((i * m) + j) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |->_))) -* (
     TT &&
     emp **
-    (((p + ((i * m) + j) * (CNotationContext.sizeof_front_end_type FET_int)) # INT |->_)))
+    (((p + ((i * m) + j) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |->_)))
     )
 
-noncomputable def array2_ext_strategy12 : Prop :=
-  forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (p : Int),
+noncomputable def array2_ext_strategy12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (p : Int),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -693,19 +729,20 @@ noncomputable def array2_ext_strategy12 : Prop :=
     TT &&
     emp **
     ((intArray2.undef_missing_i p i (0 : Int) n m)) **
-    ((intArray.undef_full (p + i * ((CNotationContext.sizeof_front_end_type FET_int) * w)) m))
+    ((intArray.undef_full (p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_int) * w)) m))
     ) ** (
 (
     TT &&
     emp **
-    ((((p + i * ((CNotationContext.sizeof_front_end_type FET_int) * w)) + j * (CNotationContext.sizeof_front_end_type FET_int)) # INT |->_))) -* (
+    ((((p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_int) * w)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |->_))) -* (
     TT &&
     emp **
-    ((((p + i * ((CNotationContext.sizeof_front_end_type FET_int) * w)) + j * (CNotationContext.sizeof_front_end_type FET_int)) # INT |->_)))
+    ((((p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_int) * w)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_int)) # INT |->_)))
     )
 
-noncomputable def array2_ext_strategy28 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (p : Int),
+noncomputable def array2_ext_strategy28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (p : Int),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -718,19 +755,20 @@ noncomputable def array2_ext_strategy28 : Prop :=
     TT &&
     emp **
     ((charArray2.undef_missing_i p i (0 : Int) n m)) **
-    ((charArray.undef_full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) m))
+    ((charArray.undef_full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) m))
     ) ** (
 (
     TT &&
     emp **
-    ((((p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) + j * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |->_))) -* (
+    ((((p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |->_))) -* (
     TT &&
     emp **
-    ((((p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) + j * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |->_)))
+    ((((p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |->_)))
     )
 
-noncomputable def array2_ext_strategy29 : Prop :=
-  forall (j : Int) (m : Int) (i : Int) (n : Int) (p : Int),
+noncomputable def array2_ext_strategy29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (j : Int) (m : Int) (i : Int) (n : Int) (p : Int),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -743,19 +781,20 @@ noncomputable def array2_ext_strategy29 : Prop :=
     TT &&
     emp **
     ((charArray2.undef_missing_i p i (0 : Int) n m)) **
-    ((charArray.undef_full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) m))
+    ((charArray.undef_full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) m))
     ) ** (
 (
     TT &&
     emp **
-    (((p + ((i * m) + j) * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |->_))) -* (
+    (((p + ((i * m) + j) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |->_))) -* (
     TT &&
     emp **
-    (((p + ((i * m) + j) * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |->_)))
+    (((p + ((i * m) + j) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |->_)))
     )
 
-noncomputable def array2_ext_strategy30 : Prop :=
-  forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (p : Int),
+noncomputable def array2_ext_strategy30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (w : Int) (m : Int) (n : Int) (i : Int) (j : Int) (p : Int),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
@@ -769,25 +808,26 @@ noncomputable def array2_ext_strategy30 : Prop :=
     TT &&
     emp **
     ((charArray2.undef_missing_i p i (0 : Int) n m)) **
-    ((charArray.undef_full (p + i * ((CNotationContext.sizeof_front_end_type FET_char) * w)) m))
+    ((charArray.undef_full (p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_char) * w)) m))
     ) ** (
 (
     TT &&
     emp **
-    ((((p + i * ((CNotationContext.sizeof_front_end_type FET_char) * w)) + j * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |->_))) -* (
+    ((((p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_char) * w)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |->_))) -* (
     TT &&
     emp **
-    ((((p + i * ((CNotationContext.sizeof_front_end_type FET_char) * w)) + j * (CNotationContext.sizeof_front_end_type FET_char)) # CHAR |->_)))
+    ((((p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_char) * w)) + j * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) # CHAR |->_)))
     )
 
-noncomputable def array2_ext_strategy16 : Prop :=
-  forall (i : Int) (n : Int) (rows : (@List (@List Int))) (m : Int) (p : Int) (row : (@List Int)),
+noncomputable def array2_ext_strategy16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (i : Int) (n : Int) (rows : (List (List Int))) (m : Int) (p : Int) (row : (List Int)),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((charArray2.missing_i p i (0 : Int) n m rows)) **
-    ((charArray.full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) m row))
+    ((charArray.full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) m row))
     |--
     (
     TT &&
@@ -801,15 +841,16 @@ noncomputable def array2_ext_strategy16 : Prop :=
     emp)
     )
 
-noncomputable def array2_ext_strategy17 : Prop :=
-  forall (w : Int) (m : Int) (n : Int) (i : Int) (rows : (@List (@List Int))) (p : Int) (row : (@List Int)),
+noncomputable def array2_ext_strategy17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (w : Int) (m : Int) (n : Int) (i : Int) (rows : (List (List Int))) (p : Int) (row : (List Int)),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     (“ (w = m) ”) &&
     emp **
     ((charArray2.missing_i p i (0 : Int) n m rows)) **
-    ((charArray.full (p + i * ((CNotationContext.sizeof_front_end_type FET_char) * w)) m row))
+    ((charArray.full (p + i * ((SimpleC.SL.CNotation.sizeof_front_end_type FET_char) * w)) m row))
     |--
     (
     TT &&
@@ -823,14 +864,15 @@ noncomputable def array2_ext_strategy17 : Prop :=
     emp)
     )
 
-noncomputable def array2_ext_strategy18 : Prop :=
-  forall (i : Int) (n : Int) (rows : (@List (@List Int))) (m : Int) (p : Int) (row : (@List Int)),
+noncomputable def array2_ext_strategy18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := { programVariables with cenv_ptr_size := 4 };
+    forall (i : Int) (n : Int) (rows : (List (List Int))) (m : Int) (p : Int) (row : (List Int)),
     TT &&
     (“ ((0 : Int) <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
     ((charArray2.missing_i p i (0 : Int) n m rows)) **
-    ((charArray.full (p + (i * m) * (CNotationContext.sizeof_front_end_type FET_char)) m row))
+    ((charArray.full (p + (i * m) * (SimpleC.SL.CNotation.sizeof_front_end_type FET_char)) m row))
     |--
     (
     TT &&
@@ -844,39 +886,39 @@ noncomputable def array2_ext_strategy18 : Prop :=
     emp)
     )
 
-structure array2_ext_Strategy_Correct : Type where
-  array2_ext_strategy1_correctness : array2_ext_strategy1
-  array2_ext_strategy2_correctness : array2_ext_strategy2
-  array2_ext_strategy3_correctness : array2_ext_strategy3
-  array2_ext_strategy4_correctness : array2_ext_strategy4
-  array2_ext_strategy5_correctness : array2_ext_strategy5
-  array2_ext_strategy6_correctness : array2_ext_strategy6
-  array2_ext_strategy13_correctness : array2_ext_strategy13
-  array2_ext_strategy14_correctness : array2_ext_strategy14
-  array2_ext_strategy15_correctness : array2_ext_strategy15
-  array2_ext_strategy19_correctness : array2_ext_strategy19
-  array2_ext_strategy20_correctness : array2_ext_strategy20
-  array2_ext_strategy21_correctness : array2_ext_strategy21
-  array2_ext_strategy22_correctness : array2_ext_strategy22
-  array2_ext_strategy23_correctness : array2_ext_strategy23
-  array2_ext_strategy24_correctness : array2_ext_strategy24
-  array2_ext_strategy31_correctness : array2_ext_strategy31
-  array2_ext_strategy32_correctness : array2_ext_strategy32
-  array2_ext_strategy33_correctness : array2_ext_strategy33
-  array2_ext_strategy7_correctness : array2_ext_strategy7
-  array2_ext_strategy8_correctness : array2_ext_strategy8
-  array2_ext_strategy9_correctness : array2_ext_strategy9
-  array2_ext_strategy25_correctness : array2_ext_strategy25
-  array2_ext_strategy26_correctness : array2_ext_strategy26
-  array2_ext_strategy27_correctness : array2_ext_strategy27
-  array2_ext_strategy10_correctness : array2_ext_strategy10
-  array2_ext_strategy11_correctness : array2_ext_strategy11
-  array2_ext_strategy12_correctness : array2_ext_strategy12
-  array2_ext_strategy28_correctness : array2_ext_strategy28
-  array2_ext_strategy29_correctness : array2_ext_strategy29
-  array2_ext_strategy30_correctness : array2_ext_strategy30
-  array2_ext_strategy16_correctness : array2_ext_strategy16
-  array2_ext_strategy17_correctness : array2_ext_strategy17
-  array2_ext_strategy18_correctness : array2_ext_strategy18
+structure array2_ext_Strategy_Correct [programVariables : CEnv] : Type where
+  array2_ext_strategy1_correctness : array2_ext_strategy1 (programVariables := programVariables)
+  array2_ext_strategy2_correctness : array2_ext_strategy2 (programVariables := programVariables)
+  array2_ext_strategy3_correctness : array2_ext_strategy3 (programVariables := programVariables)
+  array2_ext_strategy4_correctness : array2_ext_strategy4 (programVariables := programVariables)
+  array2_ext_strategy5_correctness : array2_ext_strategy5 (programVariables := programVariables)
+  array2_ext_strategy6_correctness : array2_ext_strategy6 (programVariables := programVariables)
+  array2_ext_strategy13_correctness : array2_ext_strategy13 (programVariables := programVariables)
+  array2_ext_strategy14_correctness : array2_ext_strategy14 (programVariables := programVariables)
+  array2_ext_strategy15_correctness : array2_ext_strategy15 (programVariables := programVariables)
+  array2_ext_strategy19_correctness : array2_ext_strategy19 (programVariables := programVariables)
+  array2_ext_strategy20_correctness : array2_ext_strategy20 (programVariables := programVariables)
+  array2_ext_strategy21_correctness : array2_ext_strategy21 (programVariables := programVariables)
+  array2_ext_strategy22_correctness : array2_ext_strategy22 (programVariables := programVariables)
+  array2_ext_strategy23_correctness : array2_ext_strategy23 (programVariables := programVariables)
+  array2_ext_strategy24_correctness : array2_ext_strategy24 (programVariables := programVariables)
+  array2_ext_strategy31_correctness : array2_ext_strategy31 (programVariables := programVariables)
+  array2_ext_strategy32_correctness : array2_ext_strategy32 (programVariables := programVariables)
+  array2_ext_strategy33_correctness : array2_ext_strategy33 (programVariables := programVariables)
+  array2_ext_strategy7_correctness : array2_ext_strategy7 (programVariables := programVariables)
+  array2_ext_strategy8_correctness : array2_ext_strategy8 (programVariables := programVariables)
+  array2_ext_strategy9_correctness : array2_ext_strategy9 (programVariables := programVariables)
+  array2_ext_strategy25_correctness : array2_ext_strategy25 (programVariables := programVariables)
+  array2_ext_strategy26_correctness : array2_ext_strategy26 (programVariables := programVariables)
+  array2_ext_strategy27_correctness : array2_ext_strategy27 (programVariables := programVariables)
+  array2_ext_strategy10_correctness : array2_ext_strategy10 (programVariables := programVariables)
+  array2_ext_strategy11_correctness : array2_ext_strategy11 (programVariables := programVariables)
+  array2_ext_strategy12_correctness : array2_ext_strategy12 (programVariables := programVariables)
+  array2_ext_strategy28_correctness : array2_ext_strategy28 (programVariables := programVariables)
+  array2_ext_strategy29_correctness : array2_ext_strategy29 (programVariables := programVariables)
+  array2_ext_strategy30_correctness : array2_ext_strategy30 (programVariables := programVariables)
+  array2_ext_strategy16_correctness : array2_ext_strategy16 (programVariables := programVariables)
+  array2_ext_strategy17_correctness : array2_ext_strategy17 (programVariables := programVariables)
+  array2_ext_strategy18_correctness : array2_ext_strategy18 (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Codeforces.array2_ext_strategy_goal

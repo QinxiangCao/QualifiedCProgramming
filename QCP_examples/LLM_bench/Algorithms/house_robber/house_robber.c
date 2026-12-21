@@ -10,7 +10,7 @@ open SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_lib
 
 
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Z::le : Z -> Z -> Prop)
       (Z::ge : Z -> Z -> Prop)

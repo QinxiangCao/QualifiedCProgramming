@@ -1,7 +1,7 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.NOIP.y2000.P1017.P1017_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.NOIP.y2000.P1017.P1017_lib */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.NOIP.y2000.P1017.P1017_lib */
-/*@ Extern Coq
+/*@ Extern
     (NegBaseValue : Z -> list Z -> Z)
     (NegativeBaseRepresentation : Z -> Z -> list Z -> Prop)
     (NegBaseMagnitude : Z -> Z)

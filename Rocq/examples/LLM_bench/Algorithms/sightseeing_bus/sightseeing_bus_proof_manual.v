@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus Require Import sightseeing_bus_goal.
+From SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus Require Import sightseeing_bus_c_program.
+#[local] Existing Instance sightseeing_bus_c_program.ProgramCEnv | 0.
 Require Import AUXLib.MonotonicList.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.sightseeing_bus.sightseeing_bus_lib.

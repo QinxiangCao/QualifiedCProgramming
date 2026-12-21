@@ -5,7 +5,7 @@
 // #include <stdio.h>
 // #include <limits.h>
 /* QCP_INSERT_BEGIN:P067_1415D_xor_gun.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (NoEqualBitTriplePrefix : list Z -> Z -> Prop)
       (BitScanState : Z -> Z -> Z -> Prop)

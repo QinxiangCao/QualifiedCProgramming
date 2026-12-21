@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_c_program.
+#[local] Existing Instance choosing_inns_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.choosing_inns Require Import choosing_inns_goal.
 From SimpleC.EE.LLM_bench.Algorithms.choosing_inns Require Import choosing_inns_proof_auto.

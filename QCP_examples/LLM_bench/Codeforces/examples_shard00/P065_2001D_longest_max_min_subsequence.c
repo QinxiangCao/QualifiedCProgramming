@@ -63,7 +63,7 @@ static Node merge(Node a, Node b)
     return r;
 }
 /* QCP_INSERT_BEGIN:P065_2001D_longest_max_min_subsequence.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (IntArray::undef_full : Z -> Z -> Assertion)

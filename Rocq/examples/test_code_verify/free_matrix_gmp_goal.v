@@ -1,77 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Require Import SimpleC.EE.test_code_verify.free_matrix_gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.test_code_verify Require Import free_matrix_gmp_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_proof.
-
-Module Specs.
-Module mpz_clear.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (z: Z),
-HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun x =>
-  ((store_Z x z )))
-  (fun x (_ : unit) =>
-  (EX (size: Z)  (cap: Z)  (ptr: Z) ,
-  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
-  F.
-End mpz_clear.
-Module free.
-Definition mpz_headers : naive_C_Rules.Spec ([ * void], void)%ctype :=
-  fun F =>
-ALL (count: Z),
-HoareFun ([ * void], void)%ctype
-  (fun ptr =>
-  (“ (ptr <> 0) ”
-  &&  “ (0 < count) ”
-  &&  (mpz_raw_range ptr 0 count )))
-  (fun ptr (_ : unit) =>
-  (TT && emp ))
-  F.
-End free.
-Module free_matrix_gmp.
-Definition default : naive_C_Rules.Spec ([i32; i32;  * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([i32; i32;  * struct "__mpz_struct"], void)%ctype
-  (fun '((_ as rows), ((_ as cols), (_ as matrix))) =>
-  (“ (0 <= rows) ”
-  &&  “ (rows <= INT_MAX) ”
-  &&  “ (0 <= cols) ”
-  &&  “ (cols <= INT_MAX) ”
-  &&  “ ((rows * cols ) <= INT_MAX) ”
-  &&  “ (((rows * cols ) * mpz_sizeof ) <= UINT_MAX) ”
-  &&  “ (((rows * cols ) > 0) -> (matrix <> 0)) ”
-  &&  (mpz_array matrix (rows * cols ) l )))
-  (fun '((_ as rows), ((_ as cols), (_ as matrix))) (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_matrix_gmp.
-End Specs.
-
-Module FnPtrSpec.
-Module mpz_clear.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpz_clear" ) ) Specs.mpz_clear.default.
-End mpz_clear.
-Module free.
-Definition mpz_headers : Assertion :=
-  func_ptr_spec ( &( "free" ) ) Specs.free.mpz_headers.
-End free.
-Module free_matrix_gmp.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_matrix_gmp" ) ) Specs.free_matrix_gmp.default.
-End free_matrix_gmp.
-End FnPtrSpec.
+From SimpleC.EE.test_code_verify Require Import free_matrix_gmp_c_program_spec.
+Import free_matrix_gmp_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Require Import SimpleC.EE.test_code_verify.free_matrix_gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function free_matrix_gmp -----*)
 
@@ -114,9 +54,9 @@ forall (l: (@list Z)) (rows: Z) (cols: Z) (matrix: Z)  (PreH1 : ((rows * cols ) 
 
 Definition free_matrix_gmp_safety_wit_4 :=
 forall (rows: Z) (cols: Z) (matrix: Z) (w: (@list Z)) (count: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i < count)) (PreH2 : (0 < count)) (PreH3 : (count <= INT_MAX)) (PreH4 : (matrix <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i <= count)),
-  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "matrix" ) )) # Ptr  |-> matrix)
   **  ((( &( "count" ) )) # Int  |-> count)
@@ -131,9 +71,9 @@ forall (rows: Z) (cols: Z) (matrix: Z) (w: (@list Z)) (count: Z) (i: Z) (size: Z
 
 Definition free_matrix_gmp_safety_wit_5 :=
 forall (rows: Z) (cols: Z) (matrix: Z) (w: (@list Z)) (count: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i < count)) (PreH2 : (0 < count)) (PreH3 : (count <= INT_MAX)) (PreH4 : (matrix <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i <= count)),
-  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "matrix" ) )) # Ptr  |-> matrix)
   **  ((( &( "count" ) )) # Int  |-> count)
@@ -177,9 +117,9 @@ forall (l: (@list Z)) (rows: Z) (cols: Z) (matrix: Z)  (PreH1 : ((rows * cols ) 
 Definition free_matrix_gmp_entail_wit_2 :=
 (
 forall (matrix: Z) (w: (@list Z)) (count: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (i < count)) (PreH2 : (0 < count)) (PreH3 : (count <= INT_MAX)) (PreH4 : (matrix <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i <= count)),
-  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_array_rec mpz_store matrix (i + 1 ) count ((@sublist Z) (1) ((count - i )) (w)) )
   **  (mpz_raw_range matrix 0 i )
 |--
@@ -194,9 +134,9 @@ forall (matrix: Z) (w: (@list Z)) (count: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z) 
 ) \/
 (
 forall (matrix: Z) (w: (@list Z)) (count: Z) (i: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (cap <= INT_MAX)) (PreH2 : (size <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (size >= INT_MIN)) (PreH5 : (i < count)) (PreH6 : (0 < count)) (PreH7 : (count <= INT_MAX)) (PreH8 : (matrix <> 0)) (PreH9 : (0 <= i)) (PreH10 : (i <= count)),
-  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&(((matrix + (i * sizeof( "__mpz_struct" ))))  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const ((matrix + (i * sizeof( struct "__mpz_struct" )))) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_array_rec mpz_store matrix (i + 1 ) count ((@sublist Z) (1) ((count - i )) (w)) )
   **  (mpz_raw_range matrix 0 i )
 |--
@@ -271,7 +211,7 @@ forall (matrix: Z) (w: (@list Z)) (count: Z) (i: Z)  (PreH1 : (i < count)) (PreH
 
 Definition free_matrix_gmp_partial_solve_wit_2 :=
 forall (matrix: Z) (w: (@list Z)) (count: Z) (i: Z)  (PreH1 : (i < count)) (PreH2 : (0 < count)) (PreH3 : (count <= INT_MAX)) (PreH4 : (matrix <> 0)) (PreH5 : (0 <= i)) (PreH6 : (i <= count)),
-  (store_Z (matrix + (i * sizeof( "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
+  (store_Z (matrix + (i * sizeof( struct "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
   **  (store_array_rec mpz_store matrix (i + 1 ) count ((@sublist Z) (1) ((count - i )) (w)) )
   **  (mpz_raw_range matrix 0 i )
 |--
@@ -281,7 +221,7 @@ forall (matrix: Z) (w: (@list Z)) (count: Z) (i: Z)  (PreH1 : (i < count)) (PreH
   &&  “ (matrix <> 0) ”
   &&  “ (0 <= i) ”
   &&  “ (i <= count) ”
-  &&  (store_Z (matrix + (i * sizeof( "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
+  &&  (store_Z (matrix + (i * sizeof( struct "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
   **  (store_array_rec mpz_store matrix (i + 1 ) count ((@sublist Z) (1) ((count - i )) (w)) )
   **  (mpz_raw_range matrix 0 i )
 .
@@ -308,14 +248,14 @@ Definition free_matrix_gmp_which_implies_wit_1 :=
 forall (w: (@list Z)) (i: Z) (count: Z) (matrix: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < count)),
   (store_array_rec mpz_store matrix i count w )
 |--
-  (store_Z (matrix + (i * sizeof( "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
+  (store_Z (matrix + (i * sizeof( struct "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
   **  (store_array_rec mpz_store matrix (i + 1 ) count ((@sublist Z) (1) ((count - i )) (w)) )
 ) \/
 (
 forall (w: (@list Z)) (i: Z) (count: Z) (matrix: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < count)),
   (store_array_rec mpz_store matrix i count w )
 |--
-  (store_Z (matrix + (i * sizeof( "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
+  (store_Z (matrix + (i * sizeof( struct "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
   **  (store_array_rec mpz_store matrix (i + 1 ) count ((@sublist Z) (1) ((count - i )) (w)) )
 ).
 
@@ -323,7 +263,7 @@ Definition free_matrix_gmp_which_implies_wit_1_split_goal_spatial :=
 forall (w: (@list Z)) (i: Z) (count: Z) (matrix: Z)  (PreH1 : (0 <= i)) (PreH2 : (i < count)),
   (store_array_rec mpz_store matrix i count w )
 |--
-  (store_Z (matrix + (i * sizeof( "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
+  (store_Z (matrix + (i * sizeof( struct "__mpz_struct" ))) ((@Znth Z) (0) (w) (0)) )
   **  (store_array_rec mpz_store matrix (i + 1 ) count ((@sublist Z) (1) ((count - i )) (w)) )
 .
 

@@ -4,13 +4,15 @@ begin
 
 named_theorems P024_1102C_doors_breaking_and_repairing_goal_vc_proofs "Primary VC proofs"
 
-locale P024_1102C_doors_breaking_and_repairing_goal_Operations = QCP32BE_Operations 
+locale P024_1102C_doors_breaking_and_repairing_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
@@ -24,11 +26,11 @@ abbreviation solver_safety_wit_1 :: "bool" where
       (n <= 100) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < n)) \<longrightarrow> ((1 <= (Znth i durability 0)) & ((Znth i durability 0) <= 100000)))) \<longrightarrow>
       (n = (Zlength durability)) \<longrightarrow>
-      ((  (&(''cnt'') # INT |->_)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
   ** (IntArray.full a n durability)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -44,12 +46,12 @@ abbreviation solver_safety_wit_2 :: "bool" where
       (n <= 100) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < n)) \<longrightarrow> ((1 <= (Znth i durability 0)) & ((Znth i durability 0) <= 100000)))) \<longrightarrow>
       (n = (Zlength durability)) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''cnt'') # INT |-> 0)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
   ** (IntArray.full a n durability)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -73,12 +75,12 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
       ((  (IntArray.full a n durability)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)) |-- (  \<lceil>((cnt + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)) |-- (  \<lceil>((cnt + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (cnt + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_4 :: "bool" where
@@ -101,12 +103,12 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
       ((  (IntArray.full a n durability)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_5 :: "bool" where
@@ -127,11 +129,11 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (0 <= cnt) \<longrightarrow>
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
-      ((  (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.full a n durability)) |-- (  \<lceil>(((cnt + 1) ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
@@ -153,11 +155,11 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (0 <= cnt) \<longrightarrow>
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
-      ((  (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.full a n durability)) |-- (  \<lceil>((cnt + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (cnt + 1))\<rceil>\<^sub>p))))"
 
@@ -179,11 +181,11 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (0 <= cnt) \<longrightarrow>
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
-      ((  (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.full a n durability)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -205,11 +207,11 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (0 <= cnt) \<longrightarrow>
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
-      ((  (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.full a n durability)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
@@ -233,12 +235,12 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
       ((  (IntArray.full a n durability)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> (cnt + 1))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> (cnt + 1))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_10 :: "bool" where
@@ -261,12 +263,12 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
       ((  (IntArray.full a n durability)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> (cnt + 1))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> (cnt + 1))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_11 :: "bool" where
@@ -289,12 +291,12 @@ abbreviation solver_safety_wit_11 :: "bool" where
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
       ((  (IntArray.full a n durability)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_12 :: "bool" where
@@ -317,12 +319,12 @@ abbreviation solver_safety_wit_12 :: "bool" where
       (cnt <= i) \<longrightarrow>
       (cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int)) \<longrightarrow>
       ((  (IntArray.full a n durability)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_entail_wit_1 :: "bool" where
@@ -362,7 +364,7 @@ abbreviation solver_entail_wit_1 :: "bool" where
       (y <= 100000) \<longrightarrow>
       (1 <= n) \<longrightarrow>
       (n <= 100) \<longrightarrow>
-      (\<forall> i_id427::int. (((0 <= i_id427) & (i_id427 < n)) \<longrightarrow> ((1 <= (Znth i_id427 durability 0)) & ((Znth i_id427 durability 0) <= 100000)))) \<longrightarrow>
+      (\<forall> i_id476::int. (((0 <= i_id476) & (i_id476 < n)) \<longrightarrow> ((1 <= (Znth i_id476 durability 0)) & ((Znth i_id476 durability 0) <= 100000)))) \<longrightarrow>
       (n = (Zlength durability)) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(0 = (WeakDoorCount x (sublist (0::int) (0::int) durability :: (int list)) :: int))\<rceil>\<^sub>p
   &&  emp)))))"
@@ -407,7 +409,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
   \<lceil>(y <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(1 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 100)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> j_id430::int. (((0 <= j_id430) & (j_id430 < n)) \<longrightarrow> ((1 <= (Znth j_id430 durability 0)) & ((Znth j_id430 durability 0) <= 100000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> j_id479::int. (((0 <= j_id479) & (j_id479 < n)) \<longrightarrow> ((1 <= (Znth j_id479 durability 0)) & ((Znth j_id479 durability 0) <= 100000))))\<rceil>\<^sub>p &&
   \<lceil>(n = (Zlength durability))\<rceil>\<^sub>p &&
   \<lceil>(x <= y)\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
@@ -426,7 +428,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
       (y <= 100000) \<longrightarrow>
       (1 <= n) \<longrightarrow>
       (n <= 100) \<longrightarrow>
-      (\<forall> j_id431::int. (((0 <= j_id431) & (j_id431 < n)) \<longrightarrow> ((1 <= (Znth j_id431 durability 0)) & ((Znth j_id431 durability 0) <= 100000)))) \<longrightarrow>
+      (\<forall> j_id480::int. (((0 <= j_id480) & (j_id480 < n)) \<longrightarrow> ((1 <= (Znth j_id480 durability 0)) & ((Znth j_id480 durability 0) <= 100000)))) \<longrightarrow>
       (n = (Zlength durability)) \<longrightarrow>
       (x <= y) \<longrightarrow>
       (0 <= i) \<longrightarrow>
@@ -484,7 +486,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
   \<lceil>(y <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(1 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 100)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> j_id434::int. (((0 <= j_id434) & (j_id434 < n)) \<longrightarrow> ((1 <= (Znth j_id434 durability 0)) & ((Znth j_id434 durability 0) <= 100000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> j_id483::int. (((0 <= j_id483) & (j_id483 < n)) \<longrightarrow> ((1 <= (Znth j_id483 durability 0)) & ((Znth j_id483 durability 0) <= 100000))))\<rceil>\<^sub>p &&
   \<lceil>(n = (Zlength durability))\<rceil>\<^sub>p &&
   \<lceil>(x <= y)\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
@@ -503,7 +505,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
       (y <= 100000) \<longrightarrow>
       (1 <= n) \<longrightarrow>
       (n <= 100) \<longrightarrow>
-      (\<forall> j_id435::int. (((0 <= j_id435) & (j_id435 < n)) \<longrightarrow> ((1 <= (Znth j_id435 durability 0)) & ((Znth j_id435 durability 0) <= 100000)))) \<longrightarrow>
+      (\<forall> j_id484::int. (((0 <= j_id484) & (j_id484 < n)) \<longrightarrow> ((1 <= (Znth j_id484 durability 0)) & ((Znth j_id484 durability 0) <= 100000)))) \<longrightarrow>
       (n = (Zlength durability)) \<longrightarrow>
       (x <= y) \<longrightarrow>
       (0 <= i) \<longrightarrow>
@@ -565,7 +567,7 @@ abbreviation solver_return_wit_1 :: "bool" where
       (y <= 100000) \<longrightarrow>
       (1 <= n) \<longrightarrow>
       (n <= 100) \<longrightarrow>
-      (\<forall> j_id438::int. (((0 <= j_id438) & (j_id438 < n)) \<longrightarrow> ((1 <= (Znth j_id438 durability 0)) & ((Znth j_id438 durability 0) <= 100000)))) \<longrightarrow>
+      (\<forall> j_id487::int. (((0 <= j_id487) & (j_id487 < n)) \<longrightarrow> ((1 <= (Znth j_id487 durability 0)) & ((Znth j_id487 durability 0) <= 100000)))) \<longrightarrow>
       (n = (Zlength durability)) \<longrightarrow>
       (x <= y) \<longrightarrow>
       (0 <= i) \<longrightarrow>
@@ -620,7 +622,7 @@ abbreviation solver_return_wit_2 :: "bool" where
       (y <= 100000) \<longrightarrow>
       (1 <= n) \<longrightarrow>
       (n <= 100) \<longrightarrow>
-      (\<forall> i_id441::int. (((0 <= i_id441) & (i_id441 < n)) \<longrightarrow> ((1 <= (Znth i_id441 durability 0)) & ((Znth i_id441 durability 0) <= 100000)))) \<longrightarrow>
+      (\<forall> i_id490::int. (((0 <= i_id490) & (i_id490 < n)) \<longrightarrow> ((1 <= (Znth i_id490 durability 0)) & ((Znth i_id490 durability 0) <= 100000)))) \<longrightarrow>
       (n = (Zlength durability)) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(Spec x y durability n)\<rceil>\<^sub>p
   &&  emp)))))"
@@ -664,7 +666,7 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
   \<lceil>(y <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(1 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 100)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> j_id444::int. (((0 <= j_id444) & (j_id444 < n)) \<longrightarrow> ((1 <= (Znth j_id444 durability 0)) & ((Znth j_id444 durability 0) <= 100000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> j_id493::int. (((0 <= j_id493) & (j_id493 < n)) \<longrightarrow> ((1 <= (Znth j_id493 durability 0)) & ((Znth j_id493 durability 0) <= 100000))))\<rceil>\<^sub>p &&
   \<lceil>(n = (Zlength durability))\<rceil>\<^sub>p &&
   \<lceil>(x <= y)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
@@ -672,7 +674,7 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
   \<lceil>(0 <= cnt)\<rceil>\<^sub>p &&
   \<lceil>(cnt <= i)\<rceil>\<^sub>p &&
   \<lceil>(cnt = (WeakDoorCount x (sublist (0::int) i durability :: (int list)) :: int))\<rceil>\<^sub>p
-  &&  ((a + (i * sizeof(INT))) # INT |-> (Znth i durability 0))
+  &&  ((a + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i durability 0))
   ** (IntArray.missing_i a i (0::int) n durability)))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["IntArray.missing_i", "Spec", "sublist", "WeakDoorCount", "IntArray.full", "Zlength"]\<close>

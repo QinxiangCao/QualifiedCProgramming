@@ -1,0 +1,13 @@
+{
+  "Strategy_dll_queue": ["dll_queue_def_h_program", "dll_queue_c_program"],
+  "Strategy_functional_queue": ["functional_queue_def_h_program", "functional_queue_c_program"],
+  "Strategy_poly_sll": ["poly_sll_def_h_program", "poly_sll_c_program"],
+  "Strategy_pos_int_pair": ["pos_int_pair_h_program", "pos_int_pair_c_program"],
+  "Strategy_sll": ["sll_def_h_program", "sll_c_program"],
+  "Strategy_sll_queue": ["sll_queue_def_h_program", "sll_queue_c_program"],
+  "Strategy_string": ["stddef_h_program"],
+  "Strategy_swap_simple2": ["swap_simple2_h_program", "swap_simple2_c_program"],
+  "Strategy_swap_simple3": ["swap_simple3_h_program", "swap_simple3_c_program"],
+  "Strategy_swap_simple4": ["swap_simple4_h_program", "swap_simple4_c_program"],
+  "Strategy_swap_simple5": ["swap_simple5_h_program", "swap_simple5_c_program"]
+}

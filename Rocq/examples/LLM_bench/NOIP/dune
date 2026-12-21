@@ -20,6 +20,7 @@
   SimpleC.EE.QCP_demos_LLM
   SimpleC.SL
   SimpleC.StdLib
+  SimpleC.Verification
   SumLib
   compcert.lib))
 

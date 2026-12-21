@@ -5,6 +5,9 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 set_option maxHeartbeats 500000
 set_option maxRecDepth 3000
@@ -61,6 +64,7 @@ theorem proof_of_solver_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.example
 theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_10 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_10
   intro values n k a allone sad two retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> ((0 : Int)))
   ** (naive_C_Rules.IntArray.undef_full retval n)
   ** (naive_C_Rules.Int64Array.full a n values)

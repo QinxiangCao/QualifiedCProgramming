@@ -1,4 +1,6 @@
 import SimpleC.SL.ArrayLib
+import Lean.PrivateName
+import Lean.Util.CollectAxioms
 
 namespace ArrayLibTests
 
@@ -40,11 +42,13 @@ elab_rules : command
         throwError "ArrayLib facade API type hash changed: expected {expected}, got {actual}"
       logInfo m!"ArrayLib facade API contract verified for {names.size} declarations"
 
--- Freeze the module counterpart, 17 element stores, 17 concrete arrays, the
--- elementStore projection, and every public ArrayFacade projection/method.
+-- Freeze the module counterpart, 18 element cells, 18 concrete arrays, the
+-- elementCell projection, and every public ArrayFacade projection/method.
+-- Includes the same explicit cell/undef_cell branches as core mixed_seg_unfold.
 #check_array_lib_facade_contract [
   ArrayLibSig,
   ArrayLibSig.canonical,
+  StoreBoolAsElement,
   StoreCharAsElement,
   StoreUCharAsElement,
   StoreShortAsElement,
@@ -62,8 +66,27 @@ elab_rules : command
   StoreFiniteFloatAsElement,
   StoreFiniteDoubleAsElement,
   StoreFiniteLongDoubleAsElement,
+  StoreBoolAsElement_sizeA_eq,
+  StoreCharAsElement_sizeA_eq,
+  StoreUCharAsElement_sizeA_eq,
+  StoreShortAsElement_sizeA_eq,
+  StoreUShortAsElement_sizeA_eq,
+  StoreIntAsElement_sizeA_eq,
+  StoreUIntAsElement_sizeA_eq,
+  StoreInt64AsElement_sizeA_eq,
+  StoreUInt64AsElement_sizeA_eq,
+  StoreInt128AsElement_sizeA_eq,
+  StoreUInt128AsElement_sizeA_eq,
+  StorePtrAsElement_sizeA_eq,
+  StoreFloatAsElement_sizeA_eq,
+  StoreDoubleAsElement_sizeA_eq,
+  StoreLongDoubleAsElement_sizeA_eq,
+  StoreFiniteFloatAsElement_sizeA_eq,
+  StoreFiniteDoubleAsElement_sizeA_eq,
+  StoreFiniteLongDoubleAsElement_sizeA_eq,
   ArrayFacade,
-  ArrayFacade.elementStore,
+  ArrayFacade.elementCell,
+  BoolArray,
   CharArray,
   UCharArray,
   ShortArray,
@@ -83,9 +106,19 @@ elab_rules : command
   FiniteLongDoubleArray,
   ArrayFacade.A,
   ArrayFacade.sizeA,
-  ArrayFacade.storeA,
-  ArrayFacade.undefstoreA,
-  ArrayFacade.mixedstoreA,
+  ArrayFacade.cell,
+  ArrayFacade.undef_cell,
+  ArrayFacade.cell_to_undef,
+  ArrayFacade.cell_to_align,
+  ArrayFacade.undef_cell_to_align,
+  ArrayFacade.index_addr,
+  ArrayFacade.at_zero,
+  ArrayFacade.undef_at_zero,
+  ArrayFacade.at_shift,
+  ArrayFacade.undef_at_shift,
+  ArrayFacade.at_,
+  ArrayFacade.undef_at,
+  ArrayFacade.mixed_at,
   ArrayFacade.seg,
   ArrayFacade.missing_i,
   ArrayFacade.full,
@@ -169,6 +202,8 @@ elab_rules : command
   ArrayFacade.seg_to_undef_seg,
   ArrayFacade.mixed_seg_to_undef_seg,
   ArrayFacade.seg_to_seg_shape,
+  ArrayFacade.seg_shape_to_seg,
+  ArrayFacade.full_shape_to_full,
   ArrayFacade.undef_seg_to_undef_full,
   ArrayFacade.seg_shape_to_full_shape,
   ArrayFacade.missing_i_to_seg_head,
@@ -208,8 +243,8 @@ elab_rules : command
   ArrayFacade.mixed_full_length_range,
   ArrayFacade.undef_full_length_range,
   ArrayFacade.full_shape_length_range,
-  ArrayFacade.mixedstoreA_to_undefstoreA,
-  ArrayFacade.mixedstoreA_shift,
+  ArrayFacade.mixed_at_to_undef_at,
+  ArrayFacade.mixed_at_shift,
   ArrayFacade.seg_length,
   ArrayFacade.seg_Zlength,
   ArrayFacade.seg_nil,
@@ -256,11 +291,12 @@ elab_rules : command
   ArrayFacade.mixed_full_unfold,
   ArrayFacade.undef_full_unfold,
   ArrayFacade.full_shape_unfold
-] => 16698906186016016281
+] => 17506527127904002200
 
 #check ArrayLibSig
 #check ArrayLibSig.canonical
 #check ArrayFacade
+#check StoreBoolAsElement
 #check StoreCharAsElement
 #check StoreUCharAsElement
 #check StoreShortAsElement
@@ -302,6 +338,7 @@ variable {CRules : SeparationLogicSig}
 variable {DePredSig : DerivedPredSigCompat.Sig CRules}
 variable {SLibSig : StoreLibSigCompat CRules DePredSig}
 
+example : (StoreBoolAsElement Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
 example : (StoreCharAsElement Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
 example : (StoreUCharAsElement Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
 example : (StoreShortAsElement Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
@@ -327,12 +364,12 @@ example : (StoreFiniteLongDoubleAsElement Arch32 BigEndian CRules DePredSig SLib
 example : (StorePtrAsElement Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
 
 example (x lo a : Int) :
-    (StoreCharAsElement Arch32 BigEndian CRules DePredSig SLibSig).storeA x lo a =
+    (ArrayLib.at_ (StoreCharAsElement Arch32 BigEndian CRules DePredSig SLibSig)) x lo a =
       store_char CRules
         (x + lo * sizeof_front_end_type FET_char) a := rfl
 
 example (x lo a : Int) :
-    (StorePtrAsElement Arch32 BigEndian CRules DePredSig SLibSig).storeA x lo a =
+    (ArrayLib.at_ (StorePtrAsElement Arch32 BigEndian CRules DePredSig SLibSig)) x lo a =
       store_ptr CRules (x + lo * 4) a := rfl
 
 #check (CharArray Arch32 BigEndian CRules DePredSig SLibSig).full
@@ -422,10 +459,10 @@ example (n : Int) (h : n >= 0) :
       (CRules.exp Int fun x =>
         CRules.sepcon
           (CRules.sepcon
-            ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).undefstoreA x 0)
+            ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).undef_cell x)
             ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).undef_seg x 1 (n + 1)))
           (CRules.sepcon
-            ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).undefstoreA x 0)
+            ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).undef_cell x)
             ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).undef_seg x 1 (n + 1)))) := by
   ArraySimplify
   · exact CRules.toContext.logic_equiv_refl _
@@ -434,6 +471,319 @@ example (n : Int) (h : n >= 0) :
 
 end
 
+namespace CellContracts
+
+open SimpleC.SL.FloatLib
+
+variable {Arch : CArchSig} {Endian : CEndianSig} {R : SeparationLogicSig}
+variable {D : DerivedPredSig Arch Endian R} {S : StoreLibSig Arch Endian R D}
+
+-- The existing .A checks above cover all 18 payload types. These function
+-- equalities additionally check exact-address arity and storage under arbitrary
+-- architectures/endian choices, including finite-float versus ordinary stores.
+-- Size checks deliberately invoke the public definition-derived lemmas.
+
+theorem bool_cell :
+    (StoreBoolAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_bool Arch R := rfl
+
+theorem bool_undef_cell :
+    (StoreBoolAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_bool Arch R := rfl
+
+theorem bool_size :
+    (StoreBoolAsElement Arch Endian R D S).sizeA = 1 :=
+  StoreBoolAsElement_sizeA_eq Arch Endian R D S
+
+theorem char_cell :
+    (StoreCharAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_char Arch Endian R := rfl
+
+theorem char_undef_cell :
+    (StoreCharAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_char Arch R := rfl
+
+theorem char_size :
+    (StoreCharAsElement Arch Endian R D S).sizeA = 1 :=
+  StoreCharAsElement_sizeA_eq Arch Endian R D S
+
+theorem uchar_cell :
+    (StoreUCharAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_uchar Arch Endian R := rfl
+
+theorem uchar_undef_cell :
+    (StoreUCharAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_uchar Arch R := rfl
+
+theorem uchar_size :
+    (StoreUCharAsElement Arch Endian R D S).sizeA = 1 :=
+  StoreUCharAsElement_sizeA_eq Arch Endian R D S
+
+theorem short_cell :
+    (StoreShortAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_short Arch Endian R := rfl
+
+theorem short_undef_cell :
+    (StoreShortAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_short Arch R := rfl
+
+theorem short_size :
+    (StoreShortAsElement Arch Endian R D S).sizeA = 2 :=
+  StoreShortAsElement_sizeA_eq Arch Endian R D S
+
+theorem ushort_cell :
+    (StoreUShortAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_ushort Arch Endian R := rfl
+
+theorem ushort_undef_cell :
+    (StoreUShortAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_ushort Arch R := rfl
+
+theorem ushort_size :
+    (StoreUShortAsElement Arch Endian R D S).sizeA = 2 :=
+  StoreUShortAsElement_sizeA_eq Arch Endian R D S
+
+theorem int_cell :
+    (StoreIntAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_int Arch Endian R := rfl
+
+theorem int_undef_cell :
+    (StoreIntAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_int Arch R := rfl
+
+theorem int_size :
+    (StoreIntAsElement Arch Endian R D S).sizeA = 4 :=
+  StoreIntAsElement_sizeA_eq Arch Endian R D S
+
+theorem uint_cell :
+    (StoreUIntAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_uint Arch Endian R := rfl
+
+theorem uint_undef_cell :
+    (StoreUIntAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_uint Arch R := rfl
+
+theorem uint_size :
+    (StoreUIntAsElement Arch Endian R D S).sizeA = 4 :=
+  StoreUIntAsElement_sizeA_eq Arch Endian R D S
+
+theorem int64_cell :
+    (StoreInt64AsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_int64 Arch Endian R := rfl
+
+theorem int64_undef_cell :
+    (StoreInt64AsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_int64 Arch R := rfl
+
+theorem int64_size :
+    (StoreInt64AsElement Arch Endian R D S).sizeA = 8 :=
+  StoreInt64AsElement_sizeA_eq Arch Endian R D S
+
+theorem uint64_cell :
+    (StoreUInt64AsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_uint64 Arch Endian R := rfl
+
+theorem uint64_undef_cell :
+    (StoreUInt64AsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_uint64 Arch R := rfl
+
+theorem uint64_size :
+    (StoreUInt64AsElement Arch Endian R D S).sizeA = 8 :=
+  StoreUInt64AsElement_sizeA_eq Arch Endian R D S
+
+theorem int128_cell :
+    (StoreInt128AsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_int128 Arch Endian R := rfl
+
+theorem int128_undef_cell :
+    (StoreInt128AsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_int128 Arch R := rfl
+
+theorem int128_size :
+    (StoreInt128AsElement Arch Endian R D S).sizeA = 16 :=
+  StoreInt128AsElement_sizeA_eq Arch Endian R D S
+
+theorem uint128_cell :
+    (StoreUInt128AsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_uint128 Arch Endian R := rfl
+
+theorem uint128_undef_cell :
+    (StoreUInt128AsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_uint128 Arch R := rfl
+
+theorem uint128_size :
+    (StoreUInt128AsElement Arch Endian R D S).sizeA = 16 :=
+  StoreUInt128AsElement_sizeA_eq Arch Endian R D S
+
+theorem ptr_cell :
+    (StorePtrAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_ptr Arch Endian R := rfl
+
+theorem ptr_undef_cell :
+    (StorePtrAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_ptr Arch R := rfl
+
+theorem ptr_size :
+    (StorePtrAsElement Arch Endian R D S).sizeA = Arch.ptr_size_Z :=
+  StorePtrAsElement_sizeA_eq Arch Endian R D S
+
+theorem float_cell :
+    (StoreFloatAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_float Arch Endian R := rfl
+
+theorem float_undef_cell :
+    (StoreFloatAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_float Arch R := rfl
+
+theorem float_size :
+    (StoreFloatAsElement Arch Endian R D S).sizeA = 4 :=
+  StoreFloatAsElement_sizeA_eq Arch Endian R D S
+
+theorem double_cell :
+    (StoreDoubleAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_double Arch Endian R := rfl
+
+theorem double_undef_cell :
+    (StoreDoubleAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_double Arch R := rfl
+
+theorem double_size :
+    (StoreDoubleAsElement Arch Endian R D S).sizeA = 8 :=
+  StoreDoubleAsElement_sizeA_eq Arch Endian R D S
+
+theorem long_double_cell :
+    (StoreLongDoubleAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_long_double Arch Endian R := rfl
+
+theorem long_double_undef_cell :
+    (StoreLongDoubleAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_long_double Arch R := rfl
+
+theorem long_double_size :
+    (StoreLongDoubleAsElement Arch Endian R D S).sizeA = 16 :=
+  StoreLongDoubleAsElement_sizeA_eq Arch Endian R D S
+
+theorem finite_float_cell :
+    (StoreFiniteFloatAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_finite_float Arch Endian R := rfl
+
+theorem finite_float_undef_cell :
+    (StoreFiniteFloatAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_finite_float Arch R := rfl
+
+theorem finite_float_size :
+    (StoreFiniteFloatAsElement Arch Endian R D S).sizeA = 4 :=
+  StoreFiniteFloatAsElement_sizeA_eq Arch Endian R D S
+
+theorem finite_double_cell :
+    (StoreFiniteDoubleAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_finite_double Arch Endian R := rfl
+
+theorem finite_double_undef_cell :
+    (StoreFiniteDoubleAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_finite_double Arch R := rfl
+
+theorem finite_double_size :
+    (StoreFiniteDoubleAsElement Arch Endian R D S).sizeA = 8 :=
+  StoreFiniteDoubleAsElement_sizeA_eq Arch Endian R D S
+
+theorem finite_long_double_cell :
+    (StoreFiniteLongDoubleAsElement Arch Endian R D S).cell =
+      DerivedPredSig.store_finite_long_double Arch Endian R := rfl
+
+theorem finite_long_double_undef_cell :
+    (StoreFiniteLongDoubleAsElement Arch Endian R D S).undef_cell =
+      DerivedPredSig.undef_store_finite_long_double Arch R := rfl
+
+theorem finite_long_double_size :
+    (StoreFiniteLongDoubleAsElement Arch Endian R D S).sizeA = 16 :=
+  StoreFiniteLongDoubleAsElement_sizeA_eq Arch Endian R D S
+
+-- Bool permits the integer encodings 0 and 1, not arbitrary byte values.
+-- The positive cases assume only the actual address and byte ownership.
+theorem bool_zero (p : Int) :
+    R.derivable1
+      (R.andp (R.coq_prop (DerivedPredSig.isvalidptr_char Arch p))
+        (DerivedPredSig.store_byte R p 0))
+      ((StoreBoolAsElement Arch Endian R D S).cell p (0 : Int)) := by
+  intro _ h
+  exact ⟨⟨⟨⟨h.1.1, by omega, by simpa using h.1.2⟩,
+    by simp [CArchSig.aligned, Z.modulo]⟩, Or.inl rfl⟩, h.2⟩
+
+theorem bool_one (p : Int) :
+    R.derivable1
+      (R.andp (R.coq_prop (DerivedPredSig.isvalidptr_char Arch p))
+        (DerivedPredSig.store_byte R p 1))
+      ((StoreBoolAsElement Arch Endian R D S).cell p (1 : Int)) := by
+  intro _ h
+  exact ⟨⟨⟨⟨h.1.1, by omega, by simpa using h.1.2⟩,
+    by simp [CArchSig.aligned, Z.modulo]⟩, Or.inr rfl⟩, h.2⟩
+
+theorem bool_range (p v : Int) :
+    R.derivable1 ((StoreBoolAsElement Arch Endian R D S).cell p v)
+      (R.coq_prop (0 ≤ v ∧ v ≤ 1)) :=
+  valid_store_bool (Arch := Arch) R p v
+
+theorem bool_reject_two (p : Int) :
+    R.derivable1 ((StoreBoolAsElement Arch Endian R D S).cell p (2 : Int))
+      (R.coq_prop False) := by
+  intro state h
+  have hrange := valid_store_bool (Arch := Arch) R p 2 state h
+  have hbad : (2 : Int) ≤ 1 := hrange.2
+  omega
+
+end CellContracts
+
+section NotationContracts
+
+set_option autoImplicit false
+
+open AUXLib
+open scoped SimpleC.SL.SAC
+
+variable [ctx : SacContext]
+
+-- The notation is driven by an actual context parameter. A polymorphic local
+-- instance built from an unconstrained R cannot infer that R from SacContext.
+private abbrev R : SeparationLogicSig := ctx.CRules
+
+variable {D : DerivedPredSigCompat.Sig R} {S : StoreLibSigCompat R D}
+
+theorem intCellNotation (p v : Int) :
+    (StoreIntAsElement Arch32 BigEndian R D S).cell p v = (p # INT |-> v) := rfl
+
+theorem ptrCellNotation (p v : Int) :
+    (StorePtrAsElement Arch32 BigEndian R D S).cell p v = (p # PTR |-> v) := rfl
+
+theorem boolCellNotation (p v : Int) :
+    (StoreBoolAsElement Arch32 BigEndian R D S).cell p v = (p # BOOL |-> v) := rfl
+
+theorem boolUndefCellNotation (p : Int) :
+    (StoreBoolAsElement Arch32 BigEndian R D S).undef_cell p = (p # BOOL |->_) := rfl
+
+theorem intMergeNotation (p i n v : Int) (l : List Int) (h : 0 ≤ i ∧ i < n) :
+    ((p + i * 4) # INT |-> v) **
+        (IntArray Arch32 BigEndian R D S).missing_i p i 0 n l |--
+      (IntArray Arch32 BigEndian R D S).full p n (replace_Znth i v l) := by
+  sep_apply ((IntArray Arch32 BigEndian R D S).missing_i_merge_to_full p i n v l h)
+  cancel
+
+theorem ptrMergeNotation (p i n v : Int) (l : List Int) (h : 0 ≤ i ∧ i < n) :
+    ((p + i * 4) # PTR |-> v) **
+        (PtrArray Arch32 BigEndian R D S).missing_i p i 0 n l |--
+      (PtrArray Arch32 BigEndian R D S).full p n (replace_Znth i v l) := by
+  sep_apply ((PtrArray Arch32 BigEndian R D S).missing_i_merge_to_full p i n v l h)
+  cancel
+
+theorem boolMergeNotation (p i n v : Int) (l : List Int) (h : 0 ≤ i ∧ i < n) :
+    ((p + i * 1) # BOOL |-> v) **
+        (BoolArray Arch32 BigEndian R D S).missing_i p i 0 n l |--
+      (BoolArray Arch32 BigEndian R D S).full p n (replace_Znth i v l) := by
+  sep_apply ((BoolArray Arch32 BigEndian R D S).missing_i_merge_to_full p i n v l h)
+  cancel
+
+end NotationContracts
+
 #print axioms SimpleC.SL.ArrayLib.ArrayLibSig.StoreCharAsElement
 #print axioms SimpleC.SL.ArrayLib.ArrayLibSig.StoreIntAsElement
 #print axioms SimpleC.SL.ArrayLib.ArrayLibSig.StoreFloatAsElement
@@ -441,3 +791,23 @@ end
 #print axioms SimpleC.SL.ArrayLib.ArrayLibSig.StorePtrAsElement
 
 end ArrayLibTests
+
+open Lean Elab Command in
+run_cmd do
+  let roots := #[`SimpleC.SL.ArrayLib, `ArrayLibTests]
+  let env ← getEnv
+  let mut count := 0
+  for root in roots do
+    unless env.constants.toList.any (fun (name, _) =>
+        root.isPrefixOf (privateToUserName name)) do
+      throwError "element-cell audit is missing namespace {root}"
+  for (name, info) in env.constants.toList do
+    if roots.any (fun root => root.isPrefixOf (privateToUserName name)) then
+      count := count + 1
+      match info with
+      | .axiomInfo _ => throwError "element-cell source/test axiom: {name}"
+      | _ => pure ()
+      for ax in (← collectAxioms name) do
+        unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+          throwError "{name} depends on unexpected axiom {ax}"
+  logInfo m!"Element-cell proof audit: {count} declarations without source axioms or sorryAx"

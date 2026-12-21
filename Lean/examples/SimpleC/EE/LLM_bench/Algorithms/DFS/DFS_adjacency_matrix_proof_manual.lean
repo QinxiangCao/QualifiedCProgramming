@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -23,6 +25,7 @@ open DFSAdjacencyMatrix
 open SimpleC.EE.QCP_demos_LLM
 
 private noncomputable def canonical_dfs_adjacency_matrix_safety_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -64,6 +67,7 @@ theorem proof_of_dfs_adjacency_matrix_safety_wit_3 : SimpleC.EE.LLM_bench.Algori
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_dfs_adjacency_matrix_safety_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor < vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -105,6 +109,7 @@ theorem proof_of_dfs_adjacency_matrix_safety_wit_4 : SimpleC.EE.LLM_bench.Algori
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_dfs_adjacency_matrix_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : (ZSimpleGraph.vertex_valid g vertex)) (PreH5 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set)) (DFSAdjacencyMatrix.dfs_program (g) (vertex)) X)) ,
@@ -155,6 +160,7 @@ theorem proof_of_dfs_adjacency_matrix_entail_wit_1 : SimpleC.EE.LLM_bench.Algori
   entailer!
 
 private noncomputable def canonical_dfs_adjacency_matrix_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (values : (List Int)) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : (ZSimpleGraph.vertex_valid g vertex)) (PreH7 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set)) (DFSAdjacencyMatrix.dfs_program (g) (vertex)) X)) (PreH8 : (ZSimpleGraph.visited_values g values visited_set)) ,
@@ -206,6 +212,7 @@ theorem proof_of_dfs_adjacency_matrix_entail_wit_2 : SimpleC.EE.LLM_bench.Algori
   entailer!
 
 private noncomputable def canonical_dfs_adjacency_matrix_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
@@ -281,6 +288,7 @@ theorem proof_of_dfs_adjacency_matrix_entail_wit_3 : SimpleC.EE.LLM_bench.Algori
   entailer!
 
 private noncomputable def canonical_dfs_adjacency_matrix_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set_2 : (Int -> Prop)) (neighbor : Int) (bind_visited_set : (Int -> Prop)) ,
 forall (PreH1 : (DFSAdjacencyMatrix.visited_extension visited_set_2 bind_visited_set)) (PreH2 : (bind_visited_set neighbor)) (PreH3 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (bind_visited_set)) ((@applyf Unit ( MonadLib.StateRelMonad.M  (Int -> Prop) Unit)) ((DFSAdjacencyMatrix.dfs_continue (g) (vertex))) ( Unit.unit )) X)) (PreH4 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH5 : ((0 : Int) < vertex_count_2)) (PreH6 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH7 : ((0 : Int) <= vertex)) (PreH8 : (vertex < vertex_count_2)) (PreH9 : ((0 : Int) <= neighbor)) (PreH10 : (neighbor < vertex_count_2)) (PreH11 : (ZSimpleGraph.vertex_valid g vertex)) (PreH12 : (ZSimpleGraph.vertex_valid g neighbor)) (PreH13 : (ZSimpleGraph.graph_step g vertex neighbor)) (PreH14 : ¬((visited_set_2 neighbor))) (PreH15 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set_2)) (PreH16 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set_2)) ,
@@ -341,6 +349,7 @@ theorem proof_of_dfs_adjacency_matrix_entail_wit_4_1 : SimpleC.EE.LLM_bench.Algo
   entailer!
 
 private noncomputable def canonical_dfs_adjacency_matrix_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
@@ -410,6 +419,7 @@ theorem proof_of_dfs_adjacency_matrix_entail_wit_4_2 : SimpleC.EE.LLM_bench.Algo
   entailer!
 
 private noncomputable def canonical_dfs_adjacency_matrix_entail_wit_4_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (__default : (List Int)),
@@ -473,6 +483,7 @@ theorem proof_of_dfs_adjacency_matrix_entail_wit_4_3 : SimpleC.EE.LLM_bench.Algo
   entailer!
 
 private noncomputable def canonical_dfs_adjacency_matrix_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set2 : (Int -> Prop)) (values2 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH2 : ((0 : Int) < vertex_count_2)) (PreH3 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH4 : ((0 : Int) <= vertex)) (PreH5 : (vertex < vertex_count_2)) (PreH6 : ((0 : Int) <= neighbor)) (PreH7 : (neighbor < vertex_count_2)) (PreH8 : (ZSimpleGraph.vertex_valid g vertex)) (PreH9 : (DFSAdjacencyMatrix.processed_neighbors g vertex (neighbor + 1) visited_set2)) (PreH10 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set2)) (PreH11 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set2)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH12 : (ZSimpleGraph.visited_values g values2 visited_set2)) ,
@@ -519,6 +530,7 @@ theorem proof_of_dfs_adjacency_matrix_entail_wit_5 : SimpleC.EE.LLM_bench.Algori
   entailer!
 
 private noncomputable def canonical_dfs_adjacency_matrix_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (X : (Unit -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) (visited_set1 : (Int -> Prop)) (values1 : (List Int)) (neighbor : Int) ,
 forall (PreH1 : (neighbor >= vertex_count_2)) (PreH2 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH3 : ((0 : Int) < vertex_count_2)) (PreH4 : ((vertex_count_2 * vertex_count_2) < INT_MAX)) (PreH5 : ((0 : Int) <= vertex)) (PreH6 : (vertex < vertex_count_2)) (PreH7 : (ZSimpleGraph.vertex_valid g vertex)) (PreH8 : ((0 : Int) <= neighbor)) (PreH9 : (neighbor <= vertex_count_2)) (PreH10 : (DFSAdjacencyMatrix.processed_neighbors g vertex neighbor visited_set1)) (PreH11 : (DFSAdjacencyMatrix.visited_extension visited_set visited_set1)) (PreH12 : ((@MonadLib.StateRelMonad.safeExec (Int -> Prop) Unit) ((@Eq (Int -> Prop)) (visited_set1)) (DFSAdjacencyMatrix.dfs_loop (g) (vertex)) X)) (PreH13 : (ZSimpleGraph.visited_values g values1 visited_set1)) ,
@@ -564,6 +576,7 @@ theorem proof_of_dfs_adjacency_matrix_return_wit_1 : SimpleC.EE.LLM_bench.Algori
   entailer!
 
 private noncomputable def canonical_dfs_adjacency_matrix_low_level_spec_entail_bind_spec : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (B : Type) (g : G) (rows : (List (List Int))) (visited_set : (Int -> Prop)) (c : (Unit -> ( MonadLib.StateRelMonad.M  (Int -> Prop) (B)))) (X : ((B) -> ((Int -> Prop) -> Prop))) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) ,
   (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ” &&
   “ ((0 : Int) < vertex_count_2) ” &&
@@ -617,6 +630,7 @@ theorem proof_of_dfs_adjacency_matrix_low_level_spec_entail_bind_spec : SimpleC.
   entailer_with (exact hs)
 
 private noncomputable def canonical_dfs_adjacency_matrix_low_level_spec_entail_high_level_spec : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (g : G) (initial_visited_set : (Int -> Prop)) (matrix : Int) (vertex_count_2 : Int) (visited_2 : Int) (vertex : Int) ,
   (EX rows_2 : (List (List Int)),
   “ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ” &&

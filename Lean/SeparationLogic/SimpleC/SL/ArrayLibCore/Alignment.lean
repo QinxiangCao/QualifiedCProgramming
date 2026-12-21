@@ -15,282 +15,276 @@ variable {CRules : SeparationLogicSig}
 variable {DePredSig : DerivedPredSig Arch Endian CRules}
 variable {SLibSig : SimpleC.SL.StoreAux.StoreLibSig Arch Endian CRules DePredSig}
 
-private theorem store_undef_array_rec_mono
-    (source target : addr -> Int -> CRules.expr)
-    (hstore : forall x i, CRules.derivable1 (source x i) (target x i))
-    (x lo hi : Int) (n : Nat) :
+private theorem indexed_undef_seg_mono
+    (source target : Int -> CRules.expr)
+    (hstore : forall i, CRules.derivable1 (source i) (target i))
+    (lo hi : Int) (n : Nat) :
     CRules.derivable1
-      (store_undef_array_rec CRules source x lo hi n)
-      (store_undef_array_rec CRules target x lo hi n) := by
+      (indexed_undef_seg CRules source lo hi n)
+      (indexed_undef_seg CRules target lo hi n) := by
   induction n generalizing lo with
   | zero => exact CRules.toContext.derivable1_refl _
   | succ n ih =>
-      simp only [store_undef_array_rec]
+      simp only [indexed_undef_seg]
       exact CRules.toContext.derivable1_sepcon_mono _ _ _ _
-        (hstore x lo) (ih (lo := lo + 1))
+        (hstore lo) (ih (lo := lo + 1))
 
 theorem seg_shape_to_undef_seg
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
-    CRules.derivable1 (seg_shape ES x lo hi) (undef_seg ES x lo hi) := by
-  apply store_undef_array_rec_mono
-  intro p i
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
+    CRules.derivable1 (seg_shape EC x lo hi) (undef_seg EC x lo hi) := by
+  apply indexed_undef_seg_mono
+  intro i
   apply Automation.exp_left_rule
   intro a
-  exact ES.store_to_undefstore p i a
+  exact EC.cell_to_undef (index_addr EC x i) a
 
 theorem full_shape_to_undef_full
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x n : Int) :
-    CRules.derivable1 (full_shape ES x n) (undef_full ES x n) := by
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x n : Int) :
+    CRules.derivable1 (full_shape EC x n) (undef_full EC x n) := by
   have hResult := CRules.toContext.derivable1_trans _ _ _
-    (full_shape_to_seg_shape ES x n)
+    (full_shape_to_seg_shape EC x n)
     (CRules.toContext.derivable1_trans _ _ _
-      (seg_shape_to_undef_seg ES x 0 n)
-      (undef_seg_to_undef_full ES x 0 n))
+      (seg_shape_to_undef_seg EC x 0 n)
+      (undef_seg_to_undef_full EC x 0 n))
   simpa only [Int.zero_mul, Int.add_zero, Int.sub_zero] using hResult
 
-private theorem emp_to_store_align_zero (CRules : SeparationLogicSig) :
-    CRules.derivable1 CRules.emp (store_align_n Arch CRules 0) := by
-  intro state hEmp
-  exact ⟨[], ⟨rfl, interval_list_nil⟩, hEmp⟩
-
-private theorem store_undef_array_rec_to_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+private theorem indexed_undef_seg_to_align
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x lo hi : Int) (n : Nat) (hn : n = (hi - lo).toNat) :
     CRules.derivable1
-      (store_undef_array_rec CRules ES.undefstoreA x lo hi n)
-      (store_align_n Arch CRules ((hi - lo) * ES.sizeA)) := by
+      (indexed_undef_seg CRules (undef_at EC x) lo hi n)
+      (store_align_n Arch CRules ((hi - lo) * EC.sizeA)) := by
   induction n generalizing lo hi with
   | zero =>
-      simp only [store_undef_array_rec]
+      simp only [indexed_undef_seg]
       apply coq_prop_andp_left
       intro hEq
-      have hBytes : (hi - lo) * ES.sizeA = 0 := by rw [hEq]; simp
+      have hBytes : (hi - lo) * EC.sizeA = 0 := by rw [hEq]; simp
       rw [hBytes]
       exact emp_to_store_align_zero CRules
   | succ n ih =>
       have hnTail : n = (hi - (lo + 1)).toNat := by omega
-      simp only [store_undef_array_rec]
+      simp only [indexed_undef_seg]
       have hTail := ih (lo := lo + 1) (hi := hi) hnTail
       have hCombined := CRules.toContext.derivable1_trans _ _ _
         (CRules.toContext.derivable1_sepcon_mono _ _ _ _
-          (ES.undefstore_to_align x lo) hTail)
-        (store_align_merge CRules ES.sizeA ((hi - (lo + 1)) * ES.sizeA))
+          (EC.undef_cell_to_align (index_addr EC x lo)) hTail)
+        (store_align_merge CRules EC.sizeA ((hi - (lo + 1)) * EC.sizeA))
       have hBytes :
-          ES.sizeA + (hi - (lo + 1)) * ES.sizeA =
-            (hi - lo) * ES.sizeA := by
+          EC.sizeA + (hi - (lo + 1)) * EC.sizeA =
+            (hi - lo) * EC.sizeA := by
         calc
-          ES.sizeA + (hi - (lo + 1)) * ES.sizeA =
-              1 * ES.sizeA + (hi - (lo + 1)) * ES.sizeA := by simp
-          _ = (1 + (hi - (lo + 1))) * ES.sizeA := by
+          EC.sizeA + (hi - (lo + 1)) * EC.sizeA =
+              1 * EC.sizeA + (hi - (lo + 1)) * EC.sizeA := by simp
+          _ = (1 + (hi - (lo + 1))) * EC.sizeA := by
             rw [Int.add_mul]
-          _ = (hi - lo) * ES.sizeA := by
+          _ = (hi - lo) * EC.sizeA := by
             congr 1
             omega
       rw [hBytes] at hCombined
       exact hCombined
 
 theorem undef_seg_to_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
-    CRules.derivable1 (undef_seg ES x lo hi)
-      (store_align_n Arch CRules ((hi - lo) * ES.sizeA)) := by
-  exact store_undef_array_rec_to_align ES x lo hi (hi - lo).toNat rfl
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
+    CRules.derivable1 (undef_seg EC x lo hi)
+      (store_align_n Arch CRules ((hi - lo) * EC.sizeA)) := by
+  exact indexed_undef_seg_to_align EC x lo hi (hi - lo).toNat rfl
 
 theorem seg_to_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x lo hi : Int) (l : List ES.A) :
-    CRules.derivable1 (seg ES x lo hi l)
-      (store_align_n Arch CRules ((hi - lo) * ES.sizeA)) :=
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x lo hi : Int) (l : List EC.A) :
+    CRules.derivable1 (seg EC x lo hi l)
+      (store_align_n Arch CRules ((hi - lo) * EC.sizeA)) :=
   CRules.toContext.derivable1_trans _ _ _
-    (seg_to_undef_seg ES x lo hi l) (undef_seg_to_align ES x lo hi)
+    (seg_to_undef_seg EC x lo hi l) (undef_seg_to_align EC x lo hi)
 
 theorem mixed_seg_to_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x lo hi : Int) (l : List (Option ES.A)) :
-    CRules.derivable1 (mixed_seg ES x lo hi l)
-      (store_align_n Arch CRules ((hi - lo) * ES.sizeA)) :=
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x lo hi : Int) (l : List (Option EC.A)) :
+    CRules.derivable1 (mixed_seg EC x lo hi l)
+      (store_align_n Arch CRules ((hi - lo) * EC.sizeA)) :=
   CRules.toContext.derivable1_trans _ _ _
-    (mixed_seg_to_undef_seg ES x lo hi l) (undef_seg_to_align ES x lo hi)
+    (mixed_seg_to_undef_seg EC x lo hi l) (undef_seg_to_align EC x lo hi)
 
 theorem seg_shape_to_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
-    CRules.derivable1 (seg_shape ES x lo hi)
-      (store_align_n Arch CRules ((hi - lo) * ES.sizeA)) :=
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
+    CRules.derivable1 (seg_shape EC x lo hi)
+      (store_align_n Arch CRules ((hi - lo) * EC.sizeA)) :=
   CRules.toContext.derivable1_trans _ _ _
-    (seg_shape_to_undef_seg ES x lo hi) (undef_seg_to_align ES x lo hi)
+    (seg_shape_to_undef_seg EC x lo hi) (undef_seg_to_align EC x lo hi)
 
 theorem full_to_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n : Int) (l : List ES.A) :
-    CRules.derivable1 (full ES x n l)
-      (store_align_n Arch CRules (n * ES.sizeA)) := by
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n : Int) (l : List EC.A) :
+    CRules.derivable1 (full EC x n l)
+      (store_align_n Arch CRules (n * EC.sizeA)) := by
   have hResult := CRules.toContext.derivable1_trans _ _ _
-    (full_to_seg ES x n l) (seg_to_align ES x 0 n l)
+    (full_to_seg EC x n l) (seg_to_align EC x 0 n l)
   simpa only [Int.sub_zero] using hResult
 
 theorem mixed_full_to_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n : Int) (l : List (Option ES.A)) :
-    CRules.derivable1 (mixed_full ES x n l)
-      (store_align_n Arch CRules (n * ES.sizeA)) := by
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n : Int) (l : List (Option EC.A)) :
+    CRules.derivable1 (mixed_full EC x n l)
+      (store_align_n Arch CRules (n * EC.sizeA)) := by
   have hResult := CRules.toContext.derivable1_trans _ _ _
-    (mixed_full_to_mixed_seg ES x n l) (mixed_seg_to_align ES x 0 n l)
+    (mixed_full_to_mixed_seg EC x n l) (mixed_seg_to_align EC x 0 n l)
   simpa only [Int.sub_zero] using hResult
 
 theorem undef_full_to_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x n : Int) :
-    CRules.derivable1 (undef_full ES x n)
-      (store_align_n Arch CRules (n * ES.sizeA)) := by
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x n : Int) :
+    CRules.derivable1 (undef_full EC x n)
+      (store_align_n Arch CRules (n * EC.sizeA)) := by
   have hResult := CRules.toContext.derivable1_trans _ _ _
-    (undef_full_to_undef_seg ES x n) (undef_seg_to_align ES x 0 n)
+    (undef_full_to_undef_seg EC x n) (undef_seg_to_align EC x 0 n)
   simpa only [Int.sub_zero] using hResult
 
 theorem full_shape_to_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x n : Int) :
-    CRules.derivable1 (full_shape ES x n)
-      (store_align_n Arch CRules (n * ES.sizeA)) := by
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x n : Int) :
+    CRules.derivable1 (full_shape EC x n)
+      (store_align_n Arch CRules (n * EC.sizeA)) := by
   have hResult := CRules.toContext.derivable1_trans _ _ _
-    (full_shape_to_seg_shape ES x n) (seg_shape_to_align ES x 0 n)
+    (full_shape_to_seg_shape EC x n) (seg_shape_to_align EC x 0 n)
   simpa only [Int.sub_zero] using hResult
 
 theorem undef_full_valid
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x n : Int) :
-    CRules.derivable1 (undef_full ES x n) (CRules.coq_prop (0 <= n)) := by
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x n : Int) :
+    CRules.derivable1 (undef_full EC x n) (CRules.coq_prop (0 <= n)) := by
   intro _ hs
   change 0 <= n
   by_cases hn : 0 <= n
   · exact hn
   · have hzero : n.toNat = 0 := by omega
-    simp only [undef_full, store_undef_array, hzero,
-      store_undef_array_rec] at hs
+    simp only [undef_full, indexed_undef_full, hzero, indexed_undef_seg] at hs
     change 0 = n ∧ _ at hs
     omega
 
 theorem full_shape_valid
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x n : Int) :
-    CRules.derivable1 (full_shape ES x n) (CRules.coq_prop (0 <= n)) := by
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x n : Int) :
+    CRules.derivable1 (full_shape EC x n) (CRules.coq_prop (0 <= n)) := by
   intro _ hs
   change 0 <= n
   by_cases hn : 0 <= n
   · exact hn
   · have hzero : n.toNat = 0 := by omega
-    simp only [full_shape, store_undef_array, hzero,
-      store_undef_array_rec] at hs
+    simp only [full_shape, indexed_undef_full, hzero, indexed_undef_seg] at hs
     change 0 = n ∧ _ at hs
     omega
 
 private theorem length_range_of_valid_align
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (P : CRules.expr) (count : Int)
     (hvalid : CRules.derivable1 P (CRules.coq_prop (0 <= count)))
     (halign : CRules.derivable1 P
-      (store_align_n Arch CRules (count * ES.sizeA))) :
+      (store_align_n Arch CRules (count * EC.sizeA))) :
     CRules.derivable1 P
       (CRules.coq_prop
-        (0 <= count * ES.sizeA ∧
-          count * ES.sizeA <= Arch.addr_max_unsigned + 1)) := by
+        (0 <= count * EC.sizeA ∧
+          count * EC.sizeA <= Arch.addr_max_unsigned + 1)) := by
   intro state hs
-  exact store_align_n_range (Arch := Arch) CRules (count * ES.sizeA) state (halign state hs)
+  exact store_align_n_range (Arch := Arch) CRules (count * EC.sizeA)
+    state (halign state hs)
 
 theorem seg_length_range
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x lo hi : Int) (l : List ES.A) :
-    CRules.derivable1 (seg ES x lo hi l)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x lo hi : Int) (l : List EC.A) :
+    CRules.derivable1 (seg EC x lo hi l)
       (CRules.coq_prop
-        (0 <= (hi - lo) * ES.sizeA ∧
-          (hi - lo) * ES.sizeA <= Arch.addr_max_unsigned + 1)) :=
-  length_range_of_valid_align ES (seg ES x lo hi l) (hi - lo)
+        (0 <= (hi - lo) * EC.sizeA ∧
+          (hi - lo) * EC.sizeA <= Arch.addr_max_unsigned + 1)) :=
+  length_range_of_valid_align EC (seg EC x lo hi l) (hi - lo)
     (by
       intro state hs
-      have hv := seg_valid ES x lo hi l state hs
+      have hv := seg_valid EC x lo hi l state hs
       change 0 <= hi - lo
       exact Int.sub_nonneg.mpr hv)
-    (seg_to_align ES x lo hi l)
+    (seg_to_align EC x lo hi l)
 
 theorem mixed_seg_length_range
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x lo hi : Int) (l : List (Option ES.A)) :
-    CRules.derivable1 (mixed_seg ES x lo hi l)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x lo hi : Int) (l : List (Option EC.A)) :
+    CRules.derivable1 (mixed_seg EC x lo hi l)
       (CRules.coq_prop
-        (0 <= (hi - lo) * ES.sizeA ∧
-          (hi - lo) * ES.sizeA <= Arch.addr_max_unsigned + 1)) :=
-  length_range_of_valid_align ES (mixed_seg ES x lo hi l) (hi - lo)
+        (0 <= (hi - lo) * EC.sizeA ∧
+          (hi - lo) * EC.sizeA <= Arch.addr_max_unsigned + 1)) :=
+  length_range_of_valid_align EC (mixed_seg EC x lo hi l) (hi - lo)
     (by
       intro state hs
-      have hv := mixed_seg_valid ES x lo hi l state hs
+      have hv := mixed_seg_valid EC x lo hi l state hs
       change 0 <= hi - lo
       exact Int.sub_nonneg.mpr hv)
-    (mixed_seg_to_align ES x lo hi l)
+    (mixed_seg_to_align EC x lo hi l)
 
 theorem undef_seg_length_range
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
-    CRules.derivable1 (undef_seg ES x lo hi)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
+    CRules.derivable1 (undef_seg EC x lo hi)
       (CRules.coq_prop
-        (0 <= (hi - lo) * ES.sizeA ∧
-          (hi - lo) * ES.sizeA <= Arch.addr_max_unsigned + 1)) :=
-  length_range_of_valid_align ES (undef_seg ES x lo hi) (hi - lo)
+        (0 <= (hi - lo) * EC.sizeA ∧
+          (hi - lo) * EC.sizeA <= Arch.addr_max_unsigned + 1)) :=
+  length_range_of_valid_align EC (undef_seg EC x lo hi) (hi - lo)
     (by
       intro state hs
-      have hv := undef_seg_valid ES x lo hi state hs
+      have hv := undef_seg_valid EC x lo hi state hs
       change 0 <= hi - lo
       exact Int.sub_nonneg.mpr hv)
-    (undef_seg_to_align ES x lo hi)
+    (undef_seg_to_align EC x lo hi)
 
 theorem seg_shape_length_range
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
-    CRules.derivable1 (seg_shape ES x lo hi)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x lo hi : Int) :
+    CRules.derivable1 (seg_shape EC x lo hi)
       (CRules.coq_prop
-        (0 <= (hi - lo) * ES.sizeA ∧
-          (hi - lo) * ES.sizeA <= Arch.addr_max_unsigned + 1)) :=
-  length_range_of_valid_align ES (seg_shape ES x lo hi) (hi - lo)
+        (0 <= (hi - lo) * EC.sizeA ∧
+          (hi - lo) * EC.sizeA <= Arch.addr_max_unsigned + 1)) :=
+  length_range_of_valid_align EC (seg_shape EC x lo hi) (hi - lo)
     (by
       intro state hs
-      have hv := seg_shape_valid ES x lo hi state hs
+      have hv := seg_shape_valid EC x lo hi state hs
       change 0 <= hi - lo
       exact Int.sub_nonneg.mpr hv)
-    (seg_shape_to_align ES x lo hi)
+    (seg_shape_to_align EC x lo hi)
 
 theorem full_length_range
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n : Int) (l : List ES.A) :
-    CRules.derivable1 (full ES x n l)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n : Int) (l : List EC.A) :
+    CRules.derivable1 (full EC x n l)
       (CRules.coq_prop
-        (0 <= n * ES.sizeA ∧ n * ES.sizeA <= Arch.addr_max_unsigned + 1)) :=
-  length_range_of_valid_align ES (full ES x n l) n
+        (0 <= n * EC.sizeA ∧ n * EC.sizeA <= Arch.addr_max_unsigned + 1)) :=
+  length_range_of_valid_align EC (full EC x n l) n
     (by
       intro state hs
-      have hlen := full_length ES x n l state hs
+      have hlen := full_length EC x n l state hs
       rw [← hlen]
       exact Int.natCast_nonneg _)
-    (full_to_align ES x n l)
+    (full_to_align EC x n l)
 
 theorem mixed_full_length_range
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n : Int) (l : List (Option ES.A)) :
-    CRules.derivable1 (mixed_full ES x n l)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n : Int) (l : List (Option EC.A)) :
+    CRules.derivable1 (mixed_full EC x n l)
       (CRules.coq_prop
-        (0 <= n * ES.sizeA ∧ n * ES.sizeA <= Arch.addr_max_unsigned + 1)) :=
-  length_range_of_valid_align ES (mixed_full ES x n l) n
+        (0 <= n * EC.sizeA ∧ n * EC.sizeA <= Arch.addr_max_unsigned + 1)) :=
+  length_range_of_valid_align EC (mixed_full EC x n l) n
     (by
       intro state hs
-      have hlen := mixed_full_length ES x n l state hs
+      have hlen := mixed_full_length EC x n l state hs
       rw [← hlen]
       exact Int.natCast_nonneg _)
-    (mixed_full_to_align ES x n l)
+    (mixed_full_to_align EC x n l)
 
 theorem undef_full_length_range
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x n : Int) :
-    CRules.derivable1 (undef_full ES x n)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x n : Int) :
+    CRules.derivable1 (undef_full EC x n)
       (CRules.coq_prop
-        (0 <= n * ES.sizeA ∧ n * ES.sizeA <= Arch.addr_max_unsigned + 1)) :=
-  length_range_of_valid_align ES (undef_full ES x n) n
-    (undef_full_valid ES x n) (undef_full_to_align ES x n)
+        (0 <= n * EC.sizeA ∧ n * EC.sizeA <= Arch.addr_max_unsigned + 1)) :=
+  length_range_of_valid_align EC (undef_full EC x n) n
+    (undef_full_valid EC x n) (undef_full_to_align EC x n)
 
 theorem full_shape_length_range
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) (x n : Int) :
-    CRules.derivable1 (full_shape ES x n)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) (x n : Int) :
+    CRules.derivable1 (full_shape EC x n)
       (CRules.coq_prop
-        (0 <= n * ES.sizeA ∧ n * ES.sizeA <= Arch.addr_max_unsigned + 1)) :=
-  length_range_of_valid_align ES (full_shape ES x n) n
-    (full_shape_valid ES x n) (full_shape_to_align ES x n)
+        (0 <= n * EC.sizeA ∧ n * EC.sizeA <= Arch.addr_max_unsigned + 1)) :=
+  length_range_of_valid_align EC (full_shape EC x n) n
+    (full_shape_valid EC x n) (full_shape_to_align EC x n)
 
 end SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib

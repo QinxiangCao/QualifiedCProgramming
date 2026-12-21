@@ -4,7 +4,7 @@ begin
 
 text \<open>Rocq mirror: SeparationLogic/Array2LibCore.v.\<close>
 
-locale Array2LibCoreSig_Internal = ArrayLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
+locale Array2LibCoreSig_Internal = ArrayLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -18,13 +18,6 @@ locale Array2LibCoreSig_Internal = ArrayLibSig_Internal arch_ptr_size arch_ptr_a
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
 
 
 
@@ -41,7 +34,7 @@ locale Array2LibCoreSig = ArrayLibSig arch_ptr_size arch_ptr_align arch_addr_max
 begin
 
 sublocale retained?: Array2LibCoreSig_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)"
   by unfold_locales
 
 end
@@ -68,7 +61,7 @@ next
   have count: "nat (hi - lo) = Suc (nat (hi - (lo + 1)))"
     using Cons.prems tail_length by simp
   show ?case
-    unfolding store_array_rec.simps count store_undef_array_rec.simps
+    unfolding store_array_rec_simps count store_undef_array_rec_simps
     by (rule derivable1_sepcon_mono[OF weaken Cons.IH[OF tail_length]])
 qed
 
@@ -162,8 +155,8 @@ next
       by (rule derivable1_sepcon_mono[OF derivable1_refl branches_reassociate])
     show ?thesis
       using lifted_right_intro True
-      by (simp only: store_undef_array_rec.simps
-          store_undef_array_missing_i_rec.simps)
+      by (simp only: store_undef_array_rec_simps
+          store_undef_array_missing_i_rec_simps)
   next
     case False
     have greater: "i > lo" using Suc.prems False by linarith
@@ -194,8 +187,8 @@ next
       unfolding derivable1_def coq_prop_def andp_def orp_def
       using greater by blast
     show ?thesis
-      unfolding store_undef_array_rec.simps
-        store_undef_array_missing_i_rec.simps
+      unfolding store_undef_array_rec_simps
+        store_undef_array_missing_i_rec_simps
       by (rule derivable1_trans[OF descend],
           rule derivable1_trans[OF swap],
           rule derivable1_sepcon_mono[OF derivable1_refl missing_intro])
@@ -299,7 +292,7 @@ next
       qed
     qed
     show ?thesis
-      unfolding store_array_rec.simps store_array_missing_i_rec.simps index
+      unfolding store_array_rec_simps store_array_missing_i_rec_simps index
       by (rule derivable1_trans[OF descend],
           rule derivable1_trans[OF swap],
           rule derivable1_sepcon_mono[OF derivable1_refl missing_intro])
@@ -340,7 +333,7 @@ next
     note missing_elim_true = missing_elim[unfolded True]
     show ?thesis
       apply (subst index)
-      unfolding True store_array_missing_i_rec.simps store_array_rec.simps
+      unfolding True store_array_missing_i_rec_simps store_array_rec_simps
       by (rule derivable1_sepcon_mono[OF derivable1_refl missing_elim_true])
   next
     case False
@@ -386,7 +379,7 @@ next
       show ?thesis unfolding replace_Znth_def replace_nth_def shift by simp
     qed
     show ?thesis
-      unfolding index store_array_missing_i_rec.simps store_array_rec.simps
+      unfolding index store_array_missing_i_rec_simps store_array_rec_simps
       by (rule derivable1_trans[OF strip],
           rule derivable1_trans[OF swap descend])
   qed
@@ -403,7 +396,7 @@ lemma store_array_missing_i_merge_to_array_aux:
 
 end
 
-locale Array2Lib_Operations_Internal = Element_Store_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+locale Array2Lib_Operations_Internal = Element_Cell_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -418,16 +411,16 @@ locale Array2Lib_Operations_Internal = Element_Store_Operations_Internal arch_pt
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
-sublocale ElemArray: ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+sublocale ElemArray: ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   by unfold_locales
 
 end
 
-locale Array2Lib_Operations = Element_Store_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+locale Array2Lib_Operations = Element_Cell_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -438,21 +431,21 @@ locale Array2Lib_Operations = Element_Store_Operations arch_ptr_size arch_ptr_al
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 sublocale retained?: Array2Lib_Operations_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA storeA undefstoreA
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end
 
 
 
-locale Array2Lib_Internal = Array2LibCoreSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv +
-  ELEMENT_STORE_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv sizeA storeA undefstoreA +
-  Array2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+locale Array2Lib_Internal = Array2LibCoreSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 +
+  ELEMENT_CELL_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell +
+  Array2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -466,26 +459,19 @@ locale Array2Lib_Internal = Array2LibCoreSig_Internal arch_ptr_size arch_ptr_ali
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
-sublocale ElemArray: ArrayLib_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv sizeA storeA undefstoreA
+sublocale ElemArray: ArrayLib_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   by unfold_locales
 
 end
 
 locale Array2Lib = Array2LibCoreSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes +
-  ELEMENT_STORE arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA +
-  Array2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+  ELEMENT_CELL arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell +
+  Array2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -496,12 +482,12 @@ locale Array2Lib = Array2LibCoreSig arch_ptr_size arch_ptr_align arch_addr_max_u
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 sublocale retained?: Array2Lib_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end
@@ -526,30 +512,30 @@ definition undef_row_store :: "int \<Rightarrow> addr \<Rightarrow> int \<Righta
   "undef_row_store m x i = ElemArray.undef_full (row_addr x m i) m"
 
 definition full :: "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'a list list \<Rightarrow> 'm Model_L" where
-  "full x n m rows = store_array (row_store m) x n rows"
+  "full x n m rows = indexed_full (row_store m x) n rows"
 
 definition missing_i ::
   "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'a list list \<Rightarrow> 'm Model_L" where
   "missing_i x i lo hi m rows =
-    store_array_missing_i_rec (row_store m) x i lo hi rows"
+    indexed_missing_i (row_store m x) i lo hi rows"
 
 definition mixed_full ::
   "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'a option list list \<Rightarrow> 'm Model_L" where
-  "mixed_full x n m rows = store_array (mixed_row_store m) x n rows"
+  "mixed_full x n m rows = indexed_full (mixed_row_store m x) n rows"
 
 definition mixed_missing_i ::
   "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
     'a option list list \<Rightarrow> 'm Model_L" where
   "mixed_missing_i x i lo hi m rows =
-    store_array_missing_i_rec (mixed_row_store m) x i lo hi rows"
+    indexed_missing_i (mixed_row_store m x) i lo hi rows"
 
 definition undef_full :: "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'm Model_L" where
-  "undef_full x n m = store_undef_array (undef_row_store m) x n"
+  "undef_full x n m = indexed_undef_full (undef_row_store m x) n"
 
 definition undef_missing_i ::
   "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'm Model_L" where
   "undef_missing_i x i lo hi m =
-    store_undef_array_missing_i_rec (undef_row_store m) x i lo hi (nat (hi-lo))"
+    indexed_undef_missing_i (undef_row_store m x) i lo hi (nat (hi-lo))"
 
 end
 
@@ -659,7 +645,7 @@ proof (unfold undef_full_def store_undef_array_def derivable1_def coq_prop_def,
     have neq: "0 \<noteq> n" using False by linarith
     have contradiction: False
       using source neq
-      unfolding nat_zero store_undef_array_rec.simps andp_def coq_prop_def
+      unfolding nat_zero store_undef_array_rec_simps andp_def coq_prop_def
       by simp
     then show ?thesis by (rule FalseE)
   qed

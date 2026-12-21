@@ -3,6 +3,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_sub_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_sub_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_sub_c_program.
 Local Open Scope sac.
 
 
@@ -64,7 +65,7 @@ Proof.
   subst r.
   unfold store_Z_with_old_size, store_Z.
   Intros ptr old_size local_cap bptr bsize bcap.
-  prop_apply (store_int_range (&(a # "__mpz_struct" ->ₛ "_mp_alloc")) local_cap).
+  prop_apply (store_int_range (&(a # struct "__mpz_struct" ->ₛ "_mp_alloc")) local_cap).
   Intros.
   change Int.min_signed with (-2147483648) in *.
   change Int.max_signed with 2147483647 in *.
@@ -87,7 +88,7 @@ Proof.
   unfold store_Z_with_old_size, store_Z.
   Intros ptr old_size local_cap bptr bsize bcap.
   replace (Zabs (Zabs za + Zabs zb)) with (Zabs za + Zabs zb) by lia.
-  prop_apply (store_int_range (&(a # "__mpz_struct" ->ₛ "_mp_alloc")) local_cap).
+  prop_apply (store_int_range (&(a # struct "__mpz_struct" ->ₛ "_mp_alloc")) local_cap).
   Intros.
   change Int.min_signed with (-2147483648) in *.
   change Int.max_signed with 2147483647 in *.

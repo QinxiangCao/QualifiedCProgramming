@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P048_1771C_hossam_and_trainees_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P048_1771C_hossam_and_trainees_c_program.
+#[local] Existing Instance P048_1771C_hossam_and_trainees_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P048_1771C_hossam_and_trainees_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P048_1771C_hossam_and_trainees_lib.

@@ -4,13 +4,15 @@ begin
 
 named_theorems Always_pos_goal_vc_proofs "Primary VC proofs"
 
-locale Always_pos_goal_Operations = QCP32BE_Operations 
+locale Always_pos_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation Always_positive_simple_safety_wit_1 :: "bool" where
   "Always_positive_simple_safety_wit_1 \<equiv>
@@ -21,9 +23,9 @@ abbreviation Always_positive_simple_safety_wit_1 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_safety_wit_2 :: "bool" where
@@ -36,9 +38,9 @@ abbreviation Always_positive_simple_safety_wit_2 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_safety_wit_3 :: "bool" where
@@ -51,11 +53,11 @@ abbreviation Always_positive_simple_safety_wit_3 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (undef_store_int64 &(''delta2''))
-  ** (undef_store_int64 &(''delta1''))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(((b * b) ~= (-9223372036854775808)) | ((4::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta2''))
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta1''))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(((b * b) ~= (-9223372036854775808)) | ((4::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((4::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_safety_wit_4 :: "bool" where
@@ -68,11 +70,11 @@ abbreviation Always_positive_simple_safety_wit_4 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (undef_store_int64 &(''delta2''))
-  ** (undef_store_int64 &(''delta1''))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>((b * b) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta2''))
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta1''))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>((b * b) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (b * b))\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_safety_wit_5 :: "bool" where
@@ -85,11 +87,11 @@ abbreviation Always_positive_simple_safety_wit_5 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (undef_store_int64 &(''delta2''))
-  ** (undef_store_int64 &(''delta1''))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(4 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta2''))
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta1''))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(4 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 4)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_safety_wit_6 :: "bool" where
@@ -102,11 +104,11 @@ abbreviation Always_positive_simple_safety_wit_6 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (undef_store_int64 &(''delta2''))
-  ** (store_int64 &(''delta1'') ((b * b) \<div> 4))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>((a * c) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta2''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') ((b * b) \<div> 4))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>((a * c) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (a * c))\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_safety_wit_7 :: "bool" where
@@ -120,11 +122,11 @@ abbreviation Always_positive_simple_safety_wit_7 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (store_int64 &(''delta2'') (a * c))
-  ** (store_int64 &(''delta1'') ((b * b) \<div> 4))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') (a * c))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') ((b * b) \<div> 4))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_safety_wit_8 :: "bool" where
@@ -138,11 +140,11 @@ abbreviation Always_positive_simple_safety_wit_8 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (store_int64 &(''delta2'') (a * c))
-  ** (store_int64 &(''delta1'') ((b * b) \<div> 4))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') (a * c))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') ((b * b) \<div> 4))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_safety_wit_9 :: "bool" where
@@ -157,11 +159,11 @@ abbreviation Always_positive_simple_safety_wit_9 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (store_int64 &(''delta2'') (a * c))
-  ** (store_int64 &(''delta1'') ((b * b) \<div> 4))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') (a * c))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') ((b * b) \<div> 4))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_safety_wit_10 :: "bool" where
@@ -176,11 +178,11 @@ abbreviation Always_positive_simple_safety_wit_10 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (store_int64 &(''delta2'') (a * c))
-  ** (store_int64 &(''delta1'') ((b * b) \<div> 4))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') (a * c))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') ((b * b) \<div> 4))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_simple_return_wit_1 :: "bool" where
@@ -355,9 +357,9 @@ abbreviation Always_positive_safety_wit_1 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_2 :: "bool" where
@@ -370,9 +372,9 @@ abbreviation Always_positive_safety_wit_2 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_3 :: "bool" where
@@ -385,13 +387,13 @@ abbreviation Always_positive_safety_wit_3 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |->_)
-  ** (undef_store_int64 &(''delta2''))
-  ** (undef_store_int64 &(''delta1''))
-  ** (undef_store_int64 &(''delta0''))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>((b * b) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |->_)
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta2''))
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta1''))
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta0''))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>((b * b) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (b * b))\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_4 :: "bool" where
@@ -404,13 +406,13 @@ abbreviation Always_positive_safety_wit_4 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |->_)
-  ** (undef_store_int64 &(''delta2''))
-  ** (store_int64 &(''delta1'') (b * b))
-  ** (store_int64 &(''delta0'') (b * b))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>((a * c) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |->_)
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''delta2''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (b * b))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') (b * b))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>((a * c) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (a * c))\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_5 :: "bool" where
@@ -423,13 +425,13 @@ abbreviation Always_positive_safety_wit_5 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |->_)
-  ** (store_int64 &(''delta2'') (a * c))
-  ** (store_int64 &(''delta1'') (b * b))
-  ** (store_int64 &(''delta0'') (b * b))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |->_)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') (a * c))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (b * b))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') (b * b))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_6 :: "bool" where
@@ -443,13 +445,13 @@ abbreviation Always_positive_safety_wit_6 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |->_)
-  ** (store_int64 &(''delta2'') (a * c))
-  ** (store_int64 &(''delta1'') (b * b))
-  ** (store_int64 &(''delta0'') (b * b))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |->_)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') (a * c))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (b * b))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') (b * b))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_7 :: "bool" where
@@ -463,13 +465,13 @@ abbreviation Always_positive_safety_wit_7 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |->_)
-  ** (store_int64 &(''delta2'') (a * c))
-  ** (store_int64 &(''delta1'') (b * b))
-  ** (store_int64 &(''delta0'') (b * b))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(4 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |->_)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') (a * c))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (b * b))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') (b * b))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(4 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 4)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_8 :: "bool" where
@@ -489,13 +491,13 @@ abbreviation Always_positive_safety_wit_8 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> d)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') delta1)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>((delta1 - delta2) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') delta1)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>((delta1 - delta2) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (delta1 - delta2))\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_9 :: "bool" where
@@ -515,13 +517,13 @@ abbreviation Always_positive_safety_wit_9 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> d)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') (delta1 - delta2))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>((d - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (delta1 - delta2))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>((d - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (d - 1))\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_10 :: "bool" where
@@ -541,13 +543,13 @@ abbreviation Always_positive_safety_wit_10 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> d)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') (delta1 - delta2))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (delta1 - delta2))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_11 :: "bool" where
@@ -567,13 +569,13 @@ abbreviation Always_positive_safety_wit_11 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> (d - 1))
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') (delta1 - delta2))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> (d - 1))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (delta1 - delta2))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_12 :: "bool" where
@@ -594,13 +596,13 @@ abbreviation Always_positive_safety_wit_12 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> (d - 1))
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') (delta1 - delta2))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> (d - 1))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (delta1 - delta2))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_13 :: "bool" where
@@ -622,13 +624,13 @@ abbreviation Always_positive_safety_wit_13 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> (d - 1))
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') (delta1 - delta2))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> (d - 1))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (delta1 - delta2))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_14 :: "bool" where
   "Always_positive_safety_wit_14 \<equiv>
@@ -649,13 +651,13 @@ abbreviation Always_positive_safety_wit_14 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> (d - 1))
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') (delta1 - delta2))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> (d - 1))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (delta1 - delta2))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_15 :: "bool" where
@@ -669,13 +671,13 @@ abbreviation Always_positive_safety_wit_15 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> 0)
-  ** (store_int64 &(''delta2'') (a * c))
-  ** (store_int64 &(''delta1'') (b * b))
-  ** (store_int64 &(''delta0'') (b * b))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> 0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') (a * c))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (b * b))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') (b * b))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_16 :: "bool" where
@@ -695,13 +697,13 @@ abbreviation Always_positive_safety_wit_16 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> d)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') delta1)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') delta1)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_17 :: "bool" where
@@ -723,13 +725,13 @@ abbreviation Always_positive_safety_wit_17 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> 0)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') (delta1 - delta2))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> 0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (delta1 - delta2))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_18 :: "bool" where
@@ -750,13 +752,13 @@ abbreviation Always_positive_safety_wit_18 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> d)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') delta1)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') delta1)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_19 :: "bool" where
   "Always_positive_safety_wit_19 \<equiv>
@@ -769,13 +771,13 @@ abbreviation Always_positive_safety_wit_19 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> 0)
-  ** (store_int64 &(''delta2'') (a * c))
-  ** (store_int64 &(''delta1'') (b * b))
-  ** (store_int64 &(''delta0'') (b * b))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> 0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') (a * c))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (b * b))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') (b * b))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_20 :: "bool" where
@@ -797,13 +799,13 @@ abbreviation Always_positive_safety_wit_20 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> 0)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') (delta1 - delta2))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> 0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') (delta1 - delta2))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_21 :: "bool" where
@@ -824,13 +826,13 @@ abbreviation Always_positive_safety_wit_21 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> d)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') delta1)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') delta1)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_22 :: "bool" where
@@ -852,13 +854,13 @@ abbreviation Always_positive_safety_wit_22 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> d)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') delta1)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') delta1)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_safety_wit_23 :: "bool" where
@@ -880,13 +882,13 @@ abbreviation Always_positive_safety_wit_23 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''d'') # INT |-> d)
-  ** (store_int64 &(''delta0'') delta0)
-  ** (store_int64 &(''delta2'') delta2)
-  ** (store_int64 &(''delta1'') delta1)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta0'') delta0)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta2'') delta2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''delta1'') delta1)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation Always_positive_entail_wit_1 :: "bool" where

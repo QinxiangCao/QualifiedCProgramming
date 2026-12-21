@@ -4,13 +4,15 @@ begin
 
 named_theorems coin_change_goal_vc_proofs "Primary VC proofs"
 
-locale coin_change_goal_Operations = QCP32BE_Operations 
+locale coin_change_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all"), ("greater_eq", "Orderings.greater_eq")]\<close>
 
@@ -23,10 +25,10 @@ abbreviation coinChange_safety_wit_1 :: "bool" where
       (amount <= 100000) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (Forall ((>=) INT_MAX :: (int => bool)) coins_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''dp'') (100001::int))
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (100001::int))
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
   ** (IntArray.full coins coinsSize coins_l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -39,10 +41,10 @@ abbreviation coinChange_safety_wit_2 :: "bool" where
       (amount <= 100000) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (Forall ((>=) INT_MAX :: (int => bool)) coins_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''dp'') (100001::int))
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (100001::int))
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
   ** (IntArray.full coins coinsSize coins_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -55,12 +57,12 @@ abbreviation coinChange_safety_wit_3 :: "bool" where
       (amount <= 100000) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (Forall ((>=) INT_MAX :: (int => bool)) coins_l) \<longrightarrow>
-      ((  (&(''j'') # INT |->_)
-  ** ((&(''dp'') + (0 * sizeof(INT))) # INT |-> 1)
-  ** (IntArray.undef_seg &(''dp'') (1::int) (100001::int))
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
+      ((  ((cenv_variable_address qcp_selected_env ''j'') # INT |->_)
+  ** (((cenv_variable_address qcp_selected_env ''dp'') + (0 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> 1)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (1::int) (100001::int))
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
   ** (IntArray.full coins coinsSize coins_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -75,14 +77,14 @@ abbreviation coinChange_safety_wit_4 :: "bool" where
       (j <= (amount + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpPrefixZeroed dp_l j) \<longrightarrow>
-      ((  (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.seg &(''dp'') (0::int) j dp_l)
-  ** (IntArray.undef_seg &(''dp'') j (amount + 1))
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) j dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') j (amount + 1))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_5 :: "bool" where
@@ -96,14 +98,14 @@ abbreviation coinChange_safety_wit_5 :: "bool" where
       (j <= (amount + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpPrefixZeroed dp_l j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (j + 1) (dp_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (j + 1) (amount + 1))
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (j + 1) (dp_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (j + 1) (amount + 1))
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_6 :: "bool" where
@@ -117,14 +119,14 @@ abbreviation coinChange_safety_wit_6 :: "bool" where
       (j <= (amount + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpPrefixZeroed dp_l j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (j + 1) (dp_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (j + 1) (amount + 1))
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (j + 1) (dp_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (j + 1) (amount + 1))
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_7 :: "bool" where
@@ -138,14 +140,14 @@ abbreviation coinChange_safety_wit_7 :: "bool" where
       (j <= (amount + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpPrefixZeroed dp_l j) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.seg &(''dp'') (0::int) j dp_l)
-  ** (IntArray.undef_seg &(''dp'') j (amount + 1))
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) j dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') j (amount + 1))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_8 :: "bool" where
@@ -163,15 +165,15 @@ abbreviation coinChange_safety_wit_8 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''coin'') # INT |-> coin)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''coin'') # INT |-> coin)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((j - coin) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((j - coin) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j - coin))\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_9 :: "bool" where
@@ -189,15 +191,15 @@ abbreviation coinChange_safety_wit_9 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''coin'') # INT |-> coin)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''coin'') # INT |-> coin)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_10 :: "bool" where
@@ -216,15 +218,15 @@ abbreviation coinChange_safety_wit_10 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''coin'') # INT |-> coin)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''coin'') # INT |-> coin)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_11 :: "bool" where
@@ -243,15 +245,15 @@ abbreviation coinChange_safety_wit_11 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) (replace_Znth j (1::int) dp_l :: (int list)))
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''coin'') # INT |-> coin)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (replace_Znth j (1::int) dp_l :: (int list)))
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''coin'') # INT |-> coin)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_12 :: "bool" where
@@ -270,15 +272,15 @@ abbreviation coinChange_safety_wit_12 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) (replace_Znth j (1::int) dp_l :: (int list)))
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''coin'') # INT |-> coin)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (replace_Znth j (1::int) dp_l :: (int list)))
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''coin'') # INT |-> coin)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_13 :: "bool" where
@@ -297,15 +299,15 @@ abbreviation coinChange_safety_wit_13 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''coin'') # INT |-> coin)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''coin'') # INT |-> coin)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_14 :: "bool" where
@@ -324,15 +326,15 @@ abbreviation coinChange_safety_wit_14 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''coin'') # INT |-> coin)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''coin'') # INT |-> coin)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_15 :: "bool" where
@@ -350,13 +352,13 @@ abbreviation coinChange_safety_wit_15 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_16 :: "bool" where
@@ -374,13 +376,13 @@ abbreviation coinChange_safety_wit_16 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_17 :: "bool" where
@@ -396,12 +398,12 @@ abbreviation coinChange_safety_wit_17 :: "bool" where
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpReachableTable (sublist (0::int) i coins_l :: (int list)) dp_l (amount + 1)) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_18 :: "bool" where
@@ -417,12 +419,12 @@ abbreviation coinChange_safety_wit_18 :: "bool" where
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpReachableTable (sublist (0::int) i coins_l :: (int list)) dp_l (amount + 1)) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''i'') # INT |-> i)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_19 :: "bool" where
@@ -432,13 +434,13 @@ abbreviation coinChange_safety_wit_19 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''res'') # INT |-> res)
+      ((  ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_20 :: "bool" where
@@ -449,13 +451,13 @@ abbreviation coinChange_safety_wit_20 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''res'') # INT |-> res)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_21 :: "bool" where
@@ -467,13 +469,13 @@ abbreviation coinChange_safety_wit_21 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''res'') # INT |-> res)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((res - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((res - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (res - 1))\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_safety_wit_22 :: "bool" where
@@ -485,13 +487,13 @@ abbreviation coinChange_safety_wit_22 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (&(''coins'') # PTR |-> coins)
-  ** (&(''coinsSize'') # INT |-> coinsSize)
-  ** (&(''amount'') # INT |-> amount)
-  ** (&(''res'') # INT |-> res)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''coins'') # PTR |-> coins)
+  ** ((cenv_variable_address qcp_selected_env ''coinsSize'') # INT |-> coinsSize)
+  ** ((cenv_variable_address qcp_selected_env ''amount'') # INT |-> amount)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_entail_wit_1 :: "bool" where
@@ -504,8 +506,8 @@ abbreviation coinChange_entail_wit_1 :: "bool" where
       (amount <= 100000) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (Forall ((>=) INT_MAX :: (int => bool)) coins_l) \<longrightarrow>
-      ((  ((&(''dp'') + (0 * sizeof(INT))) # INT |-> 1)
-  ** (IntArray.undef_seg &(''dp'') (1::int) (100001::int))
+      ((  (((cenv_variable_address qcp_selected_env ''dp'') + (0 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> 1)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (1::int) (100001::int))
   ** (IntArray.full coins coinsSize coins_l)) |-- (  EX dp_l::(int list).
   \<lceil>(0 <= coinsSize)\<rceil>\<^sub>p &&
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
@@ -515,9 +517,9 @@ abbreviation coinChange_entail_wit_1 :: "bool" where
   \<lceil>(Forall ((<=) (1::int) :: (int => bool)) coins_l)\<rceil>\<^sub>p &&
   \<lceil>(DpPrefixZeroed dp_l (1::int))\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.seg &(''dp'') (0::int) (1::int) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (1::int) (amount + 1))
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (1::int) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (1::int) (amount + 1))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (coinsSize::int) (amount::int).
       ((1 <= INT_MAX) \<longrightarrow>
@@ -528,7 +530,7 @@ abbreviation coinChange_entail_wit_1 :: "bool" where
       (amount <= 100000) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (Forall ((>=) INT_MAX :: (int => bool)) coins_l) \<longrightarrow>
-      ((  ((&(''dp'') + (0 * sizeof(INT))) # INT |-> 1)) |-- (  EX dp_l::(int list).
+      ((  (((cenv_variable_address qcp_selected_env ''dp'') + (0 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> 1)) |-- (  EX dp_l::(int list).
   \<lceil>(0 <= coinsSize)\<rceil>\<^sub>p &&
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
@@ -536,7 +538,7 @@ abbreviation coinChange_entail_wit_1 :: "bool" where
   \<lceil>(1 <= (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (1::int) :: (int => bool)) coins_l)\<rceil>\<^sub>p &&
   \<lceil>(DpPrefixZeroed dp_l (1::int))\<rceil>\<^sub>p
-  &&  (IntArray.seg &(''dp'') (0::int) (1::int) dp_l))))))"
+  &&  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (1::int) dp_l))))))"
 
 abbreviation coinChange_entail_wit_2 :: "bool" where
   "coinChange_entail_wit_2 \<equiv>
@@ -550,10 +552,10 @@ abbreviation coinChange_entail_wit_2 :: "bool" where
       (j <= (amount + 1)) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpPrefixZeroed dp_l j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (j + 1) (dp_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (j + 1) (amount + 1))
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (j + 1) (dp_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (j + 1) (amount + 1))
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(0 <= coinsSize)\<rceil>\<^sub>p &&
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
@@ -562,9 +564,9 @@ abbreviation coinChange_entail_wit_2 :: "bool" where
   \<lceil>(Forall ((<=) (1::int) :: (int => bool)) coins_l)\<rceil>\<^sub>p &&
   \<lceil>(DpPrefixZeroed dp_l_2 (j + 1))\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.seg &(''dp'') (0::int) (j + 1) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') (j + 1) (amount + 1))
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (j + 1) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (j + 1) (amount + 1))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (coinsSize::int) (amount::int) (dp_l::(int list)) (j::int).
       ((j <= amount) \<longrightarrow>
@@ -604,9 +606,9 @@ abbreviation coinChange_entail_wit_3 :: "bool" where
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpPrefixZeroed dp_l j) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.seg &(''dp'') (0::int) j dp_l)
-  ** (IntArray.undef_seg &(''dp'') j (amount + 1))
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) j dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') j (amount + 1))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= amount)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
@@ -615,8 +617,8 @@ abbreviation coinChange_entail_wit_3 :: "bool" where
   \<lceil>(Forall ((<=) (1::int) :: (int => bool)) coins_l)\<rceil>\<^sub>p &&
   \<lceil>(DpReachableTable (sublist (0::int) (0::int) coins_l :: (int list)) dp_l_2 (amount + 1))\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (coinsSize::int) (amount::int) (dp_l::(int list)) (j::int).
       ((j > amount) \<longrightarrow>
@@ -657,8 +659,8 @@ abbreviation coinChange_entail_wit_4 :: "bool" where
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpReachableTable (sublist (0::int) i coins_l :: (int list)) dp_l (amount + 1)) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
@@ -671,8 +673,8 @@ abbreviation coinChange_entail_wit_4 :: "bool" where
   \<lceil>((Znth i coins_l 0) <= (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) (Znth i coins_l 0) dp_l_2 (Znth i coins_l 0) amount)\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (coinsSize::int) (amount::int) (dp_l::(int list)) (i::int).
       (((Znth i coins_l 0) <= amount) \<longrightarrow>
@@ -733,9 +735,9 @@ abbreviation coinChange_entail_wit_5_1 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) (replace_Znth j (1::int) dp_l :: (int list)))
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (replace_Znth j (1::int) dp_l :: (int list)))
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
@@ -748,8 +750,8 @@ abbreviation coinChange_entail_wit_5_1 :: "bool" where
   \<lceil>((j + 1) <= (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l_2 (j + 1) amount)\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (coinsSize::int) (amount::int) (dp_l::(int list)) (i::int) (coin::int) (j::int).
       (((Znth (j - coin) dp_l 0) ~= 0) \<longrightarrow>
@@ -803,9 +805,9 @@ abbreviation coinChange_entail_wit_5_2 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
@@ -818,8 +820,8 @@ abbreviation coinChange_entail_wit_5_2 :: "bool" where
   \<lceil>((j + 1) <= (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l_2 (j + 1) amount)\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (coinsSize::int) (amount::int) (dp_l::(int list)) (i::int) (coin::int) (j::int).
       (((Znth (j - coin) dp_l 0) = 0) \<longrightarrow>
@@ -873,8 +875,8 @@ abbreviation coinChange_entail_wit_6_1 :: "bool" where
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= amount)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
@@ -883,8 +885,8 @@ abbreviation coinChange_entail_wit_6_1 :: "bool" where
   \<lceil>(Forall ((<=) (1::int) :: (int => bool)) coins_l)\<rceil>\<^sub>p &&
   \<lceil>(DpReachableTable (sublist (0::int) (i + 1) coins_l :: (int list)) dp_l_2 (amount + 1))\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (coinsSize::int) (amount::int) (dp_l::(int list)) (i::int) (coin::int) (j::int).
       ((j > amount) \<longrightarrow>
@@ -933,8 +935,8 @@ abbreviation coinChange_entail_wit_6_2 :: "bool" where
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpReachableTable (sublist (0::int) i coins_l :: (int list)) dp_l (amount + 1)) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= amount)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
@@ -943,8 +945,8 @@ abbreviation coinChange_entail_wit_6_2 :: "bool" where
   \<lceil>(Forall ((<=) (1::int) :: (int => bool)) coins_l)\<rceil>\<^sub>p &&
   \<lceil>(DpReachableTable (sublist (0::int) (i + 1) coins_l :: (int list)) dp_l_2 (amount + 1))\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (coinsSize::int) (amount::int) (dp_l::(int list)) (i::int).
       (((Znth i coins_l 0) > amount) \<longrightarrow>
@@ -986,15 +988,15 @@ abbreviation coinChange_entail_wit_7 :: "bool" where
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpReachableTable (sublist (0::int) i coins_l :: (int list)) dp_l (amount + 1)) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(0 <= amount)\<rceil>\<^sub>p &&
   \<lceil>(amount <= amount)\<rceil>\<^sub>p &&
   \<lceil>(DpReachableTable coins_l dp_l_2 (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(NoReachableAbove coins_l amount amount)\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (coinsSize::int) (amount::int) (dp_l::(int list)) (i::int).
       ((i >= coinsSize) \<longrightarrow>
@@ -1045,16 +1047,16 @@ abbreviation coinChange_entail_wit_8 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(0 <= (res - 1))\<rceil>\<^sub>p &&
   \<lceil>((res - 1) <= amount)\<rceil>\<^sub>p &&
   \<lceil>(DpReachableTable coins_l dp_l_2 (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(NoReachableAbove coins_l amount (res - 1))\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (amount::int) (dp_l::(int list)) (res::int).
       (((Znth res dp_l 0) = 0) \<longrightarrow>
@@ -1087,10 +1089,10 @@ abbreviation coinChange_entail_wit_9_1 :: "bool" where
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_full &(''dp'') (100001::int))))))) \<or>
+  ** (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (amount::int) (dp_l::(int list)) (res::int).
       ((res <= 0) \<longrightarrow>
@@ -1098,9 +1100,9 @@ abbreviation coinChange_entail_wit_9_1 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p
-  &&  (IntArray.undef_full &(''dp'') (100001::int)))))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p
+  &&  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (100001::int)))))))"
 
 abbreviation coinChange_entail_wit_9_1_split_goal_1 :: "bool" where
   "coinChange_entail_wit_9_1_split_goal_1 \<equiv>
@@ -1110,8 +1112,8 @@ abbreviation coinChange_entail_wit_9_1_split_goal_1 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_entail_wit_9_1_split_goal_spatial :: "bool" where
   "coinChange_entail_wit_9_1_split_goal_spatial \<equiv>
@@ -1121,8 +1123,8 @@ abbreviation coinChange_entail_wit_9_1_split_goal_spatial :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  (IntArray.undef_full &(''dp'') (100001::int))))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (100001::int))))))"
 
 abbreviation coinChange_entail_wit_9_2 :: "bool" where
   "coinChange_entail_wit_9_2 \<equiv>
@@ -1134,11 +1136,11 @@ abbreviation coinChange_entail_wit_9_2 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p
   &&  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_full &(''dp'') (100001::int))))))) \<or>
+  ** (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (100001::int))))))) \<or>
 (
 (\<forall> (coins_l::(int list)) (amount::int) (dp_l::(int list)) (res::int).
       (((Znth res dp_l 0) ~= 0) \<longrightarrow>
@@ -1147,9 +1149,9 @@ abbreviation coinChange_entail_wit_9_2 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p
-  &&  (IntArray.undef_full &(''dp'') (100001::int)))))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p
+  &&  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (100001::int)))))))"
 
 abbreviation coinChange_entail_wit_9_2_split_goal_1 :: "bool" where
   "coinChange_entail_wit_9_2_split_goal_1 \<equiv>
@@ -1160,8 +1162,8 @@ abbreviation coinChange_entail_wit_9_2_split_goal_1 :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(MaxReachableAmount coins_l amount res)\<rceil>\<^sub>p))))"
 
 abbreviation coinChange_entail_wit_9_2_split_goal_spatial :: "bool" where
   "coinChange_entail_wit_9_2_split_goal_spatial \<equiv>
@@ -1172,8 +1174,8 @@ abbreviation coinChange_entail_wit_9_2_split_goal_spatial :: "bool" where
       (res <= amount) \<longrightarrow>
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  (IntArray.undef_full &(''dp'') (100001::int))))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (100001::int))))))"
 
 abbreviation coinChange_return_wit_1 :: "bool" where
   "coinChange_return_wit_1 \<equiv>
@@ -1191,15 +1193,15 @@ abbreviation coinChange_partial_solve_wit_1 :: "bool" where
       (amount <= 100000) \<longrightarrow>
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (Forall ((>=) INT_MAX :: (int => bool)) coins_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''dp'') (100001::int))
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (100001::int))
   ** (IntArray.full coins coinsSize coins_l)) |-- (  \<lceil>(0 <= coinsSize)\<rceil>\<^sub>p &&
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= amount)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (1::int) :: (int => bool)) coins_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) INT_MAX :: (int => bool)) coins_l)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (0 * sizeof(INT))) # INT |->_)
-  ** (IntArray.undef_seg &(''dp'') (1::int) (100001::int))
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (0 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (1::int) (100001::int))
   ** (IntArray.full coins coinsSize coins_l)))))"
 
 abbreviation coinChange_partial_solve_wit_2 :: "bool" where
@@ -1214,9 +1216,9 @@ abbreviation coinChange_partial_solve_wit_2 :: "bool" where
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpPrefixZeroed dp_l j) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.seg &(''dp'') (0::int) j dp_l)
-  ** (IntArray.undef_seg &(''dp'') j (amount + 1))
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(j <= amount)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) j dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') j (amount + 1))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(j <= amount)\<rceil>\<^sub>p &&
   \<lceil>(0 <= coinsSize)\<rceil>\<^sub>p &&
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
@@ -1224,11 +1226,11 @@ abbreviation coinChange_partial_solve_wit_2 :: "bool" where
   \<lceil>(j <= (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (1::int) :: (int => bool)) coins_l)\<rceil>\<^sub>p &&
   \<lceil>(DpPrefixZeroed dp_l j)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (j * sizeof(INT))) # INT |->_)
-  ** (IntArray.undef_seg &(''dp'') (j + 1) (amount + 1))
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (j * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (j + 1) (amount + 1))
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.seg &(''dp'') (0::int) j dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))"
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) j dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))"
 
 abbreviation coinChange_partial_solve_wit_3 :: "bool" where
   "coinChange_partial_solve_wit_3 \<equiv>
@@ -1242,8 +1244,8 @@ abbreviation coinChange_partial_solve_wit_3 :: "bool" where
       (Forall ((<=) (1::int) :: (int => bool)) coins_l) \<longrightarrow>
       (DpReachableTable (sublist (0::int) i coins_l :: (int list)) dp_l (amount + 1)) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(i < coinsSize)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(i < coinsSize)\<rceil>\<^sub>p &&
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= amount)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
@@ -1251,10 +1253,10 @@ abbreviation coinChange_partial_solve_wit_3 :: "bool" where
   \<lceil>(i <= coinsSize)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (1::int) :: (int => bool)) coins_l)\<rceil>\<^sub>p &&
   \<lceil>(DpReachableTable (sublist (0::int) i coins_l :: (int list)) dp_l (amount + 1))\<rceil>\<^sub>p
-  &&  ((coins + (i * sizeof(INT))) # INT |-> (Znth i coins_l 0))
+  &&  ((coins + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i coins_l 0))
   ** (IntArray.missing_i coins i (0::int) coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))"
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))"
 
 abbreviation coinChange_partial_solve_wit_4 :: "bool" where
   "coinChange_partial_solve_wit_4 \<equiv>
@@ -1272,8 +1274,8 @@ abbreviation coinChange_partial_solve_wit_4 :: "bool" where
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(j <= amount)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(j <= amount)\<rceil>\<^sub>p &&
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
@@ -1285,10 +1287,10 @@ abbreviation coinChange_partial_solve_wit_4 :: "bool" where
   \<lceil>(coin <= j)\<rceil>\<^sub>p &&
   \<lceil>(j <= (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + ((j - coin) * sizeof(INT))) # INT |-> (Znth (j - coin) dp_l 0))
-  ** (IntArray.missing_i &(''dp'') (j - coin) (0::int) (amount + 1) dp_l)
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + ((j - coin) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (j - coin) dp_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''dp'') (j - coin) (0::int) (amount + 1) dp_l)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))"
 
 abbreviation coinChange_partial_solve_wit_5 :: "bool" where
   "coinChange_partial_solve_wit_5 \<equiv>
@@ -1306,9 +1308,9 @@ abbreviation coinChange_partial_solve_wit_5 :: "bool" where
       (coin <= j) \<longrightarrow>
       (j <= (amount + 1)) \<longrightarrow>
       (DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') (amount + 1) dp_l)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((Znth (j - coin) dp_l 0) ~= 0)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>((Znth (j - coin) dp_l 0) ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(j <= amount)\<rceil>\<^sub>p &&
   \<lceil>(coinsSize <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(amount <= 100000)\<rceil>\<^sub>p &&
@@ -1321,10 +1323,10 @@ abbreviation coinChange_partial_solve_wit_5 :: "bool" where
   \<lceil>(coin <= j)\<rceil>\<^sub>p &&
   \<lceil>(j <= (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(DpCoinInnerProgress (sublist (0::int) i coins_l :: (int list)) coin dp_l j amount)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (j * sizeof(INT))) # INT |->_)
-  ** (IntArray.missing_i &(''dp'') j (0::int) (amount + 1) dp_l)
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (j * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''dp'') j (0::int) (amount + 1) dp_l)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))"
 
 abbreviation coinChange_partial_solve_wit_6 :: "bool" where
   "coinChange_partial_solve_wit_6 \<equiv>
@@ -1335,16 +1337,16 @@ abbreviation coinChange_partial_solve_wit_6 :: "bool" where
       (DpReachableTable coins_l dp_l (amount + 1)) \<longrightarrow>
       (NoReachableAbove coins_l amount res) \<longrightarrow>
       ((  (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.full &(''dp'') (amount + 1) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(res > 0)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))) |-- (  \<lceil>(res > 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= res)\<rceil>\<^sub>p &&
   \<lceil>(res <= amount)\<rceil>\<^sub>p &&
   \<lceil>(DpReachableTable coins_l dp_l (amount + 1))\<rceil>\<^sub>p &&
   \<lceil>(NoReachableAbove coins_l amount res)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (res * sizeof(INT))) # INT |-> (Znth res dp_l 0))
-  ** (IntArray.missing_i &(''dp'') res (0::int) (amount + 1) dp_l)
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (res * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth res dp_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''dp'') res (0::int) (amount + 1) dp_l)
   ** (IntArray.full coins coinsSize coins_l)
-  ** (IntArray.undef_seg &(''dp'') (amount + 1) (100001::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (amount + 1) (100001::int))))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["IntArray.missing_i", "MaxReachableAmount", "INT_MIN", "NoReachableAbove", "DpReachableTable", "replace_Znth", "sublist", "DpCoinInnerProgress", "IntArray.seg", "DpPrefixZeroed", "IntArray.undef_seg", "IntArray.full", "IntArray.undef_full", "INT_MAX", "(>=)", "(<=)", "List.list_all"]\<close>
 

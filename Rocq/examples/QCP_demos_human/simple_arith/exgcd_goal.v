@@ -1,94 +1,9 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human.simple_arith Require Import exgcd_c_program.
+From SimpleC.EE.QCP_demos_human.simple_arith Require Import exgcd_c_program_spec.
+Import exgcd_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
-Local Open Scope sac.
-
-Module Specs.
-Module exgcd.
-Definition Proof : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32;  * i32;  * i32], i32)%ctype
-  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) =>
-  (“ (INT_MIN < a) ”
-  &&  “ (a <= INT_MAX) ”
-  &&  “ (INT_MIN < b) ”
-  &&  “ (b <= INT_MAX) ”
-  &&  ((x) # Int  |->_)
-  **  ((y) # Int  |->_)))
-  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) retval =>
-(orp
-  (EX (x_v: Z)  (y_v: Z) ,
-  “ (retval = (Zgcd (a) (b))) ”
-  &&  “ (((a * x_v ) + (b * y_v ) ) = (Zgcd (a) (b))) ”
-  &&  “ (b = 0) ”
-  &&  “ ((Zabs (x_v)) <= 1) ”
-  &&  “ (y_v = 0) ”
-  &&  ((x) # Int  |-> x_v)
-  **  ((y) # Int  |-> y_v))
-(orp
-  (EX (x_v_2: Z)  (y_v_2: Z) ,
-  “ (retval = (Zgcd (a) (b))) ”
-  &&  “ (((a * x_v_2 ) + (b * y_v_2 ) ) = (Zgcd (a) (b))) ”
-  &&  “ (b <> 0) ”
-  &&  “ ((a % ( b ) ) = 0) ”
-  &&  “ (x_v_2 = 0) ”
-  &&  “ ((Zabs (y_v_2)) <= 1) ”
-  &&  ((x) # Int  |-> x_v_2)
-  **  ((y) # Int  |-> y_v_2))
-  (EX (x_v_3: Z)  (y_v_3: Z) ,
-  “ (retval = (Zgcd (a) (b))) ”
-  &&  “ (((a * x_v_3 ) + (b * y_v_3 ) ) = (Zgcd (a) (b))) ”
-  &&  “ (b <> 0) ”
-  &&  “ ((a % ( b ) ) <> 0) ”
-  &&  “ ((Zabs (x_v_3)) <= ((Zabs (b)) ÷ (Zgcd (a) (b)) )) ”
-  &&  “ ((Zabs (y_v_3)) <= ((Zabs (a)) ÷ (Zgcd (a) (b)) )) ”
-  &&  ((x) # Int  |-> x_v_3)
-  **  ((y) # Int  |-> y_v_3)))))
-  F.
-Definition Inter : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32;  * i32;  * i32], i32)%ctype
-  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) =>
-  (“ (INT_MIN < a) ”
-  &&  “ (a <= INT_MAX) ”
-  &&  “ (INT_MIN < b) ”
-  &&  “ (b <= INT_MAX) ”
-  &&  ((x) # Int  |->_)
-  **  ((y) # Int  |->_)))
-  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) retval =>
-  (EX (x_v: Z)  (y_v: Z) ,
-  “ (retval = (Zgcd (a) (b))) ”
-  &&  “ (((a * x_v ) + (b * y_v ) ) = (Zgcd (a) (b))) ”
-  &&  ((x) # Int  |-> x_v)
-  **  ((y) # Int  |-> y_v)))
-  F.
-End exgcd.
-Module abs.
-Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32], i32)%ctype
-  (fun x =>
-  (“ (INT_MIN < x) ”
-  &&  “ (x <= INT_MAX) ”
-  &&  emp))
-  (fun x retval =>
-  (“ (retval = (Zabs (x))) ”
-  &&  emp))
-  F.
-End abs.
-End Specs.
-
-Module FnPtrSpec.
-Module exgcd.
-Definition Proof : Assertion :=
-  func_ptr_spec ( &( "exgcd" ) ) Specs.exgcd.Proof.
-Definition Inter : Assertion :=
-  func_ptr_spec ( &( "exgcd" ) ) Specs.exgcd.Inter.
-End exgcd.
-Module abs.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "abs" ) ) Specs.abs.default.
-End abs.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function exgcd -----*)
 
@@ -902,68 +817,6 @@ forall (a: Z) (b: Z) (x: Z) (y: Z)  (PreH1 : (b <> 0)) (PreH2 : (INT_MIN < a)) (
 .
 
 Definition exgcd_partial_solve_wit_4 := exgcd_partial_solve_wit_4_pure -> exgcd_partial_solve_wit_4_aux.
-
-(* Shallow FunAssertion specs for exgcd. *)
-Definition exgcd_sig : FuncSig := ([i32; i32;  * i32;  * i32], i32)%ctype.
-
-Definition exgcd_Proof : naive_C_Rules.Spec exgcd_sig :=
-  fun F =>
-HoareFun ([i32; i32;  * i32;  * i32], i32)%ctype
-  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) =>
-  (“ (INT_MIN < a) ”
-  &&  “ (a <= INT_MAX) ”
-  &&  “ (INT_MIN < b) ”
-  &&  “ (b <= INT_MAX) ”
-  &&  ((x) # Int  |->_)
-  **  ((y) # Int  |->_)))
-  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) retval =>
-(orp
-  (EX (x_v: Z)  (y_v: Z) ,
-  “ (retval = (Zgcd (a) (b))) ”
-  &&  “ (((a * x_v ) + (b * y_v ) ) = (Zgcd (a) (b))) ”
-  &&  “ (b = 0) ”
-  &&  “ ((Zabs (x_v)) <= 1) ”
-  &&  “ (y_v = 0) ”
-  &&  ((x) # Int  |-> x_v)
-  **  ((y) # Int  |-> y_v))
-(orp
-  (EX (x_v_2: Z)  (y_v_2: Z) ,
-  “ (retval = (Zgcd (a) (b))) ”
-  &&  “ (((a * x_v_2 ) + (b * y_v_2 ) ) = (Zgcd (a) (b))) ”
-  &&  “ (b <> 0) ”
-  &&  “ ((a % ( b ) ) = 0) ”
-  &&  “ (x_v_2 = 0) ”
-  &&  “ ((Zabs (y_v_2)) <= 1) ”
-  &&  ((x) # Int  |-> x_v_2)
-  **  ((y) # Int  |-> y_v_2))
-  (EX (x_v_3: Z)  (y_v_3: Z) ,
-  “ (retval = (Zgcd (a) (b))) ”
-  &&  “ (((a * x_v_3 ) + (b * y_v_3 ) ) = (Zgcd (a) (b))) ”
-  &&  “ (b <> 0) ”
-  &&  “ ((a % ( b ) ) <> 0) ”
-  &&  “ ((Zabs (x_v_3)) <= ((Zabs (b)) ÷ (Zgcd (a) (b)) )) ”
-  &&  “ ((Zabs (y_v_3)) <= ((Zabs (a)) ÷ (Zgcd (a) (b)) )) ”
-  &&  ((x) # Int  |-> x_v_3)
-  **  ((y) # Int  |-> y_v_3)))))
-  F.
-
-Definition exgcd_Inter : naive_C_Rules.Spec exgcd_sig :=
-  fun F =>
-HoareFun ([i32; i32;  * i32;  * i32], i32)%ctype
-  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) =>
-  (“ (INT_MIN < a) ”
-  &&  “ (a <= INT_MAX) ”
-  &&  “ (INT_MIN < b) ”
-  &&  “ (b <= INT_MAX) ”
-  &&  ((x) # Int  |->_)
-  **  ((y) # Int  |->_)))
-  (fun '((_ as a), ((_ as b), ((_ as x), (_ as y)))) retval =>
-  (EX (x_v: Z)  (y_v: Z) ,
-  “ (retval = (Zgcd (a) (b))) ”
-  &&  “ (((a * x_v ) + (b * y_v ) ) = (Zgcd (a) (b))) ”
-  &&  ((x) # Int  |-> x_v)
-  **  ((y) # Int  |-> y_v)))
-  F.
 
 Definition exgcd_Proof_entail_Inter :=
 forall (a: Z) (b: Z) (x: Z) (y: Z) ,

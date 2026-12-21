@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P046_1243B2_character_swap_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P046_1243B2_character_swap_c_program.
+#[local] Existing Instance P046_1243B2_character_swap_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P046_1243B2_character_swap_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P046_1243B2_character_swap_lib.

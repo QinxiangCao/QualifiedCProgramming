@@ -1,8 +1,17 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.minisat.vec_qcp_lib.
 Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_lib.
-Local Open Scope sac.
+Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_lib.
+Module Export StrategyPredicates := solver_qcp_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition solver_qcp_strategy72 :=
   forall (index : Z) (hi : Z) (cursor : Z) (base : Z) (arr : (@list Z)),
@@ -236,7 +245,7 @@ Definition solver_qcp_strategy75 :=
     TT &&
     emp **
     ((solver_cancel_root_frame s level M wl)) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") (ms_root_level M)))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) (ms_root_level M)))
     |--
     (
     TT &&
@@ -447,12 +456,12 @@ Definition solver_qcp_strategy16 :=
   forall (y : Z) (s : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y))
     ) ** (
     ALL (qtail : Z) (cap : Z) (trail : (@list Z)) (levels : (@list Z)) (assigns : (@list Z)) (n : Z) (reasons : (@list Z)) (trl : Z) (rsn : Z) (lvl : Z) (asg : Z) (lim : (@list Z)),
       TT &&
@@ -466,11 +475,11 @@ Definition solver_qcp_strategy16 :=
       (“ (0 <= qtail) ”) &&
       (“ (qtail <= cap) ”) &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") qtail)) **
-      ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") asg)) **
-      ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") lvl)) **
-      ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") rsn)) **
-      ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") trl)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) qtail)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) asg)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) lvl)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) rsn)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) trl)) **
       ((CharArray.seg asg 0 n assigns)) **
       ((solver_char_tail asg n cap)) **
       ((IntArray.seg lvl 0 n levels)) **
@@ -479,7 +488,7 @@ Definition solver_qcp_strategy16 :=
       ((solver_ptr_tail rsn n cap)) **
       ((IntArray.seg trl 0 qtail trail)) **
       ((solver_int_tail trl qtail cap)) **
-      ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") lim)) -*
+      ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) lim)) -*
       TT &&
       emp **
       ((enqueue_state_at s asg lvl n cap qtail assigns levels reasons trail lim))
@@ -533,32 +542,32 @@ Definition solver_qcp_strategy33 :=
     (
     TT &&
     emp **
-    ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "clauses") l))
+    ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) l))
     ) ** (
     ALL (p : Z) (w : (@list Z)),
       TT &&
       emp **
-      ((Vecp.rep_ptr &( ((s)) # "solver_t" ->ₛ "clauses") p w) || (Vecp.rep &( ((s)) # "solver_t" ->ₛ "clauses") w)) -*
+      ((Vecp.rep_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) p w) || (Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) w)) -*
       TT &&
       emp **
-      ((Vecp.rep_ptr &( ((s)) # "solver_t" ->ₛ "clauses") p w) || (Vecp.rep &( ((s)) # "solver_t" ->ₛ "clauses") w))
+      ((Vecp.rep_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) p w) || (Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) w))
       ).
 
 Definition solver_qcp_strategy34 :=
   forall (s : Z) (w : (@list Z)) (p : Z),
     TT &&
     emp **
-    ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "clauses") w) || (Vecp.rep_ptr &( ((s)) # "solver_t" ->ₛ "clauses") p w))
+    ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) w) || (Vecp.rep_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) p w))
     |--
     (
     TT &&
     emp **
-    ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "clauses") w) || (Vecp.rep_ptr &( ((s)) # "solver_t" ->ₛ "clauses") p w))
+    ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) w) || (Vecp.rep_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) p w))
     ) ** (
     ALL (l : (@list Z)),
       TT &&
       emp **
-      ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "clauses") l)) -*
+      ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) l)) -*
       TT &&
       emp **
       ((solver_clauses_rep s l))
@@ -573,8 +582,8 @@ Definition solver_qcp_strategy43 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") (ms_root_level M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") (mt_lim (ms_core M))))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) (ms_root_level M))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) (mt_lim (ms_core M))))
     ) ** (
     TT &&
     emp -*
@@ -588,8 +597,8 @@ Definition solver_qcp_strategy44 :=
     TT &&
     emp **
     ((solver_search_root_frame_at s M lvl wl)) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") (ms_root_level M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") (mt_lim (ms_core M))))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) (ms_root_level M))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) (mt_lim (ms_core M))))
     |--
     (
     TT &&
@@ -611,9 +620,9 @@ Definition solver_qcp_strategy45 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") (ms_root_level M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") (mt_lim (ms_core M)))) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") lvl)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) (ms_root_level M))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) (mt_lim (ms_core M)))) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) lvl)) **
     ((IntArray.seg lvl 0 (ms_size M) (mt_levels (ms_core M)))) **
     ((solver_int_tail lvl (ms_size M) (ms_cap M)))
     ) ** (
@@ -629,9 +638,9 @@ Definition solver_qcp_strategy46 :=
     TT &&
     emp **
     ((solver_search_root_payload s M wl)) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") (ms_root_level M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") (mt_lim (ms_core M)))) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") lvl)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) (ms_root_level M))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) (mt_lim (ms_core M)))) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) lvl)) **
     ((IntArray.seg lvl 0 (ms_size M) (mt_levels (ms_core M)))) **
     ((solver_int_tail lvl (ms_size M) (ms_cap M)))
     |--
@@ -655,8 +664,8 @@ Definition solver_qcp_strategy47 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") (ms_root_level M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") (mt_lim (ms_core M))))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) (ms_root_level M))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) (mt_lim (ms_core M))))
     ) ** (
     TT &&
     emp -*
@@ -674,9 +683,9 @@ Definition solver_qcp_strategy48 :=
     (
     TT &&
     emp **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "conflicts") (stats_conflicts (ms_stats M)))) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") (ms_root_level M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") (mt_lim (ms_core M))))
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "conflicts"))) (stats_conflicts (ms_stats M)))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) (ms_root_level M))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) (mt_lim (ms_core M))))
     ) ** (
     TT &&
     emp -*
@@ -694,12 +703,12 @@ Definition solver_qcp_strategy49 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") (ms_size M))) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") asg)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) (ms_size M))) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) asg)) **
     ((CharArray.seg asg 0 (ms_size M) (mt_assigns (ms_core M)))) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") lvl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) lvl)) **
     ((IntArray.seg lvl 0 (ms_size M) (mt_levels (ms_core M)))) **
-    ((poly_store FET_double &( ((s)) # "solver_t" ->ₛ "progress_estimate") (ms_progress M)))
+    ((poly_store FET_double (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "progress_estimate"))) (ms_progress M)))
     ) ** (
     TT &&
     emp -*
@@ -717,10 +726,10 @@ Definition solver_qcp_strategy50 :=
     (
     TT &&
     emp **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "starts") (stats_starts (ms_stats M)))) **
-    ((poly_store FET_double &( ((s)) # "solver_t" ->ₛ "var_decay") (ms_var_decay M))) **
-    ((poly_store FET_float &( ((s)) # "solver_t" ->ₛ "cla_decay") (ms_cla_decay M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "model") (ms_model M)))
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "starts"))) (stats_starts (ms_stats M)))) **
+    ((poly_store FET_double (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "var_decay"))) (ms_var_decay M))) **
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "cla_decay"))) (ms_cla_decay M))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "model"))) (ms_model M)))
     ) ** (
     TT &&
     emp -*
@@ -738,8 +747,8 @@ Definition solver_qcp_strategy51 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") (ms_qtail M))) **
-    ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "learnts") (db_words (ms_learnt M))))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) (ms_qtail M))) **
+    ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "learnts"))) (db_words (ms_learnt M))))
     ) ** (
     TT &&
     emp -*
@@ -753,8 +762,8 @@ Definition solver_qcp_strategy52 :=
     TT &&
     emp **
     ((solver_search_reducedb_frame_at s M lvl wl)) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") (ms_qtail M))) **
-    ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "learnts") (db_words (ms_learnt M))))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) (ms_qtail M))) **
+    ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "learnts"))) (db_words (ms_learnt M))))
     |--
     (
     TT &&
@@ -776,8 +785,8 @@ Definition solver_qcp_strategy53 :=
     (
     TT &&
     emp **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "max_literals") (stats_max_literals (ms_stats M)))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "tot_literals") (stats_tot_literals (ms_stats M))))
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "max_literals"))) (stats_max_literals (ms_stats M)))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "tot_literals"))) (stats_tot_literals (ms_stats M))))
     ) ** (
     TT &&
     emp -*
@@ -795,11 +804,11 @@ Definition solver_qcp_strategy54 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qhead") (mt_qhead (ms_core M)))) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "simpdb_assigns") (ms_simpdb_assigns M))) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "simpdb_props") (ms_simpdb_props M))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "clauses_literals") (stats_clauses_literals (ms_stats M)))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "learnts_literals") (stats_learnts_literals (ms_stats M))))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qhead"))) (mt_qhead (ms_core M)))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "simpdb_assigns"))) (ms_simpdb_assigns M))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "simpdb_props"))) (ms_simpdb_props M))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "clauses_literals"))) (stats_clauses_literals (ms_stats M)))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "learnts_literals"))) (stats_learnts_literals (ms_stats M))))
     ) ** (
     TT &&
     emp -*
@@ -818,11 +827,11 @@ Definition solver_qcp_strategy55 :=
       (
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") (ms_size M))) **
-      ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") values_ptr)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) (ms_size M))) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) values_ptr)) **
       ((CharArray.seg values_ptr 0 (ms_size M) (mt_assigns (ms_core M)))) **
       ((solver_char_tail values_ptr (ms_size M) (ms_cap M))) **
-      ((Veci.rep &( ((s)) # "solver_t" ->ₛ "model") (ms_model M)))
+      ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "model"))) (ms_model M)))
       ) ** (
       TT &&
       emp -*
@@ -837,10 +846,10 @@ Definition solver_qcp_strategy56 :=
     (“ (solver_shape M) ”) &&
     emp **
     ((solver_reason_levels_frame_at s M trl tgs wl)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") rsn)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) rsn)) **
     ((PtrArray.seg rsn 0 n (ms_reason_words M))) **
     ((solver_ptr_tail rsn n (ms_cap M))) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") lvl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) lvl)) **
     ((IntArray.seg lvl 0 n (mt_levels (ms_core M)))) **
     ((solver_int_tail lvl n (ms_cap M)))
     |--
@@ -864,15 +873,15 @@ Definition solver_qcp_strategy62 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") (ms_qtail M))) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "wlists") wl)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "activity") act)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") asg)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "orderpos") opos)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") rsn)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") lvl)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") trl)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "tags") tgs)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) (ms_qtail M))) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "wlists"))) wl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "activity"))) act)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) asg)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "orderpos"))) opos)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) rsn)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) lvl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) trl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "tags"))) tgs)) **
     ((DoubleArray.seg act 0 sz (ms_activity M))) **
     ((solver_double_tail act sz (ms_cap M))) **
     ((CharArray.seg asg 0 sz (mt_assigns (ms_core M)))) **
@@ -893,10 +902,10 @@ Definition solver_qcp_strategy62 :=
     ALL (y : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "wlists") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "activity") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "orderpos") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "tags") y)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "wlists"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "activity"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "orderpos"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "tags"))) y)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "wlists") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "activity") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "orderpos") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "tags") y))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "wlists"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "activity"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "orderpos"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "tags"))) y))
       ).
 
 Definition solver_qcp_strategy63 :=
@@ -908,36 +917,36 @@ Definition solver_qcp_strategy63 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") n)) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") (ms_qtail M))) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "activity") act)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "orderpos") opos)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") rsn)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") lvl)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") trl)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "tags") tgs)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) (ms_qtail M))) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "activity"))) act)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "orderpos"))) opos)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) rsn)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) lvl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) trl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "tags"))) tgs)) **
     ((DoubleArray.seg act 0 n (ms_activity M))) **
     ((IntArray.seg opos 0 n (ms_orderpos M))) **
     ((PtrArray.seg rsn 0 n (ms_reason_words M))) **
     ((IntArray.seg lvl 0 n (mt_levels (ms_core M)))) **
     ((IntArray.seg trl 0 (ms_qtail M) (mt_trail (ms_core M)))) **
     ((CharArray.seg tgs 0 n (ms_tags M))) **
-    ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "learnts") (db_words (ms_learnt M)))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "tagged") (ms_tagged M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "order") (ms_order M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") (mt_lim (ms_core M)))) **
-    ((poly_store FET_double &( ((s)) # "solver_t" ->ₛ "var_inc") (ms_var_inc M))) **
-    ((poly_store FET_float &( ((s)) # "solver_t" ->ₛ "cla_inc") (ms_cla_inc M))) **
+    ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "learnts"))) (db_words (ms_learnt M)))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "tagged"))) (ms_tagged M))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "order"))) (ms_order M))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) (mt_lim (ms_core M)))) **
+    ((poly_store FET_double (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "var_inc"))) (ms_var_inc M))) **
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "cla_inc"))) (ms_cla_inc M))) **
     ((solver_analyze_inert_at s M n act opos rsn lvl trl tgs)) **
     ((solver_analyze_frame s M wl))
     ) ** (
     ALL (dl : (@list fp64)) (yd : fp64) (yf : fp32) (hi : Z) (l : (@list Z)) (lo : Z) (y : Z) (i : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "activity") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "orderpos") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "tags") y) || (poly_store FET_double &( ((s)) # "solver_t" ->ₛ "var_inc") yd) || (poly_store FET_float &( ((s)) # "solver_t" ->ₛ "cla_inc") yf) || (Vecp.rep &( ((s)) # "solver_t" ->ₛ "learnts") l) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "tagged") l) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "order") l) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") l) || (DoubleArray.seg act lo hi dl) || (IntArray.seg opos lo hi l) || (PtrArray.seg rsn lo hi l) || (IntArray.seg lvl lo hi l) || (IntArray.seg trl lo hi l) || (CharArray.seg tgs lo hi l) || (poly_store FET_char (tgs + (i * sizeof(CHAR))) y) || (poly_store FET_int (lvl + (i * sizeof(INT))) y) || (poly_store FET_int (trl + (i * sizeof(INT))) y) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "activity"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "orderpos"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "tags"))) y) || (poly_store FET_double (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "var_inc"))) yd) || (poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "cla_inc"))) yf) || (Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "learnts"))) l) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "tagged"))) l) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "order"))) l) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) l) || (DoubleArray.seg act lo hi dl) || (IntArray.seg opos lo hi l) || (PtrArray.seg rsn lo hi l) || (IntArray.seg lvl lo hi l) || (IntArray.seg trl lo hi l) || (CharArray.seg tgs lo hi l) || (poly_store FET_char (tgs + (i * sizeof(CHAR))) y) || (poly_store FET_int (lvl + (i * sizeof(INT))) y) || (poly_store FET_int (trl + (i * sizeof(INT))) y) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "activity") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "orderpos") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "tags") y) || (poly_store FET_double &( ((s)) # "solver_t" ->ₛ "var_inc") yd) || (poly_store FET_float &( ((s)) # "solver_t" ->ₛ "cla_inc") yf) || (Vecp.rep &( ((s)) # "solver_t" ->ₛ "learnts") l) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "tagged") l) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "order") l) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") l) || (DoubleArray.seg act lo hi dl) || (IntArray.seg opos lo hi l) || (PtrArray.seg rsn lo hi l) || (IntArray.seg lvl lo hi l) || (IntArray.seg trl lo hi l) || (CharArray.seg tgs lo hi l) || (poly_store FET_char (tgs + (i * sizeof(CHAR))) y) || (poly_store FET_int (lvl + (i * sizeof(INT))) y) || (poly_store FET_int (trl + (i * sizeof(INT))) y) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "activity"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "orderpos"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "tags"))) y) || (poly_store FET_double (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "var_inc"))) yd) || (poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "cla_inc"))) yf) || (Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "learnts"))) l) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "tagged"))) l) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "order"))) l) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) l) || (DoubleArray.seg act lo hi dl) || (IntArray.seg opos lo hi l) || (PtrArray.seg rsn lo hi l) || (IntArray.seg lvl lo hi l) || (IntArray.seg trl lo hi l) || (CharArray.seg tgs lo hi l) || (poly_store FET_char (tgs + (i * sizeof(CHAR))) y) || (poly_store FET_int (lvl + (i * sizeof(INT))) y) || (poly_store FET_int (trl + (i * sizeof(INT))) y) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y))
       ).
 
 Definition solver_qcp_strategy64 :=
@@ -949,31 +958,31 @@ Definition solver_qcp_strategy64 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") (ms_size M))) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qhead") (mt_qhead (ms_core M)))) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") (ms_qtail M))) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "activity") act)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") asg)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "orderpos") opos)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") rsn)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") trl)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) (ms_size M))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qhead"))) (mt_qhead (ms_core M)))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) (ms_qtail M))) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "activity"))) act)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) asg)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "orderpos"))) opos)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) rsn)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) trl)) **
     ((DoubleArray.seg act 0 (ms_size M) (ms_activity M))) **
     ((CharArray.seg asg 0 (ms_size M) asg_l)) **
     ((IntArray.seg opos 0 (ms_size M) opos_l)) **
     ((PtrArray.seg rsn 0 (ms_size M) rsn_l)) **
     ((IntArray.seg trl 0 (ms_qtail M) (mt_trail (ms_core M)))) **
     ((solver_cancel_undef_tail M act asg opos rsn trl)) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "order") ord_l)) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") (mt_lim (ms_core M)))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "order"))) ord_l)) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) (mt_lim (ms_core M)))) **
     ((solver_cancel_frame s M wl))
     ) ** (
     ALL (lo : Z) (l : (@list Z)) (hi : Z) (dl : (@list fp64)) (y : Z) (i : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qhead") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "activity") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "orderpos") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "order") l) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") l) || (DoubleArray.seg act lo hi dl) || (CharArray.seg asg lo hi l) || (IntArray.seg opos lo hi l) || (PtrArray.seg rsn lo hi l) || (IntArray.seg trl lo hi l) || (poly_store FET_int (trl + (i * sizeof(INT))) y)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qhead"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "activity"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "orderpos"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "order"))) l) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) l) || (DoubleArray.seg act lo hi dl) || (CharArray.seg asg lo hi l) || (IntArray.seg opos lo hi l) || (PtrArray.seg rsn lo hi l) || (IntArray.seg trl lo hi l) || (poly_store FET_int (trl + (i * sizeof(INT))) y)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qhead") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "activity") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "orderpos") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "order") l) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") l) || (DoubleArray.seg act lo hi dl) || (CharArray.seg asg lo hi l) || (IntArray.seg opos lo hi l) || (PtrArray.seg rsn lo hi l) || (IntArray.seg trl lo hi l) || (poly_store FET_int (trl + (i * sizeof(INT))) y))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qhead"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "activity"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "orderpos"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "order"))) l) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) l) || (DoubleArray.seg act lo hi dl) || (CharArray.seg asg lo hi l) || (IntArray.seg opos lo hi l) || (PtrArray.seg rsn lo hi l) || (IntArray.seg trl lo hi l) || (poly_store FET_int (trl + (i * sizeof(INT))) y))
       ).
 
 Definition solver_qcp_strategy65 :=
@@ -985,31 +994,31 @@ Definition solver_qcp_strategy65 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") n)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") rsn)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) n)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) rsn)) **
     ((PtrArray.seg rsn 0 n reasons0)) **
     ((solver_ptr_tail rsn n cap)) **
     ((solver_wlists_handle s wl)) **
     ((wlists_rep wl n wm)) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "starts") (stats_starts stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "decisions") (stats_decisions stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "propagations") (stats_propagations stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "inspects") (stats_inspects stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "conflicts") (stats_conflicts stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "clauses") (stats_clauses stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "clauses_literals") (stats_clauses_literals stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "learnts") (stats_learnts stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "learnts_literals") (stats_learnts_literals stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "max_literals") (stats_max_literals stats0))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "tot_literals") (stats_tot_literals stats0)))
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "starts"))) (stats_starts stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "decisions"))) (stats_decisions stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "propagations"))) (stats_propagations stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "inspects"))) (stats_inspects stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "conflicts"))) (stats_conflicts stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "clauses"))) (stats_clauses stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "clauses_literals"))) (stats_clauses_literals stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "learnts"))) (stats_learnts stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "learnts_literals"))) (stats_learnts_literals stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "max_literals"))) (stats_max_literals stats0))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "tot_literals"))) (stats_tot_literals stats0)))
     ) ** (
     ALL (lo : Z) (hi : Z) (wn : Z) (wmd : (@list (@list Z))) (l : (@list Z)) (y : Z) (i : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "starts") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "decisions") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "propagations") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "inspects") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "conflicts") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "clauses") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "clauses_literals") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "learnts") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "learnts_literals") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "max_literals") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "tot_literals") y) || (wlists_rep wl wn wmd) || (PtrArray.seg rsn lo hi l) || (PtrArray.undef_seg rsn lo hi) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "starts"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "decisions"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "propagations"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "inspects"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "conflicts"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "clauses"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "clauses_literals"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "learnts"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "learnts_literals"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "max_literals"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "tot_literals"))) y) || (wlists_rep wl wn wmd) || (PtrArray.seg rsn lo hi l) || (PtrArray.undef_seg rsn lo hi) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "starts") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "decisions") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "propagations") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "inspects") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "conflicts") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "clauses") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "clauses_literals") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "learnts") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "learnts_literals") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "max_literals") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "tot_literals") y) || (wlists_rep wl wn wmd) || (PtrArray.seg rsn lo hi l) || (PtrArray.undef_seg rsn lo hi) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "starts"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "decisions"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "propagations"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "inspects"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "conflicts"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "clauses"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "clauses_literals"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "learnts"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "learnts_literals"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "max_literals"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "tot_literals"))) y) || (wlists_rep wl wn wmd) || (PtrArray.seg rsn lo hi l) || (PtrArray.undef_seg rsn lo hi) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y))
       ).
 
 Definition solver_qcp_strategy66 :=
@@ -1021,15 +1030,15 @@ Definition solver_qcp_strategy66 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qhead") (mt_qhead (ms_core M)))) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") (ms_qtail M))) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "simpdb_props") (ms_simpdb_props M))) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "wlists") wl)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") asg)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") rsn)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") lvl)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") trl)) **
-    ((poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "binary") (ms_binary M))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qhead"))) (mt_qhead (ms_core M)))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) (ms_qtail M))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "simpdb_props"))) (ms_simpdb_props M))) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "wlists"))) wl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) asg)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) rsn)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) lvl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) trl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "binary"))) (ms_binary M))) **
     ((CharArray.seg asg 0 (ms_size M) (mt_assigns (ms_core M)))) **
     ((solver_char_tail asg (ms_size M) (ms_cap M))) **
     ((PtrArray.seg rsn 0 (ms_size M) (ms_reason_words M))) **
@@ -1038,19 +1047,19 @@ Definition solver_qcp_strategy66 :=
     ((solver_int_tail lvl (ms_size M) (ms_cap M))) **
     ((IntArray.seg trl 0 (ms_qtail M) (mt_trail (ms_core M)))) **
     ((solver_int_tail trl (ms_qtail M) (ms_cap M))) **
-    ((Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") (mt_lim (ms_core M)))) **
+    ((Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) (mt_lim (ms_core M)))) **
     ((wlists_rep wl (ms_size M) (ms_wm M))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "propagations") (stats_propagations (ms_stats M)))) **
-    ((poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "inspects") (stats_inspects (ms_stats M)))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "propagations"))) (stats_propagations (ms_stats M)))) **
+    ((poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "inspects"))) (stats_inspects (ms_stats M)))) **
     ((solver_propagate_frame s M))
     ) ** (
     ALL (l : (@list Z)) (wmd : (@list (@list Z))) (wn : Z) (hi : Z) (lo : Z) (y : Z) (i : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qhead") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "simpdb_props") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "wlists") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "binary") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "propagations") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "inspects") y) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") l) || (wlists_rep wl wn wmd) || (CharArray.seg asg lo hi l) || (CharArray.undef_seg asg lo hi) || (PtrArray.seg rsn lo hi l) || (PtrArray.undef_seg rsn lo hi) || (IntArray.seg lvl lo hi l) || (IntArray.undef_seg lvl lo hi) || (IntArray.seg trl lo hi l) || (IntArray.undef_seg trl lo hi) || (poly_store FET_char (asg + (i * sizeof(CHAR))) y) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y) || (poly_store FET_int (lvl + (i * sizeof(INT))) y) || (poly_store FET_int (trl + (i * sizeof(INT))) y)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qhead"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "simpdb_props"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "wlists"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "binary"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "propagations"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "inspects"))) y) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) l) || (wlists_rep wl wn wmd) || (CharArray.seg asg lo hi l) || (CharArray.undef_seg asg lo hi) || (PtrArray.seg rsn lo hi l) || (PtrArray.undef_seg rsn lo hi) || (IntArray.seg lvl lo hi l) || (IntArray.undef_seg lvl lo hi) || (IntArray.seg trl lo hi l) || (IntArray.undef_seg trl lo hi) || (poly_store FET_char (asg + (i * sizeof(CHAR))) y) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y) || (poly_store FET_int (lvl + (i * sizeof(INT))) y) || (poly_store FET_int (trl + (i * sizeof(INT))) y)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qhead") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "qtail") y) || (poly_store FET_int &( ((s)) # "solver_t" ->ₛ "simpdb_props") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "wlists") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "assigns") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "reasons") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "levels") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "trail") y) || (poly_store FET_ptr &( ((s)) # "solver_t" ->ₛ "binary") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "propagations") y) || (poly_store FET_uint64 &( ((&( ((s)) # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "inspects") y) || (Veci.rep &( ((s)) # "solver_t" ->ₛ "trail_lim") l) || (wlists_rep wl wn wmd) || (CharArray.seg asg lo hi l) || (CharArray.undef_seg asg lo hi) || (PtrArray.seg rsn lo hi l) || (PtrArray.undef_seg rsn lo hi) || (IntArray.seg lvl lo hi l) || (IntArray.undef_seg lvl lo hi) || (IntArray.seg trl lo hi l) || (IntArray.undef_seg trl lo hi) || (poly_store FET_char (asg + (i * sizeof(CHAR))) y) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y) || (poly_store FET_int (lvl + (i * sizeof(INT))) y) || (poly_store FET_int (trl + (i * sizeof(INT))) y))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qhead"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "qtail"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "simpdb_props"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "wlists"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "assigns"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "reasons"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "levels"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "binary"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "propagations"))) y) || (poly_store FET_uint64 (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "stats")))) (FET_struct "stats_t")) "inspects"))) y) || (Veci.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "trail_lim"))) l) || (wlists_rep wl wn wmd) || (CharArray.seg asg lo hi l) || (CharArray.undef_seg asg lo hi) || (PtrArray.seg rsn lo hi l) || (PtrArray.undef_seg rsn lo hi) || (IntArray.seg lvl lo hi l) || (IntArray.undef_seg lvl lo hi) || (IntArray.seg trl lo hi l) || (IntArray.undef_seg trl lo hi) || (poly_store FET_char (asg + (i * sizeof(CHAR))) y) || (poly_store FET_ptr (rsn + (i * sizeof(PTR))) y) || (poly_store FET_int (lvl + (i * sizeof(INT))) y) || (poly_store FET_int (trl + (i * sizeof(INT))) y))
       ).
 
 Definition solver_qcp_strategy74 :=
@@ -1062,16 +1071,16 @@ Definition solver_qcp_strategy74 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") (ms_root_level M))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) (ms_root_level M))) **
     ((solver_cancel_root_frame s level M wl))
     ) ** (
     ALL (value : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") value)) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) value)) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "root_level") value))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "root_level"))) value))
       ).
 
 Definition solver_qcp_strategy78 :=
@@ -1400,22 +1409,22 @@ Definition solver_qcp_strategy92 :=
     (“ (clause_allocator_fresh M c) ”) &&
     (“ ((lit_neg_c (@Znth Z 0 words 0)) <> (lit_neg_c (@Znth Z 1 words 0))) ”) &&
     emp **
-    ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "clauses") (db_words (ms_prob M)))) **
+    ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) (db_words (ms_prob M)))) **
     ((Vecp.rep (Vecp.slot wl (lit_neg_c (@Znth Z 0 words 0))) (@app Z (@Znth (@list Z) (lit_neg_c (@Znth Z 0 words 0)) (ms_wm M) (@nil Z)) (@cons Z (clause_watch_word c words (@Znth Z 1 words 0)) (@nil Z))))) **
     ((Vecp.rep (Vecp.slot wl (lit_neg_c (@Znth Z 1 words 0))) (@app Z (@Znth (@list Z) (lit_neg_c (@Znth Z 1 words 0)) (ms_wm M) (@nil Z)) (@cons Z (clause_watch_word c words (@Znth Z 0 words 0)) (@nil Z))))) **
     ((MiniSatClause.rep c (msat_false) words)) **
     ((clause_db_rep (ms_prob M))) **
     ((clause_new_transaction_rest_at_gen s wl (lit_neg_c (@Znth Z 0 words 0)) (lit_neg_c (@Znth Z 1 words 0)) M lvl 0)) **
-    ((poly_store FET_int &( ((s)) # "solver_t" ->ₛ "size") n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "size"))) n)) **
     ((IntArray.seg begin 0 (@Zlength Z words) words))
     ) ** (
     ALL (target_l : (@list Z)),
       TT &&
       emp **
-      ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "clauses") target_l)) -*
+      ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) target_l)) -*
       TT &&
       emp **
-      ((Vecp.rep &( ((s)) # "solver_t" ->ₛ "clauses") target_l))
+      ((Vecp.rep (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "solver_t")) "clauses"))) target_l))
       ).
 
 Definition solver_qcp_strategy14 :=

@@ -1,8 +1,10 @@
 """Compile independent MiniSat objects and check DIMACS answers and models."""
 import itertools
+import os
 from pathlib import Path
 import random
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -36,11 +38,11 @@ def check_solver(binary):
             ' '.join(map(str, clause + [0])) + '\n' for clause in problem)
         expected = any(satisfies(clauses, values)
                        for values in itertools.product((False, True), repeat=size))
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.cnf') as source:
-            source.write(dimacs)
-            source.flush()
-            result = subprocess.run([str(binary), source.name], text=True,
-                                    capture_output=True, timeout=10)
+        # Windows will not let the solver reopen a delete-on-close file.
+        source = binary.parent / 'case.cnf'
+        source.write_text(dimacs, encoding='ascii')
+        result = subprocess.run([str(binary), str(source)], text=True,
+                                capture_output=True, timeout=10)
         assert result.returncode in (0, 20), result.stderr
         verdict = re.findall(r'^(?:UN)?SATISFIABLE$', result.stdout, re.M)
         assert verdict == ['SATISFIABLE' if expected else 'UNSATISFIABLE'], dimacs + result.stdout
@@ -53,10 +55,12 @@ def check_solver(binary):
 
 def test_minisat_native_translation_units():
     with tempfile.TemporaryDirectory(prefix='minisat-native-') as folder:
-        subprocess.run(['make', '-C', str(SOURCE), f'BUILD_DIR={folder}', '-j4'],
+        make = shutil.which('make') or shutil.which('mingw32-make')
+        assert make, 'GNU make or mingw32-make is required'
+        subprocess.run([make, '-C', str(SOURCE), f'BUILD_DIR={Path(folder).as_posix()}', '-j4'],
                        check=True, capture_output=True, text=True)
         assert len(list(Path(folder).glob('*.o'))) == 6
-        check_solver(Path(folder) / 'minisat')
+        check_solver(Path(folder) / ('minisat.exe' if os.name == 'nt' else 'minisat'))
 
 
 if __name__ == '__main__':

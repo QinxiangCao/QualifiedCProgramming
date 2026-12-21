@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_abs_sub_proof_
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_abs_sub_c_program.
 
 Lemma proof_of_mpz_abs_sub_entail_wit_1_r_eq_a_split_goal_1 : mpz_abs_sub_entail_wit_1_r_eq_a_split_goal_1.
 Proof. Abort.
@@ -36,13 +37,13 @@ Proof.
   Intros rptr rsize rcap bptr bsize bcap.
   Exists rptr rsize rcap bptr bsize bcap.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (store_int_range (&(a # "__mpz_struct" ->ₛ "_mp_size")) rsize).
+  prop_apply (store_int_range (&(a # struct "__mpz_struct" ->ₛ "_mp_size")) rsize).
   Intros.
-  prop_apply (store_int_range (&(a # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(a # struct "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros.
-  prop_apply (store_int_range (&(b # "__mpz_struct" ->ₛ "_mp_size")) bsize).
+  prop_apply (store_int_range (&(b # struct "__mpz_struct" ->ₛ "_mp_size")) bsize).
   Intros.
-  prop_apply (store_int_range (&(b # "__mpz_struct" ->ₛ "_mp_alloc")) bcap).
+  prop_apply (store_int_range (&(b # struct "__mpz_struct" ->ₛ "_mp_alloc")) bcap).
   Intros.
   match goal with
   | H : Int.min_signed <= rsize <= Int.max_signed |- _ =>
@@ -90,9 +91,9 @@ Proof. Abort.
 Lemma proof_of_mpz_abs_sub_entail_wit_3_r_eq_a : mpz_abs_sub_entail_wit_3_r_eq_a.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (store_int_range (&(b # "__mpz_struct" ->ₛ "_mp_alloc")) bcap).
+  prop_apply (store_int_range (&(b # struct "__mpz_struct" ->ₛ "_mp_alloc")) bcap).
   Intros.
-  prop_apply (store_int_range (&(b # "__mpz_struct" ->ₛ "_mp_size")) bsize).
+  prop_apply (store_int_range (&(b # struct "__mpz_struct" ->ₛ "_mp_size")) bsize).
   Intros.
   prop_apply (store_int_range (&( "cmp")) cmp).
   Intros.
@@ -198,9 +199,9 @@ Proof. Abort.
 Lemma proof_of_mpz_abs_sub_entail_wit_10_r_eq_a : mpz_abs_sub_entail_wit_10_r_eq_a.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (store_int_range (&(b # "__mpz_struct" ->ₛ "_mp_alloc")) bcap).
+  prop_apply (store_int_range (&(b # struct "__mpz_struct" ->ₛ "_mp_alloc")) bcap).
   Intros.
-  prop_apply (store_int_range (&(b # "__mpz_struct" ->ₛ "_mp_size")) bsize).
+  prop_apply (store_int_range (&(b # struct "__mpz_struct" ->ₛ "_mp_size")) bsize).
   Intros.
   prop_apply (store_int_range (&( "cmp")) cmp).
   Intros.

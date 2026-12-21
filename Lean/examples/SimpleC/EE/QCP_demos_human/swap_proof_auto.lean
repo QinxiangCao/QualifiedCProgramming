@@ -4,31 +4,37 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_human.swap_proof_auto
 
-theorem proof_of_swap_return_wit_1_eq : SimpleC.EE.QCP_demos_human.swap_goal.swap_return_wit_1_eq := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.QCP_demos_human.swap_goal.swap_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_swap_return_wit_1_eq [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.swap_goal.swap_return_wit_1_eq (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_return_wit_2_neq : SimpleC.EE.QCP_demos_human.swap_goal.swap_return_wit_2_neq := by
+theorem proof_of_swap_return_wit_2_neq [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.swap_goal.swap_return_wit_2_neq (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_partial_solve_wit_1_eq : SimpleC.EE.QCP_demos_human.swap_goal.swap_partial_solve_wit_1_eq := by
+theorem proof_of_swap_partial_solve_wit_1_eq [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.swap_goal.swap_partial_solve_wit_1_eq (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_partial_solve_wit_2_eq : SimpleC.EE.QCP_demos_human.swap_goal.swap_partial_solve_wit_2_eq := by
+theorem proof_of_swap_partial_solve_wit_2_eq [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.swap_goal.swap_partial_solve_wit_2_eq (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_partial_solve_wit_3_eq : SimpleC.EE.QCP_demos_human.swap_goal.swap_partial_solve_wit_3_eq := by
+theorem proof_of_swap_partial_solve_wit_3_eq [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.swap_goal.swap_partial_solve_wit_3_eq (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_test1_return_wit_1 : SimpleC.EE.QCP_demos_human.swap_goal.swap_test1_return_wit_1 := by
+theorem proof_of_swap_test1_return_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.swap_goal.swap_test1_return_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_test1_partial_solve_wit_1 : SimpleC.EE.QCP_demos_human.swap_goal.swap_test1_partial_solve_wit_1 := by
+theorem proof_of_swap_test1_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.swap_goal.swap_test1_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_test2_return_wit_1 : SimpleC.EE.QCP_demos_human.swap_goal.swap_test2_return_wit_1 := by
+theorem proof_of_swap_test2_return_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.swap_goal.swap_test2_return_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_test2_partial_solve_wit_1 : SimpleC.EE.QCP_demos_human.swap_goal.swap_test2_partial_solve_wit_1 := by
+theorem proof_of_swap_test2_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.swap_goal.swap_test2_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
 

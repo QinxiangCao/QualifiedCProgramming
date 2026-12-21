@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_sli
 open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_proof_auto
 open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_goal.VC_Correct (programVariables := programVariables) where
   proof_of_rev_append_local_safety_wit_1 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_proof_auto.proof_of_rev_append_local_safety_wit_1
   proof_of_rev_append_local_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_proof_auto.proof_of_rev_append_local_partial_solve_wit_1
   proof_of_glibc_slist_clean_multi_rev_safety_wit_1 := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_proof_auto.proof_of_glibc_slist_clean_multi_rev_safety_wit_1

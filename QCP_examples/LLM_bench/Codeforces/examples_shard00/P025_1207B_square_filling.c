@@ -11,14 +11,14 @@ typedef struct
 } Operation;
 
 /* QCP_INSERT_BEGIN:P025_1207B_square_filling.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Spec : Z -> Z -> list (list Z) -> option (list (Z * Z)) -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P025_1207B_square_filling_lib */
 /* QCP_INSERT_END:P025_1207B_square_filling.support */
-/*@ Extern Coq
+/*@ Extern
       (ScanOperations : Z -> Z -> list (list Z) -> Z -> Z -> list (Z * Z) -> Prop)
       (made_state : list (Z * Z) -> list Z)
       (staged_ops : list (Z * Z) -> list (option Z))

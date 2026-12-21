@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -267,13 +268,15 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_53_learnt : solver_analyze_safety_wit_53_learnt.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_analyze_safety_wit_43_learnt : solver_analyze_safety_wit_43_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures.
  - dump_pre_spatial. msat_analyze_bound_scan_index_by_nodup anz_n Ccur j Hinv clause_words2.
  - dump_pre_spatial. lia.
 Qed.
+*)
 
 
 Lemma proof_of_solver_analyze_which_implies_wit_11 : solver_analyze_which_implies_wit_11.
@@ -372,7 +375,7 @@ Proof.
       destruct H_analysis_tags_exact as [_ [_ [Hbounds _]]].
       eapply Forall_Znth_elim; [exact Hbounds | lia]. }
     Left. Exists tags_now.
-    sep_apply_l_atomic (Veci.rep_ptr_rep (&( s # "solver_t" ->ₛ "stack")) p
+    sep_apply_l_atomic (Veci.rep_ptr_rep (&( s # struct "solver_t" ->ₛ "stack")) p
       (sublist 0 (Zlength stack_now - 1) stack_now)).
     msat_manual_entailer_with ltac:(lia).
   - assert (Htople : top <= Zlength tagged_now).
@@ -380,7 +383,7 @@ Proof.
     assert (Htopeq : top = Zlength tagged_now).
     { lia. }
     Right. Exists tags_now.
-    sep_apply_l_atomic (Veci.rep_ptr_rep (&( s # "solver_t" ->ₛ "stack")) p
+    sep_apply_l_atomic (Veci.rep_ptr_rep (&( s # struct "solver_t" ->ₛ "stack")) p
       (sublist 0 (Zlength stack_now - 1) stack_now)).
     msat_manual_entailer_with ltac:(lia).
 Qed.
@@ -489,11 +492,13 @@ Qed.
 
 
 
-Lemma proof_of_solver_lit_removable_safety_wit_30 : solver_lit_removable_safety_wit_30.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_lit_removable_safety_wit_29 : solver_lit_removable_safety_wit_29.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  match goal with |- context [Z.land ?z 31] => assert (Hmask : 0 <= Z.land z 31 <= 31) by (replace 31 with (Z.ones 5) by reflexivity; rewrite Z.land_ones by lia; pose proof (Z.mod_pos_bound z 32 ltac:(lia)); change (0 <= z mod 32 <= 31); lia) end. msat_manual_entailer_with ltac:(lia).
 Qed.
+*)
 
 
 Lemma proof_of_solver_lit_removable_which_implies_wit_9_split_goal_1 : solver_lit_removable_which_implies_wit_9_split_goal_1.

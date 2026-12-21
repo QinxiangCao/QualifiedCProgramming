@@ -4,7 +4,7 @@ begin
 
 named_theorems P023_765B_code_obfuscation_goal_vc_proofs "Primary VC proofs"
 
-locale P023_765B_code_obfuscation_goal_Operations = QCP32BE_Operations 
+locale P023_765B_code_obfuscation_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,14 +12,16 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
     (\<forall> (text::(int list)) (s::int).
       ((1 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 500) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength text))) \<longrightarrow> ((97 <= (Znth i text 0)) & ((Znth i text 0) <= 122)))) \<longrightarrow>
-      ((  (undef_store_char &(''next''))
-  ** (&(''s'') # PTR |-> s)
+      ((  (undef_store_char (cenv_variable_address qcp_selected_env ''next''))
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
   ** (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(97 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 97)\<rceil>\<^sub>p))))"
 
@@ -29,9 +31,9 @@ abbreviation solver_safety_wit_2 :: "bool" where
       ((1 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 500) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength text))) \<longrightarrow> ((97 <= (Znth i text 0)) & ((Znth i text 0) <= 122)))) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (store_char &(''next'') 97)
-  ** (&(''s'') # PTR |-> s)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') 97)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
   ** (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -49,9 +51,9 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') next)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') next)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_4 :: "bool" where
@@ -69,9 +71,9 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') next)) |-- (  \<lceil>(122 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') next)) |-- (  \<lceil>(122 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 122)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_5 :: "bool" where
@@ -90,9 +92,9 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') next)) |-- (  \<lceil>((next + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') next)) |-- (  \<lceil>((next + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (next + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_6 :: "bool" where
@@ -111,9 +113,9 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') next)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') next)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_7 :: "bool" where
@@ -132,9 +134,9 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') (next + 1))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') (next + 1))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_8 :: "bool" where
@@ -153,9 +155,9 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') (next + 1))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') (next + 1))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_9 :: "bool" where
@@ -173,9 +175,9 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') next)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') next)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_10 :: "bool" where
@@ -193,9 +195,9 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') next)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') next)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_11 :: "bool" where
@@ -214,9 +216,9 @@ abbreviation solver_safety_wit_11 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') next)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') next)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_12 :: "bool" where
@@ -235,9 +237,9 @@ abbreviation solver_safety_wit_12 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''i'') # INT |-> i)
-  ** (store_char &(''next'') next)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') next)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_13 :: "bool" where
@@ -253,8 +255,8 @@ abbreviation solver_safety_wit_13 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) = 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (store_char &(''next'') next)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** (store_char (cenv_variable_address qcp_selected_env ''next'') next)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_entail_wit_1 :: "bool" where
@@ -277,7 +279,7 @@ abbreviation solver_entail_wit_1 :: "bool" where
 (\<forall> (text::(int list)).
       ((1 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 500) \<longrightarrow>
-      (\<forall> i_id417::int. (((0 <= i_id417) & (i_id417 < (Zlength text))) \<longrightarrow> ((97 <= (Znth i_id417 text 0)) & ((Znth i_id417 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> i_id466::int. (((0 <= i_id466) & (i_id466 < (Zlength text))) \<longrightarrow> ((97 <= (Znth i_id466 text 0)) & ((Znth i_id466 text 0) <= 122)))) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(ObfuscationPrefixState text (0::int) (97::int))\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -307,7 +309,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(1 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 500)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id420::int. (((0 <= k_id420) & (k_id420 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id420 text 0)) & ((Znth k_id420 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id469::int. (((0 <= k_id469) & (k_id469 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id469 text 0)) & ((Znth k_id469 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(97 <= (next + 1))\<rceil>\<^sub>p &&
@@ -321,7 +323,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) <= next) \<longrightarrow>
       (1 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 500) \<longrightarrow>
-      (\<forall> k_id421::int. (((0 <= k_id421) & (k_id421 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id421 text 0)) & ((Znth k_id421 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> k_id470::int. (((0 <= k_id470) & (k_id470 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id470 text 0)) & ((Znth k_id470 text 0) <= 122)))) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (Zlength text)) \<longrightarrow>
       (97 <= next) \<longrightarrow>
@@ -383,7 +385,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(1 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 500)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id425::int. (((0 <= k_id425) & (k_id425 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id425 text 0)) & ((Znth k_id425 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id474::int. (((0 <= k_id474) & (k_id474 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id474 text 0)) & ((Znth k_id474 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(97 <= next)\<rceil>\<^sub>p &&
@@ -396,7 +398,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) <= next) \<longrightarrow>
       (1 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 500) \<longrightarrow>
-      (\<forall> k_id426::int. (((0 <= k_id426) & (k_id426 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id426 text 0)) & ((Znth k_id426 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> k_id475::int. (((0 <= k_id475) & (k_id475 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id475 text 0)) & ((Znth k_id475 text 0) <= 122)))) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (Zlength text)) \<longrightarrow>
       (97 <= next) \<longrightarrow>
@@ -457,7 +459,7 @@ abbreviation solver_entail_wit_2_3 :: "bool" where
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(1 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 500)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id430::int. (((0 <= k_id430) & (k_id430 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id430 text 0)) & ((Znth k_id430 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id479::int. (((0 <= k_id479) & (k_id479 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id479 text 0)) & ((Znth k_id479 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(97 <= next)\<rceil>\<^sub>p &&
@@ -471,7 +473,7 @@ abbreviation solver_entail_wit_2_3 :: "bool" where
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) <= next) \<longrightarrow>
       (1 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 500) \<longrightarrow>
-      (\<forall> k_id431::int. (((0 <= k_id431) & (k_id431 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id431 text 0)) & ((Znth k_id431 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> k_id480::int. (((0 <= k_id480) & (k_id480 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id480 text 0)) & ((Znth k_id480 text 0) <= 122)))) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (Zlength text)) \<longrightarrow>
       (97 <= next) \<longrightarrow>
@@ -535,7 +537,7 @@ abbreviation solver_return_wit_1 :: "bool" where
 (\<forall> (text::(int list)) (i::int) (next::int).
       ((1 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 500) \<longrightarrow>
-      (\<forall> k_id435::int. (((0 <= k_id435) & (k_id435 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id435 text 0)) & ((Znth k_id435 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> k_id484::int. (((0 <= k_id484) & (k_id484 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id484 text 0)) & ((Znth k_id484 text 0) <= 122)))) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (Zlength text)) \<longrightarrow>
       (97 <= next) \<longrightarrow>
@@ -580,7 +582,7 @@ abbreviation solver_return_wit_2 :: "bool" where
       (((Znth i (text @ ((0::int) # ([] :: int list))) 0) > next) \<longrightarrow>
       (1 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 500) \<longrightarrow>
-      (\<forall> k_id438::int. (((0 <= k_id438) & (k_id438 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id438 text 0)) & ((Znth k_id438 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> k_id487::int. (((0 <= k_id487) & (k_id487 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id487 text 0)) & ((Znth k_id487 text 0) <= 122)))) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (Zlength text)) \<longrightarrow>
       (97 <= next) \<longrightarrow>
@@ -618,13 +620,13 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
       (ObfuscationPrefixState text i next) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(1 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 500)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id441::int. (((0 <= k_id441) & (k_id441 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id441 text 0)) & ((Znth k_id441 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id490::int. (((0 <= k_id490) & (k_id490 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id490 text 0)) & ((Znth k_id490 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(97 <= next)\<rceil>\<^sub>p &&
   \<lceil>(next <= 122)\<rceil>\<^sub>p &&
   \<lceil>(ObfuscationPrefixState text i next)\<rceil>\<^sub>p
-  &&  (store_char (s + (i * sizeof(CHAR))) (Znth i (text @ ((0::int) # ([] :: int list))) 0))
+  &&  (store_char (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (text @ ((0::int) # ([] :: int list))) 0))
   ** (CharArray.missing_i s i (0::int) ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))))))"
 
 abbreviation solver_partial_solve_wit_2 :: "bool" where
@@ -641,14 +643,14 @@ abbreviation solver_partial_solve_wit_2 :: "bool" where
       ((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0) \<longrightarrow>
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(1 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 500)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id443::int. (((0 <= k_id443) & (k_id443 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id443 text 0)) & ((Znth k_id443 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id492::int. (((0 <= k_id492) & (k_id492 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id492 text 0)) & ((Znth k_id492 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(97 <= next)\<rceil>\<^sub>p &&
   \<lceil>(next <= 122)\<rceil>\<^sub>p &&
   \<lceil>(ObfuscationPrefixState text i next)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0)\<rceil>\<^sub>p
-  &&  (store_char (s + (i * sizeof(CHAR))) (Znth i (text @ ((0::int) # ([] :: int list))) 0))
+  &&  (store_char (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (text @ ((0::int) # ([] :: int list))) 0))
   ** (CharArray.missing_i s i (0::int) ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))))))"
 
 abbreviation solver_partial_solve_wit_3 :: "bool" where
@@ -667,14 +669,14 @@ abbreviation solver_partial_solve_wit_3 :: "bool" where
       ((  (CharArray.full s ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>((Znth i (text @ ((0::int) # ([] :: int list))) 0) <= next)\<rceil>\<^sub>p &&
   \<lceil>(1 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 500)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id445::int. (((0 <= k_id445) & (k_id445 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id445 text 0)) & ((Znth k_id445 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id494::int. (((0 <= k_id494) & (k_id494 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id494 text 0)) & ((Znth k_id494 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(97 <= next)\<rceil>\<^sub>p &&
   \<lceil>(next <= 122)\<rceil>\<^sub>p &&
   \<lceil>(ObfuscationPrefixState text i next)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (text @ ((0::int) # ([] :: int list))) 0) ~= 0)\<rceil>\<^sub>p
-  &&  (store_char (s + (i * sizeof(CHAR))) (Znth i (text @ ((0::int) # ([] :: int list))) 0))
+  &&  (store_char (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (text @ ((0::int) # ([] :: int list))) 0))
   ** (CharArray.missing_i s i (0::int) ((Zlength text) + 1) (text @ ((0::int) # ([] :: int list))))))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["CharArray.missing_i", "Spec", "ObfuscationPrefixState", "CharArray.full", "Zlength"]\<close>

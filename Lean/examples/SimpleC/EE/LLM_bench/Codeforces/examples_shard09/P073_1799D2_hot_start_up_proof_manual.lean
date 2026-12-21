@@ -4,14 +4,35 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P073_1799D2_hot_start_up_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P073_1799D2_hot_start_up_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P073_1799D2_hot_start_up_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+
+theorem proof_of_solver_safety_wit_19 : solver_safety_wit_19 := by
+  LLM_pre_process (omega)
+  have hi := PreH11 i (by omega)
+  have hd := PreH23 (Znth i prog 0) (by omega)
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_21 : solver_safety_wit_21 := by
+  LLM_pre_process (omega)
+  have hi := PreH11 i (by omega)
+  have hd := PreH23 (Znth i prog 0) (by omega)
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_28 : solver_safety_wit_28 := by
+  LLM_pre_process (omega)
+  have hi := PreH12 i (by omega)
+  have hd := PreH24 (Znth i prog 0) (by omega)
+  split_pures <;> dump_pre_spatial <;> omega
+
 private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
 
 theorem proof_of_solver_safety_wit_12_split_goal_1 : solver_safety_wit_12_split_goal_1 := by
   intro prog cold_costs hot_costs a_pre n_pre k_pre cold_pre hot_pre d_pre dp i off mind PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23

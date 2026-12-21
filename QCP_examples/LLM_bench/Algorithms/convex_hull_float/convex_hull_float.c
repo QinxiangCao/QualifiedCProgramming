@@ -2,7 +2,7 @@
 
 #include "convex_hull_float_def.h"
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (map : {A B} -> (A -> B) -> list A -> list B)
       (In : {A} -> A -> list A -> Prop)

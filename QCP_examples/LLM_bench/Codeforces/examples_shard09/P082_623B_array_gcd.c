@@ -14,17 +14,17 @@
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_lib */
 /*@ Import Lean open CF09P082 */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> list Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P082-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (CostForPrime : list Z -> Z -> Z -> Z -> Z -> Prop)
       (AddFactorsResult : Z -> list Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (ElemCost : Z -> Z -> Z -> Z)
       (CostForPrimeState : list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (AddFactorsScan : Z -> Z -> Z -> list Z -> Prop)

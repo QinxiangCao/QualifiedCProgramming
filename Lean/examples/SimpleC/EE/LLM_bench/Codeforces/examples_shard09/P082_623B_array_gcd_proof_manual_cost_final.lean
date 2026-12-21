@@ -11,6 +11,9 @@ set_option Elab.async false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 open AUXLib CF09P082 SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
@@ -67,6 +70,7 @@ theorem proof_of_cost_for_prime_safety_wit_76 : SimpleC.EE.LLM_bench.Codeforces.
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_goal.cost_for_prime_safety_wit_76
   left
   intro values arr n a b p i v cost keep cutFresh cutAfterKeep after PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P082_623B_array_gcd_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "nafter" ) )) # Int64 |-> ((Z.shiftl 1 62)))
   ** ((( &( "best_prev_cut" ) )) # Int64 |-> (((min (α := Int)) (cutFresh) (cutAfterKeep))))
   ** ((( &( "cutAfterKeep" ) )) # Int64 |-> (cutAfterKeep))

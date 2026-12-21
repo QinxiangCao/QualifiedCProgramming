@@ -1,36 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.energy_necklace Require Import energy_necklace_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.energy_necklace Require Import energy_necklace_c_program_spec.
+Import energy_necklace_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module energyNecklace.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (beads_l: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as beads), (_ as n)) =>
-  (“ (4 <= n) ”
-  &&  “ (n <= 100) ”
-  &&  “ (((@Zlength Z) (beads_l)) = n) ”
-  &&  “ (((@Zlength Z) (beads_l)) = n) ”
-  &&  “ ((@Forall Z) (Z.le (1)) beads_l ) ”
-  &&  “ ((@Forall Z) (Z.ge (1000)) beads_l ) ”
-  &&  “ forall (ev : (@list Z)), forall (start : Z), forall (energy : Z), (((((EnergyValsDuplicated beads_l ev n ) /\ (0 <= start)) /\ (start < n)) /\ (EnergyIntervalPlan ev start ((start + n ) - 1 ) energy )) -> (energy <= 2100000000)) ”
-  &&  (IntArray.full beads n beads_l )))
-  (fun '((_ as beads), (_ as n)) retval =>
-  (“ (EnergyNecklaceAnswer beads_l n retval ) ”
-  &&  (IntArray.full beads n beads_l )))
-  F.
-End energyNecklace.
-End Specs.
-
-Module FnPtrSpec.
-Module energyNecklace.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "energyNecklace" ) ) Specs.energyNecklace.default.
-End energyNecklace.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function energyNecklace -----*)
 

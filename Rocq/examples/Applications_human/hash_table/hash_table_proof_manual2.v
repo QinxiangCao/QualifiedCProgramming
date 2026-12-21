@@ -1,9 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.EE.Applications_human.hash_table Require Import hash_table_def.
+From SimpleC.EE.Applications_human.hash_table Require Import hash_table_c_program.
 From SimpleC.EE.Applications_human.hash_table Require Import hash_table_goal.
 From SimpleC.EE.Applications_human.hash_table Require Import hash_table_proof_auto.
 Import naive_C_Rules.
 From SimpleC.EE.Applications_human.hash_table Require Import hash_table_lib.
+From SimpleC.EE.Applications_human.hash_table Require Import hash_table_proof_lib.
 Local Open Scope sac.
 
 Lemma proof_of_ht_add_entail_wit_1_split_goal_1 : ht_add_entail_wit_1_split_goal_1.
@@ -43,9 +44,13 @@ Proof.
   Exists rest_tail.
   entailer_with ltac:(idtac).
   - rewrite derivable1_andp_elim2.
-    sep_apply (ht_chain_seg_snoc storeK storeV
+    pose proof (ht_chain_seg_snoc storeK storeV
       (Znth ((key_hash k) % (Zlength ptrs)) ptrs 0)
-      node cur_next cur_key cur_val cur_k cur_v l1);
+      node cur_next cur_key cur_val cur_k cur_v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc;
       try lia; try cancel.
   - intros pk pv Hin.
     apply in_app_or in Hin.
@@ -69,8 +74,12 @@ Proof.
   Exists (replace_Znth index (Znth index ptrs 0) ptrs).
   entailer_with ltac:(idtac).
   - rewrite <- PreH13.
-    sep_apply (ht_chain_seg_snoc storeK storeV
-      (Znth index ptrs 0) node cur_next key val k v l1); try lia; try cancel.
+    pose proof (ht_chain_seg_snoc storeK storeV
+      (Znth index ptrs 0) node cur_next key val k v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc; try lia; try cancel.
     unfold ht_chain.
     sep_apply (ht_chain_seg_app storeK storeV
       (Znth index ptrs 0) cur_next 0 (l1 +:: (k, v)) rest_tail); try lia; try cancel.
@@ -128,8 +137,12 @@ Proof.
   Exists (replace_Znth index (Znth index ptrs 0) ptrs).
   entailer_with ltac:(idtac).
   - rewrite <- PreH12.
-    sep_apply (ht_chain_seg_snoc storeK storeV
-      (Znth index ptrs 0) node cur_next key val k v l1); try lia; try cancel.
+    pose proof (ht_chain_seg_snoc storeK storeV
+      (Znth index ptrs 0) node cur_next key val k v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc; try lia; try cancel.
     unfold ht_chain.
     sep_apply (ht_chain_seg_app storeK storeV
       (Znth index ptrs 0) cur_next 0 (l1 +:: (k, v)) rest_tail); try lia; try cancel.
@@ -177,8 +190,12 @@ Proof.
   Exists (replace_Znth index (Znth index ptrs 0) ptrs).
   entailer_with ltac:(idtac).
   - rewrite <- PreH13.
-    sep_apply (ht_chain_seg_snoc storeK storeV
-      (Znth index ptrs 0) node cur_next key val k v l1); try lia; try cancel.
+    pose proof (ht_chain_seg_snoc storeK storeV
+      (Znth index ptrs 0) node cur_next key val k v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc; try lia; try cancel.
     unfold ht_chain.
     sep_apply (ht_chain_seg_app storeK storeV
       (Znth index ptrs 0) cur_next 0 (l1 +:: (k, v)) rest_tail); try lia; try cancel.
@@ -225,8 +242,12 @@ Proof.
   entailer_with ltac:(idtac);
     repeat match goal with |- _ /\ _ => split end; try assumption; try lia.
   - rewrite <- PreH12.
-    sep_apply (ht_chain_seg_snoc storeK storeV
-      (Znth index ptrs 0) node cur_next key val k v l1); try (dump_pre_spatial; lia).
+    pose proof (ht_chain_seg_snoc storeK storeV
+      (Znth index ptrs 0) node cur_next key val k v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc; try (dump_pre_spatial; lia).
     unfold ht_chain.
     sep_apply (ht_chain_seg_app storeK storeV
       (Znth index ptrs 0) cur_next 0 (l1 +:: (k, v)) rest_tail); try (dump_pre_spatial; lia).
@@ -285,8 +306,12 @@ Proof.
   entailer_with ltac:(idtac);
     repeat match goal with |- _ /\ _ => split end; try assumption; try lia.
   - rewrite <- PreH11.
-    sep_apply (ht_chain_seg_snoc storeK storeV
-      (Znth index ptrs 0) node cur_next key val k v l1); try (dump_pre_spatial; lia).
+    pose proof (ht_chain_seg_snoc storeK storeV
+      (Znth index ptrs 0) node cur_next key val k v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc; try (dump_pre_spatial; lia).
     2: lia.
     unfold ht_chain.
     sep_apply (ht_chain_seg_app storeK storeV
@@ -365,10 +390,14 @@ Proof.
   Exists key_hash hash equal key_free value_free cap bucks
     (replace_Znth index (l1 ++ (k, v) :: rest_tail) buckets).
   Exists (replace_Znth index (Znth index ptrs 0) ptrs).
-  andp_cancel; repeat match goal with |- _ /\ _ => split end; try assumption; try lia.
+  entailer_with ltac:(idtac); repeat match goal with |- _ /\ _ => split end; try assumption; try lia.
   - rewrite <- PreH12.
-    sep_apply (ht_chain_seg_snoc storeK storeV
-      (Znth index ptrs 0) node cur_next key val k v l1); try lia; try (dump_pre_spatial; lia).
+    pose proof (ht_chain_seg_snoc storeK storeV
+      (Znth index ptrs 0) node cur_next key val k v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc; try lia; try (dump_pre_spatial; lia).
     unfold ht_chain.
     sep_apply (ht_chain_seg_app storeK storeV
       (Znth index ptrs 0) cur_next 0 (l1 +:: (k, v)) rest_tail); try lia; try (dump_pre_spatial; lia).
@@ -426,8 +455,12 @@ Proof.
   Exists (replace_Znth index (Znth index ptrs 0) ptrs).
   entailer_with ltac:(idtac).
   - rewrite <- PreH13.
-    sep_apply (ht_chain_seg_snoc storeK storeV
-      (Znth index ptrs 0) node cur_next key val k v l1); try lia; try cancel.
+    pose proof (ht_chain_seg_snoc storeK storeV
+      (Znth index ptrs 0) node cur_next key val k v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc; try lia; try cancel.
     unfold ht_chain.
     sep_apply (ht_chain_seg_app storeK storeV
       (Znth index ptrs 0) cur_next 0 (l1 +:: (k, v)) rest_tail); try lia; try cancel.
@@ -474,8 +507,12 @@ Proof.
   Exists (replace_Znth index (Znth index ptrs 0) ptrs).
   entailer_with ltac:(idtac).
   - rewrite <- PreH12.
-    sep_apply (ht_chain_seg_snoc storeK storeV
-      (Znth index ptrs 0) node cur_next key val k v l1); try lia; try cancel.
+    pose proof (ht_chain_seg_snoc storeK storeV
+      (Znth index ptrs 0) node cur_next key val k v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc; try lia; try cancel.
     unfold ht_chain.
     sep_apply (ht_chain_seg_app storeK storeV
       (Znth index ptrs 0) cur_next 0 (l1 +:: (k, v)) rest_tail); try lia; try cancel.
@@ -533,8 +570,12 @@ Proof.
   Exists (replace_Znth index (Znth index ptrs 0) ptrs).
   entailer_with ltac:(idtac).
   - rewrite <- PreH13.
-    sep_apply (ht_chain_seg_snoc storeK storeV
-      (Znth index ptrs 0) node cur_next key val k v l1); try lia; try cancel.
+    pose proof (ht_chain_seg_snoc storeK storeV
+      (Znth index ptrs 0) node cur_next key val k v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc; try lia; try cancel.
     unfold ht_chain.
     sep_apply (ht_chain_seg_app storeK storeV
       (Znth index ptrs 0) cur_next 0 (l1 +:: (k, v)) rest_tail); try lia; try cancel.
@@ -573,6 +614,7 @@ Qed.
 Lemma proof_of_ht_add_return_wit_17 : ht_add_return_wit_17.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  rewrite !hash_table_header_field_address.
   rewrite derivable1_andp_elim2.
   subst node.
   destruct l2 as [| [lk lv] tail].
@@ -593,8 +635,10 @@ Proof.
     entailer_with ltac:(idtac).
     + rewrite ht_chain_null_nil_equiv. elim_emp.
       fold (ht_chain storeK storeV (Znth index ptrs 0) l1).
-      sep_apply (ht_chain_cons storeK storeV retval_2 key val
-        (Znth index ptrs 0) k v l1 PreH1).
+      pose proof (ht_chain_cons storeK storeV retval_2 key val
+        (Znth index ptrs 0) k v l1 PreH1) as Hcons.
+      simpl eval_addr_expr in Hcons |- *.
+      sep_apply_l_atomic Hcons.
       rewrite <- PreH3.
       sep_apply (ht_bucket_chains_merge_replace_Znth storeK storeV
         index ptrs buckets retval_2 ((k, v) :: l1)); try lia; try cancel.

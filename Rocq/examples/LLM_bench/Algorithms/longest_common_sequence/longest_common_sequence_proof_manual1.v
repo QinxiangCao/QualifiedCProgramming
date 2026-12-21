@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.longest_common_sequence Require Import longest_common_sequence_goal.
+From SimpleC.EE.LLM_bench.Algorithms.longest_common_sequence Require Import longest_common_sequence_c_program.
+#[local] Existing Instance longest_common_sequence_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.longest_common_sequence Require Import longest_common_sequence_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.longest_common_sequence.longest_common_sequence_lib.
@@ -207,7 +209,6 @@ Proof.
     rewrite Hdiag_slice, Hafter_diag_slice.
     rewrite (IntArray.mixed_seg_unfold (&("table")) diag (diag + 1) nil
                (Some (Znth diag table_l 0))).
-    simpl IntArray.mixedstoreA.
     rewrite (IntArray.mixed_seg_empty (&("table")) (diag + 1)).
     Intros_p Hempty_diag.
     sep_apply_l_atomic
@@ -235,7 +236,6 @@ Proof.
     rewrite Hcurrent_slice.
     rewrite (IntArray.mixed_seg_unfold (&("table")) current total
                (sublist (current + 1) total mixed_table) None).
-    simpl IntArray.mixedstoreA.
     sep_apply_l_atomic (IntArray.undef_seg_single (&("table")) current).
     subst diag current total.
     cancel.
@@ -351,7 +351,6 @@ Proof.
       rewrite Habove_slice, Hafter_above_slice.
       rewrite (IntArray.mixed_seg_unfold (&("table")) above (above + 1) nil
                  (Some (Znth above table_l 0))).
-      simpl IntArray.mixedstoreA.
       rewrite (IntArray.mixed_seg_empty (&("table")) (above + 1)).
       Intros_p Hempty_above.
       sep_apply_l_atomic
@@ -389,7 +388,6 @@ Proof.
       rewrite Hleft_slice, Hafter_left_slice.
       rewrite (IntArray.mixed_seg_unfold (&("table")) left (left + 1) nil
                  (Some (Znth left table_l 0))).
-      simpl IntArray.mixedstoreA.
       rewrite (IntArray.mixed_seg_empty (&("table")) (left + 1)).
       Intros_p Hempty_left.
       rewrite Hleft_current.
@@ -403,7 +401,6 @@ Proof.
       rewrite Hcurrent_slice.
       rewrite (IntArray.mixed_seg_unfold (&("table")) current total
                  (sublist (current + 1) total mixed_table) None).
-      simpl IntArray.mixedstoreA.
       sep_apply_l_atomic (IntArray.undef_seg_single (&("table")) current).
       subst above left current total.
       cancel.

@@ -4,13 +4,15 @@ begin
 
 named_theorems given_mark_strong_goal_vc_proofs "Primary VC proofs"
 
-locale given_mark_strong_goal_Operations = QCP32BE_Operations 
+locale given_mark_strong_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation bounded_power_of_two_safety_wit_1 :: "bool" where
   "bounded_power_of_two_safety_wit_1 \<equiv>
@@ -38,11 +40,11 @@ abbreviation given_of_marked_call_entail_wit_1 :: "bool" where
       ((0 < t) \<longrightarrow>
       (t < 10) \<longrightarrow>
       (retval = (qcp_shiftl 1 (t + 2))) \<longrightarrow>
-      ((  (&(''x'') # INT |-> retval)) |-- (  \<lceil>((qcp_shiftl 1 (t + 2)) = (qcp_shiftl 1 (t + 2)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> retval)) |-- (  \<lceil>((qcp_shiftl 1 (t + 2)) = (qcp_shiftl 1 (t + 2)))\<rceil>\<^sub>p &&
   \<lceil>(0 < t)\<rceil>\<^sub>p &&
   \<lceil>(t < 10)\<rceil>\<^sub>p &&
   \<lceil>(retval = (qcp_shiftl 1 (t + 2)))\<rceil>\<^sub>p
-  &&  (&(''x'') # INT |-> (qcp_shiftl 1 (t + 2)))))))"
+  &&  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> (qcp_shiftl 1 (t + 2)))))))"
 
 abbreviation given_of_marked_call_entail_wit_2 :: "bool" where
   "given_of_marked_call_entail_wit_2 \<equiv>
@@ -87,8 +89,8 @@ abbreviation given_from_of_two_marked_calls_safety_wit_1 :: "bool" where
       (0 < first_t) \<longrightarrow>
       (first_t < 10) \<longrightarrow>
       (retval = (qcp_shiftl 1 (first_t + 2))) \<longrightarrow>
-      ((  (&(''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))
-  ** (&(''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))) |-- (  \<lceil>(((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))
+  ** ((cenv_variable_address qcp_selected_env ''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))) |-- (  \<lceil>(((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (first_t::int) (second_t::int) (retval::int) (retval_2::int).
@@ -99,8 +101,8 @@ abbreviation given_from_of_two_marked_calls_safety_wit_1 :: "bool" where
       (0 < first_t) \<longrightarrow>
       (first_t < 10) \<longrightarrow>
       (retval = (qcp_shiftl 1 (first_t + 2))) \<longrightarrow>
-      ((  (&(''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))
-  ** (&(''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))) |-- (  \<lceil>(((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))
+  ** ((cenv_variable_address qcp_selected_env ''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))) |-- (  \<lceil>(((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))))\<rceil>\<^sub>p)))))"
 
 abbreviation given_from_of_two_marked_calls_safety_wit_1_split_goal_1 :: "bool" where
@@ -113,8 +115,8 @@ abbreviation given_from_of_two_marked_calls_safety_wit_1_split_goal_1 :: "bool" 
       (0 < first_t) \<longrightarrow>
       (first_t < 10) \<longrightarrow>
       (retval = (qcp_shiftl 1 (first_t + 2))) \<longrightarrow>
-      ((  (&(''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))
-  ** (&(''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))) |-- (  \<lceil>(((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))) <= INT_MAX)\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))
+  ** ((cenv_variable_address qcp_selected_env ''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))) |-- (  \<lceil>(((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation given_from_of_two_marked_calls_safety_wit_1_split_goal_2 :: "bool" where
   "given_from_of_two_marked_calls_safety_wit_1_split_goal_2 \<equiv>
@@ -126,8 +128,8 @@ abbreviation given_from_of_two_marked_calls_safety_wit_1_split_goal_2 :: "bool" 
       (0 < first_t) \<longrightarrow>
       (first_t < 10) \<longrightarrow>
       (retval = (qcp_shiftl 1 (first_t + 2))) \<longrightarrow>
-      ((  (&(''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))
-  ** (&(''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))) |-- (  \<lceil>((INT_MIN) <= ((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))))\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))
+  ** ((cenv_variable_address qcp_selected_env ''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))) |-- (  \<lceil>((INT_MIN) <= ((qcp_shiftl 1 (first_t + 2)) + (qcp_shiftl 1 (second_t + 2))))\<rceil>\<^sub>p))))"
 
 abbreviation given_from_of_two_marked_calls_entail_wit_1 :: "bool" where
   "given_from_of_two_marked_calls_entail_wit_1 \<equiv>
@@ -138,14 +140,14 @@ abbreviation given_from_of_two_marked_calls_entail_wit_1 :: "bool" where
       (0 < first_t) \<longrightarrow>
       (first_t < 10) \<longrightarrow>
       (retval = (qcp_shiftl 1 (first_t + 2))) \<longrightarrow>
-      ((  (&(''first'') # INT |-> retval)) |-- (  \<lceil>((qcp_shiftl 1 (first_t + 2)) = (qcp_shiftl 1 (first_t + 2)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''first'') # INT |-> retval)) |-- (  \<lceil>((qcp_shiftl 1 (first_t + 2)) = (qcp_shiftl 1 (first_t + 2)))\<rceil>\<^sub>p &&
   \<lceil>(0 < second_t)\<rceil>\<^sub>p &&
   \<lceil>(second_t < 10)\<rceil>\<^sub>p &&
   \<lceil>(retval_2 = (qcp_shiftl 1 (second_t + 2)))\<rceil>\<^sub>p &&
   \<lceil>(0 < first_t)\<rceil>\<^sub>p &&
   \<lceil>(first_t < 10)\<rceil>\<^sub>p &&
   \<lceil>(retval = (qcp_shiftl 1 (first_t + 2)))\<rceil>\<^sub>p
-  &&  (&(''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))))))"
+  &&  ((cenv_variable_address qcp_selected_env ''first'') # INT |-> (qcp_shiftl 1 (first_t + 2)))))))"
 
 abbreviation given_from_of_two_marked_calls_entail_wit_2 :: "bool" where
   "given_from_of_two_marked_calls_entail_wit_2 \<equiv>
@@ -157,14 +159,14 @@ abbreviation given_from_of_two_marked_calls_entail_wit_2 :: "bool" where
       (0 < first_t) \<longrightarrow>
       (first_t < 10) \<longrightarrow>
       (retval = (qcp_shiftl 1 (first_t + 2))) \<longrightarrow>
-      ((  (&(''second'') # INT |-> retval_2)) |-- (  \<lceil>((qcp_shiftl 1 (second_t + 2)) = (qcp_shiftl 1 (second_t + 2)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''second'') # INT |-> retval_2)) |-- (  \<lceil>((qcp_shiftl 1 (second_t + 2)) = (qcp_shiftl 1 (second_t + 2)))\<rceil>\<^sub>p &&
   \<lceil>(0 < second_t)\<rceil>\<^sub>p &&
   \<lceil>(second_t < 10)\<rceil>\<^sub>p &&
   \<lceil>(retval_2 = (qcp_shiftl 1 (second_t + 2)))\<rceil>\<^sub>p &&
   \<lceil>(0 < first_t)\<rceil>\<^sub>p &&
   \<lceil>(first_t < 10)\<rceil>\<^sub>p &&
   \<lceil>(retval = (qcp_shiftl 1 (first_t + 2)))\<rceil>\<^sub>p
-  &&  (&(''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))))))"
+  &&  ((cenv_variable_address qcp_selected_env ''second'') # INT |-> (qcp_shiftl 1 (second_t + 2)))))))"
 
 abbreviation given_from_of_two_marked_calls_return_wit_1 :: "bool" where
   "given_from_of_two_marked_calls_return_wit_1 \<equiv>

@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2002.P1031 Require Import p1031_c_program.
+From SimpleC.EE.LLM_bench.NOIP.y2002.P1031 Require Import p1031_c_program_spec.
+Import p1031_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.NOIP.y2002.P1031.p1031_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function min_moves -----*)
 

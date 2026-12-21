@@ -1,68 +1,13 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_LLM Require Import GraphField3D_c_program.
 From SimpleC.Verification Require Import array3_strategy_goal.
 From SimpleC.Verification Require Import array3_strategy_proof.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
-
-Module Specs.
-Module touch_graph_plane.
-Definition default : naive_C_Rules.Spec ([ * struct "GraphBox"; i32], void)%ctype :=
-  fun F =>
-ALL (cubes: (@list (@list (@list Z)))),
-HoareFun ([ * struct "GraphBox"; i32], void)%ctype
-  (fun '((_ as box), (_ as layer)) =>
-  (“ (0 <= layer) ”
-  &&  “ (layer < 2) ”
-  &&  “ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )))
-  (fun '((_ as box), (_ as layer)) (_ : unit) =>
-  ((IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )))
-  F.
-End touch_graph_plane.
-Module touch_graph_direct.
-Definition default : naive_C_Rules.Spec ([ * struct "GraphBox"], void)%ctype :=
-  fun F =>
-ALL (cubes: (@list (@list (@list Z)))),
-HoareFun ([ * struct "GraphBox"], void)%ctype
-  (fun box =>
-  (“ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )))
-  (fun box (_ : unit) =>
-  ((IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )))
-  F.
-End touch_graph_direct.
-Module touch_plane.
-Definition default : naive_C_Rules.Spec ([ * i32.[4]; i32; i32], void)%ctype :=
-  fun F =>
-ALL (plane_rows: (@list (@list Z))),
-HoareFun ([ * i32.[4]; i32; i32], void)%ctype
-  (fun '((_ as plane), ((_ as rows_count), (_ as cols_count))) =>
-  (“ (rows_count = 3) ”
-  &&  “ (cols_count = 4) ”
-  &&  “ (((@Zlength (@list Z)) (plane_rows)) = 3) ”
-  &&  (IntArray2.full plane 3 4 plane_rows )))
-  (fun '((_ as plane), ((_ as rows_count), (_ as cols_count))) (_ : unit) =>
-  ((IntArray2.full plane 3 4 plane_rows )))
-  F.
-End touch_plane.
-End Specs.
-
-Module FnPtrSpec.
-Module touch_graph_plane.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "touch_graph_plane" ) ) Specs.touch_graph_plane.default.
-End touch_graph_plane.
-Module touch_graph_direct.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "touch_graph_direct" ) ) Specs.touch_graph_direct.default.
-End touch_graph_direct.
-Module touch_plane.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "touch_plane" ) ) Specs.touch_plane.default.
-End touch_plane.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_LLM Require Import GraphField3D_c_program_spec.
+Import GraphField3D_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Local Open Scope sac_scope.
 
 (*----- Function touch_plane -----*)
 
@@ -248,7 +193,7 @@ Definition touch_graph_direct_safety_wit_1 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z)  (PreH1 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
   ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -258,7 +203,7 @@ Definition touch_graph_direct_safety_wit_2 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (i: Z)  (PreH1 : (0 <= i)) (PreH2 : (i <= 2)) (PreH3 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
@@ -269,7 +214,7 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (i: Z)  (PreH1 : (i < 2)) (Pr
   ((( &( "j" ) )) # Int  |->_)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -280,7 +225,7 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (j: Z) (i: Z)  (PreH1 : (0 <=
   ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (3 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 3) ”
@@ -292,7 +237,7 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (j: Z) (i: Z)  (PreH1 : (j < 
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -304,7 +249,7 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (4 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 4) ”
@@ -312,7 +257,7 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 
 
 Definition touch_graph_direct_safety_wit_7 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 : (k < 4)) (PreH2 : (0 <= k)) (PreH3 : (k <= 4)) (PreH4 : (0 <= i)) (PreH5 : (i < 2)) (PreH6 : (0 <= j)) (PreH7 : (j < 3)) (PreH8 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -324,7 +269,7 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 
 
 Definition touch_graph_direct_safety_wit_8 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 : (k < 4)) (PreH2 : (0 <= k)) (PreH3 : (k <= 4)) (PreH4 : (0 <= i)) (PreH5 : (i < 2)) (PreH6 : (0 <= j)) (PreH7 : (j < 3)) (PreH8 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
   **  ((( &( "k" ) )) # Int  |-> k)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
@@ -339,7 +284,7 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ ((j + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (j + 1 )) ”
@@ -350,7 +295,7 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "j" ) )) # Int  |-> j)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -360,7 +305,7 @@ Definition touch_graph_direct_safety_wit_11 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (j: Z) (i: Z)  (PreH1 : (j >= 3)) (PreH2 : (0 <= j)) (PreH3 : (j <= 3)) (PreH4 : (0 <= i)) (PreH5 : (i < 2)) (PreH6 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -370,7 +315,7 @@ Definition touch_graph_direct_safety_wit_12 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (j: Z) (i: Z)  (PreH1 : (j >= 3)) (PreH2 : (0 <= j)) (PreH3 : (j <= 3)) (PreH4 : (0 <= i)) (PreH5 : (i < 2)) (PreH6 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
   ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "box" ) )) # Ptr  |-> box)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -378,29 +323,29 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (j: Z) (i: Z)  (PreH1 : (j >=
 
 Definition touch_graph_direct_entail_wit_1 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z)  (PreH1 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= 0) ”
   &&  “ (0 <= 2) ”
   &&  “ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  &&  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 .
 
 Definition touch_graph_direct_entail_wit_2 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (i: Z)  (PreH1 : (i < 2)) (PreH2 : (0 <= i)) (PreH3 : (i <= 2)) (PreH4 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= 0) ”
   &&  “ (0 <= 3) ”
   &&  “ (0 <= i) ”
   &&  “ (i < 2) ”
   &&  “ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  &&  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 .
 
 Definition touch_graph_direct_entail_wit_3 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (j: Z) (i: Z)  (PreH1 : (j < 3)) (PreH2 : (0 <= j)) (PreH3 : (j <= 3)) (PreH4 : (0 <= i)) (PreH5 : (i < 2)) (PreH6 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= 0) ”
   &&  “ (0 <= 4) ”
@@ -409,12 +354,12 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (j: Z) (i: Z)  (PreH1 : (j < 
   &&  “ (0 <= j) ”
   &&  “ (j < 3) ”
   &&  “ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  &&  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 .
 
 Definition touch_graph_direct_entail_wit_4 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 : (k < 4)) (PreH2 : (0 <= k)) (PreH3 : (k <= 4)) (PreH4 : (0 <= i)) (PreH5 : (i < 2)) (PreH6 : (0 <= j)) (PreH7 : (j < 3)) (PreH8 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= (k + 1 )) ”
   &&  “ ((k + 1 ) <= 4) ”
@@ -423,41 +368,41 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 
   &&  “ (0 <= j) ”
   &&  “ (j < 3) ”
   &&  “ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  &&  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 .
 
 Definition touch_graph_direct_entail_wit_5 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  (PreH1 : (k >= 4)) (PreH2 : (0 <= k)) (PreH3 : (k <= 4)) (PreH4 : (0 <= i)) (PreH5 : (i < 2)) (PreH6 : (0 <= j)) (PreH7 : (j < 3)) (PreH8 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= (j + 1 )) ”
   &&  “ ((j + 1 ) <= 3) ”
   &&  “ (0 <= i) ”
   &&  “ (i < 2) ”
   &&  “ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  &&  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 .
 
 Definition touch_graph_direct_entail_wit_6 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (j: Z) (i: Z)  (PreH1 : (j >= 3)) (PreH2 : (0 <= j)) (PreH3 : (j <= 3)) (PreH4 : (0 <= i)) (PreH5 : (i < 2)) (PreH6 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= (i + 1 )) ”
   &&  “ ((i + 1 ) <= 2) ”
   &&  “ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  &&  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 .
 
 Definition touch_graph_direct_return_wit_1 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (i: Z)  (PreH1 : (i >= 2)) (PreH2 : (0 <= i)) (PreH3 : (i <= 2)) (PreH4 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 .
 
 Definition touch_graph_direct_partial_solve_wit_1 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  `(Inhabited (@list (@list Z))) `(Inhabited (@list Z)) (PreH1 : (k < 4)) (PreH2 : (0 <= k)) (PreH3 : (k <= 4)) (PreH4 : (0 <= i)) (PreH5 : (i < 2)) (PreH6 : (0 <= j)) (PreH7 : (j < 3)) (PreH8 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (k < 4) ”
   &&  “ (0 <= k) ”
@@ -467,10 +412,10 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (k: Z) (i: Z) (j: Z)  `(Inhab
   &&  “ (0 <= j) ”
   &&  “ (j < 3) ”
   &&  “ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (((((&((box)  # "GraphBox" ->ₛ "graph") + (i * (3 * (4 * sizeof(INT))))) + (j * (4 * sizeof(INT)))) + (k * sizeof(INT)))) # Int  |-> ((@Znth Z) (k) ((Znth j (Znth i cubes inhabitant) inhabitant)) (0)))
-  **  (IntArray.missing_i ((&((box)  # "GraphBox" ->ₛ "graph") + (i * (3 * (4 * sizeof(INT))))) + (j * (4 * sizeof(INT)))) k 0 4 (Znth j (Znth i cubes inhabitant) inhabitant) )
-  **  (IntArray2.missing_i (&((box)  # "GraphBox" ->ₛ "graph") + (i * (3 * (4 * sizeof(INT))))) j 0 3 4 (Znth i cubes inhabitant) )
-  **  (IntArray3.missing_i &((box)  # "GraphBox" ->ₛ "graph") i 0 2 3 4 cubes )
+  &&  (((((&(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") + (i * (3 * (4 * sizeof(INT))))) + (j * (4 * sizeof(INT)))) + (k * sizeof(INT)))) # Int  |-> ((@Znth Z) (k) ((Znth j (Znth i cubes inhabitant) inhabitant)) (0)))
+  **  (IntArray.missing_i ((&(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") + (i * (3 * (4 * sizeof(INT))))) + (j * (4 * sizeof(INT)))) k 0 4 (Znth j (Znth i cubes inhabitant) inhabitant) )
+  **  (IntArray2.missing_i (&(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") + (i * (3 * (4 * sizeof(INT))))) j 0 3 4 (Znth i cubes inhabitant) )
+  **  (IntArray3.missing_i &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") i 0 2 3 4 cubes )
 .
 
 (*----- Function touch_graph_plane -----*)
@@ -480,7 +425,7 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  (PreH1 : (0 <= la
   ((( &( "plane" ) )) # Ptr  |->_)
   **  ((( &( "box" ) )) # Ptr  |-> box)
   **  ((( &( "layer" ) )) # Int  |-> layer)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -488,10 +433,10 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  (PreH1 : (0 <= la
 
 Definition touch_graph_plane_safety_wit_2 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  (PreH1 : (0 <= layer)) (PreH2 : (layer < 2)) (PreH3 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  ((( &( "plane" ) )) # Ptr  |-> ((&((box)  # "GraphBox" ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
+  ((( &( "plane" ) )) # Ptr  |-> ((&(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
   **  ((( &( "box" ) )) # Ptr  |-> box)
   **  ((( &( "layer" ) )) # Int  |-> layer)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (3 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 3) ”
@@ -499,10 +444,10 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  (PreH1 : (0 <= la
 
 Definition touch_graph_plane_safety_wit_3 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  (PreH1 : (0 <= layer)) (PreH2 : (layer < 2)) (PreH3 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  ((( &( "plane" ) )) # Ptr  |-> ((&((box)  # "GraphBox" ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
+  ((( &( "plane" ) )) # Ptr  |-> ((&(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
   **  ((( &( "box" ) )) # Ptr  |-> box)
   **  ((( &( "layer" ) )) # Int  |-> layer)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (4 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 4) ”
@@ -510,44 +455,44 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  (PreH1 : (0 <= la
 
 Definition touch_graph_plane_return_wit_1 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  (PreH1 : (0 <= layer)) (PreH2 : (layer < 2)) (PreH3 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 .
 
 Definition touch_graph_plane_partial_solve_wit_1_pure :=
 (
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  `(Inhabited (@list (@list Z))) (PreH1 : (0 <= layer)) (PreH2 : (layer < 2)) (PreH3 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  ((( &( "plane" ) )) # Ptr  |-> ((&((box)  # "GraphBox" ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
+  ((( &( "plane" ) )) # Ptr  |-> ((&(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
   **  ((( &( "box" ) )) # Ptr  |-> box)
   **  ((( &( "layer" ) )) # Int  |-> layer)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (((@Zlength (@list Z)) ((Znth layer cubes inhabitant))) = 3) ”
 ) \/
 (
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  `(Inhabited (@list (@list Z))) (PreH1 : (layer <= INT_MAX)) (PreH2 : (layer >= INT_MIN)) (PreH3 : (0 <= layer)) (PreH4 : (layer < 2)) (PreH5 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  ((( &( "plane" ) )) # Ptr  |-> ((&((box)  # "GraphBox" ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
+  ((( &( "plane" ) )) # Ptr  |-> ((&(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
   **  ((( &( "box" ) )) # Ptr  |-> box)
   **  ((( &( "layer" ) )) # Int  |-> layer)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (((@Zlength (@list Z)) ((Znth layer cubes inhabitant))) = 3) ”
 ).
 
 Definition touch_graph_plane_partial_solve_wit_1_pure_split_goal_1 :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  `(Inhabited (@list (@list Z))) (PreH1 : (layer <= INT_MAX)) (PreH2 : (layer >= INT_MIN)) (PreH3 : (0 <= layer)) (PreH4 : (layer < 2)) (PreH5 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  ((( &( "plane" ) )) # Ptr  |-> ((&((box)  # "GraphBox" ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
+  ((( &( "plane" ) )) # Ptr  |-> ((&(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))))
   **  ((( &( "box" ) )) # Ptr  |-> box)
   **  ((( &( "layer" ) )) # Int  |-> layer)
-  **  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  **  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (((@Zlength (@list Z)) ((Znth layer cubes inhabitant))) = 3) ”
 .
 
 Definition touch_graph_plane_partial_solve_wit_1_aux :=
 forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  `(Inhabited (@list (@list Z))) (PreH1 : (0 <= layer)) (PreH2 : (layer < 2)) (PreH3 : (((@Zlength (@list (@list Z))) (cubes)) = 2)),
-  (IntArray3.full &((box)  # "GraphBox" ->ₛ "graph") 2 3 4 cubes )
+  (IntArray3.full &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") 2 3 4 cubes )
 |--
   “ (3 = 3) ”
   &&  “ (4 = 4) ”
@@ -555,8 +500,8 @@ forall (cubes: (@list (@list (@list Z)))) (box: Z) (layer: Z)  `(Inhabited (@lis
   &&  “ (0 <= layer) ”
   &&  “ (layer < 2) ”
   &&  “ (((@Zlength (@list (@list Z))) (cubes)) = 2) ”
-  &&  (IntArray2.full ((&((box)  # "GraphBox" ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))) 3 4 (Znth layer cubes inhabitant) )
-  **  (IntArray3.missing_i &((box)  # "GraphBox" ->ₛ "graph") layer 0 2 3 4 cubes )
+  &&  (IntArray2.full ((&(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") + (layer * (3 * (4 * sizeof(INT))))) + (0 * (4 * sizeof(INT)))) 3 4 (Znth layer cubes inhabitant) )
+  **  (IntArray3.missing_i &(((RE_const (box) (FET_struct "GraphBox"))) ->ₛ "graph") layer 0 2 3 4 cubes )
 .
 
 Definition touch_graph_plane_partial_solve_wit_1 := touch_graph_plane_partial_solve_wit_1_pure -> touch_graph_plane_partial_solve_wit_1_aux.

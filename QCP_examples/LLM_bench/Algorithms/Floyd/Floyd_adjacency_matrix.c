@@ -11,9 +11,9 @@
 /*@ Import Coq Import FloydGraph */
 /*@ Import Coq Import FloydAdjacencyMatrix2Darray */
 
-/*@ Extern Coq (G :: *) */
-/*@ Extern Coq (state :: *) */
-/*@ Extern Coq
+/*@ Extern (G :: *) */
+/*@ Extern (state :: *) */
+/*@ Extern
       (FloydAdjacencyMatrix2Darray::floyd_indexed_program :
         G -> Z -> program state unit)
       (FloydAdjacencyMatrix2Darray::floyd_k_from:

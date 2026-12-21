@@ -1,393 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.fme.fme_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.fme Require Import fme_c_program.
 From SimpleC.EE.Applications_human.fme Require Import fme_strategy_goal.
 From SimpleC.EE.Applications_human.fme Require Import fme_strategy_proof.
-
-Module Specs.
-Module lia_deduction.
-Definition default : naive_C_Rules.Spec ([ *  * struct "InequList"; i32], i32)%ctype :=
-  fun F =>
-ALL (p1: Z),
-ALL (l1: (@list Constraint)),
-ALL (BP0: Z),
-HoareFun ([ *  * struct "InequList"; i32], i32)%ctype
-  (fun '((_ as pr), (_ as n)) =>
-  (EX (BP0_upper: Z)  (BP0_lower: Z)  (BP0_remain: Z) ,
-  “ (BP0 <> 0) ”
-  &&  “ (pr <> 0) ”
-  &&  “ (n >= 1) ”
-  &&  “ (n <= (INT_MAX - 1 )) ”
-  &&  “ (BP0_upper = 0) ”
-  &&  “ (BP0_lower = 0) ”
-  &&  “ (BP0_remain = 0) ”
-  &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
-  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain)
-  **  ((pr) # Ptr  |-> p1)
-  **  (InequList p1 (n + 1 ) l1 )))
-  (fun '((_ as pr), (_ as n)) retval =>
-(orp
-  (EX (BP0_2: Z) ,
-  “ (retval = (-1)) ”
-  &&  ((pr) # Ptr  |-> p1)
-  **  ((( &( "BP0" ) )) # Ptr  |-> BP0_2)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_))
-(orp
-  (EX (p2: Z)  (BP0_3: Z) ,
-  “ (retval = 1) ”
-  &&  “ (UNSAT l1 ) ”
-  &&  ((pr) # Ptr  |-> p2)
-  **  ((( &( "BP0" ) )) # Ptr  |-> BP0_3)
-  **  ((&((BP0_3)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0_3)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0_3)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_))
-  (EX (p2_2: Z)  (l2: (@list Constraint))  (BP0_4: Z) ,
-  “ (retval = 0) ”
-  &&  “ (LP_implies l1 l2 ) ”
-  &&  “ (InequList_Zeros l2 1 (n + 1 ) ) ”
-  &&  ((pr) # Ptr  |-> p2_2)
-  **  (InequList p2_2 (n + 1 ) l2 )
-  **  ((( &( "BP0" ) )) # Ptr  |-> BP0_4)
-  **  ((&((BP0_4)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0_4)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0_4)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)))))
-  F.
-End lia_deduction.
-Module real_shadow.
-Definition default : naive_C_Rules.Spec ([ *  * struct "InequList"; i32], i32)%ctype :=
-  fun F =>
-ALL (p1: Z),
-ALL (l1: (@list Constraint)),
-ALL (BP0: Z),
-HoareFun ([ *  * struct "InequList"; i32], i32)%ctype
-  (fun '((_ as pr), (_ as n)) =>
-  (EX (BP0_upper: Z)  (BP0_lower: Z)  (BP0_remain: Z) ,
-  “ (BP0 <> 0) ”
-  &&  “ (pr <> 0) ”
-  &&  “ (n >= 1) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (n <= (INT_MAX - 1 )) ”
-  &&  “ (BP0_upper = 0) ”
-  &&  “ (BP0_lower = 0) ”
-  &&  “ (BP0_remain = 0) ”
-  &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
-  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain)
-  **  ((pr) # Ptr  |-> p1)
-  **  (InequList p1 (n + 1 ) l1 )))
-  (fun '((_ as pr), (_ as n)) retval =>
-(orp
-  (“ (retval = 1) ”
-  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_))
-  (EX (p2: Z)  (l2: (@list Constraint)) ,
-  “ (retval = 0) ”
-  &&  “ (LP_implies l1 l2 ) ”
-  &&  “ (InequList_Zeros l2 1 (n + 1 ) ) ”
-  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((pr) # Ptr  |-> p2)
-  **  (InequList p2 (n + 1 ) l2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_))))
-  F.
-End real_shadow.
-Module generate_new_constraint_list.
-Definition default : naive_C_Rules.Spec ([ * struct "InequList";  * struct "InequList"; i32; i32;  * struct "InequList"],  * struct "InequList")%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (l1: (@list Constraint)),
-ALL (l2: (@list Constraint)),
-ALL (l_init: (@list Constraint)),
-HoareFun ([ * struct "InequList";  * struct "InequList"; i32; i32;  * struct "InequList"],  * struct "InequList")%ctype
-  (fun '((_ as r1), ((_ as r2), ((_ as num), ((_ as cur_num), (_ as init))))) =>
-  (“ (n = (num + 1 )) ”
-  &&  “ (1 <= cur_num) ”
-  &&  “ (cur_num < n) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (InequList_nth_pos cur_num l1 ) ”
-  &&  “ (InequList_nth_neg cur_num l2 ) ”
-  &&  “ (LP_abs_in_int_range n l1 ) ”
-  &&  “ (LP_abs_in_int_range n l2 ) ”
-  &&  “ (LP_abs_in_int_range n l_init ) ”
-  &&  (InequList r1 n l1 )
-  **  (InequList r2 n l2 )
-  **  (InequList init n l_init )))
-  (fun '((_ as r1), ((_ as r2), ((_ as num), ((_ as cur_num), (_ as init))))) retval =>
-(orp
-  (“ (retval = 0) ”
-  &&  (InequList r1 n l1 )
-  **  (InequList r2 n l2 ))
-  (EX (l3: (@list Constraint))  (l4: (@list Constraint)) ,
-  “ (generate_new_constraints cur_num l1 l2 l4 ) ”
-  &&  “ (l3 = ((@app Constraint) (l4) (l_init))) ”
-  &&  “ (LP_abs_in_int_range n l3 ) ”
-  &&  (InequList r1 n l1 )
-  **  (InequList r2 n l2 )
-  **  (InequList retval n l3 ))))
-  F.
-End generate_new_constraint_list.
-Module generate_new_constr.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32],  * i32)%ctype :=
-  fun F =>
-ALL (c1: Constraint),
-ALL (c2: Constraint),
-HoareFun ([ * i32;  * i32; i32; i32],  * i32)%ctype
-  (fun '((_ as r1), ((_ as r2), ((_ as num), (_ as cur_num)))) =>
-  (“ (1 <= cur_num) ”
-  &&  “ (cur_num < (num + 1 )) ”
-  &&  “ ((num + 1 ) <= INT_MAX) ”
-  &&  “ (r1 <> 0) ”
-  &&  “ (r2 <> 0) ”
-  &&  “ ((coef_Znth (cur_num) (c1) (0)) > 0) ”
-  &&  “ ((coef_Znth (cur_num) (c1) (0)) <= INT_MAX) ”
-  &&  “ ((coef_Znth (cur_num) (c2) (0)) < 0) ”
-  &&  “ ((-(coef_Znth (cur_num) (c2) (0))) <= INT_MAX) ”
-  &&  (coef_array r1 (num + 1 ) c1 )
-  **  (coef_array r2 (num + 1 ) c2 )))
-  (fun '((_ as r1), ((_ as r2), ((_ as num), (_ as cur_num)))) retval =>
-(orp
-  (EX (c3: Constraint) ,
-  “ (retval <> 0) ”
-  &&  “ (generate_new_constraint cur_num c1 c2 c3 ) ”
-  &&  “ (abs_in_int_range (num + 1 ) c3 ) ”
-  &&  (coef_array r1 (num + 1 ) c1 )
-  **  (coef_array r2 (num + 1 ) c2 )
-  **  (coef_array retval (num + 1 ) c3 ))
-  (“ (retval = 0) ”
-  &&  (coef_array r1 (num + 1 ) c1 )
-  **  (coef_array r2 (num + 1 ) c2 ))))
-  F.
-End generate_new_constr.
-Module eliminate.
-Definition default : naive_C_Rules.Spec ([ * struct "InequList"; i32], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (l: (@list Constraint)),
-ALL (BP0: Z),
-HoareFun ([ * struct "InequList"; i32], void)%ctype
-  (fun '((_ as r), (_ as num)) =>
-  (“ (1 <= num) ”
-  &&  “ (num < n) ”
-  &&  “ (BP0 <> 0) ”
-  &&  “ (LP_abs_in_int_range n l ) ”
-  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
-  **  (InequList r n l )))
-  (fun '((_ as r), (_ as num)) (_ : unit) =>
-  (EX (b: BP)  (up: (@list Constraint))  (lo: (@list Constraint))  (re: (@list Constraint))  (BP0_upper: Z)  (BP0_lower: Z)  (BP0_remain: Z) ,
-  “ (eliminate_xn num l b ) ”
-  &&  “ (form_BP up lo re b ) ”
-  &&  “ (InequList_nth_pos num up ) ”
-  &&  “ (InequList_nth_neg num lo ) ”
-  &&  “ (LP_abs_in_int_range n up ) ”
-  &&  “ (LP_abs_in_int_range n lo ) ”
-  &&  “ (LP_abs_in_int_range n re ) ”
-  &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper)
-  **  (InequList BP0_upper n up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower)
-  **  (InequList BP0_lower n lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain)
-  **  (InequList BP0_remain n re )))
-  F.
-End eliminate.
-Module free_InequList.
-Definition default : naive_C_Rules.Spec ([ * struct "InequList"], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (l: (@list Constraint)),
-HoareFun ([ * struct "InequList"], void)%ctype
-  (fun p =>
-  ((InequList p n l )))
-  (fun p (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_InequList.
-Module ConsInequList.
-Definition default : naive_C_Rules.Spec ([ * i32;  * struct "InequList"],  * struct "InequList")%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (c0: Constraint),
-ALL (l0: (@list Constraint)),
-HoareFun ([ * i32;  * struct "InequList"],  * struct "InequList")%ctype
-  (fun '((_ as c), (_ as l)) =>
-  (“ (c <> 0) ”
-  &&  (coef_array c n c0 )
-  **  (InequList l n l0 )))
-  (fun '((_ as c), (_ as l)) retval =>
-  ((InequList retval n ((@cons Constraint) (c0) (l0)) )))
-  F.
-End ConsInequList.
-Module NilInequList.
-Definition default : naive_C_Rules.Spec ([],  * struct "InequList")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "InequList")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval = 0) ”
-  &&  emp))
-  F.
-End NilInequList.
-Module check_add_safe.
-Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32], i32)%ctype
-  (fun '((_ as x), (_ as y)) =>
-  (“ ((-INT_MAX) <= x) ”
-  &&  “ (x <= INT_MAX) ”
-  &&  “ ((-INT_MAX) <= y) ”
-  &&  “ (y <= INT_MAX) ”
-  &&  emp))
-  (fun '((_ as x), (_ as y)) retval =>
-(orp
-  (“ (retval = 0) ”
-  &&  emp)
-  (“ (retval = 1) ”
-  &&  “ ((-INT_MAX) <= (x + y )) ”
-  &&  “ ((x + y ) <= INT_MAX) ”
-  &&  emp)))
-  F.
-End check_add_safe.
-Module gcd.
-Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32], i32)%ctype
-  (fun '((_ as a), (_ as b)) =>
-  (“ (0 < a) ”
-  &&  “ (a <= INT_MAX) ”
-  &&  “ (0 <= b) ”
-  &&  “ (b <= INT_MAX) ”
-  &&  emp))
-  (fun '((_ as a), (_ as b)) retval =>
-  (“ (retval = (Zgcd (a) (b))) ”
-  &&  emp))
-  F.
-End gcd.
-Module free_coef_array.
-Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (c0: Constraint),
-HoareFun ([ * i32], void)%ctype
-  (fun c =>
-  ((coef_array c n c0 )))
-  (fun c (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_coef_array.
-Module free_list_cell.
-Definition default : naive_C_Rules.Spec ([ * struct "InequList"], void)%ctype :=
-  fun F =>
-ALL (p_coef: Z),
-ALL (p_next: Z),
-HoareFun ([ * struct "InequList"], void)%ctype
-  (fun p =>
-  (((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> p_coef)
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> p_next)))
-  (fun p (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_list_cell.
-Module malloc_coef_array.
-Definition default : naive_C_Rules.Spec ([i32],  * i32)%ctype :=
-  fun F =>
-HoareFun ([i32],  * i32)%ctype
-  (fun len =>
-  (TT && emp ))
-  (fun len retval =>
-  (EX (l: Constraint) ,
-  “ (retval <> 0) ”
-  &&  “ (abs_in_int_range len l ) ”
-  &&  (coef_array retval len l )))
-  F.
-End malloc_coef_array.
-Module malloc_InequList.
-Definition default : naive_C_Rules.Spec ([],  * struct "InequList")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "InequList")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "InequList" ->ₛ "coef")) # Ptr  |->_)
-  **  ((&((retval)  # "InequList" ->ₛ "next")) # Ptr  |->_)))
-  F.
-End malloc_InequList.
-End Specs.
-
-Module FnPtrSpec.
-Module lia_deduction.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "lia_deduction" ) ) Specs.lia_deduction.default.
-End lia_deduction.
-Module real_shadow.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "real_shadow" ) ) Specs.real_shadow.default.
-End real_shadow.
-Module generate_new_constraint_list.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "generate_new_constraint_list" ) ) Specs.generate_new_constraint_list.default.
-End generate_new_constraint_list.
-Module generate_new_constr.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "generate_new_constr" ) ) Specs.generate_new_constr.default.
-End generate_new_constr.
-Module eliminate.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "eliminate" ) ) Specs.eliminate.default.
-End eliminate.
-Module free_InequList.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_InequList" ) ) Specs.free_InequList.default.
-End free_InequList.
-Module ConsInequList.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "ConsInequList" ) ) Specs.ConsInequList.default.
-End ConsInequList.
-Module NilInequList.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "NilInequList" ) ) Specs.NilInequList.default.
-End NilInequList.
-Module check_add_safe.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "check_add_safe" ) ) Specs.check_add_safe.default.
-End check_add_safe.
-Module gcd.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gcd" ) ) Specs.gcd.default.
-End gcd.
-Module free_coef_array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_coef_array" ) ) Specs.free_coef_array.default.
-End free_coef_array.
-Module free_list_cell.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_list_cell" ) ) Specs.free_list_cell.default.
-End free_list_cell.
-Module malloc_coef_array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_coef_array" ) ) Specs.malloc_coef_array.default.
-End malloc_coef_array.
-Module malloc_InequList.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_InequList" ) ) Specs.malloc_InequList.default.
-End malloc_InequList.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.fme Require Import fme_c_program_spec.
+Import fme_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.fme.fme_lib.
+Local Open Scope sac_scope.
 
 (*----- Function gcd -----*)
 
@@ -614,8 +233,8 @@ Definition NilInequList_return_wit_1 :=
 
 Definition ConsInequList_return_wit_1 :=
 forall (n: Z) (c0: Constraint) (l0: (@list Constraint)) (c: Z) (l: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (c <> 0)),
-  ((&((retval)  # "InequList" ->ₛ "coef")) # Ptr  |-> c)
-  **  ((&((retval)  # "InequList" ->ₛ "next")) # Ptr  |-> l)
+  ((&(((RE_const (retval) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> c)
+  **  ((&(((RE_const (retval) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> l)
   **  (coef_array c n c0 )
   **  (InequList l n l0 )
 |--
@@ -645,9 +264,9 @@ forall (n: Z) (l: (@list Constraint)) (p: Z) ,
 
 Definition free_InequList_safety_wit_2 :=
 forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (h <> 0)) (PreH2 : (l = ((@cons Constraint) (x) (l0)))) (PreH3 : (p <> 0)),
-  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList y n l0 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (coef_array h n x )
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
@@ -657,9 +276,9 @@ forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constra
 
 Definition free_InequList_safety_wit_3 :=
 forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (h = 0)) (PreH2 : (h <> 0)) (PreH3 : (l = ((@cons Constraint) (x) (l0)))) (PreH4 : (p <> 0)),
-  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList y n l0 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (coef_array h n x )
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
@@ -668,9 +287,9 @@ forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constra
 
 Definition free_InequList_safety_wit_4 :=
 forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (h <> 0)) (PreH2 : (h <> 0)) (PreH3 : (l = ((@cons Constraint) (x) (l0)))) (PreH4 : (p <> 0)),
-  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList y n l0 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (0 <= INT_MAX) ”
@@ -734,17 +353,17 @@ forall (n: Z) (l: (@list Constraint)) (p: Z)  (PreH1 : (p <> 0)),
   “ (h <> 0) ”
   &&  “ (l = ((@cons Constraint) (x) (l0))) ”
   &&  “ (p <> 0) ”
-  &&  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  &&  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList y n l0 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (coef_array h n x )
 .
 
 Definition free_InequList_partial_solve_wit_2 :=
 forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (h <> 0)) (PreH2 : (h <> 0)) (PreH3 : (l = ((@cons Constraint) (x) (l0)))) (PreH4 : (p <> 0)),
-  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList y n l0 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (coef_array h n x )
 |--
   “ (h <> 0) ”
@@ -752,16 +371,16 @@ forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constra
   &&  “ (l = ((@cons Constraint) (x) (l0))) ”
   &&  “ (p <> 0) ”
   &&  (coef_array h n x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList y n l0 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
 .
 
 Definition free_InequList_partial_solve_wit_3 :=
 forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (y <> 0)) (PreH2 : (h <> 0)) (PreH3 : (h <> 0)) (PreH4 : (l = ((@cons Constraint) (x) (l0)))) (PreH5 : (p <> 0)),
-  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList y n l0 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
 |--
   “ (y <> 0) ”
   &&  “ (h <> 0) ”
@@ -769,37 +388,37 @@ forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constra
   &&  “ (l = ((@cons Constraint) (x) (l0))) ”
   &&  “ (p <> 0) ”
   &&  (InequList y n l0 )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
 .
 
 Definition free_InequList_partial_solve_wit_4 :=
 forall (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (y <> 0)) (PreH2 : (h <> 0)) (PreH3 : (h <> 0)) (PreH4 : (l = ((@cons Constraint) (x) (l0)))) (PreH5 : (p <> 0)),
-  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
 |--
   “ (y <> 0) ”
   &&  “ (h <> 0) ”
   &&  “ (h <> 0) ”
   &&  “ (l = ((@cons Constraint) (x) (l0))) ”
   &&  “ (p <> 0) ”
-  &&  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  &&  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
 .
 
 Definition free_InequList_partial_solve_wit_5 :=
 forall (n: Z) (l: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (y = 0)) (PreH2 : (h <> 0)) (PreH3 : (h <> 0)) (PreH4 : (l = ((@cons Constraint) (x) (l0)))) (PreH5 : (p <> 0)),
-  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList y n l0 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
 |--
   “ (y = 0) ”
   &&  “ (h <> 0) ”
   &&  “ (h <> 0) ”
   &&  “ (l = ((@cons Constraint) (x) (l0))) ”
   &&  “ (p <> 0) ”
-  &&  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  &&  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y n l0 )
 .
 
@@ -809,9 +428,9 @@ Definition eliminate_safety_wit_1 :=
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z)  (PreH1 : (l = ((@app Constraint) (l1) (l2)))) (PreH2 : (eliminate_xn num l1 bp )) (PreH3 : (form_BP up lo re bp )) (PreH4 : (BP0 <> 0)) (PreH5 : (1 <= num)) (PreH6 : (num < n)) (PreH7 : (retval_3 = 0)) (PreH8 : (retval_2 = 0)) (PreH9 : (retval = 0)) (PreH10 : (1 <= num)) (PreH11 : (num < n)) (PreH12 : (BP0 <> 0)) (PreH13 : (LP_abs_in_int_range n l )),
   ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "upper" ) )) # Ptr  |-> upper)
   **  (InequList upper n up )
   **  ((( &( "lower" ) )) # Ptr  |-> lower)
@@ -831,14 +450,14 @@ Definition eliminate_safety_wit_2 :=
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z) (x: Constraint) (l3: (@list Constraint)) (cur_coef: Z) (cur_next: Z)  (PreH1 : (l2 = ((@cons Constraint) (x) (l3)))) (PreH2 : (cur_coef <> 0)) (PreH3 : (cur <> 0)) (PreH4 : (l = ((@app Constraint) (l1) (l2)))) (PreH5 : (eliminate_xn num l1 bp )) (PreH6 : (form_BP up lo re bp )) (PreH7 : (BP0 <> 0)) (PreH8 : (1 <= num)) (PreH9 : (num < n)) (PreH10 : (retval_3 = 0)) (PreH11 : (retval_2 = 0)) (PreH12 : (retval = 0)) (PreH13 : (1 <= num)) (PreH14 : (num < n)) (PreH15 : (BP0 <> 0)) (PreH16 : (LP_abs_in_int_range n l )),
   (coef_array cur_coef n x )
   **  ((( &( "cur" ) )) # Ptr  |-> cur)
-  **  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> cur_next)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> cur_next)
   **  (InequList cur_next n l3 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "upper" ) )) # Ptr  |-> upper)
   **  (InequList upper n up )
   **  ((( &( "lower" ) )) # Ptr  |-> lower)
@@ -856,14 +475,14 @@ Definition eliminate_safety_wit_3 :=
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z) (x: Constraint) (l3: (@list Constraint)) (cur_coef: Z) (cur_next: Z)  (PreH1 : ((coef_Znth (num) (x) (0)) <> 0)) (PreH2 : (l2 = ((@cons Constraint) (x) (l3)))) (PreH3 : (cur_coef <> 0)) (PreH4 : (cur <> 0)) (PreH5 : (l = ((@app Constraint) (l1) (l2)))) (PreH6 : (eliminate_xn num l1 bp )) (PreH7 : (form_BP up lo re bp )) (PreH8 : (BP0 <> 0)) (PreH9 : (1 <= num)) (PreH10 : (num < n)) (PreH11 : (retval_3 = 0)) (PreH12 : (retval_2 = 0)) (PreH13 : (retval = 0)) (PreH14 : (1 <= num)) (PreH15 : (num < n)) (PreH16 : (BP0 <> 0)) (PreH17 : (LP_abs_in_int_range n l )),
   (coef_array cur_coef n x )
   **  ((( &( "cur" ) )) # Ptr  |-> cur)
-  **  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> cur_next)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> cur_next)
   **  (InequList cur_next n l3 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "upper" ) )) # Ptr  |-> upper)
   **  (InequList upper n up )
   **  ((( &( "lower" ) )) # Ptr  |-> lower)
@@ -883,9 +502,9 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z) (retv
   **  ((( &( "lower" ) )) # Ptr  |-> retval_2)
   **  ((( &( "upper" ) )) # Ptr  |-> retval)
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r n l )
 |--
   “ (0 = 0) ”
@@ -902,9 +521,9 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z) (retv
   **  ((( &( "lower" ) )) # Ptr  |-> 0)
   **  ((( &( "remain" ) )) # Ptr  |-> 0)
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r n l )
 .
 
@@ -912,9 +531,9 @@ Definition eliminate_entail_wit_2 :=
 (
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z)  (PreH1 : (0 = 0)) (PreH2 : (0 = 0)) (PreH3 : (0 = 0)) (PreH4 : (retval_3 = 0)) (PreH5 : (retval_2 = 0)) (PreH6 : (retval = 0)) (PreH7 : (1 <= num)) (PreH8 : (num < n)) (PreH9 : (BP0 <> 0)) (PreH10 : (LP_abs_in_int_range n l )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r n l )
 |--
   EX (l1: (@list Constraint))  (l2: (@list Constraint))  (up: (@list Constraint))  (lo: (@list Constraint))  (re: (@list Constraint))  (bp: BP) ,
@@ -932,9 +551,9 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z) (retv
   &&  “ (BP0 <> 0) ”
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList 0 n up )
   **  (InequList 0 n lo )
   **  (InequList 0 n re )
@@ -955,13 +574,13 @@ Definition eliminate_entail_wit_3_1 :=
 (
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z) (x: Constraint) (l3: (@list Constraint)) (cur_coef: Z) (cur_next: Z)  (PreH1 : ((coef_Znth (num) (x) (0)) > 0)) (PreH2 : ((coef_Znth (num) (x) (0)) <> 0)) (PreH3 : (l2 = ((@cons Constraint) (x) (l3)))) (PreH4 : (cur_coef <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (l = ((@app Constraint) (l1) (l2)))) (PreH7 : (eliminate_xn num l1 bp )) (PreH8 : (form_BP up lo re bp )) (PreH9 : (BP0 <> 0)) (PreH10 : (1 <= num)) (PreH11 : (num < n)) (PreH12 : (retval_3 = 0)) (PreH13 : (retval_2 = 0)) (PreH14 : (retval = 0)) (PreH15 : (1 <= num)) (PreH16 : (num < n)) (PreH17 : (BP0 <> 0)) (PreH18 : (LP_abs_in_int_range n l )),
   (coef_array cur_coef n x )
-  **  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> upper)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> upper)
   **  (InequList cur_next n l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -982,9 +601,9 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
   &&  “ (BP0 <> 0) ”
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList cur n up_2 )
   **  (InequList lower n lo_2 )
   **  (InequList remain n re_2 )
@@ -1006,13 +625,13 @@ Definition eliminate_entail_wit_3_2 :=
 (
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z) (x: Constraint) (l3: (@list Constraint)) (cur_coef: Z) (cur_next: Z)  (PreH1 : ((coef_Znth (num) (x) (0)) <= 0)) (PreH2 : ((coef_Znth (num) (x) (0)) <> 0)) (PreH3 : (l2 = ((@cons Constraint) (x) (l3)))) (PreH4 : (cur_coef <> 0)) (PreH5 : (cur <> 0)) (PreH6 : (l = ((@app Constraint) (l1) (l2)))) (PreH7 : (eliminate_xn num l1 bp )) (PreH8 : (form_BP up lo re bp )) (PreH9 : (BP0 <> 0)) (PreH10 : (1 <= num)) (PreH11 : (num < n)) (PreH12 : (retval_3 = 0)) (PreH13 : (retval_2 = 0)) (PreH14 : (retval = 0)) (PreH15 : (1 <= num)) (PreH16 : (num < n)) (PreH17 : (BP0 <> 0)) (PreH18 : (LP_abs_in_int_range n l )),
   (coef_array cur_coef n x )
-  **  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> lower)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> lower)
   **  (InequList cur_next n l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -1033,9 +652,9 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
   &&  “ (BP0 <> 0) ”
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up_2 )
   **  (InequList cur n lo_2 )
   **  (InequList remain n re_2 )
@@ -1057,13 +676,13 @@ Definition eliminate_entail_wit_3_3 :=
 (
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z) (x: Constraint) (l3: (@list Constraint)) (cur_coef: Z) (cur_next: Z)  (PreH1 : ((coef_Znth (num) (x) (0)) = 0)) (PreH2 : (l2 = ((@cons Constraint) (x) (l3)))) (PreH3 : (cur_coef <> 0)) (PreH4 : (cur <> 0)) (PreH5 : (l = ((@app Constraint) (l1) (l2)))) (PreH6 : (eliminate_xn num l1 bp )) (PreH7 : (form_BP up lo re bp )) (PreH8 : (BP0 <> 0)) (PreH9 : (1 <= num)) (PreH10 : (num < n)) (PreH11 : (retval_3 = 0)) (PreH12 : (retval_2 = 0)) (PreH13 : (retval = 0)) (PreH14 : (1 <= num)) (PreH15 : (num < n)) (PreH16 : (BP0 <> 0)) (PreH17 : (LP_abs_in_int_range n l )),
   (coef_array cur_coef n x )
-  **  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> remain)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> remain)
   **  (InequList cur_next n l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -1084,9 +703,9 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
   &&  “ (BP0 <> 0) ”
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up_2 )
   **  (InequList lower n lo_2 )
   **  (InequList cur n re_2 )
@@ -1108,9 +727,9 @@ Definition eliminate_return_wit_1 :=
 (
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z)  (PreH1 : (cur = 0)) (PreH2 : (l = ((@app Constraint) (l1) (l2)))) (PreH3 : (eliminate_xn num l1 bp )) (PreH4 : (form_BP up lo re bp )) (PreH5 : (BP0 <> 0)) (PreH6 : (1 <= num)) (PreH7 : (num < n)) (PreH8 : (retval_3 = 0)) (PreH9 : (retval_2 = 0)) (PreH10 : (retval = 0)) (PreH11 : (1 <= num)) (PreH12 : (num < n)) (PreH13 : (BP0 <> 0)) (PreH14 : (LP_abs_in_int_range n l )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> upper)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> lower)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> remain)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> upper)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> lower)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> remain)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -1125,11 +744,11 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
   &&  “ (LP_abs_in_int_range n lo_2 ) ”
   &&  “ (LP_abs_in_int_range n re_2 ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper)
   **  (InequList BP0_upper n up_2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower)
   **  (InequList BP0_lower n lo_2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain)
   **  (InequList BP0_remain n re_2 )
 ) \/
 (
@@ -1150,9 +769,9 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
 Definition eliminate_partial_solve_wit_1 :=
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z)  (PreH1 : (1 <= num)) (PreH2 : (num < n)) (PreH3 : (BP0 <> 0)) (PreH4 : (LP_abs_in_int_range n l )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r n l )
 |--
   “ (1 <= num) ”
@@ -1160,18 +779,18 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z)  (PreH1 : (1 <= n
   &&  “ (BP0 <> 0) ”
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r n l )
 .
 
 Definition eliminate_partial_solve_wit_2 :=
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (1 <= num)) (PreH3 : (num < n)) (PreH4 : (BP0 <> 0)) (PreH5 : (LP_abs_in_int_range n l )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r n l )
 |--
   “ (retval = 0) ”
@@ -1180,18 +799,18 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z)  (Pre
   &&  “ (BP0 <> 0) ”
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r n l )
 .
 
 Definition eliminate_partial_solve_wit_3 :=
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (retval = 0)) (PreH3 : (1 <= num)) (PreH4 : (num < n)) (PreH5 : (BP0 <> 0)) (PreH6 : (LP_abs_in_int_range n l )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r n l )
 |--
   “ (retval_2 = 0) ”
@@ -1201,18 +820,18 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (r: Z) (num: Z) (retval: Z) (retv
   &&  “ (BP0 <> 0) ”
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r n l )
 .
 
 Definition eliminate_partial_solve_wit_4 :=
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z)  (PreH1 : (cur <> 0)) (PreH2 : (l = ((@app Constraint) (l1) (l2)))) (PreH3 : (eliminate_xn num l1 bp )) (PreH4 : (form_BP up lo re bp )) (PreH5 : (BP0 <> 0)) (PreH6 : (1 <= num)) (PreH7 : (num < n)) (PreH8 : (retval_3 = 0)) (PreH9 : (retval_2 = 0)) (PreH10 : (retval = 0)) (PreH11 : (1 <= num)) (PreH12 : (num < n)) (PreH13 : (BP0 <> 0)) (PreH14 : (LP_abs_in_int_range n l )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -1235,9 +854,9 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  (InequList cur n l2 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -1245,14 +864,14 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
 
 Definition eliminate_partial_solve_wit_5 :=
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z) (x: Constraint) (l3: (@list Constraint)) (cur_coef: Z) (cur_next: Z)  (PreH1 : (l2 = ((@cons Constraint) (x) (l3)))) (PreH2 : (cur_coef <> 0)) (PreH3 : (cur <> 0)) (PreH4 : (l = ((@app Constraint) (l1) (l2)))) (PreH5 : (eliminate_xn num l1 bp )) (PreH6 : (form_BP up lo re bp )) (PreH7 : (BP0 <> 0)) (PreH8 : (1 <= num)) (PreH9 : (num < n)) (PreH10 : (retval_3 = 0)) (PreH11 : (retval_2 = 0)) (PreH12 : (retval = 0)) (PreH13 : (1 <= num)) (PreH14 : (num < n)) (PreH15 : (BP0 <> 0)) (PreH16 : (LP_abs_in_int_range n l )),
-  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
+  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
   **  (coef_array cur_coef n x )
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> cur_next)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> cur_next)
   **  (InequList cur_next n l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -1275,13 +894,13 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  (((cur_coef + (num * sizeof(INT)))) # Int  |-> (coef_Znth (num) (x) (0)))
   **  (coef_array_missing_i_rec cur_coef num 0 n x )
-  **  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> cur_next)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> cur_next)
   **  (InequList cur_next n l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -1290,13 +909,13 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
 Definition eliminate_partial_solve_wit_6 :=
 forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (bp: BP) (upper: Z) (lower: Z) (remain: Z) (cur: Z) (x: Constraint) (l3: (@list Constraint)) (cur_coef: Z) (cur_next: Z)  (PreH1 : ((coef_Znth (num) (x) (0)) <> 0)) (PreH2 : (l2 = ((@cons Constraint) (x) (l3)))) (PreH3 : (cur_coef <> 0)) (PreH4 : (cur <> 0)) (PreH5 : (l = ((@app Constraint) (l1) (l2)))) (PreH6 : (eliminate_xn num l1 bp )) (PreH7 : (form_BP up lo re bp )) (PreH8 : (BP0 <> 0)) (PreH9 : (1 <= num)) (PreH10 : (num < n)) (PreH11 : (retval_3 = 0)) (PreH12 : (retval_2 = 0)) (PreH13 : (retval = 0)) (PreH14 : (1 <= num)) (PreH15 : (num < n)) (PreH16 : (BP0 <> 0)) (PreH17 : (LP_abs_in_int_range n l )),
   (coef_array cur_coef n x )
-  **  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> cur_next)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> cur_next)
   **  (InequList cur_next n l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -1320,13 +939,13 @@ forall (n: Z) (l: (@list Constraint)) (BP0: Z) (num: Z) (retval: Z) (retval_2: Z
   &&  “ (LP_abs_in_int_range n l ) ”
   &&  (((cur_coef + (num * sizeof(INT)))) # Int  |-> (coef_Znth (num) (x) (0)))
   **  (coef_array_missing_i_rec cur_coef num 0 n x )
-  **  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> cur_next)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> cur_next)
   **  (InequList cur_next n l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList upper n up )
   **  (InequList lower n lo )
   **  (InequList remain n re )
@@ -1339,9 +958,9 @@ forall (n: Z) (l2: (@list Constraint)) (cur: Z)  (PreH1 : (cur <> 0)),
   EX (x: Constraint)  (l3: (@list Constraint))  (cur_coef: Z)  (cur_next: Z) ,
   “ (l2 = ((@cons Constraint) (x) (l3))) ”
   &&  “ (cur_coef <> 0) ”
-  &&  ((&((cur)  # "InequList" ->ₛ "coef")) # Ptr  |-> cur_coef)
+  &&  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> cur_coef)
   **  (coef_array cur_coef n x )
-  **  ((&((cur)  # "InequList" ->ₛ "next")) # Ptr  |-> cur_next)
+  **  ((&(((RE_const (cur) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> cur_next)
   **  (InequList cur_next n l3 )
 .
 
@@ -3576,10 +3195,10 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
   **  (InequList_seg r2 p2 n l21 )
@@ -3598,19 +3217,19 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   **  (coef_array retval (num + 1 ) c3 )
   **  ((( &( "tmp" ) )) # Ptr  |-> retval)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -3625,19 +3244,19 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   **  (coef_array p2_coef (num + 1 ) x_2 )
   **  ((( &( "tmp" ) )) # Ptr  |-> retval)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -3653,19 +3272,19 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   **  (coef_array retval (num + 1 ) c3 )
   **  ((( &( "tmp" ) )) # Ptr  |-> retval)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -3679,19 +3298,19 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   **  (coef_array p2_coef (num + 1 ) x_2 )
   **  ((( &( "tmp" ) )) # Ptr  |-> retval)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -3705,19 +3324,19 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   **  (coef_array p2_coef (num + 1 ) x_2 )
   **  ((( &( "tmp" ) )) # Ptr  |-> retval)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
 |--
@@ -3771,10 +3390,10 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
 Definition generate_new_constraint_list_entail_wit_2 :=
 (
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (res: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (p1_next: Z)  (PreH1 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH2 : (p1_coef <> 0)) (PreH3 : (p1 <> 0)) (PreH4 : (n = (num + 1 ))) (PreH5 : (1 <= cur_num)) (PreH6 : (cur_num < n)) (PreH7 : (InequList_nth_pos cur_num l1 )) (PreH8 : (InequList_nth_neg cur_num l2 )) (PreH9 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH10 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH11 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH12 : (LP_abs_in_int_range n l3 )) (PreH13 : (n = (num + 1 ))) (PreH14 : (1 <= cur_num)) (PreH15 : (cur_num < n)) (PreH16 : (n <= INT_MAX)) (PreH17 : (InequList_nth_pos cur_num l1 )) (PreH18 : (InequList_nth_neg cur_num l2 )) (PreH19 : (LP_abs_in_int_range n l1 )) (PreH20 : (LP_abs_in_int_range n l2 )) (PreH21 : (LP_abs_in_int_range n l_init )),
-  ((&((p1)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef)
+  ((&(((RE_const (p1) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef)
   **  (InequList_seg r1 p1 n l11 )
   **  (coef_array p1_coef n x )
-  **  ((&((p1)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l13 )
   **  (InequList r2 n l2 )
   **  (InequList res n l3 )
@@ -3813,10 +3432,10 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   &&  “ (LP_abs_in_int_range n l1 ) ”
   &&  “ (LP_abs_in_int_range n l2 ) ”
   &&  “ (LP_abs_in_int_range n l_init ) ”
-  &&  ((&((p1)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  &&  ((&(((RE_const (p1) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next_2)
+  **  ((&(((RE_const (p1) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next_2)
   **  (InequList p1_next_2 n l12_2 )
   **  (InequList_seg r2 r2 n l21 )
   **  (InequList r2 n l22 )
@@ -3847,13 +3466,13 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   (InequList retval_2 (num + 1 ) ((@cons Constraint) (c3) (l3_2)) )
   **  (coef_array p1_coef_2 (num + 1 ) x1 )
   **  (coef_array p2_coef (num + 1 ) x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
 |--
   EX (l11_3: (@list Constraint))  (x1_2: Constraint)  (l12_3: (@list Constraint))  (l21_2: (@list Constraint))  (l22_2: (@list Constraint))  (l3_3: (@list Constraint))  (l4_3: (@list Constraint))  (p1_coef_3: Z)  (p1_next_2: Z) ,
@@ -3890,10 +3509,10 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   &&  “ (LP_abs_in_int_range n l1 ) ”
   &&  “ (LP_abs_in_int_range n l2 ) ”
   &&  “ (LP_abs_in_int_range n l_init ) ”
-  &&  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_3)
+  &&  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_3)
   **  (InequList_seg r1 p1_2 n l11_3 )
   **  (coef_array p1_coef_3 n x1_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next_2)
   **  (InequList p1_next_2 n l12_3 )
   **  (InequList_seg r2 p2_next n l21_2 )
   **  (InequList p2_next n l22_2 )
@@ -3902,9 +3521,9 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
 (
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r2: Z) (num: Z) (cur_num: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p2: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z) (retval: Z) (c3: Constraint)  (PreH1 : (retval <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (generate_new_constraint cur_num x1 x_2 c3 )) (PreH4 : (abs_in_int_range (num + 1 ) c3 )) (PreH5 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH6 : (p2_coef <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (n = (num + 1 ))) (PreH9 : (1 <= cur_num)) (PreH10 : (cur_num < n)) (PreH11 : (InequList_nth_pos cur_num l1 )) (PreH12 : (InequList_nth_neg cur_num l2 )) (PreH13 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH14 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH15 : (p1_2 <> 0)) (PreH16 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH17 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH18 : (LP_abs_in_int_range n l3_2 )) (PreH19 : (p1_coef_2 <> 0)) (PreH20 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH21 : (p1_coef <> 0)) (PreH22 : (p1 <> 0)) (PreH23 : (n = (num + 1 ))) (PreH24 : (1 <= cur_num)) (PreH25 : (cur_num < n)) (PreH26 : (InequList_nth_pos cur_num l1 )) (PreH27 : (InequList_nth_neg cur_num l2 )) (PreH28 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH29 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH30 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH31 : (LP_abs_in_int_range n l3 )) (PreH32 : (n = (num + 1 ))) (PreH33 : (1 <= cur_num)) (PreH34 : (cur_num < n)) (PreH35 : (n <= INT_MAX)) (PreH36 : (InequList_nth_pos cur_num l1 )) (PreH37 : (InequList_nth_neg cur_num l2 )) (PreH38 : (LP_abs_in_int_range n l1 )) (PreH39 : (LP_abs_in_int_range n l2 )) (PreH40 : (LP_abs_in_int_range n l_init )),
   (coef_array p2_coef (num + 1 ) x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
 |--
   EX (l21_2: (@list Constraint))  (l4_3: (@list Constraint)) ,
   “ ((num + 1 ) = n) ”
@@ -3948,10 +3567,10 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
 Definition generate_new_constraint_list_entail_wit_4 :=
 (
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z)  (PreH1 : (p2 = 0)) (PreH2 : (n = (num + 1 ))) (PreH3 : (1 <= cur_num)) (PreH4 : (cur_num < n)) (PreH5 : (InequList_nth_pos cur_num l1 )) (PreH6 : (InequList_nth_neg cur_num l2 )) (PreH7 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH8 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH9 : (p1_2 <> 0)) (PreH10 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH11 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH12 : (LP_abs_in_int_range n l3_2 )) (PreH13 : (p1_coef_2 <> 0)) (PreH14 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH15 : (p1_coef <> 0)) (PreH16 : (p1 <> 0)) (PreH17 : (n = (num + 1 ))) (PreH18 : (1 <= cur_num)) (PreH19 : (cur_num < n)) (PreH20 : (InequList_nth_pos cur_num l1 )) (PreH21 : (InequList_nth_neg cur_num l2 )) (PreH22 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH23 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH24 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH25 : (LP_abs_in_int_range n l3 )) (PreH26 : (n = (num + 1 ))) (PreH27 : (1 <= cur_num)) (PreH28 : (cur_num < n)) (PreH29 : (n <= INT_MAX)) (PreH30 : (InequList_nth_pos cur_num l1 )) (PreH31 : (InequList_nth_neg cur_num l2 )) (PreH32 : (LP_abs_in_int_range n l1 )) (PreH33 : (LP_abs_in_int_range n l2 )) (PreH34 : (LP_abs_in_int_range n l_init )),
-  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  (InequList_seg r2 p2 n l21 )
   **  (InequList p2 n l22 )
@@ -3983,10 +3602,10 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
 ) \/
 (
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z)  (PreH1 : (p2 = 0)) (PreH2 : (n = (num + 1 ))) (PreH3 : (1 <= cur_num)) (PreH4 : (cur_num < n)) (PreH5 : (InequList_nth_pos cur_num l1 )) (PreH6 : (InequList_nth_neg cur_num l2 )) (PreH7 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH8 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH9 : (p1_2 <> 0)) (PreH10 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH11 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH12 : (LP_abs_in_int_range n l3_2 )) (PreH13 : (p1_coef_2 <> 0)) (PreH14 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH15 : (p1_coef <> 0)) (PreH16 : (p1 <> 0)) (PreH17 : (n = (num + 1 ))) (PreH18 : (1 <= cur_num)) (PreH19 : (cur_num < n)) (PreH20 : (InequList_nth_pos cur_num l1 )) (PreH21 : (InequList_nth_neg cur_num l2 )) (PreH22 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH23 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH24 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH25 : (LP_abs_in_int_range n l3 )) (PreH26 : (n = (num + 1 ))) (PreH27 : (1 <= cur_num)) (PreH28 : (cur_num < n)) (PreH29 : (n <= INT_MAX)) (PreH30 : (InequList_nth_pos cur_num l1 )) (PreH31 : (InequList_nth_neg cur_num l2 )) (PreH32 : (LP_abs_in_int_range n l1 )) (PreH33 : (LP_abs_in_int_range n l2 )) (PreH34 : (LP_abs_in_int_range n l_init )),
-  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList_seg r2 p2 n l21 )
   **  (InequList p2 n l22 )
 |--
@@ -4037,13 +3656,13 @@ Definition generate_new_constraint_list_return_wit_2 :=
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH4 : (p2_coef <> 0)) (PreH5 : (p2 <> 0)) (PreH6 : (n = (num + 1 ))) (PreH7 : (1 <= cur_num)) (PreH8 : (cur_num < n)) (PreH9 : (InequList_nth_pos cur_num l1 )) (PreH10 : (InequList_nth_neg cur_num l2 )) (PreH11 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH12 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH13 : (p1_2 <> 0)) (PreH14 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH15 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH16 : (LP_abs_in_int_range n l3_2 )) (PreH17 : (p1_coef_2 <> 0)) (PreH18 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH19 : (p1_coef <> 0)) (PreH20 : (p1 <> 0)) (PreH21 : (n = (num + 1 ))) (PreH22 : (1 <= cur_num)) (PreH23 : (cur_num < n)) (PreH24 : (InequList_nth_pos cur_num l1 )) (PreH25 : (InequList_nth_neg cur_num l2 )) (PreH26 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH27 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH28 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH29 : (LP_abs_in_int_range n l3 )) (PreH30 : (n = (num + 1 ))) (PreH31 : (1 <= cur_num)) (PreH32 : (cur_num < n)) (PreH33 : (n <= INT_MAX)) (PreH34 : (InequList_nth_pos cur_num l1 )) (PreH35 : (InequList_nth_neg cur_num l2 )) (PreH36 : (LP_abs_in_int_range n l1 )) (PreH37 : (LP_abs_in_int_range n l2 )) (PreH38 : (LP_abs_in_int_range n l_init )),
   (coef_array p1_coef_2 (num + 1 ) x1 )
   **  (coef_array p2_coef (num + 1 ) x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
 |--
   (“ (0 = 0) ”
@@ -4094,10 +3713,10 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
 
 Definition generate_new_constraint_list_partial_solve_wit_2 :=
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z)  (PreH1 : (p2 <> 0)) (PreH2 : (n = (num + 1 ))) (PreH3 : (1 <= cur_num)) (PreH4 : (cur_num < n)) (PreH5 : (InequList_nth_pos cur_num l1 )) (PreH6 : (InequList_nth_neg cur_num l2 )) (PreH7 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH8 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH9 : (p1_2 <> 0)) (PreH10 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH11 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH12 : (LP_abs_in_int_range n l3_2 )) (PreH13 : (p1_coef_2 <> 0)) (PreH14 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH15 : (p1_coef <> 0)) (PreH16 : (p1 <> 0)) (PreH17 : (n = (num + 1 ))) (PreH18 : (1 <= cur_num)) (PreH19 : (cur_num < n)) (PreH20 : (InequList_nth_pos cur_num l1 )) (PreH21 : (InequList_nth_neg cur_num l2 )) (PreH22 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH23 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH24 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH25 : (LP_abs_in_int_range n l3 )) (PreH26 : (n = (num + 1 ))) (PreH27 : (1 <= cur_num)) (PreH28 : (cur_num < n)) (PreH29 : (n <= INT_MAX)) (PreH30 : (InequList_nth_pos cur_num l1 )) (PreH31 : (InequList_nth_neg cur_num l2 )) (PreH32 : (LP_abs_in_int_range n l1 )) (PreH33 : (LP_abs_in_int_range n l2 )) (PreH34 : (LP_abs_in_int_range n l_init )),
-  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  (InequList_seg r2 p2 n l21 )
   **  (InequList p2 n l22 )
@@ -4140,10 +3759,10 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   &&  “ (LP_abs_in_int_range n l_init ) ”
   &&  (InequList_seg r2 p2 n l21 )
   **  (InequList p2 n l22 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  (InequList res n l3_2 )
 .
@@ -4153,21 +3772,21 @@ Definition generate_new_constraint_list_partial_solve_wit_3_pure :=
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (init: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z)  (PreH1 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH2 : (p2_coef <> 0)) (PreH3 : (p2 <> 0)) (PreH4 : (n = (num + 1 ))) (PreH5 : (1 <= cur_num)) (PreH6 : (cur_num < n)) (PreH7 : (InequList_nth_pos cur_num l1 )) (PreH8 : (InequList_nth_neg cur_num l2 )) (PreH9 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH10 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH11 : (p1_2 <> 0)) (PreH12 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH13 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH14 : (LP_abs_in_int_range n l3_2 )) (PreH15 : (p1_coef_2 <> 0)) (PreH16 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH17 : (p1_coef <> 0)) (PreH18 : (p1 <> 0)) (PreH19 : (n = (num + 1 ))) (PreH20 : (1 <= cur_num)) (PreH21 : (cur_num < n)) (PreH22 : (InequList_nth_pos cur_num l1 )) (PreH23 : (InequList_nth_neg cur_num l2 )) (PreH24 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH25 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH26 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH27 : (LP_abs_in_int_range n l3 )) (PreH28 : (n = (num + 1 ))) (PreH29 : (1 <= cur_num)) (PreH30 : (cur_num < n)) (PreH31 : (n <= INT_MAX)) (PreH32 : (InequList_nth_pos cur_num l1 )) (PreH33 : (InequList_nth_neg cur_num l2 )) (PreH34 : (LP_abs_in_int_range n l1 )) (PreH35 : (LP_abs_in_int_range n l2 )) (PreH36 : (LP_abs_in_int_range n l_init )),
   ((( &( "tmp" ) )) # Ptr  |->_)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
   **  (coef_array p2_coef n x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -4181,21 +3800,21 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (init: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z)  (PreH1 : (cur_num <= INT_MAX)) (PreH2 : (num <= INT_MAX)) (PreH3 : (cur_num >= INT_MIN)) (PreH4 : (num >= INT_MIN)) (PreH5 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH6 : (p2_coef <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (n = (num + 1 ))) (PreH9 : (1 <= cur_num)) (PreH10 : (cur_num < n)) (PreH11 : (InequList_nth_pos cur_num l1 )) (PreH12 : (InequList_nth_neg cur_num l2 )) (PreH13 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH14 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH15 : (p1_2 <> 0)) (PreH16 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH17 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH18 : (LP_abs_in_int_range n l3_2 )) (PreH19 : (p1_coef_2 <> 0)) (PreH20 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH21 : (p1_coef <> 0)) (PreH22 : (p1 <> 0)) (PreH23 : (n = (num + 1 ))) (PreH24 : (1 <= cur_num)) (PreH25 : (cur_num < n)) (PreH26 : (InequList_nth_pos cur_num l1 )) (PreH27 : (InequList_nth_neg cur_num l2 )) (PreH28 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH29 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH30 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH31 : (LP_abs_in_int_range n l3 )) (PreH32 : (n = (num + 1 ))) (PreH33 : (1 <= cur_num)) (PreH34 : (cur_num < n)) (PreH35 : (n <= INT_MAX)) (PreH36 : (InequList_nth_pos cur_num l1 )) (PreH37 : (InequList_nth_neg cur_num l2 )) (PreH38 : (LP_abs_in_int_range n l1 )) (PreH39 : (LP_abs_in_int_range n l2 )) (PreH40 : (LP_abs_in_int_range n l_init )),
   ((( &( "tmp" ) )) # Ptr  |->_)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
   **  (coef_array p2_coef n x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -4210,21 +3829,21 @@ Definition generate_new_constraint_list_partial_solve_wit_3_pure_split_goal_1 :=
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (init: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z)  (PreH1 : (cur_num <= INT_MAX)) (PreH2 : (num <= INT_MAX)) (PreH3 : (cur_num >= INT_MIN)) (PreH4 : (num >= INT_MIN)) (PreH5 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH6 : (p2_coef <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (n = (num + 1 ))) (PreH9 : (1 <= cur_num)) (PreH10 : (cur_num < n)) (PreH11 : (InequList_nth_pos cur_num l1 )) (PreH12 : (InequList_nth_neg cur_num l2 )) (PreH13 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH14 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH15 : (p1_2 <> 0)) (PreH16 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH17 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH18 : (LP_abs_in_int_range n l3_2 )) (PreH19 : (p1_coef_2 <> 0)) (PreH20 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH21 : (p1_coef <> 0)) (PreH22 : (p1 <> 0)) (PreH23 : (n = (num + 1 ))) (PreH24 : (1 <= cur_num)) (PreH25 : (cur_num < n)) (PreH26 : (InequList_nth_pos cur_num l1 )) (PreH27 : (InequList_nth_neg cur_num l2 )) (PreH28 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH29 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH30 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH31 : (LP_abs_in_int_range n l3 )) (PreH32 : (n = (num + 1 ))) (PreH33 : (1 <= cur_num)) (PreH34 : (cur_num < n)) (PreH35 : (n <= INT_MAX)) (PreH36 : (InequList_nth_pos cur_num l1 )) (PreH37 : (InequList_nth_neg cur_num l2 )) (PreH38 : (LP_abs_in_int_range n l1 )) (PreH39 : (LP_abs_in_int_range n l2 )) (PreH40 : (LP_abs_in_int_range n l_init )),
   ((( &( "tmp" ) )) # Ptr  |->_)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
   **  (coef_array p2_coef n x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -4236,21 +3855,21 @@ Definition generate_new_constraint_list_partial_solve_wit_3_pure_split_goal_2 :=
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (init: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z)  (PreH1 : (cur_num <= INT_MAX)) (PreH2 : (num <= INT_MAX)) (PreH3 : (cur_num >= INT_MIN)) (PreH4 : (num >= INT_MIN)) (PreH5 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH6 : (p2_coef <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (n = (num + 1 ))) (PreH9 : (1 <= cur_num)) (PreH10 : (cur_num < n)) (PreH11 : (InequList_nth_pos cur_num l1 )) (PreH12 : (InequList_nth_neg cur_num l2 )) (PreH13 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH14 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH15 : (p1_2 <> 0)) (PreH16 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH17 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH18 : (LP_abs_in_int_range n l3_2 )) (PreH19 : (p1_coef_2 <> 0)) (PreH20 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH21 : (p1_coef <> 0)) (PreH22 : (p1 <> 0)) (PreH23 : (n = (num + 1 ))) (PreH24 : (1 <= cur_num)) (PreH25 : (cur_num < n)) (PreH26 : (InequList_nth_pos cur_num l1 )) (PreH27 : (InequList_nth_neg cur_num l2 )) (PreH28 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH29 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH30 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH31 : (LP_abs_in_int_range n l3 )) (PreH32 : (n = (num + 1 ))) (PreH33 : (1 <= cur_num)) (PreH34 : (cur_num < n)) (PreH35 : (n <= INT_MAX)) (PreH36 : (InequList_nth_pos cur_num l1 )) (PreH37 : (InequList_nth_neg cur_num l2 )) (PreH38 : (LP_abs_in_int_range n l1 )) (PreH39 : (LP_abs_in_int_range n l2 )) (PreH40 : (LP_abs_in_int_range n l_init )),
   ((( &( "tmp" ) )) # Ptr  |->_)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
   **  (coef_array p2_coef n x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -4262,21 +3881,21 @@ Definition generate_new_constraint_list_partial_solve_wit_3_pure_split_goal_3 :=
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (init: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z)  (PreH1 : (cur_num <= INT_MAX)) (PreH2 : (num <= INT_MAX)) (PreH3 : (cur_num >= INT_MIN)) (PreH4 : (num >= INT_MIN)) (PreH5 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH6 : (p2_coef <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (n = (num + 1 ))) (PreH9 : (1 <= cur_num)) (PreH10 : (cur_num < n)) (PreH11 : (InequList_nth_pos cur_num l1 )) (PreH12 : (InequList_nth_neg cur_num l2 )) (PreH13 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH14 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH15 : (p1_2 <> 0)) (PreH16 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH17 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH18 : (LP_abs_in_int_range n l3_2 )) (PreH19 : (p1_coef_2 <> 0)) (PreH20 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH21 : (p1_coef <> 0)) (PreH22 : (p1 <> 0)) (PreH23 : (n = (num + 1 ))) (PreH24 : (1 <= cur_num)) (PreH25 : (cur_num < n)) (PreH26 : (InequList_nth_pos cur_num l1 )) (PreH27 : (InequList_nth_neg cur_num l2 )) (PreH28 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH29 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH30 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH31 : (LP_abs_in_int_range n l3 )) (PreH32 : (n = (num + 1 ))) (PreH33 : (1 <= cur_num)) (PreH34 : (cur_num < n)) (PreH35 : (n <= INT_MAX)) (PreH36 : (InequList_nth_pos cur_num l1 )) (PreH37 : (InequList_nth_neg cur_num l2 )) (PreH38 : (LP_abs_in_int_range n l1 )) (PreH39 : (LP_abs_in_int_range n l2 )) (PreH40 : (LP_abs_in_int_range n l_init )),
   ((( &( "tmp" ) )) # Ptr  |->_)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
   **  (coef_array p2_coef n x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -4288,21 +3907,21 @@ Definition generate_new_constraint_list_partial_solve_wit_3_pure_split_goal_4 :=
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (init: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z)  (PreH1 : (cur_num <= INT_MAX)) (PreH2 : (num <= INT_MAX)) (PreH3 : (cur_num >= INT_MIN)) (PreH4 : (num >= INT_MIN)) (PreH5 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH6 : (p2_coef <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (n = (num + 1 ))) (PreH9 : (1 <= cur_num)) (PreH10 : (cur_num < n)) (PreH11 : (InequList_nth_pos cur_num l1 )) (PreH12 : (InequList_nth_neg cur_num l2 )) (PreH13 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH14 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH15 : (p1_2 <> 0)) (PreH16 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH17 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH18 : (LP_abs_in_int_range n l3_2 )) (PreH19 : (p1_coef_2 <> 0)) (PreH20 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH21 : (p1_coef <> 0)) (PreH22 : (p1 <> 0)) (PreH23 : (n = (num + 1 ))) (PreH24 : (1 <= cur_num)) (PreH25 : (cur_num < n)) (PreH26 : (InequList_nth_pos cur_num l1 )) (PreH27 : (InequList_nth_neg cur_num l2 )) (PreH28 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH29 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH30 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH31 : (LP_abs_in_int_range n l3 )) (PreH32 : (n = (num + 1 ))) (PreH33 : (1 <= cur_num)) (PreH34 : (cur_num < n)) (PreH35 : (n <= INT_MAX)) (PreH36 : (InequList_nth_pos cur_num l1 )) (PreH37 : (InequList_nth_neg cur_num l2 )) (PreH38 : (LP_abs_in_int_range n l1 )) (PreH39 : (LP_abs_in_int_range n l2 )) (PreH40 : (LP_abs_in_int_range n l_init )),
   ((( &( "tmp" ) )) # Ptr  |->_)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  ((( &( "r2" ) )) # Ptr  |-> r2)
   **  (InequList_seg r2 p2 n l21 )
   **  (coef_array p2_coef n x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
   **  ((( &( "num" ) )) # Int  |-> num)
   **  ((( &( "cur_num" ) )) # Int  |-> cur_num)
   **  ((( &( "p1" ) )) # Ptr  |-> p1_2)
   **  ((( &( "r1" ) )) # Ptr  |-> r1)
   **  ((( &( "init" ) )) # Ptr  |-> init)
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  ((( &( "res" ) )) # Ptr  |-> res)
   **  (InequList res n l3_2 )
@@ -4312,15 +3931,15 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
 
 Definition generate_new_constraint_list_partial_solve_wit_3_aux :=
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z)  (PreH1 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH2 : (p2_coef <> 0)) (PreH3 : (p2 <> 0)) (PreH4 : (n = (num + 1 ))) (PreH5 : (1 <= cur_num)) (PreH6 : (cur_num < n)) (PreH7 : (InequList_nth_pos cur_num l1 )) (PreH8 : (InequList_nth_neg cur_num l2 )) (PreH9 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH10 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH11 : (p1_2 <> 0)) (PreH12 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH13 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH14 : (LP_abs_in_int_range n l3_2 )) (PreH15 : (p1_coef_2 <> 0)) (PreH16 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH17 : (p1_coef <> 0)) (PreH18 : (p1 <> 0)) (PreH19 : (n = (num + 1 ))) (PreH20 : (1 <= cur_num)) (PreH21 : (cur_num < n)) (PreH22 : (InequList_nth_pos cur_num l1 )) (PreH23 : (InequList_nth_neg cur_num l2 )) (PreH24 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH25 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH26 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH27 : (LP_abs_in_int_range n l3 )) (PreH28 : (n = (num + 1 ))) (PreH29 : (1 <= cur_num)) (PreH30 : (cur_num < n)) (PreH31 : (n <= INT_MAX)) (PreH32 : (InequList_nth_pos cur_num l1 )) (PreH33 : (InequList_nth_neg cur_num l2 )) (PreH34 : (LP_abs_in_int_range n l1 )) (PreH35 : (LP_abs_in_int_range n l2 )) (PreH36 : (LP_abs_in_int_range n l_init )),
-  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
   **  (coef_array p2_coef n x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
   **  (coef_array p1_coef_2 n x1 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  (InequList res n l3_2 )
 |--
@@ -4371,13 +3990,13 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   &&  “ (LP_abs_in_int_range n l_init ) ”
   &&  (coef_array p1_coef_2 (num + 1 ) x1 )
   **  (coef_array p2_coef (num + 1 ) x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  (InequList res n l3_2 )
 .
@@ -4388,13 +4007,13 @@ Definition generate_new_constraint_list_partial_solve_wit_4 :=
 forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list Constraint)) (r1: Z) (r2: Z) (num: Z) (cur_num: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (l3: (@list Constraint)) (l4: (@list Constraint)) (p1: Z) (x: Constraint) (l13: (@list Constraint)) (p1_coef: Z) (l11_2: (@list Constraint)) (x1: Constraint) (l12_2: (@list Constraint)) (l21: (@list Constraint)) (l22: (@list Constraint)) (l3_2: (@list Constraint)) (l4_2: (@list Constraint)) (p1_2: Z) (p1_coef_2: Z) (p1_next: Z) (p2: Z) (res: Z) (x_2: Constraint) (l23: (@list Constraint)) (p2_coef: Z) (p2_next: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (l22 = ((@cons Constraint) (x_2) (l23)))) (PreH4 : (p2_coef <> 0)) (PreH5 : (p2 <> 0)) (PreH6 : (n = (num + 1 ))) (PreH7 : (1 <= cur_num)) (PreH8 : (cur_num < n)) (PreH9 : (InequList_nth_pos cur_num l1 )) (PreH10 : (InequList_nth_neg cur_num l2 )) (PreH11 : (l1 = ((@app Constraint) (l11_2) (((@cons Constraint) (x1) (l12_2)))))) (PreH12 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH13 : (p1_2 <> 0)) (PreH14 : (generate_new_constraints_partial cur_num l11_2 x1 l21 l22 l4_2 )) (PreH15 : (l3_2 = ((@app Constraint) (l4_2) (l_init)))) (PreH16 : (LP_abs_in_int_range n l3_2 )) (PreH17 : (p1_coef_2 <> 0)) (PreH18 : (l12 = ((@cons Constraint) (x) (l13)))) (PreH19 : (p1_coef <> 0)) (PreH20 : (p1 <> 0)) (PreH21 : (n = (num + 1 ))) (PreH22 : (1 <= cur_num)) (PreH23 : (cur_num < n)) (PreH24 : (InequList_nth_pos cur_num l1 )) (PreH25 : (InequList_nth_neg cur_num l2 )) (PreH26 : (l1 = ((@app Constraint) (l11) (l12)))) (PreH27 : (generate_new_constraints cur_num l11 l2 l4 )) (PreH28 : (l3 = ((@app Constraint) (l4) (l_init)))) (PreH29 : (LP_abs_in_int_range n l3 )) (PreH30 : (n = (num + 1 ))) (PreH31 : (1 <= cur_num)) (PreH32 : (cur_num < n)) (PreH33 : (n <= INT_MAX)) (PreH34 : (InequList_nth_pos cur_num l1 )) (PreH35 : (InequList_nth_neg cur_num l2 )) (PreH36 : (LP_abs_in_int_range n l1 )) (PreH37 : (LP_abs_in_int_range n l2 )) (PreH38 : (LP_abs_in_int_range n l_init )),
   (coef_array p1_coef_2 (num + 1 ) x1 )
   **  (coef_array p2_coef (num + 1 ) x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  (InequList res n l3_2 )
 |--
@@ -4439,13 +4058,13 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   &&  (InequList res n l3_2 )
   **  (coef_array p1_coef_2 (num + 1 ) x1 )
   **  (coef_array p2_coef (num + 1 ) x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
 .
 
@@ -4454,13 +4073,13 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   (coef_array p1_coef_2 (num + 1 ) x1 )
   **  (coef_array p2_coef (num + 1 ) x_2 )
   **  (coef_array retval (num + 1 ) c3 )
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
   **  (InequList res n l3_2 )
 |--
@@ -4509,13 +4128,13 @@ forall (n: Z) (l1: (@list Constraint)) (l2: (@list Constraint)) (l_init: (@list 
   **  (InequList res (num + 1 ) l3_2 )
   **  (coef_array p1_coef_2 (num + 1 ) x1 )
   **  (coef_array p2_coef (num + 1 ) x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef_2)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef_2)
   **  (InequList_seg r1 p1_2 n l11_2 )
-  **  ((&((p1_2)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1_2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l12_2 )
 .
 
@@ -4527,10 +4146,10 @@ forall (n: Z) (l11: (@list Constraint)) (l12: (@list Constraint)) (p1: Z) (r1: Z
   EX (x: Constraint)  (l13: (@list Constraint))  (p1_coef: Z)  (p1_next: Z) ,
   “ (l12 = ((@cons Constraint) (x) (l13))) ”
   &&  “ (p1_coef <> 0) ”
-  &&  ((&((p1)  # "InequList" ->ₛ "coef")) # Ptr  |-> p1_coef)
+  &&  ((&(((RE_const (p1) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p1_coef)
   **  (InequList_seg r1 p1 n l11 )
   **  (coef_array p1_coef n x )
-  **  ((&((p1)  # "InequList" ->ₛ "next")) # Ptr  |-> p1_next)
+  **  ((&(((RE_const (p1) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p1_next)
   **  (InequList p1_next n l13 )
 .
 
@@ -4542,10 +4161,10 @@ forall (n: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p2: Z) (r2: Z
   EX (x: Constraint)  (l23: (@list Constraint))  (p2_coef: Z)  (p2_next: Z) ,
   “ (l22 = ((@cons Constraint) (x) (l23))) ”
   &&  “ (p2_coef <> 0) ”
-  &&  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> p2_coef)
+  &&  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> p2_coef)
   **  (InequList_seg r2 p2 n l21 )
   **  (coef_array p2_coef n x )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> p2_next)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> p2_next)
   **  (InequList p2_next n l23 )
 .
 
@@ -4557,9 +4176,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((pr) # Ptr  |-> p1)
   **  ((( &( "r" ) )) # Ptr  |-> r)
   **  (InequList r (n + 1 ) l2 )
@@ -4571,11 +4190,11 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_2 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (eliminate_xn cnt l2 b )) (PreH2 : (form_BP up lo re b )) (PreH3 : (InequList_nth_pos cnt up )) (PreH4 : (InequList_nth_neg cnt lo )) (PreH5 : (LP_abs_in_int_range (n + 1 ) up )) (PreH6 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH7 : (LP_abs_in_int_range (n + 1 ) re )) (PreH8 : (cnt >= 1)) (PreH9 : (BP0 <> 0)) (PreH10 : (pr <> 0)) (PreH11 : (0 <= cnt)) (PreH12 : (cnt <= n)) (PreH13 : (LP_implies l1 l2 )) (PreH14 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH15 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH16 : (BP0 <> 0)) (PreH17 : (pr <> 0)) (PreH18 : (n >= 1)) (PreH19 : (n <= INT_MAX)) (PreH20 : (n <= (INT_MAX - 1 ))) (PreH21 : (BP0_upper = 0)) (PreH22 : (BP0_lower = 0)) (PreH23 : (BP0_remain = 0)) (PreH24 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4590,11 +4209,11 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_3 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_remain_2 = 0)) (PreH2 : (eliminate_xn cnt l2 b )) (PreH3 : (form_BP up lo re b )) (PreH4 : (InequList_nth_pos cnt up )) (PreH5 : (InequList_nth_neg cnt lo )) (PreH6 : (LP_abs_in_int_range (n + 1 ) up )) (PreH7 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH8 : (LP_abs_in_int_range (n + 1 ) re )) (PreH9 : (cnt >= 1)) (PreH10 : (BP0 <> 0)) (PreH11 : (pr <> 0)) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= n)) (PreH14 : (LP_implies l1 l2 )) (PreH15 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH16 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (n >= 1)) (PreH20 : (n <= INT_MAX)) (PreH21 : (n <= (INT_MAX - 1 ))) (PreH22 : (BP0_upper = 0)) (PreH23 : (BP0_lower = 0)) (PreH24 : (BP0_remain = 0)) (PreH25 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4609,10 +4228,10 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_4 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_upper_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (eliminate_xn cnt l2 b )) (PreH4 : (form_BP up lo re b )) (PreH5 : (InequList_nth_pos cnt up )) (PreH6 : (InequList_nth_neg cnt lo )) (PreH7 : (LP_abs_in_int_range (n + 1 ) up )) (PreH8 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) re )) (PreH10 : (cnt >= 1)) (PreH11 : (BP0 <> 0)) (PreH12 : (pr <> 0)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= n)) (PreH15 : (LP_implies l1 l2 )) (PreH16 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH17 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH18 : (BP0 <> 0)) (PreH19 : (pr <> 0)) (PreH20 : (n >= 1)) (PreH21 : (n <= INT_MAX)) (PreH22 : (n <= (INT_MAX - 1 ))) (PreH23 : (BP0_upper = 0)) (PreH24 : (BP0_lower = 0)) (PreH25 : (BP0_remain = 0)) (PreH26 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4627,10 +4246,10 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_5 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_upper_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (eliminate_xn cnt l2 b )) (PreH4 : (form_BP up lo re b )) (PreH5 : (InequList_nth_pos cnt up )) (PreH6 : (InequList_nth_neg cnt lo )) (PreH7 : (LP_abs_in_int_range (n + 1 ) up )) (PreH8 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) re )) (PreH10 : (cnt >= 1)) (PreH11 : (BP0 <> 0)) (PreH12 : (pr <> 0)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= n)) (PreH15 : (LP_implies l1 l2 )) (PreH16 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH17 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH18 : (BP0 <> 0)) (PreH19 : (pr <> 0)) (PreH20 : (n >= 1)) (PreH21 : (n <= INT_MAX)) (PreH22 : (n <= (INT_MAX - 1 ))) (PreH23 : (BP0_upper = 0)) (PreH24 : (BP0_lower = 0)) (PreH25 : (BP0_remain = 0)) (PreH26 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4645,11 +4264,11 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
 Definition real_shadow_safety_wit_6 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_upper_2 <> 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (eliminate_xn cnt l2 b )) (PreH4 : (form_BP up lo re b )) (PreH5 : (InequList_nth_pos cnt up )) (PreH6 : (InequList_nth_neg cnt lo )) (PreH7 : (LP_abs_in_int_range (n + 1 ) up )) (PreH8 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) re )) (PreH10 : (cnt >= 1)) (PreH11 : (BP0 <> 0)) (PreH12 : (pr <> 0)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= n)) (PreH15 : (LP_implies l1 l2 )) (PreH16 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH17 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH18 : (BP0 <> 0)) (PreH19 : (pr <> 0)) (PreH20 : (n >= 1)) (PreH21 : (n <= INT_MAX)) (PreH22 : (n <= (INT_MAX - 1 ))) (PreH23 : (BP0_upper = 0)) (PreH24 : (BP0_lower = 0)) (PreH25 : (BP0_remain = 0)) (PreH26 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4664,11 +4283,11 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_7 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_remain_2 <> 0)) (PreH2 : (eliminate_xn cnt l2 b )) (PreH3 : (form_BP up lo re b )) (PreH4 : (InequList_nth_pos cnt up )) (PreH5 : (InequList_nth_neg cnt lo )) (PreH6 : (LP_abs_in_int_range (n + 1 ) up )) (PreH7 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH8 : (LP_abs_in_int_range (n + 1 ) re )) (PreH9 : (cnt >= 1)) (PreH10 : (BP0 <> 0)) (PreH11 : (pr <> 0)) (PreH12 : (0 <= cnt)) (PreH13 : (cnt <= n)) (PreH14 : (LP_implies l1 l2 )) (PreH15 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH16 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (n >= 1)) (PreH20 : (n <= INT_MAX)) (PreH21 : (n <= (INT_MAX - 1 ))) (PreH22 : (BP0_upper = 0)) (PreH23 : (BP0_lower = 0)) (PreH24 : (BP0_remain = 0)) (PreH25 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4683,11 +4302,11 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_8 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_remain_2 <> 0)) (PreH2 : (BP0_upper_2 <> 0)) (PreH3 : (BP0_remain_2 = 0)) (PreH4 : (eliminate_xn cnt l2 b )) (PreH5 : (form_BP up lo re b )) (PreH6 : (InequList_nth_pos cnt up )) (PreH7 : (InequList_nth_neg cnt lo )) (PreH8 : (LP_abs_in_int_range (n + 1 ) up )) (PreH9 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH10 : (LP_abs_in_int_range (n + 1 ) re )) (PreH11 : (cnt >= 1)) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= n)) (PreH16 : (LP_implies l1 l2 )) (PreH17 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH18 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH19 : (BP0 <> 0)) (PreH20 : (pr <> 0)) (PreH21 : (n >= 1)) (PreH22 : (n <= INT_MAX)) (PreH23 : (n <= (INT_MAX - 1 ))) (PreH24 : (BP0_upper = 0)) (PreH25 : (BP0_lower = 0)) (PreH26 : (BP0_remain = 0)) (PreH27 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4701,11 +4320,11 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_9 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_remain_2 = 0)) (PreH2 : (BP0_remain_2 <> 0)) (PreH3 : (eliminate_xn cnt l2 b )) (PreH4 : (form_BP up lo re b )) (PreH5 : (InequList_nth_pos cnt up )) (PreH6 : (InequList_nth_neg cnt lo )) (PreH7 : (LP_abs_in_int_range (n + 1 ) up )) (PreH8 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) re )) (PreH10 : (cnt >= 1)) (PreH11 : (BP0 <> 0)) (PreH12 : (pr <> 0)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= n)) (PreH15 : (LP_implies l1 l2 )) (PreH16 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH17 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH18 : (BP0 <> 0)) (PreH19 : (pr <> 0)) (PreH20 : (n >= 1)) (PreH21 : (n <= INT_MAX)) (PreH22 : (n <= (INT_MAX - 1 ))) (PreH23 : (BP0_upper = 0)) (PreH24 : (BP0_lower = 0)) (PreH25 : (BP0_remain = 0)) (PreH26 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4719,11 +4338,11 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_10 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_remain_2 = 0)) (PreH2 : (BP0_upper_2 <> 0)) (PreH3 : (BP0_remain_2 = 0)) (PreH4 : (eliminate_xn cnt l2 b )) (PreH5 : (form_BP up lo re b )) (PreH6 : (InequList_nth_pos cnt up )) (PreH7 : (InequList_nth_neg cnt lo )) (PreH8 : (LP_abs_in_int_range (n + 1 ) up )) (PreH9 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH10 : (LP_abs_in_int_range (n + 1 ) re )) (PreH11 : (cnt >= 1)) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= n)) (PreH16 : (LP_implies l1 l2 )) (PreH17 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH18 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH19 : (BP0 <> 0)) (PreH20 : (pr <> 0)) (PreH21 : (n >= 1)) (PreH22 : (n <= INT_MAX)) (PreH23 : (n <= (INT_MAX - 1 ))) (PreH24 : (BP0_upper = 0)) (PreH25 : (BP0_lower = 0)) (PreH26 : (BP0_remain = 0)) (PreH27 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4738,10 +4357,10 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_11 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_lower_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (BP0_upper_2 <> 0)) (PreH4 : (BP0_remain_2 = 0)) (PreH5 : (eliminate_xn cnt l2 b )) (PreH6 : (form_BP up lo re b )) (PreH7 : (InequList_nth_pos cnt up )) (PreH8 : (InequList_nth_neg cnt lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) up )) (PreH10 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) re )) (PreH12 : (cnt >= 1)) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= n)) (PreH17 : (LP_implies l1 l2 )) (PreH18 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH19 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH20 : (BP0 <> 0)) (PreH21 : (pr <> 0)) (PreH22 : (n >= 1)) (PreH23 : (n <= INT_MAX)) (PreH24 : (n <= (INT_MAX - 1 ))) (PreH25 : (BP0_upper = 0)) (PreH26 : (BP0_lower = 0)) (PreH27 : (BP0_remain = 0)) (PreH28 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4756,10 +4375,10 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_12 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_lower_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (BP0_upper_2 <> 0)) (PreH4 : (BP0_remain_2 = 0)) (PreH5 : (eliminate_xn cnt l2 b )) (PreH6 : (form_BP up lo re b )) (PreH7 : (InequList_nth_pos cnt up )) (PreH8 : (InequList_nth_neg cnt lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) up )) (PreH10 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) re )) (PreH12 : (cnt >= 1)) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= n)) (PreH17 : (LP_implies l1 l2 )) (PreH18 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH19 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH20 : (BP0 <> 0)) (PreH21 : (pr <> 0)) (PreH22 : (n >= 1)) (PreH23 : (n <= INT_MAX)) (PreH24 : (n <= (INT_MAX - 1 ))) (PreH25 : (BP0_upper = 0)) (PreH26 : (BP0_lower = 0)) (PreH27 : (BP0_remain = 0)) (PreH28 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
@@ -4774,9 +4393,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
 Definition real_shadow_safety_wit_13 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (BP0_remain_2 <> 0)) (PreH3 : (BP0_remain_2 <> 0)) (PreH4 : (eliminate_xn cnt l2 b )) (PreH5 : (form_BP up lo re b )) (PreH6 : (InequList_nth_pos cnt up )) (PreH7 : (InequList_nth_neg cnt lo )) (PreH8 : (LP_abs_in_int_range (n + 1 ) up )) (PreH9 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH10 : (LP_abs_in_int_range (n + 1 ) re )) (PreH11 : (cnt >= 1)) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= n)) (PreH16 : (LP_implies l1 l2 )) (PreH17 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH18 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH19 : (BP0 <> 0)) (PreH20 : (pr <> 0)) (PreH21 : (n >= 1)) (PreH22 : (n <= INT_MAX)) (PreH23 : (n <= (INT_MAX - 1 ))) (PreH24 : (BP0_upper = 0)) (PreH25 : (BP0_lower = 0)) (PreH26 : (BP0_remain = 0)) (PreH27 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4791,9 +4410,9 @@ Definition real_shadow_safety_wit_14 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (generate_new_constraints cnt up lo l4 )) (PreH2 : (l3 = ((@app Constraint) (l4) (re)))) (PreH3 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH4 : (BP0_remain_2 <> 0)) (PreH5 : (BP0_remain_2 <> 0)) (PreH6 : (eliminate_xn cnt l2 b )) (PreH7 : (form_BP up lo re b )) (PreH8 : (InequList_nth_pos cnt up )) (PreH9 : (InequList_nth_neg cnt lo )) (PreH10 : (LP_abs_in_int_range (n + 1 ) up )) (PreH11 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH12 : (LP_abs_in_int_range (n + 1 ) re )) (PreH13 : (cnt >= 1)) (PreH14 : (BP0 <> 0)) (PreH15 : (pr <> 0)) (PreH16 : (0 <= cnt)) (PreH17 : (cnt <= n)) (PreH18 : (LP_implies l1 l2 )) (PreH19 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH20 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH21 : (BP0 <> 0)) (PreH22 : (pr <> 0)) (PreH23 : (n >= 1)) (PreH24 : (n <= INT_MAX)) (PreH25 : (n <= (INT_MAX - 1 ))) (PreH26 : (BP0_upper = 0)) (PreH27 : (BP0_lower = 0)) (PreH28 : (BP0_remain = 0)) (PreH29 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4807,9 +4426,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_15 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (BP0_lower_2 <> 0)) (PreH3 : (BP0_remain_2 = 0)) (PreH4 : (BP0_upper_2 <> 0)) (PreH5 : (BP0_remain_2 = 0)) (PreH6 : (eliminate_xn cnt l2 b )) (PreH7 : (form_BP up lo re b )) (PreH8 : (InequList_nth_pos cnt up )) (PreH9 : (InequList_nth_neg cnt lo )) (PreH10 : (LP_abs_in_int_range (n + 1 ) up )) (PreH11 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH12 : (LP_abs_in_int_range (n + 1 ) re )) (PreH13 : (cnt >= 1)) (PreH14 : (BP0 <> 0)) (PreH15 : (pr <> 0)) (PreH16 : (0 <= cnt)) (PreH17 : (cnt <= n)) (PreH18 : (LP_implies l1 l2 )) (PreH19 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH20 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH21 : (BP0 <> 0)) (PreH22 : (pr <> 0)) (PreH23 : (n >= 1)) (PreH24 : (n <= INT_MAX)) (PreH25 : (n <= (INT_MAX - 1 ))) (PreH26 : (BP0_upper = 0)) (PreH27 : (BP0_lower = 0)) (PreH28 : (BP0_remain = 0)) (PreH29 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4824,9 +4443,9 @@ Definition real_shadow_safety_wit_16 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (generate_new_constraints cnt up lo l4 )) (PreH2 : (l3 = ((@app Constraint) (l4) (re)))) (PreH3 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH4 : (BP0_lower_2 <> 0)) (PreH5 : (BP0_remain_2 = 0)) (PreH6 : (BP0_upper_2 <> 0)) (PreH7 : (BP0_remain_2 = 0)) (PreH8 : (eliminate_xn cnt l2 b )) (PreH9 : (form_BP up lo re b )) (PreH10 : (InequList_nth_pos cnt up )) (PreH11 : (InequList_nth_neg cnt lo )) (PreH12 : (LP_abs_in_int_range (n + 1 ) up )) (PreH13 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH14 : (LP_abs_in_int_range (n + 1 ) re )) (PreH15 : (cnt >= 1)) (PreH16 : (BP0 <> 0)) (PreH17 : (pr <> 0)) (PreH18 : (0 <= cnt)) (PreH19 : (cnt <= n)) (PreH20 : (LP_implies l1 l2 )) (PreH21 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH22 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH23 : (BP0 <> 0)) (PreH24 : (pr <> 0)) (PreH25 : (n >= 1)) (PreH26 : (n <= INT_MAX)) (PreH27 : (n <= (INT_MAX - 1 ))) (PreH28 : (BP0_upper = 0)) (PreH29 : (BP0_lower = 0)) (PreH30 : (BP0_remain = 0)) (PreH31 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4840,9 +4459,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_17 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 0)) (PreH3 : (BP0_remain_2 <> 0)) (PreH4 : (BP0_remain_2 <> 0)) (PreH5 : (eliminate_xn cnt l2 b )) (PreH6 : (form_BP up lo re b )) (PreH7 : (InequList_nth_pos cnt up )) (PreH8 : (InequList_nth_neg cnt lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) up )) (PreH10 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) re )) (PreH12 : (cnt >= 1)) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= n)) (PreH17 : (LP_implies l1 l2 )) (PreH18 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH19 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH20 : (BP0 <> 0)) (PreH21 : (pr <> 0)) (PreH22 : (n >= 1)) (PreH23 : (n <= INT_MAX)) (PreH24 : (n <= (INT_MAX - 1 ))) (PreH25 : (BP0_upper = 0)) (PreH26 : (BP0_lower = 0)) (PreH27 : (BP0_remain = 0)) (PreH28 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4855,9 +4474,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_18 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval = 0)) (PreH3 : (BP0_lower_2 <> 0)) (PreH4 : (BP0_remain_2 = 0)) (PreH5 : (BP0_upper_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4870,9 +4489,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_19 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (BP0_remain_2 <> 0)) (PreH4 : (BP0_remain_2 <> 0)) (PreH5 : (eliminate_xn cnt l2 b )) (PreH6 : (form_BP up lo re b )) (PreH7 : (InequList_nth_pos cnt up )) (PreH8 : (InequList_nth_neg cnt lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) up )) (PreH10 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) re )) (PreH12 : (cnt >= 1)) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= n)) (PreH17 : (LP_implies l1 l2 )) (PreH18 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH19 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH20 : (BP0 <> 0)) (PreH21 : (pr <> 0)) (PreH22 : (n >= 1)) (PreH23 : (n <= INT_MAX)) (PreH24 : (n <= (INT_MAX - 1 ))) (PreH25 : (BP0_upper = 0)) (PreH26 : (BP0_lower = 0)) (PreH27 : (BP0_remain = 0)) (PreH28 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4887,9 +4506,9 @@ Definition real_shadow_safety_wit_20 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval = 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_remain_2 <> 0)) (PreH6 : (BP0_remain_2 <> 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4903,9 +4522,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_safety_wit_21 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (BP0_lower_2 <> 0)) (PreH4 : (BP0_remain_2 = 0)) (PreH5 : (BP0_upper_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4920,9 +4539,9 @@ Definition real_shadow_safety_wit_22 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval = 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_lower_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (BP0_upper_2 <> 0)) (PreH8 : (BP0_remain_2 = 0)) (PreH9 : (eliminate_xn cnt l2 b )) (PreH10 : (form_BP up lo re b )) (PreH11 : (InequList_nth_pos cnt up )) (PreH12 : (InequList_nth_neg cnt lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) up )) (PreH14 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH15 : (LP_abs_in_int_range (n + 1 ) re )) (PreH16 : (cnt >= 1)) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (0 <= cnt)) (PreH20 : (cnt <= n)) (PreH21 : (LP_implies l1 l2 )) (PreH22 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH23 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH24 : (BP0 <> 0)) (PreH25 : (pr <> 0)) (PreH26 : (n >= 1)) (PreH27 : (n <= INT_MAX)) (PreH28 : (n <= (INT_MAX - 1 ))) (PreH29 : (BP0_upper = 0)) (PreH30 : (BP0_lower = 0)) (PreH31 : (BP0_remain = 0)) (PreH32 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4937,9 +4556,9 @@ Definition real_shadow_safety_wit_23 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval <> 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_remain_2 <> 0)) (PreH6 : (BP0_remain_2 <> 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4954,9 +4573,9 @@ Definition real_shadow_safety_wit_24 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval <> 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_remain_2 <> 0)) (PreH6 : (BP0_remain_2 <> 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4971,9 +4590,9 @@ Definition real_shadow_safety_wit_25 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval <> 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_lower_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (BP0_upper_2 <> 0)) (PreH8 : (BP0_remain_2 = 0)) (PreH9 : (eliminate_xn cnt l2 b )) (PreH10 : (form_BP up lo re b )) (PreH11 : (InequList_nth_pos cnt up )) (PreH12 : (InequList_nth_neg cnt lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) up )) (PreH14 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH15 : (LP_abs_in_int_range (n + 1 ) re )) (PreH16 : (cnt >= 1)) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (0 <= cnt)) (PreH20 : (cnt <= n)) (PreH21 : (LP_implies l1 l2 )) (PreH22 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH23 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH24 : (BP0 <> 0)) (PreH25 : (pr <> 0)) (PreH26 : (n >= 1)) (PreH27 : (n <= INT_MAX)) (PreH28 : (n <= (INT_MAX - 1 ))) (PreH29 : (BP0_upper = 0)) (PreH30 : (BP0_lower = 0)) (PreH31 : (BP0_remain = 0)) (PreH32 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -4988,9 +4607,9 @@ Definition real_shadow_safety_wit_26 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval <> 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_lower_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (BP0_upper_2 <> 0)) (PreH8 : (BP0_remain_2 = 0)) (PreH9 : (eliminate_xn cnt l2 b )) (PreH10 : (form_BP up lo re b )) (PreH11 : (InequList_nth_pos cnt up )) (PreH12 : (InequList_nth_neg cnt lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) up )) (PreH14 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH15 : (LP_abs_in_int_range (n + 1 ) re )) (PreH16 : (cnt >= 1)) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (0 <= cnt)) (PreH20 : (cnt <= n)) (PreH21 : (LP_implies l1 l2 )) (PreH22 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH23 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH24 : (BP0 <> 0)) (PreH25 : (pr <> 0)) (PreH26 : (n >= 1)) (PreH27 : (n <= INT_MAX)) (PreH28 : (n <= (INT_MAX - 1 ))) (PreH29 : (BP0_upper = 0)) (PreH30 : (BP0_lower = 0)) (PreH31 : (BP0_remain = 0)) (PreH32 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -5007,9 +4626,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "cnt" ) )) # Int  |-> cnt)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((pr) # Ptr  |-> r)
   **  ((( &( "r" ) )) # Ptr  |-> r)
   **  (InequList r (n + 1 ) l2 )
@@ -5022,9 +4641,9 @@ Definition real_shadow_entail_wit_1 :=
 (
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z)  (PreH1 : (BP0 <> 0)) (PreH2 : (pr <> 0)) (PreH3 : (n >= 1)) (PreH4 : (n <= INT_MAX)) (PreH5 : (n <= (INT_MAX - 1 ))) (PreH6 : (BP0_upper = 0)) (PreH7 : (BP0_lower = 0)) (PreH8 : (BP0_remain = 0)) (PreH9 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain)
   **  ((pr) # Ptr  |-> p1)
   **  (InequList p1 (n + 1 ) l1 )
 |--
@@ -5046,9 +4665,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ (BP0_remain = 0) ”
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((pr) # Ptr  |-> p1)
   **  (InequList p1 (n + 1 ) l2 )
 ) \/
@@ -5076,9 +4695,9 @@ Definition real_shadow_entail_wit_2_1 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval <> 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_remain_2 <> 0)) (PreH6 : (BP0_remain_2 <> 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   EX (l2_2: (@list Constraint)) ,
@@ -5099,9 +4718,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ (BP0_remain = 0) ”
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((pr) # Ptr  |-> p1)
   **  (InequList retval (n + 1 ) l2_2 )
 ) \/
@@ -5129,9 +4748,9 @@ Definition real_shadow_entail_wit_2_2 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval <> 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_lower_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (BP0_upper_2 <> 0)) (PreH8 : (BP0_remain_2 = 0)) (PreH9 : (eliminate_xn cnt l2 b )) (PreH10 : (form_BP up lo re b )) (PreH11 : (InequList_nth_pos cnt up )) (PreH12 : (InequList_nth_neg cnt lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) up )) (PreH14 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH15 : (LP_abs_in_int_range (n + 1 ) re )) (PreH16 : (cnt >= 1)) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (0 <= cnt)) (PreH20 : (cnt <= n)) (PreH21 : (LP_implies l1 l2 )) (PreH22 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH23 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH24 : (BP0 <> 0)) (PreH25 : (pr <> 0)) (PreH26 : (n >= 1)) (PreH27 : (n <= INT_MAX)) (PreH28 : (n <= (INT_MAX - 1 ))) (PreH29 : (BP0_upper = 0)) (PreH30 : (BP0_lower = 0)) (PreH31 : (BP0_remain = 0)) (PreH32 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   EX (l2_2: (@list Constraint)) ,
@@ -5152,9 +4771,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ (BP0_remain = 0) ”
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((pr) # Ptr  |-> p1)
   **  (InequList retval (n + 1 ) l2_2 )
 ) \/
@@ -5181,9 +4800,9 @@ Definition real_shadow_return_wit_1 :=
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z)  (PreH1 : (cnt < 1)) (PreH2 : (BP0 <> 0)) (PreH3 : (pr <> 0)) (PreH4 : (0 <= cnt)) (PreH5 : (cnt <= n)) (PreH6 : (LP_implies l1 l2 )) (PreH7 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH8 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH9 : (BP0 <> 0)) (PreH10 : (pr <> 0)) (PreH11 : (n >= 1)) (PreH12 : (n <= INT_MAX)) (PreH13 : (n <= (INT_MAX - 1 ))) (PreH14 : (BP0_upper = 0)) (PreH15 : (BP0_lower = 0)) (PreH16 : (BP0_remain = 0)) (PreH17 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((pr) # Ptr  |-> r)
   **  (InequList r (n + 1 ) l2 )
 |--
@@ -5194,9 +4813,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
   **  (InequList p2 (n + 1 ) l2_2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 ) \/
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z)  (PreH1 : (cnt < 1)) (PreH2 : (BP0 <> 0)) (PreH3 : (pr <> 0)) (PreH4 : (0 <= cnt)) (PreH5 : (cnt <= n)) (PreH6 : (LP_implies l1 l2 )) (PreH7 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH8 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH9 : (BP0 <> 0)) (PreH10 : (pr <> 0)) (PreH11 : (n >= 1)) (PreH12 : (n <= INT_MAX)) (PreH13 : (n <= (INT_MAX - 1 ))) (PreH14 : (BP0_upper = 0)) (PreH15 : (BP0_lower = 0)) (PreH16 : (BP0_remain = 0)) (PreH17 : (LP_abs_in_int_range (n + 1 ) l1 )),
@@ -5214,17 +4833,17 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
 Definition real_shadow_return_wit_2 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (BP0_remain_2 <> 0)) (PreH4 : (BP0_remain_2 <> 0)) (PreH5 : (eliminate_xn cnt l2 b )) (PreH6 : (form_BP up lo re b )) (PreH7 : (InequList_nth_pos cnt up )) (PreH8 : (InequList_nth_neg cnt lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) up )) (PreH10 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) re )) (PreH12 : (cnt >= 1)) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= n)) (PreH17 : (LP_implies l1 l2 )) (PreH18 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH19 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH20 : (BP0 <> 0)) (PreH21 : (pr <> 0)) (PreH22 : (n >= 1)) (PreH23 : (n <= INT_MAX)) (PreH24 : (n <= (INT_MAX - 1 ))) (PreH25 : (BP0_upper = 0)) (PreH26 : (BP0_lower = 0)) (PreH27 : (BP0_remain = 0)) (PreH28 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (1 = 1) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 .
 
 Definition real_shadow_return_wit_3 :=
@@ -5232,17 +4851,17 @@ Definition real_shadow_return_wit_3 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval = 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_remain_2 <> 0)) (PreH6 : (BP0_remain_2 <> 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (1 = 1) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 ) \/
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval = 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_remain_2 <> 0)) (PreH6 : (BP0_remain_2 <> 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
@@ -5261,17 +4880,17 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
 Definition real_shadow_return_wit_4 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (retval = 0)) (PreH3 : (BP0_lower_2 <> 0)) (PreH4 : (BP0_remain_2 = 0)) (PreH5 : (BP0_upper_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (eliminate_xn cnt l2 b )) (PreH8 : (form_BP up lo re b )) (PreH9 : (InequList_nth_pos cnt up )) (PreH10 : (InequList_nth_neg cnt lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) up )) (PreH12 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) re )) (PreH14 : (cnt >= 1)) (PreH15 : (BP0 <> 0)) (PreH16 : (pr <> 0)) (PreH17 : (0 <= cnt)) (PreH18 : (cnt <= n)) (PreH19 : (LP_implies l1 l2 )) (PreH20 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH21 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH22 : (BP0 <> 0)) (PreH23 : (pr <> 0)) (PreH24 : (n >= 1)) (PreH25 : (n <= INT_MAX)) (PreH26 : (n <= (INT_MAX - 1 ))) (PreH27 : (BP0_upper = 0)) (PreH28 : (BP0_lower = 0)) (PreH29 : (BP0_remain = 0)) (PreH30 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (1 = 1) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 .
 
 Definition real_shadow_return_wit_5 :=
@@ -5279,17 +4898,17 @@ Definition real_shadow_return_wit_5 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval = 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_lower_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (BP0_upper_2 <> 0)) (PreH8 : (BP0_remain_2 = 0)) (PreH9 : (eliminate_xn cnt l2 b )) (PreH10 : (form_BP up lo re b )) (PreH11 : (InequList_nth_pos cnt up )) (PreH12 : (InequList_nth_neg cnt lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) up )) (PreH14 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH15 : (LP_abs_in_int_range (n + 1 ) re )) (PreH16 : (cnt >= 1)) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (0 <= cnt)) (PreH20 : (cnt <= n)) (PreH21 : (LP_implies l1 l2 )) (PreH22 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH23 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH24 : (BP0 <> 0)) (PreH25 : (pr <> 0)) (PreH26 : (n >= 1)) (PreH27 : (n <= INT_MAX)) (PreH28 : (n <= (INT_MAX - 1 ))) (PreH29 : (BP0_upper = 0)) (PreH30 : (BP0_lower = 0)) (PreH31 : (BP0_remain = 0)) (PreH32 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (1 = 1) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 ) \/
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z) (l3: (@list Constraint)) (l4: (@list Constraint))  (PreH1 : (retval = 0)) (PreH2 : (generate_new_constraints cnt up lo l4 )) (PreH3 : (l3 = ((@app Constraint) (l4) (re)))) (PreH4 : (LP_abs_in_int_range (n + 1 ) l3 )) (PreH5 : (BP0_lower_2 <> 0)) (PreH6 : (BP0_remain_2 = 0)) (PreH7 : (BP0_upper_2 <> 0)) (PreH8 : (BP0_remain_2 = 0)) (PreH9 : (eliminate_xn cnt l2 b )) (PreH10 : (form_BP up lo re b )) (PreH11 : (InequList_nth_pos cnt up )) (PreH12 : (InequList_nth_neg cnt lo )) (PreH13 : (LP_abs_in_int_range (n + 1 ) up )) (PreH14 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH15 : (LP_abs_in_int_range (n + 1 ) re )) (PreH16 : (cnt >= 1)) (PreH17 : (BP0 <> 0)) (PreH18 : (pr <> 0)) (PreH19 : (0 <= cnt)) (PreH20 : (cnt <= n)) (PreH21 : (LP_implies l1 l2 )) (PreH22 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH23 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH24 : (BP0 <> 0)) (PreH25 : (pr <> 0)) (PreH26 : (n >= 1)) (PreH27 : (n <= INT_MAX)) (PreH28 : (n <= (INT_MAX - 1 ))) (PreH29 : (BP0_upper = 0)) (PreH30 : (BP0_lower = 0)) (PreH31 : (BP0_remain = 0)) (PreH32 : (LP_abs_in_int_range (n + 1 ) l1 )),
@@ -5309,10 +4928,10 @@ Definition real_shadow_return_wit_6 :=
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_lower_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (BP0_upper_2 <> 0)) (PreH4 : (BP0_remain_2 = 0)) (PreH5 : (eliminate_xn cnt l2 b )) (PreH6 : (form_BP up lo re b )) (PreH7 : (InequList_nth_pos cnt up )) (PreH8 : (InequList_nth_neg cnt lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) up )) (PreH10 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) re )) (PreH12 : (cnt >= 1)) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= n)) (PreH17 : (LP_implies l1 l2 )) (PreH18 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH19 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH20 : (BP0 <> 0)) (PreH21 : (pr <> 0)) (PreH22 : (n >= 1)) (PreH23 : (n <= INT_MAX)) (PreH24 : (n <= (INT_MAX - 1 ))) (PreH25 : (BP0_upper = 0)) (PreH26 : (BP0_lower = 0)) (PreH27 : (BP0_remain = 0)) (PreH28 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((pr) # Ptr  |-> 0)
 |--
@@ -5323,9 +4942,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
   **  (InequList p2 (n + 1 ) l2_2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 ) \/
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_lower_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (BP0_upper_2 <> 0)) (PreH4 : (BP0_remain_2 = 0)) (PreH5 : (eliminate_xn cnt l2 b )) (PreH6 : (form_BP up lo re b )) (PreH7 : (InequList_nth_pos cnt up )) (PreH8 : (InequList_nth_neg cnt lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) up )) (PreH10 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) re )) (PreH12 : (cnt >= 1)) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= n)) (PreH17 : (LP_implies l1 l2 )) (PreH18 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH19 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH20 : (BP0 <> 0)) (PreH21 : (pr <> 0)) (PreH22 : (n >= 1)) (PreH23 : (n <= INT_MAX)) (PreH24 : (n <= (INT_MAX - 1 ))) (PreH25 : (BP0_upper = 0)) (PreH26 : (BP0_lower = 0)) (PreH27 : (BP0_remain = 0)) (PreH28 : (LP_abs_in_int_range (n + 1 ) l1 )),
@@ -5365,10 +4984,10 @@ Definition real_shadow_return_wit_7 :=
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_upper_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (eliminate_xn cnt l2 b )) (PreH4 : (form_BP up lo re b )) (PreH5 : (InequList_nth_pos cnt up )) (PreH6 : (InequList_nth_neg cnt lo )) (PreH7 : (LP_abs_in_int_range (n + 1 ) up )) (PreH8 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) re )) (PreH10 : (cnt >= 1)) (PreH11 : (BP0 <> 0)) (PreH12 : (pr <> 0)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= n)) (PreH15 : (LP_implies l1 l2 )) (PreH16 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH17 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH18 : (BP0 <> 0)) (PreH19 : (pr <> 0)) (PreH20 : (n >= 1)) (PreH21 : (n <= INT_MAX)) (PreH22 : (n <= (INT_MAX - 1 ))) (PreH23 : (BP0_upper = 0)) (PreH24 : (BP0_lower = 0)) (PreH25 : (BP0_remain = 0)) (PreH26 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((pr) # Ptr  |-> 0)
 |--
@@ -5379,9 +4998,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
   **  (InequList p2 (n + 1 ) l2_2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 ) \/
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_upper_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (eliminate_xn cnt l2 b )) (PreH4 : (form_BP up lo re b )) (PreH5 : (InequList_nth_pos cnt up )) (PreH6 : (InequList_nth_neg cnt lo )) (PreH7 : (LP_abs_in_int_range (n + 1 ) up )) (PreH8 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) re )) (PreH10 : (cnt >= 1)) (PreH11 : (BP0 <> 0)) (PreH12 : (pr <> 0)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= n)) (PreH15 : (LP_implies l1 l2 )) (PreH16 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH17 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH18 : (BP0 <> 0)) (PreH19 : (pr <> 0)) (PreH20 : (n >= 1)) (PreH21 : (n <= INT_MAX)) (PreH22 : (n <= (INT_MAX - 1 ))) (PreH23 : (BP0_upper = 0)) (PreH24 : (BP0_lower = 0)) (PreH25 : (BP0_remain = 0)) (PreH26 : (LP_abs_in_int_range (n + 1 ) l1 )),
@@ -5420,9 +5039,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
 Definition real_shadow_partial_solve_wit_1 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (r: Z)  (PreH1 : (cnt >= 1)) (PreH2 : (BP0 <> 0)) (PreH3 : (pr <> 0)) (PreH4 : (0 <= cnt)) (PreH5 : (cnt <= n)) (PreH6 : (LP_implies l1 l2 )) (PreH7 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH8 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH9 : (BP0 <> 0)) (PreH10 : (pr <> 0)) (PreH11 : (n >= 1)) (PreH12 : (n <= INT_MAX)) (PreH13 : (n <= (INT_MAX - 1 ))) (PreH14 : (BP0_upper = 0)) (PreH15 : (BP0_lower = 0)) (PreH16 : (BP0_remain = 0)) (PreH17 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((pr) # Ptr  |-> p1)
   **  (InequList r (n + 1 ) l2 )
 |--
@@ -5448,9 +5067,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ (BP0_remain = 0) ”
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  (InequList r (n + 1 ) l2 )
   **  ((pr) # Ptr  |-> p1)
 .
@@ -5458,11 +5077,11 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_partial_solve_wit_2 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_upper_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (eliminate_xn cnt l2 b )) (PreH4 : (form_BP up lo re b )) (PreH5 : (InequList_nth_pos cnt up )) (PreH6 : (InequList_nth_neg cnt lo )) (PreH7 : (LP_abs_in_int_range (n + 1 ) up )) (PreH8 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) re )) (PreH10 : (cnt >= 1)) (PreH11 : (BP0 <> 0)) (PreH12 : (pr <> 0)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= n)) (PreH15 : (LP_implies l1 l2 )) (PreH16 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH17 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH18 : (BP0 <> 0)) (PreH19 : (pr <> 0)) (PreH20 : (n >= 1)) (PreH21 : (n <= INT_MAX)) (PreH22 : (n <= (INT_MAX - 1 ))) (PreH23 : (BP0_upper = 0)) (PreH24 : (BP0_lower = 0)) (PreH25 : (BP0_remain = 0)) (PreH26 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((pr) # Ptr  |-> p1)
 |--
@@ -5494,10 +5113,10 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  (InequList BP0_lower_2 (n + 1 ) lo )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((pr) # Ptr  |-> p1)
 .
@@ -5505,11 +5124,11 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_partial_solve_wit_3 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_lower_2 = 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (BP0_upper_2 <> 0)) (PreH4 : (BP0_remain_2 = 0)) (PreH5 : (eliminate_xn cnt l2 b )) (PreH6 : (form_BP up lo re b )) (PreH7 : (InequList_nth_pos cnt up )) (PreH8 : (InequList_nth_neg cnt lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) up )) (PreH10 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) re )) (PreH12 : (cnt >= 1)) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= n)) (PreH17 : (LP_implies l1 l2 )) (PreH18 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH19 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH20 : (BP0 <> 0)) (PreH21 : (pr <> 0)) (PreH22 : (n >= 1)) (PreH23 : (n <= INT_MAX)) (PreH24 : (n <= (INT_MAX - 1 ))) (PreH25 : (BP0_upper = 0)) (PreH26 : (BP0_lower = 0)) (PreH27 : (BP0_remain = 0)) (PreH28 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((pr) # Ptr  |-> p1)
 |--
@@ -5543,10 +5162,10 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  (InequList BP0_upper_2 (n + 1 ) up )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((pr) # Ptr  |-> p1)
 .
@@ -5554,11 +5173,11 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
 Definition real_shadow_partial_solve_wit_4 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_remain_2 <> 0)) (PreH2 : (BP0_remain_2 <> 0)) (PreH3 : (eliminate_xn cnt l2 b )) (PreH4 : (form_BP up lo re b )) (PreH5 : (InequList_nth_pos cnt up )) (PreH6 : (InequList_nth_neg cnt lo )) (PreH7 : (LP_abs_in_int_range (n + 1 ) up )) (PreH8 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) re )) (PreH10 : (cnt >= 1)) (PreH11 : (BP0 <> 0)) (PreH12 : (pr <> 0)) (PreH13 : (0 <= cnt)) (PreH14 : (cnt <= n)) (PreH15 : (LP_implies l1 l2 )) (PreH16 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH17 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH18 : (BP0 <> 0)) (PreH19 : (pr <> 0)) (PreH20 : (n >= 1)) (PreH21 : (n <= INT_MAX)) (PreH22 : (n <= (INT_MAX - 1 ))) (PreH23 : (BP0_upper = 0)) (PreH24 : (BP0_lower = 0)) (PreH25 : (BP0_remain = 0)) (PreH26 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((pr) # Ptr  |-> p1)
 |--
@@ -5601,20 +5220,20 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
 Definition real_shadow_partial_solve_wit_5 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z)  (PreH1 : (BP0_lower_2 <> 0)) (PreH2 : (BP0_remain_2 = 0)) (PreH3 : (BP0_upper_2 <> 0)) (PreH4 : (BP0_remain_2 = 0)) (PreH5 : (eliminate_xn cnt l2 b )) (PreH6 : (form_BP up lo re b )) (PreH7 : (InequList_nth_pos cnt up )) (PreH8 : (InequList_nth_neg cnt lo )) (PreH9 : (LP_abs_in_int_range (n + 1 ) up )) (PreH10 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH11 : (LP_abs_in_int_range (n + 1 ) re )) (PreH12 : (cnt >= 1)) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (0 <= cnt)) (PreH16 : (cnt <= n)) (PreH17 : (LP_implies l1 l2 )) (PreH18 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH19 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH20 : (BP0 <> 0)) (PreH21 : (pr <> 0)) (PreH22 : (n >= 1)) (PreH23 : (n <= INT_MAX)) (PreH24 : (n <= (INT_MAX - 1 ))) (PreH25 : (BP0_upper = 0)) (PreH26 : (BP0_lower = 0)) (PreH27 : (BP0_remain = 0)) (PreH28 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
   **  (InequList BP0_upper_2 (n + 1 ) up )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
   **  (InequList BP0_lower_2 (n + 1 ) lo )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((pr) # Ptr  |-> p1)
 |--
@@ -5659,9 +5278,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList BP0_remain_2 (n + 1 ) re )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
@@ -5670,9 +5289,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   (InequList BP0_upper_2 (n + 1 ) up )
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (retval = 0) ”
@@ -5705,9 +5324,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  (InequList BP0_upper_2 (n + 1 ) up )
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
@@ -5717,9 +5336,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (generate_new_constraints cnt up lo l4 ) ”
@@ -5755,9 +5374,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
@@ -5766,9 +5385,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   (InequList BP0_upper_2 (n + 1 ) up )
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (retval = 0) ”
@@ -5803,9 +5422,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  (InequList BP0_upper_2 (n + 1 ) up )
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
@@ -5815,9 +5434,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (generate_new_constraints cnt up lo l4 ) ”
@@ -5855,9 +5474,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   **  (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
@@ -5865,9 +5484,9 @@ Definition real_shadow_partial_solve_wit_10 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (BP0_remain_2 <> 0)) (PreH3 : (BP0_remain_2 <> 0)) (PreH4 : (eliminate_xn cnt l2 b )) (PreH5 : (form_BP up lo re b )) (PreH6 : (InequList_nth_pos cnt up )) (PreH7 : (InequList_nth_neg cnt lo )) (PreH8 : (LP_abs_in_int_range (n + 1 ) up )) (PreH9 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH10 : (LP_abs_in_int_range (n + 1 ) re )) (PreH11 : (cnt >= 1)) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (0 <= cnt)) (PreH15 : (cnt <= n)) (PreH16 : (LP_implies l1 l2 )) (PreH17 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH18 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH19 : (BP0 <> 0)) (PreH20 : (pr <> 0)) (PreH21 : (n >= 1)) (PreH22 : (n <= INT_MAX)) (PreH23 : (n <= (INT_MAX - 1 ))) (PreH24 : (BP0_upper = 0)) (PreH25 : (BP0_lower = 0)) (PreH26 : (BP0_remain = 0)) (PreH27 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList BP0_lower_2 (n + 1 ) lo )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (retval = 0) ”
@@ -5899,9 +5518,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  (InequList BP0_lower_2 (n + 1 ) lo )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
@@ -5910,9 +5529,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (generate_new_constraints cnt up lo l4 ) ”
@@ -5947,9 +5566,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
@@ -5957,9 +5576,9 @@ Definition real_shadow_partial_solve_wit_12 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (l2: (@list Constraint)) (cnt: Z) (b: BP) (up: (@list Constraint)) (lo: (@list Constraint)) (re: (@list Constraint)) (BP0_upper_2: Z) (BP0_lower_2: Z) (BP0_remain_2: Z) (retval: Z)  (PreH1 : (retval = 0)) (PreH2 : (BP0_lower_2 <> 0)) (PreH3 : (BP0_remain_2 = 0)) (PreH4 : (BP0_upper_2 <> 0)) (PreH5 : (BP0_remain_2 = 0)) (PreH6 : (eliminate_xn cnt l2 b )) (PreH7 : (form_BP up lo re b )) (PreH8 : (InequList_nth_pos cnt up )) (PreH9 : (InequList_nth_neg cnt lo )) (PreH10 : (LP_abs_in_int_range (n + 1 ) up )) (PreH11 : (LP_abs_in_int_range (n + 1 ) lo )) (PreH12 : (LP_abs_in_int_range (n + 1 ) re )) (PreH13 : (cnt >= 1)) (PreH14 : (BP0 <> 0)) (PreH15 : (pr <> 0)) (PreH16 : (0 <= cnt)) (PreH17 : (cnt <= n)) (PreH18 : (LP_implies l1 l2 )) (PreH19 : (InequList_Zeros l2 (cnt + 1 ) (n + 1 ) )) (PreH20 : (LP_abs_in_int_range (n + 1 ) l2 )) (PreH21 : (BP0 <> 0)) (PreH22 : (pr <> 0)) (PreH23 : (n >= 1)) (PreH24 : (n <= INT_MAX)) (PreH25 : (n <= (INT_MAX - 1 ))) (PreH26 : (BP0_upper = 0)) (PreH27 : (BP0_lower = 0)) (PreH28 : (BP0_remain = 0)) (PreH29 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (InequList BP0_lower_2 (n + 1 ) lo )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (retval = 0) ”
@@ -5993,9 +5612,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  (InequList BP0_lower_2 (n + 1 ) lo )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
@@ -6004,9 +5623,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 |--
   “ (generate_new_constraints cnt up lo l4 ) ”
@@ -6043,9 +5662,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  (InequList BP0_lower_2 (n + 1 ) lo )
   **  (InequList retval (n + 1 ) l3 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower_2)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain_2)
   **  ((pr) # Ptr  |-> p1)
 .
 
@@ -6055,9 +5674,9 @@ Definition lia_deduction_safety_wit_1 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (BP0 <> 0)) (PreH3 : (pr <> 0)) (PreH4 : (n >= 1)) (PreH5 : (n <= (INT_MAX - 1 ))) (PreH6 : (BP0_upper = 0)) (PreH7 : (BP0_lower = 0)) (PreH8 : (BP0_remain = 0)) (PreH9 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6071,9 +5690,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
   **  (InequList p2 (n + 1 ) l2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6086,9 +5705,9 @@ Definition lia_deduction_safety_wit_3 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z)  (PreH1 : (retval <> 1)) (PreH2 : (retval = 1)) (PreH3 : (BP0 <> 0)) (PreH4 : (pr <> 0)) (PreH5 : (n >= 1)) (PreH6 : (n <= (INT_MAX - 1 ))) (PreH7 : (BP0_upper = 0)) (PreH8 : (BP0_lower = 0)) (PreH9 : (BP0_remain = 0)) (PreH10 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6101,9 +5720,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
   **  (InequList p2 (n + 1 ) l2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6115,9 +5734,9 @@ Definition lia_deduction_safety_wit_5 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (retval = 1)) (PreH3 : (BP0 <> 0)) (PreH4 : (pr <> 0)) (PreH5 : (n >= 1)) (PreH6 : (n <= (INT_MAX - 1 ))) (PreH7 : (BP0_upper = 0)) (PreH8 : (BP0_lower = 0)) (PreH9 : (BP0_remain = 0)) (PreH10 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6129,9 +5748,9 @@ Definition lia_deduction_safety_wit_6 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (retval = 1)) (PreH3 : (BP0 <> 0)) (PreH4 : (pr <> 0)) (PreH5 : (n >= 1)) (PreH6 : (n <= (INT_MAX - 1 ))) (PreH7 : (BP0_upper = 0)) (PreH8 : (BP0_lower = 0)) (PreH9 : (BP0_remain = 0)) (PreH10 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6146,9 +5765,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
   **  (InequList p2 (n + 1 ) l2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6163,9 +5782,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
   **  (InequList p2 (n + 1 ) l2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6176,17 +5795,17 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
 
 Definition lia_deduction_safety_wit_9 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (h <> 0)) (PreH2 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH3 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH4 : (NonPos l21 )) (PreH5 : (p <> 0)) (PreH6 : (p2 <> 0)) (PreH7 : (retval <> 1)) (PreH8 : (retval = 0)) (PreH9 : (LP_implies l1 l2 )) (PreH10 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH11 : (BP0 <> 0)) (PreH12 : (pr <> 0)) (PreH13 : (n >= 1)) (PreH14 : (n <= (INT_MAX - 1 ))) (PreH15 : (BP0_upper = 0)) (PreH16 : (BP0_lower = 0)) (PreH17 : (BP0_remain = 0)) (PreH18 : (LP_abs_in_int_range (n + 1 ) l1 )),
-  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  ((( &( "p" ) )) # Ptr  |-> p)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6197,17 +5816,17 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
 
 Definition lia_deduction_safety_wit_10 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (y <> 0)) (PreH2 : (h <> 0)) (PreH3 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH4 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH5 : (NonPos l21 )) (PreH6 : (p <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (retval <> 1)) (PreH9 : (retval = 0)) (PreH10 : (LP_implies l1 l2 )) (PreH11 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (n >= 1)) (PreH15 : (n <= (INT_MAX - 1 ))) (PreH16 : (BP0_upper = 0)) (PreH17 : (BP0_lower = 0)) (PreH18 : (BP0_remain = 0)) (PreH19 : (LP_abs_in_int_range (n + 1 ) l1 )),
-  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  ((( &( "p" ) )) # Ptr  |-> p)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6219,16 +5838,16 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
 Definition lia_deduction_safety_wit_11 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (y <> 0)) (PreH2 : (h <> 0)) (PreH3 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH4 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH5 : (NonPos l21 )) (PreH6 : (p <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (retval <> 1)) (PreH9 : (retval = 0)) (PreH10 : (LP_implies l1 l2 )) (PreH11 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (n >= 1)) (PreH15 : (n <= (INT_MAX - 1 ))) (PreH16 : (BP0_upper = 0)) (PreH17 : (BP0_lower = 0)) (PreH18 : (BP0_remain = 0)) (PreH19 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  ((( &( "p" ) )) # Ptr  |-> p)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6242,9 +5861,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   ((( &( "p" ) )) # Ptr  |-> p)
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6255,16 +5874,16 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
 
 Definition lia_deduction_safety_wit_13 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (y = 0)) (PreH2 : (h <> 0)) (PreH3 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH4 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH5 : (NonPos l21 )) (PreH6 : (p <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (retval <> 1)) (PreH9 : (retval = 0)) (PreH10 : (LP_implies l1 l2 )) (PreH11 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (n >= 1)) (PreH15 : (n <= (INT_MAX - 1 ))) (PreH16 : (BP0_upper = 0)) (PreH17 : (BP0_lower = 0)) (PreH18 : (BP0_remain = 0)) (PreH19 : (LP_abs_in_int_range (n + 1 ) l1 )),
-  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
   **  ((( &( "res" ) )) # Int  |-> retval)
   **  ((( &( "pr" ) )) # Ptr  |-> pr)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -6279,9 +5898,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
   **  (InequList p2 (n + 1 ) l2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   EX (l21: (@list Constraint))  (l22: (@list Constraint)) ,
   “ (l2 = ((@app Constraint) (l21) (l22))) ”
@@ -6304,9 +5923,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   **  (InequList p2 (n + 1 ) l22 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 ) \/
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z)  (PreH1 : (p2 <> 0)) (PreH2 : (retval <> 1)) (PreH3 : (retval = 0)) (PreH4 : (LP_implies l1 l2 )) (PreH5 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH6 : (BP0 <> 0)) (PreH7 : (pr <> 0)) (PreH8 : (n >= 1)) (PreH9 : (n <= (INT_MAX - 1 ))) (PreH10 : (BP0_upper = 0)) (PreH11 : (BP0_lower = 0)) (PreH12 : (BP0_remain = 0)) (PreH13 : (LP_abs_in_int_range (n + 1 ) l1 )),
@@ -6331,15 +5950,15 @@ Definition lia_deduction_entail_wit_2 :=
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : ((coef_Znth (0) (x) (0)) <= 0)) (PreH2 : (y <> 0)) (PreH3 : (h <> 0)) (PreH4 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH5 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH6 : (NonPos l21 )) (PreH7 : (p <> 0)) (PreH8 : (p2 <> 0)) (PreH9 : (retval <> 1)) (PreH10 : (retval = 0)) (PreH11 : (LP_implies l1 l2 )) (PreH12 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (n >= 1)) (PreH16 : (n <= (INT_MAX - 1 ))) (PreH17 : (BP0_upper = 0)) (PreH18 : (BP0_lower = 0)) (PreH19 : (BP0_remain = 0)) (PreH20 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   EX (l21_2: (@list Constraint))  (l22_2: (@list Constraint)) ,
   “ (l2 = ((@app Constraint) (l21_2) (l22_2))) ”
@@ -6362,15 +5981,15 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   **  (InequList y (n + 1 ) l22_2 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 ) \/
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : ((coef_Znth (0) (x) (0)) <= 0)) (PreH2 : (y <> 0)) (PreH3 : (h <> 0)) (PreH4 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH5 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH6 : (NonPos l21 )) (PreH7 : (p <> 0)) (PreH8 : (p2 <> 0)) (PreH9 : (retval <> 1)) (PreH10 : (retval = 0)) (PreH11 : (LP_implies l1 l2 )) (PreH12 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (n >= 1)) (PreH16 : (n <= (INT_MAX - 1 ))) (PreH17 : (BP0_upper = 0)) (PreH18 : (BP0_lower = 0)) (PreH19 : (BP0_remain = 0)) (PreH20 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l21 )
 |--
   EX (l21_2: (@list Constraint)) ,
@@ -6396,16 +6015,16 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
 Definition lia_deduction_return_wit_1 :=
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (y = 0)) (PreH2 : (h <> 0)) (PreH3 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH4 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH5 : (NonPos l21 )) (PreH6 : (p <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (retval <> 1)) (PreH9 : (retval = 0)) (PreH10 : (LP_implies l1 l2 )) (PreH11 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (n >= 1)) (PreH15 : (n <= (INT_MAX - 1 ))) (PreH16 : (BP0_upper = 0)) (PreH17 : (BP0_lower = 0)) (PreH18 : (BP0_remain = 0)) (PreH19 : (LP_abs_in_int_range (n + 1 ) l1 )),
-  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   EX (p2_2: Z)  (l2_2: (@list Constraint))  (BP0_2: Z) ,
   “ (0 = 0) ”
@@ -6414,16 +6033,16 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   &&  ((pr) # Ptr  |-> p2_2)
   **  (InequList p2_2 (n + 1 ) l2_2 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0_2)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 ) \/
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (y = 0)) (PreH2 : (h <> 0)) (PreH3 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH4 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH5 : (NonPos l21 )) (PreH6 : (p <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (retval <> 1)) (PreH9 : (retval = 0)) (PreH10 : (LP_implies l1 l2 )) (PreH11 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (n >= 1)) (PreH15 : (n <= (INT_MAX - 1 ))) (PreH16 : (BP0_upper = 0)) (PreH17 : (BP0_lower = 0)) (PreH18 : (BP0_remain = 0)) (PreH19 : (LP_abs_in_int_range (n + 1 ) l1 )),
-  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l21 )
 |--
   EX (x_2: Constraint)  (l0_2: (@list Constraint))  (y_2: Z)  (h_2: Z) ,
@@ -6431,9 +6050,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   &&  “ (LP_implies l1 ((@cons Constraint) (x_2) (l0_2)) ) ”
   &&  “ (InequList_Zeros ((@cons Constraint) (x_2) (l0_2)) 1 (n + 1 ) ) ”
   &&  (InequList y_2 (n + 1 ) l0_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "next")) # Ptr  |-> y_2)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y_2)
   **  (coef_array h_2 (n + 1 ) x_2 )
-  **  ((&((p2)  # "InequList" ->ₛ "coef")) # Ptr  |-> h_2)
+  **  ((&(((RE_const (p2) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h_2)
 ).
 
 Definition lia_deduction_return_wit_2 :=
@@ -6441,18 +6060,18 @@ Definition lia_deduction_return_wit_2 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : ((coef_Zlength (x)) = (n + 1 ))) (PreH2 : ((coef_Znth (0) (x) (0)) > 0)) (PreH3 : (y <> 0)) (PreH4 : (h <> 0)) (PreH5 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH6 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH7 : (NonPos l21 )) (PreH8 : (p <> 0)) (PreH9 : (p2 <> 0)) (PreH10 : (retval <> 1)) (PreH11 : (retval = 0)) (PreH12 : (LP_implies l1 l2 )) (PreH13 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH14 : (BP0 <> 0)) (PreH15 : (pr <> 0)) (PreH16 : (n >= 1)) (PreH17 : (n <= (INT_MAX - 1 ))) (PreH18 : (BP0_upper = 0)) (PreH19 : (BP0_lower = 0)) (PreH20 : (BP0_remain = 0)) (PreH21 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   EX (p2_2: Z)  (BP0_2: Z) ,
   “ (1 = 1) ”
   &&  “ (UNSAT l1 ) ”
   &&  ((pr) # Ptr  |-> p2_2)
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0_2)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 ) \/
 (
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : ((coef_Zlength (x)) = (n + 1 ))) (PreH2 : ((coef_Znth (0) (x) (0)) > 0)) (PreH3 : (y <> 0)) (PreH4 : (h <> 0)) (PreH5 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH6 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH7 : (NonPos l21 )) (PreH8 : (p <> 0)) (PreH9 : (p2 <> 0)) (PreH10 : (retval <> 1)) (PreH11 : (retval = 0)) (PreH12 : (LP_implies l1 l2 )) (PreH13 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH14 : (BP0 <> 0)) (PreH15 : (pr <> 0)) (PreH16 : (n >= 1)) (PreH17 : (n <= (INT_MAX - 1 ))) (PreH18 : (BP0_upper = 0)) (PreH19 : (BP0_lower = 0)) (PreH20 : (BP0_remain = 0)) (PreH21 : (LP_abs_in_int_range (n + 1 ) l1 )),
@@ -6472,9 +6091,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
   **  (InequList p2 (n + 1 ) l2 )
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   EX (p2_2: Z)  (l2_2: (@list Constraint))  (BP0_2: Z) ,
   “ (0 = 0) ”
@@ -6483,34 +6102,34 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lowe
   &&  ((pr) # Ptr  |-> p2_2)
   **  (InequList p2_2 (n + 1 ) l2_2 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0_2)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 .
 
 Definition lia_deduction_return_wit_4 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z)  (PreH1 : (retval = 1)) (PreH2 : (retval = 1)) (PreH3 : (BP0 <> 0)) (PreH4 : (pr <> 0)) (PreH5 : (n >= 1)) (PreH6 : (n <= (INT_MAX - 1 ))) (PreH7 : (BP0_upper = 0)) (PreH8 : (BP0_lower = 0)) (PreH9 : (BP0_remain = 0)) (PreH10 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p1)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   EX (BP0_2: Z) ,
   “ ((-1) = (-1)) ”
   &&  ((pr) # Ptr  |-> p1)
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0_2)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0_2)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0_2) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 .
 
 Definition lia_deduction_partial_solve_wit_1 :=
 forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z)  (PreH1 : (BP0 <> 0)) (PreH2 : (pr <> 0)) (PreH3 : (n >= 1)) (PreH4 : (n <= (INT_MAX - 1 ))) (PreH5 : (BP0_upper = 0)) (PreH6 : (BP0_lower = 0)) (PreH7 : (BP0_remain = 0)) (PreH8 : (LP_abs_in_int_range (n + 1 ) l1 )),
   ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> BP0_upper)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> BP0_lower)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> BP0_remain)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> BP0_upper)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> BP0_lower)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> BP0_remain)
   **  ((pr) # Ptr  |-> p1)
   **  (InequList p1 (n + 1 ) l1 )
 |--
@@ -6532,9 +6151,9 @@ forall (p1: Z) (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (BP0_upper: Z) (
   &&  “ (BP0_remain = 0) ”
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  ((( &( "BP0" ) )) # Ptr  |-> BP0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |-> 0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |-> 0)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |-> 0)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |-> 0)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |-> 0)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |-> 0)
   **  ((pr) # Ptr  |-> p1)
   **  (InequList p1 (n + 1 ) l1 )
 .
@@ -6545,9 +6164,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   **  (InequList p (n + 1 ) l22 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   EX (x: Constraint)  (l0: (@list Constraint))  (y: Z)  (h: Z) ,
   “ (h <> 0) ”
@@ -6568,30 +6187,30 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   &&  “ (BP0_lower = 0) ”
   &&  “ (BP0_remain = 0) ”
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
-  &&  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  &&  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 .
 
 Definition lia_deduction_partial_solve_wit_3 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : (y <> 0)) (PreH2 : (h <> 0)) (PreH3 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH4 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH5 : (NonPos l21 )) (PreH6 : (p <> 0)) (PreH7 : (p2 <> 0)) (PreH8 : (retval <> 1)) (PreH9 : (retval = 0)) (PreH10 : (LP_implies l1 l2 )) (PreH11 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH12 : (BP0 <> 0)) (PreH13 : (pr <> 0)) (PreH14 : (n >= 1)) (PreH15 : (n <= (INT_MAX - 1 ))) (PreH16 : (BP0_upper = 0)) (PreH17 : (BP0_lower = 0)) (PreH18 : (BP0_remain = 0)) (PreH19 : (LP_abs_in_int_range (n + 1 ) l1 )),
-  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   “ (y <> 0) ”
   &&  “ (h <> 0) ”
@@ -6614,29 +6233,29 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   &&  “ (LP_abs_in_int_range (n + 1 ) l1 ) ”
   &&  (((h + (0 * sizeof(INT)))) # Int  |-> (coef_Znth (0) (x) (0)))
   **  (coef_array_missing_i_rec h 0 0 (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 .
 
 Definition lia_deduction_partial_solve_wit_4 :=
 forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Constraint)) (BP0_upper: Z) (BP0_lower: Z) (BP0_remain: Z) (retval: Z) (l21: (@list Constraint)) (l22: (@list Constraint)) (p: Z) (x: Constraint) (l0: (@list Constraint)) (y: Z) (h: Z)  (PreH1 : ((coef_Znth (0) (x) (0)) > 0)) (PreH2 : (y <> 0)) (PreH3 : (h <> 0)) (PreH4 : (l22 = ((@cons Constraint) (x) (l0)))) (PreH5 : (l2 = ((@app Constraint) (l21) (l22)))) (PreH6 : (NonPos l21 )) (PreH7 : (p <> 0)) (PreH8 : (p2 <> 0)) (PreH9 : (retval <> 1)) (PreH10 : (retval = 0)) (PreH11 : (LP_implies l1 l2 )) (PreH12 : (InequList_Zeros l2 1 (n + 1 ) )) (PreH13 : (BP0 <> 0)) (PreH14 : (pr <> 0)) (PreH15 : (n >= 1)) (PreH16 : (n <= (INT_MAX - 1 ))) (PreH17 : (BP0_upper = 0)) (PreH18 : (BP0_lower = 0)) (PreH19 : (BP0_remain = 0)) (PreH20 : (LP_abs_in_int_range (n + 1 ) l1 )),
   (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (InequList y (n + 1 ) l0 )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l21 )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   “ ((coef_Znth (0) (x) (0)) > 0) ”
   &&  “ (y <> 0) ”
@@ -6662,9 +6281,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   **  (InequList p (n + 1 ) ((@cons Constraint) (x) (l0)) )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 .
 
 Definition lia_deduction_partial_solve_wit_5 :=
@@ -6672,9 +6291,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   (InequList p2 (n + 1 ) ((@app Constraint) (l21) (((@cons Constraint) (x) (l0)))) )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 |--
   “ ((coef_Zlength (x)) = (n + 1 )) ”
   &&  “ ((coef_Znth (0) (x) (0)) > 0) ”
@@ -6700,9 +6319,9 @@ forall (l1: (@list Constraint)) (BP0: Z) (pr: Z) (n: Z) (p2: Z) (l2: (@list Cons
   &&  (InequList p2 (n + 1 ) ((@app Constraint) (l21) (((@cons Constraint) (x) (l0)))) )
   **  ((( &( "BP0" ) )) # Ptr  |-> BP0)
   **  ((pr) # Ptr  |-> p2)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "upper")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "lower")) # Ptr  |->_)
-  **  ((&((BP0)  # "BoundPair" ->ₛ "remain")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "upper")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "lower")) # Ptr  |->_)
+  **  ((&(((RE_const (BP0) (FET_struct "BoundPair"))) ->ₛ "remain")) # Ptr  |->_)
 .
 
 Definition lia_deduction_which_implies_wit_1 :=
@@ -6717,9 +6336,9 @@ forall (n: Z) (p2: Z) (l10: (@list Constraint)) (x: Constraint) (l20: (@list Con
 (
 forall (n: Z) (p2: Z) (l10: (@list Constraint)) (x: Constraint) (l20: (@list Constraint)) (p: Z) (y: Z) (h: Z)  (PreH1 : (h <> 0)),
   (InequList y (n + 1 ) l20 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l10 )
 |--
   “ ((coef_Zlength (x)) = (n + 1 )) ”
@@ -6729,9 +6348,9 @@ forall (n: Z) (p2: Z) (l10: (@list Constraint)) (x: Constraint) (l20: (@list Con
 Definition lia_deduction_which_implies_wit_1_split_goal_1 :=
 forall (n: Z) (p2: Z) (l10: (@list Constraint)) (x: Constraint) (l20: (@list Constraint)) (p: Z) (y: Z) (h: Z)  (PreH1 : (h <> 0)),
   (InequList y (n + 1 ) l20 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l10 )
 |--
   “ ((coef_Zlength (x)) = (n + 1 )) ”
@@ -6740,9 +6359,9 @@ forall (n: Z) (p2: Z) (l10: (@list Constraint)) (x: Constraint) (l20: (@list Con
 Definition lia_deduction_which_implies_wit_1_split_goal_spatial :=
 forall (n: Z) (p2: Z) (l10: (@list Constraint)) (x: Constraint) (l20: (@list Constraint)) (p: Z) (y: Z) (h: Z)  (PreH1 : (h <> 0)),
   (InequList y (n + 1 ) l20 )
-  **  ((&((p)  # "InequList" ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "next")) # Ptr  |-> y)
   **  (coef_array h (n + 1 ) x )
-  **  ((&((p)  # "InequList" ->ₛ "coef")) # Ptr  |-> h)
+  **  ((&(((RE_const (p) (FET_struct "InequList"))) ->ₛ "coef")) # Ptr  |-> h)
   **  (InequList_seg p2 p (n + 1 ) l10 )
 |--
   (InequList p2 (n + 1 ) ((@app Constraint) (l10) (((@cons Constraint) (x) (l20)))) )

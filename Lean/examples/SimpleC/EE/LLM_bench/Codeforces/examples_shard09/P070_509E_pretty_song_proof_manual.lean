@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -23,6 +25,7 @@ private theorem shape_head (p lo hi : Int) (h:lo<hi) : naive_C_Rules.Int64Array.
   entailer!
 
 private noncomputable def canonical_solver_safety_wit_24 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 85)) (PreH2 : ((Znth i text (0 : Int)) ≠ 79)) (PreH3 : ((Znth i text (0 : Int)) ≠ 73)) (PreH4 : ((Znth i text (0 : Int)) ≠ 69)) (PreH5 : ((Znth i text (0 : Int)) ≠ 65)) (PreH6 : (1 <= n)) (PreH7 : (n <= 500000)) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH14 : (VowelPrefixCounts text pre_values)) ,
@@ -76,6 +79,7 @@ theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_25 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 73)) (PreH2 : ((Znth i text (0 : Int)) ≠ 69)) (PreH3 : ((Znth i text (0 : Int)) ≠ 65)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH12 : (VowelPrefixCounts text pre_values)) ,
@@ -129,6 +133,7 @@ theorem proof_of_solver_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_26 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 65)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : (VowelPrefixCounts text pre_values)) ,
@@ -182,6 +187,7 @@ theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_27 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 69)) (PreH2 : ((Znth i text (0 : Int)) ≠ 65)) (PreH3 : (1 <= n)) (PreH4 : (n <= 500000)) (PreH5 : (n = ((@Zlength Int) (text)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : (VowelPrefixCounts text pre_values)) ,
@@ -235,6 +241,7 @@ theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_28 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 79)) (PreH2 : ((Znth i text (0 : Int)) ≠ 73)) (PreH3 : ((Znth i text (0 : Int)) ≠ 69)) (PreH4 : ((Znth i text (0 : Int)) ≠ 65)) (PreH5 : (1 <= n)) (PreH6 : (n <= 500000)) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH13 : (VowelPrefixCounts text pre_values)) ,
@@ -288,6 +295,7 @@ theorem proof_of_solver_safety_wit_28 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_29 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 89)) (PreH2 : ((Znth i text (0 : Int)) ≠ 85)) (PreH3 : ((Znth i text (0 : Int)) ≠ 79)) (PreH4 : ((Znth i text (0 : Int)) ≠ 73)) (PreH5 : ((Znth i text (0 : Int)) ≠ 69)) (PreH6 : ((Znth i text (0 : Int)) ≠ 65)) (PreH7 : (1 <= n)) (PreH8 : (n <= 500000)) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH15 : (VowelPrefixCounts text pre_values)) ,
@@ -341,6 +349,7 @@ theorem proof_of_solver_safety_wit_29 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_30 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) ≠ 89)) (PreH2 : ((Znth i text (0 : Int)) ≠ 85)) (PreH3 : ((Znth i text (0 : Int)) ≠ 79)) (PreH4 : ((Znth i text (0 : Int)) ≠ 73)) (PreH5 : ((Znth i text (0 : Int)) ≠ 69)) (PreH6 : ((Znth i text (0 : Int)) ≠ 65)) (PreH7 : (1 <= n)) (PreH8 : (n <= 500000)) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH15 : (VowelPrefixCounts text pre_values)) ,
@@ -394,6 +403,7 @@ theorem proof_of_solver_safety_wit_30 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_50 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
@@ -445,6 +455,7 @@ theorem proof_of_solver_safety_wit_50 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_54 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
@@ -498,6 +509,7 @@ theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_60 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
@@ -555,6 +567,7 @@ theorem proof_of_solver_safety_wit_60 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) ,
@@ -618,6 +631,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : (VowelPrefixCounts text pre_values)) ,
@@ -665,6 +679,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 85)) (PreH2 : ((Znth i text (0 : Int)) ≠ 79)) (PreH3 : ((Znth i text (0 : Int)) ≠ 73)) (PreH4 : ((Znth i text (0 : Int)) ≠ 69)) (PreH5 : ((Znth i text (0 : Int)) ≠ 65)) (PreH6 : (1 <= n)) (PreH7 : (n <= 500000)) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH14 : (VowelPrefixCounts text pre_values)) ,
@@ -732,6 +747,7 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 73)) (PreH2 : ((Znth i text (0 : Int)) ≠ 69)) (PreH3 : ((Znth i text (0 : Int)) ≠ 65)) (PreH4 : (1 <= n)) (PreH5 : (n <= 500000)) (PreH6 : (n = ((@Zlength Int) (text)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < n)) (PreH10 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH12 : (VowelPrefixCounts text pre_values)) ,
@@ -799,6 +815,7 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 65)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : (VowelPrefixCounts text pre_values)) ,
@@ -866,6 +883,7 @@ theorem proof_of_solver_entail_wit_4_3 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 69)) (PreH2 : ((Znth i text (0 : Int)) ≠ 65)) (PreH3 : (1 <= n)) (PreH4 : (n <= 500000)) (PreH5 : (n = ((@Zlength Int) (text)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : (VowelPrefixCounts text pre_values)) ,
@@ -933,6 +951,7 @@ theorem proof_of_solver_entail_wit_4_4 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 79)) (PreH2 : ((Znth i text (0 : Int)) ≠ 73)) (PreH3 : ((Znth i text (0 : Int)) ≠ 69)) (PreH4 : ((Znth i text (0 : Int)) ≠ 65)) (PreH5 : (1 <= n)) (PreH6 : (n <= 500000)) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH13 : (VowelPrefixCounts text pre_values)) ,
@@ -1000,6 +1019,7 @@ theorem proof_of_solver_entail_wit_4_5 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) = 89)) (PreH2 : ((Znth i text (0 : Int)) ≠ 85)) (PreH3 : ((Znth i text (0 : Int)) ≠ 79)) (PreH4 : ((Znth i text (0 : Int)) ≠ 73)) (PreH5 : ((Znth i text (0 : Int)) ≠ 69)) (PreH6 : ((Znth i text (0 : Int)) ≠ 65)) (PreH7 : (1 <= n)) (PreH8 : (n <= 500000)) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH15 : (VowelPrefixCounts text pre_values)) ,
@@ -1067,6 +1087,7 @@ theorem proof_of_solver_entail_wit_4_6 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : ((Znth i text (0 : Int)) ≠ 89)) (PreH2 : ((Znth i text (0 : Int)) ≠ 85)) (PreH3 : ((Znth i text (0 : Int)) ≠ 79)) (PreH4 : ((Znth i text (0 : Int)) ≠ 73)) (PreH5 : ((Znth i text (0 : Int)) ≠ 69)) (PreH6 : ((Znth i text (0 : Int)) ≠ 65)) (PreH7 : (1 <= n)) (PreH8 : (n <= 500000)) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH15 : (VowelPrefixCounts text pre_values)) ,
@@ -1135,6 +1156,7 @@ theorem proof_of_solver_entail_wit_4_7 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (pre_values)) = (i + 1))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : (VowelPrefixCounts text pre_values)) ,
@@ -1191,6 +1213,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH7 : (VowelPrefixCounts text pre_values)) ,
@@ -1265,6 +1288,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH7 : (((@Zlength Int) (pp_values)) = 1)) (PreH8 : ((Znth (0 : Int) pp_values (0 : Int)) = (Znth (0 : Int) pre_values (0 : Int)))) (PreH9 : (VowelPrefixCounts text pre_values)) (PreH10 : (PrefixCountTotals pre_values pp_values)) ,
@@ -1313,6 +1337,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hb,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = i)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : (VowelPrefixCounts text pre_values)) (PreH13 : (PrefixCountTotals pre_values pp_values)) ,
@@ -1361,6 +1386,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= i)) (PreH6 : (i <= n)) (PreH7 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH8 : (((@Zlength Int) (pp_values)) = i)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH11 : (VowelPrefixCounts text pre_values)) (PreH12 : (PrefixCountTotals pre_values pp_values)) ,
@@ -1435,6 +1461,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : (1 <= i)) (PreH7 : (i <= (n + 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = i)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : (VowelPrefixCounts text pre_values)) (PreH13 : (PrefixCountTotals pre_values pp_values)) ,
@@ -1477,6 +1504,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨(fun k hk=>H11 k ⟨hk.1,by omega⟩),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH6 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH9 : (VowelPrefixCounts text pre_values)) (PreH10 : (PrefixCountTotals pre_values pp_values)) ,
@@ -1546,6 +1574,7 @@ theorem proof_of_solver_entail_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (L : Int) ,
 forall (PreH1 : (L <= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : (1 <= L)) (PreH7 : (L <= (n + 1))) (PreH8 : (((@Zlength Int) (terms)) = (L - 1))) (PreH9 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH14 : (VowelPrefixCounts text pre_values)) (PreH15 : (PrefixCountTotals pre_values pp_values)) (PreH16 : (PrettyTermPrefix text terms)) ,
@@ -1595,6 +1624,7 @@ theorem proof_of_solver_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (old_next : Int) (L : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 500000)) (PreH3 : (n = ((@Zlength Int) (text)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH5 : (1 <= L)) (PreH6 : (L <= n)) (PreH7 : (((@Zlength Int) (terms)) = (L - 1))) (PreH8 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH9 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH13 : (VowelPrefixCounts text pre_values)) (PreH14 : (PrefixCountTotals pre_values pp_values)) (PreH15 : (PrettyTermPrefix text terms)) ,
@@ -1677,6 +1707,7 @@ theorem proof_of_solver_entail_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) (n : Int) (term : Int) (pre : Int) (pp : Int) (pre_values : (List Int)) (pp_values : (List Int)) (terms : (List Int)) (L : Int) ,
 forall (PreH1 : (L > n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 500000)) (PreH4 : (n = ((@Zlength Int) (text)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((65 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 90)))) (PreH6 : (1 <= L)) (PreH7 : (L <= (n + 1))) (PreH8 : (((@Zlength Int) (terms)) = (L - 1))) (PreH9 : (((@Zlength Int) (pre_values)) = (n + 1))) (PreH10 : (((@Zlength Int) (pp_values)) = (n + 1))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= k)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((0 : Int) <= (Znth k pp_values (0 : Int))) ∧ ((Znth k pp_values (0 : Int)) <= (Z.quot (k * (k + 1)) 2))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (L - 1))) -> (((0 : Int) <= (Znth k terms (0 : Int))) ∧ ((Znth k terms (0 : Int)) <= (n * n))))) (PreH14 : (VowelPrefixCounts text pre_values)) (PreH15 : (PrefixCountTotals pre_values pp_values)) (PreH16 : (PrettyTermPrefix text terms)) ,

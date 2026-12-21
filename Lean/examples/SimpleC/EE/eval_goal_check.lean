@@ -4,6 +4,10 @@ import SimpleC.EE.eval_proof_manual
 
 namespace SimpleC.EE.eval_goal_check
 open eval_goal
+open SimpleC.SL.CommonAssertion SimpleC.SL.SeparationLogic
+local instance eval_goal_checkSacContext : SacContext := ⟨naive_C_Rules⟩
+
+variable [SimpleC.SL.CNotation.CEnv]
 
 def VC_Correctness : VC_Correct where
   eval_strategy0_correctness := SimpleC.EE.eval_strategy0_correctness

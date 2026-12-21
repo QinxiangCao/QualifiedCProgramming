@@ -22,14 +22,15 @@ lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_g
 
 lemma proof_of_solver_entail_wit_2_1_split_goal_1: "vc.solver_entail_wit_2_1_split_goal_1"
   apply (intro allI impI)
-  subgoal premises H for n m days balance d
+  subgoal premises h for n_pre m_pre days n d
   proof (cases "d \<le> days")
     case True
-    then show ?thesis using H(12,13) by blast
+    have range: "1 \<le> d \<and> d \<le> days" using True h(13) by simp
+    show ?thesis by (rule mp[OF h(12)[THEN spec, where x=d] range])
   next
     case False
-    have edge: "d = days + 1" using H(13) False by linarith
-    show ?thesis using H(2,11) by (simp add: edge)
+    have eq: "d - 1 = days" using False h(13) by linarith
+    show ?thesis unfolding eq using h(2) h(11) by linarith
   qed
   done
 
@@ -55,14 +56,15 @@ lemma proof_of_solver_entail_wit_2_1_split_goal_3: "vc.solver_entail_wit_2_1_spl
 
 lemma proof_of_solver_entail_wit_2_2_split_goal_1: "vc.solver_entail_wit_2_2_split_goal_1"
   apply (intro allI impI)
-  subgoal premises H for n m days balance d
+  subgoal premises h for n_pre m_pre days n d
   proof (cases "d \<le> days")
     case True
-    then show ?thesis using H(12,13) by blast
+    have range: "1 \<le> d \<and> d \<le> days" using True h(13) by simp
+    show ?thesis by (rule mp[OF h(12)[THEN spec, where x=d] range])
   next
     case False
-    have edge: "d = days + 1" using H(13) False by linarith
-    show ?thesis using H(2,11) by (simp add: edge)
+    have eq: "d - 1 = days" using False h(13) by linarith
+    show ?thesis unfolding eq using h(2) h(11) by linarith
   qed
   done
 
@@ -139,26 +141,26 @@ lemma proof_of_solver_entail_wit_1 [P011_460A_vasya_and_socks_goal_vc_proofs]: "
 lemma proof_of_solver_entail_wit_2_1 [P011_460A_vasya_and_socks_goal_vc_proofs]: "vc.solver_entail_wit_2_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises h for n_pre m_pre days n
   proof -
-    note S1 = proof_of_solver_entail_wit_2_1_split_goal_1[rule_format (no_asm), OF H]
-    note S2 = proof_of_solver_entail_wit_2_1_split_goal_2[rule_format (no_asm), OF H]
-    note S3 = proof_of_solver_entail_wit_2_1_split_goal_3[rule_format (no_asm), OF H]
-    show ?thesis using S1 S2 S3
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
+    note p1 = proof_of_solver_entail_wit_2_1_split_goal_1[rule_format (no_asm), OF h]
+    note p2 = proof_of_solver_entail_wit_2_1_split_goal_2[rule_format (no_asm), OF h]
+    note p3 = proof_of_solver_entail_wit_2_1_split_goal_3[rule_format (no_asm), OF h]
+    show ?thesis using p1 p2 p3
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def by auto
   qed
   done
 
 lemma proof_of_solver_entail_wit_2_2 [P011_460A_vasya_and_socks_goal_vc_proofs]: "vc.solver_entail_wit_2_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises h for n_pre m_pre days n
   proof -
-    note S1 = proof_of_solver_entail_wit_2_2_split_goal_1[rule_format (no_asm), OF H]
-    note S2 = proof_of_solver_entail_wit_2_2_split_goal_2[rule_format (no_asm), OF H]
-    note S3 = proof_of_solver_entail_wit_2_2_split_goal_3[rule_format (no_asm), OF H]
-    show ?thesis using S1 S2 S3
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
+    note p1 = proof_of_solver_entail_wit_2_2_split_goal_1[rule_format (no_asm), OF h]
+    note p2 = proof_of_solver_entail_wit_2_2_split_goal_2[rule_format (no_asm), OF h]
+    note p3 = proof_of_solver_entail_wit_2_2_split_goal_3[rule_format (no_asm), OF h]
+    show ?thesis using p1 p2 p3
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def by auto
   qed
   done
 

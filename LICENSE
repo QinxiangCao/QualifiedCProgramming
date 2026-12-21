@@ -9,22 +9,28 @@ third-party licenses take precedence for the components they cover.
 1. Proprietary QCP binary tools
 ==============================
 
-The QCP binary tools distributed in linux-binary/, win-binary/,
-mac-x86-64-binary/, and mac-arm64-binary/, and equivalent QCP binary tool
-distributions, are proprietary, closed-source software (the "Binary Software").
-The Binary Software is not open source and is not covered by the MIT License
-in Section 2. Distribution of the Binary Software does not grant access to,
-or rights in, its source code.
+The QCP binary tools for all supported platforms (the "Binary Software") are
+commercial, proprietary software. The MIT License in Section 2 does not apply
+to the Binary Software. Distribution of the Binary Software does not grant
+access to, or rights in, its source code.
 
-Universities and research institutes in China may use the current version
-and all historical versions of the Binary Software free of charge for
+The QCP team distributes the Binary Software for QCP 2.2.1 and later only
+on request. These versions are not available for public download.
+
+Universities and research institutes in China may use all versions of the
+Binary Software, including QCP 2.2.1 and later, free of charge for
 non-commercial educational and research purposes.
 
 Any individual or organization wishing to use the Binary Software for
 commercial purposes must pay the applicable license fee and obtain prior
 authorization from the copyright holders before such use. This requirement
 also applies to commercial use by universities and research institutes.
-For commercial licensing, contact: caoqinxiang@sjtu.edu.cn
+
+The QCP team provides free technical support to research institutions and
+partners. Free support does not change the licensing terms above.
+
+To request an installation package, inquire about commercial licensing, or
+obtain technical support, contact caoqinxiang@sjtu.edu.cn.
 
 All rights in the Binary Software not expressly granted above or in a separate
 license agreement are reserved. These terms do not revoke rights already

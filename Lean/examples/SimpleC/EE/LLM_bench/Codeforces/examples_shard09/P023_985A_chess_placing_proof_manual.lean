@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -80,6 +82,7 @@ theorem proof_of_iabs_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   exact ⟨he.symm,hh.2⟩
 
 private noncomputable def canonical_solver_safety_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (positions : (List Int)) (p : Int) (half : Int) (sorted : (List Int)) (i : Int) (odd : Int) (even : Int) (retval : Int) ,
 forall (PreH1 : (retval = (Z.abs (((Znth i sorted (0 : Int)) - ((2 * i) + 1)))))) (PreH2 : (i < half)) (PreH3 : (2 <= (2 * half))) (PreH4 : ((2 * half) <= 100)) (PreH5 : (Pre (2 * half) positions)) (PreH6 : (half = ((@Zlength Int) (positions)))) (PreH7 : (((@Zlength Int) (sorted)) = half)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < half)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= (2 * half))))) (PreH9 : (Permutation positions sorted)) (PreH10 : ( AUXLib.mono_nondec  sorted)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= half)) (PreH13 : ((0 : Int) <= odd)) (PreH14 : (odd <= (100 * i))) (PreH15 : ((0 : Int) <= even)) (PreH16 : (even <= (100 * i))) (PreH17 : (ChessCostPrefix sorted i odd even)) ,
@@ -119,6 +122,7 @@ theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (positions : (List Int)) (p : Int) (half : Int) (sorted : (List Int)) (i : Int) (odd : Int) (even : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (Z.abs (((Znth i sorted (0 : Int)) - ((2 * i) + 2)))))) (PreH2 : (retval = (Z.abs (((Znth i sorted (0 : Int)) - ((2 * i) + 1)))))) (PreH3 : (i < half)) (PreH4 : (2 <= (2 * half))) (PreH5 : ((2 * half) <= 100)) (PreH6 : (Pre (2 * half) positions)) (PreH7 : (half = ((@Zlength Int) (positions)))) (PreH8 : (((@Zlength Int) (sorted)) = half)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < half)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= (2 * half))))) (PreH10 : (Permutation positions sorted)) (PreH11 : ( AUXLib.mono_nondec  sorted)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= half)) (PreH14 : ((0 : Int) <= odd)) (PreH15 : (odd <= (100 * i))) (PreH16 : ((0 : Int) <= even)) (PreH17 : (even <= (100 * i))) (PreH18 : (ChessCostPrefix sorted i odd even)) ,
@@ -158,6 +162,7 @@ theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (positions : (List Int)) (p : Int) (half : Int) (l1 : (List Int)) ,
 forall (PreH1 : (Permutation positions l1)) (PreH2 : ( AUXLib.mono_nondec  l1)) (PreH3 : (2 <= (2 * half))) (PreH4 : ((2 * half) <= 100)) (PreH5 : (Pre (2 * half) positions)) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < half)) -> ((1 <= (Znth i positions (0 : Int))) ∧ ((Znth i positions (0 : Int)) <= (2 * half))))) (PreH7 : (half = ((@Zlength Int) (positions)))) ,
@@ -203,6 +208,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨prefix_zero l1,hb,hl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (positions : (List Int)) (p : Int) (half : Int) (sorted : (List Int)) (i : Int) (odd : Int) (even : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (Z.abs (((Znth i sorted (0 : Int)) - ((2 * i) + 2)))))) (PreH2 : (retval = (Z.abs (((Znth i sorted (0 : Int)) - ((2 * i) + 1)))))) (PreH3 : (i < half)) (PreH4 : (2 <= (2 * half))) (PreH5 : ((2 * half) <= 100)) (PreH6 : (Pre (2 * half) positions)) (PreH7 : (half = ((@Zlength Int) (positions)))) (PreH8 : (((@Zlength Int) (sorted)) = half)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < half)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= (2 * half))))) (PreH10 : (Permutation positions sorted)) (PreH11 : ( AUXLib.mono_nondec  sorted)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= half)) (PreH14 : ((0 : Int) <= odd)) (PreH15 : (odd <= (100 * i))) (PreH16 : ((0 : Int) <= even)) (PreH17 : (even <= (100 * i))) (PreH18 : (ChessCostPrefix sorted i odd even)) ,
@@ -255,6 +261,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   refine ⟨hp,?_,?_,?_,?_,hh.2⟩ <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (positions : (List Int)) (p : Int) (half : Int) (sorted : (List Int)) (i : Int) (odd : Int) (even : Int) ,
 forall (PreH1 : (odd < even)) (PreH2 : (i >= half)) (PreH3 : (2 <= (2 * half))) (PreH4 : ((2 * half) <= 100)) (PreH5 : (Pre (2 * half) positions)) (PreH6 : (half = ((@Zlength Int) (positions)))) (PreH7 : (((@Zlength Int) (sorted)) = half)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < half)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= (2 * half))))) (PreH9 : (Permutation positions sorted)) (PreH10 : ( AUXLib.mono_nondec  sorted)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= half)) (PreH13 : ((0 : Int) <= odd)) (PreH14 : (odd <= (100 * i))) (PreH15 : ((0 : Int) <= even)) (PreH16 : (even <= (100 * i))) (PreH17 : (ChessCostPrefix sorted i odd even)) ,
@@ -288,6 +295,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hs,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (positions : (List Int)) (p : Int) (half : Int) (sorted : (List Int)) (i : Int) (odd : Int) (even : Int) ,
 forall (PreH1 : (odd >= even)) (PreH2 : (i >= half)) (PreH3 : (2 <= (2 * half))) (PreH4 : ((2 * half) <= 100)) (PreH5 : (Pre (2 * half) positions)) (PreH6 : (half = ((@Zlength Int) (positions)))) (PreH7 : (((@Zlength Int) (sorted)) = half)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < half)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= (2 * half))))) (PreH9 : (Permutation positions sorted)) (PreH10 : ( AUXLib.mono_nondec  sorted)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= half)) (PreH13 : ((0 : Int) <= odd)) (PreH14 : (odd <= (100 * i))) (PreH15 : ((0 : Int) <= even)) (PreH16 : (even <= (100 * i))) (PreH17 : (ChessCostPrefix sorted i odd even)) ,

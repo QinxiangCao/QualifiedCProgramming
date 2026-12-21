@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compressio
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_goal.VC_Correct (programVariables := programVariables) where
   proof_of_solver_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_safety_wit_1
   proof_of_solver_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_safety_wit_2
   proof_of_solver_safety_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_safety_wit_3
@@ -31,7 +33,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C
   proof_of_solver_safety_wit_23 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_safety_wit_23
   proof_of_solver_entail_wit_3_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_entail_wit_3_1
   proof_of_solver_entail_wit_3_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_entail_wit_3_2
-  proof_of_solver_entail_wit_7 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_manual.proof_of_solver_entail_wit_7
+  proof_of_solver_entail_wit_7 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_entail_wit_7
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_proof_auto.proof_of_solver_partial_solve_wit_3

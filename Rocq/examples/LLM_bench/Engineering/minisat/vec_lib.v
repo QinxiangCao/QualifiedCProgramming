@@ -1,7 +1,11 @@
-From Stdlib Require Import ZArith List String.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Lists.List.
+Require Import Coq.Strings.String.
+Require Import Coq.micromega.Lia.
 From compcert.lib Require Import Integers.
 From AUXLib Require Import ListLib.
-From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
+From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.SL.PredModule Require Import ArrayLib.
 Require Import Logic.LogicGenerator.demo932.Interface.
 
 Import ListNotations.
@@ -40,6 +44,13 @@ Definition vec_push_result
   (len < oldcap /\ newbuf = oldbuf /\ newcap = oldcap) \/
   (len = oldcap /\ newcap = 2 * oldcap + 1).
 
+From SimpleC.EE.LLM_bench.Engineering.minisat Require Import vec_h_program.
+Section VectorPredicates.
+Context {vecCEnv : CNotation.CEnv}.
+Context {intVectorLayout : @vec_h_program.RecordLayoutveci_t vecCEnv Arch32.pointer_model}.
+Context {ptrVectorLayout : @vec_h_program.RecordLayoutvecp_t vecCEnv Arch32.pointer_model}.
+Existing Instance vecCEnv.
+
 Definition veci_buffer
     (buf : addr) (xs : list Z) (cap : Z) : Assertion :=
   IntArray.full buf (Zlength xs) xs **
@@ -47,9 +58,9 @@ Definition veci_buffer
 
 Definition veci_header
     (v : addr) (len cap : Z) (buf : addr) : Assertion :=
-  &(v # "veci_t" ->ₛ "size") # Int |-> len **
-  &(v # "veci_t" ->ₛ "cap") # Int |-> cap **
-  &(v # "veci_t" ->ₛ "ptr") # Ptr |-> buf.
+  &(v # struct "veci_t" ->ₛ "size") # Int |-> len **
+  &(v # struct "veci_t" ->ₛ "cap") # Int |-> cap **
+  &(v # struct "veci_t" ->ₛ "ptr") # Ptr |-> buf.
 
 Definition veci_raw
     (v buf : addr) (cap : Z) (xs : list Z) : Assertion :=
@@ -67,9 +78,9 @@ Definition store_veci (v : addr) (xs : list Z) : Assertion :=
 
 Definition veci_shell (v : addr) : Assertion :=
   “ v <> 0 ” &&
-  (&(v # "veci_t" ->ₛ "size") # Int |->_ **
-   &(v # "veci_t" ->ₛ "cap") # Int |->_ **
-   &(v # "veci_t" ->ₛ "ptr") # Ptr |->_).
+  (&(v # struct "veci_t" ->ₛ "size") # Int |->_ **
+   &(v # struct "veci_t" ->ₛ "cap") # Int |->_ **
+   &(v # struct "veci_t" ->ₛ "ptr") # Ptr |->_).
 
 Definition vecp_buffer
     (buf : addr) (xs : list Z) (cap : Z) : Assertion :=
@@ -78,9 +89,9 @@ Definition vecp_buffer
 
 Definition vecp_header
     (v : addr) (len cap : Z) (buf : addr) : Assertion :=
-  &(v # "vecp_t" ->ₛ "size") # Int |-> len **
-  &(v # "vecp_t" ->ₛ "cap") # Int |-> cap **
-  &(v # "vecp_t" ->ₛ "ptr") # Ptr |-> buf.
+  &(v # struct "vecp_t" ->ₛ "size") # Int |-> len **
+  &(v # struct "vecp_t" ->ₛ "cap") # Int |-> cap **
+  &(v # struct "vecp_t" ->ₛ "ptr") # Ptr |-> buf.
 
 Definition vecp_raw
     (v buf : addr) (cap : Z) (xs : list Z) : Assertion :=
@@ -102,11 +113,10 @@ Definition store_vecp (v : addr) (xs : list Z) : Assertion :=
 
 Definition vecp_shell (v : addr) : Assertion :=
   “ v <> 0 ” &&
-  (&(v # "vecp_t" ->ₛ "size") # Int |->_ **
-   &(v # "vecp_t" ->ₛ "cap") # Int |->_ **
-   &(v # "vecp_t" ->ₛ "ptr") # Ptr |->_).
+  (&(v # struct "vecp_t" ->ₛ "size") # Int |->_ **
+   &(v # struct "vecp_t" ->ₛ "cap") # Int |->_ **
+   &(v # struct "vecp_t" ->ₛ "ptr") # Ptr |->_).
 
-From Stdlib Require Import Lia.
 Lemma veci_buffer_truncate__resize_prefix :
   forall (buf : addr) (xs : list Z) (cap k : Z),
     0 <= k <= Zlength xs ->
@@ -173,3 +183,5 @@ Proof.
   - right. assert (Heq : len = oldcap) by lia.
     split; [exact Heq | exact (Hgrow Heq)].
 Qed.
+
+End VectorPredicates.

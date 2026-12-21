@@ -2,7 +2,16 @@ import SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_proof
 
 namespace SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_goal_check
 
-def pos_int_pair_Strategy_Correctness : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_goal.pos_int_pair_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def pos_int_pair_Strategy_Correctness [programVariables : CEnv] : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_goal.pos_int_pair_Strategy_Correct (programVariables := programVariables) where
   pos_int_pair_strategy0_correctness := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_proof.pos_int_pair_strategy0_correctness
   pos_int_pair_strategy1_correctness := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_proof.pos_int_pair_strategy1_correctness
   pos_int_pair_strategy2_correctness := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_proof.pos_int_pair_strategy2_correctness

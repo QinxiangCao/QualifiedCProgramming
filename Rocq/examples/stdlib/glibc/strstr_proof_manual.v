@@ -31,7 +31,7 @@ Ltac gs_loop_bound :=
                       Hz : Znth (?ho+?hl) ?b 0 = 0 |- _ =>
  assert (PosEnd : pos < hl) by (destruct (Z.eq_dec pos hl); [subst;congruence|lia]) end.
 Ltac gs_pure := split_pures; dump_pre_spatial; try assumption; try lia; try ring.
-Ltac gs_finish := split_pure_spatial; [entailer!|gs_pure].
+Ltac gs_finish := split_pure_spatial; [cancel|gs_pure].
 
 Ltac gs_suffix_normal :=
  match goal with P : ?hs = ?base + ?ho + ?start, I : gs_inputs ?b ?len ?ho ?hl ?no ?nl |- _ =>
@@ -50,7 +50,7 @@ Lemma proof_of_gs_read_entail_wit_1 : gs_read_entail_wit_1.
 Proof.
 unfold gs_read_entail_wit_1; left; intros.
 subst p. split_pure_spatial.
-- replace (base+index) with (base+index*sizeof(UCHAR)) by (rewrite sizeof_uchar; ring).
+- replace (base+index) with (base+index*sizeof(UCHAR)) by ring.
   rewrite <- UCharArray.seg_shift. replace (index+(0-index)) with 0 by ring.
   replace (index+(length-index)) with length by ring.
   apply UCharArray.full_to_seg.
@@ -70,11 +70,9 @@ Qed.
 
 Lemma proof_of_strstr2_safety_wit_1 : strstr2_safety_wit_1.
 Proof.
-unfold strstr2_safety_wit_1; try left; intros. gs_addresses. gs_context. gs_loop_bound.
-gs_signed. split_pures; dump_pre_spatial;
- repeat rewrite Z.shiftl_mul_pow2 by lia;
- change (2^8) with 256 in *; change (2^16) with 65536 in *;
- change (2^31) with 2147483648 in *; lia.
+  LLM_pre_process ltac:(lia).
+  rewrite !Z.shiftl_mul_pow2 by lia.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_strstr2_entail_wit_1 : strstr2_entail_wit_1.
@@ -144,20 +142,16 @@ Qed.
 
 Lemma proof_of_strstr3_safety_wit_1 : strstr3_safety_wit_1.
 Proof.
-unfold strstr3_safety_wit_1; try left; intros. gs_addresses. gs_context. gs_loop_bound.
-gs_signed. split_pures; dump_pre_spatial;
- repeat rewrite Z.shiftl_mul_pow2 by lia;
- change (2^8) with 256 in *; change (2^16) with 65536 in *;
- change (2^31) with 2147483648 in *; lia.
+  LLM_pre_process ltac:(lia).
+  rewrite !Z.shiftl_mul_pow2 by lia.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_strstr3_safety_wit_2 : strstr3_safety_wit_2.
 Proof.
-unfold strstr3_safety_wit_2; try left; intros. gs_addresses. gs_context. gs_loop_bound.
-gs_signed. split_pures; dump_pre_spatial;
- repeat rewrite Z.shiftl_mul_pow2 by lia;
- change (2^8) with 256 in *; change (2^16) with 65536 in *;
- change (2^31) with 2147483648 in *; lia.
+  LLM_pre_process ltac:(lia).
+  rewrite !Z.shiftl_mul_pow2 by lia.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_strstr3_entail_wit_1 : strstr3_entail_wit_1.
@@ -318,8 +312,8 @@ Proof.
 unfold strstr_return_wit_8; left; intros. gs_addresses. gs_context.
 try gs_suffix_normal. gs_signed. try gs_probe_facts.
 split_pure_spatial; [cancel|]. dump_pre_spatial.
-subst retval. subst retval_3. eapply gs_chr_none; [lia|].
-replace (Znth no bytes 0) with retval_2 by congruence. exact PreH2.
+subst retval_3. eapply gs_chr_none; [lia|].
+rewrite <- PreH3. exact PreH2.
 Qed.
 
 Lemma proof_of_strstr_return_wit_9 : strstr_return_wit_9.

@@ -54,9 +54,9 @@ elab_rules : command
 #check store_undef_array_split_to_missing_i
 #check Array2Lib.ElemArray
 #check Array2Lib.row_addr
-#check Array2Lib.row_store
-#check Array2Lib.mixed_row_store
-#check Array2Lib.undef_row_store
+#check Array2Lib.row_at
+#check Array2Lib.mixed_row_at
+#check Array2Lib.undef_row_at
 #check Array2Lib.full
 #check Array2Lib.missing_i
 #check Array2Lib.mixed_full
@@ -69,8 +69,8 @@ elab_rules : command
 #check Array2Lib.mixed_missing_i_Zlength
 #check Array2Lib.full_valid
 #check Array2Lib.mixed_full_valid
-#check Array2Lib.row_store_to_undef_row_store
-#check Array2Lib.mixed_row_store_to_undef_row_store
+#check Array2Lib.row_at_to_undef_row_at
+#check Array2Lib.mixed_row_at_to_undef_row_at
 #check Array2Lib.full_split_to_missing_i
 #check Array2Lib.missing_i_merge_to_full
 #check Array2Lib.mixed_full_split_to_mixed_missing_i
@@ -91,9 +91,9 @@ elab_rules : command
   store_undef_array_split_to_missing_i,
   Array2Lib.ElemArray,
   Array2Lib.row_addr,
-  Array2Lib.row_store,
-  Array2Lib.mixed_row_store,
-  Array2Lib.undef_row_store,
+  Array2Lib.row_at,
+  Array2Lib.mixed_row_at,
+  Array2Lib.undef_row_at,
   Array2Lib.full,
   Array2Lib.missing_i,
   Array2Lib.mixed_full,
@@ -106,8 +106,8 @@ elab_rules : command
   Array2Lib.mixed_missing_i_Zlength,
   Array2Lib.full_valid,
   Array2Lib.mixed_full_valid,
-  Array2Lib.row_store_to_undef_row_store,
-  Array2Lib.mixed_row_store_to_undef_row_store,
+  Array2Lib.row_at_to_undef_row_at,
+  Array2Lib.mixed_row_at_to_undef_row_at,
   Array2Lib.full_split_to_missing_i,
   Array2Lib.missing_i_merge_to_full,
   Array2Lib.mixed_full_split_to_mixed_missing_i,
@@ -116,80 +116,142 @@ elab_rules : command
   Array2Lib.full_to_undef_full,
   Array2Lib.mixed_full_to_undef_full,
   Array2Lib.undef_full_valid
-] => 1118737266033546885
+] => 7095360818506605981
+
+-- These complete signatures ensure the general lemmas depend only on indexed
+-- predicates, not on addresses, architectures or an element-cell instance.
+example :
+    (CRules : SeparationLogicSig) → (B : Type) →
+    (P : Int → B → CRules.expr) → (U : Int → CRules.expr) →
+    (∀ lo b, CRules.derivable1 (P lo b) (U lo)) →
+    (lo hi : Int) → (l : List B) →
+    CRules.derivable1 (indexed_seg CRules P lo hi l)
+      (indexed_undef_seg CRules U lo hi (hi - lo).toNat) :=
+  @store_array_rec_to_undef_array_rec
+
+example :
+    (CRules : SeparationLogicSig) → (B : Type) →
+    (P : Int → B → CRules.expr) → (U : Int → CRules.expr) →
+    (∀ lo b, CRules.derivable1 (P lo b) (U lo)) →
+    (n : Int) → (l : List B) →
+    CRules.derivable1 (indexed_full CRules P n l)
+      (indexed_undef_full CRules U n) :=
+  @store_array_to_undef_array
+
+example :
+    (CRules : SeparationLogicSig) → (U : Int → CRules.expr) →
+    (lo i hi : Int) → (lo ≤ i ∧ i < hi) →
+    CRules.derivable1 (indexed_undef_seg CRules U lo hi (hi - lo).toNat)
+      (CRules.sepcon (U i)
+        (indexed_undef_missing_i CRules U i lo hi (hi - lo).toNat)) :=
+  @store_undef_array_rec_split_to_missing_i
+
+example :
+    (CRules : SeparationLogicSig) → (U : Int → CRules.expr) →
+    (i n : Int) → (0 ≤ i ∧ i < n) →
+    CRules.derivable1 (indexed_undef_full CRules U n)
+      (CRules.sepcon (U i)
+        (indexed_undef_missing_i CRules U i 0 n n.toNat)) :=
+  @store_undef_array_split_to_missing_i
 
 section
 
 variable {CRules : SeparationLogicSig}
 variable {DePredSig : DerivedPredSigCompat.Sig CRules}
 variable {SLibSig : StoreLibSigCompat CRules DePredSig}
-variable (ES : ELEMENT_STORE Arch32 BigEndian CRules DePredSig SLibSig)
+variable (EC : ELEMENT_CELL Arch32 BigEndian CRules DePredSig SLibSig)
 
-example (x n : Int) (row : List ES.A) :
-    (Array2Lib.ElemArray ES).full x n row = ArrayLib.full ES x n row := rfl
+-- Contiguous matrices fold their row predicates directly over indices.
+example (x n m : Int) (rows : List (List EC.A)) :
+    Array2Lib.full EC x n m rows =
+      indexed_full CRules (Array2Lib.row_at EC x m) n rows := rfl
+
+example (x n m : Int) (rows : List (List (Option EC.A))) :
+    Array2Lib.mixed_full EC x n m rows =
+      indexed_full CRules (Array2Lib.mixed_row_at EC x m) n rows := rfl
+
+example (x i lo hi m : Int) (rows : List (List EC.A)) :
+    Array2Lib.missing_i EC x i lo hi m rows =
+      indexed_missing_i CRules (Array2Lib.row_at EC x m) i lo hi rows := rfl
+
+example (x i lo hi m : Int) (rows : List (List (Option EC.A))) :
+    Array2Lib.mixed_missing_i EC x i lo hi m rows =
+      indexed_missing_i CRules (Array2Lib.mixed_row_at EC x m) i lo hi rows := rfl
+
+example (x n m : Int) :
+    Array2Lib.undef_full EC x n m =
+      indexed_undef_full CRules (Array2Lib.undef_row_at EC x m) n := rfl
+
+example (x i lo hi m : Int) :
+    Array2Lib.undef_missing_i EC x i lo hi m =
+      indexed_undef_missing_i CRules (Array2Lib.undef_row_at EC x m)
+        i lo hi (hi - lo).toNat := rfl
+
+example (x n : Int) (row : List EC.A) :
+    (Array2Lib.ElemArray EC).full x n row = ArrayLib.full EC x n row := rfl
 
 example (x m i : Int) :
-    Array2Lib.row_addr ES x m i = x + i * m * ES.sizeA := rfl
+    Array2Lib.row_addr EC x m i = x + i * m * EC.sizeA := rfl
 
 example (x m : Int) :
-    Array2Lib.undef_full ES x 0 m =
+    Array2Lib.undef_full EC x 0 m =
       CRules.andp (CRules.coq_prop ((0 : Int) = 0)) CRules.emp := rfl
 
 example (x m : Int) :
-    Array2Lib.undef_full ES x (-1) m =
+    Array2Lib.undef_full EC x (-1) m =
       CRules.andp (CRules.coq_prop ((0 : Int) = -1)) CRules.emp := rfl
 
 example (x i m : Int) :
-    Array2Lib.undef_missing_i ES x i 3 1 m =
-      store_undef_array_missing_i_rec CRules
-        (Array2Lib.undef_row_store ES m) x i 3 1 0 := rfl
+    Array2Lib.undef_missing_i EC x i 3 1 m =
+      indexed_undef_missing_i CRules
+        (Array2Lib.undef_row_at EC x m) i 3 1 0 := rfl
 
 example (x i n m : Int) (h : 0 <= i ∧ i < n) :
-    CRules.derivable1 (Array2Lib.undef_full ES x n m)
+    CRules.derivable1 (Array2Lib.undef_full EC x n m)
       (CRules.sepcon
-        (ArrayLib.undef_full ES (Array2Lib.row_addr ES x m i) m)
-        (Array2Lib.undef_missing_i ES x i 0 n m)) :=
-  Array2Lib.undef_full_split_to_undef_missing_i ES x i n m h
+        (ArrayLib.undef_full EC (Array2Lib.row_addr EC x m i) m)
+        (Array2Lib.undef_missing_i EC x i 0 n m)) :=
+  Array2Lib.undef_full_split_to_undef_missing_i EC x i n m h
 
 example (x m : Int) :
-    CRules.derivable1 (Array2Lib.undef_full ES x 3 m)
+    CRules.derivable1 (Array2Lib.undef_full EC x 3 m)
       (CRules.sepcon
-        (ArrayLib.undef_full ES (Array2Lib.row_addr ES x m 0) m)
-        (Array2Lib.undef_missing_i ES x 0 0 3 m)) :=
-  Array2Lib.undef_full_split_to_undef_missing_i ES x 0 3 m (by omega)
+        (ArrayLib.undef_full EC (Array2Lib.row_addr EC x m 0) m)
+        (Array2Lib.undef_missing_i EC x 0 0 3 m)) :=
+  Array2Lib.undef_full_split_to_undef_missing_i EC x 0 3 m (by omega)
 
 example (x m : Int) :
-    CRules.derivable1 (Array2Lib.undef_full ES x 3 m)
+    CRules.derivable1 (Array2Lib.undef_full EC x 3 m)
       (CRules.sepcon
-        (ArrayLib.undef_full ES (Array2Lib.row_addr ES x m 2) m)
-        (Array2Lib.undef_missing_i ES x 2 0 3 m)) :=
-  Array2Lib.undef_full_split_to_undef_missing_i ES x 2 3 m (by omega)
+        (ArrayLib.undef_full EC (Array2Lib.row_addr EC x m 2) m)
+        (Array2Lib.undef_missing_i EC x 2 0 3 m)) :=
+  Array2Lib.undef_full_split_to_undef_missing_i EC x 2 3 m (by omega)
 
-example (x m : Int) (rows : List (List (Option ES.A))) :
-    CRules.derivable1 (Array2Lib.mixed_full ES x 3 m rows)
+example (x m : Int) (rows : List (List (Option EC.A))) :
+    CRules.derivable1 (Array2Lib.mixed_full EC x 3 m rows)
       (CRules.sepcon
-        (ArrayLib.mixed_full ES (Array2Lib.row_addr ES x m 0) m
+        (ArrayLib.mixed_full EC (Array2Lib.row_addr EC x m 0) m
           (Znth 0 rows []))
-        (Array2Lib.mixed_missing_i ES x 0 0 3 m rows)) :=
-  Array2Lib.mixed_full_split_to_mixed_missing_i ES x 0 3 m rows (by omega)
+        (Array2Lib.mixed_missing_i EC x 0 0 3 m rows)) :=
+  Array2Lib.mixed_full_split_to_mixed_missing_i EC x 0 3 m rows (by omega)
 
-example (x m : Int) (rows : List (List (Option ES.A)))
-    (row : List (Option ES.A)) :
+example (x m : Int) (rows : List (List (Option EC.A)))
+    (row : List (Option EC.A)) :
     CRules.derivable1
       (CRules.sepcon
-        (ArrayLib.mixed_full ES (Array2Lib.row_addr ES x m 2) m row)
-        (Array2Lib.mixed_missing_i ES x 2 0 3 m rows))
-      (Array2Lib.mixed_full ES x 3 m (replace_Znth 2 row rows)) :=
-  Array2Lib.mixed_missing_i_merge_to_mixed_full ES x 2 3 m rows row (by omega)
+        (ArrayLib.mixed_full EC (Array2Lib.row_addr EC x m 2) m row)
+        (Array2Lib.mixed_missing_i EC x 2 0 3 m rows))
+      (Array2Lib.mixed_full EC x 3 m (replace_Znth 2 row rows)) :=
+  Array2Lib.mixed_missing_i_merge_to_mixed_full EC x 2 3 m rows row (by omega)
 
-example (x i n m : Int) (rows : List (List ES.A)) (row : List ES.A)
+example (x i n m : Int) (rows : List (List EC.A)) (row : List EC.A)
     (h : 0 <= i ∧ i < n) :
     CRules.derivable1
       (CRules.sepcon
-        (ArrayLib.full ES (Array2Lib.row_addr ES x m i) m row)
-        (Array2Lib.missing_i ES x i 0 n m rows))
-      (Array2Lib.full ES x n m (replace_Znth i row rows)) :=
-  Array2Lib.missing_i_merge_to_full ES x i n m rows row h
+        (ArrayLib.full EC (Array2Lib.row_addr EC x m i) m row)
+        (Array2Lib.missing_i EC x i 0 n m rows))
+      (Array2Lib.full EC x n m (replace_Znth i row rows)) :=
+  Array2Lib.missing_i_merge_to_full EC x i n m rows row h
 
 end
 
@@ -198,5 +260,63 @@ end
 #print axioms SimpleC.SL.Array2LibCore.Array2LibCoreSig.Array2Lib.full_split_to_missing_i
 #print axioms SimpleC.SL.Array2LibCore.Array2LibCoreSig.Array2Lib.missing_i_merge_to_full
 #print axioms SimpleC.SL.Array2LibCore.Array2LibCoreSig.Array2Lib.undef_full_valid
+
+section NewPublicContracts
+variable {Arch : CArchSig} {Endian : CEndianSig} {CRules : SeparationLogicSig}
+variable {DePredSig : DerivedPredSig Arch Endian CRules}
+variable {SLibSig : StoreLibSig Arch Endian CRules DePredSig}
+
+def row_at_shift_signature :
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) →
+    (x m shift i : Int) → (row : List EC.A) →
+    Array2Lib.row_at EC (x + shift * (m * EC.sizeA)) m (i - shift) row =
+      Array2Lib.row_at EC x m i row :=
+  @Array2Lib.row_at_shift Arch Endian CRules DePredSig SLibSig
+
+def undef_row_at_shift_signature :
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) →
+    (x m shift i : Int) →
+    Array2Lib.undef_row_at EC (x + shift * (m * EC.sizeA)) m (i - shift) =
+      Array2Lib.undef_row_at EC x m i :=
+  @Array2Lib.undef_row_at_shift Arch Endian CRules DePredSig SLibSig
+
+def undef_full_to_mixed_full_signature :
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) → (x n m : Int) →
+    CRules.derivable1 (Array2Lib.undef_full EC x n m)
+      (Array2Lib.mixed_full EC x n m (List.replicate n.toNat (List.replicate m.toNat none))) :=
+  @Array2Lib.undef_full_to_mixed_full Arch Endian CRules DePredSig SLibSig
+
+def mixed_full_to_full_signature :
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) →
+    (x n m : Int) → (rows : List (List EC.A)) →
+    CRules.derivable1 (Array2Lib.mixed_full EC x n m (rows.map (List.map Option.some)))
+      (Array2Lib.full EC x n m rows) :=
+  @Array2Lib.mixed_full_to_full Arch Endian CRules DePredSig SLibSig
+
+def full_flatten_signature :
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) →
+    (x n m : Int) → (rows : List (List EC.A)) → 0 ≤ m →
+    CRules.derivable1 (Array2Lib.full EC x n m rows)
+      (ArrayLib.full EC x (n * m) rows.flatten) :=
+  @Array2Lib.full_flatten Arch Endian CRules DePredSig SLibSig
+
+def full_unflatten_signature :
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) →
+    (x n m : Int) → (rows : List (List EC.A)) → Zlength rows = n →
+    Forall (fun row => Zlength row = m) rows → 0 ≤ m →
+    CRules.derivable1 (ArrayLib.full EC x (n * m) rows.flatten)
+      (Array2Lib.full EC x n m rows) :=
+  @Array2Lib.full_unflatten Arch Endian CRules DePredSig SLibSig
+
+end NewPublicContracts
+
+run_cmd do
+  for name in #[``Array2Lib.row_at_shift, ``Array2Lib.undef_row_at_shift,
+      ``Array2Lib.undef_full_to_mixed_full, ``Array2Lib.mixed_full_to_full,
+      ``Array2Lib.full_flatten, ``Array2Lib.full_unflatten] do
+    for ax in (← collectAxioms name) do
+      unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} depends on unexpected axiom {ax}"
+  logInfo "Array2: six new public signatures and axiom dependencies checked"
 
 end Array2LibCoreTests

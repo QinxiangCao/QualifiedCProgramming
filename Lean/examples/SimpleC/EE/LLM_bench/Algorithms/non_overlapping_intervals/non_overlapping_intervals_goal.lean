@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program
+import SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program_spec
 import SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_lib
 
 
@@ -10,81 +11,91 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program
 open SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance non_overlapping_intervals_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def swap_intervals_return_wit_1 : Prop :=
+noncomputable def swap_intervals_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : (PairIntervals st_l ed_l ps)) ,
@@ -108,7 +119,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   &&  emp
 )
 
-noncomputable def swap_intervals_partial_solve_wit_1 : Prop :=
+noncomputable def swap_intervals_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st n st_l)
@@ -123,7 +135,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   ** (intArray.missing_i st i (0 : Int) n st_l)
   ** (intArray.full ed n ed_l)
 
-noncomputable def swap_intervals_partial_solve_wit_2 : Prop :=
+noncomputable def swap_intervals_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st n st_l)
@@ -138,7 +151,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   ** (intArray.missing_i ed i (0 : Int) n ed_l)
   ** (intArray.full st n st_l)
 
-noncomputable def swap_intervals_partial_solve_wit_3 : Prop :=
+noncomputable def swap_intervals_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full ed n ed_l)
@@ -153,7 +167,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   ** (intArray.missing_i st j (0 : Int) n st_l)
   ** (intArray.full ed n ed_l)
 
-noncomputable def swap_intervals_partial_solve_wit_4 : Prop :=
+noncomputable def swap_intervals_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st n st_l)
@@ -168,7 +183,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   ** (intArray.missing_i st i (0 : Int) n st_l)
   ** (intArray.full ed n ed_l)
 
-noncomputable def swap_intervals_partial_solve_wit_5 : Prop :=
+noncomputable def swap_intervals_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st n ((@replace_Znth Int) (i) ((Znth j st_l (0 : Int))) (st_l)))
@@ -183,7 +199,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   ** (intArray.missing_i ed j (0 : Int) n ed_l)
   ** (intArray.full st n ((@replace_Znth Int) (i) ((Znth j st_l (0 : Int))) (st_l)))
 
-noncomputable def swap_intervals_partial_solve_wit_6 : Prop :=
+noncomputable def swap_intervals_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full ed n ed_l)
@@ -198,7 +215,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   ** (intArray.missing_i ed i (0 : Int) n ed_l)
   ** (intArray.full st n ((@replace_Znth Int) (i) ((Znth j st_l (0 : Int))) (st_l)))
 
-noncomputable def swap_intervals_partial_solve_wit_7 : Prop :=
+noncomputable def swap_intervals_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full ed n ((@replace_Znth Int) (i) ((Znth j ed_l (0 : Int))) (ed_l)))
@@ -213,7 +231,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   ** (intArray.missing_i st j (0 : Int) n ((@replace_Znth Int) (i) ((Znth j st_l (0 : Int))) (st_l)))
   ** (intArray.full ed n ((@replace_Znth Int) (i) ((Znth j ed_l (0 : Int))) (ed_l)))
 
-noncomputable def swap_intervals_partial_solve_wit_8 : Prop :=
+noncomputable def swap_intervals_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st n ((@replace_Znth Int) (j) ((Znth i st_l (0 : Int))) (((@replace_Znth Int) (i) ((Znth j st_l (0 : Int))) (st_l)))))
@@ -228,7 +247,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   ** (intArray.missing_i ed j (0 : Int) n ((@replace_Znth Int) (i) ((Znth j ed_l (0 : Int))) (ed_l)))
   ** (intArray.full st n ((@replace_Znth Int) (j) ((Znth i st_l (0 : Int))) (((@replace_Znth Int) (i) ((Znth j st_l (0 : Int))) (st_l)))))
 
-noncomputable def partition_intervals_safety_wit_1 : Prop :=
+noncomputable def partition_intervals_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) ,
 forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < intervalsSize)) (PreH4 : (PairIntervals st_l ed_l ps)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -244,7 +264,8 @@ forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < int
   “ ((low - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (low - 1)) ”
 
-noncomputable def partition_intervals_safety_wit_2 : Prop :=
+noncomputable def partition_intervals_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) ,
 forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < intervalsSize)) (PreH4 : (PairIntervals st_l ed_l ps)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -260,7 +281,8 @@ forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < int
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_intervals_safety_wit_3 : Prop :=
+noncomputable def partition_intervals_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH2 : (j < high)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full ed intervalsSize ed1)
@@ -277,7 +299,8 @@ forall (PreH1 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH2 : (j < high)) (Pre
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_intervals_safety_wit_4 : Prop :=
+noncomputable def partition_intervals_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH2 : (j < high)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full ed intervalsSize ed1)
@@ -294,7 +317,8 @@ forall (PreH1 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH2 : (j < high)) (Pre
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_intervals_safety_wit_5 : Prop :=
+noncomputable def partition_intervals_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) j)) (PreH3 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH4 : (j < high)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < intervalsSize)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH12 : (PairIntervals st1 ed1 ps1)) (PreH13 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full st intervalsSize st1_2)
@@ -311,7 +335,8 @@ forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt p
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partition_intervals_safety_wit_6 : Prop :=
+noncomputable def partition_intervals_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) j)) (PreH3 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH4 : (j < high)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < intervalsSize)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH12 : (PairIntervals st1 ed1 ps1)) (PreH13 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full st intervalsSize st1_2)
@@ -328,7 +353,8 @@ forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt p
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_intervals_safety_wit_7 : Prop :=
+noncomputable def partition_intervals_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : ((Znth j ed1 (0 : Int)) > pivot_end)) (PreH2 : (j < high)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full ed intervalsSize ed1)
@@ -345,7 +371,8 @@ forall (PreH1 : ((Znth j ed1 (0 : Int)) > pivot_end)) (PreH2 : (j < high)) (PreH
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partition_intervals_safety_wit_8 : Prop :=
+noncomputable def partition_intervals_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : ((Znth j ed1 (0 : Int)) > pivot_end)) (PreH2 : (j < high)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full ed intervalsSize ed1)
@@ -362,7 +389,8 @@ forall (PreH1 : ((Znth j ed1 (0 : Int)) > pivot_end)) (PreH2 : (j < high)) (PreH
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_intervals_safety_wit_9 : Prop :=
+noncomputable def partition_intervals_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)) (PreH4 : (high < intervalsSize)) (PreH5 : ((low - 1) <= i)) (PreH6 : (i < j)) (PreH7 : (j <= high)) (PreH8 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH9 : (PairIntervals st1 ed1 ps1)) (PreH10 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -378,7 +406,8 @@ forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_intervals_safety_wit_10 : Prop :=
+noncomputable def partition_intervals_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)) (PreH4 : (high < intervalsSize)) (PreH5 : ((low - 1) <= i)) (PreH6 : (i < j)) (PreH7 : (j <= high)) (PreH8 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH9 : (PairIntervals st1 ed1 ps1)) (PreH10 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -394,7 +423,8 @@ forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_intervals_safety_wit_11 : Prop :=
+noncomputable def partition_intervals_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) high)) (PreH3 : (j >= high)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < intervalsSize)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH11 : (PairIntervals st1 ed1 ps1)) (PreH12 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full st intervalsSize st1_2)
@@ -410,7 +440,8 @@ forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt p
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_intervals_safety_wit_12 : Prop :=
+noncomputable def partition_intervals_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) high)) (PreH3 : (j >= high)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < intervalsSize)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH11 : (PairIntervals st1 ed1 ps1)) (PreH12 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full st intervalsSize st1_2)
@@ -426,7 +457,8 @@ forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt p
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_intervals_entail_wit_1 : Prop :=
+noncomputable def partition_intervals_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) ,
 forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < intervalsSize)) (PreH4 : (PairIntervals st_l ed_l ps)) ,
@@ -459,7 +491,8 @@ forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < int
   &&  emp
 )
 
-noncomputable def partition_intervals_entail_wit_2_1 : Prop :=
+noncomputable def partition_intervals_entail_wit_2_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) j)) (PreH3 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH4 : (j < high)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < intervalsSize)) (PreH8 : ((low - 1) <= i)) (PreH9 : (i < j)) (PreH10 : (j <= high)) (PreH11 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH12 : (PairIntervals st1 ed1 ps1)) (PreH13 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
@@ -494,7 +527,8 @@ forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt p
   &&  emp
 )
 
-noncomputable def partition_intervals_entail_wit_2_2 : Prop :=
+noncomputable def partition_intervals_entail_wit_2_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : ((Znth j ed1 (0 : Int)) > pivot_end)) (PreH2 : (j < high)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
@@ -527,7 +561,8 @@ forall (PreH1 : ((Znth j ed1 (0 : Int)) > pivot_end)) (PreH2 : (j < high)) (PreH
   &&  emp
 )
 
-noncomputable def partition_intervals_return_wit_1 : Prop :=
+noncomputable def partition_intervals_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt ps1 ps1_2 (i + 1) high)) (PreH3 : (j >= high)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < intervalsSize)) (PreH7 : ((low - 1) <= i)) (PreH8 : (i < j)) (PreH9 : (j <= high)) (PreH10 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH11 : (PairIntervals st1 ed1 ps1)) (PreH12 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
@@ -555,7 +590,8 @@ forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalSwappedAt p
   &&  emp
 )
 
-noncomputable def partition_intervals_partial_solve_wit_1 : Prop :=
+noncomputable def partition_intervals_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) ,
 forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < intervalsSize)) (PreH4 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st intervalsSize st_l)
@@ -569,7 +605,8 @@ forall (PreH1 : ((0 : Int) <= low)) (PreH2 : (low <= high)) (PreH3 : (high < int
   ** (intArray.missing_i ed high (0 : Int) intervalsSize ed_l)
   ** (intArray.full st intervalsSize st_l)
 
-noncomputable def partition_intervals_partial_solve_wit_2 : Prop :=
+noncomputable def partition_intervals_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : (j < high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)) (PreH4 : (high < intervalsSize)) (PreH5 : ((low - 1) <= i)) (PreH6 : (i < j)) (PreH7 : (j <= high)) (PreH8 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH9 : (PairIntervals st1 ed1 ps1)) (PreH10 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full st intervalsSize st1)
@@ -589,7 +626,8 @@ forall (PreH1 : (j < high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high))
   ** (intArray.missing_i ed j (0 : Int) intervalsSize ed1)
   ** (intArray.full st intervalsSize st1)
 
-noncomputable def partition_intervals_partial_solve_wit_3 : Prop :=
+noncomputable def partition_intervals_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH2 : (j < high)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < intervalsSize)) (PreH6 : ((low - 1) <= i)) (PreH7 : (i < j)) (PreH8 : (j <= high)) (PreH9 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full ed intervalsSize ed1)
@@ -614,7 +652,8 @@ forall (PreH1 : ((Znth j ed1 (0 : Int)) <= pivot_end)) (PreH2 : (j < high)) (Pre
   &&  (intArray.full st intervalsSize st1)
   ** (intArray.full ed intervalsSize ed1)
 
-noncomputable def partition_intervals_partial_solve_wit_4 : Prop :=
+noncomputable def partition_intervals_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (low : Int) (high : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (i : Int) (j : Int) (pivot_end : Int) ,
 forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)) (PreH4 : (high < intervalsSize)) (PreH5 : ((low - 1) <= i)) (PreH6 : (i < j)) (PreH7 : (j <= high)) (PreH8 : (pivot_end = (Znth high ed1 (0 : Int)))) (PreH9 : (PairIntervals st1 ed1 ps1)) (PreH10 : (LomutoScanState ps ps1 low high i j pivot_end)) ,
   (intArray.full st intervalsSize st1)
@@ -638,7 +677,8 @@ forall (PreH1 : (j >= high)) (PreH2 : ((0 : Int) <= low)) (PreH3 : (low <= high)
   &&  (intArray.full st intervalsSize st1)
   ** (intArray.full ed intervalsSize ed1)
 
-noncomputable def quicksort_intervals_range_safety_wit_1 : Prop :=
+noncomputable def quicksort_intervals_range_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (retval : Int) ,
 forall (PreH1 : (retval > left)) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalSameOutsideRange ps ps1 left right)) (PreH5 : (IntervalPartitionedAt ps1 left right retval)) (PreH6 : (left < right)) (PreH7 : ((0 : Int) <= intervalsSize)) (PreH8 : ((0 : Int) <= left)) (PreH9 : ((-1) <= right)) (PreH10 : (right < intervalsSize)) (PreH11 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st intervalsSize st1)
@@ -653,7 +693,8 @@ forall (PreH1 : (retval > left)) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : 
   “ ((retval - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (retval - 1)) ”
 
-noncomputable def quicksort_intervals_range_safety_wit_2 : Prop :=
+noncomputable def quicksort_intervals_range_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (retval : Int) ,
 forall (PreH1 : (retval > left)) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalSameOutsideRange ps ps1 left right)) (PreH5 : (IntervalPartitionedAt ps1 left right retval)) (PreH6 : (left < right)) (PreH7 : ((0 : Int) <= intervalsSize)) (PreH8 : ((0 : Int) <= left)) (PreH9 : ((-1) <= right)) (PreH10 : (right < intervalsSize)) (PreH11 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st intervalsSize st1)
@@ -668,7 +709,8 @@ forall (PreH1 : (retval > left)) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quicksort_intervals_range_safety_wit_3 : Prop :=
+noncomputable def quicksort_intervals_range_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (current_st : (List Int)) (current_ed : (List Int)) (current_ps : (List interval)) (pivot : Int) ,
 forall (PreH1 : (pivot < right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 : ((0 : Int) <= left)) (PreH4 : (left < right)) (PreH5 : (right < intervalsSize)) (PreH6 : (left <= pivot)) (PreH7 : (pivot <= right)) (PreH8 : (PairIntervals current_st current_ed current_ps)) (PreH9 : (IntervalPermutation ps current_ps)) (PreH10 : (IntervalSameOutsideRange ps current_ps left right)) (PreH11 : (IntervalPartitionedAt current_ps left right pivot)) (PreH12 : (IntervalsEndSortedRange current_ps left (pivot - 1))) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -683,7 +725,8 @@ forall (PreH1 : (pivot < right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 :
   “ ((pivot + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (pivot + 1)) ”
 
-noncomputable def quicksort_intervals_range_safety_wit_4 : Prop :=
+noncomputable def quicksort_intervals_range_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (current_st : (List Int)) (current_ed : (List Int)) (current_ps : (List interval)) (pivot : Int) ,
 forall (PreH1 : (pivot < right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 : ((0 : Int) <= left)) (PreH4 : (left < right)) (PreH5 : (right < intervalsSize)) (PreH6 : (left <= pivot)) (PreH7 : (pivot <= right)) (PreH8 : (PairIntervals current_st current_ed current_ps)) (PreH9 : (IntervalPermutation ps current_ps)) (PreH10 : (IntervalSameOutsideRange ps current_ps left right)) (PreH11 : (IntervalPartitionedAt current_ps left right pivot)) (PreH12 : (IntervalsEndSortedRange current_ps left (pivot - 1))) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -698,7 +741,8 @@ forall (PreH1 : (pivot < right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quicksort_intervals_range_entail_wit_1_1 : Prop :=
+noncomputable def quicksort_intervals_range_entail_wit_1_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (retval : Int) (st1_2 : (List Int)) (ed1_2 : (List Int)) (ps1_2 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalPermutation ps1 ps1_2)) (PreH3 : (IntervalSameOutsideRange ps1 ps1_2 left (retval - 1))) (PreH4 : (IntervalsEndSortedRange ps1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (PairIntervals st1 ed1 ps1)) (PreH7 : (IntervalPermutation ps ps1)) (PreH8 : (IntervalSameOutsideRange ps ps1 left right)) (PreH9 : (IntervalPartitionedAt ps1 left right retval)) (PreH10 : (left < right)) (PreH11 : ((0 : Int) <= intervalsSize)) (PreH12 : ((0 : Int) <= left)) (PreH13 : ((-1) <= right)) (PreH14 : (right < intervalsSize)) (PreH15 : (PairIntervals st_l ed_l ps)) ,
@@ -736,7 +780,8 @@ forall (PreH1 : (PairIntervals st1_2 ed1_2 ps1_2)) (PreH2 : (IntervalPermutation
   &&  emp
 )
 
-noncomputable def quicksort_intervals_range_entail_wit_1_2 : Prop :=
+noncomputable def quicksort_intervals_range_entail_wit_1_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (retval : Int) ,
 forall (PreH1 : (retval <= left)) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalSameOutsideRange ps ps1 left right)) (PreH5 : (IntervalPartitionedAt ps1 left right retval)) (PreH6 : (left < right)) (PreH7 : ((0 : Int) <= intervalsSize)) (PreH8 : ((0 : Int) <= left)) (PreH9 : ((-1) <= right)) (PreH10 : (right < intervalsSize)) (PreH11 : (PairIntervals st_l ed_l ps)) ,
@@ -774,7 +819,8 @@ forall (PreH1 : (retval <= left)) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 :
   &&  emp
 )
 
-noncomputable def quicksort_intervals_range_return_wit_1 : Prop :=
+noncomputable def quicksort_intervals_range_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (current_st : (List Int)) (current_ed : (List Int)) (current_ps : (List interval)) (pivot : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1 ed1 ps1)) (PreH2 : (IntervalPermutation current_ps ps1)) (PreH3 : (IntervalSameOutsideRange current_ps ps1 (pivot + 1) right)) (PreH4 : (IntervalsEndSortedRange ps1 (pivot + 1) right)) (PreH5 : (pivot < right)) (PreH6 : ((0 : Int) <= intervalsSize)) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < right)) (PreH9 : (right < intervalsSize)) (PreH10 : (left <= pivot)) (PreH11 : (pivot <= right)) (PreH12 : (PairIntervals current_st current_ed current_ps)) (PreH13 : (IntervalPermutation ps current_ps)) (PreH14 : (IntervalSameOutsideRange ps current_ps left right)) (PreH15 : (IntervalPartitionedAt current_ps left right pivot)) (PreH16 : (IntervalsEndSortedRange current_ps left (pivot - 1))) ,
@@ -802,7 +848,8 @@ forall (PreH1 : (PairIntervals st1 ed1 ps1)) (PreH2 : (IntervalPermutation curre
   &&  emp
 )
 
-noncomputable def quicksort_intervals_range_return_wit_2 : Prop :=
+noncomputable def quicksort_intervals_range_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (current_st : (List Int)) (current_ed : (List Int)) (current_ps : (List interval)) (pivot : Int) ,
 forall (PreH1 : (pivot >= right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 : ((0 : Int) <= left)) (PreH4 : (left < right)) (PreH5 : (right < intervalsSize)) (PreH6 : (left <= pivot)) (PreH7 : (pivot <= right)) (PreH8 : (PairIntervals current_st current_ed current_ps)) (PreH9 : (IntervalPermutation ps current_ps)) (PreH10 : (IntervalSameOutsideRange ps current_ps left right)) (PreH11 : (IntervalPartitionedAt current_ps left right pivot)) (PreH12 : (IntervalsEndSortedRange current_ps left (pivot - 1))) ,
@@ -830,7 +877,8 @@ forall (PreH1 : (pivot >= right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 
   &&  emp
 )
 
-noncomputable def quicksort_intervals_range_return_wit_3 : Prop :=
+noncomputable def quicksort_intervals_range_return_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 : ((0 : Int) <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < intervalsSize)) (PreH6 : (PairIntervals st_l ed_l ps)) ,
@@ -858,7 +906,8 @@ forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 :
   &&  emp
 )
 
-noncomputable def quicksort_intervals_range_partial_solve_wit_1 : Prop :=
+noncomputable def quicksort_intervals_range_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 : ((0 : Int) <= left)) (PreH4 : ((-1) <= right)) (PreH5 : (right < intervalsSize)) (PreH6 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st intervalsSize st_l)
@@ -877,7 +926,8 @@ forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 : 
   &&  (intArray.full st intervalsSize st_l)
   ** (intArray.full ed intervalsSize ed_l)
 
-noncomputable def quicksort_intervals_range_partial_solve_wit_2_pure : Prop :=
+noncomputable def quicksort_intervals_range_partial_solve_wit_2_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (retval : Int) ,
 forall (PreH1 : (retval > left)) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalSameOutsideRange ps ps1 left right)) (PreH5 : (IntervalPartitionedAt ps1 left right retval)) (PreH6 : (left < right)) (PreH7 : ((0 : Int) <= intervalsSize)) (PreH8 : ((0 : Int) <= left)) (PreH9 : ((-1) <= right)) (PreH10 : (right < intervalsSize)) (PreH11 : (PairIntervals st_l ed_l ps)) ,
@@ -907,7 +957,8 @@ forall (PreH1 : (right <= INT_MAX)) (PreH2 : (left <= INT_MAX)) (PreH3 : (interv
   “ ((retval - 1) < intervalsSize) ”
 )
 
-noncomputable def quicksort_intervals_range_partial_solve_wit_2_pure_split_goal_1 : Prop :=
+noncomputable def quicksort_intervals_range_partial_solve_wit_2_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (retval : Int) ,
 forall (PreH1 : (right <= INT_MAX)) (PreH2 : (left <= INT_MAX)) (PreH3 : (intervalsSize <= INT_MAX)) (PreH4 : (retval <= INT_MAX)) (PreH5 : (right >= INT_MIN)) (PreH6 : (left >= INT_MIN)) (PreH7 : (intervalsSize >= INT_MIN)) (PreH8 : (retval >= INT_MIN)) (PreH9 : (retval > left)) (PreH10 : (PairIntervals st1 ed1 ps1)) (PreH11 : (IntervalPermutation ps ps1)) (PreH12 : (IntervalSameOutsideRange ps ps1 left right)) (PreH13 : (IntervalPartitionedAt ps1 left right retval)) (PreH14 : (left < right)) (PreH15 : ((0 : Int) <= intervalsSize)) (PreH16 : ((0 : Int) <= left)) (PreH17 : ((-1) <= right)) (PreH18 : (right < intervalsSize)) (PreH19 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st intervalsSize st1)
@@ -921,7 +972,8 @@ forall (PreH1 : (right <= INT_MAX)) (PreH2 : (left <= INT_MAX)) (PreH3 : (interv
 |--
   “ ((retval - 1) < intervalsSize) ”
 
-noncomputable def quicksort_intervals_range_partial_solve_wit_2_aux : Prop :=
+noncomputable def quicksort_intervals_range_partial_solve_wit_2_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) (retval : Int) ,
 forall (PreH1 : (retval > left)) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalSameOutsideRange ps ps1 left right)) (PreH5 : (IntervalPartitionedAt ps1 left right retval)) (PreH6 : (left < right)) (PreH7 : ((0 : Int) <= intervalsSize)) (PreH8 : ((0 : Int) <= left)) (PreH9 : ((-1) <= right)) (PreH10 : (right < intervalsSize)) (PreH11 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st intervalsSize st1)
@@ -946,9 +998,11 @@ forall (PreH1 : (retval > left)) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : 
   &&  (intArray.full st intervalsSize st1)
   ** (intArray.full ed intervalsSize ed1)
 
-noncomputable def quicksort_intervals_range_partial_solve_wit_2 : Prop := quicksort_intervals_range_partial_solve_wit_2_pure -> quicksort_intervals_range_partial_solve_wit_2_aux
+noncomputable def quicksort_intervals_range_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  quicksort_intervals_range_partial_solve_wit_2_pure (programVariables := programVariables) -> quicksort_intervals_range_partial_solve_wit_2_aux (programVariables := programVariables)
 
-noncomputable def quicksort_intervals_range_partial_solve_wit_3 : Prop :=
+noncomputable def quicksort_intervals_range_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (left : Int) (right : Int) (current_st : (List Int)) (current_ed : (List Int)) (current_ps : (List interval)) (pivot : Int) ,
 forall (PreH1 : (pivot < right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 : ((0 : Int) <= left)) (PreH4 : (left < right)) (PreH5 : (right < intervalsSize)) (PreH6 : (left <= pivot)) (PreH7 : (pivot <= right)) (PreH8 : (PairIntervals current_st current_ed current_ps)) (PreH9 : (IntervalPermutation ps current_ps)) (PreH10 : (IntervalSameOutsideRange ps current_ps left right)) (PreH11 : (IntervalPartitionedAt current_ps left right pivot)) (PreH12 : (IntervalsEndSortedRange current_ps left (pivot - 1))) ,
   (intArray.full st intervalsSize current_st)
@@ -974,7 +1028,8 @@ forall (PreH1 : (pivot < right)) (PreH2 : ((0 : Int) <= intervalsSize)) (PreH3 :
   &&  (intArray.full st intervalsSize current_st)
   ** (intArray.full ed intervalsSize current_ed)
 
-noncomputable def quicksort_intervals_safety_wit_1 : Prop :=
+noncomputable def quicksort_intervals_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) ,
 forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (PairIntervals st_l ed_l ps)) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -986,7 +1041,8 @@ forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (PairIntervals st_l ed_l 
   “ ((intervalsSize - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (intervalsSize - 1)) ”
 
-noncomputable def quicksort_intervals_safety_wit_2 : Prop :=
+noncomputable def quicksort_intervals_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) ,
 forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (PairIntervals st_l ed_l ps)) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -998,7 +1054,8 @@ forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (PairIntervals st_l ed_l 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def quicksort_intervals_safety_wit_3 : Prop :=
+noncomputable def quicksort_intervals_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) ,
 forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (PairIntervals st_l ed_l ps)) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -1010,7 +1067,8 @@ forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (PairIntervals st_l ed_l 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quicksort_intervals_return_wit_1 : Prop :=
+noncomputable def quicksort_intervals_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1 ed1 ps1)) (PreH2 : (IntervalPermutation ps ps1)) (PreH3 : (IntervalSameOutsideRange ps ps1 (0 : Int) (intervalsSize - 1))) (PreH4 : (IntervalsEndSortedRange ps1 (0 : Int) (intervalsSize - 1))) (PreH5 : ((0 : Int) <= intervalsSize)) (PreH6 : (PairIntervals st_l ed_l ps)) ,
@@ -1036,7 +1094,8 @@ forall (PreH1 : (PairIntervals st1 ed1 ps1)) (PreH2 : (IntervalPermutation ps ps
   &&  emp
 )
 
-noncomputable def quicksort_intervals_partial_solve_wit_1 : Prop :=
+noncomputable def quicksort_intervals_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) ,
 forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (PairIntervals st_l ed_l ps)) ,
   (intArray.full st intervalsSize st_l)
@@ -1052,7 +1111,8 @@ forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (PairIntervals st_l ed_l 
   &&  (intArray.full st intervalsSize st_l)
   ** (intArray.full ed intervalsSize ed_l)
 
-noncomputable def eraseOverlapIntervals_safety_wit_1 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (PairIntervals st1 ed1 ps1)) (PreH2 : (IntervalPermutation ps ps1)) (PreH3 : (IntervalsEndSorted ps1)) (PreH4 : ((0 : Int) <= intervalsSize)) (PreH5 : (intervalsSize <= 1000)) (PreH6 : (PairIntervals st_l ed_l ps)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH8 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
   (intArray.full st intervalsSize st1)
@@ -1064,7 +1124,8 @@ forall (PreH1 : (PairIntervals st1 ed1 ps1)) (PreH2 : (IntervalPermutation ps ps
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_2 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (intervalsSize = (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalsEndSorted ps1)) (PreH5 : ((0 : Int) <= intervalsSize)) (PreH6 : (intervalsSize <= 1000)) (PreH7 : (PairIntervals st_l ed_l ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
   (intArray.full st intervalsSize st1)
@@ -1076,7 +1137,8 @@ forall (PreH1 : (intervalsSize = (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_3 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalsEndSorted ps1)) (PreH5 : ((0 : Int) <= intervalsSize)) (PreH6 : (intervalsSize <= 1000)) (PreH7 : (PairIntervals st_l ed_l ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
   ((( &( "kept" ) )) # Int |->_)
@@ -1089,7 +1151,8 @@ forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 p
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_4 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalsEndSorted ps1)) (PreH5 : ((0 : Int) <= intervalsSize)) (PreH6 : (intervalsSize <= 1000)) (PreH7 : (PairIntervals st_l ed_l ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
   ((( &( "last_end" ) )) # Int |->_)
@@ -1103,7 +1166,8 @@ forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 p
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_5 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalsEndSorted ps1)) (PreH5 : ((0 : Int) <= intervalsSize)) (PreH6 : (intervalsSize <= 1000)) (PreH7 : (PairIntervals st_l ed_l ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -1118,7 +1182,8 @@ forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 p
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_6 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full st intervalsSize sorted_st)
@@ -1133,7 +1198,8 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < interv
   “ ((kept + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (kept + 1)) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_7 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full st intervalsSize sorted_st)
@@ -1148,7 +1214,8 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < interv
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_8 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full ed intervalsSize sorted_ed)
@@ -1163,7 +1230,8 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < interv
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_9 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full ed intervalsSize sorted_ed)
@@ -1178,7 +1246,8 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < interv
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_10 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) < last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full st intervalsSize sorted_st)
@@ -1193,7 +1262,8 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) < last_end)) (PreH2 : (i < interva
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_11 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) < last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full st intervalsSize sorted_st)
@@ -1208,7 +1278,8 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) < last_end)) (PreH2 : (i < interva
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def eraseOverlapIntervals_safety_wit_12 : Prop :=
+noncomputable def eraseOverlapIntervals_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : (i >= intervalsSize)) (PreH2 : (1 <= i)) (PreH3 : (i <= intervalsSize)) (PreH4 : (1 <= kept)) (PreH5 : (kept <= i)) (PreH6 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH8 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH10 : (IntervalPermutation ps sorted_ps)) (PreH11 : (IntervalsEndSorted sorted_ps)) (PreH12 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   ((( &( "st" ) )) # Ptr |-> (st))
@@ -1222,7 +1293,8 @@ forall (PreH1 : (i >= intervalsSize)) (PreH2 : (1 <= i)) (PreH3 : (i <= interval
   “ ((intervalsSize - kept) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (intervalsSize - kept)) ”
 
-noncomputable def eraseOverlapIntervals_entail_wit_1 : Prop :=
+noncomputable def eraseOverlapIntervals_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalsEndSorted ps1)) (PreH5 : ((0 : Int) <= intervalsSize)) (PreH6 : (intervalsSize <= 1000)) (PreH7 : (PairIntervals st_l ed_l ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
@@ -1264,7 +1336,8 @@ forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 p
   &&  emp
 )
 
-noncomputable def eraseOverlapIntervals_entail_wit_2_1 : Prop :=
+noncomputable def eraseOverlapIntervals_entail_wit_2_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
@@ -1303,7 +1376,8 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < interv
   &&  emp
 )
 
-noncomputable def eraseOverlapIntervals_entail_wit_2_2 : Prop :=
+noncomputable def eraseOverlapIntervals_entail_wit_2_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) < last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
@@ -1341,7 +1415,8 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) < last_end)) (PreH2 : (i < interva
   &&  emp
 )
 
-noncomputable def eraseOverlapIntervals_return_wit_1 : Prop :=
+noncomputable def eraseOverlapIntervals_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : (i >= intervalsSize)) (PreH2 : (1 <= i)) (PreH3 : (i <= intervalsSize)) (PreH4 : (1 <= kept)) (PreH5 : (kept <= i)) (PreH6 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH8 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH10 : (IntervalPermutation ps sorted_ps)) (PreH11 : (IntervalsEndSorted sorted_ps)) (PreH12 : (GreedyPrefixState sorted_ps i kept last_end)) ,
@@ -1362,12 +1437,14 @@ forall (PreH1 : (i >= intervalsSize)) (PreH2 : (1 <= i)) (PreH3 : (i <= interval
   &&  emp
 )
 
-noncomputable def eraseOverlapIntervals_return_wit_1_split_goal_1 : Prop :=
+noncomputable def eraseOverlapIntervals_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : (i >= intervalsSize)) (PreH2 : (1 <= i)) (PreH3 : (i <= intervalsSize)) (PreH4 : (1 <= kept)) (PreH5 : (kept <= i)) (PreH6 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH8 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH10 : (IntervalPermutation ps sorted_ps)) (PreH11 : (IntervalsEndSorted sorted_ps)) (PreH12 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (MinimumRemovals ps (intervalsSize - kept))
 
-noncomputable def eraseOverlapIntervals_return_wit_2 : Prop :=
+noncomputable def eraseOverlapIntervals_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (intervalsSize = (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalsEndSorted ps1)) (PreH5 : ((0 : Int) <= intervalsSize)) (PreH6 : (intervalsSize <= 1000)) (PreH7 : (PairIntervals st_l ed_l ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
@@ -1388,12 +1465,14 @@ forall (PreH1 : (intervalsSize = (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1
   &&  emp
 )
 
-noncomputable def eraseOverlapIntervals_return_wit_2_split_goal_1 : Prop :=
+noncomputable def eraseOverlapIntervals_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (intervalsSize = (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalsEndSorted ps1)) (PreH5 : ((0 : Int) <= intervalsSize)) (PreH6 : (intervalsSize <= 1000)) (PreH7 : (PairIntervals st_l ed_l ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
   (MinimumRemovals ps (0 : Int))
 
-noncomputable def eraseOverlapIntervals_partial_solve_wit_1 : Prop :=
+noncomputable def eraseOverlapIntervals_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) ,
 forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (intervalsSize <= 1000)) (PreH3 : (PairIntervals st_l ed_l ps)) (PreH4 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH5 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH6 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
   (intArray.full st intervalsSize st_l)
@@ -1410,7 +1489,8 @@ forall (PreH1 : ((0 : Int) <= intervalsSize)) (PreH2 : (intervalsSize <= 1000)) 
   &&  (intArray.full st intervalsSize st_l)
   ** (intArray.full ed intervalsSize ed_l)
 
-noncomputable def eraseOverlapIntervals_partial_solve_wit_2 : Prop :=
+noncomputable def eraseOverlapIntervals_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (st_l : (List Int)) (ed_l : (List Int)) (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (st1 : (List Int)) (ed1 : (List Int)) (ps1 : (List interval)) ,
 forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 ps1)) (PreH3 : (IntervalPermutation ps ps1)) (PreH4 : (IntervalsEndSorted ps1)) (PreH5 : ((0 : Int) <= intervalsSize)) (PreH6 : (intervalsSize <= 1000)) (PreH7 : (PairIntervals st_l ed_l ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) st_l)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) st_l ed_l)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) ed_l)) ,
   (intArray.full st intervalsSize st1)
@@ -1430,7 +1510,8 @@ forall (PreH1 : (intervalsSize ≠ (0 : Int))) (PreH2 : (PairIntervals st1 ed1 p
   ** (intArray.missing_i ed (0 : Int) (0 : Int) intervalsSize ed1)
   ** (intArray.full st intervalsSize st1)
 
-noncomputable def eraseOverlapIntervals_partial_solve_wit_3 : Prop :=
+noncomputable def eraseOverlapIntervals_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : (i < intervalsSize)) (PreH2 : (1 <= i)) (PreH3 : (i <= intervalsSize)) (PreH4 : (1 <= kept)) (PreH5 : (kept <= i)) (PreH6 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH7 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH8 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH10 : (IntervalPermutation ps sorted_ps)) (PreH11 : (IntervalsEndSorted sorted_ps)) (PreH12 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full st intervalsSize sorted_st)
@@ -1452,7 +1533,8 @@ forall (PreH1 : (i < intervalsSize)) (PreH2 : (1 <= i)) (PreH3 : (i <= intervals
   ** (intArray.missing_i st i (0 : Int) intervalsSize sorted_st)
   ** (intArray.full ed intervalsSize sorted_ed)
 
-noncomputable def eraseOverlapIntervals_partial_solve_wit_4 : Prop :=
+noncomputable def eraseOverlapIntervals_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (ps : (List interval)) (st : Int) (ed : Int) (intervalsSize : Int) (sorted_st : (List Int)) (sorted_ed : (List Int)) (sorted_ps : (List interval)) (i : Int) (kept : Int) (last_end : Int) ,
 forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < intervalsSize)) (PreH3 : (1 <= i)) (PreH4 : (i <= intervalsSize)) (PreH5 : (1 <= kept)) (PreH6 : (kept <= i)) (PreH7 : (PairIntervals sorted_st sorted_ed sorted_ps)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) sorted_st)) (PreH9 : ((@Forall2 Int Int) (LT.lt (α := Int)) sorted_st sorted_ed)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) sorted_ed)) (PreH11 : (IntervalPermutation ps sorted_ps)) (PreH12 : (IntervalsEndSorted sorted_ps)) (PreH13 : (GreedyPrefixState sorted_ps i kept last_end)) ,
   (intArray.full st intervalsSize sorted_st)
@@ -1476,74 +1558,74 @@ forall (PreH1 : ((Znth i sorted_st (0 : Int)) >= last_end)) (PreH2 : (i < interv
   ** (intArray.full st intervalsSize sorted_st)
 
 
-structure VC_Correct : Type where
-  proof_of_swap_intervals_partial_solve_wit_1 : swap_intervals_partial_solve_wit_1
-  proof_of_swap_intervals_partial_solve_wit_2 : swap_intervals_partial_solve_wit_2
-  proof_of_swap_intervals_partial_solve_wit_3 : swap_intervals_partial_solve_wit_3
-  proof_of_swap_intervals_partial_solve_wit_4 : swap_intervals_partial_solve_wit_4
-  proof_of_swap_intervals_partial_solve_wit_5 : swap_intervals_partial_solve_wit_5
-  proof_of_swap_intervals_partial_solve_wit_6 : swap_intervals_partial_solve_wit_6
-  proof_of_swap_intervals_partial_solve_wit_7 : swap_intervals_partial_solve_wit_7
-  proof_of_swap_intervals_partial_solve_wit_8 : swap_intervals_partial_solve_wit_8
-  proof_of_partition_intervals_safety_wit_1 : partition_intervals_safety_wit_1
-  proof_of_partition_intervals_safety_wit_2 : partition_intervals_safety_wit_2
-  proof_of_partition_intervals_safety_wit_3 : partition_intervals_safety_wit_3
-  proof_of_partition_intervals_safety_wit_4 : partition_intervals_safety_wit_4
-  proof_of_partition_intervals_safety_wit_5 : partition_intervals_safety_wit_5
-  proof_of_partition_intervals_safety_wit_6 : partition_intervals_safety_wit_6
-  proof_of_partition_intervals_safety_wit_7 : partition_intervals_safety_wit_7
-  proof_of_partition_intervals_safety_wit_8 : partition_intervals_safety_wit_8
-  proof_of_partition_intervals_safety_wit_9 : partition_intervals_safety_wit_9
-  proof_of_partition_intervals_safety_wit_10 : partition_intervals_safety_wit_10
-  proof_of_partition_intervals_safety_wit_11 : partition_intervals_safety_wit_11
-  proof_of_partition_intervals_safety_wit_12 : partition_intervals_safety_wit_12
-  proof_of_partition_intervals_partial_solve_wit_1 : partition_intervals_partial_solve_wit_1
-  proof_of_partition_intervals_partial_solve_wit_2 : partition_intervals_partial_solve_wit_2
-  proof_of_partition_intervals_partial_solve_wit_3 : partition_intervals_partial_solve_wit_3
-  proof_of_partition_intervals_partial_solve_wit_4 : partition_intervals_partial_solve_wit_4
-  proof_of_quicksort_intervals_range_safety_wit_1 : quicksort_intervals_range_safety_wit_1
-  proof_of_quicksort_intervals_range_safety_wit_2 : quicksort_intervals_range_safety_wit_2
-  proof_of_quicksort_intervals_range_safety_wit_3 : quicksort_intervals_range_safety_wit_3
-  proof_of_quicksort_intervals_range_safety_wit_4 : quicksort_intervals_range_safety_wit_4
-  proof_of_quicksort_intervals_range_partial_solve_wit_1 : quicksort_intervals_range_partial_solve_wit_1
-  proof_of_quicksort_intervals_range_partial_solve_wit_2 : quicksort_intervals_range_partial_solve_wit_2
-  proof_of_quicksort_intervals_range_partial_solve_wit_3 : quicksort_intervals_range_partial_solve_wit_3
-  proof_of_quicksort_intervals_safety_wit_1 : quicksort_intervals_safety_wit_1
-  proof_of_quicksort_intervals_safety_wit_2 : quicksort_intervals_safety_wit_2
-  proof_of_quicksort_intervals_safety_wit_3 : quicksort_intervals_safety_wit_3
-  proof_of_quicksort_intervals_partial_solve_wit_1 : quicksort_intervals_partial_solve_wit_1
-  proof_of_eraseOverlapIntervals_safety_wit_1 : eraseOverlapIntervals_safety_wit_1
-  proof_of_eraseOverlapIntervals_safety_wit_2 : eraseOverlapIntervals_safety_wit_2
-  proof_of_eraseOverlapIntervals_safety_wit_3 : eraseOverlapIntervals_safety_wit_3
-  proof_of_eraseOverlapIntervals_safety_wit_4 : eraseOverlapIntervals_safety_wit_4
-  proof_of_eraseOverlapIntervals_safety_wit_5 : eraseOverlapIntervals_safety_wit_5
-  proof_of_eraseOverlapIntervals_safety_wit_6 : eraseOverlapIntervals_safety_wit_6
-  proof_of_eraseOverlapIntervals_safety_wit_7 : eraseOverlapIntervals_safety_wit_7
-  proof_of_eraseOverlapIntervals_safety_wit_8 : eraseOverlapIntervals_safety_wit_8
-  proof_of_eraseOverlapIntervals_safety_wit_9 : eraseOverlapIntervals_safety_wit_9
-  proof_of_eraseOverlapIntervals_safety_wit_10 : eraseOverlapIntervals_safety_wit_10
-  proof_of_eraseOverlapIntervals_safety_wit_11 : eraseOverlapIntervals_safety_wit_11
-  proof_of_eraseOverlapIntervals_safety_wit_12 : eraseOverlapIntervals_safety_wit_12
-  proof_of_eraseOverlapIntervals_partial_solve_wit_1 : eraseOverlapIntervals_partial_solve_wit_1
-  proof_of_eraseOverlapIntervals_partial_solve_wit_2 : eraseOverlapIntervals_partial_solve_wit_2
-  proof_of_eraseOverlapIntervals_partial_solve_wit_3 : eraseOverlapIntervals_partial_solve_wit_3
-  proof_of_eraseOverlapIntervals_partial_solve_wit_4 : eraseOverlapIntervals_partial_solve_wit_4
-  proof_of_swap_intervals_return_wit_1 : swap_intervals_return_wit_1
-  proof_of_partition_intervals_entail_wit_1 : partition_intervals_entail_wit_1
-  proof_of_partition_intervals_entail_wit_2_1 : partition_intervals_entail_wit_2_1
-  proof_of_partition_intervals_entail_wit_2_2 : partition_intervals_entail_wit_2_2
-  proof_of_partition_intervals_return_wit_1 : partition_intervals_return_wit_1
-  proof_of_quicksort_intervals_range_entail_wit_1_1 : quicksort_intervals_range_entail_wit_1_1
-  proof_of_quicksort_intervals_range_entail_wit_1_2 : quicksort_intervals_range_entail_wit_1_2
-  proof_of_quicksort_intervals_range_return_wit_1 : quicksort_intervals_range_return_wit_1
-  proof_of_quicksort_intervals_range_return_wit_2 : quicksort_intervals_range_return_wit_2
-  proof_of_quicksort_intervals_range_return_wit_3 : quicksort_intervals_range_return_wit_3
-  proof_of_quicksort_intervals_range_partial_solve_wit_2_pure : quicksort_intervals_range_partial_solve_wit_2_pure
-  proof_of_quicksort_intervals_return_wit_1 : quicksort_intervals_return_wit_1
-  proof_of_eraseOverlapIntervals_entail_wit_1 : eraseOverlapIntervals_entail_wit_1
-  proof_of_eraseOverlapIntervals_entail_wit_2_1 : eraseOverlapIntervals_entail_wit_2_1
-  proof_of_eraseOverlapIntervals_entail_wit_2_2 : eraseOverlapIntervals_entail_wit_2_2
-  proof_of_eraseOverlapIntervals_return_wit_1 : eraseOverlapIntervals_return_wit_1
-  proof_of_eraseOverlapIntervals_return_wit_2 : eraseOverlapIntervals_return_wit_2
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_swap_intervals_partial_solve_wit_1 : swap_intervals_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_swap_intervals_partial_solve_wit_2 : swap_intervals_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_swap_intervals_partial_solve_wit_3 : swap_intervals_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_swap_intervals_partial_solve_wit_4 : swap_intervals_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_swap_intervals_partial_solve_wit_5 : swap_intervals_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_swap_intervals_partial_solve_wit_6 : swap_intervals_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_swap_intervals_partial_solve_wit_7 : swap_intervals_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_swap_intervals_partial_solve_wit_8 : swap_intervals_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_1 : partition_intervals_safety_wit_1 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_2 : partition_intervals_safety_wit_2 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_3 : partition_intervals_safety_wit_3 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_4 : partition_intervals_safety_wit_4 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_5 : partition_intervals_safety_wit_5 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_6 : partition_intervals_safety_wit_6 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_7 : partition_intervals_safety_wit_7 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_8 : partition_intervals_safety_wit_8 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_9 : partition_intervals_safety_wit_9 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_10 : partition_intervals_safety_wit_10 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_11 : partition_intervals_safety_wit_11 (programVariables := programVariables)
+  proof_of_partition_intervals_safety_wit_12 : partition_intervals_safety_wit_12 (programVariables := programVariables)
+  proof_of_partition_intervals_partial_solve_wit_1 : partition_intervals_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_partition_intervals_partial_solve_wit_2 : partition_intervals_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_partition_intervals_partial_solve_wit_3 : partition_intervals_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_partition_intervals_partial_solve_wit_4 : partition_intervals_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_safety_wit_1 : quicksort_intervals_range_safety_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_safety_wit_2 : quicksort_intervals_range_safety_wit_2 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_safety_wit_3 : quicksort_intervals_range_safety_wit_3 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_safety_wit_4 : quicksort_intervals_range_safety_wit_4 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_partial_solve_wit_1 : quicksort_intervals_range_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_partial_solve_wit_2 : quicksort_intervals_range_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_partial_solve_wit_3 : quicksort_intervals_range_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_quicksort_intervals_safety_wit_1 : quicksort_intervals_safety_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_intervals_safety_wit_2 : quicksort_intervals_safety_wit_2 (programVariables := programVariables)
+  proof_of_quicksort_intervals_safety_wit_3 : quicksort_intervals_safety_wit_3 (programVariables := programVariables)
+  proof_of_quicksort_intervals_partial_solve_wit_1 : quicksort_intervals_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_1 : eraseOverlapIntervals_safety_wit_1 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_2 : eraseOverlapIntervals_safety_wit_2 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_3 : eraseOverlapIntervals_safety_wit_3 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_4 : eraseOverlapIntervals_safety_wit_4 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_5 : eraseOverlapIntervals_safety_wit_5 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_6 : eraseOverlapIntervals_safety_wit_6 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_7 : eraseOverlapIntervals_safety_wit_7 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_8 : eraseOverlapIntervals_safety_wit_8 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_9 : eraseOverlapIntervals_safety_wit_9 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_10 : eraseOverlapIntervals_safety_wit_10 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_11 : eraseOverlapIntervals_safety_wit_11 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_safety_wit_12 : eraseOverlapIntervals_safety_wit_12 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_partial_solve_wit_1 : eraseOverlapIntervals_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_partial_solve_wit_2 : eraseOverlapIntervals_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_partial_solve_wit_3 : eraseOverlapIntervals_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_partial_solve_wit_4 : eraseOverlapIntervals_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_swap_intervals_return_wit_1 : swap_intervals_return_wit_1 (programVariables := programVariables)
+  proof_of_partition_intervals_entail_wit_1 : partition_intervals_entail_wit_1 (programVariables := programVariables)
+  proof_of_partition_intervals_entail_wit_2_1 : partition_intervals_entail_wit_2_1 (programVariables := programVariables)
+  proof_of_partition_intervals_entail_wit_2_2 : partition_intervals_entail_wit_2_2 (programVariables := programVariables)
+  proof_of_partition_intervals_return_wit_1 : partition_intervals_return_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_entail_wit_1_1 : quicksort_intervals_range_entail_wit_1_1 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_entail_wit_1_2 : quicksort_intervals_range_entail_wit_1_2 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_return_wit_1 : quicksort_intervals_range_return_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_return_wit_2 : quicksort_intervals_range_return_wit_2 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_return_wit_3 : quicksort_intervals_range_return_wit_3 (programVariables := programVariables)
+  proof_of_quicksort_intervals_range_partial_solve_wit_2_pure : quicksort_intervals_range_partial_solve_wit_2_pure (programVariables := programVariables)
+  proof_of_quicksort_intervals_return_wit_1 : quicksort_intervals_return_wit_1 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_entail_wit_1 : eraseOverlapIntervals_entail_wit_1 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_entail_wit_2_1 : eraseOverlapIntervals_entail_wit_2_1 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_entail_wit_2_2 : eraseOverlapIntervals_entail_wit_2_2 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_return_wit_1 : eraseOverlapIntervals_return_wit_1 (programVariables := programVariables)
+  proof_of_eraseOverlapIntervals_return_wit_2 : eraseOverlapIntervals_return_wit_2 (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal

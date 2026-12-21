@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_human.functional_queue_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -16,6 +18,8 @@ open SimpleC.EE.QCP_demos_LLM.functional_queue_lib
 
 theorem proof_of_dequeue_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_human.functional_queue_goal.dequeue_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.functional_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst q_l1
   sep_apply (sll_zero 0 l1 rfl)
   pureIntros
@@ -65,6 +69,8 @@ theorem proof_of_dequeue_return_wit_2 : SimpleC.EE.QCP_demos_human.functional_qu
   entailer!
 
 theorem proof_of_dequeue_partial_solve_wit_3_pure : SimpleC.EE.QCP_demos_human.functional_queue_goal.dequeue_partial_solve_wit_3_pure := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.functional_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   pre_process
   subst q_l1
   sep_apply (sll_zero 0 l1 rfl)
@@ -81,6 +87,8 @@ theorem proof_of_dequeue_which_implies_wit_1 : SimpleC.EE.QCP_demos_human.functi
   entailer!
 
 theorem proof_of_dequeue_which_implies_wit_3 : SimpleC.EE.QCP_demos_human.functional_queue_goal.dequeue_which_implies_wit_3 := by
+  letI : SimpleC.SL.CNotation.CEnv :=
+    SimpleC.EE.QCP_demos_human.functional_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   pre_process
   sep_apply (sll_not_zero q_l1 l1 PreH1)
   Intros y a l0

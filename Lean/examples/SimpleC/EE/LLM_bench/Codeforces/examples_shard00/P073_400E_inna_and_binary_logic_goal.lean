@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program_spec
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_lib
 
 set_option maxHeartbeats 2000000
@@ -9,81 +10,91 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance P073_400E_inna_and_binary_logic_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def pull_safety_wit_1 : Prop :=
+noncomputable def pull_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (((2 * v) + 1) < (4 * N))) (PreH5 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH6 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH7 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH8 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH9 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH10 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH11 : (P073NodePrefix N (2 * v) 17 xs pr su ct)) (PreH12 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr su ct)) (PreH13 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -101,7 +112,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : ((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pull_safety_wit_2 : Prop :=
+noncomputable def pull_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (((2 * v) + 1) < (4 * N))) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b <= 17)) (PreH7 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH8 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH9 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH10 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH11 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH12 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH13 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH14 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH15 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH16 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "v" ) )) # Int |-> (v))
@@ -119,7 +131,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : ((
   “ (17 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 17) ”
 
-noncomputable def pull_safety_wit_3 : Prop :=
+noncomputable def pull_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (((2 * v) + 1) < (4 * N))) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b <= 17)) (PreH8 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH9 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH10 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH11 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH12 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH13 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH14 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH15 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH16 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH17 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH18 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "R" ) )) # Int |->_)
@@ -139,7 +152,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (((v * 2) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((v * 2) + 1)) ”
 
-noncomputable def pull_safety_wit_4 : Prop :=
+noncomputable def pull_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (((2 * v) + 1) < (4 * N))) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b <= 17)) (PreH8 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH9 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH10 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH11 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH12 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH13 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH14 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH15 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH16 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH17 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH18 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "R" ) )) # Int |->_)
@@ -159,7 +173,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pull_safety_wit_5 : Prop :=
+noncomputable def pull_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (((2 * v) + 1) < (4 * N))) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b <= 17)) (PreH8 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH9 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH10 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH11 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH12 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH13 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH14 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH15 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH16 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH17 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH18 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "L" ) )) # Int |->_)
@@ -178,7 +193,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ ((v * 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v * 2)) ”
 
-noncomputable def pull_safety_wit_6 : Prop :=
+noncomputable def pull_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (((2 * v) + 1) < (4 * N))) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b <= 17)) (PreH8 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH9 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH10 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH11 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH12 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH13 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH14 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH15 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH16 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH17 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH18 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "L" ) )) # Int |->_)
@@ -197,7 +213,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def pull_safety_wit_7 : Prop :=
+noncomputable def pull_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v) < (68 * N))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH4 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH6 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH7 : ((0 : Int) <= (v * 2))) (PreH8 : ((v * 2) < (4 * N))) (PreH9 : ((0 : Int) <= ((v * 2) + 1))) (PreH10 : (((v * 2) + 1) < (4 * N))) (PreH11 : (N <= INT_MAX)) (PreH12 : (N >= INT_MIN)) (PreH13 : (b < 17)) (PreH14 : (1 <= N)) (PreH15 : (N <= 100000)) (PreH16 : (1 <= v)) (PreH17 : (((2 * v) + 1) < (4 * N))) (PreH18 : ((0 : Int) <= b)) (PreH19 : (b <= 17)) (PreH20 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH21 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH22 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH23 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH24 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH25 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH26 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH27 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH28 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH29 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH30 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "b" ) )) # Int |-> (b))
@@ -217,7 +234,8 @@ forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_8 : Prop :=
+noncomputable def pull_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -259,7 +277,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) ”
 )
 
-noncomputable def pull_safety_wit_8_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_8_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -278,7 +297,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int)) <= INT_MAX) ”
 
-noncomputable def pull_safety_wit_8_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_8_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -297,7 +317,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
 |--
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) ”
 
-noncomputable def pull_safety_wit_9 : Prop :=
+noncomputable def pull_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -339,7 +360,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_9_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_9_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) pr1)
@@ -358,7 +380,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int))) <= INT_MAX) ”
 
-noncomputable def pull_safety_wit_9_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_9_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) pr1)
@@ -377,7 +400,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
 |--
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_10 : Prop :=
+noncomputable def pull_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v) < (68 * N))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH4 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH6 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH7 : ((0 : Int) <= (v * 2))) (PreH8 : ((v * 2) < (4 * N))) (PreH9 : ((0 : Int) <= ((v * 2) + 1))) (PreH10 : (((v * 2) + 1) < (4 * N))) (PreH11 : (N <= INT_MAX)) (PreH12 : (N >= INT_MIN)) (PreH13 : (b < 17)) (PreH14 : (1 <= N)) (PreH15 : (N <= 100000)) (PreH16 : (1 <= v)) (PreH17 : (((2 * v) + 1) < (4 * N))) (PreH18 : ((0 : Int) <= b)) (PreH19 : (b <= 17)) (PreH20 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH21 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH22 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH23 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH24 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH25 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH26 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH27 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH28 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH29 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH30 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "b" ) )) # Int |-> (b))
@@ -397,7 +421,8 @@ forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_11 : Prop :=
+noncomputable def pull_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v) < (68 * N))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH4 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH6 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH7 : ((0 : Int) <= (v * 2))) (PreH8 : ((v * 2) < (4 * N))) (PreH9 : ((0 : Int) <= ((v * 2) + 1))) (PreH10 : (((v * 2) + 1) < (4 * N))) (PreH11 : (N <= INT_MAX)) (PreH12 : (N >= INT_MIN)) (PreH13 : (b < 17)) (PreH14 : (1 <= N)) (PreH15 : (N <= 100000)) (PreH16 : (1 <= v)) (PreH17 : (((2 * v) + 1) < (4 * N))) (PreH18 : ((0 : Int) <= b)) (PreH19 : (b <= 17)) (PreH20 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH21 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH22 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH23 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH24 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH25 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH26 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH27 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH28 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH29 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH30 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) pr1)
@@ -417,7 +442,8 @@ forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_12 : Prop :=
+noncomputable def pull_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -437,7 +463,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_13 : Prop :=
+noncomputable def pull_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -457,7 +484,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pull_safety_wit_14 : Prop :=
+noncomputable def pull_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -477,7 +505,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_15 : Prop :=
+noncomputable def pull_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -497,7 +526,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_16 : Prop :=
+noncomputable def pull_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -539,7 +569,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) ”
 )
 
-noncomputable def pull_safety_wit_16_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_16_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -558,7 +589,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int)) <= INT_MAX) ”
 
-noncomputable def pull_safety_wit_16_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_16_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -577,7 +609,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) ”
 
-noncomputable def pull_safety_wit_17 : Prop :=
+noncomputable def pull_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -619,7 +652,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_17_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_17_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -638,7 +672,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int))) <= INT_MAX) ”
 
-noncomputable def pull_safety_wit_17_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_17_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -657,7 +692,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_18 : Prop :=
+noncomputable def pull_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -677,7 +713,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_19 : Prop :=
+noncomputable def pull_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -697,7 +734,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_20 : Prop :=
+noncomputable def pull_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -717,7 +755,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_21 : Prop :=
+noncomputable def pull_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -737,7 +776,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pull_safety_wit_22 : Prop :=
+noncomputable def pull_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -779,7 +819,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) ”
 )
 
-noncomputable def pull_safety_wit_22_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_22_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -798,7 +839,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int)) <= INT_MAX) ”
 
-noncomputable def pull_safety_wit_22_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_22_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -817,7 +859,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) ”
 
-noncomputable def pull_safety_wit_23 : Prop :=
+noncomputable def pull_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -859,7 +902,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_23_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_23_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -878,7 +922,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int))) <= INT_MAX) ”
 
-noncomputable def pull_safety_wit_23_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_23_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -897,7 +942,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((INT_MIN) <= ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_24 : Prop :=
+noncomputable def pull_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -917,7 +963,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_25 : Prop :=
+noncomputable def pull_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -937,7 +984,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_26 : Prop :=
+noncomputable def pull_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -957,7 +1005,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_27 : Prop :=
+noncomputable def pull_safety_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -977,7 +1026,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pull_safety_wit_28 : Prop :=
+noncomputable def pull_safety_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -997,7 +1047,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_29 : Prop :=
+noncomputable def pull_safety_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -1017,7 +1068,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_30 : Prop :=
+noncomputable def pull_safety_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -1037,7 +1089,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_31 : Prop :=
+noncomputable def pull_safety_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -1057,7 +1110,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_32 : Prop :=
+noncomputable def pull_safety_wit_32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -1099,7 +1153,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((-9223372036854775808) <= (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) ”
 )
 
-noncomputable def pull_safety_wit_32_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_32_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -1118,7 +1173,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_32_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_32_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -1137,7 +1193,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((-9223372036854775808) <= (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) ”
 
-noncomputable def pull_safety_wit_33 : Prop :=
+noncomputable def pull_safety_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -1179,7 +1236,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_33_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_33_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -1198,7 +1256,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_33_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_33_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -1217,7 +1276,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_34 : Prop :=
+noncomputable def pull_safety_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -1259,7 +1319,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_34_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_34_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1278,7 +1339,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_34_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_34_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1297,7 +1359,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_35 : Prop :=
+noncomputable def pull_safety_wit_35 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -1317,7 +1380,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_36 : Prop :=
+noncomputable def pull_safety_wit_36 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1337,7 +1401,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_37 : Prop :=
+noncomputable def pull_safety_wit_37 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1357,7 +1422,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_38 : Prop :=
+noncomputable def pull_safety_wit_38 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -1377,7 +1443,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_39 : Prop :=
+noncomputable def pull_safety_wit_39 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -1419,7 +1486,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((-9223372036854775808) <= (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) ”
 )
 
-noncomputable def pull_safety_wit_39_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_39_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -1438,7 +1506,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_39_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_39_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -1457,7 +1526,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((-9223372036854775808) <= (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) ”
 
-noncomputable def pull_safety_wit_40 : Prop :=
+noncomputable def pull_safety_wit_40 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -1499,7 +1569,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_40_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_40_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -1518,7 +1589,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_40_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_40_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -1537,7 +1609,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_41 : Prop :=
+noncomputable def pull_safety_wit_41 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -1579,7 +1652,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_41_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_41_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1598,7 +1672,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_41_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_41_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1617,7 +1692,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_42 : Prop :=
+noncomputable def pull_safety_wit_42 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -1637,7 +1713,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_43 : Prop :=
+noncomputable def pull_safety_wit_43 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1657,7 +1734,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_44 : Prop :=
+noncomputable def pull_safety_wit_44 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1677,7 +1755,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_45 : Prop :=
+noncomputable def pull_safety_wit_45 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -1697,7 +1776,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_46 : Prop :=
+noncomputable def pull_safety_wit_46 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -1739,7 +1819,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((-9223372036854775808) <= (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) ”
 )
 
-noncomputable def pull_safety_wit_46_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_46_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -1758,7 +1839,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_46_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_46_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -1777,7 +1859,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((-9223372036854775808) <= (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) ”
 
-noncomputable def pull_safety_wit_47 : Prop :=
+noncomputable def pull_safety_wit_47 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -1819,7 +1902,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_47_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_47_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -1838,7 +1922,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_47_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_47_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -1857,7 +1942,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_48 : Prop :=
+noncomputable def pull_safety_wit_48 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -1899,7 +1985,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_48_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_48_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1918,7 +2005,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_48_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_48_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1937,7 +2025,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
 |--
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_49 : Prop :=
+noncomputable def pull_safety_wit_49 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -1957,7 +2046,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_50 : Prop :=
+noncomputable def pull_safety_wit_50 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1977,7 +2067,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_51 : Prop :=
+noncomputable def pull_safety_wit_51 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -1997,7 +2088,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_52 : Prop :=
+noncomputable def pull_safety_wit_52 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -2017,7 +2109,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_53 : Prop :=
+noncomputable def pull_safety_wit_53 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -2059,7 +2152,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((-9223372036854775808) <= (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) ”
 )
 
-noncomputable def pull_safety_wit_53_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_53_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -2078,7 +2172,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int)))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_53_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_53_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -2097,7 +2192,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((-9223372036854775808) <= (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) ”
 
-noncomputable def pull_safety_wit_54 : Prop :=
+noncomputable def pull_safety_wit_54 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -2139,7 +2235,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_54_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_54_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -2158,7 +2255,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_54_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_54_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -2177,7 +2275,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_55 : Prop :=
+noncomputable def pull_safety_wit_55 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -2219,7 +2318,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int)))) ”
 )
 
-noncomputable def pull_safety_wit_55_split_goal_1 : Prop :=
+noncomputable def pull_safety_wit_55_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -2238,7 +2338,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ (((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def pull_safety_wit_55_split_goal_2 : Prop :=
+noncomputable def pull_safety_wit_55_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -2257,7 +2358,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
 |--
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int)))) ”
 
-noncomputable def pull_safety_wit_56 : Prop :=
+noncomputable def pull_safety_wit_56 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -2277,7 +2379,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_57 : Prop :=
+noncomputable def pull_safety_wit_57 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -2297,7 +2400,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_58 : Prop :=
+noncomputable def pull_safety_wit_58 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -2317,7 +2421,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_59 : Prop :=
+noncomputable def pull_safety_wit_59 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -2337,7 +2442,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def pull_safety_wit_60 : Prop :=
+noncomputable def pull_safety_wit_60 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
@@ -2355,7 +2461,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def pull_safety_wit_61 : Prop :=
+noncomputable def pull_safety_wit_61 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
@@ -2373,7 +2480,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pull_safety_wit_62 : Prop :=
+noncomputable def pull_safety_wit_62 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
@@ -2391,7 +2499,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def pull_safety_wit_63 : Prop :=
+noncomputable def pull_safety_wit_63 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
@@ -2409,7 +2518,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pull_safety_wit_64 : Prop :=
+noncomputable def pull_safety_wit_64 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
@@ -2427,7 +2537,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def pull_safety_wit_65 : Prop :=
+noncomputable def pull_safety_wit_65 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
@@ -2445,7 +2556,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pull_safety_wit_66 : Prop :=
+noncomputable def pull_safety_wit_66 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
@@ -2463,7 +2575,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def pull_safety_wit_67 : Prop :=
+noncomputable def pull_safety_wit_67 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
@@ -2481,7 +2594,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pull_entail_wit_1 : Prop :=
+noncomputable def pull_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (((2 * v) + 1) < (4 * N))) (PreH5 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH6 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH7 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH8 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH9 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH10 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH11 : (P073NodePrefix N (2 * v) 17 xs pr su ct)) (PreH12 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr su ct)) (PreH13 : (P073BufferBounds N pr su ct ln)) ,
@@ -2533,17 +2647,20 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : ((
   &&  emp
 )
 
-noncomputable def pull_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def pull_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (((2 * v) + 1) < (4 * N))) (PreH5 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH6 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH7 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH8 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH9 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH10 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH11 : (P073NodePrefix N (2 * v) 17 xs pr su ct)) (PreH12 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr su ct)) (PreH13 : (P073BufferBounds N pr su ct ln)) ,
   (P073NodeFrame N v (0 : Int) pr su ct pr su ct)
 
-noncomputable def pull_entail_wit_1_split_goal_2 : Prop :=
+noncomputable def pull_entail_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (((2 * v) + 1) < (4 * N))) (PreH5 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH6 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH7 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH8 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH9 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH10 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH11 : (P073NodePrefix N (2 * v) 17 xs pr su ct)) (PreH12 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr su ct)) (PreH13 : (P073BufferBounds N pr su ct ln)) ,
   (P073NodePrefix N v (0 : Int) (xs ++ ys) pr su ct)
 
-noncomputable def pull_entail_wit_2 : Prop :=
+noncomputable def pull_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (((2 * v) + 1) < (4 * N))) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b <= 17)) (PreH8 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH9 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH10 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH11 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH12 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH13 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH14 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH15 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH16 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH17 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH18 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -2616,22 +2733,26 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (b <= INT_MAX)) (PreH3 : (v <= INT_MAX)
   &&  emp
 )
 
-noncomputable def pull_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def pull_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (b <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((v * 2) <= INT_MAX)) (PreH5 : (((v * 2) + 1) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (b >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((v * 2) >= INT_MIN)) (PreH10 : (((v * 2) + 1) >= INT_MIN)) (PreH11 : (b < 17)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (((2 * v) + 1) < (4 * N))) (PreH16 : ((0 : Int) <= b)) (PreH17 : (b <= 17)) (PreH18 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH19 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH20 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH21 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH22 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH23 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH24 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH25 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH26 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH27 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH28 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))
 
-noncomputable def pull_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def pull_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (b <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((v * 2) <= INT_MAX)) (PreH5 : (((v * 2) + 1) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (b >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((v * 2) >= INT_MIN)) (PreH10 : (((v * 2) + 1) >= INT_MIN)) (PreH11 : (b < 17)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (((2 * v) + 1) < (4 * N))) (PreH16 : ((0 : Int) <= b)) (PreH17 : (b <= 17)) (PreH18 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH19 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH20 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH21 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH22 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH23 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH24 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH25 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH26 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH27 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH28 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((((b * 4) * N) + (v * 2)) < (68 * N))
 
-noncomputable def pull_entail_wit_2_split_goal_3 : Prop :=
+noncomputable def pull_entail_wit_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (b <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((v * 2) <= INT_MAX)) (PreH5 : (((v * 2) + 1) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (b >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((v * 2) >= INT_MIN)) (PreH10 : (((v * 2) + 1) >= INT_MIN)) (PreH11 : (b < 17)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (((2 * v) + 1) < (4 * N))) (PreH16 : ((0 : Int) <= b)) (PreH17 : (b <= 17)) (PreH18 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH19 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH20 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH21 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH22 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH23 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH24 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH25 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH26 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH27 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH28 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((((b * 4) * N) + v) < (68 * N))
 
-noncomputable def pull_entail_wit_3_1 : Prop :=
+noncomputable def pull_entail_wit_3_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -2686,32 +2807,38 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   &&  emp
 )
 
-noncomputable def pull_entail_wit_3_1_split_goal_1 : Prop :=
+noncomputable def pull_entail_wit_3_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073BufferBounds N ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)) ln)
 
-noncomputable def pull_entail_wit_3_1_split_goal_2 : Prop :=
+noncomputable def pull_entail_wit_3_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodeFrame N v (b + 1) pr su ct ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_1_split_goal_3 : Prop :=
+noncomputable def pull_entail_wit_3_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N v (b + 1) (xs ++ ys) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_1_split_goal_4 : Prop :=
+noncomputable def pull_entail_wit_3_1_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N ((2 * v) + 1) 17 ys ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_1_split_goal_5 : Prop :=
+noncomputable def pull_entail_wit_3_1_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N (2 * v) 17 xs ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_2 : Prop :=
+noncomputable def pull_entail_wit_3_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -2766,32 +2893,38 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   &&  emp
 )
 
-noncomputable def pull_entail_wit_3_2_split_goal_1 : Prop :=
+noncomputable def pull_entail_wit_3_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073BufferBounds N ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)) ln)
 
-noncomputable def pull_entail_wit_3_2_split_goal_2 : Prop :=
+noncomputable def pull_entail_wit_3_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodeFrame N v (b + 1) pr su ct ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_2_split_goal_3 : Prop :=
+noncomputable def pull_entail_wit_3_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N v (b + 1) (xs ++ ys) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_2_split_goal_4 : Prop :=
+noncomputable def pull_entail_wit_3_2_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N ((2 * v) + 1) 17 ys ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_2_split_goal_5 : Prop :=
+noncomputable def pull_entail_wit_3_2_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N (2 * v) 17 xs ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_3 : Prop :=
+noncomputable def pull_entail_wit_3_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -2846,32 +2979,38 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   &&  emp
 )
 
-noncomputable def pull_entail_wit_3_3_split_goal_1 : Prop :=
+noncomputable def pull_entail_wit_3_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073BufferBounds N ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)) ln)
 
-noncomputable def pull_entail_wit_3_3_split_goal_2 : Prop :=
+noncomputable def pull_entail_wit_3_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodeFrame N v (b + 1) pr su ct ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_3_split_goal_3 : Prop :=
+noncomputable def pull_entail_wit_3_3_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N v (b + 1) (xs ++ ys) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_3_split_goal_4 : Prop :=
+noncomputable def pull_entail_wit_3_3_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N ((2 * v) + 1) 17 ys ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_3_split_goal_5 : Prop :=
+noncomputable def pull_entail_wit_3_3_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N (2 * v) 17 xs ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_4 : Prop :=
+noncomputable def pull_entail_wit_3_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -2926,32 +3065,38 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   &&  emp
 )
 
-noncomputable def pull_entail_wit_3_4_split_goal_1 : Prop :=
+noncomputable def pull_entail_wit_3_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073BufferBounds N ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)) ln)
 
-noncomputable def pull_entail_wit_3_4_split_goal_2 : Prop :=
+noncomputable def pull_entail_wit_3_4_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodeFrame N v (b + 1) pr su ct ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_4_split_goal_3 : Prop :=
+noncomputable def pull_entail_wit_3_4_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N v (b + 1) (xs ++ ys) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_4_split_goal_4 : Prop :=
+noncomputable def pull_entail_wit_3_4_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N ((2 * v) + 1) 17 ys ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_entail_wit_3_4_split_goal_5 : Prop :=
+noncomputable def pull_entail_wit_3_4_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N (2 * v) 17 xs ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((((Znth (((b * 4) * N) + (v * 2)) ct1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) ct1 (0 : Int))) + ((Znth (((b * 4) * N) + (v * 2)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)) (0 : Int)) * (Znth (((b * 4) * N) + ((v * 2) + 1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)) (0 : Int))))) (ct1)))
 
-noncomputable def pull_return_wit_1 : Prop :=
+noncomputable def pull_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (((2 * v) + 1) < (4 * N))) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b <= 17)) (PreH8 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH9 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH10 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH11 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH12 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH13 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH14 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH15 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH16 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH17 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH18 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -2989,17 +3134,20 @@ forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (
   &&  emp
 )
 
-noncomputable def pull_return_wit_1_split_goal_1 : Prop :=
+noncomputable def pull_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (((2 * v) + 1) < (4 * N))) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b <= 17)) (PreH8 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH9 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH10 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH11 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH12 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH13 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH14 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH15 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH16 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH17 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH18 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodeFrame N v 17 pr su ct pr1 su1 ct1)
 
-noncomputable def pull_return_wit_1_split_goal_2 : Prop :=
+noncomputable def pull_return_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (((2 * v) + 1) < (4 * N))) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b <= 17)) (PreH8 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH9 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH10 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH11 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH12 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH13 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH14 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH15 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH16 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH17 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH18 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N v 17 (xs ++ ys) pr1 su1 ct1)
 
-noncomputable def pull_partial_solve_wit_1 : Prop :=
+noncomputable def pull_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v) < (68 * N))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH4 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH6 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH7 : ((0 : Int) <= (v * 2))) (PreH8 : ((v * 2) < (4 * N))) (PreH9 : ((0 : Int) <= ((v * 2) + 1))) (PreH10 : (((v * 2) + 1) < (4 * N))) (PreH11 : (N <= INT_MAX)) (PreH12 : (N >= INT_MIN)) (PreH13 : (b < 17)) (PreH14 : (1 <= N)) (PreH15 : (N <= 100000)) (PreH16 : (1 <= v)) (PreH17 : (((2 * v) + 1) < (4 * N))) (PreH18 : ((0 : Int) <= b)) (PreH19 : (b <= 17)) (PreH20 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH21 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH22 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH23 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH24 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH25 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH26 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH27 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH28 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH29 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH30 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -3053,7 +3201,8 @@ forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v
   ** (int64Array.full CP (68 * N) ct1)
   ** (intArray.full LP (4 * N) ln)
 
-noncomputable def pull_partial_solve_wit_2 : Prop :=
+noncomputable def pull_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v) < (68 * N))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH4 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH6 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH7 : ((0 : Int) <= (v * 2))) (PreH8 : ((v * 2) < (4 * N))) (PreH9 : ((0 : Int) <= ((v * 2) + 1))) (PreH10 : (((v * 2) + 1) < (4 * N))) (PreH11 : (N <= INT_MAX)) (PreH12 : (N >= INT_MIN)) (PreH13 : (b < 17)) (PreH14 : (1 <= N)) (PreH15 : (N <= 100000)) (PreH16 : (1 <= v)) (PreH17 : (((2 * v) + 1) < (4 * N))) (PreH18 : ((0 : Int) <= b)) (PreH19 : (b <= 17)) (PreH20 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH21 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH22 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH23 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH24 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH25 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH26 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH27 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH28 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH29 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH30 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) pr1)
@@ -3107,7 +3256,8 @@ forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v
   ** (int64Array.full CP (68 * N) ct1)
   ** (intArray.full LP (4 * N) ln)
 
-noncomputable def pull_partial_solve_wit_3 : Prop :=
+noncomputable def pull_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v) < (68 * N))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH4 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH6 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH7 : ((0 : Int) <= (v * 2))) (PreH8 : ((v * 2) < (4 * N))) (PreH9 : ((0 : Int) <= ((v * 2) + 1))) (PreH10 : (((v * 2) + 1) < (4 * N))) (PreH11 : (N <= INT_MAX)) (PreH12 : (N >= INT_MIN)) (PreH13 : (b < 17)) (PreH14 : (1 <= N)) (PreH15 : (N <= 100000)) (PreH16 : (1 <= v)) (PreH17 : (((2 * v) + 1) < (4 * N))) (PreH18 : ((0 : Int) <= b)) (PreH19 : (b <= 17)) (PreH20 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH21 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH22 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH23 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH24 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH25 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH26 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH27 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH28 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH29 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH30 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) pr1)
@@ -3161,7 +3311,8 @@ forall (PreH1 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH2 : ((((b * 4) * N) + v
   ** (intArray.full SP (68 * N) su1)
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_4 : Prop :=
+noncomputable def pull_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -3216,7 +3367,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   ** (intArray.full SP (68 * N) su1)
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_5 : Prop :=
+noncomputable def pull_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) pr1)
@@ -3271,7 +3423,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   ** (intArray.full SP (68 * N) su1)
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_6 : Prop :=
+noncomputable def pull_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -3326,7 +3479,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
   ** (intArray.full SP (68 * N) su1)
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_7 : Prop :=
+noncomputable def pull_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -3381,7 +3535,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_8 : Prop :=
+noncomputable def pull_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -3436,7 +3591,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_9 : Prop :=
+noncomputable def pull_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -3491,7 +3647,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) 
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_10 : Prop :=
+noncomputable def pull_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -3547,7 +3704,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_11 : Prop :=
+noncomputable def pull_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -3603,7 +3761,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_12 : Prop :=
+noncomputable def pull_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -3659,7 +3818,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_13 : Prop :=
+noncomputable def pull_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -3714,7 +3874,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_14 : Prop :=
+noncomputable def pull_partial_solve_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -3769,7 +3930,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_15 : Prop :=
+noncomputable def pull_partial_solve_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH2 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH3 : ((((b * 4) * N) + v) < (68 * N))) (PreH4 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH5 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH6 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH7 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH8 : ((0 : Int) <= (v * 2))) (PreH9 : ((v * 2) < (4 * N))) (PreH10 : ((0 : Int) <= ((v * 2) + 1))) (PreH11 : (((v * 2) + 1) < (4 * N))) (PreH12 : (N <= INT_MAX)) (PreH13 : (N >= INT_MIN)) (PreH14 : (b < 17)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (((2 * v) + 1) < (4 * N))) (PreH19 : ((0 : Int) <= b)) (PreH20 : (b <= 17)) (PreH21 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH22 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH23 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH24 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH25 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH26 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH27 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH28 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH29 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH30 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH31 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -3824,7 +3986,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_16 : Prop :=
+noncomputable def pull_partial_solve_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -3880,7 +4043,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_17 : Prop :=
+noncomputable def pull_partial_solve_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) su1)
@@ -3936,7 +4100,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_18 : Prop :=
+noncomputable def pull_partial_solve_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full LP (4 * N) ln)
@@ -3992,7 +4157,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (int64Array.full CP (68 * N) ct1)
 
-noncomputable def pull_partial_solve_wit_19 : Prop :=
+noncomputable def pull_partial_solve_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -4048,7 +4214,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_20 : Prop :=
+noncomputable def pull_partial_solve_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -4104,7 +4271,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_21 : Prop :=
+noncomputable def pull_partial_solve_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -4160,7 +4328,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_22 : Prop :=
+noncomputable def pull_partial_solve_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -4216,7 +4385,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_23 : Prop :=
+noncomputable def pull_partial_solve_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -4272,7 +4442,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_24 : Prop :=
+noncomputable def pull_partial_solve_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -4328,7 +4499,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_25 : Prop :=
+noncomputable def pull_partial_solve_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -4384,7 +4556,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_26 : Prop :=
+noncomputable def pull_partial_solve_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -4440,7 +4613,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_27 : Prop :=
+noncomputable def pull_partial_solve_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -4496,7 +4670,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_28 : Prop :=
+noncomputable def pull_partial_solve_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) = (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (Znth (((b * 4) * N) + ((v * 2) + 1)) pr1 (0 : Int)))) (pr1)))
@@ -4552,7 +4727,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_29 : Prop :=
+noncomputable def pull_partial_solve_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -4608,7 +4784,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_30 : Prop :=
+noncomputable def pull_partial_solve_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -4664,7 +4841,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_31 : Prop :=
+noncomputable def pull_partial_solve_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -4720,7 +4898,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_32 : Prop :=
+noncomputable def pull_partial_solve_wit_32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (Znth (((b * 4) * N) + (v * 2)) su1 (0 : Int)))) (su1)))
@@ -4776,7 +4955,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_33 : Prop :=
+noncomputable def pull_partial_solve_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -4832,7 +5012,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) = (Znth ((
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_34 : Prop :=
+noncomputable def pull_partial_solve_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -4888,7 +5069,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_35 : Prop :=
+noncomputable def pull_partial_solve_wit_35 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -4944,7 +5126,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_36 : Prop :=
+noncomputable def pull_partial_solve_wit_36 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ct1)
@@ -5000,7 +5183,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_37 : Prop :=
+noncomputable def pull_partial_solve_wit_37 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) + (0 : Int))) (su1)))
@@ -5056,7 +5240,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def pull_partial_solve_wit_38 : Prop :=
+noncomputable def pull_partial_solve_wit_38 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (xs : (List Int)) (ys : (List Int)) (v : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth ((v * 2) + 1) ln (0 : Int)))) (PreH2 : ((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) ≠ (Znth (v * 2) ln (0 : Int)))) (PreH3 : ((0 : Int) <= (((b * 4) * N) + v))) (PreH4 : ((((b * 4) * N) + v) < (68 * N))) (PreH5 : ((0 : Int) <= (((b * 4) * N) + (v * 2)))) (PreH6 : ((((b * 4) * N) + (v * 2)) < (68 * N))) (PreH7 : ((0 : Int) <= (((b * 4) * N) + ((v * 2) + 1)))) (PreH8 : ((((b * 4) * N) + ((v * 2) + 1)) < (68 * N))) (PreH9 : ((0 : Int) <= (v * 2))) (PreH10 : ((v * 2) < (4 * N))) (PreH11 : ((0 : Int) <= ((v * 2) + 1))) (PreH12 : (((v * 2) + 1) < (4 * N))) (PreH13 : (N <= INT_MAX)) (PreH14 : (N >= INT_MIN)) (PreH15 : (b < 17)) (PreH16 : (1 <= N)) (PreH17 : (N <= 100000)) (PreH18 : (1 <= v)) (PreH19 : (((2 * v) + 1) < (4 * N))) (PreH20 : ((0 : Int) <= b)) (PreH21 : (b <= 17)) (PreH22 : ((0 : Int) < ((@Zlength Int) (xs)))) (PreH23 : ((0 : Int) < ((@Zlength Int) (ys)))) (PreH24 : ((((@Zlength Int) (xs)) + ((@Zlength Int) (ys))) <= N)) (PreH25 : (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (xs)) + ((@Zlength Int) (ys))))) (PreH26 : (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (xs)))) (PreH27 : (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (ys)))) (PreH28 : (P073NodePrefix N (2 * v) 17 xs pr1 su1 ct1)) (PreH29 : (P073NodePrefix N ((2 * v) + 1) 17 ys pr1 su1 ct1)) (PreH30 : (P073NodePrefix N v b (xs ++ ys) pr1 su1 ct1)) (PreH31 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH32 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (((Znth (((b * 4) * N) + (v * 2)) pr1 (0 : Int)) + (0 : Int))) (pr1)))
@@ -5112,7 +5297,8 @@ forall (PreH1 : ((Znth (((b * 4) * N) + ((v * 2) + 1)) su1 (0 : Int)) ≠ (Znth 
   ** ((( &( "cnt" ) )) # Ptr |-> (CP))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
-noncomputable def build_safety_wit_1 : Prop :=
+noncomputable def build_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v < (4 * N))) (PreH5 : ((0 : Int) <= l)) (PreH6 : (l < r)) (PreH7 : (r <= N)) (PreH8 : (((@Zlength Int) (xs)) = N)) (PreH9 : (((@Zlength Int) (ln)) = (4 * N))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH11 : (P073Layout N v l r)) (PreH12 : (P073ZeroTree N v l r pr su ct ln)) (PreH13 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "v" ) )) # Int |-> (v))
@@ -5133,7 +5319,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v
   “ ((r - l) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r - l)) ”
 
-noncomputable def build_safety_wit_2 : Prop :=
+noncomputable def build_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v < (4 * N))) (PreH5 : ((0 : Int) <= l)) (PreH6 : (l < r)) (PreH7 : (r <= N)) (PreH8 : (((@Zlength Int) (xs)) = N)) (PreH9 : (((@Zlength Int) (ln)) = (4 * N))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH11 : (P073Layout N v l r)) (PreH12 : (P073ZeroTree N v l r pr su ct ln)) (PreH13 : (P073BufferBounds N pr su ct ln)) ,
   (intArray.full LP (4 * N) ((@replace_Znth Int) (v) ((r - l)) (ln)))
@@ -5154,7 +5341,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v
   “ ((r - l) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r - l)) ”
 
-noncomputable def build_safety_wit_3 : Prop :=
+noncomputable def build_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v < (4 * N))) (PreH5 : ((0 : Int) <= l)) (PreH6 : (l < r)) (PreH7 : (r <= N)) (PreH8 : (((@Zlength Int) (xs)) = N)) (PreH9 : (((@Zlength Int) (ln)) = (4 * N))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH11 : (P073Layout N v l r)) (PreH12 : (P073ZeroTree N v l r pr su ct ln)) (PreH13 : (P073BufferBounds N pr su ct ln)) ,
   (intArray.full LP (4 * N) ((@replace_Znth Int) (v) ((r - l)) (ln)))
@@ -5175,7 +5363,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_4 : Prop :=
+noncomputable def build_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -5197,7 +5386,8 @@ forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def build_safety_wit_5 : Prop :=
+noncomputable def build_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v < (4 * N))) (PreH5 : ((0 : Int) <= l)) (PreH6 : (r = (l + 1))) (PreH7 : (r <= N)) (PreH8 : ((0 : Int) <= b)) (PreH9 : (b <= 17)) (PreH10 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH11 : (((@Zlength Int) (xs)) = N)) (PreH12 : (((@Zlength Int) (ln)) = (4 * N))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH14 : (P073Layout N v l r)) (PreH15 : (P073ZeroTree N v l r pr su ct ln)) (PreH16 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH17 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH18 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) ,
   ((( &( "v" ) )) # Int |-> (v))
@@ -5219,7 +5409,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v
   “ (17 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 17) ”
 
-noncomputable def build_safety_wit_6 : Prop :=
+noncomputable def build_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) ,
   (intArray.full a N xs)
@@ -5242,7 +5433,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (b <= 31) ” &&
   “ ((0 : Int) <= b) ”
 
-noncomputable def build_safety_wit_7 : Prop :=
+noncomputable def build_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) ,
   (intArray.full a N xs)
@@ -5264,7 +5456,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_8 : Prop :=
+noncomputable def build_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (intArray.full a N xs)
@@ -5286,7 +5479,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def build_safety_wit_9 : Prop :=
+noncomputable def build_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (intArray.full a N xs)
@@ -5308,7 +5502,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_10 : Prop :=
+noncomputable def build_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (ct1)))
@@ -5330,7 +5525,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def build_safety_wit_11 : Prop :=
+noncomputable def build_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (ct1)))
@@ -5352,7 +5548,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_12 : Prop :=
+noncomputable def build_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (su1)))
@@ -5374,7 +5571,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def build_safety_wit_13 : Prop :=
+noncomputable def build_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (su1)))
@@ -5396,7 +5594,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_14 : Prop :=
+noncomputable def build_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (pr1)))
@@ -5418,7 +5617,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def build_safety_wit_15 : Prop :=
+noncomputable def build_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (pr1)))
@@ -5440,7 +5640,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_16 : Prop :=
+noncomputable def build_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) = (0 : Int))) ,
   (intArray.full a N xs)
@@ -5462,7 +5663,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def build_safety_wit_17 : Prop :=
+noncomputable def build_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) = (0 : Int))) ,
   (intArray.full a N xs)
@@ -5484,7 +5686,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_safety_wit_18 : Prop :=
+noncomputable def build_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |->_)
@@ -5506,7 +5709,8 @@ forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (Pre
   “ (((l + r) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def build_safety_wit_19 : Prop :=
+noncomputable def build_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |->_)
@@ -5528,7 +5732,8 @@ forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (Pre
   “ ((l + r) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (l + r)) ”
 
-noncomputable def build_safety_wit_20 : Prop :=
+noncomputable def build_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |->_)
@@ -5550,7 +5755,8 @@ forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (Pre
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def build_safety_wit_21 : Prop :=
+noncomputable def build_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -5572,7 +5778,8 @@ forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (Pre
   “ ((v * 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v * 2)) ”
 
-noncomputable def build_safety_wit_22 : Prop :=
+noncomputable def build_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -5594,7 +5801,8 @@ forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (Pre
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def build_safety_wit_23 : Prop :=
+noncomputable def build_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH2 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH4 : ((r - l) ≠ 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N))) (PreH9 : ((0 : Int) <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -5616,7 +5824,8 @@ forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (P
   “ (((v * 2) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((v * 2) + 1)) ”
 
-noncomputable def build_safety_wit_24 : Prop :=
+noncomputable def build_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH2 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH4 : ((r - l) ≠ 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N))) (PreH9 : ((0 : Int) <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -5638,7 +5847,8 @@ forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (P
   “ ((v * 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v * 2)) ”
 
-noncomputable def build_safety_wit_25 : Prop :=
+noncomputable def build_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH2 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH4 : ((r - l) ≠ 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N))) (PreH9 : ((0 : Int) <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -5660,7 +5870,8 @@ forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (P
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def build_safety_wit_26 : Prop :=
+noncomputable def build_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH2 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH4 : ((r - l) ≠ 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N))) (PreH9 : ((0 : Int) <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -5682,7 +5893,8 @@ forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (P
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def build_entail_wit_1 : Prop :=
+noncomputable def build_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
@@ -5738,22 +5950,26 @@ forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4
   &&  emp
 )
 
-noncomputable def build_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def build_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) ,
 forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   (P073BufferBounds N pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)))
 
-noncomputable def build_entail_wit_1_split_goal_2 : Prop :=
+noncomputable def build_entail_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) ,
 forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   (P073NodeFrame N v (0 : Int) pr su ct pr su ct)
 
-noncomputable def build_entail_wit_1_split_goal_3 : Prop :=
+noncomputable def build_entail_wit_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) ,
 forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   (P073NodePrefix N v (0 : Int) ((@sublist Int) (l) (r) (xs)) pr su ct)
 
-noncomputable def build_entail_wit_2_1 : Prop :=
+noncomputable def build_entail_wit_2_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
@@ -5810,27 +6026,32 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   &&  emp
 )
 
-noncomputable def build_entail_wit_2_1_split_goal_1 : Prop :=
+noncomputable def build_entail_wit_2_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (P073BufferBounds N ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (ct1)) ((@replace_Znth Int) (v) (((l + 1) - l)) (ln)))
 
-noncomputable def build_entail_wit_2_1_split_goal_2 : Prop :=
+noncomputable def build_entail_wit_2_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (P073NodeFrame N v (b + 1) pr su ct ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (ct1)))
 
-noncomputable def build_entail_wit_2_1_split_goal_3 : Prop :=
+noncomputable def build_entail_wit_2_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (P073NodePrefix N v (b + 1) ((@sublist Int) (l) ((l + 1)) (xs)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (ct1)))
 
-noncomputable def build_entail_wit_2_1_split_goal_4 : Prop :=
+noncomputable def build_entail_wit_2_1_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (((b + 1) < 17) -> (((0 : Int) <= ((((b + 1) * 4) * N) + v)) ∧ (((((b + 1) * 4) * N) + v) < (68 * N))))
 
-noncomputable def build_entail_wit_2_2 : Prop :=
+noncomputable def build_entail_wit_2_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) = (0 : Int))) ,
@@ -5886,22 +6107,26 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   &&  emp
 )
 
-noncomputable def build_entail_wit_2_2_split_goal_1 : Prop :=
+noncomputable def build_entail_wit_2_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) = (0 : Int))) ,
   (P073NodeFrame N v (b + 1) pr su ct pr1 su1 ct1)
 
-noncomputable def build_entail_wit_2_2_split_goal_2 : Prop :=
+noncomputable def build_entail_wit_2_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) = (0 : Int))) ,
   (P073NodePrefix N v (b + 1) ((@sublist Int) (l) ((l + 1)) (xs)) pr1 su1 ct1)
 
-noncomputable def build_entail_wit_2_2_split_goal_3 : Prop :=
+noncomputable def build_entail_wit_2_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) = (0 : Int))) ,
   (((b + 1) < 17) -> (((0 : Int) <= ((((b + 1) * 4) * N) + v)) ∧ (((((b + 1) * 4) * N) + v) < (68 * N))))
 
-noncomputable def build_return_wit_1 : Prop :=
+noncomputable def build_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) ,
@@ -5941,17 +6166,20 @@ forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (
   &&  emp
 )
 
-noncomputable def build_return_wit_1_split_goal_1 : Prop :=
+noncomputable def build_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) ,
   (P073OutsideTree N v l (l + 1) pr su ct ln pr1 su1 ct1 ((@replace_Znth Int) (v) (((l + 1) - l)) (ln)))
 
-noncomputable def build_return_wit_1_split_goal_2 : Prop :=
+noncomputable def build_return_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) ,
   (P073Tree N v l (l + 1) xs pr1 su1 ct1 ((@replace_Znth Int) (v) (((l + 1) - l)) (ln)))
 
-noncomputable def build_return_wit_2 : Prop :=
+noncomputable def build_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) (pr1_3 : (List Int)) (su1_3 : (List Int)) (ct1_3 : (List Int)) ,
 forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2)) (xs)) ++ ((@sublist Int) ((Z.quot (l + r) 2)) (r) (xs))) pr1_3 su1_3 ct1_3)) (PreH2 : (P073NodeFrame N v 17 pr1_2 su1_2 ct1_2 pr1_3 su1_3 ct1_3)) (PreH3 : (P073BufferBounds N pr1_3 su1_3 ct1_3 ln1_2)) (PreH4 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH5 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH6 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH7 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH8 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH9 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH10 : ((r - l) ≠ 1)) (PreH11 : (1 <= N)) (PreH12 : (N <= 100000)) (PreH13 : (1 <= v)) (PreH14 : (v < (4 * N))) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l < r)) (PreH17 : (r <= N)) (PreH18 : (((@Zlength Int) (xs)) = N)) (PreH19 : (((@Zlength Int) (ln)) = (4 * N))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH21 : (P073Layout N v l r)) (PreH22 : (P073ZeroTree N v l r pr su ct ln)) (PreH23 : (P073BufferBounds N pr su ct ln)) ,
@@ -5991,17 +6219,20 @@ forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2))
   &&  emp
 )
 
-noncomputable def build_return_wit_2_split_goal_1 : Prop :=
+noncomputable def build_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) (pr1_3 : (List Int)) (su1_3 : (List Int)) (ct1_3 : (List Int)) ,
 forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2)) (xs)) ++ ((@sublist Int) ((Z.quot (l + r) 2)) (r) (xs))) pr1_3 su1_3 ct1_3)) (PreH2 : (P073NodeFrame N v 17 pr1_2 su1_2 ct1_2 pr1_3 su1_3 ct1_3)) (PreH3 : (P073BufferBounds N pr1_3 su1_3 ct1_3 ln1_2)) (PreH4 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH5 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH6 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH7 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH8 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH9 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH10 : ((r - l) ≠ 1)) (PreH11 : (1 <= N)) (PreH12 : (N <= 100000)) (PreH13 : (1 <= v)) (PreH14 : (v < (4 * N))) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l < r)) (PreH17 : (r <= N)) (PreH18 : (((@Zlength Int) (xs)) = N)) (PreH19 : (((@Zlength Int) (ln)) = (4 * N))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH21 : (P073Layout N v l r)) (PreH22 : (P073ZeroTree N v l r pr su ct ln)) (PreH23 : (P073BufferBounds N pr su ct ln)) ,
   (P073OutsideTree N v l r pr su ct ln pr1_3 su1_3 ct1_3 ln1_2)
 
-noncomputable def build_return_wit_2_split_goal_2 : Prop :=
+noncomputable def build_return_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) (pr1_3 : (List Int)) (su1_3 : (List Int)) (ct1_3 : (List Int)) ,
 forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2)) (xs)) ++ ((@sublist Int) ((Z.quot (l + r) 2)) (r) (xs))) pr1_3 su1_3 ct1_3)) (PreH2 : (P073NodeFrame N v 17 pr1_2 su1_2 ct1_2 pr1_3 su1_3 ct1_3)) (PreH3 : (P073BufferBounds N pr1_3 su1_3 ct1_3 ln1_2)) (PreH4 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH5 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH6 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH7 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH8 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH9 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH10 : ((r - l) ≠ 1)) (PreH11 : (1 <= N)) (PreH12 : (N <= 100000)) (PreH13 : (1 <= v)) (PreH14 : (v < (4 * N))) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l < r)) (PreH17 : (r <= N)) (PreH18 : (((@Zlength Int) (xs)) = N)) (PreH19 : (((@Zlength Int) (ln)) = (4 * N))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH21 : (P073Layout N v l r)) (PreH22 : (P073ZeroTree N v l r pr su ct ln)) (PreH23 : (P073BufferBounds N pr su ct ln)) ,
   (P073Tree N v l r xs pr1_3 su1_3 ct1_3 ln1_2)
 
-noncomputable def build_partial_solve_wit_1 : Prop :=
+noncomputable def build_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v < (4 * N))) (PreH5 : ((0 : Int) <= l)) (PreH6 : (l < r)) (PreH7 : (r <= N)) (PreH8 : (((@Zlength Int) (xs)) = N)) (PreH9 : (((@Zlength Int) (ln)) = (4 * N))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH11 : (P073Layout N v l r)) (PreH12 : (P073ZeroTree N v l r pr su ct ln)) (PreH13 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6040,7 +6271,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v
   ** (intArray.full SP (68 * N) su)
   ** (int64Array.full CP (68 * N) ct)
 
-noncomputable def build_partial_solve_wit_2 : Prop :=
+noncomputable def build_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6085,7 +6317,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   ** (int64Array.full CP (68 * N) ct1)
   ** (intArray.full LP (4 * N) ((@replace_Znth Int) (v) ((r - l)) (ln)))
 
-noncomputable def build_partial_solve_wit_3 : Prop :=
+noncomputable def build_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (intArray.full a N xs)
@@ -6131,7 +6364,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   ** (intArray.full SP (68 * N) su1)
   ** (intArray.full LP (4 * N) ((@replace_Znth Int) (v) ((r - l)) (ln)))
 
-noncomputable def build_partial_solve_wit_4 : Prop :=
+noncomputable def build_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (ct1)))
@@ -6177,7 +6411,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   ** (intArray.full PP (68 * N) pr1)
   ** (intArray.full LP (4 * N) ((@replace_Znth Int) (v) ((r - l)) (ln)))
 
-noncomputable def build_partial_solve_wit_5 : Prop :=
+noncomputable def build_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (xs)) pr1 su1 ct1)) (PreH18 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH19 : (P073BufferBounds N pr1 su1 ct1 ((@replace_Znth Int) (v) ((r - l)) (ln)))) (PreH20 : ((Z.land (Z.shiftr (Znth l xs (0 : Int)) b) 1) ≠ (0 : Int))) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) (1) (su1)))
@@ -6223,7 +6458,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (intArray.full LP (4 * N) ((@replace_Znth Int) (v) ((r - l)) (ln)))
 
-noncomputable def build_partial_solve_wit_6_pure : Prop :=
+noncomputable def build_partial_solve_wit_6_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
@@ -6279,7 +6515,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)
   “ (P073BufferBounds N pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln))) ”
 )
 
-noncomputable def build_partial_solve_wit_6_pure_split_goal_1 : Prop :=
+noncomputable def build_partial_solve_wit_6_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (r >= INT_MIN)) (PreH8 : (l >= INT_MIN)) (PreH9 : (v >= INT_MIN)) (PreH10 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH11 : ((r - l) ≠ 1)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (v < (4 * N))) (PreH16 : ((0 : Int) <= l)) (PreH17 : (l < r)) (PreH18 : (r <= N)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : (((@Zlength Int) (ln)) = (4 * N))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH22 : (P073Layout N v l r)) (PreH23 : (P073ZeroTree N v l r pr su ct ln)) (PreH24 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -6300,7 +6537,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)
 |--
   “ ((v * 2) < (4 * N)) ”
 
-noncomputable def build_partial_solve_wit_6_pure_split_goal_2 : Prop :=
+noncomputable def build_partial_solve_wit_6_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (r >= INT_MIN)) (PreH8 : (l >= INT_MIN)) (PreH9 : (v >= INT_MIN)) (PreH10 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH11 : ((r - l) ≠ 1)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (v < (4 * N))) (PreH16 : ((0 : Int) <= l)) (PreH17 : (l < r)) (PreH18 : (r <= N)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : (((@Zlength Int) (ln)) = (4 * N))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH22 : (P073Layout N v l r)) (PreH23 : (P073ZeroTree N v l r pr su ct ln)) (PreH24 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -6321,7 +6559,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)
 |--
   “ (l < (Z.quot (l + r) 2)) ”
 
-noncomputable def build_partial_solve_wit_6_pure_split_goal_3 : Prop :=
+noncomputable def build_partial_solve_wit_6_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (r >= INT_MIN)) (PreH8 : (l >= INT_MIN)) (PreH9 : (v >= INT_MIN)) (PreH10 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH11 : ((r - l) ≠ 1)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (v < (4 * N))) (PreH16 : ((0 : Int) <= l)) (PreH17 : (l < r)) (PreH18 : (r <= N)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : (((@Zlength Int) (ln)) = (4 * N))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH22 : (P073Layout N v l r)) (PreH23 : (P073ZeroTree N v l r pr su ct ln)) (PreH24 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -6342,7 +6581,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)
 |--
   “ ((Z.quot (l + r) 2) <= N) ”
 
-noncomputable def build_partial_solve_wit_6_pure_split_goal_4 : Prop :=
+noncomputable def build_partial_solve_wit_6_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (r >= INT_MIN)) (PreH8 : (l >= INT_MIN)) (PreH9 : (v >= INT_MIN)) (PreH10 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH11 : ((r - l) ≠ 1)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (v < (4 * N))) (PreH16 : ((0 : Int) <= l)) (PreH17 : (l < r)) (PreH18 : (r <= N)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : (((@Zlength Int) (ln)) = (4 * N))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH22 : (P073Layout N v l r)) (PreH23 : (P073ZeroTree N v l r pr su ct ln)) (PreH24 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -6363,7 +6603,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)
 |--
   “ (((@Zlength Int) (((@replace_Znth Int) (v) ((r - l)) (ln)))) = (4 * N)) ”
 
-noncomputable def build_partial_solve_wit_6_pure_split_goal_5 : Prop :=
+noncomputable def build_partial_solve_wit_6_pure_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (r >= INT_MIN)) (PreH8 : (l >= INT_MIN)) (PreH9 : (v >= INT_MIN)) (PreH10 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH11 : ((r - l) ≠ 1)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (v < (4 * N))) (PreH16 : ((0 : Int) <= l)) (PreH17 : (l < r)) (PreH18 : (r <= N)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : (((@Zlength Int) (ln)) = (4 * N))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH22 : (P073Layout N v l r)) (PreH23 : (P073ZeroTree N v l r pr su ct ln)) (PreH24 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -6384,7 +6625,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)
 |--
   “ (P073Layout N (v * 2) l (Z.quot (l + r) 2)) ”
 
-noncomputable def build_partial_solve_wit_6_pure_split_goal_6 : Prop :=
+noncomputable def build_partial_solve_wit_6_pure_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (r >= INT_MIN)) (PreH8 : (l >= INT_MIN)) (PreH9 : (v >= INT_MIN)) (PreH10 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH11 : ((r - l) ≠ 1)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (v < (4 * N))) (PreH16 : ((0 : Int) <= l)) (PreH17 : (l < r)) (PreH18 : (r <= N)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : (((@Zlength Int) (ln)) = (4 * N))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH22 : (P073Layout N v l r)) (PreH23 : (P073ZeroTree N v l r pr su ct ln)) (PreH24 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -6405,7 +6647,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)
 |--
   “ (P073ZeroTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln))) ”
 
-noncomputable def build_partial_solve_wit_6_pure_split_goal_7 : Prop :=
+noncomputable def build_partial_solve_wit_6_pure_split_goal_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH6 : (N >= INT_MIN)) (PreH7 : (r >= INT_MIN)) (PreH8 : (l >= INT_MIN)) (PreH9 : (v >= INT_MIN)) (PreH10 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH11 : ((r - l) ≠ 1)) (PreH12 : (1 <= N)) (PreH13 : (N <= 100000)) (PreH14 : (1 <= v)) (PreH15 : (v < (4 * N))) (PreH16 : ((0 : Int) <= l)) (PreH17 : (l < r)) (PreH18 : (r <= N)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : (((@Zlength Int) (ln)) = (4 * N))) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH22 : (P073Layout N v l r)) (PreH23 : (P073ZeroTree N v l r pr su ct ln)) (PreH24 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -6426,7 +6669,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (r <= INT_MAX)) (PreH3 : (l <= INT_MAX)
 |--
   “ (P073BufferBounds N pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln))) ”
 
-noncomputable def build_partial_solve_wit_6_aux : Prop :=
+noncomputable def build_partial_solve_wit_6_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l < r)) (PreH8 : (r <= N)) (PreH9 : (((@Zlength Int) (xs)) = N)) (PreH10 : (((@Zlength Int) (ln)) = (4 * N))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH12 : (P073Layout N v l r)) (PreH13 : (P073ZeroTree N v l r pr su ct ln)) (PreH14 : (P073BufferBounds N pr su ct ln)) ,
   (intArray.full LP (4 * N) ((@replace_Znth Int) (v) ((r - l)) (ln)))
@@ -6478,9 +6722,11 @@ forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (Pre
   ** (int64Array.full CP (68 * N) ct)
   ** (intArray.full LP (4 * N) ((@replace_Znth Int) (v) ((r - l)) (ln)))
 
-noncomputable def build_partial_solve_wit_6 : Prop := build_partial_solve_wit_6_pure -> build_partial_solve_wit_6_aux
+noncomputable def build_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  build_partial_solve_wit_6_pure (programVariables := programVariables) -> build_partial_solve_wit_6_aux (programVariables := programVariables)
 
-noncomputable def build_partial_solve_wit_7_pure : Prop :=
+noncomputable def build_partial_solve_wit_7_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH2 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH4 : ((r - l) ≠ 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N))) (PreH9 : ((0 : Int) <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
@@ -6534,7 +6780,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
   “ (P073ZeroTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1) ”
 )
 
-noncomputable def build_partial_solve_wit_7_pure_split_goal_1 : Prop :=
+noncomputable def build_partial_solve_wit_7_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH12 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH13 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH14 : ((r - l) ≠ 1)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (v < (4 * N))) (PreH19 : ((0 : Int) <= l)) (PreH20 : (l < r)) (PreH21 : (r <= N)) (PreH22 : (((@Zlength Int) (xs)) = N)) (PreH23 : (((@Zlength Int) (ln)) = (4 * N))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH25 : (P073Layout N v l r)) (PreH26 : (P073ZeroTree N v l r pr su ct ln)) (PreH27 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6555,7 +6802,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (((v * 2) + 1) < (4 * N)) ”
 
-noncomputable def build_partial_solve_wit_7_pure_split_goal_2 : Prop :=
+noncomputable def build_partial_solve_wit_7_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH12 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH13 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH14 : ((r - l) ≠ 1)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (v < (4 * N))) (PreH19 : ((0 : Int) <= l)) (PreH20 : (l < r)) (PreH21 : (r <= N)) (PreH22 : (((@Zlength Int) (xs)) = N)) (PreH23 : (((@Zlength Int) (ln)) = (4 * N))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH25 : (P073Layout N v l r)) (PreH26 : (P073ZeroTree N v l r pr su ct ln)) (PreH27 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6576,7 +6824,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ ((0 : Int) <= (Z.quot (l + r) 2)) ”
 
-noncomputable def build_partial_solve_wit_7_pure_split_goal_3 : Prop :=
+noncomputable def build_partial_solve_wit_7_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH12 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH13 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH14 : ((r - l) ≠ 1)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (v < (4 * N))) (PreH19 : ((0 : Int) <= l)) (PreH20 : (l < r)) (PreH21 : (r <= N)) (PreH22 : (((@Zlength Int) (xs)) = N)) (PreH23 : (((@Zlength Int) (ln)) = (4 * N))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH25 : (P073Layout N v l r)) (PreH26 : (P073ZeroTree N v l r pr su ct ln)) (PreH27 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6597,7 +6846,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ ((Z.quot (l + r) 2) < r) ”
 
-noncomputable def build_partial_solve_wit_7_pure_split_goal_4 : Prop :=
+noncomputable def build_partial_solve_wit_7_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH12 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH13 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH14 : ((r - l) ≠ 1)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (v < (4 * N))) (PreH19 : ((0 : Int) <= l)) (PreH20 : (l < r)) (PreH21 : (r <= N)) (PreH22 : (((@Zlength Int) (xs)) = N)) (PreH23 : (((@Zlength Int) (ln)) = (4 * N))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH25 : (P073Layout N v l r)) (PreH26 : (P073ZeroTree N v l r pr su ct ln)) (PreH27 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6618,7 +6868,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (((@Zlength Int) (ln1)) = (4 * N)) ”
 
-noncomputable def build_partial_solve_wit_7_pure_split_goal_5 : Prop :=
+noncomputable def build_partial_solve_wit_7_pure_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH12 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH13 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH14 : ((r - l) ≠ 1)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (v < (4 * N))) (PreH19 : ((0 : Int) <= l)) (PreH20 : (l < r)) (PreH21 : (r <= N)) (PreH22 : (((@Zlength Int) (xs)) = N)) (PreH23 : (((@Zlength Int) (ln)) = (4 * N))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH25 : (P073Layout N v l r)) (PreH26 : (P073ZeroTree N v l r pr su ct ln)) (PreH27 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6639,7 +6890,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (P073Layout N ((v * 2) + 1) (Z.quot (l + r) 2) r) ”
 
-noncomputable def build_partial_solve_wit_7_pure_split_goal_6 : Prop :=
+noncomputable def build_partial_solve_wit_7_pure_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH12 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH13 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH14 : ((r - l) ≠ 1)) (PreH15 : (1 <= N)) (PreH16 : (N <= 100000)) (PreH17 : (1 <= v)) (PreH18 : (v < (4 * N))) (PreH19 : ((0 : Int) <= l)) (PreH20 : (l < r)) (PreH21 : (r <= N)) (PreH22 : (((@Zlength Int) (xs)) = N)) (PreH23 : (((@Zlength Int) (ln)) = (4 * N))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH25 : (P073Layout N v l r)) (PreH26 : (P073ZeroTree N v l r pr su ct ln)) (PreH27 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6660,7 +6912,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (P073ZeroTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1) ”
 
-noncomputable def build_partial_solve_wit_7_aux : Prop :=
+noncomputable def build_partial_solve_wit_7_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH2 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH4 : ((r - l) ≠ 1)) (PreH5 : (1 <= N)) (PreH6 : (N <= 100000)) (PreH7 : (1 <= v)) (PreH8 : (v < (4 * N))) (PreH9 : ((0 : Int) <= l)) (PreH10 : (l < r)) (PreH11 : (r <= N)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : (((@Zlength Int) (ln)) = (4 * N))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073ZeroTree N v l r pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6715,9 +6968,11 @@ forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (P
   ** (int64Array.full CP (68 * N) ct1)
   ** (intArray.full LP (4 * N) ln1)
 
-noncomputable def build_partial_solve_wit_7 : Prop := build_partial_solve_wit_7_pure -> build_partial_solve_wit_7_aux
+noncomputable def build_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  build_partial_solve_wit_7_pure (programVariables := programVariables) -> build_partial_solve_wit_7_aux (programVariables := programVariables)
 
-noncomputable def build_partial_solve_wit_8_pure : Prop :=
+noncomputable def build_partial_solve_wit_8_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH2 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH3 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH4 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH5 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH6 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH7 : ((r - l) ≠ 1)) (PreH8 : (1 <= N)) (PreH9 : (N <= 100000)) (PreH10 : (1 <= v)) (PreH11 : (v < (4 * N))) (PreH12 : ((0 : Int) <= l)) (PreH13 : (l < r)) (PreH14 : (r <= N)) (PreH15 : (((@Zlength Int) (xs)) = N)) (PreH16 : (((@Zlength Int) (ln)) = (4 * N))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH18 : (P073Layout N v l r)) (PreH19 : (P073ZeroTree N v l r pr su ct ln)) (PreH20 : (P073BufferBounds N pr su ct ln)) ,
@@ -6777,7 +7032,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
   “ (P073NodePrefix N ((2 * v) + 1) 17 ((@sublist Int) ((Z.quot (l + r) 2)) (r) (xs)) pr1_2 su1_2 ct1_2) ”
 )
 
-noncomputable def build_partial_solve_wit_8_pure_split_goal_1 : Prop :=
+noncomputable def build_partial_solve_wit_8_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH12 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH13 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH14 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH15 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH16 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH17 : ((r - l) ≠ 1)) (PreH18 : (1 <= N)) (PreH19 : (N <= 100000)) (PreH20 : (1 <= v)) (PreH21 : (v < (4 * N))) (PreH22 : ((0 : Int) <= l)) (PreH23 : (l < r)) (PreH24 : (r <= N)) (PreH25 : (((@Zlength Int) (xs)) = N)) (PreH26 : (((@Zlength Int) (ln)) = (4 * N))) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH28 : (P073Layout N v l r)) (PreH29 : (P073ZeroTree N v l r pr su ct ln)) (PreH30 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6798,7 +7054,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (((2 * v) + 1) < (4 * N)) ”
 
-noncomputable def build_partial_solve_wit_8_pure_split_goal_2 : Prop :=
+noncomputable def build_partial_solve_wit_8_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH12 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH13 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH14 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH15 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH16 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH17 : ((r - l) ≠ 1)) (PreH18 : (1 <= N)) (PreH19 : (N <= 100000)) (PreH20 : (1 <= v)) (PreH21 : (v < (4 * N))) (PreH22 : ((0 : Int) <= l)) (PreH23 : (l < r)) (PreH24 : (r <= N)) (PreH25 : (((@Zlength Int) (xs)) = N)) (PreH26 : (((@Zlength Int) (ln)) = (4 * N))) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH28 : (P073Layout N v l r)) (PreH29 : (P073ZeroTree N v l r pr su ct ln)) (PreH30 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6819,7 +7076,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ ((0 : Int) < ((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (xs))))) ”
 
-noncomputable def build_partial_solve_wit_8_pure_split_goal_3 : Prop :=
+noncomputable def build_partial_solve_wit_8_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH12 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH13 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH14 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH15 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH16 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH17 : ((r - l) ≠ 1)) (PreH18 : (1 <= N)) (PreH19 : (N <= 100000)) (PreH20 : (1 <= v)) (PreH21 : (v < (4 * N))) (PreH22 : ((0 : Int) <= l)) (PreH23 : (l < r)) (PreH24 : (r <= N)) (PreH25 : (((@Zlength Int) (xs)) = N)) (PreH26 : (((@Zlength Int) (ln)) = (4 * N))) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH28 : (P073Layout N v l r)) (PreH29 : (P073ZeroTree N v l r pr su ct ln)) (PreH30 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6840,7 +7098,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ ((0 : Int) < ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (xs))))) ”
 
-noncomputable def build_partial_solve_wit_8_pure_split_goal_4 : Prop :=
+noncomputable def build_partial_solve_wit_8_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH12 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH13 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH14 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH15 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH16 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH17 : ((r - l) ≠ 1)) (PreH18 : (1 <= N)) (PreH19 : (N <= 100000)) (PreH20 : (1 <= v)) (PreH21 : (v < (4 * N))) (PreH22 : ((0 : Int) <= l)) (PreH23 : (l < r)) (PreH24 : (r <= N)) (PreH25 : (((@Zlength Int) (xs)) = N)) (PreH26 : (((@Zlength Int) (ln)) = (4 * N))) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH28 : (P073Layout N v l r)) (PreH29 : (P073ZeroTree N v l r pr su ct ln)) (PreH30 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6861,7 +7120,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ ((((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (xs)))) + ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (xs))))) <= N) ”
 
-noncomputable def build_partial_solve_wit_8_pure_split_goal_5 : Prop :=
+noncomputable def build_partial_solve_wit_8_pure_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH12 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH13 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH14 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH15 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH16 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH17 : ((r - l) ≠ 1)) (PreH18 : (1 <= N)) (PreH19 : (N <= 100000)) (PreH20 : (1 <= v)) (PreH21 : (v < (4 * N))) (PreH22 : ((0 : Int) <= l)) (PreH23 : (l < r)) (PreH24 : (r <= N)) (PreH25 : (((@Zlength Int) (xs)) = N)) (PreH26 : (((@Zlength Int) (ln)) = (4 * N))) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH28 : (P073Layout N v l r)) (PreH29 : (P073ZeroTree N v l r pr su ct ln)) (PreH30 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6882,7 +7142,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (((@Znth Int) (v) (ln1_2) ((0 : Int))) = (((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (xs)))) + ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (xs)))))) ”
 
-noncomputable def build_partial_solve_wit_8_pure_split_goal_6 : Prop :=
+noncomputable def build_partial_solve_wit_8_pure_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH12 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH13 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH14 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH15 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH16 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH17 : ((r - l) ≠ 1)) (PreH18 : (1 <= N)) (PreH19 : (N <= 100000)) (PreH20 : (1 <= v)) (PreH21 : (v < (4 * N))) (PreH22 : ((0 : Int) <= l)) (PreH23 : (l < r)) (PreH24 : (r <= N)) (PreH25 : (((@Zlength Int) (xs)) = N)) (PreH26 : (((@Zlength Int) (ln)) = (4 * N))) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH28 : (P073Layout N v l r)) (PreH29 : (P073ZeroTree N v l r pr su ct ln)) (PreH30 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6903,7 +7164,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (((@Znth Int) ((2 * v)) (ln1_2) ((0 : Int))) = ((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (xs))))) ”
 
-noncomputable def build_partial_solve_wit_8_pure_split_goal_7 : Prop :=
+noncomputable def build_partial_solve_wit_8_pure_split_goal_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH12 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH13 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH14 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH15 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH16 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH17 : ((r - l) ≠ 1)) (PreH18 : (1 <= N)) (PreH19 : (N <= 100000)) (PreH20 : (1 <= v)) (PreH21 : (v < (4 * N))) (PreH22 : ((0 : Int) <= l)) (PreH23 : (l < r)) (PreH24 : (r <= N)) (PreH25 : (((@Zlength Int) (xs)) = N)) (PreH26 : (((@Zlength Int) (ln)) = (4 * N))) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH28 : (P073Layout N v l r)) (PreH29 : (P073ZeroTree N v l r pr su ct ln)) (PreH30 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6924,7 +7186,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (((@Znth Int) (((2 * v) + 1)) (ln1_2) ((0 : Int))) = ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (xs))))) ”
 
-noncomputable def build_partial_solve_wit_8_pure_split_goal_8 : Prop :=
+noncomputable def build_partial_solve_wit_8_pure_split_goal_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH12 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH13 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH14 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH15 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH16 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH17 : ((r - l) ≠ 1)) (PreH18 : (1 <= N)) (PreH19 : (N <= 100000)) (PreH20 : (1 <= v)) (PreH21 : (v < (4 * N))) (PreH22 : ((0 : Int) <= l)) (PreH23 : (l < r)) (PreH24 : (r <= N)) (PreH25 : (((@Zlength Int) (xs)) = N)) (PreH26 : (((@Zlength Int) (ln)) = (4 * N))) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH28 : (P073Layout N v l r)) (PreH29 : (P073ZeroTree N v l r pr su ct ln)) (PreH30 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6945,7 +7208,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (P073NodePrefix N (2 * v) 17 ((@sublist Int) (l) ((Z.quot (l + r) 2)) (xs)) pr1_2 su1_2 ct1_2) ”
 
-noncomputable def build_partial_solve_wit_8_pure_split_goal_9 : Prop :=
+noncomputable def build_partial_solve_wit_8_pure_split_goal_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)) (PreH4 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH5 : (N <= INT_MAX)) (PreH6 : (r >= INT_MIN)) (PreH7 : (l >= INT_MIN)) (PreH8 : (v >= INT_MIN)) (PreH9 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH10 : (N >= INT_MIN)) (PreH11 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH12 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH13 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH14 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH15 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH16 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH17 : ((r - l) ≠ 1)) (PreH18 : (1 <= N)) (PreH19 : (N <= 100000)) (PreH20 : (1 <= v)) (PreH21 : (v < (4 * N))) (PreH22 : ((0 : Int) <= l)) (PreH23 : (l < r)) (PreH24 : (r <= N)) (PreH25 : (((@Zlength Int) (xs)) = N)) (PreH26 : (((@Zlength Int) (ln)) = (4 * N))) (PreH27 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH28 : (P073Layout N v l r)) (PreH29 : (P073ZeroTree N v l r pr su ct ln)) (PreH30 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -6966,7 +7230,8 @@ forall (PreH1 : (r <= INT_MAX)) (PreH2 : (l <= INT_MAX)) (PreH3 : (v <= INT_MAX)
 |--
   “ (P073NodePrefix N ((2 * v) + 1) 17 ((@sublist Int) ((Z.quot (l + r) 2)) (r) (xs)) pr1_2 su1_2 ct1_2) ”
 
-noncomputable def build_partial_solve_wit_8_aux : Prop :=
+noncomputable def build_partial_solve_wit_8_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) (ln1_2 : (List Int)) ,
 forall (PreH1 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct1_2 ln1_2)) (PreH2 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr1 su1 ct1 ln1 pr1_2 su1_2 ct1_2 ln1_2)) (PreH3 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln1_2)) (PreH4 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr1 su1 ct1 ln1)) (PreH5 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ((@replace_Znth Int) (v) ((r - l)) (ln)) pr1 su1 ct1 ln1)) (PreH6 : (P073BufferBounds N pr1 su1 ct1 ln1)) (PreH7 : ((r - l) ≠ 1)) (PreH8 : (1 <= N)) (PreH9 : (N <= 100000)) (PreH10 : (1 <= v)) (PreH11 : (v < (4 * N))) (PreH12 : ((0 : Int) <= l)) (PreH13 : (l < r)) (PreH14 : (r <= N)) (PreH15 : (((@Zlength Int) (xs)) = N)) (PreH16 : (((@Zlength Int) (ln)) = (4 * N))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH18 : (P073Layout N v l r)) (PreH19 : (P073ZeroTree N v l r pr su ct ln)) (PreH20 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -7024,9 +7289,11 @@ forall (PreH1 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr1_2 su1_2 ct
   ** (intArray.full LP (4 * N) ln1_2)
   ** (intArray.full a N xs)
 
-noncomputable def build_partial_solve_wit_8 : Prop := build_partial_solve_wit_8_pure -> build_partial_solve_wit_8_aux
+noncomputable def build_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  build_partial_solve_wit_8_pure (programVariables := programVariables) -> build_partial_solve_wit_8_aux (programVariables := programVariables)
 
-noncomputable def update_safety_wit_1 : Prop :=
+noncomputable def update_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v < (4 * N))) (PreH5 : ((0 : Int) <= l)) (PreH6 : (l <= p)) (PreH7 : (p < r)) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 100000)) (PreH11 : (((@Zlength Int) (xs)) = N)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH13 : (P073Layout N v l r)) (PreH14 : (P073Tree N v l r xs pr su ct ln)) (PreH15 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "v" ) )) # Int |-> (v))
@@ -7047,7 +7314,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v
   “ ((r - l) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r - l)) ”
 
-noncomputable def update_safety_wit_2 : Prop :=
+noncomputable def update_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v < (4 * N))) (PreH5 : ((0 : Int) <= l)) (PreH6 : (l <= p)) (PreH7 : (p < r)) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 100000)) (PreH11 : (((@Zlength Int) (xs)) = N)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH13 : (P073Layout N v l r)) (PreH14 : (P073Tree N v l r xs pr su ct ln)) (PreH15 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "v" ) )) # Int |-> (v))
@@ -7068,7 +7336,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def update_safety_wit_3 : Prop :=
+noncomputable def update_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH14 : (P073Layout N v l r)) (PreH15 : (P073Tree N v l r xs pr su ct ln)) (PreH16 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -7090,7 +7359,8 @@ forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def update_safety_wit_4 : Prop :=
+noncomputable def update_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v < (4 * N))) (PreH5 : ((0 : Int) <= l)) (PreH6 : (p = l)) (PreH7 : (r = (l + 1))) (PreH8 : (r <= N)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x <= 100000)) (PreH11 : ((0 : Int) <= b)) (PreH12 : (b <= 17)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH16 : (P073Layout N v l r)) (PreH17 : (P073Tree N v l r xs pr su ct ln)) (PreH18 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH19 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH20 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "v" ) )) # Int |-> (v))
@@ -7112,7 +7382,8 @@ forall (PreH1 : (1 <= N)) (PreH2 : (N <= 100000)) (PreH3 : (1 <= v)) (PreH4 : (v
   “ (17 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 17) ”
 
-noncomputable def update_safety_wit_5 : Prop :=
+noncomputable def update_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "on" ) )) # Int |->_)
@@ -7136,7 +7407,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (b <= 31) ” &&
   “ ((0 : Int) <= b) ”
 
-noncomputable def update_safety_wit_6 : Prop :=
+noncomputable def update_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "on" ) )) # Int |->_)
@@ -7159,7 +7431,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def update_safety_wit_7 : Prop :=
+noncomputable def update_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "on" ) )) # Int |-> ((Z.land (Z.shiftr x b) 1)))
@@ -7182,7 +7455,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def update_safety_wit_8 : Prop :=
+noncomputable def update_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (su1)))
@@ -7205,7 +7479,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def update_safety_wit_9 : Prop :=
+noncomputable def update_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (pr1)))
@@ -7228,7 +7503,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def update_safety_wit_10 : Prop :=
+noncomputable def update_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (ct1)))
@@ -7250,7 +7526,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def update_safety_wit_11 : Prop :=
+noncomputable def update_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (int64Array.full CP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (ct1)))
@@ -7272,7 +7549,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def update_safety_wit_12 : Prop :=
+noncomputable def update_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH14 : (P073Layout N v l r)) (PreH15 : (P073Tree N v l r xs pr su ct ln)) (PreH16 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |->_)
@@ -7294,7 +7572,8 @@ forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (Pre
   “ (((l + r) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def update_safety_wit_13 : Prop :=
+noncomputable def update_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH14 : (P073Layout N v l r)) (PreH15 : (P073Tree N v l r xs pr su ct ln)) (PreH16 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |->_)
@@ -7316,7 +7595,8 @@ forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (Pre
   “ ((l + r) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (l + r)) ”
 
-noncomputable def update_safety_wit_14 : Prop :=
+noncomputable def update_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH14 : (P073Layout N v l r)) (PreH15 : (P073Tree N v l r xs pr su ct ln)) (PreH16 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |->_)
@@ -7338,7 +7618,8 @@ forall (PreH1 : ((r - l) ≠ 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (Pre
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def update_safety_wit_15 : Prop :=
+noncomputable def update_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p < (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -7360,7 +7641,8 @@ forall (PreH1 : (p < (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 
   “ ((v * 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v * 2)) ”
 
-noncomputable def update_safety_wit_16 : Prop :=
+noncomputable def update_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p < (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -7382,7 +7664,8 @@ forall (PreH1 : (p < (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def update_safety_wit_17 : Prop :=
+noncomputable def update_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -7404,7 +7687,8 @@ forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1
   “ (((v * 2) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((v * 2) + 1)) ”
 
-noncomputable def update_safety_wit_18 : Prop :=
+noncomputable def update_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -7426,7 +7710,8 @@ forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1
   “ ((v * 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (v * 2)) ”
 
-noncomputable def update_safety_wit_19 : Prop :=
+noncomputable def update_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -7448,7 +7733,8 @@ forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def update_safety_wit_20 : Prop :=
+noncomputable def update_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -7470,7 +7756,8 @@ forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def update_entail_wit_1 : Prop :=
+noncomputable def update_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH14 : (P073Layout N v l r)) (PreH15 : (P073Tree N v l r xs pr su ct ln)) (PreH16 : (P073BufferBounds N pr su ct ln)) ,
@@ -7525,17 +7812,20 @@ forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4
   &&  emp
 )
 
-noncomputable def update_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def update_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH14 : (P073Layout N v l r)) (PreH15 : (P073Tree N v l r xs pr su ct ln)) (PreH16 : (P073BufferBounds N pr su ct ln)) ,
   (P073NodeFrame N v (0 : Int) pr su ct pr su ct)
 
-noncomputable def update_entail_wit_1_split_goal_2 : Prop :=
+noncomputable def update_entail_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : ((r - l) = 1)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l <= p)) (PreH8 : (p < r)) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : (((@Zlength Int) (xs)) = N)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH14 : (P073Layout N v l r)) (PreH15 : (P073Tree N v l r xs pr su ct ln)) (PreH16 : (P073BufferBounds N pr su ct ln)) ,
   (P073NodePrefix N v (0 : Int) ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr su ct)
 
-noncomputable def update_entail_wit_2 : Prop :=
+noncomputable def update_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -7592,27 +7882,32 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   &&  emp
 )
 
-noncomputable def update_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def update_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073BufferBounds N ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (ct1)) ln)
 
-noncomputable def update_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def update_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodeFrame N v (b + 1) pr su ct ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (ct1)))
 
-noncomputable def update_entail_wit_2_split_goal_3 : Prop :=
+noncomputable def update_entail_wit_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073NodePrefix N v (b + 1) ((@sublist Int) (l) ((l + 1)) (((@replace_Znth Int) (l) (x) (xs)))) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (pr1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (su1)) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (ct1)))
 
-noncomputable def update_entail_wit_2_split_goal_4 : Prop :=
+noncomputable def update_entail_wit_2_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (((b + 1) < 17) -> (((0 : Int) <= ((((b + 1) * 4) * N) + v)) ∧ (((((b + 1) * 4) * N) + v) < (68 * N))))
 
-noncomputable def update_return_wit_1 : Prop :=
+noncomputable def update_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
@@ -7650,17 +7945,20 @@ forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (
   &&  emp
 )
 
-noncomputable def update_return_wit_1_split_goal_1 : Prop :=
+noncomputable def update_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073OutsideTree N v l (l + 1) pr su ct ln pr1 su1 ct1 ln)
 
-noncomputable def update_return_wit_1_split_goal_2 : Prop :=
+noncomputable def update_return_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b >= 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (P073Tree N v l (l + 1) ((@replace_Znth Int) (l) (x) (xs)) pr1 su1 ct1 ln)
 
-noncomputable def update_return_wit_2 : Prop :=
+noncomputable def update_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) ,
 forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))) ++ ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))) pr1_2 su1_2 ct1_2)) (PreH2 : (P073NodeFrame N v 17 pr1 su1 ct1 pr1_2 su1_2 ct1_2)) (PreH3 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln)) (PreH4 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH5 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH6 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH7 : (p < (Z.quot (l + r) 2))) (PreH8 : ((r - l) ≠ 1)) (PreH9 : (1 <= N)) (PreH10 : (N <= 100000)) (PreH11 : (1 <= v)) (PreH12 : (v < (4 * N))) (PreH13 : ((0 : Int) <= l)) (PreH14 : (l <= p)) (PreH15 : (p < r)) (PreH16 : (r <= N)) (PreH17 : ((0 : Int) <= x)) (PreH18 : (x <= 100000)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH21 : (P073Layout N v l r)) (PreH22 : (P073Tree N v l r xs pr su ct ln)) (PreH23 : (P073BufferBounds N pr su ct ln)) ,
@@ -7698,17 +7996,20 @@ forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2))
   &&  emp
 )
 
-noncomputable def update_return_wit_2_split_goal_1 : Prop :=
+noncomputable def update_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) ,
 forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))) ++ ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))) pr1_2 su1_2 ct1_2)) (PreH2 : (P073NodeFrame N v 17 pr1 su1 ct1 pr1_2 su1_2 ct1_2)) (PreH3 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln)) (PreH4 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH5 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH6 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH7 : (p < (Z.quot (l + r) 2))) (PreH8 : ((r - l) ≠ 1)) (PreH9 : (1 <= N)) (PreH10 : (N <= 100000)) (PreH11 : (1 <= v)) (PreH12 : (v < (4 * N))) (PreH13 : ((0 : Int) <= l)) (PreH14 : (l <= p)) (PreH15 : (p < r)) (PreH16 : (r <= N)) (PreH17 : ((0 : Int) <= x)) (PreH18 : (x <= 100000)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH21 : (P073Layout N v l r)) (PreH22 : (P073Tree N v l r xs pr su ct ln)) (PreH23 : (P073BufferBounds N pr su ct ln)) ,
   (P073OutsideTree N v l r pr su ct ln pr1_2 su1_2 ct1_2 ln)
 
-noncomputable def update_return_wit_2_split_goal_2 : Prop :=
+noncomputable def update_return_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) ,
 forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))) ++ ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))) pr1_2 su1_2 ct1_2)) (PreH2 : (P073NodeFrame N v 17 pr1 su1 ct1 pr1_2 su1_2 ct1_2)) (PreH3 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln)) (PreH4 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH5 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH6 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH7 : (p < (Z.quot (l + r) 2))) (PreH8 : ((r - l) ≠ 1)) (PreH9 : (1 <= N)) (PreH10 : (N <= 100000)) (PreH11 : (1 <= v)) (PreH12 : (v < (4 * N))) (PreH13 : ((0 : Int) <= l)) (PreH14 : (l <= p)) (PreH15 : (p < r)) (PreH16 : (r <= N)) (PreH17 : ((0 : Int) <= x)) (PreH18 : (x <= 100000)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH21 : (P073Layout N v l r)) (PreH22 : (P073Tree N v l r xs pr su ct ln)) (PreH23 : (P073BufferBounds N pr su ct ln)) ,
   (P073Tree N v l r ((@replace_Znth Int) (p) (x) (xs)) pr1_2 su1_2 ct1_2 ln)
 
-noncomputable def update_return_wit_3 : Prop :=
+noncomputable def update_return_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) ,
 forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))) ++ ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))) pr1_2 su1_2 ct1_2)) (PreH2 : (P073NodeFrame N v 17 pr1 su1 ct1 pr1_2 su1_2 ct1_2)) (PreH3 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln)) (PreH4 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH5 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH6 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH7 : (p >= (Z.quot (l + r) 2))) (PreH8 : ((r - l) ≠ 1)) (PreH9 : (1 <= N)) (PreH10 : (N <= 100000)) (PreH11 : (1 <= v)) (PreH12 : (v < (4 * N))) (PreH13 : ((0 : Int) <= l)) (PreH14 : (l <= p)) (PreH15 : (p < r)) (PreH16 : (r <= N)) (PreH17 : ((0 : Int) <= x)) (PreH18 : (x <= 100000)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH21 : (P073Layout N v l r)) (PreH22 : (P073Tree N v l r xs pr su ct ln)) (PreH23 : (P073BufferBounds N pr su ct ln)) ,
@@ -7746,17 +8047,20 @@ forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2))
   &&  emp
 )
 
-noncomputable def update_return_wit_3_split_goal_1 : Prop :=
+noncomputable def update_return_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) ,
 forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))) ++ ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))) pr1_2 su1_2 ct1_2)) (PreH2 : (P073NodeFrame N v 17 pr1 su1 ct1 pr1_2 su1_2 ct1_2)) (PreH3 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln)) (PreH4 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH5 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH6 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH7 : (p >= (Z.quot (l + r) 2))) (PreH8 : ((r - l) ≠ 1)) (PreH9 : (1 <= N)) (PreH10 : (N <= 100000)) (PreH11 : (1 <= v)) (PreH12 : (v < (4 * N))) (PreH13 : ((0 : Int) <= l)) (PreH14 : (l <= p)) (PreH15 : (p < r)) (PreH16 : (r <= N)) (PreH17 : ((0 : Int) <= x)) (PreH18 : (x <= 100000)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH21 : (P073Layout N v l r)) (PreH22 : (P073Tree N v l r xs pr su ct ln)) (PreH23 : (P073BufferBounds N pr su ct ln)) ,
   (P073OutsideTree N v l r pr su ct ln pr1_2 su1_2 ct1_2 ln)
 
-noncomputable def update_return_wit_3_split_goal_2 : Prop :=
+noncomputable def update_return_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (pr1_2 : (List Int)) (su1_2 : (List Int)) (ct1_2 : (List Int)) ,
 forall (PreH1 : (P073NodePrefix N v 17 (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))) ++ ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))) pr1_2 su1_2 ct1_2)) (PreH2 : (P073NodeFrame N v 17 pr1 su1 ct1 pr1_2 su1_2 ct1_2)) (PreH3 : (P073BufferBounds N pr1_2 su1_2 ct1_2 ln)) (PreH4 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH5 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH6 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH7 : (p >= (Z.quot (l + r) 2))) (PreH8 : ((r - l) ≠ 1)) (PreH9 : (1 <= N)) (PreH10 : (N <= 100000)) (PreH11 : (1 <= v)) (PreH12 : (v < (4 * N))) (PreH13 : ((0 : Int) <= l)) (PreH14 : (l <= p)) (PreH15 : (p < r)) (PreH16 : (r <= N)) (PreH17 : ((0 : Int) <= x)) (PreH18 : (x <= 100000)) (PreH19 : (((@Zlength Int) (xs)) = N)) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH21 : (P073Layout N v l r)) (PreH22 : (P073Tree N v l r xs pr su ct ln)) (PreH23 : (P073BufferBounds N pr su ct ln)) ,
   (P073Tree N v l r ((@replace_Znth Int) (p) (x) (xs)) pr1_2 su1_2 ct1_2 ln)
 
-noncomputable def update_partial_solve_wit_1 : Prop :=
+noncomputable def update_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -7801,7 +8105,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   ** (int64Array.full CP (68 * N) ct1)
   ** (intArray.full LP (4 * N) ln)
 
-noncomputable def update_partial_solve_wit_2 : Prop :=
+noncomputable def update_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full SP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (su1)))
@@ -7846,7 +8151,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   ** (int64Array.full CP (68 * N) ct1)
   ** (intArray.full LP (4 * N) ln)
 
-noncomputable def update_partial_solve_wit_3 : Prop :=
+noncomputable def update_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (b : Int) ,
 forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1 <= v)) (PreH5 : (v < (4 * N))) (PreH6 : ((0 : Int) <= l)) (PreH7 : (p = l)) (PreH8 : (r = (l + 1))) (PreH9 : (r <= N)) (PreH10 : ((0 : Int) <= x)) (PreH11 : (x <= 100000)) (PreH12 : ((0 : Int) <= b)) (PreH13 : (b <= 17)) (PreH14 : (((@Zlength Int) (xs)) = N)) (PreH15 : ((b < 17) -> (((0 : Int) <= (((b * 4) * N) + v)) ∧ ((((b * 4) * N) + v) < (68 * N))))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH17 : (P073Layout N v l r)) (PreH18 : (P073Tree N v l r xs pr su ct ln)) (PreH19 : (P073NodePrefix N v b ((@sublist Int) (l) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1)) (PreH20 : (P073NodeFrame N v b pr su ct pr1 su1 ct1)) (PreH21 : (P073BufferBounds N pr1 su1 ct1 ln)) ,
   (intArray.full PP (68 * N) ((@replace_Znth Int) ((((b * 4) * N) + v)) ((Z.land (Z.shiftr x b) 1)) (pr1)))
@@ -7891,7 +8197,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (1 <= N)) (PreH3 : (N <= 100000)) (PreH4 : (1
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (intArray.full LP (4 * N) ln)
 
-noncomputable def update_partial_solve_wit_4_pure : Prop :=
+noncomputable def update_partial_solve_wit_4_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p < (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
@@ -7941,7 +8248,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
   “ (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr su ct ln) ”
 )
 
-noncomputable def update_partial_solve_wit_4_pure_split_goal_1 : Prop :=
+noncomputable def update_partial_solve_wit_4_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)) (PreH4 : (r <= INT_MAX)) (PreH5 : (l <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH8 : (N >= INT_MIN)) (PreH9 : (x >= INT_MIN)) (PreH10 : (p >= INT_MIN)) (PreH11 : (r >= INT_MIN)) (PreH12 : (l >= INT_MIN)) (PreH13 : (v >= INT_MIN)) (PreH14 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH15 : (p < (Z.quot (l + r) 2))) (PreH16 : ((r - l) ≠ 1)) (PreH17 : (1 <= N)) (PreH18 : (N <= 100000)) (PreH19 : (1 <= v)) (PreH20 : (v < (4 * N))) (PreH21 : ((0 : Int) <= l)) (PreH22 : (l <= p)) (PreH23 : (p < r)) (PreH24 : (r <= N)) (PreH25 : ((0 : Int) <= x)) (PreH26 : (x <= 100000)) (PreH27 : (((@Zlength Int) (xs)) = N)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH29 : (P073Layout N v l r)) (PreH30 : (P073Tree N v l r xs pr su ct ln)) (PreH31 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -7962,7 +8270,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
 |--
   “ ((v * 2) < (4 * N)) ”
 
-noncomputable def update_partial_solve_wit_4_pure_split_goal_2 : Prop :=
+noncomputable def update_partial_solve_wit_4_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)) (PreH4 : (r <= INT_MAX)) (PreH5 : (l <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH8 : (N >= INT_MIN)) (PreH9 : (x >= INT_MIN)) (PreH10 : (p >= INT_MIN)) (PreH11 : (r >= INT_MIN)) (PreH12 : (l >= INT_MIN)) (PreH13 : (v >= INT_MIN)) (PreH14 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH15 : (p < (Z.quot (l + r) 2))) (PreH16 : ((r - l) ≠ 1)) (PreH17 : (1 <= N)) (PreH18 : (N <= 100000)) (PreH19 : (1 <= v)) (PreH20 : (v < (4 * N))) (PreH21 : ((0 : Int) <= l)) (PreH22 : (l <= p)) (PreH23 : (p < r)) (PreH24 : (r <= N)) (PreH25 : ((0 : Int) <= x)) (PreH26 : (x <= 100000)) (PreH27 : (((@Zlength Int) (xs)) = N)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH29 : (P073Layout N v l r)) (PreH30 : (P073Tree N v l r xs pr su ct ln)) (PreH31 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -7983,7 +8292,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
 |--
   “ ((Z.quot (l + r) 2) <= N) ”
 
-noncomputable def update_partial_solve_wit_4_pure_split_goal_3 : Prop :=
+noncomputable def update_partial_solve_wit_4_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)) (PreH4 : (r <= INT_MAX)) (PreH5 : (l <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH8 : (N >= INT_MIN)) (PreH9 : (x >= INT_MIN)) (PreH10 : (p >= INT_MIN)) (PreH11 : (r >= INT_MIN)) (PreH12 : (l >= INT_MIN)) (PreH13 : (v >= INT_MIN)) (PreH14 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH15 : (p < (Z.quot (l + r) 2))) (PreH16 : ((r - l) ≠ 1)) (PreH17 : (1 <= N)) (PreH18 : (N <= 100000)) (PreH19 : (1 <= v)) (PreH20 : (v < (4 * N))) (PreH21 : ((0 : Int) <= l)) (PreH22 : (l <= p)) (PreH23 : (p < r)) (PreH24 : (r <= N)) (PreH25 : ((0 : Int) <= x)) (PreH26 : (x <= 100000)) (PreH27 : (((@Zlength Int) (xs)) = N)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH29 : (P073Layout N v l r)) (PreH30 : (P073Tree N v l r xs pr su ct ln)) (PreH31 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -8004,7 +8314,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
 |--
   “ (P073Layout N (v * 2) l (Z.quot (l + r) 2)) ”
 
-noncomputable def update_partial_solve_wit_4_pure_split_goal_4 : Prop :=
+noncomputable def update_partial_solve_wit_4_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)) (PreH4 : (r <= INT_MAX)) (PreH5 : (l <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH8 : (N >= INT_MIN)) (PreH9 : (x >= INT_MIN)) (PreH10 : (p >= INT_MIN)) (PreH11 : (r >= INT_MIN)) (PreH12 : (l >= INT_MIN)) (PreH13 : (v >= INT_MIN)) (PreH14 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH15 : (p < (Z.quot (l + r) 2))) (PreH16 : ((r - l) ≠ 1)) (PreH17 : (1 <= N)) (PreH18 : (N <= 100000)) (PreH19 : (1 <= v)) (PreH20 : (v < (4 * N))) (PreH21 : ((0 : Int) <= l)) (PreH22 : (l <= p)) (PreH23 : (p < r)) (PreH24 : (r <= N)) (PreH25 : ((0 : Int) <= x)) (PreH26 : (x <= 100000)) (PreH27 : (((@Zlength Int) (xs)) = N)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH29 : (P073Layout N v l r)) (PreH30 : (P073Tree N v l r xs pr su ct ln)) (PreH31 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -8025,7 +8336,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
 |--
   “ (P073Tree N (v * 2) l (Z.quot (l + r) 2) xs pr su ct ln) ”
 
-noncomputable def update_partial_solve_wit_4_aux : Prop :=
+noncomputable def update_partial_solve_wit_4_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p < (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8080,9 +8392,11 @@ forall (PreH1 : (p < (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 
   ** (int64Array.full CP (68 * N) ct)
   ** (intArray.full LP (4 * N) ln)
 
-noncomputable def update_partial_solve_wit_4 : Prop := update_partial_solve_wit_4_pure -> update_partial_solve_wit_4_aux
+noncomputable def update_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  update_partial_solve_wit_4_pure (programVariables := programVariables) -> update_partial_solve_wit_4_aux (programVariables := programVariables)
 
-noncomputable def update_partial_solve_wit_5_pure : Prop :=
+noncomputable def update_partial_solve_wit_5_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
@@ -8132,7 +8446,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
   “ (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr su ct ln) ”
 )
 
-noncomputable def update_partial_solve_wit_5_pure_split_goal_1 : Prop :=
+noncomputable def update_partial_solve_wit_5_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)) (PreH4 : (r <= INT_MAX)) (PreH5 : (l <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH8 : (N >= INT_MIN)) (PreH9 : (x >= INT_MIN)) (PreH10 : (p >= INT_MIN)) (PreH11 : (r >= INT_MIN)) (PreH12 : (l >= INT_MIN)) (PreH13 : (v >= INT_MIN)) (PreH14 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH15 : (p >= (Z.quot (l + r) 2))) (PreH16 : ((r - l) ≠ 1)) (PreH17 : (1 <= N)) (PreH18 : (N <= 100000)) (PreH19 : (1 <= v)) (PreH20 : (v < (4 * N))) (PreH21 : ((0 : Int) <= l)) (PreH22 : (l <= p)) (PreH23 : (p < r)) (PreH24 : (r <= N)) (PreH25 : ((0 : Int) <= x)) (PreH26 : (x <= 100000)) (PreH27 : (((@Zlength Int) (xs)) = N)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH29 : (P073Layout N v l r)) (PreH30 : (P073Tree N v l r xs pr su ct ln)) (PreH31 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -8153,7 +8468,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
 |--
   “ (((v * 2) + 1) < (4 * N)) ”
 
-noncomputable def update_partial_solve_wit_5_pure_split_goal_2 : Prop :=
+noncomputable def update_partial_solve_wit_5_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)) (PreH4 : (r <= INT_MAX)) (PreH5 : (l <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH8 : (N >= INT_MIN)) (PreH9 : (x >= INT_MIN)) (PreH10 : (p >= INT_MIN)) (PreH11 : (r >= INT_MIN)) (PreH12 : (l >= INT_MIN)) (PreH13 : (v >= INT_MIN)) (PreH14 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH15 : (p >= (Z.quot (l + r) 2))) (PreH16 : ((r - l) ≠ 1)) (PreH17 : (1 <= N)) (PreH18 : (N <= 100000)) (PreH19 : (1 <= v)) (PreH20 : (v < (4 * N))) (PreH21 : ((0 : Int) <= l)) (PreH22 : (l <= p)) (PreH23 : (p < r)) (PreH24 : (r <= N)) (PreH25 : ((0 : Int) <= x)) (PreH26 : (x <= 100000)) (PreH27 : (((@Zlength Int) (xs)) = N)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH29 : (P073Layout N v l r)) (PreH30 : (P073Tree N v l r xs pr su ct ln)) (PreH31 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -8174,7 +8490,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
 |--
   “ ((0 : Int) <= (Z.quot (l + r) 2)) ”
 
-noncomputable def update_partial_solve_wit_5_pure_split_goal_3 : Prop :=
+noncomputable def update_partial_solve_wit_5_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)) (PreH4 : (r <= INT_MAX)) (PreH5 : (l <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH8 : (N >= INT_MIN)) (PreH9 : (x >= INT_MIN)) (PreH10 : (p >= INT_MIN)) (PreH11 : (r >= INT_MIN)) (PreH12 : (l >= INT_MIN)) (PreH13 : (v >= INT_MIN)) (PreH14 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH15 : (p >= (Z.quot (l + r) 2))) (PreH16 : ((r - l) ≠ 1)) (PreH17 : (1 <= N)) (PreH18 : (N <= 100000)) (PreH19 : (1 <= v)) (PreH20 : (v < (4 * N))) (PreH21 : ((0 : Int) <= l)) (PreH22 : (l <= p)) (PreH23 : (p < r)) (PreH24 : (r <= N)) (PreH25 : ((0 : Int) <= x)) (PreH26 : (x <= 100000)) (PreH27 : (((@Zlength Int) (xs)) = N)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH29 : (P073Layout N v l r)) (PreH30 : (P073Tree N v l r xs pr su ct ln)) (PreH31 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -8195,7 +8512,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
 |--
   “ (P073Layout N ((v * 2) + 1) (Z.quot (l + r) 2) r) ”
 
-noncomputable def update_partial_solve_wit_5_pure_split_goal_4 : Prop :=
+noncomputable def update_partial_solve_wit_5_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)) (PreH4 : (r <= INT_MAX)) (PreH5 : (l <= INT_MAX)) (PreH6 : (v <= INT_MAX)) (PreH7 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH8 : (N >= INT_MIN)) (PreH9 : (x >= INT_MIN)) (PreH10 : (p >= INT_MIN)) (PreH11 : (r >= INT_MIN)) (PreH12 : (l >= INT_MIN)) (PreH13 : (v >= INT_MIN)) (PreH14 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH15 : (p >= (Z.quot (l + r) 2))) (PreH16 : ((r - l) ≠ 1)) (PreH17 : (1 <= N)) (PreH18 : (N <= 100000)) (PreH19 : (1 <= v)) (PreH20 : (v < (4 * N))) (PreH21 : ((0 : Int) <= l)) (PreH22 : (l <= p)) (PreH23 : (p < r)) (PreH24 : (r <= N)) (PreH25 : ((0 : Int) <= x)) (PreH26 : (x <= 100000)) (PreH27 : (((@Zlength Int) (xs)) = N)) (PreH28 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH29 : (P073Layout N v l r)) (PreH30 : (P073Tree N v l r xs pr su ct ln)) (PreH31 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "m" ) )) # Int |-> ((Z.quot (l + r) 2)))
@@ -8216,7 +8534,8 @@ forall (PreH1 : (N <= INT_MAX)) (PreH2 : (x <= INT_MAX)) (PreH3 : (p <= INT_MAX)
 |--
   “ (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r xs pr su ct ln) ”
 
-noncomputable def update_partial_solve_wit_5_aux : Prop :=
+noncomputable def update_partial_solve_wit_5_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) ,
 forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1 <= N)) (PreH4 : (N <= 100000)) (PreH5 : (1 <= v)) (PreH6 : (v < (4 * N))) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= p)) (PreH9 : (p < r)) (PreH10 : (r <= N)) (PreH11 : ((0 : Int) <= x)) (PreH12 : (x <= 100000)) (PreH13 : (((@Zlength Int) (xs)) = N)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH15 : (P073Layout N v l r)) (PreH16 : (P073Tree N v l r xs pr su ct ln)) (PreH17 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8271,9 +8590,11 @@ forall (PreH1 : (p >= (Z.quot (l + r) 2))) (PreH2 : ((r - l) ≠ 1)) (PreH3 : (1
   ** (int64Array.full CP (68 * N) ct)
   ** (intArray.full LP (4 * N) ln)
 
-noncomputable def update_partial_solve_wit_5 : Prop := update_partial_solve_wit_5_pure -> update_partial_solve_wit_5_aux
+noncomputable def update_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  update_partial_solve_wit_5_pure (programVariables := programVariables) -> update_partial_solve_wit_5_aux (programVariables := programVariables)
 
-noncomputable def update_partial_solve_wit_6_pure : Prop :=
+noncomputable def update_partial_solve_wit_6_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH2 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH4 : (p < (Z.quot (l + r) 2))) (PreH5 : ((r - l) ≠ 1)) (PreH6 : (1 <= N)) (PreH7 : (N <= 100000)) (PreH8 : (1 <= v)) (PreH9 : (v < (4 * N))) (PreH10 : ((0 : Int) <= l)) (PreH11 : (l <= p)) (PreH12 : (p < r)) (PreH13 : (r <= N)) (PreH14 : ((0 : Int) <= x)) (PreH15 : (x <= 100000)) (PreH16 : (((@Zlength Int) (xs)) = N)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH18 : (P073Layout N v l r)) (PreH19 : (P073Tree N v l r xs pr su ct ln)) (PreH20 : (P073BufferBounds N pr su ct ln)) ,
@@ -8333,7 +8654,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
   “ (P073NodePrefix N ((2 * v) + 1) 17 ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1) ”
 )
 
-noncomputable def update_partial_solve_wit_6_pure_split_goal_1 : Prop :=
+noncomputable def update_partial_solve_wit_6_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p < (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8354,7 +8676,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (((2 * v) + 1) < (4 * N)) ”
 
-noncomputable def update_partial_solve_wit_6_pure_split_goal_2 : Prop :=
+noncomputable def update_partial_solve_wit_6_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p < (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8375,7 +8698,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ ((0 : Int) < ((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs))))))) ”
 
-noncomputable def update_partial_solve_wit_6_pure_split_goal_3 : Prop :=
+noncomputable def update_partial_solve_wit_6_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p < (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8396,7 +8720,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ ((0 : Int) < ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))))) ”
 
-noncomputable def update_partial_solve_wit_6_pure_split_goal_4 : Prop :=
+noncomputable def update_partial_solve_wit_6_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p < (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8417,7 +8742,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ ((((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))))) + ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))))) <= N) ”
 
-noncomputable def update_partial_solve_wit_6_pure_split_goal_5 : Prop :=
+noncomputable def update_partial_solve_wit_6_pure_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p < (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8438,7 +8764,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))))) + ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs)))))))) ”
 
-noncomputable def update_partial_solve_wit_6_pure_split_goal_6 : Prop :=
+noncomputable def update_partial_solve_wit_6_pure_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p < (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8459,7 +8786,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs))))))) ”
 
-noncomputable def update_partial_solve_wit_6_pure_split_goal_7 : Prop :=
+noncomputable def update_partial_solve_wit_6_pure_split_goal_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p < (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8480,7 +8808,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))))) ”
 
-noncomputable def update_partial_solve_wit_6_pure_split_goal_8 : Prop :=
+noncomputable def update_partial_solve_wit_6_pure_split_goal_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p < (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8501,7 +8830,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (P073NodePrefix N (2 * v) 17 ((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1) ”
 
-noncomputable def update_partial_solve_wit_6_pure_split_goal_9 : Prop :=
+noncomputable def update_partial_solve_wit_6_pure_split_goal_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p < (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8522,7 +8852,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (P073NodePrefix N ((2 * v) + 1) 17 ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1) ”
 
-noncomputable def update_partial_solve_wit_6_aux : Prop :=
+noncomputable def update_partial_solve_wit_6_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH2 : (P073OutsideTree N (v * 2) l (Z.quot (l + r) 2) pr su ct ln pr1 su1 ct1 ln)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH4 : (p < (Z.quot (l + r) 2))) (PreH5 : ((r - l) ≠ 1)) (PreH6 : (1 <= N)) (PreH7 : (N <= 100000)) (PreH8 : (1 <= v)) (PreH9 : (v < (4 * N))) (PreH10 : ((0 : Int) <= l)) (PreH11 : (l <= p)) (PreH12 : (p < r)) (PreH13 : (r <= N)) (PreH14 : ((0 : Int) <= x)) (PreH15 : (x <= 100000)) (PreH16 : (((@Zlength Int) (xs)) = N)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH18 : (P073Layout N v l r)) (PreH19 : (P073Tree N v l r xs pr su ct ln)) (PreH20 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8578,9 +8909,11 @@ forall (PreH1 : (P073Tree N (v * 2) l (Z.quot (l + r) 2) ((@replace_Znth Int) (p
   ** (int64Array.full CP (68 * N) ct1)
   ** (intArray.full LP (4 * N) ln)
 
-noncomputable def update_partial_solve_wit_6 : Prop := update_partial_solve_wit_6_pure -> update_partial_solve_wit_6_aux
+noncomputable def update_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  update_partial_solve_wit_6_pure (programVariables := programVariables) -> update_partial_solve_wit_6_aux (programVariables := programVariables)
 
-noncomputable def update_partial_solve_wit_7_pure : Prop :=
+noncomputable def update_partial_solve_wit_7_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH2 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH4 : (p >= (Z.quot (l + r) 2))) (PreH5 : ((r - l) ≠ 1)) (PreH6 : (1 <= N)) (PreH7 : (N <= 100000)) (PreH8 : (1 <= v)) (PreH9 : (v < (4 * N))) (PreH10 : ((0 : Int) <= l)) (PreH11 : (l <= p)) (PreH12 : (p < r)) (PreH13 : (r <= N)) (PreH14 : ((0 : Int) <= x)) (PreH15 : (x <= 100000)) (PreH16 : (((@Zlength Int) (xs)) = N)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH18 : (P073Layout N v l r)) (PreH19 : (P073Tree N v l r xs pr su ct ln)) (PreH20 : (P073BufferBounds N pr su ct ln)) ,
@@ -8640,7 +8973,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
   “ (P073NodePrefix N ((2 * v) + 1) 17 ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1) ”
 )
 
-noncomputable def update_partial_solve_wit_7_pure_split_goal_1 : Prop :=
+noncomputable def update_partial_solve_wit_7_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p >= (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8661,7 +8995,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (((2 * v) + 1) < (4 * N)) ”
 
-noncomputable def update_partial_solve_wit_7_pure_split_goal_2 : Prop :=
+noncomputable def update_partial_solve_wit_7_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p >= (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8682,7 +9017,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ ((0 : Int) < ((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs))))))) ”
 
-noncomputable def update_partial_solve_wit_7_pure_split_goal_3 : Prop :=
+noncomputable def update_partial_solve_wit_7_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p >= (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8703,7 +9039,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ ((0 : Int) < ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))))) ”
 
-noncomputable def update_partial_solve_wit_7_pure_split_goal_4 : Prop :=
+noncomputable def update_partial_solve_wit_7_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p >= (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8724,7 +9061,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ ((((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))))) + ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))))) <= N) ”
 
-noncomputable def update_partial_solve_wit_7_pure_split_goal_5 : Prop :=
+noncomputable def update_partial_solve_wit_7_pure_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p >= (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8745,7 +9083,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (((@Znth Int) (v) (ln) ((0 : Int))) = (((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))))) + ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs)))))))) ”
 
-noncomputable def update_partial_solve_wit_7_pure_split_goal_6 : Prop :=
+noncomputable def update_partial_solve_wit_7_pure_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p >= (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8766,7 +9105,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (((@Znth Int) ((2 * v)) (ln) ((0 : Int))) = ((@Zlength Int) (((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs))))))) ”
 
-noncomputable def update_partial_solve_wit_7_pure_split_goal_7 : Prop :=
+noncomputable def update_partial_solve_wit_7_pure_split_goal_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p >= (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8787,7 +9127,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (((@Znth Int) (((2 * v) + 1)) (ln) ((0 : Int))) = ((@Zlength Int) (((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs))))))) ”
 
-noncomputable def update_partial_solve_wit_7_pure_split_goal_8 : Prop :=
+noncomputable def update_partial_solve_wit_7_pure_split_goal_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p >= (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8808,7 +9149,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (P073NodePrefix N (2 * v) 17 ((@sublist Int) (l) ((Z.quot (l + r) 2)) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1) ”
 
-noncomputable def update_partial_solve_wit_7_pure_split_goal_9 : Prop :=
+noncomputable def update_partial_solve_wit_7_pure_split_goal_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)) (PreH4 : (l <= INT_MAX)) (PreH5 : (v <= INT_MAX)) (PreH6 : ((Z.quot (l + r) 2) <= INT_MAX)) (PreH7 : (N <= INT_MAX)) (PreH8 : (x >= INT_MIN)) (PreH9 : (p >= INT_MIN)) (PreH10 : (r >= INT_MIN)) (PreH11 : (l >= INT_MIN)) (PreH12 : (v >= INT_MIN)) (PreH13 : ((Z.quot (l + r) 2) >= INT_MIN)) (PreH14 : (N >= INT_MIN)) (PreH15 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH16 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH17 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH18 : (p >= (Z.quot (l + r) 2))) (PreH19 : ((r - l) ≠ 1)) (PreH20 : (1 <= N)) (PreH21 : (N <= 100000)) (PreH22 : (1 <= v)) (PreH23 : (v < (4 * N))) (PreH24 : ((0 : Int) <= l)) (PreH25 : (l <= p)) (PreH26 : (p < r)) (PreH27 : (r <= N)) (PreH28 : ((0 : Int) <= x)) (PreH29 : (x <= 100000)) (PreH30 : (((@Zlength Int) (xs)) = N)) (PreH31 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH32 : (P073Layout N v l r)) (PreH33 : (P073Tree N v l r xs pr su ct ln)) (PreH34 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8829,7 +9171,8 @@ forall (PreH1 : (x <= INT_MAX)) (PreH2 : (p <= INT_MAX)) (PreH3 : (r <= INT_MAX)
 |--
   “ (P073NodePrefix N ((2 * v) + 1) 17 ((@sublist Int) ((Z.quot (l + r) 2)) (r) (((@replace_Znth Int) (p) (x) (xs)))) pr1 su1 ct1) ”
 
-noncomputable def update_partial_solve_wit_7_aux : Prop :=
+noncomputable def update_partial_solve_wit_7_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (N : Int) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (xs : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (v : Int) (l : Int) (r : Int) (p : Int) (x : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (PreH1 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth Int) (p) (x) (xs)) pr1 su1 ct1 ln)) (PreH2 : (P073OutsideTree N ((v * 2) + 1) (Z.quot (l + r) 2) r pr su ct ln pr1 su1 ct1 ln)) (PreH3 : (P073BufferBounds N pr1 su1 ct1 ln)) (PreH4 : (p >= (Z.quot (l + r) 2))) (PreH5 : ((r - l) ≠ 1)) (PreH6 : (1 <= N)) (PreH7 : (N <= 100000)) (PreH8 : (1 <= v)) (PreH9 : (v < (4 * N))) (PreH10 : ((0 : Int) <= l)) (PreH11 : (l <= p)) (PreH12 : (p < r)) (PreH13 : (r <= N)) (PreH14 : ((0 : Int) <= x)) (PreH15 : (x <= 100000)) (PreH16 : (((@Zlength Int) (xs)) = N)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < N)) -> (((0 : Int) <= (Znth k xs (0 : Int))) ∧ ((Znth k xs (0 : Int)) <= 100000)))) (PreH18 : (P073Layout N v l r)) (PreH19 : (P073Tree N v l r xs pr su ct ln)) (PreH20 : (P073BufferBounds N pr su ct ln)) ,
   ((( &( "n" ) )) # Int |-> (N))
@@ -8885,9 +9228,11 @@ forall (PreH1 : (P073Tree N ((v * 2) + 1) (Z.quot (l + r) 2) r ((@replace_Znth I
   ** (int64Array.full CP (68 * N) ct1)
   ** (intArray.full LP (4 * N) ln)
 
-noncomputable def update_partial_solve_wit_7 : Prop := update_partial_solve_wit_7_pure -> update_partial_solve_wit_7_aux
+noncomputable def update_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  update_partial_solve_wit_7_pure (programVariables := programVariables) -> update_partial_solve_wit_7_aux (programVariables := programVariables)
 
-noncomputable def solver_safety_wit_1 : Prop :=
+noncomputable def solver_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (((@Zlength Int) (original)) = size)) (PreH8 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH9 : (((@Zlength Int) (positions_data)) = m)) (PreH10 : (((@Zlength Int) (values_data)) = m)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -8913,7 +9258,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (original = initial_a)) (PreH3 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_2 : Prop :=
+noncomputable def solver_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (i : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= size)) (PreH9 : (((@Zlength Int) (original)) = size)) (PreH10 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH11 : (((@Zlength Int) (positions_data)) = m)) (PreH12 : (((@Zlength Int) (values_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -8940,7 +9286,8 @@ forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_3 : Prop :=
+noncomputable def solver_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (i : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= size)) (PreH9 : (((@Zlength Int) (original)) = size)) (PreH10 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH11 : (((@Zlength Int) (positions_data)) = m)) (PreH12 : (((@Zlength Int) (values_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -8967,7 +9314,8 @@ forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (((@Zlength Int) (original)) = size)) (PreH7 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH8 : (((@Zlength Int) (positions_data)) = m)) (PreH9 : (((@Zlength Int) (values_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -8993,7 +9341,8 @@ forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 
   “ (17 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 17) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (((@Zlength Int) (original)) = size)) (PreH7 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH8 : (((@Zlength Int) (positions_data)) = m)) (PreH9 : (((@Zlength Int) (values_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -9019,7 +9368,8 @@ forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (a : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (original = initial_a)) (PreH5 : (1 <= size)) (PreH6 : (size <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : (((@Zlength Int) (original)) = size)) (PreH10 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH11 : (((@Zlength Int) (positions_data)) = m)) (PreH12 : (((@Zlength Int) (values_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -9048,7 +9398,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (Pr
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (all = (68 * size))) (PreH7 : (((@Zlength Int) (original)) = size)) (PreH8 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH9 : (((@Zlength Int) (positions_data)) = m)) (PreH10 : (((@Zlength Int) (values_data)) = m)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH13 : (P073Layout size 1 (0 : Int) size)) (PreH14 : (P073ZeroTree size 1 (0 : Int) size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) (PreH15 : (P073BufferBounds size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) ,
@@ -9078,7 +9429,8 @@ forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (all = (68 * size))) (PreH7 : (((@Zlength Int) (original)) = size)) (PreH8 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH9 : (((@Zlength Int) (positions_data)) = m)) (PreH10 : (((@Zlength Int) (values_data)) = m)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH13 : (P073Layout size 1 (0 : Int) size)) (PreH14 : (P073ZeroTree size 1 (0 : Int) size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) (PreH15 : (P073BufferBounds size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) ,
@@ -9108,7 +9460,8 @@ forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (all : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (P073Tree size 1 (0 : Int) size original pr1 su1 ct1 ln1)) (PreH2 : (P073OutsideTree size 1 (0 : Int) size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))) pr1 su1 ct1 ln1)) (PreH3 : (P073BufferBounds size pr1 su1 ct1 ln1)) (PreH4 : (original = initial_a)) (PreH5 : (1 <= size)) (PreH6 : (size <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH12 : (((@Zlength Int) (positions_data)) = m)) (PreH13 : (((@Zlength Int) (values_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH16 : (P073Layout size 1 (0 : Int) size)) (PreH17 : (P073ZeroTree size 1 (0 : Int) size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) (PreH18 : (P073BufferBounds size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) ,
@@ -9139,7 +9492,8 @@ forall (PreH1 : (P073Tree size 1 (0 : Int) size original pr1 su1 ct1 ln1)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (current)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size current pr su ct ln)) (PreH19 : (P073BufferBounds size pr su ct ln)) (PreH20 : (P073History original updates i current completed)) ,
@@ -9173,7 +9527,8 @@ forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (current)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size current pr su ct ln)) (PreH19 : (P073BufferBounds size pr su ct ln)) (PreH20 : (P073History original updates i current completed)) ,
@@ -9207,7 +9562,8 @@ forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) ((Znth i positions_data (0 : Int))) ((Znth i values_data (0 : Int))) (current)) pr1 su1 ct1 ln)) (PreH2 : (P073OutsideTree size 1 (0 : Int) size pr su ct ln pr1 su1 ct1 ln)) (PreH3 : (P073BufferBounds size pr1 su1 ct1 ln)) (PreH4 : (i < m)) (PreH5 : (original = initial_a)) (PreH6 : (1 <= size)) (PreH7 : (size <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (all = (68 * size))) (PreH13 : (((@Zlength Int) (original)) = size)) (PreH14 : (((@Zlength Int) (current)) = size)) (PreH15 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH16 : (((@Zlength Int) (positions_data)) = m)) (PreH17 : (((@Zlength Int) (values_data)) = m)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH20 : (P073Layout size 1 (0 : Int) size)) (PreH21 : (P073Tree size 1 (0 : Int) size current pr su ct ln)) (PreH22 : (P073BufferBounds size pr su ct ln)) (PreH23 : (P073History original updates i current completed)) ,
@@ -9242,7 +9598,8 @@ forall (PreH1 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) ((Znth i po
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) ((Znth i positions_data (0 : Int))) ((Znth i values_data (0 : Int))) (current)) pr1 su1 ct1 ln)) (PreH2 : (P073OutsideTree size 1 (0 : Int) size pr su ct ln pr1 su1 ct1 ln)) (PreH3 : (P073BufferBounds size pr1 su1 ct1 ln)) (PreH4 : (i < m)) (PreH5 : (original = initial_a)) (PreH6 : (1 <= size)) (PreH7 : (size <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (all = (68 * size))) (PreH13 : (((@Zlength Int) (original)) = size)) (PreH14 : (((@Zlength Int) (current)) = size)) (PreH15 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH16 : (((@Zlength Int) (positions_data)) = m)) (PreH17 : (((@Zlength Int) (values_data)) = m)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH20 : (P073Layout size 1 (0 : Int) size)) (PreH21 : (P073Tree size 1 (0 : Int) size current pr su ct ln)) (PreH22 : (P073BufferBounds size pr su ct ln)) (PreH23 : (P073History original updates i current completed)) ,
@@ -9278,7 +9635,8 @@ forall (PreH1 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) ((Znth i po
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < m)) (PreH8 : (all = (68 * size))) (PreH9 : ((0 : Int) <= b)) (PreH10 : (b <= 17)) (PreH11 : ((0 : Int) <= p)) (PreH12 : (p < size)) (PreH13 : ((0 : Int) <= v)) (PreH14 : (v <= 100000)) (PreH15 : (p = (Znth i positions_data (0 : Int)))) (PreH16 : (v = (Znth i values_data (0 : Int)))) (PreH17 : (((@Zlength Int) (original)) = size)) (PreH18 : (((@Zlength Int) (current)) = size)) (PreH19 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH20 : (((@Zlength Int) (positions_data)) = m)) (PreH21 : (((@Zlength Int) (values_data)) = m)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH24 : (P073Layout size 1 (0 : Int) size)) (PreH25 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH26 : (P073BufferBounds size pr su ct ln)) (PreH27 : (P073History original updates i current completed)) (PreH28 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH29 : ((0 : Int) <= ans)) (PreH30 : (ans <= 655361553550000)) (PreH31 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9314,7 +9672,8 @@ forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 
   “ (17 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 17) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9350,7 +9709,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9386,7 +9746,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
@@ -9460,7 +9821,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ ((-9223372036854775808) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b)))) ”
 )
 
-noncomputable def solver_safety_wit_17_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_17_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9495,7 +9857,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
 |--
   “ ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_17_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_17_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9530,7 +9893,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
 |--
   “ ((-9223372036854775808) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b)))) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
@@ -9604,7 +9968,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) ”
 )
 
-noncomputable def solver_safety_wit_18_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_18_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9639,7 +10004,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
 |--
   “ (((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b)) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_18_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_18_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9674,7 +10040,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
 |--
   “ ((-9223372036854775808) <= ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
@@ -9754,7 +10121,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ ((0 : Int) <= b) ”
 )
 
-noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9789,7 +10157,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
 |--
   “ ((Z.shiftl 1 b) <= ((Z.pow (2) (31)) - 1)) ”
 
-noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9824,7 +10193,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
 |--
   “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 b)) ”
 
-noncomputable def solver_safety_wit_19_split_goal_3 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9859,7 +10229,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
 |--
   “ ((0 : Int) <= 1) ”
 
-noncomputable def solver_safety_wit_19_split_goal_4 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9894,7 +10265,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
 |--
   “ (b <= 31) ”
 
-noncomputable def solver_safety_wit_19_split_goal_5 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9929,7 +10301,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
 |--
   “ ((0 : Int) <= b) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -9965,7 +10338,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ (4 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 4) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -10001,7 +10375,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -10037,7 +10412,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -10069,7 +10445,8 @@ forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -10101,7 +10478,8 @@ forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (result : (List Int)) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
@@ -10126,7 +10504,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (PP : Int) (SP : Int) (CP : Int) (result : (List Int)) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
@@ -10151,7 +10530,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (PP : Int) (CP : Int) (result : (List Int)) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
@@ -10176,7 +10556,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (CP : Int) (result : (List Int)) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
@@ -10201,7 +10582,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_entail_wit_1 : Prop :=
+noncomputable def solver_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) ,
 forall (__default : (Int × Int)),
@@ -10248,13 +10630,15 @@ forall (PreH1 : (1 <= ((@Zlength Int) (initial_a)))) (PreH2 : (((@Zlength Int) (
   &&  emp
 )
 
-noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (1 <= ((@Zlength Int) (initial_a)))) (PreH2 : (((@Zlength Int) (initial_a)) <= 100000)) (PreH3 : (1 <= ((@Zlength (Int × Int)) (updates)))) (PreH4 : (((@Zlength (Int × Int)) (updates)) <= 100000)) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (initial_a)))) -> (((0 : Int) <= (Znth i initial_a (0 : Int))) ∧ ((Znth i initial_a (0 : Int)) <= 100000)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (updates)))) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth i updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth i updates __default))) < ((@Zlength Int) (initial_a)))) ∧ (((0 : Int) <= ((@Prod.snd Int Int) ((Znth i updates __default)))) ∧ (((@Prod.snd Int Int) ((Znth i updates __default))) <= 100000))))) (PreH7 : (size = ((@Zlength Int) (initial_a)))) (PreH8 : (m = ((@Zlength (Int × Int)) (updates)))) (PreH9 : (((@Zlength Int) (positions_data)) = m)) (PreH10 : (((@Zlength Int) (values_data)) = m)) (PreH11 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> ((((@Prod.fst Int Int) ((Znth i updates __default))) = (Znth i positions_data (0 : Int))) ∧ (((@Prod.snd Int Int) ((Znth i updates __default))) = (Znth i values_data (0 : Int)))))) ,
   forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))
 
-noncomputable def solver_entail_wit_2 : Prop :=
+noncomputable def solver_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (retval : Int) ,
 forall (__default : (Int × Int)),
@@ -10305,13 +10689,15 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (original = initial_a)) (PreH3 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (((@Zlength Int) (original)) = size)) (PreH8 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH9 : (((@Zlength Int) (positions_data)) = m)) (PreH10 : (((@Zlength Int) (values_data)) = m)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
   (((@sublist Int) ((0 : Int)) ((0 : Int)) (initial_a)) = (@List.nil Int))
 
-noncomputable def solver_entail_wit_3 : Prop :=
+noncomputable def solver_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (i : Int) (a : Int) ,
 forall (__default : (Int × Int)),
@@ -10363,13 +10749,15 @@ forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size
   &&  emp
 )
 
-noncomputable def solver_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= size)) (PreH9 : (((@Zlength Int) (original)) = size)) (PreH10 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH11 : (((@Zlength Int) (positions_data)) = m)) (PreH12 : (((@Zlength Int) (values_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
   ((((@sublist Int) ((0 : Int)) (i) (initial_a)) ++ ((Znth i initial_a (0 : Int)) :: (@List.nil Int))) = ((@sublist Int) ((0 : Int)) ((i + 1)) (initial_a)))
 
-noncomputable def solver_entail_wit_4 : Prop :=
+noncomputable def solver_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (i : Int) (a : Int) ,
 forall (__default : (Int × Int)),
@@ -10418,13 +10806,15 @@ forall (PreH1 : (i >= size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= siz
   &&  emp
 )
 
-noncomputable def solver_entail_wit_4_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= size)) (PreH9 : (((@Zlength Int) (original)) = size)) (PreH10 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH11 : (((@Zlength Int) (positions_data)) = m)) (PreH12 : (((@Zlength Int) (values_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
   (((@sublist Int) ((0 : Int)) (i) (initial_a)) = initial_a)
 
-noncomputable def solver_entail_wit_5 : Prop :=
+noncomputable def solver_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (a : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (__default : (Int × Int)),
@@ -10491,7 +10881,8 @@ forall (PreH1 : (retval_4 ≠ (0 : Int))) (PreH2 : (retval_3 ≠ (0 : Int))) (Pr
   ** (int64Array.full retval_3 (68 * size) ((@repeat_Z Int) ((0 : Int)) ((68 * size))))
 )
 
-noncomputable def solver_entail_wit_5_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_5_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_4 ≠ (0 : Int))) (PreH2 : (retval_3 ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 : Int))) (PreH4 : (retval ≠ (0 : Int))) (PreH5 : (original = initial_a)) (PreH6 : (1 <= size)) (PreH7 : (size <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH12 : (((@Zlength Int) (positions_data)) = m)) (PreH13 : (((@Zlength Int) (values_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -10501,7 +10892,8 @@ forall (PreH1 : (retval_4 ≠ (0 : Int))) (PreH2 : (retval_3 ≠ (0 : Int))) (Pr
 |--
   “ (P073BufferBounds size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size)))) ”
 
-noncomputable def solver_entail_wit_5_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_5_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_4 ≠ (0 : Int))) (PreH2 : (retval_3 ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 : Int))) (PreH4 : (retval ≠ (0 : Int))) (PreH5 : (original = initial_a)) (PreH6 : (1 <= size)) (PreH7 : (size <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH12 : (((@Zlength Int) (positions_data)) = m)) (PreH13 : (((@Zlength Int) (values_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -10511,7 +10903,8 @@ forall (PreH1 : (retval_4 ≠ (0 : Int))) (PreH2 : (retval_3 ≠ (0 : Int))) (Pr
 |--
   “ (P073ZeroTree size 1 (0 : Int) size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size)))) ”
 
-noncomputable def solver_entail_wit_5_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_5_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_4 ≠ (0 : Int))) (PreH2 : (retval_3 ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 : Int))) (PreH4 : (retval ≠ (0 : Int))) (PreH5 : (original = initial_a)) (PreH6 : (1 <= size)) (PreH7 : (size <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH12 : (((@Zlength Int) (positions_data)) = m)) (PreH13 : (((@Zlength Int) (values_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -10521,7 +10914,8 @@ forall (PreH1 : (retval_4 ≠ (0 : Int))) (PreH2 : (retval_3 ≠ (0 : Int))) (Pr
 |--
   “ (P073Layout size 1 (0 : Int) size) ”
 
-noncomputable def solver_entail_wit_5_split_goal_spatial : Prop :=
+noncomputable def solver_entail_wit_5_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_4 ≠ (0 : Int))) (PreH2 : (retval_3 ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 : Int))) (PreH4 : (retval ≠ (0 : Int))) (PreH5 : (original = initial_a)) (PreH6 : (1 <= size)) (PreH7 : (size <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH12 : (((@Zlength Int) (positions_data)) = m)) (PreH13 : (((@Zlength Int) (values_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -10533,7 +10927,8 @@ forall (PreH1 : (retval_4 ≠ (0 : Int))) (PreH2 : (retval_3 ≠ (0 : Int))) (Pr
   ** (intArray.full retval_2 (68 * size) ((@repeat_Z Int) ((0 : Int)) ((68 * size))))
   ** (int64Array.full retval_3 (68 * size) ((@repeat_Z Int) ((0 : Int)) ((68 * size))))
 
-noncomputable def solver_entail_wit_6 : Prop :=
+noncomputable def solver_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (all : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (__default : (Int × Int)),
@@ -10599,13 +10994,15 @@ forall (PreH1 : (P073Tree size 1 (0 : Int) size original pr1 su1 ct1 ln1)) (PreH
   &&  emp
 )
 
-noncomputable def solver_entail_wit_6_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_6_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (all : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) (ln1 : (List Int)) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (P073Tree size 1 (0 : Int) size original pr1 su1 ct1 ln1)) (PreH2 : (P073OutsideTree size 1 (0 : Int) size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))) pr1 su1 ct1 ln1)) (PreH3 : (P073BufferBounds size pr1 su1 ct1 ln1)) (PreH4 : (original = initial_a)) (PreH5 : (1 <= size)) (PreH6 : (size <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH12 : (((@Zlength Int) (positions_data)) = m)) (PreH13 : (((@Zlength Int) (values_data)) = m)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH16 : (P073Layout size 1 (0 : Int) size)) (PreH17 : (P073ZeroTree size 1 (0 : Int) size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) (PreH18 : (P073BufferBounds size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) ,
   (P073History initial_a updates (0 : Int) initial_a (@List.nil Int))
 
-noncomputable def solver_entail_wit_7 : Prop :=
+noncomputable def solver_entail_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (a : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (__default : (Int × Int)),
@@ -10684,13 +11081,15 @@ forall (PreH1 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) ((Znth i po
   &&  emp
 )
 
-noncomputable def solver_entail_wit_7_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_7_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (i : Int) (all : Int) (pr1 : (List Int)) (su1 : (List Int)) (ct1 : (List Int)) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) ((Znth i positions_data (0 : Int))) ((Znth i values_data (0 : Int))) (current)) pr1 su1 ct1 ln)) (PreH2 : (P073OutsideTree size 1 (0 : Int) size pr su ct ln pr1 su1 ct1 ln)) (PreH3 : (P073BufferBounds size pr1 su1 ct1 ln)) (PreH4 : (i < m)) (PreH5 : (original = initial_a)) (PreH6 : (1 <= size)) (PreH7 : (size <= 100000)) (PreH8 : (1 <= m)) (PreH9 : (m <= 100000)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (all = (68 * size))) (PreH13 : (((@Zlength Int) (original)) = size)) (PreH14 : (((@Zlength Int) (current)) = size)) (PreH15 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH16 : (((@Zlength Int) (positions_data)) = m)) (PreH17 : (((@Zlength Int) (values_data)) = m)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH20 : (P073Layout size 1 (0 : Int) size)) (PreH21 : (P073Tree size 1 (0 : Int) size current pr su ct ln)) (PreH22 : (P073BufferBounds size pr su ct ln)) (PreH23 : (P073History original updates i current completed)) ,
   ((0 : Int) = (P073Weighted (((@replace_Znth Int) ((Znth i positions_data (0 : Int))) ((Znth i values_data (0 : Int))) (current))) ((0 : Int))))
 
-noncomputable def solver_entail_wit_8 : Prop :=
+noncomputable def solver_entail_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
@@ -10772,31 +11171,36 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   &&  emp
 )
 
-noncomputable def solver_entail_wit_8_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
   (((b + 1) < 17) -> (((0 : Int) <= ((((b + 1) * 4) * size) + 1)) ∧ (((((b + 1) * 4) * size) + 1) < (68 * size))))
 
-noncomputable def solver_entail_wit_8_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
   ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) <= 655361553550000)
 
-noncomputable def solver_entail_wit_8_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
   ((0 : Int) <= (ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))))
 
-noncomputable def solver_entail_wit_8_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
   ((ans + ((Znth (((b * 4) * size) + 1) ct (0 : Int)) * (Z.shiftl 1 b))) = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) ((b + 1))))
 
-noncomputable def solver_entail_wit_9 : Prop :=
+noncomputable def solver_entail_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
@@ -10865,25 +11269,29 @@ forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)
   &&  emp
 )
 
-noncomputable def solver_entail_wit_9_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_9_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
   (P073History initial_a updates (i + 1) ((@replace_Znth Int) (p) (v) (current)) (completed ++ (ans :: (@List.nil Int))))
 
-noncomputable def solver_entail_wit_9_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_9_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
   forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k ((@replace_Znth Int) (p) (v) (current)) (0 : Int))) ∧ ((Znth k ((@replace_Znth Int) (p) (v) (current)) (0 : Int)) <= 100000)))
 
-noncomputable def solver_entail_wit_9_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_9_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
   (((@Zlength Int) (((@replace_Znth Int) (p) (v) (current)))) = size)
 
-noncomputable def solver_return_wit_1 : Prop :=
+noncomputable def solver_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (result : (List Int)) (i : Int) (all : Int) ,
 forall (__default : (Int × Int)),
@@ -10920,13 +11328,15 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   &&  emp
 )
 
-noncomputable def solver_return_wit_1_split_goal_1 : Prop :=
+noncomputable def solver_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (m : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (result : (List Int)) (i : Int) (all : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
   ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_lib.Spec  initial_a updates result)
 
-noncomputable def solver_partial_solve_wit_1 : Prop :=
+noncomputable def solver_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (((@Zlength Int) (original)) = size)) (PreH7 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH8 : (((@Zlength Int) (positions_data)) = m)) (PreH9 : (((@Zlength Int) (values_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -10964,7 +11374,8 @@ forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 
   ** ((( &( "cnt" ) )) # Ptr |->_)
   ** ((( &( "len" ) )) # Ptr |->_)
 
-noncomputable def solver_partial_solve_wit_2 : Prop :=
+noncomputable def solver_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (i : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= size)) (PreH9 : (((@Zlength Int) (original)) = size)) (PreH10 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH11 : (((@Zlength Int) (positions_data)) = m)) (PreH12 : (((@Zlength Int) (values_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -11007,7 +11418,8 @@ forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size
   ** ((( &( "cnt" ) )) # Ptr |->_)
   ** ((( &( "len" ) )) # Ptr |->_)
 
-noncomputable def solver_partial_solve_wit_3 : Prop :=
+noncomputable def solver_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (i : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= size)) (PreH9 : (((@Zlength Int) (original)) = size)) (PreH10 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH11 : (((@Zlength Int) (positions_data)) = m)) (PreH12 : (((@Zlength Int) (values_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -11050,7 +11462,8 @@ forall (PreH1 : (i < size)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size
   ** ((( &( "cnt" ) )) # Ptr |->_)
   ** ((( &( "len" ) )) # Ptr |->_)
 
-noncomputable def solver_partial_solve_wit_4 : Prop :=
+noncomputable def solver_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (((@Zlength Int) (original)) = size)) (PreH7 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH8 : (((@Zlength Int) (positions_data)) = m)) (PreH9 : (((@Zlength Int) (values_data)) = m)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -11090,7 +11503,8 @@ forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 
   ** ((( &( "cnt" ) )) # Ptr |->_)
   ** ((( &( "len" ) )) # Ptr |->_)
 
-noncomputable def solver_partial_solve_wit_5 : Prop :=
+noncomputable def solver_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (a : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : (((@Zlength Int) (original)) = size)) (PreH8 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH9 : (((@Zlength Int) (positions_data)) = m)) (PreH10 : (((@Zlength Int) (values_data)) = m)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -11133,7 +11547,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (original = initial_a)) (PreH3 
   ** ((( &( "cnt" ) )) # Ptr |->_)
   ** ((( &( "len" ) )) # Ptr |->_)
 
-noncomputable def solver_partial_solve_wit_6 : Prop :=
+noncomputable def solver_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (a : Int) (retval : Int) (retval_2 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (original = initial_a)) (PreH4 : (1 <= size)) (PreH5 : (size <= 100000)) (PreH6 : (1 <= m)) (PreH7 : (m <= 100000)) (PreH8 : (((@Zlength Int) (original)) = size)) (PreH9 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH10 : (((@Zlength Int) (positions_data)) = m)) (PreH11 : (((@Zlength Int) (values_data)) = m)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -11179,7 +11594,8 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   ** ((( &( "cnt" ) )) # Ptr |->_)
   ** ((( &( "len" ) )) # Ptr |->_)
 
-noncomputable def solver_partial_solve_wit_7 : Prop :=
+noncomputable def solver_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (a : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (original = initial_a)) (PreH5 : (1 <= size)) (PreH6 : (size <= 100000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 100000)) (PreH9 : (((@Zlength Int) (original)) = size)) (PreH10 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH11 : (((@Zlength Int) (positions_data)) = m)) (PreH12 : (((@Zlength Int) (values_data)) = m)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) ,
@@ -11228,7 +11644,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (Pr
   ** ((( &( "cnt" ) )) # Ptr |-> (retval_3))
   ** ((( &( "len" ) )) # Ptr |->_)
 
-noncomputable def solver_partial_solve_wit_8_pure : Prop :=
+noncomputable def solver_partial_solve_wit_8_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
@@ -11288,7 +11705,8 @@ forall (PreH1 : (all <= UINT_MAX)) (PreH2 : (all >= (0 : Int))) (PreH3 : (m <= I
   “ (((@Zlength Int) (((@repeat_Z Int) ((0 : Int)) ((4 * size))))) = (4 * size)) ”
 )
 
-noncomputable def solver_partial_solve_wit_8_pure_split_goal_1 : Prop :=
+noncomputable def solver_partial_solve_wit_8_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (all <= UINT_MAX)) (PreH2 : (all >= (0 : Int))) (PreH3 : (m <= INT_MAX)) (PreH4 : (size <= INT_MAX)) (PreH5 : (m >= INT_MIN)) (PreH6 : (size >= INT_MIN)) (PreH7 : (original = initial_a)) (PreH8 : (1 <= size)) (PreH9 : (size <= 100000)) (PreH10 : (1 <= m)) (PreH11 : (m <= 100000)) (PreH12 : (all = (68 * size))) (PreH13 : (((@Zlength Int) (original)) = size)) (PreH14 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH15 : (((@Zlength Int) (positions_data)) = m)) (PreH16 : (((@Zlength Int) (values_data)) = m)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH19 : (P073Layout size 1 (0 : Int) size)) (PreH20 : (P073ZeroTree size 1 (0 : Int) size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) (PreH21 : (P073BufferBounds size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) ,
@@ -11317,7 +11735,8 @@ forall (PreH1 : (all <= UINT_MAX)) (PreH2 : (all >= (0 : Int))) (PreH3 : (m <= I
 |--
   “ (((@Zlength Int) (((@repeat_Z Int) ((0 : Int)) ((4 * size))))) = (4 * size)) ”
 
-noncomputable def solver_partial_solve_wit_8_aux : Prop :=
+noncomputable def solver_partial_solve_wit_8_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : (all = (68 * size))) (PreH7 : (((@Zlength Int) (original)) = size)) (PreH8 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH9 : (((@Zlength Int) (positions_data)) = m)) (PreH10 : (((@Zlength Int) (values_data)) = m)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k original (0 : Int))) ∧ ((Znth k original (0 : Int)) <= 100000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH13 : (P073Layout size 1 (0 : Int) size)) (PreH14 : (P073ZeroTree size 1 (0 : Int) size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) (PreH15 : (P073BufferBounds size ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((68 * size))) ((@repeat_Z Int) ((0 : Int)) ((4 * size))))) ,
@@ -11379,9 +11798,11 @@ forall (PreH1 : (original = initial_a)) (PreH2 : (1 <= size)) (PreH3 : (size <= 
   ** (intArray.full values m values_data)
   ** (int64Array.undef_full out m)
 
-noncomputable def solver_partial_solve_wit_8 : Prop := solver_partial_solve_wit_8_pure -> solver_partial_solve_wit_8_aux
+noncomputable def solver_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  solver_partial_solve_wit_8_pure (programVariables := programVariables) -> solver_partial_solve_wit_8_aux (programVariables := programVariables)
 
-noncomputable def solver_partial_solve_wit_9 : Prop :=
+noncomputable def solver_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (current)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size current pr su ct ln)) (PreH19 : (P073BufferBounds size pr su ct ln)) (PreH20 : (P073History original updates i current completed)) ,
@@ -11438,7 +11859,8 @@ forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) 
   ** (int64Array.full CP (68 * size) ct)
   ** (intArray.full LP (4 * size) ln)
 
-noncomputable def solver_partial_solve_wit_10 : Prop :=
+noncomputable def solver_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (current)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size current pr su ct ln)) (PreH19 : (P073BufferBounds size pr su ct ln)) (PreH20 : (P073History original updates i current completed)) ,
@@ -11495,7 +11917,8 @@ forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) 
   ** (int64Array.full CP (68 * size) ct)
   ** (intArray.full LP (4 * size) ln)
 
-noncomputable def solver_partial_solve_wit_11 : Prop :=
+noncomputable def solver_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (current)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size current pr su ct ln)) (PreH19 : (P073BufferBounds size pr su ct ln)) (PreH20 : (P073History original updates i current completed)) ,
@@ -11552,7 +11975,8 @@ forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) 
   ** (int64Array.full CP (68 * size) ct)
   ** (intArray.full LP (4 * size) ln)
 
-noncomputable def solver_partial_solve_wit_12 : Prop :=
+noncomputable def solver_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (current)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size current pr su ct ln)) (PreH19 : (P073BufferBounds size pr su ct ln)) (PreH20 : (P073History original updates i current completed)) ,
@@ -11623,7 +12047,8 @@ forall (PreH1 : (i < m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) 
   ** (int64Array.seg out (0 : Int) i completed)
   ** (int64Array.undef_seg out i m)
 
-noncomputable def solver_partial_solve_wit_13 : Prop :=
+noncomputable def solver_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -11692,7 +12117,8 @@ forall (PreH1 : (b < 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   ** (intArray.full SP (68 * size) su)
   ** (intArray.full LP (4 * size) ln)
 
-noncomputable def solver_partial_solve_wit_14 : Prop :=
+noncomputable def solver_partial_solve_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (current : (List Int)) (completed : (List Int)) (pr : (List Int)) (su : (List Int)) (ct : (List Int)) (ln : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (i : Int) (all : Int) (b : Int) (p : Int) (v : Int) (ans : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < m)) (PreH9 : (all = (68 * size))) (PreH10 : ((0 : Int) <= b)) (PreH11 : (b <= 17)) (PreH12 : ((0 : Int) <= p)) (PreH13 : (p < size)) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= 100000)) (PreH16 : (p = (Znth i positions_data (0 : Int)))) (PreH17 : (v = (Znth i values_data (0 : Int)))) (PreH18 : (((@Zlength Int) (original)) = size)) (PreH19 : (((@Zlength Int) (current)) = size)) (PreH20 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH21 : (((@Zlength Int) (positions_data)) = m)) (PreH22 : (((@Zlength Int) (values_data)) = m)) (PreH23 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 100000)))) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH25 : (P073Layout size 1 (0 : Int) size)) (PreH26 : (P073Tree size 1 (0 : Int) size ((@replace_Znth Int) (p) (v) (current)) pr su ct ln)) (PreH27 : (P073BufferBounds size pr su ct ln)) (PreH28 : (P073History original updates i current completed)) (PreH29 : (ans = (P073Weighted (((@replace_Znth Int) (p) (v) (current))) (b)))) (PreH30 : ((0 : Int) <= ans)) (PreH31 : (ans <= 655361553550000)) (PreH32 : ((b < 17) -> (((0 : Int) <= (((b * 4) * size) + 1)) ∧ ((((b * 4) * size) + 1) < (68 * size))))) ,
@@ -11761,7 +12187,8 @@ forall (PreH1 : (b >= 17)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)
   ** (int64Array.full CP (68 * size) ct)
   ** (intArray.full LP (4 * size) ln)
 
-noncomputable def solver_partial_solve_wit_15 : Prop :=
+noncomputable def solver_partial_solve_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (result : (List Int)) (i : Int) (all : Int) (a : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
@@ -11816,7 +12243,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   ** (int64Array.full CP (68 * size) final_counts)
   ** (intArray.full LP (4 * size) final_lengths)
 
-noncomputable def solver_partial_solve_wit_16 : Prop :=
+noncomputable def solver_partial_solve_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (result : (List Int)) (i : Int) (all : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
@@ -11868,7 +12296,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   ** (int64Array.full CP (68 * size) final_counts)
   ** (intArray.full LP (4 * size) final_lengths)
 
-noncomputable def solver_partial_solve_wit_17 : Prop :=
+noncomputable def solver_partial_solve_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (result : (List Int)) (i : Int) (all : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
@@ -11918,7 +12347,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   ** (int64Array.full CP (68 * size) final_counts)
   ** (intArray.full LP (4 * size) final_lengths)
 
-noncomputable def solver_partial_solve_wit_18 : Prop :=
+noncomputable def solver_partial_solve_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (result : (List Int)) (i : Int) (all : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
@@ -11966,7 +12396,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
   ** (intArray.full LP (4 * size) final_lengths)
 
-noncomputable def solver_partial_solve_wit_19 : Prop :=
+noncomputable def solver_partial_solve_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (initial_a : (List Int)) (updates : (List (Int × Int))) (positions_data : (List Int)) (values_data : (List Int)) (size : Int) (input : Int) (m : Int) (positions : Int) (values : Int) (out : Int) (original : (List Int)) (final_values : (List Int)) (final_prefix : (List Int)) (final_suffix : (List Int)) (final_counts : (List Int)) (final_lengths : (List Int)) (PP : Int) (SP : Int) (CP : Int) (LP : Int) (result : (List Int)) (i : Int) (all : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size)) (PreH4 : (size <= 100000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 100000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= m)) (PreH9 : (all = (68 * size))) (PreH10 : (((@Zlength Int) (original)) = size)) (PreH11 : (((@Zlength Int) (final_values)) = size)) (PreH12 : (((@Zlength (Int × Int)) (updates)) = m)) (PreH13 : (((@Zlength Int) (positions_data)) = m)) (PreH14 : (((@Zlength Int) (values_data)) = m)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < size)) -> (((0 : Int) <= (Znth k final_values (0 : Int))) ∧ ((Znth k final_values (0 : Int)) <= 100000)))) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (((((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k updates __default)))) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) < size)) ∧ ((0 : Int) <= ((@Prod.snd Int Int) ((Znth k updates __default))))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) <= 100000)) ∧ (((@Prod.fst Int Int) ((Znth k updates __default))) = (Znth k positions_data (0 : Int)))) ∧ (((@Prod.snd Int Int) ((Znth k updates __default))) = (Znth k values_data (0 : Int)))))) (PreH17 : (P073Layout size 1 (0 : Int) size)) (PreH18 : (P073Tree size 1 (0 : Int) size final_values final_prefix final_suffix final_counts final_lengths)) (PreH19 : (P073BufferBounds size final_prefix final_suffix final_counts final_lengths)) (PreH20 : (P073History original updates i final_values result)) ,
@@ -12013,254 +12444,254 @@ forall (PreH1 : (i >= m)) (PreH2 : (original = initial_a)) (PreH3 : (1 <= size))
   ** ((( &( "len" ) )) # Ptr |-> (LP))
 
 
-structure VC_Correct : Type where
-  proof_of_pull_safety_wit_1 : pull_safety_wit_1
-  proof_of_pull_safety_wit_2 : pull_safety_wit_2
-  proof_of_pull_safety_wit_3 : pull_safety_wit_3
-  proof_of_pull_safety_wit_4 : pull_safety_wit_4
-  proof_of_pull_safety_wit_5 : pull_safety_wit_5
-  proof_of_pull_safety_wit_6 : pull_safety_wit_6
-  proof_of_pull_safety_wit_7 : pull_safety_wit_7
-  proof_of_pull_safety_wit_10 : pull_safety_wit_10
-  proof_of_pull_safety_wit_11 : pull_safety_wit_11
-  proof_of_pull_safety_wit_12 : pull_safety_wit_12
-  proof_of_pull_safety_wit_13 : pull_safety_wit_13
-  proof_of_pull_safety_wit_14 : pull_safety_wit_14
-  proof_of_pull_safety_wit_15 : pull_safety_wit_15
-  proof_of_pull_safety_wit_18 : pull_safety_wit_18
-  proof_of_pull_safety_wit_19 : pull_safety_wit_19
-  proof_of_pull_safety_wit_20 : pull_safety_wit_20
-  proof_of_pull_safety_wit_21 : pull_safety_wit_21
-  proof_of_pull_safety_wit_24 : pull_safety_wit_24
-  proof_of_pull_safety_wit_25 : pull_safety_wit_25
-  proof_of_pull_safety_wit_26 : pull_safety_wit_26
-  proof_of_pull_safety_wit_27 : pull_safety_wit_27
-  proof_of_pull_safety_wit_28 : pull_safety_wit_28
-  proof_of_pull_safety_wit_29 : pull_safety_wit_29
-  proof_of_pull_safety_wit_30 : pull_safety_wit_30
-  proof_of_pull_safety_wit_31 : pull_safety_wit_31
-  proof_of_pull_safety_wit_35 : pull_safety_wit_35
-  proof_of_pull_safety_wit_36 : pull_safety_wit_36
-  proof_of_pull_safety_wit_37 : pull_safety_wit_37
-  proof_of_pull_safety_wit_38 : pull_safety_wit_38
-  proof_of_pull_safety_wit_42 : pull_safety_wit_42
-  proof_of_pull_safety_wit_43 : pull_safety_wit_43
-  proof_of_pull_safety_wit_44 : pull_safety_wit_44
-  proof_of_pull_safety_wit_45 : pull_safety_wit_45
-  proof_of_pull_safety_wit_49 : pull_safety_wit_49
-  proof_of_pull_safety_wit_50 : pull_safety_wit_50
-  proof_of_pull_safety_wit_51 : pull_safety_wit_51
-  proof_of_pull_safety_wit_52 : pull_safety_wit_52
-  proof_of_pull_safety_wit_56 : pull_safety_wit_56
-  proof_of_pull_safety_wit_57 : pull_safety_wit_57
-  proof_of_pull_safety_wit_58 : pull_safety_wit_58
-  proof_of_pull_safety_wit_59 : pull_safety_wit_59
-  proof_of_pull_safety_wit_60 : pull_safety_wit_60
-  proof_of_pull_safety_wit_61 : pull_safety_wit_61
-  proof_of_pull_safety_wit_62 : pull_safety_wit_62
-  proof_of_pull_safety_wit_63 : pull_safety_wit_63
-  proof_of_pull_safety_wit_64 : pull_safety_wit_64
-  proof_of_pull_safety_wit_65 : pull_safety_wit_65
-  proof_of_pull_safety_wit_66 : pull_safety_wit_66
-  proof_of_pull_safety_wit_67 : pull_safety_wit_67
-  proof_of_pull_partial_solve_wit_1 : pull_partial_solve_wit_1
-  proof_of_pull_partial_solve_wit_2 : pull_partial_solve_wit_2
-  proof_of_pull_partial_solve_wit_3 : pull_partial_solve_wit_3
-  proof_of_pull_partial_solve_wit_4 : pull_partial_solve_wit_4
-  proof_of_pull_partial_solve_wit_5 : pull_partial_solve_wit_5
-  proof_of_pull_partial_solve_wit_6 : pull_partial_solve_wit_6
-  proof_of_pull_partial_solve_wit_7 : pull_partial_solve_wit_7
-  proof_of_pull_partial_solve_wit_8 : pull_partial_solve_wit_8
-  proof_of_pull_partial_solve_wit_9 : pull_partial_solve_wit_9
-  proof_of_pull_partial_solve_wit_10 : pull_partial_solve_wit_10
-  proof_of_pull_partial_solve_wit_11 : pull_partial_solve_wit_11
-  proof_of_pull_partial_solve_wit_12 : pull_partial_solve_wit_12
-  proof_of_pull_partial_solve_wit_13 : pull_partial_solve_wit_13
-  proof_of_pull_partial_solve_wit_14 : pull_partial_solve_wit_14
-  proof_of_pull_partial_solve_wit_15 : pull_partial_solve_wit_15
-  proof_of_pull_partial_solve_wit_16 : pull_partial_solve_wit_16
-  proof_of_pull_partial_solve_wit_17 : pull_partial_solve_wit_17
-  proof_of_pull_partial_solve_wit_18 : pull_partial_solve_wit_18
-  proof_of_pull_partial_solve_wit_19 : pull_partial_solve_wit_19
-  proof_of_pull_partial_solve_wit_20 : pull_partial_solve_wit_20
-  proof_of_pull_partial_solve_wit_21 : pull_partial_solve_wit_21
-  proof_of_pull_partial_solve_wit_22 : pull_partial_solve_wit_22
-  proof_of_pull_partial_solve_wit_23 : pull_partial_solve_wit_23
-  proof_of_pull_partial_solve_wit_24 : pull_partial_solve_wit_24
-  proof_of_pull_partial_solve_wit_25 : pull_partial_solve_wit_25
-  proof_of_pull_partial_solve_wit_26 : pull_partial_solve_wit_26
-  proof_of_pull_partial_solve_wit_27 : pull_partial_solve_wit_27
-  proof_of_pull_partial_solve_wit_28 : pull_partial_solve_wit_28
-  proof_of_pull_partial_solve_wit_29 : pull_partial_solve_wit_29
-  proof_of_pull_partial_solve_wit_30 : pull_partial_solve_wit_30
-  proof_of_pull_partial_solve_wit_31 : pull_partial_solve_wit_31
-  proof_of_pull_partial_solve_wit_32 : pull_partial_solve_wit_32
-  proof_of_pull_partial_solve_wit_33 : pull_partial_solve_wit_33
-  proof_of_pull_partial_solve_wit_34 : pull_partial_solve_wit_34
-  proof_of_pull_partial_solve_wit_35 : pull_partial_solve_wit_35
-  proof_of_pull_partial_solve_wit_36 : pull_partial_solve_wit_36
-  proof_of_pull_partial_solve_wit_37 : pull_partial_solve_wit_37
-  proof_of_pull_partial_solve_wit_38 : pull_partial_solve_wit_38
-  proof_of_build_safety_wit_1 : build_safety_wit_1
-  proof_of_build_safety_wit_2 : build_safety_wit_2
-  proof_of_build_safety_wit_3 : build_safety_wit_3
-  proof_of_build_safety_wit_4 : build_safety_wit_4
-  proof_of_build_safety_wit_5 : build_safety_wit_5
-  proof_of_build_safety_wit_6 : build_safety_wit_6
-  proof_of_build_safety_wit_7 : build_safety_wit_7
-  proof_of_build_safety_wit_8 : build_safety_wit_8
-  proof_of_build_safety_wit_9 : build_safety_wit_9
-  proof_of_build_safety_wit_10 : build_safety_wit_10
-  proof_of_build_safety_wit_11 : build_safety_wit_11
-  proof_of_build_safety_wit_12 : build_safety_wit_12
-  proof_of_build_safety_wit_13 : build_safety_wit_13
-  proof_of_build_safety_wit_14 : build_safety_wit_14
-  proof_of_build_safety_wit_15 : build_safety_wit_15
-  proof_of_build_safety_wit_16 : build_safety_wit_16
-  proof_of_build_safety_wit_17 : build_safety_wit_17
-  proof_of_build_safety_wit_18 : build_safety_wit_18
-  proof_of_build_safety_wit_19 : build_safety_wit_19
-  proof_of_build_safety_wit_20 : build_safety_wit_20
-  proof_of_build_safety_wit_21 : build_safety_wit_21
-  proof_of_build_safety_wit_22 : build_safety_wit_22
-  proof_of_build_safety_wit_23 : build_safety_wit_23
-  proof_of_build_safety_wit_24 : build_safety_wit_24
-  proof_of_build_safety_wit_25 : build_safety_wit_25
-  proof_of_build_safety_wit_26 : build_safety_wit_26
-  proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1
-  proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2
-  proof_of_build_partial_solve_wit_3 : build_partial_solve_wit_3
-  proof_of_build_partial_solve_wit_4 : build_partial_solve_wit_4
-  proof_of_build_partial_solve_wit_5 : build_partial_solve_wit_5
-  proof_of_build_partial_solve_wit_6 : build_partial_solve_wit_6
-  proof_of_build_partial_solve_wit_7 : build_partial_solve_wit_7
-  proof_of_build_partial_solve_wit_8 : build_partial_solve_wit_8
-  proof_of_update_safety_wit_1 : update_safety_wit_1
-  proof_of_update_safety_wit_2 : update_safety_wit_2
-  proof_of_update_safety_wit_3 : update_safety_wit_3
-  proof_of_update_safety_wit_4 : update_safety_wit_4
-  proof_of_update_safety_wit_5 : update_safety_wit_5
-  proof_of_update_safety_wit_6 : update_safety_wit_6
-  proof_of_update_safety_wit_7 : update_safety_wit_7
-  proof_of_update_safety_wit_8 : update_safety_wit_8
-  proof_of_update_safety_wit_9 : update_safety_wit_9
-  proof_of_update_safety_wit_10 : update_safety_wit_10
-  proof_of_update_safety_wit_11 : update_safety_wit_11
-  proof_of_update_safety_wit_12 : update_safety_wit_12
-  proof_of_update_safety_wit_13 : update_safety_wit_13
-  proof_of_update_safety_wit_14 : update_safety_wit_14
-  proof_of_update_safety_wit_15 : update_safety_wit_15
-  proof_of_update_safety_wit_16 : update_safety_wit_16
-  proof_of_update_safety_wit_17 : update_safety_wit_17
-  proof_of_update_safety_wit_18 : update_safety_wit_18
-  proof_of_update_safety_wit_19 : update_safety_wit_19
-  proof_of_update_safety_wit_20 : update_safety_wit_20
-  proof_of_update_partial_solve_wit_1 : update_partial_solve_wit_1
-  proof_of_update_partial_solve_wit_2 : update_partial_solve_wit_2
-  proof_of_update_partial_solve_wit_3 : update_partial_solve_wit_3
-  proof_of_update_partial_solve_wit_4 : update_partial_solve_wit_4
-  proof_of_update_partial_solve_wit_5 : update_partial_solve_wit_5
-  proof_of_update_partial_solve_wit_6 : update_partial_solve_wit_6
-  proof_of_update_partial_solve_wit_7 : update_partial_solve_wit_7
-  proof_of_solver_safety_wit_1 : solver_safety_wit_1
-  proof_of_solver_safety_wit_2 : solver_safety_wit_2
-  proof_of_solver_safety_wit_3 : solver_safety_wit_3
-  proof_of_solver_safety_wit_4 : solver_safety_wit_4
-  proof_of_solver_safety_wit_5 : solver_safety_wit_5
-  proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_8 : solver_safety_wit_8
-  proof_of_solver_safety_wit_9 : solver_safety_wit_9
-  proof_of_solver_safety_wit_10 : solver_safety_wit_10
-  proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
-  proof_of_solver_safety_wit_15 : solver_safety_wit_15
-  proof_of_solver_safety_wit_16 : solver_safety_wit_16
-  proof_of_solver_safety_wit_20 : solver_safety_wit_20
-  proof_of_solver_safety_wit_21 : solver_safety_wit_21
-  proof_of_solver_safety_wit_22 : solver_safety_wit_22
-  proof_of_solver_safety_wit_23 : solver_safety_wit_23
-  proof_of_solver_safety_wit_24 : solver_safety_wit_24
-  proof_of_solver_safety_wit_25 : solver_safety_wit_25
-  proof_of_solver_safety_wit_26 : solver_safety_wit_26
-  proof_of_solver_safety_wit_27 : solver_safety_wit_27
-  proof_of_solver_safety_wit_28 : solver_safety_wit_28
-  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
-  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
-  proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
-  proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4
-  proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5
-  proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6
-  proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7
-  proof_of_solver_partial_solve_wit_8 : solver_partial_solve_wit_8
-  proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9
-  proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10
-  proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11
-  proof_of_solver_partial_solve_wit_12 : solver_partial_solve_wit_12
-  proof_of_solver_partial_solve_wit_13 : solver_partial_solve_wit_13
-  proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14
-  proof_of_solver_partial_solve_wit_15 : solver_partial_solve_wit_15
-  proof_of_solver_partial_solve_wit_16 : solver_partial_solve_wit_16
-  proof_of_solver_partial_solve_wit_17 : solver_partial_solve_wit_17
-  proof_of_solver_partial_solve_wit_18 : solver_partial_solve_wit_18
-  proof_of_solver_partial_solve_wit_19 : solver_partial_solve_wit_19
-  proof_of_pull_safety_wit_8 : pull_safety_wit_8
-  proof_of_pull_safety_wit_9 : pull_safety_wit_9
-  proof_of_pull_safety_wit_16 : pull_safety_wit_16
-  proof_of_pull_safety_wit_17 : pull_safety_wit_17
-  proof_of_pull_safety_wit_22 : pull_safety_wit_22
-  proof_of_pull_safety_wit_23 : pull_safety_wit_23
-  proof_of_pull_safety_wit_32 : pull_safety_wit_32
-  proof_of_pull_safety_wit_33 : pull_safety_wit_33
-  proof_of_pull_safety_wit_34 : pull_safety_wit_34
-  proof_of_pull_safety_wit_39 : pull_safety_wit_39
-  proof_of_pull_safety_wit_40 : pull_safety_wit_40
-  proof_of_pull_safety_wit_41 : pull_safety_wit_41
-  proof_of_pull_safety_wit_46 : pull_safety_wit_46
-  proof_of_pull_safety_wit_47 : pull_safety_wit_47
-  proof_of_pull_safety_wit_48 : pull_safety_wit_48
-  proof_of_pull_safety_wit_53 : pull_safety_wit_53
-  proof_of_pull_safety_wit_54 : pull_safety_wit_54
-  proof_of_pull_safety_wit_55 : pull_safety_wit_55
-  proof_of_pull_entail_wit_1 : pull_entail_wit_1
-  proof_of_pull_entail_wit_2 : pull_entail_wit_2
-  proof_of_pull_entail_wit_3_1 : pull_entail_wit_3_1
-  proof_of_pull_entail_wit_3_2 : pull_entail_wit_3_2
-  proof_of_pull_entail_wit_3_3 : pull_entail_wit_3_3
-  proof_of_pull_entail_wit_3_4 : pull_entail_wit_3_4
-  proof_of_pull_return_wit_1 : pull_return_wit_1
-  proof_of_build_entail_wit_1 : build_entail_wit_1
-  proof_of_build_entail_wit_2_1 : build_entail_wit_2_1
-  proof_of_build_entail_wit_2_2 : build_entail_wit_2_2
-  proof_of_build_return_wit_1 : build_return_wit_1
-  proof_of_build_return_wit_2 : build_return_wit_2
-  proof_of_build_partial_solve_wit_6_pure : build_partial_solve_wit_6_pure
-  proof_of_build_partial_solve_wit_7_pure : build_partial_solve_wit_7_pure
-  proof_of_build_partial_solve_wit_8_pure : build_partial_solve_wit_8_pure
-  proof_of_update_entail_wit_1 : update_entail_wit_1
-  proof_of_update_entail_wit_2 : update_entail_wit_2
-  proof_of_update_return_wit_1 : update_return_wit_1
-  proof_of_update_return_wit_2 : update_return_wit_2
-  proof_of_update_return_wit_3 : update_return_wit_3
-  proof_of_update_partial_solve_wit_4_pure : update_partial_solve_wit_4_pure
-  proof_of_update_partial_solve_wit_5_pure : update_partial_solve_wit_5_pure
-  proof_of_update_partial_solve_wit_6_pure : update_partial_solve_wit_6_pure
-  proof_of_update_partial_solve_wit_7_pure : update_partial_solve_wit_7_pure
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
-  proof_of_solver_entail_wit_1 : solver_entail_wit_1
-  proof_of_solver_entail_wit_2 : solver_entail_wit_2
-  proof_of_solver_entail_wit_3 : solver_entail_wit_3
-  proof_of_solver_entail_wit_4 : solver_entail_wit_4
-  proof_of_solver_entail_wit_5 : solver_entail_wit_5
-  proof_of_solver_entail_wit_6 : solver_entail_wit_6
-  proof_of_solver_entail_wit_7 : solver_entail_wit_7
-  proof_of_solver_entail_wit_8 : solver_entail_wit_8
-  proof_of_solver_entail_wit_9 : solver_entail_wit_9
-  proof_of_solver_return_wit_1 : solver_return_wit_1
-  proof_of_solver_partial_solve_wit_8_pure : solver_partial_solve_wit_8_pure
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_pull_safety_wit_1 : pull_safety_wit_1 (programVariables := programVariables)
+  proof_of_pull_safety_wit_2 : pull_safety_wit_2 (programVariables := programVariables)
+  proof_of_pull_safety_wit_3 : pull_safety_wit_3 (programVariables := programVariables)
+  proof_of_pull_safety_wit_4 : pull_safety_wit_4 (programVariables := programVariables)
+  proof_of_pull_safety_wit_5 : pull_safety_wit_5 (programVariables := programVariables)
+  proof_of_pull_safety_wit_6 : pull_safety_wit_6 (programVariables := programVariables)
+  proof_of_pull_safety_wit_7 : pull_safety_wit_7 (programVariables := programVariables)
+  proof_of_pull_safety_wit_10 : pull_safety_wit_10 (programVariables := programVariables)
+  proof_of_pull_safety_wit_11 : pull_safety_wit_11 (programVariables := programVariables)
+  proof_of_pull_safety_wit_12 : pull_safety_wit_12 (programVariables := programVariables)
+  proof_of_pull_safety_wit_13 : pull_safety_wit_13 (programVariables := programVariables)
+  proof_of_pull_safety_wit_14 : pull_safety_wit_14 (programVariables := programVariables)
+  proof_of_pull_safety_wit_15 : pull_safety_wit_15 (programVariables := programVariables)
+  proof_of_pull_safety_wit_18 : pull_safety_wit_18 (programVariables := programVariables)
+  proof_of_pull_safety_wit_19 : pull_safety_wit_19 (programVariables := programVariables)
+  proof_of_pull_safety_wit_20 : pull_safety_wit_20 (programVariables := programVariables)
+  proof_of_pull_safety_wit_21 : pull_safety_wit_21 (programVariables := programVariables)
+  proof_of_pull_safety_wit_24 : pull_safety_wit_24 (programVariables := programVariables)
+  proof_of_pull_safety_wit_25 : pull_safety_wit_25 (programVariables := programVariables)
+  proof_of_pull_safety_wit_26 : pull_safety_wit_26 (programVariables := programVariables)
+  proof_of_pull_safety_wit_27 : pull_safety_wit_27 (programVariables := programVariables)
+  proof_of_pull_safety_wit_28 : pull_safety_wit_28 (programVariables := programVariables)
+  proof_of_pull_safety_wit_29 : pull_safety_wit_29 (programVariables := programVariables)
+  proof_of_pull_safety_wit_30 : pull_safety_wit_30 (programVariables := programVariables)
+  proof_of_pull_safety_wit_31 : pull_safety_wit_31 (programVariables := programVariables)
+  proof_of_pull_safety_wit_35 : pull_safety_wit_35 (programVariables := programVariables)
+  proof_of_pull_safety_wit_36 : pull_safety_wit_36 (programVariables := programVariables)
+  proof_of_pull_safety_wit_37 : pull_safety_wit_37 (programVariables := programVariables)
+  proof_of_pull_safety_wit_38 : pull_safety_wit_38 (programVariables := programVariables)
+  proof_of_pull_safety_wit_42 : pull_safety_wit_42 (programVariables := programVariables)
+  proof_of_pull_safety_wit_43 : pull_safety_wit_43 (programVariables := programVariables)
+  proof_of_pull_safety_wit_44 : pull_safety_wit_44 (programVariables := programVariables)
+  proof_of_pull_safety_wit_45 : pull_safety_wit_45 (programVariables := programVariables)
+  proof_of_pull_safety_wit_49 : pull_safety_wit_49 (programVariables := programVariables)
+  proof_of_pull_safety_wit_50 : pull_safety_wit_50 (programVariables := programVariables)
+  proof_of_pull_safety_wit_51 : pull_safety_wit_51 (programVariables := programVariables)
+  proof_of_pull_safety_wit_52 : pull_safety_wit_52 (programVariables := programVariables)
+  proof_of_pull_safety_wit_56 : pull_safety_wit_56 (programVariables := programVariables)
+  proof_of_pull_safety_wit_57 : pull_safety_wit_57 (programVariables := programVariables)
+  proof_of_pull_safety_wit_58 : pull_safety_wit_58 (programVariables := programVariables)
+  proof_of_pull_safety_wit_59 : pull_safety_wit_59 (programVariables := programVariables)
+  proof_of_pull_safety_wit_60 : pull_safety_wit_60 (programVariables := programVariables)
+  proof_of_pull_safety_wit_61 : pull_safety_wit_61 (programVariables := programVariables)
+  proof_of_pull_safety_wit_62 : pull_safety_wit_62 (programVariables := programVariables)
+  proof_of_pull_safety_wit_63 : pull_safety_wit_63 (programVariables := programVariables)
+  proof_of_pull_safety_wit_64 : pull_safety_wit_64 (programVariables := programVariables)
+  proof_of_pull_safety_wit_65 : pull_safety_wit_65 (programVariables := programVariables)
+  proof_of_pull_safety_wit_66 : pull_safety_wit_66 (programVariables := programVariables)
+  proof_of_pull_safety_wit_67 : pull_safety_wit_67 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_1 : pull_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_2 : pull_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_3 : pull_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_4 : pull_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_5 : pull_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_6 : pull_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_7 : pull_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_8 : pull_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_9 : pull_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_10 : pull_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_11 : pull_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_12 : pull_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_13 : pull_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_14 : pull_partial_solve_wit_14 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_15 : pull_partial_solve_wit_15 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_16 : pull_partial_solve_wit_16 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_17 : pull_partial_solve_wit_17 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_18 : pull_partial_solve_wit_18 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_19 : pull_partial_solve_wit_19 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_20 : pull_partial_solve_wit_20 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_21 : pull_partial_solve_wit_21 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_22 : pull_partial_solve_wit_22 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_23 : pull_partial_solve_wit_23 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_24 : pull_partial_solve_wit_24 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_25 : pull_partial_solve_wit_25 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_26 : pull_partial_solve_wit_26 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_27 : pull_partial_solve_wit_27 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_28 : pull_partial_solve_wit_28 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_29 : pull_partial_solve_wit_29 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_30 : pull_partial_solve_wit_30 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_31 : pull_partial_solve_wit_31 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_32 : pull_partial_solve_wit_32 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_33 : pull_partial_solve_wit_33 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_34 : pull_partial_solve_wit_34 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_35 : pull_partial_solve_wit_35 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_36 : pull_partial_solve_wit_36 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_37 : pull_partial_solve_wit_37 (programVariables := programVariables)
+  proof_of_pull_partial_solve_wit_38 : pull_partial_solve_wit_38 (programVariables := programVariables)
+  proof_of_build_safety_wit_1 : build_safety_wit_1 (programVariables := programVariables)
+  proof_of_build_safety_wit_2 : build_safety_wit_2 (programVariables := programVariables)
+  proof_of_build_safety_wit_3 : build_safety_wit_3 (programVariables := programVariables)
+  proof_of_build_safety_wit_4 : build_safety_wit_4 (programVariables := programVariables)
+  proof_of_build_safety_wit_5 : build_safety_wit_5 (programVariables := programVariables)
+  proof_of_build_safety_wit_6 : build_safety_wit_6 (programVariables := programVariables)
+  proof_of_build_safety_wit_7 : build_safety_wit_7 (programVariables := programVariables)
+  proof_of_build_safety_wit_8 : build_safety_wit_8 (programVariables := programVariables)
+  proof_of_build_safety_wit_9 : build_safety_wit_9 (programVariables := programVariables)
+  proof_of_build_safety_wit_10 : build_safety_wit_10 (programVariables := programVariables)
+  proof_of_build_safety_wit_11 : build_safety_wit_11 (programVariables := programVariables)
+  proof_of_build_safety_wit_12 : build_safety_wit_12 (programVariables := programVariables)
+  proof_of_build_safety_wit_13 : build_safety_wit_13 (programVariables := programVariables)
+  proof_of_build_safety_wit_14 : build_safety_wit_14 (programVariables := programVariables)
+  proof_of_build_safety_wit_15 : build_safety_wit_15 (programVariables := programVariables)
+  proof_of_build_safety_wit_16 : build_safety_wit_16 (programVariables := programVariables)
+  proof_of_build_safety_wit_17 : build_safety_wit_17 (programVariables := programVariables)
+  proof_of_build_safety_wit_18 : build_safety_wit_18 (programVariables := programVariables)
+  proof_of_build_safety_wit_19 : build_safety_wit_19 (programVariables := programVariables)
+  proof_of_build_safety_wit_20 : build_safety_wit_20 (programVariables := programVariables)
+  proof_of_build_safety_wit_21 : build_safety_wit_21 (programVariables := programVariables)
+  proof_of_build_safety_wit_22 : build_safety_wit_22 (programVariables := programVariables)
+  proof_of_build_safety_wit_23 : build_safety_wit_23 (programVariables := programVariables)
+  proof_of_build_safety_wit_24 : build_safety_wit_24 (programVariables := programVariables)
+  proof_of_build_safety_wit_25 : build_safety_wit_25 (programVariables := programVariables)
+  proof_of_build_safety_wit_26 : build_safety_wit_26 (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_1 : build_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_2 : build_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_3 : build_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_4 : build_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_5 : build_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_6 : build_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_7 : build_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_8 : build_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_update_safety_wit_1 : update_safety_wit_1 (programVariables := programVariables)
+  proof_of_update_safety_wit_2 : update_safety_wit_2 (programVariables := programVariables)
+  proof_of_update_safety_wit_3 : update_safety_wit_3 (programVariables := programVariables)
+  proof_of_update_safety_wit_4 : update_safety_wit_4 (programVariables := programVariables)
+  proof_of_update_safety_wit_5 : update_safety_wit_5 (programVariables := programVariables)
+  proof_of_update_safety_wit_6 : update_safety_wit_6 (programVariables := programVariables)
+  proof_of_update_safety_wit_7 : update_safety_wit_7 (programVariables := programVariables)
+  proof_of_update_safety_wit_8 : update_safety_wit_8 (programVariables := programVariables)
+  proof_of_update_safety_wit_9 : update_safety_wit_9 (programVariables := programVariables)
+  proof_of_update_safety_wit_10 : update_safety_wit_10 (programVariables := programVariables)
+  proof_of_update_safety_wit_11 : update_safety_wit_11 (programVariables := programVariables)
+  proof_of_update_safety_wit_12 : update_safety_wit_12 (programVariables := programVariables)
+  proof_of_update_safety_wit_13 : update_safety_wit_13 (programVariables := programVariables)
+  proof_of_update_safety_wit_14 : update_safety_wit_14 (programVariables := programVariables)
+  proof_of_update_safety_wit_15 : update_safety_wit_15 (programVariables := programVariables)
+  proof_of_update_safety_wit_16 : update_safety_wit_16 (programVariables := programVariables)
+  proof_of_update_safety_wit_17 : update_safety_wit_17 (programVariables := programVariables)
+  proof_of_update_safety_wit_18 : update_safety_wit_18 (programVariables := programVariables)
+  proof_of_update_safety_wit_19 : update_safety_wit_19 (programVariables := programVariables)
+  proof_of_update_safety_wit_20 : update_safety_wit_20 (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_1 : update_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_2 : update_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_3 : update_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_4 : update_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_5 : update_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_6 : update_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_7 : update_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_solver_safety_wit_1 : solver_safety_wit_1 (programVariables := programVariables)
+  proof_of_solver_safety_wit_2 : solver_safety_wit_2 (programVariables := programVariables)
+  proof_of_solver_safety_wit_3 : solver_safety_wit_3 (programVariables := programVariables)
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4 (programVariables := programVariables)
+  proof_of_solver_safety_wit_5 : solver_safety_wit_5 (programVariables := programVariables)
+  proof_of_solver_safety_wit_6 : solver_safety_wit_6 (programVariables := programVariables)
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7 (programVariables := programVariables)
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8 (programVariables := programVariables)
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9 (programVariables := programVariables)
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10 (programVariables := programVariables)
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11 (programVariables := programVariables)
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12 (programVariables := programVariables)
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13 (programVariables := programVariables)
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14 (programVariables := programVariables)
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15 (programVariables := programVariables)
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16 (programVariables := programVariables)
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20 (programVariables := programVariables)
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21 (programVariables := programVariables)
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22 (programVariables := programVariables)
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23 (programVariables := programVariables)
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24 (programVariables := programVariables)
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25 (programVariables := programVariables)
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26 (programVariables := programVariables)
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27 (programVariables := programVariables)
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_8 : solver_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_12 : solver_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_13 : solver_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_15 : solver_partial_solve_wit_15 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_16 : solver_partial_solve_wit_16 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_17 : solver_partial_solve_wit_17 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_18 : solver_partial_solve_wit_18 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_19 : solver_partial_solve_wit_19 (programVariables := programVariables)
+  proof_of_pull_safety_wit_8 : pull_safety_wit_8 (programVariables := programVariables)
+  proof_of_pull_safety_wit_9 : pull_safety_wit_9 (programVariables := programVariables)
+  proof_of_pull_safety_wit_16 : pull_safety_wit_16 (programVariables := programVariables)
+  proof_of_pull_safety_wit_17 : pull_safety_wit_17 (programVariables := programVariables)
+  proof_of_pull_safety_wit_22 : pull_safety_wit_22 (programVariables := programVariables)
+  proof_of_pull_safety_wit_23 : pull_safety_wit_23 (programVariables := programVariables)
+  proof_of_pull_safety_wit_32 : pull_safety_wit_32 (programVariables := programVariables)
+  proof_of_pull_safety_wit_33 : pull_safety_wit_33 (programVariables := programVariables)
+  proof_of_pull_safety_wit_34 : pull_safety_wit_34 (programVariables := programVariables)
+  proof_of_pull_safety_wit_39 : pull_safety_wit_39 (programVariables := programVariables)
+  proof_of_pull_safety_wit_40 : pull_safety_wit_40 (programVariables := programVariables)
+  proof_of_pull_safety_wit_41 : pull_safety_wit_41 (programVariables := programVariables)
+  proof_of_pull_safety_wit_46 : pull_safety_wit_46 (programVariables := programVariables)
+  proof_of_pull_safety_wit_47 : pull_safety_wit_47 (programVariables := programVariables)
+  proof_of_pull_safety_wit_48 : pull_safety_wit_48 (programVariables := programVariables)
+  proof_of_pull_safety_wit_53 : pull_safety_wit_53 (programVariables := programVariables)
+  proof_of_pull_safety_wit_54 : pull_safety_wit_54 (programVariables := programVariables)
+  proof_of_pull_safety_wit_55 : pull_safety_wit_55 (programVariables := programVariables)
+  proof_of_pull_entail_wit_1 : pull_entail_wit_1 (programVariables := programVariables)
+  proof_of_pull_entail_wit_2 : pull_entail_wit_2 (programVariables := programVariables)
+  proof_of_pull_entail_wit_3_1 : pull_entail_wit_3_1 (programVariables := programVariables)
+  proof_of_pull_entail_wit_3_2 : pull_entail_wit_3_2 (programVariables := programVariables)
+  proof_of_pull_entail_wit_3_3 : pull_entail_wit_3_3 (programVariables := programVariables)
+  proof_of_pull_entail_wit_3_4 : pull_entail_wit_3_4 (programVariables := programVariables)
+  proof_of_pull_return_wit_1 : pull_return_wit_1 (programVariables := programVariables)
+  proof_of_build_entail_wit_1 : build_entail_wit_1 (programVariables := programVariables)
+  proof_of_build_entail_wit_2_1 : build_entail_wit_2_1 (programVariables := programVariables)
+  proof_of_build_entail_wit_2_2 : build_entail_wit_2_2 (programVariables := programVariables)
+  proof_of_build_return_wit_1 : build_return_wit_1 (programVariables := programVariables)
+  proof_of_build_return_wit_2 : build_return_wit_2 (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_6_pure : build_partial_solve_wit_6_pure (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_7_pure : build_partial_solve_wit_7_pure (programVariables := programVariables)
+  proof_of_build_partial_solve_wit_8_pure : build_partial_solve_wit_8_pure (programVariables := programVariables)
+  proof_of_update_entail_wit_1 : update_entail_wit_1 (programVariables := programVariables)
+  proof_of_update_entail_wit_2 : update_entail_wit_2 (programVariables := programVariables)
+  proof_of_update_return_wit_1 : update_return_wit_1 (programVariables := programVariables)
+  proof_of_update_return_wit_2 : update_return_wit_2 (programVariables := programVariables)
+  proof_of_update_return_wit_3 : update_return_wit_3 (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_4_pure : update_partial_solve_wit_4_pure (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_5_pure : update_partial_solve_wit_5_pure (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_6_pure : update_partial_solve_wit_6_pure (programVariables := programVariables)
+  proof_of_update_partial_solve_wit_7_pure : update_partial_solve_wit_7_pure (programVariables := programVariables)
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17 (programVariables := programVariables)
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18 (programVariables := programVariables)
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19 (programVariables := programVariables)
+  proof_of_solver_entail_wit_1 : solver_entail_wit_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_2 : solver_entail_wit_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_3 : solver_entail_wit_3 (programVariables := programVariables)
+  proof_of_solver_entail_wit_4 : solver_entail_wit_4 (programVariables := programVariables)
+  proof_of_solver_entail_wit_5 : solver_entail_wit_5 (programVariables := programVariables)
+  proof_of_solver_entail_wit_6 : solver_entail_wit_6 (programVariables := programVariables)
+  proof_of_solver_entail_wit_7 : solver_entail_wit_7 (programVariables := programVariables)
+  proof_of_solver_entail_wit_8 : solver_entail_wit_8 (programVariables := programVariables)
+  proof_of_solver_entail_wit_9 : solver_entail_wit_9 (programVariables := programVariables)
+  proof_of_solver_return_wit_1 : solver_return_wit_1 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_8_pure : solver_partial_solve_wit_8_pure (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_goal

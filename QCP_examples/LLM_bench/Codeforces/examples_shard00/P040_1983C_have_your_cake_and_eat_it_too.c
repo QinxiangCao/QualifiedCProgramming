@@ -8,7 +8,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P040_1983C_have_your_cake_
 // #include <stdlib.h>
 #include "array2_ext_def.h"
 
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> list Z -> list Z -> Prop)
       (TryOrderSpec : list Z -> list Z -> list Z -> list Z -> option (list Z) -> Prop)
       (CakeOrder : list Z -> Prop)
@@ -345,14 +345,14 @@ static int try_order(long long **v, int n, long long need, const int order[3], i
 }
 
 /* QCP_INSERT_BEGIN:P040_1983C_have_your_cake_and_eat_it_too.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> list Z -> list Z -> Prop)
       (Spec : list Z -> list Z -> list Z -> option (list Z) -> Prop)
       (Int64PtrArray2::full : Z -> Z -> list (list Z) -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P040_1983C_have_your_cake_and_eat_it_too_lib */
 /* QCP_INSERT_END:P040_1983C_have_your_cake_and_eat_it_too.support */
-/*@ Extern Coq
+/*@ Extern
       (Int64PtrArray2::missing_i : Z -> Z -> Z -> Z -> list (list Z) -> Assertion)
       (Int64Array::full : Z -> Z -> list Z -> Assertion)
       (sum : list Z -> Z)

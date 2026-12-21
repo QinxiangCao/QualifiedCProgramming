@@ -344,7 +344,6 @@ Lemma helper_chararray_full_single_point : forall p a,
 Proof.
   intros.
   rewrite CharArray.full_unfold.
-  replace (p + 0 * sizeof ( CHAR )) with p by lia.
   cancel (p # Char |-> a).
   rewrite CharArray.seg_empty; Intros; normalize ; cancel.
 Qed.
@@ -354,7 +353,6 @@ Lemma helper_chararray_point_to_full_single : forall p a,
 Proof.
   intros.
   rewrite CharArray.full_unfold.
-  replace (p + 0 * sizeof ( CHAR )) with p by lia.
   rewrite CharArray.seg_empty.
   cancel (p # Char |-> a).
   Intros; split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
@@ -532,10 +530,12 @@ Lemma char_buffer_seg_view base offset extent contents :
   CharArray.full base extent contents.
 Proof.
   rewrite CharArray.seg_0_shift.
-  assert (Hchar : sizeof(CHAR) = 1) by reflexivity.
-  rewrite Hchar.
   replace (base + offset + -offset * 1) with base by lia.
   replace (extent - offset - -offset) with extent by lia.
-  unfold CharArray.seg, CharArray.full, store_array.
-  split; reflexivity.
+  split.
+  - sep_apply (CharArray.seg_to_full base 0 extent contents).
+    replace (base + 0 * sizeof(CHAR)) with base by lia.
+    replace (extent - 0) with extent by lia.
+    cancel.
+  - apply CharArray.full_to_seg.
 Qed.

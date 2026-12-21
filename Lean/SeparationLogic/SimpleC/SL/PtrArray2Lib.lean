@@ -35,7 +35,8 @@ structure PtrArray2Facade
     (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
     (SLibSig : StoreLibSig Arch Endian CRules DePredSig) where
-  elementStore : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig
+  elementCell : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig
+
 
 noncomputable abbrev BoolPtrArray2 (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -105,16 +106,16 @@ variable {DePredSig : DerivedPredSig Arch Endian CRules}
 variable {SLibSig : StoreLibSig Arch Endian CRules DePredSig}
 
 abbrev A (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  self.elementStore.A
+  self.elementCell.A
 
 abbrev sizeA (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  self.elementStore.sizeA
+  self.elementCell.sizeA
 
-abbrev storeA (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  self.elementStore.storeA
+abbrev cell (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
+  self.elementCell.cell
 
-abbrev undefstoreA (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  self.elementStore.undefstoreA
+abbrev undef_cell (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
+  self.elementCell.undef_cell
 
 abbrev remove_Znth (_self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig)
     {B : Type} (i : Int) (l : List B) :=
@@ -162,48 +163,51 @@ abbrev iter_sepcon_merge_remove_Znth
     CRules P i l v h
 
 abbrev row_block (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.row_block self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.row_block self.elementCell
 
 abbrev mixed_row_block (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.mixed_row_block self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.mixed_row_block self.elementCell
 
 abbrev row_blocks (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.row_blocks self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.row_blocks self.elementCell
 
 abbrev mixed_row_blocks (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.mixed_row_blocks self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.mixed_row_blocks self.elementCell
 
 abbrev row_blocks_missing_i
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.row_blocks_missing_i self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.row_blocks_missing_i self.elementCell
 
 abbrev mixed_row_blocks_missing_i
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.mixed_row_blocks_missing_i self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.mixed_row_blocks_missing_i self.elementCell
 
 abbrev full (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.full self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.full self.elementCell
 
 abbrev missing_i (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.missing_i self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.missing_i self.elementCell
 
 abbrev mixed_full (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.mixed_full self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.mixed_full self.elementCell
 
 abbrev mixed_missing_i (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.mixed_missing_i self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.mixed_missing_i self.elementCell
 
 abbrev undef_full (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.undef_full self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.undef_full self.elementCell
 
 abbrev full_Zlength (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.full_Zlength self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.full_Zlength self.elementCell
+
+abbrev missing_i_Zlength (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
+  PtrArray2LibCoreSig.PtrArray2Lib.missing_i_Zlength self.elementCell
 
 abbrev mixed_full_Zlength (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.mixed_full_Zlength self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.mixed_full_Zlength self.elementCell
 
 abbrev undef_full_valid (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.undef_full_valid self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.undef_full_valid self.elementCell
 
 abbrev Zlength_combine_eq
     (_self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig)
@@ -214,40 +218,40 @@ abbrev Zlength_combine_eq
 abbrev row_blocks_split_to_missing_i
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
   PtrArray2LibCoreSig.PtrArray2Lib.row_blocks_split_to_missing_i
-    self.elementStore
+    self.elementCell
 
 abbrev mixed_row_blocks_split_to_missing_i
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
   PtrArray2LibCoreSig.PtrArray2Lib.mixed_row_blocks_split_to_missing_i
-    self.elementStore
+    self.elementCell
 
 abbrev row_blocks_missing_i_merge_to_full
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
   PtrArray2LibCoreSig.PtrArray2Lib.row_blocks_missing_i_merge_to_full
-    self.elementStore
+    self.elementCell
 
 abbrev mixed_row_blocks_missing_i_merge_to_full
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
   PtrArray2LibCoreSig.PtrArray2Lib.mixed_row_blocks_missing_i_merge_to_full
-    self.elementStore
+    self.elementCell
 
 abbrev full_split_to_missing_i
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.full_split_to_missing_i self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.full_split_to_missing_i self.elementCell
 
 abbrev missing_i_merge_to_full
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
-  PtrArray2LibCoreSig.PtrArray2Lib.missing_i_merge_to_full self.elementStore
+  PtrArray2LibCoreSig.PtrArray2Lib.missing_i_merge_to_full self.elementCell
 
 abbrev mixed_full_split_to_mixed_missing_i
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
   PtrArray2LibCoreSig.PtrArray2Lib.mixed_full_split_to_mixed_missing_i
-    self.elementStore
+    self.elementCell
 
 abbrev mixed_missing_i_merge_to_mixed_full
     (self : PtrArray2Facade Arch Endian CRules DePredSig SLibSig) :=
   PtrArray2LibCoreSig.PtrArray2Lib.mixed_missing_i_merge_to_mixed_full
-    self.elementStore
+    self.elementCell
 
 end PtrArray2Facade
 

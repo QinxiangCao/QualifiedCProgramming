@@ -11,6 +11,8 @@ open scoped SimpleC.SL.SAC
 
 local instance sll_shape_strategy_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 def sll_shape_strategy3 : Prop :=
   TT && emp ** listrep 0 |--
     (TT && emp) ** ((TT && emp) -* (TT && emp))

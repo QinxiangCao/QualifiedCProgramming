@@ -416,21 +416,21 @@ lemma proof_of_solver_partial_solve_wit_1_pure_split_goal_4: "vc.solver_partial_
 lemma proof_of_solver_partial_solve_wit_2_pure_split_goal_1: "vc.solver_partial_solve_wit_2_pure_split_goal_1"
   unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   apply (intro allI impI)
-  subgoal premises h for players game g i
+  subgoal premises h for players game g i retval mem
     using cyclic_bounds__solver[of i] h by auto
   done
 
 lemma proof_of_solver_partial_solve_wit_2_pure_split_goal_2: "vc.solver_partial_solve_wit_2_pure_split_goal_2"
   unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   apply (intro allI impI)
-  subgoal premises h for players game g i
+  subgoal premises h for players game g i retval mem
     using cyclic_bounds__solver[of i] h by auto
   done
 
 lemma proof_of_solver_partial_solve_wit_2_pure_split_goal_3: "vc.solver_partial_solve_wit_2_pure_split_goal_3"
   unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   apply (intro allI impI)
-  subgoal premises h for players game g i
+  subgoal premises h for players game g i retval mem
     using cyclic_bounds__solver[of i] h by auto
   done
 
@@ -666,3 +666,4 @@ lemma proof_of_solver_partial_solve_wit_2_pure [P010_48A_rock_paper_scissors_goa
 end
 
 end
+

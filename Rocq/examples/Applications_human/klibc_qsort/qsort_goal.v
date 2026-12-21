@@ -1,194 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_c_program.
+From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_c_program_spec.
+Import qsort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.klibc_qsort.qsort_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module qsort_swap_elements.
-Definition default : naive_C_Rules.Spec ([ * u8;  * u8; u64], void)%ctype :=
-  fun F =>
-ALL A : Type,
-ALL (repr: ((@list Z) -> (A -> Assertion))),
-ALL (a: A),
-ALL (b: A),
-HoareFun ([ * u8;  * u8; u64], void)%ctype
-  (fun '((_ as p), ((_ as q), (_ as size))) =>
-  (((@qsort_element_at A) repr p size a )
-  **  ((@qsort_element_at A) repr q size b )))
-  (fun '((_ as p), ((_ as q), (_ as size))) (_ : unit) =>
-  (((@qsort_element_at A) repr p size b )
-  **  ((@qsort_element_at A) repr q size a )))
-  F.
-End qsort_swap_elements.
-Module qsort_close_pair.
-Definition default : naive_C_Rules.Spec ([ * u8; u64; u64; u64], void)%ctype :=
-  fun F =>
-ALL A : Type,
-ALL (repr: ((@list Z) -> (A -> Assertion))),
-ALL (values: (@list A)),
-ALL (rows: (@list (@list Z))),
-ALL (a: A),
-ALL (b: A),
-HoareFun ([ * u8; u64; u64; u64], void)%ctype
-  (fun '((_ as base), ((_ as size), ((_ as i), (_ as j)))) =>
-  (“ (0 <= i) ”
-  &&  “ (i < j) ”
-  &&  “ (j < ((@Zlength A) (values))) ”
-  &&  “ (((@Zlength (@list Z)) (rows)) = ((@Zlength A) (values))) ”
-  &&  (UCharArray2.missing base ((@cons Z) (i) (((@cons Z) (j) ((@nil Z))))) 0 ((@Zlength A) (values)) size rows )
-  **  ((@qsort_reprs_missing A) repr ((@cons Z) (i) (((@cons Z) (j) ((@nil Z))))) values rows )
-  **  ((@qsort_element_at A) repr (base + ((i * size ) * sizeof(UCHAR))) size a )
-  **  ((@qsort_element_at A) repr (base + ((j * size ) * sizeof(UCHAR))) size b )))
-  (fun '((_ as base), ((_ as size), ((_ as i), (_ as j)))) (_ : unit) =>
-  (EX (sorted_rows: (@list (@list Z))) ,
-  (UCharArray2.full base ((@Zlength A) (values)) size sorted_rows )
-  **  ((@qsort_reprs A) repr ((@qsort_replace_pair A) (values) (i) (j) (a) (b)) sorted_rows )))
-  F.
-End qsort_close_pair.
-Module qsort_open_pair.
-Definition default : naive_C_Rules.Spec ([ * u8; u64; u64; u64], void)%ctype :=
-  fun F =>
-ALL A : Type,
-ALL (repr: ((@list Z) -> (A -> Assertion))),
-ALL (values: (@list A)),
-ALL (rows: (@list (@list Z))),
-HoareFun ([ * u8; u64; u64; u64], void)%ctype
-  (fun '((_ as base), ((_ as size), ((_ as i), (_ as j)))) =>
-  (“ (0 <= i) ”
-  &&  “ (i < j) ”
-  &&  “ (j < ((@Zlength A) (values))) ”
-  &&  (UCharArray2.full base ((@Zlength A) (values)) size rows )
-  **  ((@qsort_reprs A) repr values rows )))
-  (fun '((_ as base), ((_ as size), ((_ as i), (_ as j)))) (_ : unit) =>
-  (EX (a: A)  (b: A) ,
-  “ ((@qsort_at A) values i a ) ”
-  &&  “ ((@qsort_at A) values j b ) ”
-  &&  “ (((@Zlength (@list Z)) (rows)) = ((@Zlength A) (values))) ”
-  &&  (UCharArray2.missing base ((@cons Z) (i) (((@cons Z) (j) ((@nil Z))))) 0 ((@Zlength A) (values)) size rows )
-  **  ((@qsort_reprs_missing A) repr ((@cons Z) (i) (((@cons Z) (j) ((@nil Z))))) values rows )
-  **  ((@qsort_element_at A) repr (base + ((i * size ) * sizeof(UCHAR))) size a )
-  **  ((@qsort_element_at A) repr (base + ((j * size ) * sizeof(UCHAR))) size b )))
-  F.
-End qsort_open_pair.
-Module newgap.
-Definition default : naive_C_Rules.Spec ([u64], u64)%ctype :=
-  fun F =>
-HoareFun ([u64], u64)%ctype
-  (fun gap =>
-  (“ (1 <= gap) ”
-  &&  “ (gap <= (UINT64_MAX ÷ 10 )) ”
-  &&  emp))
-  (fun gap retval =>
-(orp
-  (“ (1 <= retval) ”
-  &&  “ (retval <= gap) ”
-  &&  “ (gap <= 1) ”
-  &&  emp)
-  (“ (1 <= retval) ”
-  &&  “ (retval <= gap) ”
-  &&  “ (retval < gap) ”
-  &&  emp)))
-  F.
-End newgap.
-Module memswap.
-Definition default : naive_C_Rules.Spec ([ * u8;  * u8; u64], void)%ctype :=
-  fun F =>
-ALL (left: (@list Z)),
-ALL (right: (@list Z)),
-HoareFun ([ * u8;  * u8; u64], void)%ctype
-  (fun '((_ as p), ((_ as q), (_ as n))) =>
-  (“ (0 <= n) ”
-  &&  “ (((@Zlength Z) (left)) = n) ”
-  &&  “ (((@Zlength Z) (right)) = n) ”
-  &&  (UCharArray.full p n left )
-  **  (UCharArray.full q n right )))
-  (fun '((_ as p), ((_ as q), (_ as n))) (_ : unit) =>
-  ((UCharArray.full p n right )
-  **  (UCharArray.full q n left )))
-  F.
-End memswap.
-Module qsort.
-Definition default : naive_C_Rules.Spec ([ * void; u64; u64;  * (fn ( * void,  * void) i32)], void)%ctype :=
-  fun F =>
-ALL A : Type,
-ALL (repr: ((@list Z) -> (A -> Assertion))),
-ALL (le: (A -> (A -> Prop))),
-ALL (original: (@list A)),
-ALL (rows: (@list (@list Z))),
-HoareFun ([ * void; u64; u64;  * (fn ( * void,  * void) i32)], void)%ctype
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
-((  “ (0 < size) ”
-  &&  “ (nmemb = ((@Zlength A) (original))) ”
-  &&  “ (nmemb <= (UINT64_MAX ÷ 10 )) ”
-  &&  “ ((nmemb * size ) <= UINT64_MAX) ”
-  &&  “ ((@qsort_total_preorder A) le ) ”
-  &&  (UCharArray2.full base nmemb size rows )
-  **  ((@qsort_reprs A) repr original rows )
-&&
-((@qsort_cmp_spec A) (repr) (le) (base) (nmemb) (size) (compar)))))
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
-  (EX (result: (@list A))  (sorted_rows: (@list (@list Z))) ,
-  “ ((@Permutation A) original result ) ”
-  &&  “ ((@Sorted A) le result ) ”
-  &&  (UCharArray2.full base nmemb size sorted_rows )
-  **  ((@qsort_reprs A) repr result sorted_rows )))
-  F.
-Definition pure_bytes : naive_C_Rules.Spec ([ * void; u64; u64;  * (fn ( * void,  * void) i32)], void)%ctype :=
-  fun F =>
-ALL A : Type,
-ALL (repr: ((@list Z) -> (A -> Prop))),
-ALL (le: (A -> (A -> Prop))),
-ALL (original: (@list A)),
-ALL (rows: (@list (@list Z))),
-HoareFun ([ * void; u64; u64;  * (fn ( * void,  * void) i32)], void)%ctype
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
-((  “ (0 < size) ”
-  &&  “ (nmemb = ((@Zlength A) (original))) ”
-  &&  “ (nmemb <= (UINT64_MAX ÷ 10 )) ”
-  &&  “ ((nmemb * size ) <= UINT64_MAX) ”
-  &&  “ ((@qsort_total_preorder A) le ) ”
-  &&  “ ((@Forall2 (@list Z) A) repr rows original ) ”
-  &&  (UCharArray2.full base nmemb size rows )
-&&
-((@qsort_cmp_spec A) (((@qsort_pure_repr A) (repr))) (le) (base) (nmemb) (size) (compar)))))
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
-  (EX (result: (@list A))  (sorted_rows: (@list (@list Z))) ,
-  “ ((@Permutation A) original result ) ”
-  &&  “ ((@Sorted A) le result ) ”
-  &&  “ ((@Forall2 (@list Z) A) repr sorted_rows result ) ”
-  &&  (UCharArray2.full base nmemb size sorted_rows )))
-  F.
-End qsort.
-End Specs.
-
-Module FnPtrSpec.
-Module qsort_swap_elements.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "qsort_swap_elements" ) ) Specs.qsort_swap_elements.default.
-End qsort_swap_elements.
-Module qsort_close_pair.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "qsort_close_pair" ) ) Specs.qsort_close_pair.default.
-End qsort_close_pair.
-Module qsort_open_pair.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "qsort_open_pair" ) ) Specs.qsort_open_pair.default.
-End qsort_open_pair.
-Module newgap.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "newgap" ) ) Specs.newgap.default.
-End newgap.
-Module memswap.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "memswap" ) ) Specs.memswap.default.
-End memswap.
-Module qsort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.default.
-Definition pure_bytes : Assertion :=
-  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.pure_bytes.
-End qsort.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function memswap -----*)
 
@@ -203,6 +19,19 @@ forall (left: (@list Z)) (right: (@list Z)) (p: Z) (q: Z) (n: Z)  (PreH1 : (0 <=
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
+.
+
+Definition memswap_safety_wit_2 :=
+forall (left: (@list Z)) (right: (@list Z)) (p: Z) (q: Z) (n: Z) (i: Z)  (PreH1 : (i < n)) (PreH2 : (0 <= i)) (PreH3 : (i <= n)) (PreH4 : (((@Zlength Z) (left)) = n)) (PreH5 : (((@Zlength Z) (right)) = n)),
+  (UCharArray.full q n ((@replace_Znth Z) (i) ((Znth i (qsort_swap_progress (left) (right) (i) (n)) 0)) ((qsort_swap_progress (right) (left) (i) (n)))) )
+  **  (UCharArray.full p n ((@replace_Znth Z) (i) ((Znth i (qsort_swap_progress (right) (left) (i) (n)) 0)) ((qsort_swap_progress (left) (right) (i) (n)))) )
+  **  ((( &( "p" ) )) # Ptr  |-> p)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "n" ) )) # UInt64  |-> n)
+  **  ((( &( "i" ) )) # UInt64  |-> i)
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
 .
 
 Definition memswap_entail_wit_1 :=
@@ -857,6 +686,74 @@ HoareFun ([ * void;  * void], i32)%ctype
 .
 
 Definition qsort_safety_wit_8 :=
+forall (A: Type) (repr: ((@list Z) -> (A -> Assertion))) (le: (A -> (A -> Prop))) (original: (@list A)) (base: Z) (nmemb: Z) (size: Z) (compar: Z) (slot_base: Z) (slot_count: Z) (slot_size: Z) (values: (@list A)) (current_rows: (@list (@list Z))) (a: A) (b: A) (bytes: Z) (gap: Z) (i: Z) (swapped: Z) (retval: Z) (sorted_rows: (@list (@list Z)))  (PreH1 : (retval > 0)) (PreH2 : ((@qsort_comparison A) le a b retval )) (PreH3 : ((@qsort_at A) values i a )) (PreH4 : ((@qsort_at A) values (i + gap ) b )) (PreH5 : (((@Zlength (@list Z)) (current_rows)) = ((@Zlength A) (values)))) (PreH6 : (i < (slot_count - gap ))) (PreH7 : (slot_base = base)) (PreH8 : (bytes = slot_base)) (PreH9 : (slot_size = size)) (PreH10 : (slot_count = nmemb)) (PreH11 : ((@qsort_total_preorder A) le )) (PreH12 : (1 <= gap)) (PreH13 : (gap <= slot_count)) (PreH14 : (0 < slot_size)) (PreH15 : (slot_count <= (UINT64_MAX ÷ 10 ))) (PreH16 : ((slot_count * slot_size ) <= UINT64_MAX)) (PreH17 : (0 <= i)) (PreH18 : (i <= (slot_count - gap ))) (PreH19 : (((@Zlength A) (values)) = slot_count)) (PreH20 : ((@Permutation A) original values )) (PreH21 : (((gap = 1) /\ (swapped = 0)) -> ((@qsort_prefix_ordered A) le values i ))),
+(  (UCharArray2.full bytes ((@Zlength A) (values)) slot_size sorted_rows )
+  **  ((@qsort_reprs A) repr ((@qsort_replace_pair A) (values) (i) ((i + gap )) (b) (a)) sorted_rows )
+  **  ((( &( "compar" ) )) # Ptr  |-> compar)
+  **  ((( &( "bytes" ) )) # Ptr  |-> bytes)
+  **  ((( &( "i" ) )) # UInt64  |-> i)
+  **  ((( &( "base" ) )) # Ptr  |-> slot_base)
+  **  ((( &( "size" ) )) # UInt64  |-> slot_size)
+  **  ((( &( "nmemb" ) )) # UInt64  |-> slot_count)
+  **  ((( &( "gap" ) )) # UInt64  |-> gap)
+  **  ((( &( "swapped" ) )) # Int  |-> 1)
+&&
+((func_ptr_spec compar (fun F =>
+ALL (x: A),
+ALL (y: A),
+HoareFun ([ * void;  * void], i32)%ctype
+  (fun '((_ as p), (_ as q)) =>
+  (“ (qsort_slot_address slot_base slot_count slot_size p ) ”
+  &&  “ (qsort_slot_address slot_base slot_count slot_size q ) ”
+  &&  ((@qsort_element_at A) repr p slot_size x )
+  **  ((@qsort_element_at A) repr q slot_size y )))
+  (fun '((_ as p), (_ as q)) retval_2 =>
+  (“ ((@qsort_comparison A) le x y retval_2 ) ”
+  &&  ((@qsort_element_at A) repr p slot_size x )
+  **  ((@qsort_element_at A) repr q slot_size y )))
+  F))
+&&
+((@qsort_cmp_spec A) (repr) (le) (slot_base) (slot_count) (slot_size) (compar))))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition qsort_safety_wit_9 :=
+forall (A: Type) (repr: ((@list Z) -> (A -> Assertion))) (le: (A -> (A -> Prop))) (original: (@list A)) (base: Z) (nmemb: Z) (size: Z) (compar: Z) (slot_base: Z) (slot_count: Z) (slot_size: Z) (values: (@list A)) (current_rows: (@list (@list Z))) (a: A) (b: A) (bytes: Z) (gap: Z) (i: Z) (swapped: Z) (retval: Z) (sorted_rows: (@list (@list Z)))  (PreH1 : (retval <= 0)) (PreH2 : ((@qsort_comparison A) le a b retval )) (PreH3 : ((@qsort_at A) values i a )) (PreH4 : ((@qsort_at A) values (i + gap ) b )) (PreH5 : (((@Zlength (@list Z)) (current_rows)) = ((@Zlength A) (values)))) (PreH6 : (i < (slot_count - gap ))) (PreH7 : (slot_base = base)) (PreH8 : (bytes = slot_base)) (PreH9 : (slot_size = size)) (PreH10 : (slot_count = nmemb)) (PreH11 : ((@qsort_total_preorder A) le )) (PreH12 : (1 <= gap)) (PreH13 : (gap <= slot_count)) (PreH14 : (0 < slot_size)) (PreH15 : (slot_count <= (UINT64_MAX ÷ 10 ))) (PreH16 : ((slot_count * slot_size ) <= UINT64_MAX)) (PreH17 : (0 <= i)) (PreH18 : (i <= (slot_count - gap ))) (PreH19 : (((@Zlength A) (values)) = slot_count)) (PreH20 : ((@Permutation A) original values )) (PreH21 : (((gap = 1) /\ (swapped = 0)) -> ((@qsort_prefix_ordered A) le values i ))),
+(  (UCharArray2.full bytes ((@Zlength A) (values)) slot_size sorted_rows )
+  **  ((@qsort_reprs A) repr ((@qsort_replace_pair A) (values) (i) ((i + gap )) (a) (b)) sorted_rows )
+  **  ((( &( "compar" ) )) # Ptr  |-> compar)
+  **  ((( &( "bytes" ) )) # Ptr  |-> bytes)
+  **  ((( &( "i" ) )) # UInt64  |-> i)
+  **  ((( &( "base" ) )) # Ptr  |-> slot_base)
+  **  ((( &( "size" ) )) # UInt64  |-> slot_size)
+  **  ((( &( "nmemb" ) )) # UInt64  |-> slot_count)
+  **  ((( &( "gap" ) )) # UInt64  |-> gap)
+  **  ((( &( "swapped" ) )) # Int  |-> swapped)
+&&
+((func_ptr_spec compar (fun F =>
+ALL (x: A),
+ALL (y: A),
+HoareFun ([ * void;  * void], i32)%ctype
+  (fun '((_ as p), (_ as q)) =>
+  (“ (qsort_slot_address slot_base slot_count slot_size p ) ”
+  &&  “ (qsort_slot_address slot_base slot_count slot_size q ) ”
+  &&  ((@qsort_element_at A) repr p slot_size x )
+  **  ((@qsort_element_at A) repr q slot_size y )))
+  (fun '((_ as p), (_ as q)) retval_2 =>
+  (“ ((@qsort_comparison A) le x y retval_2 ) ”
+  &&  ((@qsort_element_at A) repr p slot_size x )
+  **  ((@qsort_element_at A) repr q slot_size y )))
+  F))
+&&
+((@qsort_cmp_spec A) (repr) (le) (slot_base) (slot_count) (slot_size) (compar))))
+|--
+  “ (1 <= INT_MAX) ”
+  &&  “ ((INT_MIN) <= 1) ”
+.
+
+Definition qsort_safety_wit_10 :=
 forall (A: Type) (repr: ((@list Z) -> (A -> Assertion))) (le: (A -> (A -> Prop))) (original: (@list A)) (base: Z) (nmemb: Z) (size: Z) (compar: Z) (slot_base: Z) (slot_count: Z) (slot_size: Z) (bytes: Z) (gap: Z) (i: Z) (values: (@list A)) (current_rows: (@list (@list Z))) (swapped: Z)  (PreH1 : (i >= (slot_count - gap ))) (PreH2 : (slot_base = base)) (PreH3 : (bytes = slot_base)) (PreH4 : (slot_size = size)) (PreH5 : (slot_count = nmemb)) (PreH6 : ((@qsort_total_preorder A) le )) (PreH7 : (1 <= gap)) (PreH8 : (gap <= slot_count)) (PreH9 : (0 < slot_size)) (PreH10 : (slot_count <= (UINT64_MAX ÷ 10 ))) (PreH11 : ((slot_count * slot_size ) <= UINT64_MAX)) (PreH12 : (0 <= i)) (PreH13 : (i <= (slot_count - gap ))) (PreH14 : (((@Zlength A) (values)) = slot_count)) (PreH15 : ((@Permutation A) original values )) (PreH16 : (((gap = 1) /\ (swapped = 0)) -> ((@qsort_prefix_ordered A) le values i ))),
 (  ((( &( "base" ) )) # Ptr  |-> slot_base)
   **  ((( &( "bytes" ) )) # Ptr  |-> bytes)
@@ -1995,101 +1892,15 @@ HoareFun ([ * void;  * void], i32)%ctype
   F)))
 ).
 
-(* Shallow FunAssertion specs for qsort. *)
-Definition qsort_sig : FuncSig := ([ * void; u64; u64;  * (fn ( * void,  * void) i32)], void)%ctype.
-
-Definition qsort_default : naive_C_Rules.Spec qsort_sig :=
-  fun F =>
-ALL A : Type,
-ALL (repr: ((@list Z) -> (A -> Assertion))),
-ALL (le: (A -> (A -> Prop))),
-ALL (original: (@list A)),
-ALL (rows: (@list (@list Z))),
-HoareFun ([ * void; u64; u64;  * (fn ( * void,  * void) i32)], void)%ctype
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
-((  “ (0 < size) ”
-  &&  “ (nmemb = ((@Zlength A) (original))) ”
-  &&  “ (nmemb <= (UINT64_MAX ÷ 10 )) ”
-  &&  “ ((nmemb * size ) <= UINT64_MAX) ”
-  &&  “ ((@qsort_total_preorder A) le ) ”
-  &&  (UCharArray2.full base nmemb size rows )
-  **  ((@qsort_reprs A) repr original rows )
-&&
-((@qsort_cmp_spec A) (repr) (le) (base) (nmemb) (size) (compar)))))
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
-  (EX (result: (@list A))  (sorted_rows: (@list (@list Z))) ,
-  “ ((@Permutation A) original result ) ”
-  &&  “ ((@Sorted A) le result ) ”
-  &&  (UCharArray2.full base nmemb size sorted_rows )
-  **  ((@qsort_reprs A) repr result sorted_rows )))
-  F.
-
-Definition qsort_pure_bytes : naive_C_Rules.Spec qsort_sig :=
-  fun F =>
-ALL A : Type,
-ALL (repr: ((@list Z) -> (A -> Prop))),
-ALL (le: (A -> (A -> Prop))),
-ALL (original: (@list A)),
-ALL (rows: (@list (@list Z))),
-HoareFun ([ * void; u64; u64;  * (fn ( * void,  * void) i32)], void)%ctype
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
-((  “ (0 < size) ”
-  &&  “ (nmemb = ((@Zlength A) (original))) ”
-  &&  “ (nmemb <= (UINT64_MAX ÷ 10 )) ”
-  &&  “ ((nmemb * size ) <= UINT64_MAX) ”
-  &&  “ ((@qsort_total_preorder A) le ) ”
-  &&  “ ((@Forall2 (@list Z) A) repr rows original ) ”
-  &&  (UCharArray2.full base nmemb size rows )
-&&
-((@qsort_cmp_spec A) (((@qsort_pure_repr A) (repr))) (le) (base) (nmemb) (size) (compar)))))
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
-  (EX (result: (@list A))  (sorted_rows: (@list (@list Z))) ,
-  “ ((@Permutation A) original result ) ”
-  &&  “ ((@Sorted A) le result ) ”
-  &&  “ ((@Forall2 (@list Z) A) repr sorted_rows result ) ”
-  &&  (UCharArray2.full base nmemb size sorted_rows )))
-  F.
-
-Definition qsort_default_entail_pure_bytes :=
-forall (A: Type) (repr: ((@list Z) -> (A -> Prop))) (le: (A -> (A -> Prop))) (original: (@list A)) (rows: (@list (@list Z))) (base: Z) (nmemb: Z) (size: Z) (compar: Z) ,
-((  “ (0 < size) ”
-  &&  “ (nmemb = ((@Zlength A) (original))) ”
-  &&  “ (nmemb <= (UINT64_MAX ÷ 10 )) ”
-  &&  “ ((nmemb * size ) <= UINT64_MAX) ”
-  &&  “ ((@qsort_total_preorder A) le ) ”
-  &&  “ ((@Forall2 (@list Z) A) repr rows original ) ”
-  &&  (UCharArray2.full base nmemb size rows )
-&&
-((@qsort_cmp_spec A) (((@qsort_pure_repr A) (repr))) (le) (base) (nmemb) (size) (compar))))
-|--
-EX (A_2: Type) (repr_2: ((@list Z) -> (A_2 -> Assertion))) (le_2: (A_2 -> (A_2 -> Prop))) (original_2: (@list A_2)) (rows_2: (@list (@list Z))) ,
-((  “ (0 < size) ”
-  &&  “ (nmemb = ((@Zlength A_2) (original_2))) ”
-  &&  “ (nmemb <= (UINT64_MAX ÷ 10 )) ”
-  &&  “ ((nmemb * size ) <= UINT64_MAX) ”
-  &&  “ ((@qsort_total_preorder A_2) le_2 ) ”
-  &&  (UCharArray2.full base nmemb size rows_2 )
-  **  ((@qsort_reprs A_2) repr_2 original_2 rows_2 )
-&&
-((@qsort_cmp_spec A_2) (repr_2) (le_2) (base) (nmemb) (size) (compar))))
-  **
-  (  (EX (result_2: (@list A_2))  (sorted_rows_2: (@list (@list Z))) ,
-  “ ((@Permutation A_2) original_2 result_2 ) ”
-  &&  “ ((@Sorted A_2) le_2 result_2 ) ”
-  &&  (UCharArray2.full base nmemb size sorted_rows_2 )
-  **  ((@qsort_reprs A_2) repr_2 result_2 sorted_rows_2 ))
-  -*
-  (EX (result: (@list A))  (sorted_rows: (@list (@list Z))) ,
-  “ ((@Permutation A) original result ) ”
-  &&  “ ((@Sorted A) le result ) ”
-  &&  “ ((@Forall2 (@list Z) A) repr sorted_rows result ) ”
-  &&  (UCharArray2.full base nmemb size sorted_rows )))
-.
+Definition qsort_default_entail_pure_bytes {CEnv : CNotation.CEnv} :=
+  @SimpleC.EE.Applications_human.klibc_qsort.qsort_h_program_spec.Specs.qsort.qsort_default_entail_pure_bytes CEnv.
 
 Module Type VC_Correct.
 
+Include SimpleC.EE.Applications_human.klibc_qsort.qsort_h_program_spec.Specs.Spec_Correct.
 
 Axiom proof_of_memswap_safety_wit_1 : memswap_safety_wit_1.
+Axiom proof_of_memswap_safety_wit_2 : memswap_safety_wit_2.
 Axiom proof_of_memswap_entail_wit_1 : memswap_entail_wit_1.
 Axiom proof_of_memswap_entail_wit_2 : memswap_entail_wit_2.
 Axiom proof_of_memswap_return_wit_1 : memswap_return_wit_1.
@@ -2126,6 +1937,8 @@ Axiom proof_of_qsort_safety_wit_5 : qsort_safety_wit_5.
 Axiom proof_of_qsort_safety_wit_6 : qsort_safety_wit_6.
 Axiom proof_of_qsort_safety_wit_7 : qsort_safety_wit_7.
 Axiom proof_of_qsort_safety_wit_8 : qsort_safety_wit_8.
+Axiom proof_of_qsort_safety_wit_9 : qsort_safety_wit_9.
+Axiom proof_of_qsort_safety_wit_10 : qsort_safety_wit_10.
 Axiom proof_of_qsort_entail_wit_1 : qsort_entail_wit_1.
 Axiom proof_of_qsort_entail_wit_2_1 : qsort_entail_wit_2_1.
 Axiom proof_of_qsort_entail_wit_2_2 : qsort_entail_wit_2_2.
@@ -2147,6 +1960,5 @@ Axiom proof_of_qsort_partial_solve_wit_7 : qsort_partial_solve_wit_7.
 Axiom proof_of_qsort_partial_solve_wit_8 : qsort_partial_solve_wit_8.
 Axiom proof_of_qsort_which_implies_wit_1 : qsort_which_implies_wit_1.
 Axiom proof_of_qsort_which_implies_wit_2 : qsort_which_implies_wit_2.
-Axiom proof_of_qsort_default_entail_pure_bytes : qsort_default_entail_pure_bytes.
 
 End VC_Correct.

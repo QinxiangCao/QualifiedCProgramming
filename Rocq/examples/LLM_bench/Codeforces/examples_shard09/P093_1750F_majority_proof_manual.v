@@ -794,6 +794,7 @@ Proof.
   Exists lA lBrow lP lQ (cons (Z.rem 1 m) (@nil Z)).
   rewrite Int64Array.full_unfold.
   rewrite Int64Array.seg_empty.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
   split_pure_spatial.
   - repeat cancel.
   - split_pures.

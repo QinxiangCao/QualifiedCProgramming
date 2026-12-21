@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2015.P2678 Require Import P2678_c_program.
+From SimpleC.EE.LLM_bench.NOIP.y2015.P2678 Require Import P2678_c_program_spec.
+Import P2678_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.NOIP.y2015.P2678.P2678_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function feasible -----*)
 

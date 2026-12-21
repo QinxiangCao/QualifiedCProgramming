@@ -53,7 +53,7 @@ void free(void *ptr)
 static int n, *pref, *suff, *len;
 static long long *cnt;
 #define IX(bit, node) ((size_t)(bit) * 4 * n + (node))
-/*@ Extern Coq
+/*@ Extern
       (P073Summary : Z -> list Z -> Z -> Z -> Z -> Prop)
       (P073Layout : Z -> Z -> Z -> Z -> Prop)
       (P073Tree : Z -> Z -> Z -> Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Prop)
@@ -238,7 +238,7 @@ static void update(int v, int l, int r, int p, int x)
                       ys = sublist(m, r, replace_Znth(p, x, xs)) */;
 }
 /* QCP_INSERT_BEGIN:P073_400E_inna_and_binary_logic.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Spec : list Z -> list (Z * Z) -> list Z -> Prop)

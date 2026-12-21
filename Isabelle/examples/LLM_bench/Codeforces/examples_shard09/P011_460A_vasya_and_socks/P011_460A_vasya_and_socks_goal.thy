@@ -4,13 +4,15 @@ begin
 
 named_theorems P011_460A_vasya_and_socks_goal_vc_proofs "Primary VC proofs"
 
-locale P011_460A_vasya_and_socks_goal_Operations = QCP32BE_Operations 
+locale P011_460A_vasya_and_socks_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
@@ -19,9 +21,9 @@ abbreviation solver_safety_wit_1 :: "bool" where
       (n <= 100) \<longrightarrow>
       (2 <= m) \<longrightarrow>
       (m <= 100) \<longrightarrow>
-      ((  (&(''days'') # INT |->_)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''m'') # INT |-> m)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''days'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_2 :: "bool" where
@@ -37,9 +39,9 @@ abbreviation solver_safety_wit_2 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      ((  (&(''m'') # INT |-> m)
-  ** (&(''days'') # INT |-> days)
-  ** (&(''n'') # INT |-> n_2)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)
+  ** ((cenv_variable_address qcp_selected_env ''days'') # INT |-> days)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n_2)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_3 :: "bool" where
@@ -56,9 +58,9 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      ((  (&(''m'') # INT |-> m)
-  ** (&(''days'') # INT |-> days)
-  ** (&(''n'') # INT |-> n_2)) |-- (  \<lceil>((days + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)
+  ** ((cenv_variable_address qcp_selected_env ''days'') # INT |-> days)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n_2)) |-- (  \<lceil>((days + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (days + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_4 :: "bool" where
@@ -75,9 +77,9 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      ((  (&(''m'') # INT |-> m)
-  ** (&(''days'') # INT |-> days)
-  ** (&(''n'') # INT |-> n_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)
+  ** ((cenv_variable_address qcp_selected_env ''days'') # INT |-> days)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_5 :: "bool" where
@@ -94,9 +96,9 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      ((  (&(''m'') # INT |-> m)
-  ** (&(''days'') # INT |-> (days + 1))
-  ** (&(''n'') # INT |-> n_2)) |-- (  \<lceil>((n_2 - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)
+  ** ((cenv_variable_address qcp_selected_env ''days'') # INT |-> (days + 1))
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n_2)) |-- (  \<lceil>((n_2 - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (n_2 - 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_6 :: "bool" where
@@ -113,9 +115,9 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      ((  (&(''m'') # INT |-> m)
-  ** (&(''days'') # INT |-> (days + 1))
-  ** (&(''n'') # INT |-> n_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)
+  ** ((cenv_variable_address qcp_selected_env ''days'') # INT |-> (days + 1))
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_7 :: "bool" where
@@ -132,9 +134,9 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      ((  (&(''m'') # INT |-> m)
-  ** (&(''days'') # INT |-> (days + 1))
-  ** (&(''n'') # INT |-> (n_2 - 1))) |-- (  \<lceil>(((days + 1) ~= (INT_MIN)) | (m ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)
+  ** ((cenv_variable_address qcp_selected_env ''days'') # INT |-> (days + 1))
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> (n_2 - 1))) |-- (  \<lceil>(((days + 1) ~= (INT_MIN)) | (m ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(m ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_8 :: "bool" where
@@ -151,9 +153,9 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      ((  (&(''m'') # INT |-> m)
-  ** (&(''days'') # INT |-> (days + 1))
-  ** (&(''n'') # INT |-> (n_2 - 1))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)
+  ** ((cenv_variable_address qcp_selected_env ''days'') # INT |-> (days + 1))
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> (n_2 - 1))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_9 :: "bool" where
@@ -171,9 +173,9 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      ((  (&(''m'') # INT |-> m)
-  ** (&(''days'') # INT |-> (days + 1))
-  ** (&(''n'') # INT |-> (n_2 - 1))) |-- (  \<lceil>(((n_2 - 1) + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)
+  ** ((cenv_variable_address qcp_selected_env ''days'') # INT |-> (days + 1))
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> (n_2 - 1))) |-- (  \<lceil>(((n_2 - 1) + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((n_2 - 1) + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_10 :: "bool" where
@@ -191,9 +193,9 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      ((  (&(''m'') # INT |-> m)
-  ** (&(''days'') # INT |-> (days + 1))
-  ** (&(''n'') # INT |-> (n_2 - 1))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''m'') # INT |-> m)
+  ** ((cenv_variable_address qcp_selected_env ''days'') # INT |-> (days + 1))
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> (n_2 - 1))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_entail_wit_1 :: "bool" where
@@ -221,7 +223,7 @@ abbreviation solver_entail_wit_1 :: "bool" where
       (n <= 100) \<longrightarrow>
       (2 <= m) \<longrightarrow>
       (m <= 100) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(\<forall> d_id404::int. (((1 <= d_id404) & (d_id404 <= 0)) \<longrightarrow> (((n + ((d_id404 - 1) \<div> m)) - (d_id404 - 1)) > 0)))\<rceil>\<^sub>p &&
+      ((  TT && emp ) |-- (  \<lceil>(\<forall> d_id453::int. (((1 <= d_id453) & (d_id453 <= 0)) \<longrightarrow> (((n + ((d_id453 - 1) \<div> m)) - (d_id453 - 1)) > 0)))\<rceil>\<^sub>p &&
   \<lceil>(n = ((n + (0 \<div> m)) - 0))\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -268,7 +270,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
   \<lceil>(0 <= ((n_2 - 1) + 1))\<rceil>\<^sub>p &&
   \<lceil>(((n_2 - 1) + 1) <= 100)\<rceil>\<^sub>p &&
   \<lceil>(((n_2 - 1) + 1) = ((n + ((days + 1) \<div> m)) - (days + 1)))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> d_id407::int. (((1 <= d_id407) & (d_id407 <= (days + 1))) \<longrightarrow> (((n + ((d_id407 - 1) \<div> m)) - (d_id407 - 1)) > 0)))\<rceil>\<^sub>p
+  \<lceil>(\<forall> d_id456::int. (((1 <= d_id456) & (d_id456 <= (days + 1))) \<longrightarrow> (((n + ((d_id456 - 1) \<div> m)) - (d_id456 - 1)) > 0)))\<rceil>\<^sub>p
   &&  emp))))) \<or>
 (
 (\<forall> (n::int) (m::int) (days::int) (n_2::int).
@@ -283,8 +285,8 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
       (0 <= n_2) \<longrightarrow>
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
-      (\<forall> d_id408::int. (((1 <= d_id408) & (d_id408 <= days)) \<longrightarrow> (((n + ((d_id408 - 1) \<div> m)) - (d_id408 - 1)) > 0))) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(\<forall> d_id409::int. (((1 <= d_id409) & (d_id409 <= (days + 1))) \<longrightarrow> (((n + ((d_id409 - 1) \<div> m)) - (d_id409 - 1)) > 0)))\<rceil>\<^sub>p &&
+      (\<forall> d_id457::int. (((1 <= d_id457) & (d_id457 <= days)) \<longrightarrow> (((n + ((d_id457 - 1) \<div> m)) - (d_id457 - 1)) > 0))) \<longrightarrow>
+      ((  TT && emp ) |-- (  \<lceil>(\<forall> d_id458::int. (((1 <= d_id458) & (d_id458 <= (days + 1))) \<longrightarrow> (((n + ((d_id458 - 1) \<div> m)) - (d_id458 - 1)) > 0)))\<rceil>\<^sub>p &&
   \<lceil>(((((n + (days \<div> m)) - days) - 1) + 1) = ((n + ((days + 1) \<div> m)) - (days + 1)))\<rceil>\<^sub>p &&
   \<lceil>((days + 1) <= 200)\<rceil>\<^sub>p
   &&  emp)))))"
@@ -304,7 +306,7 @@ abbreviation solver_entail_wit_2_1_split_goal_1 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      (\<forall> d_id411::int. (((1 <= d_id411) & (d_id411 <= (days + 1))) \<longrightarrow> (((n + ((d_id411 - 1) \<div> m)) - (d_id411 - 1)) > 0)))))"
+      (\<forall> d_id460::int. (((1 <= d_id460) & (d_id460 <= (days + 1))) \<longrightarrow> (((n + ((d_id460 - 1) \<div> m)) - (d_id460 - 1)) > 0)))))"
 
 abbreviation solver_entail_wit_2_1_split_goal_2 :: "bool" where
   "solver_entail_wit_2_1_split_goal_2 \<equiv>
@@ -365,7 +367,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
   \<lceil>(0 <= (n_2 - 1))\<rceil>\<^sub>p &&
   \<lceil>((n_2 - 1) <= 100)\<rceil>\<^sub>p &&
   \<lceil>((n_2 - 1) = ((n + ((days + 1) \<div> m)) - (days + 1)))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> d_id415::int. (((1 <= d_id415) & (d_id415 <= (days + 1))) \<longrightarrow> (((n + ((d_id415 - 1) \<div> m)) - (d_id415 - 1)) > 0)))\<rceil>\<^sub>p
+  \<lceil>(\<forall> d_id464::int. (((1 <= d_id464) & (d_id464 <= (days + 1))) \<longrightarrow> (((n + ((d_id464 - 1) \<div> m)) - (d_id464 - 1)) > 0)))\<rceil>\<^sub>p
   &&  emp))))) \<or>
 (
 (\<forall> (n::int) (m::int) (days::int) (n_2::int).
@@ -380,8 +382,8 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
       (0 <= n_2) \<longrightarrow>
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
-      (\<forall> d_id416::int. (((1 <= d_id416) & (d_id416 <= days)) \<longrightarrow> (((n + ((d_id416 - 1) \<div> m)) - (d_id416 - 1)) > 0))) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(\<forall> d_id417::int. (((1 <= d_id417) & (d_id417 <= (days + 1))) \<longrightarrow> (((n + ((d_id417 - 1) \<div> m)) - (d_id417 - 1)) > 0)))\<rceil>\<^sub>p &&
+      (\<forall> d_id465::int. (((1 <= d_id465) & (d_id465 <= days)) \<longrightarrow> (((n + ((d_id465 - 1) \<div> m)) - (d_id465 - 1)) > 0))) \<longrightarrow>
+      ((  TT && emp ) |-- (  \<lceil>(\<forall> d_id466::int. (((1 <= d_id466) & (d_id466 <= (days + 1))) \<longrightarrow> (((n + ((d_id466 - 1) \<div> m)) - (d_id466 - 1)) > 0)))\<rceil>\<^sub>p &&
   \<lceil>((((n + (days \<div> m)) - days) - 1) = ((n + ((days + 1) \<div> m)) - (days + 1)))\<rceil>\<^sub>p &&
   \<lceil>((days + 1) <= 200)\<rceil>\<^sub>p
   &&  emp)))))"
@@ -401,7 +403,7 @@ abbreviation solver_entail_wit_2_2_split_goal_1 :: "bool" where
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
       (\<forall> d::int. (((1 <= d) & (d <= days)) \<longrightarrow> (((n + ((d - 1) \<div> m)) - (d - 1)) > 0))) \<longrightarrow>
-      (\<forall> d_id419::int. (((1 <= d_id419) & (d_id419 <= (days + 1))) \<longrightarrow> (((n + ((d_id419 - 1) \<div> m)) - (d_id419 - 1)) > 0)))))"
+      (\<forall> d_id468::int. (((1 <= d_id468) & (d_id468 <= (days + 1))) \<longrightarrow> (((n + ((d_id468 - 1) \<div> m)) - (d_id468 - 1)) > 0)))))"
 
 abbreviation solver_entail_wit_2_2_split_goal_2 :: "bool" where
   "solver_entail_wit_2_2_split_goal_2 \<equiv>
@@ -466,7 +468,7 @@ abbreviation solver_return_wit_1 :: "bool" where
       (0 <= n_2) \<longrightarrow>
       (n_2 <= 100) \<longrightarrow>
       (n_2 = ((n + (days \<div> m)) - days)) \<longrightarrow>
-      (\<forall> d_id423::int. (((1 <= d_id423) & (d_id423 <= days)) \<longrightarrow> (((n + ((d_id423 - 1) \<div> m)) - (d_id423 - 1)) > 0))) \<longrightarrow>
+      (\<forall> d_id472::int. (((1 <= d_id472) & (d_id472 <= days)) \<longrightarrow> (((n + ((d_id472 - 1) \<div> m)) - (d_id472 - 1)) > 0))) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(Spec n m days)\<rceil>\<^sub>p
   &&  emp)))))"
 

@@ -1,3 +1,4 @@
+import SimpleC.EE.LLM_bench.Algorithms.MatrixRows
 import SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_proof_manual_part1
 import SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_proof_manual_part2
 import SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_proof_manual_part3
@@ -10,14 +11,16 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open stock_trading_goal stock_trading_lib StockProofInternal
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
 open stock_trading_proof_manual_part1
 open stock_trading_proof_manual_part2
 open stock_trading_proof_manual_part3
@@ -48,15 +51,22 @@ theorem proof_of_maximum_profit_entail_wit_4 : maximum_profit_entail_wit_4 := by
   · split_pures; dump_pre_spatial
     rw [Zlength_replace_Znth]; assumption
 
+section
+attribute [local irreducible]
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_full
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_seg
+
 theorem proof_of_maximum_profit_entail_wit_1 : maximum_profit_entail_wit_1 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.undef_full_split_to_undef_seg (&("queue_index")) (max_stock_pre+1) 991 (by omega))
   sep_apply (intArray.undef_full_split_to_undef_seg (&("dp")) ((days_pre+1)*(max_stock_pre+1)) 982081 (by constructor <;> nlinarith))
   sep_apply (intArray.undef_seg_to_undef_full (&("queue_index")) 0 (max_stock_pre+1))
   sep_apply (intArray.undef_seg_to_undef_full (&("dp")) 0 ((days_pre+1)*(max_stock_pre+1)))
   simp only [Int.zero_mul,Int.add_zero,Int.sub_zero]
   cancel
+end
 
 private theorem nth_mem {A : Type} (l : List A) (d : A) (i : Int) (hi : 0 ≤ i ∧ i < Zlength l) : Znth i l d ∈ l := by
   have hn : i.toNat < l.length := by change 0 ≤ i ∧ i < (l.length : Int) at hi; omega
@@ -122,6 +132,7 @@ theorem proof_of_maximum_profit_entail_wit_7_1 : maximum_profit_entail_wit_7_1 :
   have ha := shape_annotation (replace_Znth i (replace_Znth j (0 : Int) (Znth i dp_l_2 __default__List_Z)) dp_l_2) days_pre max_stock_pre hr.2.1
   have hlen := hr.2.1.1
   have hrowlen := hc.2.1
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.merge_cell (&("dp")) (days_pre+1) width i j (0 : Int) dp_l_2 __default__List_Z (by omega) (by omega))
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth i (replace_Znth j (0 : Int) (Znth i dp_l_2 __default__List_Z)) dp_l_2) ?_
   split_pure_spatial
@@ -138,6 +149,7 @@ theorem proof_of_maximum_profit_entail_wit_7_2 : maximum_profit_entail_wit_7_2 :
   have ha := shape_annotation (replace_Znth i (replace_Znth j neg_inf (Znth i dp_l_2 __default__List_Z)) dp_l_2) days_pre max_stock_pre hr.2.1
   have hlen := hr.2.1.1
   have hrowlen := hc.2.1
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.merge_cell (&("dp")) (days_pre+1) width i j neg_inf dp_l_2 __default__List_Z (by omega) (by omega))
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth i (replace_Znth j neg_inf (Znth i dp_l_2 __default__List_Z)) dp_l_2) ?_
   split_pure_spatial
@@ -154,6 +166,7 @@ theorem proof_of_maximum_profit_entail_wit_7_3 : maximum_profit_entail_wit_7_3 :
   have ha := shape_annotation (replace_Znth i (replace_Znth j neg_inf (Znth i dp_l_2 __default__List_Z)) dp_l_2) days_pre max_stock_pre hr.2.1
   have hlen := hr.2.1.1
   have hrowlen := hc.2.1
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.merge_cell (&("dp")) (days_pre+1) width i j neg_inf dp_l_2 __default__List_Z (by omega) (by omega))
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth i (replace_Znth j neg_inf (Znth i dp_l_2 __default__List_Z)) dp_l_2) ?_
   split_pure_spatial
@@ -190,6 +203,7 @@ theorem proof_of_maximum_profit_entail_wit_10 : maximum_profit_entail_wit_10 := 
 theorem proof_of_maximum_profit_entail_wit_11 : maximum_profit_entail_wit_11 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre queue_l_2 dp_l neg_inf width i j __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width (i-1) j dp_l __default__List_Z (by omega) (by omega))
   refine Automation.exp_right_rule (CRules := naive_C_Rules) dp_l ?_
   split_pure_spatial
@@ -201,76 +215,24 @@ attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.full
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.seg
 
-private theorem flat_to_rows_rec (k : Nat) (x lo m : Int) (l : List Int) (hm : 0 ≤ m) :
-    intArray.seg x (lo*m) ((lo+(k : Int))*m) l |--
-    EX rows : List (List Int),
-      “(Zlength rows = (k : Int) ∧ Forall (fun row => Zlength row = m) rows)” &&
-      store_array_rec naive_C_Rules (intArray2.row_store m) x lo (lo+(k : Int)) rows := by
-  induction k generalizing lo l with
-  | zero =>
-    simp only [Nat.cast_zero,Int.add_zero]
-    prop_apply (intArray.seg_Zlength x (lo*m) (lo*m) l)
-    Intros_p hl
-    have he : l=[] := by
-      apply List.length_eq_zero_iff.mp
-      change (l.length : Int) = lo*m-lo*m at hl
-      omega
-    subst l
-    sep_apply (intArray.seg_empty x (lo*m) (lo*m))
-    Intros
-    refine Automation.exp_right_rule (CRules := naive_C_Rules) ([] : List (List Int)) ?_
-    simp only [store_array_rec]
-    split_pure_spatial
-    · cancel
-    · split_pures <;> dump_pre_spatial
-      all_goals first | rfl | trivial | exact ⟨rfl,Forall.nil⟩
-  | succ k ih =>
-    have he : lo + ((k+1 : Nat) : Int) = (lo+1)+(k : Int) := by omega
-    rw [he]
-    sep_apply (intArray.seg_split_to_seg x (lo*m) ((lo+1)*m) (((lo+1)+(k : Int))*m) l (by constructor <;> nlinarith))
-    sep_apply (ih (lo+1) (sublist ((lo+1)*m-lo*m) (((lo+1)+(k : Int))*m-lo*m) l))
-    Intros rows
-    have hrows : Zlength rows = (k : Int) ∧ Forall (fun row => Zlength row = m) rows := by first | assumption | exact ⟨by assumption,by assumption⟩
-    change (store_array_rec naive_C_Rules (intArray2.row_store m) x (lo+1) (lo+1+(k : Int)) rows **
-      intArray.seg x (lo*m) ((lo+1)*m) (sublist 0 ((lo+1)*m-lo*m) l)) |-- _
-    refine naive_C_Rules.toContext.derivable1_trans _
-      (store_array_rec naive_C_Rules (intArray2.row_store m) x (lo+1) (lo+1+(k : Int)) rows **
-        intArray.full (x+lo*m*sizeof(INT)) ((lo+1)*m-lo*m) (sublist 0 ((lo+1)*m-lo*m) l)) _ ?_ ?_
-    · apply naive_C_Rules.toContext.derivable1_sepcon_mono
-      · exact naive_C_Rules.toContext.derivable1_refl _
-      · exact intArray.seg_to_full x (lo*m) ((lo+1)*m) (sublist 0 ((lo+1)*m-lo*m) l)
-    · have hd : (lo+1)*m-lo*m=m := by ring
-      rw [hd]
-      prop_apply (intArray.full_Zlength (x+lo*m*sizeof(INT)) m (sublist 0 m l))
-      Intros_p hlen
-      refine Automation.exp_right_rule (CRules := naive_C_Rules) ((sublist 0 m l)::rows) ?_
-      simp only [store_array_rec,SimpleC.SL.Array2LibCore.Array2LibCoreSig.Array2Lib.row_store,SimpleC.SL.Array2LibCore.Array2LibCoreSig.Array2Lib.row_addr]
-      split_pure_spatial
-      · cancel
-      · split_pures <;> dump_pre_spatial
-        exact ⟨by simp only [Zlength_cons]; omega, Forall.cons hlen hrows.2⟩
-
 private theorem flat_to_rows (x n m : Int) (l : List Int) (hn : 0 ≤ n) (hm : 0 ≤ m) :
-    intArray.full x (n*m) l |--
-    EX rows : List (List Int),
-      “(Zlength rows = n ∧ Forall (fun row => Zlength row = m) rows)” && intArray2.full x n m rows := by
-  sep_apply (intArray.full_to_seg x (n*m) l)
-  have hr := flat_to_rows_rec n.toNat x 0 m l hm
-  simp only [Int.toNat_of_nonneg hn,Int.zero_mul,Int.zero_add] at hr
-  sep_apply hr
-  Intros rows
-  have hrows : Zlength rows = n ∧ Forall (fun row => Zlength row = m) rows := by first | assumption | exact ⟨by assumption,by assumption⟩
-  refine Automation.exp_right_rule (CRules := naive_C_Rules) rows ?_
-  change _ |-- “(Zlength rows = n ∧ Forall (fun row => Zlength row = m) rows)” && store_array_rec naive_C_Rules (intArray2.row_store m) x 0 n rows
+    intArray.full x (n*m) l |-- EX rows : List (List Int),
+      “ (Zlength rows = n ∧ Forall (fun row => Zlength row = m) rows) ” && intArray2.full x n m rows := by
+  prop_apply (intArray.full_Zlength x (n*m) l)
+  Intros_p hlen
+  obtain ⟨rows, hr, hw, he⟩ := matrix_rows n m l hn hm hlen
+  subst l
+  Exists rows
   split_pure_spatial
-  · cancel
-  · split_pures <;> dump_pre_spatial
-    all_goals first | exact hrows | exact hrows.1 | exact hrows.2
+  · exact intArray2.full_unflatten x n m rows hr hw hm
+  · dump_pre_spatial
+    exact ⟨hr, hw⟩
 
 theorem proof_of_maximum_profit_entail_wit_2 : maximum_profit_entail_wit_2 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre cells cells_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
   simp only [Int.zero_mul,Int.add_zero]
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (flat_to_rows (&("dp")) (days_pre+1) (max_stock_pre+1) cells_2 (by omega) (by omega))
   Intros rows
   have hrows : Zlength rows = days_pre+1 ∧ Forall (fun row => Zlength row = max_stock_pre+1) rows := by first | assumption | exact ⟨by assumption,by assumption⟩
@@ -351,6 +313,7 @@ theorem proof_of_maximum_profit_entail_wit_12 : maximum_profit_entail_wit_12 := 
   rw [PreH17] at hshape
   have ha := shape_annotation _ days_pre max_stock_pre hshape
   have hlen := hshape.1
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.merge_cell (&("dp")) (days_pre+1) width i j previous_value dp_l_2 __default__List_Z (by omega) (by omega))
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (replace_Znth i (replace_Znth j previous_value (Znth i dp_l_2 __default__List_Z)) dp_l_2) ?_
   split_pure_spatial
@@ -393,6 +356,7 @@ theorem proof_of_maximum_profit_entail_wit_14_1 : maximum_profit_entail_wit_14_1
   have hb := table_bound_annotations _ (Zlength ap_l) max_stock_pre hp.1.1 hp.1.2.1
   have ha := shape_annotation _ days_pre max_stock_pre hs
   have hlenNew := hs.1
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.merge_cell (&("dp")) (days_pre+1) width i j (-j*ask_price) dp_l_2 __default__List_Z (by omega) (by omega))
   Exists (replace_Znth i (replace_Znth j (-j*ask_price) (Znth i dp_l_2 __default__List_Z)) dp_l_2)
   split_pure_spatial
@@ -419,6 +383,7 @@ theorem proof_of_maximum_profit_entail_wit_14_2 : maximum_profit_entail_wit_14_2
   have hb := table_bound_annotations _ (Zlength ap_l) max_stock_pre hp.1.1 hp.1.2.1
   have ha := shape_annotation _ days_pre max_stock_pre hs
   have hlenNew := hs.1
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.merge_cell (&("dp")) (days_pre+1) width i j (Znth j (Znth i dp_l_2 __default__List_Z) 0) dp_l_2 __default__List_Z (by omega) (by omega))
   Exists (replace_Znth i (replace_Znth j (Znth j (Znth i dp_l_2 __default__List_Z) 0) (Znth i dp_l_2 __default__List_Z)) dp_l_2)
   split_pure_spatial
@@ -533,6 +498,7 @@ theorem proof_of_maximum_profit_entail_wit_19_1 : maximum_profit_entail_wit_19_1
     omega
   have hlast := hb (tail-1) (by omega)
   have hqa := sublist_bound_annotations queue_l head tail max_stock_pre (by omega) (by omega) hb
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day (j+1) dp_l __default__List_Z (by omega) (by omega))
   Exists dp_l
   split_pure_spatial
@@ -560,6 +526,7 @@ theorem proof_of_maximum_profit_entail_wit_19_2 : maximum_profit_entail_wit_19_2
     omega
 
   have hqa := sublist_bound_annotations queue_l_2 head tail max_stock_pre (by omega) (by omega) hb
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day (j+1) dp_l __default__List_Z (by omega) (by omega))
   Exists dp_l
   split_pure_spatial
@@ -593,6 +560,7 @@ theorem proof_of_maximum_profit_entail_wit_20_1 : maximum_profit_entail_wit_20_1
   have hp := StockSellQueuePopping_drop_tail__sell_pop_append dp_l_2 queue_l_2 source_day bid_price (j+1) (j+sell_cap) head tail PreH43 (by omega) hscore
   have hb (pos : Int) (hpos : head ≤ pos ∧ pos < tail-1) := oldbounds pos (show head ≤ pos ∧ pos < tail by omega)
   have hlast := hb (tail-1-1) (by omega)
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day last_index dp_l_2 __default__List_Z (by omega) (by omega))
   have hqa := sublist_bound_annotations queue_l_2 head (tail-1) max_stock_pre (by omega) (by omega) hb
   Exists dp_l_2
@@ -615,6 +583,7 @@ theorem proof_of_maximum_profit_entail_wit_20_2 : maximum_profit_entail_wit_20_2
   have hp := StockSellQueuePopping_drop_tail__sell_pop_append dp_l_2 queue_l_2 source_day bid_price (j+1) (j+sell_cap) head tail PreH43 (by omega) hscore
   have hb (pos : Int) (hpos : head ≤ pos ∧ pos < tail-1) := oldbounds pos (show head ≤ pos ∧ pos < tail by omega)
 
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day last_index dp_l_2 __default__List_Z (by omega) (by omega))
   have hqa := sublist_bound_annotations queue_l_2 head (tail-1) max_stock_pre (by omega) (by omega) hb
   Exists dp_l_2
@@ -662,6 +631,7 @@ theorem proof_of_maximum_profit_entail_wit_21_2 : maximum_profit_entail_wit_21_2
     omega
   have hqueue := StockSellQueuePending_append__sell_pop_append dp_l_2 queue_l_2 source_day bid_price (j+1) (j+sell_cap) head tail (by omega) hp
   have hnewlen := Zlength_replace_Znth queue_l_2 tail (j+1)
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day last_index dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -680,6 +650,7 @@ theorem proof_of_maximum_profit_entail_wit_22_2 : maximum_profit_entail_wit_22_2
     unfold STOCK_NEG_INF
     omega
   have hp := stock_sell_queue_extend_lower_neg_inf__sell_cell_progress dp_l_2 queue_l_2 source_day bid_price (j+1) (j+sell_cap) head tail hn (by simpa only [show j+1+1=j+2 by omega] using PreH41)
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day (j+1) dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -690,6 +661,7 @@ theorem proof_of_maximum_profit_entail_wit_22_2 : maximum_profit_entail_wit_22_2
 theorem proof_of_maximum_profit_entail_wit_24 : maximum_profit_entail_wit_24 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre queue_l_2 dp_l neg_inf width i source_day bid_price sell_cap j best_index head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day best_index dp_l __default__List_Z (by omega) (by omega))
   Exists dp_l
   split_pure_spatial
@@ -822,6 +794,7 @@ theorem proof_of_maximum_profit_entail_wit_30_1 : maximum_profit_entail_wit_30_1
   have hp := StockBuyQueue_begin_popping__buy_pop_append dp_l queue_l source_day ask_price (j-buy_cap) (j-1) head tail (by omega) (by omega) hn hq
   have hlast := PreH42.2.1 (tail-1) (by omega)
   rcases hlast with ⟨hl0,hll,hlv,hlr⟩
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day (j-1) dp_l __default__List_Z (by omega) (by omega))
   Exists dp_l
   split_pure_spatial
@@ -843,6 +816,7 @@ theorem proof_of_maximum_profit_entail_wit_30_2 : maximum_profit_entail_wit_30_2
   have hq : StockBuyQueue dp_l queue_l_2 source_day ask_price (j-buy_cap) ((j-1)-1) head tail := by
     simpa only [show j-1-1=j-2 by omega] using PreH42
   have hp := StockBuyQueue_begin_popping__buy_pop_append dp_l queue_l_2 source_day ask_price (j-buy_cap) (j-1) head tail (by omega) (by omega) hn hq
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day (j-1) dp_l __default__List_Z (by omega) (by omega))
   Exists dp_l
   split_pure_spatial
@@ -864,6 +838,7 @@ theorem proof_of_maximum_profit_entail_wit_31_1 : maximum_profit_entail_wit_31_1
   have hp := StockBuyQueuePopping_drop_tail__buy_pop_append dp_l_2 queue_l_2 source_day ask_price (j-buy_cap) (j-1) head tail PreH45 (by omega) hscore
   have hlast := PreH45.2.2.1 (tail-1-1) (by omega)
   rcases hlast with ⟨hl0,hll,hlv,hlr⟩
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day last_index dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -883,6 +858,7 @@ theorem proof_of_maximum_profit_entail_wit_31_2 : maximum_profit_entail_wit_31_2
     rw [← PreH32 (by omega), ← he]
     omega
   have hp := StockBuyQueuePopping_drop_tail__buy_pop_append dp_l_2 queue_l_2 source_day ask_price (j-buy_cap) (j-1) head tail PreH45 (by omega) hscore
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day last_index dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -929,6 +905,7 @@ theorem proof_of_maximum_profit_entail_wit_32_2 : maximum_profit_entail_wit_32_2
     omega
   have hqueue := StockBuyQueuePending_append__buy_pop_append dp_l_2 queue_l_2 source_day ask_price (j-buy_cap) (j-1) head tail hp (by omega)
   have hnewlen := Zlength_replace_Znth queue_l_2 tail (j-1)
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day last_index dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -948,6 +925,7 @@ theorem proof_of_maximum_profit_entail_wit_33_2 : maximum_profit_entail_wit_33_2
     unfold STOCK_NEG_INF
     omega
   have hp := StockBuyQueue_extend_invalid__buy_cell_progress dp_l_2 queue_l_2 source_day ask_price (j-buy_cap) (j-1) head tail (by simpa only [show j-1-1=j-2 by omega] using PreH41) (by omega) hn
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day (j-1) dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -1245,6 +1223,7 @@ theorem proof_of_maximum_profit_entail_wit_25_1 : maximum_profit_entail_wit_25_1
   rcases hdaily with ⟨hbid,hask,hbuy,hsell⟩
   have heq := PreH38.2.2.1
   have hrange := PreH38.2.2.2.1
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.merge_cell (&("dp")) (days_pre+1) width i j sell_candidate dp_l_2 __default__List_Z (by omega) (by omega))
   have hvalues : StockTableValuesBounded (replace_Znth i (replace_Znth j sell_candidate (Znth i dp_l_2 __default__List_Z)) dp_l_2) days_pre max_stock_pre := by
     have hv := hp.1.2.1
@@ -1291,6 +1270,7 @@ theorem proof_of_maximum_profit_entail_wit_25_2 : maximum_profit_entail_wit_25_2
   rcases hdaily with ⟨hbid,hask,hbuy,hsell⟩
   have heq := PreH38.2.2.1
   have hrange := PreH38.2.2.2.1
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width i j dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -1301,6 +1281,7 @@ theorem proof_of_maximum_profit_entail_wit_25_2 : maximum_profit_entail_wit_25_2
 theorem proof_of_maximum_profit_entail_wit_35 : maximum_profit_entail_wit_35 := by
   right
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre queue_l_2 dp_l neg_inf width i source_day bid_price sell_cap ask_price buy_cap j best_index head tail __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width source_day best_index dp_l __default__List_Z (by omega) (by omega))
   Exists dp_l
   split_pure_spatial
@@ -1335,6 +1316,7 @@ theorem proof_of_maximum_profit_entail_wit_36_1 : maximum_profit_entail_wit_36_1
   have hrange := PreH39.2.2.2.1
   have hqnext : StockBuyQueue (replace_Znth i (replace_Znth j buy_candidate (Znth i dp_l_2 __default__List_Z)) dp_l_2) queue_l_2 source_day ask_price (j+1-buy_cap-1) (j+1-2) head tail := by
     simpa only [show j+1-buy_cap-1=j-buy_cap by omega, show j+1-2=j-1 by omega] using hq
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.merge_cell (&("dp")) (days_pre+1) width i j buy_candidate dp_l_2 __default__List_Z (by omega) (by omega))
   have hvalues : StockTableValuesBounded (replace_Znth i (replace_Znth j buy_candidate (Znth i dp_l_2 __default__List_Z)) dp_l_2) days_pre max_stock_pre := by
     have hv := hp.1.2.1
@@ -1373,6 +1355,7 @@ theorem proof_of_maximum_profit_entail_wit_36_2 : maximum_profit_entail_wit_36_2
   have hrange := PreH39.2.2.2.1
   have hqnext : StockBuyQueue dp_l_2 queue_l_2 source_day ask_price (j+1-buy_cap-1) (j+1-2) head tail := by
     simpa only [show j+1-buy_cap-1=j-buy_cap by omega, show j+1-2=j-1 by omega] using hq
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width i j dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -1393,6 +1376,7 @@ theorem proof_of_maximum_profit_entail_wit_39_1 : maximum_profit_entail_wit_39_1
   have hb := PreH28.1.2.1 days_pre j (by rw [old_PreH15.1]; omega) (by omega)
   rw [← he] at hb
   unfold STOCK_MAX_PROFIT at hb
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width days_pre j dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -1409,6 +1393,7 @@ theorem proof_of_maximum_profit_entail_wit_39_2 : maximum_profit_entail_wit_39_2
   have he := Znth_indep dp_l_2 days_pre __default__List_Z [] hday
   have hv : (Znth j (Znth days_pre dp_l_2 __default__List_Z) 0) = Znth j (Znth days_pre dp_l_2 []) 0 := by rw [he]
   have hp := stock_answer_keep__outer_answer ap_l bp_l buy_l sell_l dp_l_2 days_pre max_stock_pre wait_days_pre j answer (Znth j (Znth days_pre dp_l_2 __default__List_Z) 0) (by omega) PreH4 PreH28 hv PreH3
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (StockProofInternal.restore_cell (&("dp")) (days_pre+1) width days_pre j dp_l_2 __default__List_Z (by omega) (by omega))
   Exists dp_l_2
   split_pure_spatial
@@ -1416,39 +1401,12 @@ theorem proof_of_maximum_profit_entail_wit_39_2 : maximum_profit_entail_wit_39_2
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | trivial | rfl | omega
 
-private theorem row_forget (x lo m : Int) (row : List Int) :
-    intArray2.row_store m x lo row |-- intArray.undef_seg x (lo*m) ((lo+1)*m) := by
-  change intArray.full (x+lo*m*sizeof(INT)) m row |-- _
-  refine naive_C_Rules.toContext.derivable1_trans _ _ _
-    (intArray.full_to_undef_full (x+lo*m*sizeof(INT)) m row) ?_
-  have h := (intArray.undef_seg_0_shift x (lo*m) ((lo+1)*m)).right
-  have he : (lo+1)*m-lo*m=m := by ring
-  simpa only [he, SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_full,
-    SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_seg, store_undef_array, Int.sub_zero] using h
-
-private theorem rows_forget_rec (x lo hi m : Int) (rows : List (List Int))
-    (hm : 0 ≤ m) (hlen : Zlength rows = hi-lo) :
-    store_array_rec naive_C_Rules (intArray2.row_store m) x lo hi rows |--
-      intArray.undef_seg x (lo*m) (hi*m) := by
-  induction rows generalizing lo with
-  | nil =>
-    have he : lo=hi := by simp only [Zlength_nil] at hlen; omega
-    subst lo
-    simp only [store_array_rec]
-    intro state hs
-    exact (intArray.undef_seg_empty x (hi*m)).right state hs.2.2
-  | cons row rows ih =>
-    have hl : Zlength rows = hi-(lo+1) := by simp only [Zlength_cons] at hlen; omega
-    have hnonneg : 0 ≤ Zlength rows := Zlength_nonneg rows
-    change intArray2.row_store m x lo row ** store_array_rec naive_C_Rules (intArray2.row_store m) x (lo+1) hi rows |-- _
-    refine naive_C_Rules.toContext.derivable1_trans _ _ _
-      (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (row_forget x lo m row) (ih (lo+1) hl)) ?_
-    exact intArray.undef_seg_merge_to_undef_seg x (lo*m) ((lo+1)*m) (hi*m) (by constructor <;> nlinarith)
-
 private theorem rows_forget (x n m : Int) (rows : List (List Int))
-    (hm : 0 ≤ m) (hlen : Zlength rows=n) :
+    (hm : 0 ≤ m) (_hlen : Zlength rows=n) :
     intArray2.full x n m rows |-- intArray.undef_seg x 0 (n*m) := by
-  simpa only [Int.zero_mul,Int.sub_zero] using rows_forget_rec x 0 n m rows hm (by omega)
+  sep_apply (intArray2.full_flatten x n m rows hm)
+  sep_apply (intArray.full_to_undef_full x (n*m) rows.flatten)
+  exact intArray.undef_full_to_undef_seg x (n*m)
 
 private theorem scratch_cleanup (a len total : Int) (l : List Int) (hc : 0 ≤ len ∧ len ≤ total) :
     intArray.full a len l ** intArray.undef_seg a len total |-- intArray.undef_full a total := by
@@ -1467,6 +1425,7 @@ theorem proof_of_maximum_profit_entail_wit_40 : maximum_profit_entail_wit_40 := 
   intro ap_l bp_l buy_l sell_l days_pre max_stock_pre wait_days_pre queue_l dp_l neg_inf width j answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
   have hp := stock_answer_finish__outer_answer ap_l bp_l buy_l sell_l dp_l days_pre max_stock_pre wait_days_pre j answer (by omega) PreH1 PreH11 PreH25
   subst width
+  letI : CEnv := stock_trading_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (rows_forget (&("dp")) (days_pre+1) (max_stock_pre+1) dp_l (by omega) PreH30)
   sep_apply (scratch_cleanup (&("queue_index")) (max_stock_pre+1) 991 queue_l (by omega))
   sep_apply (intArray.undef_seg_merge_to_undef_full (&("dp")) 0 ((days_pre+1)*(max_stock_pre+1)) 982081 (by constructor <;> nlinarith))

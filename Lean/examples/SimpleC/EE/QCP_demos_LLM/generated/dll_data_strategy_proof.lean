@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -19,6 +21,7 @@ local instance dll_dataStrategyProofSacContext : SacContext := { CRules := naive
 
 
 theorem dll_data_strategy1_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy1 := by
+  letI : CEnv := dll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy1
   pre_process_default
   pureIntros
@@ -45,6 +48,7 @@ theorem dll_data_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_
   exact Or.elim (by assumption : p=0 ∨ 0=p) id Eq.symm
 
 theorem dll_data_strategy4_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy4 := by
+  letI : CEnv := dll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy4
   pre_process_default
   pureIntros
@@ -62,6 +66,7 @@ theorem dll_data_strategy12_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll
   all_goals (try first | exact fun _ h => h | exact fun _ h => ⟨by assumption, h⟩ | assumption | omega)
 
 theorem dll_data_strategy7_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy7 := by
+  letI : CEnv := dll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy7
   pre_process_default
   pureIntros
@@ -73,6 +78,7 @@ theorem dll_data_strategy7_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_
   all_goals (try assumption; try exact fun _ h => h)
 
 theorem dll_data_strategy13_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy13 := by
+  letI : CEnv := dll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy13
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
@@ -85,6 +91,7 @@ theorem dll_data_strategy13_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll
   exact fun _ h => h
 
 theorem dll_data_strategy14_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy14 := by
+  letI : CEnv := dll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy14
   pre_process_default
   pureIntros
@@ -96,6 +103,7 @@ theorem dll_data_strategy14_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll
   all_goals (try assumption; try exact fun _ h => h)
 
 theorem dll_data_strategy15_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy15 := by
+  letI : CEnv := dll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy15
   pre_process_default
   pureIntros
@@ -107,6 +115,7 @@ theorem dll_data_strategy15_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll
   all_goals (try assumption; try exact fun _ h => h)
 
 theorem dll_data_strategy16_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy16 := by
+  letI : CEnv := dll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy16
   pre_process_default
   pureIntros
@@ -134,6 +143,7 @@ theorem dll_data_strategy11_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll
   all_goals (try first | exact fun _ h => h | exact fun _ h => ⟨by assumption, h⟩ | assumption | omega)
 
 theorem dll_data_strategy5_correctness : SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy5 := by
+  letI : CEnv := dll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.dll_data_strategy_goal.dll_data_strategy5
   pre_process_default
   pureIntros

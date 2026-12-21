@@ -4,14 +4,15 @@ import SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_auto
 set_option maxHeartbeats 4000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open rod_cutting_goal rod_cutting_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 -- Preserve the original closed helper contracts and their proved terms.
 private noncomputable def legacy_rod_cutting_entail_wit_2_split_goal_1 : Prop :=
@@ -450,6 +451,7 @@ theorem proof_of_rod_cutting_entail_wit_1 : rod_cutting_entail_wit_1 := by
   right
   intro price_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
   refine Automation.exp_right_rule (CRules := naive_C_Rules) ([0] : List Int) ?_
+  letI : CEnv := rod_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · simpa only [Int.zero_mul, Int.add_zero] using intArray.seg_single (&( "revenue" )) 0 (0 : Int)
   · split_pures <;> dump_pre_spatial
@@ -509,6 +511,7 @@ theorem proof_of_rod_cutting_entail_wit_4 : rod_cutting_entail_wit_4 := by
   unfold rod_cutting_entail_wit_4
   left
   intro price_l price_pre n_pre revenue_l_2 j i best PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13
+  letI : CEnv := rod_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.seg_Zlength (&( "revenue" )) 0 (j+1) (revenue_l_2 ++ [best]))
   Intros_p happ_len
   prop_apply (intArray.full_Zlength price_pre (n_pre+1) price_l)
@@ -542,6 +545,7 @@ theorem proof_of_rod_cutting_entail_wit_5 : rod_cutting_entail_wit_5 := by
   right
   intro price_l n_pre revenue_l j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
   have hopt := PreH7 n_pre (by omega)
+  letI : CEnv := rod_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply_l_atomic (intArray.seg_to_undef_seg (&( "revenue" )) 0 j revenue_l)
     sep_apply_l_atomic (intArray.undef_seg_merge_to_undef_full (&( "revenue" )) 0 j 1001 (by omega))

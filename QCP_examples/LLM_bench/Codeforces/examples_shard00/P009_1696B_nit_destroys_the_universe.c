@@ -7,12 +7,12 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P009_1696B_nit_destroys_th
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P009_1696B_nit_destroys_the_universe.support */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (IntArray::undef_seg : Z -> Z -> Z -> Assertion)
       (Spec : list Z -> Z -> Prop)
 */
-/*@ Extern Coq (ScanState : list Z -> Z -> Z -> Z -> Prop) */
+/*@ Extern (ScanState : list Z -> Z -> Z -> Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P009_1696B_nit_destroys_the_universe_lib */
 /* QCP_INSERT_END:P009_1696B_nit_destroys_the_universe.support */
 static int solver(const int *a,

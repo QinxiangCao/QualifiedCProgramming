@@ -5,6 +5,8 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 8000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.sort_point.sort_point_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion

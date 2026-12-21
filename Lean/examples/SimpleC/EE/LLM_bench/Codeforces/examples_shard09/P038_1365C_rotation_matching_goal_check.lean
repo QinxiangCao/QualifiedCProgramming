@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_m
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_goal.VC_Correct (programVariables := programVariables) where
   proof_of_solver_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_proof_auto.proof_of_solver_safety_wit_1
   proof_of_solver_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_proof_auto.proof_of_solver_safety_wit_2
   proof_of_solver_safety_wit_4 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_proof_auto.proof_of_solver_safety_wit_4

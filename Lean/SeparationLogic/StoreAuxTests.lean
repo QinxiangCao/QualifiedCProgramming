@@ -44,11 +44,7 @@ elab_rules : command
       let actual ← apiTypeHash names
       unless actual = expected.toUInt64 do
         throwError "StoreAux API type hash changed: expected {expected}, got {actual}"
-      -- Canonical sizeof(PTR) references the existing CNotation size dispatcher;
-      -- collectAxioms also traverses its unused composite-type branches.
-      let allowedAxioms := #[``propext, ``Classical.choice, ``Quot.sound,
-        ``SimpleC.SL.CNotation.sizeof_alias_type, ``SimpleC.SL.CNotation.sizeof_enum_type,
-        ``SimpleC.SL.CNotation.sizeof_struct_type, ``SimpleC.SL.CNotation.sizeof_union_type]
+      let allowedAxioms := #[``propext, ``Classical.choice, ``Quot.sound]
       for name in names do
         for axiomName in (← collectAxioms name) do
           unless allowedAxioms.contains axiomName do
@@ -451,75 +447,8 @@ elab_rules : command
   undef_store_ptr_undef_store_int64,
   undef_store_ptr_align,
   store_ptr_align,
-  store_ptr_store_uint64,
-  StoreLibSig.store_bytes_eqm,
-  StoreLibSig.store_bytes_append,
-  StoreLibSig.store_bytes_Z_split,
-  StoreLibSig.byte_vector_ex_equiv,
-  StoreLibSig.store_bytes_Z_curried,
-  StoreLibSig.store_byte_undef_store_byte,
-  StoreLibSig.store_bytes_undef_store_bytes,
-  StoreLibSig.store_bytes_Z_undef_store_bytes,
-  StoreLibSig.store_byte_equiv_store_bytes_Z,
-  StoreLibSig.store_int_expand,
-  StoreLibSig.store_uint_expand,
-  StoreLibSig.undef_store_int_expand,
-  StoreLibSig.store_bytes_Z_2_unfold,
-  StoreLibSig.store_bytes_Z_4_unfold,
-  StoreLibSig.store_bytes_Z_8_unfold,
-  StoreLibSig.store_bytes_Z_value_eqm,
-  StoreLibSig.store_number_change,
-  StoreLibSig.store_number_valid_object,
-  StoreLibSig.store_number_value_range,
-  StoreLibSig.store_number_forget,
-  StoreLibSig.store_int_to_uint,
-  StoreLibSig.store_uint_to_int,
-  StoreLibSig.store_int_valid_object,
-  StoreLibSig.store_uint_valid_object,
-  StoreLibSig.undef_store_int_valid_object,
-  StoreLibSig.store_int_value_range,
-  StoreLibSig.store_uint_value_range,
-  StoreLibSig.store_int_forget,
-  StoreLibSig.store_uint_forget,
-  StoreLibSig.valid_object_byte_parts,
-  StoreLibSig.store_bytes_as_forward,
-  StoreLibSig.store_bytes_as_backward,
-  StoreLibSig.bytes_eqm_map,
-  StoreLibSig.store_bytes_as_bounds,
-  StoreLibSig.store_number_as_bytes,
-  StoreLibSig.signed_byte_store_equiv,
-  StoreLibSig.unsigned_byte_store_equiv,
-  StoreLibSig.signed_byte_normalize,
-  StoreLibSig.unsigned_byte_normalize,
-  StoreLibSig.store_number_as_poly_bytes,
-  StoreLibSig.store_number_as_char_bytes,
-  StoreLibSig.store_number_as_uchar_bytes,
-  StoreLibSig.merge_bytes_split,
-  StoreLibSig.signed_value_of_bytes,
-  StoreLibSig.unsigned_value_of_bytes,
-  StoreLibSig.merge_signed_value_of_bytes,
-  StoreLibSig.merge_unsigned_value_of_bytes,
-  StoreLibSig.signed_value_of_bytes_range,
-  StoreLibSig.unsigned_value_of_bytes_range,
-  StoreLibSig.signed_value_of_bytes_spec,
-  StoreLibSig.unsigned_value_of_bytes_spec,
-  StoreLibSig.store_number_split,
-  StoreLibSig.valid_object_8_split_4,
-  StoreLibSig.signed64_object_facts,
-  StoreLibSig.unsigned64_object_facts,
-  StoreLibSig.store_bool_undef_store_bool,
-  StoreLibSig.valid_store_bool,
-  StoreLibSig.dup_undef_store_byte,
-  StoreLibSig.dup_undef_store_bytes,
-  StoreLibSig.undef_store_int_exclusive,
-  StoreLibSig.undef_store_bool_align,
-  StoreLibSig.store_bool_align,
-  StoreLibSig.undef_store_bytes_align,
-  StoreLibSig.undef_store_int_footprint,
-  StoreLibSig.store_int_footprint,
-  StoreLibSig.store_uint_footprint,
-  StoreLibSig.store_align_n_range
-] => 15209239071080132462
+  store_ptr_store_uint64
+] => 8822770994500234202
 
 -- Big-endian byte order, modulo behavior, and vector recursion boundaries.
 example : StoreLibSig.bytes_eqm BigEndian 0 #v[] #v[] := trivial

@@ -12,7 +12,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P011_460A_vasya_and_socks_lib */

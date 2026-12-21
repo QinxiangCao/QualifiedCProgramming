@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human Require Import bst_fp_delete_c_program.
+#[local] Existing Instance bst_fp_delete_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_delete_goal.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_delete_proof_auto.
 Import naive_C_Rules.
@@ -27,14 +29,23 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct l0 as [|ll lk lv lr].
   - cbn [store_tree]. Intros. contradiction.
-  - Exists (LH b_v_key b_v_value r0 :: pt0).
+  - pose proof (store_ptb_LH b_2 b_v_2 b_v_right fa b_v_key b_v_value r0
+      ltac:(unfold NULL; assumption) ltac:(int_auto)) as Hnode.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+    sep_apply Hnode.
+    sep_apply store_ptb_app.
+    cbn [app].
+    Exists (LH b_v_key b_v_value r0 :: pt0).
     Exists (make_tree ll lk lv lr) b_v_left.
     split_pure_spatial.
-    + cbn [store_ptb].
-      Exists b_2 b_v_right fa.
-      split_pure_spatial.
-      * repeat cancel.
-      * split_pures; dump_pre_spatial; unfold NULL in *; lia.
+    + cancel (store_tree b_v_left b_v_2 (make_tree ll lk lv lr)).
+      cancel.
     + split_pures; dump_pre_spatial;
         try assumption;
         try (rewrite PreH5, PreH4; reflexivity);
@@ -46,8 +57,16 @@ Qed.
 Lemma proof_of_replace_min_return_wit_1 : replace_min_return_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  sep_apply (store_tree_make_tree b_v_right b_v_right_key b_v_right_value
-    b_v_right_left b_v_right_right fa l0_2 r0_2 PreH4 ltac:(lia)).
+  pose proof (store_tree_make_tree b_v_right b_v_right_key b_v_right_value
+    b_v_right_left b_v_right_right fa l0_2 r0_2 PreH4 ltac:(int_auto)) as Hlayout1.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hlayout1.
   rewrite <- PreH3.
   sep_apply (store_tree_zero b_v_left b_v_2 l0 PreH5).
   Intros_p Hempty.
@@ -57,8 +76,8 @@ Proof.
   rewrite PreH13, PreH8, Hempty.
   simpl delete_min.
   split_pure_spatial.
-  - cancel (&(ptr # "tree" ->ₛ "key") # Int |-> b_v_key).
-    cancel (&(ptr # "tree" ->ₛ "value") # Int |-> b_v_value).
+  - cancel (&(ptr # struct "tree" ->ₛ "key") # Int |-> b_v_key).
+    cancel (&(ptr # struct "tree" ->ₛ "value") # Int |-> b_v_value).
     cancel (b # Ptr |-> p_root).
     cancel.
   - split_pures; dump_pre_spatial;
@@ -83,8 +102,8 @@ Proof.
   rewrite PreH10, PreH5, Hl, Hr.
   simpl delete_min.
   split_pure_spatial.
-  - cancel (&(ptr # "tree" ->ₛ "key") # Int |-> b_v_key).
-    cancel (&(ptr # "tree" ->ₛ "value") # Int |-> b_v_value).
+  - cancel (&(ptr # struct "tree" ->ₛ "key") # Int |-> b_v_key).
+    cancel (&(ptr # struct "tree" ->ₛ "value") # Int |-> b_v_value).
     cancel (b # Ptr |-> p_root).
     cancel.
   - split_pures; dump_pre_spatial;
@@ -95,48 +114,45 @@ Qed.
 Lemma proof_of_replace_min_which_implies_wit_1 : replace_min_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct tr0 as [| l k v r].
-  - cbn [store_tree].
-    Intros_p Hnull.
-    unfold NULL in *.
-    exfalso; lia.
-  - cbn [store_tree].
-    Intros pl pr.
-    Exists l r k v pl pr.
-    split_pure_spatial.
-    + cancel (b # Ptr |-> b_v).
-      cancel (&(b_v # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(b_v # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(b_v # "tree" ->ₛ "father") # Ptr |-> fa).
-      cancel (&(b_v # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(b_v # "tree" ->ₛ "right") # Ptr |-> pr).
-      cancel (store_tree pl b_v l).
-      cancel (store_tree pr b_v r).
-    + split_pures; dump_pre_spatial; auto; lia.
+  sep_apply_l_atomic (store_tree_not_zero b_v fa tr0 ltac:(assumption)).
+  Intros l k v r pl pr.
+  Exists l r k v pl pr.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  split_pure_spatial.
+  - cancel (store_tree pl b_v l).
+    cancel (store_tree pr b_v r).
+    repeat match goal with
+    | |- context [ ?P ** ?Q ] => first [progress cancel P | progress cancel Q]
+    end; cancel.
+  - split_pures; dump_pre_spatial; first [tauto | int_auto].
 Qed.
 
 Lemma proof_of_replace_min_which_implies_wit_2 : replace_min_which_implies_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct tr0 as [| l k v r].
-  - cbn [store_tree].
-    Intros_p Hnull.
-    unfold NULL in *.
-    exfalso; lia.
-  - cbn [store_tree].
-    Intros pl pr.
-    Exists l r k v pl pr.
-    split_pure_spatial.
-    + cancel (b # Ptr |-> b_v).
-      cancel (&(b_v # "tree" ->ₛ "right") # Ptr |-> b_v_right).
-      cancel (&(b_v_right # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(b_v_right # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(b_v_right # "tree" ->ₛ "father") # Ptr |-> b_v).
-      cancel (&(b_v_right # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(b_v_right # "tree" ->ₛ "right") # Ptr |-> pr).
-      cancel (store_tree pl b_v_right l).
-      cancel (store_tree pr b_v_right r).
-    + split_pures; dump_pre_spatial; auto; lia.
+  sep_apply_l_atomic (store_tree_not_zero b_v_right b_v tr0 ltac:(assumption)).
+  Intros l k v r pl pr.
+  Exists l r k v pl pr.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  split_pure_spatial.
+  - cancel (store_tree pl b_v_right l).
+    cancel (store_tree pr b_v_right r).
+    repeat match goal with
+    | |- context [ ?P ** ?Q ] => first [progress cancel P | progress cancel Q]
+    end; cancel.
+  - split_pures; dump_pre_spatial; first [tauto | int_auto].
 Qed.
 
 Lemma proof_of_Delete_entail_wit_1_split_goal_1 : Delete_entail_wit_1_split_goal_1.
@@ -153,13 +169,22 @@ Qed.
 Lemma proof_of_Delete_entail_wit_2_1 : Delete_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  pose proof (store_ptb_LH b_2 b_v b_v_right fa b_v_key b_v_value r0
+    ltac:(unfold NULL; assumption) ltac:(int_auto)) as Hnode.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hnode.
+  sep_apply store_ptb_app.
+  cbn [app].
   Exists (LH b_v_key b_v_value r0 :: pt0) l0 b_v_left.
   split_pure_spatial.
-  - cbn [store_ptb].
-    Exists b_2 b_v_right fa.
-    split_pure_spatial.
-    + repeat progress cancel.
-    + split_pures; dump_pre_spatial; unfold NULL; auto; lia.
+  - cancel (store_tree b_v_left b_v l0).
+    cancel.
   - split_pures; dump_pre_spatial; try lia.
     cbn [combine_tree].
     rewrite PreH4 in PreH6.
@@ -170,13 +195,22 @@ Qed.
 Lemma proof_of_Delete_entail_wit_2_2 : Delete_entail_wit_2_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  pose proof (store_ptb_RH b_2 b_v b_v_left fa b_v_key b_v_value l0
+    ltac:(unfold NULL; assumption) ltac:(int_auto)) as Hnode.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hnode.
+  sep_apply store_ptb_app.
+  cbn [app].
   Exists (RH b_v_key b_v_value l0 :: pt0) r0 b_v_right.
   split_pure_spatial.
-  - cbn [store_ptb].
-    Exists b_2 b_v_left fa.
-    split_pure_spatial.
-    + repeat progress cancel.
-    + split_pures; dump_pre_spatial; unfold NULL; auto; lia.
+  - cancel (store_tree b_v_right b_v r0).
+    cancel.
   - split_pures; dump_pre_spatial; try lia.
     cbn [combine_tree].
     rewrite PreH5 in PreH7.
@@ -204,10 +238,18 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   destruct l0 as [|ll lk lv lr].
   - simpl store_tree. Intros_p Hz. contradiction.
-  - sep_apply (store_tree_make_tree b_v ptr_key ptr_value b_v_left b_v_2 fa
+  - pose proof (store_tree_make_tree b_v ptr_key ptr_value b_v_left b_v_2 fa
       (make_tree ll lk lv lr)
       (delete_min (make_tree l0_2 b_v_right_key b_v_right_value r0_2))
-      PreH15 ltac:(lia)).
+      PreH15 ltac:(int_auto)) as Hlayout2.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hlayout2.
     sep_apply (store_ptb_store_tree b b_2 b_v fa 0 pt0
       (make_tree (make_tree ll lk lv lr) ptr_key ptr_value
         (delete_min (make_tree l0_2 b_v_right_key b_v_right_value r0_2)))).
@@ -228,7 +270,15 @@ Qed.
 Lemma proof_of_Delete_return_wit_3 : Delete_return_wit_3.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  sep_apply_l_atomic (store_tree_make_tree b_v_right b_v_right_key b_v_right_value b_v_right_left b_v_right_right fa l0_2 r0_2).
+  pose proof (store_tree_make_tree b_v_right b_v_right_key b_v_right_value b_v_right_left b_v_right_right fa l0_2 r0_2) as Hlayout3.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_l_atomic Hlayout3.
   - dump_pre_spatial. lia.
   - dump_pre_spatial. lia.
   - sep_apply (store_tree_zero b_v_left b_v l0 PreH5).
@@ -247,7 +297,15 @@ Qed.
 Lemma proof_of_Delete_return_wit_4 : Delete_return_wit_4.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  sep_apply_l_atomic (store_tree_make_tree b_v_left b_v_left_key b_v_left_value b_v_left_left b_v_left_right fa l0_2 r0_2).
+  pose proof (store_tree_make_tree b_v_left b_v_left_key b_v_left_value b_v_left_left b_v_left_right fa l0_2 r0_2) as Hlayout4.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_l_atomic Hlayout4.
   - dump_pre_spatial. lia.
   - dump_pre_spatial. lia.
   - sep_apply (store_tree_zero b_v_right b_v r0 PreH5).
@@ -290,96 +348,89 @@ Qed.
 Lemma proof_of_Delete_which_implies_wit_1 : Delete_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct tr0 as [| l k v r].
-  - cbn [store_tree].
-    Intros_p Hnull.
-    unfold NULL in *.
-    exfalso; lia.
-  - cbn [store_tree].
-    Intros pl pr.
-    Exists l r k v pl pr.
-    split_pure_spatial.
-    + cancel (b # Ptr |-> b_v).
-      cancel (&(b_v # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(b_v # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(b_v # "tree" ->ₛ "father") # Ptr |-> fa).
-      cancel (&(b_v # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(b_v # "tree" ->ₛ "right") # Ptr |-> pr).
-      cancel (store_tree pl b_v l).
-      cancel (store_tree pr b_v r).
-    + split_pures; dump_pre_spatial; auto; lia.
+  sep_apply_l_atomic (store_tree_not_zero b_v fa tr0 ltac:(assumption)).
+  Intros l k v r pl pr.
+  Exists l r k v pl pr.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  split_pure_spatial.
+  - cancel (store_tree pl b_v l).
+    cancel (store_tree pr b_v r).
+    repeat match goal with
+    | |- context [ ?P ** ?Q ] => first [progress cancel P | progress cancel Q]
+    end; cancel.
+  - split_pures; dump_pre_spatial; first [tauto | int_auto].
 Qed.
 
 Lemma proof_of_Delete_which_implies_wit_2 : Delete_which_implies_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct tr0 as [| l k v r].
-  - cbn [store_tree].
-    Intros_p Hnull.
-    unfold NULL in *.
-    exfalso; lia.
-  - cbn [store_tree].
-    Intros pl pr.
-    Exists l r k v pl pr.
-    split_pure_spatial.
-    + cancel (b # Ptr |-> b_v).
-      cancel (&(b_v # "tree" ->ₛ "left") # Ptr |-> b_v_left).
-      cancel (&(b_v_left # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(b_v_left # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(b_v_left # "tree" ->ₛ "father") # Ptr |-> b_v).
-      cancel (&(b_v_left # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(b_v_left # "tree" ->ₛ "right") # Ptr |-> pr).
-      cancel (store_tree pl b_v_left l).
-      cancel (store_tree pr b_v_left r).
-    + split_pures; dump_pre_spatial; auto; lia.
+  sep_apply_l_atomic (store_tree_not_zero b_v_left b_v tr0 ltac:(assumption)).
+  Intros l k v r pl pr.
+  Exists l r k v pl pr.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  split_pure_spatial.
+  - cancel (store_tree pl b_v_left l).
+    cancel (store_tree pr b_v_left r).
+    repeat match goal with
+    | |- context [ ?P ** ?Q ] => first [progress cancel P | progress cancel Q]
+    end; cancel.
+  - split_pures; dump_pre_spatial; first [tauto | int_auto].
 Qed.
 
 Lemma proof_of_Delete_which_implies_wit_3 : Delete_which_implies_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct tr0 as [| l k v r].
-  - cbn [store_tree].
-    Intros_p Hnull.
-    unfold NULL in *.
-    exfalso; lia.
-  - cbn [store_tree].
-    Intros pl pr.
-    Exists l r k v pl pr.
-    split_pure_spatial.
-    + cancel (b # Ptr |-> b_v).
-      cancel (&(b_v # "tree" ->ₛ "right") # Ptr |-> b_v_right).
-      cancel (&(b_v_right # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(b_v_right # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(b_v_right # "tree" ->ₛ "father") # Ptr |-> b_v).
-      cancel (&(b_v_right # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(b_v_right # "tree" ->ₛ "right") # Ptr |-> pr).
-      cancel (store_tree pl b_v_right l).
-      cancel (store_tree pr b_v_right r).
-    + split_pures; dump_pre_spatial; auto; lia.
+  sep_apply_l_atomic (store_tree_not_zero b_v_right b_v tr0 ltac:(assumption)).
+  Intros l k v r pl pr.
+  Exists l r k v pl pr.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  split_pure_spatial.
+  - cancel (store_tree pl b_v_right l).
+    cancel (store_tree pr b_v_right r).
+    repeat match goal with
+    | |- context [ ?P ** ?Q ] => first [progress cancel P | progress cancel Q]
+    end; cancel.
+  - split_pures; dump_pre_spatial; first [tauto | int_auto].
 Qed.
 
 Lemma proof_of_Delete_which_implies_wit_4 : Delete_which_implies_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct tr0 as [| l k v r].
-  - cbn [store_tree].
-    Intros_p Hnull.
-    unfold NULL in *.
-    exfalso; lia.
-  - cbn [store_tree].
-    Intros pl pr.
-    Exists l r k v pl pr.
-    split_pure_spatial.
-    + cancel (b # Ptr |-> b_v).
-      cancel (&(b_v # "tree" ->ₛ "right") # Ptr |-> b_v_right).
-      cancel (&(b_v_right # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(b_v_right # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(b_v_right # "tree" ->ₛ "father") # Ptr |-> b_v).
-      cancel (&(b_v_right # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(b_v_right # "tree" ->ₛ "right") # Ptr |-> pr).
-      cancel (store_tree pl b_v_right l).
-      cancel (store_tree pr b_v_right r).
-    + split_pures; dump_pre_spatial; auto; lia.
+  sep_apply_l_atomic (store_tree_not_zero b_v_right b_v tr0 ltac:(assumption)).
+  Intros l k v r pl pr.
+  Exists l r k v pl pr.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  split_pure_spatial.
+  - cancel (store_tree pl b_v_right l).
+    cancel (store_tree pr b_v_right r).
+    repeat match goal with
+    | |- context [ ?P ** ?Q ] => first [progress cancel P | progress cancel Q]
+    end; cancel.
+  - split_pures; dump_pre_spatial; first [tauto | int_auto].
 Qed.
 
 Lemma proof_of_Delete_low_level_spec_entail_high_level_spec : Delete_low_level_spec_entail_high_level_spec.

@@ -129,13 +129,13 @@ lemma budget__solver_arrays:
   by (simp add: zquot_pos_pos)
 
 lemma none_tail__solver_arrays:
-  assumes "\<And>x i. F x i None = U x i"
-  shows "CommonAssertion.SimpleC_Store_Operations.store_array_rec j u F
-     x lo hi (replicate k None) =
-   CommonAssertion.SimpleC_Store_Operations.store_undef_array_rec j u U x lo hi k"
+  assumes "\<And>i. F i None = U i"
+  shows "CommonAssertion.SimpleC_Store_Operations.indexed_seg j u F
+     lo hi (replicate k None) =
+   CommonAssertion.SimpleC_Store_Operations.indexed_undef_seg j u U lo hi k"
   by (induction k arbitrary: lo;
-      simp add: assms CommonAssertion.SimpleC_Store_Operations.store_array_rec.simps
-        CommonAssertion.SimpleC_Store_Operations.store_undef_array_rec.simps
+      simp add: assms CommonAssertion.SimpleC_Store_Operations.indexed_seg.simps
+        CommonAssertion.SimpleC_Store_Operations.indexed_undef_seg.simps
         DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
 
 lemma reverse_pair_emp__scalar_contract:
@@ -163,3 +163,4 @@ lemma rem_mod__scalar_contract:
   using assms unfolding zrem_def signed_modulo_int_def
   by (cases "a = 0") (auto simp: sgn_if)
 end
+

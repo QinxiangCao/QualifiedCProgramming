@@ -63,20 +63,37 @@ make -C Rocq list-sources   # 查看实际选中的源文件，不运行 Coq
 Make 的产物写在源文件旁，而 dune 写入 `_build`；从 Make 切换到 dune 前运行 `make -C Rocq clean`，
 避免 `.glob` 等文件与 dune 生成规则冲突。
 
-也可直接构建单个 `.vo` 或以下分组，依赖会自动补齐：
+### 按目录编译
+
+在仓库根目录执行以下命令。目标路径相对于 `Rocq/`，大小写与目录名一致。
+Make 会编译该目录中纳入构建的文件，并自动补齐跨目录依赖。
 
 ```bash
-make -C Rocq -j4 examples-applications
-make -C Rocq -j4 examples-qcp-democases
-make -C Rocq -j4 examples-qcp-demo-feature-cases
-make -C Rocq -j4 examples-qcp-demo-tutorial
-make -C Rocq -j4 examples-llm-friendly-cases
-make -C Rocq -j4 examples-llm-bench
-make -C Rocq -j4 coq-record-update
+make -C Rocq -j4 examples/Applications_human
+make -C Rocq -j4 examples/QCP_demos_human
+make -C Rocq -j4 examples/QCP_demos_LLM
+make -C Rocq -j4 examples/QCP_demos_tutorial
+make -C Rocq -j4 examples/LLM_bench
+make -C Rocq -j4 examples/stdlib
+make -C Rocq -j4 examples/test_code_verify
+```
+
+核心库目录、共享库 `cdcllib` 和凸包示例也有独立目标。其他子目录中的单个文件可直接指定
+`.vo` 路径。
+
+```bash
+make -C Rocq -j4 Verification
+make -C Rocq -j4 coq-record-update/src
 make -C Rocq -j4 tracelib
 make -C Rocq -j4 algorithms
-make -C Rocq -j4 convex-hull
+make -C Rocq -j4 cdcllib
+make -C Rocq -j4 examples/Applications_human/convex_hull
+make -C Rocq -j4 examples/QCP_demos_tutorial/func_ptr_goal_check.vo
 ```
+
+按主题选取部分文件时，使用 `examples-qcp-demo-feature-cases`（教程特性示例）或
+`examples-function-pointers`（教程和基准中的函数指针示例）。原有分组命令仍可使用，
+其中 `examples-applications` 同时选取 `examples/Applications_human` 和 `cdcllib`。
 
 ### Legacy Make 可选配置
 
@@ -99,17 +116,22 @@ Windows 路径使用 `/`，例如 `COQBIN = D:/path/to/Coq/bin/`，无需配置 
 make -C Rocq clean
 ```
 
-也可只清理指定输出组：
+只清理指定目录时，在目标路径前加 `clean-`。例如，`clean-examples/Applications_human`
+只清理该目录，保留独立的 `cdcllib`。清理全部示例时，`clean-examples` 会一并清理 `cdcllib`。
 
 ```bash
 make -C Rocq clean-core
 make -C Rocq clean-examples
-make -C Rocq clean-examples-applications
-make -C Rocq clean-examples-qcp-democases
+make -C Rocq clean-examples/Applications_human
+make -C Rocq clean-examples/QCP_demos_human
+make -C Rocq clean-examples/QCP_demos_LLM
+make -C Rocq clean-examples/QCP_demos_tutorial
+make -C Rocq clean-examples/LLM_bench
+make -C Rocq clean-examples/stdlib
+make -C Rocq clean-examples/test_code_verify
+make -C Rocq clean-cdcllib
 make -C Rocq clean-examples-qcp-demo-feature-cases
-make -C Rocq clean-examples-qcp-demo-tutorial
-make -C Rocq clean-examples-llm-friendly-cases
-make -C Rocq clean-examples-llm-bench
+make -C Rocq clean-examples-function-pointers
 make -C Rocq clean-deps
 make -C Rocq clean-tmp
 ```

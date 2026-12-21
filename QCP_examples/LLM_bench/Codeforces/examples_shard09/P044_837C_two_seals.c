@@ -15,14 +15,14 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_lib
 
 /* QCP_INSERT_BEGIN:shard09-P044-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_lib */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Spec : Z*Z -> list(Z*Z) -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P044-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (FitsDims : Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (BestBefore : Z*Z -> list(Z*Z) -> Z -> Z -> Z -> Z -> Z -> Prop)
 */

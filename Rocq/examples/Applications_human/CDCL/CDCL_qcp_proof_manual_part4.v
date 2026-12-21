@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_proof_auto.
@@ -80,18 +81,18 @@ Proof.
   Exists v_data cl_data.
   cbn [snap_values snap_reasons snap_levels snap_rows snap_states
        snap_true_counts snap_unassigned].
-  sep_apply (int_ptr_array_publish_existing__decide_exit_solver_setup
+  cdcl_entailer.
+  1: sep_apply_r_atomic (int_ptr_array_publish_existing__decide_exit_solver_setup
     row_table current_live (current_live + 1) new_cl
     (snap_rows current_snap ++ learned_row :: nil)
     learned_row n ltac:(lia) Hrows_new Hrow_len Hrow_lookup).
-  cdcl_entailer.
   - sep_apply (IntArray.full_to_seg states (current_live + 1)
       (snap_states current_snap +:: 1)).
     sep_apply (IntArray.full_to_seg true_counts (current_live + 1)
       (snap_true_counts current_snap +:: 0)).
     sep_apply (IntArray.full_to_seg unassigned (current_live + 1)
       (snap_unassigned current_snap +:: 0)).
-    cancel.
+    cancel; reflexivity.
   - destruct Hinstall as [_ [_ [Hrow_wf [_ _]]]].
     eapply publish_false_learned_clause_record__decide_exit_solver_setup;
       eauto.
@@ -205,11 +206,11 @@ Proof.
   Exists v_data cl_data.
   cbn [snap_values snap_reasons snap_levels snap_rows snap_states
        snap_true_counts snap_unassigned].
-  sep_apply (int_ptr_array_publish_existing__decide_exit_solver_setup
+  cdcl_entailer.
+  1: sep_apply_r_atomic (int_ptr_array_publish_existing__decide_exit_solver_setup
     row_table current_live (current_live + 1) new_cl
     (snap_rows current_snap ++ learned_row :: nil)
     learned_row n ltac:(lia) Hrows_new Hrow_len Hrow_lookup).
-  cdcl_entailer.
   2: {
     eapply publish_false_learned_clause_record__decide_exit_solver_setup;
       eauto.
@@ -346,11 +347,11 @@ Proof.
   Exists v_data cl_data.
   cbn [snap_values snap_reasons snap_levels snap_rows snap_states
        snap_true_counts snap_unassigned].
-  sep_apply (int_ptr_array_publish_existing__decide_exit_solver_setup
+  cdcl_entailer.
+  1: sep_apply_r_atomic (int_ptr_array_publish_existing__decide_exit_solver_setup
     row_table current_live (current_live + 1) new_cl
     (snap_rows current_snap ++ learned_row :: nil)
     learned_row n ltac:(lia) Hrows_new Hrow_len Hrow_lookup).
-  cdcl_entailer.
   2: {
     eapply publish_false_learned_clause_record__decide_exit_solver_setup;
       eauto.

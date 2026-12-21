@@ -4,13 +4,15 @@ begin
 
 named_theorems modular_mul_goal_vc_proofs "Primary VC proofs"
 
-locale modular_mul_goal_Operations = QCP32BE_Operations 
+locale modular_mul_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation modular_mul_safety_wit_1 :: "bool" where
   "modular_mul_safety_wit_1 \<equiv>
@@ -21,10 +23,10 @@ abbreviation modular_mul_safety_wit_1 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (0 < modulus) \<longrightarrow>
       ((modulus * 2) <= INT_MAX) \<longrightarrow>
-      ((  (&(''res'') # INT |->_)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''modulus'') # INT |-> modulus)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''res'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_2 :: "bool" where
@@ -36,11 +38,11 @@ abbreviation modular_mul_safety_wit_2 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (0 < modulus) \<longrightarrow>
       ((modulus * 2) <= INT_MAX) \<longrightarrow>
-      ((  (&(''flag'') # INT |->_)
-  ** (&(''res'') # INT |-> 0)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''modulus'') # INT |-> modulus)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''flag'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_3 :: "bool" where
@@ -52,11 +54,11 @@ abbreviation modular_mul_safety_wit_3 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (0 < modulus) \<longrightarrow>
       ((modulus * 2) <= INT_MAX) \<longrightarrow>
-      ((  (&(''flag'') # INT |-> 1)
-  ** (&(''res'') # INT |-> 0)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''modulus'') # INT |-> modulus)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_4 :: "bool" where
@@ -69,11 +71,11 @@ abbreviation modular_mul_safety_wit_4 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (0 < modulus) \<longrightarrow>
       ((modulus * 2) <= INT_MAX) \<longrightarrow>
-      ((  (&(''flag'') # INT |-> 1)
-  ** (&(''res'') # INT |-> 0)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''modulus'') # INT |-> modulus)) |-- (  \<lceil>(b ~= (INT_MIN))\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)) |-- (  \<lceil>(b ~= (INT_MIN))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_5 :: "bool" where
   "modular_mul_safety_wit_5 \<equiv>
@@ -85,11 +87,11 @@ abbreviation modular_mul_safety_wit_5 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (0 < modulus) \<longrightarrow>
       ((modulus * 2) <= INT_MAX) \<longrightarrow>
-      ((  (&(''flag'') # INT |-> 1)
-  ** (&(''res'') # INT |-> 0)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> (-b))
-  ** (&(''modulus'') # INT |-> modulus)) |-- (  \<lceil>((1::int) ~= (INT_MIN))\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (-b))
+  ** ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)) |-- (  \<lceil>((1::int) ~= (INT_MIN))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_6 :: "bool" where
   "modular_mul_safety_wit_6 \<equiv>
@@ -101,11 +103,11 @@ abbreviation modular_mul_safety_wit_6 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (0 < modulus) \<longrightarrow>
       ((modulus * 2) <= INT_MAX) \<longrightarrow>
-      ((  (&(''flag'') # INT |-> 1)
-  ** (&(''res'') # INT |-> 0)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> (-b))
-  ** (&(''modulus'') # INT |-> modulus)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (-b))
+  ** ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_7 :: "bool" where
@@ -121,11 +123,11 @@ abbreviation modular_mul_safety_wit_7 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_8 :: "bool" where
@@ -141,11 +143,11 @@ abbreviation modular_mul_safety_wit_8 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_9 :: "bool" where
@@ -162,11 +164,11 @@ abbreviation modular_mul_safety_wit_9 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_10 :: "bool" where
@@ -183,11 +185,11 @@ abbreviation modular_mul_safety_wit_10 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_11 :: "bool" where
@@ -204,11 +206,11 @@ abbreviation modular_mul_safety_wit_11 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_12 :: "bool" where
@@ -225,11 +227,11 @@ abbreviation modular_mul_safety_wit_12 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_13 :: "bool" where
@@ -246,11 +248,11 @@ abbreviation modular_mul_safety_wit_13 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_14 :: "bool" where
@@ -267,11 +269,11 @@ abbreviation modular_mul_safety_wit_14 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_15 :: "bool" where
@@ -289,11 +291,11 @@ abbreviation modular_mul_safety_wit_15 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(((res + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(((res + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(modulus ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_16 :: "bool" where
@@ -311,11 +313,11 @@ abbreviation modular_mul_safety_wit_16 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((res + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((res + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (res + a_2))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_17 :: "bool" where
@@ -333,11 +335,11 @@ abbreviation modular_mul_safety_wit_17 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(((res + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(((res + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(modulus ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_18 :: "bool" where
@@ -355,11 +357,11 @@ abbreviation modular_mul_safety_wit_18 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((res + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((res + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (res + a_2))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_19 :: "bool" where
@@ -377,11 +379,11 @@ abbreviation modular_mul_safety_wit_19 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_20 :: "bool" where
@@ -399,11 +401,11 @@ abbreviation modular_mul_safety_wit_20 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_21 :: "bool" where
@@ -421,11 +423,11 @@ abbreviation modular_mul_safety_wit_21 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_22 :: "bool" where
@@ -443,11 +445,11 @@ abbreviation modular_mul_safety_wit_22 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_23 :: "bool" where
@@ -465,11 +467,11 @@ abbreviation modular_mul_safety_wit_23 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_24 :: "bool" where
@@ -487,11 +489,11 @@ abbreviation modular_mul_safety_wit_24 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_25 :: "bool" where
@@ -509,11 +511,11 @@ abbreviation modular_mul_safety_wit_25 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_26 :: "bool" where
@@ -531,11 +533,11 @@ abbreviation modular_mul_safety_wit_26 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_27 :: "bool" where
@@ -553,11 +555,11 @@ abbreviation modular_mul_safety_wit_27 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> (b_2 \<div> 2))
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>(((a_2 + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (b_2 \<div> 2))
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>(((a_2 + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(modulus ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_28 :: "bool" where
@@ -575,11 +577,11 @@ abbreviation modular_mul_safety_wit_28 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> (b_2 \<div> 2))
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>((a_2 + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (b_2 \<div> 2))
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>((a_2 + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (a_2 + a_2))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_29 :: "bool" where
@@ -597,11 +599,11 @@ abbreviation modular_mul_safety_wit_29 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> (b_2 \<div> 2))
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>(((a_2 + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (b_2 \<div> 2))
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>(((a_2 + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(modulus ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_30 :: "bool" where
@@ -619,11 +621,11 @@ abbreviation modular_mul_safety_wit_30 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> (b_2 \<div> 2))
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>((a_2 + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (b_2 \<div> 2))
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> ((res + a_2) % modulus))) |-- (  \<lceil>((a_2 + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (a_2 + a_2))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_31 :: "bool" where
@@ -641,11 +643,11 @@ abbreviation modular_mul_safety_wit_31 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> (b_2 \<div> 2))
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(((a_2 + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (b_2 \<div> 2))
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(((a_2 + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(modulus ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_32 :: "bool" where
@@ -663,11 +665,11 @@ abbreviation modular_mul_safety_wit_32 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> (b_2 \<div> 2))
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((a_2 + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (b_2 \<div> 2))
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((a_2 + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (a_2 + a_2))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_33 :: "bool" where
@@ -685,11 +687,11 @@ abbreviation modular_mul_safety_wit_33 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> (b_2 \<div> 2))
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>(((a_2 + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (b_2 \<div> 2))
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>(((a_2 + a_2) ~= (INT_MIN)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(modulus ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_34 :: "bool" where
@@ -707,11 +709,11 @@ abbreviation modular_mul_safety_wit_34 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> (b_2 \<div> 2))
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((a_2 + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (b_2 \<div> 2))
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((a_2 + a_2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (a_2 + a_2))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_35 :: "bool" where
@@ -728,11 +730,11 @@ abbreviation modular_mul_safety_wit_35 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((res * flag) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((res * flag) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (res * flag))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_safety_wit_36 :: "bool" where
@@ -749,11 +751,11 @@ abbreviation modular_mul_safety_wit_36 :: "bool" where
       ((0 - modulus) < res) \<longrightarrow>
       (res < modulus) \<longrightarrow>
       (ModularMulProgress a b modulus a_2 b_2 res flag) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''flag'') # INT |-> flag)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((res * flag) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''flag'') # INT |-> flag)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((res * flag) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (res * flag))\<rceil>\<^sub>p))))"
 
 abbreviation modular_mul_entail_wit_1_1 :: "bool" where

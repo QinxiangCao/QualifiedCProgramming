@@ -56,7 +56,7 @@ lemma proof_of_zeroOneKnapsack_entail_wit_5_split_goal_1: "vc.zeroOneKnapsack_en
   apply (intro allI impI)
   subgoal premises H for ws vs n C dp width i j
   proof -
-    have W: "list_all ((\<le>) (1::int)) ws" using H by blast
+    have W: "list_all ((\<le>) (1::int)) ws" using H by (blast 6)
     have N: "0 \<le> Positional.Znth (i-1) ws 0"
       by (rule nth_zero_nonnegative__control_and_bounds[OF W]) simp
     show ?thesis using H N by (simp only: algebra_simps; linarith)
@@ -75,21 +75,21 @@ lemma proof_of_zeroOneKnapsack_entail_wit_9_split_goal_spatial: "vc.zeroOneKnaps
         by (rule mult_mono) (use H in linarith)+
       then show ?thesis by simp
     qed
-    have weaken: "DerivedNamesSig.derivable1 (IntArray.full &(''dp'') ((n+1)*(cap+1)) dp)
-        (IntArray.undef_seg &(''dp'') 0 ((n+1)*(cap+1)))"
-      using IntArray.full_to_undef_full[of "&(''dp'')" "(n+1)*(cap+1)" dp]
-        IntArray.undef_full_to_undef_seg[of "&(''dp'')" "(n+1)*(cap+1)"]
-      unfolding DerivedNamesSig.derivable1_def by blast
+    have weaken: "DerivedNamesSig.derivable1 (IntArray.full (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') ((n+1)*(cap+1)) dp)
+        (IntArray.undef_seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') 0 ((n+1)*(cap+1)))"
+      using IntArray.full_to_undef_full[of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" "(n+1)*(cap+1)" dp]
+        IntArray.undef_full_to_undef_seg[of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" "(n+1)*(cap+1)"]
+      unfolding DerivedNamesSig.derivable1_def by (blast 6)
     have merge: "DerivedNamesSig.derivable1
         (DerivedNamesSig.sepcon FunAssertion.SL.join
-          (IntArray.undef_seg &(''dp'') 0 ((n+1)*(cap+1)))
-          (IntArray.undef_seg &(''dp'') ((n+1)*(cap+1)) 90601))
-        (IntArray.undef_full &(''dp'') 90601)"
-      using IntArray.undef_seg_merge_to_undef_full[OF lo hi, of "&(''dp'')"] by simp
+          (IntArray.undef_seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') 0 ((n+1)*(cap+1)))
+          (IntArray.undef_seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') ((n+1)*(cap+1)) 90601))
+        (IntArray.undef_full (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') 90601)"
+      using IntArray.undef_seg_merge_to_undef_full[OF lo hi, of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')"] by simp
     show ?thesis
       using weaken merge
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def
-      by blast
+      by (blast 6)
   qed
   done
 
@@ -103,7 +103,7 @@ lemma proof_of_zeroOneKnapsack_safety_wit_22 [zero_one_knapsack_goal_vc_proofs]:
     note B = proof_of_zeroOneKnapsack_safety_wit_22_split_goal_2
       [rule_format, OF H]
     show ?thesis using A B
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by (blast 6)
   qed
   done
 
@@ -120,9 +120,9 @@ lemma proof_of_zeroOneKnapsack_entail_wit_1 [zero_one_knapsack_goal_vc_proofs]: 
       by (rule mult_mono) (use H(1-4) in linarith)+
     have P: "KnapsackRowsDone weights_l values_l capacity_pre ([]::int list) 0"
       unfolding KnapsackRowsDone_def KnapsackTablePrefix_def by (auto; linarith)
-    note F = IntArray.undef_full_to_undef_seg[where x="&( ''dp'' )" and n=90601]
-    note S = IntArray.undef_seg_split_to_undef_seg[OF B0 B1[simplified], where x="&( ''dp'' )"]
-    note E = equiv_sets__control_and_bounds[OF IntArray.seg_empty[where x="&( ''dp'' )" and lo=0 and hi=0],
+    note F = IntArray.undef_full_to_undef_seg[where x="(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" and n=90601]
+    note S = IntArray.undef_seg_split_to_undef_seg[OF B0 B1[simplified], where x="(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')"]
+    note E = equiv_sets__control_and_bounds[OF IntArray.seg_empty[where x="(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" and lo=0 and hi=0],
       simplified DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def]
     show ?thesis unfolding DerivedNamesSig.derivable1_def
       apply (intro allI impI)
@@ -217,7 +217,7 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_1 [zero_one_knapsack_goal_vc_proofs]
         have LD: "Zlength (dp_l_2@[0]) = i*width+j+1"
           using pure_member__cell_recurrence[OF sep_pure_left__cell_recurrence[OF
             sep_pure_left__cell_recurrence[OF sep_pure_left__cell_recurrence[OF
-            sep_pure_left__cell_recurrence[OF IntArray.seg_Zlength[where x="&( ''dp'' )"
+            sep_pure_left__cell_recurrence[OF IntArray.seg_Zlength[where x="(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')"
             and lo=0 and hi="i*width+j+1" and xs="dp_l_2@[0]"]]]]] M] by simp
         have L: "Zlength dp_l_2=i*(capacity_pre+1)+j" using LD H(15) by (simp add: Zlength_def)
         have EL: "Zlength weights_l=Zlength values_l" using LW LV by simp
@@ -259,7 +259,7 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_2 [zero_one_knapsack_goal_vc_proofs]
         have LD: "Zlength (dp_l_2@[0]) = i*width+j+1"
           using pure_member__cell_recurrence[OF sep_pure_left__cell_recurrence[OF
             sep_pure_left__cell_recurrence[OF sep_pure_left__cell_recurrence[OF
-            sep_pure_left__cell_recurrence[OF IntArray.seg_Zlength[where x="&( ''dp'' )"
+            sep_pure_left__cell_recurrence[OF IntArray.seg_Zlength[where x="(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')"
             and lo=0 and hi="i*width+j+1" and xs="dp_l_2@[0]"]]]]] M] by simp
         have L: "Zlength dp_l_2=i*(capacity_pre+1)+j" using LD H(16) by (simp add: Zlength_def)
         have W: "\<forall>k. 0 \<le> k \<and> k<i \<longrightarrow> 1 \<le> Znth k weights_l 0"
@@ -295,18 +295,18 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_3 [zero_one_knapsack_goal_vc_proofs]
   apply (intro allI impI)
   subgoal premises H for weights vals wp vp n C dp width i j
   proof -
-    let ?base = "eval_addr_expr (RE_addr_of (LE_var ''dp''))"
+    let ?base = "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"
     let ?w = "Znth (i-1) weights 0"
     let ?v = "Znth (i-1) vals 0"
     let ?without = "Znth ((i-1)*width+j) dp 0"
     let ?prev = "Znth ((i-1)*width+(j-?w)) dp 0"
     let ?new = "dp@[?prev+?v]"
-    have WIDTH: "(width::int)=(C::int)+1" using H by blast
+    have WIDTH: "(width::int)=(C::int)+1" using H by (blast 6)
     have JC: "0 \<le> j \<and> j \<le> C" using H by linarith
     have N: "0 \<le> n \<and> n \<le> 300" using H by linarith
-    have IN: "i \<le> n" using H by blast
+    have IN: "i \<le> n" using H by (blast 6)
     have ITEM0: "0 \<le> i-1" using H by linarith
-    have PROG: "KnapsackRowProgress weights vals C dp i j" using H by blast
+    have PROG: "KnapsackRowProgress weights vals C dp i j" using H by (blast 6)
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def
       apply (intro allI impI)
@@ -321,13 +321,13 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_3 [zero_one_knapsack_goal_vc_proofs]
         have HM: "m \<in> ?sep (?sep (?sep (?sep ?S ?U) ?V) ?W) ?T"
           using HEAP by simp
         obtain h4 ht where M4: "h4 \<in> ?sep (?sep (?sep ?S ?U) ?V) ?W"
-          and MT: "ht \<in> ?T" using sep_view__cell_recurrence[OF HM] by blast
+          and MT: "ht \<in> ?T" using sep_view__cell_recurrence[OF HM] by (blast 6)
         obtain h3 hw where M3: "h3 \<in> ?sep (?sep ?S ?U) ?V"
-          and MW: "hw \<in> ?W" using sep_view__cell_recurrence[OF M4] by blast
+          and MW: "hw \<in> ?W" using sep_view__cell_recurrence[OF M4] by (blast 6)
         obtain h2 hv where M2: "h2 \<in> ?sep ?S ?U"
-          and MV: "hv \<in> ?V" using sep_view__cell_recurrence[OF M3] by blast
+          and MV: "hv \<in> ?V" using sep_view__cell_recurrence[OF M3] by (blast 6)
         obtain hs hu where MS: "hs \<in> ?S" and MU: "hu \<in> ?U"
-          using sep_view__cell_recurrence[OF M2] by blast
+          using sep_view__cell_recurrence[OF M2] by (blast 6)
         have WL: "Zlength weights=n"
           using MW IntArray.full_Zlength[of wp n weights]
           unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (auto split: if_splits)
@@ -345,16 +345,16 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_3 [zero_one_knapsack_goal_vc_proofs]
           fix q assume Q: "0 \<le> q \<and> q<Zlength weights"
           have B: "nat q<length weights" using Q by (simp add: Zlength_def; linarith)
           have MEM: "weights ! nat q \<in> set weights" by (rule nth_mem[OF B])
-          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by blast
+          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by (blast 6)
           have "1 \<le> weights ! nat q" using W MEM by (simp add: list_all_iff)
           then show "0 \<le> Znth q weights 0" using B by (simp add: Positional.Znth_def; linarith)
         qed
-        have WNN: "0 \<le> ?w" using NN ITEM by blast
+        have WNN: "0 \<le> ?w" using NN ITEM by (blast 6)
         have WPOS: "1 \<le> ?w"
         proof -
           have B: "nat (i-1)<length weights" using ITEM by (simp add: Zlength_def; linarith)
           have MEM: "weights ! nat (i-1) \<in> set weights" by (rule nth_mem[OF B])
-          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by blast
+          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by (blast 6)
           show ?thesis using W MEM B by (simp add: list_all_iff Positional.Znth_def)
         qed
         have IDX: "0 \<le> KnapsackCellIndex C (i-1) j \<and>
@@ -377,7 +377,7 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_3 [zero_one_knapsack_goal_vc_proofs]
         have EXT: "KnapsackRowProgress weights vals C ?new i (j+1) \<and>
           list_all (\<lambda>x. 0 \<le> x) ?new \<and> list_all (\<lambda>x. x \<le> 4000000) ?new"
           by (rule knapsack_written_extension__cell_recurrence[OF N VL IN JC D PROG _ _ _ _ CELL])
-             (use H in blast)+
+             (use H in \<open>blast 6\<close>)+
         have PR: "PrimitiveRuleSig FunAssertion.SL.join FunAssertion.SL.is_unit"
           by unfold_locales
         have MOVED: "m \<in> ?sep (?sep (?sep (?sep ?W ?V) ?S) ?U) ?T"
@@ -410,18 +410,18 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_4 [zero_one_knapsack_goal_vc_proofs]
   apply (intro allI impI)
   subgoal premises H for weights vals wp vp n C dp width i j
   proof -
-    let ?base = "eval_addr_expr (RE_addr_of (LE_var ''dp''))"
+    let ?base = "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"
     let ?w = "Znth (i-1) weights 0"
     let ?v = "Znth (i-1) vals 0"
     let ?without = "Znth ((i-1)*width+j) dp 0"
     let ?prev = "Znth ((i-1)*width+(j-?w)) dp 0"
     let ?new = "dp@[?without]"
-    have WIDTH: "width=C+1" using H by blast
+    have WIDTH: "width=C+1" using H by (blast 6)
     have JC: "0 \<le> j \<and> j \<le> C" using H by linarith
     have N: "0 \<le> n \<and> n \<le> 300" using H by linarith
-    have IN: "i \<le> n" using H by blast
+    have IN: "i \<le> n" using H by (blast 6)
     have ITEM0: "0 \<le> i-1" using H by linarith
-    have PROG: "KnapsackRowProgress weights vals C dp i j" using H by blast
+    have PROG: "KnapsackRowProgress weights vals C dp i j" using H by (blast 6)
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def
       apply (intro allI impI)
@@ -436,13 +436,13 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_4 [zero_one_knapsack_goal_vc_proofs]
         have HM: "m \<in> ?sep (?sep (?sep (?sep ?S ?U) ?V) ?W) ?T"
           using HEAP by simp
         obtain h4 ht where M4: "h4 \<in> ?sep (?sep (?sep ?S ?U) ?V) ?W"
-          and MT: "ht \<in> ?T" using sep_view__cell_recurrence[OF HM] by blast
+          and MT: "ht \<in> ?T" using sep_view__cell_recurrence[OF HM] by (blast 6)
         obtain h3 hw where M3: "h3 \<in> ?sep (?sep ?S ?U) ?V"
-          and MW: "hw \<in> ?W" using sep_view__cell_recurrence[OF M4] by blast
+          and MW: "hw \<in> ?W" using sep_view__cell_recurrence[OF M4] by (blast 6)
         obtain h2 hv where M2: "h2 \<in> ?sep ?S ?U"
-          and MV: "hv \<in> ?V" using sep_view__cell_recurrence[OF M3] by blast
+          and MV: "hv \<in> ?V" using sep_view__cell_recurrence[OF M3] by (blast 6)
         obtain hs hu where MS: "hs \<in> ?S" and MU: "hu \<in> ?U"
-          using sep_view__cell_recurrence[OF M2] by blast
+          using sep_view__cell_recurrence[OF M2] by (blast 6)
         have WL: "Zlength weights=n"
           using MW IntArray.full_Zlength[of wp n weights]
           unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (auto split: if_splits)
@@ -460,16 +460,16 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_4 [zero_one_knapsack_goal_vc_proofs]
           fix q assume Q: "0 \<le> q \<and> q<Zlength weights"
           have B: "nat q<length weights" using Q by (simp add: Zlength_def; linarith)
           have MEM: "weights ! nat q \<in> set weights" by (rule nth_mem[OF B])
-          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by blast
+          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by (blast 6)
           have "1 \<le> weights ! nat q" using W MEM by (simp add: list_all_iff)
           then show "0 \<le> Znth q weights 0" using B by (simp add: Positional.Znth_def; linarith)
         qed
-        have WNN: "0 \<le> ?w" using NN ITEM by blast
+        have WNN: "0 \<le> ?w" using NN ITEM by (blast 6)
         have WPOS: "1 \<le> ?w"
         proof -
           have B: "nat (i-1)<length weights" using ITEM by (simp add: Zlength_def; linarith)
           have MEM: "weights ! nat (i-1) \<in> set weights" by (rule nth_mem[OF B])
-          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by blast
+          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by (blast 6)
           show ?thesis using W MEM B by (simp add: list_all_iff Positional.Znth_def)
         qed
         have IDX: "0 \<le> KnapsackCellIndex C (i-1) j \<and>
@@ -492,7 +492,7 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_4 [zero_one_knapsack_goal_vc_proofs]
         have EXT: "KnapsackRowProgress weights vals C ?new i (j+1) \<and>
           list_all (\<lambda>x. 0 \<le> x) ?new \<and> list_all (\<lambda>x. x \<le> 4000000) ?new"
           by (rule knapsack_written_extension__cell_recurrence[OF N VL IN JC D PROG _ _ _ _ CELL])
-             (use H in blast)+
+             (use H in \<open>blast 6\<close>)+
         have PR: "PrimitiveRuleSig FunAssertion.SL.join FunAssertion.SL.is_unit"
           by unfold_locales
         have MOVED: "m \<in> ?sep (?sep (?sep (?sep ?W ?V) ?S) ?U) ?T"
@@ -525,18 +525,18 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_5 [zero_one_knapsack_goal_vc_proofs]
   apply (intro allI impI)
   subgoal premises H for weights vals wp vp n C dp width i j
   proof -
-    let ?base = "eval_addr_expr (RE_addr_of (LE_var ''dp''))"
+    let ?base = "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"
     let ?w = "Znth (i-1) weights 0"
     let ?v = "Znth (i-1) vals 0"
     let ?without = "Znth ((i-1)*width+j) dp 0"
     let ?prev = "Znth ((i-1)*width+(j-?w)) dp 0"
     let ?new = "dp@[?without]"
-    have WIDTH: "width=C+1" using H by blast
+    have WIDTH: "width=C+1" using H by (blast 6)
     have JC: "0 \<le> j \<and> j \<le> C" using H by linarith
     have N: "0 \<le> n \<and> n \<le> 300" using H by linarith
-    have IN: "i \<le> n" using H by blast
+    have IN: "i \<le> n" using H by (blast 6)
     have ITEM0: "0 \<le> i-1" using H by linarith
-    have PROG: "KnapsackRowProgress weights vals C dp i j" using H by blast
+    have PROG: "KnapsackRowProgress weights vals C dp i j" using H by (blast 6)
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def
       apply (intro allI impI)
@@ -551,13 +551,13 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_5 [zero_one_knapsack_goal_vc_proofs]
         have HM: "m \<in> ?sep (?sep (?sep (?sep ?S ?U) ?V) ?W) ?T"
           using HEAP by simp
         obtain h4 ht where M4: "h4 \<in> ?sep (?sep (?sep ?S ?U) ?V) ?W"
-          and MT: "ht \<in> ?T" using sep_view__cell_recurrence[OF HM] by blast
+          and MT: "ht \<in> ?T" using sep_view__cell_recurrence[OF HM] by (blast 6)
         obtain h3 hw where M3: "h3 \<in> ?sep (?sep ?S ?U) ?V"
-          and MW: "hw \<in> ?W" using sep_view__cell_recurrence[OF M4] by blast
+          and MW: "hw \<in> ?W" using sep_view__cell_recurrence[OF M4] by (blast 6)
         obtain h2 hv where M2: "h2 \<in> ?sep ?S ?U"
-          and MV: "hv \<in> ?V" using sep_view__cell_recurrence[OF M3] by blast
+          and MV: "hv \<in> ?V" using sep_view__cell_recurrence[OF M3] by (blast 6)
         obtain hs hu where MS: "hs \<in> ?S" and MU: "hu \<in> ?U"
-          using sep_view__cell_recurrence[OF M2] by blast
+          using sep_view__cell_recurrence[OF M2] by (blast 6)
         have WL: "Zlength weights=n"
           using MW IntArray.full_Zlength[of wp n weights]
           unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (auto split: if_splits)
@@ -575,16 +575,16 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_5 [zero_one_knapsack_goal_vc_proofs]
           fix q assume Q: "0 \<le> q \<and> q<Zlength weights"
           have B: "nat q<length weights" using Q by (simp add: Zlength_def; linarith)
           have MEM: "weights ! nat q \<in> set weights" by (rule nth_mem[OF B])
-          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by blast
+          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by (blast 6)
           have "1 \<le> weights ! nat q" using W MEM by (simp add: list_all_iff)
           then show "0 \<le> Znth q weights 0" using B by (simp add: Positional.Znth_def; linarith)
         qed
-        have WNN: "0 \<le> ?w" using NN ITEM by blast
+        have WNN: "0 \<le> ?w" using NN ITEM by (blast 6)
         have WPOS: "1 \<le> ?w"
         proof -
           have B: "nat (i-1)<length weights" using ITEM by (simp add: Zlength_def; linarith)
           have MEM: "weights ! nat (i-1) \<in> set weights" by (rule nth_mem[OF B])
-          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by blast
+          have W: "list_all (\<lambda>x. 1 \<le> x) weights" using H by (blast 6)
           show ?thesis using W MEM B by (simp add: list_all_iff Positional.Znth_def)
         qed
         have IDX: "0 \<le> KnapsackCellIndex C (i-1) j \<and>
@@ -600,7 +600,7 @@ lemma proof_of_zeroOneKnapsack_entail_wit_6_5 [zero_one_knapsack_goal_vc_proofs]
         have EXT: "KnapsackRowProgress weights vals C ?new i (j+1) \<and>
           list_all (\<lambda>x. 0 \<le> x) ?new \<and> list_all (\<lambda>x. x \<le> 4000000) ?new"
           by (rule knapsack_written_extension__cell_recurrence[OF N VL IN JC D PROG _ _ _ _ CELL])
-             (use H in blast)+
+             (use H in \<open>blast 6\<close>)+
         have PR: "PrimitiveRuleSig FunAssertion.SL.join FunAssertion.SL.is_unit"
           by unfold_locales
         have MOVED: "m \<in> ?sep (?sep (?sep (?sep ?W ?V) ?S) ?U) ?T"
@@ -664,17 +664,16 @@ lemma proof_of_zeroOneKnapsack_entail_wit_8 [zero_one_knapsack_goal_vc_proofs]: 
     have optimal: "KnapsackMaxValue weights vals n cap (Znth (n*width+cap) dp 0)"
       using cell unfolding KnapsackCellCorrect_def .
     have index: "i*width=(n+1)*(cap+1)" using i H(2) by simp
-    have empty: "IntArray.undef_seg &(''dp'') ((n+1)*(cap+1)) ((n+1)*(cap+1)) =
+    have empty: "IntArray.undef_seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') ((n+1)*(cap+1)) ((n+1)*(cap+1)) =
         DerivedNamesSig.emp FunAssertion.SL.is_unit"
-      using IntArray.undef_seg_empty[of "&(''dp'')" "(n+1)*(cap+1)"]
-      unfolding DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def by blast
-    have full: "IntArray.seg &(''dp'') 0 ((n+1)*(cap+1)) dp =
-        IntArray.full &(''dp'') ((n+1)*(cap+1)) dp"
+      using IntArray.undef_seg_empty[of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" "(n+1)*(cap+1)"]
+      unfolding DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def by (blast 6)
+    have full: "IntArray.seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') 0 ((n+1)*(cap+1)) dp =
+        IntArray.full (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') ((n+1)*(cap+1)) dp"
       unfolding ArrayLib_Operations_Internal.seg_def ArrayLib_Operations_Internal.full_def
         SimpleC_Store_Operations.store_array_def by simp
     have primitive: "PrimitiveRuleSig FunAssertion.SL.join FunAssertion.SL.is_unit"
-      by unfold_locales (use FunAssertion.SL.unit_join FunAssertion.SL.unit_spec
-        FunAssertion.SL.join_comm FunAssertion.SL.join_assoc in blast)+
+      by unfold_locales
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.exp_def
@@ -695,3 +694,5 @@ lemma proof_of_zeroOneKnapsack_entail_wit_9 [zero_one_knapsack_goal_vc_proofs]: 
 end
 
 end
+
+

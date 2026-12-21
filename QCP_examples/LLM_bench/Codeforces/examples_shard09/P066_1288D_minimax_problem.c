@@ -17,7 +17,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem
 
 /* QCP_INSERT_BEGIN:shard09-P066-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_lib */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A B} -> A * B -> A)
       (snd : {A B} -> A * B -> B)
       (Pre : list(list Z) -> Prop)
@@ -26,13 +26,13 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem
 */
 /* QCP_INSERT_END:shard09-P066-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (PairAtLeast : list(list Z) -> Z -> Z -> Z -> Prop)
       (FeasibleAtThreshold : list(list Z) -> Z -> Prop)
       (IntArray::mixed_full : Z -> Z -> list(option Z) -> Assertion)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (RowMaskPrefix : list(list Z) -> Z -> Z -> Z -> Z -> Prop)
       (RepresentativePrefix : list(list Z) -> Z -> Z -> Z -> list Z -> Prop)
       (NoCoverPrefix : list Z -> Z -> Z -> Z -> Prop)

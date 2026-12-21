@@ -15,6 +15,7 @@ unbundle qcp_c_notation
 unbundle qcp_typed_store
 
 lemma proof_of_array2_strategy1 [array2_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_strategy1"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   apply pureIntros_without_rename
   subgoal premises H for sj sm si sn p rows d
@@ -35,8 +36,6 @@ lemma proof_of_array2_strategy1 [array2_strategy_goal_vc_proofs, qcp_strategy_pr
           apply (sep_apply rule: IntArray2.full_split_to_missing_i[OF bi])
           apply (simp only: IntArray2.row_addr_def StoreIntAsElement_Internal.sizeA_def row mult.assoc mult.commute mult.left_commute)
           apply (sep_apply rule: IntArray.full_split_to_missing_i[OF bj, where d=0])
-          apply (unfold StoreIntAsElement_Internal.storeA_def Array2Lib_Operations_Internal.row_addr_def)
-          apply (simp only: algebra_simps)
           apply normalize
           apply cancel
           apply cancel
@@ -53,6 +52,7 @@ lemma proof_of_array2_strategy1 [array2_strategy_goal_vc_proofs, qcp_strategy_pr
   done
 
 lemma proof_of_array2_strategy6 [array2_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_strategy6"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   apply pureIntros_without_rename
   subgoal premises H for sj sm si sn p rows d
@@ -73,8 +73,6 @@ lemma proof_of_array2_strategy6 [array2_strategy_goal_vc_proofs, qcp_strategy_pr
           apply (sep_apply rule: IntArray2.full_split_to_missing_i[OF bi])
           apply (simp only: IntArray2.row_addr_def StoreIntAsElement_Internal.sizeA_def row mult.assoc mult.commute mult.left_commute)
           apply (sep_apply rule: IntArray.full_split_to_missing_i[OF bj, where d=0])
-          apply (unfold StoreIntAsElement_Internal.storeA_def Array2Lib_Operations_Internal.row_addr_def)
-          apply (simp only: algebra_simps)
           apply normalize
           apply cancel
           apply cancel
@@ -91,6 +89,7 @@ lemma proof_of_array2_strategy6 [array2_strategy_goal_vc_proofs, qcp_strategy_pr
   done
 
 lemma proof_of_array2_strategy7 [array2_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_strategy7"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   apply pureIntros_without_rename
   subgoal premises H for sw sm sn si sj p rows d
@@ -112,8 +111,6 @@ lemma proof_of_array2_strategy7 [array2_strategy_goal_vc_proofs, qcp_strategy_pr
           apply (sep_apply rule: IntArray2.full_split_to_missing_i[OF bi])
           apply (simp only: IntArray2.row_addr_def StoreIntAsElement_Internal.sizeA_def row sw mult.assoc mult.commute mult.left_commute)
           apply (sep_apply rule: IntArray.full_split_to_missing_i[OF bj, where d=0])
-          apply (unfold StoreIntAsElement_Internal.storeA_def Array2Lib_Operations_Internal.row_addr_def)
-          apply (simp only: algebra_simps)
           apply normalize
           apply cancel
           apply cancel
@@ -157,9 +154,10 @@ lemma proof_of_array2_strategy2 [array2_strategy_goal_vc_proofs, qcp_strategy_pr
     using rules.IntArray2.missing_i_merge_to_full[where i=i and n=n and x=p and m=m
       and row="Znth i rows d" and rows=rows]
     by (simp add: Array2Lib_Operations_Internal.row_addr_def StoreIntAsElement_Internal.sizeA_def
-        Positional.replace_Znth_Znth c_layout_operations_Internal.sizeof_int)
+        Positional.replace_Znth_Znth)
   show ?thesis
-    unfolding DerivedNamesSig.derivable1_def c_layout_operations_Internal.sizeof_int
+    unfolding scalar_sizes_for_arch Arch32.ptr_size_def
+    unfolding DerivedNamesSig.derivable1_def
     apply (intro allI impI)
     subgoal premises H for si sn sm sp rows d h
     proof -
@@ -222,9 +220,10 @@ lemma proof_of_array2_strategy8 [array2_strategy_goal_vc_proofs, qcp_strategy_pr
     using rules.IntArray2.missing_i_merge_to_full[where i=i and n=n and x=p and m=m
       and row="Znth i rows d" and rows=rows]
     by (simp add: Array2Lib_Operations_Internal.row_addr_def StoreIntAsElement_Internal.sizeA_def
-        Positional.replace_Znth_Znth c_layout_operations_Internal.sizeof_int)
+        Positional.replace_Znth_Znth)
   show ?thesis
-    unfolding DerivedNamesSig.derivable1_def c_layout_operations_Internal.sizeof_int
+    unfolding scalar_sizes_for_arch Arch32.ptr_size_def
+    unfolding DerivedNamesSig.derivable1_def
     apply (intro allI impI)
     subgoal premises H for sw sm sn si sp rows d h
     proof -
@@ -290,9 +289,10 @@ lemma proof_of_array2_strategy9 [array2_strategy_goal_vc_proofs, qcp_strategy_pr
     using rules.IntArray2.missing_i_merge_to_full[where i=i and n=n and x=p and m=m
       and row="Znth i rows d" and rows=rows]
     by (simp add: Array2Lib_Operations_Internal.row_addr_def StoreIntAsElement_Internal.sizeA_def
-        Positional.replace_Znth_Znth c_layout_operations_Internal.sizeof_int)
+        Positional.replace_Znth_Znth)
   show ?thesis
-    unfolding DerivedNamesSig.derivable1_def c_layout_operations_Internal.sizeof_int
+    unfolding scalar_sizes_for_arch Arch32.ptr_size_def
+    unfolding DerivedNamesSig.derivable1_def
     apply (intro allI impI)
     subgoal premises H for si sn sm sp rows d h
     proof -
@@ -345,6 +345,7 @@ lemma proof_of_array2_strategy9 [array2_strategy_goal_vc_proofs, qcp_strategy_pr
 qed
 
 lemma proof_of_array2_strategy10 [array2_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_strategy10"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   subgoal for si sn srows sm sp srow
   proof -
@@ -357,11 +358,12 @@ lemma proof_of_array2_strategy10 [array2_strategy_goal_vc_proofs, qcp_strategy_p
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
       by (auto simp: emp_sep__matrix_ramification Array2Lib_Operations_Internal.row_addr_def
-        StoreIntAsElement_Internal.sizeA_def c_layout_operations_Internal.sizeof_int mult_ac)
+        StoreIntAsElement_Internal.sizeA_def mult_ac)
   qed
   done
 
 lemma proof_of_array2_strategy11 [array2_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_strategy11"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   subgoal for sw sm sn si srows sp srow
   proof -
@@ -374,11 +376,12 @@ lemma proof_of_array2_strategy11 [array2_strategy_goal_vc_proofs, qcp_strategy_p
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
       by (auto simp: emp_sep__matrix_ramification Array2Lib_Operations_Internal.row_addr_def
-        StoreIntAsElement_Internal.sizeA_def c_layout_operations_Internal.sizeof_int mult_ac)
+        StoreIntAsElement_Internal.sizeA_def mult_ac)
   qed
   done
 
 lemma proof_of_array2_strategy12 [array2_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array2_strategy12"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   subgoal for si sn srows sm sp srow
   proof -
@@ -391,7 +394,7 @@ lemma proof_of_array2_strategy12 [array2_strategy_goal_vc_proofs, qcp_strategy_p
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
       by (auto simp: emp_sep__matrix_ramification Array2Lib_Operations_Internal.row_addr_def
-        StoreIntAsElement_Internal.sizeA_def c_layout_operations_Internal.sizeof_int mult_ac)
+        StoreIntAsElement_Internal.sizeA_def mult_ac)
   qed
   done
 

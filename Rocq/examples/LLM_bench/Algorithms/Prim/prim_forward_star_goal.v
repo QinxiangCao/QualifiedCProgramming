@@ -1,151 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_c_program.
+From SimpleC.Verification Require Import safeexec_strategy_goal.
+From SimpleC.Verification Require Import safeexec_strategy_proof.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_c_program_spec.
+Import prim_forward_star_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 From SimpleC.Verification Require Import SafeExecPrelude.
 Require Import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_lib.
 Require Import ListLib.Base.Positional.
-Local Open Scope sac.
-From SimpleC.Verification Require Import safeexec_strategy_goal.
-From SimpleC.Verification Require Import safeexec_strategy_proof.
-
-Module Specs.
-Module prim.
-Definition low_level_spec : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype :=
-  fun F =>
-ALL (lf: (@list Z)),
-ALL (lt: (@list Z)),
-ALL (lw: (@list Z)),
-ALL (g: G),
-ALL (src: Z),
-ALL (X: (unit -> (St -> Prop))),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) =>
-  (“ (src = 0) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ ((2 * m ) < INT_MAX) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lf) (0))) /\ (((@Znth Z) (k) (lf) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lt) (0))) /\ (((@Znth Z) (k) (lt) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lw) (0))) /\ (((@Znth Z) (k) (lw) (0)) < 1000000000))) ”
-  &&  “ ((@safeExec St unit) (initStPred (g) (src)) (Prim2 (g)) X ) ”
-  &&  “ (array_graph n m lf lt lw g ) ”
-  &&  “ (PrimEnv g src ) ”
-  &&  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )))
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) retval =>
-  (EX (lru: (@list Z))  (lrv: (@list Z))  (lrwt: (@list Z))  (rg: G)  (r_from_new: Z)  (r_to_new: Z)  (r_weight_new: Z)  (r_first: Z)  (r_link: Z)  (r_lowcost: Z)  (r_visited: Z)  (r_edge_parent: Z)  (l_from_new_ret: (@list Z))  (l_to_new_ret: (@list Z))  (l_weight_new_ret: (@list Z))  (l_first_ret: (@list Z))  (l_link_ret: (@list Z))  (l_lowcost_ret: (@list Z))  (l_visited_ret: (@list Z))  (l_edge_parent_ret: (@list Z))  (retval_u: Z)  (retval_v: Z)  (retval_wt: Z) ,
-  “ ((@safeExec St unit) (prim_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
-  &&  “ (retval <> 0) ”
-  &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
-  **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
-  **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
-  **  (IntArray.full retval_wt (n - 1 ) lrwt )
-  **  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )
-  **  (IntArray.full r_from_new (2 * m ) l_from_new_ret )
-  **  (IntArray.full r_to_new (2 * m ) l_to_new_ret )
-  **  (IntArray.full r_weight_new (2 * m ) l_weight_new_ret )
-  **  (IntArray.full r_first n l_first_ret )
-  **  (IntArray.full r_link (2 * m ) l_link_ret )
-  **  (IntArray.full r_lowcost n l_lowcost_ret )
-  **  (IntArray.full r_visited n l_visited_ret )
-  **  (IntArray.full r_edge_parent n l_edge_parent_ret )))
-  F.
-Definition high_level_spec : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype :=
-  fun F =>
-ALL (lf: (@list Z)),
-ALL (lt: (@list Z)),
-ALL (lw: (@list Z)),
-ALL (g: G),
-ALL (src: Z),
-ALL (X: (unit -> (St -> Prop))),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) =>
-  (“ (src = 0) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ ((2 * m ) < INT_MAX) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lf) (0))) /\ (((@Znth Z) (k) (lf) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lt) (0))) /\ (((@Znth Z) (k) (lt) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lw) (0))) /\ (((@Znth Z) (k) (lw) (0)) < 1000000000))) ”
-  &&  “ (array_graph n m lf lt lw g ) ”
-  &&  “ (PrimEnv g src ) ”
-  &&  “ ((@safeExec St unit) (initStPred (g) (src)) (Prim2 (g)) X ) ”
-  &&  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )))
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) retval =>
-  (EX (lru: (@list Z))  (lrv: (@list Z))  (lrwt: (@list Z))  (rg: G)  (r_from_new: Z)  (r_to_new: Z)  (r_weight_new: Z)  (r_first: Z)  (r_link: Z)  (r_lowcost: Z)  (r_visited: Z)  (r_edge_parent: Z)  (l_from_new_ret: (@list Z))  (l_to_new_ret: (@list Z))  (l_weight_new_ret: (@list Z))  (l_first_ret: (@list Z))  (l_link_ret: (@list Z))  (l_lowcost_ret: (@list Z))  (l_visited_ret: (@list Z))  (l_edge_parent_ret: (@list Z))  (retval_u: Z)  (retval_v: Z)  (retval_wt: Z) ,
-  “ ((@safeExec St unit) (prim_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
-  &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
-  **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
-  **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
-  **  (IntArray.full retval_wt (n - 1 ) lrwt )
-  **  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )
-  **  (IntArray.full r_from_new (2 * m ) l_from_new_ret )
-  **  (IntArray.full r_to_new (2 * m ) l_to_new_ret )
-  **  (IntArray.full r_weight_new (2 * m ) l_weight_new_ret )
-  **  (IntArray.full r_first n l_first_ret )
-  **  (IntArray.full r_link (2 * m ) l_link_ret )
-  **  (IntArray.full r_lowcost n l_lowcost_ret )
-  **  (IntArray.full r_visited n l_visited_ret )
-  **  (IntArray.full r_edge_parent n l_edge_parent_ret )))
-  F.
-End prim.
-Module malloc_mst_tree.
-Definition default : naive_C_Rules.Spec ([],  * struct "mst_tree")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "mst_tree")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |->_)
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |->_)
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |->_)))
-  F.
-End malloc_mst_tree.
-Module malloc_int_array.
-Definition default : naive_C_Rules.Spec ([i32],  * i32)%ctype :=
-  fun F =>
-HoareFun ([i32],  * i32)%ctype
-  (fun n =>
-  (“ (n > 0) ”
-  &&  emp))
-  (fun n retval =>
-  ((IntArray.undef_full retval n )))
-  F.
-End malloc_int_array.
-End Specs.
-
-Module FnPtrSpec.
-Module prim.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "prim" ) ) Specs.prim.low_level_spec.
-Definition high_level_spec : Assertion :=
-  func_ptr_spec ( &( "prim" ) ) Specs.prim.high_level_spec.
-End prim.
-Module malloc_mst_tree.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_mst_tree" ) ) Specs.malloc_mst_tree.default.
-End malloc_mst_tree.
-Module malloc_int_array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_int_array" ) ) Specs.malloc_int_array.default.
-End malloc_int_array.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function prim -----*)
 
@@ -9258,9 +9121,9 @@ forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (X: (unit
 Definition prim_return_wit_1_running :=
 (
 forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (X: (unit -> (St -> Prop))) (from_arr: Z) (to_arr: Z) (weight_arr: Z) (n: Z) (m: Z) (l_first: (@list Z)) (l_link: (@list Z)) (l_from_new: (@list Z)) (l_to_new: (@list Z)) (l_weight_new: (@list Z)) (l_lowcost: (@list Z)) (l_visited: (@list Z)) (l_edge_parent: (@list Z)) (l_out_u: (@list Z)) (l_out_v: (@list Z)) (l_out_wt: (@list Z)) (s: St) (rg: G) (i: Z) (mst_idx: Z) (out_u: Z) (out_v: Z) (out_wt: Z) (from_new: Z) (to_new: Z) (weight_new: Z) (first: Z) (link: Z) (lowcost: Z) (visited: Z) (edge_parent: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (i >= n)) (PreH3 : (2 <= n)) (PreH4 : (n < INT_MAX)) (PreH5 : (1 <= m)) (PreH6 : ((2 * m ) < INT_MAX)) (PreH7 : (src = 0)) (PreH8 : (1 <= i)) (PreH9 : (i <= n)) (PreH10 : (mst_idx <= (n - 1 ))) (PreH11 : (mst_idx = (i - 1 ))) (PreH12 : forall (a : Z), (((0 <= a) /\ (a < m)) -> ((0 <= ((@Znth Z) (a) (lf) (0))) /\ (((@Znth Z) (a) (lf) (0)) < n)))) (PreH13 : forall (a : Z), (((0 <= a) /\ (a < m)) -> ((0 <= ((@Znth Z) (a) (lt) (0))) /\ (((@Znth Z) (a) (lt) (0)) < n)))) (PreH14 : forall (a : Z), (((0 <= a) /\ (a < m)) -> ((0 <= ((@Znth Z) (a) (lw) (0))) /\ (((@Znth Z) (a) (lw) (0)) < 1000000000)))) (PreH15 : (array_graph n m lf lt lw g )) (PreH16 : (PrimEnv g src )) (PreH17 : (directed_array_graph g l_from_new l_to_new l_weight_new )) (PreH18 : (first_link_matches_vertex_directed_edges g l_from_new l_first l_link )) (PreH19 : (growing_subgraph_state g s )) (PreH20 : (visited_matches_state g s l_visited )) (PreH21 : ((state_vertex_count (s)) = n)) (PreH22 : (parent_edges_match_state g src s l_edge_parent )) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000 )) (PreH24 : (prim_state_graph_matches rg s )) (PreH25 : (prim_result_graph_matches_array_prefix n mst_idx l_out_u l_out_v l_out_wt g rg l_edge_parent l_from_new l_to_new l_weight_new )) (PreH26 : forall (v : Z), (((1 <= v) /\ (v < n)) -> ((0 <= ((@Znth Z) (v) (l_edge_parent) (0))) /\ (((@Znth Z) (v) (l_edge_parent) (0)) < (2 * m ))))) (PreH27 : ((i < n) -> ((0 <= ((@Znth Z) (i) (l_edge_parent) (0))) /\ (((@Znth Z) (i) (l_edge_parent) (0)) < (2 * m ))))) (PreH28 : ((@safeExec St unit) (prim_state_is (s)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X )),
-  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> out_u)
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> out_v)
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> out_wt)
+  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "u")) # Ptr  |-> out_u)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "v")) # Ptr  |-> out_v)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "wt")) # Ptr  |-> out_wt)
   **  (IntArray.full from_arr m lf )
   **  (IntArray.full to_arr m lt )
   **  (IntArray.full weight_arr m lw )
@@ -9280,11 +9143,11 @@ forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (X: (unit
   “ ((@safeExec St unit) (prim_state_graph_matches (rg_2)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
   &&  “ (retval <> 0) ”
   &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg_2 ) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
+  &&  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "u")) # Ptr  |-> retval_u)
   **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "v")) # Ptr  |-> retval_v)
   **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "wt")) # Ptr  |-> retval_wt)
   **  (IntArray.full retval_wt (n - 1 ) lrwt )
   **  (IntArray.full from_arr m lf )
   **  (IntArray.full to_arr m lt )
@@ -13501,105 +13364,6 @@ forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (X: (unit
   **  (IntArray.full edge_parent n l_edge_parent )
 .
 
-(* Shallow FunAssertion specs for prim. *)
-Definition prim_sig : FuncSig := ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype.
-
-Definition prim_low_level_spec : naive_C_Rules.Spec prim_sig :=
-  fun F =>
-ALL (lf: (@list Z)),
-ALL (lt: (@list Z)),
-ALL (lw: (@list Z)),
-ALL (g: G),
-ALL (src: Z),
-ALL (X: (unit -> (St -> Prop))),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) =>
-  (“ (src = 0) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ ((2 * m ) < INT_MAX) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lf) (0))) /\ (((@Znth Z) (k) (lf) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lt) (0))) /\ (((@Znth Z) (k) (lt) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lw) (0))) /\ (((@Znth Z) (k) (lw) (0)) < 1000000000))) ”
-  &&  “ ((@safeExec St unit) (initStPred (g) (src)) (Prim2 (g)) X ) ”
-  &&  “ (array_graph n m lf lt lw g ) ”
-  &&  “ (PrimEnv g src ) ”
-  &&  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )))
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) retval =>
-  (EX (lru: (@list Z))  (lrv: (@list Z))  (lrwt: (@list Z))  (rg: G)  (r_from_new: Z)  (r_to_new: Z)  (r_weight_new: Z)  (r_first: Z)  (r_link: Z)  (r_lowcost: Z)  (r_visited: Z)  (r_edge_parent: Z)  (l_from_new_ret: (@list Z))  (l_to_new_ret: (@list Z))  (l_weight_new_ret: (@list Z))  (l_first_ret: (@list Z))  (l_link_ret: (@list Z))  (l_lowcost_ret: (@list Z))  (l_visited_ret: (@list Z))  (l_edge_parent_ret: (@list Z))  (retval_u: Z)  (retval_v: Z)  (retval_wt: Z) ,
-  “ ((@safeExec St unit) (prim_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
-  &&  “ (retval <> 0) ”
-  &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
-  **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
-  **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
-  **  (IntArray.full retval_wt (n - 1 ) lrwt )
-  **  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )
-  **  (IntArray.full r_from_new (2 * m ) l_from_new_ret )
-  **  (IntArray.full r_to_new (2 * m ) l_to_new_ret )
-  **  (IntArray.full r_weight_new (2 * m ) l_weight_new_ret )
-  **  (IntArray.full r_first n l_first_ret )
-  **  (IntArray.full r_link (2 * m ) l_link_ret )
-  **  (IntArray.full r_lowcost n l_lowcost_ret )
-  **  (IntArray.full r_visited n l_visited_ret )
-  **  (IntArray.full r_edge_parent n l_edge_parent_ret )))
-  F.
-
-Definition prim_high_level_spec : naive_C_Rules.Spec prim_sig :=
-  fun F =>
-ALL (lf: (@list Z)),
-ALL (lt: (@list Z)),
-ALL (lw: (@list Z)),
-ALL (g: G),
-ALL (src: Z),
-ALL (X: (unit -> (St -> Prop))),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) =>
-  (“ (src = 0) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ ((2 * m ) < INT_MAX) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lf) (0))) /\ (((@Znth Z) (k) (lf) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lt) (0))) /\ (((@Znth Z) (k) (lt) (0)) < n))) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < m)) -> ((0 <= ((@Znth Z) (k) (lw) (0))) /\ (((@Znth Z) (k) (lw) (0)) < 1000000000))) ”
-  &&  “ (array_graph n m lf lt lw g ) ”
-  &&  “ (PrimEnv g src ) ”
-  &&  “ ((@safeExec St unit) (initStPred (g) (src)) (Prim2 (g)) X ) ”
-  &&  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )))
-  (fun '((_ as from_arr), ((_ as to_arr), ((_ as weight_arr), ((_ as n), (_ as m))))) retval =>
-  (EX (lru: (@list Z))  (lrv: (@list Z))  (lrwt: (@list Z))  (rg: G)  (r_from_new: Z)  (r_to_new: Z)  (r_weight_new: Z)  (r_first: Z)  (r_link: Z)  (r_lowcost: Z)  (r_visited: Z)  (r_edge_parent: Z)  (l_from_new_ret: (@list Z))  (l_to_new_ret: (@list Z))  (l_weight_new_ret: (@list Z))  (l_first_ret: (@list Z))  (l_link_ret: (@list Z))  (l_lowcost_ret: (@list Z))  (l_visited_ret: (@list Z))  (l_edge_parent_ret: (@list Z))  (retval_u: Z)  (retval_v: Z)  (retval_wt: Z) ,
-  “ ((@safeExec St unit) (prim_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
-  &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
-  **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
-  **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
-  **  (IntArray.full retval_wt (n - 1 ) lrwt )
-  **  (IntArray.full from_arr m lf )
-  **  (IntArray.full to_arr m lt )
-  **  (IntArray.full weight_arr m lw )
-  **  (IntArray.full r_from_new (2 * m ) l_from_new_ret )
-  **  (IntArray.full r_to_new (2 * m ) l_to_new_ret )
-  **  (IntArray.full r_weight_new (2 * m ) l_weight_new_ret )
-  **  (IntArray.full r_first n l_first_ret )
-  **  (IntArray.full r_link (2 * m ) l_link_ret )
-  **  (IntArray.full r_lowcost n l_lowcost_ret )
-  **  (IntArray.full r_visited n l_visited_ret )
-  **  (IntArray.full r_edge_parent n l_edge_parent_ret )))
-  F.
-
 Definition prim_low_level_spec_entail_high_level_spec :=
 forall (lf: (@list Z)) (lt: (@list Z)) (lw: (@list Z)) (g: G) (src: Z) (X: (unit -> (St -> Prop))) (from_arr: Z) (to_arr: Z) (weight_arr: Z) (n: Z) (m: Z) ,
   (“ (src = 0) ”
@@ -13638,11 +13402,11 @@ EX (lf_2: (@list Z)) (lt_2: (@list Z)) (lw_2: (@list Z)) (g_2: G) (src_2: Z) (X_
   “ ((@safeExec St unit) (prim_state_graph_matches (rg_2)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X_2 ) ”
   &&  “ (retval <> 0) ”
   &&  “ (prim_result_graph_matches_array n lru_2 lrv_2 lrwt_2 g_2 rg_2 ) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u_2)
+  &&  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "u")) # Ptr  |-> retval_u_2)
   **  (IntArray.full retval_u_2 (n - 1 ) lru_2 )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v_2)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "v")) # Ptr  |-> retval_v_2)
   **  (IntArray.full retval_v_2 (n - 1 ) lrv_2 )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt_2)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "wt")) # Ptr  |-> retval_wt_2)
   **  (IntArray.full retval_wt_2 (n - 1 ) lrwt_2 )
   **  (IntArray.full from_arr m lf_2 )
   **  (IntArray.full to_arr m lt_2 )
@@ -13660,11 +13424,11 @@ EX (lf_2: (@list Z)) (lt_2: (@list Z)) (lw_2: (@list Z)) (g_2: G) (src_2: Z) (X_
   “ ((@safeExec St unit) (prim_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
   &&  “ (prim_result_graph_matches_array n lru lrv lrwt g rg ) ”
   &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "u")) # Ptr  |-> retval_u)
+  &&  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "u")) # Ptr  |-> retval_u)
   **  (IntArray.full retval_u (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "v")) # Ptr  |-> retval_v)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "v")) # Ptr  |-> retval_v)
   **  (IntArray.full retval_v (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "wt")) # Ptr  |-> retval_wt)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "wt")) # Ptr  |-> retval_wt)
   **  (IntArray.full retval_wt (n - 1 ) lrwt )
   **  (IntArray.full from_arr m lf )
   **  (IntArray.full to_arr m lt )

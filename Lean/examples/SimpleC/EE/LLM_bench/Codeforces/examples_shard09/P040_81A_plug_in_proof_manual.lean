@@ -5,13 +5,15 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P040_81A_plug_in_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P040_81A_plug_in_goal P040_81A_plug_in_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
 
 private theorem prefix_succ (xs : List Int) (i : Int) (hi : 0 ≤ i ∧ i < Zlength xs) :
     sublist 0 (i + 1) xs = sublist 0 i xs ++ [Znth i xs 0] := by

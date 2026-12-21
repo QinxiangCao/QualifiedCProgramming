@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_h_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.CDCL.CDCL_qcp_lib.
 Local Open Scope sac.
@@ -128,19 +129,13 @@ Notation snapshot_set_at snap x b reason d :=
    Shared head of the decide entailments -- they all focus row j to read it,
    then must hand the table back whole. *)
 Ltac decide_rows_prelude row_table j live row_ptr snap :=
-  pose proof (IntPtrArray2.missing_i_merge_to_full
-    row_table j live row_ptr (snap_rows snap)
-    (Znth j (snap_rows snap) nil)) as Hmerge;
-  unfold StorePtrAsElement.storeA in Hmerge;
-  change (IntPtrArray2.ElemArray.full row_ptr
-    (Zlength (Znth j (snap_rows snap) nil))
-    (Znth j (snap_rows snap) nil)) with
-    (IntArray.full row_ptr
-      (Zlength (Znth j (snap_rows snap) nil))
-      (Znth j (snap_rows snap) nil)) in Hmerge;
-  sep_apply Hmerge; try lia;
-  rewrite replace_Znth_Znth by lia;
-  unfold installed_rows_capacity_rep.
+  fold_arch.
+
+Ltac decide_rows_merge row_table j live row_ptr snap :=
+  fold_arch;
+  apply
+    (installed_row_focus_merge_full_first
+       row_table live j row_ptr (snap_rows snap) ltac:(lia)).
 (* Choose an arm of a goal-side disjunction by rewriting with the supplied
    introduction lemma (orp_intro1 / orp_intro2).  Needed because QCP leaves
    the two Ensure arms as a top-level ||, and only the proof knows which one
@@ -246,6 +241,639 @@ Ltac cdcl_pack_bcp_advance :=
       split; [ exact Hassign | split; [ exact Hrange | exact Hadvance ] ]
   end.
 
+Ltac cdcl_split_spatial_pures :=
+  split_pure_spatial;
+  [ idtac | repeat split_pures; dump_pre_spatial ];
+  try simpl_entail;
+  try solve [lia | assumption | reflexivity].
+
+Ltac cdcl_cancel_bcp_scan_frame
+    s_pre row_table unassigned true_counts states levels reasons values
+    v_data cl_data live n cap logical_dl i_after :=
+  try match goal with
+  | |- context [IntArray.full unassigned live ?xs] =>
+      cancel (IntArray.full unassigned live xs)
+  end;
+  try match goal with
+  | |- context [IntArray.full true_counts live ?xs] =>
+      cancel (IntArray.full true_counts live xs)
+  end;
+  try match goal with
+  | |- context [IntArray.full values n ?xs] =>
+      cancel (IntArray.full values n xs)
+  end;
+  try match goal with
+  | |- context [IntArray.full states live ?xs] =>
+      cancel (IntArray.full states live xs)
+  end;
+  try cancel (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data);
+  try cancel (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data);
+  try cancel (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl);
+  try cancel (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap);
+  try cancel (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live);
+  try cancel (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n);
+  try cancel (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table);
+  try cancel (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned);
+  try cancel (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts);
+  try cancel (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states);
+  try cancel (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels);
+  try cancel (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons);
+  try cancel (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values);
+  try match goal with
+  | |- context [IntArray.full levels n ?xs] =>
+      cancel (IntArray.full levels n xs)
+  end;
+  try match goal with
+  | |- context [IntArray.full reasons n ?xs] =>
+      cancel (IntArray.full reasons n xs)
+  end;
+  try cancel (PtrArray.undef_seg row_table live cap);
+  try cancel (IntArray.seg_shape unassigned live cap);
+  try cancel (IntArray.seg_shape true_counts live cap);
+  try cancel (IntArray.seg_shape states live cap);
+  try cancel (&("i") # Int |-> i_after).
+
+Section ScanFrame.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_var_data : @RecordLayoutvar_data cenv_inst ProgramArch.pointer_model}.
+Context {layout_clause_data : @RecordLayoutclause_data cenv_inst ProgramArch.pointer_model}.
+Context {layout_sat_data : @RecordLayoutsat_data cenv_inst ProgramArch.pointer_model}.
+
+Lemma cdcl_bcp_scan_frame_merge :
+  forall s_pre row_table unassigned true_counts states levels reasons values
+    v_data cl_data row_ptr live n cap logical_dl i i_after
+    next_unassigned next_true next_values next_states next_levels next_reasons
+    rows,
+  0 <= i < live ->
+  IntArray.full unassigned live next_unassigned **
+  (IntArray.full true_counts live next_true **
+   (IntArray.full states live next_states **
+    (IntArray.full values n next_values **
+     (IntArray.full row_ptr (Zlength (Znth i rows (@nil Z)))
+       (Znth i rows (@nil Z)) **
+      (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data **
+       (IntPtrArray2.missing_i row_table live i row_ptr rows **
+        ((row_table + i * sizeof(PTR)) # Ptr |-> row_ptr **
+         (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+          (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
+           (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+            (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+             (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+              (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table **
+               (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
+                (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
+                 (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states **
+                  (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels **
+                   (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons **
+                    (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values **
+                     (IntArray.full levels n next_levels **
+                      (IntArray.full reasons n next_reasons **
+                       (PtrArray.undef_seg row_table live cap **
+                        (IntArray.seg_shape unassigned live cap **
+                         (IntArray.seg_shape true_counts live cap **
+                          (IntArray.seg_shape states live cap **
+                           (&("i") # Int |-> i_after)))))))))))))))))))))))))) |--
+  &(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+  &(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+  &(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+  &(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
+  &(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+  &(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data **
+  (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values **
+   &(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons **
+   &(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels) **
+  (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states **
+   &(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
+   &(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
+   &(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table) **
+  IntArray.full values n next_values **
+  IntArray.full reasons n next_reasons **
+  IntArray.full levels n next_levels **
+  (IntArray.full states live next_states **
+   IntArray.seg_shape states live cap **
+   IntArray.full true_counts live next_true **
+   IntArray.seg_shape true_counts live cap **
+   IntArray.full unassigned live next_unassigned **
+   IntArray.seg_shape unassigned live cap **
+   (IntPtrArray2.full row_table live rows **
+    PtrArray.undef_seg row_table live cap)) **
+  (&("i") # Int |-> i_after).
+Proof.
+  intros.
+  cancel (IntArray.full unassigned live next_unassigned).
+  cancel (IntArray.full true_counts live next_true).
+  cancel (IntArray.full values n next_values).
+  cancel (IntArray.full states live next_states).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states).
+  cancel (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels).
+  cancel (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons).
+  cancel (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values).
+  cancel (IntArray.full levels n next_levels).
+  cancel (IntArray.full reasons n next_reasons).
+  cancel (PtrArray.undef_seg row_table live cap).
+  cancel (IntArray.seg_shape unassigned live cap).
+  cancel (IntArray.seg_shape true_counts live cap).
+  cancel (IntArray.seg_shape states live cap).
+  cancel (&("i") # Int |-> i_after).
+  fold_arch.
+  apply installed_row_focus_merge_full_first; assumption.
+Qed.
+
+Lemma cdcl_bcp_scan_frame_merge_states_first :
+  forall s_pre row_table unassigned true_counts states levels reasons values
+    v_data cl_data row_ptr live n cap logical_dl i i_after
+    next_unassigned next_true next_values next_states next_levels next_reasons
+    rows,
+  0 <= i < live ->
+  IntArray.full unassigned live next_unassigned **
+  (IntArray.full true_counts live next_true **
+   (IntArray.full values n next_values **
+    (IntArray.full row_ptr (Zlength (Znth i rows (@nil Z)))
+       (Znth i rows (@nil Z)) **
+     (IntArray.full states live next_states **
+      (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data **
+       (IntPtrArray2.missing_i row_table live i row_ptr rows **
+        ((row_table + i * sizeof(PTR)) # Ptr |-> row_ptr **
+         (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+          (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
+           (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+            (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+             (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+              (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table **
+               (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
+                (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
+                 (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states **
+                  (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels **
+                   (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons **
+                    (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values **
+                     (IntArray.full levels n next_levels **
+                      (IntArray.full reasons n next_reasons **
+                       (PtrArray.undef_seg row_table live cap **
+                        (IntArray.seg_shape unassigned live cap **
+                         (IntArray.seg_shape true_counts live cap **
+                          (IntArray.seg_shape states live cap **
+                           (&("i") # Int |-> i_after)))))))))))))))))))))))))) |--
+  &(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+  &(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+  &(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+  &(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
+  &(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+  &(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data **
+  (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values **
+   &(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons **
+   &(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels) **
+  (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states **
+   &(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
+   &(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
+   &(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table) **
+  IntArray.full values n next_values **
+  IntArray.full reasons n next_reasons **
+  IntArray.full levels n next_levels **
+  (IntArray.full states live next_states **
+   IntArray.seg_shape states live cap **
+   IntArray.full true_counts live next_true **
+   IntArray.seg_shape true_counts live cap **
+   IntArray.full unassigned live next_unassigned **
+   IntArray.seg_shape unassigned live cap **
+   (IntPtrArray2.full row_table live rows **
+    PtrArray.undef_seg row_table live cap)) **
+  (&("i") # Int |-> i_after).
+Proof.
+  intros.
+  cancel (IntArray.full unassigned live next_unassigned).
+  cancel (IntArray.full true_counts live next_true).
+  cancel (IntArray.full values n next_values).
+  cancel (IntArray.full states live next_states).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states).
+  cancel (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels).
+  cancel (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons).
+  cancel (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values).
+  cancel (IntArray.full levels n next_levels).
+  cancel (IntArray.full reasons n next_reasons).
+  cancel (PtrArray.undef_seg row_table live cap).
+  cancel (IntArray.seg_shape unassigned live cap).
+  cancel (IntArray.seg_shape true_counts live cap).
+  cancel (IntArray.seg_shape states live cap).
+  cancel (&("i") # Int |-> i_after).
+  fold_arch.
+  apply installed_row_focus_merge_full_first; assumption.
+Qed.
+
+Lemma cdcl_bcp_scan_frame_merge_true_tail :
+  forall s_pre row_table unassigned true_counts states levels reasons values
+    v_data cl_data row_ptr live n cap logical_dl i i_after
+    next_unassigned next_true next_values next_states next_levels next_reasons
+    rows,
+  0 <= i < live ->
+  IntArray.full unassigned live next_unassigned **
+   (IntArray.full states live next_states **
+    (IntArray.full values n next_values **
+     (IntArray.full row_ptr (Zlength (Znth i rows (@nil Z)))
+       (Znth i rows (@nil Z)) **
+      (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data **
+       (IntPtrArray2.missing_i row_table live i row_ptr rows **
+        ((row_table + i * sizeof(PTR)) # Ptr |-> row_ptr **
+         (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+          (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
+           (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+            (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+             (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+              (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table **
+               (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
+                (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
+                 (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states **
+                  (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels **
+                   (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons **
+                    (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values **
+                     (IntArray.full levels n next_levels **
+                      (IntArray.full reasons n next_reasons **
+                        (PtrArray.undef_seg row_table live cap **
+                         (IntArray.seg_shape unassigned live cap **
+                          (IntArray.seg_shape true_counts live cap **
+                           (IntArray.full true_counts live next_true **
+                           (IntArray.seg_shape states live cap **
+                            (&("i") # Int |-> i_after)))))))))))))))))))))))))) |--
+  &(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+  &(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+  &(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+  &(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
+  &(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+  &(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data **
+  (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values **
+   &(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons **
+   &(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels) **
+  (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states **
+   &(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
+   &(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
+   &(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table) **
+  IntArray.full values n next_values **
+  IntArray.full reasons n next_reasons **
+  IntArray.full levels n next_levels **
+  (IntArray.full states live next_states **
+   IntArray.seg_shape states live cap **
+   IntArray.full true_counts live next_true **
+   IntArray.seg_shape true_counts live cap **
+   IntArray.full unassigned live next_unassigned **
+   IntArray.seg_shape unassigned live cap **
+   (IntPtrArray2.full row_table live rows **
+    PtrArray.undef_seg row_table live cap)) **
+  (&("i") # Int |-> i_after).
+Proof.
+  intros.
+  cancel (IntArray.full unassigned live next_unassigned).
+  cancel (IntArray.full true_counts live next_true).
+  cancel (IntArray.full values n next_values).
+  cancel (IntArray.full states live next_states).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states).
+  cancel (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels).
+  cancel (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons).
+  cancel (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values).
+  cancel (IntArray.full levels n next_levels).
+  cancel (IntArray.full reasons n next_reasons).
+  cancel (PtrArray.undef_seg row_table live cap).
+  cancel (IntArray.seg_shape unassigned live cap).
+  cancel (IntArray.seg_shape true_counts live cap).
+  cancel (IntArray.seg_shape states live cap).
+  cancel (&("i") # Int |-> i_after).
+  fold_arch.
+  apply installed_row_focus_merge_full_first; assumption.
+Qed.
+
+Lemma cdcl_bcp_scan_frame_merge_states_first_true_tail :
+  forall s_pre row_table unassigned true_counts states levels reasons values
+    v_data cl_data row_ptr live n cap logical_dl i i_after
+    next_unassigned next_true next_values next_states next_levels next_reasons
+    rows,
+  0 <= i < live ->
+  IntArray.full unassigned live next_unassigned **
+   (IntArray.full values n next_values **
+    (IntArray.full row_ptr (Zlength (Znth i rows (@nil Z)))
+       (Znth i rows (@nil Z)) **
+     (IntArray.full states live next_states **
+      (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data **
+       (IntPtrArray2.missing_i row_table live i row_ptr rows **
+        ((row_table + i * sizeof(PTR)) # Ptr |-> row_ptr **
+         (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+          (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
+           (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+            (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+             (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+              (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table **
+               (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
+                (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
+                 (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states **
+                  (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels **
+                   (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons **
+                    (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values **
+                     (IntArray.full levels n next_levels **
+                      (IntArray.full reasons n next_reasons **
+                        (PtrArray.undef_seg row_table live cap **
+                         (IntArray.seg_shape unassigned live cap **
+                          (IntArray.seg_shape true_counts live cap **
+                           (IntArray.full true_counts live next_true **
+                           (IntArray.seg_shape states live cap **
+                            (&("i") # Int |-> i_after)))))))))))))))))))))))))) |--
+  &(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n **
+  &(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live **
+  &(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap **
+  &(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl **
+  &(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data **
+  &(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data **
+  (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values **
+   &(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons **
+   &(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels) **
+  (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states **
+   &(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts **
+   &(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned **
+   &(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table) **
+  IntArray.full values n next_values **
+  IntArray.full reasons n next_reasons **
+  IntArray.full levels n next_levels **
+  (IntArray.full states live next_states **
+   IntArray.seg_shape states live cap **
+   IntArray.full true_counts live next_true **
+   IntArray.seg_shape true_counts live cap **
+   IntArray.full unassigned live next_unassigned **
+   IntArray.seg_shape unassigned live cap **
+   (IntPtrArray2.full row_table live rows **
+    PtrArray.undef_seg row_table live cap)) **
+  (&("i") # Int |-> i_after).
+Proof.
+  intros.
+  cancel (IntArray.full unassigned live next_unassigned).
+  cancel (IntArray.full true_counts live next_true).
+  cancel (IntArray.full values n next_values).
+  cancel (IntArray.full states live next_states).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live).
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts).
+  cancel (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states).
+  cancel (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels).
+  cancel (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons).
+  cancel (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values).
+  cancel (IntArray.full levels n next_levels).
+  cancel (IntArray.full reasons n next_reasons).
+  cancel (PtrArray.undef_seg row_table live cap).
+  cancel (IntArray.seg_shape unassigned live cap).
+  cancel (IntArray.seg_shape true_counts live cap).
+  cancel (IntArray.seg_shape states live cap).
+  cancel (&("i") # Int |-> i_after).
+  fold_arch.
+  apply installed_row_focus_merge_full_first; assumption.
+Qed.
+
+End ScanFrame.
+
+Lemma cdcl_bcp_conflict_prefix_step_clear :
+  forall conflict i states live,
+  Zlength states = live ->
+  0 <= i < live ->
+  bcp_conflict_prefix conflict i states ->
+  bcp_conflict_prefix conflict (i + 1) (replace_Znth i 0 states).
+Proof.
+  intros conflict i states live Hlen Hi Hprefix.
+  unfold bcp_conflict_prefix in *.
+  destruct Hprefix as [Hfound Hclear].
+  split.
+  - intro Hconflict.
+    pose proof (Hfound Hconflict) as Hfound_conflict.
+    destruct Hfound_conflict as [Hc0 [Hci Hcell]].
+    split; [lia | split; [lia |]].
+    rewrite Znth_replace_Znth_Diff by (try rewrite Hlen; lia).
+    exact Hcell.
+  - intros Hconflict k Hk.
+    destruct (Z.eq_dec k i) as [-> | Hki].
+    + rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
+      lia.
+    + rewrite Znth_replace_Znth_Diff by (try rewrite Hlen; lia).
+      apply (Hclear Hconflict k); lia.
+Qed.
+
+Lemma cdcl_bcp_conflict_prefix_step_found :
+  forall i states live,
+  Zlength states = live ->
+  0 <= i < live ->
+  bcp_conflict_prefix i (i + 1) (replace_Znth i 1 states).
+Proof.
+  intros i states live Hlen Hi.
+  unfold bcp_conflict_prefix.
+  split.
+  - intro Hi_not_minus_one.
+    split.
+    + lia.
+    + split.
+      * lia.
+      * rewrite Znth_replace_Znth_Same by (rewrite Hlen; lia).
+        reflexivity.
+  - intro Heq.
+    lia.
+Qed.
+
+Lemma cdcl_bcp_conflict_prefix_step_keep_found :
+  forall conflict i states live,
+  Zlength states = live ->
+  0 <= i < live ->
+  conflict <> -1 ->
+  bcp_conflict_prefix conflict i states ->
+  bcp_conflict_prefix conflict (i + 1) (replace_Znth i 1 states).
+Proof.
+  intros conflict i states live Hlen Hi Hconf Hprefix.
+  unfold bcp_conflict_prefix in *.
+  destruct Hprefix as [Hfound Hclear].
+  split.
+  - intro Hconf'.
+    pose proof (Hfound Hconf') as [Hc0 [Hci Hcell]].
+    split; [lia|].
+    split; [lia|].
+    rewrite Znth_replace_Znth_Diff by (try rewrite Hlen; lia).
+    exact Hcell.
+  - intro Heq.
+    contradiction.
+Qed.
+
+Ltac cdcl_apply_bcp_scan_frame lemma
+    s_pre row_table unassigned true_counts states levels reasons values
+    v_data cl_data row_ptr live n cap logical_dl i i_after
+    next_unassigned next_true next_values next_states next_levels next_reasons
+    rows :=
+  eapply (lemma
+    s_pre row_table unassigned true_counts states levels reasons values
+    v_data cl_data row_ptr live n cap logical_dl i i_after
+    next_unassigned next_true next_values next_states next_levels next_reasons
+    rows);
+  lia.
+
+Ltac cdcl_cancel_bcp_scan_frame_full
+    s_pre row_table unassigned true_counts states levels reasons values
+    v_data cl_data row_ptr live n cap logical_dl i i_after
+    next_unassigned next_true next_values next_states next_levels next_reasons
+    rows :=
+  cancel (IntArray.full unassigned live next_unassigned);
+  cancel (IntArray.full true_counts live next_true);
+  cancel (IntArray.full values n next_values);
+  cancel (IntArray.full states live next_states);
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_data") # Ptr |-> cl_data);
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_data") # Ptr |-> v_data);
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cur_dl") # Int |-> logical_dl);
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_maxsize") # Int |-> cap);
+  cancel (&(s_pre # struct "sat_data" ->ₛ "cl_size") # Int |-> live);
+  cancel (&(s_pre # struct "sat_data" ->ₛ "v_size") # Int |-> n);
+  cancel (&(cl_data # struct "clause_data" ->ₛ "value") # Ptr |-> row_table);
+  cancel (&(cl_data # struct "clause_data" ->ₛ "unassign_num") # Ptr |-> unassigned);
+  cancel (&(cl_data # struct "clause_data" ->ₛ "lit_state") # Ptr |-> true_counts);
+  cancel (&(cl_data # struct "clause_data" ->ₛ "state") # Ptr |-> states);
+  cancel (&(v_data # struct "var_data" ->ₛ "dl") # Ptr |-> levels);
+  cancel (&(v_data # struct "var_data" ->ₛ "ancient") # Ptr |-> reasons);
+  cancel (&(v_data # struct "var_data" ->ₛ "value") # Ptr |-> values);
+  cancel (IntArray.full levels n next_levels);
+  cancel (IntArray.full reasons n next_reasons);
+  cancel (PtrArray.undef_seg row_table live cap);
+  cancel (IntArray.seg_shape unassigned live cap);
+  cancel (IntArray.seg_shape true_counts live cap);
+  cancel (IntArray.seg_shape states live cap);
+  cancel (&("i") # Int |-> i_after);
+  fold_arch;
+  eapply installed_row_focus_merge_full_first; lia.
+
+Ltac cdcl_pose_bcp_advance :=
+  match goal with
+  | Hcoh : coherent_snapshot ?F ?n ?live ?original_count ?snap,
+    Hassign : assigns_one
+      (cdcl_view_of_snapshot ?n ?snap ?ranks ?logical_dl)
+      (cdcl_view_of_snapshot ?n ?new_snap ?ranks1 ?logical_dl)
+      ?bcpvar ?pol ?logical_dl ?unitcl,
+    Hno_conflict : no_conflict (cdcl_view_of_snapshot ?n ?snap ?ranks ?logical_dl),
+    Hmixed : mixed_clause_summaries
+      (assignment (cdcl_view_of_snapshot ?n ?snap ?ranks ?logical_dl))
+      (assignment (cdcl_view_of_snapshot ?n ?new_snap ?ranks1 ?logical_dl))
+      (installed_clauses (cdcl_view_of_snapshot ?n ?snap ?ranks ?logical_dl))
+      ?cur_states ?cur_true ?cur_unassigned ?live ?cap ?i (Some ?unitcl),
+    Hne : ?i <> ?unitcl,
+    Hunit : Znth ?bcpvar (Znth ?unitcl (snap_rows ?snap) (@nil Z)) 0 = ?unit_cell,
+    Hvar : literal_var_count ?bcpvar
+      (dense_decode (Znth ?i (snap_rows ?snap) (@nil Z))) = 1,
+    Htrue : literal_true_at_count ?bcpvar ?pol
+      (dense_decode (Znth ?i (snap_rows ?snap) (@nil Z))) = ?true_cell
+    |- _ =>
+      let Hadvance := fresh "Hadvance" in
+      let Hnext := fresh "Hnext" in
+      pose proof (bcp_advance_satisfied_dense__bcp_scan_invariant
+        F n live original_count snap ranks logical_dl
+        (cdcl_view_of_snapshot n new_snap ranks1 logical_dl)
+        bcpvar pol logical_dl unitcl cur_states cur_true cur_unassigned
+        cap i unitcl true_cell
+        Hcoh Hassign Hno_conflict Hmixed
+        ltac:(split; lia) ltac:(split; lia) ltac:(split; lia) Hne
+        Hunit Hvar Htrue
+        ltac:(first
+          [ left; lia
+          | right; split; [lia|];
+            match goal with
+            | Hcur : ?current_state = Znth i cur_states 0,
+              Hzero : ?current_state = 0 |- _ =>
+                rewrite <- Hcur; exact Hzero
+            | Hcur : Znth i cur_states 0 = ?current_state,
+              Hzero : ?current_state = 0 |- _ =>
+                rewrite Hcur; exact Hzero
+            end ]))
+        as [Hadvance Hnext]
+  end.
+
+Ltac cdcl_solve_bcp_conflict_prefix :=
+  repeat match goal with
+  | x := replace_Znth _ _ _ |- _ => unfold x
+  end;
+  match goal with
+  | Hmixed : mixed_clause_summaries _ _ _ ?cur_states _ _ _ _ ?i _,
+    Hprefix : bcp_conflict_prefix ?conflict ?i ?cur_states
+    |- bcp_conflict_prefix ?conflict (?i + 1) (replace_Znth ?i 0 ?cur_states) =>
+      pose proof Hmixed as Hlens;
+      unfold mixed_clause_summaries in Hlens;
+      destruct Hlens as [_ [Hstates _]];
+      eapply cdcl_bcp_conflict_prefix_step_clear;
+        [ exact Hstates | lia | exact Hprefix ]
+  end.
+
+Ltac cdcl_solve_bcp_scan_step :=
+  repeat match goal with
+  | x := replace_Znth _ _ _ |- _ => unfold x
+  end;
+  first [ assumption |
+  match goal with
+  | Hclear : ?conflict = -1 -> forall k, 0 <= k /\ k < ?i -> Znth k ?cur_states 0 <> 1,
+    Hconf : ?conflict = -1
+    |- Znth (?i + 1) (replace_Znth ?i ?new_state ?cur_states) 0 <> 1 =>
+      rewrite Znth_replace_Znth_Diff by lia;
+      apply (Hclear Hconf (i + 1)); lia
+  end |
+  match goal with
+  | Hmixed : mixed_clause_summaries _ _ _ ?cur_states _ _ _ _ ?i _,
+    Hconf_ne : ?conflict <> -1,
+    Hprefix : bcp_conflict_prefix ?conflict ?i ?cur_states |-
+      bcp_conflict_prefix ?conflict' (?j + 1) (replace_Znth ?j 1 ?cur_states) =>
+      constr_eq conflict conflict';
+      constr_eq i j;
+      pose proof Hmixed as Hlens;
+      unfold mixed_clause_summaries in Hlens;
+      destruct Hlens as [_ [Hstates _]];
+      eapply cdcl_bcp_conflict_prefix_step_keep_found;
+        [ exact Hstates | lia | exact Hconf_ne | exact Hprefix ]
+  | Hmixed : mixed_clause_summaries _ _ _ ?cur_states _ _ _ _ ?i _ |- 
+      bcp_conflict_prefix ?j (?j + 1) (replace_Znth ?j 1 ?cur_states) =>
+      constr_eq i j;
+      pose proof Hmixed as Hlens;
+      unfold mixed_clause_summaries in Hlens;
+      destruct Hlens as [_ [Hstates _]];
+      eapply cdcl_bcp_conflict_prefix_step_found;
+        [ exact Hstates | lia ]
+  | |- bcp_conflict_prefix _ _ _ =>
+      cdcl_solve_bcp_conflict_prefix
+  | |- mixed_clause_summaries _ _ _ _ _ _ _ _ _ _ =>
+      cdcl_pose_bcp_advance;
+      match goal with Hadvance : mixed_clause_summaries _ _ _ _ _ _ _ _ _ _ |- _ =>
+        exact Hadvance
+      end
+  | |- Znth (_ + 1) _ 0 <> 1 =>
+      cdcl_pose_bcp_advance;
+      match goal with Hnext : Znth (_ + 1) _ 0 <> 1 |- _ =>
+        exact Hnext
+      end
+  | |- _ => cdcl_solve_bcp_conflict_prefix
+  end ].
+
 (* Collapse of the false-outcome scan-step proofs 10_32/10_35/10_38/10_41.
    [bval] = assigned polarity, [new_state] = clause state stored at i_3. *)
 
@@ -263,19 +891,19 @@ Ltac solve_bcp_scan_step_false bval new_state i_3 cur_unassigned_2 cur_true_2 s_
     cur_true_2 s_cl_data_5 s_v_data_5 b_2 value_cell_2 new_snap_2 ranks1_2
     (replace_Znth i_3 new_state cur_states_2) (i_3 + 1);
   unfold bcp_clause_scan, bcp_ready;
-  asrt_simpl_pure; sepcon_assoc_change;
-  andp_cancel; try simpl_entail; (* retained inside the multi-goal helper *)
+  cbn [poly_store poly_undef_store]; asrt_simpl_pure;
+  cdcl_split_spatial_pures;
   [ derive_bcp_advance_false bval new_state b_2 value_cell_2 new_snap_2 snap bcpvar logical_dl unitcl i_3 current_state cur_states_2 F n live original_count ranks ranks1_2 cur_true_2 cur_unassigned_2 cap;
     try rewrite IntArray.seg_shape_empty;
     let Hmerge := fresh "Hmerge_rt" in
     pose proof (installed_row_focus_merge
       row_table live i_3 row_ptr (snap_rows snap) ltac:(lia)) as Hmerge;
     unfold installed_row_focus_rep in Hmerge;
-    unfold StorePtrAsElement.storeA in Hmerge;
+    fold_arch;
     sep_apply Hmerge;
     unfold installed_rows_capacity_rep;
     cancel (PtrArray.undef_seg row_table live cap);
-    cdcl_entailer
+    try simpl_entail
   | derive_bcp_advance_false bval new_state b_2 value_cell_2 new_snap_2 snap bcpvar logical_dl unitcl i_3 current_state cur_states_2 F n live original_count ranks ranks1_2 cur_true_2 cur_unassigned_2 cap; cdcl_pack_bcp_advance
   | derive_bcp_advance_false bval new_state b_2 value_cell_2 new_snap_2 snap bcpvar logical_dl unitcl i_3 current_state cur_states_2 F n live original_count ranks ranks1_2 cur_true_2 cur_unassigned_2 cap; exact Hnext
   | match goal with Hmix_conj : _ /\ _ /\ mixed_clause_summaries _ _ _ _ _ _ _ _ _ _ |- _ =>
@@ -352,19 +980,19 @@ Ltac solve_bcp_scan_step_same bval cur_unassigned_2 cur_true_2 s_cl_data_5 s_v_d
   Exists cur_unassigned_2 cur_true_2 s_cl_data_5 s_v_data_5 b_2
     value_cell_2 new_snap_2 ranks1_2 cur_states_2 (i_3 + 1);
   unfold bcp_clause_scan, bcp_ready;
-  asrt_simpl_pure; sepcon_assoc_change;
-  andp_cancel; try simpl_entail; (* retained inside the multi-goal helper *)
+  cbn [poly_store poly_undef_store]; asrt_simpl_pure;
+  cdcl_split_spatial_pures;
   [ derive_bcp_advance_same bval b_2 value_cell_2 new_snap_2 snap bcpvar logical_dl unitcl i_3 cur_states_2 F n live original_count ranks ranks1_2 cur_true_2 cur_unassigned_2 cap;
     try rewrite IntArray.seg_shape_empty;
     let Hmerge := fresh "Hmerge_rt" in
     pose proof (installed_row_focus_merge
       row_table live i_3 row_ptr (snap_rows snap) ltac:(lia)) as Hmerge;
     unfold installed_row_focus_rep in Hmerge;
-    unfold StorePtrAsElement.storeA in Hmerge;
+    fold_arch;
     sep_apply Hmerge;
     unfold installed_rows_capacity_rep;
     cancel (PtrArray.undef_seg row_table live cap);
-    cdcl_entailer
+    try simpl_entail
   | derive_bcp_advance_same bval b_2 value_cell_2 new_snap_2 snap bcpvar logical_dl unitcl i_3 cur_states_2 F n live original_count ranks ranks1_2 cur_true_2 cur_unassigned_2 cap; cdcl_pack_bcp_advance
   | derive_bcp_advance_same bval b_2 value_cell_2 new_snap_2 snap bcpvar logical_dl unitcl i_3 cur_states_2 F n live original_count ranks ranks1_2 cur_true_2 cur_unassigned_2 cap; exact Hnext
   | match goal with
@@ -529,10 +1157,10 @@ Ltac solve_bcp_scan_row_bounds_publish i snap n b_2 new_snap_2 ranks1_2 cur_stat
   | Hs : bcp_clause_scan _ _ _ _ _ _ _ _ _ _ _ _ _ _ |- _ =>
       unfold bcp_clause_scan in Hs
   end;
-  cdcl_entailer;
+  cdcl_split_spatial_pures;
   [ rewrite (Znth_indep (snap_rows snap) i __default__List_Z (@nil Z)) by exact Hrow_bound;
     try rewrite (IntArray.seg_shape_empty values n);
-    cdcl_entailer
+    try simpl_entail
   | match goal with
     | Hfact : snap_values new_snap_2 = replace_Znth bcpvar ?vc (snap_values snap),
       Hrw : ?vc = _ |- _ => rewrite <- Hrw; exact Hfact
@@ -568,7 +1196,9 @@ Ltac solve_bcp_unit_unassigned_zero unitcl F n live original_count snap i :=
       (snap_unassigned snap)) 0 = 0)
     by (rewrite Znth_replace_Znth_Same; [lia|]; rewrite Hunassigned_len; lia);
   Exists i;
-  cdcl_entailer.
+  split_pure_spatial;
+  [ cancel
+  | split_pures; dump_pre_spatial; try lia; try assumption ].
 (* Copy backtrack_inner out of the context and split it into its five
    components (target, index range, cleared prefix, clear witness, mixed
    summaries).  Copies rather than destructs in place so the original
@@ -601,44 +1231,74 @@ Ltac get_values_len snap :=
 Ltac backtrack_advance_epilogue current_ranks_2 after_ranks_2 after_snap_2 current_snap_2 row_ptr j row_table live :=
   Exists current_snap_2 current_ranks_2 after_snap_2 after_ranks_2;
   unfold installed_rows_capacity_rep;
-  change (IntArray.full row_ptr
-    (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))
-    (Znth j (snap_rows current_snap_2) (@nil Z))) with
-    (IntPtrArray2.ElemArray.full row_ptr
-      (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))
-      (Znth j (snap_rows current_snap_2) (@nil Z)));
-  assert (Hfocus_merge :
-      IntPtrArray2.ElemArray.full row_ptr
+  fold_arch;
+  unfold backtrack_inner;
+  cdcl_split_spatial_pures;
+  try match goal with
+  | |-
+      IntArray.full row_ptr
         (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))
         (Znth j (snap_rows current_snap_2) (@nil Z)) **
-      IntPtrArray2.missing_i row_table live j row_ptr
+      (IntPtrArray2.missing_i row_table live j row_ptr
         (snap_rows current_snap_2) **
-      StorePtrAsElement.storeA row_table j row_ptr |--
-      IntPtrArray2.full row_table live (snap_rows current_snap_2));
-  [ sep_apply (IntPtrArray2.missing_i_merge_to_full
-      row_table j live row_ptr (snap_rows current_snap_2)
-      (Znth j (snap_rows current_snap_2) (@nil Z)) ltac:(lia));
-    rewrite replace_Znth_Znth; cancel
-  | sep_apply Hfocus_merge; unfold backtrack_inner; cdcl_entailer ].
+       (row_table + j * ptr_size_Z) # Ptr |-> row_ptr)
+      |-- IntPtrArray2.full row_table live
+            (snap_rows current_snap_2) =>
+      apply
+        (installed_row_focus_merge_full_first
+           row_table live j row_ptr (snap_rows current_snap_2)
+           ltac:(lia))
+  | |-
+      IntArray.full row_ptr
+        (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))
+        (Znth j (snap_rows current_snap_2) (@nil Z)) **
+      (IntPtrArray2.missing_i row_table live j row_ptr
+        (snap_rows current_snap_2) **
+       (((row_table + j * ptr_size_Z) # Ptr |-> row_ptr) ** ?Q))
+      |-- IntPtrArray2.full row_table live
+            (snap_rows current_snap_2) ** ?Q =>
+      apply
+        (@installed_row_focus_merge_full_first_with_tail
+           row_table live j row_ptr (snap_rows current_snap_2) Q
+           ltac:(lia))
+  end;
+  try solve [reflexivity | assumption | lia].
 
 
 (* Merge a focused row pointer back into the full row table (backtrack side).
    Same IntArray/IntPtrArray2 element reconciliation as the epilogue, but
    used where only the merge is wanted, not the witness supply. *)
 Ltac backtrack_row_merge row_table j live row_ptr current_snap_2 :=
-  pose proof (IntPtrArray2.missing_i_merge_to_full
-    row_table j live row_ptr (snap_rows current_snap_2)
-    (Znth j (snap_rows current_snap_2) (@nil Z))) as Hmerge_b;
-  unfold StorePtrAsElement.storeA in Hmerge_b;
-  change (IntPtrArray2.ElemArray.full row_ptr
-    (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))
-    (Znth j (snap_rows current_snap_2) (@nil Z))) with
-    (IntArray.full row_ptr
-      (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))
-      (Znth j (snap_rows current_snap_2) (@nil Z))) in Hmerge_b;
-  sep_apply Hmerge_b; try lia;
-  rewrite replace_Znth_Znth by lia;
+  fold_arch;
   unfold installed_rows_capacity_rep;
+  match goal with
+  | |-
+      IntArray.full row_ptr
+        (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))
+        (Znth j (snap_rows current_snap_2) (@nil Z)) **
+      (IntPtrArray2.missing_i row_table live j row_ptr
+        (snap_rows current_snap_2) **
+       (row_table + j * ptr_size_Z) # Ptr |-> row_ptr)
+      |-- IntPtrArray2.full row_table live
+            (snap_rows current_snap_2) =>
+      apply
+        (installed_row_focus_merge_full_first
+           row_table live j row_ptr (snap_rows current_snap_2)
+           ltac:(lia))
+  | |-
+      IntArray.full row_ptr
+        (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))
+        (Znth j (snap_rows current_snap_2) (@nil Z)) **
+      (IntPtrArray2.missing_i row_table live j row_ptr
+        (snap_rows current_snap_2) **
+       (((row_table + j * ptr_size_Z) # Ptr |-> row_ptr) ** ?Q))
+      |-- IntPtrArray2.full row_table live
+            (snap_rows current_snap_2) ** ?Q =>
+      apply
+        (@installed_row_focus_merge_full_first_with_tail
+           row_table live j row_ptr (snap_rows current_snap_2) Q
+           ltac:(lia))
+  end;
   cancel.
 
 
@@ -736,23 +1396,19 @@ Ltac backtrack_state_zero_absurd bpol assign_lemma inj Hmix n current_snap_2 cur
 
 (* Spatial epilogue shared by the backtrack_finish_decide_bounds advance cases
    (4_20/4_22): re-merge the focused row j back into the full row table. *)
-Ltac backtrack_finish_spatial row_table live j row_ptr current_snap_2 :=
+Ltac backtrack_finish_spatial row_table live cap j row_ptr current_snap_2 :=
   unfold installed_rows_capacity_rep;
-  pose proof (installed_row_focus_merge row_table live j row_ptr
-    (snap_rows current_snap_2) ltac:(lia)) as Hmerge;
-  unfold installed_row_focus_rep in Hmerge;
-  assert (Hmerge_ordered :
-    IntArray.full row_ptr
-      (Zlength (Znth j (snap_rows current_snap_2) (@nil Z)))
-      (Znth j (snap_rows current_snap_2) (@nil Z)) **
-    IntPtrArray2.missing_i row_table live j row_ptr
-      (snap_rows current_snap_2) **
-    StorePtrAsElement.storeA row_table j row_ptr |--
-    IntPtrArray2.full row_table live (snap_rows current_snap_2))
-    by (sep_apply Hmerge; cdcl_entailer);
-  unfold StorePtrAsElement.storeA in Hmerge_ordered;
-  sep_apply Hmerge_ordered;
-  cdcl_entailer.
+  fold_arch;
+  cdcl_split_spatial_pures;
+  try solve
+    [ apply
+        (@installed_row_focus_merge_full_first_with_tail
+           row_table live j row_ptr (snap_rows current_snap_2)
+           (PtrArray.undef_seg row_table live cap)
+           ltac:(lia))
+    | reflexivity
+    | assumption
+    | lia ].
 
 
 (* Extract the pre-clear summary at clause j from the mixed-summaries fact

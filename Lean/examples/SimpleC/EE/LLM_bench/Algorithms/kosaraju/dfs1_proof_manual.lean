@@ -11,6 +11,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SumLib Kosaraju SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic MonadLib MonadLib.MonadErr
@@ -277,6 +279,7 @@ theorem proof_of_dfs1_partial_solve_wit_6_pure : SimpleC.EE.LLM_bench.Algorithms
   unfold SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_goal.dfs1_partial_solve_wit_6_pure
   left
   intro g radj_col_l radj_row_l vis1_l fin_l timer_v X u n radj_col radj_row vis1 fin timer_p vis1_m fin_m timer_m i lo hi v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full vis1 n vis1_m)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "u" ) )) # Int |-> (u))
@@ -298,51 +301,6 @@ theorem proof_of_dfs1_partial_solve_wit_6_pure : SimpleC.EE.LLM_bench.Algorithms
   subst v
   have hv:adj_vvalid g (Znth i radj_col_l 0) := ⟨PreH27,by omega⟩
   have hs := dfs1_cursor_unvisited hv (by omega) PreH1 PreH8
-  entailer!
-
-theorem proof_of_dfs1_low_level_spec_entail_bind_spec : SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_goal.dfs1_low_level_spec_entail_bind_spec := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_goal.dfs1_low_level_spec_entail_bind_spec
-  intro B g radj_col_l radj_row_l vis1_l fin_l timer_v X f u n radj_col radj_row vis1 fin timer_p
-  pureIntros
-  have hs:safeExec (pre_dfs1_sequence g radj_col_l radj_row_l vis1_l fin_l timer_v)
-      (MonadErr.bind (dfs_finish g u) f) X := by assumption
-  obtain ⟨X',hstart,hrest⟩ := safeExec_bind (dfs_finish g u) f _ X hs
-  refine Automation.exp_right_rule (CRules := SacContext.rules) g ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) radj_col_l ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) radj_row_l ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) vis1_l ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) fin_l ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) timer_v ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) X' ?_
-  entailer!
-  apply Automation.apply_sepcon_adjoint_rule
-  Intros vis' fin' clock'
-  pureIntros
-  have hr:safeExec (pre_dfs1_sequence g radj_col_l radj_row_l vis' fin' clock') (MonadErr.ret ()) X' := by assumption
-  have hend := hrest _ () hr
-  refine Automation.exp_right_rule (CRules := SacContext.rules) vis' ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) fin' ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) clock' ?_
-  entailer!
-
-theorem proof_of_dfs1_low_level_spec_entail_high_level_spec : SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_goal.dfs1_low_level_spec_entail_high_level_spec := by
-  unfold SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_goal.dfs1_low_level_spec_entail_high_level_spec
-  intro g radj_col_l radj_row_l vis1_l fin_l timer_v X u n radj_col radj_row vis1 fin timer_p
-  pureIntros
-  refine Automation.exp_right_rule (CRules := SacContext.rules) g ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) radj_col_l ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) radj_row_l ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) vis1_l ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) fin_l ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) timer_v ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) X ?_
-  entailer!
-  apply Automation.apply_sepcon_adjoint_rule
-  Intros vis' fin' clock'
-  pureIntros
-  refine Automation.exp_right_rule (CRules := SacContext.rules) vis' ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) fin' ?_
-  refine Automation.exp_right_rule (CRules := SacContext.rules) clock' ?_
   entailer!
 
 end SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_proof_manual

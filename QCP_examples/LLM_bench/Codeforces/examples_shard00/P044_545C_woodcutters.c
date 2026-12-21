@@ -6,7 +6,7 @@
 // #include <stdlib.h>
 
 /* QCP_INSERT_BEGIN:P044_545C_woodcutters.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Pre : list (Z*Z) -> Prop)
@@ -15,7 +15,7 @@
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_lib */
 /* QCP_INSERT_END:P044_545C_woodcutters.support */
-/*@ Extern Coq
+/*@ Extern
       (PrefixFellingState : list (Z*Z) -> Z -> Z -> Z -> Prop)
 */
 static int solver(const long long *x, const long long *h,

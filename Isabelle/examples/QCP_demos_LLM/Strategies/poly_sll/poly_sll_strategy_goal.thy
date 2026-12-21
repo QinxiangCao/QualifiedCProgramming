@@ -1,16 +1,20 @@
 theory poly_sll_strategy_goal
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "poly_sll_lib"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "poly_sll_lib" "poly_sll_c_program"
 begin
 
 named_theorems poly_sll_strategy_goal_vc_proofs "Primary VC proofs"
 
-locale poly_sll_strategy_goal_Operations = QCP32BE_Operations 
+locale poly_sll_strategy_goal_Operations = QCP32BE_Operations  + CEnv poly_sll_c_program.ProgramCEnv
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> poly_sll_c_program.ProgramCEnv"
+
+local_setup \<open>Printer_External_Syntax.bind [("StructPredlist", "(poly_sll_def_h_program.StructPredlist poly_sll_c_program.ProgramCEnv)"), ("UndefStructPredlist", "(poly_sll_def_h_program.UndefStructPredlist poly_sll_c_program.ProgramCEnv)"), ("StructPaddinglist", "poly_sll_def_h_program.StructPaddinglist"), ("zero_record_list", "poly_sll_def_h_program.zero_record_list"), ("make_record_list", "poly_sll_def_h_program.make_record_list"), ("list_data", "poly_sll_def_h_program.list_data"), ("list_next", "poly_sll_def_h_program.list_next")]\<close>
 
 abbreviation poly_sll_strategy1 :: "'spoly_x5f_sll_x5f_strategy1_sA itself => bool" where
   "poly_sll_strategy1 TYPE('spoly_x5f_sll_x5f_strategy1_sA) \<equiv>
@@ -133,9 +137,9 @@ abbreviation poly_sll_strategy10 :: "'spoly_x5f_sll_x5f_strategy10_sA itself => 
       ((EX sy::int.
       (EX sh::int.
       (TT && (emp **
-        ((poly_store FET_ptr (&(sp # ''list'' ->ₛ ''data'')) (sh))) **
+        ((poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sh))) **
         ((sstoreA (sh) (sx))) **
-        ((poly_store FET_ptr (&(sp # ''list'' ->ₛ ''next'')) (sy))) **
+        ((poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''next'')) (sy))) **
         ((sll (sstoreA) (sy) (sl))))) **
       ((TT && (emp)) -*
       (TT && (emp))))))))"
@@ -153,9 +157,9 @@ abbreviation poly_sll_strategy11 :: "'spoly_x5f_sll_x5f_strategy11_sA itself => 
       (ALL sy::int.
       (TT &&
         (\<lceil>(sp \<noteq> 0)\<rceil>\<^sub>p) && (emp **
-        ((poly_store FET_ptr (&(sp # ''list'' ->ₛ ''data'')) (sh))) **
+        ((poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sh))) **
         ((sstoreA (sh) (sx))) **
-        ((poly_store FET_ptr (&(sp # ''list'' ->ₛ ''next'')) (sy))) **
+        ((poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''next'')) (sy))) **
         ((sll (sstoreA) (sy) (sl))))) -*
       (TT && (emp **
         ((sll (sstoreA) (sp) (((#) (sx) (sl) :: ('spoly_x5f_sll_x5f_strategy11_sA list))))))))))))))))"

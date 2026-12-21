@@ -5,6 +5,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -26,8 +28,7 @@ private theorem sum_cell_int_range (n : Int) (table : List Int) (row col : Int)
   exact StackCellBound_int_range__cell_dp row col _ (by omega) (by omega) hb
 
 -- Previously proved auxiliary statements retained for proof audits.
-private noncomputable abbrev intArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 private theorem prefix_bounds (n : Int) (table : List Int) (written : Int)
     (hp : StackTablePrefix n table written) :
     ∀ r c, ((((0 ≤ r ∧ r ≤ n) ∧ 0 ≤ c) ∧ c ≤ n) ∧ (r*(n+1)+c < written)) →
@@ -117,6 +118,7 @@ theorem proof_of_solve_entail_wit_1 : solve_entail_wit_1 := by
   have hbounds := prefix_bounds n [] 0 hp
   Exists ([] : List Int)
   simp only [Int.zero_mul]
+  letI : CEnv := catalan_numbers_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.undef_full_to_undef_seg (&("f")) 64)
   sep_apply (intArray.undef_seg_split_to_undef_seg (&("f")) 0 ((n+1)*(n+1)) 64 hsize)
   sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
@@ -362,8 +364,8 @@ theorem proof_of_solve_entail_wit_7 : solve_entail_wit_7 := by
     apply StackCompletionCount_zero_to_StackSequenceCount
     simpa only [StackCellIndex, Int.add_zero] using hcorrect (by omega)
   Exists table
-  sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (intArray.undef_seg_empty (&("f")) ((n+1)*(n+1)))).1)
+  letI : CEnv := catalan_numbers_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
+  sep_apply (intArray.undef_seg_empty (&("f")) ((n+1)*(n+1))).1
   sep_apply (intArray.seg_to_full (&("f")) 0 ((n+1)*(n+1)) table)
   simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
   split_pure_spatial
@@ -379,12 +381,12 @@ theorem proof_of_solve_entail_wit_8 : solve_entail_wit_8 := by
     constructor
     · exact Int.mul_nonneg (by omega) (by omega)
     · nlinarith
+  letI : CEnv := catalan_numbers_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (intArray.full_to_undef_full (&("f")) ((n+1)*(n+1)) table)
     sep_apply (intArray.undef_full_to_undef_seg (&("f")) ((n+1)*(n+1)))
-    sep_apply (intArray.undef_seg_merge_to_undef_full (&("f")) 0 ((n+1)*(n+1)) 64 hsize)
-    simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
-    exact naive_C_Rules.toContext.derivable1_refl _
+    simpa only [Int.zero_mul, Int.add_zero, Int.sub_zero] using
+      intArray.undef_seg_merge_to_undef_full (&("f")) 0 ((n+1)*(n+1)) 64 hsize
   · dump_pre_spatial
     simpa only [he, Int.add_zero] using hc
 

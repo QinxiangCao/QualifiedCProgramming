@@ -7,7 +7,7 @@
 #include "verification_list.h"
 /*@ Import Coq Require Import SimpleC.EE.stdlib.glibc.strlen_word_lib */
 /*@ Import Coq Import StrlenLittleEndian strlen_word_lib */
-/*@ Extern Coq
+/*@ Extern
  (sl_addr : Z -> Z)
  (ObjectString::store_string : Z -> Z -> list Z -> Assertion)
  (ObjectString::store_string_exact : Z -> list Z -> Assertion)

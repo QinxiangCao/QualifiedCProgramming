@@ -1,7 +1,7 @@
 #ifndef ARRAY2_EXT_DEF_H
 #define ARRAY2_EXT_DEF_H
 
-/*@ Extern Coq (IntArray2::full : Z -> Z -> Z -> list (list Z) -> Assertion)
+/*@ Extern (IntArray2::full : Z -> Z -> Z -> list (list Z) -> Assertion)
                (IntArray2::missing_i : Z -> Z -> Z -> Z -> Z -> list (list Z) -> Assertion)
                (IntArray2::mixed_full : Z -> Z -> Z -> list (list (option Z)) -> Assertion)
                (IntArray2::mixed_missing_i : Z -> Z -> Z -> Z -> Z -> list (list (option Z)) -> Assertion)
@@ -47,7 +47,7 @@
 /*@ Printing Lean Name Array2::replace_row := SimpleC.EE.LLM_bench.Codeforces.Array2.replace_row */
 
 
-/*@ include strategies "array2.strategies" */
+/*@ include strategies "../../verification/array2.strategies" */
 /*@ include strategies "array2_char.strategies" */
 /*@ include strategies "array2_ext.strategies" */
 

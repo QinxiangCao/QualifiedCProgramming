@@ -25,13 +25,24 @@ struct
         raise Ast.AST ("Use the native parenthesized path",ts)
       | [t] => t | ts => raise Ast.AST ("SimpleC grouping arity",ts))];
 
-  fun sizeof ctxt ty =
-    let val operation = Syntax.read_term ctxt "sizeof_front_end_type"
-    in
-      if fastype_of operation = @{typ "front_end_type \<Rightarrow> int"}
-      then operation $ ty
-      else error "SimpleC sizeof notation requires an active c_layout_operations_Internal instance"
+  (* A same-typed free function is not a program environment. Resolve the
+     locale abbreviation, then insist on the actual derived operation. *)
+  fun env_operation ctxt name constant expected =
+    let val operation = (case CNotation_Environment.get ctxt of
+          SOME env => Const (constant, @{typ c_env} --> expected) $ env
+        | NONE => Syntax.read_term ctxt name)
+    in case strip_comb operation of
+      (Const (actual,_),[env]) =>
+        if actual = constant andalso fastype_of env = @{typ c_env}
+          andalso fastype_of operation = expected
+        then operation
+        else error ("SimpleC " ^ name ^ " requires an interpreted CEnv environment")
+    | _ => error ("SimpleC " ^ name ^ " requires an interpreted CEnv environment")
     end;
+
+  fun sizeof ctxt ty =
+    env_operation ctxt "sizeof_front_end_type" @{const_name sizeof_front_end_type_with_env}
+      @{typ "front_end_type \<Rightarrow> int"} $ ty;
 
   fun fixed ty ctxt [] = sizeof ctxt ty
     | fixed _ _ ts = raise TERM ("SimpleC fixed sizeof arity", ts);
@@ -55,11 +66,8 @@ struct
         let val lvalue = Syntax.const @{const_name surface_lvalue} $ x;
             val expression = @{term RE_addr_of} $ lvalue
         in if not evaluated then expression else
-          let val operation = Syntax.read_term ctxt "eval_addr_expr"
-          in if fastype_of operation = @{typ "rvalue_expr \<Rightarrow> int"}
-             then operation $ expression
-             else error "SimpleC address notation requires an eval_addr_expr instance"
-          end
+          env_operation ctxt "eval_addr_expr" @{const_name eval_addr_expr_with_env}
+            @{typ "rvalue_expr \<Rightarrow> addr"} $ expression
         end
     | address _ _ ts = raise TERM ("SimpleC address syntax arity",ts);
   fun tag ty _ [x] = @{term RE_const} $ x $ ty
@@ -80,6 +88,8 @@ struct
                            ("_qcp_c_rtag_" ^ name,tag ty)]) primitive_types @
     [("_qcp_c_ltag_struct",named_tag @{term FET_struct}),
      ("_qcp_c_rtag_struct",named_tag @{term FET_struct}),
+     ("_qcp_c_ltag_union",named_tag @{term FET_union}),
+     ("_qcp_c_rtag_union",named_tag @{term FET_union}),
      ("_qcp_c_ltag_alias",named_tag @{term FET_alias}),
      ("_qcp_c_rtag_alias",named_tag @{term FET_alias})];
 

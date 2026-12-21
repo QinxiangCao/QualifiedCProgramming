@@ -15,6 +15,9 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 open AUXLib SumLib CF09P080 SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
@@ -38,6 +41,7 @@ theorem proof_of_sort_people_safety_wit_1 : SimpleC.EE.LLM_bench.Codeforces.exam
   left
   intro audience_values order_values audience order n PreH1 PreH2 PreH3 PreH4
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "root" ) )) # Int |->_)
   ** ((( &( "audience" ) )) # Ptr |-> (audience))
   ** ((( &( "order" ) )) # Ptr |-> (order))
@@ -162,6 +166,7 @@ theorem proof_of_sort_people_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.exam
   left
   intro audience_values order_values audience order n audience_now order_now hi PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full order n ((@replace_Znth Int) (hi) ((Znth (0 : Int) order_now (0 : Int))) (((@replace_Znth Int) ((0 : Int)) ((Znth hi order_now (0 : Int))) (order_now)))))
   ** ((( &( "q" ) )) # Int |-> ((Znth (0 : Int) order_now (0 : Int))))
   ** (naive_C_Rules.Int64Array.full audience n ((@replace_Znth Int) (hi) ((Znth (0 : Int) audience_now (0 : Int))) (((@replace_Znth Int) ((0 : Int)) ((Znth hi audience_now (0 : Int))) (audience_now)))))
@@ -254,6 +259,7 @@ theorem proof_of_sort_people_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Cod
   left
   intro audience_values order_values audience order n audience_now order_now root PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "audience" ) )) # Ptr |-> (audience))
   ** ((( &( "order" ) )) # Ptr |-> (order))
   ** ((( &( "n" ) )) # Int |-> (n))

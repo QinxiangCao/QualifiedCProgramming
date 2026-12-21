@@ -1,28 +1,9 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human Require Import chars_c_program.
+From SimpleC.EE.QCP_demos_human Require Import chars_c_program_spec.
+Import chars_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
-Local Open Scope sac.
-
-Module Specs.
-Module chars_initialize.
-Definition default : naive_C_Rules.Spec ([ * i8; i32; i8], void)%ctype :=
-  fun F =>
-HoareFun ([ * i8; i32; i8], void)%ctype
-  (fun '((_ as a), ((_ as n), (_ as m))) =>
-  (“ (0 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  (CharArray.undef_full a n )))
-  (fun '((_ as a), ((_ as n), (_ as m))) (_ : unit) =>
-  ((CharArray.full a n ((@repeat_Z Z) (m) (n)) )))
-  F.
-End chars_initialize.
-End Specs.
-
-Module FnPtrSpec.
-Module chars_initialize.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "chars_initialize" ) ) Specs.chars_initialize.default.
-End chars_initialize.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function chars_initialize -----*)
 

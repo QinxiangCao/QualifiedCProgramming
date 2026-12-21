@@ -1,35 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication Require Import matrix_chain_multiplication_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication Require Import matrix_chain_multiplication_c_program_spec.
+Import matrix_chain_multiplication_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.matrix_chain_multiplication.matrix_chain_multiplication_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module matrixChainMinCost.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (dimensions_l: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as dimensions), (_ as matrix_count)) =>
-  (“ (1 <= matrix_count) ”
-  &&  “ (matrix_count <= 8) ”
-  &&  “ (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 )) ”
-  &&  “ (((@Zlength Z) (dimensions_l)) = (matrix_count + 1 )) ”
-  &&  “ ((@Forall Z) (Z.le (1)) dimensions_l ) ”
-  &&  “ ((@Forall Z) (Z.ge (100)) dimensions_l ) ”
-  &&  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )))
-  (fun '((_ as dimensions), (_ as matrix_count)) retval =>
-  (“ (MatrixChainOptimalCost dimensions_l matrix_count retval ) ”
-  &&  (IntArray.full dimensions (matrix_count + 1 ) dimensions_l )))
-  F.
-End matrixChainMinCost.
-End Specs.
-
-Module FnPtrSpec.
-Module matrixChainMinCost.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "matrixChainMinCost" ) ) Specs.matrixChainMinCost.default.
-End matrixChainMinCost.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function matrixChainMinCost -----*)
 

@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P049_1946C_tree_cutting_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P049_1946C_tree_cutting_c_program.
+#[local] Existing Instance P049_1946C_tree_cutting_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P049_1946C_tree_cutting_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.
@@ -990,15 +992,16 @@ Proof.
       (IntArray.undef_seg_to_mixed_seg retval 1 nv).
     sep_apply_l_atomic
       (IntArray.mixed_full_to_undef_full retval_3 nv cells).
-    rewrite (IntArray.mixed_full_unfold retval nv
+    pose proof (IntArray.mixed_seg_to_mixed_full retval 0 nv
+      (Some (-1) :: repeat None (Z.to_nat (nv - 1)))) as Hfull.
+    rewrite Z.mul_0_l, Z.add_0_r, Z.sub_0_r in Hfull.
+    sep_apply_r_atomic Hfull.
+    rewrite (IntArray.mixed_seg_unfold retval 0 nv
       (repeat None (Z.to_nat (nv - 1))) (Some (-1))).
     rewrite (IntArray.seg_unfold retval_2 0 1 nil 0).
     IntArray.ArraySimplify.
-    repeat cancel.
-    unfold IntArray.mixedstoreA.
-    split_pure_spatial.
-    + repeat cancel.
-    + split_pures. dump_pre_spatial. lia.
+    rewrite ?Z.mul_0_l, ?Z.add_0_r.
+    LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: try lia; try assumption.
@@ -1041,9 +1044,11 @@ Proof.
         parent_p (Znth i order_data 0) nv parent_cells None
         ltac:(lia)).
     rewrite Hparent_none.
-    unfold IntArray.mixedstoreA.
+    sep_apply_l_atomic (IntArray.mixed_seg_single parent_p
+      (Znth i order_data 0) (Some parent_v)).
+    rewrite IntArray.mixed_seg_unfold, IntArray.mixed_seg_empty.
     replace (i - 0) with i by lia.
-    repeat cancel.
+    LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: try lia; try assumption.

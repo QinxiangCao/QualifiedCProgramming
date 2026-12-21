@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.sll_merge_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -25,6 +27,7 @@ theorem proof_of_split_rec_entail_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_LLM.
 
 theorem proof_of_split_rec_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goal.split_rec_return_wit_1_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.sll_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l PreH1)
   pureIntros
   subst l
@@ -36,6 +39,7 @@ theorem proof_of_split_rec_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_LLM.
 
 theorem proof_of_split_rec_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goal.split_rec_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.sll_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l PreH1)
   entailer!
 
@@ -58,6 +62,7 @@ theorem proof_of_merge_sort_entail_wit_6_split_goal_1 : SimpleC.EE.QCP_demos_LLM
 
 theorem proof_of_merge_sort_return_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goal.merge_sort_return_wit_2_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.sll_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero qv' s2 PreH1)
   pureIntros
   subst s2
@@ -65,6 +70,7 @@ theorem proof_of_merge_sort_return_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_LLM
 
 theorem proof_of_merge_sort_return_wit_2_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goal.merge_sort_return_wit_2_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.sll_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero qv' s2 PreH1)
   entailer!
 
@@ -119,6 +125,7 @@ theorem proof_of_merge_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goa
     | constructor
 
 theorem proof_of_merge_entail_wit_3_1 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goal.merge_entail_wit_3_1 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.sll_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (sllbseg_len1 t x xdata PreH3)
@@ -140,6 +147,7 @@ theorem proof_of_merge_entail_wit_3_1 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_g
   · state_abs_ret_step
 
 theorem proof_of_merge_entail_wit_3_2 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goal.merge_entail_wit_3_2 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.sll_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (sllbseg_len1 t y ydata PreH4)
@@ -161,6 +169,7 @@ theorem proof_of_merge_entail_wit_3_2 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_g
   · state_abs_ret_step
 
 theorem proof_of_merge_entail_wit_4_1 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goal.merge_entail_wit_4_1 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.sll_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (sll_zero x l1 PreH1)
@@ -179,6 +188,7 @@ theorem proof_of_merge_entail_wit_4_1 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_g
   all_goals exact PreH2
 
 theorem proof_of_merge_entail_wit_4_2 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goal.merge_entail_wit_4_2 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.sll_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (sll_zero y l2 PreH1)
@@ -244,6 +254,7 @@ theorem proof_of_merge_sort_entail_wit_3 : SimpleC.EE.QCP_demos_LLM.sll_merge_re
     | constructor
 
 theorem proof_of_merge_sort_entail_wit_4 : SimpleC.EE.QCP_demos_LLM.sll_merge_rel_goal.merge_sort_entail_wit_4 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.sll_merge_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   prop_apply (sll_not_zero' qv' s2 PreH1)

@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_lengthOfLNDS_safety_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
@@ -65,6 +68,7 @@ theorem proof_of_lengthOfLNDS_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.lon
   constructor <;> change _ ≤ _ <;> simp only[INT_MAX,INT_MIN] <;> omega
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) ,
 forall (PreH1 : ((0 : Int) <= numsSize)) (PreH2 : (numsSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = numsSize)) ,
@@ -99,6 +103,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.lon
   exact ⟨rfl,hh.2⟩
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (initialized : (List Int)) (fill : Int) ,
 forall (PreH1 : (fill < numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= fill)) (PreH6 : (fill <= numsSize)) (PreH7 : (((@Zlength Int) (initialized)) = fill)) ,
@@ -134,6 +139,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_2 : SimpleC.EE.LLM_bench.Algorithms.lon
   exact ⟨by rw[snoc_length,H7];exact rfl,hh.2⟩
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (initialized : (List Int)) (fill : Int) ,
 forall (PreH1 : (fill >= numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= fill)) (PreH6 : (fill <= numsSize)) (PreH7 : (((@Zlength Int) (initialized)) = fill)) ,
@@ -179,6 +185,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_3 : SimpleC.EE.LLM_bench.Algorithms.lon
   exact ⟨hp.1,hp.2.1,hp.2.2.1,hp.2.2.2,hh.2⟩
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) ,
 forall (PreH1 : (i < numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH11 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH12 : (LNDSOptimalLength l i len)) (PreH13 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) ,
@@ -226,6 +233,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_4 : SimpleC.EE.LLM_bench.Algorithms.lon
   exact ⟨partition_initial _ len (Znth i l 0) hl,hh.2⟩
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
@@ -276,6 +284,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_5 : SimpleC.EE.LLM_bench.Algorithms.lon
   exact ⟨hm.2,hm.1,hh.2⟩
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_6_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) (mid : Int) ,
 forall (PreH1 : ((Znth mid tails_cur (0 : Int)) <= x)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left < right)) (PreH13 : (right <= len)) (PreH14 : (left <= mid)) (PreH15 : (mid < right)) (PreH16 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH17 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (LNDSOptimalLength l i len)) (PreH19 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH20 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
@@ -324,6 +333,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_6_1 : SimpleC.EE.LLM_bench.Algorithms.l
   exact ⟨partition_left _ len x left right mid hl (by omega) H16 H20 hx,hh.2⟩
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_6_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) (mid : Int) ,
 forall (PreH1 : ((Znth mid tails_cur (0 : Int)) > x)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left < right)) (PreH13 : (right <= len)) (PreH14 : (left <= mid)) (PreH15 : (mid < right)) (PreH16 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH17 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (LNDSOptimalLength l i len)) (PreH19 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH20 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
@@ -372,6 +382,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_6_2 : SimpleC.EE.LLM_bench.Algorithms.l
   exact ⟨partition_right _ len x left right mid hl (by omega) H16 H20 hx,hh.2⟩
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right <= len)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len x left right)) ,
@@ -428,6 +439,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_7 : SimpleC.EE.LLM_bench.Algorithms.lon
   entailer!
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_8_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_old : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left = len)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_old)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= len)) (PreH13 : (right = left)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_old)) len x left left)) ,
@@ -479,6 +491,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_8_1 : SimpleC.EE.LLM_bench.Algorithms.l
   exact ⟨hp.1,hp.2.1,hp.2.2.1,hp.2.2.2.1,hp.2.2.2.2,hh.2⟩
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_8_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_old : (List Int)) (i : Int) (len : Int) (x : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left ≠ len)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_old)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (x = (Znth i l (0 : Int)))) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= len)) (PreH13 : (right = left)) (PreH14 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH15 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH16 : (LNDSOptimalLength l i len)) (PreH17 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_old)) len)) (PreH18 : (UpperBoundPartition ((@sublist Int) ((0 : Int)) (len) (tails_old)) len x left left)) ,
@@ -529,6 +542,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_8_2 : SimpleC.EE.LLM_bench.Algorithms.l
   exact ⟨hp.1,hp.2.1,hp.2.2.1,hp.2.2.2.1,hp.2.2.2.2,hh.2⟩
 
 private noncomputable def canonical_lengthOfLNDS_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (tails_cur : (List Int)) (i : Int) (len : Int) ,
 forall (PreH1 : (i >= numsSize)) (PreH2 : ((0 : Int) <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : (((@Zlength Int) (tails_cur)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= numsSize)) (PreH8 : ((0 : Int) <= len)) (PreH9 : (len <= i)) (PreH10 : (LNDTailsRepresentation ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH11 : (LNDTailsRealizability l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) (PreH12 : (LNDSOptimalLength l i len)) (PreH13 : (LNDTailsMinimality l i ((@sublist Int) ((0 : Int)) (len) (tails_cur)) len)) ,
@@ -560,6 +574,7 @@ theorem proof_of_lengthOfLNDS_entail_wit_10 : SimpleC.EE.LLM_bench.Algorithms.lo
     have he:i=Zlength l := by omega
     rw[←he]
     exact H12
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_nondecreasing_subsequence.longest_nondecreasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (naive_C_Rules.IntArray.full_to_undef_full (&("tails")) numsSize tails_cur)
   sep_apply (naive_C_Rules.IntArray.undef_full_to_undef_seg (&("tails")) numsSize)
   sep_apply (naive_C_Rules.IntArray.undef_seg_merge_to_undef_full (&("tails")) 0 numsSize 100000 ⟨by omega,by omega⟩)

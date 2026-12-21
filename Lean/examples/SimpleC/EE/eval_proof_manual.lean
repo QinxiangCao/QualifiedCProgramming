@@ -20,6 +20,8 @@ open scoped SimpleC.SL.SAC
 
 local instance eval_proof_manualSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 theorem proof_of_eval_return_wit_28 : eval_return_wit_28 := by
   pre_process
   subst_vars

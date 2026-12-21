@@ -2,7 +2,16 @@ import SimpleC.Verification.BuiltIn.int64_array_strategy_proof
 
 namespace SimpleC.Verification.BuiltIn.int64_array_strategy_goal_check
 
-def int64_array_Strategy_Correctness : SimpleC.Verification.BuiltIn.int64_array_strategy_goal.int64_array_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def int64_array_Strategy_Correctness [programVariables : CEnv] : SimpleC.Verification.BuiltIn.int64_array_strategy_goal.int64_array_Strategy_Correct (programVariables := programVariables) where
   int64_array_strategy101_correctness := SimpleC.Verification.BuiltIn.int64_array_strategy_proof.int64_array_strategy101_correctness
   int64_array_strategy102_correctness := SimpleC.Verification.BuiltIn.int64_array_strategy_proof.int64_array_strategy102_correctness
   int64_array_strategy103_correctness := SimpleC.Verification.BuiltIn.int64_array_strategy_proof.int64_array_strategy103_correctness

@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -397,8 +398,12 @@ Qed.
 
 Lemma proof_of_solver_propagate_which_implies_wit_41 : solver_propagate_which_implies_wit_41.
 Proof.
- LLM_pre_process ltac:(lia || int_auto).
- subst i. sep_apply_l_atomic (PtrArray.full_split_to_missing_i begin ii (Zlength source_words) candidate_post_memory 0 ltac:(lia)). unfold StorePtrAsElement.storeA. rewrite PreH4. msat_manual_entailer_with ltac:(lia).
+  LLM_pre_process ltac:(lia || int_auto).
+  subst i.
+  sep_apply_l_atomic (PtrArray.full_split_to_missing_i begin ii
+    (Zlength source_words) candidate_post_memory 0 ltac:(lia)).
+  rewrite PreH4.
+  split_pure_spatial; [cancel | dump_pre_spatial; reflexivity].
 Qed.
 
 

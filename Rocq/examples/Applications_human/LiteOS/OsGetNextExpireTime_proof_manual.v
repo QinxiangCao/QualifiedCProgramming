@@ -8,6 +8,8 @@ Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.tick_backup.
 Local Open Scope sac.
 
+#[local] Existing Instance OsGetNextExpireTime_c_program.ProgramCEnv.
+
 
 Lemma proof_of_OsGetNextExpireTime_return_wit_2_split_goal_1 :
     OsGetNextExpireTime_return_wit_2_split_goal_1.
@@ -63,7 +65,7 @@ Proof.
     intros.
     Exists Z.
     Exists (fun (p : addr) (swmtrID : glob_vars_and_defs.SwtmrID) =>
-   “ p = &( ((glob_vars_and_defs.g_swtmrCBArray sg) # "SWTMR_CTRL_S" + swmtrID % 5) ->ₛ "stSortList") ” &&
+   “ p = timer_sort_link sg swmtrID ” &&
    emp) l.
    unfold store_swtmr_sorted_dll.
    Intros y.
@@ -71,6 +73,7 @@ Proof.
    unfold glob_vars_and_defs.SwtmrID. unfold SwtmrID.
    cancel.
    rewrite H0.
+   simpl eval_addr_expr.
    match goal with
    | |- ?P |-- ?P ** _ => cancel P
    end.
@@ -83,7 +86,7 @@ Proof.
    Exists (&( "g_swtmrSortLink")).
    csimpl.
    split_pure_spatial.
-   - cancel.
+   - repeat rewrite eval_addr_expr_spec. cbn. cancel.
    - split_pures; dump_pre_spatial; reflexivity.
 Qed.
 
@@ -93,7 +96,7 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     intros.
     Exists Z (fun (p : addr) (taskID : glob_vars_and_defs.TaskID) =>
-   “ p = &( ((glob_vars_and_defs.g_taskCBArray sg) # "LosTaskCB" + taskID) ->ₛ "sortList") ” &&
+   “ p = task_sort_link sg taskID ” &&
    emp) l.
    unfold store_task_sorted_dll.
    rewrite H.
@@ -103,6 +106,7 @@ Proof.
    Intros y.
    rewrite H0.
    csimpl.
+   simpl eval_addr_expr.
    cancel.
    Intros_r retval.
     rewrite <- derivable1_wand_sepcon_adjoint.
@@ -115,6 +119,6 @@ Proof.
    rewrite H0.
    csimpl.
    split_pure_spatial.
-   - cancel.
+   - repeat rewrite eval_addr_expr_spec. cbn. cancel.
    - split_pures; dump_pre_spatial; reflexivity.
-Qed. 
+Qed.

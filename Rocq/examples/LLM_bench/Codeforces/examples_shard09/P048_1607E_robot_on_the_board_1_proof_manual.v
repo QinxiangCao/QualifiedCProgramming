@@ -18,11 +18,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold IntArray.full, store_array.
-  simpl store_array_rec.
+  rewrite !IntArray.full_unfold, !IntArray.seg_empty.
   replace (1 - 0) with 1 by lia.
-  replace (row + 0) with row by lia.
-  replace (col + 0) with col by lia.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; auto; lia.
@@ -1230,29 +1227,18 @@ Qed.
 Lemma proof_of_solver_which_implies_wit_1 : solver_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold IntArray.undef_full, store_undef_array.
-  simpl.
-  replace (row + 0) with row by lia.
-  replace (col + 0) with col by lia.
-  normalize.
-  Intros_p Hrow_len.
-  Intros_p Hcol_len.
+  rewrite (IntArray.undef_full_unfold row 0 nil) by lia.
+  rewrite (IntArray.undef_full_unfold col 0 nil) by lia.
+  rewrite !IntArray.undef_seg_empty.
+  Intros.
   cancel.
 Qed.
 
 Lemma proof_of_solver_which_implies_wit_2_split_goal_spatial : solver_which_implies_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  unfold IntArray.full, store_array.
-  simpl.
-  replace (row + 0) with row by lia.
-  replace (col + 0) with col by lia.
-  normalize.
-  Intros_p Hrow_len.
-  Intros_p Hrow_tail.
-  Intros_p Hcol_len.
-  Intros_p Hcol_tail.
-  cancel.
+  rewrite !IntArray.full_unfold, !IntArray.seg_empty.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_solver_which_implies_wit_2 : solver_which_implies_wit_2.

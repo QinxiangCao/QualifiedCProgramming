@@ -160,7 +160,11 @@ lemma legacy_int_ptr_array2_strategy2__retired:
   proof -
   have PR: "PrimitiveRuleSig FunAssertion.SL.join FunAssertion.SL.is_unit"
     by unfold_locales
+  have size_ptr: "sizeof(PTR) = int Arch32.ptr_size"
+    by (simp add: sizeof_front_end_type_with_env_def SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance_def
+        ArchDefaultCEnv.CEnvInstance_def)
   show ?thesis
+    unfolding size_ptr
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
       DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
       emp_left__ptr_rows[OF PR]
@@ -175,8 +179,9 @@ lemma legacy_int_ptr_array2_strategy2__retired:
       unfolding DerivedNamesSig.derivable1_def
       by (fastforce intro: FW simp: SW replace_Znth_Znth
         DerivedNamesSig.andp_def DerivedNamesSig.truep_def
-        StorePtrAsElement_Internal.storeA_def DerivedPred_Operations_Internal.poly_store_def
-        c_layout_operations_Internal.sizeof_front_end_type_def
+        StorePtrAsElement_Internal.cell_def StorePtrAsElement_Internal.sizeA_def
+        DerivedPred_Operations_Internal.poly_store_def
+        Arch32.ptr_size_def
         DerivedPred_Operations_Internal.ptr_size_Z_def CArch_Operations.ptr_size_Z_def)
   qed
   done

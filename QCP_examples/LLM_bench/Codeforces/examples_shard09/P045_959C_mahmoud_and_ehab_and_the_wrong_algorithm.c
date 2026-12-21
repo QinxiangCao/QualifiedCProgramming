@@ -15,11 +15,11 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> option(list (Z * Z)) * option(list (Z * Z)) -> Prop)
 */
-/*@ Extern Coq (fst : {A B}  -> A * B -> A) */
-/*@ Extern Coq (snd : {A B} -> A * B -> B) */
+/*@ Extern (fst : {A B}  -> A * B -> A) */
+/*@ Extern (snd : {A B} -> A * B -> B) */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_lib */
 

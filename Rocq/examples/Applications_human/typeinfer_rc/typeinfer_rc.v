@@ -1,4 +1,5 @@
-From Stdlib Require Import ZArith List String Lia.
+From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_h_program.
+From Coq Require Import ZArith List String Lia.
 From AUXLib Require Import ListLib.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -15,7 +16,7 @@ Local Open Scope list_scope.
 Local Open Scope sac.
 
 From SimpleC.SL Require Export RCMap.
-From Stdlib Require Import FunctionalExtensionality Permutation.
+From Coq Require Import Logic.FunctionalExtensionality Sorting.Permutation.
 
 (* A key denotes a physical slot, not a union member name.  In particular,
    VAR.name, ATOM.name, ARROW.from and APP.tfn share Payload0; the active
@@ -115,21 +116,25 @@ Definition store_type (M : RcState) (p : addr) (tr : TypeTree) : Prop :=
 
 (* 只拥有本节点的 tag 和当前 union 分支字段；不含 refcnt，也不递归拥有
    孩子节点。最后的通配分支在 rc_valid 下只能用于 tag=2。 *)
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_atype : @typeinfer_rc_h_program.RecordLayoutatype cenv_inst typeinfer_rc_h_program.ProgramArch.pointer_model}.
+
 Definition store_node_payload (p : addr) (n : TypeNode) : Assertion :=
-  (&(p # "atype" ->ₛ "t") # Int |-> node_tag n) **
+  (&(p # struct "atype" ->ₛ "t") # Int |-> node_tag n) **
   match node_tag n with
-  | 0 => (&(p # "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name") # Int |-> node_a n)
-  | 3 => (&(p # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> node_a n)
-  | 1 => (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a n) **
-         (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b n)
-  | _ => (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a n) **
-         (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b n)
+  | 0 => (&(p # struct "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name") # Int |-> node_a n)
+  | 3 => (&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> node_a n)
+  | 1 => (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a n) **
+         (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b n)
+  | _ => (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a n) **
+         (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b n)
   end.
 
 (* 单节点物理权限：refcnt 的实际值等于 counts M p，再加该节点 payload。
    这一步才把“逻辑账本”与“实际内存中的引用计数”连接起来。 *)
 Definition store_node (M : RcState) (p : addr) (n : TypeNode) : Assertion :=
-  (&(p # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
+  (&(p # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
   store_node_payload p n.
 
 (* 对 nodes 中所有活节点做分离合取，每个节点恰好拥有一次。
@@ -143,18 +148,18 @@ Definition store_world (M : RcState) : Assertion :=
 Definition store_type_field (M : RcState) (p : addr) (n : TypeNode)
     (s : TypeFieldSlot) : Assertion :=
   match s with
-  | RefCount => &(p # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p
-  | Tag => &(p # "atype" ->ₛ "t") # Int |-> node_tag n
+  | RefCount => &(p # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p
+  | Tag => &(p # struct "atype" ->ₛ "t") # Int |-> node_tag n
   | Payload0 => match node_tag n with
-      | 0 => &(p # "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name") # Int |-> node_a n
-      | 3 => &(p # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> node_a n
-      | 1 => &(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a n
-      | _ => &(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a n
+      | 0 => &(p # struct "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name") # Int |-> node_a n
+      | 3 => &(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> node_a n
+      | 1 => &(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a n
+      | _ => &(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a n
       end
   | Payload1 => match node_tag n with
       | 0 | 3 => emp
-      | 1 => &(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b n
-      | _ => &(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b n
+      | 1 => &(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b n
+      | _ => &(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b n
       end
   end.
 
@@ -330,12 +335,12 @@ Definition store_world_except (M : RcState) (p : addr) : Assertion :=
 (* active union 字段，不含 tag/refcnt；供下面细粒度拆分使用。 *)
 Definition store_payload_aux (p : addr) (n : TypeNode) : Assertion :=
   match node_tag n with
-  | 0 => (&(p # "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name") # Int |-> node_a n)
-  | 3 => (&(p # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> node_a n)
-  | 1 => (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a n) **
-         (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b n)
-  | _ => (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a n) **
-         (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b n)
+  | 0 => (&(p # struct "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name") # Int |-> node_a n)
+  | 3 => (&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> node_a n)
+  | 1 => (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a n) **
+         (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b n)
+  | _ => (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a n) **
+         (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b n)
   end.
 
 (* Removing two whole nodes requires p <> q in the corresponding laws.
@@ -375,6 +380,8 @@ Proof.
     cancel; reflexivity.
 Qed.
 
+End WithCEnv.
+
 Lemma field_mask_cons : forall k j L P,
   field_mask (k::L) j P =
     if field_key_eq_dec k j then emp else field_mask L j P.
@@ -393,9 +400,13 @@ Ltac reduce_field_masks :=
   repeat match goal with |- context [field_key_eq_dec ?k ?j] =>
     destruct (field_key_eq_dec k j) end; try congruence.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_atype : @typeinfer_rc_h_program.RecordLayoutatype cenv_inst typeinfer_rc_h_program.ProgramArch.pointer_model}.
+
 Lemma store_node_missing_tag : forall M p n,
   store_node_missing M [(p,Tag)] p n --||--
-    (&(p # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
+    (&(p # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
     store_payload_aux p n.
 Proof.
   intros M p n; reduce_field_masks.
@@ -413,8 +424,8 @@ Qed.
 
 Lemma store_node_missing_payload : forall M p n,
   store_node_missing M (payload_keys p n) p n --||--
-    (&(p # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
-    (&(p # "atype" ->ₛ "t") # Int |-> node_tag n).
+    (&(p # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
+    (&(p # struct "atype" ->ₛ "t") # Int |-> node_tag n).
 Proof.
   intros M p n; unfold payload_keys.
   destruct (node_tag n) as [|[[z|z|]|z|]|z] eqn:E;
@@ -990,6 +1001,8 @@ Qed.
 (* 第二个实例不是 TypeNode：payload 为“符号 + 任意长 owning 孩子表”。
    它只演示同一接口支持不同对象形状，不宣称已验证表达式匹配的 C 实现。
    地址 1 有三条均指向 2 的边，不能降成 set，也不能套用固定二叉节点。 *)
+End WithCEnv.
+
 Module VariadicPayloadDemo <: RC_PAYLOAD_SIG.
   Definition node := (Z * list addr)%type.
   Definition children := @snd Z (list addr).

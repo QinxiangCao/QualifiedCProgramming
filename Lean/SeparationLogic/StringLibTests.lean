@@ -55,11 +55,7 @@ elab_rules : command
       let allowedAxioms := #[
         ``propext,
         ``Classical.choice,
-        ``Quot.sound,
-        ``SimpleC.SL.CNotation.sizeof_struct_type,
-        ``SimpleC.SL.CNotation.sizeof_union_type,
-        ``SimpleC.SL.CNotation.sizeof_enum_type,
-        ``SimpleC.SL.CNotation.sizeof_alias_type]
+        ``Quot.sound]
       for name in names do
         for axiomName in (← collectAxioms name) do
           unless allowedAxioms.contains axiomName do
@@ -140,7 +136,7 @@ elab_rules : command
   store_string_split_to_missing_i,
   store_stringLit_split_to_missing_i,
   AsciiToZ_range
-] => 12228028797089053880
+] => 6037690212863492567
 
 example (c : CoqAscii) : AsciiToZ c = Int.ofNat c.toNat := rfl
 example (z : Int) : ZToAscii z = UInt8.ofNat (z % 256).toNat := rfl
@@ -202,8 +198,7 @@ example (x i : addr) (s : List Int) (hi : 0 <= i ∧ i < string_length s + 1) :
     CRules.derivable1 (store_string Arch32 BigEndian CRules DePredSig SLibSig x s)
       (CRules.sepcon
         (SimpleC.SL.CommonAssertion.DerivedPredSig.store_char Arch32 BigEndian CRules
-          (x + i * SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch32
-            SimpleC.SL.CNotation.FET_char)
+          (x + i * 1)
           (Znth i (c_string s) 0))
         ((CharArray Arch32 BigEndian CRules DePredSig SLibSig).missing_i
           x i 0 (string_length s + 1) (c_string s))) :=
@@ -213,8 +208,7 @@ example (x i : addr) (s : CoqString) (hi : 0 <= i ∧ i < StringLength s + 1) :
     CRules.derivable1 (store_stringLit Arch32 BigEndian CRules DePredSig SLibSig x s)
       (CRules.sepcon
         (SimpleC.SL.CommonAssertion.DerivedPredSig.store_char Arch32 BigEndian CRules
-          (x + i * SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch32
-            SimpleC.SL.CNotation.FET_char)
+          (x + i * 1)
           (Znth i (StringToList s (StringLength s + 1)) 0))
         ((CharArray Arch32 BigEndian CRules DePredSig SLibSig).missing_i
           x i 0 (StringLength s + 1)
@@ -253,8 +247,7 @@ example (x i : addr) (s : List Int) (hi : 0 <= i ∧ i < string_length s + 1) :
     SL.derivable1 (store_string Arch32 BigEndian SL TestDerived TestStore x s)
       (SL.sepcon
         (SimpleC.SL.CommonAssertion.DerivedPredSig.store_char Arch32 BigEndian SL
-          (x + i * SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch32
-            SimpleC.SL.CNotation.FET_char)
+          (x + i * 1)
           (Znth i (c_string s) 0))
         ((CharArray Arch32 BigEndian SL TestDerived TestStore).missing_i
           x i 0 (string_length s + 1) (c_string s))) := by
@@ -269,8 +262,7 @@ example (x i : addr) (s : CoqString) (hi : 0 <= i ∧ i < StringLength s + 1) :
     SL.derivable1 (store_stringLit Arch32 BigEndian SL TestDerived TestStore x s)
       (SL.sepcon
         (SimpleC.SL.CommonAssertion.DerivedPredSig.store_char Arch32 BigEndian SL
-          (x + i * SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch32
-            SimpleC.SL.CNotation.FET_char)
+          (x + i * 1)
           (Znth i (StringToList s (StringLength s + 1)) 0))
         ((CharArray Arch32 BigEndian SL TestDerived TestStore).missing_i
           x i 0 (StringLength s + 1)

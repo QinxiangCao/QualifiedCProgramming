@@ -1,143 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.QCP_demos_human.sll_lib.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_human Require Import sll_c_program.
 From SimpleC.EE.QCP_demos_human Require Import sll_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import sll_strategy_proof.
-
-Module Specs.
-Module append_2p.
-Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL (l1: (@list Z)),
-ALL (l2: (@list Z)),
-HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
-  (fun '((_ as x), (_ as y)) =>
-  ((sll x l1 )
-  **  (sll y l2 )))
-  (fun '((_ as x), (_ as y)) retval =>
-  ((sll retval ((@app Z) (l1) (l2)) )))
-  F.
-End append_2p.
-Module append_long.
-Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL (l1: (@list Z)),
-ALL (l2: (@list Z)),
-HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
-  (fun '((_ as x), (_ as y)) =>
-  ((sll x l1 )
-  **  (sll y l2 )))
-  (fun '((_ as x), (_ as y)) retval =>
-  ((sll retval ((@app Z) (l1) (l2)) )))
-  F.
-End append_long.
-Module append.
-Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL (l1: (@list Z)),
-ALL (l2: (@list Z)),
-HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
-  (fun '((_ as x), (_ as y)) =>
-  ((sll x l1 )
-  **  (sll y l2 )))
-  (fun '((_ as x), (_ as y)) retval =>
-  ((sll retval ((@app Z) (l1) (l2)) )))
-  F.
-End append.
-Module reverse_alter_style3.
-Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "list"],  * struct "list")%ctype
-  (fun p =>
-  ((sll p l )))
-  (fun p retval =>
-  ((sll retval ((@rev Z) (l)) )))
-  F.
-End reverse_alter_style3.
-Module reverse_alter_style2.
-Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "list"],  * struct "list")%ctype
-  (fun p =>
-  ((sll p l )))
-  (fun p retval =>
-  ((sll retval ((@rev Z) (l)) )))
-  F.
-End reverse_alter_style2.
-Module reverse_alter_style1.
-Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "list"],  * struct "list")%ctype
-  (fun p =>
-  ((sll p l )))
-  (fun p retval =>
-  ((sll retval ((@rev Z) (l)) )))
-  F.
-End reverse_alter_style1.
-Module reverse.
-Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "list"],  * struct "list")%ctype
-  (fun p =>
-  ((sll p l )))
-  (fun p retval =>
-  ((sll retval ((@rev Z) (l)) )))
-  F.
-End reverse.
-Module length.
-Definition default : naive_C_Rules.Spec ([ * struct "list"], i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "list"], i32)%ctype
-  (fun p =>
-  (“ (((@Zlength Z) (l)) <= INT_MAX) ”
-  &&  (sll p l )))
-  (fun p retval =>
-  (“ (retval = ((@Zlength Z) (l))) ”
-  &&  (sll p l )))
-  F.
-End length.
-End Specs.
-
-Module FnPtrSpec.
-Module append_2p.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "append_2p" ) ) Specs.append_2p.default.
-End append_2p.
-Module append_long.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "append_long" ) ) Specs.append_long.default.
-End append_long.
-Module append.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "append" ) ) Specs.append.default.
-End append.
-Module reverse_alter_style3.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "reverse_alter_style3" ) ) Specs.reverse_alter_style3.default.
-End reverse_alter_style3.
-Module reverse_alter_style2.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "reverse_alter_style2" ) ) Specs.reverse_alter_style2.default.
-End reverse_alter_style2.
-Module reverse_alter_style1.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "reverse_alter_style1" ) ) Specs.reverse_alter_style1.default.
-End reverse_alter_style1.
-Module reverse.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "reverse" ) ) Specs.reverse.default.
-End reverse.
-Module length.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "length" ) ) Specs.length.default.
-End length.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_human Require Import sll_c_program_spec.
+Import sll_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_human.sll_lib.
+Local Open Scope sac_scope.
 
 (*----- Function length -----*)
 
@@ -155,8 +24,8 @@ Definition length_safety_wit_2 :=
 (
 forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (n = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (p_2 <> 0)),
   ((( &( "p" ) )) # Ptr  |-> p_2)
-  **  ((&((p_2)  # "list" ->ₛ "data")) # Int  |-> p_data)
-  **  ((&((p_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "data")) # Int  |-> p_data)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  ((( &( "n" ) )) # Int  |-> n)
   **  (sllseg p p_2 l1 )
@@ -167,8 +36,8 @@ forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3
 (
 forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (n = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (p_2 <> 0)),
   ((( &( "p" ) )) # Ptr  |-> p_2)
-  **  ((&((p_2)  # "list" ->ₛ "data")) # Int  |-> p_data)
-  **  ((&((p_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "data")) # Int  |-> p_data)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  ((( &( "n" ) )) # Int  |-> n)
   **  (sllseg p p_2 l1 )
@@ -180,8 +49,8 @@ forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3
 Definition length_safety_wit_2_split_goal_1 :=
 forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (n = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (p_2 <> 0)),
   ((( &( "p" ) )) # Ptr  |-> p_2)
-  **  ((&((p_2)  # "list" ->ₛ "data")) # Int  |-> p_data)
-  **  ((&((p_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "data")) # Int  |-> p_data)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  ((( &( "n" ) )) # Int  |-> n)
   **  (sllseg p p_2 l1 )
@@ -192,8 +61,8 @@ forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3
 Definition length_safety_wit_2_split_goal_2 :=
 forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (n = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (p_2 <> 0)),
   ((( &( "p" ) )) # Ptr  |-> p_2)
-  **  ((&((p_2)  # "list" ->ₛ "data")) # Int  |-> p_data)
-  **  ((&((p_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "data")) # Int  |-> p_data)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  ((( &( "n" ) )) # Int  |-> n)
   **  (sllseg p p_2 l1 )
@@ -204,8 +73,8 @@ forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3
 Definition length_safety_wit_3 :=
 forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (n = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (p_2 <> 0)),
   ((( &( "p" ) )) # Ptr  |-> p_2)
-  **  ((&((p_2)  # "list" ->ₛ "data")) # Int  |-> p_data)
-  **  ((&((p_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "data")) # Int  |-> p_data)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  ((( &( "n" ) )) # Int  |-> n)
   **  (sllseg p p_2 l1 )
@@ -248,8 +117,8 @@ forall (l: (@list Z))  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)),
 Definition length_entail_wit_2 :=
 (
 forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (n = ((@Zlength Z) (l1)))) (PreH4 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH5 : (p_2 <> 0)),
-  ((&((p_2)  # "list" ->ₛ "data")) # Int  |-> p_data)
-  **  ((&((p_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "data")) # Int  |-> p_data)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
   **  (sllseg p p_2 l1 )
 |--
@@ -262,8 +131,8 @@ forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3
 ) \/
 (
 forall (l: (@list Z)) (p: Z) (l1: (@list Z)) (l2: (@list Z)) (n: Z) (p_2: Z) (l3: (@list Z)) (p_data: Z) (p_next: Z)  (PreH1 : (p_data <= INT_MAX)) (PreH2 : (p_data >= INT_MIN)) (PreH3 : (l2 = ((@cons Z) (p_data) (l3)))) (PreH4 : (l = ((@app Z) (l1) (l2)))) (PreH5 : (n = ((@Zlength Z) (l1)))) (PreH6 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH7 : (p_2 <> 0)),
-  ((&((p_2)  # "list" ->ₛ "data")) # Int  |-> p_data)
-  **  ((&((p_2)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "data")) # Int  |-> p_data)
+  **  ((&(((RE_const (p_2) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sllseg p p_2 l1 )
 |--
   EX (l1_2: (@list Z)) ,
@@ -327,8 +196,8 @@ forall (l2: (@list Z)) (p: Z)  (PreH1 : (p <> 0)),
 |--
   EX (l3: (@list Z))  (p_data: Z)  (p_next: Z) ,
   “ (l2 = ((@cons Z) (p_data) (l3))) ”
-  &&  ((&((p)  # "list" ->ₛ "data")) # Int  |-> p_data)
-  **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> p_next)
+  &&  ((&(((RE_const (p) (FET_struct "list"))) ->ₛ "data")) # Int  |-> p_data)
+  **  ((&(((RE_const (p) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_next)
   **  (sll p_next l3 )
 .
 
@@ -370,8 +239,8 @@ forall (l: (@list Z)) ,
 Definition reverse_entail_wit_2 :=
 (
 forall (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (w: Z) (v: Z) (l2_new: (@list Z)) (v_data: Z) (v_next: Z)  (PreH1 : (l2 = ((@cons Z) (v_data) (l2_new)))) (PreH2 : (l = ((@app Z) (((@rev Z) (l1))) (l2)))) (PreH3 : (v <> 0)),
-  ((&((v)  # "list" ->ₛ "data")) # Int  |-> v_data)
-  **  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> w)
+  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v_data)
+  **  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> w)
   **  (sll v_next l2_new )
   **  (sll w l1 )
 |--
@@ -441,8 +310,8 @@ forall (l2: (@list Z)) (v: Z)  (PreH1 : (v <> 0)),
 |--
   EX (l2_new: (@list Z))  (v_data: Z)  (v_next: Z) ,
   “ (l2 = ((@cons Z) (v_data) (l2_new))) ”
-  &&  ((&((v)  # "list" ->ₛ "data")) # Int  |-> v_data)
-  **  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> v_next)
+  &&  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v_data)
+  **  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> v_next)
   **  (sll v_next l2_new )
 .
 
@@ -484,8 +353,8 @@ forall (l: (@list Z)) ,
 Definition reverse_alter_style1_entail_wit_2 :=
 (
 forall (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (w: Z) (v: Z) (x: Z) (xs: (@list Z)) (vn: Z)  (PreH1 : (l2 = ((@cons Z) (x) (xs)))) (PreH2 : (l = ((@app Z) (((@rev Z) (l1))) (l2)))) (PreH3 : (v <> 0)),
-  ((&((v)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> w)
+  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> w)
   **  (sll vn xs )
   **  (sll w l1 )
 |--
@@ -555,8 +424,8 @@ forall (l2: (@list Z)) (v: Z)  (PreH1 : (v <> 0)),
 |--
   EX (x: Z)  (xs: (@list Z))  (vn: Z) ,
   “ (l2 = ((@cons Z) (x) (xs))) ”
-  &&  ((&((v)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> vn)
+  &&  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> vn)
   **  (sll vn xs )
 .
 
@@ -598,8 +467,8 @@ forall (l: (@list Z)) ,
 Definition reverse_alter_style2_entail_wit_2 :=
 (
 forall (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (w_inv: Z) (v_inv: Z) (x: Z) (xs: (@list Z)) (v_inv_next: Z)  (PreH1 : (l2 = ((@cons Z) (x) (xs)))) (PreH2 : (l = ((@app Z) (((@rev Z) (l1))) (l2)))) (PreH3 : (v_inv <> 0)),
-  ((&((v_inv)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((v_inv)  # "list" ->ₛ "next")) # Ptr  |-> w_inv)
+  ((&(((RE_const (v_inv) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (v_inv) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> w_inv)
   **  (sll v_inv_next xs )
   **  (sll w_inv l1 )
 |--
@@ -669,8 +538,8 @@ forall (v_inv: Z) (l2: (@list Z))  (PreH1 : (v_inv <> 0)),
 |--
   EX (x: Z)  (xs: (@list Z))  (v_inv_next: Z) ,
   “ (l2 = ((@cons Z) (x) (xs))) ”
-  &&  ((&((v_inv)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((v_inv)  # "list" ->ₛ "next")) # Ptr  |-> v_inv_next)
+  &&  ((&(((RE_const (v_inv) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (v_inv) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> v_inv_next)
   **  (sll v_inv_next xs )
 .
 
@@ -733,8 +602,8 @@ forall (l: (@list Z)) (p: Z) (w: Z) (v: Z)  (PreH1 : (w = 0)) (PreH2 : (w = 0)) 
 Definition reverse_alter_style3_entail_wit_4 :=
 (
 forall (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (w: Z) (v: Z) (l2_new: (@list Z)) (v_data: Z) (v_next: Z)  (PreH1 : (l2 = ((@cons Z) (v_data) (l2_new)))) (PreH2 : (l = ((@app Z) (((@rev Z) (l1))) (l2)))) (PreH3 : (v <> 0)),
-  ((&((v)  # "list" ->ₛ "data")) # Int  |-> v_data)
-  **  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> w)
+  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v_data)
+  **  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> w)
   **  (sll v_next l2_new )
   **  (sll w l1 )
 |--
@@ -804,8 +673,8 @@ forall (l2: (@list Z)) (v: Z)  (PreH1 : (v <> 0)),
 |--
   EX (l2_new: (@list Z))  (v_data: Z)  (v_next: Z) ,
   “ (l2 = ((@cons Z) (v_data) (l2_new))) ”
-  &&  ((&((v)  # "list" ->ₛ "data")) # Int  |-> v_data)
-  **  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> v_next)
+  &&  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v_data)
+  **  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> v_next)
   **  (sll v_next l2_new )
 .
 
@@ -827,8 +696,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z) ,
 Definition append_safety_wit_2 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a: (@list Z)) (l1b: (@list Z)) (t: Z) (t_data: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (((@app Z) (l1a) (((@cons Z) (t_data) (l1b)))) = l1)) (PreH2 : (t <> 0)) (PreH3 : (t_next = u)) (PreH4 : (l1 = ((@cons Z) (x_data) (l1n)))) (PreH5 : (x <> 0)),
   ((( &( "t" ) )) # Ptr  |-> t)
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> t_data)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  ((( &( "u" ) )) # Ptr  |-> u)
   **  ((( &( "x" ) )) # Ptr  |-> x_2)
   **  (sllseg x_2 t l1a )
@@ -843,8 +712,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a:
 Definition append_entail_wit_1 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z) (l1n: (@list Z)) (x_data: Z) (x_next: Z)  (PreH1 : (l1 = ((@cons Z) (x_data) (l1n)))) (PreH2 : (x <> 0)),
-  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_data)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> x_next)
+  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> x_next)
   **  (sll x_next l1n )
   **  (sll y l2 )
 |--
@@ -854,8 +723,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z) (l1n: (@list Z)) (x_data: Z
   &&  “ (t_next = x_next) ”
   &&  “ (l1 = ((@cons Z) (x_data) (l1n))) ”
   &&  “ (x <> 0) ”
-  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> t_data)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  &&  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x x l1a )
   **  (sll x_next l1b )
   **  (sll y l2 )
@@ -876,11 +745,11 @@ forall (l1: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z)  (PreH1 : (l1 = ((@co
 Definition append_entail_wit_2 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a: (@list Z)) (l1b: (@list Z)) (t: Z) (t_data: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z) (l1b_new: (@list Z)) (u_data: Z) (u_next: Z)  (PreH1 : (l1b = ((@cons Z) (u_data) (l1b_new)))) (PreH2 : (u <> 0)) (PreH3 : (((@app Z) (l1a) (((@cons Z) (t_data) (l1b)))) = l1)) (PreH4 : (t <> 0)) (PreH5 : (t_next = u)) (PreH6 : (l1 = ((@cons Z) (x_data) (l1n)))) (PreH7 : (x <> 0)),
-  ((&((u)  # "list" ->ₛ "data")) # Int  |-> u_data)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> u_next)
+  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> u_data)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> u_next)
   **  (sll u_next l1b_new )
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> t_data)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x_2 t l1a )
   **  (sll y l2 )
 |--
@@ -890,16 +759,16 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a:
   &&  “ (t_next_2 = u_next) ”
   &&  “ (l1 = ((@cons Z) (x_data) (l1n))) ”
   &&  “ (x <> 0) ”
-  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> t_data_2)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next_2)
+  &&  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data_2)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next_2)
   **  (sllseg x_2 u l1a_2 )
   **  (sll u_next l1b_2 )
   **  (sll y l2 )
 ) \/
 (
 forall (l1: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a: (@list Z)) (l1b: (@list Z)) (t: Z) (t_data: Z) (t_next: Z) (u: Z) (x_2: Z) (l1b_new: (@list Z)) (u_data: Z)  (PreH1 : (t_data <= INT_MAX)) (PreH2 : (t_data >= INT_MIN)) (PreH3 : (l1b = ((@cons Z) (u_data) (l1b_new)))) (PreH4 : (u <> 0)) (PreH5 : (((@app Z) (l1a) (((@cons Z) (t_data) (l1b)))) = l1)) (PreH6 : (t <> 0)) (PreH7 : (t_next = u)) (PreH8 : (l1 = ((@cons Z) (x_data) (l1n)))) (PreH9 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> t_data)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x_2 t l1a )
 |--
   EX (l1a_2: (@list Z)) ,
@@ -913,8 +782,8 @@ forall (l1: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a: (@list Z)) (l1b
 Definition append_return_wit_1 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a: (@list Z)) (l1b: (@list Z)) (t: Z) (t_data: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (u = 0)) (PreH2 : (((@app Z) (l1a) (((@cons Z) (t_data) (l1b)))) = l1)) (PreH3 : (t <> 0)) (PreH4 : (t_next = u)) (PreH5 : (l1 = ((@cons Z) (x_data) (l1n)))) (PreH6 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> t_data)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
   **  (sllseg x_2 t l1a )
   **  (sll u l1b )
   **  (sll y l2 )
@@ -923,8 +792,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a:
 ) \/
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a: (@list Z)) (l1b: (@list Z)) (t: Z) (t_data: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (t_data <= INT_MAX)) (PreH2 : (t_data >= INT_MIN)) (PreH3 : (u = 0)) (PreH4 : (((@app Z) (l1a) (((@cons Z) (t_data) (l1b)))) = l1)) (PreH5 : (t <> 0)) (PreH6 : (t_next = u)) (PreH7 : (l1 = ((@cons Z) (x_data) (l1n)))) (PreH8 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> t_data)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
   **  (sllseg x_2 t l1a )
   **  (sll u l1b )
   **  (sll y l2 )
@@ -934,8 +803,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a:
 
 Definition append_return_wit_1_split_goal_spatial :=
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a: (@list Z)) (l1b: (@list Z)) (t: Z) (t_data: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (t_data <= INT_MAX)) (PreH2 : (t_data >= INT_MIN)) (PreH3 : (u = 0)) (PreH4 : (((@app Z) (l1a) (((@cons Z) (t_data) (l1b)))) = l1)) (PreH5 : (t <> 0)) (PreH6 : (t_next = u)) (PreH7 : (l1 = ((@cons Z) (x_data) (l1n)))) (PreH8 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> t_data)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
   **  (sllseg x_2 t l1a )
   **  (sll u l1b )
   **  (sll y l2 )
@@ -986,8 +855,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z)  (PreH1 : (x <> 0)),
 
 Definition append_partial_solve_wit_2 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a: (@list Z)) (l1b: (@list Z)) (t: Z) (t_data: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (u <> 0)) (PreH2 : (((@app Z) (l1a) (((@cons Z) (t_data) (l1b)))) = l1)) (PreH3 : (t <> 0)) (PreH4 : (t_next = u)) (PreH5 : (l1 = ((@cons Z) (x_data) (l1n)))) (PreH6 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> t_data)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x_2 t l1a )
   **  (sll u l1b )
   **  (sll y l2 )
@@ -1000,8 +869,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (l1n: (@list Z)) (x_data: Z) (l1a:
   &&  “ (l1 = ((@cons Z) (x_data) (l1n))) ”
   &&  “ (x <> 0) ”
   &&  (sll u l1b )
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> t_data)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> t_data)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x_2 t l1a )
   **  (sll y l2 )
 .
@@ -1012,8 +881,8 @@ forall (l1: (@list Z)) (x: Z)  (PreH1 : (x <> 0)),
 |--
   EX (l1n: (@list Z))  (x_data: Z)  (x_next: Z) ,
   “ (l1 = ((@cons Z) (x_data) (l1n))) ”
-  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_data)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> x_next)
+  &&  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> x_next)
   **  (sll x_next l1n )
 .
 
@@ -1023,8 +892,8 @@ forall (l1b: (@list Z)) (u: Z)  (PreH1 : (u <> 0)),
 |--
   EX (l1b_new: (@list Z))  (u_data: Z)  (u_next: Z) ,
   “ (l1b = ((@cons Z) (u_data) (l1b_new))) ”
-  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> u_data)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> u_next)
+  &&  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> u_data)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> u_next)
   **  (sll u_next l1b_new )
 .
 
@@ -1046,8 +915,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z) ,
 Definition append_long_safety_wit_2 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z) (a: Z) (l1b: (@list Z)) (xn: Z)  (PreH1 : (l1 = ((@cons Z) (a) (l1b)))) (PreH2 : (x <> 0)),
   ((( &( "x" ) )) # Ptr  |-> x)
-  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> xn)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> xn)
   **  (sll xn l1b )
   **  ((( &( "u" ) )) # Ptr  |-> xn)
   **  ((( &( "t" ) )) # Ptr  |->_)
@@ -1061,8 +930,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z) (a: Z) (l1b: (@list Z)) (xn
 Definition append_long_safety_wit_3 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l1a: (@list Z)) (b: Z) (l1c: (@list Z)) (t: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (((@app Z) (l1a) (((@cons Z) (b) (l1c)))) = l1)) (PreH2 : (t_next = u)) (PreH3 : (t <> 0)) (PreH4 : (xn <> 0)) (PreH5 : (l1 = ((@cons Z) (a) (l1b)))) (PreH6 : (x <> 0)),
   ((( &( "t" ) )) # Ptr  |-> t)
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> b)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  ((( &( "u" ) )) # Ptr  |-> u)
   **  ((( &( "x" ) )) # Ptr  |-> x_2)
   **  (sllseg x_2 t l1a )
@@ -1077,8 +946,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l
 Definition append_long_entail_wit_1 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z) (a: Z) (l1b: (@list Z)) (xn: Z)  (PreH1 : (xn <> 0)) (PreH2 : (l1 = ((@cons Z) (a) (l1b)))) (PreH3 : (x <> 0)),
-  ((&((x)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> xn)
+  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> xn)
   **  (sll xn l1b )
   **  (sll y l2 )
 |--
@@ -1089,8 +958,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z) (a: Z) (l1b: (@list Z)) (xn
   &&  “ (xn <> 0) ”
   &&  “ (l1 = ((@cons Z) (a) (l1b))) ”
   &&  “ (x <> 0) ”
-  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> b)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  &&  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x x l1a )
   **  (sll xn l1c )
   **  (sll y l2 )
@@ -1111,11 +980,11 @@ forall (l1: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z)  (PreH1 : (xn <> 0
 Definition append_long_entail_wit_2 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l1a: (@list Z)) (b: Z) (l1c: (@list Z)) (t: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z) (c: Z) (l1d: (@list Z)) (un: Z)  (PreH1 : (l1c = ((@cons Z) (c) (l1d)))) (PreH2 : (u <> 0)) (PreH3 : (((@app Z) (l1a) (((@cons Z) (b) (l1c)))) = l1)) (PreH4 : (t_next = u)) (PreH5 : (t <> 0)) (PreH6 : (xn <> 0)) (PreH7 : (l1 = ((@cons Z) (a) (l1b)))) (PreH8 : (x <> 0)),
-  ((&((u)  # "list" ->ₛ "data")) # Int  |-> c)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> un)
+  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> c)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> un)
   **  (sll un l1d )
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> b)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x_2 t l1a )
   **  (sll y l2 )
 |--
@@ -1126,16 +995,16 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l
   &&  “ (xn <> 0) ”
   &&  “ (l1 = ((@cons Z) (a) (l1b))) ”
   &&  “ (x <> 0) ”
-  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> b_2)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> t_next_2)
+  &&  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b_2)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next_2)
   **  (sllseg x_2 u l1a_2 )
   **  (sll un l1c_2 )
   **  (sll y l2 )
 ) \/
 (
 forall (l1: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l1a: (@list Z)) (b: Z) (l1c: (@list Z)) (t: Z) (t_next: Z) (u: Z) (x_2: Z) (c: Z) (l1d: (@list Z))  (PreH1 : (b <= INT_MAX)) (PreH2 : (b >= INT_MIN)) (PreH3 : (l1c = ((@cons Z) (c) (l1d)))) (PreH4 : (u <> 0)) (PreH5 : (((@app Z) (l1a) (((@cons Z) (b) (l1c)))) = l1)) (PreH6 : (t_next = u)) (PreH7 : (t <> 0)) (PreH8 : (xn <> 0)) (PreH9 : (l1 = ((@cons Z) (a) (l1b)))) (PreH10 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> b)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x_2 t l1a )
 |--
   EX (l1a_2: (@list Z)) ,
@@ -1150,8 +1019,8 @@ forall (l1: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l1a: (@list Z)) (
 Definition append_long_return_wit_1 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l1a: (@list Z)) (b: Z) (l1c: (@list Z)) (t: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (u = 0)) (PreH2 : (((@app Z) (l1a) (((@cons Z) (b) (l1c)))) = l1)) (PreH3 : (t_next = u)) (PreH4 : (t <> 0)) (PreH5 : (xn <> 0)) (PreH6 : (l1 = ((@cons Z) (a) (l1b)))) (PreH7 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> b)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
   **  (sllseg x_2 t l1a )
   **  (sll u l1c )
   **  (sll y l2 )
@@ -1160,8 +1029,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l
 ) \/
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l1a: (@list Z)) (b: Z) (l1c: (@list Z)) (t: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (b <= INT_MAX)) (PreH2 : (b >= INT_MIN)) (PreH3 : (u = 0)) (PreH4 : (((@app Z) (l1a) (((@cons Z) (b) (l1c)))) = l1)) (PreH5 : (t_next = u)) (PreH6 : (t <> 0)) (PreH7 : (xn <> 0)) (PreH8 : (l1 = ((@cons Z) (a) (l1b)))) (PreH9 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> b)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
   **  (sllseg x_2 t l1a )
   **  (sll u l1c )
   **  (sll y l2 )
@@ -1171,8 +1040,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l
 
 Definition append_long_return_wit_1_split_goal_spatial :=
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l1a: (@list Z)) (b: Z) (l1c: (@list Z)) (t: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (b <= INT_MAX)) (PreH2 : (b >= INT_MIN)) (PreH3 : (u = 0)) (PreH4 : (((@app Z) (l1a) (((@cons Z) (b) (l1c)))) = l1)) (PreH5 : (t_next = u)) (PreH6 : (t <> 0)) (PreH7 : (xn <> 0)) (PreH8 : (l1 = ((@cons Z) (a) (l1b)))) (PreH9 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> b)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
   **  (sllseg x_2 t l1a )
   **  (sll u l1c )
   **  (sll y l2 )
@@ -1183,8 +1052,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l
 Definition append_long_return_wit_2 :=
 (
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z) (a: Z) (l1b: (@list Z)) (xn: Z)  (PreH1 : (xn = 0)) (PreH2 : (l1 = ((@cons Z) (a) (l1b)))) (PreH3 : (x <> 0)),
-  ((&((x)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
   **  (sll xn l1b )
   **  (sll y l2 )
 |--
@@ -1255,8 +1124,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (y: Z)  (PreH1 : (x <> 0)),
 
 Definition append_long_partial_solve_wit_2 :=
 forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l1a: (@list Z)) (b: Z) (l1c: (@list Z)) (t: Z) (t_next: Z) (u: Z) (x_2: Z) (y: Z)  (PreH1 : (u <> 0)) (PreH2 : (((@app Z) (l1a) (((@cons Z) (b) (l1c)))) = l1)) (PreH3 : (t_next = u)) (PreH4 : (t <> 0)) (PreH5 : (xn <> 0)) (PreH6 : (l1 = ((@cons Z) (a) (l1b)))) (PreH7 : (x <> 0)),
-  ((&((t)  # "list" ->ₛ "data")) # Int  |-> b)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x_2 t l1a )
   **  (sll u l1c )
   **  (sll y l2 )
@@ -1270,8 +1139,8 @@ forall (l1: (@list Z)) (l2: (@list Z)) (x: Z) (a: Z) (l1b: (@list Z)) (xn: Z) (l
   &&  “ (l1 = ((@cons Z) (a) (l1b))) ”
   &&  “ (x <> 0) ”
   &&  (sll u l1c )
-  **  ((&((t)  # "list" ->ₛ "data")) # Int  |-> b)
-  **  ((&((t)  # "list" ->ₛ "next")) # Ptr  |-> t_next)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "data")) # Int  |-> b)
+  **  ((&(((RE_const (t) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> t_next)
   **  (sllseg x_2 t l1a )
   **  (sll y l2 )
 .
@@ -1282,8 +1151,8 @@ forall (l1: (@list Z)) (x: Z)  (PreH1 : (x <> 0)),
 |--
   EX (a: Z)  (l1b: (@list Z))  (xn: Z) ,
   “ (l1 = ((@cons Z) (a) (l1b))) ”
-  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> xn)
+  &&  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> xn)
   **  (sll xn l1b )
 .
 
@@ -1293,8 +1162,8 @@ forall (l1cd: (@list Z)) (u: Z)  (PreH1 : (u <> 0)),
 |--
   EX (c: Z)  (l1d: (@list Z))  (un: Z) ,
   “ (l1cd = ((@cons Z) (c) (l1d))) ”
-  &&  ((&((u)  # "list" ->ₛ "data")) # Int  |-> c)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> un)
+  &&  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> c)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> un)
   **  (sll un l1d )
 .
 
@@ -1331,20 +1200,20 @@ forall (l1: (@list Z)) (l2: (@list Z)) (l1a: (@list Z)) (l1b: (@list Z)) (pt: Z)
 |--
   EX (l1a_2: (@list Z))  (l1b_2: (@list Z))  (pt_v_2: Z) ,
   “ (((@app Z) (l1a_2) (l1b_2)) = l1) ”
-  &&  (sllbseg ( &( "x" ) ) &((pt_v)  # "list" ->ₛ "next") l1a_2 )
-  **  ((&((pt_v)  # "list" ->ₛ "next")) # Ptr  |-> pt_v_2)
+  &&  (sllbseg ( &( "x" ) ) &(((RE_const (pt_v) (FET_struct "list"))) ->ₛ "next") l1a_2 )
+  **  ((&(((RE_const (pt_v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> pt_v_2)
   **  (sll pt_v_2 l1b_2 )
   **  (sll y l2 )
 ) \/
 (
 forall (l1: (@list Z)) (l1a: (@list Z)) (l1b: (@list Z)) (pt: Z) (pt_v: Z) (x: Z) (l0: (@list Z))  (PreH1 : (x <= INT_MAX)) (PreH2 : (x >= INT_MIN)) (PreH3 : (l1b = ((@cons Z) (x) (l0)))) (PreH4 : (((@app Z) (l1a) (l1b)) = l1)) (PreH5 : (pt_v <> 0)),
-  ((&((pt_v)  # "list" ->ₛ "data")) # Int  |-> x)
+  ((&(((RE_const (pt_v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
   **  (sllbseg ( &( "x" ) ) pt l1a )
   **  ((pt) # Ptr  |-> pt_v)
 |--
   EX (l1a_2: (@list Z)) ,
   “ (((@app Z) (l1a_2) (l0)) = l1) ”
-  &&  (sllbseg ( &( "x" ) ) &((pt_v)  # "list" ->ₛ "next") l1a_2 )
+  &&  (sllbseg ( &( "x" ) ) &(((RE_const (pt_v) (FET_struct "list"))) ->ₛ "next") l1a_2 )
 ).
 
 Definition append_2p_return_wit_1 :=

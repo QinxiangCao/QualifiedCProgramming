@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_submul_1_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_submul_1_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_submul_1_c_program_spec.
+Import mpn_submul_1_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_mpn_submul_1_safety_wit_1 : mpn_submul_1_safety_wit_1.
 Proof. Admitted.

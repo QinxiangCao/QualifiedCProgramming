@@ -15,12 +15,12 @@
 
 /* QCP_INSERT_BEGIN:shard09-P057-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P057-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (TrianglePrefix : Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (Z::max : Z -> Z -> Z)
       (Z::min : Z -> Z -> Z)

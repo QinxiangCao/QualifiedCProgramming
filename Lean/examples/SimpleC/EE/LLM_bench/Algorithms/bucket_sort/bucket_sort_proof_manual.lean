@@ -5,14 +5,15 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 8000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.bucket_sort.bucket_sort_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open bucket_sort_goal bucket_sort_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 
 private theorem nth_property (P : Int → Prop) (l : List Int) (i : Int)
@@ -47,6 +48,7 @@ attribute [local irreducible]
 theorem proof_of_sort_safety_wit_20 : sort_safety_wit_20 := by
   left
   intro input a_pre n_pre current counts max_value exponent i digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (&("count")) 10 counts)
   Intros_p hlen
   have hlow0 := nth_property _ counts digit PreH12 (by omega)
@@ -57,6 +59,7 @@ theorem proof_of_sort_safety_wit_20 : sort_safety_wit_20 := by
 theorem proof_of_sort_safety_wit_26 : sort_safety_wit_26 := by
   left
   intro input a_pre n_pre current histogram totals max_value exponent digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (&("count")) 10 totals)
   Intros_p hlen
   have hlow0 := nth_property _ totals digit PreH16 (by omega)
@@ -161,13 +164,14 @@ theorem proof_of_sort_entail_wit_6 : sort_entail_wit_6 := by
   have hhi : Forall (fun x : Int => x ≤ 0) zero_prefix := by
     apply Forall.iff_forall_mem.mpr
     intro x hx; have := PreH13.mem hx; omega
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.seg_Zlength (&("count")) 0 10 zero_prefix)
   Intros_p hlen
   have hh := digit_histogram_prefix_zero__count_zero_init current_2 exponent zero_prefix (by
     intro d hd; have := nth_property _ zero_prefix d PreH13 (by omega); omega)
   Exists current_2 zero_prefix
   split_pure_spatial
-  · sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp (intArray.undef_seg_empty (&("count")) 10)).1)
+  · sep_apply (intArray.undef_seg_empty (&("count")) 10).1
     sep_apply (intArray.seg_to_full (&("count")) 0 10 zero_prefix)
     simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
     cancel <;> try exact fun _ h => h
@@ -190,6 +194,7 @@ theorem proof_of_sort_entail_wit_7 : sort_entail_wit_7 := by
 theorem proof_of_sort_entail_wit_8 : sort_entail_wit_8 := by
   left
   intro input a_pre n_pre current_2 counts_2 max_value exponent i digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength a_pre n_pre current_2)
   Intros_p hlen
   prop_apply (intArray.full_Zlength (&("count")) 10 (replace_Znth digit (Znth digit counts_2 0+1) counts_2))
@@ -213,6 +218,7 @@ theorem proof_of_sort_entail_wit_8 : sort_entail_wit_8 := by
 theorem proof_of_sort_entail_wit_9 : sort_entail_wit_9 := by
   left
   intro input a_pre n_pre current_2 counts max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength (&("count")) 10 counts)
   Intros_p hc
   have he : i = n_pre := by omega
@@ -227,6 +233,7 @@ theorem proof_of_sort_entail_wit_9 : sort_entail_wit_9 := by
 theorem proof_of_sort_entail_wit_10 : sort_entail_wit_10 := by
   left
   intro input a_pre n_pre current_2 histogram_2 totals_2 max_value exponent digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength a_pre n_pre current_2)
   Intros_p hlen
   prop_apply (intArray.full_Zlength (&("count")) 10 (replace_Znth digit (Znth digit totals_2 0+Znth (digit-1) totals_2 0) totals_2))
@@ -249,6 +256,7 @@ theorem proof_of_sort_entail_wit_10 : sort_entail_wit_10 := by
 theorem proof_of_sort_entail_wit_11 : sort_entail_wit_11 := by
   left
   intro input a_pre n_pre current_2 histogram_2 totals max_value exponent digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength a_pre n_pre current_2)
   Intros_p hlen
   prop_apply (intArray.full_Zlength (&("count")) 10 totals)
@@ -272,6 +280,7 @@ theorem proof_of_sort_entail_wit_11 : sort_entail_wit_11 := by
 theorem proof_of_sort_entail_wit_12 : sort_entail_wit_12 := by
   left
   intro input a_pre n_pre current histogram_2 counters_2 mixed_output_2 max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength a_pre n_pre current)
   Intros_p hlen
   prop_apply (intArray.full_Zlength (&("count")) 10 counters_2)
@@ -295,6 +304,7 @@ theorem proof_of_sort_entail_wit_12 : sort_entail_wit_12 := by
 theorem proof_of_sort_entail_wit_13 : sort_entail_wit_13 := by
   left
   intro input a_pre n_pre current_2 histogram_2 counters_2 mixed_output_2 max_value exponent i digit PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength a_pre n_pre current_2)
   Intros_p hlen
   prop_apply (intArray.full_Zlength (&("count")) 10 (replace_Znth digit (Znth digit counters_2 0-1) counters_2))
@@ -320,6 +330,7 @@ theorem proof_of_sort_entail_wit_13 : sort_entail_wit_13 := by
 theorem proof_of_sort_entail_wit_14 : sort_entail_wit_14 := by
   left
   intro input a_pre n_pre current_2 histogram counters mixed_output max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength a_pre n_pre current_2)
   Intros_p hlen
   have he : i = -1 := by omega
@@ -364,6 +375,7 @@ theorem proof_of_sort_entail_wit_15 : sort_entail_wit_15 := by
 theorem proof_of_sort_entail_wit_16 : sort_entail_wit_16 := by
   left
   intro input a_pre n_pre current_2 bucket_starts pass_output working max_value exponent i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := bucket_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (intArray.full_Zlength a_pre n_pre working)
   Intros_p hw
   prop_apply (intArray.seg_Zlength (&("output")) 0 n_pre pass_output)

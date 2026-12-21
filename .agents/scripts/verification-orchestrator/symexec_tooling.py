@@ -573,7 +573,9 @@ def _strategy_directory_pair(
             + relative.as_posix()
         )
     public_roots = {"stdlib": "SimpleC.StdLib", "verification": "SimpleC.Verification"}
-    if relative.parts[0] in public_roots:
+    if relative.parts[:2] == ("verification", "builtin"):
+        logical = ".".join(("SimpleC.Verification.BuiltIn", *relative.parts[2:]))
+    elif relative.parts[0] in public_roots:
         logical = public_roots[relative.parts[0]] + (
             "." + ".".join(relative.parts[1:])
             if len(relative.parts) > 1

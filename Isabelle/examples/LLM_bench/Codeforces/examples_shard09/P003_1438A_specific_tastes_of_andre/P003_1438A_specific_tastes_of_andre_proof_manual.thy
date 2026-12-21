@@ -21,10 +21,20 @@ lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_g
   unfolding Zlength_def by simp
 
 lemma proof_of_solver_entail_wit_2_split_goal_1: "vc.solver_entail_wit_2_split_goal_1"
-  apply (intro allI)
-  apply (intro impI)
-  subgoal premises H for n written i
-    by (rule append_one__andre_migration[OF H(6) H(7)])
+  apply (intro allI impI)
+  subgoal premises H for n xs i k
+  proof (cases "k = i")
+    case True
+    have pos: "k = Zlength xs" using True H(6) by simp
+    show ?thesis unfolding pos by (simp add: Positional.Znth_def nth_append)
+  next
+    case False
+    have b: "0 \<le> k \<and> k < i" using H(8) False by linarith
+    have prev: "Znth k xs 0 = 1" by (rule H(7)[THEN spec, THEN mp, OF b])
+    have keep: "Znth k (xs @ [1]) 0 = Znth k xs 0"
+      by (rule app_Znth1; use H(6) b in linarith)
+    show ?thesis using keep prev by simp
+  qed
   done
 
 lemma proof_of_solver_entail_wit_2_split_goal_2: "vc.solver_entail_wit_2_split_goal_2"
@@ -62,24 +72,33 @@ lemma proof_of_solver_entail_wit_1 [P003_1438A_specific_tastes_of_andre_goal_vc_
 lemma proof_of_solver_entail_wit_2 [P003_1438A_specific_tastes_of_andre_goal_vc_proofs]: "vc.solver_entail_wit_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for n_pre written_2 i
+  subgoal premises H for arg0 arg1 arg2
   proof -
-    note S1 = spec[OF proof_of_solver_entail_wit_2_split_goal_2, where x=n_pre]
-    note S2 = spec[OF S1, where x=written_2]
-    note S3 = spec[OF S2, where x=i]
-    note T1 = mp[OF S3 H(1)]
-    note T2 = mp[OF T1 H(2)]
-    note T3 = mp[OF T2 H(3)]
-    note T4 = mp[OF T3 H(4)]
-    note T5 = mp[OF T4 H(5)]
-    note T6 = mp[OF T5 H(6)]
-    have L: "Zlength (written_2 @ [1]) = i + 1"
-      by (rule mp[OF T6 H(7)])
-    have ones: "\<forall>k. 0 \<le> k \<and> k < i + 1 \<longrightarrow> Znth k (written_2 @ [1]) 0 = 1"
-      by (rule append_one__andre_migration[OF H(6) H(7)])
-    show ?thesis
-      using L ones unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-      by auto
+    note S0 = proof_of_solver_entail_wit_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)]]
+    note S1 = proof_of_solver_entail_wit_2_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)]]
+    show ?thesis using S0 S1
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -103,3 +122,4 @@ lemma proof_of_solver_return_wit_1 [P003_1438A_specific_tastes_of_andre_goal_vc_
 end
 
 end
+

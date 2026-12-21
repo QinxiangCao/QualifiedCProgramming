@@ -16,6 +16,7 @@ import SimpleC.SL.PtrArray2Lib
 import SimpleC.SL.StringLib
 import SimpleC.SL.CriticalSTS
 import SimpleC.SL.SeparationLogic
+import SimpleC.SL.PredModule.FullPredDef
 import SimpleC.SL.NestedCriticalSTS
 import SimpleC.SL.MemDom
 import SimpleC.SL.RCMap

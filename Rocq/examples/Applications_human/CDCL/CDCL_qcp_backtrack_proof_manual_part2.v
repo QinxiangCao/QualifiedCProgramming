@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_backtrack_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_backtrack_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_backtrack_proof_auto.
@@ -70,7 +71,14 @@ Proof.
   unfold backtrack_inner in *.
   cdcl_entailer.
   Exists current_snap current_ranks after_snap after_ranks.
-  backtrack_finish_spatial row_table live j row_ptr current_snap.
+  backtrack_finish_spatial row_table live cap j row_ptr current_snap.
+  { cancel (pending_backjump_rep F
+      (cdcl_view_of_snapshot n start_snap start_ranks conflict_dl)
+      (cdcl_view_of_snapshot n conflict_snap conflict_ranks conflict_dl)
+      (cdcl_view_of_snapshot n snap ranks conflict_dl) back_dl back_dl last learned).
+    cancel (PtrArray.undef_seg row_table live cap).
+    apply (installed_row_focus_merge_full_first
+      row_table live j row_ptr (snap_rows current_snap) ltac:(lia)). }
   destruct Hinner as [Htarget [Hirange [Hprefix [Hclear Hmixed]]]].
   rewrite <- (replace_Znth_Znth j cur_true 0).
   eapply
@@ -146,7 +154,14 @@ Proof.
   unfold backtrack_inner in *.
   cdcl_entailer.
   Exists current_snap current_ranks after_snap after_ranks.
-  backtrack_finish_spatial row_table live j row_ptr current_snap.
+  backtrack_finish_spatial row_table live cap j row_ptr current_snap.
+  { cancel (pending_backjump_rep F
+      (cdcl_view_of_snapshot n start_snap start_ranks conflict_dl)
+      (cdcl_view_of_snapshot n conflict_snap conflict_ranks conflict_dl)
+      (cdcl_view_of_snapshot n snap ranks conflict_dl) back_dl back_dl last learned).
+    cancel (PtrArray.undef_seg row_table live cap).
+    apply (installed_row_focus_merge_full_first
+      row_table live j row_ptr (snap_rows current_snap) ltac:(lia)). }
   destruct Hinner as [Htarget [Hirange [Hprefix [Hclear Hmixed]]]].
   eapply mixed_clause_summaries_advance_same__backtrack_finish_decide_bounds.
   - exact Hmixed.

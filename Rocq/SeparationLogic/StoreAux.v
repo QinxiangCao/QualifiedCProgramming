@@ -17,11 +17,31 @@ Local Open Scope list.
 
 Set Asymmetric Patterns.
 
-Module Type StoreLibSig (ArchImpl : CArchSig) (Endian : CEndianSig) (CRules: SeparationLogicSig) (DePredSig : DerivedPredSig ArchImpl Endian CRules).
+(** A single, model-parametric law record.  Array functors reuse its actual
+    constructors and projections rather than allocating fresh record types. *)
+Module ArrayCellLawData.
+Polymorphic Record CellLawSpec {A Assertion : Type}
+    (derives : Assertion -> Assertion -> Prop) (align : Z -> Assertion)
+    (sizeA : Z) (cell : Z -> A -> Assertion) (undef_cell : Z -> Assertion)
+    : Prop := Build_CellLaws {
+  laws_cell_to_undef : forall p a, derives (cell p a) (undef_cell p);
+  laws_cell_to_align : forall p a, derives (cell p a) (align sizeA);
+  laws_undef_cell_to_align : forall p, derives (undef_cell p) (align sizeA)
+}.
+Arguments laws_cell_to_undef {A Assertion derives align} sizeA cell undef_cell c p a.
+Arguments laws_cell_to_align {A Assertion derives align} sizeA cell undef_cell c p a.
+Arguments laws_undef_cell_to_align {A Assertion derives align} sizeA cell undef_cell c p.
+End ArrayCellLawData.
+
+Module Type StoreLibSig
+  (ArchImpl : CArchSig)
+  (Endian : CEndianSig)
+  (CRules: SeparationLogicSig)
+  (DePredSig : DerivedPredSig ArchImpl Endian CRules).
 
 Import CRules.
 Import DePredSig.
-Local Open Scope sac.  
+Local Open Scope sac_scope.  
 
 
 Theorem store_byte_eqm:
@@ -1515,7 +1535,7 @@ Proof.
   intros x.
   unfold poly_undef_store, undef_store_ptr.
   pose proof sizeof_ptr_pos as Hsize.
-  pose proof (Z2Nat.id (sizeof(PTR)) ltac:(lia)) as Hsize_nat.
+  pose proof (Z2Nat.id (sizeof(PTR)) (Z.lt_le_incl _ _ Hsize)) as Hsize_nat.
   assert (Hpositive : (0 < Z.to_nat (sizeof(PTR)))%nat) by lia.
   Intros.
   sep_apply (dup_undef_store_bytes x (Z.to_nat (sizeof(PTR))) Hpositive).
@@ -2186,6 +2206,33 @@ Proof.
     constructor ; auto.
 Qed.
 
+Fixpoint store_align_chunks (head : Z) (tail : list Z) : Assertion :=
+  match tail with
+  | nil => store_align_n head
+  | n :: tail' => store_align_n head ** store_align_chunks n tail'
+  end.
+
+Fixpoint store_align_chunks_size (head : Z) (tail : list Z) : Z :=
+  match tail with
+  | nil => head
+  | n :: tail' => head + store_align_chunks_size n tail'
+  end.
+
+Lemma store_align_chunks_merge : forall head tail,
+  store_align_chunks head tail |--
+  store_align_n (store_align_chunks_size head tail).
+Proof.
+  intros head tail.
+  revert head.
+  induction tail as [| n tail IH]; intros head; simpl.
+  - entailer!.
+  - sep_apply (IH n).
+    sep_apply (store_align_merge (store_align_chunks_size n tail) head).
+    replace (store_align_chunks_size n tail + head) with
+      (head + store_align_chunks_size n tail) by lia.
+    entailer!.
+Qed.
+
 Lemma undef_store_bytes_align : forall n x,
   0 <= x ->
   x + Z.of_nat n - 1 <= addr_max_unsigned ->
@@ -2446,7 +2493,7 @@ Proof.
   unfold poly_undef_store, undef_store_ptr.
   Intros_p Hvalid.
   pose proof sizeof_ptr_pos as Hsize.
-  pose proof (Z2Nat.id (sizeof(PTR)) ltac:(lia)) as Hsize_nat.
+  pose proof (Z2Nat.id (sizeof(PTR)) (Z.lt_le_incl _ _ Hsize)) as Hsize_nat.
   eapply derivable1_trans.
   - apply undef_store_bytes_align;
       unfold valid_object, Arch.valid_object, Arch.valid_addr_range, aligned, Arch.aligned in Hvalid; fold addr_max_unsigned in *; simpl_nonptr_sizeof; lia.

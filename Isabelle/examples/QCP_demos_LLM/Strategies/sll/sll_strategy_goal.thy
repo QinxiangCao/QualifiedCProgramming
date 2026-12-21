@@ -1,16 +1,20 @@
 theory sll_strategy_goal
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "sll_lib"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "sll_lib" "sll_c_program"
 begin
 
 named_theorems sll_strategy_goal_vc_proofs "Primary VC proofs"
 
-locale sll_strategy_goal_Operations = QCP32BE_Operations 
+locale sll_strategy_goal_Operations = QCP32BE_Operations  + CEnv sll_c_program.ProgramCEnv
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> sll_c_program.ProgramCEnv"
+
+local_setup \<open>Printer_External_Syntax.bind [("StructPredlist", "(sll_def_h_program.StructPredlist sll_c_program.ProgramCEnv)"), ("UndefStructPredlist", "(sll_def_h_program.UndefStructPredlist sll_c_program.ProgramCEnv)"), ("StructPaddinglist", "sll_def_h_program.StructPaddinglist"), ("zero_record_list", "sll_def_h_program.zero_record_list"), ("make_record_list", "sll_def_h_program.make_record_list"), ("list_data", "sll_def_h_program.list_data"), ("list_next", "sll_def_h_program.list_next")]\<close>
 
 abbreviation sll_strategy3 :: "bool" where
   "sll_strategy3 \<equiv>
@@ -73,8 +77,8 @@ abbreviation sll_strategy21 :: "bool" where
       (TT &&
         (\<lceil>(sp \<noteq> 0)\<rceil>\<^sub>p || \<lceil>(0 \<noteq> sp)\<rceil>\<^sub>p) &&
         (\<lceil>(sl = ((#) (sd) (sl0) :: (int list)))\<rceil>\<^sub>p) && (emp **
-        ((poly_store FET_int (&(sp # ''list'' ->ₛ ''data'')) (sd))) **
-        ((poly_store FET_ptr (&(sp # ''list'' ->ₛ ''next'')) (sq))) **
+        ((poly_store FET_int ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sd))) **
+        ((poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''next'')) (sq))) **
         ((sll (sq) (sl0))))) **
       ((TT && (emp)) -*
       (TT && (emp)))))))))"
@@ -85,8 +89,8 @@ abbreviation sll_strategy22 :: "bool" where
       ((TT &&
         (\<lceil>(sp \<noteq> 0)\<rceil>\<^sub>p || \<lceil>(0 \<noteq> sp)\<rceil>\<^sub>p) &&
        (emp **
-        ((poly_store FET_int (&(sp # ''list'' ->ₛ ''data'')) (sd))) **
-        ((poly_store FET_ptr (&(sp # ''list'' ->ₛ ''next'')) (sq))) **
+        ((poly_store FET_int ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sd))) **
+        ((poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''next'')) (sq))) **
         ((sll (sq) (sl0))))) |--
       ((EX sl::(int list).
       (TT &&
@@ -121,10 +125,10 @@ abbreviation sll_strategy15 :: "bool" where
       (ALL sp::int.
       (TT &&
         (\<lceil>(sl = ([] :: (int list)))\<rceil>\<^sub>p) && (emp **
-        ((poly_store FET_int (&(sp # ''list'' ->ₛ ''data'')) (sh))))) -*
+        ((poly_store FET_int ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sh))))) -*
       (TT && (emp **
         ((sllseg (sp) (sp) (sl))) **
-        ((poly_store FET_int (&(sp # ''list'' ->ₛ ''data'')) (sh)))))))))))"
+        ((poly_store FET_int ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sh)))))))))))"
 
 abbreviation sll_strategy16 :: "bool" where
   "sll_strategy16 \<equiv>
@@ -228,8 +232,8 @@ abbreviation sll_strategy10 :: "bool" where
         ((sll (sp) (((#) (sx) (sl) :: (int list))))))) |--
       ((EX sy::int.
       (TT && (emp **
-        ((poly_store FET_int (&(sp # ''list'' ->ₛ ''data'')) (sx))) **
-        ((poly_store FET_ptr (&(sp # ''list'' ->ₛ ''next'')) (sy))) **
+        ((poly_store FET_int ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sx))) **
+        ((poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''next'')) (sy))) **
         ((sll (sy) (sl))))) **
       ((TT && (emp)) -*
       (TT && (emp)))))))"
@@ -245,8 +249,8 @@ abbreviation sll_strategy11 :: "bool" where
       (ALL sl::(int list).
       (TT &&
         (\<lceil>(sp \<noteq> 0)\<rceil>\<^sub>p) && (emp **
-        ((poly_store FET_int (&(sp # ''list'' ->ₛ ''data'')) (sx))) **
-        ((poly_store FET_ptr (&(sp # ''list'' ->ₛ ''next'')) (sy))) **
+        ((poly_store FET_int ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sx))) **
+        ((poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''next'')) (sy))) **
         ((sll (sy) (sl))))) -*
       (TT && (emp **
         ((sll (sp) (((#) (sx) (sl) :: (int list))))))))))))))"
@@ -266,9 +270,9 @@ abbreviation sll_strategy8 :: "bool" where
         ((sll (sp) (((#) (sx) (sl0) :: (int list))))))) **
       ((ALL sq::int.
       (TT && (emp **
-        ((poly_store FET_int (&(sp # ''list'' ->ₛ ''data'')) (sq)) || (poly_store FET_ptr (&(sp # ''list'' ->ₛ ''next'')) (sq))))) -*
+        ((poly_store FET_int ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sq)) || (poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''next'')) (sq))))) -*
       (TT && (emp **
-        ((poly_store FET_int (&(sp # ''list'' ->ₛ ''data'')) (sq)) || (poly_store FET_ptr (&(sp # ''list'' ->ₛ ''next'')) (sq))))))))))))"
+        ((poly_store FET_int ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''data'')) (sq)) || (poly_store FET_ptr ((field_address_for_arch CArch.Arch32.ptr_size qcp_selected_env (sp) (COT_base (FET_struct ''list'')) ''next'')) (sq))))))))))))"
 
 abbreviation sll_strategy9 :: "bool" where
   "sll_strategy9 \<equiv>

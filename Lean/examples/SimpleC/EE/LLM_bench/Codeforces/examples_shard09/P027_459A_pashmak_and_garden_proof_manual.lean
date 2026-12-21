@@ -4,13 +4,15 @@ import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_ga
 set_option maxHeartbeats 2000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P027_459A_pashmak_and_garden_goal P027_459A_pashmak_and_garden_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem four_cells (out a b c d : Int) :
     ((out+3*sizeof(INT)) # Int |-> d) ** ((out+2*sizeof(INT)) # Int |-> c) **

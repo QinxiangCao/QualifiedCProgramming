@@ -43,20 +43,10 @@ lemma proof_of_optimized_selection_sort_entail_wit_2_split_goal_1: "vc.optimized
     by (rule selection_minimum_index[OF LO HI, THEN iffD2, OF F])
 qed
 
-lemma proof_of_optimized_selection_sort_entail_wit_2_split_goal_2: "(\<forall> (input::(int list)) (n_pre::int) (i_2::int) (cur_2::(int list)).
-      (((i_2 + 1) < n_pre) \<longrightarrow>
-      (0 <= n_pre) \<longrightarrow>
-      (n_pre <= INT_MAX) \<longrightarrow>
-      ((Zlength input) = n_pre) \<longrightarrow>
-      ((Zlength cur_2) = n_pre) \<longrightarrow>
-      (0 <= i_2) \<longrightarrow>
-      (i_2 <= n_pre) \<longrightarrow>
-      (i_2 < INT_MAX) \<longrightarrow>
-      ((\<lambda>xs ys. mset xs = mset ys) input cur_2) \<longrightarrow>
-      (ListLib.increasing (sublist (0::int) i_2 cur_2 :: (int list))) \<longrightarrow>
-      (\<forall> p_2::int. (\<forall> q_2::int. (((((0 <= p_2) & (p_2 < i_2)) & (i_2 <= q_2)) & (q_2 < n_pre)) \<longrightarrow> ((Znth p_2 cur_2 (0::int) :: int) <= (Znth q_2 cur_2 (0::int) :: int))))) \<longrightarrow>
-      (\<forall> p::int. (\<forall> q::int. (((((0 <= p) & (p < i_2)) & (i_2 <= q)) & (q < n_pre)) \<longrightarrow> ((Znth p cur_2 (0::int) :: int) <= (Znth q cur_2 (0::int) :: int)))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_optimized_selection_sort_entail_wit_2_split_goal_2: "vc.optimized_selection_sort_entail_wit_2_split_goal_2"
   by blast
+*)
 
 lemma proof_of_optimized_selection_sort_entail_wit_3_1_split_goal_1: "vc.optimized_selection_sort_entail_wit_3_1_split_goal_1"
   by (intro allI impI; rule minimum_extend_new__selection; (assumption | linarith))
@@ -210,19 +200,27 @@ lemma proof_of_optimized_selection_sort_entail_wit_1 [optimized_selection_sort_g
 lemma proof_of_optimized_selection_sort_entail_wit_2 [optimized_selection_sort_goal_vc_proofs]: "vc.optimized_selection_sort_entail_wit_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for input n cur i
+  subgoal premises H for arg0 arg1 arg2 arg3
   proof -
-  have S1: "selection_minimum (Positional.sublist i (i+1) cur) (Znth i cur 0)"
-    using H proof_of_optimized_selection_sort_entail_wit_2_split_goal_1
-    [THEN spec[where x=input], THEN spec[where x=n], THEN spec[where x=cur], THEN spec[where x=i]]
-    by blast
-  have S2: "\<forall>p q. ((0\<le>p \<and> p<i) \<and> i\<le>q) \<and> q<n \<longrightarrow> Znth p cur 0\<le>Znth q cur 0"
-    using H proof_of_optimized_selection_sort_entail_wit_2_split_goal_2
-    [THEN spec[where x=input], THEN spec[where x=n], THEN spec[where x=i], THEN spec[where x=cur]]
-    by blast
-  show ?thesis using S1 S2
-    unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-    by auto
+    note S0 = proof_of_optimized_selection_sort_entail_wit_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -318,3 +316,4 @@ lemma proof_of_optimized_selection_sort_return_wit_1 [optimized_selection_sort_g
 end
 
 end
+

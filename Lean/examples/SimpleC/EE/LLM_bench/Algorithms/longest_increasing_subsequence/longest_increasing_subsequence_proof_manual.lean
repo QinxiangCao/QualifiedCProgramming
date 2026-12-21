@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_lengthOfLIS_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) ,
 forall (PreH1 : (1 <= numsSize)) (PreH2 : (numsSize <= 100000)) (PreH3 : (((@Zlength Int) (l)) = numsSize)) (PreH4 : ((@Forall Int) ((LE.le (α := Int)) ((-10000))) l)) (PreH5 : ((@Forall Int) ((GE.ge (α := Int)) (10000)) l)) ,
@@ -60,6 +63,7 @@ theorem proof_of_lengthOfLIS_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.long
   exact ⟨Or.inl ⟨rfl,rfl⟩,(fun k hk=>by omega),(fun k hk=>by omega),rfl,hh.2⟩
 
 private noncomputable def canonical_lengthOfLIS_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (d : (List Int)) (i : Int) (ans : Int) ,
 forall (PreH1 : (i < numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= numsSize)) (PreH9 : (((@Zlength Int) (d)) = i)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((1 <= (Znth k d (0 : Int))) ∧ ((Znth k d (0 : Int)) <= (k + 1))))) (PreH11 : (LISDPTablePrefix l d i)) (PreH12 : (LISBestSoFar l i ans)) ,
@@ -109,6 +113,7 @@ theorem proof_of_lengthOfLIS_entail_wit_2 : SimpleC.EE.LLM_bench.Algorithms.long
   exact ⟨inner_initial l d i H9 H11,hb,by rw[snoc_length,H9];exact rfl,hh.2⟩
 
 private noncomputable def canonical_lengthOfLIS_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (d : (List Int)) (i : Int) (j : Int) (ans : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) d (0 : Int)) + 1) > (Znth (i - (0 : Int)) d (0 : Int)))) (PreH2 : ((Znth j l (0 : Int)) < (Znth i l (0 : Int)))) (PreH3 : (j < i)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= i)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= numsSize)) (PreH13 : (LISBestSoFar l i ans)) (PreH14 : (((@Zlength Int) (d)) = (i + 1))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ((1 <= (Znth k d (0 : Int))) ∧ ((Znth k d (0 : Int)) <= (k + 1))))) (PreH16 : (LISInnerProgress l d i j)) ,
@@ -176,10 +181,12 @@ theorem proof_of_lengthOfLIS_entail_wit_3_1 : SimpleC.EE.LLM_bench.Algorithms.lo
     · rw[Znth_replace_Znth_Diff 0 d i k _ hi ⟨hk.1,by omega⟩ (by omega)]
       exact H15 k hk
   Exists ds
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (naive_C_Rules.IntArray.full_to_seg (&("dp")) (i+1) ds)
   entailer!
 
 private noncomputable def canonical_lengthOfLIS_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (d : (List Int)) (i : Int) (j : Int) (ans : Int) ,
 forall (PreH1 : (((Znth (j - (0 : Int)) d (0 : Int)) + 1) <= (Znth (i - (0 : Int)) d (0 : Int)))) (PreH2 : ((Znth j l (0 : Int)) < (Znth i l (0 : Int)))) (PreH3 : (j < i)) (PreH4 : (1 <= numsSize)) (PreH5 : (numsSize <= 100000)) (PreH6 : (((@Zlength Int) (l)) = numsSize)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < numsSize)) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= i)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= numsSize)) (PreH13 : (LISBestSoFar l i ans)) (PreH14 : (((@Zlength Int) (d)) = (i + 1))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ((1 <= (Znth k d (0 : Int))) ∧ ((Znth k d (0 : Int)) <= (k + 1))))) (PreH16 : (LISInnerProgress l d i j)) ,
@@ -223,6 +230,7 @@ theorem proof_of_lengthOfLIS_entail_wit_3_2 : SimpleC.EE.LLM_bench.Algorithms.lo
   exact ⟨inner_skip l d i j H16 H9 (Or.inr H1),hh.2⟩
 
 private noncomputable def canonical_lengthOfLIS_entail_wit_3_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (d : (List Int)) (i : Int) (j : Int) (ans : Int) ,
 forall (PreH1 : ((Znth j l (0 : Int)) >= (Znth i l (0 : Int)))) (PreH2 : (j < i)) (PreH3 : (1 <= numsSize)) (PreH4 : (numsSize <= 100000)) (PreH5 : (((@Zlength Int) (l)) = numsSize)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < numsSize)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= i)) (PreH10 : (1 <= ans)) (PreH11 : (ans <= numsSize)) (PreH12 : (LISBestSoFar l i ans)) (PreH13 : (((@Zlength Int) (d)) = (i + 1))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ((1 <= (Znth k d (0 : Int))) ∧ ((Znth k d (0 : Int)) <= (k + 1))))) (PreH15 : (LISInnerProgress l d i j)) ,
@@ -265,6 +273,7 @@ theorem proof_of_lengthOfLIS_entail_wit_3_3 : SimpleC.EE.LLM_bench.Algorithms.lo
   exact ⟨inner_skip l d i j H15 H8 (Or.inl H1),hh.2⟩
 
 private noncomputable def canonical_lengthOfLIS_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (d : (List Int)) (i : Int) (j : Int) (ans : Int) ,
 forall (PreH1 : (j >= i)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < numsSize)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= ans)) (PreH10 : (ans <= numsSize)) (PreH11 : (LISBestSoFar l i ans)) (PreH12 : (((@Zlength Int) (d)) = (i + 1))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ((1 <= (Znth k d (0 : Int))) ∧ ((Znth k d (0 : Int)) <= (k + 1))))) (PreH14 : (LISInnerProgress l d i j)) ,
@@ -307,6 +316,7 @@ theorem proof_of_lengthOfLIS_entail_wit_4 : SimpleC.EE.LLM_bench.Algorithms.long
   exact ⟨inner_complete l d i ⟨H5,by omega⟩ H14,hh.2⟩
 
 private noncomputable def canonical_lengthOfLIS_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (d : (List Int)) (i : Int) (ans : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) d (0 : Int)) > ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= numsSize)) (PreH9 : (LISBestSoFar l i ans)) (PreH10 : (((@Zlength Int) (d)) = (i + 1))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ((1 <= (Znth k d (0 : Int))) ∧ ((Znth k d (0 : Int)) <= (k + 1))))) (PreH12 : (LISDPTablePrefix l d (i + 1))) ,
@@ -350,6 +360,7 @@ theorem proof_of_lengthOfLIS_entail_wit_5_1 : SimpleC.EE.LLM_bench.Algorithms.lo
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_lengthOfLIS_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (d : (List Int)) (i : Int) (ans : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) d (0 : Int)) <= ans)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= numsSize)) (PreH9 : (LISBestSoFar l i ans)) (PreH10 : (((@Zlength Int) (d)) = (i + 1))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ((1 <= (Znth k d (0 : Int))) ∧ ((Znth k d (0 : Int)) <= (k + 1))))) (PreH12 : (LISDPTablePrefix l d (i + 1))) ,
@@ -393,6 +404,7 @@ theorem proof_of_lengthOfLIS_entail_wit_5_2 : SimpleC.EE.LLM_bench.Algorithms.lo
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_lengthOfLIS_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (l : (List Int)) (nums : Int) (numsSize : Int) (d : (List Int)) (i : Int) (ans : Int) ,
 forall (PreH1 : (i >= numsSize)) (PreH2 : (1 <= numsSize)) (PreH3 : (numsSize <= 100000)) (PreH4 : (((@Zlength Int) (l)) = numsSize)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= numsSize)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= numsSize)) (PreH9 : (((@Zlength Int) (d)) = i)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((1 <= (Znth k d (0 : Int))) ∧ ((Znth k d (0 : Int)) <= (k + 1))))) (PreH11 : (LISDPTablePrefix l d i)) (PreH12 : (LISBestSoFar l i ans)) ,
@@ -421,6 +433,7 @@ theorem proof_of_lengthOfLIS_entail_wit_6 : SimpleC.EE.LLM_bench.Algorithms.long
   intro l numsSize d i ans H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
   have he:i=numsSize := by omega
   have hp:LISLength l ans := best_complete l numsSize ans (by omega) H4 (he ▸ H12)
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (naive_C_Rules.IntArray.seg_to_undef_seg (&("dp")) 0 i d)
   sep_apply (naive_C_Rules.IntArray.undef_seg_merge_to_undef_full (&("dp")) 0 i 100000 ⟨H5,by omega⟩)
   simp only[Int.zero_mul,Int.add_zero,Int.sub_zero]

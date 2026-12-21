@@ -1,0 +1,1036 @@
+{
+  "inventory": "128-name public Lean/Rocq correspondence inventory, including explicitly marked language adapters",
+  "verification": "CNotation_Env_Check: core plus seven tests passed. 43 Rocq theorem propositions and two derived adapter propositions are matched in both directions; 69 source constants receive explicit type checks; datatypes/record fields and syntax are exercised separately. No old global evaluator or fixed_source_contract remains.",
+  "architectureBoundary": "CEnv data/evaluation remains independent of storage Arch/Endian. Pointer-bearing record to_align/byte reverse/switch must retain arch.ptr_size_Z = ABIbytes and required ptr alignment premises. EmptyCEnv is explicitly 32-bit; a 64-bit consumer selects emptyCEnvOfPtrSize 8 or a concrete environment. No automatic global default is installed.",
+  "notationBinding": "CEnv locale declarations carry the actual interpreted environment through a proof-context-only morphism; global syntax can use the genuine derived-operation abbreviation. Generated proofs open their goal Operations locale, which inherits CEnv, rather than relying on a redundant local interpretation to re-install abbreviations. Neither same-typed free functions nor theory-global default environments are accepted. Scope override and non-leakage are kernel tested.",
+  "rocqSha256": "D22ED8EC78E286C1F162BA425644C803CAAA3EB342E6FD030FE6AFBE99F108C7",
+  "entries": [
+    {
+      "name": "NULL",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition NULL : Z",
+      "isabelleTarget": "NULL",
+      "expectedTypeOrProposition": "addr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "addr",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition addr: Type",
+      "isabelleTarget": "addr",
+      "expectedTypeOrProposition": "type synonym: int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "front_end_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Inductive front_end_type: Type",
+      "isabelleTarget": "front_end_type",
+      "expectedTypeOrProposition": "datatype: 19 constructors",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_struct",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_struct (x: string): front_end_type",
+      "isabelleTarget": "FET_struct",
+      "expectedTypeOrProposition": "string => front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_union",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_union (x: string): front_end_type",
+      "isabelleTarget": "FET_union",
+      "expectedTypeOrProposition": "string => front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_enum",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_enum (x: string): front_end_type",
+      "isabelleTarget": "FET_enum",
+      "expectedTypeOrProposition": "string => front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_alias",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_alias (x: string): front_end_type",
+      "isabelleTarget": "FET_alias",
+      "expectedTypeOrProposition": "string => front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_bool",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_bool: front_end_type",
+      "isabelleTarget": "FET_bool",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_int",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_int: front_end_type",
+      "isabelleTarget": "FET_int",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_char",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_char : front_end_type",
+      "isabelleTarget": "FET_char",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_int64",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_int64 : front_end_type",
+      "isabelleTarget": "FET_int64",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_short",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_short : front_end_type",
+      "isabelleTarget": "FET_short",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_uint",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_uint: front_end_type",
+      "isabelleTarget": "FET_uint",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_uchar",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_uchar : front_end_type",
+      "isabelleTarget": "FET_uchar",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_uint64",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_uint64 : front_end_type",
+      "isabelleTarget": "FET_uint64",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_int128",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_int128 : front_end_type",
+      "isabelleTarget": "FET_int128",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_uint128",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_uint128 : front_end_type",
+      "isabelleTarget": "FET_uint128",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_ushort",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_ushort : front_end_type",
+      "isabelleTarget": "FET_ushort",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_float",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_float : front_end_type",
+      "isabelleTarget": "FET_float",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_double",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_double : front_end_type",
+      "isabelleTarget": "FET_double",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_long_double",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_long_double : front_end_type",
+      "isabelleTarget": "FET_long_double",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "FET_ptr",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| FET_ptr: front_end_type.",
+      "isabelleTarget": "FET_ptr",
+      "expectedTypeOrProposition": "front_end_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "rvalue_expr",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Inductive rvalue_expr: Type",
+      "isabelleTarget": "rvalue_expr",
+      "expectedTypeOrProposition": "mutually recursive datatype with lvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "lvalue_expr",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "with lvalue_expr: Type",
+      "isabelleTarget": "lvalue_expr",
+      "expectedTypeOrProposition": "mutually recursive datatype with rvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_const",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| RE_const (p: addr) (t: front_end_type): rvalue_expr",
+      "isabelleTarget": "RE_const",
+      "expectedTypeOrProposition": "addr => front_end_type => rvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_add_pi",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| RE_add_pi (p: rvalue_expr) (i: Z): rvalue_expr",
+      "isabelleTarget": "RE_add_pi",
+      "expectedTypeOrProposition": "rvalue_expr => int => rvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_sub_pi",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| RE_sub_pi (p: rvalue_expr) (i: Z): rvalue_expr",
+      "isabelleTarget": "RE_sub_pi",
+      "expectedTypeOrProposition": "rvalue_expr => int => rvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_addr_of",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| RE_addr_of (p: lvalue_expr): rvalue_expr",
+      "isabelleTarget": "RE_addr_of",
+      "expectedTypeOrProposition": "lvalue_expr => rvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "LE_var",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| LE_var (x: string): lvalue_expr",
+      "isabelleTarget": "LE_var",
+      "expectedTypeOrProposition": "string => lvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "LE_arrow_field",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| LE_arrow_field (p: rvalue_expr) (s: string): lvalue_expr",
+      "isabelleTarget": "LE_arrow_field",
+      "expectedTypeOrProposition": "rvalue_expr => string => lvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "LE_array_subst",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| LE_array_subst (p: lvalue_expr) (i: Z): lvalue_expr",
+      "isabelleTarget": "LE_array_subst",
+      "expectedTypeOrProposition": "lvalue_expr => int => lvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "LE_dot_field",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| LE_dot_field (p: lvalue_expr) (s: string): lvalue_expr.",
+      "isabelleTarget": "LE_dot_field",
+      "expectedTypeOrProposition": "lvalue_expr => string => lvalue_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "c_object_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Inductive c_object_type : Type",
+      "isabelleTarget": "c_object_type",
+      "expectedTypeOrProposition": "datatype: COT_base front_end_type | COT_array c_object_type int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "COT_base",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| COT_base (ty : front_end_type) : c_object_type",
+      "isabelleTarget": "COT_base",
+      "expectedTypeOrProposition": "front_end_type => c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "COT_array",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| COT_array (elem : c_object_type) (length : Z) : c_object_type.",
+      "isabelleTarget": "COT_array",
+      "expectedTypeOrProposition": "c_object_type => int => c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "array_element_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition array_element_type (ty : c_object_type) : c_object_type",
+      "isabelleTarget": "array_element_type",
+      "expectedTypeOrProposition": "c_object_type \\<Rightarrow> c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "rvalue_expr_type_with_layout",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Fixpoint rvalue_expr_type_with_layout\n    (variable_type : string -> c_object_type)\n    (field_type : c_object_type -> string -> c_object_type)\n    (R : rvalue_expr) : c_object_type",
+      "isabelleTarget": "rvalue_expr_type_with_layout",
+      "expectedTypeOrProposition": "(string \\<Rightarrow> c_object_type) \\<Rightarrow>\n   (c_object_type \\<Rightarrow> string \\<Rightarrow> c_object_type) \\<Rightarrow>\n   rvalue_expr \\<Rightarrow> c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "lvalue_expr_type_with_layout",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "with lvalue_expr_type_with_layout\n    (variable_type : string -> c_object_type)\n    (field_type : c_object_type -> string -> c_object_type)\n    (L : lvalue_expr) : c_object_type",
+      "isabelleTarget": "lvalue_expr_type_with_layout",
+      "expectedTypeOrProposition": "(string \\<Rightarrow> c_object_type) \\<Rightarrow>\n   (c_object_type \\<Rightarrow> string \\<Rightarrow> c_object_type) \\<Rightarrow>\n   lvalue_expr \\<Rightarrow> c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_c_object_type_with_layout",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Fixpoint sizeof_c_object_type_with_layout\n    (sizeof_base : front_end_type -> Z)\n    (ty : c_object_type) : Z",
+      "isabelleTarget": "sizeof_c_object_type_with_layout",
+      "expectedTypeOrProposition": "(front_end_type \\<Rightarrow> int) \\<Rightarrow> c_object_type \\<Rightarrow> int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_addr_expr_with_layout",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Fixpoint eval_addr_expr_with_layout\n    (sizeof_base : front_end_type -> Z)\n    (variable_address : string -> addr)\n    (variable_type : string -> c_object_type)\n    (field_type : c_object_type -> string -> c_object_type)\n    (field_address : addr -> c_object_type -> string -> addr)\n    (R : rvalue_expr) : addr",
+      "isabelleTarget": "eval_addr_expr_with_layout",
+      "expectedTypeOrProposition": "(front_end_type \\<Rightarrow> int) \\<Rightarrow> (string \\<Rightarrow> addr) \\<Rightarrow>\n   (string \\<Rightarrow> c_object_type) \\<Rightarrow>\n   (c_object_type \\<Rightarrow> string \\<Rightarrow> c_object_type) \\<Rightarrow>\n   (addr \\<Rightarrow> c_object_type \\<Rightarrow> string \\<Rightarrow> addr) \\<Rightarrow>\n   rvalue_expr \\<Rightarrow> addr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_lvalue_expr_with_layout",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "with eval_lvalue_expr_with_layout\n    (sizeof_base : front_end_type -> Z)\n    (variable_address : string -> addr)\n    (variable_type : string -> c_object_type)\n    (field_type : c_object_type -> string -> c_object_type)\n    (field_address : addr -> c_object_type -> string -> addr)\n    (L : lvalue_expr) : addr",
+      "isabelleTarget": "eval_lvalue_expr_with_layout",
+      "expectedTypeOrProposition": "(front_end_type \\<Rightarrow> int) \\<Rightarrow> (string \\<Rightarrow> addr) \\<Rightarrow>\n   (string \\<Rightarrow> c_object_type) \\<Rightarrow>\n   (c_object_type \\<Rightarrow> string \\<Rightarrow> c_object_type) \\<Rightarrow>\n   (addr \\<Rightarrow> c_object_type \\<Rightarrow> string \\<Rightarrow> addr) \\<Rightarrow>\n   lvalue_expr \\<Rightarrow> addr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Class CEnv",
+      "isabelleTarget": "c_env / locale CEnv",
+      "expectedTypeOrProposition": "record c_env: exactly 9 data fields; locale CEnv fixes env :: c_env, no assumptions",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv.cenv_ptr_size",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "cenv_ptr_size : Z",
+      "isabelleTarget": "cenv_ptr_size",
+      "expectedTypeOrProposition": "c_env => int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv.sizeof_struct_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "sizeof_struct_type : string -> Z",
+      "isabelleTarget": "cenv_sizeof_struct_type",
+      "expectedTypeOrProposition": "c_env => string => int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv.sizeof_union_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "sizeof_union_type : string -> Z",
+      "isabelleTarget": "cenv_sizeof_union_type",
+      "expectedTypeOrProposition": "c_env => string => int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv.sizeof_enum_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "sizeof_enum_type : string -> Z",
+      "isabelleTarget": "cenv_sizeof_enum_type",
+      "expectedTypeOrProposition": "c_env => string => int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv.sizeof_alias_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "sizeof_alias_type : string -> Z",
+      "isabelleTarget": "cenv_sizeof_alias_type",
+      "expectedTypeOrProposition": "c_env => string => int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv.variable_address",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "variable_address : string -> addr",
+      "isabelleTarget": "cenv_variable_address",
+      "expectedTypeOrProposition": "c_env => string => addr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv.variable_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "variable_type : string -> c_object_type",
+      "isabelleTarget": "cenv_variable_type",
+      "expectedTypeOrProposition": "c_env => string => c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv.field_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "field_type : c_object_type -> string -> c_object_type",
+      "isabelleTarget": "cenv_field_type",
+      "expectedTypeOrProposition": "c_env => c_object_type => string => c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CEnv.field_address",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "field_address : addr -> c_object_type -> string -> addr",
+      "isabelleTarget": "cenv_field_address",
+      "expectedTypeOrProposition": "c_env => addr => c_object_type => string => addr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CTypeLayoutFragmentSig",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Module Type CTypeLayoutFragmentSig",
+      "isabelleTarget": "c_layout_fragment",
+      "expectedTypeOrProposition": "record c_layout_fragment: exactly 6 option lookup fields",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CTypeLayoutFragmentSig.sizeof_struct_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Parameter sizeof_struct_type : string -> option Z.",
+      "isabelleTarget": "fragment_sizeof_struct_type",
+      "expectedTypeOrProposition": "c_layout_fragment => string => int option",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CTypeLayoutFragmentSig.sizeof_union_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Parameter sizeof_union_type : string -> option Z.",
+      "isabelleTarget": "fragment_sizeof_union_type",
+      "expectedTypeOrProposition": "c_layout_fragment => string => int option",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CTypeLayoutFragmentSig.sizeof_enum_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Parameter sizeof_enum_type : string -> option Z.",
+      "isabelleTarget": "fragment_sizeof_enum_type",
+      "expectedTypeOrProposition": "c_layout_fragment => string => int option",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CTypeLayoutFragmentSig.sizeof_alias_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Parameter sizeof_alias_type : string -> option Z.",
+      "isabelleTarget": "fragment_sizeof_alias_type",
+      "expectedTypeOrProposition": "c_layout_fragment => string => int option",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CTypeLayoutFragmentSig.field_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Parameter field_type : c_object_type -> string -> option c_object_type.",
+      "isabelleTarget": "fragment_field_type",
+      "expectedTypeOrProposition": "c_layout_fragment => c_object_type => string => c_object_type option",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "CTypeLayoutFragmentSig.field_offset",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Parameter field_offset : c_object_type -> string -> option Z.",
+      "isabelleTarget": "fragment_field_offset",
+      "expectedTypeOrProposition": "c_layout_fragment => c_object_type => string => int option",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "merge_option",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition merge_option {A : Type} (x y : option A) : option A",
+      "isabelleTarget": "merge_option",
+      "expectedTypeOrProposition": "'a option \\<Rightarrow> 'a option \\<Rightarrow> 'a option",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_layout_lookup",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition sizeof_layout_lookup\n    (lookup : string -> option Z) (name : string) : Z",
+      "isabelleTarget": "sizeof_layout_lookup",
+      "expectedTypeOrProposition": "(string \\<Rightarrow> int option) \\<Rightarrow> string \\<Rightarrow> int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "field_type_lookup",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition field_type_lookup\n    (lookup : c_object_type -> string -> option c_object_type)\n    (record_type : c_object_type) (field : string) : c_object_type",
+      "isabelleTarget": "field_type_lookup",
+      "expectedTypeOrProposition": "(c_object_type \\<Rightarrow> string \\<Rightarrow> c_object_type option) \\<Rightarrow>\n    c_object_type \\<Rightarrow> string \\<Rightarrow> c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "field_address_lookup",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition field_address_lookup\n    (lookup : c_object_type -> string -> option Z)\n    (base : addr) (record_type : c_object_type) (field : string) : addr",
+      "isabelleTarget": "field_address_lookup",
+      "expectedTypeOrProposition": "(c_object_type \\<Rightarrow> string \\<Rightarrow> int option) \\<Rightarrow>\n    addr \\<Rightarrow> c_object_type \\<Rightarrow> string \\<Rightarrow> addr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "EmptyCTypeLayoutFragment",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Module EmptyCTypeLayoutFragment <: CTypeLayoutFragmentSig",
+      "isabelleTarget": "EmptyCTypeLayoutFragment",
+      "expectedTypeOrProposition": "c_layout_fragment",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "MergeCTypeLayoutFragment",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Module MergeCTypeLayoutFragment\n    (Left Right : CTypeLayoutFragmentSig) <: CTypeLayoutFragmentSig",
+      "isabelleTarget": "MergeCTypeLayoutFragment",
+      "expectedTypeOrProposition": "c_layout_fragment \\<Rightarrow> c_layout_fragment \\<Rightarrow> c_layout_fragment",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "EmptyCEnv",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "#[export] Instance EmptyCEnv : CEnv | 10000 := {|\n  cenv_ptr_size := 4;\n  sizeof_struct_type := sizeof_layout_lookup EmptyCTypeLayoutFragment.sizeof_struct_type;\n  sizeof_union_type := sizeof_layout_lookup EmptyCTypeLayoutFragment.sizeof_union_type;\n  sizeof_enum_type := sizeof_layout_lookup EmptyCTypeLayoutFragment.sizeof_enum_type;\n  sizeof_alias_type := sizeof_layout_lookup EmptyCTypeLayoutFragment.sizeof_alias_type;\n  variable_address := fun _ => 0;\n  variable_type := fun _ => COT_base FET_int;\n  field_type := field_type_lookup EmptyCTypeLayoutFragment.field_type;\n  field_address := field_address_lookup EmptyCTypeLayoutFragment.field_offset;\n|}.",
+      "isabelleTarget": "EmptyCEnv",
+      "expectedTypeOrProposition": "c_env",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "emptyCEnvOfPtrSize",
+      "kind": "language-adapter",
+      "rocqSourceDeclaration": "Lean adapter: generalizes explicit EmptyCEnv pointer-byte value; no additional assumption",
+      "isabelleTarget": "emptyCEnvOfPtrSize",
+      "expectedTypeOrProposition": "int \\<Rightarrow> c_env",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_front_end_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition sizeof_front_end_type `{CEnv} (ty : front_end_type) : Z",
+      "isabelleTarget": "CEnv.sizeof_front_end_type / sizeof_front_end_type_with_env",
+      "expectedTypeOrProposition": "c_env \\<Rightarrow> front_end_type \\<Rightarrow> int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_c_object_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition sizeof_c_object_type `{CEnv} (ty : c_object_type) : Z",
+      "isabelleTarget": "CEnv.sizeof_c_object_type / sizeof_c_object_type_with_env",
+      "expectedTypeOrProposition": "c_env \\<Rightarrow> c_object_type \\<Rightarrow> int",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "rvalue_expr_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition rvalue_expr_type `{CEnv} : rvalue_expr -> c_object_type",
+      "isabelleTarget": "CEnv.rvalue_expr_type / rvalue_expr_type_with_env",
+      "expectedTypeOrProposition": "c_env \\<Rightarrow> rvalue_expr \\<Rightarrow> c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "lvalue_expr_type",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition lvalue_expr_type `{CEnv} : lvalue_expr -> c_object_type",
+      "isabelleTarget": "CEnv.lvalue_expr_type / lvalue_expr_type_with_env",
+      "expectedTypeOrProposition": "c_env \\<Rightarrow> lvalue_expr \\<Rightarrow> c_object_type",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_addr_expr",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition eval_addr_expr `{CEnv} : rvalue_expr -> addr",
+      "isabelleTarget": "CEnv.eval_addr_expr / eval_addr_expr_with_env",
+      "expectedTypeOrProposition": "c_env \\<Rightarrow> rvalue_expr \\<Rightarrow> addr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_lvalue_expr",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition eval_lvalue_expr `{CEnv} : lvalue_expr -> addr",
+      "isabelleTarget": "CEnv.eval_lvalue_expr / eval_lvalue_expr_with_env",
+      "expectedTypeOrProposition": "c_env \\<Rightarrow> lvalue_expr \\<Rightarrow> addr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_addr_expr_spec",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_addr_expr_spec `{CEnv} : forall R,\n  eval_addr_expr R =\n  eval_addr_expr_with_layout sizeof_front_end_type\n    variable_address variable_type field_type field_address R.",
+      "isabelleTarget": "CEnv.eval_addr_expr_spec",
+      "expectedTypeOrProposition": "eval_addr_expr r = eval_addr_expr_with_layout sizeof_front_end_type\n     variable_address variable_type field_type field_address r",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_addr_expr_const",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_addr_expr_const `{CEnv} : forall p ty,\n  eval_addr_expr (RE_const p ty) = p.",
+      "isabelleTarget": "CEnv.eval_addr_expr_const",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_const p ty) = p",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_addr_expr_add_pi",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_addr_expr_add_pi `{CEnv} : forall p i,\n  eval_addr_expr (RE_add_pi p i) =\n  eval_addr_expr p + i * sizeof_c_object_type (rvalue_expr_type p).",
+      "isabelleTarget": "CEnv.eval_addr_expr_add_pi",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_add_pi p i) = eval_addr_expr p + i * sizeof_c_object_type (rvalue_expr_type p)",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_addr_expr_sub_pi",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_addr_expr_sub_pi `{CEnv} : forall p i,\n  eval_addr_expr (RE_sub_pi p i) =\n  eval_addr_expr p - i * sizeof_c_object_type (rvalue_expr_type p).",
+      "isabelleTarget": "CEnv.eval_addr_expr_sub_pi",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_sub_pi p i) = eval_addr_expr p - i * sizeof_c_object_type (rvalue_expr_type p)",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_addr_expr_addr_of",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_addr_expr_addr_of `{CEnv} : forall p,\n  eval_addr_expr (RE_addr_of p) = eval_lvalue_expr p.",
+      "isabelleTarget": "CEnv.eval_addr_expr_addr_of",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_addr_of p) = eval_lvalue_expr p",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_lvalue_expr_var",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_lvalue_expr_var `{CEnv} : forall x,\n  eval_lvalue_expr (LE_var x) = variable_address x.",
+      "isabelleTarget": "CEnv.eval_lvalue_expr_var",
+      "expectedTypeOrProposition": "eval_lvalue_expr (LE_var x) = variable_address x",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_lvalue_expr_arrow_field",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_lvalue_expr_arrow_field `{CEnv} : forall p field,\n  eval_lvalue_expr (LE_arrow_field p field) =\n  field_address (eval_addr_expr p) (rvalue_expr_type p) field.",
+      "isabelleTarget": "CEnv.eval_lvalue_expr_arrow_field",
+      "expectedTypeOrProposition": "eval_lvalue_expr (LE_arrow_field p f) = field_address (eval_addr_expr p) (rvalue_expr_type p) f",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_lvalue_expr_array_subst",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_lvalue_expr_array_subst `{CEnv} : forall p i,\n  eval_lvalue_expr (LE_array_subst p i) =\n  eval_lvalue_expr p +\n  i * sizeof_c_object_type (array_element_type (lvalue_expr_type p)).",
+      "isabelleTarget": "CEnv.eval_lvalue_expr_array_subst",
+      "expectedTypeOrProposition": "eval_lvalue_expr (LE_array_subst p i) = eval_lvalue_expr p +\n     i * sizeof_c_object_type (array_element_type (lvalue_expr_type p))",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_lvalue_expr_dot_field",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_lvalue_expr_dot_field `{CEnv} : forall p field,\n  eval_lvalue_expr (LE_dot_field p field) =\n  field_address (eval_lvalue_expr p) (lvalue_expr_type p) field.",
+      "isabelleTarget": "CEnv.eval_lvalue_expr_dot_field",
+      "expectedTypeOrProposition": "eval_lvalue_expr (LE_dot_field p f) = field_address (eval_lvalue_expr p) (lvalue_expr_type p) f",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "rvalue_expr_equiv",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition rvalue_expr_equiv `{CEnv} (x y : rvalue_expr) : Prop",
+      "isabelleTarget": "CEnv.rvalue_expr_equiv / rvalue_expr_equiv_with_env",
+      "expectedTypeOrProposition": "c_env \\<Rightarrow> rvalue_expr \\<Rightarrow> rvalue_expr \\<Rightarrow> bool",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "lvalue_expr_equiv",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Definition lvalue_expr_equiv `{CEnv} (x y : lvalue_expr) : Prop",
+      "isabelleTarget": "CEnv.lvalue_expr_equiv / lvalue_expr_equiv_with_env",
+      "expectedTypeOrProposition": "c_env \\<Rightarrow> lvalue_expr \\<Rightarrow> lvalue_expr \\<Rightarrow> bool",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "rvalue_expr_equiv_equiv",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "#[export] Instance rvalue_expr_equiv_equiv `{CEnv} :\n  Equivalence rvalue_expr_equiv.",
+      "isabelleTarget": "CEnv.rvalue_expr_equiv_equiv",
+      "expectedTypeOrProposition": "(\\<forall>x. rvalue_expr_equiv x x) \\<and>\n    (\\<forall>x y. rvalue_expr_equiv x y \\<longrightarrow> rvalue_expr_equiv y x) \\<and>\n    (\\<forall>x y z. rvalue_expr_equiv x y \\<longrightarrow> rvalue_expr_equiv y z \\<longrightarrow> rvalue_expr_equiv x z)",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "lvalue_expr_equiv_equiv",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "#[export] Instance lvalue_expr_equiv_equiv `{CEnv} :\n  Equivalence lvalue_expr_equiv.",
+      "isabelleTarget": "CEnv.lvalue_expr_equiv_equiv",
+      "expectedTypeOrProposition": "(\\<forall>x. lvalue_expr_equiv x x) \\<and>\n    (\\<forall>x y. lvalue_expr_equiv x y \\<longrightarrow> lvalue_expr_equiv y x) \\<and>\n    (\\<forall>x y z. lvalue_expr_equiv x y \\<longrightarrow> lvalue_expr_equiv y z \\<longrightarrow> lvalue_expr_equiv x z)",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_addr_expr_congr",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "#[export] Instance eval_addr_expr_congr `{CEnv} :\n  Proper (rvalue_expr_equiv ==> eq) eval_addr_expr.",
+      "isabelleTarget": "CEnv.eval_addr_expr_congr",
+      "expectedTypeOrProposition": "Proper (rvalue_expr_equiv \\<Rightarrow>\\<^sub>r (=)) eval_addr_expr",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "LE_arrow_field_congr",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "#[export] Instance LE_arrow_field_congr `{CEnv} :\n  Proper (rvalue_expr_equiv ==> eq ==> lvalue_expr_equiv) LE_arrow_field.",
+      "isabelleTarget": "CEnv.LE_arrow_field_congr",
+      "expectedTypeOrProposition": "Proper (rvalue_expr_equiv \\<Rightarrow>\\<^sub>r ((=) \\<Rightarrow>\\<^sub>r lvalue_expr_equiv)) LE_arrow_field",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "LE_array_subst_congr",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "#[export] Instance LE_array_subst_congr `{CEnv} :\n  Proper (lvalue_expr_equiv ==> eq ==> lvalue_expr_equiv) LE_array_subst.",
+      "isabelleTarget": "CEnv.LE_array_subst_congr",
+      "expectedTypeOrProposition": "Proper (lvalue_expr_equiv \\<Rightarrow>\\<^sub>r ((=) \\<Rightarrow>\\<^sub>r lvalue_expr_equiv)) LE_array_subst",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "LE_dot_field_congr",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "#[export] Instance LE_dot_field_congr `{CEnv} :\n  Proper (lvalue_expr_equiv ==> eq ==> lvalue_expr_equiv) LE_dot_field.",
+      "isabelleTarget": "CEnv.LE_dot_field_congr",
+      "expectedTypeOrProposition": "Proper (lvalue_expr_equiv \\<Rightarrow>\\<^sub>r ((=) \\<Rightarrow>\\<^sub>r lvalue_expr_equiv)) LE_dot_field",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_add_pi_congr",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "#[export] Instance RE_add_pi_congr `{CEnv} :\n  Proper (rvalue_expr_equiv ==> eq ==> rvalue_expr_equiv) RE_add_pi.",
+      "isabelleTarget": "CEnv.RE_add_pi_congr",
+      "expectedTypeOrProposition": "Proper (rvalue_expr_equiv \\<Rightarrow>\\<^sub>r ((=) \\<Rightarrow>\\<^sub>r rvalue_expr_equiv)) RE_add_pi",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_sub_pi_congr",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "#[export] Instance RE_sub_pi_congr `{CEnv} :\n  Proper (rvalue_expr_equiv ==> eq ==> rvalue_expr_equiv) RE_sub_pi.",
+      "isabelleTarget": "CEnv.RE_sub_pi_congr",
+      "expectedTypeOrProposition": "Proper (rvalue_expr_equiv \\<Rightarrow>\\<^sub>r ((=) \\<Rightarrow>\\<^sub>r rvalue_expr_equiv)) RE_sub_pi",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_addr_of_congr",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "#[export] Instance RE_addr_of_congr `{CEnv} :\n  Proper (lvalue_expr_equiv ==> rvalue_expr_equiv) RE_addr_of.",
+      "isabelleTarget": "CEnv.RE_addr_of_congr",
+      "expectedTypeOrProposition": "Proper (lvalue_expr_equiv \\<Rightarrow>\\<^sub>r rvalue_expr_equiv) RE_addr_of",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_bool",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_bool `{CEnv}: sizeof_front_end_type FET_bool = 1.",
+      "isabelleTarget": "CEnv.sizeof_bool",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_bool = 1",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_int",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_int `{CEnv}: sizeof_front_end_type FET_int = 4.",
+      "isabelleTarget": "CEnv.sizeof_int",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_int = 4",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_char",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_char `{CEnv}: sizeof_front_end_type FET_char = 1.",
+      "isabelleTarget": "CEnv.sizeof_char",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_char = 1",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_int64",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_int64 `{CEnv}: sizeof_front_end_type FET_int64 = 8.",
+      "isabelleTarget": "CEnv.sizeof_int64",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_int64 = 8",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_short",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_short `{CEnv}: sizeof_front_end_type FET_short = 2.",
+      "isabelleTarget": "CEnv.sizeof_short",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_short = 2",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_uint",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_uint `{CEnv}: sizeof_front_end_type FET_uint = 4.",
+      "isabelleTarget": "CEnv.sizeof_uint",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_uint = 4",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_uchar",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_uchar `{CEnv}: sizeof_front_end_type FET_uchar = 1.",
+      "isabelleTarget": "CEnv.sizeof_uchar",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_uchar = 1",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_uint64",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_uint64 `{CEnv}: sizeof_front_end_type FET_uint64 = 8.",
+      "isabelleTarget": "CEnv.sizeof_uint64",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_uint64 = 8",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_int128",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_int128 `{CEnv}: sizeof_front_end_type FET_int128 = 16.",
+      "isabelleTarget": "CEnv.sizeof_int128",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_int128 = 16",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_uint128",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_uint128 `{CEnv}: sizeof_front_end_type FET_uint128 = 16.",
+      "isabelleTarget": "CEnv.sizeof_uint128",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_uint128 = 16",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_ushort",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_ushort `{CEnv}: sizeof_front_end_type FET_ushort = 2.",
+      "isabelleTarget": "CEnv.sizeof_ushort",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_ushort = 2",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_float",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_float `{CEnv}: sizeof_front_end_type FET_float = 4.",
+      "isabelleTarget": "CEnv.sizeof_float",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_float = 4",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_double",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_double `{CEnv}: sizeof_front_end_type FET_double = 8.",
+      "isabelleTarget": "CEnv.sizeof_double",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_double = 8",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_long_double",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_long_double `{CEnv}: sizeof_front_end_type FET_long_double = 16.",
+      "isabelleTarget": "CEnv.sizeof_long_double",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_long_double = 16",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "sizeof_ptr",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma sizeof_ptr `{CEnv}: sizeof_front_end_type FET_ptr = cenv_ptr_size.",
+      "isabelleTarget": "CEnv.sizeof_ptr",
+      "expectedTypeOrProposition": "sizeof_front_end_type FET_ptr = cenv_ptr_size env",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "eval_addr",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma eval_addr `{CEnv} : forall R t,\n  eval_addr_expr (RE_const (eval_addr_expr R) t) = eval_addr_expr R.",
+      "isabelleTarget": "CEnv.eval_addr",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_const (eval_addr_expr r) ty) = eval_addr_expr r",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "addr_of_array_subst",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma addr_of_array_subst `{CEnv} : forall L x,\n  eval_addr_expr (RE_addr_of (LE_array_subst L x)) =\n  eval_addr_expr (RE_addr_of L) +\n  x * sizeof_c_object_type (array_element_type (lvalue_expr_type L)).",
+      "isabelleTarget": "CEnv.addr_of_array_subst",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_addr_of (LE_array_subst l i)) = eval_addr_expr (RE_addr_of l) +\n    i * sizeof_c_object_type (array_element_type (lvalue_expr_type l))",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "addr_of_array_subst'",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma addr_of_array_subst' `{CEnv} : forall L x,\n  eval_addr_expr (RE_addr_of (LE_array_subst L x)) =\n  eval_addr_expr (RE_addr_of L) +\n  sizeof_c_object_type (array_element_type (lvalue_expr_type L)) * x.",
+      "isabelleTarget": "CEnv.addr_of_array_subst'",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_addr_of (LE_array_subst l i)) = eval_addr_expr (RE_addr_of l) +\n    sizeof_c_object_type (array_element_type (lvalue_expr_type l)) * i",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "const_array_pi",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma const_array_pi `{CEnv} : forall p x t,\n  eval_addr_expr (RE_add_pi (RE_const p t) x) =\n  p + x * sizeof_front_end_type t.",
+      "isabelleTarget": "CEnv.const_array_pi",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_add_pi (RE_const p ty) i) = p + i * sizeof_front_end_type ty",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "const_array_pi'",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma const_array_pi' `{CEnv} : forall p x t,\n  eval_addr_expr (RE_add_pi (RE_const p t) x) =\n  p + sizeof_front_end_type t * x.",
+      "isabelleTarget": "CEnv.const_array_pi'",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_add_pi (RE_const p ty) i) = p + sizeof_front_end_type ty * i",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "addr_of_arrow_field",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma addr_of_arrow_field `{CEnv} : forall L field,\n  eval_addr_expr (RE_addr_of (LE_dot_field L field)) =\n  eval_addr_expr (RE_addr_of (LE_arrow_field (RE_addr_of L) field)).",
+      "isabelleTarget": "CEnv.addr_of_arrow_field",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_addr_of (LE_dot_field l f)) =\n    eval_addr_expr (RE_addr_of (LE_arrow_field (RE_addr_of l) f))",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_add_pi_inv_l",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma RE_add_pi_inv_l : forall x y i,\n  RE_add_pi x i = RE_add_pi y i -> x = y.",
+      "isabelleTarget": "RE_add_pi_inv_l",
+      "expectedTypeOrProposition": "RE_add_pi x i = RE_add_pi y i \\<Longrightarrow> x = y",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_add_pi_inv_r",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma RE_add_pi_inv_r : forall x a b,\n  RE_add_pi x a = RE_add_pi x b -> a = b.",
+      "isabelleTarget": "RE_add_pi_inv_r",
+      "expectedTypeOrProposition": "RE_add_pi x a = RE_add_pi x b \\<Longrightarrow> a = b",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_sub_pi_inv_l",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma RE_sub_pi_inv_l : forall x y i,\n  RE_sub_pi x i = RE_sub_pi y i -> x = y.",
+      "isabelleTarget": "RE_sub_pi_inv_l",
+      "expectedTypeOrProposition": "RE_sub_pi x i = RE_sub_pi y i \\<Longrightarrow> x = y",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "RE_sub_pi_inv_r",
+      "kind": "theorem-proposition",
+      "rocqSourceDeclaration": "Lemma RE_sub_pi_inv_r : forall x a b,\n  RE_sub_pi x a = RE_sub_pi x b -> a = b.",
+      "isabelleTarget": "RE_sub_pi_inv_r",
+      "expectedTypeOrProposition": "RE_sub_pi x a = RE_sub_pi x b \\<Longrightarrow> a = b",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "struct_or_union",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Inductive struct_or_union : Type",
+      "isabelleTarget": "struct_or_union",
+      "expectedTypeOrProposition": "datatype: Struct | Union",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "Struct",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Inductive struct_or_union : Type := Struct | Union.",
+      "isabelleTarget": "Struct",
+      "expectedTypeOrProposition": "struct_or_union",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "Union",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Inductive struct_or_union : Type := Struct | Union.",
+      "isabelleTarget": "Union",
+      "expectedTypeOrProposition": "struct_or_union",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "composite_definition",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "Inductive composite_definition : Type",
+      "isabelleTarget": "composite_definition",
+      "expectedTypeOrProposition": "datatype: Composite string struct_or_union (string * front_end_type) list",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "Composite",
+      "kind": "source-declaration",
+      "rocqSourceDeclaration": "| Composite (name: string) (su: struct_or_union) (fields: list (string * front_end_type)).",
+      "isabelleTarget": "Composite",
+      "expectedTypeOrProposition": "string => struct_or_union => (string * front_end_type) list => composite_definition",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "get_lvalue_expr",
+      "kind": "syntax-translation",
+      "rocqSourceDeclaration": "Ltac get_lvalue_expr x",
+      "isabelleTarget": "CNotation_Syntax.get_lvalue_expr",
+      "expectedTypeOrProposition": "ML term -> term: string maps LE_var, lvalue_expr passes unchanged; other types rejected",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "addr_notation_result",
+      "kind": "language-adapter",
+      "rocqSourceDeclaration": "Lean typeclass syntax adapter; Isabelle ML resolves string/lvalue before logical checking",
+      "isabelleTarget": "CNotation_Surface input syntax marker and term-check phase",
+      "expectedTypeOrProposition": "syntax-only: checked HOL terms contain no marker; string/lvalue accepted",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "addr_notation_result.from_lvalue",
+      "kind": "language-adapter",
+      "rocqSourceDeclaration": "Lean syntax instance; Isabelle checked term is the identity lvalue, not a new operation",
+      "isabelleTarget": "CNotation_Surface.resolve_address_atom",
+      "expectedTypeOrProposition": "lvalue_expr -> lvalue_expr (identity after term check)",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "addr_notation",
+      "kind": "language-adapter",
+      "rocqSourceDeclaration": "Lean syntax adapter for Coq custom notation; Isabelle expands to env evaluator and RE_addr_of",
+      "isabelleTarget": "CNotation_Surface.address",
+      "expectedTypeOrProposition": "within CEnv env: lvalue_expr -> addr, eval_addr_expr_with_env env o RE_addr_of",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "const_array_simpl_alias_rule",
+      "kind": "language-adapter",
+      "rocqSourceDeclaration": "Lean proof convenience derived from current Coq const_array_pi, not a stronger source axiom",
+      "isabelleTarget": "CEnv.const_array_simpl_alias_rule",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_addr_of (LE_arrow_field\n    (RE_const (p + i * sizeof_front_end_type (FET_alias name)) (FET_alias name)) f)) =\n   eval_addr_expr (RE_addr_of (LE_arrow_field\n    (RE_add_pi (RE_const p (FET_alias name)) i) f))",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    },
+    {
+      "name": "const_array_simpl_alias_rule'",
+      "kind": "language-adapter",
+      "rocqSourceDeclaration": "Lean proof convenience derived from current Coq const_array_pi', not a stronger source axiom",
+      "isabelleTarget": "CEnv.const_array_simpl_alias_rule'",
+      "expectedTypeOrProposition": "eval_addr_expr (RE_addr_of (LE_arrow_field\n    (RE_const (p + sizeof_front_end_type (FET_alias name) * i) (FET_alias name)) f)) =\n   eval_addr_expr (RE_addr_of (LE_arrow_field\n    (RE_add_pi (RE_const p (FET_alias name)) i) f))",
+      "status": "kernel-checked correspondence; syntax/type representation changes are explicit"
+    }
+  ],
+  "count": 128,
+  "missingSource": [],
+  "missingTargetType": []
+}

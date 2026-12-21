@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import dll_queue_c_program.
 From SimpleC.EE.QCP_demos_LLM Require Import dll_queue_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.QCP_demos_LLM Require Import dll_queue_c_program_spec.
+Import dll_queue_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.dll_queue_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_enqueue_safety_wit_1 : enqueue_safety_wit_1.
 Proof. Admitted.

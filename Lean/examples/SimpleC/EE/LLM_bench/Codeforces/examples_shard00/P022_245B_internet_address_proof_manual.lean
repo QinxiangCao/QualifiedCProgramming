@@ -3,6 +3,8 @@ set_option maxHeartbeats 100000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -16,6 +18,7 @@ open SimpleC.stdlib.string_lib
 
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (plain : (List Int)) (s : Int) (out : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (plain)))) (PreH2 : (((@Zlength Int) (plain)) <= 50)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (plain)))) -> ((97 <= (Znth i plain (0 : Int))) ∧ ((Znth i plain (0 : Int)) <= 122)))) (PreH4 : (Pre plain)) ,
@@ -62,6 +65,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hmax,rfl,hv,hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (plain : (List Int)) (s : Int) (out : Int) (n : Int) (p : Int) (ru : Int) (k : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain)) (PreH5 : (p = 3)) (PreH6 : (((@sublist Int) ((0 : Int)) (p) (plain)) = (102 :: (116 :: (112 :: (@List.nil Int)))))) (PreH7 : ((p + 1) <= ru)) (PreH8 : ((ru + 1) < n)) (PreH9 : ((Znth ru plain (0 : Int)) = 114)) (PreH10 : ((Znth (ru + 1) plain (0 : Int)) = 117)) (PreH11 : (k = (0 : Int))) ,
@@ -107,6 +111,7 @@ theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (plain : (List Int)) (s : Int) (out : Int) (n : Int) (p : Int) (ru : Int) (k : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain)) (PreH5 : (p = 4)) (PreH6 : (((@sublist Int) ((0 : Int)) (p) (plain)) = (104 :: (116 :: (116 :: (112 :: (@List.nil Int))))))) (PreH7 : ((p + 1) <= ru)) (PreH8 : ((ru + 1) < n)) (PreH9 : ((Znth ru plain (0 : Int)) = 114)) (PreH10 : ((Znth (ru + 1) plain (0 : Int)) = 117)) (PreH11 : (k = (0 : Int))) ,
@@ -152,6 +157,7 @@ theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (plain : (List Int)) (s : Int) (out : Int) (address : (List Int)) (n : Int) (p : Int) (ru : Int) (k : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain)) (PreH5 : (p = 3)) (PreH6 : ((p + 1) <= ru)) (PreH7 : ((ru + 1) < n)) (PreH8 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_lib.Spec  plain address)) (PreH9 : (k = ((@Zlength Int) (address)))) (PreH10 : ((0 : Int) <= k)) (PreH11 : (k < 72)) ,
@@ -191,6 +197,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (plain : (List Int)) (s : Int) (out : Int) (address : (List Int)) (n : Int) (p : Int) (ru : Int) (k : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (plain)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (Pre plain)) (PreH5 : (p = 4)) (PreH6 : ((p + 1) <= ru)) (PreH7 : ((ru + 1) < n)) (PreH8 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_lib.Spec  plain address)) (PreH9 : (k = ((@Zlength Int) (address)))) (PreH10 : ((0 : Int) <= k)) (PreH11 : (k < 72)) ,

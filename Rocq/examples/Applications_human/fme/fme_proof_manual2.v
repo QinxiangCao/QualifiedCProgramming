@@ -97,16 +97,6 @@ Proof.
   all: lia.
 Qed.
 
-Lemma proof_of_generate_new_constr_safety_wit_26 : generate_new_constr_safety_wit_26.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  unfold in_int_range in PreH6.
-  split_pures.
-  all: dump_pre_spatial.
-  all: specialize (PreH6 i_2 ltac:(lia)).
-  all: lia.
-Qed.
-
 Lemma proof_of_generate_new_constr_entail_wit_2_split_goal_1 :
   generate_new_constr_entail_wit_2_split_goal_1.
 Proof.

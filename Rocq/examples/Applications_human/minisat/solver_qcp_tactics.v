@@ -222,37 +222,37 @@ Tactic Notation "msat_intarray_first_two" ident(a) ident(b) ident(rest) :=
 (* Reconcile nested solver statistics fields with [stats_t] fields. *)
 
 Tactic Notation "stats_dot_bridge" constr(s) ident(p) :=
-  assert (E0 : &( s # "solver_t" ->ₛ "stats" .ₛ "starts")
-               = &( p # "stats_t" ->ₛ "starts"))
+  assert (E0 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "starts")
+               = &( p # struct "stats_t" ->ₛ "starts"))
     by (unfold p; csimpl; reflexivity);
-  assert (E1 : &( s # "solver_t" ->ₛ "stats" .ₛ "decisions")
-               = &( p # "stats_t" ->ₛ "decisions"))
+  assert (E1 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "decisions")
+               = &( p # struct "stats_t" ->ₛ "decisions"))
     by (unfold p; csimpl; reflexivity);
-  assert (E2 : &( s # "solver_t" ->ₛ "stats" .ₛ "propagations")
-               = &( p # "stats_t" ->ₛ "propagations"))
+  assert (E2 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "propagations")
+               = &( p # struct "stats_t" ->ₛ "propagations"))
     by (unfold p; csimpl; reflexivity);
-  assert (E3 : &( s # "solver_t" ->ₛ "stats" .ₛ "inspects")
-               = &( p # "stats_t" ->ₛ "inspects"))
+  assert (E3 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "inspects")
+               = &( p # struct "stats_t" ->ₛ "inspects"))
     by (unfold p; csimpl; reflexivity);
-  assert (E4 : &( s # "solver_t" ->ₛ "stats" .ₛ "conflicts")
-               = &( p # "stats_t" ->ₛ "conflicts"))
+  assert (E4 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "conflicts")
+               = &( p # struct "stats_t" ->ₛ "conflicts"))
     by (unfold p; csimpl; reflexivity);
-  assert (E5 : &( s # "solver_t" ->ₛ "stats" .ₛ "clauses")
-               = &( p # "stats_t" ->ₛ "clauses"))
+  assert (E5 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "clauses")
+               = &( p # struct "stats_t" ->ₛ "clauses"))
     by (unfold p; csimpl; reflexivity);
-  assert (E6 : &( s # "solver_t" ->ₛ "stats" .ₛ "clauses_literals")
-               = &( p # "stats_t" ->ₛ "clauses_literals"))
+  assert (E6 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "clauses_literals")
+               = &( p # struct "stats_t" ->ₛ "clauses_literals"))
     by (unfold p; csimpl; reflexivity);
-  assert (E7 : &( s # "solver_t" ->ₛ "stats" .ₛ "learnts")
-               = &( p # "stats_t" ->ₛ "learnts"))
+  assert (E7 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "learnts")
+               = &( p # struct "stats_t" ->ₛ "learnts"))
     by (unfold p; csimpl; reflexivity);
-  assert (E8 : &( s # "solver_t" ->ₛ "stats" .ₛ "learnts_literals")
-               = &( p # "stats_t" ->ₛ "learnts_literals"))
+  assert (E8 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "learnts_literals")
+               = &( p # struct "stats_t" ->ₛ "learnts_literals"))
     by (unfold p; csimpl; reflexivity);
-  assert (E9 : &( s # "solver_t" ->ₛ "stats" .ₛ "max_literals")
-               = &( p # "stats_t" ->ₛ "max_literals"))
+  assert (E9 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "max_literals")
+               = &( p # struct "stats_t" ->ₛ "max_literals"))
     by (unfold p; csimpl; reflexivity);
-  assert (E10 : &( s # "solver_t" ->ₛ "stats" .ₛ "tot_literals")
-               = &( p # "stats_t" ->ₛ "tot_literals"))
+  assert (E10 : &( s # struct "solver_t" ->ₛ "stats" .ₛ "tot_literals")
+               = &( p # struct "stats_t" ->ₛ "tot_literals"))
     by (unfold p; csimpl; reflexivity);
   rewrite E0, E1, E2, E3, E4, E5, E6, E7, E8, E9, E10.

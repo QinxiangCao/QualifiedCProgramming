@@ -2,26 +2,27 @@ From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.test_code_verify Require Import di_goal di_lib.
 Import naive_C_Rules.
 Local Open Scope sac.
+#[local] Existing Instance di_c_program.ProgramCEnv.
 
 (* The three paths of mpz_cmp distinguish less, equal, and greater. *)
 Lemma proof_of_check_mpz_div_identity_return_wit_1 : check_mpz_div_identity_return_wit_1.
 Proof.
-  right; intros.
-  rewrite (proj2 (Z.eqb_neq A (B * Q + R)) ltac:(lia)).
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite (proj2 (Z.eqb_neq A (B * Q + R_2)) ltac:(lia)).
   split_pure_spatial; [cancel | dump_pre_spatial; reflexivity].
 Qed.
 
 Lemma proof_of_check_mpz_div_identity_return_wit_2 : check_mpz_div_identity_return_wit_2.
 Proof.
-  right; intros.
-  rewrite Z.eqb_refl.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite PreH2, Z.eqb_refl.
   split_pure_spatial; [cancel | dump_pre_spatial; reflexivity].
 Qed.
 
 Lemma proof_of_check_mpz_div_identity_return_wit_3 : check_mpz_div_identity_return_wit_3.
 Proof.
-  right; intros.
-  rewrite (proj2 (Z.eqb_neq A (B * Q + R)) ltac:(lia)).
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite (proj2 (Z.eqb_neq A (B * Q + R_2)) ltac:(lia)).
   split_pure_spatial; [cancel | dump_pre_spatial; reflexivity].
 Qed.
 

@@ -1,6 +1,6 @@
 #include "gmp/minigmp/gmp_def.h"
 
-/*@ Extern Coq (Permutation : {A} -> list A -> list A -> Prop)
+/*@ Extern (Permutation : {A} -> list A -> list A -> Prop)
                (Prod2 : Z -> Z -> Z * Z) */
 
 int gmp_abs(int x)

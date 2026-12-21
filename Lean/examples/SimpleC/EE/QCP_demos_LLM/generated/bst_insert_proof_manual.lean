@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.generated.bst_insert_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -28,6 +30,7 @@ theorem proof_of_insert_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_in
     | constructor
 
 theorem proof_of_insert_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_insert_goal.insert_entail_wit_2 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_insert_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (store_tree_not_zero b_v tr0 PreH1)
@@ -36,6 +39,7 @@ theorem proof_of_insert_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_in
   entailer!
 
 theorem proof_of_insert_entail_wit_3_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_insert_goal.insert_entail_wit_3_1 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_insert_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   subst b_v
@@ -47,6 +51,7 @@ theorem proof_of_insert_entail_wit_3_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_
   simpa [combine_tree, tree_insert, make_tree, AUXLib.BinaryTree.insert, PreH1] using PreH6
 
 theorem proof_of_insert_entail_wit_3_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_insert_goal.insert_entail_wit_3_2 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_insert_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   subst b_v
@@ -60,6 +65,7 @@ theorem proof_of_insert_entail_wit_3_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_
   simpa [combine_tree, tree_insert, make_tree, AUXLib.BinaryTree.insert, hnlt, hne] using PreH7
 
 theorem proof_of_insert_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_insert_goal.insert_return_wit_1 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_insert_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   have heq : p_key = x := by omega
@@ -75,6 +81,7 @@ theorem proof_of_insert_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_in
   entailer!
 
 theorem proof_of_insert_return_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_insert_goal.insert_return_wit_2 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_insert_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (store_tree_zero b_v tr0 PreH2)

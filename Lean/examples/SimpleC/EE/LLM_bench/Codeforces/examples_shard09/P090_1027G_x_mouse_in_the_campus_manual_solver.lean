@@ -3,6 +3,9 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 1000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -243,8 +246,9 @@ theorem proof_of_solver_return_wit_1_split_goal_1 : solver_return_wit_1_split_go
 
 theorem proof_of_solver_return_wit_1_split_goal_spatial : solver_return_wit_1_split_goal_spatial := by
   intro m_pre x_pre factor_count_2 accumulator_2 pr_values pe_values PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  sep_apply (({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array.seg_to_seg_shape (&("pr")) 0 factor_count_2 pr_values)
-  sep_apply (({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array.seg_to_seg_shape (&("pe")) 0 factor_count_2 pe_values)
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
+  sep_apply (naive_C_Rules.UInt64Array.seg_to_seg_shape (&("pr")) 0 factor_count_2 pr_values)
+  sep_apply (naive_C_Rules.UInt64Array.seg_to_seg_shape (&("pe")) 0 factor_count_2 pe_values)
   cancel
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by

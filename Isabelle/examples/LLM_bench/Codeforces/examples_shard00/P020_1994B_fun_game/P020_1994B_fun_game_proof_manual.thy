@@ -19,29 +19,15 @@ local_setup \<open>Printer_External_Syntax.bind [("store_string", "(Stdlib_Strin
 lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_goal_1"
   by simp
 
-lemma legacy_solver_entail_wit_1_split_goal_2__retired:
-  "(\<forall> (target::(int list)) (source::(int list)) (n_pre::int).
-      ((n_pre = (Zlength source)) \<longrightarrow>
-      (n_pre = (Zlength target)) \<longrightarrow>
-      (1 <= (Zlength source)) \<longrightarrow>
-      ((Zlength source) <= 200000) \<longrightarrow>
-      ((Zlength target) = (Zlength source)) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < (Zlength source))) \<longrightarrow> (((Znth i source 0) = 48) | ((Znth i source 0) = 49)))) \<longrightarrow>
-      (\<forall> i_2::int. (((0 <= i_2) & (i_2 < (Zlength target))) \<longrightarrow> (((Znth i_2 target 0) = 48) | ((Znth i_2 target 0) = 49)))) \<longrightarrow>
-      (\<forall> k_2::int. (((0 <= k_2) & (k_2 < (Zlength target))) \<longrightarrow> (((Znth k_2 target 0) = 48) | ((Znth k_2 target 0) = 49))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
   by simp
+*)
 
-lemma legacy_solver_entail_wit_1_split_goal_3__retired:
-  "(\<forall> (target::(int list)) (source::(int list)) (n_pre::int).
-      ((n_pre = (Zlength source)) \<longrightarrow>
-      (n_pre = (Zlength target)) \<longrightarrow>
-      (1 <= (Zlength source)) \<longrightarrow>
-      ((Zlength source) <= 200000) \<longrightarrow>
-      ((Zlength target) = (Zlength source)) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < (Zlength source))) \<longrightarrow> (((Znth i source 0) = 48) | ((Znth i source 0) = 49)))) \<longrightarrow>
-      (\<forall> i_2::int. (((0 <= i_2) & (i_2 < (Zlength target))) \<longrightarrow> (((Znth i_2 target 0) = 48) | ((Znth i_2 target 0) = 49)))) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < (Zlength source))) \<longrightarrow> (((Znth k source 0) = 48) | ((Znth k source 0) = 49))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_3: "vc.solver_entail_wit_1_split_goal_3"
   by simp
+*)
 
 lemma proof_of_solver_entail_wit_3_split_goal_1: "vc.solver_entail_wit_3_split_goal_1"
   apply (intro allI impI)
@@ -69,22 +55,8 @@ lemma proof_of_solver_entail_wit_3_split_goal_4: "vc.solver_entail_wit_3_split_g
     by (simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def DerivedNamesSig.andp_def mem_Collect_eq HOL.simp_thms)
   done
 
-lemma legacy_solver_entail_wit_3_split_goal_5__retired:
-  "(\<forall> (target::(int list)) (source::(int list)) (s_pre::int) (t_pre::int) (n_pre::int) (i::int).
-      ((i = n_pre) \<longrightarrow>
-      (i >= n_pre) \<longrightarrow>
-      (n_pre = (Zlength source)) \<longrightarrow>
-      (n_pre = (Zlength target)) \<longrightarrow>
-      (1 <= (Zlength source)) \<longrightarrow>
-      ((Zlength source) <= 200000) \<longrightarrow>
-      ((Zlength target) = (Zlength source)) \<longrightarrow>
-      (\<forall> k_4::int. (((0 <= k_4) & (k_4 < (Zlength source))) \<longrightarrow> (((Znth k_4 source 0) = 48) | ((Znth k_4 source 0) = 49)))) \<longrightarrow>
-      (\<forall> k_5::int. (((0 <= k_5) & (k_5 < (Zlength target))) \<longrightarrow> (((Znth k_5 target 0) = 48) | ((Znth k_5 target 0) = 49)))) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i <= n_pre) \<longrightarrow>
-      (\<forall> k_6::int. (((0 <= k_6) & (k_6 < i)) \<longrightarrow> ((Znth k_6 source 0) = 48))) \<longrightarrow>
-      ((  (CharArray.full s_pre (n_pre + 1) (source @ ((0::int) # ([] :: int list))))
-  ** (CharArray.full t_pre (n_pre + 1) (target @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(\<forall> k_3::int. (((0 <= k_3) & (k_3 < n_pre)) \<longrightarrow> ((Znth k_3 source 0) = 48)))\<rceil>\<^sub>p))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_3_split_goal_5: "vc.solver_entail_wit_3_split_goal_5"
   apply (intro allI impI)
   subgoal premises h
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def mem_Collect_eq
@@ -92,23 +64,10 @@ lemma legacy_solver_entail_wit_3_split_goal_5__retired:
     apply (rule impI)
     by (rule h(12)[simplified h(1)])
   done
+*)
 
-lemma legacy_solver_entail_wit_3_split_goal_6__retired:
-  "(\<forall> (target::(int list)) (source::(int list)) (s_pre::int) (t_pre::int) (n_pre::int) (i::int).
-      ((i = n_pre) \<longrightarrow>
-      (i >= n_pre) \<longrightarrow>
-      (n_pre = (Zlength source)) \<longrightarrow>
-      (n_pre = (Zlength target)) \<longrightarrow>
-      (1 <= (Zlength source)) \<longrightarrow>
-      ((Zlength source) <= 200000) \<longrightarrow>
-      ((Zlength target) = (Zlength source)) \<longrightarrow>
-      (\<forall> k_4::int. (((0 <= k_4) & (k_4 < (Zlength source))) \<longrightarrow> (((Znth k_4 source 0) = 48) | ((Znth k_4 source 0) = 49)))) \<longrightarrow>
-      (\<forall> k_5::int. (((0 <= k_5) & (k_5 < (Zlength target))) \<longrightarrow> (((Znth k_5 target 0) = 48) | ((Znth k_5 target 0) = 49)))) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i <= n_pre) \<longrightarrow>
-      (\<forall> k_6::int. (((0 <= k_6) & (k_6 < i)) \<longrightarrow> ((Znth k_6 source 0) = 48))) \<longrightarrow>
-      ((  (CharArray.full s_pre (n_pre + 1) (source @ ((0::int) # ([] :: int list))))
-  ** (CharArray.full t_pre (n_pre + 1) (target @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(\<forall> k_2::int. (((0 <= k_2) & (k_2 < (Zlength target))) \<longrightarrow> (((Znth k_2 target 0) = 48) | ((Znth k_2 target 0) = 49))))\<rceil>\<^sub>p))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_3_split_goal_6: "vc.solver_entail_wit_3_split_goal_6"
   apply (intro allI impI)
   subgoal premises h
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def mem_Collect_eq
@@ -116,23 +75,10 @@ lemma legacy_solver_entail_wit_3_split_goal_6__retired:
     apply (rule impI)
     by (rule h(9))
   done
+*)
 
-lemma legacy_solver_entail_wit_3_split_goal_7__retired:
-  "(\<forall> (target::(int list)) (source::(int list)) (s_pre::int) (t_pre::int) (n_pre::int) (i::int).
-      ((i = n_pre) \<longrightarrow>
-      (i >= n_pre) \<longrightarrow>
-      (n_pre = (Zlength source)) \<longrightarrow>
-      (n_pre = (Zlength target)) \<longrightarrow>
-      (1 <= (Zlength source)) \<longrightarrow>
-      ((Zlength source) <= 200000) \<longrightarrow>
-      ((Zlength target) = (Zlength source)) \<longrightarrow>
-      (\<forall> k_4::int. (((0 <= k_4) & (k_4 < (Zlength source))) \<longrightarrow> (((Znth k_4 source 0) = 48) | ((Znth k_4 source 0) = 49)))) \<longrightarrow>
-      (\<forall> k_5::int. (((0 <= k_5) & (k_5 < (Zlength target))) \<longrightarrow> (((Znth k_5 target 0) = 48) | ((Znth k_5 target 0) = 49)))) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i <= n_pre) \<longrightarrow>
-      (\<forall> k_6::int. (((0 <= k_6) & (k_6 < i)) \<longrightarrow> ((Znth k_6 source 0) = 48))) \<longrightarrow>
-      ((  (CharArray.full s_pre (n_pre + 1) (source @ ((0::int) # ([] :: int list))))
-  ** (CharArray.full t_pre (n_pre + 1) (target @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(\<forall> k::int. (((0 <= k) & (k < (Zlength source))) \<longrightarrow> (((Znth k source 0) = 48) | ((Znth k source 0) = 49))))\<rceil>\<^sub>p))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_3_split_goal_7: "vc.solver_entail_wit_3_split_goal_7"
   apply (intro allI impI)
   subgoal premises h
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def mem_Collect_eq
@@ -140,6 +86,7 @@ lemma legacy_solver_entail_wit_3_split_goal_7__retired:
     apply (rule impI)
     by (rule h(8))
   done
+*)
 
 lemma proof_of_solver_entail_wit_3_split_goal_spatial: "vc.solver_entail_wit_3_split_goal_spatial"
   apply (intro allI impI)
@@ -153,23 +100,10 @@ lemma proof_of_solver_entail_wit_3_split_goal_spatial: "vc.solver_entail_wit_3_s
 lemma proof_of_solver_entail_wit_4_split_goal_1: "vc.solver_entail_wit_4_split_goal_1"
   by simp
 
-lemma legacy_solver_entail_wit_4_split_goal_2__retired:
-  "(\<forall> (target::(int list)) (source::(int list)) (n_pre::int) (i::int).
-      ((i ~= n_pre) \<longrightarrow>
-      ((Znth i (source @ ((0::int) # ([] :: int list))) 0) ~= 48) \<longrightarrow>
-      (i < n_pre) \<longrightarrow>
-      (n_pre = (Zlength source)) \<longrightarrow>
-      (n_pre = (Zlength target)) \<longrightarrow>
-      (1 <= (Zlength source)) \<longrightarrow>
-      ((Zlength source) <= 200000) \<longrightarrow>
-      ((Zlength target) = (Zlength source)) \<longrightarrow>
-      (\<forall> k_5::int. (((0 <= k_5) & (k_5 < (Zlength source))) \<longrightarrow> (((Znth k_5 source 0) = 48) | ((Znth k_5 source 0) = 49)))) \<longrightarrow>
-      (\<forall> k_6::int. (((0 <= k_6) & (k_6 < (Zlength target))) \<longrightarrow> (((Znth k_6 target 0) = 48) | ((Znth k_6 target 0) = 49)))) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i <= n_pre) \<longrightarrow>
-      (\<forall> k_7::int. (((0 <= k_7) & (k_7 < i)) \<longrightarrow> ((Znth k_7 source 0) = 48))) \<longrightarrow>
-      (\<forall> k_3::int. (((0 <= k_3) & (k_3 < i)) \<longrightarrow> ((Znth k_3 source 0) = 48)))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_4_split_goal_2: "vc.solver_entail_wit_4_split_goal_2"
   by simp
+*)
 
 lemma proof_of_solver_entail_wit_4_split_goal_2: "vc.solver_entail_wit_4_split_goal_2"
   apply (intro allI impI)
@@ -183,41 +117,15 @@ lemma proof_of_solver_entail_wit_4_split_goal_2: "vc.solver_entail_wit_4_split_g
   qed
   done
 
-lemma legacy_solver_entail_wit_4_split_goal_4__retired:
-  "(\<forall> (target::(int list)) (source::(int list)) (n_pre::int) (i::int).
-      ((i ~= n_pre) \<longrightarrow>
-      ((Znth i (source @ ((0::int) # ([] :: int list))) 0) ~= 48) \<longrightarrow>
-      (i < n_pre) \<longrightarrow>
-      (n_pre = (Zlength source)) \<longrightarrow>
-      (n_pre = (Zlength target)) \<longrightarrow>
-      (1 <= (Zlength source)) \<longrightarrow>
-      ((Zlength source) <= 200000) \<longrightarrow>
-      ((Zlength target) = (Zlength source)) \<longrightarrow>
-      (\<forall> k_5::int. (((0 <= k_5) & (k_5 < (Zlength source))) \<longrightarrow> (((Znth k_5 source 0) = 48) | ((Znth k_5 source 0) = 49)))) \<longrightarrow>
-      (\<forall> k_6::int. (((0 <= k_6) & (k_6 < (Zlength target))) \<longrightarrow> (((Znth k_6 target 0) = 48) | ((Znth k_6 target 0) = 49)))) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i <= n_pre) \<longrightarrow>
-      (\<forall> k_7::int. (((0 <= k_7) & (k_7 < i)) \<longrightarrow> ((Znth k_7 source 0) = 48))) \<longrightarrow>
-      (\<forall> k_2::int. (((0 <= k_2) & (k_2 < (Zlength target))) \<longrightarrow> (((Znth k_2 target 0) = 48) | ((Znth k_2 target 0) = 49))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_4_split_goal_4: "vc.solver_entail_wit_4_split_goal_4"
   by simp
+*)
 
-lemma legacy_solver_entail_wit_4_split_goal_5__retired:
-  "(\<forall> (target::(int list)) (source::(int list)) (n_pre::int) (i::int).
-      ((i ~= n_pre) \<longrightarrow>
-      ((Znth i (source @ ((0::int) # ([] :: int list))) 0) ~= 48) \<longrightarrow>
-      (i < n_pre) \<longrightarrow>
-      (n_pre = (Zlength source)) \<longrightarrow>
-      (n_pre = (Zlength target)) \<longrightarrow>
-      (1 <= (Zlength source)) \<longrightarrow>
-      ((Zlength source) <= 200000) \<longrightarrow>
-      ((Zlength target) = (Zlength source)) \<longrightarrow>
-      (\<forall> k_5::int. (((0 <= k_5) & (k_5 < (Zlength source))) \<longrightarrow> (((Znth k_5 source 0) = 48) | ((Znth k_5 source 0) = 49)))) \<longrightarrow>
-      (\<forall> k_6::int. (((0 <= k_6) & (k_6 < (Zlength target))) \<longrightarrow> (((Znth k_6 target 0) = 48) | ((Znth k_6 target 0) = 49)))) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i <= n_pre) \<longrightarrow>
-      (\<forall> k_7::int. (((0 <= k_7) & (k_7 < i)) \<longrightarrow> ((Znth k_7 source 0) = 48))) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < (Zlength source))) \<longrightarrow> (((Znth k source 0) = 48) | ((Znth k source 0) = 49))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_4_split_goal_5: "vc.solver_entail_wit_4_split_goal_5"
   by simp
+*)
 
 lemma proof_of_solver_return_wit_1_split_goal_1: "vc.solver_return_wit_1_split_goal_1"
   apply (intro allI impI)
@@ -318,113 +226,211 @@ lemma proof_of_solver_return_wit_4_split_goal_spatial: "vc.solver_return_wit_4_s
 lemma proof_of_solver_entail_wit_1 [P020_1994B_fun_game_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for source target n
+  subgoal premises H for arg0 arg1 arg2
   proof -
-    note S0 = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), OF H]
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)]]
     show ?thesis using S0
-      by (auto simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
-          DerivedNamesSig.andp_def DerivedNamesSig.truep_def mem_Collect_eq UNIV_I HOL.simp_thms)
-  qed
-  done
-
-lemma proof_of_solver_entail_wit_2_split_goal_1: "vc.solver_entail_wit_2_split_goal_1"
-  apply (intro allI)
-  apply (intro impI)
-  subgoal premises H for source target n i
-  proof -
-    have bound: "i < Zlength source" using H(2,3) by linarith
-    have read: "Znth i (source @ [0]) 0 = Znth i source 0"
-      by (rule app_Znth1[OF H(10) bound])
-    have cell: "Znth i source 0 = 48" using H(1) read by simp
-    show ?thesis
-    proof (intro allI impI)
-      fix k assume K: "0 \<le> k \<and> k < i + 1"
-      show "Znth k source 0 = 48"
-      proof (cases "k < i")
-        case True then show ?thesis using H(12) K by blast
-      next
-        case False
-        have "k = i" using K False by linarith
-        then show ?thesis using cell by simp
-      qed
-    qed
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
 lemma proof_of_solver_entail_wit_2 [P020_1994B_fun_game_goal_vc_proofs]: "vc.solver_entail_wit_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for source target n i
-  proof -
-    note S0 = proof_of_solver_entail_wit_2_split_goal_1[rule_format (no_asm), OF H]
-    show ?thesis using S0
-      by (auto simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
-          DerivedNamesSig.andp_def DerivedNamesSig.truep_def mem_Collect_eq UNIV_I HOL.simp_thms)
+  apply (rule qcp_pure_right[OF qcp_and_elim_right])
+  apply (intro allI impI)
+  subgoal premises H for source target n i k
+  proof (cases "k = i")
+    case True
+    have lo: "0 \<le> i" and hi: "i < Zlength source" using H by linarith+
+    have Z: "Znth i (source @ [0]) 0 = Znth i source 0" by (rule app_Znth1[OF lo hi])
+    show ?thesis using H(1) True Z by simp
+  next
+    case False
+    have "0 \<le> k \<and> k < i" using H(13) False by linarith
+    then show ?thesis by (rule H(12)[rule_format])
   qed
   done
 
 lemma proof_of_solver_entail_wit_3 [P020_1994B_fun_game_goal_vc_proofs]: "vc.solver_entail_wit_3"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for source target s t n i
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4 arg5
   proof -
-    note S0 = proof_of_solver_entail_wit_3_split_goal_1[rule_format (no_asm), OF H]
-    note S1 = proof_of_solver_entail_wit_3_split_goal_2[rule_format (no_asm), OF H]
-    note S2 = proof_of_solver_entail_wit_3_split_goal_3[rule_format (no_asm), OF H]
-    note S3 = proof_of_solver_entail_wit_3_split_goal_4[rule_format (no_asm), OF H]
-    note S4 = proof_of_solver_entail_wit_3_split_goal_spatial[rule_format (no_asm), OF H]
+    note S0 = proof_of_solver_entail_wit_3_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN spec[where x=arg5],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S1 = proof_of_solver_entail_wit_3_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN spec[where x=arg5],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S2 = proof_of_solver_entail_wit_3_split_goal_3[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN spec[where x=arg5],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S3 = proof_of_solver_entail_wit_3_split_goal_4[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN spec[where x=arg5],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S4 = proof_of_solver_entail_wit_3_split_goal_spatial[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN spec[where x=arg5],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
     show ?thesis using S0 S1 S2 S3 S4
-      by (auto simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
-          DerivedNamesSig.andp_def DerivedNamesSig.truep_def mem_Collect_eq UNIV_I HOL.simp_thms)
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
 lemma proof_of_solver_entail_wit_4 [P020_1994B_fun_game_goal_vc_proofs]: "vc.solver_entail_wit_4"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for source target n i
+  subgoal premises H for arg0 arg1 arg2 arg3
   proof -
-    note S0 = proof_of_solver_entail_wit_4_split_goal_1[rule_format (no_asm), OF H]
-    note S1 = proof_of_solver_entail_wit_4_split_goal_2[rule_format (no_asm), OF H]
+    note S0 = proof_of_solver_entail_wit_4_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)]]
+    note S1 = proof_of_solver_entail_wit_4_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)]]
     show ?thesis using S0 S1
-      by (auto simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
-          DerivedNamesSig.andp_def DerivedNamesSig.truep_def mem_Collect_eq UNIV_I HOL.simp_thms)
-  qed
-  done
-
-lemma proof_of_solver_entail_wit_5_split_goal_1: "vc.solver_entail_wit_5_split_goal_1"
-  apply (intro allI)
-  apply (intro impI)
-  subgoal premises H for source target n i j
-  proof -
-    have bound: "j < Zlength target" using H(2,4,11) by linarith
-    have read: "Znth j (target @ [0]) 0 = Znth j target 0"
-      by (rule app_Znth1[OF H(14) bound])
-    have cell: "Znth j target 0 = 48" using H(1) read by simp
-    show ?thesis
-    proof (intro allI impI)
-      fix k assume K: "0 \<le> k \<and> k < j + 1"
-      show "Znth k target 0 = 48"
-      proof (cases "k < j")
-        case True then show ?thesis using H(16) K by blast
-      next
-        case False
-        have "k = j" using K False by linarith
-        then show ?thesis using cell by simp
-      qed
-    qed
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
 lemma proof_of_solver_entail_wit_5 [P020_1994B_fun_game_goal_vc_proofs]: "vc.solver_entail_wit_5"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for source target n i j
-  proof -
-    note S0 = proof_of_solver_entail_wit_5_split_goal_1[rule_format (no_asm), OF H]
-    show ?thesis using S0
-      by (auto simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
-          DerivedNamesSig.andp_def DerivedNamesSig.truep_def mem_Collect_eq UNIV_I HOL.simp_thms)
+  apply (rule qcp_pure_right[OF qcp_and_elim_right])
+  apply (intro allI impI)
+  subgoal premises H for source target n i j k
+  proof (cases "k = j")
+    case True
+    have lo: "0 \<le> j" and hi: "j < Zlength target" using H by linarith+
+    have Z: "Znth j (target @ [0]) 0 = Znth j target 0" by (rule app_Znth1[OF lo hi])
+    show ?thesis using H(1) True Z by simp
+  next
+    case False
+    have "0 \<le> k \<and> k < j" using H(17) False by linarith
+    then show ?thesis by (rule H(16)[rule_format])
   qed
   done
 
@@ -477,3 +483,4 @@ lemma proof_of_solver_return_wit_4 [P020_1994B_fun_game_goal_vc_proofs]: "vc.sol
 end
 
 end
+

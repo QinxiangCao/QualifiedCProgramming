@@ -25,7 +25,7 @@ void free(void *ptr)
 #define MOD 998244853LL
 #define C(nn, rr) ((rr) < 0 || (rr) > (nn) ? 0 : fac[nn] * ifac[rr] % MOD * ifac[(nn) - (rr)] % MOD)
 #define AT(a, x, y) (a)[(size_t)(x) * W + (y)]
-/*@ Extern Coq (Z::pow : Z -> Z -> Z) */
+/*@ Extern (Z::pow : Z -> Z -> Z) */
 static long long modpow(long long a, long long e)
 /*@ Require 0 <= a && a < 998244853 && 0 <= e && e <= 998244853
     Ensure __return == Z::pow(a, e) % 998244853 &&
@@ -48,10 +48,10 @@ static long long modpow(long long a, long long e)
     return r;
 }
 /* QCP_INSERT_BEGIN:P080_1204E_natasha_sasha_and_prefix_sums.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
  (P080Factorial : Z -> Z)
  (P080Factorials : list Z -> Z -> Prop)
  (P080InverseFactorials : list Z -> Z -> Z -> Prop)

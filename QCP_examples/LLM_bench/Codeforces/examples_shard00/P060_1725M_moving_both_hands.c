@@ -46,7 +46,7 @@ static HeapNode pop(HeapNode *h, int *sz)
         head[u] = ec++;                                                                            \
     } while (0)
 /* QCP_INSERT_BEGIN:P060_1725M_moving_both_hands.support */
-/*@ Extern Coq
+/*@ Extern
       (ztriple_1 : Z * Z * Z -> Z)
       (ztriple_2 : Z * Z * Z -> Z)
       (ztriple_3 : Z * Z * Z -> Z)

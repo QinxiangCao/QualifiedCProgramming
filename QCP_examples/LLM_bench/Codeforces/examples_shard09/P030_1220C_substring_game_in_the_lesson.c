@@ -13,7 +13,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P030_1220C_substring_game_
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> Prop)
       (PrefixMinimum : list Z -> Z -> Z -> Prop)
       (SpecPrefix : list Z -> Z -> list Z -> Prop)

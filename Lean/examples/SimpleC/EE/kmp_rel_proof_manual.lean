@@ -216,50 +216,27 @@ theorem proof_of_constr_partial_solve_wit_5_pure :
 
 theorem proof_of_constr_which_implies_wit_1 :
     constr_which_implies_wit_1 := by
-  pre_process
-  prop_apply (intArray.full_length (vnext + i *
-    (sizeof_front_end_type FET_int)) (n_low_level_spec - i) l0)
-  Intros
-  have hlen : Int.ofNat l0.length = n_low_level_spec - i := by assumption
+  left
+  intro n l0 i vnext PreH1 state hs
+  have hlen : Int.ofNat l0.length = n - i :=
+    intArray.full_length (vnext + i * intSize) (n - i) l0 state hs
   cases l0 with
   | nil => simp at hlen; omega
   | cons z tail =>
-    Exists z tail
-    rel_rw [intArray.full_unfold]
-    have hvalid : naive_C_Rules.derivable1
-        (intArray.storeA (vnext + i * intSize) 0 z)
-        (naive_C_Rules.coq_prop
-          ((Int.min_signed <= z ∧ z <= Int.max_signed) ∧
-            SimpleC.SL.CommonAssertion.DerivedPredSig.valid_object naive_C_Rules.Arch (vnext + i * intSize) 4 4)) := by
-      change naive_C_Rules.derivable1
-        (store_int naive_C_Rules
-          (vnext + i * intSize + 0 * intSize) z) _
-      simpa only [Int.zero_mul, Int.add_zero] using
-        valid_store_int naive_C_Rules
-          (vnext + i * intSize + 0 * intSize) z
-    prop_apply hvalid
-    Intros_p hstore
-    rcases hstore with ⟨⟨hzmin, hzmax⟩, hptr⟩
-    have hseg : naive_C_Rules.derivable1
-        (intArray.seg (vnext + i * intSize) 1 (n_low_level_spec - i) tail)
-        (intArray.full (vnext + (i + 1) * intSize)
-          (n_low_level_spec - (i + 1)) tail) := by
-      have h := intArray.seg_to_full
-        (vnext + i * intSize) 1 (n_low_level_spec - i) tail
-      have hsize : intArray.elementStore.sizeA = intSize := rfl
-      have haddr : vnext + i * intSize + 1 * intSize =
-          vnext + (i + 1) * intSize := by
-        rw [Int.add_mul]
-        omega
-      have hcount : n_low_level_spec - i - 1 =
-          n_low_level_spec - (i + 1) := by omega
-      rw [hsize, haddr, hcount] at h
-      exact h
-    sep_apply hseg
-    entailer!
-    simpa only [Int.zero_mul, Int.add_zero] using
-      naive_C_Rules.toContext.derivable1_refl
-        (SimpleC.SL.CommonAssertion.DerivedPredSig.store_bytes_Z naive_C_Rules.Endian naive_C_Rules (vnext + i * intSize) 4 z)
+    refine ⟨z, tail, rfl, ?_⟩
+    have hstep :
+        intArray.full (vnext + i * intSize) (n - i) (z :: tail) |--
+        ((vnext + i * intSize) # INT |-> z) **
+        intArray.full (vnext + i * intSize + 1 * intSize) (n - i - 1) tail := by
+      rel_rw [intArray.full_unfold]
+      sep_apply (intArray.seg_to_full (vnext + i * intSize) 1 (n - i) tail)
+      change intArray.full (vnext + i * intSize + 1 * intSize) (n - i - 1) tail **
+        ((vnext + i * intSize) # INT |-> z) |-- _
+      cancel
+    rw [show vnext + (i + 1) * intSize = vnext + i * intSize + 1 * intSize by
+          rw [Int.add_mul, Int.add_assoc],
+        show n - (i + 1) = n - i - 1 by omega]
+    exact hstep state hs
 
 theorem proof_of_match_entail_wit_1 : match_entail_wit_1 := by
   pre_process

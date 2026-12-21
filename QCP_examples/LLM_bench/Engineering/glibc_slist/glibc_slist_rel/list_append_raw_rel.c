@@ -4,8 +4,8 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_lib */
-/*@ Extern Coq (early_result :: * => * => *) */
-/*@ Extern Coq 
+/*@ Extern (early_result :: * => * => *) */
+/*@ Extern
                (list_append_raw_M: list Z -> list Z -> program unit (list Z))
                (residual_prog_in_list_append_raw_M_call_1: list Z -> list Z * Z -> program unit (list Z))
                 */

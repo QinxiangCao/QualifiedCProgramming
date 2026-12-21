@@ -6,8 +6,8 @@
 #include "ge_tests.h"
 
 /*@ Import Coq Require Import SimpleC.EE.test_code_verify.check_solution_mod_gmp_lib */
-/*@ Extern Coq (matrix :: *) (vector :: *) */
-/*@ Extern Coq
+/*@ Extern (matrix :: *) (vector :: *) */
+/*@ Extern
       (rep_matrix : list Z -> Z -> Z -> matrix -> Prop)
       (rep_vector : list Z -> Z -> vector -> Prop)
       (mat_mod : Z -> Z -> Z -> matrix -> Prop)

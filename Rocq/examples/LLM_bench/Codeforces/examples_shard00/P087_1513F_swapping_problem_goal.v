@@ -1,164 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P087_1513F_swapping_problem_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P087_1513F_swapping_problem_c_program_spec.
+Import P087_1513F_swapping_problem_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_lib.
-Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i32;  * i32;  * i32], i64)%ctype :=
-  fun F =>
-ALL (values: (@list Z)),
-ALL (b_data: (@list Z)),
-HoareFun ([i32;  * i32;  * i32], i64)%ctype
-  (fun '((_ as n), ((_ as a), (_ as b))) =>
-  (“ (1 <= ((@Zlength Z) (values))) ”
-  &&  “ (((@Zlength Z) (values)) <= 200000) ”
-  &&  “ (((@Zlength Z) (b_data)) = ((@Zlength Z) (values))) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth i b_data 0)) /\ ((Znth i b_data 0) <= 1000000000))) ”
-  &&  “ (n = ((@Zlength Z) (values))) ”
-  &&  (IntArray.full a n values )
-  **  (IntArray.full b n b_data )))
-  (fun '((_ as n), ((_ as a), (_ as b))) retval =>
-  (“ (Spec values b_data retval ) ”
-  &&  (IntArray.full a n values )
-  **  (IntArray.full b n b_data )))
-  F.
-End solver.
-Module overlap.
-Definition default : naive_C_Rules.Spec ([ * (CT_struct (CTN_unnamed 0) 0); i32;  * (CT_struct (CTN_unnamed 0) 0); i32], i32)%ctype :=
-  fun F =>
-ALL (left: (@list (Z * Z))),
-ALL (right: (@list (Z * Z))),
-HoareFun ([ * (CT_struct (CTN_unnamed 0) 0); i32;  * (CT_struct (CTN_unnamed 0) 0); i32], i32)%ctype
-  (fun '((_ as a), ((_ as na), ((_ as b), (_ as nb)))) =>
-  (“ (na = ((@Zlength (Z * Z)) (left))) ”
-  &&  “ (nb = ((@Zlength (Z * Z)) (right))) ”
-  &&  “ (0 <= na) ”
-  &&  “ (na <= 200000) ”
-  &&  “ (0 <= nb) ”
-  &&  “ (nb <= 200000) ”
-  &&  “ (SegmentsBounded left ) ”
-  &&  “ (SegmentsBounded right ) ”
-  &&  (SegArray.full a na left )
-  **  (SegArray.full b nb right )))
-  (fun '((_ as a), ((_ as na), ((_ as b), (_ as nb)))) retval =>
-  (EX (right_after: (@list (Z * Z))) ,
-  “ (((@Zlength (Z * Z)) (right_after)) = nb) ”
-  &&  “ (Permutation right right_after ) ”
-  &&  “ (SegmentsBounded right_after ) ”
-  &&  “ (DirectedOverlapMaximum left right retval ) ”
-  &&  “ (0 <= retval) ”
-  &&  “ (retval <= 1000000000) ”
-  &&  (SegArray.full a na left )
-  **  (SegArray.full b nb right_after )))
-  F.
-End overlap.
-Module qsort.
-Definition qsort_seg : naive_C_Rules.Spec ([ * (CT_struct (CTN_unnamed 0) 0); u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype :=
-  fun F =>
-ALL (contents: (@list (Z * Z))),
-HoareFun ([ * (CT_struct (CTN_unnamed 0) 0); u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
-  (“ (nmemb = ((@Zlength (Z * Z)) (contents))) ”
-  &&  “ (SegmentAllocationSize size 1 ) ”
-  &&  “ (SegmentsBounded contents ) ”
-  &&  (SegArray.full base nmemb contents )))
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
-  (EX (sorted: (@list (Z * Z))) ,
-  “ (((@Zlength (Z * Z)) (sorted)) = nmemb) ”
-  &&  “ (Permutation contents sorted ) ”
-  &&  “ (SegmentsBounded sorted ) ”
-  &&  “ (SegmentsSortedByLeft sorted ) ”
-  &&  (SegArray.full base nmemb sorted )))
-  F.
-End qsort.
-Module free.
-Definition free_int : naive_C_Rules.Spec ([ * void], void)%ctype :=
-  fun F =>
-ALL (capacity: Z),
-HoareFun ([ * void], void)%ctype
-  (fun ptr =>
-  (EX (values: (@list Z)) ,
-  “ (((@Zlength Z) (values)) = capacity) ”
-  &&  (IntArray.full ptr capacity values )))
-  (fun ptr (_ : unit) =>
-  (TT && emp ))
-  F.
-Definition free_seg_mixed : naive_C_Rules.Spec ([ * void], void)%ctype :=
-  fun F =>
-ALL (capacity: Z),
-ALL (count: Z),
-ALL (values: (@list (Z * Z))),
-ALL (tail: Z),
-HoareFun ([ * void], void)%ctype
-  (fun ptr =>
-  (“ (0 <= count) ”
-  &&  “ (count <= capacity) ”
-  &&  “ (((@Zlength (Z * Z)) (values)) = count) ”
-  &&  (SegArray.full ptr count values )
-  **  (SegArray.undef_full tail (capacity - count ) )))
-  (fun ptr (_ : unit) =>
-  (TT && emp ))
-  F.
-End free.
-Module malloc.
-Definition malloc_seg : naive_C_Rules.Spec ([u32],  * void)%ctype :=
-  fun F =>
-ALL (capacity: Z),
-HoareFun ([u32],  * void)%ctype
-  (fun size =>
-  (“ (0 <= capacity) ”
-  &&  “ (SegmentAllocationSize size capacity ) ”
-  &&  emp))
-  (fun size retval =>
-  (“ (retval <> 0) ”
-  &&  (SegArray.undef_full retval capacity )))
-  F.
-Definition malloc_int : naive_C_Rules.Spec ([u32],  * void)%ctype :=
-  fun F =>
-ALL (capacity: Z),
-HoareFun ([u32],  * void)%ctype
-  (fun size =>
-  (“ (0 <= capacity) ”
-  &&  “ (size = (capacity * sizeof(INT) )) ”
-  &&  emp))
-  (fun size retval =>
-  (“ (retval <> 0) ”
-  &&  (IntArray.undef_full retval capacity )))
-  F.
-End malloc.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module overlap.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "overlap" ) ) Specs.overlap.default.
-End overlap.
-Module qsort.
-Definition qsort_seg : Assertion :=
-  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.qsort_seg.
-End qsort.
-Module free.
-Definition free_int : Assertion :=
-  func_ptr_spec ( &( "free" ) ) Specs.free.free_int.
-Definition free_seg_mixed : Assertion :=
-  func_ptr_spec ( &( "free" ) ) Specs.free.free_seg_mixed.
-End free.
-Module malloc.
-Definition malloc_seg : Assertion :=
-  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_seg.
-Definition malloc_int : Assertion :=
-  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_int.
-End malloc.
-End FnPtrSpec.
-
-(*----- Function cmp -----*)
+Local Open Scope sac_scope.
 
 (*----- Function overlap -----*)
 
@@ -214,9 +60,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (((pref + (i * sizeof(INT)))) # Int  |-> (Znth (i - 1 ) prefix 0))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -235,9 +81,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (((pref + (i * sizeof(INT)))) # Int  |-> (Znth (i - 1 ) prefix 0))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -255,9 +101,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref i prefix )
   **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
@@ -276,9 +122,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref i prefix )
   **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
@@ -298,9 +144,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -319,9 +165,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -340,9 +186,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -360,9 +206,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref i prefix )
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
@@ -381,9 +227,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref i prefix )
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
@@ -403,9 +249,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -539,13 +385,13 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b md ((@sublist (Z * Z)) (0) (md) (sorted)) )
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
-  **  (SegArray.full (b + ((md + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
+  **  (SegArray.full (b + ((md + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref nb prefix )
 |--
@@ -565,13 +411,13 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b md ((@sublist (Z * Z)) (0) (md) (sorted)) )
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
-  **  (SegArray.full (b + ((md + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
+  **  (SegArray.full (b + ((md + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref nb prefix )
 |--
@@ -592,9 +438,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -614,9 +460,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref nb prefix )
@@ -637,9 +483,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref nb prefix )
@@ -661,9 +507,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -685,9 +531,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -707,9 +553,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -730,9 +576,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -752,9 +598,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -775,9 +621,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -797,9 +643,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -820,9 +666,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -842,9 +688,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "hi" ) )) # Int  |-> hi)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -861,9 +707,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> ((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ))
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -881,9 +727,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> ((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ))
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -901,9 +747,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> (((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ))
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -921,9 +767,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> (((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ))
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -941,9 +787,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -961,9 +807,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -981,9 +827,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -1001,9 +847,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
 |--
@@ -1020,9 +866,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref nb prefix )
@@ -1040,9 +886,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "best" ) )) # Int  |-> best)
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  ((( &( "pref" ) )) # Ptr  |-> pref)
   **  (IntArray.full pref nb prefix )
@@ -1132,9 +978,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ (PrefixRightMaxima sorted_2 prefix_2 i ) ”
   &&  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted_2)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted_2 inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted_2 inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted_2)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted_2 inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted_2 inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted_2)) )
   **  (IntArray.full pref i prefix_2 )
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -1164,9 +1010,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  (((pref + (i * sizeof(INT)))) # Int  |-> x)
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted_2)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted_2 inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted_2 inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted_2)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted_2 inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted_2 inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted_2)) )
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 ).
 
@@ -1176,9 +1022,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   (IntArray.full pref i prefix )
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (((pref + (i * sizeof(INT)))) # Int  |-> (Znth (i - 1 ) prefix 0))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 |--
@@ -1208,9 +1054,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   (IntArray.full pref i prefix )
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (((pref + (i * sizeof(INT)))) # Int  |-> (Znth (i - 1 ) prefix 0))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 |--
@@ -1241,9 +1087,9 @@ Definition overlap_entail_wit_3_2 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (i = 0)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
   (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (IntArray.full pref i prefix )
   **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -1273,9 +1119,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@snd Z Z) ((Znth i sorted inhabitant))) <= INT_MAX)) (PreH2 : (((@fst Z Z) ((Znth i sorted inhabitant))) <= INT_MAX)) (PreH3 : (((@snd Z Z) ((Znth i sorted inhabitant))) >= INT_MIN)) (PreH4 : (((@fst Z Z) ((Znth i sorted inhabitant))) >= INT_MIN)) (PreH5 : (i = 0)) (PreH6 : (na = ((@Zlength (Z * Z)) (left)))) (PreH7 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH8 : (0 < na)) (PreH9 : (na <= 200000)) (PreH10 : (0 < nb)) (PreH11 : (nb <= 200000)) (PreH12 : (0 <= i)) (PreH13 : (i < nb)) (PreH14 : (((@Zlength Z) (prefix)) = i)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (SegmentsBounded left )) (PreH17 : (Permutation right sorted )) (PreH18 : (SegmentsBounded sorted )) (PreH19 : (SegmentsSortedByLeft sorted )) (PreH20 : (PrefixRightMaxima sorted prefix i )),
   (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (IntArray.full pref i prefix )
   **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -1308,9 +1154,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   (IntArray.full pref i prefix )
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 |--
@@ -1340,9 +1186,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   (IntArray.full pref i prefix )
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (((pref + (i * sizeof(INT)))) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 |--
@@ -1509,13 +1355,13 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ (DirectedOverlapMaximumPrefix left right i best ) ”
   &&  “ (UpperBoundBracket sorted_2 ((@fst Z Z) ((Znth i left inhabitant))) lo hi ) ”
   &&  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b ((lo + hi ) ÷ 2 ) ((@sublist (Z * Z)) (0) (((lo + hi ) ÷ 2 )) (sorted_2)) )
-  **  ((&(((b + (((lo + hi ) ÷ 2 ) * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth ((lo + hi ) ÷ 2 ) sorted_2 inhabitant))))
-  **  ((&(((b + (((lo + hi ) ÷ 2 ) * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth ((lo + hi ) ÷ 2 ) sorted_2 inhabitant))))
-  **  (SegArray.full (b + ((((lo + hi ) ÷ 2 ) + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - ((lo + hi ) ÷ 2 ) ) - 1 ) ((@sublist (Z * Z)) ((((lo + hi ) ÷ 2 ) + 1 )) (nb) (sorted_2)) )
+  **  ((&(((RE_const ((b + (((lo + hi ) ÷ 2 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth ((lo + hi ) ÷ 2 ) sorted_2 inhabitant))))
+  **  ((&(((RE_const ((b + (((lo + hi ) ÷ 2 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth ((lo + hi ) ÷ 2 ) sorted_2 inhabitant))))
+  **  (SegArray.full (b + ((((lo + hi ) ÷ 2 ) + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - ((lo + hi ) ÷ 2 ) ) - 1 ) ((@sublist (Z * Z)) ((((lo + hi ) ÷ 2 ) + 1 )) (nb) (sorted_2)) )
   **  (IntArray.full pref nb prefix_2 )
 ) \/
 (
@@ -1548,26 +1394,26 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ (DirectedOverlapMaximumPrefix left right i best ) ”
   &&  “ (UpperBoundBracket sorted_2 ((@fst Z Z) ((Znth i left inhabitant))) lo hi ) ”
   &&  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b ((lo + hi ) ÷ 2 ) ((@sublist (Z * Z)) (0) (((lo + hi ) ÷ 2 )) (sorted_2)) )
-  **  ((&(((b + (((lo + hi ) ÷ 2 ) * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth ((lo + hi ) ÷ 2 ) sorted_2 inhabitant))))
-  **  ((&(((b + (((lo + hi ) ÷ 2 ) * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth ((lo + hi ) ÷ 2 ) sorted_2 inhabitant))))
-  **  (SegArray.full (b + ((((lo + hi ) ÷ 2 ) + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - ((lo + hi ) ÷ 2 ) ) - 1 ) ((@sublist (Z * Z)) ((((lo + hi ) ÷ 2 ) + 1 )) (nb) (sorted_2)) )
+  **  ((&(((RE_const ((b + (((lo + hi ) ÷ 2 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth ((lo + hi ) ÷ 2 ) sorted_2 inhabitant))))
+  **  ((&(((RE_const ((b + (((lo + hi ) ÷ 2 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth ((lo + hi ) ÷ 2 ) sorted_2 inhabitant))))
+  **  (SegArray.full (b + ((((lo + hi ) ÷ 2 ) + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - ((lo + hi ) ÷ 2 ) ) - 1 ) ((@sublist (Z * Z)) ((((lo + hi ) ÷ 2 ) + 1 )) (nb) (sorted_2)) )
 ).
 
 Definition overlap_entail_wit_7_1 :=
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (md: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@fst Z Z) ((Znth md sorted inhabitant))) <= ((@fst Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo <= md)) (PreH12 : (md < hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b md ((@sublist (Z * Z)) (0) (md) (sorted)) )
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
-  **  (SegArray.full (b + ((md + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
+  **  (SegArray.full (b + ((md + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
   **  (IntArray.full pref nb prefix )
 |--
   EX (sorted_2: (@list (Z * Z)))  (prefix_2: (@list Z)) ,
@@ -1600,13 +1446,13 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (md: Z) (hi: Z) (best: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@snd Z Z) ((Znth md sorted inhabitant))) <= INT_MAX)) (PreH2 : (((@fst Z Z) ((Znth md sorted inhabitant))) <= INT_MAX)) (PreH3 : (((@snd Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH4 : (((@fst Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH5 : (((@snd Z Z) ((Znth md sorted inhabitant))) >= INT_MIN)) (PreH6 : (((@fst Z Z) ((Znth md sorted inhabitant))) >= INT_MIN)) (PreH7 : (((@snd Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH8 : (((@fst Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH9 : (((@fst Z Z) ((Znth md sorted inhabitant))) <= ((@fst Z Z) ((Znth i left inhabitant))))) (PreH10 : (na = ((@Zlength (Z * Z)) (left)))) (PreH11 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH12 : (0 < na)) (PreH13 : (na <= 200000)) (PreH14 : (0 < nb)) (PreH15 : (nb <= 200000)) (PreH16 : (0 <= i)) (PreH17 : (i < na)) (PreH18 : (0 <= lo)) (PreH19 : (lo <= md)) (PreH20 : (md < hi)) (PreH21 : (hi <= nb)) (PreH22 : (0 <= best)) (PreH23 : (best <= 1000000000)) (PreH24 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH25 : (((@Zlength Z) (prefix)) = nb)) (PreH26 : (SegmentsBounded left )) (PreH27 : (Permutation right sorted )) (PreH28 : (SegmentsBounded sorted )) (PreH29 : (SegmentsSortedByLeft sorted )) (PreH30 : (PrefixRightMaxima sorted prefix nb )) (PreH31 : (DirectedOverlapMaximumPrefix left right i best )) (PreH32 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b md ((@sublist (Z * Z)) (0) (md) (sorted)) )
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
-  **  (SegArray.full (b + ((md + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
+  **  (SegArray.full (b + ((md + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
 |--
   EX (sorted_2: (@list (Z * Z))) ,
   “ (na = ((@Zlength (Z * Z)) (left))) ”
@@ -1639,13 +1485,13 @@ Definition overlap_entail_wit_7_2 :=
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (md: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@fst Z Z) ((Znth md sorted inhabitant))) > ((@fst Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo <= md)) (PreH12 : (md < hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b md ((@sublist (Z * Z)) (0) (md) (sorted)) )
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
-  **  (SegArray.full (b + ((md + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
+  **  (SegArray.full (b + ((md + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
   **  (IntArray.full pref nb prefix )
 |--
   EX (sorted_2: (@list (Z * Z)))  (prefix_2: (@list Z)) ,
@@ -1678,13 +1524,13 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (md: Z) (hi: Z) (best: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@snd Z Z) ((Znth md sorted inhabitant))) <= INT_MAX)) (PreH2 : (((@fst Z Z) ((Znth md sorted inhabitant))) <= INT_MAX)) (PreH3 : (((@snd Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH4 : (((@fst Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH5 : (((@snd Z Z) ((Znth md sorted inhabitant))) >= INT_MIN)) (PreH6 : (((@fst Z Z) ((Znth md sorted inhabitant))) >= INT_MIN)) (PreH7 : (((@snd Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH8 : (((@fst Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH9 : (((@fst Z Z) ((Znth md sorted inhabitant))) > ((@fst Z Z) ((Znth i left inhabitant))))) (PreH10 : (na = ((@Zlength (Z * Z)) (left)))) (PreH11 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH12 : (0 < na)) (PreH13 : (na <= 200000)) (PreH14 : (0 < nb)) (PreH15 : (nb <= 200000)) (PreH16 : (0 <= i)) (PreH17 : (i < na)) (PreH18 : (0 <= lo)) (PreH19 : (lo <= md)) (PreH20 : (md < hi)) (PreH21 : (hi <= nb)) (PreH22 : (0 <= best)) (PreH23 : (best <= 1000000000)) (PreH24 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH25 : (((@Zlength Z) (prefix)) = nb)) (PreH26 : (SegmentsBounded left )) (PreH27 : (Permutation right sorted )) (PreH28 : (SegmentsBounded sorted )) (PreH29 : (SegmentsSortedByLeft sorted )) (PreH30 : (PrefixRightMaxima sorted prefix nb )) (PreH31 : (DirectedOverlapMaximumPrefix left right i best )) (PreH32 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b md ((@sublist (Z * Z)) (0) (md) (sorted)) )
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
-  **  ((&(((b + (md * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
-  **  (SegArray.full (b + ((md + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth md sorted inhabitant))))
+  **  ((&(((RE_const ((b + (md * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth md sorted inhabitant))))
+  **  (SegArray.full (b + ((md + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - md ) - 1 ) ((@sublist (Z * Z)) ((md + 1 )) (nb) (sorted)) )
 |--
   EX (sorted_2: (@list (Z * Z))) ,
   “ (na = ((@Zlength (Z * Z)) (left))) ”
@@ -1744,9 +1590,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ (DirectedOverlapMaximumPrefix left right i best ) ”
   &&  “ (UpperBoundBracket sorted_2 ((@fst Z Z) ((Znth i left inhabitant))) lo hi ) ”
   &&  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted_2 )
   **  (IntArray.full pref nb prefix_2 )
 ) \/
@@ -1779,9 +1625,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  “ (DirectedOverlapMaximumPrefix left right i best ) ”
   &&  “ (UpperBoundBracket sorted_2 ((@fst Z Z) ((Znth i left inhabitant))) lo hi ) ”
   &&  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted_2 )
 ).
 
@@ -1790,9 +1636,9 @@ Definition overlap_entail_wit_9_1 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ) > best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   EX (sorted_2: (@list (Z * Z)))  (prefix_2: (@list Z)) ,
@@ -1821,9 +1667,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@snd Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH2 : (((@fst Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH3 : (((@snd Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH4 : (((@fst Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH5 : (((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ) > best)) (PreH6 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH7 : (na = ((@Zlength (Z * Z)) (left)))) (PreH8 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH9 : (0 < na)) (PreH10 : (na <= 200000)) (PreH11 : (0 < nb)) (PreH12 : (nb <= 200000)) (PreH13 : (0 <= i)) (PreH14 : (i < na)) (PreH15 : (0 <= lo)) (PreH16 : (lo = hi)) (PreH17 : (hi <= nb)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000000)) (PreH20 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH21 : (((@Zlength Z) (prefix)) = nb)) (PreH22 : (SegmentsBounded left )) (PreH23 : (Permutation right sorted )) (PreH24 : (SegmentsBounded sorted )) (PreH25 : (SegmentsSortedByLeft sorted )) (PreH26 : (PrefixRightMaxima sorted prefix nb )) (PreH27 : (DirectedOverlapMaximumPrefix left right i best )) (PreH28 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH29 : (lo <> 0)),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   EX (sorted_2: (@list (Z * Z))) ,
@@ -1854,9 +1700,9 @@ Definition overlap_entail_wit_9_2 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ) > best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   EX (sorted_2: (@list (Z * Z)))  (prefix_2: (@list Z)) ,
@@ -1885,9 +1731,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@snd Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH2 : (((@fst Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH3 : (((@snd Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH4 : (((@fst Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH5 : ((((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ) > best)) (PreH6 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH7 : (na = ((@Zlength (Z * Z)) (left)))) (PreH8 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH9 : (0 < na)) (PreH10 : (na <= 200000)) (PreH11 : (0 < nb)) (PreH12 : (nb <= 200000)) (PreH13 : (0 <= i)) (PreH14 : (i < na)) (PreH15 : (0 <= lo)) (PreH16 : (lo = hi)) (PreH17 : (hi <= nb)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000000)) (PreH20 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH21 : (((@Zlength Z) (prefix)) = nb)) (PreH22 : (SegmentsBounded left )) (PreH23 : (Permutation right sorted )) (PreH24 : (SegmentsBounded sorted )) (PreH25 : (SegmentsSortedByLeft sorted )) (PreH26 : (PrefixRightMaxima sorted prefix nb )) (PreH27 : (DirectedOverlapMaximumPrefix left right i best )) (PreH28 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH29 : (lo <> 0)),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   EX (sorted_2: (@list (Z * Z))) ,
@@ -1918,9 +1764,9 @@ Definition overlap_entail_wit_9_3 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   EX (sorted_2: (@list (Z * Z)))  (prefix_2: (@list Z)) ,
@@ -1949,9 +1795,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@snd Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH2 : (((@fst Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH3 : (((@snd Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH4 : (((@fst Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH5 : (((Znth (lo - 1 ) prefix 0) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= best)) (PreH6 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH7 : (na = ((@Zlength (Z * Z)) (left)))) (PreH8 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH9 : (0 < na)) (PreH10 : (na <= 200000)) (PreH11 : (0 < nb)) (PreH12 : (nb <= 200000)) (PreH13 : (0 <= i)) (PreH14 : (i < na)) (PreH15 : (0 <= lo)) (PreH16 : (lo = hi)) (PreH17 : (hi <= nb)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000000)) (PreH20 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH21 : (((@Zlength Z) (prefix)) = nb)) (PreH22 : (SegmentsBounded left )) (PreH23 : (Permutation right sorted )) (PreH24 : (SegmentsBounded sorted )) (PreH25 : (SegmentsSortedByLeft sorted )) (PreH26 : (PrefixRightMaxima sorted prefix nb )) (PreH27 : (DirectedOverlapMaximumPrefix left right i best )) (PreH28 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH29 : (lo <> 0)),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   EX (sorted_2: (@list (Z * Z))) ,
@@ -1982,9 +1828,9 @@ Definition overlap_entail_wit_9_4 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= best)) (PreH2 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH3 : (na = ((@Zlength (Z * Z)) (left)))) (PreH4 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH5 : (0 < na)) (PreH6 : (na <= 200000)) (PreH7 : (0 < nb)) (PreH8 : (nb <= 200000)) (PreH9 : (0 <= i)) (PreH10 : (i < na)) (PreH11 : (0 <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : (0 <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH17 : (((@Zlength Z) (prefix)) = nb)) (PreH18 : (SegmentsBounded left )) (PreH19 : (Permutation right sorted )) (PreH20 : (SegmentsBounded sorted )) (PreH21 : (SegmentsSortedByLeft sorted )) (PreH22 : (PrefixRightMaxima sorted prefix nb )) (PreH23 : (DirectedOverlapMaximumPrefix left right i best )) (PreH24 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH25 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   EX (sorted_2: (@list (Z * Z)))  (prefix_2: (@list Z)) ,
@@ -2013,9 +1859,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@snd Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH2 : (((@fst Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH3 : (((@snd Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH4 : (((@fst Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH5 : ((((@snd Z Z) ((Znth i left inhabitant))) - ((@fst Z Z) ((Znth i left inhabitant))) ) <= best)) (PreH6 : ((Znth (lo - 1 ) prefix 0) >= ((@snd Z Z) ((Znth i left inhabitant))))) (PreH7 : (na = ((@Zlength (Z * Z)) (left)))) (PreH8 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH9 : (0 < na)) (PreH10 : (na <= 200000)) (PreH11 : (0 < nb)) (PreH12 : (nb <= 200000)) (PreH13 : (0 <= i)) (PreH14 : (i < na)) (PreH15 : (0 <= lo)) (PreH16 : (lo = hi)) (PreH17 : (hi <= nb)) (PreH18 : (0 <= best)) (PreH19 : (best <= 1000000000)) (PreH20 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH21 : (((@Zlength Z) (prefix)) = nb)) (PreH22 : (SegmentsBounded left )) (PreH23 : (Permutation right sorted )) (PreH24 : (SegmentsBounded sorted )) (PreH25 : (SegmentsSortedByLeft sorted )) (PreH26 : (PrefixRightMaxima sorted prefix nb )) (PreH27 : (DirectedOverlapMaximumPrefix left right i best )) (PreH28 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH29 : (lo <> 0)),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   EX (sorted_2: (@list (Z * Z))) ,
@@ -2045,9 +1891,9 @@ Definition overlap_entail_wit_9_5 :=
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (na = ((@Zlength (Z * Z)) (left)))) (PreH2 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH3 : (0 < na)) (PreH4 : (na <= 200000)) (PreH5 : (0 < nb)) (PreH6 : (nb <= 200000)) (PreH7 : (0 <= i)) (PreH8 : (i < na)) (PreH9 : (0 <= lo)) (PreH10 : (lo = hi)) (PreH11 : (hi <= nb)) (PreH12 : (0 <= best)) (PreH13 : (best <= 1000000000)) (PreH14 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH15 : (((@Zlength Z) (prefix)) = nb)) (PreH16 : (SegmentsBounded left )) (PreH17 : (Permutation right sorted )) (PreH18 : (SegmentsBounded sorted )) (PreH19 : (SegmentsSortedByLeft sorted )) (PreH20 : (PrefixRightMaxima sorted prefix nb )) (PreH21 : (DirectedOverlapMaximumPrefix left right i best )) (PreH22 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH23 : (lo = 0)),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  (IntArray.full pref nb prefix )
 |--
@@ -2077,9 +1923,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z)  `(Inhabited (Z * Z)) (PreH1 : (((@snd Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH2 : (((@fst Z Z) ((Znth i left inhabitant))) <= INT_MAX)) (PreH3 : (((@snd Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH4 : (((@fst Z Z) ((Znth i left inhabitant))) >= INT_MIN)) (PreH5 : (na = ((@Zlength (Z * Z)) (left)))) (PreH6 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH7 : (0 < na)) (PreH8 : (na <= 200000)) (PreH9 : (0 < nb)) (PreH10 : (nb <= 200000)) (PreH11 : (0 <= i)) (PreH12 : (i < na)) (PreH13 : (0 <= lo)) (PreH14 : (lo = hi)) (PreH15 : (hi <= nb)) (PreH16 : (0 <= best)) (PreH17 : (best <= 1000000000)) (PreH18 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH19 : (((@Zlength Z) (prefix)) = nb)) (PreH20 : (SegmentsBounded left )) (PreH21 : (Permutation right sorted )) (PreH22 : (SegmentsBounded sorted )) (PreH23 : (SegmentsSortedByLeft sorted )) (PreH24 : (PrefixRightMaxima sorted prefix nb )) (PreH25 : (DirectedOverlapMaximumPrefix left right i best )) (PreH26 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH27 : (lo = 0)),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   EX (sorted_2: (@list (Z * Z))) ,
@@ -2214,7 +2060,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  (SegArray.full a na left )
   **  (SegArray.full b nb right )
 |--
-  “ (SegmentAllocationSize sizeof( "anonymous struct 1" ) 1 ) ”
+  “ (SegmentAllocationSize sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) 1 ) ”
 ) \/
 (
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z)  (PreH1 : (nb <= INT_MAX)) (PreH2 : (na <= INT_MAX)) (PreH3 : (nb >= INT_MIN)) (PreH4 : (na >= INT_MIN)) (PreH5 : (nb <> 0)) (PreH6 : (na <> 0)) (PreH7 : (na = ((@Zlength (Z * Z)) (left)))) (PreH8 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH9 : (0 <= na)) (PreH10 : (na <= 200000)) (PreH11 : (0 <= nb)) (PreH12 : (nb <= 200000)) (PreH13 : (SegmentsBounded left )) (PreH14 : (SegmentsBounded right )),
@@ -2225,7 +2071,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  (SegArray.full a na left )
   **  (SegArray.full b nb right )
 |--
-  “ (SegmentAllocationSize sizeof( "anonymous struct 1" ) 1 ) ”
+  “ (SegmentAllocationSize sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) 1 ) ”
 ).
 
 Definition overlap_partial_solve_wit_1_pure_split_goal_1 :=
@@ -2237,7 +2083,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  (SegArray.full a na left )
   **  (SegArray.full b nb right )
 |--
-  “ (SegmentAllocationSize sizeof( "anonymous struct 1" ) 1 ) ”
+  “ (SegmentAllocationSize sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) 1 ) ”
 .
 
 Definition overlap_partial_solve_wit_1_aux :=
@@ -2246,7 +2092,7 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  (SegArray.full b nb right )
 |--
   “ (nb = ((@Zlength (Z * Z)) (right))) ”
-  &&  “ (SegmentAllocationSize sizeof( "anonymous struct 1" ) 1 ) ”
+  &&  “ (SegmentAllocationSize sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) 1 ) ”
   &&  “ (SegmentsBounded right ) ”
   &&  “ (nb <> 0) ”
   &&  “ (na <> 0) ”
@@ -2293,9 +2139,9 @@ Definition overlap_partial_solve_wit_3 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (i <> 0)) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < nb)) (PreH10 : (((@Zlength Z) (prefix)) = i)) (PreH11 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left )) (PreH13 : (Permutation right sorted )) (PreH14 : (SegmentsBounded sorted )) (PreH15 : (SegmentsSortedByLeft sorted )) (PreH16 : (PrefixRightMaxima sorted prefix i )),
   (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (IntArray.full pref i prefix )
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
@@ -2320,9 +2166,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  (IntArray.missing_i pref (i - 1 ) 0 i prefix )
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 .
@@ -2332,9 +2178,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   (IntArray.full pref i prefix )
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 |--
@@ -2359,9 +2205,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   **  (IntArray.missing_i pref (i - 1 ) 0 i prefix )
   **  (SegArray.full a na left )
   **  (SegArray.full b i ((@sublist (Z * Z)) (0) (i) (sorted)) )
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
-  **  ((&(((b + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
-  **  (SegArray.full (b + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((b + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i sorted inhabitant))))
+  **  (SegArray.full (b + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((nb - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (nb) (sorted)) )
   **  (((pref + (i * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_full (pref + ((i + 1 ) * sizeof(INT))) ((nb - i ) - 1 ) )
 .
@@ -2369,9 +2215,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
 Definition overlap_partial_solve_wit_5 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : (na = ((@Zlength (Z * Z)) (left)))) (PreH2 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH3 : (0 < na)) (PreH4 : (na <= 200000)) (PreH5 : (0 < nb)) (PreH6 : (nb <= 200000)) (PreH7 : (0 <= i)) (PreH8 : (i < na)) (PreH9 : (0 <= lo)) (PreH10 : (lo = hi)) (PreH11 : (hi <= nb)) (PreH12 : (0 <= best)) (PreH13 : (best <= 1000000000)) (PreH14 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH15 : (((@Zlength Z) (prefix)) = nb)) (PreH16 : (SegmentsBounded left )) (PreH17 : (Permutation right sorted )) (PreH18 : (SegmentsBounded sorted )) (PreH19 : (SegmentsSortedByLeft sorted )) (PreH20 : (PrefixRightMaxima sorted prefix nb )) (PreH21 : (DirectedOverlapMaximumPrefix left right i best )) (PreH22 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH23 : (lo <> 0)),
   (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
   **  (IntArray.full pref nb prefix )
 |--
@@ -2401,9 +2247,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  (((pref + ((lo - 1 ) * sizeof(INT)))) # Int  |-> (Znth (lo - 1 ) prefix 0))
   **  (IntArray.missing_i pref (lo - 1 ) 0 nb prefix )
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 .
 
@@ -2411,9 +2257,9 @@ Definition overlap_partial_solve_wit_6 :=
 forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (nb: Z) (sorted: (@list (Z * Z))) (prefix: (@list Z)) (i: Z) (lo: Z) (hi: Z) (best: Z) (pref: Z)  `(Inhabited (Z * Z)) (PreH1 : ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant))))) (PreH2 : (na = ((@Zlength (Z * Z)) (left)))) (PreH3 : (nb = ((@Zlength (Z * Z)) (right)))) (PreH4 : (0 < na)) (PreH5 : (na <= 200000)) (PreH6 : (0 < nb)) (PreH7 : (nb <= 200000)) (PreH8 : (0 <= i)) (PreH9 : (i < na)) (PreH10 : (0 <= lo)) (PreH11 : (lo = hi)) (PreH12 : (hi <= nb)) (PreH13 : (0 <= best)) (PreH14 : (best <= 1000000000)) (PreH15 : (((@Zlength (Z * Z)) (sorted)) = nb)) (PreH16 : (((@Zlength Z) (prefix)) = nb)) (PreH17 : (SegmentsBounded left )) (PreH18 : (Permutation right sorted )) (PreH19 : (SegmentsBounded sorted )) (PreH20 : (SegmentsSortedByLeft sorted )) (PreH21 : (PrefixRightMaxima sorted prefix nb )) (PreH22 : (DirectedOverlapMaximumPrefix left right i best )) (PreH23 : (UpperBoundBracket sorted ((@fst Z Z) ((Znth i left inhabitant))) lo hi )) (PreH24 : (lo <> 0)),
   (IntArray.full pref nb prefix )
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 |--
   “ ((Znth (lo - 1 ) prefix 0) < ((@snd Z Z) ((Znth i left inhabitant)))) ”
@@ -2443,9 +2289,9 @@ forall (left: (@list (Z * Z))) (right: (@list (Z * Z))) (a: Z) (na: Z) (b: Z) (n
   &&  (((pref + ((lo - 1 ) * sizeof(INT)))) # Int  |-> (Znth (lo - 1 ) prefix 0))
   **  (IntArray.missing_i pref (lo - 1 ) 0 nb prefix )
   **  (SegArray.full a i ((@sublist (Z * Z)) (0) (i) (left)) )
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
-  **  ((&(((a + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
-  **  (SegArray.full (a + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> ((@fst Z Z) ((Znth i left inhabitant))))
+  **  ((&(((RE_const ((a + (i * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> ((@snd Z Z) ((Znth i left inhabitant))))
+  **  (SegArray.full (a + ((i + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((na - i ) - 1 ) ((@sublist (Z * Z)) ((i + 1 )) (na) (left)) )
   **  (SegArray.full b nb sorted )
 .
 
@@ -2570,10 +2416,10 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "base" ) )) # Int64  |-> base)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (((Znth i values 0) - (Znth i b_data 0) ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= ((Znth i values 0) - (Znth i b_data 0) )) ”
@@ -2593,10 +2439,10 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "base" ) )) # Int64  |-> base)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -2616,12 +2462,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |->_)
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |->_)
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ ((base - d ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (base - d )) ”
@@ -2641,12 +2487,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "d" ) )) # Int  |-> d)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i b_data 0))
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i b_data 0))
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ ((nx + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (nx + 1 )) ”
@@ -2666,12 +2512,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "d" ) )) # Int  |-> d)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i b_data 0))
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i b_data 0))
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -2691,10 +2537,10 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "base" ) )) # Int64  |-> base)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -2714,12 +2560,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |->_)
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |->_)
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 |--
   “ ((base + d ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (base + d )) ”
@@ -2739,12 +2585,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "d" ) )) # Int  |-> d)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i values 0))
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i values 0))
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 |--
   “ ((ny + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (ny + 1 )) ”
@@ -2764,12 +2610,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "d" ) )) # Int  |-> d)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i values 0))
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i values 0))
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -2788,12 +2634,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "base" ) )) # Int64  |-> (base - d ))
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i b_data 0))
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i b_data 0))
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -2812,12 +2658,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "base" ) )) # Int64  |-> (base - d ))
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i b_data 0))
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i b_data 0))
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -2836,12 +2682,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "base" ) )) # Int64  |-> (base + d ))
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i values 0))
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i values 0))
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -2860,12 +2706,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "base" ) )) # Int64  |-> (base + d ))
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i values 0))
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i values 0))
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -2884,10 +2730,10 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "base" ) )) # Int64  |-> base)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -2906,10 +2752,10 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  ((( &( "base" ) )) # Int64  |-> base)
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -3006,9 +2852,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (retval: Z) 
   &&  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full retval 0 increasing )
-  **  (SegArray.undef_full (retval + (0 * sizeof( "anonymous struct 1" ))) (n - 0 ) )
+  **  (SegArray.undef_full (retval + (0 * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - 0 ) )
   **  (SegArray.full retval_2 0 decreasing )
-  **  (SegArray.undef_full (retval_2 + (0 * sizeof( "anonymous struct 1" ))) (n - 0 ) )
+  **  (SegArray.undef_full (retval_2 + (0 * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - 0 ) )
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (1 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 200000)) (PreH5 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth i b_data 0)) /\ ((Znth i b_data 0) <= 1000000000)))) (PreH8 : (n = ((@Zlength Z) (values)))),
@@ -3036,9 +2882,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (retval: Z) (retval_2: Z) 
   &&  “ (SegmentsBounded increasing ) ”
   &&  “ (SegmentsBounded decreasing ) ”
   &&  (SegArray.full retval 0 increasing )
-  **  (SegArray.undef_full (retval + (0 * sizeof( "anonymous struct 1" ))) (n - 0 ) )
+  **  (SegArray.undef_full (retval + (0 * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - 0 ) )
   **  (SegArray.full retval_2 0 decreasing )
-  **  (SegArray.undef_full (retval_2 + (0 * sizeof( "anonymous struct 1" ))) (n - 0 ) )
+  **  (SegArray.undef_full (retval_2 + (0 * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - 0 ) )
 ).
 
 Definition solver_entail_wit_2 :=
@@ -3047,9 +2893,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full b n b_data )
   **  (IntArray.full a n values )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   EX (increasing_2: (@list (Z * Z)))  (decreasing_2: (@list (Z * Z))) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3076,18 +2922,18 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing_2 )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |->_)
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |->_)
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  (SegArray.full y ny decreasing_2 )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (((Znth i values 0) - (Znth i b_data 0) ) < 0)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH9 : (0 <= i)) (PreH10 : (i <= n)) (PreH11 : (0 <= nx)) (PreH12 : (nx <= i)) (PreH13 : (0 <= ny)) (PreH14 : (ny <= i)) (PreH15 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH16 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH17 : (0 <= base)) (PreH18 : (base <= (999999999 * i ))) (PreH19 : (SolverScanState values b_data i base increasing decreasing )) (PreH20 : (SegmentsBounded increasing )) (PreH21 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   EX (increasing_2: (@list (Z * Z)))  (decreasing_2: (@list (Z * Z)))  (x_2: Z)  (x_3: Z) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3110,12 +2956,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
   &&  “ (SolverScanState values b_data i base increasing_2 decreasing_2 ) ”
   &&  “ (SegmentsBounded increasing_2 ) ”
   &&  “ (SegmentsBounded decreasing_2 ) ”
-  &&  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> x_3)
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> x_2)
+  &&  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> x_3)
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> x_2)
   **  (SegArray.full x nx increasing_2 )
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  (SegArray.full y ny decreasing_2 )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 ).
 
 Definition solver_entail_wit_3 :=
@@ -3124,9 +2970,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full b n b_data )
   **  (IntArray.full a n values )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   EX (increasing_2: (@list (Z * Z)))  (decreasing_2: (@list (Z * Z))) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3153,18 +2999,18 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing_2 )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing_2 )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |->_)
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |->_)
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (((Znth i values 0) - (Znth i b_data 0) ) > 0)) (PreH2 : (((Znth i values 0) - (Znth i b_data 0) ) >= 0)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= nx)) (PreH13 : (nx <= i)) (PreH14 : (0 <= ny)) (PreH15 : (ny <= i)) (PreH16 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH17 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH18 : (0 <= base)) (PreH19 : (base <= (999999999 * i ))) (PreH20 : (SolverScanState values b_data i base increasing decreasing )) (PreH21 : (SegmentsBounded increasing )) (PreH22 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   EX (increasing_2: (@list (Z * Z)))  (decreasing_2: (@list (Z * Z)))  (x_2: Z)  (x_3: Z) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3187,12 +3033,12 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
   &&  “ (SolverScanState values b_data i base increasing_2 decreasing_2 ) ”
   &&  “ (SegmentsBounded increasing_2 ) ”
   &&  “ (SegmentsBounded decreasing_2 ) ”
-  &&  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> x_3)
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> x_2)
+  &&  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> x_3)
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> x_2)
   **  (SegArray.full x nx increasing_2 )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing_2 )
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 ).
 
 Definition solver_entail_wit_4_1 :=
@@ -3201,11 +3047,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full b n b_data )
   **  (IntArray.full a n values )
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i b_data 0))
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i b_data 0))
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   EX (increasing_2: (@list (Z * Z)))  (decreasing_2: (@list (Z * Z))) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3230,18 +3076,18 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x (nx + 1 ) increasing_2 )
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) (n - (nx + 1 ) ) )
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - (nx + 1 ) ) )
   **  (SegArray.full y ny decreasing_2 )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : ((Znth i b_data 0) <= INT_MAX)) (PreH2 : ((Znth i values 0) <= INT_MAX)) (PreH3 : ((Znth i b_data 0) >= INT_MIN)) (PreH4 : ((Znth i values 0) >= INT_MIN)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= nx)) (PreH14 : (nx <= i)) (PreH15 : (0 <= ny)) (PreH16 : (ny <= i)) (PreH17 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH18 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH19 : (0 <= base)) (PreH20 : (base <= (999999999 * i ))) (PreH21 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH22 : (d < 0)) (PreH23 : (SolverScanState values b_data i base increasing decreasing )) (PreH24 : (SegmentsBounded increasing )) (PreH25 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i b_data 0))
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i b_data 0))
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   EX (increasing_2: (@list (Z * Z)))  (decreasing_2: (@list (Z * Z))) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3264,9 +3110,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
   &&  “ (SegmentsBounded increasing_2 ) ”
   &&  “ (SegmentsBounded decreasing_2 ) ”
   &&  (SegArray.full x (nx + 1 ) increasing_2 )
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) (n - (nx + 1 ) ) )
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - (nx + 1 ) ) )
   **  (SegArray.full y ny decreasing_2 )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 ).
 
 Definition solver_entail_wit_4_2 :=
@@ -3275,11 +3121,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i values 0))
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i values 0))
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 |--
   EX (increasing_2: (@list (Z * Z)))  (decreasing_2: (@list (Z * Z))) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3304,18 +3150,18 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing_2 )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y (ny + 1 ) decreasing_2 )
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) (n - (ny + 1 ) ) )
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - (ny + 1 ) ) )
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (d: Z) (x: Z) (y: Z)  (PreH1 : ((Znth i values 0) <= INT_MAX)) (PreH2 : ((Znth i b_data 0) <= INT_MAX)) (PreH3 : ((Znth i values 0) >= INT_MIN)) (PreH4 : ((Znth i b_data 0) >= INT_MIN)) (PreH5 : (n = ((@Zlength Z) (values)))) (PreH6 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH10 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH11 : (0 <= i)) (PreH12 : (i < n)) (PreH13 : (0 <= nx)) (PreH14 : (nx <= i)) (PreH15 : (0 <= ny)) (PreH16 : (ny <= i)) (PreH17 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH18 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH19 : (0 <= base)) (PreH20 : (base <= (999999999 * i ))) (PreH21 : (d = ((Znth i values 0) - (Znth i b_data 0) ))) (PreH22 : (d > 0)) (PreH23 : (SolverScanState values b_data i base increasing decreasing )) (PreH24 : (SegmentsBounded increasing )) (PreH25 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |-> (Znth i values 0))
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |-> (Znth i values 0))
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 |--
   EX (increasing_2: (@list (Z * Z)))  (decreasing_2: (@list (Z * Z))) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3338,9 +3184,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
   &&  “ (SegmentsBounded increasing_2 ) ”
   &&  “ (SegmentsBounded decreasing_2 ) ”
   &&  (SegArray.full x nx increasing_2 )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y (ny + 1 ) decreasing_2 )
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) (n - (ny + 1 ) ) )
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - (ny + 1 ) ) )
 ).
 
 Definition solver_entail_wit_4_3 :=
@@ -3349,9 +3195,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full b n b_data )
   **  (IntArray.full a n values )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   EX (increasing_2: (@list (Z * Z)))  (decreasing_2: (@list (Z * Z))) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3376,9 +3222,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing_2 )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing_2 )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z)  (PreH1 : (((Znth i values 0) - (Znth i b_data 0) ) <= 0)) (PreH2 : (((Znth i values 0) - (Znth i b_data 0) ) >= 0)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH9 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH10 : (0 <= i)) (PreH11 : (i <= n)) (PreH12 : (0 <= nx)) (PreH13 : (nx <= i)) (PreH14 : (0 <= ny)) (PreH15 : (ny <= i)) (PreH16 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH17 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH18 : (0 <= base)) (PreH19 : (base <= (999999999 * i ))) (PreH20 : (SolverScanState values b_data i base increasing decreasing )) (PreH21 : (SegmentsBounded increasing )) (PreH22 : (SegmentsBounded decreasing )),
@@ -3399,9 +3245,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (n = ((@Zlength Z) (values))) ”
   &&  “ (((@Zlength Z) (b_data)) = ((@Zlength Z) (values))) ”
@@ -3423,16 +3269,16 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   &&  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx (IncreasingIntervals (values) (b_data) (n)) )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny (DecreasingIntervals (values) (b_data) (n)) )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= nx)) (PreH11 : (nx <= i)) (PreH12 : (0 <= ny)) (PreH13 : (ny <= i)) (PreH14 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH15 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH16 : (0 <= base)) (PreH17 : (base <= (999999999 * i ))) (PreH18 : (SolverScanState values b_data i base increasing decreasing )) (PreH19 : (SegmentsBounded increasing )) (PreH20 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (SegmentsBounded (DecreasingIntervals (values) (b_data) (n)) ) ”
   &&  “ (SegmentsBounded (IncreasingIntervals (values) (b_data) (n)) ) ”
@@ -3440,17 +3286,17 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
   &&  “ (ny = ((@Zlength (Z * Z)) ((DecreasingIntervals (values) (b_data) (n))))) ”
   &&  “ (nx = ((@Zlength (Z * Z)) ((IncreasingIntervals (values) (b_data) (n))))) ”
   &&  (SegArray.full x nx (IncreasingIntervals (values) (b_data) (n)) )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny (DecreasingIntervals (values) (b_data) (n)) )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 ).
 
 Definition solver_entail_wit_5_split_goal_1 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= nx)) (PreH11 : (nx <= i)) (PreH12 : (0 <= ny)) (PreH13 : (ny <= i)) (PreH14 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH15 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH16 : (0 <= base)) (PreH17 : (base <= (999999999 * i ))) (PreH18 : (SolverScanState values b_data i base increasing decreasing )) (PreH19 : (SegmentsBounded increasing )) (PreH20 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (SegmentsBounded (DecreasingIntervals (values) (b_data) (n)) ) ”
 .
@@ -3458,9 +3304,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
 Definition solver_entail_wit_5_split_goal_2 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= nx)) (PreH11 : (nx <= i)) (PreH12 : (0 <= ny)) (PreH13 : (ny <= i)) (PreH14 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH15 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH16 : (0 <= base)) (PreH17 : (base <= (999999999 * i ))) (PreH18 : (SolverScanState values b_data i base increasing decreasing )) (PreH19 : (SegmentsBounded increasing )) (PreH20 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (SegmentsBounded (IncreasingIntervals (values) (b_data) (n)) ) ”
 .
@@ -3468,9 +3314,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
 Definition solver_entail_wit_5_split_goal_3 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= nx)) (PreH11 : (nx <= i)) (PreH12 : (0 <= ny)) (PreH13 : (ny <= i)) (PreH14 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH15 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH16 : (0 <= base)) (PreH17 : (base <= (999999999 * i ))) (PreH18 : (SolverScanState values b_data i base increasing decreasing )) (PreH19 : (SegmentsBounded increasing )) (PreH20 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (base = (PairDistanceSum (values) (b_data))) ”
 .
@@ -3478,9 +3324,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
 Definition solver_entail_wit_5_split_goal_4 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= nx)) (PreH11 : (nx <= i)) (PreH12 : (0 <= ny)) (PreH13 : (ny <= i)) (PreH14 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH15 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH16 : (0 <= base)) (PreH17 : (base <= (999999999 * i ))) (PreH18 : (SolverScanState values b_data i base increasing decreasing )) (PreH19 : (SegmentsBounded increasing )) (PreH20 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (ny = ((@Zlength (Z * Z)) ((DecreasingIntervals (values) (b_data) (n))))) ”
 .
@@ -3488,9 +3334,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
 Definition solver_entail_wit_5_split_goal_5 :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= nx)) (PreH11 : (nx <= i)) (PreH12 : (0 <= ny)) (PreH13 : (ny <= i)) (PreH14 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH15 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH16 : (0 <= base)) (PreH17 : (base <= (999999999 * i ))) (PreH18 : (SolverScanState values b_data i base increasing decreasing )) (PreH19 : (SegmentsBounded increasing )) (PreH20 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (nx = ((@Zlength (Z * Z)) ((IncreasingIntervals (values) (b_data) (n))))) ”
 .
@@ -3498,14 +3344,14 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z
 Definition solver_entail_wit_5_split_goal_spatial :=
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (increasing: (@list (Z * Z))) (decreasing: (@list (Z * Z))) (i: Z) (nx: Z) (ny: Z) (base: Z) (x: Z) (y: Z)  (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Z) (values)))) (PreH3 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH7 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH8 : (0 <= i)) (PreH9 : (i <= n)) (PreH10 : (0 <= nx)) (PreH11 : (nx <= i)) (PreH12 : (0 <= ny)) (PreH13 : (ny <= i)) (PreH14 : (((@Zlength (Z * Z)) (increasing)) = nx)) (PreH15 : (((@Zlength (Z * Z)) (decreasing)) = ny)) (PreH16 : (0 <= base)) (PreH17 : (base <= (999999999 * i ))) (PreH18 : (SolverScanState values b_data i base increasing decreasing )) (PreH19 : (SegmentsBounded increasing )) (PreH20 : (SegmentsBounded decreasing )),
   (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   (SegArray.full x nx (IncreasingIntervals (values) (b_data) (n)) )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny (DecreasingIntervals (values) (b_data) (n)) )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 .
 
 Definition solver_entail_wit_6_1 :=
@@ -3515,8 +3361,8 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (nx: Z) (ny:
   **  (SegArray.full x nx right_after_2 )
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   EX (increasing_after: (@list (Z * Z)))  (decreasing_after: (@list (Z * Z))) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3535,9 +3381,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (nx: Z) (ny:
   &&  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing_after )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (nx: Z) (ny: Z) (base: Z) (retval: Z) (right_after: (@list (Z * Z))) (retval_2: Z) (right_after_2: (@list (Z * Z)))  (PreH1 : (retval > retval_2)) (PreH2 : (((@Zlength (Z * Z)) (right_after_2)) = nx)) (PreH3 : (Permutation (IncreasingIntervals (values) (b_data) (((@Zlength Z) (values)))) right_after_2 )) (PreH4 : (SegmentsBounded right_after_2 )) (PreH5 : (DirectedOverlapMaximum right_after (IncreasingIntervals (values) (b_data) (((@Zlength Z) (values)))) retval_2 )) (PreH6 : (0 <= retval_2)) (PreH7 : (retval_2 <= 1000000000)) (PreH8 : (((@Zlength (Z * Z)) (right_after)) = ny)) (PreH9 : (Permutation (DecreasingIntervals (values) (b_data) (n)) right_after )) (PreH10 : (SegmentsBounded right_after )) (PreH11 : (DirectedOverlapMaximum (IncreasingIntervals (values) (b_data) (n)) (DecreasingIntervals (values) (b_data) (n)) retval )) (PreH12 : (0 <= retval)) (PreH13 : (retval <= 1000000000)) (PreH14 : (n = ((@Zlength Z) (values)))) (PreH15 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH20 : (nx = ((@Zlength (Z * Z)) ((IncreasingIntervals (values) (b_data) (n)))))) (PreH21 : (ny = ((@Zlength (Z * Z)) ((DecreasingIntervals (values) (b_data) (n)))))) (PreH22 : (0 <= nx)) (PreH23 : (nx <= n)) (PreH24 : (0 <= ny)) (PreH25 : (ny <= n)) (PreH26 : (0 <= base)) (PreH27 : (base <= (999999999 * n ))) (PreH28 : (base = (PairDistanceSum (values) (b_data)))) (PreH29 : (SegmentsBounded (IncreasingIntervals (values) (b_data) (n)) )) (PreH30 : (SegmentsBounded (DecreasingIntervals (values) (b_data) (n)) )),
@@ -3565,8 +3411,8 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (nx: Z) (ny:
   **  (SegArray.full x nx right_after_2 )
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   EX (increasing_after: (@list (Z * Z)))  (decreasing_after: (@list (Z * Z))) ,
   “ (n = ((@Zlength Z) (values))) ”
@@ -3585,9 +3431,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (nx: Z) (ny:
   &&  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing_after )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (nx: Z) (ny: Z) (base: Z) (retval: Z) (right_after: (@list (Z * Z))) (retval_2: Z) (right_after_2: (@list (Z * Z)))  (PreH1 : (retval <= retval_2)) (PreH2 : (((@Zlength (Z * Z)) (right_after_2)) = nx)) (PreH3 : (Permutation (IncreasingIntervals (values) (b_data) (((@Zlength Z) (values)))) right_after_2 )) (PreH4 : (SegmentsBounded right_after_2 )) (PreH5 : (DirectedOverlapMaximum right_after (IncreasingIntervals (values) (b_data) (((@Zlength Z) (values)))) retval_2 )) (PreH6 : (0 <= retval_2)) (PreH7 : (retval_2 <= 1000000000)) (PreH8 : (((@Zlength (Z * Z)) (right_after)) = ny)) (PreH9 : (Permutation (DecreasingIntervals (values) (b_data) (n)) right_after )) (PreH10 : (SegmentsBounded right_after )) (PreH11 : (DirectedOverlapMaximum (IncreasingIntervals (values) (b_data) (n)) (DecreasingIntervals (values) (b_data) (n)) retval )) (PreH12 : (0 <= retval)) (PreH13 : (retval <= 1000000000)) (PreH14 : (n = ((@Zlength Z) (values)))) (PreH15 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k values 0)) /\ ((Znth k values 0) <= 1000000000)))) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((1 <= (Znth k b_data 0)) /\ ((Znth k b_data 0) <= 1000000000)))) (PreH20 : (nx = ((@Zlength (Z * Z)) ((IncreasingIntervals (values) (b_data) (n)))))) (PreH21 : (ny = ((@Zlength (Z * Z)) ((DecreasingIntervals (values) (b_data) (n)))))) (PreH22 : (0 <= nx)) (PreH23 : (nx <= n)) (PreH24 : (0 <= ny)) (PreH25 : (ny <= n)) (PreH26 : (0 <= base)) (PreH27 : (base <= (999999999 * n ))) (PreH28 : (base = (PairDistanceSum (values) (b_data)))) (PreH29 : (SegmentsBounded (IncreasingIntervals (values) (b_data) (n)) )) (PreH30 : (SegmentsBounded (DecreasingIntervals (values) (b_data) (n)) )),
@@ -3630,7 +3476,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (retval: Z) 
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
 |--
-  “ (SegmentAllocationSize (n * sizeof( "anonymous struct 1" ) ) n ) ”
+  “ (SegmentAllocationSize (n * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) ) n ) ”
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (retval: Z)  (PreH1 : (n <= INT_MAX)) (PreH2 : (n >= INT_MIN)) (PreH3 : (retval <> 0)) (PreH4 : (1 <= ((@Zlength Z) (values)))) (PreH5 : (((@Zlength Z) (values)) <= 200000)) (PreH6 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth i b_data 0)) /\ ((Znth i b_data 0) <= 1000000000)))) (PreH9 : (n = ((@Zlength Z) (values)))),
@@ -3643,7 +3489,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (retval: Z) 
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
 |--
-  “ (SegmentAllocationSize (n * sizeof( "anonymous struct 1" ) ) n ) ”
+  “ (SegmentAllocationSize (n * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) ) n ) ”
 ).
 
 Definition solver_partial_solve_wit_1_pure_split_goal_1 :=
@@ -3657,7 +3503,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (retval: Z) 
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
 |--
-  “ (SegmentAllocationSize (n * sizeof( "anonymous struct 1" ) ) n ) ”
+  “ (SegmentAllocationSize (n * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) ) n ) ”
 .
 
 Definition solver_partial_solve_wit_1_aux :=
@@ -3667,7 +3513,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (retval: Z) 
   **  (IntArray.full b n b_data )
 |--
   “ (0 <= n) ”
-  &&  “ (SegmentAllocationSize (n * sizeof( "anonymous struct 1" ) ) n ) ”
+  &&  “ (SegmentAllocationSize (n * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) ) n ) ”
   &&  “ (retval <> 0) ”
   &&  “ (1 <= ((@Zlength Z) (values))) ”
   &&  “ (((@Zlength Z) (values)) <= 200000) ”
@@ -3692,7 +3538,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z)  (PreH1 : (1
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
 |--
-  “ (SegmentAllocationSize (n * sizeof( "anonymous struct 1" ) ) n ) ”
+  “ (SegmentAllocationSize (n * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) ) n ) ”
 ) \/
 (
 forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z)  (PreH1 : (n <= INT_MAX)) (PreH2 : (n >= INT_MIN)) (PreH3 : (1 <= ((@Zlength Z) (values)))) (PreH4 : (((@Zlength Z) (values)) <= 200000)) (PreH5 : (((@Zlength Z) (b_data)) = ((@Zlength Z) (values)))) (PreH6 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000)))) (PreH7 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (b_data)))) -> ((1 <= (Znth i b_data 0)) /\ ((Znth i b_data 0) <= 1000000000)))) (PreH8 : (n = ((@Zlength Z) (values)))),
@@ -3703,7 +3549,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z)  (PreH1 : (n
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
 |--
-  “ (SegmentAllocationSize (n * sizeof( "anonymous struct 1" ) ) n ) ”
+  “ (SegmentAllocationSize (n * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) ) n ) ”
 ).
 
 Definition solver_partial_solve_wit_2_pure_split_goal_1 :=
@@ -3715,7 +3561,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z)  (PreH1 : (n
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
 |--
-  “ (SegmentAllocationSize (n * sizeof( "anonymous struct 1" ) ) n ) ”
+  “ (SegmentAllocationSize (n * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) ) n ) ”
 .
 
 Definition solver_partial_solve_wit_2_aux :=
@@ -3724,7 +3570,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z)  (PreH1 : (1
   **  (IntArray.full b n b_data )
 |--
   “ (0 <= n) ”
-  &&  “ (SegmentAllocationSize (n * sizeof( "anonymous struct 1" ) ) n ) ”
+  &&  “ (SegmentAllocationSize (n * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ) ) n ) ”
   &&  “ (1 <= ((@Zlength Z) (values))) ”
   &&  “ (((@Zlength Z) (values)) <= 200000) ”
   &&  “ (((@Zlength Z) (b_data)) = ((@Zlength Z) (values))) ”
@@ -3742,9 +3588,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (i < n) ”
   &&  “ (n = ((@Zlength Z) (values))) ”
@@ -3770,9 +3616,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  (IntArray.missing_i a i 0 n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 .
 
 Definition solver_partial_solve_wit_4 :=
@@ -3780,9 +3626,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (i < n) ”
   &&  “ (n = ((@Zlength Z) (values))) ”
@@ -3808,9 +3654,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  (IntArray.missing_i b i 0 n b_data )
   **  (IntArray.full a n values )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 .
 
 Definition solver_partial_solve_wit_5 :=
@@ -3818,11 +3664,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |->_)
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |->_)
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (n = ((@Zlength Z) (values))) ”
   &&  “ (((@Zlength Z) (b_data)) = ((@Zlength Z) (values))) ”
@@ -3849,11 +3695,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  (IntArray.missing_i a i 0 n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |->_)
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |->_)
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 .
 
 Definition solver_partial_solve_wit_6 :=
@@ -3861,11 +3707,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (n = ((@Zlength Z) (values))) ”
   &&  “ (((@Zlength Z) (b_data)) = ((@Zlength Z) (values))) ”
@@ -3892,11 +3738,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  (IntArray.missing_i b i 0 n b_data )
   **  (IntArray.full a n values )
   **  (SegArray.full x nx increasing )
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i values 0))
-  **  ((&(((x + (nx * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( "anonymous struct 1" ))) ((n - nx ) - 1 ) )
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i values 0))
+  **  ((&(((RE_const ((x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (x + ((nx + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - nx ) - 1 ) )
   **  (SegArray.full y ny decreasing )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 .
 
 Definition solver_partial_solve_wit_7 :=
@@ -3904,11 +3750,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |->_)
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |->_)
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 |--
   “ (n = ((@Zlength Z) (values))) ”
   &&  “ (((@Zlength Z) (b_data)) = ((@Zlength Z) (values))) ”
@@ -3935,11 +3781,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  (IntArray.missing_i b i 0 n b_data )
   **  (IntArray.full a n values )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |->_)
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |->_)
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 .
 
 Definition solver_partial_solve_wit_8 :=
@@ -3947,11 +3793,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   (IntArray.full b n b_data )
   **  (IntArray.full a n values )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 |--
   “ (n = ((@Zlength Z) (values))) ”
   &&  “ (((@Zlength Z) (b_data)) = ((@Zlength Z) (values))) ”
@@ -3978,11 +3824,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing:
   **  (IntArray.missing_i a i 0 n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing )
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "l")) # Int  |-> (Znth i b_data 0))
-  **  ((&(((y + (ny * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "r")) # Int  |->_)
-  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( "anonymous struct 1" ))) ((n - ny ) - 1 ) )
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "l")) # Int  |-> (Znth i b_data 0))
+  **  ((&(((RE_const ((y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" )))) (FET_struct "anonymous P087_1513F_swapping_problem struct 1"))) ->ₛ "r")) # Int  |->_)
+  **  (SegArray.undef_full (y + ((ny + 1 ) * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) ((n - ny ) - 1 ) )
 .
 
 Definition solver_partial_solve_wit_9 :=
@@ -3991,8 +3837,8 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (nx: Z) (ny:
   **  (SegArray.full y ny right_after )
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (ny = ((@Zlength (Z * Z)) (right_after))) ”
   &&  “ (nx = ((@Zlength (Z * Z)) ((IncreasingIntervals (values) (b_data) (((@Zlength Z) (values))))))) ”
@@ -4029,8 +3875,8 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (nx: Z) (ny:
   **  (SegArray.full x nx (IncreasingIntervals (values) (b_data) (((@Zlength Z) (values)))) )
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 .
 
 Definition solver_partial_solve_wit_10 :=
@@ -4038,9 +3884,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (nx: Z) (ny:
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx (IncreasingIntervals (values) (b_data) (n)) )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny (DecreasingIntervals (values) (b_data) (n)) )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (nx = ((@Zlength (Z * Z)) ((IncreasingIntervals (values) (b_data) (n))))) ”
   &&  “ (ny = ((@Zlength (Z * Z)) ((DecreasingIntervals (values) (b_data) (n))))) ”
@@ -4071,8 +3917,8 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (nx: Z) (ny:
   **  (SegArray.full y ny (DecreasingIntervals (values) (b_data) (n)) )
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 .
 
 Definition solver_partial_solve_wit_11_pure :=
@@ -4091,10 +3937,10 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing_after )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (ny <= n) ”
   &&  “ (0 <= ny) ”
@@ -4114,10 +3960,10 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing_after )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (0 <= ny) ”
   &&  “ (ny <= n) ”
@@ -4138,10 +3984,10 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing_after )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (0 <= ny) ”
 .
@@ -4161,10 +4007,10 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
   **  (SegArray.full y ny decreasing_after )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (ny <= n) ”
 .
@@ -4174,9 +4020,9 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (SegArray.full y ny decreasing_after )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
 |--
   “ (0 <= ny) ”
   &&  “ (ny <= n) ”
@@ -4195,11 +4041,11 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   &&  “ (((@Zlength (Z * Z)) (increasing_after)) = nx) ”
   &&  “ (((@Zlength (Z * Z)) (decreasing_after)) = ny) ”
   &&  (SegArray.full y ny decreasing_after )
-  **  (SegArray.undef_full (y + (ny * sizeof( "anonymous struct 1" ))) (n - ny ) )
+  **  (SegArray.undef_full (y + (ny * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - ny ) )
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
 .
 
 Definition solver_partial_solve_wit_11 := solver_partial_solve_wit_11_pure -> solver_partial_solve_wit_11_aux.
@@ -4220,7 +4066,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
 |--
   “ (nx <= n) ”
@@ -4241,7 +4087,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
 |--
   “ (0 <= nx) ”
@@ -4263,7 +4109,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
 |--
   “ (0 <= nx) ”
@@ -4284,7 +4130,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   **  (IntArray.full b n b_data )
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  ((( &( "y" ) )) # Ptr  |-> y)
 |--
   “ (nx <= n) ”
@@ -4295,7 +4141,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   (IntArray.full a n values )
   **  (IntArray.full b n b_data )
   **  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
 |--
   “ (0 <= nx) ”
   &&  “ (nx <= n) ”
@@ -4314,7 +4160,7 @@ forall (values: (@list Z)) (b_data: (@list Z)) (n: Z) (a: Z) (b: Z) (increasing_
   &&  “ (((@Zlength (Z * Z)) (increasing_after)) = nx) ”
   &&  “ (((@Zlength (Z * Z)) (decreasing_after)) = ny) ”
   &&  (SegArray.full x nx increasing_after )
-  **  (SegArray.undef_full (x + (nx * sizeof( "anonymous struct 1" ))) (n - nx ) )
+  **  (SegArray.undef_full (x + (nx * sizeof( struct "anonymous P087_1513F_swapping_problem struct 1" ))) (n - nx ) )
   **  (IntArray.full a n values )
   **  (IntArray.full b n b_data )
 .

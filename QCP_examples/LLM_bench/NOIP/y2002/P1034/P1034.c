@@ -1,9 +1,9 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.NOIP.y2002.P1034.P1034_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.NOIP.y2002.P1034.P1034_lib */
-/*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.NOIP.y2002.P1034.P1034_lib.Spec */
+/*@ Printing Lean Name MinimumRectangleCoverArea := SimpleC.EE.LLM_bench.NOIP.y2002.P1034.P1034_lib.Spec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.NOIP.y2002.P1034.P1034_lib */
-/*@ Extern Coq
- (Spec : list Z -> list Z -> Z -> Z -> Prop)
+/*@ Extern
+ (MinimumRectangleCoverArea : list Z -> list Z -> Z -> Z -> Prop)
  (GroupBound : list Z -> list Z -> Z -> Z -> Z -> Z -> Prop)
  (GroupArea : list Z -> list Z -> list Z -> Z -> Z -> Z -> Prop)
  (GroupSeparated : list Z -> list Z -> list Z -> Z -> Z -> Z -> Prop)
@@ -170,7 +170,7 @@ int P1034(int *x, int *y, int *labels, int n, int k)
    Forall(Z::le(0),xs) && Forall(Z::ge(500),xs) &&
    Forall(Z::le(0),ys) && Forall(Z::ge(500),ys) &&
    IntArray::full(x,n,xs) * IntArray::full(y,n,ys) * IntArray::full(labels,n,tags)
- Ensure Spec(xs,ys,k,__return) &&
+ Ensure MinimumRectangleCoverArea(xs,ys,k,__return) &&
    IntArray::full(x,n,xs) * IntArray::full(y,n,ys) * IntArray::full(labels,n,tags)
 */
 {

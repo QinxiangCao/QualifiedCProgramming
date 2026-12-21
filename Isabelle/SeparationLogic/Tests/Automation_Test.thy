@@ -1,14 +1,14 @@
 theory Automation_Test
   imports
     SimpleC_SL.Assertion
-    SimpleC_SL.CompCert_Coqlib
-    SimpleC_SL.Idents
-    SimpleC_SL.VMap
-    SimpleC_SL.int_auto
-    SimpleC_SL.SetElement
-    SimpleC_SL.SetsDomain
-    SimpleC_SL.SetProd
-    SimpleC_SL.RelsDomain
+    CompCert_Lib.Coqlib
+    AUXLib.Idents
+    AUXLib.VMap
+    AUXLib.int_auto
+    SetsClass.SetElement
+    SetsClass.SetsDomain
+    SetsClass.SetProd
+    SetsClass.RelsDomain
 begin
 
 ML \<open>
@@ -97,25 +97,25 @@ lemma intros_smoke: "P \<and> Q \<Longrightarrow> Q \<and> P"
   by (Intros; auto)
 
 lemma exists_smoke: "\<exists>x :: int. x = 3"
-  by (Exists "(3::int)"; simp)
+  by (Exists_l "(3::int)"; simp)
 
 context SL
 begin
 
 lemma split_smoke:
-  assumes "assertion_model.GammaD1 P R"
-    and "assertion_model.GammaD1 Q R"
-  shows "assertion_model.GammaD1 (assertion_model.orpL P Q) R"
+  assumes "derivable1 P R"
+    and "derivable1 Q R"
+  shows "derivable1 (orp P Q) R"
   by (Split; fact)
 
 lemma entailer_smoke:
-  "assertion_model.GammaD1
-    (assertion_model.andpL (assertion_model.coq_prop_L P) X)
-    (assertion_model.coq_prop_L P)"
-  by entailer
+  "derivable1
+    (andp (coq_prop P) X)
+    (coq_prop P)"
+  by entailer_bang
 
 lemma typed_exists_is_stable: "\<exists>x :: int. x = -2"
-  by (Exists "(-2::int)"; simp)
+  by (Exists_l "(-2::int)"; simp)
 
 text \<open>
   These source-shaped fixtures check observable results and subgoal order.
@@ -123,63 +123,73 @@ text \<open>
 \<close>
 
 lemma automation_left_source_shape:
-  assumes "assertion_model.GammaD1 P Q"
-  shows "assertion_model.GammaD1 P (assertion_model.orpL Q R)"
+  assumes "derivable1 P Q"
+  shows "derivable1 P (orp Q R)"
   by (Left; fact)
 
 lemma automation_right_source_shape:
-  assumes "assertion_model.GammaD1 P R"
-  shows "assertion_model.GammaD1 P (assertion_model.orpL Q R)"
+  assumes "derivable1 P R"
+  shows "derivable1 P (orp Q R)"
   by (Right; fact)
 
 lemma automation_reflexive_entailment:
-  "assertion_model.GammaD1 P P"
+  "derivable1 P P"
   by derivable1_refl_tac
 
 lemma automation_sep_apply:
-  assumes pq: "assertion_model.GammaD1 P Q"
-    and qr: "assertion_model.GammaD1 Q R"
-  shows "assertion_model.GammaD1 P R"
+  assumes pq: "derivable1 P Q"
+    and qr: "derivable1 Q R"
+  shows "derivable1 P R"
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::sep_apply#1"
         "continuation"
         \<open>sep_apply rule: pq\<close>; rule qr)
 
 lemma automation_prop_apply:
-  assumes pq: "assertion_model.GammaD1 P Q"
-    and qr: "assertion_model.GammaD1 Q R"
-  shows "assertion_model.GammaD1 P R"
-  by (qcp_observe_search
+  assumes pq: "derivable1 P Q"
+    and qr: "derivable1 Q R"
+  shows "derivable1 P R"
+proof -
+  have pure: "derivable1 P (coq_prop (derivable1 P Q))"
+    by (dump_pre_spatial; rule pq)
+  show ?thesis
+    apply (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::prop_apply#1"
         "continuation"
-        \<open>prop_apply rule: pq\<close>; rule qr)
+        \<open>prop_apply rule: pure\<close>)
+    apply pureIntros
+    apply (sep_apply rule: pq)
+    by (rule qr)
+qed
 
 lemma automation_sep_apply_left:
-  assumes pq: "assertion_model.GammaD1 P Q"
-  shows "assertion_model.GammaD1
-    (assertion_model.sepconL P R) (assertion_model.sepconL Q R)"
+  assumes pq: "derivable1 P Q"
+  shows "derivable1
+    (sepcon P R) (sepcon Q R)"
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::sep_apply_left#1"
         "-"
-        \<open>sep_apply_left rule: pq\<close>)
+        \<open>sep_apply_left rule: pq; rule qcp_automation_derivable1_refl[of "sepcon Q R"]\<close>)
 
 lemma automation_sep_apply_right:
-  assumes pq: "assertion_model.GammaD1 P Q"
-  shows "assertion_model.GammaD1
-    (assertion_model.sepconL R P) (assertion_model.sepconL R Q)"
+  assumes pq: "derivable1 P Q"
+  shows "derivable1
+    (sepcon R P) (sepcon R Q)"
+  apply (subst qcp_sep_comm[of R P])
+  apply (subst qcp_sep_comm[of R Q])
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::sep_apply_right#1"
         "-"
-        \<open>sep_apply_right rule: pq\<close>)
+        \<open>sep_apply_right rule: pq; rule qcp_automation_derivable1_refl[of "sepcon P R"]\<close>)
 
 lemma automation_apply_sepcon_adjoint:
-  assumes "assertion_model.GammaD1 (assertion_model.sepconL P Q) R"
-  shows "assertion_model.GammaD1 P (assertion_model.wandL Q R)"
+  assumes "derivable1 (sepcon P Q) R"
+  shows "derivable1 P (wand Q R)"
   by (apply_sepcon_adjoint; fact)
 
 lemma automation_wand_elim:
-  assumes "assertion_model.GammaD1 (assertion_model.sepconL P Q) R"
-  shows "assertion_model.GammaD1 P (assertion_model.wandL Q R)"
+  assumes "derivable1 (sepcon P Q) R"
+  shows "derivable1 P (wand Q R)"
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::wand_elim#1"
         "continuation"
@@ -187,84 +197,93 @@ lemma automation_wand_elim:
 
 lemma automation_dump_pre_spatial:
   assumes P
-  shows "assertion_model.GammaD1 X (assertion_model.coq_prop_L P)"
+  shows "derivable1 X (coq_prop P)"
   by (dump_pre_spatial; fact)
 
 lemma automation_split_pure_spatial:
-  assumes spatial: "assertion_model.GammaD1 X S"
-    and pure: "assertion_model.GammaD1 X (assertion_model.coq_prop_L P)"
-  shows "assertion_model.GammaD1 X
-    (assertion_model.andpL (assertion_model.coq_prop_L P) S)"
+  assumes spatial: "derivable1 X S"
+    and pure: "derivable1 X (coq_prop P)"
+  shows "derivable1 X
+    (andp (coq_prop P) S)"
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::split_pure_spatial#1"
         "spatial,pure"
         \<open>split_pure_spatial\<close>; fact)
 
+lemma automation_split_pures_spatial:
+  assumes left: "derivable1 X P"
+    and right: "derivable1 X Q"
+  shows "derivable1 X (andp P Q)"
+  apply split_pures
+  by (rule qcp_and_split[OF left right])
+
 lemma automation_split_pures:
-  assumes left: "assertion_model.GammaD1 X P"
-    and right: "assertion_model.GammaD1 X Q"
-  shows "assertion_model.GammaD1 X (assertion_model.andpL P Q)"
-  by (qcp_observe_search
+  assumes left: "derivable1 X (coq_prop p)"
+    and right: "derivable1 X (coq_prop q)"
+  shows "derivable1 X (andp (coq_prop p) (coq_prop q))"
+  apply (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::split_pures#1"
         "left,right"
-        \<open>split_pures\<close>; fact)
+        \<open>split_pures\<close>)
+  apply (rule left)
+  by (rule right)
 
 lemma automation_andp_cancel:
-  "assertion_model.GammaD1 (assertion_model.andpL P Q) P"
+  "derivable1 (andp P Q) P"
   by andp_cancel
 
 lemma automation_andp_lift:
-  "assertion_model.GammaD1 (assertion_model.andpL P Q)
-    (assertion_model.andpL Q P)"
+  "derivable1 (andp P Q)
+    (andp Q P)"
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::andp_lift#1"
         "continuation"
-        \<open>andp_lift P\<close>; entailer)
+        \<open>andp_lift P\<close>; entailer_bang)
 
 lemma automation_sepcon_assoc_change:
-  "assertion_model.GammaD1
-    (assertion_model.sepconL P (assertion_model.sepconL Q R))
-    (assertion_model.sepconL (assertion_model.sepconL P Q) R)"
-  by (sepcon_assoc_change; entailer)
+  "derivable1
+    (sepcon P (sepcon Q R))
+    (sepcon (sepcon P Q) R)"
+  by (sepcon_assoc_change; entailer_bang)
 
 lemma automation_pre_process:
-  "assertion_model.GammaD1
-    (assertion_model.andpL (assertion_model.coq_prop_L P) X)
-    (assertion_model.coq_prop_L P)"
+  "derivable1
+    (andp (coq_prop P) X)
+    (coq_prop P)"
   by pre_process
 
 lemma automation_aggressive_pre_process:
-  "assertion_model.GammaD1
-    (assertion_model.andpL (assertion_model.coq_prop_L P) X)
-    (assertion_model.coq_prop_L P)"
+  "derivable1
+    (andp (coq_prop P) X)
+    (coq_prop P)"
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::aggressive_pre_process#1"
-        "-"
-        \<open>aggressive_pre_process\<close>)
+        "continuation"
+        \<open>aggressive_pre_process\<close>; dump_pre_spatial; assumption)
 
 lemma automation_pre_process_pure:
-  "assertion_model.GammaD1
-    (assertion_model.andpL (assertion_model.coq_prop_L P) X)
-    (assertion_model.coq_prop_L P)"
-  by (pre_process_pure; auto)
+  "derivable1
+    (andp (coq_prop P) X)
+    (coq_prop P)"
+  by (pre_process_pure; dump_pre_spatial; assumption)
 
 lemma automation_simpl_entail:
-  "assertion_model.GammaD1
-    (assertion_model.andpL (assertion_model.coq_prop_L P) X)
-    (assertion_model.coq_prop_L P)"
-  by simpl_entail
+  "derivable1
+    (andp (coq_prop P) X)
+    (coq_prop P)"
+  by (pre_process_pure; dump_pre_spatial; simpl_entail)
 
 lemma automation_entailer_with:
-  "assertion_model.GammaD1
-    (assertion_model.andpL (assertion_model.coq_prop_L P) X)
-    (assertion_model.coq_prop_L P)"
+  "derivable1
+    (andp (coq_prop P) X)
+    (coq_prop P)"
   by (entailer_with \<open>presburger\<close>)
 
 lemma automation_asrt_simpl_pure:
-  "assertion_model.GammaD1
-    (assertion_model.andpL (assertion_model.coq_prop_L P) X)
-    (assertion_model.coq_prop_L P)"
-  by (asrt_simpl_pure; auto)
+  "derivable1
+    (andp (coq_prop P) X)
+    (coq_prop P)"
+  by (asrt_simpl_pure; entailer_bang)
 
 end
 
@@ -273,7 +292,7 @@ begin
 
 lemma automation_elim_emp:
   "derivable1 (sepcon emp P) P"
-  by elim_emp
+  by (elim_emp; cancel)
 
 end
 
@@ -285,22 +304,30 @@ lemma automation_Intros_R: "P \<Longrightarrow> P"
   by Intros_R
 
 lemma automation_Unfold:
-  "assertion_model.GammaD1 P P"
-  by (Unfold; auto)
+  "derivable1 P P"
+  by (Unfold; cancel)
 
 lemma automation_prop_apply_p:
-  assumes pq: "assertion_model.GammaD1 P Q"
-    and qr: "assertion_model.GammaD1 Q R"
-  shows "assertion_model.GammaD1 P R"
-  by (qcp_observe_search
+  assumes pq: "derivable1 P Q"
+    and qr: "derivable1 Q R"
+  shows "derivable1 P R"
+proof -
+  have pure: "derivable1 P (coq_prop (derivable1 P Q))"
+    by (dump_pre_spatial; rule pq)
+  show ?thesis
+    apply (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::prop_apply_p#1"
         "continuation"
-        \<open>prop_apply_p rule: pq\<close>; rule qr)
+        \<open>prop_apply_p rule: pure\<close>)
+    apply pureIntros
+    apply (sep_apply rule: pq)
+    by (rule qr)
+qed
 
 lemma automation_sep_lift_L:
-  "assertion_model.GammaD1
-    (assertion_model.sepconL P (assertion_model.sepconL Q R))
-    (assertion_model.sepconL (assertion_model.sepconL P Q) R)"
+  "derivable1
+    (sepcon P (sepcon Q R))
+    (sepcon (sepcon P Q) R)"
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::sep_lift_L#1"
         "-"
@@ -308,18 +335,18 @@ lemma automation_sep_lift_L:
 
 lemma automation_split_pure_and_solve:
   assumes P Q
-  shows "assertion_model.GammaD1 X
-    (assertion_model.andpL
-      (assertion_model.coq_prop_L P) (assertion_model.coq_prop_L Q))"
+  shows "derivable1 X
+    (andp
+      (coq_prop P) (coq_prop Q))"
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::split_pure_and_solve#1"
         "-"
         \<open>split_pure_and_solve\<close>)
 
 lemma automation_goal_apply:
-  assumes pq: "assertion_model.GammaD1 P Q"
-  shows "assertion_model.GammaD1
-    (assertion_model.sepconL P R) (assertion_model.sepconL Q R)"
+  assumes pq: "derivable1 P Q"
+  shows "derivable1
+    (sepcon P R) (sepcon Q R)"
   by (qcp_observe_search
         "SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::Goal_apply#1"
         "-"
@@ -328,12 +355,18 @@ lemma automation_goal_apply:
 lemma automation_subst_eqs:
   assumes "x = y" "Some x = Some z"
   shows "y = z"
-  using assms by subst_eqs
+proof -
+  have xz: "x = z" using assms(2) by simp
+  show ?thesis
+    apply (insert assms(1) xz)
+    apply subst_eqs
+    by (rule refl)
+qed
 
 lemma automation_compcert_inv:
   assumes H: "Some x = Some y"
   shows "x = y"
-  by (CompCert_Coqlib.inv H: H)
+  by (Coqlib.inv H: H)
 
 lemma automation_compcert_predSpec:
   assumes spec: "pred x y \<longleftrightarrow> P"
@@ -341,14 +374,14 @@ lemma automation_compcert_predSpec:
   by (qcp_observe_search
         "compcert_lib/Coqlib.v::<top>::Ltac::predSpec#1"
         "predicate-true,predicate-false"
-        \<open>CompCert_Coqlib.predSpec pred x y predspec: spec\<close>;
+        \<open>Coqlib.predSpec pred x y predspec: spec\<close>;
       simp_all)
 
 lemma automation_compcert_decEq: "f (x::int) = f x"
   by (qcp_observe_search
         "compcert_lib/Coqlib.v::<top>::Ltac::decEq#1"
         "argument-equality"
-        \<open>CompCert_Coqlib.decEq\<close>;
+        \<open>Coqlib.decEq\<close>;
       simp)
 
 lemma automation_compcert_exploit:
@@ -357,13 +390,13 @@ lemma automation_compcert_exploit:
   by (qcp_observe_search
         "compcert_lib/Coqlib.v::<top>::Ltac::exploit#1"
         "premise"
-        \<open>CompCert_Coqlib.exploit rule_fact: implication\<close>;
+        \<open>Coqlib.exploit rule_fact: implication\<close>;
       fact)
 
 lemma automation_compcert_extlia:
   assumes "x \<le> y" "y < z"
   shows "x < (z::int)"
-  using assms by CompCert_Coqlib.extlia
+  using assms by Coqlib.extlia
 
 lemma automation_var_destruct:
   "var_eqb (x::var) y \<or> \<not> var_eqb x y"
@@ -395,16 +428,19 @@ lemma automation_mem_destruct:
 lemma automation_mem_empty:
   assumes "mem_empty m"
   shows "m = empty_mem"
-  using assms by solve_empmem
+  apply (insert assms)
+  apply solve_empmem
+  by (rule refl)
 
 end
 
-context c_notation_source_contract_Internal
+context CEnv
 begin
 
 lemma automation_csimpl:
-  "rvalue_expr_equiv (RE_const (eval_addr_expr e) t) e"
-  by csimpl
+  "eval_addr_expr (RE_addr_of (LE_dot_field l f)) =
+   eval_addr_expr (RE_addr_of (LE_arrow_field (RE_addr_of l) f))"
+  by (csimpl; rule refl)
 
 end
 
@@ -413,7 +449,7 @@ begin
 
 lemma automation_poly_store_unfold:
   "typed_poly_store FET_bool x (FETV_Z v) = store_bool x v"
-  by poly_store_unfold
+  by (poly_store_unfold; rule refl)
 
 end
 
@@ -463,7 +499,7 @@ lemma automation_setelement_goal:
 context SETS
 begin
 
-lemma automation_sets_goal: "lift_full x = full"
+lemma automation_sets_goal: "Sets.lift_full full x = full"
   by SetsDomain.unfold_SETS_in_goal_tac
 
 end
@@ -518,7 +554,7 @@ ML_val \<open>
         @{context} @{term "5 :: int"} aconv @{term "5 :: int"}
     then () else error "RelsDomain total marker transformer changed an unrelated term";
 
-  val sets_input = @{term "SETS.lift_full True (1 :: int)"};
+  val sets_input = @{term "Sets.lift_full True (1 :: int)"};
   val _ =
     if QCP_SetsDomain_Automation.SIMPLIFY_TAC_initial @{context} sets_input
         aconv sets_input
@@ -535,7 +571,7 @@ ML_val \<open>
     if sets_result aconv @{term True}
     then () else error "SetsDomain simplifier returned the wrong normal form";
   val _ = QCP_SetsDomain_Automation.test_SETS_unit
-    @{term "SETS.lift_full True :: int \<Rightarrow> bool"};
+    @{term "Sets.lift_full True :: int \<Rightarrow> bool"};
   val _ = expect_term_failure "SetsDomain unit recognizer"
     (fn () => QCP_SetsDomain_Automation.test_SETS_unit @{term True});
   val _ =
@@ -639,8 +675,7 @@ end
 
 ML_val \<open>
   val failure_vectors = [
-    ("SeparationLogic/CNotation.v::CNotationSig_Internal::Ltac::csimpl#1",
-      "c_notation_source_contract_Internal.csimpl"),
+    ("SeparationLogic/CNotation.v::Ltac::csimpl#1", "CEnv.csimpl"),
     ("SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::Goal_apply#1",
       "Goal_apply rule: HOL.refl"),
     ("SeparationLogic/CommonAssertion.v::DerivedPredSig_Internal::Ltac::Intros_R#1", "Intros_R"),
@@ -693,13 +728,13 @@ ML_val \<open>
     ("auxlibs/int_auto.v::<top>::Ltac::int_auto#1", "int_auto"),
     ("auxlibs/int_auto.v::<top>::Ltac::int_auto#2", "int_auto"),
     ("auxlibs/int_auto.v::<top>::Ltac::unsigned_range#1", "unsigned_range"),
-    ("compcert_lib/Coqlib.v::<top>::Ltac::decEq#1", "CompCert_Coqlib.decEq"),
+    ("compcert_lib/Coqlib.v::<top>::Ltac::decEq#1", "Coqlib.decEq"),
     ("compcert_lib/Coqlib.v::<top>::Ltac::exploit#1",
-      "CompCert_Coqlib.exploit rule_fact: HOL.refl"),
-    ("compcert_lib/Coqlib.v::<top>::Ltac::extlia#1", "CompCert_Coqlib.extlia"),
-    ("compcert_lib/Coqlib.v::<top>::Ltac::inv#1", "CompCert_Coqlib.inv H: HOL.refl"),
+      "Coqlib.exploit rule_fact: HOL.refl"),
+    ("compcert_lib/Coqlib.v::<top>::Ltac::extlia#1", "Coqlib.extlia"),
+    ("compcert_lib/Coqlib.v::<top>::Ltac::inv#1", "Coqlib.inv H: HOL.refl"),
     ("compcert_lib/Coqlib.v::<top>::Ltac::predSpec#1",
-      "CompCert_Coqlib.predSpec (=) (0::int) (0::int) predspec: HOL.refl"),
+      "Coqlib.predSpec (=) (0::int) (0::int) predspec: HOL.refl"),
     ("sets/RelsDomain.v::<top>::Ltac::induction_1n#1",
       "RelsDomain.induction_1n H: HOL.refl"),
     ("sets/RelsDomain.v::<top>::Ltac::induction_n1#1",
@@ -718,3 +753,4 @@ lemma automation_method_failures_checked: True
   by simp
 
 end
+

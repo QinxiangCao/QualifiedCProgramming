@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_state_search_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
@@ -569,10 +570,10 @@ Proof.
   assert (Hfp : fp64_eq (ms_random_seed Mdb) (Z_to_fp64 seed_shadow)).
   { rewrite Hseed. apply msat_fp64_eq_finite_refl.
     apply MSatFloatFacts.Z_to_fp64_i32_finite; unfold seed_ok in Hbounds; lia. }
-  set (stats_ptr := &(s # "solver_t" ->ₛ "stats")).
+  set (stats_ptr := &(s # struct "solver_t" ->ₛ "stats")).
   assert (Hdecaddr :
-    &(s # "solver_t" ->ₛ "stats" .ₛ "decisions") =
-    &(stats_ptr # "stats_t" ->ₛ "decisions")).
+    &(s # struct "solver_t" ->ₛ "stats" .ₛ "decisions") =
+    &(stats_ptr # struct "stats_t" ->ₛ "decisions")).
   { unfold stats_ptr. csimpl. reflexivity. }
   pose proof msat_stats_rep_open_decisions as Hstats_split.
   unfold solver_rep_levels_wl_at, solver_cancel_owned.
@@ -607,7 +608,7 @@ Qed.
 Lemma proof_of_solver_setnvars_which_implies_wit_5 : solver_setnvars_which_implies_wit_5.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
- unfold solver_double_tail, solver_array_tail. Intros physical. sep_apply (proj1 (DoubleArray.undef_seg_unfold actc var physical ltac:(lia))). Exists physical. unfold StoreDoubleAsElement.undefstoreA. msat_manual_entailer_with ltac:(lia).
+ unfold solver_double_tail, solver_array_tail. Intros physical. sep_apply (proj1 (DoubleArray.undef_seg_unfold actc var physical ltac:(lia))). Exists physical.  msat_manual_entailer_with ltac:(lia).
 Qed.
 
 
@@ -733,7 +734,7 @@ Proof.
     unfold Mroot, L.
     rewrite fp_rep_set_root_eq, vecs_rep_set_root_eq.
     sep_apply join_vecs_trail_lim.
-    sep_apply join_scalars_set_root.
+    sep_apply_l_atomic (join_scalars_set_root s Mcur (Zlength (mt_lim (ms_core Mcur)))).
     unfold msolver_set_root, msolver_core_heap_update in Hshape |- *.
     cbn -[DoubleArray.seg IntArray.seg PtrArray.seg CharArray.seg] in Hshape |- *.
     split_pure_spatial.

@@ -13,7 +13,7 @@
 /* QCP_INSERT_BEGIN:shard03-P007-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P007_1808A_lucky_numbers_lib */
-/*@ Extern Coq
+/*@ Extern
       (Luckiness : Z -> Z -> Prop)
       (LuckTable : list Z -> Prop)
       (BlockBestTable : list Z -> list Z -> Prop)

@@ -8,6 +8,7 @@ Local Open Scope string_scope.
 Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+#[local] Existing Instance mpz_set_si_c_program.ProgramCEnv.
 Local Open Scope sac.
 
 Lemma proof_of_mpz_set_si_entail_wit_1 : mpz_set_si_entail_wit_1.
@@ -23,7 +24,7 @@ Proof.
   split_pure_spatial.
   - LLM_pre_process ltac:(int_auto).
   - LLM_pre_process ltac:(int_auto).
-    prop_apply (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) cap).
+    prop_apply (store_int_range (&(r # struct "__mpz_struct" ->ₛ "_mp_alloc")) cap).
     Intros_p Hcap_range.
     split_pures; dump_pre_spatial; try assumption; try lia.
     change Int.max_signed with 2147483647 in Hcap_range.

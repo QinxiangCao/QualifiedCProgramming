@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.NOIP.y2000.P1004.P1004_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 example : SimpleC.EE.LLM_bench.NOIP.y2000.P1004.P1004_goal.P1004_safety_wit_96_split_goal_1 := by
   sorry
 

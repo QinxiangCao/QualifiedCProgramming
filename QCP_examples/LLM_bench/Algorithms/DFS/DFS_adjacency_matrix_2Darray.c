@@ -8,8 +8,8 @@
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_matrix_2Darray_lib */
 /*@ Import Coq Import ZSimpleGraph */
 
-/*@ Extern Coq (G :: *) */
-/*@ Extern Coq
+/*@ Extern (G :: *) */
+/*@ Extern
       (DFSAdjacencyMatrix2Darray::dfs_program :
         G -> Z -> program (Z -> Prop) unit)
       (DFSAdjacencyMatrix2Darray::dfs_loop :

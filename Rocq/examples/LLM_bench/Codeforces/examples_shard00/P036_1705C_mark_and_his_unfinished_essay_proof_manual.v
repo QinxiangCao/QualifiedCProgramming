@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P036_1705C_mark_and_his_unfinished_essay_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P036_1705C_mark_and_his_unfinished_essay_c_program.
+#[local] Existing Instance P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P036_1705C_mark_and_his_unfinished_essay_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.StdLib.string_lib.

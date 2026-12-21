@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -11,10 +13,6 @@ open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
-private theorem array_context_eq : proofRules.CharArray = naive_C_Rules.CharArray := rfl
-private theorem ptr_context_eq : proofRules.CharPtrArray2 = naive_C_Rules.CharPtrArray2 := rfl
 
 
 theorem proof_of_check_dict_case_safety_wit_39_split_goal_1 : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_safety_wit_39_split_goal_1 := by
@@ -61,9 +59,9 @@ theorem proof_of_check_dict_case_entail_wit_5_2_split_goal_1 : SimpleC.EE.QCP_de
   omega
 
 theorem proof_of_check_dict_case_entail_wit_6_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_entail_wit_6_split_goal_spatial := by
-  unfold SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_entail_wit_6_split_goal_spatial
-  simp only [array_context_eq, ptr_context_eq]
-  pre_process
+  intro rows keys dict_size row_ptr i k islower isupper
+  LLM_pre_process (omega)
+  letI : CEnv := CharPtrArray2D_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hmerge := naive_C_Rules.CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows []) (by omega)
   change (((keys+k*sizeof(PTR)) # Ptr |-> row_ptr) **
@@ -75,9 +73,9 @@ theorem proof_of_check_dict_case_entail_wit_6_split_goal_spatial : SimpleC.EE.QC
   cancel
 
 theorem proof_of_check_dict_case_return_wit_2_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_2_split_goal_spatial := by
-  unfold SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_2_split_goal_spatial
-  simp only [array_context_eq, ptr_context_eq]
-  pre_process
+  intro rows keys dict_size row_ptr i k islower isupper
+  LLM_pre_process (omega)
+  letI : CEnv := CharPtrArray2D_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hmerge := naive_C_Rules.CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows []) (by omega)
   change (((keys+k*sizeof(PTR)) # Ptr |-> row_ptr) **
@@ -89,9 +87,9 @@ theorem proof_of_check_dict_case_return_wit_2_split_goal_spatial : SimpleC.EE.QC
   cancel
 
 theorem proof_of_check_dict_case_return_wit_3_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_3_split_goal_spatial := by
-  unfold SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_3_split_goal_spatial
-  simp only [array_context_eq, ptr_context_eq]
-  pre_process
+  intro rows keys dict_size row_ptr i k islower isupper
+  LLM_pre_process (omega)
+  letI : CEnv := CharPtrArray2D_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hmerge := naive_C_Rules.CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows []) (by omega)
   change (((keys+k*sizeof(PTR)) # Ptr |-> row_ptr) **
@@ -103,9 +101,9 @@ theorem proof_of_check_dict_case_return_wit_3_split_goal_spatial : SimpleC.EE.QC
   cancel
 
 theorem proof_of_check_dict_case_return_wit_4_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_4_split_goal_spatial := by
-  unfold SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_4_split_goal_spatial
-  simp only [array_context_eq, ptr_context_eq]
-  pre_process
+  intro rows keys dict_size row_ptr i k islower isupper
+  LLM_pre_process (omega)
+  letI : CEnv := CharPtrArray2D_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hmerge := naive_C_Rules.CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows []) (by omega)
   change (((keys+k*sizeof(PTR)) # Ptr |-> row_ptr) **
@@ -117,9 +115,9 @@ theorem proof_of_check_dict_case_return_wit_4_split_goal_spatial : SimpleC.EE.QC
   cancel
 
 theorem proof_of_check_dict_case_return_wit_5_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_5_split_goal_spatial := by
-  unfold SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_5_split_goal_spatial
-  simp only [array_context_eq, ptr_context_eq]
-  pre_process
+  intro rows keys dict_size row_ptr i k islower isupper
+  LLM_pre_process (omega)
+  letI : CEnv := CharPtrArray2D_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hmerge := naive_C_Rules.CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows []) (by omega)
   change (((keys+k*sizeof(PTR)) # Ptr |-> row_ptr) **
@@ -131,9 +129,9 @@ theorem proof_of_check_dict_case_return_wit_5_split_goal_spatial : SimpleC.EE.QC
   cancel
 
 theorem proof_of_check_dict_case_return_wit_6_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_6_split_goal_spatial := by
-  unfold SimpleC.EE.QCP_demos_LLM.CharPtrArray2D_goal.check_dict_case_return_wit_6_split_goal_spatial
-  simp only [array_context_eq, ptr_context_eq]
-  pre_process
+  intro rows keys dict_size row_ptr i k islower isupper
+  LLM_pre_process (omega)
+  letI : CEnv := CharPtrArray2D_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hmerge := naive_C_Rules.CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows []) (by omega)
   change (((keys+k*sizeof(PTR)) # Ptr |-> row_ptr) **

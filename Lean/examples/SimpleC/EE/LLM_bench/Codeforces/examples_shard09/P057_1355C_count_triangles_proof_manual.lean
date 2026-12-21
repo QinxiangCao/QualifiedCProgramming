@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_safety_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (A : Int) (B : Int) (C : Int) (D : Int) (s : Int) (total : Int) (xlo : Int) (xhi : Int) ,
 forall (PreH1 : (xlo <= xhi)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B) <= s)) (PreH8 : (s <= (B + C))) (PreH9 : ((0 : Int) <= total)) (PreH10 : (total <= ((s - (A + B)) * 250000000000))) (PreH11 : (xlo = ((max (α := Int)) (A) ((s - C))))) (PreH12 : (xhi = ((min (α := Int)) (B) ((s - B))))) (PreH13 : (xlo <= xhi)) (PreH14 : (TrianglePrefix A B C D s total)) ,
@@ -59,6 +62,7 @@ theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨(show (((xhi - xlo) + 1) <= 9223372036854775807) from by omega),(show ((-9223372036854775808) <= ((xhi - xlo) + 1)) from by omega)⟩
 
 private noncomputable def canonical_solver_safety_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (A : Int) (B : Int) (C : Int) (D : Int) (s : Int) (total : Int) (xlo : Int) (xhi : Int) ,
 forall (PreH1 : (xlo <= xhi)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B) <= s)) (PreH8 : (s <= (B + C))) (PreH9 : ((0 : Int) <= total)) (PreH10 : (total <= ((s - (A + B)) * 250000000000))) (PreH11 : (xlo = ((max (α := Int)) (A) ((s - C))))) (PreH12 : (xhi = ((min (α := Int)) (B) ((s - B))))) (PreH13 : (xlo <= xhi)) (PreH14 : (TrianglePrefix A B C D s total)) ,
@@ -100,6 +104,7 @@ theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨(show ((xhi - xlo) <= 9223372036854775807) from by omega),(show ((-9223372036854775808) <= (xhi - xlo)) from by omega)⟩
 
 private noncomputable def canonical_solver_safety_wit_18 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (A : Int) (B : Int) (C : Int) (D : Int) (s : Int) (total : Int) (xlo : Int) (xhi : Int) (pairs : Int) (zhi : Int) ,
 forall (PreH1 : (zhi >= C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B) <= s)) (PreH8 : (s <= (B + C))) (PreH9 : ((0 : Int) <= total)) (PreH10 : (total <= ((s - (A + B)) * 250000000000))) (PreH11 : (xlo = ((max (α := Int)) (A) ((s - C))))) (PreH12 : (xhi = ((min (α := Int)) (B) ((s - B))))) (PreH13 : (xlo <= xhi)) (PreH14 : (pairs = ((xhi - xlo) + 1))) (PreH15 : (1 <= pairs)) (PreH16 : (pairs <= 500000)) (PreH17 : (zhi = ((min (α := Int)) (D) ((s - 1))))) (PreH18 : (TrianglePrefix A B C D s total)) ,
@@ -149,6 +154,7 @@ theorem proof_of_solver_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨(show ((total + (pairs * ((zhi - C) + 1))) <= 9223372036854775807) from by omega),(show ((-9223372036854775808) <= (total + (pairs * ((zhi - C) + 1)))) from by omega)⟩
 
 private noncomputable def canonical_solver_safety_wit_19 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (A : Int) (B : Int) (C : Int) (D : Int) (s : Int) (total : Int) (xlo : Int) (xhi : Int) (pairs : Int) (zhi : Int) ,
 forall (PreH1 : (zhi >= C)) (PreH2 : (1 <= A)) (PreH3 : (A <= B)) (PreH4 : (B <= C)) (PreH5 : (C <= D)) (PreH6 : (D <= 500000)) (PreH7 : ((A + B) <= s)) (PreH8 : (s <= (B + C))) (PreH9 : ((0 : Int) <= total)) (PreH10 : (total <= ((s - (A + B)) * 250000000000))) (PreH11 : (xlo = ((max (α := Int)) (A) ((s - C))))) (PreH12 : (xhi = ((min (α := Int)) (B) ((s - B))))) (PreH13 : (xlo <= xhi)) (PreH14 : (pairs = ((xhi - xlo) + 1))) (PreH15 : (1 <= pairs)) (PreH16 : (pairs <= 500000)) (PreH17 : (zhi = ((min (α := Int)) (D) ((s - 1))))) (PreH18 : (TrianglePrefix A B C D s total)) ,

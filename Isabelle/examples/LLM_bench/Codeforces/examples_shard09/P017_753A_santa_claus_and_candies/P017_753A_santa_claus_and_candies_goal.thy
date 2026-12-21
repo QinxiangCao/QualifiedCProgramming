@@ -4,7 +4,7 @@ begin
 
 named_theorems P017_753A_santa_claus_and_candies_goal_vc_proofs "Primary VC proofs"
 
-locale P017_753A_santa_claus_and_candies_goal_Operations = QCP32BE_Operations 
+locale P017_753A_santa_claus_and_candies_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,14 +12,16 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
     (\<forall> (n::int) (out::int).
       ((1 <= n) \<longrightarrow>
       (n <= 1000) \<longrightarrow>
-      ((  (&(''k'') # INT |->_)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
+      ((  ((cenv_variable_address qcp_selected_env ''k'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
   ** (IntArray.undef_full out n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -28,10 +30,10 @@ abbreviation solver_safety_wit_2 :: "bool" where
     (\<forall> (n::int) (out::int).
       ((1 <= n) \<longrightarrow>
       (n <= 1000) \<longrightarrow>
-      ((  (undef_store_int64 &(''used''))
-  ** (&(''k'') # INT |-> 0)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''used''))
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
   ** (IntArray.undef_full out n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -45,10 +47,10 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (used = (triangular k :: int)) \<longrightarrow>
       (0 <= used) \<longrightarrow>
       (used <= n) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_full out n)) |-- (  \<lceil>((used + (k + 1)) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (used + (k + 1)))\<rceil>\<^sub>p))))"
 
@@ -62,10 +64,10 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (used = (triangular k :: int)) \<longrightarrow>
       (0 <= used) \<longrightarrow>
       (used <= n) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_full out n)) |-- (  \<lceil>((k + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (k + 1))\<rceil>\<^sub>p))))"
 
@@ -79,10 +81,10 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (used = (triangular k :: int)) \<longrightarrow>
       (0 <= used) \<longrightarrow>
       (used <= n) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_full out n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -97,10 +99,10 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (used = (triangular k :: int)) \<longrightarrow>
       (0 <= used) \<longrightarrow>
       (used <= n) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_full out n)) |-- (  \<lceil>((k + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (k + 1))\<rceil>\<^sub>p))))"
 
@@ -115,10 +117,10 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (used = (triangular k :: int)) \<longrightarrow>
       (0 <= used) \<longrightarrow>
       (used <= n) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_full out n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -133,10 +135,10 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (used = (triangular k :: int)) \<longrightarrow>
       (0 <= used) \<longrightarrow>
       (used <= n) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> (k + 1))
-  ** (store_int64 &(''used'') used)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> (k + 1))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_full out n)) |-- (  \<lceil>((used + (k + 1)) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (used + (k + 1)))\<rceil>\<^sub>p))))"
 
@@ -151,11 +153,11 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (used = (triangular k :: int)) \<longrightarrow>
       (0 <= used) \<longrightarrow>
       (used <= n) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_full out n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -176,11 +178,11 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (CandyPrefix i written) \<longrightarrow>
       ((  (IntArray.seg out (0::int) (i + 1) (written @ ((i + 1) # ([] :: int list))))
   ** (IntArray.undef_seg out (i + 1) n)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_11 :: "bool" where
@@ -200,11 +202,11 @@ abbreviation solver_safety_wit_11 :: "bool" where
       (CandyPrefix i written) \<longrightarrow>
       ((  (IntArray.seg out (0::int) (i + 1) (written @ ((i + 1) # ([] :: int list))))
   ** (IntArray.undef_seg out (i + 1) n)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_12 :: "bool" where
@@ -222,11 +224,11 @@ abbreviation solver_safety_wit_12 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= k) \<longrightarrow>
       (CandyPrefix i written) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.seg out (0::int) i written)
   ** (IntArray.undef_seg out i n)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
@@ -246,11 +248,11 @@ abbreviation solver_safety_wit_13 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= k) \<longrightarrow>
       (CandyPrefix i written) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.seg out (0::int) i written)
   ** (IntArray.undef_seg out i n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -270,10 +272,10 @@ abbreviation solver_safety_wit_14 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= k) \<longrightarrow>
       (CandyPrefix i written) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.seg out (0::int) i written)
   ** (IntArray.undef_seg out i n)) |-- (  \<lceil>((k - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (k - 1))\<rceil>\<^sub>p))))"
@@ -293,10 +295,10 @@ abbreviation solver_safety_wit_15 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= k) \<longrightarrow>
       (CandyPrefix i written) \<longrightarrow>
-      ((  (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+      ((  ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.seg out (0::int) i written)
   ** (IntArray.undef_seg out i n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -318,10 +320,10 @@ abbreviation solver_safety_wit_16 :: "bool" where
       (i <= k) \<longrightarrow>
       (CandyPrefix i written) \<longrightarrow>
       ((  (IntArray.seg out (0::int) i written)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_seg out i n)) |-- (  \<lceil>(((Znth ((k - 1) - 0) written 0) + (n - used)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((Znth ((k - 1) - 0) written 0) + (n - used)))\<rceil>\<^sub>p))))) \<or>
 (
@@ -339,10 +341,10 @@ abbreviation solver_safety_wit_16 :: "bool" where
       (i <= k) \<longrightarrow>
       (CandyPrefix i written) \<longrightarrow>
       ((  (IntArray.seg out (0::int) i written)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_seg out i n)) |-- (  \<lceil>(((Znth ((k - 1) - 0) written 0) + (n - used)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((Znth ((k - 1) - 0) written 0) + (n - used)))\<rceil>\<^sub>p)))))"
 
@@ -362,10 +364,10 @@ abbreviation solver_safety_wit_16_split_goal_1 :: "bool" where
       (i <= k) \<longrightarrow>
       (CandyPrefix i written) \<longrightarrow>
       ((  (IntArray.seg out (0::int) i written)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_seg out i n)) |-- (  \<lceil>(((Znth ((k - 1) - 0) written 0) + (n - used)) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_16_split_goal_2 :: "bool" where
@@ -384,10 +386,10 @@ abbreviation solver_safety_wit_16_split_goal_2 :: "bool" where
       (i <= k) \<longrightarrow>
       (CandyPrefix i written) \<longrightarrow>
       ((  (IntArray.seg out (0::int) i written)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_seg out i n)) |-- (  \<lceil>((INT_MIN) <= ((Znth ((k - 1) - 0) written 0) + (n - used)))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_17 :: "bool" where
@@ -406,10 +408,10 @@ abbreviation solver_safety_wit_17 :: "bool" where
       (i <= k) \<longrightarrow>
       (CandyPrefix i written) \<longrightarrow>
       ((  (IntArray.seg out (0::int) i written)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''out'') # PTR |-> out)
-  ** (&(''k'') # INT |-> k)
-  ** (store_int64 &(''used'') used)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''out'') # PTR |-> out)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''used'') used)
   ** (IntArray.undef_seg out i n)) |-- (  \<lceil>((n - used) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (n - used))\<rceil>\<^sub>p))))"
 
@@ -742,7 +744,7 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= k)\<rceil>\<^sub>p &&
   \<lceil>(CandyPrefix i written)\<rceil>\<^sub>p
-  &&  ((out + (i * sizeof(INT))) # INT |->_)
+  &&  ((out + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.undef_seg out (i + 1) n)
   ** (IntArray.seg out (0::int) i written)))))"
 
@@ -774,7 +776,7 @@ abbreviation solver_partial_solve_wit_2 :: "bool" where
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= k)\<rceil>\<^sub>p &&
   \<lceil>(CandyPrefix i written)\<rceil>\<^sub>p
-  &&  ((out + ((k - 1) * sizeof(INT))) # INT |-> (Znth ((k - 1) - 0) written 0))
+  &&  ((out + ((k - 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth ((k - 1) - 0) written 0))
   ** (IntArray.missing_i out (k - 1) (0::int) i written)
   ** (IntArray.undef_seg out i n)))))"
 
@@ -806,7 +808,7 @@ abbreviation solver_partial_solve_wit_3 :: "bool" where
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= k)\<rceil>\<^sub>p &&
   \<lceil>(CandyPrefix i written)\<rceil>\<^sub>p
-  &&  ((out + ((k - 1) * sizeof(INT))) # INT |->_)
+  &&  ((out + ((k - 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i out (k - 1) (0::int) i written)
   ** (IntArray.undef_seg out i n)))))"
 

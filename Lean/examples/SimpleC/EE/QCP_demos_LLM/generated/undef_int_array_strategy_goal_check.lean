@@ -2,7 +2,16 @@ import SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_proof
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal_check
 
-def undef_int_array_Strategy_Correctness : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def undef_int_array_Strategy_Correctness [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_goal.undef_int_array_Strategy_Correct (programVariables := programVariables) where
   undef_int_array_strategy13_correctness := SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_proof.undef_int_array_strategy13_correctness
   undef_int_array_strategy14_correctness := SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_proof.undef_int_array_strategy14_correctness
   undef_int_array_strategy16_correctness := SimpleC.EE.QCP_demos_LLM.generated.undef_int_array_strategy_proof.undef_int_array_strategy16_correctness

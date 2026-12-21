@@ -14,14 +14,14 @@ static int cmp_int(const void *x, const void *y)
 }
 
 /* QCP_INSERT_BEGIN:P048_1771C_hossam_and_trainees.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P048_1771C_hossam_and_trainees_lib */
 /* QCP_INSERT_END:P048_1771C_hossam_and_trainees.support */
 
-/*@ Extern Coq
+/*@ Extern
       (Permutation : list Z -> list Z -> Prop)
       (increasing : list Z -> Prop)
       (PrimePrefixTable : Z -> list Z -> list Z -> Prop)
@@ -39,14 +39,14 @@ static int cmp_int(const void *x, const void *y)
       (UCharArray::full_shape : Z -> Z -> Assertion)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (PrimePrefixTable2 : Z -> list Z -> list Z -> Prop)
       (PrimeMarkTable2 : Z -> Z -> list Z -> list Z -> Prop)
       (FactorAppendCapacity : list Z -> Z -> Z -> Z -> Z -> Prop)
       (DuplicateScanLoopState : list Z -> Z -> Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (FactorScanState2 : list Z -> list Z -> Z -> Z -> Z -> list Z -> Prop)
       (FactorDivideState2 : list Z -> list Z -> Z -> Z -> Z -> list Z -> Prop)
 */

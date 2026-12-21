@@ -6,7 +6,7 @@ typedef struct
     int to, next, id;
 } Edge;
 /* QCP_INSERT_BEGIN:P075_796D_police_stations.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> Z -> list Z -> list (Z * Z) -> Prop)
       (Spec : Z -> Z -> list Z -> list (Z * Z) -> list Z -> Prop)
       (fst : {A} {B} -> A * B -> A)

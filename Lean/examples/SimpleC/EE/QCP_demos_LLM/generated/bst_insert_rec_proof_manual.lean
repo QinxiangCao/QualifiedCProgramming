@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.generated.bst_insert_rec_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -40,6 +42,7 @@ theorem proof_of_insert_return_wit_3_split_goal_spatial : SimpleC.EE.QCP_demos_L
 
 theorem proof_of_insert_return_wit_4_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.generated.bst_insert_rec_goal.insert_return_wit_4_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_insert_rec_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_tree_zero b tr (by omega))
   pureIntros
   subst_vars
@@ -48,6 +51,7 @@ theorem proof_of_insert_return_wit_4_split_goal_spatial : SimpleC.EE.QCP_demos_L
   entailer!
 
 theorem proof_of_insert_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_insert_rec_goal.insert_entail_wit_1 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_insert_rec_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (store_tree_not_zero b tr PreH1)

@@ -6,7 +6,8 @@ namespace CArchTests
 open CompCert
 open SimpleC.SL.CArch
 
--- Generic architecture: three parameters and four implementation laws.
+-- CArchSig has the same four architecture laws as Rocq; stronger pointer
+-- alignment requirements belong to individual conversion lemmas.
 #check CArchSig
 #check CArchSig.ptr_size
 #check CArchSig.ptr_align
@@ -16,6 +17,11 @@ open SimpleC.SL.CArch
 #check CArchSig.aligned
 #check CArchSig.ptr_size_pos
 #check CArchSig.ptr_align_pos
+#check CArchSig.ptr_aligned_aligned_4
+#check CArchSig.addr_max_unsigned_nonneg
+#check CArchSig.addr_max_unsigned_fits_ptr
+#check CArchSig.valid_ptr_value_range
+#check CArchSig.aligned_weaken
 #check CArchSig.valid_addr_range
 #check CArchSig.valid_object
 #check CArchSig.valid_ptr_value
@@ -294,6 +300,13 @@ example : CEndianSig.Z_to_n_bytes BigEndian 16909060 4 = #v[1, 2, 3, 4] := by
   native_decide
 example : CEndianSig.Z_to_n_bytes LittleEndian 16909060 4 = #v[4, 3, 2, 1] := by
   native_decide
+
+-- Architecture metadata are transparent aliases: controlled matching of an
+-- exact-cell array leaf does not need to unfold memory predicates or tactics.
+example : CArchSig.ptr_size_Z Arch32 = 4 := rfl
+example : CArchSig.ptr_size_Z Arch64 = 8 := rfl
+example (arch : CArchSig) : arch.ptr_size_Z = Int.ofNat arch.ptr_size := by
+  with_reducible rfl
 
 #print axioms Arch64.ptr_aligned_aligned_4
 #print axioms BigEndian.Z_to_n_bytes_to_Z

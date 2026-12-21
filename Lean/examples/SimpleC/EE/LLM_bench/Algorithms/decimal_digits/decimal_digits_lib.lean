@@ -15,8 +15,8 @@ open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.Separa
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev array2 := naive_C_Rules.IntArray2
 
 attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.full
@@ -69,106 +69,14 @@ theorem decimal_rows_flat_row (rows : List (List Int)) (width i : Int)
       rw [hlow, hhigh]
       exact ih (i-1) ht ⟨by omega, by rw [Zlength_cons] at hi; omega⟩
 
-private theorem decimal_row_to_seg (x lo width : Int) (row : List Int) :
-    array2.row_store width x lo row |-- intArray.seg x (lo*width) ((lo+1)*width) row := by
-  change intArray.full (x+lo*width*sizeof(INT)) width row |-- _
-  sep_apply (intArray.full_to_seg (x+lo*width*sizeof(INT)) width row)
-  have hs := ((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (intArray.seg_shift x (lo*width) 0 width row)).2
-  have he : lo*width+width = (lo+1)*width := by ring
-  simpa only [Int.zero_mul, Int.add_zero, he] using hs
-
-private theorem decimal_rows_rec_flatten (rows : List (List Int)) (x lo hi width : Int)
-    (hw : 0 ≤ width) :
-    store_array_rec naive_C_Rules.toSeparationLogicSig (array2.row_store width) x lo hi rows |--
-      intArray.seg x (lo*width) (hi*width) rows.flatten := by
-  induction rows generalizing lo with
-  | nil =>
-    simp only [store_array_rec, List.flatten_nil]
-    Intros_p he
-    subst hi
-    sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-      (intArray.seg_empty x (lo*width) (lo*width))).2)
-    split_pure_spatial
-    · Intros_p htrue
-      exact naive_C_Rules.toContext.derivable1_refl _
-    · dump_pre_spatial
-      rfl
-  | cons row rows ih =>
-    simp only [store_array_rec, List.flatten_cons]
-    prop_apply (SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.store_array_rec_valid naive_C_Rules.toSeparationLogicSig
-      (List Int) (array2.row_store width) x (lo+1) hi rows)
-    Intros_p hb
-    sep_apply (ih (lo+1))
-    sep_apply (decimal_row_to_seg x lo width row)
-    sep_apply (intArray.seg_merge_to_seg x (lo*width) ((lo+1)*width) (hi*width) row rows.flatten
-      (by constructor <;> nlinarith))
-    cancel
-
 theorem decimal_rows_flatten (rows : List (List Int)) (x count width : Int) (hw : 0 ≤ width) :
     array2.full x count width rows |-- intArray.full x (count*width) rows.flatten := by
-  change store_array_rec naive_C_Rules.toSeparationLogicSig (array2.row_store width) x 0 count rows |-- _
-  sep_apply (decimal_rows_rec_flatten rows x 0 count width hw)
-  simp only [Int.zero_mul]
-  sep_apply (intArray.seg_to_full x 0 (count*width) rows.flatten)
-  simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
-  exact naive_C_Rules.toContext.derivable1_refl _
-
-private theorem decimal_rows_rec_unflatten (rows : List (List Int)) (x lo hi width : Int)
-    (hw : 0 ≤ width) (hr : Forall (fun row => Zlength row = width) rows)
-    (hlen : Zlength rows = hi-lo) :
-    intArray.seg x (lo*width) (hi*width) rows.flatten |--
-      store_array_rec naive_C_Rules.toSeparationLogicSig (array2.row_store width) x lo hi rows := by
-  induction rows generalizing lo hi with
-  | nil =>
-    have he : hi = lo := by simp only [Zlength_nil] at hlen; omega
-    rw [he]
-    simp only [List.flatten_nil, store_array_rec]
-    sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-      (intArray.seg_empty x (lo*width) (lo*width))).1)
-    split_pure_spatial
-    · Intros_p htrue
-      exact naive_C_Rules.toContext.derivable1_refl _
-    · split_pures <;> dump_pre_spatial <;> trivial
-  | cons row rows ih =>
-    have hrow : Zlength row = width := hr.mem (by simp)
-    have ht : Forall (fun row => Zlength row = width) rows :=
-      Forall.iff_forall_mem.mpr (by intro r hm; exact hr.mem (by simp [hm]))
-    have htailLen : Zlength rows = hi-(lo+1) := by rw [Zlength_cons] at hlen; omega
-    have htailFlat := decimal_rows_flat_length rows width ht
-    have hb : lo*width ≤ (lo+1)*width ∧ (lo+1)*width ≤ hi*width := by
-      have hz := Zlength_nonneg rows
-      constructor <;> nlinarith
-    simp only [List.flatten_cons]
-    sep_apply (intArray.seg_split_to_seg x (lo*width) ((lo+1)*width) (hi*width) (row++rows.flatten) hb)
-    have hdelta : (lo+1)*width-lo*width = width := by ring
-    have hprefix : sublist 0 width (row++rows.flatten) = row := by
-      have hh := ListLib.sublist_split_app_l 0 width row rows.flatten ⟨by omega, hw⟩ (by change width ≤ Zlength row; omega)
-      change sublist 0 width (row++rows.flatten) = sublist 0 width row at hh
-      rw [hh]
-      exact sublist_self row width hrow.symm
-    have htail : sublist width (hi*width-lo*width) (row++rows.flatten) = rows.flatten := by
-      rw [sublist_split_app_r width (hi*width-lo*width) width row rows.flatten hrow ⟨le_refl _, by nlinarith⟩, Int.sub_self]
-      have he : hi*width-lo*width-width = Zlength rows.flatten := by rw [htailFlat, htailLen]; ring
-      rw [he]
-      exact sublist_self rows.flatten (Zlength rows.flatten) rfl
-    simp only [hdelta, hprefix, htail]
-    sep_apply (ih (lo+1) hi ht htailLen)
-    have hrowSL : intArray.seg x (lo*width) ((lo+1)*width) row |-- array2.row_store width x lo row := by
-      change _ |-- intArray.full (x+lo*width*sizeof(INT)) width row
-      have hh := intArray.seg_to_full x (lo*width) ((lo+1)*width) row
-      simpa only [hdelta] using hh
-    sep_apply hrowSL
-    simp only [store_array_rec]
-    first | exact naive_C_Rules.toContext.derivable1_refl _ | (cancel; try exact naive_C_Rules.toContext.derivable1_refl _)
+  exact array2.full_flatten x count width rows hw
 
 theorem decimal_rows_unflatten (rows : List (List Int)) (x count width : Int) (hw : 0 ≤ width)
     (hr : Forall (fun row => Zlength row = width) rows) (hlen : Zlength rows = count) :
     intArray.full x (count*width) rows.flatten |-- array2.full x count width rows := by
-  have hh := decimal_rows_rec_unflatten rows x 0 count width hw hr (by simpa only [Int.sub_zero] using hlen)
-  simp only [Int.zero_mul] at hh
-  change _ |-- store_array_rec naive_C_Rules.toSeparationLogicSig (array2.row_store width) x 0 count rows
-  exact naive_C_Rules.toContext.derivable1_trans _ _ _ (intArray.full_to_seg x (count*width) rows.flatten) hh
+  exact array2.full_unflatten x count width rows hlen hr hw
 
 theorem decimal_rows_concat_unique (rows : List (List Int)) (flat : List Int) (count width : Int)
     (hw : 0 ≤ width) (hr : Forall (fun row => Zlength row = width) rows)

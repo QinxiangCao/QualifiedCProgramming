@@ -4,19 +4,25 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_proof_auto
 
-theorem proof_of_touch_graph_one_read_safety_wit_1 : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_safety_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.GraphFieldOneRead3D_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_touch_graph_one_read_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_touch_graph_one_read_safety_wit_2 : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_safety_wit_2 := by
+theorem proof_of_touch_graph_one_read_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_touch_graph_one_read_safety_wit_3 : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_safety_wit_3 := by
+theorem proof_of_touch_graph_one_read_safety_wit_3 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_touch_graph_one_read_return_wit_1 : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_return_wit_1 := by
+theorem proof_of_touch_graph_one_read_return_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_return_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_touch_graph_one_read_partial_solve_wit_1 : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_partial_solve_wit_1 := by
+theorem proof_of_touch_graph_one_read_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.GraphFieldOneRead3D_goal.touch_graph_one_read_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
 

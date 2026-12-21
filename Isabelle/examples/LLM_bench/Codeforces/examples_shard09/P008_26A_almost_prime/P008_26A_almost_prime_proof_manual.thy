@@ -31,7 +31,7 @@ lemma proof_of_solver_entail_wit_4_split_goal_1: "vc.solver_entail_wit_4_split_g
       and A: "\<forall>q. ListMem q ps \<longrightarrow> ((2\<le>q \<and> q<p) \<and> (\<forall>a b. 2\<le>a \<and> q=a*b \<longrightarrow> q\<le>a)) \<and> (\<exists>k. 1\<le>k \<and> x=q*k)"
       and B: "\<forall>q. ((2\<le>q \<and> q<p) \<and> (\<forall>a b. 2\<le>a \<and> q=a*b \<longrightarrow> q\<le>a)) \<and> (\<exists>k. 1\<le>k \<and> x=q*k) \<longrightarrow> ListMem q ps"
       and bounds: "0\<le>Znth x cs 0" "Znth x cs 0\<le>p-2"
-      using H(7)[rule_format, OF H(8)] by blast
+      using H(7)[rule_format, OF H(8)] by (blast 6)
     have S: "set ps={q. Znumtheory.prime q \<and> q dvd x}"
     proof (rule set_eqI)
       fix q
@@ -72,14 +72,10 @@ lemma proof_of_solver_entail_wit_5_1_split_goal_1: "vc.solver_entail_wit_5_1_spl
   qed
   done
 
-lemma legacy_solver_entail_wit_6_split_goal_1__retired:
-  "(\<forall> (n_pre::int) (counts_2::(int list)).
-      ((1 <= n_pre) \<longrightarrow>
-      (n_pre <= 3000) \<longrightarrow>
-      ((Zlength counts_2) = 3005) \<longrightarrow>
-      (\<forall> x_2::int. (((1 <= x_2) & (x_2 <= n_pre)) \<longrightarrow> (((0 <= (Znth x_2 counts_2 0)) & ((Znth x_2 counts_2 0) <= (n_pre - 1))) & ((((Znth x_2 counts_2 0) = 2) & (AlmostPrime x_2)) | (((Znth x_2 counts_2 0) ~= 2) & ~((AlmostPrime x_2))))))) \<longrightarrow>
-      (\<forall> x::int. (((1 <= x) & (x <= n_pre)) \<longrightarrow> (((0 <= (Znth x counts_2 0)) & ((Znth x counts_2 0) <= (n_pre - 1))) & ((((Znth x counts_2 0) = 2) & (AlmostPrime x)) | (((Znth x counts_2 0) ~= 2) & ~((AlmostPrime x)))))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_6_split_goal_1: "vc.solver_entail_wit_6_split_goal_1"
   by blast
+*)
 
 lemma proof_of_solver_entail_wit_6_split_goal_1: "vc.solver_entail_wit_6_split_goal_1"
   proof -
@@ -92,7 +88,7 @@ lemma proof_of_solver_entail_wit_7_1_split_goal_1: "vc.solver_entail_wit_7_1_spl
   apply (intro allI impI)
   subgoal premises H for n counts v cnt
   proof -
-    have ap: "AlmostPrime v" using H(11)[rule_format, of v] H(1,2,5) by blast
+    have ap: "AlmostPrime v" using H(11)[rule_format, of v] H(1,2,5) by (blast 6)
     show ?thesis using spec_step__almost_prime[OF H(5) H(9)] ap by simp
   qed
   done
@@ -101,7 +97,7 @@ lemma proof_of_solver_entail_wit_7_2_split_goal_1: "vc.solver_entail_wit_7_2_spl
   apply (intro allI impI)
   subgoal premises H for n counts v cnt
   proof -
-    have ap: "\<not> AlmostPrime v" using H(11)[rule_format, of v] H(1,2,5) by blast
+    have ap: "\<not> AlmostPrime v" using H(11)[rule_format, of v] H(1,2,5) by (blast 6)
     show ?thesis using spec_step__almost_prime[OF H(5) H(9)] ap by simp
   qed
   done
@@ -138,12 +134,12 @@ lemma proof_of_solver_entail_wit_2 [P008_26A_almost_prime_goal_vc_proofs]: "vc.s
     proof (rule ccontr)
       assume nf: "\<not>?F p"
       obtain q k where qk: "2\<le>q" "q<p" "?F q" "1\<le>k" "p=q*k"
-        using least_prime_divisor__almost_prime[OF H(5) nf] by blast
+        using least_prime_divisor__almost_prime[OF H(5) nf] by (blast 6)
       have pr: "1\<le>p \<and> p\<le>n" using H(2,5) by linarith
       note OP = H(8)[rule_format (no_asm), OF pr]
       obtain ps where LP: "Zlength ps=Znth p cs 0"
         and complete: "\<forall>q. ((2\<le>q \<and> q<p) \<and> ?F q) \<and> (\<exists>k. 1\<le>k \<and> p=q*k) \<longrightarrow> ListMem q ps"
-        using OP by blast
+        using OP by (blast 6)
       have z: "Zlength ps=0" using LP by (simp only: H(1))
       have nil: "ps=[]" using z by simp
       have eligibility: "((2\<le>q \<and> q<p) \<and> ?F q) \<and> (\<exists>j. 1\<le>j \<and> p=q*j)"
@@ -170,7 +166,7 @@ lemma proof_of_solver_entail_wit_2 [P008_26A_almost_prime_goal_vc_proofs]: "vc.s
         and A: "\<forall>q. ListMem q ps \<longrightarrow> ((2\<le>q \<and> q<p) \<and> ?F q) \<and> (\<exists>k. 1\<le>k \<and> x=q*k)"
         and B: "\<forall>q. ((2\<le>q \<and> q<p) \<and> ?F q) \<and> (\<exists>k. 1\<le>k \<and> x=q*k) \<longrightarrow> ListMem q ps"
         and low: "0\<le>Znth x cs 0" and old_high: "Znth x cs 0\<le>p-2"
-        using O by blast
+        using O by (blast 6)
       have S: "set ps={q. ((2\<le>q \<and> q<p) \<and> ?F q) \<and> (\<exists>k. 1\<le>k \<and> x=q*k)}"
         by (rule list_predicate_set__almost_prime[OF A B])
       have NS: "set ps={q. (2\<le>q \<and> ?F q) \<and> (\<exists>k. 1\<le>k \<and> x=q*k) \<and> (q<p \<or> q=p \<and> x<p)}"
@@ -311,58 +307,70 @@ lemma proof_of_solver_entail_wit_5_1 [P008_26A_almost_prime_goal_vc_proofs]: "vc
   qed
   done
 
-lemma proof_of_solver_entail_wit_5_2_split_goal_1: "vc.solver_entail_wit_5_2_split_goal_1"
-  apply (intro allI impI)
-  subgoal premises H for n counts p x
-  proof -
-    let ?F = "\<lambda>q::int. \<forall>a b. 2 \<le> a \<and> q = a * b \<longrightarrow> q \<le> a"
-    have pr: "1 \<le> p \<and> p \<le> n" using H(2,5) by linarith
-    obtain ps where L: "Zlength ps = Znth p counts 0"
-      and A: "\<forall>q. ListMem q ps \<longrightarrow> ((2 \<le> q \<and> q < p) \<and> ?F q) \<and> (\<exists>k. 1 \<le> k \<and> p = q * k)"
-      using H(8)[rule_format (no_asm), OF pr] by blast
-    have nonempty: "ps \<noteq> []" using L H(1) by auto
-    then obtain q where member: "q \<in> set ps" by (cases ps) auto
-    obtain k where factor: "2 \<le> q" "q < p" "p = q * k"
-      using A member by (auto simp: ListMem_iff)
-    have composite: "\<not> ?F p"
-    proof
-      assume prime: "?F p"
-      have "p \<le> q" using prime factor(1,3) by blast
-      then show False using factor(2) by linarith
-    qed
-    have cut: "(q < p + 1 \<and> ?F q) \<longleftrightarrow> (q < p \<and> ?F q)" for q
-    proof (cases "q = p")
-      case True
-      then show ?thesis using composite by simp
-    next
-      case False
-      have index_cut: "q < p + 1 \<longleftrightarrow> q < p" using False by linarith
-      show ?thesis by (simp only: index_cut)
-    qed
-    have eligibility: "((2 \<le> q \<and> q < p + 1) \<and> ?F q) \<longleftrightarrow>
-        ((2 \<le> q \<and> q < p) \<and> ?F q)" for q
-      using cut[of q] by blast
-    note old_row = H(8)[rule_format (no_asm), OF H(9)]
-    have upper: "Znth x counts 0 \<le> (p + 1) - 2" using old_row by linarith
-    show ?thesis using old_row upper
-      by (simp only: eligibility; blast)
-  qed
-  done
-
 lemma proof_of_solver_entail_wit_5_2 [P008_26A_almost_prime_goal_vc_proofs]: "vc.solver_entail_wit_5_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
-    using proof_of_solver_entail_wit_5_2_split_goal_1[rule_format (no_asm), OF H]
-    by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
+  subgoal premises H for n cs p
+  proof -
+    have pp: "1 \<le> p \<and> p \<le> n" using H(2) H(5) by linarith
+    note row = H(8)[THEN spec[where x=p], THEN mp, OF pp]
+    obtain ps where L: "Zlength ps = Znth p cs 0" and
+      D: "\<forall>q. In q ps \<longrightarrow> ((2 \<le> q \<and> q < p) \<and> (\<forall>a b. 2 \<le> a \<and> q=a*b \<longrightarrow> q \<le> a)) \<and> (\<exists>k. 1 \<le> k \<and> p=q*k)"
+    proof -
+      from row[THEN conjunct2] show thesis
+        by (elim exE conjE) (rule that; assumption)
+    qed
+    have "ps \<noteq> []" using L H(1) by auto
+    then obtain q where "q \<in> set ps" by (cases ps; auto)
+    then obtain k where q: "2 \<le> q" "q < p" "p = q*k" using D by (auto simp: ListMem_iff)
+    have cut: "((2 \<le> z \<and> z < p+1) \<and> (\<forall>a b. 2 \<le> a \<and> z=a*b \<longrightarrow> z \<le> a)) =
+      ((2 \<le> z \<and> z < p) \<and> (\<forall>a b. 2 \<le> a \<and> z=a*b \<longrightarrow> z \<le> a))" for z :: int
+    proof (cases "z=p")
+      case True
+      have "\<not> (\<forall>a b. 2 \<le> a \<and> p=a*b \<longrightarrow> p \<le> a)"
+      proof
+        assume P: "\<forall>a b. 2 \<le> a \<and> p=a*b \<longrightarrow> p \<le> a"
+        have "p \<le> q" by (rule P[rule_format, of q k]; use q in \<open>blast 6\<close>)
+        then show False using q(2) by linarith
+      qed
+      then show ?thesis using True by simp
+    next
+      case False
+      then have "(z < p+1) = (z < p)" by linarith
+      then show ?thesis by simp
+    qed
+    show ?thesis
+      apply (rule qcp_pure_right[OF qcp_and_elim_right])
+      apply (simp only: cut)
+      apply (intro allI impI)
+      subgoal premises X for x
+      proof -
+        note prev = H(8)[THEN spec[where x=x], THEN mp, OF X]
+        show ?thesis
+          apply (rule conjI[OF _ prev[THEN conjunct2]])
+          apply (rule conjI[OF prev[THEN conjunct1, THEN conjunct1]])
+          using prev[THEN conjunct1, THEN conjunct2] by linarith
+      qed
+      done
+  qed
   done
 
 lemma proof_of_solver_entail_wit_6 [P008_26A_almost_prime_goal_vc_proofs]: "vc.solver_entail_wit_6"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
-    using proof_of_solver_entail_wit_6_split_goal_1[rule_format (no_asm), OF H]
-    by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
+  subgoal premises H for arg0 arg1
+  proof -
+    note S0 = proof_of_solver_entail_wit_6_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
+  qed
   done
 
 lemma proof_of_solver_entail_wit_7_1 [P008_26A_almost_prime_goal_vc_proofs]: "vc.solver_entail_wit_7_1"
@@ -392,3 +400,5 @@ lemma proof_of_solver_return_wit_1 [P008_26A_almost_prime_goal_vc_proofs]: "vc.s
 end
 
 end
+
+

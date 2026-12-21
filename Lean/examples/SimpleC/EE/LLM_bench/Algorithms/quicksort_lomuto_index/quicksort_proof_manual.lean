@@ -1,16 +1,24 @@
 import SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_goal
-import SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_auto
 
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.quicksort_lomuto_index.quicksort_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open quicksort_goal quicksort_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+
+theorem proof_of_partition_safety_wit_11 : partition_safety_wit_11 := by
+  LLM_pre_process (omega)
+  rename_i _ hn _ _ _ _
+  have hnMax : n < 2147483648 := hn.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
 
 private theorem manual_read_swap (l : List Int) (i j k : Int)
     (hi : 0 ≤ i ∧ i < Zlength l) (hj : 0 ≤ j ∧ j < Zlength l)

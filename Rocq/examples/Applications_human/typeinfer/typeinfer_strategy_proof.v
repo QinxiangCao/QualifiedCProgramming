@@ -8,7 +8,7 @@ Local Open Scope string.
 Lemma typeinfer_strategy0_correctness : typeinfer_strategy0.
   pre_process_default.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
   subst.
   entailer!.
@@ -18,42 +18,42 @@ Lemma typeinfer_strategy1_correctness : typeinfer_strategy1.
   pre_process_default.
   subst.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
 Lemma typeinfer_strategy2_correctness : typeinfer_strategy2.
   pre_process_default.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
 Lemma typeinfer_strategy3_correctness : typeinfer_strategy3.
   pre_process_default.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
 Lemma typeinfer_strategy4_correctness : typeinfer_strategy4.
   pre_process_default.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
 Lemma typeinfer_strategy5_correctness : typeinfer_strategy5.
   pre_process_default.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
 Lemma typeinfer_strategy6_correctness : typeinfer_strategy6.
   pre_process_default.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   subst.
   entailer!.
 Qed.
@@ -99,7 +99,7 @@ Lemma typeinfer_strategy15_correctness : typeinfer_strategy15.
   subst.
   Intros_R.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
   subst.
   entailer!.
@@ -120,7 +120,7 @@ Lemma typeinfer_strategy21_correctness : typeinfer_strategy21.
   pre_process_default.
   subst.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
@@ -136,6 +136,6 @@ Lemma typeinfer_strategy24_correctness : typeinfer_strategy24.
   pre_process_default.
   subst.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.

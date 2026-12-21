@@ -1,34 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM.simple_arith Require Import div_test_c_program.
+From SimpleC.EE.QCP_demos_LLM.simple_arith Require Import div_test_c_program_spec.
+Import div_test_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.simple_arith.PDiv_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module div_test.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32], i64)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32], i64)%ctype
-  (fun '((_ as a), ((_ as b), (_ as c))) =>
-  (“ (INT_MIN < a) ”
-  &&  “ (a <= INT_MAX) ”
-  &&  “ (INT_MIN < b) ”
-  &&  “ (b <= INT_MAX) ”
-  &&  “ (INT_MIN < c) ”
-  &&  “ (c <= INT_MAX) ”
-  &&  emp))
-  (fun '((_ as a), ((_ as b), (_ as c))) retval =>
-  (“ (retval = (Pos_Div ((a * b )) (c) (0))) ”
-  &&  emp))
-  F.
-End div_test.
-End Specs.
-
-Module FnPtrSpec.
-Module div_test.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "div_test" ) ) Specs.div_test.default.
-End div_test.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function div_test -----*)
 

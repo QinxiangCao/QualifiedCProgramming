@@ -10,6 +10,8 @@ open scoped SimpleC.SL.SAC
 
 local instance evalStrategyGoalSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 noncomputable def eval_strategy0 : Prop :=
   forall (p : Int) (l0 : expr),
     TT && emp ** store_expr p l0 |--

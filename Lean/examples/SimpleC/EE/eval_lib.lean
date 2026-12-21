@@ -168,52 +168,54 @@ private theorem binOpId_cases {id : Int} {op : binop}
     (id = 12 /\ op = T_or) := by
   cases op <;> simp_all [BinOpID]
 
+variable [CEnv] [SacArchContext]
+
 noncomputable def store_expr (p : addr) : expr -> Assertion
   | .EConst value =>
-      ((&((p # "expr") ->ₛ "t")) # INT |-> (0)) **
-      ((&((((p # "expr") ->ₛ "d") .ₛ "CONST") .ₛ "value")) # INT |-> (value))
+      ((&((p # struct "expr") ->ₛ "t")) # INT |-> (0)) **
+      ((&((((p # struct "expr") ->ₛ "d") .ₛ "CONST") .ₛ "value")) # INT |-> (value))
   | .EVar name =>
-      ((&((p # "expr") ->ₛ "t")) # INT |-> (1)) **
-      ((&((((p # "expr") ->ₛ "d") .ₛ "VAR") .ₛ "name")) # INT |-> (name))
+      ((&((p # struct "expr") ->ₛ "t")) # INT |-> (1)) **
+      ((&((((p # struct "expr") ->ₛ "d") .ₛ "VAR") .ₛ "name")) # INT |-> (name))
   | .EBinop op left right =>
       EX leftPtr : addr, EX rightPtr : addr,
-        ((&((p # "expr") ->ₛ "t")) # INT |-> (2)) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "op")) # INT |-> ((BinOpID op))) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "left")) # PTR |-> (leftPtr)) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "right")) # PTR |-> (rightPtr)) **
+        ((&((p # struct "expr") ->ₛ "t")) # INT |-> (2)) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "op")) # INT |-> ((BinOpID op))) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "left")) # PTR |-> (leftPtr)) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "right")) # PTR |-> (rightPtr)) **
         store_expr leftPtr left ** store_expr rightPtr right
   | .EUnop op arg =>
       EX argPtr : addr,
-        ((&((p # "expr") ->ₛ "t")) # INT |-> (3)) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "UNOP") .ₛ "op")) # INT |-> ((UnOpID op))) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "UNOP") .ₛ "arg")) # PTR |-> (argPtr)) **
+        ((&((p # struct "expr") ->ₛ "t")) # INT |-> (3)) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "UNOP") .ₛ "op")) # INT |-> ((UnOpID op))) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "UNOP") .ₛ "arg")) # PTR |-> (argPtr)) **
         store_expr argPtr arg
 
 theorem store_expr_binop_intro (p : addr) (op : binop) (left right : expr) (leftPtr rightPtr : addr) :
-    ((&((p # "expr") ->ₛ "t")) # INT |-> (2)) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "op")) # INT |-> ((BinOpID op))) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "left")) # PTR |-> (leftPtr)) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "right")) # PTR |-> (rightPtr)) **
+    ((&((p # struct "expr") ->ₛ "t")) # INT |-> (2)) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "op")) # INT |-> ((BinOpID op))) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "left")) # PTR |-> (leftPtr)) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "right")) # PTR |-> (rightPtr)) **
         store_expr leftPtr left ** store_expr rightPtr right |-- store_expr p (.EBinop op left right) := by
   exact fun _ hs => ⟨leftPtr, rightPtr, hs⟩
 
 noncomputable def store_expr_aux (p : addr) (tag : Int) : expr -> Assertion
   | .EConst value =>
-      “ tag = 0 ” && ((&((((p # "expr") ->ₛ "d") .ₛ "CONST") .ₛ "value")) # INT |-> (value))
+      “ tag = 0 ” && ((&((((p # struct "expr") ->ₛ "d") .ₛ "CONST") .ₛ "value")) # INT |-> (value))
   | .EVar name =>
-      “ tag = 1 ” && ((&((((p # "expr") ->ₛ "d") .ₛ "VAR") .ₛ "name")) # INT |-> (name))
+      “ tag = 1 ” && ((&((((p # struct "expr") ->ₛ "d") .ₛ "VAR") .ₛ "name")) # INT |-> (name))
   | .EBinop op left right =>
       EX leftPtr : addr, EX rightPtr : addr,
         “ tag = 2 ” &&
-        ((&((((p # "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "op")) # INT |-> ((BinOpID op))) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "left")) # PTR |-> (leftPtr)) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "right")) # PTR |-> (rightPtr)) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "op")) # INT |-> ((BinOpID op))) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "left")) # PTR |-> (leftPtr)) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "BINOP") .ₛ "right")) # PTR |-> (rightPtr)) **
         store_expr leftPtr left ** store_expr rightPtr right
   | .EUnop op arg =>
       EX argPtr : addr,
         “ tag = 3 ” &&
-        ((&((((p # "expr") ->ₛ "d") .ₛ "UNOP") .ₛ "op")) # INT |-> ((UnOpID op))) **
-        ((&((((p # "expr") ->ₛ "d") .ₛ "UNOP") .ₛ "arg")) # PTR |-> (argPtr)) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "UNOP") .ₛ "op")) # INT |-> ((UnOpID op))) **
+        ((&((((p # struct "expr") ->ₛ "d") .ₛ "UNOP") .ₛ "arg")) # PTR |-> (argPtr)) **
         store_expr argPtr arg
 
 syntax "get_bin_op_from_id " ident : tactic

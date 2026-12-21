@@ -3,6 +3,8 @@ set_option maxHeartbeats 500000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -13,6 +15,7 @@ local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 
 private noncomputable def canonical_locate_pile_safety_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (pref : (List Int)) (pre : Int) (n : Int) (q : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo < hi)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (pile_sizes)))) (PreH5 : (((@Zlength Int) (pref)) = (n + 1))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH7 : (PrefixSums pile_sizes pref)) (PreH8 : (1 <= q)) (PreH9 : (q <= (Znth n pref (0 : Int)))) (PreH10 : (1 <= lo)) (PreH11 : (lo <= hi)) (PreH12 : (hi <= n)) (PreH13 : ((Znth (lo - 1) pref (0 : Int)) < q)) (PreH14 : (q <= (Znth hi pref (0 : Int)))) ,
@@ -52,6 +55,7 @@ theorem proof_of_locate_pile_safety_wit_2 : SimpleC.EE.LLM_bench.Codeforces.exam
   entailer!
 
 private noncomputable def canonical_locate_pile_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pile_sizes : (List Int)) (pref : (List Int)) (pre : Int) (n : Int) (q : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (n = ((@Zlength Int) (pile_sizes)))) (PreH4 : (((@Zlength Int) (pref)) = (n + 1))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : (1 <= q)) (PreH7 : (q <= (Znth n pref (0 : Int)))) (PreH8 : (PrefixSums pile_sizes pref)) ,
@@ -93,6 +97,7 @@ theorem proof_of_locate_pile_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.exam
   entailer!
 
 private noncomputable def canonical_locate_pile_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (pref : (List Int)) (pre : Int) (n : Int) (q : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo < hi)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (pile_sizes)))) (PreH5 : (((@Zlength Int) (pref)) = (n + 1))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH7 : (PrefixSums pile_sizes pref)) (PreH8 : (1 <= q)) (PreH9 : (q <= (Znth n pref (0 : Int)))) (PreH10 : (1 <= lo)) (PreH11 : (lo <= hi)) (PreH12 : (hi <= n)) (PreH13 : ((Znth (lo - 1) pref (0 : Int)) < q)) (PreH14 : (q <= (Znth hi pref (0 : Int)))) ,
@@ -152,6 +157,7 @@ theorem proof_of_locate_pile_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.exam
   entailer!
 
 private noncomputable def canonical_locate_pile_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (pref : (List Int)) (pre : Int) (n : Int) (q : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ((Znth (lo + (Z.quot (hi - lo) 2)) pref (0 : Int)) < q)) (PreH2 : (lo <= (lo + (Z.quot (hi - lo) 2)))) (PreH3 : ((lo + (Z.quot (hi - lo) 2)) < hi)) (PreH4 : (q <= 9223372036854775807)) (PreH5 : (q >= (-9223372036854775808))) (PreH6 : (n <= INT_MAX)) (PreH7 : (n >= INT_MIN)) (PreH8 : (lo < hi)) (PreH9 : (1 <= n)) (PreH10 : (n <= 100000)) (PreH11 : (n = ((@Zlength Int) (pile_sizes)))) (PreH12 : (((@Zlength Int) (pref)) = (n + 1))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH14 : (PrefixSums pile_sizes pref)) (PreH15 : (1 <= q)) (PreH16 : (q <= (Znth n pref (0 : Int)))) (PreH17 : (1 <= lo)) (PreH18 : (lo <= hi)) (PreH19 : (hi <= n)) (PreH20 : ((Znth (lo - 1) pref (0 : Int)) < q)) (PreH21 : (q <= (Znth hi pref (0 : Int)))) ,
@@ -190,6 +196,7 @@ theorem proof_of_locate_pile_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.ex
   entailer!
 
 private noncomputable def canonical_locate_pile_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (pref : (List Int)) (pre : Int) (n : Int) (q : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo >= hi)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (pile_sizes)))) (PreH5 : (((@Zlength Int) (pref)) = (n + 1))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH7 : (PrefixSums pile_sizes pref)) (PreH8 : (1 <= q)) (PreH9 : (q <= (Znth n pref (0 : Int)))) (PreH10 : (1 <= lo)) (PreH11 : (lo <= hi)) (PreH12 : (hi <= n)) (PreH13 : ((Znth (lo - 1) pref (0 : Int)) < q)) (PreH14 : (q <= (Znth hi pref (0 : Int)))) ,
@@ -221,6 +228,7 @@ theorem proof_of_locate_pile_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.exam
   entailer!
 
 private noncomputable def canonical_solver_safety_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (pref : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (((@Zlength Int) (pref)) = (i + 1))) (PreH13 : (PrefixSumsPrefix pile_sizes pref)) ,
@@ -274,6 +282,7 @@ theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) ,
@@ -324,6 +333,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : (PrefixSumsPrefix pile_sizes ((0 : Int) :: (@List.nil Int)))) ,
@@ -386,6 +396,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (pref : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH8 : (Pre pile_sizes worm_queries)) (PreH9 : (n = ((@Zlength Int) (pile_sizes)))) (PreH10 : (m = ((@Zlength Int) (worm_queries)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (pref)) = (i + 1))) (PreH14 : (PrefixSumsPrefix pile_sizes pref)) ,
@@ -436,6 +447,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (pref : (List Int)) (old_next : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (((@Zlength Int) (pref)) = (i + 1))) (PreH13 : (PrefixSumsPrefix pile_sizes pref)) ,
@@ -508,6 +520,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (prefix_next : (List Int)) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (((@Zlength Int) (prefix_next)) = (i + 2))) (PreH13 : (PrefixSumsPrefix pile_sizes prefix_next)) ,
@@ -571,6 +584,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (pref : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH8 : (Pre pile_sizes worm_queries)) (PreH9 : (n = ((@Zlength Int) (pile_sizes)))) (PreH10 : (m = ((@Zlength Int) (worm_queries)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (pref)) = (i + 1))) (PreH14 : (PrefixSumsPrefix pile_sizes pref)) ,
@@ -614,6 +628,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (pref : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : (PrefixSums pile_sizes pref)) ,
@@ -663,6 +678,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (pref : (List Int)) (result : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH8 : (Pre pile_sizes worm_queries)) (PreH9 : (n = ((@Zlength Int) (pile_sizes)))) (PreH10 : (m = ((@Zlength Int) (worm_queries)))) (PreH11 : (PrefixSums pile_sizes pref)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (((@Zlength Int) (result)) = i)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < i)) -> (PileIndex pile_sizes (Znth j worm_queries (0 : Int)) (Znth j result (0 : Int))))) ,
@@ -712,6 +728,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (pref : (List Int)) (result : (List Int)) (old_out : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (PileIndex pile_sizes (Znth i worm_queries (0 : Int)) retval)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH8 : (Pre pile_sizes worm_queries)) (PreH9 : (n = ((@Zlength Int) (pile_sizes)))) (PreH10 : (m = ((@Zlength Int) (worm_queries)))) (PreH11 : (PrefixSums pile_sizes pref)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < m)) (PreH14 : (((@Zlength Int) (result)) = i)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < i)) -> (PileIndex pile_sizes (Znth j worm_queries (0 : Int)) (Znth j result (0 : Int))))) ,
@@ -782,6 +799,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (pref : (List Int)) (result : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 100000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH8 : (Pre pile_sizes worm_queries)) (PreH9 : (n = ((@Zlength Int) (pile_sizes)))) (PreH10 : (m = ((@Zlength Int) (worm_queries)))) (PreH11 : (PrefixSums pile_sizes pref)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : (((@Zlength Int) (result)) = i)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < i)) -> (PileIndex pile_sizes (Znth j worm_queries (0 : Int)) (Znth j result (0 : Int))))) ,
@@ -817,6 +835,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_partial_solve_wit_5_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P028_474B_worms_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (pile_sizes : (List Int)) (worm_queries : (List Int)) (piles : Int) (n : Int) (queries : Int) (m : Int) (out : Int) (pre : Int) (pref : (List Int)) (result : (List Int)) (old_out : Int) (i : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 100000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k pile_sizes (0 : Int))) ∧ ((Znth k pile_sizes (0 : Int)) <= 1000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> (1 <= (Znth k worm_queries (0 : Int))))) (PreH7 : (Pre pile_sizes worm_queries)) (PreH8 : (n = ((@Zlength Int) (pile_sizes)))) (PreH9 : (m = ((@Zlength Int) (worm_queries)))) (PreH10 : (PrefixSums pile_sizes pref)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < m)) (PreH13 : (((@Zlength Int) (result)) = i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < i)) -> (PileIndex pile_sizes (Znth j worm_queries (0 : Int)) (Znth j result (0 : Int))))) ,

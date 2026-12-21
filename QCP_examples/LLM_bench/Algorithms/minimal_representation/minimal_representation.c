@@ -12,7 +12,7 @@
  * The function writes the smallest rotation to out and returns its zero-based
  * starting position in a.
  */
-/*@ Extern Coq
+/*@ Extern
       (MRRotation : list Z -> Z -> list Z)
       (MRRotationPrefixEq : list Z -> Z -> Z -> Z -> Prop)
       (MRRotationEq : list Z -> Z -> Z -> Prop)

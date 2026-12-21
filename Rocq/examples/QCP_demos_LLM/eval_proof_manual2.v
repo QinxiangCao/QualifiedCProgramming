@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import eval_c_program.
+#[local] Existing Instance eval_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import eval_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import eval_proof_auto.
 Import naive_C_Rules.
@@ -134,10 +136,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_8 : eval_return_wit_8.
@@ -166,10 +165,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_9 : eval_return_wit_9.
@@ -197,10 +193,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_10 : eval_return_wit_10.
@@ -228,10 +221,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_11 : eval_return_wit_11.
@@ -260,10 +250,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_12 : eval_return_wit_12.
@@ -292,10 +279,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_13 : eval_return_wit_13.
@@ -324,10 +308,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_14 : eval_return_wit_14.
@@ -356,10 +337,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_15 : eval_return_wit_15.
@@ -386,10 +364,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_16 : eval_return_wit_16.
@@ -416,10 +391,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_17 : eval_return_wit_17.
@@ -446,10 +418,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_18 : eval_return_wit_18.
@@ -476,10 +445,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_19 : eval_return_wit_19.
@@ -506,10 +472,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_3 e2).
   cancel (store_expr v_2 e1).
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op")) # Int |-> BinOpID op).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left")) # Ptr |-> v_2).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right")) # Ptr |-> v_3).
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_20 : eval_return_wit_20.
@@ -540,7 +503,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_2 e1).
   cancel (store_expr v_3 e2).
-  cancel.
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_21 : eval_return_wit_21.
@@ -571,7 +534,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_2 e1).
   cancel (store_expr v_3 e2).
-  cancel.
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_22 : eval_return_wit_22.
@@ -602,7 +565,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_2 e1).
   cancel (store_expr v_3 e2).
-  cancel.
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_23 : eval_return_wit_23.
@@ -633,7 +596,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_2 e1).
   cancel (store_expr v_3 e2).
-  cancel.
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_24 : eval_return_wit_24.
@@ -664,7 +627,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_2 e1).
   cancel (store_expr v_3 e2).
-  cancel.
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_25 : eval_return_wit_25.
@@ -695,7 +658,7 @@ Proof.
   Exists v_2 v_3.
   cancel (store_expr v_2 e1).
   cancel (store_expr v_3 e2).
-  cancel.
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_26 : eval_return_wit_26.
@@ -715,8 +678,8 @@ Lemma proof_of_eval_return_wit_27_split_goal_spatial : eval_return_wit_27_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst. cbn [store_expr].
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 1).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name")) # Int |-> n).
+  cancel ((&((e) # struct "expr" ->ₛ "t")) # Int |-> 1).
+  simpl eval_addr_expr. cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_27 : eval_return_wit_27.
@@ -736,8 +699,8 @@ Lemma proof_of_eval_return_wit_28_split_goal_spatial : eval_return_wit_28_split_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst. cbn [store_expr].
-  cancel ((&((e) # "expr" ->ₛ "t")) # Int |-> 0).
-  cancel ((&((e) # "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value")) # Int |-> n).
+  cancel ((&((e) # struct "expr" ->ₛ "t")) # Int |-> 0).
+  simpl eval_addr_expr. cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_28 : eval_return_wit_28.

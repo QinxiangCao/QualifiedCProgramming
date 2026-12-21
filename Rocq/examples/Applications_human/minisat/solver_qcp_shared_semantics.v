@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_h_program solver_qcp_h_program solver_qcp_internal_h_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.minisat Require Export solver_qcp_shared_memory.
 Import naive_C_Rules.
@@ -10,6 +11,14 @@ Local Open Scope sac.
 
 (** The installed assumptions are well-formed literals -- derived, not
     carried: they are denotations of trail entries. *)
+
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
 Lemma decisions_upto_wf : forall n t d,
   mtrail_wf n t -> Forall (literal_wf n) (decisions_upto t d).
 Proof.
@@ -391,15 +400,6 @@ Record msolver_inv_assuming_strong
   msas_reasonless_current : current_reasonless_earliest n M
 }.
 
-Arguments msas_weak        {n F A_arr A_proc M} _.
-
-Arguments msas_prop_level  {n F A_arr A_proc M} _.
-
-Arguments msas_watch_frontier {n F A_arr A_proc M} _.
-
-Arguments msas_heap_covers {n F A_arr A_proc M} _.
-
-Arguments msas_reasonless_current {n F A_arr A_proc M} _.
 
 (** At a state where [root_level] is CURRENT ([solver_at_root] -- the
     search-loop return sites), the weak bundle subsumes the assuming bundle
@@ -1791,15 +1791,15 @@ Qed.
 Definition stats_without_simplify_totals_rep
     (p : Z) (st : list Z) : Assertion :=
   “ Zlength st = 11 ” &&
-  (&( p # "stats_t" ->ₛ "starts") # UInt64 |-> stats_starts st **
-   &( p # "stats_t" ->ₛ "decisions") # UInt64 |-> stats_decisions st **
-   &( p # "stats_t" ->ₛ "propagations") # UInt64 |-> stats_propagations st **
-   &( p # "stats_t" ->ₛ "inspects") # UInt64 |-> stats_inspects st **
-   &( p # "stats_t" ->ₛ "conflicts") # UInt64 |-> stats_conflicts st **
-   &( p # "stats_t" ->ₛ "clauses") # UInt64 |-> stats_clauses st **
-   &( p # "stats_t" ->ₛ "learnts") # UInt64 |-> stats_learnts st **
-   &( p # "stats_t" ->ₛ "max_literals") # UInt64 |-> stats_max_literals st **
-   &( p # "stats_t" ->ₛ "tot_literals") # UInt64 |-> stats_tot_literals st).
+  (&( p # struct "stats_t" ->ₛ "starts") # UInt64 |-> stats_starts st **
+   &( p # struct "stats_t" ->ₛ "decisions") # UInt64 |-> stats_decisions st **
+   &( p # struct "stats_t" ->ₛ "propagations") # UInt64 |-> stats_propagations st **
+   &( p # struct "stats_t" ->ₛ "inspects") # UInt64 |-> stats_inspects st **
+   &( p # struct "stats_t" ->ₛ "conflicts") # UInt64 |-> stats_conflicts st **
+   &( p # struct "stats_t" ->ₛ "clauses") # UInt64 |-> stats_clauses st **
+   &( p # struct "stats_t" ->ₛ "learnts") # UInt64 |-> stats_learnts st **
+   &( p # struct "stats_t" ->ₛ "max_literals") # UInt64 |-> stats_max_literals st **
+   &( p # struct "stats_t" ->ₛ "tot_literals") # UInt64 |-> stats_tot_literals st).
 
 Definition solver_simplify_finish_frame_at
     (s : Z) (M : msolver) (lvl wl : Z) : Assertion :=
@@ -1808,7 +1808,7 @@ Definition solver_simplify_finish_frame_at
     (solver_fp_rep s M)
     (solver_vecs_rep s M)
     (stats_without_simplify_totals_rep
-       &( s # "solver_t" ->ₛ "stats") (ms_stats M)).
+       &( s # struct "solver_t" ->ₛ "stats") (ms_stats M)).
 
 Definition solver_simplify_db_compaction_inv
     (type : Z) (M : msolver) (words : list Z) (i j : Z) : Prop :=
@@ -3164,3 +3164,11 @@ Proof.
   - exact (msi_reasonless_current H).
 Qed.
 
+
+End WithCEnv.
+
+Arguments msas_weak        {n F A_arr A_proc M} _.
+Arguments msas_prop_level  {n F A_arr A_proc M} _.
+Arguments msas_watch_frontier {n F A_arr A_proc M} _.
+Arguments msas_heap_covers {n F A_arr A_proc M} _.
+Arguments msas_reasonless_current {n F A_arr A_proc M} _.

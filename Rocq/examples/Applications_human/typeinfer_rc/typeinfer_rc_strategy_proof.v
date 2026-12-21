@@ -1,6 +1,6 @@
 From Stdlib Require Import ZArith List String Lia.
 From SimpleC.SL Require Import SeparationLogic.
-From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc typeinfer_rc_strategy_goal.
+From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc typeinfer_rc_c_program typeinfer_rc_strategy_goal.
 Import ListNotations naive_C_Rules.
 Local Open Scope Z_scope.
 Local Open Scope sac.
@@ -80,24 +80,36 @@ Qed.
 Lemma typeinfer_rc_strategy6_correctness : typeinfer_rc_strategy6.
 Proof.
   unfold typeinfer_rc_strategy6; intros L p M n; pre_process_default.
-  entailer!; try rewrite <- derivable1_wand_sepcon_adjoint; entailer!.
-  unfold field_fresh, field_key in *.
-  fold (store_type_field M p n Tag).
-  sep_apply (store_world_missing_merge M L p n Tag H H0).
-  cancel.
+  cbn [poly_store poly_undef_store].
+  normalize.
+  unfold field_fresh, field_key, TypeFieldKey in *.
+  split_pure_spatial.
+  - apply_sepcon_adjoint. Intros.
+    sep_apply_r_atomic (store_world_missing_merge M L p n Tag H H0).
+    cbn [store_type_field poly_store].
+    cancel (store_world_missing M ((p, Tag) :: L)).
+    cancel.
+  - split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma typeinfer_rc_strategy17_correctness : typeinfer_rc_strategy17.
 Proof.
   unfold typeinfer_rc_strategy17; intros v name M unused p; pre_process_default.
   subst v.
-  unfold payload_keys; cbn [node_tag].
-  csimpl.
-  entailer!.
-  Intros_r N. apply_sepcon_adjoint. entailer!. subst N.
-  eapply derivable1_trans; [|apply (proj1 (store_world_missing_nil M))].
-  eapply derivable1_trans; [|apply (store_world_missing_merge M [] p (Node 3 name unused) Payload0 H ltac:(simpl; tauto))].
-  unfold store_type_field; cbn [node_tag node_a]. csimpl. cancel.
+  cbn [payload_keys node_tag poly_store poly_undef_store].
+  normalize.
+  split_pure_spatial.
+  - Intros_r N. apply_sepcon_adjoint. Intros_p Heq. subst N.
+    sep_apply_r_atomic (proj1 (store_world_missing_nil M)).
+    sep_apply_r_atomic
+      (store_world_missing_merge M [] p (Node 3 name unused) Payload0 H
+        ltac:(simpl; tauto)).
+    cbn [store_type_field node_tag node_a poly_store].
+    cancel (store_world_missing M [(p, Payload0)]).
+    change ((&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> name)
+      |-- (&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> name)).
+    cancel.
+  - dump_pre_spatial. exact H.
 Qed.
 
 Lemma typeinfer_rc_strategy34_correctness : typeinfer_rc_strategy34.
@@ -550,85 +562,100 @@ Lemma typeinfer_rc_strategy48_correctness : typeinfer_rc_strategy48.
 Proof.
   unfold typeinfer_rc_strategy48; intros n q p M L v; pre_process_default.
   subst q v.
-  assert (Hfield : store_type_field M p n Payload0 = poly_store FET_ptr (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from")) (node_a n)).
-  { unfold store_type_field; rewrite H3; reflexivity. }
-  unfold field_key.
-  assert (Hfresh : ~ In (p,Payload0) L) by assumption.
-  assert (Hclose : (&( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "from") # Ptr |-> (node_a n)) **
-      store_world_missing M ((p,Payload0)::L) |-- store_world_missing M L).
-  { eapply derivable1_trans; [|apply (store_world_missing_merge M L p n Payload0 H Hfresh)].
-    unfold store_type_field; rewrite H3; csimpl; cancel; reflexivity. }
-  sep_apply Hclose.
-  entailer!.
-  Intros_r N. apply_sepcon_adjoint. entailer!.
+  cbn [poly_store poly_undef_store].
+  unfold field_fresh, field_key, TypeFieldKey in *.
+  normalize.
+  split_pure_spatial.
+  - change (store_world_missing M ((p, Payload0) :: L) ** (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a n) |-- store_world_missing M L **
+      (ALL N : RcState, TT && emp ** store_world N -* TT && emp ** store_world N)).
+    pose proof (store_world_missing_merge M L p n Payload0 H H0) as Hmerge.
+    unfold store_type_field in Hmerge. rewrite H3 in Hmerge.
+    simpl in Hmerge |- *.
+    sep_apply_l_atomic Hmerge.
+    cancel (store_world_missing M L).
+    Intros_r N. apply_sepcon_adjoint. Intros.
+    cancel (store_world N).
+  - split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma typeinfer_rc_strategy49_correctness : typeinfer_rc_strategy49.
 Proof.
   unfold typeinfer_rc_strategy49; intros n q p M L v; pre_process_default.
   subst q v.
-  assert (Hfield : store_type_field M p n Payload1 = poly_store FET_ptr (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to")) (node_b n)).
-  { unfold store_type_field; rewrite H3; reflexivity. }
-  unfold field_key.
-  assert (Hfresh : ~ In (p,Payload1) L) by assumption.
-  assert (Hclose : (&( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ARROW"))) # "anonymous struct 1" ->ₛ "to") # Ptr |-> (node_b n)) **
-      store_world_missing M ((p,Payload1)::L) |-- store_world_missing M L).
-  { eapply derivable1_trans; [|apply (store_world_missing_merge M L p n Payload1 H Hfresh)].
-    unfold store_type_field; rewrite H3; csimpl; cancel; reflexivity. }
-  sep_apply Hclose.
-  entailer!.
-  Intros_r N. apply_sepcon_adjoint. entailer!.
+  cbn [poly_store poly_undef_store].
+  unfold field_fresh, field_key, TypeFieldKey in *.
+  normalize.
+  split_pure_spatial.
+  - change (store_world_missing M ((p, Payload1) :: L) ** (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b n) |-- store_world_missing M L **
+      (ALL N : RcState, TT && emp ** store_world N -* TT && emp ** store_world N)).
+    pose proof (store_world_missing_merge M L p n Payload1 H H0) as Hmerge.
+    unfold store_type_field in Hmerge. rewrite H3 in Hmerge.
+    simpl in Hmerge |- *.
+    sep_apply_l_atomic Hmerge.
+    cancel (store_world_missing M L).
+    Intros_r N. apply_sepcon_adjoint. Intros.
+    cancel (store_world N).
+  - split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma typeinfer_rc_strategy50_correctness : typeinfer_rc_strategy50.
 Proof.
   unfold typeinfer_rc_strategy50; intros n q p M L v; pre_process_default.
   subst q v.
-  assert (Hfield : store_type_field M p n Payload0 = poly_store FET_ptr (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn")) (node_a n)).
-  { unfold store_type_field; rewrite H3; reflexivity. }
-  unfold field_key.
-  assert (Hfresh : ~ In (p,Payload0) L) by assumption.
-  assert (Hclose : (&( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "tfn") # Ptr |-> (node_a n)) **
-      store_world_missing M ((p,Payload0)::L) |-- store_world_missing M L).
-  { eapply derivable1_trans; [|apply (store_world_missing_merge M L p n Payload0 H Hfresh)].
-    unfold store_type_field; rewrite H3; csimpl; cancel; reflexivity. }
-  sep_apply Hclose.
-  entailer!.
-  Intros_r N. apply_sepcon_adjoint. entailer!.
+  cbn [poly_store poly_undef_store].
+  unfold field_fresh, field_key, TypeFieldKey in *.
+  normalize.
+  split_pure_spatial.
+  - change (store_world_missing M ((p, Payload0) :: L) ** (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a n) |-- store_world_missing M L **
+      (ALL N : RcState, TT && emp ** store_world N -* TT && emp ** store_world N)).
+    pose proof (store_world_missing_merge M L p n Payload0 H H0) as Hmerge.
+    unfold store_type_field in Hmerge. rewrite H3 in Hmerge.
+    simpl in Hmerge |- *.
+    sep_apply_l_atomic Hmerge.
+    cancel (store_world_missing M L).
+    Intros_r N. apply_sepcon_adjoint. Intros.
+    cancel (store_world N).
+  - split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma typeinfer_rc_strategy51_correctness : typeinfer_rc_strategy51.
 Proof.
   unfold typeinfer_rc_strategy51; intros n q p M L v; pre_process_default.
   subst q v.
-  assert (Hfield : store_type_field M p n Payload1 = poly_store FET_ptr (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand")) (node_b n)).
-  { unfold store_type_field; rewrite H3; reflexivity. }
-  unfold field_key.
-  assert (Hfresh : ~ In (p,Payload1) L) by assumption.
-  assert (Hclose : (&( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "APP"))) # "anonymous struct 2" ->ₛ "rand") # Ptr |-> (node_b n)) **
-      store_world_missing M ((p,Payload1)::L) |-- store_world_missing M L).
-  { eapply derivable1_trans; [|apply (store_world_missing_merge M L p n Payload1 H Hfresh)].
-    unfold store_type_field; rewrite H3; csimpl; cancel; reflexivity. }
-  sep_apply Hclose.
-  entailer!.
-  Intros_r N. apply_sepcon_adjoint. entailer!.
+  cbn [poly_store poly_undef_store].
+  unfold field_fresh, field_key, TypeFieldKey in *.
+  normalize.
+  split_pure_spatial.
+  - change (store_world_missing M ((p, Payload1) :: L) ** (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b n) |-- store_world_missing M L **
+      (ALL N : RcState, TT && emp ** store_world N -* TT && emp ** store_world N)).
+    pose proof (store_world_missing_merge M L p n Payload1 H H0) as Hmerge.
+    unfold store_type_field in Hmerge. rewrite H3 in Hmerge.
+    simpl in Hmerge |- *.
+    sep_apply_l_atomic Hmerge.
+    cancel (store_world_missing M L).
+    Intros_r N. apply_sepcon_adjoint. Intros.
+    cancel (store_world N).
+  - split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma typeinfer_rc_strategy52_correctness : typeinfer_rc_strategy52.
 Proof.
   unfold typeinfer_rc_strategy52; intros n q p M L v; pre_process_default.
   subst q v.
-  assert (Hfield : store_type_field M p n Payload0 = poly_store FET_int (&(p # "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name")) (node_a n)).
-  { unfold store_type_field; rewrite H3; reflexivity. }
-  unfold field_key.
-  assert (Hfresh : ~ In (p,Payload0) L) by assumption.
-  assert (Hclose : (&( ((&( ((&( ((p)) # "atype" ->ₛ "d"))) # "anonymous union 1" ->ₛ "ATOM"))) # "anonymous struct 4" ->ₛ "name") # Int |-> (node_a n)) **
-      store_world_missing M ((p,Payload0)::L) |-- store_world_missing M L).
-  { eapply derivable1_trans; [|apply (store_world_missing_merge M L p n Payload0 H Hfresh)].
-    unfold store_type_field; rewrite H3; csimpl; cancel; reflexivity. }
-  sep_apply Hclose.
-  entailer!.
-  Intros_r N. apply_sepcon_adjoint. entailer!.
+  cbn [poly_store poly_undef_store].
+  unfold field_fresh, field_key, TypeFieldKey in *.
+  normalize.
+  split_pure_spatial.
+  - change (store_world_missing M ((p, Payload0) :: L) ** (&(p # struct "atype" ->ₛ "d" .ₛ "ATOM" .ₛ "name") # Int |-> node_a n) |-- store_world_missing M L **
+      (ALL N : RcState, TT && emp ** store_world N -* TT && emp ** store_world N)).
+    pose proof (store_world_missing_merge M L p n Payload0 H H0) as Hmerge.
+    unfold store_type_field in Hmerge. rewrite H3 in Hmerge.
+    simpl in Hmerge |- *.
+    sep_apply_l_atomic Hmerge.
+    cancel (store_world_missing M L).
+    Intros_r N. apply_sepcon_adjoint. Intros.
+    cancel (store_world N).
+  - split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma typeinfer_rc_strategy53_correctness : typeinfer_rc_strategy53.

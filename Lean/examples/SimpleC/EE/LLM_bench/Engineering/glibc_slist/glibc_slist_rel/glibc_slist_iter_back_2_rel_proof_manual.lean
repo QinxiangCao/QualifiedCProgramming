@@ -2,6 +2,8 @@ import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -11,7 +13,8 @@ open MonadLib MonadLib.MonadErr
 open scoped SimpleC.SL.SAC MonadNotation
 local instance : SacContext := ⟨naive_C_Rules⟩
 
-private theorem seg_self (p : Int) (l tail : List Int) :
+private theorem seg_self
+    (p : Int) (l tail : List Int) :
     sllseg p p l ** sll p tail |-- “ l = [] ” && sll p tail := by
   cases l with
   | nil => rw [sllseg.eq_1]; entailer!
@@ -137,6 +140,7 @@ theorem proof_of_glibc_slist_clean_iter_back_2_low_level_spec_entail_high_level_
 theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_goal.glibc_slist_clean_iter_back_2_entail_wit_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hs : safeExec ATrue (MonadErr.bind (glibc_slist_clean_iter_back_2_M_loop1 l1 0)
       (glibc_slist_clean_iter_back_2_M_loop1_end (l1++[]))) X := by
     unfold glibc_slist_clean_iter_back_2_M glibc_slist_clean_iter_back_2_M_loop1_before at PreH2
@@ -149,6 +153,7 @@ theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_1 : SimpleC.EE.LLM_ben
 theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_goal.glibc_slist_clean_iter_back_2_entail_wit_2 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   cases l1_1 with
   | nil => rw [sllseg.eq_1]; Intros; contradiction
   | cons v rest =>
@@ -163,6 +168,7 @@ theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_2 : SimpleC.EE.LLM_ben
 theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_3 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_goal.glibc_slist_clean_iter_back_2_entail_wit_3 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2_1
   cases lrest with
   | nil => rw [sllseg.eq_1]; Intros; contradiction
@@ -184,6 +190,7 @@ theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_3 : SimpleC.EE.LLM_ben
 theorem proof_of_glibc_slist_clean_iter_back_2_safety_wit_4 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_goal.glibc_slist_clean_iter_back_2_safety_wit_4 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst y l2_1
   sep_apply (seg_self st lrest ldone)
   Intros_p he
@@ -194,6 +201,7 @@ theorem proof_of_glibc_slist_clean_iter_back_2_safety_wit_4 : SimpleC.EE.LLM_ben
 theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_4 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_goal.glibc_slist_clean_iter_back_2_entail_wit_4 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst p y l2_1
   rcases PreH13 rfl with ⟨hp,hn⟩
   subst lpre node
@@ -210,6 +218,7 @@ theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_4 : SimpleC.EE.LLM_ben
 theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_5 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_goal.glibc_slist_clean_iter_back_2_entail_wit_5 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst y l2_1
   sep_apply (seg_self st lrest ldone)
   Intros_p he
@@ -226,6 +235,7 @@ theorem proof_of_glibc_slist_clean_iter_back_2_entail_wit_5 : SimpleC.EE.LLM_ben
 theorem proof_of_glibc_slist_clean_iter_back_2_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_goal.glibc_slist_clean_iter_back_2_return_wit_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_iter_back_2_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst x
   sep_apply (seg_self st l1_1 ldone)
   Intros_p he

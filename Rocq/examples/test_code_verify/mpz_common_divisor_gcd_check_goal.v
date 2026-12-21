@@ -1,22 +1,25 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Require Import SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_lib.
-Local Open Scope sac.
+From SimpleC.EE.test_code_verify Require Import mpz_common_divisor_gcd_check_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
+From SimpleC.EE.test_code_verify Require Import mpz_common_divisor_gcd_check_c_program_spec.
+Import mpz_common_divisor_gcd_check_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Require Import SimpleC.EE.test_code_verify.mpz_common_divisor_gcd_check_lib.
+Local Open Scope sac_scope.
 
 (*----- Function mpz_common_divisor_gcd_check -----*)
 
 Definition mpz_common_divisor_gcd_check_safety_wit_1 :=
 forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign D size )) (PreH2 : ((Zabs (size)) <= cap)) (PreH3 : (retval <> 0)) (PreH4 : (Z.divide D A )) (PreH5 : (Z.divide D B )),
-  ((&((d)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (D)) (Zabs (size)) )
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (store_Z retval (Zgcd (A) (B)) )
   **  (store_Z a A )
   **  (store_Z b B )
@@ -36,9 +39,9 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (limbs: Z) (capacity: Z) (g: Z)
   **  ((( &( "b" ) )) # Ptr  |-> b)
   **  ((( &( "d" ) )) # Ptr  |-> d)
   **  ((( &( "g" ) )) # Ptr  |-> g)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> g__mp_size)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> g__mp_size)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs)
   **  ((( &( "ok" ) )) # Int  |->_)
   **  (store_Z a A )
   **  (store_Z b B )
@@ -56,9 +59,9 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (limbs: Z) (capacity: Z) (g: Z)
   **  ((( &( "b" ) )) # Ptr  |-> b)
   **  ((( &( "d" ) )) # Ptr  |-> d)
   **  ((( &( "g" ) )) # Ptr  |-> g)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> g__mp_size)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> g__mp_size)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs)
   **  ((( &( "ok" ) )) # Int  |->_)
   **  (store_Z a A )
   **  (store_Z b B )
@@ -81,9 +84,9 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (size: Z) (cap: Z) 
   “ (Z.divide D (Zgcd (A) (B)) ) ”
   &&  “ (0 <= capacity) ”
   &&  “ (g__mp_size = 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> g__mp_size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs)
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> g__mp_size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs)
   **  (store_Z a A )
   **  (store_Z b B )
   **  (store_Z d D )
@@ -168,9 +171,9 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (size: Z) (cap: Z) 
   “ (Z.divide D (Zgcd (A) (B)) ) ”
   &&  “ (0 <= capacity) ”
   &&  “ (g__mp_size = 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> g__mp_size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs)
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> g__mp_size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs)
   **  (store_Z a A )
   **  (store_Z b B )
   **  (store_Z d D )
@@ -246,11 +249,11 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (size: Z) (cap: Z) 
 Definition mpz_common_divisor_gcd_check_entail_wit_1_3 :=
 (
 forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (size = 0)) (PreH2 : (same_sign D size )) (PreH3 : ((Zabs (size)) <= cap)) (PreH4 : (retval <> 0)) (PreH5 : (Z.divide D A )) (PreH6 : (Z.divide D B )),
-  ((&((d)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (D)) (Zabs (size)) )
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (store_Z retval (Zgcd (A) (B)) )
   **  (store_Z a A )
   **  (store_Z b B )
@@ -259,9 +262,9 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) 
   “ (Z.divide D (Zgcd (A) (B)) ) ”
   &&  “ (0 <= capacity) ”
   &&  “ (g__mp_size = 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> g__mp_size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs)
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> g__mp_size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs)
   **  (store_Z a A )
   **  (store_Z b B )
   **  (store_Z d D )
@@ -337,9 +340,9 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (retval: Z) (ptr: Z) (size: Z) (cap: Z
 Definition mpz_common_divisor_gcd_check_entail_wit_2 :=
 (
 forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (limbs: Z) (capacity: Z) (g: Z) (g__mp_size: Z)  (PreH1 : (g__mp_size = 0)) (PreH2 : (Z.divide D (Zgcd (A) (B)) )) (PreH3 : (0 <= capacity)) (PreH4 : (g__mp_size = 0)),
-  ((&((g)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> g__mp_size)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs)
+  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> g__mp_size)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs)
   **  (store_Z a A )
   **  (store_Z b B )
   **  (store_Z d D )
@@ -435,9 +438,9 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z)  (PreH1 : (Z.divide D A )) (Pre
 
 Definition mpz_common_divisor_gcd_check_partial_solve_wit_2 :=
 forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (Z.divide D A )) (PreH3 : (Z.divide D B )),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
   **  (store_Z a A )
   **  (store_Z b B )
   **  (store_Z d D )
@@ -445,9 +448,9 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z)  (PreH1 : (retval <
   “ (retval <> 0) ”
   &&  “ (Z.divide D A ) ”
   &&  “ (Z.divide D B ) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
   **  (store_Z a A )
   **  (store_Z b B )
   **  (store_Z d D )
@@ -482,11 +485,11 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z)  (PreH1 : (retval <
   &&  “ (retval <> 0) ”
   &&  “ (Z.divide D A ) ”
   &&  “ (Z.divide D B ) ”
-  &&  ((&((d)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  &&  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (D)) (Zabs (size)) )
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (store_Z retval (Zgcd (A) (B)) )
   **  (store_Z a A )
   **  (store_Z b B )
@@ -495,11 +498,11 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z)  (PreH1 : (retval <
 Definition mpz_common_divisor_gcd_check_partial_solve_wit_5_pure :=
 (
 forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (size <> 0)) (PreH2 : (same_sign D size )) (PreH3 : ((Zabs (size)) <= cap)) (PreH4 : (retval <> 0)) (PreH5 : (Z.divide D A )) (PreH6 : (Z.divide D B )),
-  ((&((d)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (D)) (Zabs (size)) )
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (store_Z retval (Zgcd (A) (B)) )
   **  (store_Z a A )
   **  (store_Z b B )
@@ -513,11 +516,11 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) 
 ) \/
 (
 forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (cap <= INT_MAX)) (PreH2 : (size <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (size >= INT_MIN)) (PreH5 : (size <> 0)) (PreH6 : (same_sign D size )) (PreH7 : ((Zabs (size)) <= cap)) (PreH8 : (retval <> 0)) (PreH9 : (Z.divide D A )) (PreH10 : (Z.divide D B )),
-  ((&((d)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (D)) (Zabs (size)) )
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (store_Z retval (Zgcd (A) (B)) )
   **  (store_Z a A )
   **  (store_Z b B )
@@ -532,11 +535,11 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) 
 
 Definition mpz_common_divisor_gcd_check_partial_solve_wit_5_pure_split_goal_1 :=
 forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (cap <= INT_MAX)) (PreH2 : (size <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (size >= INT_MIN)) (PreH5 : (size <> 0)) (PreH6 : (same_sign D size )) (PreH7 : ((Zabs (size)) <= cap)) (PreH8 : (retval <> 0)) (PreH9 : (Z.divide D A )) (PreH10 : (Z.divide D B )),
-  ((&((d)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (D)) (Zabs (size)) )
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (store_Z retval (Zgcd (A) (B)) )
   **  (store_Z a A )
   **  (store_Z b B )
@@ -551,11 +554,11 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) 
 
 Definition mpz_common_divisor_gcd_check_partial_solve_wit_5_aux :=
 forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (retval: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (size <> 0)) (PreH2 : (same_sign D size )) (PreH3 : ((Zabs (size)) <= cap)) (PreH4 : (retval <> 0)) (PreH5 : (Z.divide D A )) (PreH6 : (Z.divide D B )),
-  ((&((d)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (D)) (Zabs (size)) )
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((d)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (d) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (store_Z retval (Zgcd (A) (B)) )
   **  (store_Z a A )
   **  (store_Z b B )
@@ -594,18 +597,18 @@ forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (ok: Z) (g: Z)  (PreH1 : (ok = 
 
 Definition mpz_common_divisor_gcd_check_partial_solve_wit_7 :=
 forall (A: Z) (B: Z) (D: Z) (a: Z) (b: Z) (d: Z) (ok: Z) (g: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (ok = 1)) (PreH2 : (Z.divide D (Zgcd (A) (B)) )),
-  ((&((g)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z a A )
   **  (store_Z b B )
   **  (store_Z d D )
 |--
   “ (ok = 1) ”
   &&  “ (Z.divide D (Zgcd (A) (B)) ) ”
-  &&  ((&((g)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((g)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (g) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (store_Z a A )
   **  (store_Z b B )
   **  (store_Z d D )

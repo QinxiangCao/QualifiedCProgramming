@@ -1,16 +1,18 @@
 theory string_strategy_goal
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Stdlib_StringLib"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Stdlib_StringLib" "string_c_program"
 begin
 
 named_theorems string_strategy_goal_vc_proofs "Primary VC proofs"
 
-locale string_strategy_goal_Operations = QCP32BE_Operations 
+locale string_strategy_goal_Operations = QCP32BE_Operations  + CEnv string_c_program.ProgramCEnv
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> string_c_program.ProgramCEnv"
 
 local_setup \<open>Printer_External_Syntax.bind [("store_string", "(Stdlib_StringLib.store_string CharArray.full)"), ("valid_string", "Stdlib_StringLib.valid_string")]\<close>
 

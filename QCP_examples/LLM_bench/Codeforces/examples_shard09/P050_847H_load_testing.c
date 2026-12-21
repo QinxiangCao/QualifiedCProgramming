@@ -14,12 +14,12 @@
 
 /* QCP_INSERT_BEGIN:shard09-P050-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P050-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (LeftProfilePrefix : list Z -> list Z -> Prop)
       (RightProfileSuffix : list Z -> list Z -> Prop)
       (PrefixCosts : list Z -> list Z -> list Z -> Prop)
@@ -27,7 +27,7 @@
       (BestPeakPrefix : list Z -> list Z -> list Z -> list Z -> list Z -> Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (PartialPrefixCosts : list Z -> list Z -> list Z -> Prop)
       (PartialSuffixCosts : list Z -> list Z -> list Z -> Prop)
 */

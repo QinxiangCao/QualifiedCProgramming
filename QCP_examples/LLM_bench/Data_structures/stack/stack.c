@@ -1,6 +1,6 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.Data_structures.stack.stack_lib */
-/*@ Extern Coq (sll :: *) */
-/*@ Extern Coq
+/*@ Extern (sll :: *) */
+/*@ Extern
       (stack_capacity : Z)
       (sll_empty : sll)
       (sll_cons : Z -> sll -> sll)

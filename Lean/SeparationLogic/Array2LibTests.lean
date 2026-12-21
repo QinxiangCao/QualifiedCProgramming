@@ -41,11 +41,7 @@ elab_rules : command
       let allowedAxioms := #[
         ``propext,
         ``Classical.choice,
-        ``Quot.sound,
-        ``SimpleC.SL.CNotation.sizeof_struct_type,
-        ``SimpleC.SL.CNotation.sizeof_union_type,
-        ``SimpleC.SL.CNotation.sizeof_enum_type,
-        ``SimpleC.SL.CNotation.sizeof_alias_type]
+        ``Quot.sound]
       for name in names do
         for axiomName in (← collectAxioms name) do
           unless allowedAxioms.contains axiomName do
@@ -55,6 +51,7 @@ elab_rules : command
 #check Array2LibSig
 #check Array2LibSig.canonical
 #check Array2Facade
+#check BoolArray2
 #check CharArray2
 #check UCharArray2
 #check ShortArray2
@@ -75,12 +72,12 @@ elab_rules : command
 
 #check Array2Facade.A
 #check Array2Facade.sizeA
-#check Array2Facade.storeA
-#check Array2Facade.undefstoreA
+#check Array2Facade.cell
+#check Array2Facade.undef_cell
 #check Array2Facade.row_addr
-#check Array2Facade.row_store
-#check Array2Facade.mixed_row_store
-#check Array2Facade.undef_row_store
+#check Array2Facade.row_at
+#check Array2Facade.mixed_row_at
+#check Array2Facade.undef_row_at
 #check Array2Facade.full
 #check Array2Facade.missing_i
 #check Array2Facade.mixed_full
@@ -93,8 +90,8 @@ elab_rules : command
 #check Array2Facade.mixed_missing_i_Zlength
 #check Array2Facade.full_valid
 #check Array2Facade.mixed_full_valid
-#check Array2Facade.row_store_to_undef_row_store
-#check Array2Facade.mixed_row_store_to_undef_row_store
+#check Array2Facade.row_at_to_undef_row_at
+#check Array2Facade.mixed_row_at_to_undef_row_at
 #check Array2Facade.full_split_to_missing_i
 #check Array2Facade.missing_i_merge_to_full
 #check Array2Facade.mixed_full_split_to_mixed_missing_i
@@ -104,13 +101,13 @@ elab_rules : command
 #check Array2Facade.mixed_full_to_undef_full
 #check Array2Facade.undef_full_valid
 
--- The manifest freezes the module counterpart, all 17 concrete instances, and all
--- all facade projections and methods. Its whitelist contains only Lean foundations and source
--- CNotation size assumptions already recorded in the migration log.
+-- The manifest freezes the module counterpart, all 18 concrete instances, and
+-- facade projections and methods. Only the three standard Lean foundations are allowed.
 #check_array2_facade_contract [
   Array2LibSig,
   Array2LibSig.canonical,
   Array2Facade,
+  BoolArray2,
   CharArray2,
   UCharArray2,
   ShortArray2,
@@ -130,12 +127,12 @@ elab_rules : command
   PtrArray2,
   Array2Facade.A,
   Array2Facade.sizeA,
-  Array2Facade.storeA,
-  Array2Facade.undefstoreA,
+  Array2Facade.cell,
+  Array2Facade.undef_cell,
   Array2Facade.row_addr,
-  Array2Facade.row_store,
-  Array2Facade.mixed_row_store,
-  Array2Facade.undef_row_store,
+  Array2Facade.row_at,
+  Array2Facade.mixed_row_at,
+  Array2Facade.undef_row_at,
   Array2Facade.full,
   Array2Facade.missing_i,
   Array2Facade.mixed_full,
@@ -148,8 +145,8 @@ elab_rules : command
   Array2Facade.mixed_missing_i_Zlength,
   Array2Facade.full_valid,
   Array2Facade.mixed_full_valid,
-  Array2Facade.row_store_to_undef_row_store,
-  Array2Facade.mixed_row_store_to_undef_row_store,
+  Array2Facade.row_at_to_undef_row_at,
+  Array2Facade.mixed_row_at_to_undef_row_at,
   Array2Facade.full_split_to_missing_i,
   Array2Facade.missing_i_merge_to_full,
   Array2Facade.mixed_full_split_to_mixed_missing_i,
@@ -158,13 +155,17 @@ elab_rules : command
   Array2Facade.full_to_undef_full,
   Array2Facade.mixed_full_to_undef_full,
   Array2Facade.undef_full_valid
-] => 17416283619110893990
+] => 7447249295930673910
 
 section
 
 variable {CRules : SeparationLogicSig}
 variable {DePredSig : DerivedPredSigCompat.Sig CRules}
 variable {SLibSig : StoreLibSigCompat CRules DePredSig}
+
+example : (BoolArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
+example : (BoolArray2 Arch32 BigEndian CRules DePredSig SLibSig).elementCell =
+    SimpleC.SL.ArrayLib.ArrayLibSig.StoreBoolAsElement Arch32 BigEndian CRules DePredSig SLibSig := rfl
 
 example : (CharArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
 example : (UCharArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
@@ -195,6 +196,12 @@ example : (PtrArray2 Arch32 BigEndian CRules DePredSig SLibSig).A = Int := rfl
 #check (ShortArray2 Arch32 BigEndian CRules DePredSig SLibSig).missing_i
 #check (UShortArray2 Arch32 BigEndian CRules DePredSig SLibSig).undef_full
 #check (IntArray2 Arch32 BigEndian CRules DePredSig SLibSig).full_split_to_missing_i
+#check (IntArray2 Arch32 BigEndian CRules DePredSig SLibSig).row_at_shift
+#check (IntArray2 Arch32 BigEndian CRules DePredSig SLibSig).undef_row_at_shift
+#check (IntArray2 Arch32 BigEndian CRules DePredSig SLibSig).undef_full_to_mixed_full
+#check (IntArray2 Arch32 BigEndian CRules DePredSig SLibSig).mixed_full_to_full
+#check (IntArray2 Arch32 BigEndian CRules DePredSig SLibSig).full_flatten
+#check (IntArray2 Arch32 BigEndian CRules DePredSig SLibSig).full_unflatten
 #check (UIntArray2 Arch32 BigEndian CRules DePredSig SLibSig).missing_i_merge_to_full
 #check (Int64Array2 Arch32 BigEndian CRules DePredSig SLibSig).full_to_undef_full
 #check (UInt64Array2 Arch32 BigEndian CRules DePredSig SLibSig).mixed_full_to_undef_full

@@ -6,14 +6,15 @@ set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.integer_divide.integer_divide_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open integer_divide_goal integer_divide_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 theorem proof_of_divide_entail_wit_1 : divide_entail_wit_1 := by
   unfold divide_entail_wit_1
@@ -23,8 +24,7 @@ theorem proof_of_divide_entail_wit_1 : divide_entail_wit_1 := by
   split_pure_spatial
   · sep_apply (intArray.undef_full_split_to_undef_seg p 1 original (by omega))
     simp only [Int.add_zero]
-    sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-      (intArray.seg_empty p 1 1)).2)
+    sep_apply_right (intArray.seg_empty p 1 1).2
     split_pure_spatial
     · cancel
     · dump_pre_spatial

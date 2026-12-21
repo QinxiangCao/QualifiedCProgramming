@@ -43,7 +43,7 @@ static i64 c3(i64 x)
     return x < 3 ? 0 : x * (x - 1) * (x - 2) / 6;
 }
 /* QCP_INSERT_BEGIN:P088_1725E_electrical_efficiency.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Pre : list Z -> list (Z * Z) -> Prop)

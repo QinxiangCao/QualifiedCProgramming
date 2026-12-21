@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.stdlib.glibc.strlen_word_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 example : SimpleC.stdlib.glibc.strlen_word_goal.sl_load_word_return_wit_1_split_goal_spatial := by
   sorry
 

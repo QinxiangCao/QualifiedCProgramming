@@ -19,6 +19,8 @@ Local Open Scope sac.
 
 Require Import SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_proof_manual1.
 
+#[local] Existing Instance Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv.
+
 Lemma proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_1 : dijkstra_linked_forward_star_index_queue_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -40,10 +42,13 @@ Proof.
       change 100000 with heap_capacity.
       replace (&("queue_key") + 0 * sizeof(INT)) with (&("queue_key")) by lia.
       replace (&("queue_data") + 0 * sizeof(INT)) with (&("queue_data")) by lia.
-      rewrite (IntArray.undef_full_to_undef_seg (&("queue_key")) heap_capacity).
-      rewrite (IntArray.undef_full_to_undef_seg (&("queue_data")) heap_capacity).
-      rewrite (undef_seg_to_heap_tail (&("queue_key")) 0 ltac:(unfold heap_capacity; lia)).
-      rewrite (undef_seg_to_heap_tail (&("queue_data")) 0 ltac:(unfold heap_capacity; lia)).
+      pose proof (undef_seg_to_heap_tail (&("queue_key")) 0 ltac:(unfold heap_capacity; lia)) as Hkey.
+      pose proof (undef_seg_to_heap_tail (&("queue_data")) 0 ltac:(unfold heap_capacity; lia)) as Hdata.
+      remember heap_capacity as capacity eqn:Hcapacity in *.
+      sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("queue_key")) capacity).
+      sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("queue_data")) capacity).
+      sep_apply_l_atomic Hkey.
+      sep_apply_l_atomic Hdata.
       cancel.
     + split_pures; dump_pre_spatial.
       unfold heap_representation, heap_relation, heap_ordered,

@@ -1,7 +1,15 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import IntPtrArray2D_c_program.
 From SimpleC.EE.QCP_demos_LLM Require Import IntPtrArray2D_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.QCP_demos_LLM Require Import IntPtrArray2D_c_program_spec.
+Import IntPtrArray2D_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_max_fill_safety_wit_1 : max_fill_safety_wit_1.
 Proof. Admitted.

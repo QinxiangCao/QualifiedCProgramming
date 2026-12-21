@@ -1,7 +1,18 @@
-From SimpleC.Verification Require Import VCPrelude.
-From AUXLib Require Import Idents.
-From SimpleC.EE.test_code_verify Require Import copy_matrix_gmp_goal.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Strings.String.
+Require Import Coq.Strings.Ascii.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Coq.Sorting.Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
+Require Import SetsClass.SetsClass. Import SetsNotation.
+From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.EE.test_code_verify Require Import copy_matrix_gmp_c_program copy_matrix_gmp_goal.
 From SimpleC.EE.test_code_verify Require Import copy_matrix_gmp_proof_auto.
+Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
 Local Open Scope string_scope.
@@ -15,13 +26,12 @@ Lemma proof_of_copy_matrix_gmp_entail_wit_1_split_goal_spatial : copy_matrix_gmp
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   subst.
-  change (sizeof_front_end_type (FET_alias "__mpz_struct")) with mpz_sizeof.
-  rewrite mpz_sizeof_eq_12 in *.
+  rewrite sizeof_struct___mpz_struct_464, mpz_sizeof_eq_12 in *.
   rewrite unsigned_last_nbits_eq by nia.
   rewrite Z.quot_mul by lia.
-  replace (sublist 0 0 l) with (@nil Z) by reflexivity. simpl store_array_rec.
+  replace (sublist 0 0 l) with (@nil Z) by reflexivity.
   cancel.
-  split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
+  apply (indexed_seg_empty_intro (mpz_store retval) 0).
 Qed.
 
 Lemma proof_of_copy_matrix_gmp_entail_wit_1 : copy_matrix_gmp_entail_wit_1.
@@ -40,7 +50,8 @@ Proof.
   Intros_p Hlen.
   rewrite (sublist_split 0 (i+1) i l) by lia.
   rewrite (sublist_single 0 i l) by lia.
-  change (store_Z (destination + i * sizeof_front_end_type (FET_alias "__mpz_struct")) (Znth i l 0)) with (mpz_store destination i (Znth i l 0)).
+  change (store_Z (destination + i * sizeof(struct "__mpz_struct")) (Znth i l 0)) with
+    (mpz_store destination i (Znth i l 0)).
   sep_apply_l_atomic (array_snoc__array_initialization destination 0 i (sublist 0 i l) (Znth i l 0)).
   split_pure_spatial.
   - cancel.
@@ -55,11 +66,11 @@ Proof.
   prop_apply_p (mpz_array_Zlength s (r * c) l).
   Intros_p Hlen.
   rewrite sublist_self by lia.
-  unfold mpz_raw_range.
-  rewrite Z.sub_diag. simpl store_undef_array_rec.
-  Intros.
-  unfold mpz_array, MpzArray.full, store_array.
-  cancel.
+  sep_apply_l_atomic (raw_empty__initialization destination (r * c)).
+  change (store_array_rec mpz_store destination 0 (r * c) l) with
+    (mpz_array destination (r * c) l).
+  cancel (mpz_array s (r * c) l).
+  cancel (mpz_array destination (r * c) l). cancel.
 Qed.
 
 Lemma proof_of_copy_matrix_gmp_return_wit_1 : copy_matrix_gmp_return_wit_1.
@@ -78,10 +89,8 @@ Proof.
   Intros_p Hlen.
   assert (l = nil) by (apply Zlength_nil_inv; exact Hlen).
   subst l.
-  unfold mpz_array, MpzArray.full, store_array.
-  simpl store_array_rec.
-  Intros.
-  split_pure_spatial; [cancel | split_pures; dump_pre_spatial; reflexivity].
+  cancel (mpz_array s 0 nil).
+  apply (indexed_seg_empty_intro (mpz_store 0) 0).
 Qed.
 
 Lemma proof_of_copy_matrix_gmp_return_wit_2 : copy_matrix_gmp_return_wit_2.
@@ -99,10 +108,8 @@ Proof.
   Intros_p Hlen.
   assert (l = nil) by (apply Zlength_nil_inv; exact Hlen).
   subst l.
-  unfold mpz_array, MpzArray.full, store_array.
-  simpl store_array_rec.
-  Intros.
-  split_pure_spatial; [cancel | split_pures; dump_pre_spatial; reflexivity].
+  cancel (mpz_array s 0 nil).
+  apply (indexed_seg_empty_intro (mpz_store 0) 0).
 Qed.
 
 Lemma proof_of_copy_matrix_gmp_return_wit_3 : copy_matrix_gmp_return_wit_3.
@@ -115,8 +122,7 @@ Lemma proof_of_copy_matrix_gmp_partial_solve_wit_1_pure_split_goal_1 : copy_matr
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   dump_pre_spatial.
-  change (sizeof_front_end_type (FET_alias "__mpz_struct")) with mpz_sizeof.
-  rewrite mpz_sizeof_eq_12 in *.
+  rewrite sizeof_struct___mpz_struct_464, mpz_sizeof_eq_12 in *.
   rewrite unsigned_last_nbits_eq by nia.
   nia.
 Qed.
@@ -125,8 +131,7 @@ Lemma proof_of_copy_matrix_gmp_partial_solve_wit_1_pure_split_goal_2 : copy_matr
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   dump_pre_spatial.
-  change (sizeof_front_end_type (FET_alias "__mpz_struct")) with mpz_sizeof.
-  rewrite mpz_sizeof_eq_12 in *.
+  rewrite sizeof_struct___mpz_struct_464, mpz_sizeof_eq_12 in *.
   rewrite unsigned_last_nbits_eq by nia.
   subst; assumption.
 Qed.
@@ -135,8 +140,7 @@ Lemma proof_of_copy_matrix_gmp_partial_solve_wit_1_pure_split_goal_3 : copy_matr
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   dump_pre_spatial.
-  change (sizeof_front_end_type (FET_alias "__mpz_struct")) with mpz_sizeof.
-  rewrite mpz_sizeof_eq_12 in *.
+  rewrite sizeof_struct___mpz_struct_464, mpz_sizeof_eq_12 in *.
   rewrite unsigned_last_nbits_eq by nia.
   apply Z.rem_mul; lia.
 Qed.
@@ -152,13 +156,14 @@ Qed.
 Lemma proof_of_copy_matrix_gmp_which_implies_wit_1 : copy_matrix_gmp_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  unfold mpz_raw_range.
-  replace (count-i) with (Z.succ (count-(i+1))) by lia.
-  rewrite Z2Nat.inj_succ by lia.
-  simpl store_undef_array_rec.
-  unfold mpz_raw_header, mpz_sizeof.
-  cancel.
-  sepcon_assoc_change.
+  sep_apply_l_atomic (raw_head__initialization destination i count ltac:(lia)).
+  cancel (mpz_raw_range destination (i + 1) count).
+  set (cell := destination + i * sizeof(struct "__mpz_struct")).
+  change (mpz_raw_header destination i) with
+    (&(cell # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |->_ **
+     &(cell # struct "__mpz_struct" ->ₛ "_mp_size") # Int |->_ **
+     &(cell # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |->_).
+  cancel (&(cell # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |->_).
   cancel.
 Qed.
 

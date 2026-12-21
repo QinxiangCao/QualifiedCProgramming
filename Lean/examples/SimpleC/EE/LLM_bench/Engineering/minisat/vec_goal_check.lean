@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal_check
 open SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto
 open SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Engineering.minisat.vec_goal.VC_Correct (programVariables := programVariables) where
   proof_of_veci_new_safety_wit_1 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_new_safety_wit_1
   proof_of_veci_new_safety_wit_2 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_new_safety_wit_2
   proof_of_veci_new_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Engineering.minisat.vec_proof_auto.proof_of_veci_new_partial_solve_wit_1

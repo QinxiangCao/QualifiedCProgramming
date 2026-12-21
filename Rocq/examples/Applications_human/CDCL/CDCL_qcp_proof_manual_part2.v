@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_proof_auto.
@@ -332,7 +333,12 @@ Proof.
   cdcl_entailer.
   unfold decision_update.
   cdcl_entailer.
-  unfold IntArray.full, IntArray.seg, store_array; simpl; cdcl_entailer.
+  all: try (change (IntArray.full states live (snap_states snap))
+      with (IntArray.seg states 0 live (snap_states snap));
+    change (IntArray.full true_counts live (snap_true_counts snap))
+      with (IntArray.seg true_counts 0 live (snap_true_counts snap));
+    change (IntArray.full unassigned live (snap_unassigned snap))
+      with (IntArray.seg unassigned 0 live (snap_unassigned snap)); cancel).
   all: (try (intros m Hemp; change True; exact I));
     (cdcl_entailer).
 Qed.
@@ -354,7 +360,6 @@ Proof.
     Exists v_data cl_data.
     unfold sat_header_rep, var_header_rep, clause_header_rep,
       clause_summaries_explicit_rep, installed_row_focus_rep.
-    unfold StorePtrAsElement.storeA.
     change (IntPtrArray2.ElemArray.full row_ptr
       (Zlength (Znth j (snap_rows snap) nil))
       (Znth j (snap_rows snap) nil)) with
@@ -362,7 +367,7 @@ Proof.
         (Zlength (Znth j (snap_rows snap) nil))
         (Znth j (snap_rows snap) nil)).
     split_pure_spatial.
-    1: (sepcon_right_assoc; cancel).
+    1: { cancel ((row_table + j * sizeof(PTR)) # Ptr |-> row_ptr). cancel. }
     split_pures; dump_pre_spatial; try assumption; try lia.
     unfold coherent_snapshot, snapshot_cells_wf in Hcoh.
     destruct Hcoh as [_ [_ [_ [Hcells _]]]].
@@ -881,6 +886,8 @@ Proof.
       cdcl_entailer.
       (* The folded invariant spells the clause summaries `full p live`; the
          exit's [solver_state] spells the same assertion `seg p 0 live`. *)
-      unfold IntArray.full, IntArray.seg, store_array.
-      cdcl_entailer.
+      sep_apply_l_atomic (IntArray.full_to_seg unassigned live cur_unassigned).
+      sep_apply_l_atomic (IntArray.full_to_seg true_counts live cur_true).
+      sep_apply_l_atomic (IntArray.full_to_seg states live cur_states).
+      cancel.
 Qed.

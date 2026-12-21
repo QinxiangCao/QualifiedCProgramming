@@ -83,11 +83,13 @@ Proof.
     rewrite IntArray.full_unfold.
     repeat rewrite IntArray.seg_unfold.
     rewrite IntArray.seg_empty.
-    simpl.
-    cancel.
+    rewrite ?Z.mul_0_l, ?Z.add_0_r.
+    LLM_pre_process ltac:(lia || int_auto).
     split_pure_spatial.
-    + cancel emp.
-    + dump_pre_spatial; lia.
+    + change (1 + 1 + 1) with 3.
+      change (1 + 1) with 2.
+      cancel.
+    + dump_pre_spatial. lia.
   - split_pures; dump_pre_spatial.
     + lia.
     + eapply completes_square_diagonal__final_results; eauto; congruence.
@@ -102,10 +104,11 @@ Proof.
     rewrite IntArray.full_unfold.
     repeat rewrite IntArray.seg_unfold.
     rewrite IntArray.seg_empty.
-    simpl.
-    cancel.
+    rewrite ?Z.mul_0_l, ?Z.add_0_r.
     split_pure_spatial.
-    + cancel emp.
+    + change (1 + 1 + 1) with 3.
+      change (1 + 1) with 2.
+      cancel.
     + dump_pre_spatial; lia.
   - split_pures; dump_pre_spatial.
     + lia.
@@ -121,10 +124,11 @@ Proof.
     rewrite IntArray.full_unfold.
     repeat rewrite IntArray.seg_unfold.
     rewrite IntArray.seg_empty.
-    simpl.
-    cancel.
+    rewrite ?Z.mul_0_l, ?Z.add_0_r.
     split_pure_spatial.
-    + cancel emp.
+    + change (1 + 1 + 1) with 3.
+      change (1 + 1) with 2.
+      cancel.
     + dump_pre_spatial; lia.
   - split_pures; dump_pre_spatial.
     + lia.

@@ -237,13 +237,13 @@ theorem valid_store_finite_long_double
 
 theorem valid_store_ptr (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_ptr CRules x v)
-      (CRules.coq_prop (valid_object Arch x (DerivedPredSig.sizeof_front_end_type Arch FET_ptr) Arch.ptr_align ∧ valid_ptr_value v)) := by
+      (CRules.coq_prop (valid_object Arch x (Arch.ptr_size_Z) Arch.ptr_align ∧ valid_ptr_value v)) := by
   intro _ h
   exact h.1
 
 theorem valid_undef_store_ptr (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_ptr CRules x)
-      (CRules.coq_prop (valid_object Arch x (DerivedPredSig.sizeof_front_end_type Arch FET_ptr) Arch.ptr_align)) := by
+      (CRules.coq_prop (valid_object Arch x (Arch.ptr_size_Z) Arch.ptr_align)) := by
   intro _ h
   exact h.1
 
@@ -488,7 +488,7 @@ theorem store_double_align4
     (undef_store_double_align4 CRules x)
 
 theorem undef_store_ptr_align4 (CRules : SeparationLogicSig) (x : Int)
-    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 4) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
+    (hsize : Arch.ptr_size_Z = 4) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (undef_store_ptr CRules x) (store_align4_n CRules 1) := by
   intro state h
   simp only [DerivedPredSig.undef_store_ptr, hsize] at h
@@ -496,7 +496,7 @@ theorem undef_store_ptr_align4 (CRules : SeparationLogicSig) (x : Int)
   exact ⟨⟨h.1.1, Arch.aligned_weaken 4 Arch.ptr_align x (by decide) Arch.ptr_align_pos hdiv h.1.2⟩, h.2⟩
 
 theorem store_ptr_align4 (CRules : SeparationLogicSig) (x v : Int)
-    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 4) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
+    (hsize : Arch.ptr_size_Z = 4) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (store_ptr CRules x v) (store_align4_n CRules 1) := by
   intro state h
   exact undef_store_ptr_align4 CRules x hsize hdiv state
@@ -988,6 +988,36 @@ theorem store_align_merge (CRules : SeparationLogicSig) (n m : Int) :
       _ = n + m := congrArg (fun b : Int => n + b) hlen2
   · exact hmerged.1
 
+-- Empty storage accounts for zero bytes. This is the shared version of the
+-- empty-list construction used by Coq's generated padding proofs.
+theorem emp_to_store_align_zero (CRules : SeparationLogicSig) :
+    CRules.derivable1 CRules.emp (store_align_n CRules 0) := by
+  intro state hEmp
+  exact ⟨[], ⟨rfl, interval_list_nil⟩, hEmp⟩
+
+-- Coq StoreAux.store_align_chunks: even an empty tail retains the head chunk.
+noncomputable def store_align_chunks (CRules : SeparationLogicSig)
+    (head : Int) : List Int → CRules.expr
+  | [] => store_align_n CRules head
+  | n :: tail => CRules.sepcon (store_align_n CRules head)
+      (store_align_chunks CRules n tail)
+
+def store_align_chunks_size (head : Int) : List Int → Int
+  | [] => head
+  | n :: tail => head + store_align_chunks_size n tail
+
+theorem store_align_chunks_merge (CRules : SeparationLogicSig)
+    (head : Int) (tail : List Int) :
+    CRules.derivable1 (store_align_chunks (Arch := Arch) CRules head tail)
+      (store_align_n CRules (store_align_chunks_size head tail)) := by
+  induction tail generalizing head with
+  | nil => exact CRules.toContext.derivable1_refl _
+  | cons n tail ih =>
+      exact CRules.toContext.derivable1_trans _ _ _
+        (CRules.toContext.derivable1_sepcon_mono _ _ _ _
+          (CRules.toContext.derivable1_refl _) (ih n))
+        (store_align_merge CRules head (store_align_chunks_size n tail))
+
 theorem store_bytes_noninit_align (CRules : SeparationLogicSig)
     (n : Nat) (x : Int) (hlo : 0 <= x)
     (hhi : x + Int.ofNat n - 1 <= Arch.addr_max_unsigned) :
@@ -1171,20 +1201,20 @@ theorem store_finite_long_double_align
   exact store_long_double_align CRules x v state h.2
 
 theorem undef_store_ptr_undef_store_uint64 (CRules : SeparationLogicSig) (x : Int)
-    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 8) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
+    (hsize : Arch.ptr_size_Z = 8) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (undef_store_ptr CRules x) (undef_store_uint64 CRules x) := by
   intro state h
   simp only [DerivedPredSig.undef_store_ptr, hsize] at h
   exact ⟨⟨h.1.1, Arch.aligned_weaken 4 Arch.ptr_align x (by decide) Arch.ptr_align_pos hdiv h.1.2⟩, h.2⟩
 
 theorem undef_store_ptr_undef_store_int64 (CRules : SeparationLogicSig) (x : Int)
-    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 8) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
+    (hsize : Arch.ptr_size_Z = 8) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (undef_store_ptr CRules x) (undef_store_int64 CRules x) :=
   undef_store_ptr_undef_store_uint64 CRules x hsize hdiv
 
 theorem undef_store_ptr_align (CRules : SeparationLogicSig) (x : Int) :
     CRules.derivable1 (undef_store_ptr CRules x)
-      (store_align_n CRules (DerivedPredSig.sizeof_front_end_type Arch FET_ptr)) := by
+      (store_align_n CRules (Arch.ptr_size_Z)) := by
   intro state h
   change valid_object Arch x (Int.ofNat Arch.ptr_size) Arch.ptr_align ∧
     undef_store_bytes CRules x Arch.ptr_size state at h
@@ -1192,27 +1222,27 @@ theorem undef_store_ptr_align (CRules : SeparationLogicSig) (x : Int) :
 
 theorem store_ptr_align (CRules : SeparationLogicSig) (x v : Int) :
     CRules.derivable1 (store_ptr CRules x v)
-      (store_align_n CRules (DerivedPredSig.sizeof_front_end_type Arch FET_ptr)) :=
+      (store_align_n CRules (Arch.ptr_size_Z)) :=
   CRules.toContext.derivable1_trans _ _ _ (store_ptr_undef_store_ptr CRules x v) (undef_store_ptr_align CRules x)
 
 theorem store_ptr_store_uint (CRules : SeparationLogicSig) (x v : Int)
-    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 4) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
+    (hsize : Arch.ptr_size_Z = 4) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (store_ptr CRules x v) (store_uint CRules x v) := by
   intro state h
   simp only [DerivedPredSig.store_ptr, hsize] at h
   have hrange := Arch.valid_ptr_value_range v h.1.2
-  change 0 ≤ v ∧ v < Z.pow 2 (8 * DerivedPredSig.sizeof_front_end_type Arch FET_ptr) at hrange
+  change 0 ≤ v ∧ v < Z.pow 2 (8 * Arch.ptr_size_Z) at hrange
   rw [hsize] at hrange
   exact ⟨⟨⟨h.1.1.1, Arch.aligned_weaken 4 Arch.ptr_align x (by decide) Arch.ptr_align_pos hdiv h.1.1.2⟩,
     hrange⟩, h.2⟩
 
 theorem store_ptr_store_uint64 (CRules : SeparationLogicSig) (x v : Int)
-    (hsize : DerivedPredSig.sizeof_front_end_type Arch FET_ptr = 8) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
+    (hsize : Arch.ptr_size_Z = 8) (hdiv : (4 : Int) ∣ Arch.ptr_align) :
     CRules.derivable1 (store_ptr CRules x v) (store_uint64 CRules x v) := by
   intro state h
   simp only [DerivedPredSig.store_ptr, hsize] at h
   have hrange := Arch.valid_ptr_value_range v h.1.2
-  change 0 ≤ v ∧ v < Z.pow 2 (8 * DerivedPredSig.sizeof_front_end_type Arch FET_ptr) at hrange
+  change 0 ≤ v ∧ v < Z.pow 2 (8 * Arch.ptr_size_Z) at hrange
   rw [hsize] at hrange
   exact ⟨⟨⟨h.1.1.1, Arch.aligned_weaken 4 Arch.ptr_align x (by decide) Arch.ptr_align_pos hdiv h.1.1.2⟩,
     hrange⟩, h.2⟩

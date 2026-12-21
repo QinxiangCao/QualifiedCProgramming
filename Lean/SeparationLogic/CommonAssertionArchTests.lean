@@ -268,6 +268,47 @@ example (x : Int) (Q : Int -> TestRules.expr)
 
 end Arch64Little
 
+-- Generic architectures are not restricted to the two common machine widths.
+-- Optimized 4/8-byte stores and other widths have one byte-level semantics.
+def Arch128 : CArchSig :=
+  { Arch64 with
+    ptr_size := 16
+    ptr_size_pos := by decide
+    addr_max_unsigned_fits_ptr := by
+      change (18446744073709551615 : Int) < 2 ^ (128 : Nat)
+      norm_num }
+
+-- The generic signature also admits sub-word pointers and byte alignment,
+-- exactly as the Rocq architecture interface does.
+def Arch8 : CArchSig where
+  ptr_size := 1
+  ptr_align := 1
+  addr_max_unsigned := 255
+  ptr_size_pos := by decide
+  ptr_align_power_two := ⟨0, rfl⟩
+  addr_max_unsigned_nonneg := by decide
+  addr_max_unsigned_fits_ptr := by decide
+
+example (Endian : CEndianSig) (R : SeparationLogicSig) (x value : Int) :
+    store_ptr Arch8 Endian R x value =
+      R.andp (R.coq_prop (isvalidptr Arch8 x ∧ valid_ptr_value Arch8 value))
+        (store_bytes_Z Endian R x 1 value) :=
+  store_ptr_bytes_Z Arch8 Endian R x value
+
+example (Endian : CEndianSig) (R : SeparationLogicSig) (x value : Int) :
+    store_ptr Arch128 Endian R x value =
+      R.andp (R.coq_prop (isvalidptr Arch128 x ∧ valid_ptr_value Arch128 value))
+        (store_bytes_Z Endian R x 16 value) :=
+  store_ptr_bytes_Z Arch128 Endian R x value
+
+example (R : SeparationLogicSig) (x : Int) :
+    undef_store_ptr Arch128 R x =
+      R.andp (R.coq_prop (isvalidptr Arch128 x)) (store_bytes_noninit R x 16) :=
+  undef_store_ptr_bytes Arch128 R x
+
+#print axioms store_ptr_bytes_Z
+#print axioms undef_store_ptr_bytes
+
 example (Arch : CArchSig) (h : Arch.ptr_size = 4) :
     DerivedPredSig.ptr_size Arch = 4 := by
   unfold_arch
@@ -345,7 +386,6 @@ example (P Q R S : TestRules.expr) (h : P |-- Q) (hRS : R |-- S) :
     P ** R |-- Q ** S := by
   Goal_apply_finish h
 
-#print axioms DerivedPredSig.ptr_align_power_two
 #print axioms DerivedPredSig.store_ptr
 
 end CommonAssertionArchTests
@@ -384,16 +424,14 @@ example (C : SeparationLogicSig) (P Q R S : C.expr) :
 -- identity while concrete pointer widths can reduce inside that argument.
 example (C : SeparationLogicSig) (x : Int) :
     C.derivable1
-      (undef_store_bytes C x (SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch32
-        SimpleC.SL.CNotation.FET_ptr).toNat)
+      (undef_store_bytes C x Arch32.ptr_size_Z.toNat)
       (store_bytes_noninit C x 4) := by
   letI : SacContext := ⟨C⟩
   cancel
 
 example (C : SeparationLogicSig) (x : Int) :
     C.derivable1 (store_bytes_noninit C x 4)
-      (undef_store_bytes C x (SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch32
-        SimpleC.SL.CNotation.FET_ptr).toNat) := by
+      (undef_store_bytes C x Arch32.ptr_size_Z.toNat) := by
   letI : SacContext := ⟨C⟩
   cancel
 

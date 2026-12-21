@@ -1,205 +1,14 @@
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_lib.
-Local Open Scope sac.
+From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import convex_hull_float_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import pointf_array_strategy_goal.
 From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import pointf_array_strategy_proof.
-
-Module Specs.
-Module convex_hull_float.
-Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32;  * struct "PointF"], i32)%ctype :=
-  fun F =>
-ALL (input: (@list PointF)),
-ALL (hull_init: (@list PointF)),
-HoareFun ([ * struct "PointF"; i32;  * struct "PointF"], i32)%ctype
-  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (((@Zlength PointF) (input)) = n) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (input)) ) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (input)) ) ”
-  &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa input ) /\ ((@In PointF) pb input )) /\ ((@In PointF) pc input )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
-  &&  “ (((@Zlength PointF) (hull_init)) = (2 * n )) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_init)) ) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_init)) ) ”
-  &&  (PointFArray.full pts n input )
-  **  (PointFArray.full hull (2 * n ) hull_init )))
-  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
-  (EX (sorted: (@list PointF))  (hull_all: (@list PointF))  (out: (@list PointF)) ,
-  “ (out = ((@sublist PointF) (0) (retval) (hull_all))) ”
-  &&  “ (((@Zlength PointF) (out)) = retval) ”
-  &&  “ (is_andrew_hull_float input sorted out ) ”
-  &&  (PointFArray.full pts n sorted )
-  **  (PointFArray.full hull (2 * n ) hull_all )))
-  F.
-End convex_hull_float.
-Module andrew_build_from_sorted.
-Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32;  * struct "PointF"], i32)%ctype :=
-  fun F =>
-ALL (sorted: (@list PointF)),
-ALL (hull_init: (@list PointF)),
-HoareFun ([ * struct "PointF"; i32;  * struct "PointF"], i32)%ctype
-  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (((@Zlength PointF) (sorted)) = n) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (sorted)) ) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (sorted)) ) ”
-  &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa sorted ) /\ ((@In PointF) pb sorted )) /\ ((@In PointF) pc sorted )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
-  &&  “ (pointf_xy_sorted sorted ) ”
-  &&  “ (((@Zlength PointF) (hull_init)) = (2 * n )) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_init)) ) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_init)) ) ”
-  &&  (PointFArray.full pts n sorted )
-  **  (PointFArray.full hull (2 * n ) hull_init )))
-  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
-  (EX (pts_out: (@list PointF))  (hull_all: (@list PointF))  (out: (@list PointF)) ,
-  “ (out = ((@sublist PointF) (0) (retval) (hull_all))) ”
-  &&  “ (((@Zlength PointF) (out)) = retval) ”
-  &&  “ (is_andrew_hull_float sorted pts_out out ) ”
-  &&  (PointFArray.full pts n pts_out )
-  **  (PointFArray.full hull (2 * n ) hull_all )))
-  F.
-End andrew_build_from_sorted.
-Module quicksort_xy_points.
-Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list PointF)),
-HoareFun ([ * struct "PointF"; i32; i32; i32], void)%ctype
-  (fun '((_ as pts), ((_ as n), ((_ as left), (_ as right)))) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (0 <= left) ”
-  &&  “ ((-1) <= right) ”
-  &&  “ (right < n) ”
-  &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (l)) ) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (l)) ) ”
-  &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa l ) /\ ((@In PointF) pb l )) /\ ((@In PointF) pc l )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
-  &&  (PointFArray.full pts n l )))
-  (fun '((_ as pts), ((_ as n), ((_ as left), (_ as right)))) (_ : unit) =>
-  (EX (out: (@list PointF)) ,
-  “ (pointf_permutation l out ) ”
-  &&  “ (pointf_same_outside_range l out left right ) ”
-  &&  “ (pointf_xy_sorted_range out left right ) ”
-  &&  (PointFArray.full pts n out )))
-  F.
-End quicksort_xy_points.
-Module partition_xy_points.
-Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (l: (@list PointF)),
-HoareFun ([ * struct "PointF"; i32; i32; i32], i32)%ctype
-  (fun '((_ as pts), ((_ as n), ((_ as low), (_ as high)))) =>
-  (“ (0 <= low) ”
-  &&  “ (low <= high) ”
-  &&  “ (high < n) ”
-  &&  “ (0 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (l)) ) ”
-  &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (l)) ) ”
-  &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa l ) /\ ((@In PointF) pb l )) /\ ((@In PointF) pc l )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
-  &&  (PointFArray.full pts n l )))
-  (fun '((_ as pts), ((_ as n), ((_ as low), (_ as high)))) retval =>
-  (EX (out: (@list PointF)) ,
-  “ (low <= retval) ”
-  &&  “ (retval <= high) ”
-  &&  “ (pointf_permutation l out ) ”
-  &&  “ (pointf_same_outside_range l out low high ) ”
-  &&  “ (pointf_xy_partitioned_at out low high retval ) ”
-  &&  (PointFArray.full pts n out )))
-  F.
-End partition_xy_points.
-Module swap_points.
-Definition default : naive_C_Rules.Spec ([ * struct "PointF"; i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list PointF)),
-HoareFun ([ * struct "PointF"; i32; i32; i32], void)%ctype
-  (fun '((_ as pts), ((_ as n), ((_ as i), (_ as j)))) =>
-  (“ (0 <= i) ”
-  &&  “ (i < n) ”
-  &&  “ (0 <= j) ”
-  &&  “ (j < n) ”
-  &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  (PointFArray.full pts n l )))
-  (fun '((_ as pts), ((_ as n), ((_ as i), (_ as j)))) (_ : unit) =>
-  ((PointFArray.full pts n (pointf_swap (l) (i) (j)) )))
-  F.
-End swap_points.
-Module point_cross.
-Definition default : naive_C_Rules.Spec ([(CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float))], (CT_basic (CT_float)))%ctype :=
-  fun F =>
-HoareFun ([(CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float))], (CT_basic (CT_float)))%ctype
-  (fun '((_ as ax), ((_ as ay), ((_ as bx), ((_ as b_y), ((_ as cx), (_ as cy)))))) =>
-  (“ (fp32_isFinite (pointf_get_x ((pointf_mk (ax) (ay)))) ) ”
-  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (ax) (ay)))) ) ”
-  &&  “ (fp32_isFinite (pointf_get_x ((pointf_mk (bx) (b_y)))) ) ”
-  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (bx) (b_y)))) ) ”
-  &&  “ (fp32_isFinite (pointf_get_x ((pointf_mk (cx) (cy)))) ) ”
-  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (cx) (cy)))) ) ”
-  &&  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((pointf_mk (bx) (b_y))))) ((pointf_get_x ((pointf_mk (ax) (ay)))))) ) ”
-  &&  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((pointf_mk (cx) (cy))))) ((pointf_get_y ((pointf_mk (ax) (ay)))))) ) ”
-  &&  “ (fp32_isFinite (fp32_sub ((pointf_get_y ((pointf_mk (bx) (b_y))))) ((pointf_get_y ((pointf_mk (ax) (ay)))))) ) ”
-  &&  “ (fp32_isFinite (fp32_sub ((pointf_get_x ((pointf_mk (cx) (cy))))) ((pointf_get_x ((pointf_mk (ax) (ay)))))) ) ”
-  &&  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x ((pointf_mk (bx) (b_y))))) ((pointf_get_x ((pointf_mk (ax) (ay))))))) ((fp32_sub ((pointf_get_y ((pointf_mk (cx) (cy))))) ((pointf_get_y ((pointf_mk (ax) (ay)))))))) ) ”
-  &&  “ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y ((pointf_mk (bx) (b_y))))) ((pointf_get_y ((pointf_mk (ax) (ay))))))) ((fp32_sub ((pointf_get_x ((pointf_mk (cx) (cy))))) ((pointf_get_x ((pointf_mk (ax) (ay)))))))) ) ”
-  &&  “ (fp32_isFinite (pointf_cross ((pointf_mk (ax) (ay))) ((pointf_mk (bx) (b_y))) ((pointf_mk (cx) (cy)))) ) ”
-  &&  emp))
-  (fun '((_ as ax), ((_ as ay), ((_ as bx), ((_ as b_y), ((_ as cx), (_ as cy)))))) retval =>
-  (“ (fp32_eq retval (pointf_cross ((pointf_mk (ax) (ay))) ((pointf_mk (bx) (b_y))) ((pointf_mk (cx) (cy))))) ”
-  &&  emp))
-  F.
-End point_cross.
-Module point_cmp_xy.
-Definition default : naive_C_Rules.Spec ([(CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float))], i32)%ctype :=
-  fun F =>
-HoareFun ([(CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float)); (CT_basic (CT_float))], i32)%ctype
-  (fun '((_ as ax), ((_ as ay), ((_ as bx), (_ as b_y)))) =>
-  (“ (fp32_isFinite (pointf_get_x ((pointf_mk (ax) (ay)))) ) ”
-  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (ax) (ay)))) ) ”
-  &&  “ (fp32_isFinite (pointf_get_x ((pointf_mk (bx) (b_y)))) ) ”
-  &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (bx) (b_y)))) ) ”
-  &&  emp))
-  (fun '((_ as ax), ((_ as ay), ((_ as bx), (_ as b_y)))) retval =>
-  (“ (retval = (pointf_cmp_xy ((pointf_mk (ax) (ay))) ((pointf_mk (bx) (b_y))))) ”
-  &&  emp))
-  F.
-End point_cmp_xy.
-End Specs.
-
-Module FnPtrSpec.
-Module convex_hull_float.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "convex_hull_float" ) ) Specs.convex_hull_float.default.
-End convex_hull_float.
-Module andrew_build_from_sorted.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "andrew_build_from_sorted" ) ) Specs.andrew_build_from_sorted.default.
-End andrew_build_from_sorted.
-Module quicksort_xy_points.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quicksort_xy_points" ) ) Specs.quicksort_xy_points.default.
-End quicksort_xy_points.
-Module partition_xy_points.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "partition_xy_points" ) ) Specs.partition_xy_points.default.
-End partition_xy_points.
-Module swap_points.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "swap_points" ) ) Specs.swap_points.default.
-End swap_points.
-Module point_cross.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "point_cross" ) ) Specs.point_cross.default.
-End point_cross.
-Module point_cmp_xy.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "point_cmp_xy" ) ) Specs.point_cmp_xy.default.
-End point_cmp_xy.
-End FnPtrSpec.
+From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import convex_hull_float_c_program_spec.
+Import convex_hull_float_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_lib.
+Local Open Scope sac_scope.
 
 (*----- Function point_cmp_xy -----*)
 
@@ -857,9 +666,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited PointF) (P
   &&  “ (0 <= j) ”
   &&  “ (j < n) ”
   &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i l inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i l inhabitant))))
   **  (PointFArray.missing_i pts i 0 n l )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i l inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i l inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_2 :=
@@ -871,9 +680,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited PointF) (P
   &&  “ (0 <= j) ”
   &&  “ (j < n) ”
   &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i l inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i l inhabitant))))
   **  (PointFArray.missing_i pts i 0 n l )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i l inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i l inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_3 :=
@@ -885,9 +694,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited PointF) (P
   &&  “ (0 <= j) ”
   &&  “ (j < n) ”
   &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j l inhabitant))))
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j l inhabitant))))
   **  (PointFArray.missing_i pts j 0 n l )
-  **  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j l inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j l inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_4 :=
@@ -899,9 +708,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited PointF) (P
   &&  “ (0 <= j) ”
   &&  “ (j < n) ”
   &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |->_)
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |->_)
   **  (PointFArray.missing_i pts i 0 n l )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i l inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i l inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_5 :=
@@ -913,9 +722,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited PointF) (P
   &&  “ (0 <= j) ”
   &&  “ (j < n) ”
   &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant))))
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant))))
   **  (PointFArray.missing_i pts j 0 n ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) )
-  **  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_6 :=
@@ -927,9 +736,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited PointF) (P
   &&  “ (0 <= j) ”
   &&  “ (j < n) ”
   &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |->_)
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |->_)
   **  (PointFArray.missing_i pts i 0 n ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_7 :=
@@ -941,9 +750,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited PointF) (P
   &&  “ (0 <= j) ”
   &&  “ (j < n) ”
   &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |->_)
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |->_)
   **  (PointFArray.missing_i pts j 0 n ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)))) )
-  **  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)))) inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)))) inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_8 :=
@@ -955,9 +764,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited PointF) (P
   &&  “ (0 <= j) ”
   &&  “ (j < n) ”
   &&  “ (((@Zlength PointF) (l)) = n) ”
-  &&  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |->_)
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |->_)
   **  (PointFArray.missing_i pts j 0 n ((@replace_Znth PointF) (j) ((pointf_mk ((pointf_get_x ((Znth i l inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)))) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)))))) )
-  **  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j ((@replace_Znth PointF) (j) ((pointf_mk ((pointf_get_x ((Znth i l inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)))) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)))))) inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j ((@replace_Znth PointF) (j) ((pointf_mk ((pointf_get_x ((Znth i l inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)))) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth i ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))) ((pointf_get_y ((Znth j ((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)) inhabitant)))))) (((@replace_Znth PointF) (i) ((pointf_mk ((pointf_get_x ((Znth j l inhabitant)))) ((pointf_get_y ((Znth i l inhabitant)))))) (l)))))) inhabitant))))
 .
 
 (*----- Function partition_xy_points -----*)
@@ -1476,9 +1285,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z)  `(Inhabited Point
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (l)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (l)) ) ”
   &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa l ) /\ ((@In PointF) pb l )) /\ ((@In PointF) pc l )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
-  &&  ((&(((pts + (high * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth high l inhabitant))))
+  &&  ((&(((RE_const ((pts + (high * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth high l inhabitant))))
   **  (PointFArray.missing_i pts high 0 n l )
-  **  ((&(((pts + (high * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth high l inhabitant))))
+  **  ((&(((RE_const ((pts + (high * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth high l inhabitant))))
 .
 
 Definition partition_xy_points_partial_solve_wit_2 :=
@@ -1494,9 +1303,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z)  `(Inhabited Point
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (l)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (l)) ) ”
   &&  “ forall (pa : PointF), forall (pb : PointF), forall (pc : PointF), (((((@In PointF) pa l ) /\ ((@In PointF) pb l )) /\ ((@In PointF) pc l )) -> (((((((fp32_isFinite (fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa)))) ) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa)))) )) /\ (fp32_isFinite (fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_x (pb))) ((pointf_get_x (pa))))) ((fp32_sub ((pointf_get_y (pc))) ((pointf_get_y (pa)))))) )) /\ (fp32_isFinite (fp32_mul ((fp32_sub ((pointf_get_y (pb))) ((pointf_get_y (pa))))) ((fp32_sub ((pointf_get_x (pc))) ((pointf_get_x (pa)))))) )) /\ (fp32_isFinite (pointf_cross (pa) (pb) (pc)) ))) ”
-  &&  ((&(((pts + (high * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth high l inhabitant))))
+  &&  ((&(((RE_const ((pts + (high * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth high l inhabitant))))
   **  (PointFArray.missing_i pts high 0 n l )
-  **  ((&(((pts + (high * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth high l inhabitant))))
+  **  ((&(((RE_const ((pts + (high * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth high l inhabitant))))
 .
 
 Definition partition_xy_points_partial_solve_wit_3 :=
@@ -1521,9 +1330,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list Point
   &&  “ (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) ) ”
   &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) ) ”
   &&  “ (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j ) ”
-  &&  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j cur inhabitant))))
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j cur inhabitant))))
   **  (PointFArray.missing_i pts j 0 n cur )
-  **  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j cur inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j cur inhabitant))))
 .
 
 Definition partition_xy_points_partial_solve_wit_4 :=
@@ -1548,9 +1357,9 @@ forall (l: (@list PointF)) (pts: Z) (n: Z) (low: Z) (high: Z) (cur: (@list Point
   &&  “ (fp32_isFinite (pointf_get_x ((pointf_mk (pivot_x) (pivot_y)))) ) ”
   &&  “ (fp32_isFinite (pointf_get_y ((pointf_mk (pivot_x) (pivot_y)))) ) ”
   &&  “ (pointf_xy_partition_scan_inv l cur low high (pointf_mk (pivot_x) (pivot_y)) i j ) ”
-  &&  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j cur inhabitant))))
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth j cur inhabitant))))
   **  (PointFArray.missing_i pts j 0 n cur )
-  **  ((&(((pts + (j * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j cur inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth j cur inhabitant))))
 .
 
 Definition partition_xy_points_partial_solve_wit_5_pure :=
@@ -4340,9 +4149,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + ((k - 1 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 1 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 1 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 1 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 1 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 1 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 1 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4367,9 +4176,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 2 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4394,9 +4203,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) hull_all )
 .
 
@@ -4421,9 +4230,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 2 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4448,9 +4257,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + ((k - 1 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 1 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 1 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 1 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 1 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 1 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 1 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4475,9 +4284,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 2 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4502,9 +4311,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) hull_all )
 .
 
@@ -4529,9 +4338,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 2 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4556,9 +4365,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) hull_all )
 .
 
@@ -4583,9 +4392,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |->_)
   **  (PointFArray.missing_i hull k 0 (2 * n ) hull_all )
-  **  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth k hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth k hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4611,9 +4420,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) hull_all )
 .
 
@@ -4639,9 +4448,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |->_)
   **  (PointFArray.missing_i hull k 0 (2 * n ) hull_all )
-  **  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth k hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth k hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4666,9 +4475,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) )
 .
 
@@ -4693,9 +4502,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |->_)
   **  (PointFArray.missing_i hull k 0 (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) )
-  **  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4721,9 +4530,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) )
 .
 
@@ -4749,9 +4558,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (before: (@list PointF
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_x) (hull_all)) ) ”
   &&  “ ((@Forall fp32) fp32_isFinite ((@map PointF fp32) (pointf_get_y) (hull_all)) ) ”
   &&  “ (pointf_lower_pop_inv sorted before ((@sublist PointF) (0) (k) (hull_all)) i k ) ”
-  &&  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |->_)
   **  (PointFArray.missing_i hull k 0 (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) )
-  **  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4784,9 +4593,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + ((k - 1 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 1 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 1 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 1 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 1 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 1 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 1 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4819,9 +4628,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 2 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4854,9 +4663,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) hull_all )
 .
 
@@ -4889,9 +4698,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 2 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4924,9 +4733,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + ((k - 1 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 1 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 1 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 1 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 1 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 1 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 1 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4959,9 +4768,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 2 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -4994,9 +4803,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) hull_all )
 .
 
@@ -5029,9 +4838,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.missing_i hull (k - 2 ) 0 (2 * n ) hull_all )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth (k - 2 ) hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -5064,9 +4873,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) hull_all )
 .
 
@@ -5099,9 +4908,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |->_)
   **  (PointFArray.missing_i hull k 0 (2 * n ) hull_all )
-  **  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth k hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth k hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -5135,9 +4944,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) hull_all )
 .
 
@@ -5171,9 +4980,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |->_)
   **  (PointFArray.missing_i hull k 0 (2 * n ) hull_all )
-  **  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth k hull_all inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth k hull_all inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -5206,9 +5015,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) )
 .
 
@@ -5241,9 +5050,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |->_)
   **  (PointFArray.missing_i hull k 0 (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) )
-  **  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 
@@ -5277,9 +5086,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |-> (pointf_get_y ((Znth i sorted inhabitant))))
   **  (PointFArray.missing_i pts i 0 n sorted )
-  **  ((&(((pts + (i * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth i sorted inhabitant))))
   **  (PointFArray.full hull (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) )
 .
 
@@ -5313,9 +5122,9 @@ forall (sorted: (@list PointF)) (pts: Z) (n: Z) (hull: Z) (lower: (@list PointF)
   &&  “ (((@Zlength PointF) (before)) <= (lower_n + (n - (i + 1 ) ) )) ”
   &&  “ ((1 <= (i + 1 )) -> (((@Zlength PointF) (before)) < (2 * n ))) ”
   &&  “ (((i + 1 ) <= 0) -> (lower_n < ((@Zlength PointF) (before)))) ”
-  &&  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "y")) # Float  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "y")) # Float  |->_)
   **  (PointFArray.missing_i hull k 0 (2 * n ) ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) )
-  **  ((&(((hull + (k * sizeof( "PointF" ))))  # "PointF" ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "PointF" )))) (FET_struct "PointF"))) ->ₛ "x")) # Float  |-> (pointf_get_x ((Znth k ((@replace_Znth PointF) (k) ((pointf_mk ((pointf_get_x ((Znth i sorted inhabitant)))) ((pointf_get_y ((Znth k hull_all inhabitant)))))) (hull_all)) inhabitant))))
   **  (PointFArray.full pts n sorted )
 .
 

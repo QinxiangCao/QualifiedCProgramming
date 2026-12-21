@@ -20,6 +20,8 @@ open scoped SimpleC.SL.SAC
 local instance sll_split_while_proof_manualSacContext : SacContext :=
   ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 theorem proof_of_split_while_entail_wit_2_2 :
     split_while_entail_wit_2_2 := by
   pre_process

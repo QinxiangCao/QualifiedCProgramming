@@ -1,16 +1,18 @@
 theory strlen_goal
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_string.Stdlib_StringLib" "Strategy_string.string_strategy_goal"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_string.Stdlib_StringLib" "Strategy_string.string_strategy_goal" "strlen_c_program"
 begin
 
 named_theorems strlen_goal_vc_proofs "Primary VC proofs"
 
-locale strlen_goal_Operations = QCP32BE_Operations 
+locale strlen_goal_Operations = QCP32BE_Operations  + CEnv strlen_c_program.ProgramCEnv
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> strlen_c_program.ProgramCEnv"
 
 local_setup \<open>Printer_External_Syntax.bind [("store_string", "(Stdlib_StringLib.store_string CharArray.full)"), ("valid_string", "Stdlib_StringLib.valid_string")]\<close>
 
@@ -19,8 +21,8 @@ abbreviation strlen_safety_wit_1 :: "bool" where
     (\<forall> (str::(int list)) (s::int).
       ((valid_string str) \<longrightarrow>
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''s'') # PTR |-> s)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
   ** (store_string s str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -32,8 +34,8 @@ abbreviation strlen_safety_wit_2 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= 0))) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
   ** (store_string s str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -46,8 +48,8 @@ abbreviation strlen_safety_wit_3 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= 0))) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
   ** (store_string s str)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -60,8 +62,8 @@ abbreviation strlen_safety_wit_4 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= 0))) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
   ** (store_string s str)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -81,7 +83,7 @@ abbreviation strlen_entail_wit_1 :: "bool" where
 (\<forall> (str::(int list)).
       ((valid_string str) \<longrightarrow>
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id560::int. (((0 <= k_id560) & (k_id560 < 0)) \<longrightarrow> ((Znth k_id560 str (0::int) :: int) ~= 0)))\<rceil>\<^sub>p &&
+      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id620::int. (((0 <= k_id620) & (k_id620 < 0)) \<longrightarrow> ((Znth k_id620 str (0::int) :: int) ~= 0)))\<rceil>\<^sub>p &&
   \<lceil>(0 <= (string_length str :: int))\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -113,7 +115,7 @@ abbreviation strlen_entail_wit_2 :: "bool" where
   \<lceil>((string_length str :: int) < INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= (string_length str :: int))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id563::int. (((0 <= k_id563) & (k_id563 < (i + 1))) \<longrightarrow> ((Znth k_id563 str (0::int) :: int) ~= 0)))\<rceil>\<^sub>p
+  \<lceil>(\<forall> k_id623::int. (((0 <= k_id623) & (k_id623 < (i + 1))) \<longrightarrow> ((Znth k_id623 str (0::int) :: int) ~= 0)))\<rceil>\<^sub>p
   &&  (store_string s str)))))) \<or>
 (
 (\<forall> (str::(int list)) (i::int).
@@ -122,8 +124,8 @@ abbreviation strlen_entail_wit_2 :: "bool" where
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
-      (\<forall> k_id564::int. (((0 <= k_id564) & (k_id564 < i)) \<longrightarrow> ((Znth k_id564 str (0::int) :: int) ~= 0))) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id565::int. (((0 <= k_id565) & (k_id565 < (i + 1))) \<longrightarrow> ((Znth k_id565 str (0::int) :: int) ~= 0)))\<rceil>\<^sub>p &&
+      (\<forall> k_id624::int. (((0 <= k_id624) & (k_id624 < i)) \<longrightarrow> ((Znth k_id624 str (0::int) :: int) ~= 0))) \<longrightarrow>
+      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id625::int. (((0 <= k_id625) & (k_id625 < (i + 1))) \<longrightarrow> ((Znth k_id625 str (0::int) :: int) ~= 0)))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= (string_length str :: int))\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -136,7 +138,7 @@ abbreviation strlen_entail_wit_2_split_goal_1 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= 0))) \<longrightarrow>
-      (\<forall> k_id567::int. (((0 <= k_id567) & (k_id567 < (i + 1))) \<longrightarrow> ((Znth k_id567 str (0::int) :: int) ~= 0)))))"
+      (\<forall> k_id627::int. (((0 <= k_id627) & (k_id627 < (i + 1))) \<longrightarrow> ((Znth k_id627 str (0::int) :: int) ~= 0)))))"
 
 abbreviation strlen_entail_wit_2_split_goal_2 :: "bool" where
   "strlen_entail_wit_2_split_goal_2 \<equiv>
@@ -168,7 +170,7 @@ abbreviation strlen_return_wit_1 :: "bool" where
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
-      (\<forall> k_id570::int. (((0 <= k_id570) & (k_id570 < i)) \<longrightarrow> ((Znth k_id570 str (0::int) :: int) ~= 0))) \<longrightarrow>
+      (\<forall> k_id630::int. (((0 <= k_id630) & (k_id630 < i)) \<longrightarrow> ((Znth k_id630 str (0::int) :: int) ~= 0))) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(i = (string_length str :: int))\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -187,7 +189,7 @@ ML_val \<open>Printer_External_Syntax.check @{context} ["Znth", "INT_MAX", "Stdl
 
 end
 
-locale VC_Correct = QCP32BE_Rules  + strlen_goal_Operations  + string_strategy_goal.string_Strategy_Correct 
+locale VC_Correct = QCP32BE_Rules  + strlen_goal_Operations  + qcp_strategy_1: string_strategy_goal.string_Strategy_Correct 
 +
   assumes proof_of_strlen_safety_wit_1: "strlen_safety_wit_1"
   and proof_of_strlen_safety_wit_2: "strlen_safety_wit_2"

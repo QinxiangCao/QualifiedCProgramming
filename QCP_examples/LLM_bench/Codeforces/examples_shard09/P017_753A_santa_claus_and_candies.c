@@ -13,7 +13,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P017_753A_santa_claus_and_
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Prop)
       (triangular : Z -> Z)
       (CandyPrefix : Z -> list Z -> Prop)

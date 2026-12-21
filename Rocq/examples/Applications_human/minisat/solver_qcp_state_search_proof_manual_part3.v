@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_state_search_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
@@ -494,7 +495,7 @@ Qed.
 Lemma proof_of_assume_which_implies_wit_2 : assume_which_implies_wit_2.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
- prop_apply_p (CharArray.seg_Zlength asg 0 n assigns). Intros. assert (Hlen : Zlength assigns = n) by lia. rewrite Hlen. sep_apply_l_atomic (CharArray.seg_split_to_missing_i asg 0 (lit_var_c l0) n assigns 0 ltac:(lia)). unfold StoreCharAsElement.storeA. rewrite !Z.sub_0_r. cancel.
+ prop_apply_p (CharArray.seg_Zlength asg 0 n assigns). Intros. assert (Hlen : Zlength assigns = n) by lia. rewrite Hlen. sep_apply_l_atomic (CharArray.seg_split_to_missing_i asg 0 (lit_var_c l0) n assigns 0 ltac:(lia)).  rewrite !Z.sub_0_r. cancel.
 Qed.
 
 
@@ -895,7 +896,7 @@ Proof.
   bind_fact ( endvar = begin + Zlength raw * sizeof ( INT ) ) as H_endvar.
   bind_fact ( Forall (lit_wf_c n) raw ) as H_Forall.
   assert (Hklt : k < Zlength raw).
-  { rewrite sizeof_int in H_i, H_endvar. lia. }
+  { change (sizeof(INT)) with 4 in H_i, H_endvar. lia. }
   assert (Hlit : lit_wf_c n (Znth k raw 0)).
   { apply (Forall_Znth_elim Z (lit_wf_c n) raw 0 k H_Forall). lia. }
   assert (Hvar : 0 <= lit_var_c (Znth k raw 0) < n).
@@ -1064,6 +1065,6 @@ LLM_pre_process ltac:(lia || int_auto).
  - pose proof (IntArray.missing_i_merge_to_seg learnt_ptr 0 0 (Zlength (a :: l0))
      (Znth 0 (a :: l0) 0) (a :: l0) ltac:(rewrite Zlength_cons; pose proof (Zlength_nonneg l0); lia)) as Hm.
    rewrite Z.sub_0_r, replace_Znth_Znth in Hm.
-   unfold StoreIntAsElement.storeA in Hm. rewrite Z.mul_0_l, Z.add_0_r in Hm.
+    rewrite Z.mul_0_l, Z.add_0_r in Hm.
    sep_apply Hm. cancel.
 Qed.

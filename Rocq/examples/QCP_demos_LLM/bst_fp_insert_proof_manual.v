@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import bst_fp_insert_c_program.
+#[local] Existing Instance bst_fp_insert_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import bst_fp_insert_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import bst_fp_insert_proof_auto.
 Import naive_C_Rules.
@@ -29,11 +31,16 @@ Proof.
     split_pure_spatial.
     + cancel (store_ptb b_2 b fa 0 pt0).
       cancel (b_2 # Ptr |-> b_v).
-      cancel (&(b_v # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(b_v # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(b_v # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(b_v # "tree" ->ₛ "right") # Ptr |-> pr).
-      cancel (&(b_v # "tree" ->ₛ "father") # Ptr |-> fa).
+      repeat rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *.
+      cancel ((b_v + 0)%Z # Int |-> k).
+      repeat rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *.
+      cancel ((b_v + 4)%Z # Int |-> v).
+      repeat rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *.
+      cancel ((b_v + 12)%Z # Ptr |-> pl).
+      repeat rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *.
+      cancel ((b_v + 16)%Z # Ptr |-> pr).
+      repeat rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *.
+      cancel ((b_v + 8)%Z # Ptr |-> fa).
       cancel (store_tree pl b_v tl).
       cancel (store_tree pr b_v trr).
     + split_pures; dump_pre_spatial; try reflexivity; try assumption; lia.
@@ -47,9 +54,25 @@ Proof.
   Exists l0.
   Exists b_v_left.
   repeat (split_pure_spatial || split_pures).
-  - sep_apply (store_ptb_LH b_2 b_v b_v_right fa b_v_key b_v_value r0).
-    + sep_apply (store_ptb_app (&(b_v # "tree" ->ₛ "left")) b_2 b b_v fa 0
-        (LH b_v_key b_v_value r0 :: nil) pt0).
+  - pose proof (store_ptb_LH b_2 b_v b_v_right fa b_v_key b_v_value r0) as Hlayout1.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hlayout1.
+    + pose proof (store_ptb_app (&(b_v # struct "tree" ->ₛ "left")) b_2 b b_v fa 0
+        (LH b_v_key b_v_value r0 :: nil) pt0) as HpathLayout1.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply HpathLayout1.
       simpl.
       cancel.
     + exact (conj PreH6 PreH7).
@@ -72,9 +95,25 @@ Proof.
   Exists r0.
   Exists b_v_right.
   repeat (split_pure_spatial || split_pures).
-  - sep_apply (store_ptb_RH b_2 b_v b_v_left fa b_v_key b_v_value l0).
-    + sep_apply (store_ptb_app (&(b_v # "tree" ->ₛ "right")) b_2 b b_v fa 0
-        (RH b_v_key b_v_value l0 :: nil) pt0).
+  - pose proof (store_ptb_RH b_2 b_v b_v_left fa b_v_key b_v_value l0) as Hlayout2.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hlayout2.
+    + pose proof (store_ptb_app (&(b_v # struct "tree" ->ₛ "right")) b_2 b b_v fa 0
+        (RH b_v_key b_v_value l0 :: nil) pt0) as HpathLayout2.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply HpathLayout2.
       simpl.
       cancel.
     + exact (conj PreH7 PreH8).
@@ -98,7 +137,15 @@ Proof.
   { simpl. destruct (Key.dec x b_v_key) as [[Hlt | Hgt] | Heq];
       try Key.order. subst. reflexivity. }
   rewrite Hins in PreH6.
-  sep_apply_l_atomic (store_tree_make_tree b_v b_v_key value b_v_left b_v_right fa l0 r0).
+  pose proof (store_tree_make_tree b_v b_v_key value b_v_left b_v_right fa l0 r0) as Hlayout3.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_l_atomic Hlayout3.
   - dump_pre_spatial. exact PreH5.
   - dump_pre_spatial. lia.
   - sep_apply (store_ptb_store_tree b b_2 b_v fa 0 pt0
@@ -113,7 +160,15 @@ Proof.
   sep_apply (store_tree_zero b_v fa tr0 PreH2).
   Intros_p Hempty.
   rewrite Hempty in PreH5. simpl in PreH5.
-  sep_apply_l_atomic (store_tree_size_1 retval fa x value).
+  pose proof (store_tree_size_1 retval fa x value) as Hlayout4.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_l_atomic Hlayout4.
   - dump_pre_spatial. exact PreH1.
   - dump_pre_spatial. lia.
   - sep_apply (store_ptb_store_tree b b_2 retval fa 0 pt0

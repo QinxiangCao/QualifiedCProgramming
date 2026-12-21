@@ -5,14 +5,14 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P033_1454D_number_into_sequence.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Prop)
       (Int64Array::full : Z -> Z -> list Z -> Assertion)
       (Int64Array::undef_full : Z -> Z -> Assertion)
       (Int64Array::undef_seg : Z -> Z -> Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_lib */
-/*@ Extern Coq
+/*@ Extern
       (FactorSearchState : Z -> Z -> Z -> Z -> Z -> Prop)
       (FactorExtractState : Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (BestPowerChoice : Z -> Z -> Z -> Prop)
@@ -20,14 +20,14 @@
       (FinalOutputSequence : Z -> Z -> Z -> Z -> list Z -> Prop)
       (Int64Array::seg : Z -> Z -> Z -> list Z -> Assertion)
 */
-/*@ Extern Coq
+/*@ Extern
       (FactorSearchProfile : Z -> Z -> Z -> Z -> Z -> list Z -> list Z -> Prop)
       (FactorExtractProfile : Z -> Z -> Z -> Z -> Z -> Z -> list Z -> list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (FactorExtractOrigin : Z -> Z -> Z -> Z -> Z -> Z -> list Z -> list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (FactorExtractGuard : Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:P033_1454D_number_into_sequence.support */

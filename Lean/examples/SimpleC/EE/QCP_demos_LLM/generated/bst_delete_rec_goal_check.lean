@@ -6,7 +6,9 @@ namespace SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_goal_check
 open SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto
 open SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_manual
 
-def VC_Correctness : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_goal.VC_Correct (programVariables := programVariables) where
   proof_of_get_pre_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_get_pre_safety_wit_1
   proof_of_get_pre_partial_solve_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_get_pre_partial_solve_wit_1
   proof_of_delete_safety_wit_1 := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec_proof_auto.proof_of_delete_safety_wit_1

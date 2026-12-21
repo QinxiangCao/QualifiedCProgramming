@@ -1,8 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.stdlib.glibc Require Import horspool_dynamic_c_program.
+From SimpleC.EE.stdlib.glibc Require Import horspool_dynamic_c_program_spec.
+Import horspool_dynamic_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.stdlib.glibc.horspool_dynamic_lib.
 Local Open Scope monad.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function hp_hash2 -----*)
 
@@ -3049,73 +3052,6 @@ forall (base: Z) (length: Z) (bytes: (@list Z)) (hayoff: Z) (needleoff: Z) (hayl
 .
 
 Definition horspool_memmem_refinement_partial_solve_wit_13 := horspool_memmem_refinement_partial_solve_wit_13_pure -> horspool_memmem_refinement_partial_solve_wit_13_aux.
-
-(* Shallow FunAssertion specs for horspool_memmem_refinement. *)
-Definition horspool_memmem_refinement_sig : FuncSig := ([ * void; u64;  * void; u64],  * void)%ctype.
-
-Definition horspool_memmem_refinement_low_level_spec : Spec horspool_memmem_refinement_sig :=
-  fun F =>
-ALL (base: Z),
-ALL (length: Z),
-ALL (bytes: (@list Z)),
-ALL (hayoff: Z),
-ALL (needleoff: Z),
-ALL (haylen: Z),
-ALL (X: ((@option Z) -> (unit -> Prop))),
-HoareFun ([ * void; u64;  * void; u64],  * void)%ctype
-  (fun '(haystack, (hs_len, (needle, ne_len))) =>
-  (“ (haystack = (base + (hayoff * sizeof(UCHAR) ) )) ”
-  &&  “ (needle = (base + (needleoff * sizeof(UCHAR) ) )) ”
-  &&  “ (0 < base) ”
-  &&  “ ((base + length ) <= UINT_MAX) ”
-  &&  “ (0 <= hayoff) ”
-  &&  “ (0 <= needleoff) ”
-  &&  “ (ne_len <= hs_len) ”
-  &&  “ (hs_len <= haylen) ”
-  &&  “ (hp_cstring bytes hayoff haylen ) ”
-  &&  “ (3 <= ne_len) ”
-  &&  “ (ne_len <= 256) ”
-  &&  “ ((hayoff + haylen ) < length) ”
-  &&  “ ((needleoff + ne_len ) <= length) ”
-  &&  “ (length <= INT_MAX) ”
-  &&  “ (hp_inputs bytes length hayoff haylen needleoff ne_len ) ”
-  &&  “ ((@safeExec unit (@option Z)) (@ATrue unit) (hp_search_from (bytes) (hayoff) (haylen) (needleoff) (ne_len) (0)) X ) ”
-  &&  (UCharArray.full base length bytes )))
-  (fun '(haystack, (hs_len, (needle, ne_len))) retval =>
-  (“ ((@safeExec unit (@option Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ (@option Z)) ((hp_ptr_result ((base + hayoff )) (retval)))) X ) ”
-  &&  (UCharArray.full base length bytes )))
-  F.
-
-Definition horspool_memmem_refinement_high_level_spec : Spec horspool_memmem_refinement_sig :=
-  fun F =>
-ALL (base: Z),
-ALL (length: Z),
-ALL (bytes: (@list Z)),
-ALL (hayoff: Z),
-ALL (needleoff: Z),
-ALL (haylen: Z),
-HoareFun ([ * void; u64;  * void; u64],  * void)%ctype
-  (fun '(haystack, (hs_len, (needle, ne_len))) =>
-  (“ (haystack = (base + (hayoff * sizeof(UCHAR) ) )) ”
-  &&  “ (needle = (base + (needleoff * sizeof(UCHAR) ) )) ”
-  &&  “ (0 < base) ”
-  &&  “ ((base + length ) <= UINT_MAX) ”
-  &&  “ (0 <= hayoff) ”
-  &&  “ (0 <= needleoff) ”
-  &&  “ (ne_len <= hs_len) ”
-  &&  “ (hs_len <= haylen) ”
-  &&  “ (hp_cstring bytes hayoff haylen ) ”
-  &&  “ (3 <= ne_len) ”
-  &&  “ (ne_len <= 256) ”
-  &&  “ ((hayoff + haylen ) < length) ”
-  &&  “ ((needleoff + ne_len ) <= length) ”
-  &&  “ (length <= INT_MAX) ”
-  &&  “ (hp_inputs bytes length hayoff haylen needleoff ne_len ) ”
-  &&  (UCharArray.full base length bytes )))
-  (fun '(haystack, (hs_len, (needle, ne_len))) retval =>
-  (“ (hp_result bytes base hayoff haylen needleoff ne_len retval ) ”
-  &&  (UCharArray.full base length bytes )))
-  F.
 
 Definition horspool_memmem_refinement_low_level_spec_entail_high_level_spec :=
 forall (base: Z) (length: Z) (bytes: (@list Z)) (hayoff: Z) (needleoff: Z) (haylen: Z) (haystack: Z) (hs_len: Z) (needle: Z) (ne_len: Z) ,

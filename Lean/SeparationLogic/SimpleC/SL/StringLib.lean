@@ -150,8 +150,7 @@ theorem store_string_split_to_missing_i (Arch : CArchSig) (Endian : CEndianSig) 
     CRules.derivable1 (store_string Arch Endian CRules DePredSig SLibSig x s)
       (CRules.sepcon
         (store_char Arch Endian CRules
-          (x + i * SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch
-            SimpleC.SL.CNotation.FET_char)
+          (x + i * 1)
           (Znth i (c_string s) 0))
         ((CharArray Arch Endian CRules DePredSig SLibSig).missing_i
           x i 0 (string_length s + 1) (c_string s))) := by
@@ -167,8 +166,7 @@ theorem store_stringLit_split_to_missing_i (Arch : CArchSig) (Endian : CEndianSi
     CRules.derivable1 (store_stringLit Arch Endian CRules DePredSig SLibSig x s)
       (CRules.sepcon
         (store_char Arch Endian CRules
-          (x + i * SimpleC.SL.CNotation.CNotationSig.sizeof_front_end_type Arch
-            SimpleC.SL.CNotation.FET_char)
+          (x + i * 1)
           (Znth i (StringToList s (StringLength s + 1)) 0))
         ((CharArray Arch Endian CRules DePredSig SLibSig).missing_i
           x i 0 (StringLength s + 1)
@@ -228,6 +226,7 @@ structure StringLibSig
           (GlobalStrings_missing LitMap [s]))
 
 end SimpleC.SL.StringLib
+
 
 /-- Pure membership obligation used by the builtin strategy traversal. -/
 def StringNotIn (s : SimpleC.SL.StringLib.CoqString)

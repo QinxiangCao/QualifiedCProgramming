@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((-10000) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 10000)))) (PreH4 : (n = ((@Zlength Int) (values)))) ,
@@ -51,6 +54,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨(prefix_zero values).symm,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (total = (PrefixSum (values) (i)))) (PreH9 : (((-10000) * i) <= total)) (PreH10 : (total <= (10000 * i))) ,
@@ -89,6 +93,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hb,hp.symm,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : ((Z.rem total 3) ≠ (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i) <= total)) (PreH11 : (total <= (10000 * i))) ,
@@ -123,6 +128,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨zero_spec values total ht H1,H9,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (i : Int) (total : Int) ,
 forall (PreH1 : ((Z.rem total 3) = (0 : Int))) (PreH2 : (i >= n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (values)) = n)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (total = (PrefixSum (values) (i)))) (PreH10 : (((-10000) * i) <= total)) (PreH11 : (total <= (10000 * i))) ,
@@ -175,6 +181,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
     (prefix_zero values).symm,H10,ht,H9,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
@@ -229,6 +236,7 @@ theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hw.symm,hf.symm,H1.symm.trans hp.symm,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (values)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third))) (PreH10 : (((-10000) * n) <= total)) (PreH11 : (total <= (10000 * n))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i) <= run)) (PreH18 : (run <= (10000 * i))) (PreH19 : ((0 : Int) <= first)) (PreH20 : (first <= i)) (PreH21 : ((0 : Int) <= ways)) (PreH22 : (ways <= (100000 * i))) ,
@@ -289,6 +297,7 @@ theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hb.1,hb.2,hway.symm,hf.symm,H1.symm.trans hp.symm,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) = third)) (PreH2 : ((run + (Znth i values (0 : Int))) ≠ (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
@@ -346,6 +355,7 @@ theorem proof_of_solver_entail_wit_5_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hb.1,hb.2,hw.symm,hf.symm,H1.symm.trans hp.symm,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : ((run + (Znth i values (0 : Int))) = (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
@@ -403,6 +413,7 @@ theorem proof_of_solver_entail_wit_5_4 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hb.1,hb.2,hw.symm,hf.symm,H2.symm.trans hp.symm,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : (i < 1)) (PreH3 : ((i + 1) < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (values)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH8 : (total = (PrefixSum (values) (n)))) (PreH9 : (total = (3 * third))) (PreH10 : (((-10000) * n) <= total)) (PreH11 : (total <= (10000 * n))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= (n - 1))) (PreH14 : (run = (PrefixSum (values) (i)))) (PreH15 : (first = (FirstCutCount (values) (third) (i)))) (PreH16 : (ways = (ValidPairCount (values) (third) (i)))) (PreH17 : (((-10000) * i) <= run)) (PreH18 : (run <= (10000 * i))) (PreH19 : ((0 : Int) <= first)) (PreH20 : (first <= i)) (PreH21 : ((0 : Int) <= ways)) (PreH22 : (ways <= (100000 * i))) ,
@@ -460,6 +471,7 @@ theorem proof_of_solver_entail_wit_5_5 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hway.symm,hf.symm,hp.symm,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((run + (Znth i values (0 : Int))) ≠ third)) (PreH2 : ((run + (Znth i values (0 : Int))) ≠ (2 * third))) (PreH3 : (i >= 1)) (PreH4 : ((i + 1) < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (values)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH9 : (total = (PrefixSum (values) (n)))) (PreH10 : (total = (3 * third))) (PreH11 : (((-10000) * n) <= total)) (PreH12 : (total <= (10000 * n))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= (n - 1))) (PreH15 : (run = (PrefixSum (values) (i)))) (PreH16 : (first = (FirstCutCount (values) (third) (i)))) (PreH17 : (ways = (ValidPairCount (values) (third) (i)))) (PreH18 : (((-10000) * i) <= run)) (PreH19 : (run <= (10000 * i))) (PreH20 : ((0 : Int) <= first)) (PreH21 : (first <= i)) (PreH22 : ((0 : Int) <= ways)) (PreH23 : (ways <= (100000 * i))) ,
@@ -516,6 +528,7 @@ theorem proof_of_solver_entail_wit_5_6 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hb,hw.symm,hf.symm,hp.symm,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P068_21C_stripe_2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (total : Int) (third : Int) (i : Int) (run : Int) (first : Int) (ways : Int) ,
 forall (PreH1 : ((i + 1) >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (values)) = n)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((-10000) <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 10000)))) (PreH6 : (total = (PrefixSum (values) (n)))) (PreH7 : (total = (3 * third))) (PreH8 : (((-10000) * n) <= total)) (PreH9 : (total <= (10000 * n))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= (n - 1))) (PreH12 : (run = (PrefixSum (values) (i)))) (PreH13 : (first = (FirstCutCount (values) (third) (i)))) (PreH14 : (ways = (ValidPairCount (values) (third) (i)))) (PreH15 : (((-10000) * i) <= run)) (PreH16 : (run <= (10000 * i))) (PreH17 : ((0 : Int) <= first)) (PreH18 : (first <= i)) (PreH19 : ((0 : Int) <= ways)) (PreH20 : (ways <= (100000 * i))) ,

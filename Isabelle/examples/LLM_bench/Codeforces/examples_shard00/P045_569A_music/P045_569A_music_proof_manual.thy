@@ -18,7 +18,7 @@ lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_g
 
 lemma proof_of_solver_entail_wit_2_split_goal_1: "vc.solver_entail_wit_2_split_goal_1"
   proof (intro allI impI)
-  fix t initial q current cnt :: int
+  fix t initial q cnt current :: int
   assume guard: "current < t" and q: "2 \<le> q" and qu: "q \<le> 10000"
     and ip: "1 \<le> initial" and it: "initial < t" and tu: "t \<le> 100000"
     and cp: "1 \<le> current" and cu: "current \<le> (t-1)*q"
@@ -85,20 +85,10 @@ lemma proof_of_solver_entail_wit_2 [P045_569A_music_goal_vc_proofs]: "vc.solver_
   apply (intro allI impI)
   subgoal premises h for t initial q current cnt
   proof -
-    note S = proof_of_solver_entail_wit_2_split_goal_1
-    note A = spec[OF S, of t]
-    note B = spec[OF A, of initial]
-    note C = spec[OF B, of q]
-    note D = spec[OF C, of current]
-    note E = spec[OF D, of cnt]
-    have inv: "MusicLoopInvariant t initial q (cnt+1) (current*q)" using E h by simp
-    note T = proof_of_solver_entail_wit_2_split_goal_2
-    note F = spec[OF T, of t]
-    note G = spec[OF F, of initial]
-    note H = spec[OF G, of q]
-    note I = spec[OF H, of current]
-    note J = spec[OF I, of cnt]
-    have bound: "current*q \<le> (t-1)*q" using J h by simp
+    have inv: "MusicLoopInvariant t initial q (cnt+1) (current*q)"
+      by (rule proof_of_solver_entail_wit_2_split_goal_1[rule_format, OF h])
+    have bound: "current*q \<le> (t-1)*q"
+      by (rule proof_of_solver_entail_wit_2_split_goal_2[rule_format, OF h])
     show ?thesis
       using inv bound unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
       by simp

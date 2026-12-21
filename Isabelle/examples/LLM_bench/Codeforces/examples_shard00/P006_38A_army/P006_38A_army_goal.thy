@@ -4,13 +4,15 @@ begin
 
 named_theorems P006_38A_army_goal_vc_proofs "Primary VC proofs"
 
-locale P006_38A_army_goal_Operations = QCP32BE_Operations 
+locale P006_38A_army_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
@@ -21,10 +23,10 @@ abbreviation solver_safety_wit_1 :: "bool" where
       (1 <= a) \<longrightarrow>
       (a < b) \<longrightarrow>
       (b <= ((Zlength years) + 1)) \<longrightarrow>
-      ((  (&(''ans'') # INT |->_)
-  ** (&(''d'') # PTR |-> d)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
+      ((  ((cenv_variable_address qcp_selected_env ''ans'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # PTR |-> d)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
   ** (IntArray.full d ((Zlength years) + 1) ((0::int) # years))
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -44,11 +46,11 @@ abbreviation solver_safety_wit_2 :: "bool" where
       (ans <= (100 * (i - a))) \<longrightarrow>
       (Spec ((Zlength years) + 1) years a i ans) \<longrightarrow>
       ((  (IntArray.full d ((Zlength years) + 1) ((0::int) # years))
-  ** (&(''d'') # PTR |-> d)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''ans'') # INT |-> (ans + (Znth i ((0::int) # years) 0)))
+  ** ((cenv_variable_address qcp_selected_env ''d'') # PTR |-> d)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''ans'') # INT |-> (ans + (Znth i ((0::int) # years) 0)))
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -67,11 +69,11 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (ans <= (100 * (i - a))) \<longrightarrow>
       (Spec ((Zlength years) + 1) years a i ans) \<longrightarrow>
       ((  (IntArray.full d ((Zlength years) + 1) ((0::int) # years))
-  ** (&(''d'') # PTR |-> d)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''ans'') # INT |-> (ans + (Znth i ((0::int) # years) 0)))
+  ** ((cenv_variable_address qcp_selected_env ''d'') # PTR |-> d)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''ans'') # INT |-> (ans + (Znth i ((0::int) # years) 0)))
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -91,11 +93,11 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (ans <= (100 * (i - a))) \<longrightarrow>
       (Spec ((Zlength years) + 1) years a i ans) \<longrightarrow>
       ((  (IntArray.full d ((Zlength years) + 1) ((0::int) # years))
-  ** (&(''d'') # PTR |-> d)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''ans'') # INT |-> ans)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # PTR |-> d)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''ans'') # INT |-> ans)
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>((ans + (Znth i ((0::int) # years) 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (ans + (Znth i ((0::int) # years) 0)))\<rceil>\<^sub>p))))) \<or>
 (
@@ -103,7 +105,7 @@ abbreviation solver_safety_wit_4 :: "bool" where
       ((i < b) \<longrightarrow>
       (2 <= ((Zlength years) + 1)) \<longrightarrow>
       (((Zlength years) + 1) <= 100) \<longrightarrow>
-      (\<forall> idx_id411::int. (((0 <= idx_id411) & (idx_id411 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id411 years 0)) & ((Znth idx_id411 years 0) <= 100)))) \<longrightarrow>
+      (\<forall> idx_id460::int. (((0 <= idx_id460) & (idx_id460 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id460 years 0)) & ((Znth idx_id460 years 0) <= 100)))) \<longrightarrow>
       (1 <= a) \<longrightarrow>
       (a <= i) \<longrightarrow>
       (i <= b) \<longrightarrow>
@@ -112,11 +114,11 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (ans <= (100 * (i - a))) \<longrightarrow>
       (Spec ((Zlength years) + 1) years a i ans) \<longrightarrow>
       ((  (IntArray.full d ((Zlength years) + 1) ((0::int) # years))
-  ** (&(''d'') # PTR |-> d)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''ans'') # INT |-> ans)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # PTR |-> d)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''ans'') # INT |-> ans)
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>((ans + (Znth i ((0::int) # years) 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (ans + (Znth i ((0::int) # years) 0)))\<rceil>\<^sub>p)))))"
 
@@ -135,11 +137,11 @@ abbreviation solver_safety_wit_4_split_goal_1 :: "bool" where
       (ans <= (100 * (i - a))) \<longrightarrow>
       (Spec ((Zlength years) + 1) years a i ans) \<longrightarrow>
       ((  (IntArray.full d ((Zlength years) + 1) ((0::int) # years))
-  ** (&(''d'') # PTR |-> d)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''ans'') # INT |-> ans)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # PTR |-> d)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''ans'') # INT |-> ans)
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>((ans + (Znth i ((0::int) # years) 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_4_split_goal_2 :: "bool" where
@@ -157,11 +159,11 @@ abbreviation solver_safety_wit_4_split_goal_2 :: "bool" where
       (ans <= (100 * (i - a))) \<longrightarrow>
       (Spec ((Zlength years) + 1) years a i ans) \<longrightarrow>
       ((  (IntArray.full d ((Zlength years) + 1) ((0::int) # years))
-  ** (&(''d'') # PTR |-> d)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''ans'') # INT |-> ans)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # PTR |-> d)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''ans'') # INT |-> ans)
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>((INT_MIN) <= (ans + (Znth i ((0::int) # years) 0)))\<rceil>\<^sub>p))))"
 
 abbreviation solver_entail_wit_1 :: "bool" where
@@ -177,7 +179,7 @@ abbreviation solver_entail_wit_1 :: "bool" where
       ((  (IntArray.full d ((Zlength years) + 1) ((0::int) # years))
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>(2 <= ((Zlength years) + 1))\<rceil>\<^sub>p &&
   \<lceil>(((Zlength years) + 1) <= 100)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> idx_id415::int. (((0 <= idx_id415) & (idx_id415 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id415 years 0)) & ((Znth idx_id415 years 0) <= 100))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> idx_id464::int. (((0 <= idx_id464) & (idx_id464 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id464 years 0)) & ((Znth idx_id464 years 0) <= 100))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= a)\<rceil>\<^sub>p &&
   \<lceil>(a <= a)\<rceil>\<^sub>p &&
   \<lceil>(a <= b)\<rceil>\<^sub>p &&
@@ -191,7 +193,7 @@ abbreviation solver_entail_wit_1 :: "bool" where
 (\<forall> (years::(int list)) (a::int) (b::int).
       ((2 <= ((Zlength years) + 1)) \<longrightarrow>
       (((Zlength years) + 1) <= 100) \<longrightarrow>
-      (\<forall> idx_id416::int. (((0 <= idx_id416) & (idx_id416 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id416 years 0)) & ((Znth idx_id416 years 0) <= 100)))) \<longrightarrow>
+      (\<forall> idx_id465::int. (((0 <= idx_id465) & (idx_id465 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id465 years 0)) & ((Znth idx_id465 years 0) <= 100)))) \<longrightarrow>
       (1 <= a) \<longrightarrow>
       (a < b) \<longrightarrow>
       (b <= ((Zlength years) + 1)) \<longrightarrow>
@@ -227,7 +229,7 @@ abbreviation solver_entail_wit_2 :: "bool" where
       ((  (IntArray.full d ((Zlength years) + 1) ((0::int) # years))
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>(2 <= ((Zlength years) + 1))\<rceil>\<^sub>p &&
   \<lceil>(((Zlength years) + 1) <= 100)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> idx_id419::int. (((0 <= idx_id419) & (idx_id419 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id419 years 0)) & ((Znth idx_id419 years 0) <= 100))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> idx_id468::int. (((0 <= idx_id468) & (idx_id468 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id468 years 0)) & ((Znth idx_id468 years 0) <= 100))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= a)\<rceil>\<^sub>p &&
   \<lceil>(a <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= b)\<rceil>\<^sub>p &&
@@ -242,7 +244,7 @@ abbreviation solver_entail_wit_2 :: "bool" where
       ((i < b) \<longrightarrow>
       (2 <= ((Zlength years) + 1)) \<longrightarrow>
       (((Zlength years) + 1) <= 100) \<longrightarrow>
-      (\<forall> idx_id420::int. (((0 <= idx_id420) & (idx_id420 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id420 years 0)) & ((Znth idx_id420 years 0) <= 100)))) \<longrightarrow>
+      (\<forall> idx_id469::int. (((0 <= idx_id469) & (idx_id469 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id469 years 0)) & ((Znth idx_id469 years 0) <= 100)))) \<longrightarrow>
       (1 <= a) \<longrightarrow>
       (a <= i) \<longrightarrow>
       (i <= b) \<longrightarrow>
@@ -327,7 +329,7 @@ abbreviation solver_return_wit_1 :: "bool" where
       ((i >= b) \<longrightarrow>
       (2 <= ((Zlength years) + 1)) \<longrightarrow>
       (((Zlength years) + 1) <= 100) \<longrightarrow>
-      (\<forall> idx_id425::int. (((0 <= idx_id425) & (idx_id425 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id425 years 0)) & ((Znth idx_id425 years 0) <= 100)))) \<longrightarrow>
+      (\<forall> idx_id474::int. (((0 <= idx_id474) & (idx_id474 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id474 years 0)) & ((Znth idx_id474 years 0) <= 100)))) \<longrightarrow>
       (1 <= a) \<longrightarrow>
       (a <= i) \<longrightarrow>
       (i <= b) \<longrightarrow>
@@ -372,7 +374,7 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))) |-- (  \<lceil>(i < b)\<rceil>\<^sub>p &&
   \<lceil>(2 <= ((Zlength years) + 1))\<rceil>\<^sub>p &&
   \<lceil>(((Zlength years) + 1) <= 100)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> idx_id428::int. (((0 <= idx_id428) & (idx_id428 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id428 years 0)) & ((Znth idx_id428 years 0) <= 100))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> idx_id477::int. (((0 <= idx_id477) & (idx_id477 < (Zlength years))) \<longrightarrow> ((1 <= (Znth idx_id477 years 0)) & ((Znth idx_id477 years 0) <= 100))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= a)\<rceil>\<^sub>p &&
   \<lceil>(a <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= b)\<rceil>\<^sub>p &&
@@ -380,7 +382,7 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
   \<lceil>(0 <= ans)\<rceil>\<^sub>p &&
   \<lceil>(ans <= (100 * (i - a)))\<rceil>\<^sub>p &&
   \<lceil>(Spec ((Zlength years) + 1) years a i ans)\<rceil>\<^sub>p
-  &&  ((d + (i * sizeof(INT))) # INT |-> (Znth i ((0::int) # years) 0))
+  &&  ((d + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i ((0::int) # years) 0))
   ** (IntArray.missing_i d i (0::int) ((Zlength years) + 1) ((0::int) # years))
   ** (IntArray.undef_seg d ((Zlength years) + 1) (101::int))))))"
 

@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_c_program.
 From SimpleC.Verification Require Import StrategyPrelude.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_goal.
 Import naive_C_Rules.
@@ -84,6 +85,7 @@ Proof.
   sep_apply (Vecp.rep_at_open v p l cap). Intros.
   sep_apply (Vecp.header_open v p (Zlength l) cap).
   Exists p cap.
+  simpl eval_addr_expr.
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | lia | tauto] ..]).
   Intros_r y.
   apply_sepcon_adjoint.
@@ -125,6 +127,7 @@ Lemma vec_qcp_strategy107_correctness : vec_qcp_strategy107.
 Proof.
   LLM_pre_process ltac:(lia).
   sep_apply (Vecp.shell_open v).
+  simpl eval_addr_expr.
   cancel.
   Intros_r y.
   apply_sepcon_adjoint.
@@ -145,21 +148,29 @@ Qed.
 Lemma vec_qcp_strategy9_correctness : vec_qcp_strategy9.
 Proof.
   LLM_pre_process ltac:(lia).
+  unfold StrategyPredicates.HeaderPredicates1.UndefStructPredveci_t, StructPaddingveci_t, Veci.shell.
+  simpl eval_addr_expr. LLM_pre_process ltac:(lia).
 Qed.
 
 Lemma vec_qcp_strategy10_correctness : vec_qcp_strategy10.
 Proof.
   LLM_pre_process ltac:(lia).
+  unfold StrategyPredicates.HeaderPredicates1.UndefStructPredveci_t, StructPaddingveci_t, Veci.shell.
+  simpl eval_addr_expr. LLM_pre_process ltac:(lia).
 Qed.
 
 Lemma vec_qcp_strategy109_correctness : vec_qcp_strategy109.
 Proof.
   LLM_pre_process ltac:(lia).
+  unfold StrategyPredicates.HeaderPredicates1.UndefStructPredvecp_t, StructPaddingvecp_t, Vecp.shell.
+  simpl eval_addr_expr. LLM_pre_process ltac:(lia).
 Qed.
 
 Lemma vec_qcp_strategy110_correctness : vec_qcp_strategy110.
 Proof.
   LLM_pre_process ltac:(lia).
+  unfold StrategyPredicates.HeaderPredicates1.UndefStructPredvecp_t, StructPaddingvecp_t, Vecp.shell.
+  simpl eval_addr_expr. LLM_pre_process ltac:(lia).
 Qed.
 
 Lemma vec_qcp_strategy208_correctness : vec_qcp_strategy208.
@@ -265,6 +276,7 @@ Proof.
   sep_apply (Vecp.header_open v p (Zlength l) cap).
   Exists cap.
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | lia | tauto] ..]).
+  simpl eval_addr_expr. cancel.
   Intros_r y.
   apply_sepcon_adjoint.
   Intros.
@@ -349,7 +361,9 @@ Proof.
   Intros.
   sep_apply (PtrArray.full_to_seg q n k).
   subst p k n.
-  sep_apply (Vecp.header_fold v q (Zlength l) cap).
+  pose proof (Vecp.header_fold v q (Zlength l) cap) as Hheader.
+  simpl eval_addr_expr in Hheader |- *.
+  sep_apply Hheader.
   sep_apply (Vecp.rep_ptr_intro v q l cap (Zlength l) (Zlength l) (Zlength l)).
   all: solve [cancel | lia | vec_buf_solve | tauto].
 Qed.

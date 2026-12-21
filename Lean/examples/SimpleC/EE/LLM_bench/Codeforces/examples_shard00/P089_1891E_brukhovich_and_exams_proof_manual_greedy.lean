@@ -4,6 +4,9 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 set_option maxHeartbeats 500000
 set_option maxRecDepth 3000
@@ -22,7 +25,8 @@ theorem proof_of_solver_entail_wit_16_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_16_1
   left
   intro values n k a blocks allone ones oc sad two sorted PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  change (naive_C_Rules.IntArray.seg ones (0 : Int) oc sorted)
+  intro state hh
+  suffices hsp : ((naive_C_Rules.IntArray.seg ones (0 : Int) oc sorted)
   ** (naive_C_Rules.Int64Array.full a n values)
   ** (naive_C_Rules.IntArray.undef_seg ones oc n)
 |--
@@ -50,7 +54,7 @@ theorem proof_of_solver_entail_wit_16_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ ((k - k) <= n) ”
   &&  (naive_C_Rules.Int64Array.full a n values)
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc sorted_2)
-  ** (naive_C_Rules.IntArray.undef_seg ones oc n)
+  ** (naive_C_Rules.IntArray.undef_seg ones oc n)) from hsp state hh.1
   have he : sad-2*k+2*k=sad := by omega
   have hm : MinValue k two k := by unfold MinValue; omega
   Exists blocks sorted
@@ -61,7 +65,8 @@ theorem proof_of_solver_entail_wit_16_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_goal.solver_entail_wit_16_2
   left
   intro values n k a blocks allone ones oc sad two sorted PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
-  change (naive_C_Rules.IntArray.seg ones (0 : Int) oc sorted)
+  intro state hh
+  suffices hsp : ((naive_C_Rules.IntArray.seg ones (0 : Int) oc sorted)
   ** (naive_C_Rules.Int64Array.full a n values)
   ** (naive_C_Rules.IntArray.undef_seg ones oc n)
 |--
@@ -89,7 +94,7 @@ theorem proof_of_solver_entail_wit_16_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   “ ((k - two) <= n) ”
   &&  (naive_C_Rules.Int64Array.full a n values)
   ** (naive_C_Rules.IntArray.seg ones (0 : Int) oc sorted_2)
-  ** (naive_C_Rules.IntArray.undef_seg ones oc n)
+  ** (naive_C_Rules.IntArray.undef_seg ones oc n)) from hsp state hh.1
   have he : sad-2*two+2*two=sad := by omega
   have hm : MinValue k two two := by unfold MinValue; omega
   Exists blocks sorted

@@ -2,7 +2,7 @@
 // #include <stdio.h>
 // #include <stdlib.h>
 /* QCP_INSERT_BEGIN:P069_2014F_sheriffs_defense.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Spec : Z -> list Z -> list (Z * Z) -> Z -> Prop)

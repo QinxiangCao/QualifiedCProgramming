@@ -6,7 +6,7 @@ typedef struct
     int to, next, w;
 } Edge;
 /* QCP_INSERT_BEGIN:P066_1280C_jeremy_bearimy.support */
-/*@ Extern Coq
+/*@ Extern
       (pair : {A} {B} -> A -> B -> A * B)
       (Pre : Z -> list (Z * Z * Z) -> Prop)
       (Spec : Z -> list (Z * Z * Z) -> Z * Z -> Prop)

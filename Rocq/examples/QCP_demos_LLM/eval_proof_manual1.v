@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import eval_c_program.
+#[local] Existing Instance eval_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import eval_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import eval_proof_auto.
 Import naive_C_Rules.
@@ -228,7 +230,9 @@ Proof.
     Intros_p Hlen.
     match goal with Hsafe : safe_eval (EVar n) l |- _ => inversion Hsafe; subst end.
     Exists n 1.
-    split_pure_spatial; [cancel | split_pures; dump_pre_spatial; try assumption; try reflexivity; rewrite Zlength_correct in Hlen; lia].
+    split_pure_spatial.
+    + simpl eval_addr_expr. cancel.
+    + split_pures; dump_pre_spatial; try assumption; try reflexivity; rewrite Zlength_correct in Hlen; lia.
   - Intros p. exfalso. lia.
   - Intros p q. exfalso. lia.
 Qed.
@@ -267,8 +271,9 @@ Qed.
 Lemma proof_of_eval_return_wit_1_split_goal_spatial : eval_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst e0 e_t. rewrite PreH10. cbn [store_expr]. Exists v_2. cancel.
-  cancel.
+  subst e0 e_t. rewrite PreH10. cbn [store_expr]. Exists v_2.
+  cancel (store_expr v_2 e1).
+  simpl eval_addr_expr. cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_1 : eval_return_wit_1.
@@ -289,9 +294,9 @@ Qed.
 Lemma proof_of_eval_return_wit_2_split_goal_spatial : eval_return_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst e0 e_t. rewrite PreH11. cbn [store_expr]. Exists v_2. cancel.
-  cancel (&((e) # "expr" ->ₛ "t") # Int |-> 3).
-  cancel (&((e) # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op") # Int |-> UnOpID op).
+  subst e0 e_t. rewrite PreH11. cbn [store_expr]. Exists v_2.
+  cancel (store_expr v_2 e1).
+  simpl eval_addr_expr. cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_2 : eval_return_wit_2.
@@ -312,9 +317,9 @@ Qed.
 Lemma proof_of_eval_return_wit_3_split_goal_spatial : eval_return_wit_3_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  subst e0 e_t. rewrite PreH11. cbn [store_expr]. Exists v_2. cancel.
-  cancel (&((e) # "expr" ->ₛ "t") # Int |-> 3).
-  cancel (&((e) # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op") # Int |-> UnOpID op).
+  subst e0 e_t. rewrite PreH11. cbn [store_expr]. Exists v_2.
+  cancel (store_expr v_2 e1).
+  simpl eval_addr_expr. cancel.
 Qed.
 
 Lemma proof_of_eval_return_wit_3 : eval_return_wit_3.

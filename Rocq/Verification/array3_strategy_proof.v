@@ -18,7 +18,7 @@ Proof.
       (Znth i cubes nil)).
   Intros_r plane.
   apply_sepcon_adjoint.
-  Intros.
+  Intros_p Hplane.
   subst plane.
   rewrite (Znth_indep cubes i inhabitant nil) by lia.
   cancel.
@@ -59,7 +59,7 @@ Proof.
       (Znth i cubes nil)).
   Intros_r plane.
   apply_sepcon_adjoint.
-  Intros.
+  Intros_p Hplane.
   subst plane.
   rewrite (Znth_indep cubes i inhabitant nil) by lia.
   cancel.

@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.minigmp Require Import mpz_neg_c_program.
 From SimpleC.EE.Applications_human.minigmp Require Import mpz_neg_goal.
 From SimpleC.EE.Applications_human.minigmp Require Import mpz_neg_proof_auto.
 Import naive_C_Rules.
@@ -10,7 +11,7 @@ Local Open Scope sac.
 Lemma proof_of_mpz_neg_safety_wit_1_split_goal_1 : mpz_neg_safety_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (store_int_range (&( v # "__mpz_struct" ->ₛ "_mp_alloc")) cap).
+  prop_apply (store_int_range (&( v # struct "__mpz_struct" ->ₛ "_mp_alloc")) cap).
   Intros_p Hcap.
   dump_pre_spatial.
   change (-2147483648 <= cap <= 2147483647) in Hcap.
@@ -77,13 +78,6 @@ Qed.
 
 Lemma proof_of_mpz_neg_default_entail_exported : mpz_neg_default_entail_exported.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  Exists n m.
-  cancel (store_Z u n).
-  cancel (store_Z v m).
-  apply_sepcon_adjoint.
-  cancel.
-  cancel (store_Z u (-m)).
-  cancel emp.
+  intros F st H. exact H.
 Qed.
 

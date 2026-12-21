@@ -37,14 +37,8 @@ lemma proof_of_is_power_of_two_return_wit_2_split_goal_1: "vc.is_power_of_two_re
 lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_goal_1"
   by (simp add: SortingWithTwosPrefix_def)
 
-(* The current split no longer repeats this range fact; preserve the old complete proof. *)
-lemma legacy_solver_entail_wit_1_split_goal_2__retired:
-  "(\<forall> (input::(int list)) (n_pre::int).
-      ((n_pre = (Zlength input)) \<longrightarrow>
-      (1 <= (Zlength input)) \<longrightarrow>
-      ((Zlength input) <= 20) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < (Zlength input))) \<longrightarrow> ((0 <= (Znth i input 0)) & ((Znth i input 0) <= 1000)))) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < n_pre)) \<longrightarrow> ((0 <= (Znth k input 0)) & ((Znth k input 0) <= 1000))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
   apply (intro allI impI)
   subgoal premises h for xs n j
   proof -
@@ -52,6 +46,7 @@ lemma legacy_solver_entail_wit_1_split_goal_2__retired:
     show ?thesis by (rule h(4)[rule_format, OF bd])
   qed
   done
+*)
 
 lemma proof_of_solver_entail_wit_2_1_split_goal_1: "vc.solver_entail_wit_2_1_split_goal_1"
   apply (intro allI impI)
@@ -152,10 +147,18 @@ lemma proof_of_is_power_of_two_return_wit_2 [P005_1891A_sorting_with_twos_goal_v
 lemma proof_of_solver_entail_wit_1 [P005_1891A_sorting_with_twos_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises h
+  subgoal premises H for arg0 arg1
   proof -
-    note pure = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), OF h]
-    show ?thesis using pure by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -208,3 +211,4 @@ lemma proof_of_solver_return_wit_2 [P005_1891A_sorting_with_twos_goal_vc_proofs]
 end
 
 end
+

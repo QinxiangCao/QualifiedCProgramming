@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_human.simple_arith.Always_pos_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CommonAssertion SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.QCP_demos_LLM.simple_arith.Apos_lib
 open scoped SimpleC.SL.SAC

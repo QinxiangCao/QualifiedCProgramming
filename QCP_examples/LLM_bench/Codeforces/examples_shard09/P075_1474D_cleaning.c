@@ -17,11 +17,11 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P075_1474D_cleaning_lib
 /* solver: 1 if all stones can be removed using at most one adjacent swap. */
 /* QCP_INSERT_BEGIN:shard09-P075-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P075_1474D_cleaning_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P075-solver-support */
-/*@ Extern Coq
+/*@ Extern
       (PrefixResidualState : list Z -> list Z -> list Z -> Prop)
       (SuffixResidualState : list Z -> Z -> list Z -> list Z -> Prop)
       (CheckedSwapPrefix : list Z -> list Z -> list Z -> list Z -> list Z -> Z -> Prop)

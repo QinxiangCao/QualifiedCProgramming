@@ -37,6 +37,8 @@ def main(argv=None) -> int:
     parser.add_argument("--arch", choices=["32", "64"], default="32")
     parser.add_argument("--endian", choices=["big", "little"], default="big")
     parser.add_argument("--include", type=Path, action="append", default=[])
+    parser.add_argument("--header-owner-package", type=Path, action="append", default=[],
+                        help="canonical header/strategy package owner (repeatable)")
     parser.add_argument("--extra-arg", action="append", default=[])
     parser.add_argument("--binary-dir", type=Path)
     parser.add_argument("--backup-overwrite", action="store_true")
@@ -86,6 +88,8 @@ def main(argv=None) -> int:
             command += ["--extra-arg=--no-exec-info"]
         for directory in includes:
             command += ["--include", str(directory)]
+        for directory in args.header_owner_package:
+            command += ["--header-owner-package", str(directory.expanduser().resolve())]
         for value in args.extra_arg:
             command += ["--extra-arg=" + value]
         if args.explicit_types:

@@ -82,13 +82,11 @@ Proof.
   Exists table_2; Exists (position_2 + m1).
   replace (position_2 + m1 - m1) with position_2 by lia.
   split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto; try lia; try ring].
-  rewrite sizeof_uchar in H18, H25; lia.
 Qed. 
 
 Lemma proof_of_horspool_memmem_refinement_entail_wit_6 : horspool_memmem_refinement_entail_wit_6.
 Proof.
   unfold horspool_memmem_refinement_entail_wit_6; intros; Intros.
-  rewrite sizeof_uchar in *.
   Exists table_2 (position_2 + m1).
   split_pure_spatial.
   - cancel.
@@ -112,7 +110,6 @@ Qed.
 Lemma proof_of_horspool_memmem_refinement_entail_wit_7 : horspool_memmem_refinement_entail_wit_7.
 Proof.
   unfold horspool_memmem_refinement_entail_wit_7; intros; Intros.
-  rewrite sizeof_uchar in *.
   Exists table position_2. split_pure_spatial; [cancel|].
   split_pures; dump_pre_spatial; auto; try lia.
   all: try solve [rewrite H; f_equal; f_equal; lia].
@@ -127,7 +124,6 @@ Qed.
 Lemma proof_of_horspool_memmem_refinement_entail_wit_8_1 : horspool_memmem_refinement_entail_wit_8_1.
 Proof.
   unfold horspool_memmem_refinement_entail_wit_8_1; intros; Intros.
-  rewrite sizeof_uchar in *.
   Exists table_2 (position_2 - tmp).
   split_pure_spatial.
   - cancel.
@@ -150,7 +146,6 @@ Qed.
 Lemma proof_of_horspool_memmem_refinement_entail_wit_8_2 : horspool_memmem_refinement_entail_wit_8_2.
 Proof.
   unfold horspool_memmem_refinement_entail_wit_8_2; intros; Intros.
-  rewrite sizeof_uchar in *.
   Exists table_2 (position_2 - tmp).
   split_pure_spatial.
   - cancel.
@@ -184,7 +179,6 @@ Qed.
 Lemma proof_of_horspool_memmem_refinement_entail_wit_9_1 : horspool_memmem_refinement_entail_wit_9_1.
 Proof.
   unfold horspool_memmem_refinement_entail_wit_9_1; intros; Intros.
-  rewrite sizeof_uchar in *.
   Exists table_2 position_2. split_pure_spatial; [cancel|].
   specialize (H35 ltac:(lia)). destruct H35 as [Hguard Hhash].
   assert (Hmiss : ~ hp_match_at bytes_low_level_spec hayoff_low_level_spec hs_len_pre needleoff_low_level_spec ne_len_pre position_2).
@@ -209,7 +203,6 @@ Qed.
 Lemma proof_of_horspool_memmem_refinement_entail_wit_9_2 : horspool_memmem_refinement_entail_wit_9_2.
 Proof.
   unfold horspool_memmem_refinement_entail_wit_9_2; intros; Intros.
-  rewrite sizeof_uchar in *.
   Exists table_2 position_2. split_pure_spatial; [cancel|].
   specialize (H35 ltac:(lia)). destruct H35 as [Hguard Hhash].
   assert (Hmiss : ~ hp_match_at bytes_low_level_spec hayoff_low_level_spec hs_len_pre needleoff_low_level_spec ne_len_pre position_2).
@@ -241,7 +234,6 @@ Proof.
     destruct (H39 Et) as [Bound Tail].
     assert (Mismatch : ~ hp_match_at bytes_low_level_spec hayoff_low_level_spec hs_len_pre needleoff_low_level_spec ne_len_pre position_2).
     { eapply hp_memcmp_failure_excludes_match with (offset := 0) (count := m1) (result := retval_2); try lia.
-      rewrite sizeof_uchar in H10, H35.
       replace (hayoff_low_level_spec + position_2 + 0) with (hs - base_low_level_spec) by lia.
       replace (needleoff_low_level_spec + 0) with needleoff_low_level_spec by lia.
       exact H1. }
@@ -275,7 +267,6 @@ Proof.
     destruct (H39 Et) as [Bound Tail].
     assert (Mismatch : ~ hp_match_at bytes_low_level_spec hayoff_low_level_spec hs_len_pre needleoff_low_level_spec ne_len_pre position_2).
     { eapply hp_memcmp_failure_excludes_match with (offset := 0) (count := m1) (result := retval_2); try lia.
-      rewrite sizeof_uchar in H10, H35.
       replace (hayoff_low_level_spec + position_2 + 0) with (hs - base_low_level_spec) by lia.
       replace (needleoff_low_level_spec + 0) with needleoff_low_level_spec by lia.
       exact H1. }
@@ -310,7 +301,6 @@ Proof.
     assert (Mismatch : ~ hp_match_at bytes_low_level_spec hayoff_low_level_spec hs_len_pre needleoff_low_level_spec ne_len_pre position_2).
     { pose proof (H27 ltac:(lia)) as Off.
       eapply hp_memcmp_failure_excludes_match with (offset := offset) (count := 8) (result := retval); try lia.
-      rewrite sizeof_uchar in H5, H30.
       replace (hayoff_low_level_spec + position_2 + offset) with (hs - base_low_level_spec + offset) by lia.
       exact H0. }
     assert (Before : hp_no_match_before bytes_low_level_spec hayoff_low_level_spec hs_len_pre needleoff_low_level_spec ne_len_pre (position_2 + shift1)).
@@ -336,7 +326,7 @@ Proof.
   do 30 (let H := fresh "H" in Intros_p H).
   split_pure_spatial.
   - cancel.
-  - rewrite sizeof_uchar in *.
+  -
     match goal with H : safeExec _ _ _ |- _ =>
       unfold hp_search_from in H at 1; prog_nf in H;
       unfold_loop in H; prog_nf in H;
@@ -354,7 +344,6 @@ Proof.
   - cancel.
   - assert (Et : tmp = m1) by lia.
     destruct (H38 Et) as [Bound Tail].
-    rewrite sizeof_uchar in *.
     assert (Addr : hs - base_low_level_spec = hayoff_low_level_spec + position) by lia.
     rewrite Addr in H0.
     pose proof ((proj1 H0) H) as Prefix.
@@ -399,7 +388,6 @@ split_pure_spatial.
 - dump_pre_spatial.
   assert (Etmp : tmp = m1) by lia.
   destruct (H34 Etmp) as [Hfit Hhash].
-  rewrite sizeof_uchar in H5, H30.
   assert (Ehs : hs - base_low_level_spec = hayoff_low_level_spec + position) by lia.
   unfold hp_memcmp_result in H0. pose proof ((proj1 H0) H) as Hcmp.
   rewrite Ehs in Hcmp.
@@ -448,7 +436,6 @@ Proof.
   assert (Et : tmp = m1) by lia.
   match goal with H : tmp = m1 -> _ |- _ => destruct (H Et) as [Bound Tail] end.
   match goal with H : hp_filter_offset m1 offset |- _ => specialize (H ltac:(lia)) end.
-  rewrite sizeof_uchar in *.
   split_pures; dump_pre_spatial; lia.
 Qed. 
 

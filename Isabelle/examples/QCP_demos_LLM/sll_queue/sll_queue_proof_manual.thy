@@ -14,25 +14,33 @@ unbundle qcp_integer_notation
 unbundle qcp_c_notation
 unbundle qcp_typed_store
 
+lemma queue_shared_next: "sll_queue_list_next p = sll_list_next p"
+  by (simp add: field_address_for_arch_def check_layout_def layout_matches_def CArch.Arch32.ptr_size_def
+    sll_c_program.program_layout_simps sll_queue_c_program.program_layout_simps)
+
+lemma queue_shared_data: "sll_queue_list_data p = sll_list_data p"
+  by (simp add: field_address_for_arch_def check_layout_def layout_matches_def CArch.Arch32.ptr_size_def
+    sll_c_program.program_layout_simps sll_queue_c_program.program_layout_simps)
+
 lemma proof_of_enqueue_return_wit_1_split_goal_spatial: "vc.enqueue_return_wit_1_split_goal_spatial"
   proof (intro allI impI)
-  fix l :: "int list" and q x h t d n r :: int
+  fix l :: "int list" and q x h t r n d :: int
   assume xb: "x \<le> 2147483647" and db: "d \<le> 2147483647"
     and xl: "x \<ge> -2147483648" and dl: "d \<ge> -2147483648"
     and rn: "r \<noteq> 0" and nz: "n = 0" and dz: "d = 0" and tn: "t \<noteq> 0"
-  let ?D = "rules.store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const t (FET_alias ''list'')) ''data''))) x"
-  let ?N = "rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const t (FET_alias ''list'')) ''next''))) r"
-  let ?RD = "rules.store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const r (FET_alias ''list'')) ''data''))) d"
-  let ?RN = "rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const r (FET_alias ''list'')) ''next''))) n"
-  let ?H = "rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const q (FET_alias ''queue'')) ''head''))) h"
-  let ?T = "rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const q (FET_alias ''queue'')) ''tail''))) r"
+  let ?D = "rules.store_int (sll_queue_list_data t) x"
+  let ?N = "rules.store_ptr (sll_queue_list_next t) r"
+  let ?RD = "rules.store_int (sll_queue_list_data r) d"
+  let ?RN = "rules.store_ptr (sll_queue_list_next r) n"
+  let ?H = "rules.store_ptr (sll_queue_queue_head q) h"
+  let ?T = "rules.store_ptr (sll_queue_queue_tail q) r"
   let ?S = "sll_lib.QCP32BE_Operations.sllseg h t l"
   let ?S1 = "sll_lib.QCP32BE_Operations.sllseg t r [x]"
   let ?S2 = "sll_lib.QCP32BE_Operations.sllseg h r (l @ [x])"
   have nonnull: "t \<noteq> CNotation.NULL" using tn unfolding CNotation.NULL_def by simp
   have one: "DerivedNamesSig.sepcon FunAssertion.SL.join ?D ?N \<subseteq> ?S1"
     using sll_lib.QCP32BE_Operations.sllseg_len1[OF nonnull, where a=x and y=r]
-    unfolding DerivedNamesSig.derivable1_def by blast
+    unfolding queue_shared_data queue_shared_next DerivedNamesSig.derivable1_def by blast
   have join: "DerivedNamesSig.sepcon FunAssertion.SL.join ?S ?S1 \<subseteq> ?S2"
     using sll_lib.QCP32BE_Operations.sllseg_sllseg
     unfolding DerivedNamesSig.derivable1_def by blast
@@ -93,15 +101,13 @@ lemma proof_of_enqueue_entail_wit_1 [sll_queue_goal_vc_proofs]: "vc.enqueue_enta
   by (simp only: sll_lib.QCP32BE_Operations.sep_assoc sll_lib.QCP32BE_Operations.sep_comm sep_left_comm__queue mem_Collect_eq; blast)
 
 lemma proof_of_enqueue_return_wit_1 [sll_queue_goal_vc_proofs]: "vc.enqueue_return_wit_1"
-  apply (rule disjI2)
-  using proof_of_enqueue_return_wit_1_split_goal_spatial
-  by assumption
+  using proof_of_enqueue_return_wit_1_split_goal_spatial by blast
 
 lemma proof_of_dequeue_entail_wit_1 [sll_queue_goal_vc_proofs]: "vc.dequeue_entail_wit_1"
   apply (rule disjI1)
   apply (intro allI)
   apply (simp only: sll_queue_lib.QCP32BE_Operations.store_queue_def
-    sll_lib.QCP32BE_Operations.sllseg.simps(2)
+    sll_lib.QCP32BE_Operations.sllseg.simps(2) queue_shared_data queue_shared_next
     sll_lib.QCP32BE_Operations.sep_pure_left
     sll_lib.QCP32BE_Operations.sep_pure_right
     sll_lib.QCP32BE_Operations.sep_exp_left
@@ -111,20 +117,17 @@ lemma proof_of_dequeue_entail_wit_1 [sll_queue_goal_vc_proofs]: "vc.dequeue_enta
   apply (intro allI impI)
   apply (elim exE conjE)
   subgoal for x l q m head tail u v z
-    apply (rule exI[where x=head], rule exI[where x=tail], rule exI[where x=u], rule exI[where x=v], rule exI[where x=z])
+    apply (rule exI[where x=head], rule exI[where x=tail], rule exI[where x=u],
+      rule exI[where x=v], rule exI[where x=z])
     by (simp only: HOL.simp_thms sll_lib.QCP32BE_Operations.sep_assoc
       sll_lib.QCP32BE_Operations.sep_comm sep_left_comm__queue)
   done
 
 lemma proof_of_dequeue_return_wit_1 [sll_queue_goal_vc_proofs]: "vc.dequeue_return_wit_1"
-  apply (rule disjI2)
-  using proof_of_dequeue_return_wit_1_split_goal_spatial
-  by assumption
+  using proof_of_dequeue_return_wit_1_split_goal_spatial by blast
 
 lemma proof_of_init_empty_queue_return_wit_1 [sll_queue_goal_vc_proofs]: "vc.init_empty_queue_return_wit_1"
-  apply (rule disjI2)
-  using proof_of_init_empty_queue_return_wit_1_split_goal_spatial
-  by assumption
+  using proof_of_init_empty_queue_return_wit_1_split_goal_spatial by blast
 
 end
 

@@ -1,8 +1,16 @@
-From Stdlib Require Import ZArith Bool List String Psatz Field PeanoNat Wf_nat
-  FunctionalExtensionality Permutation.
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_h_program solver_qcp_h_program solver_qcp_internal_h_program.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Lists.List.
+Require Import Coq.Strings.String.
+Require Import Coq.micromega.Psatz.
+Require Import Coq.setoid_ring.Field.
+Require Import Coq.Arith.PeanoNat.
+Require Import Coq.Arith.Wf_nat.
+Require Import Coq.Logic.FunctionalExtensionality.
+Require Import Coq.Sorting.Permutation.
 
-From Stdlib Require Reals.
-From Corelib Require SpecFloat.
+From Coq Require Reals SpecFloat.
 From Flocq.Core Require Core.
 From Flocq.IEEE754 Require Import Binary.
 From CDCLLib Require Export cdcl_shared_lib.
@@ -829,7 +837,7 @@ Definition seed_ok (s : Z) : Prop := 1 <= s <= 2147483646.
     QCP names [A::B] resolve to Rocq [A.B]. Array predicates come from the
     framework; clause predicates are defined in [MiniSatClause].
     Struct fields use their C tags. Flexible literal arrays begin at the
-    [lits] field address, and watcher-table strides use [sizeof("vecp_t")],
+    [lits] field address, and watcher-table strides use [sizeof(struct "vecp_t")],
     matching the frontend's native indexing without hardcoded byte offsets. *)
 
 (** ** Clause objects.
@@ -838,9 +846,17 @@ Definition seed_ok (s : Z) : Prop := 1 <= s <= 2147483646.
     satisfies [msat_fp32_nonnegative]. [activity_undef] and [owned] retain
     the same conditional footprint without fixing the stored values. *)
 
-Definition clause_hdr_addr (c : Z) : Z := &( c # "clause_t" ->ₛ "size_learnt").
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
 
-Definition clause_lits_addr (c : Z) : Z := &( c # "clause_t" ->ₛ "lits").
+Definition clause_hdr_addr (c : Z) : Z := &( c # struct "clause_t" ->ₛ "size_learnt").
+
+Definition clause_lits_addr (c : Z) : Z := &( c # struct "clause_t" ->ₛ "lits").
 
 Definition clause_act_addr (c size : Z) : Z :=
   clause_lits_addr c + size * sizeof(INT).
@@ -865,7 +881,19 @@ Definition activity_state (c : Z) (learnt : bool) (size : Z) : Assertion :=
          clause_act_addr c size # Float |-> a
   else emp.
 
+
+End WithCEnv.
+
 Module MiniSatClause.
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
+
+
 
   Definition undef (c : Z) (learnt : bool) (size : Z) : Assertion :=
     “ 0 <= size /\ 0 < c /\ c mod 2 = 0 ” &&
@@ -885,7 +913,19 @@ Module MiniSatClause.
      activity_undef c learnt size **
      IntArray.undef_seg (clause_lits_addr c) 0 size).
 
+
+End WithCEnv.
 End MiniSatClause.
+
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
+
+
 
 (** A scratch clause always has a two-literal allocation and header.  The
     empty logical list marks storage whose literal cells have not both been
@@ -1085,17 +1125,17 @@ Definition stats_tot_literals     (l : list Z) : Z := Znth 10 l 0.
 
 Definition stats_rep (p : Z) (st : list Z) : Assertion :=
   “ Zlength st = 11 ” &&
-  (&( p # "stats_t" ->ₛ "starts")           # UInt64 |-> stats_starts st **
-   &( p # "stats_t" ->ₛ "decisions")        # UInt64 |-> stats_decisions st **
-   &( p # "stats_t" ->ₛ "propagations")     # UInt64 |-> stats_propagations st **
-   &( p # "stats_t" ->ₛ "inspects")         # UInt64 |-> stats_inspects st **
-   &( p # "stats_t" ->ₛ "conflicts")        # UInt64 |-> stats_conflicts st **
-   &( p # "stats_t" ->ₛ "clauses")          # UInt64 |-> stats_clauses st **
-   &( p # "stats_t" ->ₛ "clauses_literals") # UInt64 |-> stats_clauses_literals st **
-   &( p # "stats_t" ->ₛ "learnts")          # UInt64 |-> stats_learnts st **
-   &( p # "stats_t" ->ₛ "learnts_literals") # UInt64 |-> stats_learnts_literals st **
-   &( p # "stats_t" ->ₛ "max_literals")     # UInt64 |-> stats_max_literals st **
-   &( p # "stats_t" ->ₛ "tot_literals")     # UInt64 |-> stats_tot_literals st).
+  (&( p # struct "stats_t" ->ₛ "starts")           # UInt64 |-> stats_starts st **
+   &( p # struct "stats_t" ->ₛ "decisions")        # UInt64 |-> stats_decisions st **
+   &( p # struct "stats_t" ->ₛ "propagations")     # UInt64 |-> stats_propagations st **
+   &( p # struct "stats_t" ->ₛ "inspects")         # UInt64 |-> stats_inspects st **
+   &( p # struct "stats_t" ->ₛ "conflicts")        # UInt64 |-> stats_conflicts st **
+   &( p # struct "stats_t" ->ₛ "clauses")          # UInt64 |-> stats_clauses st **
+   &( p # struct "stats_t" ->ₛ "clauses_literals") # UInt64 |-> stats_clauses_literals st **
+   &( p # struct "stats_t" ->ₛ "learnts")          # UInt64 |-> stats_learnts st **
+   &( p # struct "stats_t" ->ₛ "learnts_literals") # UInt64 |-> stats_learnts_literals st **
+   &( p # struct "stats_t" ->ₛ "max_literals")     # UInt64 |-> stats_max_literals st **
+   &( p # struct "stats_t" ->ₛ "tot_literals")     # UInt64 |-> stats_tot_literals st).
 
 (** ** Solver state.
     Core, database, watchers, and heuristics share one record. Raw reason
@@ -1392,36 +1432,36 @@ Definition solver_shape (M : msolver) : Prop :=
 (** *** The [solver_t] fields, in four groups. *)
 
 Definition solver_scalars_rep (s : Z) (M : msolver) : Assertion :=
-  &( s # "solver_t" ->ₛ "size")           # Int |-> ms_size M **
-  &( s # "solver_t" ->ₛ "cap")            # Int |-> ms_cap M **
-  &( s # "solver_t" ->ₛ "qhead")          # Int |-> mt_qhead (ms_core M) **
-  &( s # "solver_t" ->ₛ "qtail")          # Int |-> ms_qtail M **
-  &( s # "solver_t" ->ₛ "root_level")     # Int |-> ms_root_level M **
-  &( s # "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
-  &( s # "solver_t" ->ₛ "simpdb_props")   # Int |-> ms_simpdb_props M **
-  &( s # "solver_t" ->ₛ "verbosity")      # Int |-> ms_verbosity M.
+  &( s # struct "solver_t" ->ₛ "size")           # Int |-> ms_size M **
+  &( s # struct "solver_t" ->ₛ "cap")            # Int |-> ms_cap M **
+  &( s # struct "solver_t" ->ₛ "qhead")          # Int |-> mt_qhead (ms_core M) **
+  &( s # struct "solver_t" ->ₛ "qtail")          # Int |-> ms_qtail M **
+  &( s # struct "solver_t" ->ₛ "root_level")     # Int |-> ms_root_level M **
+  &( s # struct "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
+  &( s # struct "solver_t" ->ₛ "simpdb_props")   # Int |-> ms_simpdb_props M **
+  &( s # struct "solver_t" ->ₛ "verbosity")      # Int |-> ms_verbosity M.
 
 Definition solver_fp_rep (s : Z) (M : msolver) : Assertion :=
-  &( s # "solver_t" ->ₛ "var_inc")           # Double |-> ms_var_inc M **
-  &( s # "solver_t" ->ₛ "var_decay")         # Double |-> ms_var_decay M **
-  &( s # "solver_t" ->ₛ "cla_inc")           # Float  |-> ms_cla_inc M **
-  &( s # "solver_t" ->ₛ "cla_decay")         # Float  |-> ms_cla_decay M **
-  &( s # "solver_t" ->ₛ "random_seed")       # Double |-> ms_random_seed M **
-  &( s # "solver_t" ->ₛ "progress_estimate") # Double |-> ms_progress M.
+  &( s # struct "solver_t" ->ₛ "var_inc")           # Double |-> ms_var_inc M **
+  &( s # struct "solver_t" ->ₛ "var_decay")         # Double |-> ms_var_decay M **
+  &( s # struct "solver_t" ->ₛ "cla_inc")           # Float  |-> ms_cla_inc M **
+  &( s # struct "solver_t" ->ₛ "cla_decay")         # Float  |-> ms_cla_decay M **
+  &( s # struct "solver_t" ->ₛ "random_seed")       # Double |-> ms_random_seed M **
+  &( s # struct "solver_t" ->ₛ "progress_estimate") # Double |-> ms_progress M.
 
 (** The seven embedded vectors.  [clauses]/[learnts] hold the DB pointers, so
     their contents are [map fst] of the corresponding [dbmap]. *)
 Definition solver_vecs_rep (s : Z) (M : msolver) : Assertion :=
-  Vecp.rep &( s # "solver_t" ->ₛ "clauses")
+  Vecp.rep &( s # struct "solver_t" ->ₛ "clauses")
            (map fst (ms_prob M)) **
-  Vecp.rep &( s # "solver_t" ->ₛ "learnts")
+  Vecp.rep &( s # struct "solver_t" ->ₛ "learnts")
            (map fst (ms_learnt M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "tagged")    (ms_tagged M) **
-  Veci.rep &( s # "solver_t" ->ₛ "stack")     (ms_stack M) **
-  Veci.rep &( s # "solver_t" ->ₛ "order")     (ms_order M) **
-  Veci.rep &( s # "solver_t" ->ₛ "trail_lim")
+  Veci.rep &( s # struct "solver_t" ->ₛ "tagged")    (ms_tagged M) **
+  Veci.rep &( s # struct "solver_t" ->ₛ "stack")     (ms_stack M) **
+  Veci.rep &( s # struct "solver_t" ->ₛ "order")     (ms_order M) **
+  Veci.rep &( s # struct "solver_t" ->ₛ "trail_lim")
            (mt_lim (ms_core M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "model")     (ms_model M).
+  Veci.rep &( s # struct "solver_t" ->ₛ "model")     (ms_model M).
 
 (** Outer arrays retain their full physical allocation when a later member
     of a growth batch falls back to a smaller common logical capacity.
@@ -1477,7 +1517,7 @@ Definition solver_trail_array_rep (M : msolver) (trl : Z) : Assertion :=
 
 Definition solver_levels_slice_at
     (s : Z) (M : msolver) (lvl : Z) : Assertion :=
-  &( s # "solver_t" ->ₛ "levels") # Ptr |-> lvl **
+  &( s # struct "solver_t" ->ₛ "levels") # Ptr |-> lvl **
   IntArray.seg lvl 0 (ms_size M) (mt_levels (ms_core M)) **
   solver_int_tail lvl (ms_size M) (ms_cap M).
 
@@ -1487,14 +1527,14 @@ Definition solver_nonlevel_rep_nostats_at
   solver_scalars_rep s M **
   solver_fp_rep s M **
   solver_vecs_rep s M **
-  (&( s # "solver_t" ->ₛ "wlists") # Ptr |-> wl **
-   &( s # "solver_t" ->ₛ "activity") # Ptr |-> act **
-   &( s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
-   &( s # "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
-   &( s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
-   &( s # "solver_t" ->ₛ "trail") # Ptr |-> trl **
-   &( s # "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
-   &( s # "solver_t" ->ₛ "tags") # Ptr |-> tgs) **
+  (&( s # struct "solver_t" ->ₛ "wlists") # Ptr |-> wl **
+   &( s # struct "solver_t" ->ₛ "activity") # Ptr |-> act **
+   &( s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+   &( s # struct "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
+   &( s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+   &( s # struct "solver_t" ->ₛ "trail") # Ptr |-> trl **
+   &( s # struct "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
+   &( s # struct "solver_t" ->ₛ "tags") # Ptr |-> tgs) **
   (DoubleArray.seg act 0 (ms_size M) (ms_activity M) **
    solver_double_tail act (ms_size M) (ms_cap M) **
    CharArray.seg asg 0 (ms_size M) (mt_assigns (ms_core M)) **
@@ -1515,7 +1555,7 @@ Definition solver_nonlevel_rep_at
     (s : Z) (M : msolver)
     (wl act asg opos rsn trl tgs : Z) : Assertion  :=
   solver_nonlevel_rep_nostats_at s M wl act asg opos rsn trl tgs **
-  stats_rep &( s # "solver_t" ->ₛ "stats") (ms_stats M).
+  stats_rep &( s # struct "solver_t" ->ₛ "stats") (ms_stats M).
 
 Definition solver_nonlevel_rep (s : Z) (M : msolver) : Assertion :=
   EX wl act asg opos rsn trl tgs : Z,
@@ -1525,38 +1565,38 @@ Definition solver_nonlevel_rep (s : Z) (M : msolver) : Assertion :=
     learned objects, watcher table, table pointer, and [size].  Everything
     else stays in this named frame across all three reserve stages. *)
 Definition clause_new_scalars_frame (s : Z) (M : msolver) : Assertion :=
-  &( s # "solver_t" ->ₛ "cap")            # Int |-> ms_cap M **
-  &( s # "solver_t" ->ₛ "qhead")          # Int |-> mt_qhead (ms_core M) **
-  &( s # "solver_t" ->ₛ "qtail")          # Int |-> ms_qtail M **
-  &( s # "solver_t" ->ₛ "root_level")     # Int |-> ms_root_level M **
-  &( s # "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
-  &( s # "solver_t" ->ₛ "simpdb_props")   # Int |-> ms_simpdb_props M **
-  &( s # "solver_t" ->ₛ "verbosity")      # Int |-> ms_verbosity M.
+  &( s # struct "solver_t" ->ₛ "cap")            # Int |-> ms_cap M **
+  &( s # struct "solver_t" ->ₛ "qhead")          # Int |-> mt_qhead (ms_core M) **
+  &( s # struct "solver_t" ->ₛ "qtail")          # Int |-> ms_qtail M **
+  &( s # struct "solver_t" ->ₛ "root_level")     # Int |-> ms_root_level M **
+  &( s # struct "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
+  &( s # struct "solver_t" ->ₛ "simpdb_props")   # Int |-> ms_simpdb_props M **
+  &( s # struct "solver_t" ->ₛ "verbosity")      # Int |-> ms_verbosity M.
 
 Definition solver_vecs_without_learnts_rep (s : Z) (M : msolver) : Assertion :=
-  Vecp.rep &( s # "solver_t" ->ₛ "clauses")
+  Vecp.rep &( s # struct "solver_t" ->ₛ "clauses")
            (map fst (ms_prob M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "tagged")
+  Veci.rep &( s # struct "solver_t" ->ₛ "tagged")
            (ms_tagged M) **
-  Veci.rep &( s # "solver_t" ->ₛ "stack")
+  Veci.rep &( s # struct "solver_t" ->ₛ "stack")
            (ms_stack M) **
-  Veci.rep &( s # "solver_t" ->ₛ "order")
+  Veci.rep &( s # struct "solver_t" ->ₛ "order")
            (ms_order M) **
-  Veci.rep &( s # "solver_t" ->ₛ "trail_lim")
+  Veci.rep &( s # struct "solver_t" ->ₛ "trail_lim")
            (mt_lim (ms_core M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "model")
+  Veci.rep &( s # struct "solver_t" ->ₛ "model")
            (ms_model M).
 
 Definition clause_new_ptrs_frame
     (s : Z) (M : msolver) (act asg opos rsn lvl trl tgs : Z) : Assertion :=
-  &( s # "solver_t" ->ₛ "activity") # Ptr |-> act **
-  &( s # "solver_t" ->ₛ "assigns")  # Ptr |-> asg **
-  &( s # "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
-  &( s # "solver_t" ->ₛ "reasons")  # Ptr |-> rsn **
-  &( s # "solver_t" ->ₛ "levels")   # Ptr |-> lvl **
-  &( s # "solver_t" ->ₛ "trail")    # Ptr |-> trl **
-  &( s # "solver_t" ->ₛ "binary")   # Ptr |-> ms_binary M **
-  &( s # "solver_t" ->ₛ "tags")     # Ptr |-> tgs.
+  &( s # struct "solver_t" ->ₛ "activity") # Ptr |-> act **
+  &( s # struct "solver_t" ->ₛ "assigns")  # Ptr |-> asg **
+  &( s # struct "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
+  &( s # struct "solver_t" ->ₛ "reasons")  # Ptr |-> rsn **
+  &( s # struct "solver_t" ->ₛ "levels")   # Ptr |-> lvl **
+  &( s # struct "solver_t" ->ₛ "trail")    # Ptr |-> trl **
+  &( s # struct "solver_t" ->ₛ "binary")   # Ptr |-> ms_binary M **
+  &( s # struct "solver_t" ->ₛ "tags")     # Ptr |-> tgs.
 
 Definition clause_new_frame_at (s : Z) (M : msolver) (lvl : Z) : Assertion :=
   EX act asg opos rsn trl tgs : Z,
@@ -1567,43 +1607,43 @@ Definition clause_new_frame_at (s : Z) (M : msolver) (lvl : Z) : Assertion :=
     solver_trail_array_rep M trl **
     clause_db_rep (ms_prob M) **
     binary_scratch_rep (ms_binary M) (ms_binary_lits M) **
-    stats_rep &( s # "solver_t" ->ₛ "stats") (ms_stats M).
+    stats_rep &( s # struct "solver_t" ->ₛ "stats") (ms_stats M).
 
 (** Complement of the exact [enqueue_state_at] footprint. *)
 Definition solver_scalars_without_qtail_rep
     (s : Z) (M : msolver) : Assertion :=
-  &( s # "solver_t" ->ₛ "size") # Int |-> ms_size M **
-  &( s # "solver_t" ->ₛ "cap") # Int |-> ms_cap M **
-  &( s # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
-  &( s # "solver_t" ->ₛ "root_level") # Int |-> ms_root_level M **
-  &( s # "solver_t" ->ₛ "simpdb_assigns")
+  &( s # struct "solver_t" ->ₛ "size") # Int |-> ms_size M **
+  &( s # struct "solver_t" ->ₛ "cap") # Int |-> ms_cap M **
+  &( s # struct "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
+  &( s # struct "solver_t" ->ₛ "root_level") # Int |-> ms_root_level M **
+  &( s # struct "solver_t" ->ₛ "simpdb_assigns")
     # Int |-> ms_simpdb_assigns M **
-  &( s # "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
-  &( s # "solver_t" ->ₛ "verbosity") # Int |-> ms_verbosity M.
+  &( s # struct "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
+  &( s # struct "solver_t" ->ₛ "verbosity") # Int |-> ms_verbosity M.
 
 Definition solver_vecs_without_lim_rep (s : Z) (M : msolver) : Assertion :=
-  Vecp.rep &( s # "solver_t" ->ₛ "clauses")
+  Vecp.rep &( s # struct "solver_t" ->ₛ "clauses")
     (map fst (ms_prob M)) **
-  Vecp.rep &( s # "solver_t" ->ₛ "learnts")
+  Vecp.rep &( s # struct "solver_t" ->ₛ "learnts")
     (map fst (ms_learnt M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "tagged")
+  Veci.rep &( s # struct "solver_t" ->ₛ "tagged")
     (ms_tagged M) **
-  Veci.rep &( s # "solver_t" ->ₛ "stack")
+  Veci.rep &( s # struct "solver_t" ->ₛ "stack")
     (ms_stack M) **
-  Veci.rep &( s # "solver_t" ->ₛ "order")
+  Veci.rep &( s # struct "solver_t" ->ₛ "order")
     (ms_order M) **
-  Veci.rep &( s # "solver_t" ->ₛ "model")
+  Veci.rep &( s # struct "solver_t" ->ₛ "model")
     (ms_model M).
 
 Definition solver_enqueue_cells_at
     (s : Z) (M : msolver) (wl act opos tgs : Z) (scalars : Assertion) : Assertion :=
     scalars ** solver_fp_rep s M **
     solver_vecs_without_lim_rep s M **
-    (&( s # "solver_t" ->ₛ "wlists") # Ptr |-> wl **
-     &( s # "solver_t" ->ₛ "activity") # Ptr |-> act **
-     &( s # "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
-     &( s # "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
-     &( s # "solver_t" ->ₛ "tags") # Ptr |-> tgs) **
+    (&( s # struct "solver_t" ->ₛ "wlists") # Ptr |-> wl **
+     &( s # struct "solver_t" ->ₛ "activity") # Ptr |-> act **
+     &( s # struct "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
+     &( s # struct "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
+     &( s # struct "solver_t" ->ₛ "tags") # Ptr |-> tgs) **
     (DoubleArray.seg act 0 (ms_size M) (ms_activity M) **
      solver_double_tail act (ms_size M) (ms_cap M) **
      IntArray.seg opos 0 (ms_size M) (ms_orderpos M) **
@@ -1613,19 +1653,19 @@ Definition solver_enqueue_cells_at
     wlists_rep wl (ms_size M) (ms_wm M) **
     clause_db_rep (ms_prob M) ** clause_db_rep (ms_learnt M) **
     binary_scratch_rep (ms_binary M) (ms_binary_lits M) **
-    stats_rep &( s # "solver_t" ->ₛ "stats") (ms_stats M).
+    stats_rep &( s # struct "solver_t" ->ₛ "stats") (ms_stats M).
 
 (** [assume] consumes [qhead] in addition to [enqueue_state_at]; every other
     solver cell is the exact frame below. *)
 Definition solver_assume_scalars_frame
     (s : Z) (M : msolver) : Assertion :=
-  &( s # "solver_t" ->ₛ "size") # Int |-> ms_size M **
-  &( s # "solver_t" ->ₛ "cap") # Int |-> ms_cap M **
-  &( s # "solver_t" ->ₛ "root_level") # Int |-> ms_root_level M **
-  &( s # "solver_t" ->ₛ "simpdb_assigns")
+  &( s # struct "solver_t" ->ₛ "size") # Int |-> ms_size M **
+  &( s # struct "solver_t" ->ₛ "cap") # Int |-> ms_cap M **
+  &( s # struct "solver_t" ->ₛ "root_level") # Int |-> ms_root_level M **
+  &( s # struct "solver_t" ->ₛ "simpdb_assigns")
     # Int |-> ms_simpdb_assigns M **
-  &( s # "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
-  &( s # "solver_t" ->ₛ "verbosity") # Int |-> ms_verbosity M.
+  &( s # struct "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
+  &( s # struct "solver_t" ->ₛ "verbosity") # Int |-> ms_verbosity M.
 
 Definition solver_cancel_owned (s : Z) (M : msolver) (wl : Z) : Assertion :=
   “ solver_shape M ” && (EX act asg opos rsn trl tgs : Z,
@@ -1637,23 +1677,23 @@ Definition solver_cancel_owned (s : Z) (M : msolver) (wl : Z) : Assertion :=
 Definition solver_removable_frame_at
     (s : Z) (M : msolver) (trl : Z) (wl : Z) : Assertion :=
   clause_new_scalars_frame s M ** solver_fp_rep s M **
-  Vecp.rep &( s # "solver_t" ->ₛ "clauses")
+  Vecp.rep &( s # struct "solver_t" ->ₛ "clauses")
            (map fst (ms_prob M)) **
-  Vecp.rep &( s # "solver_t" ->ₛ "learnts")
+  Vecp.rep &( s # struct "solver_t" ->ₛ "learnts")
            (map fst (ms_learnt M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "order")
+  Veci.rep &( s # struct "solver_t" ->ₛ "order")
            (ms_order M) **
-  Veci.rep &( s # "solver_t" ->ₛ "trail_lim")
+  Veci.rep &( s # struct "solver_t" ->ₛ "trail_lim")
            (mt_lim (ms_core M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "model")
+  Veci.rep &( s # struct "solver_t" ->ₛ "model")
            (ms_model M) **
-  &( s # "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
+  &( s # struct "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
   (EX act asg opos : Z,
-    &( s # "solver_t" ->ₛ "wlists") # Ptr |-> wl **
-    &( s # "solver_t" ->ₛ "activity") # Ptr |-> act **
-    &( s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
-    &( s # "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
-    &( s # "solver_t" ->ₛ "trail") # Ptr |-> trl **
+    &( s # struct "solver_t" ->ₛ "wlists") # Ptr |-> wl **
+    &( s # struct "solver_t" ->ₛ "activity") # Ptr |-> act **
+    &( s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+    &( s # struct "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
+    &( s # struct "solver_t" ->ₛ "trail") # Ptr |-> trl **
     DoubleArray.seg act 0 (ms_size M) (ms_activity M) **
     solver_double_tail act (ms_size M) (ms_cap M) **
     CharArray.seg asg 0 (ms_size M) (mt_assigns (ms_core M)) **
@@ -1662,7 +1702,7 @@ Definition solver_removable_frame_at
     solver_int_tail opos (ms_size M) (ms_cap M) **
     solver_trail_array_rep M trl **
     wlists_rep wl (ms_size M) (ms_wm M)) **
-  stats_rep &( s # "solver_t" ->ₛ "stats") (ms_stats M).
+  stats_rep &( s # struct "solver_t" ->ₛ "stats") (ms_stats M).
 
 (** Analyzer-owned fields are opened in C because the resolution pass bumps
     both kinds of activity, grows the scratch vectors, compacts the learned
@@ -1670,56 +1710,56 @@ Definition solver_removable_frame_at
     the untouched complement. *)
 Definition stats_analyze_frame (p : Z) (st : list Z) : Assertion :=
   “ Zlength st = 11 ” &&
-  (&( p # "stats_t" ->ₛ "starts")           # UInt64 |-> stats_starts st **
-   &( p # "stats_t" ->ₛ "decisions")        # UInt64 |-> stats_decisions st **
-   &( p # "stats_t" ->ₛ "propagations")     # UInt64 |-> stats_propagations st **
-   &( p # "stats_t" ->ₛ "inspects")         # UInt64 |-> stats_inspects st **
-   &( p # "stats_t" ->ₛ "conflicts")        # UInt64 |-> stats_conflicts st **
-   &( p # "stats_t" ->ₛ "clauses")          # UInt64 |-> stats_clauses st **
-   &( p # "stats_t" ->ₛ "clauses_literals") # UInt64 |-> stats_clauses_literals st **
-   &( p # "stats_t" ->ₛ "learnts")          # UInt64 |-> stats_learnts st **
-   &( p # "stats_t" ->ₛ "learnts_literals") # UInt64 |-> stats_learnts_literals st).
+  (&( p # struct "stats_t" ->ₛ "starts")           # UInt64 |-> stats_starts st **
+   &( p # struct "stats_t" ->ₛ "decisions")        # UInt64 |-> stats_decisions st **
+   &( p # struct "stats_t" ->ₛ "propagations")     # UInt64 |-> stats_propagations st **
+   &( p # struct "stats_t" ->ₛ "inspects")         # UInt64 |-> stats_inspects st **
+   &( p # struct "stats_t" ->ₛ "conflicts")        # UInt64 |-> stats_conflicts st **
+   &( p # struct "stats_t" ->ₛ "clauses")          # UInt64 |-> stats_clauses st **
+   &( p # struct "stats_t" ->ₛ "clauses_literals") # UInt64 |-> stats_clauses_literals st **
+   &( p # struct "stats_t" ->ₛ "learnts")          # UInt64 |-> stats_learnts st **
+   &( p # struct "stats_t" ->ₛ "learnts_literals") # UInt64 |-> stats_learnts_literals st).
 
 (** Embedded cells of the analyze frame, excluding its separately named
     watch/assignment payload and statistics. *)
 Definition solver_analyze_frame_cells (s : Z) (M : msolver) : Assertion :=
-  &( s # "solver_t" ->ₛ "cap") # Int |-> ms_cap M **
-  &( s # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
-  &( s # "solver_t" ->ₛ "root_level") # Int |-> ms_root_level M **
-  &( s # "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
-  &( s # "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
-  &( s # "solver_t" ->ₛ "verbosity") # Int |-> ms_verbosity M **
-  &( s # "solver_t" ->ₛ "var_decay") # Double |-> ms_var_decay M **
-  &( s # "solver_t" ->ₛ "cla_decay") # Float |-> ms_cla_decay M **
-  &( s # "solver_t" ->ₛ "random_seed") # Double |-> ms_random_seed M **
-  &( s # "solver_t" ->ₛ "progress_estimate") # Double |-> ms_progress M **
-  Vecp.rep &( s # "solver_t" ->ₛ "clauses")
+  &( s # struct "solver_t" ->ₛ "cap") # Int |-> ms_cap M **
+  &( s # struct "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
+  &( s # struct "solver_t" ->ₛ "root_level") # Int |-> ms_root_level M **
+  &( s # struct "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
+  &( s # struct "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
+  &( s # struct "solver_t" ->ₛ "verbosity") # Int |-> ms_verbosity M **
+  &( s # struct "solver_t" ->ₛ "var_decay") # Double |-> ms_var_decay M **
+  &( s # struct "solver_t" ->ₛ "cla_decay") # Float |-> ms_cla_decay M **
+  &( s # struct "solver_t" ->ₛ "random_seed") # Double |-> ms_random_seed M **
+  &( s # struct "solver_t" ->ₛ "progress_estimate") # Double |-> ms_progress M **
+  Vecp.rep &( s # struct "solver_t" ->ₛ "clauses")
            (map fst (ms_prob M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "model")
+  Veci.rep &( s # struct "solver_t" ->ₛ "model")
            (ms_model M) **
-  &( s # "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M.
+  &( s # struct "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M.
 
 Definition solver_analyze_frame (s : Z) (M : msolver) (wl : Z) : Assertion :=
   solver_analyze_frame_cells s M **
   (EX asg : Z,
-    &( s # "solver_t" ->ₛ "wlists") # Ptr |-> wl **
-    &( s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+    &( s # struct "solver_t" ->ₛ "wlists") # Ptr |-> wl **
+    &( s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
     CharArray.seg asg 0 (ms_size M) (mt_assigns (ms_core M)) **
     solver_char_tail asg (ms_size M) (ms_cap M) **
     wlists_rep wl (ms_size M) (ms_wm M)) **
-  stats_analyze_frame &( s # "solver_t" ->ₛ "stats") (ms_stats M).
+  stats_analyze_frame &( s # struct "solver_t" ->ₛ "stats") (ms_stats M).
 
 (** Recombination frame used after resolution: [solver_removable_frame_at]
     with all resources except the named focus. *)
 Definition solver_reason_levels_frame_at
     (s : Z) (M : msolver) (trl tags_ptr : Z) (wl : Z) : Assertion :=
-    &( s # "solver_t" ->ₛ "size") # Int |-> ms_size M **
-    &( s # "solver_t" ->ₛ "tags") # Ptr |-> tags_ptr **
+    &( s # struct "solver_t" ->ₛ "size") # Int |-> ms_size M **
+    &( s # struct "solver_t" ->ₛ "tags") # Ptr |-> tags_ptr **
     CharArray.seg tags_ptr 0 (ms_size M) (ms_tags M) **
     solver_char_tail tags_ptr (ms_size M) (ms_cap M) **
-    Veci.rep &( s # "solver_t" ->ₛ "tagged")
+    Veci.rep &( s # struct "solver_t" ->ₛ "tagged")
              (ms_tagged M) **
-    Veci.rep &( s # "solver_t" ->ₛ "stack")
+    Veci.rep &( s # struct "solver_t" ->ₛ "stack")
              (ms_stack M) **
     clause_db_rep (ms_prob M) ** clause_db_rep (ms_learnt M) **
     binary_scratch_rep (ms_binary M) (ms_binary_lits M) **
@@ -1727,49 +1767,49 @@ Definition solver_reason_levels_frame_at
 
 Definition stats_propagate_frame (p : Z) (st : list Z) : Assertion :=
   “ Zlength st = 11 ” &&
-  (&( p # "stats_t" ->ₛ "starts")           # UInt64 |-> stats_starts st **
-   &( p # "stats_t" ->ₛ "decisions")        # UInt64 |-> stats_decisions st **
-   &( p # "stats_t" ->ₛ "conflicts")        # UInt64 |-> stats_conflicts st **
-   &( p # "stats_t" ->ₛ "clauses")          # UInt64 |-> stats_clauses st **
-   &( p # "stats_t" ->ₛ "clauses_literals") # UInt64 |-> stats_clauses_literals st **
-   &( p # "stats_t" ->ₛ "learnts")          # UInt64 |-> stats_learnts st **
-   &( p # "stats_t" ->ₛ "learnts_literals") # UInt64 |-> stats_learnts_literals st **
-   &( p # "stats_t" ->ₛ "max_literals")     # UInt64 |-> stats_max_literals st **
-   &( p # "stats_t" ->ₛ "tot_literals")     # UInt64 |-> stats_tot_literals st).
+  (&( p # struct "stats_t" ->ₛ "starts")           # UInt64 |-> stats_starts st **
+   &( p # struct "stats_t" ->ₛ "decisions")        # UInt64 |-> stats_decisions st **
+   &( p # struct "stats_t" ->ₛ "conflicts")        # UInt64 |-> stats_conflicts st **
+   &( p # struct "stats_t" ->ₛ "clauses")          # UInt64 |-> stats_clauses st **
+   &( p # struct "stats_t" ->ₛ "clauses_literals") # UInt64 |-> stats_clauses_literals st **
+   &( p # struct "stats_t" ->ₛ "learnts")          # UInt64 |-> stats_learnts st **
+   &( p # struct "stats_t" ->ₛ "learnts_literals") # UInt64 |-> stats_learnts_literals st **
+   &( p # struct "stats_t" ->ₛ "max_literals")     # UInt64 |-> stats_max_literals st **
+   &( p # struct "stats_t" ->ₛ "tot_literals")     # UInt64 |-> stats_tot_literals st).
 
 (** Remainder used while propagation has its queue, core arrays, watcher
     table, clause objects, binary scratch object, and two statistics counters
     physically open. *)
 Definition solver_propagate_frame (s : Z) (M : msolver) : Assertion :=
-  &( s # "solver_t" ->ₛ "size") # Int |-> ms_size M **
-  &( s # "solver_t" ->ₛ "cap") # Int |-> ms_cap M **
-  &( s # "solver_t" ->ₛ "root_level") # Int |-> ms_root_level M **
-  &( s # "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
-  &( s # "solver_t" ->ₛ "verbosity") # Int |-> ms_verbosity M **
+  &( s # struct "solver_t" ->ₛ "size") # Int |-> ms_size M **
+  &( s # struct "solver_t" ->ₛ "cap") # Int |-> ms_cap M **
+  &( s # struct "solver_t" ->ₛ "root_level") # Int |-> ms_root_level M **
+  &( s # struct "solver_t" ->ₛ "simpdb_assigns") # Int |-> ms_simpdb_assigns M **
+  &( s # struct "solver_t" ->ₛ "verbosity") # Int |-> ms_verbosity M **
   solver_fp_rep s M **
-  Vecp.rep &( s # "solver_t" ->ₛ "clauses")
+  Vecp.rep &( s # struct "solver_t" ->ₛ "clauses")
            (map fst (ms_prob M)) **
-  Vecp.rep &( s # "solver_t" ->ₛ "learnts")
+  Vecp.rep &( s # struct "solver_t" ->ₛ "learnts")
            (map fst (ms_learnt M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "tagged")
+  Veci.rep &( s # struct "solver_t" ->ₛ "tagged")
            (ms_tagged M) **
-  Veci.rep &( s # "solver_t" ->ₛ "stack")
+  Veci.rep &( s # struct "solver_t" ->ₛ "stack")
            (ms_stack M) **
-  Veci.rep &( s # "solver_t" ->ₛ "order")
+  Veci.rep &( s # struct "solver_t" ->ₛ "order")
            (ms_order M) **
-  Veci.rep &( s # "solver_t" ->ₛ "model")
+  Veci.rep &( s # struct "solver_t" ->ₛ "model")
            (ms_model M) **
   (EX act opos tgs : Z,
-    &( s # "solver_t" ->ₛ "activity") # Ptr |-> act **
-    &( s # "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
-    &( s # "solver_t" ->ₛ "tags") # Ptr |-> tgs **
+    &( s # struct "solver_t" ->ₛ "activity") # Ptr |-> act **
+    &( s # struct "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
+    &( s # struct "solver_t" ->ₛ "tags") # Ptr |-> tgs **
     DoubleArray.seg act 0 (ms_size M) (ms_activity M) **
     solver_double_tail act (ms_size M) (ms_cap M) **
     IntArray.seg opos 0 (ms_size M) (ms_orderpos M) **
     solver_int_tail opos (ms_size M) (ms_cap M) **
     CharArray.seg tgs 0 (ms_size M) (ms_tags M) **
     solver_char_tail tgs (ms_size M) (ms_cap M)) **
-  stats_propagate_frame &( s # "solver_t" ->ₛ "stats") (ms_stats M).
+  stats_propagate_frame &( s # struct "solver_t" ->ₛ "stats") (ms_stats M).
 
 (** The binary scratch object is kept separate in propagation annotations:
     unlike a real database clause it is never a member of either DB vector,
@@ -1825,11 +1865,11 @@ Definition enqueue_state_at
       Zlength assigns = n /\ Zlength levels = n /\
       Zlength reasons = n /\ Zlength trail = qtail /\
       0 <= qtail <= cap ” &&
-    (&( s # "solver_t" ->ₛ "qtail") # Int |-> qtail **
-     &( s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
-     &( s # "solver_t" ->ₛ "levels") # Ptr |-> lvl **
-     &( s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
-     &( s # "solver_t" ->ₛ "trail") # Ptr |-> trl **
+    (&( s # struct "solver_t" ->ₛ "qtail") # Int |-> qtail **
+     &( s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+     &( s # struct "solver_t" ->ₛ "levels") # Ptr |-> lvl **
+     &( s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+     &( s # struct "solver_t" ->ₛ "trail") # Ptr |-> trl **
      CharArray.seg asg 0 n assigns **
      solver_char_tail asg n cap **
      IntArray.seg lvl 0 n levels **
@@ -1838,7 +1878,7 @@ Definition enqueue_state_at
      solver_ptr_tail rsn n cap **
      IntArray.seg trl 0 qtail trail **
      solver_int_tail trl qtail cap **
-     Veci.rep &( s # "solver_t" ->ₛ "trail_lim") lim).
+     Veci.rep &( s # struct "solver_t" ->ₛ "trail_lim") lim).
 
 Definition enqueue_post_at
     (s asg lvl l reason n cap qtail ret : Z)
@@ -1854,7 +1894,7 @@ Definition enqueue_post_at
 Definition assume_post_at
     (s asg lvl l n cap qtail : Z)
     (assigns levels reasons trail lim : list Z) : Assertion :=
-  &( s # "solver_t" ->ₛ "qhead") # Int |-> qtail **
+  &( s # struct "solver_t" ->ₛ "qhead") # Int |-> qtail **
   enqueue_post_at s asg lvl l 0 n cap qtail 1
     assigns levels reasons trail (lim ++ [qtail]).
 
@@ -1905,7 +1945,7 @@ Definition reasons_match (n : Z) (t : mtrail) (db : dbmap) (words : list Z)
 (** A transparent one-field carrier for applying the watcher-table address
     accessor inside the large propagation frame. *)
 Definition solver_wlists_handle (s wl : Z) : Assertion :=
-  &( s # "solver_t" ->ₛ "wlists") # Ptr |-> wl.
+  &( s # struct "solver_t" ->ₛ "wlists") # Ptr |-> wl.
 
 (** * S9 -- solver invariants. *)
 
@@ -2019,6 +2059,8 @@ Definition assump_true_at_root (t : mtrail) (root : Z) (a : literal) : Prop :=
     the stack before reading it. *)
 Definition solver_tags_clear (M : msolver) : Prop :=
   Forall (fun z => z = 0) (ms_tags M) /\ ms_tagged M = [].
+
+End WithCEnv.
 
 (** ** The invariant bundle: the weak persistent core. *)
 
@@ -2464,9 +2506,17 @@ Definition solver_propagation_scan_semantics
 
 (** The two statistics counters the watcher scan mutates; every other stats
     field stays inside [stats_propagate_frame]. *)
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
+
 Definition stats_propagate_scan (q prop insp : Z) : Assertion :=
-  &( q # "stats_t" ->ₛ "propagations") # UInt64 |-> prop **
-  &( q # "stats_t" ->ₛ "inspects") # UInt64 |-> insp.
+  &( q # struct "stats_t" ->ₛ "propagations") # UInt64 |-> prop **
+  &( q # struct "stats_t" ->ₛ "inspects") # UInt64 |-> insp.
 
 Definition solver_propagation_scan_core_at
     (s : Z) (M : msolver) (asg rsn lvl trl simp prop : Z) : Assertion :=
@@ -2476,14 +2526,14 @@ Definition solver_propagation_scan_core_at
   solver_int_tail lvl (ms_size M) (ms_cap M) **
   IntArray.seg trl 0 (ms_qtail M) (mt_trail (ms_core M)) **
   solver_int_tail trl (ms_qtail M) (ms_cap M) **
-  Veci.rep &( s # "solver_t" ->ₛ "trail_lim")
+  Veci.rep &( s # struct "solver_t" ->ₛ "trail_lim")
            (mt_lim (ms_core M)) **
-  &( s # "solver_t" ->ₛ "qtail") # Int |-> ms_qtail M **
-  &( s # "solver_t" ->ₛ "simpdb_props") # Int |-> simp **
-  &( s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
-  &( s # "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
+  &( s # struct "solver_t" ->ₛ "qtail") # Int |-> ms_qtail M **
+  &( s # struct "solver_t" ->ₛ "simpdb_props") # Int |-> simp **
+  &( s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+  &( s # struct "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
   solver_binary_rep M **
-  stats_propagate_scan &( s # "solver_t" ->ₛ "stats")
+  stats_propagate_scan &( s # struct "solver_t" ->ₛ "stats")
                        prop (stats_inspects (ms_stats M)) **
   solver_propagate_frame s M.
 
@@ -2492,8 +2542,8 @@ Definition solver_selected_db (type : Z) (M : msolver) : dbmap :=
 
 Definition solver_selected_vec (s type : Z) : Z :=
   if Z.eqb type 0
-  then &( s # "solver_t" ->ₛ "clauses")
-  else &( s # "solver_t" ->ₛ "learnts").
+  then &( s # struct "solver_t" ->ₛ "clauses")
+  else &( s # struct "solver_t" ->ₛ "learnts").
 
 Definition solver_selected_is_learnt (type : Z) : bool :=
   negb (Z.eqb type 0).
@@ -2501,10 +2551,10 @@ Definition solver_selected_is_learnt (type : Z) : bool :=
 Definition solver_other_db_vec_rep
     (s type : Z) (M : msolver) : Assertion :=
   if Z.eqb type 0 then
-    Vecp.rep &( s # "solver_t" ->ₛ "learnts")
+    Vecp.rep &( s # struct "solver_t" ->ₛ "learnts")
       (map fst (ms_learnt M))
   else
-    Vecp.rep &( s # "solver_t" ->ₛ "clauses")
+    Vecp.rep &( s # struct "solver_t" ->ₛ "clauses")
       (map fst (ms_prob M)).
 
 Definition solver_other_clause_db_rep
@@ -2520,20 +2570,20 @@ Definition solver_simplify_clause_frame_at
     (s type : Z) (M : msolver) (asg lvl : Z) : Assertion :=
   clause_new_scalars_frame s M ** solver_fp_rep s M **
   solver_other_db_vec_rep s type M **
-  Veci.rep &( s # "solver_t" ->ₛ "tagged")
+  Veci.rep &( s # struct "solver_t" ->ₛ "tagged")
     (ms_tagged M) **
-  Veci.rep &( s # "solver_t" ->ₛ "stack")
+  Veci.rep &( s # struct "solver_t" ->ₛ "stack")
     (ms_stack M) **
-  Veci.rep &( s # "solver_t" ->ₛ "order")
+  Veci.rep &( s # struct "solver_t" ->ₛ "order")
     (ms_order M) **
-  Veci.rep &( s # "solver_t" ->ₛ "model")
+  Veci.rep &( s # struct "solver_t" ->ₛ "model")
     (ms_model M) **
   (EX act opos trl tgs : Z,
-    &( s # "solver_t" ->ₛ "activity") # Ptr |-> act **
-    &( s # "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
-    &( s # "solver_t" ->ₛ "trail") # Ptr |-> trl **
-    &( s # "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
-    &( s # "solver_t" ->ₛ "tags") # Ptr |-> tgs **
+    &( s # struct "solver_t" ->ₛ "activity") # Ptr |-> act **
+    &( s # struct "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
+    &( s # struct "solver_t" ->ₛ "trail") # Ptr |-> trl **
+    &( s # struct "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
+    &( s # struct "solver_t" ->ₛ "tags") # Ptr |-> tgs **
     DoubleArray.seg act 0 (ms_size M) (ms_activity M) **
     solver_double_tail act (ms_size M) (ms_cap M) **
     solver_char_tail asg (ms_size M) (ms_cap M) **
@@ -2549,13 +2599,13 @@ Definition solver_simplify_clause_frame_at
 
 Definition solver_simplify_db_rest_at
     (s type : Z) (M : msolver) (reasons lvl wl asg : Z) : Assertion :=
-  &( s # "solver_t" ->ₛ "size") # Int |-> ms_size M **
+  &( s # struct "solver_t" ->ₛ "size") # Int |-> ms_size M **
   solver_wlists_handle s wl **
   wlists_rep wl (ms_size M) (ms_wm M) **
-  &( s # "solver_t" ->ₛ "reasons") # Ptr |-> reasons **
+  &( s # struct "solver_t" ->ₛ "reasons") # Ptr |-> reasons **
   PtrArray.seg reasons 0 (ms_size M) (ms_reason_words M) **
   solver_ptr_tail reasons (ms_size M) (ms_cap M) **
-  stats_rep &( s # "solver_t" ->ₛ "stats") (ms_stats M) **
+  stats_rep &( s # struct "solver_t" ->ₛ "stats") (ms_stats M) **
   solver_simplify_clause_frame_at s type M asg lvl.
 
 
@@ -2697,8 +2747,11 @@ Definition clause_new_success_transition
     axioms even for reflexive equalities; the float proofs stay in
     [MSatFloatFacts]. *)
 
+
+End WithCEnv.
+
 Module MSatFloatFacts.
-Import Stdlib.Reals.Reals.
+Import Coq.Reals.Reals.
 Import SpecFloat.
 Import Flocq.Core.Core.
 Import Flocq.IEEE754.BinarySingleNaN.
@@ -3235,6 +3288,16 @@ Proof.
 Qed.
 
 End MSatFloatFacts.
+
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
+
+
 
 Lemma root_satisfied_cancel__canceluntil_cap : forall n t c level,
   mtrail_wf n t -> 0 <= level < Zlength (mt_lim t) ->
@@ -4147,10 +4210,10 @@ Lemma sel_db_learnt   : forall M, solver_selected_db 1 M = ms_learnt M.      Pro
 
 Lemma sel_db_prob   : forall M, solver_selected_db 0 M = ms_prob M.        Proof. reflexivity. Qed.
 
-Lemma sel_vec_learnt  : forall s, solver_selected_vec s 1 = &( s # "solver_t" ->ₛ "learnts").
+Lemma sel_vec_learnt  : forall s, solver_selected_vec s 1 = &( s # struct "solver_t" ->ₛ "learnts").
 Proof. reflexivity. Qed.
 
-Lemma sel_vec_prob  : forall s, solver_selected_vec s 0 = &( s # "solver_t" ->ₛ "clauses").
+Lemma sel_vec_prob  : forall s, solver_selected_vec s 0 = &( s # struct "solver_t" ->ₛ "clauses").
 Proof. reflexivity. Qed.
 
 Lemma sel_learnt_learnt : solver_selected_is_learnt 1 = true.  Proof. reflexivity. Qed.
@@ -4164,10 +4227,10 @@ Lemma sel_other_learnt : forall M, solver_selected_db (1 - 1) M = ms_prob M.   P
 
 Lemma sel_other_prob : forall M, solver_selected_db (1 - 0) M = ms_learnt M. Proof. reflexivity. Qed.
 
-Lemma sel_other_vec_learnt : forall s, solver_selected_vec s (1 - 1) = &( s # "solver_t" ->ₛ "clauses").
+Lemma sel_other_vec_learnt : forall s, solver_selected_vec s (1 - 1) = &( s # struct "solver_t" ->ₛ "clauses").
 Proof. reflexivity. Qed.
 
-Lemma sel_other_vec_prob : forall s, solver_selected_vec s (1 - 0) = &( s # "solver_t" ->ₛ "learnts").
+Lemma sel_other_vec_prob : forall s, solver_selected_vec s (1 - 0) = &( s # struct "solver_t" ->ₛ "learnts").
 Proof. reflexivity. Qed.
 
 (* The formula after installation: a learnt clause is entailed by F and does
@@ -4185,15 +4248,15 @@ Definition clause_new_vecs_frame_gen
     (s : Z) (M : msolver) (sel : Z) : Assertion :=
   Vecp.rep (solver_selected_vec s (1 - sel))
            (map fst (solver_selected_db (1 - sel) M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "tagged")
+  Veci.rep &( s # struct "solver_t" ->ₛ "tagged")
            (ms_tagged M) **
-  Veci.rep &( s # "solver_t" ->ₛ "stack")
+  Veci.rep &( s # struct "solver_t" ->ₛ "stack")
            (ms_stack M) **
-  Veci.rep &( s # "solver_t" ->ₛ "order")
+  Veci.rep &( s # struct "solver_t" ->ₛ "order")
            (ms_order M) **
-  Veci.rep &( s # "solver_t" ->ₛ "trail_lim")
+  Veci.rep &( s # struct "solver_t" ->ₛ "trail_lim")
            (mt_lim (ms_core M)) **
-  Veci.rep &( s # "solver_t" ->ₛ "model")
+  Veci.rep &( s # struct "solver_t" ->ₛ "model")
            (ms_model M).
 
 Definition clause_new_frame_at_gen
@@ -4206,7 +4269,7 @@ Definition clause_new_frame_at_gen
     solver_trail_array_rep M trl **
     clause_db_rep (solver_selected_db (1 - sel) M) **
     binary_scratch_rep (ms_binary M) (ms_binary_lits M) **
-    stats_rep &( s # "solver_t" ->ₛ "stats") (ms_stats M).
+    stats_rep &( s # struct "solver_t" ->ₛ "stats") (ms_stats M).
 
 Lemma clause_new_frame_at_gen_learnt :
   forall s M lvl, clause_new_frame_at_gen s M lvl 1 = clause_new_frame_at s M lvl.
@@ -4244,3 +4307,5 @@ Definition solver_rep_levels_wl_at (s : Z) (M : msolver) (wl lvl : Z) : Assertio
   ((EX act asg opos rsn trl tgs : Z,
       solver_nonlevel_rep_at s M wl act asg opos rsn trl tgs) **
    solver_levels_slice_at s M lvl).
+
+End WithCEnv.

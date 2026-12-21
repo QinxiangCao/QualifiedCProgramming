@@ -4,58 +4,64 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.stdlib.glibc.memmove_loops_proof_auto
 
-theorem proof_of_mm_copy_forward_safety_wit_1 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.stdlib.glibc.memmove_loops_goal.memmove_loops_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch64⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.LittleEndian⟩
+
+theorem proof_of_mm_copy_forward_safety_wit_1 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_safety_wit_2 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_2 := by
+theorem proof_of_mm_copy_forward_safety_wit_2 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_safety_wit_3 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_3 := by
+theorem proof_of_mm_copy_forward_safety_wit_3 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_safety_wit_4 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_4 := by
+theorem proof_of_mm_copy_forward_safety_wit_4 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_safety_wit_5 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_5 := by
+theorem proof_of_mm_copy_forward_safety_wit_5 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_safety_wit_6 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_6 := by
+theorem proof_of_mm_copy_forward_safety_wit_6 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_safety_wit_7 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_7 := by
+theorem proof_of_mm_copy_forward_safety_wit_7 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_safety_wit_8 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_8 := by
+theorem proof_of_mm_copy_forward_safety_wit_8 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_safety_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_partial_solve_wit_1 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_partial_solve_wit_1 := by
+theorem proof_of_mm_copy_forward_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_partial_solve_wit_2 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_partial_solve_wit_2 := by
+theorem proof_of_mm_copy_forward_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_partial_solve_wit_3 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_partial_solve_wit_3 := by
+theorem proof_of_mm_copy_forward_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_forward_partial_solve_wit_4 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_partial_solve_wit_4 := by
+theorem proof_of_mm_copy_forward_partial_solve_wit_4 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_forward_partial_solve_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_backward_safety_wit_1 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_safety_wit_1 := by
+theorem proof_of_mm_copy_backward_safety_wit_1 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_backward_safety_wit_2 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_safety_wit_2 := by
+theorem proof_of_mm_copy_backward_safety_wit_2 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_backward_safety_wit_3 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_safety_wit_3 := by
+theorem proof_of_mm_copy_backward_safety_wit_3 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_backward_safety_wit_4 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_safety_wit_4 := by
+theorem proof_of_mm_copy_backward_safety_wit_4 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_backward_partial_solve_wit_1 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_partial_solve_wit_1 := by
+theorem proof_of_mm_copy_backward_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_mm_copy_backward_partial_solve_wit_2 : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_partial_solve_wit_2 := by
+theorem proof_of_mm_copy_backward_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.mm_copy_backward_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
 

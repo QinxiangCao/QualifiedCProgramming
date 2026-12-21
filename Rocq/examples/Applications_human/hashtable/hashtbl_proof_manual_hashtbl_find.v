@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.hashtable.hashtbl_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_c_program.
 
 Lemma proof_of_hashtbl_find_entail_wit_1_split_goal_1 : hashtbl_find_entail_wit_1_split_goal_1.
 Proof.
@@ -84,7 +85,7 @@ Proof.
   - simpl sll.
     Intros p_next.
     assert (Hnext_nonnull :
-              &(i_v # "blist" ->ₛ "next") <> 0) by assumption.
+              &(i_v # struct "blist" ->ₛ "next") <> 0) by assumption.
     subst i_v_head.
     assert (Hin_bucket : In i_v (l1 ++ i_v :: l_tail)).
     {
@@ -112,7 +113,7 @@ Proof.
     unfold store_name.
     Intros kp.
     pose proof (store_map_split store_uint
-         (&(i_v # "blist" ->ₛ "val")) vp m2 Hvp) as Hmap_normalized.
+         (&(i_v # struct "blist" ->ₛ "val")) vp m2 Hvp) as Hmap_normalized.
     cbv delta [addr] in Hmap_normalized.
     cbv delta [addr].
     sep_apply_l_atomic Hmap_normalized.
@@ -142,13 +143,13 @@ Proof.
         kp vp p_next k_cur l_tail i_v h_val t_l1.
       split_pure_spatial.
       * cbv delta [addr]; sepcon_right_assoc; cancel (i # Ptr |-> i_v).
-        cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
-        cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
+        cancel (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
+        cancel (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
         cbv delta [addr]; sepcon_right_assoc; cancel (dll top_ph 0 l).
         cbv delta [addr]; sepcon_right_assoc; cancel (PtrArray.missing_i bucks_ph ind 0 211 lh).
         cbv delta [addr]; sepcon_right_assoc; cancel (@store_map_missing_i Z (Z * list Z) store_sll b ind).
-        cbv delta [addr]; sepcon_right_assoc; cancel ((bucks_ph + ind * Z.of_nat 4) # Ptr |-> h_val).
-        cbv delta [addr]; sepcon_right_assoc; cancel (sllbseg &(h_val # "blist" ->ₛ "next") i t_l1).
+        cancel ((bucks_ph + ind * sizeof(PTR)) # Ptr |-> h_val).
+        cancel (sllbseg &(h_val # struct "blist" ->ₛ "next") i t_l1).
         cbv delta [addr]; sepcon_right_assoc; cancel; LLM_pre_process ltac:(lia || int_auto).
       * split_pures;
           dump_pre_spatial;
@@ -203,7 +204,7 @@ Proof.
   { apply PreH19. unfold NBUCK. lia. }
   prop_apply_p
     (sllbseg_start_nonnull
-       &(h_val # "blist" ->ₛ "next") i t_l1).
+       &(h_val # struct "blist" ->ₛ "next") i t_l1).
   Intros_p Hhnext.
 
   sep_apply_l_atomic
@@ -216,7 +217,7 @@ Proof.
        Hcell Hhval Hhnext).
   sep_apply_l_atomic
     (sllbseg_snoc__findref_traversal
-       &(h_val # "blist" ->ₛ "next") i i_v t_l1
+       &(h_val # struct "blist" ->ₛ "next") i i_v t_l1
        Hcurrent PreH21).
   sep_apply_l_atomic
     (ptr_string_name__findref_traversal i_v kp k_cur).
@@ -226,7 +227,7 @@ Proof.
   sep_apply_l_atomic Hmap_normalized.
   clear Hmap_normalized.
   pose proof (store_map_merge store_uint
-       &(i_v # "blist" ->ₛ "val") vp m2 PreH22) as Hmap_normalized.
+       &(i_v # struct "blist" ->ₛ "val") vp m2 PreH22) as Hmap_normalized.
   cbv delta [addr] in Hmap_normalized.
   cbv delta [addr].
   sep_apply_l_atomic Hmap_normalized.
@@ -291,7 +292,7 @@ Proof.
   sep_apply_l_atomic Hmap_normalized.
   clear Hmap_normalized.
   pose proof (store_map_merge store_uint
-       &(i_v # "blist" ->ₛ "val") vp m2 PreH21) as Hmap_normalized.
+       &(i_v # struct "blist" ->ₛ "val") vp m2 PreH21) as Hmap_normalized.
   cbv delta [addr] in Hmap_normalized.
   cbv delta [addr].
   sep_apply_l_atomic Hmap_normalized.
@@ -353,8 +354,12 @@ Proof.
   assert (Hb_head : b ind = Some (head, l1)).
   { rewrite Hhead_lh. exact PreH7. }
   normalize.
-  sep_apply_l_atomic
-    (PtrArray.missing_i_merge_to_full bucks_ph ind 211 head lh).
+  pose proof (PtrArray.missing_i_merge_to_full bucks_ph ind 211 head lh) as Hmerge_bucket.
+  change (0 <= ind < 211 ->
+    (bucks_ph + ind * sizeof(PTR)) # Ptr |-> head **
+      PtrArray.missing_i bucks_ph ind 0 211 lh |--
+    PtrArray.full bucks_ph 211 (replace_Znth ind head lh)) in Hmerge_bucket.
+  sep_apply_l_atomic Hmerge_bucket.
   - dump_pre_spatial. lia.
   - rewrite (replace_Znth_id__find_return_found
       lh ind 0 head Hind_lh (eq_sym Hhead_lh)).
@@ -390,7 +395,7 @@ Proof.
   subst l2.
   subst l1.
   assert (Hnode_value : m_node k = Some i_v) by exact PreH9.
-  assert (Hvalue_addr : m1 k = Some &(i_v # "blist" ->ₛ "val")).
+  assert (Hvalue_addr : m1 k = Some &(i_v # struct "blist" ->ₛ "val")).
   { eapply node_value_map_lookup__findref_returns; eauto. }
   prop_apply_p
     (PtrArray.full_Zlength bucks_ph 211
@@ -430,7 +435,7 @@ Proof.
   rewrite replace_Znth_twice__find_return_found.
   sep_apply_l_atomic
     (sllbseg_slot_sll__findref_results
-      (&(h_val # "blist" ->ₛ "next")) i p_next
+      (&(h_val # struct "blist" ->ₛ "next")) i p_next
       t_l1 l_tail).
   Intros suffix_head.
   rename H into Hhead_next.
@@ -483,13 +488,13 @@ Proof.
   sep_apply_l_atomic Hmap_normalized.
   clear Hmap_normalized.
   pose proof (store_map_merge store_uint
-      (&(i_v # "blist" ->ₛ "val")) vp m2 PreH22) as Hmap_normalized.
+      (&(i_v # struct "blist" ->ₛ "val")) vp m2 PreH22) as Hmap_normalized.
   cbv delta [addr] in Hmap_normalized.
   cbv delta [addr].
   sep_apply_l_atomic Hmap_normalized.
   clear Hmap_normalized.
   Right.
-  Exists (&(i_v # "blist" ->ₛ "val")) vp.
+  Exists (&(i_v # struct "blist" ->ₛ "val")) vp.
   split_pure_spatial.
   - unfold store_hash_skeleton.
     Exists m_node l (replace_Znth ind i_v lh)
@@ -528,7 +533,7 @@ Proof.
   simpl in PreH10, PreH11.
   change (i_v = Znth ind lh 0) in PreH11.
   assert (Hnode_value : m_node k = Some i_v) by exact PreH9.
-  assert (Hvalue_addr : m1 k = Some &(i_v # "blist" ->ₛ "val")).
+  assert (Hvalue_addr : m1 k = Some &(i_v # struct "blist" ->ₛ "val")).
   { eapply node_value_map_lookup__findref_returns; eauto. }
   prop_apply_p
     (PtrArray.full_Zlength bucks_ph 211
@@ -579,13 +584,13 @@ Proof.
   sep_apply_l_atomic Hmap_normalized.
   clear Hmap_normalized.
   pose proof (store_map_merge store_uint
-      (&(i_v # "blist" ->ₛ "val")) vp m2 PreH21) as Hmap_normalized.
+      (&(i_v # struct "blist" ->ₛ "val")) vp m2 PreH21) as Hmap_normalized.
   cbv delta [addr] in Hmap_normalized.
   cbv delta [addr].
   sep_apply_l_atomic Hmap_normalized.
   clear Hmap_normalized.
   Right.
-  Exists (&(i_v # "blist" ->ₛ "val")) vp.
+  Exists (&(i_v # struct "blist" ->ₛ "val")) vp.
   split_pure_spatial.
   - unfold store_hash_skeleton.
     Exists m_node l lh top_ph bucks_ph b.
@@ -621,8 +626,8 @@ Proof.
   Intros m_node l lh top_ph bucks_ph b.
   Exists m_node top_ph bucks_ph l lh b.
   split_pure_spatial.
-  - cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
-    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
+  - cancel (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top_ph).
+    cancel (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> bucks_ph).
     cbv delta [addr]; sepcon_right_assoc; cancel (dll top_ph 0 l).
     cbv delta [addr]; sepcon_right_assoc; cancel (PtrArray.full bucks_ph 211 lh).
     cbv delta [addr]; sepcon_right_assoc; cancel (store_map store_sll b).

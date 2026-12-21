@@ -1,30 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.climbing_stairs Require Import climbing_stairs_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.climbing_stairs Require Import climbing_stairs_c_program_spec.
+Import climbing_stairs_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.climbing_stairs.climbing_stairs_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module climbStairs.
-Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32], i32)%ctype
-  (fun n =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 45) ”
-  &&  emp))
-  (fun n retval =>
-  (“ (ClimbingStairsCount n retval ) ”
-  &&  emp))
-  F.
-End climbStairs.
-End Specs.
-
-Module FnPtrSpec.
-Module climbStairs.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "climbStairs" ) ) Specs.climbStairs.default.
-End climbStairs.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function climbStairs -----*)
 

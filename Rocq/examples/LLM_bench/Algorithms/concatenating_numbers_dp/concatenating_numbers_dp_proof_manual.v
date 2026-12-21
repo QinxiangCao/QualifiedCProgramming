@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp Require Import concatenating_numbers_dp_goal.
+From SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp Require Import concatenating_numbers_dp_c_program.
+#[local] Existing Instance concatenating_numbers_dp_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp Require Import concatenating_numbers_dp_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_lib.
@@ -475,34 +477,111 @@ Qed.
 Lemma proof_of_concatenating_numbers_dp_safety_wit_1 : concatenating_numbers_dp_safety_wit_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
+Qed. 
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_1 : concatenating_numbers_dp_safety_wit_12_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
+  pose proof (signed_last_nbits_double_power__bit_scan
+    bit_value state_count count ltac:(lia) ltac:(lia)
+    ltac:(assumption) ltac:(lia)) as Hrange.
+  change (-2147483648 <= bit_value * 2 < 2147483648) in Hrange.
+  cbn [Z.pow]. lia.
+Qed.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_2 : concatenating_numbers_dp_safety_wit_12_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
+  pose proof (signed_last_nbits_double_power__bit_scan
+    bit_value state_count count ltac:(lia) ltac:(lia)
+    ltac:(assumption) ltac:(lia)) as Hrange.
+  change (-2147483648 <= bit_value * 2 < 2147483648) in Hrange.
+  cbn [Z.pow]. lia.
+Qed.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_3 : concatenating_numbers_dp_safety_wit_12_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_4 : concatenating_numbers_dp_safety_wit_12_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_5 : concatenating_numbers_dp_safety_wit_12_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_concatenating_numbers_dp_safety_wit_12 : concatenating_numbers_dp_safety_wit_12.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  pose proof (signed_last_nbits_double_power__bit_scan
-    bit_value state_count count ltac:(lia) ltac:(lia)
-    ltac:(assumption) ltac:(lia)) as Hrange.
-  split_pures; dump_pre_spatial.
-  all: try (rewrite Z.shiftl_mul_pow2 by lia).
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_1.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_2.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_3.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_4.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_12_split_goal_5.
+Qed.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_1 : concatenating_numbers_dp_safety_wit_32_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
+  rewrite Z.mul_1_l.
+  pose proof (Z.pow_nonneg 2 first ltac:(lia)) as Hlow.
+  assert (Hhigh : 2 ^ first <= 2 ^ 20)
+    by (apply Z.pow_le_mono_r; lia).
+  change (2 ^ first <= 1048576) in Hhigh.
+  lia.
+Qed.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_2 : concatenating_numbers_dp_safety_wit_32_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  rewrite Z.shiftl_mul_pow2 by lia.
+  rewrite Z.mul_1_l.
+  pose proof (Z.pow_nonneg 2 first ltac:(lia)) as Hlow.
+  assert (Hhigh : 2 ^ first <= 2 ^ 20)
+    by (apply Z.pow_le_mono_r; lia).
+  change (2 ^ first <= 1048576) in Hhigh.
+  lia.
+Qed.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_3 : concatenating_numbers_dp_safety_wit_32_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_4 : concatenating_numbers_dp_safety_wit_32_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_5 : concatenating_numbers_dp_safety_wit_32_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_concatenating_numbers_dp_safety_wit_32 : concatenating_numbers_dp_safety_wit_32.
 Proof.
-  LLM_pre_process ltac:(int_auto).
-  assert (Hpow : 0 <= 2 ^ first <= 1048576).
-  { split.
-    - apply Z.pow_nonneg. lia.
-    - change 1048576 with (2 ^ 20). apply Z.pow_le_mono_r; lia. }
-  split_pures; dump_pre_spatial.
-  all: try rewrite Z.shiftl_1_l.
-  all: lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_1.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_2.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_3.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_4.
+  - Goal_apply proof_of_concatenating_numbers_dp_safety_wit_32_split_goal_5.
 Qed.
 
 Lemma proof_of_concatenating_numbers_dp_entail_wit_1 : concatenating_numbers_dp_entail_wit_1.
 Proof.
-  unfold concatenating_numbers_dp_entail_wit_1. left. intros.
+  LLM_pre_process ltac:(lia || int_auto).
   assert (Hwidth : Forall (fun row : list Z => Zlength row = number_width) rows).
   { apply decimal_rows_lengths_from_map. assumption. }
   subst flat.

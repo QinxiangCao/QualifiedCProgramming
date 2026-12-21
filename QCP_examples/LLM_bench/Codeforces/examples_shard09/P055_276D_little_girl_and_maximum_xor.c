@@ -18,10 +18,10 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P055_276D_little_girl_and_
 
 /* QCP_INSERT_BEGIN:shard09-P055-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P055_276D_little_girl_and_maximum_xor_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (HighestBitScan : Z -> Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P055-solver-support */

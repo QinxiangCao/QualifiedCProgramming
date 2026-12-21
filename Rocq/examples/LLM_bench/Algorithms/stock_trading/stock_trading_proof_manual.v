@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.stock_trading Require Import stock_trading_goal.
+From SimpleC.EE.LLM_bench.Algorithms.stock_trading Require Import stock_trading_c_program.
+#[local] Existing Instance stock_trading_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.stock_trading Require Import stock_trading_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_lib.
@@ -385,7 +387,7 @@ Proof.
   sep_apply_l_atomic (IntArray.undef_full_split_to_undef_seg (&( "queue_index" )) (max_stock+1) 991 ltac:(lia)).
   sep_apply_l_atomic (IntArray.undef_seg_to_undef_full (&( "dp" )) 0 ((days+1)*(max_stock+1))).
   sep_apply_l_atomic (IntArray.undef_seg_to_undef_full (&( "queue_index" )) 0 (max_stock+1)).
-  simpl. rewrite !Z.add_0_r, !Z.sub_0_r. cancel.
+  simpl. rewrite !Z.sub_0_r. cancel.
   Transparent IntArray.full IntArray.seg IntArray.undef_full IntArray.undef_seg IntArray2.full.
 Qed.
 
@@ -398,56 +400,16 @@ Qed.
 Lemma proof_of_maximum_profit_entail_wit_2 : maximum_profit_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hflat_rec__storage_layout : forall (k : nat) x lo m l,
-    0 <= m ->
-    IntArray.seg x (lo * m) ((lo + Z.of_nat k) * m) l |--
-    EX rows, “ Zlength rows = Z.of_nat k /\ Forall (fun row => Zlength row = m) rows ” &&
-      store_array_rec (IntArray2.row_store m) x lo (lo + Z.of_nat k) rows).
-  { induction k as [|k IH]; intros x lo m l Hm.
-    - simpl. replace (lo + 0) with lo by lia.
-      prop_apply (IntArray.seg_Zlength x (lo*m) (lo*m) l). Intros.
-      assert (l = nil) by (apply Zlength_nil_inv; lia). subst l.
-      rewrite IntArray.seg_empty. Intros.
-      Exists (@nil (list Z)). simpl.
-      split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
-
-    - rewrite Nat2Z.inj_succ.
-      replace (lo + Z.succ (Z.of_nat k)) with ((lo + 1) + Z.of_nat k) by lia.
-      sep_apply (IntArray.seg_split_to_seg x (lo*m) ((lo+1)*m)
-        (((lo+1)+Z.of_nat k)*m) l); [|nia].
-      sep_apply (IH x (lo+1) m (sublist ((lo+1)*m-lo*m)
-        (((lo+1)+Z.of_nat k)*m-lo*m) l) Hm).
-      Intros rows.
-      sep_apply (IntArray.seg_to_full x (lo*m) ((lo+1)*m)
-        (sublist 0 ((lo+1)*m-lo*m) l)).
-      replace ((lo+1)*m-lo*m) with m by ring.
-      prop_apply IntArray.full_Zlength. Intros.
-      Exists ((sublist 0 m l) :: rows).
-      rewrite Zlength_cons. simpl store_array_rec.
-      unfold IntArray2.row_store, IntArray2.row_addr.
-      split_pure_spatial; [cancel | split_pures; dump_pre_spatial; intuition auto; try lia].
-      change (IntArray.full (x + lo*m*sizeof(INT)) m (sublist 0 m l) |--
-        IntArray.full (x + lo*m*sizeof(INT)) m (sublist 0 m l)).
-      cancel.
-  }
-  assert (Hflat__storage_layout : forall x n m l, 0 <= n -> 0 <= m ->
-    IntArray.full x (n*m) l |--
-    EX rows, “ Zlength rows = n /\ Forall (fun row => Zlength row = m) rows ” &&
-      IntArray2.full x n m rows).
-  { intros x n m l Hn Hm.
-    sep_apply (IntArray.full_to_seg x (n*m) l).
-    replace 0 with (0*m) at 1 by ring.
-    replace (n*m) with ((0+Z.of_nat (Z.to_nat n))*m) by (rewrite Z2Nat.id by lia; ring).
-    sep_apply (Hflat_rec__storage_layout (Z.to_nat n) x 0 m l Hm).
-    Intros rows. Intros. Exists rows.
-    unfold IntArray2.full, store_array.
-    rewrite Z2Nat.id in * by lia. replace (0+n) with n by lia.
-    split_pure_spatial; [cancel | split_pures; dump_pre_spatial; tauto].
-  }
-  simpl. rewrite !Z.add_0_r.
-  sep_apply (Hflat__storage_layout (&( "dp" )) (days+1) (max_stock+1) cells_2 ltac:(lia) ltac:(lia)).
-  Intros rows. Intros.
-  assert (Hrows : Forall (fun row => Zlength row = max_stock + 1) rows) by tauto.
+  destruct (stock_flat_rows__storage_layout (Z.to_nat (days + 1))
+    (max_stock + 1) cells_2 ltac:(lia)
+    ltac:(rewrite Z2Nat.id by lia; lia))
+    as [rows [Hlen [Hrows Hconcat]]].
+  rewrite Z2Nat.id in Hlen by lia.
+  simpl.
+  pose proof (IntArray2.full_unflatten (&( "dp" )) (days + 1)
+    (max_stock + 1) rows Hlen Hrows ltac:(lia)) as Hflat.
+  rewrite Hconcat in Hflat.
+  sep_apply_l_atomic Hflat.
   Exists cells rows.
   split_pure_spatial.
   - cancel (IntArray.full ap days ap_l).
@@ -7546,33 +7508,17 @@ Lemma proof_of_maximum_profit_entail_wit_40_split_goal_spatial : maximum_profit_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst width.
-  assert (Hrows : forall rows x lo hi m,
-    0 <= m ->
-    store_array_rec (IntArray2.row_store m) x lo hi rows |--
-    IntArray.undef_seg x (lo*m) (hi*m)).
-  { induction rows as [|row rows IH]; intros x lo hi m Hm.
-    - simpl. Intros. subst hi. rewrite IntArray.undef_seg_empty. cancel.
-    - simpl store_array_rec.
-      prop_apply (store_array_rec_valid (list Z) (IntArray2.row_store m) x (lo+1) hi rows).
-      Intros.
-      sep_apply (IH x (lo+1) hi m Hm).
-      unfold IntArray2.row_store, IntArray2.row_addr.
-      sep_apply (IntArray.full_to_undef_full (x+lo*m*sizeof(INT)) m row).
-      sep_apply (IntArray.undef_full_to_undef_seg (x+lo*m*sizeof(INT)) m).
-      rewrite <- IntArray.undef_seg_shift.
-      replace (lo*m+0) with (lo*m) by ring.
-      replace (lo*m+m) with ((lo+1)*m) by ring.
-      sep_apply (IntArray.undef_seg_merge_to_undef_seg x (lo*m) ((lo+1)*m) (hi*m)); [|nia].
-      cancel. }
   sep_apply (IntArray.full_to_undef_full (&( "queue_index" )) (max_stock+1) queue_l).
   sep_apply (IntArray.undef_full_to_undef_seg (&( "queue_index" )) (max_stock+1)).
   sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "queue_index" )) 0 (max_stock+1) 991 ltac:(lia)).
-  unfold IntArray2.full, store_array.
-  Intros.
-  sep_apply (Hrows dp_l (&( "dp" )) 0 (days+1) (max_stock+1) ltac:(lia)).
-  replace (0*(max_stock+1)) with 0 by ring.
+  sep_apply_l_atomic (IntArray2.full_flatten (&( "dp" )) (days + 1)
+    (max_stock + 1) dp_l ltac:(lia)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&( "dp" ))
+    ((days + 1) * (max_stock + 1)) (concat dp_l)).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&( "dp" ))
+    ((days + 1) * (max_stock + 1))).
   sep_apply (IntArray.undef_seg_merge_to_undef_full (&( "dp" )) 0 ((days+1)*(max_stock+1)) 982081 ltac:(nia)).
-  simpl. rewrite !Z.add_0_r. cancel.
+  simpl. cancel.
 Qed.
 
 Lemma proof_of_maximum_profit_entail_wit_40 : maximum_profit_entail_wit_40.

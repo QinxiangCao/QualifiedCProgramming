@@ -14,6 +14,8 @@ open scoped SimpleC.SL.SAC
 
 local instance sll_shape_strategy_proofSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 private theorem ne_zero_of_or {p : Int} (h : p ≠ 0 ∨ 0 ≠ p) : p ≠ 0 := by
   rcases h with h | h
   · exact h
@@ -27,18 +29,18 @@ private theorem eq_zero_of_or {p : Int} (h : p = 0 ∨ 0 = p) : p = 0 := by
 private theorem lseg_len1_raw (x a y : Int) (hx : x ≠ NULL)
     (hInt : valid_object naive_C_Rules.Arch (data_addr x) 4 4 ∧ valid_signed_value 4 a)
     (hPtr : valid_object naive_C_Rules.Arch (next_addr x)
-        (DerivedPredSig.sizeof_front_end_type naive_C_Rules.Arch FET_ptr) naive_C_Rules.Arch.ptr_align ∧
+        naive_C_Rules.Arch.ptr_size_Z naive_C_Rules.Arch.ptr_align ∧
       valid_ptr_value naive_C_Rules.Arch y) :
     store_bytes_Z naive_C_Rules.Endian naive_C_Rules.toSeparationLogicSig (data_addr x) 4 a **
       store_bytes_Z naive_C_Rules.Endian naive_C_Rules.toSeparationLogicSig (next_addr x)
-        (DerivedPredSig.sizeof_front_end_type naive_C_Rules.Arch FET_ptr).toNat y |-- lseg x y := by
+        naive_C_Rules.Arch.ptr_size_Z.toNat y |-- lseg x y := by
   have hIntStore :
       store_bytes_Z naive_C_Rules.Endian naive_C_Rules.toSeparationLogicSig (data_addr x) 4 a |--
         naive_C_Rules.poly_store FET_int (data_addr x) a :=
     coq_prop_andp_right naive_C_Rules _ _ _ (naive_C_Rules.toContext.derivable1_refl _) hInt
   have hPtrStore :
       store_bytes_Z naive_C_Rules.Endian naive_C_Rules.toSeparationLogicSig (next_addr x)
-        (DerivedPredSig.sizeof_front_end_type naive_C_Rules.Arch FET_ptr).toNat y |--
+        naive_C_Rules.Arch.ptr_size_Z.toNat y |--
         naive_C_Rules.poly_store FET_ptr (next_addr x) y :=
     coq_prop_andp_right naive_C_Rules _ _ _ (naive_C_Rules.toContext.derivable1_refl _) hPtr
   exact naive_C_Rules.toContext.derivable1_trans _ _ _

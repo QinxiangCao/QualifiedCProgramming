@@ -40,7 +40,8 @@ structure Array3Facade
     (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
     (DePredSig : DerivedPredSig Arch Endian CRules)
     (SLibSig : StoreLibSig Arch Endian CRules DePredSig) where
-  elementStore : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig
+  elementCell : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig
+
 
 noncomputable abbrev BoolArray3 (Arch : CArchSig) (Endian : CEndianSig)
     (CRules : SeparationLogicSig) (DePredSig : DerivedPredSig Arch Endian CRules)
@@ -158,113 +159,113 @@ variable {DePredSig : DerivedPredSig Arch Endian CRules}
 variable {SLibSig : StoreLibSig Arch Endian CRules DePredSig}
 
 abbrev A (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  self.elementStore.A
+  self.elementCell.A
 
 abbrev sizeA (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  self.elementStore.sizeA
+  self.elementCell.sizeA
 
-abbrev storeA (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  self.elementStore.storeA
+abbrev cell (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
+  self.elementCell.cell
 
-abbrev undefstoreA (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  self.elementStore.undefstoreA
+abbrev undef_cell (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
+  self.elementCell.undef_cell
 
 abbrev plane_addr (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.plane_addr self.elementStore
+  Array3LibCoreSig.Array3Lib.plane_addr self.elementCell
 
-abbrev plane_store (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.plane_store self.elementStore
+abbrev plane_at (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
+  Array3LibCoreSig.Array3Lib.plane_at self.elementCell
 
-abbrev mixed_plane_store
+abbrev mixed_plane_at
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_plane_store self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_plane_at self.elementCell
 
-abbrev undef_plane_store
+abbrev undef_plane_at
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.undef_plane_store self.elementStore
+  Array3LibCoreSig.Array3Lib.undef_plane_at self.elementCell
 
 abbrev full (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.full self.elementStore
+  Array3LibCoreSig.Array3Lib.full self.elementCell
 
 abbrev missing_i (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.missing_i self.elementStore
+  Array3LibCoreSig.Array3Lib.missing_i self.elementCell
 
 abbrev mixed_full (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_full self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_full self.elementCell
 
 abbrev mixed_missing_i
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_missing_i self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_missing_i self.elementCell
 
 abbrev undef_full (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.undef_full self.elementStore
+  Array3LibCoreSig.Array3Lib.undef_full self.elementCell
 
 abbrev undef_missing_i
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.undef_missing_i self.elementStore
+  Array3LibCoreSig.Array3Lib.undef_missing_i self.elementCell
 
 abbrev full_Zlength
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.full_Zlength self.elementStore
+  Array3LibCoreSig.Array3Lib.full_Zlength self.elementCell
 
 abbrev mixed_full_Zlength
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_full_Zlength self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_full_Zlength self.elementCell
 
 abbrev missing_i_Zlength
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.missing_i_Zlength self.elementStore
+  Array3LibCoreSig.Array3Lib.missing_i_Zlength self.elementCell
 
 abbrev mixed_missing_i_Zlength
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_missing_i_Zlength self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_missing_i_Zlength self.elementCell
 
 abbrev full_valid (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.full_valid self.elementStore
+  Array3LibCoreSig.Array3Lib.full_valid self.elementCell
 
 abbrev mixed_full_valid
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_full_valid self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_full_valid self.elementCell
 
-abbrev plane_store_to_undef_plane_store
+abbrev plane_at_to_undef_plane_at
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.plane_store_to_undef_plane_store self.elementStore
+  Array3LibCoreSig.Array3Lib.plane_at_to_undef_plane_at self.elementCell
 
-abbrev mixed_plane_store_to_undef_plane_store
+abbrev mixed_plane_at_to_undef_plane_at
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_plane_store_to_undef_plane_store self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_plane_at_to_undef_plane_at self.elementCell
 
 abbrev full_split_to_missing_i
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.full_split_to_missing_i self.elementStore
+  Array3LibCoreSig.Array3Lib.full_split_to_missing_i self.elementCell
 
 abbrev missing_i_merge_to_full
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.missing_i_merge_to_full self.elementStore
+  Array3LibCoreSig.Array3Lib.missing_i_merge_to_full self.elementCell
 
 abbrev mixed_full_split_to_mixed_missing_i
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_full_split_to_mixed_missing_i self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_full_split_to_mixed_missing_i self.elementCell
 
 abbrev mixed_missing_i_merge_to_mixed_full
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_missing_i_merge_to_mixed_full self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_missing_i_merge_to_mixed_full self.elementCell
 
 abbrev undef_full_split_to_undef_missing_i
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.undef_full_split_to_undef_missing_i self.elementStore
+  Array3LibCoreSig.Array3Lib.undef_full_split_to_undef_missing_i self.elementCell
 
 abbrev full_to_undef_full
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.full_to_undef_full self.elementStore
+  Array3LibCoreSig.Array3Lib.full_to_undef_full self.elementCell
 
 abbrev mixed_full_to_undef_full
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.mixed_full_to_undef_full self.elementStore
+  Array3LibCoreSig.Array3Lib.mixed_full_to_undef_full self.elementCell
 
 abbrev undef_full_valid
     (self : Array3Facade Arch Endian CRules DePredSig SLibSig) :=
-  Array3LibCoreSig.Array3Lib.undef_full_valid self.elementStore
+  Array3LibCoreSig.Array3Lib.undef_full_valid self.elementCell
 
 end Array3Facade
 

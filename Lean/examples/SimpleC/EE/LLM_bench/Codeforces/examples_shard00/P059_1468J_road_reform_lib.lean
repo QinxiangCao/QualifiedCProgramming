@@ -1,4 +1,5 @@
 import SimpleC.SL.LeanPrinterPrelude
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program
 import AUXLib.MonotonicList
 import AUXLib.Relations
 import SumLib.ZRange
@@ -1258,16 +1259,18 @@ local instance : SacContext := ⟨naive_C_Rules⟩
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 
+variable [CEnv]
+
 noncomputable def store_road_edge (base i : Int) (road : Road) : Assertion :=
-  let p:=base+i*sizeof(struct "anonymous struct 1")
-  ((&((p # "anonymous struct 1") ->ₛ "u")) # Int |-> (RoadU road-1)) **
-  ((&((p # "anonymous struct 1") ->ₛ "v")) # Int |-> (RoadV road-1)) **
-  ((&((p # "anonymous struct 1") ->ₛ "w")) # Int64 |-> RoadW road)
+  let p:=base+i*sizeof("Edge")
+  ((&((p # "Edge") ->ₛ "u")) # Int |-> (RoadU road-1)) **
+  ((&((p # "Edge") ->ₛ "v")) # Int |-> (RoadV road-1)) **
+  ((&((p # "Edge") ->ₛ "w")) # Int64 |-> RoadW road)
 noncomputable def undef_road_edge (base i : Int) : Assertion :=
-  let p:=base+i*sizeof(struct "anonymous struct 1")
-  ((&((p # "anonymous struct 1") ->ₛ "u")) # Int |->_) **
-  ((&((p # "anonymous struct 1") ->ₛ "v")) # Int |->_) **
-  ((&((p # "anonymous struct 1") ->ₛ "w")) # Int64 |->_)
+  let p:=base+i*sizeof("Edge")
+  ((&((p # "Edge") ->ₛ "u")) # Int |->_) **
+  ((&((p # "Edge") ->ₛ "v")) # Int |->_) **
+  ((&((p # "Edge") ->ₛ "w")) # Int64 |->_)
 namespace EdgeArray
 noncomputable def full (base n : Int) (roads : List Road) : Assertion := naive_C_Rules.store_array store_road_edge base n roads
 noncomputable def missing_i (base i lo hi : Int) (roads : List Road) : Assertion :=
@@ -1276,11 +1279,11 @@ noncomputable def undef_full (base n : Int) : Assertion := naive_C_Rules.store_u
 noncomputable def undef_missing_i (base i lo hi : Int) : Assertion :=
   naive_C_Rules.store_undef_array_missing_i_rec undef_road_edge base i lo hi (hi-lo).toNat
 end EdgeArray
-noncomputable def EdgeAllocationSize (size cap : Int) : Prop := size=cap*sizeof(struct "anonymous struct 1")
-noncomputable def EdgeAllocationFits (cap : Int) : Prop := 0 ≤ cap*sizeof(struct "anonymous struct 1") ∧ cap*sizeof(struct "anonymous struct 1") < 2^32
+noncomputable def EdgeAllocationSize (size cap : Int) : Prop := size=cap*sizeof("Edge")
+noncomputable def EdgeAllocationFits (cap : Int) : Prop := 0 ≤ cap*sizeof("Edge") ∧ cap*sizeof("Edge") < 2^32
 
 theorem edge_allocation_fits_size (cap : Int) (hc : 0 ≤ cap ∧ cap < 2^32) (hf : EdgeAllocationFits cap) :
-    EdgeAllocationSize (unsigned_last_nbits (unsigned_last_nbits cap 32*sizeof(struct "anonymous struct 1")) 32) cap := by
+    EdgeAllocationSize (unsigned_last_nbits (unsigned_last_nbits cap 32*sizeof("Edge")) 32) cap := by
   unfold EdgeAllocationSize
   rw[unsigned_last_nbits_eq cap 32 hc,unsigned_last_nbits_eq _ 32 hf]
 

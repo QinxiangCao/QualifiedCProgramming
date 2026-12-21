@@ -15,6 +15,9 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 open AUXLib SumLib CF09P080 SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
@@ -204,9 +207,7 @@ theorem proof_of_solver_entail_wit_16_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hpair:∀q:Int,0≤q ∧ q<full_3 →
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
-  have hpow:=power_bounds (p:=j) (by omega)
-  have he:Z.shiftl 1 j=Z.pow 2 j:=by
-    exact shift_one_pow j (by omega)
+  have he := shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:Z.testbit m_2 j=false:=by
     apply land_pow_zero (by omega)
@@ -415,9 +416,7 @@ theorem proof_of_solver_entail_wit_16_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hpair:∀q:Int,0≤q ∧ q<full_3 →
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
-  have hpow:=power_bounds (p:=j) (by omega)
-  have he:Z.shiftl 1 j=Z.pow 2 j:=by
-    exact shift_one_pow j (by omega)
+  have he := shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:Z.testbit m_2 j=false:=by
     apply land_pow_zero (by omega)
@@ -626,9 +625,7 @@ theorem proof_of_solver_entail_wit_16_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hpair:∀q:Int,0≤q ∧ q<full_3 →
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
-  have hpow:=power_bounds (p:=j) (by omega)
-  have he:Z.shiftl 1 j=Z.pow 2 j:=by
-    exact shift_one_pow j (by omega)
+  have he := shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:Z.testbit m_2 j=false:=by
     apply land_pow_zero (by omega)
@@ -837,9 +834,7 @@ theorem proof_of_solver_entail_wit_16_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hpair:∀q:Int,0≤q ∧ q<full_3 →
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
-  have hpow:=power_bounds (p:=j) (by omega)
-  have he:Z.shiftl 1 j=Z.pow 2 j:=by
-    exact shift_one_pow j (by omega)
+  have he := shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:Z.testbit m_2 j=false:=by
     apply land_pow_zero (by omega)
@@ -1047,9 +1042,7 @@ theorem proof_of_solver_entail_wit_16_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hpair:∀q:Int,0≤q ∧ q<full_3 →
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
-  have hpow:=power_bounds (p:=j) (by omega)
-  have he:Z.shiftl 1 j=Z.pow 2 j:=by
-    exact shift_one_pow j (by omega)
+  have he := shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:Z.testbit m_2 j=false:=by
     apply land_pow_zero (by omega)
@@ -1257,9 +1250,7 @@ theorem proof_of_solver_entail_wit_16_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hpair:∀q:Int,0≤q ∧ q<full_3 →
       ((-1152921504606846976≤Znth q dp_values_3 0 ∧ Znth q dp_values_3 0≤100000000000000) ∧
       -1152921504606846976≤Znth q ndp_values_3 0) ∧ Znth q ndp_values_3 0≤100000000000000:=by assumption
-  have hpow:=power_bounds (p:=j) (by omega)
-  have he:Z.shiftl 1 j=Z.pow 2 j:=by
-    exact shift_one_pow j (by omega)
+  have he := shift_one_pow j (by omega)
   have hp0:BoundedTeamRoleUpdateProgress audience_sorted_3 order_sorted_3 skill p k i_2 dp_values_3 ndp_values_3 m_2 j:=by assumption
   have hbit:Z.testbit m_2 j=false:=by
     apply land_pow_zero (by omega)

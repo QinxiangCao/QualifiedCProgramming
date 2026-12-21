@@ -1,9 +1,10 @@
 From Stdlib Require Import FunctionalExtensionality.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.hash_table Require Import
-  hash_table_lib hash_table_int_lib hash_table_int_def hash_table_int_goal.
+  hash_table_lib hash_table_int_lib hash_table_int_c_program hash_table_int_goal.
 
 Import naive_C_Rules.
+Import hash_table_int_c_program_spec.
 Local Open Scope sac.
 Local Open Scope Z_scope.
 
@@ -167,36 +168,3 @@ Proof.
     + Right. entailer!.
 Qed.
 
-Lemma proof_of_ht_remove_default_entail_key_eq_is_eq : ht_remove_default_entail_key_eq_is_eq.
-Proof.
-  LLM_pre_process ltac:(auto).
-  Exists K V storeK storeV (@eq K) m k.
-  entailer_with ltac:(idtac).
-  wand_elim; cancel.
-Qed.
-
-Lemma proof_of_ht_find_default_entail_key_eq_is_eq : ht_find_default_entail_key_eq_is_eq.
-Proof.
-  LLM_pre_process ltac:(auto).
-  Exists K V storeK storeV (@eq K) m k.
-  entailer_with ltac:(idtac).
-  wand_elim; cancel.
-Qed.
-
-Lemma proof_of_ht_add_default_entail_key_eq_is_eq : ht_add_default_entail_key_eq_is_eq.
-Proof.
-  LLM_pre_process ltac:(auto).
-  Exists K V storeK storeV (@eq K) m k v.
-  entailer_with ltac:(idtac).
-  wand_elim; cancel.
-Qed.
-
-Lemma proof_of_ht_init_default_entail_key_eq_is_eq : ht_init_default_entail_key_eq_is_eq.
-Proof.
-  LLM_pre_process ltac:(auto).
-  Exists K V storeK storeV (@eq K) key_hash.
-  entailer_with ltac:(idtac).
-  - wand_elim; cancel.
-  - unfold key_eq_hash_compatible. intros a b ->. reflexivity.
-  - unfold key_eq_equiv. typeclasses eauto.
-Qed.

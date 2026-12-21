@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program_spec
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib
 
 set_option maxHeartbeats 2000000
@@ -9,81 +10,91 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance P068_1416C_xor_inverse_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def solve_safety_wit_1 : Prop :=
+noncomputable def solve_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= r)) (PreH3 : (r <= n_total)) (PreH4 : (n_total <= 300000)) (PreH5 : ((-1) <= bit)) (PreH6 : (bit < 30)) (PreH7 : (((@Zlength Int) (before)) = n_total)) (PreH8 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH9 : (((@Zlength (List Int)) (cost_before)) = 30)) (PreH10 : ((0 : Int) <= capacity)) (PreH11 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH12 : (CostBound cost_before capacity)) (PreH13 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b cost_before __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b cost_before __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b cost_before __default) (0 : Int)))))) (PreH14 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n_total)) -> (((0 : Int) <= (Znth i before (0 : Int))) ∧ ((Znth i before (0 : Int)) <= 1000000000)))) ,
@@ -99,7 +110,8 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= r)) (PreH3 : (r <= n_total)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_2 : Prop :=
+noncomputable def solve_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (bit >= (0 : Int))) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= r)) (PreH4 : (r <= n_total)) (PreH5 : (n_total <= 300000)) (PreH6 : ((-1) <= bit)) (PreH7 : (bit < 30)) (PreH8 : (((@Zlength Int) (before)) = n_total)) (PreH9 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH10 : (((@Zlength (List Int)) (cost_before)) = 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (CostBound cost_before capacity)) (PreH14 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b cost_before __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b cost_before __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b cost_before __default) (0 : Int)))))) (PreH15 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n_total)) -> (((0 : Int) <= (Znth i before (0 : Int))) ∧ ((Znth i before (0 : Int)) <= 1000000000)))) ,
@@ -115,7 +127,8 @@ forall (PreH1 : (bit >= (0 : Int))) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= r)
   “ ((r - l) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r - l)) ”
 
-noncomputable def solve_safety_wit_3 : Prop :=
+noncomputable def solve_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (bit >= (0 : Int))) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= r)) (PreH4 : (r <= n_total)) (PreH5 : (n_total <= 300000)) (PreH6 : ((-1) <= bit)) (PreH7 : (bit < 30)) (PreH8 : (((@Zlength Int) (before)) = n_total)) (PreH9 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH10 : (((@Zlength (List Int)) (cost_before)) = 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (CostBound cost_before capacity)) (PreH14 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b cost_before __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b cost_before __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b cost_before __default) (0 : Int)))))) (PreH15 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n_total)) -> (((0 : Int) <= (Znth i before (0 : Int))) ∧ ((Znth i before (0 : Int)) <= 1000000000)))) ,
@@ -131,7 +144,8 @@ forall (PreH1 : (bit >= (0 : Int))) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= r)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_4 : Prop :=
+noncomputable def solve_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((r - l) > 1)) (PreH2 : (bit >= (0 : Int))) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((-1) <= bit)) (PreH8 : (bit < 30)) (PreH9 : (((@Zlength Int) (before)) = n_total)) (PreH10 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH11 : (((@Zlength (List Int)) (cost_before)) = 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (CostBound cost_before capacity)) (PreH15 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b cost_before __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b cost_before __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b cost_before __default) (0 : Int)))))) (PreH16 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n_total)) -> (((0 : Int) <= (Znth i before (0 : Int))) ∧ ((Znth i before (0 : Int)) <= 1000000000)))) ,
@@ -149,7 +163,8 @@ forall (PreH1 : ((r - l) > 1)) (PreH2 : (bit >= (0 : Int))) (PreH3 : ((0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_5 : Prop :=
+noncomputable def solve_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((r - l) > 1)) (PreH2 : (bit >= (0 : Int))) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((-1) <= bit)) (PreH8 : (bit < 30)) (PreH9 : (((@Zlength Int) (before)) = n_total)) (PreH10 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH11 : (((@Zlength (List Int)) (cost_before)) = 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (CostBound cost_before capacity)) (PreH15 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b cost_before __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b cost_before __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b cost_before __default) (0 : Int)))))) (PreH16 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n_total)) -> (((0 : Int) <= (Znth i before (0 : Int))) ∧ ((Znth i before (0 : Int)) <= 1000000000)))) ,
@@ -166,7 +181,8 @@ forall (PreH1 : ((r - l) > 1)) (PreH2 : (bit >= (0 : Int))) (PreH3 : ((0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_6 : Prop :=
+noncomputable def solve_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) ,
@@ -189,7 +205,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (bit <= 31) ” &&
   “ ((0 : Int) <= bit) ”
 
-noncomputable def solve_safety_wit_7 : Prop :=
+noncomputable def solve_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) ,
@@ -211,7 +228,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_8 : Prop :=
+noncomputable def solve_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -233,7 +251,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_9 : Prop :=
+noncomputable def solve_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -279,7 +298,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ ((-9223372036854775808) <= ((Znth 1 (Znth bit current_costs __default) (0 : Int)) + zeros)) ”
 )
 
-noncomputable def solve_safety_wit_9_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_9_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -300,7 +320,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
 |--
   “ (((Znth 1 (Znth bit current_costs __default) (0 : Int)) + zeros) <= 9223372036854775807) ”
 
-noncomputable def solve_safety_wit_9_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_9_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -321,7 +342,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
 |--
   “ ((-9223372036854775808) <= ((Znth 1 (Znth bit current_costs __default) (0 : Int)) + zeros)) ”
 
-noncomputable def solve_safety_wit_10 : Prop :=
+noncomputable def solve_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -343,7 +365,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ ((ones + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (ones + 1)) ”
 
-noncomputable def solve_safety_wit_11 : Prop :=
+noncomputable def solve_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -365,7 +388,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_12 : Prop :=
+noncomputable def solve_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
@@ -387,7 +411,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_13 : Prop :=
+noncomputable def solve_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -433,7 +458,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ ((-9223372036854775808) <= ((Znth (0 : Int) (Znth bit current_costs __default) (0 : Int)) + ones)) ”
 )
 
-noncomputable def solve_safety_wit_13_split_goal_1 : Prop :=
+noncomputable def solve_safety_wit_13_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
@@ -454,7 +480,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
 |--
   “ (((Znth (0 : Int) (Znth bit current_costs __default) (0 : Int)) + ones) <= 9223372036854775807) ”
 
-noncomputable def solve_safety_wit_13_split_goal_2 : Prop :=
+noncomputable def solve_safety_wit_13_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
@@ -475,7 +502,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
 |--
   “ ((-9223372036854775808) <= ((Znth (0 : Int) (Znth bit current_costs __default) (0 : Int)) + ones)) ”
 
-noncomputable def solve_safety_wit_14 : Prop :=
+noncomputable def solve_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
@@ -497,7 +525,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ ((zeros + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (zeros + 1)) ”
 
-noncomputable def solve_safety_wit_15 : Prop :=
+noncomputable def solve_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
@@ -519,7 +548,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_16 : Prop :=
+noncomputable def solve_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -541,7 +571,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_17 : Prop :=
+noncomputable def solve_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -563,7 +594,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_18 : Prop :=
+noncomputable def solve_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
@@ -585,7 +617,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_19 : Prop :=
+noncomputable def solve_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
@@ -607,7 +640,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_20 : Prop :=
+noncomputable def solve_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= p)) (PreH8 : (p <= i)) (PreH9 : ((0 : Int) <= bit)) (PreH10 : (bit < 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (((@Zlength Int) (before)) = n_total)) (PreH14 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH16 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH17 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH18 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -627,7 +661,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (bit <= 31) ” &&
   “ ((0 : Int) <= bit) ”
 
-noncomputable def solve_safety_wit_21 : Prop :=
+noncomputable def solve_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= p)) (PreH8 : (p <= i)) (PreH9 : ((0 : Int) <= bit)) (PreH10 : (bit < 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (((@Zlength Int) (before)) = n_total)) (PreH14 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH16 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH17 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH18 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -646,7 +681,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_22 : Prop :=
+noncomputable def solve_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= p)) (PreH8 : (p <= i)) (PreH9 : ((0 : Int) <= bit)) (PreH10 : (bit < 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (((@Zlength Int) (before)) = n_total)) (PreH14 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH16 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH17 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH18 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -665,7 +701,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solve_safety_wit_23 : Prop :=
+noncomputable def solve_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.mixed_full tmp_p n_total ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))
@@ -684,7 +721,8 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int)
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solve_safety_wit_24 : Prop :=
+noncomputable def solve_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.mixed_full tmp_p n_total ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))
@@ -703,7 +741,8 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_25 : Prop :=
+noncomputable def solve_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.mixed_full tmp_p n_total ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))
@@ -722,7 +761,8 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_26 : Prop :=
+noncomputable def solve_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.mixed_full tmp_p n_total ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))
@@ -741,7 +781,8 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_27 : Prop :=
+noncomputable def solve_safety_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -760,7 +801,8 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : In
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_28 : Prop :=
+noncomputable def solve_safety_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -779,7 +821,8 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : In
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_29 : Prop :=
+noncomputable def solve_safety_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit < 30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) ,
   (intArray.full a_p n_total before)
@@ -800,7 +843,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (bit <= 31) ” &&
   “ ((0 : Int) <= bit) ”
 
-noncomputable def solve_safety_wit_30 : Prop :=
+noncomputable def solve_safety_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit < 30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) ,
   (intArray.full a_p n_total before)
@@ -820,7 +864,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_31 : Prop :=
+noncomputable def solve_safety_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i < r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit < 30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (intArray.mixed_full tmp_p n_total ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))
@@ -840,7 +885,8 @@ forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros
   “ ((p + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (p + 1)) ”
 
-noncomputable def solve_safety_wit_32 : Prop :=
+noncomputable def solve_safety_wit_32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i < r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit < 30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (intArray.mixed_full tmp_p n_total ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))
@@ -860,7 +906,8 @@ forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_33 : Prop :=
+noncomputable def solve_safety_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i < r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit < 30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (intArray.mixed_full tmp_p n_total ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))
@@ -880,7 +927,8 @@ forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_34 : Prop :=
+noncomputable def solve_safety_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i < r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit < 30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (intArray.mixed_full tmp_p n_total ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))
@@ -900,7 +948,8 @@ forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_35 : Prop :=
+noncomputable def solve_safety_wit_35 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit < 30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -920,7 +969,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_36 : Prop :=
+noncomputable def solve_safety_wit_36 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit < 30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -940,7 +990,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_37 : Prop :=
+noncomputable def solve_safety_wit_37 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (value : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -962,7 +1013,8 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= i)) (PreH3 : (i < r)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solve_safety_wit_38 : Prop :=
+noncomputable def solve_safety_wit_38 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (value : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -984,7 +1036,8 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= i)) (PreH3 : (i < r)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_39 : Prop :=
+noncomputable def solve_safety_wit_39 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -1005,7 +1058,8 @@ forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 :
   “ ((bit - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (bit - 1)) ”
 
-noncomputable def solve_safety_wit_40 : Prop :=
+noncomputable def solve_safety_wit_40 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -1026,7 +1080,8 @@ forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_safety_wit_41 : Prop :=
+noncomputable def solve_safety_wit_41 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -1047,7 +1102,8 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= mid)) (PreH3 : (mid <= r)) (Pre
   “ ((bit - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (bit - 1)) ”
 
-noncomputable def solve_safety_wit_42 : Prop :=
+noncomputable def solve_safety_wit_42 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -1068,7 +1124,8 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= mid)) (PreH3 : (mid <= r)) (Pre
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solve_entail_wit_1 : Prop :=
+noncomputable def solve_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
@@ -1140,7 +1197,8 @@ forall (PreH1 : ((r - l) > 1)) (PreH2 : (bit >= (0 : Int))) (PreH3 : ((0 : Int) 
   ** (int64Array2.full (( &( "cost" ) ) + ((bit + 1) * (sizeof(INT64) * 2))) ((30 - bit) - 1) 2 ((@sublist (List Int)) ((bit + 1)) (30) (current_costs)))
 )
 
-noncomputable def solve_entail_wit_2_1 : Prop :=
+noncomputable def solve_entail_wit_2_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1195,23 +1253,27 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   &&  emp
 )
 
-noncomputable def solve_entail_wit_2_1_split_goal_1 : Prop :=
+noncomputable def solve_entail_wit_2_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (CostBound current_costs (capacity + (((i + 1) - l) * ((i + 1) - l))))
 
-noncomputable def solve_entail_wit_2_1_split_goal_2 : Prop :=
+noncomputable def solve_entail_wit_2_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (SolveCountPrefix before cost_before current_costs l (i + 1) bit zeros (ones + 1))
 
-noncomputable def solve_entail_wit_2_1_split_goal_3 : Prop :=
+noncomputable def solve_entail_wit_2_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (((Znth 1 (Znth bit current_costs __default) (0 : Int)) + zeros) = (Znth 1 (Znth bit current_costs __default) (0 : Int)))
 
-noncomputable def solve_entail_wit_2_2 : Prop :=
+noncomputable def solve_entail_wit_2_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1266,23 +1328,27 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   &&  emp
 )
 
-noncomputable def solve_entail_wit_2_2_split_goal_1 : Prop :=
+noncomputable def solve_entail_wit_2_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
   (CostBound current_costs (capacity + (((i + 1) - l) * ((i + 1) - l))))
 
-noncomputable def solve_entail_wit_2_2_split_goal_2 : Prop :=
+noncomputable def solve_entail_wit_2_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
   (SolveCountPrefix before cost_before current_costs l (i + 1) bit (zeros + 1) ones)
 
-noncomputable def solve_entail_wit_2_2_split_goal_3 : Prop :=
+noncomputable def solve_entail_wit_2_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
   (((Znth (0 : Int) (Znth bit current_costs __default) (0 : Int)) + ones) = (Znth (0 : Int) (Znth bit current_costs __default) (0 : Int)))
 
-noncomputable def solve_entail_wit_3 : Prop :=
+noncomputable def solve_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1350,7 +1416,8 @@ forall (PreH1 : ((Znth 1 (Znth bit current_costs __default) (0 : Int)) <= 922337
   &&  (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs)
 )
 
-noncomputable def solve_entail_wit_4_1 : Prop :=
+noncomputable def solve_entail_wit_4_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
@@ -1394,17 +1461,20 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int)
   &&  emp
 )
 
-noncomputable def solve_entail_wit_4_1_split_goal_1 : Prop :=
+noncomputable def solve_entail_wit_4_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (StablePartitionPrefix before ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)) l r bit (i + 1) (p + 1) (0 : Int))
 
-noncomputable def solve_entail_wit_4_1_split_goal_2 : Prop :=
+noncomputable def solve_entail_wit_4_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (((@Zlength (Option Int)) (((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))) = n_total)
 
-noncomputable def solve_entail_wit_4_2 : Prop :=
+noncomputable def solve_entail_wit_4_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
@@ -1447,12 +1517,14 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : In
   &&  emp
 )
 
-noncomputable def solve_entail_wit_4_2_split_goal_1 : Prop :=
+noncomputable def solve_entail_wit_4_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (StablePartitionPrefix before scratch_current l r bit (i + 1) p (0 : Int))
 
-noncomputable def solve_entail_wit_5 : Prop :=
+noncomputable def solve_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= p)) (PreH8 : (p <= i)) (PreH9 : ((0 : Int) <= bit)) (PreH10 : (bit < 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (((@Zlength Int) (before)) = n_total)) (PreH14 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH16 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH17 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH18 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
@@ -1498,17 +1570,20 @@ forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 :
   &&  emp
 )
 
-noncomputable def solve_entail_wit_5_split_goal_1 : Prop :=
+noncomputable def solve_entail_wit_5_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= p)) (PreH8 : (p <= i)) (PreH9 : ((0 : Int) <= bit)) (PreH10 : (bit < 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (((@Zlength Int) (before)) = n_total)) (PreH14 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH16 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH17 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH18 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (StablePartitionPrefix before scratch_current l r bit l p 1)
 
-noncomputable def solve_entail_wit_5_split_goal_2 : Prop :=
+noncomputable def solve_entail_wit_5_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= p)) (PreH8 : (p <= i)) (PreH9 : ((0 : Int) <= bit)) (PreH10 : (bit < 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (((@Zlength Int) (before)) = n_total)) (PreH14 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH16 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH17 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH18 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (p = (l + zeros))
 
-noncomputable def solve_entail_wit_6 : Prop :=
+noncomputable def solve_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit < 30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -1583,12 +1658,14 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
   &&  emp
 )
 
-noncomputable def solve_entail_wit_6_split_goal_1 : Prop :=
+noncomputable def solve_entail_wit_6_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 9223372036854775807)) (PreH3 : (ones >= (-9223372036854775808))) (PreH4 : (zeros >= (-9223372036854775808))) (PreH5 : (p <= INT_MAX)) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (r <= INT_MAX)) (PreH10 : (l <= INT_MAX)) (PreH11 : (p >= INT_MIN)) (PreH12 : (mid >= INT_MIN)) (PreH13 : (i >= INT_MIN)) (PreH14 : (bit >= INT_MIN)) (PreH15 : (r >= INT_MIN)) (PreH16 : (l >= INT_MIN)) (PreH17 : (i < r)) (PreH18 : ((0 : Int) <= l)) (PreH19 : (l <= i)) (PreH20 : (i <= r)) (PreH21 : (r <= n_total)) (PreH22 : (n_total <= 300000)) (PreH23 : (l <= mid)) (PreH24 : (mid <= p)) (PreH25 : (p <= r)) (PreH26 : (mid = (l + zeros))) (PreH27 : ((0 : Int) <= bit)) (PreH28 : (bit < 30)) (PreH29 : ((0 : Int) <= capacity)) (PreH30 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH31 : (((@Zlength Int) (before)) = n_total)) (PreH32 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH33 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH34 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH35 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH36 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH37 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (p < r)
 
-noncomputable def solve_entail_wit_7_1 : Prop :=
+noncomputable def solve_entail_wit_7_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i < r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit < 30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
@@ -1634,17 +1711,20 @@ forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros
   &&  emp
 )
 
-noncomputable def solve_entail_wit_7_1_split_goal_1 : Prop :=
+noncomputable def solve_entail_wit_7_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i < r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit < 30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (StablePartitionPrefix before ((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)) l r bit (i + 1) (p + 1) 1)
 
-noncomputable def solve_entail_wit_7_1_split_goal_2 : Prop :=
+noncomputable def solve_entail_wit_7_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i < r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit < 30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (((@Zlength (Option Int)) (((@replace_Znth (Option Int)) (p) (((@Option.some Int) ((Znth i before (0 : Int))))) (scratch_current)))) = n_total)
 
-noncomputable def solve_entail_wit_7_2 : Prop :=
+noncomputable def solve_entail_wit_7_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit < 30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
@@ -1689,12 +1769,14 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   &&  emp
 )
 
-noncomputable def solve_entail_wit_7_2_split_goal_1 : Prop :=
+noncomputable def solve_entail_wit_7_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit < 30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH21 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) ,
   (StablePartitionPrefix before scratch_current l r bit (i + 1) p 1)
 
-noncomputable def solve_entail_wit_8 : Prop :=
+noncomputable def solve_entail_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1792,7 +1874,8 @@ forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 :
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs_2)
 )
 
-noncomputable def solve_entail_wit_9 : Prop :=
+noncomputable def solve_entail_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (counted_costs : (List (List Int))) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1865,7 +1948,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   &&  emp
 )
 
-noncomputable def solve_entail_wit_10 : Prop :=
+noncomputable def solve_entail_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -1971,7 +2055,8 @@ forall (PreH1 : ((Znth (i - l) partitioned (0 : Int)) <= INT_MAX)) (PreH2 : ((Zn
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs_2)
 )
 
-noncomputable def solve_entail_wit_11 : Prop :=
+noncomputable def solve_entail_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (value : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -2069,7 +2154,8 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= i)) (PreH3 : (i < r)) (PreH4 : 
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs_2)
 )
 
-noncomputable def solve_entail_wit_12 : Prop :=
+noncomputable def solve_entail_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
@@ -2157,7 +2243,8 @@ forall (PreH1 : (SolveEffect current after counted_costs cost_after l mid (bit -
   ** (int64Array2.full ( &( "cost" ) ) 30 2 first_cost)
 )
 
-noncomputable def solve_return_wit_1 : Prop :=
+noncomputable def solve_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
@@ -2189,19 +2276,22 @@ forall (PreH1 : (bit < (0 : Int))) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= r))
   &&  emp
 )
 
-noncomputable def solve_return_wit_1_split_goal_1 : Prop :=
+noncomputable def solve_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (bit < (0 : Int))) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= r)) (PreH4 : (r <= n_total)) (PreH5 : (n_total <= 300000)) (PreH6 : ((-1) <= bit)) (PreH7 : (bit < 30)) (PreH8 : (((@Zlength Int) (before)) = n_total)) (PreH9 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH10 : (((@Zlength (List Int)) (cost_before)) = 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (CostBound cost_before capacity)) (PreH14 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b cost_before __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b cost_before __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b cost_before __default) (0 : Int)))))) (PreH15 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n_total)) -> (((0 : Int) <= (Znth i before (0 : Int))) ∧ ((Znth i before (0 : Int)) <= 1000000000)))) ,
   (CostBound cost_before (capacity + (((bit + 1) * (r - l)) * (r - l))))
 
-noncomputable def solve_return_wit_1_split_goal_2 : Prop :=
+noncomputable def solve_return_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (bit < (0 : Int))) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= r)) (PreH4 : (r <= n_total)) (PreH5 : (n_total <= 300000)) (PreH6 : ((-1) <= bit)) (PreH7 : (bit < 30)) (PreH8 : (((@Zlength Int) (before)) = n_total)) (PreH9 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH10 : (((@Zlength (List Int)) (cost_before)) = 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (CostBound cost_before capacity)) (PreH14 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b cost_before __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b cost_before __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b cost_before __default) (0 : Int)))))) (PreH15 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n_total)) -> (((0 : Int) <= (Znth i before (0 : Int))) ∧ ((Znth i before (0 : Int)) <= 1000000000)))) ,
   (SolveEffect before before cost_before cost_before l r bit)
 
-noncomputable def solve_return_wit_2 : Prop :=
+noncomputable def solve_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
@@ -2233,19 +2323,22 @@ forall (PreH1 : ((r - l) <= 1)) (PreH2 : (bit >= (0 : Int))) (PreH3 : ((0 : Int)
   &&  emp
 )
 
-noncomputable def solve_return_wit_2_split_goal_1 : Prop :=
+noncomputable def solve_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((r - l) <= 1)) (PreH2 : (bit >= (0 : Int))) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((-1) <= bit)) (PreH8 : (bit < 30)) (PreH9 : (((@Zlength Int) (before)) = n_total)) (PreH10 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH11 : (((@Zlength (List Int)) (cost_before)) = 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (CostBound cost_before capacity)) (PreH15 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b cost_before __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b cost_before __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b cost_before __default) (0 : Int)))))) (PreH16 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n_total)) -> (((0 : Int) <= (Znth i before (0 : Int))) ∧ ((Znth i before (0 : Int)) <= 1000000000)))) ,
   (CostBound cost_before (capacity + (((bit + 1) * (r - l)) * (r - l))))
 
-noncomputable def solve_return_wit_2_split_goal_2 : Prop :=
+noncomputable def solve_return_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((r - l) <= 1)) (PreH2 : (bit >= (0 : Int))) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((-1) <= bit)) (PreH8 : (bit < 30)) (PreH9 : (((@Zlength Int) (before)) = n_total)) (PreH10 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH11 : (((@Zlength (List Int)) (cost_before)) = 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (CostBound cost_before capacity)) (PreH15 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b cost_before __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b cost_before __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b cost_before __default) (0 : Int)))))) (PreH16 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n_total)) -> (((0 : Int) <= (Znth i before (0 : Int))) ∧ ((Znth i before (0 : Int)) <= 1000000000)))) ,
   (SolveEffect before before cost_before cost_before l r bit)
 
-noncomputable def solve_return_wit_3 : Prop :=
+noncomputable def solve_return_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
@@ -2285,7 +2378,8 @@ forall (PreH1 : (SolveEffect first_after after first_cost cost_after mid r (bit 
   ** (int64Array2.full ( &( "cost" ) ) 30 2 cost_after_2)
 )
 
-noncomputable def solve_partial_solve_wit_1 : Prop :=
+noncomputable def solve_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (scratch : (List (Option Int))) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (current_costs : (List (List Int))) (i : Int) (zeros : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : ((0 : Int) <= bit)) (PreH8 : (bit < 30)) (PreH9 : ((0 : Int) <= capacity)) (PreH10 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH11 : (((@Zlength Int) (before)) = n_total)) (PreH12 : (((@Zlength (Option Int)) (scratch)) = n_total)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH14 : ((0 : Int) <= zeros)) (PreH15 : ((0 : Int) <= ones)) (PreH16 : ((zeros + ones) = (i - l))) (PreH17 : (zeros <= n_total)) (PreH18 : (ones <= n_total)) (PreH19 : (SolveCountPrefix before cost_before current_costs l i bit zeros ones)) (PreH20 : (CostBound current_costs (capacity + ((i - l) * (i - l))))) ,
@@ -2328,7 +2422,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   ** ((((( &( "cost" ) ) + (bit * (sizeof(INT64) * 2))) + (1 * sizeof(INT64)))) # Int64 |-> ((Znth 1 (Znth bit current_costs __default) (0 : Int))))
   ** (int64Array2.full (( &( "cost" ) ) + ((bit + 1) * (sizeof(INT64) * 2))) ((30 - bit) - 1) 2 ((@sublist (List Int)) ((bit + 1)) (30) (current_costs)))
 
-noncomputable def solve_partial_solve_wit_2 : Prop :=
+noncomputable def solve_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= p)) (PreH8 : (p <= i)) (PreH9 : ((0 : Int) <= bit)) (PreH10 : (bit < 30)) (PreH11 : ((0 : Int) <= capacity)) (PreH12 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH13 : (((@Zlength Int) (before)) = n_total)) (PreH14 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH16 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH17 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH18 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   ((( &( "a" ) )) # Ptr |-> (a_p))
@@ -2362,7 +2457,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   ** (intArray.mixed_full tmp_p n_total scratch_current)
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs)
 
-noncomputable def solve_partial_solve_wit_3 : Prop :=
+noncomputable def solve_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -2397,7 +2493,8 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int)
   ** (intArray.mixed_full tmp_p n_total scratch_current)
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs)
 
-noncomputable def solve_partial_solve_wit_4 : Prop :=
+noncomputable def solve_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (p : Int) (ones : Int) (zeros : Int) ,
 forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int))) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= l)) (PreH4 : (l <= i)) (PreH5 : (i <= r)) (PreH6 : (r <= n_total)) (PreH7 : (n_total <= 300000)) (PreH8 : (l <= p)) (PreH9 : (p <= i)) (PreH10 : ((0 : Int) <= bit)) (PreH11 : (bit < 30)) (PreH12 : ((0 : Int) <= capacity)) (PreH13 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH14 : (((@Zlength Int) (before)) = n_total)) (PreH15 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH17 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH18 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH19 : (StablePartitionPrefix before scratch_current l r bit i p (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -2432,7 +2529,8 @@ forall (PreH1 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) = (0 : Int)
   ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs)
 
-noncomputable def solve_partial_solve_wit_5 : Prop :=
+noncomputable def solve_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : (i <= r)) (PreH5 : (r <= n_total)) (PreH6 : (n_total <= 300000)) (PreH7 : (l <= mid)) (PreH8 : (mid <= p)) (PreH9 : (p <= r)) (PreH10 : (mid = (l + zeros))) (PreH11 : ((0 : Int) <= bit)) (PreH12 : (bit < 30)) (PreH13 : ((0 : Int) <= capacity)) (PreH14 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH15 : (((@Zlength Int) (before)) = n_total)) (PreH16 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH18 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH19 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH20 : (StablePartitionPrefix before scratch_current l r bit i p 1)) ,
   ((( &( "a" ) )) # Ptr |-> (a_p))
@@ -2468,7 +2566,8 @@ forall (PreH1 : (i < r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 : 
   ** (intArray.mixed_full tmp_p n_total scratch_current)
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs)
 
-noncomputable def solve_partial_solve_wit_6 : Prop :=
+noncomputable def solve_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i < r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit < 30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -2518,7 +2617,8 @@ forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros
   ** (intArray.mixed_full tmp_p n_total scratch_current)
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs)
 
-noncomputable def solve_partial_solve_wit_7 : Prop :=
+noncomputable def solve_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (i : Int) (mid : Int) (p : Int) (zeros : Int) (ones : Int) ,
 forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros <= 9223372036854775807)) (PreH4 : (ones >= (-9223372036854775808))) (PreH5 : (zeros >= (-9223372036854775808))) (PreH6 : (mid <= INT_MAX)) (PreH7 : (i <= INT_MAX)) (PreH8 : (bit <= INT_MAX)) (PreH9 : (l <= INT_MAX)) (PreH10 : (mid >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : (bit >= INT_MIN)) (PreH13 : (l >= INT_MIN)) (PreH14 : (i < r)) (PreH15 : ((0 : Int) <= l)) (PreH16 : (l <= i)) (PreH17 : (i <= r)) (PreH18 : (r <= n_total)) (PreH19 : (n_total <= 300000)) (PreH20 : (l <= mid)) (PreH21 : (mid <= p)) (PreH22 : (p <= r)) (PreH23 : (mid = (l + zeros))) (PreH24 : ((0 : Int) <= bit)) (PreH25 : (bit < 30)) (PreH26 : ((0 : Int) <= capacity)) (PreH27 : ((capacity + (((bit + 1) * (r - l)) * (r - l))) <= 9223372036854775807)) (PreH28 : (((@Zlength Int) (before)) = n_total)) (PreH29 : (((@Zlength (Option Int)) (scratch_current)) = n_total)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n_total)) -> (((0 : Int) <= (Znth k before (0 : Int))) ∧ ((Znth k before (0 : Int)) <= 1000000000)))) (PreH31 : (SolveCountPrefix before cost_before counted_costs l r bit zeros ones)) (PreH32 : (CostBound counted_costs (capacity + ((r - l) * (r - l))))) (PreH33 : (StablePartitionPrefix before scratch_current l r bit i p 1)) (PreH34 : ((Z.land (Z.shiftr (Znth i before (0 : Int)) bit) 1) ≠ (0 : Int))) ,
   (intArray.full a_p n_total before)
@@ -2568,7 +2668,8 @@ forall (PreH1 : (p < r)) (PreH2 : (ones <= 9223372036854775807)) (PreH3 : (zeros
   ** ((( &( "tmp" ) )) # Ptr |-> (tmp_p))
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs)
 
-noncomputable def solve_partial_solve_wit_8 : Prop :=
+noncomputable def solve_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (value : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -2621,7 +2722,8 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= i)) (PreH3 : (i < r)) (PreH4 : 
   ** (intArray.mixed_full tmp_p ((@Zlength Int) (current)) scratch_current)
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs)
 
-noncomputable def solve_partial_solve_wit_9_pure : Prop :=
+noncomputable def solve_partial_solve_wit_9_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -2665,7 +2767,8 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
   “ (((capacity + ((r - l) * (r - l))) + ((((bit - 1) + 1) * ((l + zeros) - l)) * ((l + zeros) - l))) <= 9223372036854775807) ”
 )
 
-noncomputable def solve_partial_solve_wit_9_pure_split_goal_1 : Prop :=
+noncomputable def solve_partial_solve_wit_9_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -2685,7 +2788,8 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
 |--
   “ ((0 : Int) <= (capacity + ((r - l) * (r - l)))) ”
 
-noncomputable def solve_partial_solve_wit_9_pure_split_goal_2 : Prop :=
+noncomputable def solve_partial_solve_wit_9_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -2705,7 +2809,8 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
 |--
   “ (((capacity + ((r - l) * (r - l))) + ((((bit - 1) + 1) * ((l + zeros) - l)) * ((l + zeros) - l))) <= 9223372036854775807) ”
 
-noncomputable def solve_partial_solve_wit_9_aux : Prop :=
+noncomputable def solve_partial_solve_wit_9_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (counted_costs : (List (List Int))) (scratch_current : (List (Option Int))) (current : (List Int)) (partitioned : (List Int)) (i : Int) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -2769,9 +2874,11 @@ forall (PreH1 : (i >= r)) (PreH2 : ((0 : Int) <= l)) (PreH3 : (l <= i)) (PreH4 :
   ** (intArray.mixed_full tmp_p ((@Zlength Int) (current)) scratch_current)
   ** (int64Array2.full ( &( "cost" ) ) 30 2 counted_costs)
 
-noncomputable def solve_partial_solve_wit_9 : Prop := solve_partial_solve_wit_9_pure -> solve_partial_solve_wit_9_aux
+noncomputable def solve_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  solve_partial_solve_wit_9_pure (programVariables := programVariables) -> solve_partial_solve_wit_9_aux (programVariables := programVariables)
 
-noncomputable def solve_partial_solve_wit_10_pure : Prop :=
+noncomputable def solve_partial_solve_wit_10_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
@@ -2815,7 +2922,8 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
   “ ((((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l))) + ((((bit - 1) + 1) * (r - (l + zeros))) * (r - (l + zeros)))) <= 9223372036854775807) ”
 )
 
-noncomputable def solve_partial_solve_wit_10_pure_split_goal_1 : Prop :=
+noncomputable def solve_partial_solve_wit_10_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -2835,7 +2943,8 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
 |--
   “ ((0 : Int) <= ((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l)))) ”
 
-noncomputable def solve_partial_solve_wit_10_pure_split_goal_2 : Prop :=
+noncomputable def solve_partial_solve_wit_10_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -2855,7 +2964,8 @@ forall (PreH1 : (ones <= 9223372036854775807)) (PreH2 : (zeros <= 92233720368547
 |--
   “ ((((capacity + ((r - l) * (r - l))) + ((bit * ((l + zeros) - l)) * ((l + zeros) - l))) + ((((bit - 1) + 1) * (r - (l + zeros))) * (r - (l + zeros)))) <= 9223372036854775807) ”
 
-noncomputable def solve_partial_solve_wit_10_aux : Prop :=
+noncomputable def solve_partial_solve_wit_10_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n_total : Int) (a_p : Int) (tmp_p : Int) (capacity : Int) (before : (List Int)) (cost_before : (List (List Int))) (l : Int) (r : Int) (bit : Int) (partition_before : (List Int)) (partitioned : (List Int)) (partition_scratch : (List (Option Int))) (counted_costs : (List (List Int))) (first_after : (List Int)) (first_scratch : (List (Option Int))) (first_cost : (List (List Int))) (mid : Int) (zeros : Int) (p : Int) (ones : Int) ,
 forall (__default : (List Int)),
 forall (__default_2 : (Option Int)),
@@ -2913,9 +3023,11 @@ forall (PreH1 : ((0 : Int) <= l)) (PreH2 : (l <= mid)) (PreH3 : (mid <= r)) (Pre
   ** (intArray.mixed_full tmp_p ((@Zlength Int) (first_after)) first_scratch)
   ** (int64Array2.full ( &( "cost" ) ) 30 2 first_cost)
 
-noncomputable def solve_partial_solve_wit_10 : Prop := solve_partial_solve_wit_10_pure -> solve_partial_solve_wit_10_aux
+noncomputable def solve_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  solve_partial_solve_wit_10_pure (programVariables := programVariables) -> solve_partial_solve_wit_10_aux (programVariables := programVariables)
 
-noncomputable def solver_safety_wit_1 : Prop :=
+noncomputable def solver_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (retval : Int) (cells : (List (Option Int))) (retval_2 : Int) (cells_2 : (List (Option Int))) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cells_2)) = n)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (((@Zlength (Option Int)) (cells)) = n)) (PreH5 : (1 <= ((@Zlength Int) (input_values)))) (PreH6 : (((@Zlength Int) (input_values)) <= 300000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (input_values)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -2935,7 +3047,8 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (ce
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_2 : Prop :=
+noncomputable def solver_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength (Option Int)) (a_cells)) = n)) (PreH9 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH10 : (InputCopyPrefix input_values a_cells i)) ,
   (intArray.mixed_full a_p n ((@replace_Znth (Option Int)) (i) (((@Option.some Int) ((Znth i input_values (0 : Int))))) (a_cells)))
@@ -2955,7 +3068,8 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_3 : Prop :=
+noncomputable def solver_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength (Option Int)) (a_cells)) = n)) (PreH9 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH10 : (InputCopyPrefix input_values a_cells i)) ,
   (intArray.mixed_full a_p n ((@replace_Znth (Option Int)) (i) (((@Option.some Int) ((Znth i input_values (0 : Int))))) (a_cells)))
@@ -2975,7 +3089,8 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength (Option Int)) (a_cells)) = n)) (PreH9 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH10 : (InputCopyPrefix input_values a_cells i)) ,
   ((( &( "b" ) )) # Int |->_)
@@ -2995,7 +3110,8 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b <= 30)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH8 : (((@Zlength (List Int)) (zero_rows)) = b)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < b)) -> (((((@Zlength Int) ((Znth row zero_rows __default))) = 2) ∧ ((Znth (0 : Int) (Znth row zero_rows __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth row zero_rows __default) (0 : Int)) = (0 : Int))))) (PreH10 : (ZeroCostPrefix cost_cells b)) ,
@@ -3017,7 +3133,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ (30 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 30) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH8 : (((@Zlength (List Int)) (zero_rows)) = b)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < b)) -> (((((@Zlength Int) ((Znth row zero_rows __default))) = 2) ∧ ((Znth (0 : Int) (Znth row zero_rows __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth row zero_rows __default) (0 : Int)) = (0 : Int))))) (PreH10 : (ZeroCostPrefix cost_cells b)) ,
@@ -3041,7 +3158,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH8 : (((@Zlength (List Int)) (zero_rows)) = b)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < b)) -> (((((@Zlength Int) ((Znth row zero_rows __default))) = 2) ∧ ((Znth (0 : Int) (Znth row zero_rows __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth row zero_rows __default) (0 : Int)) = (0 : Int))))) (PreH10 : (ZeroCostPrefix cost_cells b)) ,
@@ -3065,7 +3183,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH8 : (((@Zlength (List Int)) (zero_rows)) = b)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < b)) -> (((((@Zlength Int) ((Znth row zero_rows __default))) = 2) ∧ ((Znth (0 : Int) (Znth row zero_rows __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth row zero_rows __default) (0 : Int)) = (0 : Int))))) (PreH10 : (ZeroCostPrefix cost_cells b)) ,
@@ -3089,7 +3208,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH8 : (((@Zlength (List Int)) (zero_rows)) = b)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < b)) -> (((((@Zlength Int) ((Znth row zero_rows __default))) = 2) ∧ ((Znth (0 : Int) (Znth row zero_rows __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth row zero_rows __default) (0 : Int)) = (0 : Int))))) (PreH10 : (ZeroCostPrefix cost_cells b)) ,
@@ -3113,7 +3233,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH8 : (((@Zlength (List Int)) (zero_rows)) = b)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < b)) -> (((((@Zlength Int) ((Znth row zero_rows __default))) = 2) ∧ ((Znth (0 : Int) (Znth row zero_rows __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth row zero_rows __default) (0 : Int)) = (0 : Int))))) (PreH10 : (ZeroCostPrefix cost_cells b)) ,
@@ -3137,7 +3258,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH8 : (((@Zlength (List Int)) (zero_rows)) = b)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < b)) -> (((((@Zlength Int) ((Znth row zero_rows __default))) = 2) ∧ ((Znth (0 : Int) (Znth row zero_rows __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth row zero_rows __default) (0 : Int)) = (0 : Int))))) (PreH10 : (ZeroCostPrefix cost_cells b)) ,
@@ -3161,7 +3283,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH5 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH6 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH7 : (CostBound zero_costs (0 : Int))) (PreH8 : (((30 * n) * n) <= 9223372036854775807)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
@@ -3181,7 +3304,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH5 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH6 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH7 : (CostBound zero_costs (0 : Int))) (PreH8 : (((30 * n) * n) <= 9223372036854775807)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
@@ -3201,7 +3325,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ (29 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 29) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) n 29)) (PreH2 : (CostBound cost_after ((0 : Int) + (((29 + 1) * (n - (0 : Int))) * (n - (0 : Int)))))) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i after (0 : Int))) ∧ ((Znth i after (0 : Int)) <= 1000000000)))) (PreH4 : (n = ((@Zlength Int) (input_values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH8 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH9 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH10 : (CostBound zero_costs (0 : Int))) (PreH11 : (((30 * n) * n) <= 9223372036854775807)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
@@ -3222,7 +3347,8 @@ forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) n 29)) (PreH2 : (CostBound cost_after ((0 : Int) + (((29 + 1) * (n - (0 : Int))) * (n - (0 : Int)))))) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i after (0 : Int))) ∧ ((Znth i after (0 : Int)) <= 1000000000)))) (PreH4 : (n = ((@Zlength Int) (input_values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH8 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH9 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH10 : (CostBound zero_costs (0 : Int))) (PreH11 : (((30 * n) * n) <= 9223372036854775807)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
@@ -3244,7 +3370,8 @@ forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) n 29)) (PreH2 : (CostBound cost_after ((0 : Int) + (((29 + 1) * (n - (0 : Int))) * (n - (0 : Int)))))) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i after (0 : Int))) ∧ ((Znth i after (0 : Int)) <= 1000000000)))) (PreH4 : (n = ((@Zlength Int) (input_values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH8 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH9 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH10 : (CostBound zero_costs (0 : Int))) (PreH11 : (((30 * n) * n) <= 9223372036854775807)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
@@ -3267,7 +3394,8 @@ forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : ((0 : Int) <= b)) (PreH5 : (b <= 30)) (PreH6 : ((0 : Int) <= inv)) (PreH7 : (inv <= 90000000000)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x < 1073741824)) (PreH10 : (((@Zlength Int) (current)) = n)) (PreH11 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH14 : (XorChoicePrefix input_values costs b inv x)) ,
   ((( &( "input" ) )) # Ptr |-> (input))
@@ -3289,7 +3417,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ (30 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 30) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : ((0 : Int) <= b)) (PreH5 : (b < 30)) (PreH6 : ((0 : Int) <= inv)) (PreH7 : (inv <= 90000000000)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x < 1073741824)) (PreH10 : (((@Zlength Int) (current)) = n)) (PreH11 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH14 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3315,7 +3444,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : ((0 : Int) <= b)) (PreH5 : (b < 30)) (PreH6 : ((0 : Int) <= inv)) (PreH7 : (inv <= 90000000000)) (PreH8 : ((0 : Int) <= x)) (PreH9 : (x < 1073741824)) (PreH10 : (((@Zlength Int) (current)) = n)) (PreH11 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH14 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3341,7 +3471,8 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -3395,7 +3526,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   “ ((-9223372036854775808) <= (inv + (Znth 1 (Znth b costs __default) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_20_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3420,7 +3552,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
 |--
   “ ((inv + (Znth 1 (Znth b costs __default) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_20_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_20_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3445,7 +3578,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
 |--
   “ ((-9223372036854775808) <= (inv + (Znth 1 (Znth b costs __default) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3471,7 +3605,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -3531,7 +3666,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   “ ((0 : Int) <= b) ”
 )
 
-noncomputable def solver_safety_wit_22_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3556,7 +3692,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
 |--
   “ ((Z.shiftl 1 b) <= ((Z.pow (2) (31)) - 1)) ”
 
-noncomputable def solver_safety_wit_22_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3581,7 +3718,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
 |--
   “ ((-(Z.pow (2) (31))) <= (Z.shiftl 1 b)) ”
 
-noncomputable def solver_safety_wit_22_split_goal_3 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3606,7 +3744,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
 |--
   “ ((0 : Int) <= 1) ”
 
-noncomputable def solver_safety_wit_22_split_goal_4 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3631,7 +3770,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
 |--
   “ (b <= 31) ”
 
-noncomputable def solver_safety_wit_22_split_goal_5 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3656,7 +3796,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
 |--
   “ ((0 : Int) <= b) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3682,7 +3823,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -3736,7 +3878,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) 
   “ ((-9223372036854775808) <= (inv + (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) ”
 )
 
-noncomputable def solver_safety_wit_24_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_24_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3761,7 +3904,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) 
 |--
   “ ((inv + (Znth (0 : Int) (Znth b costs __default) (0 : Int))) <= 9223372036854775807) ”
 
-noncomputable def solver_safety_wit_24_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_24_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3786,7 +3930,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) 
 |--
   “ ((-9223372036854775808) <= (inv + (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3812,7 +3957,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3838,7 +3984,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3864,7 +4011,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) < (Znth (0 : Int) (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3890,7 +4038,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) 
   “ ((b + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (b + 1)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) (Znth b costs __default) (0 : Int)))) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b < 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -3916,7 +4065,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) >= (Znth (0 : Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (costs : (List (List Int))) (x : Int) (inv : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib.Spec  input_values ((@Prod.mk Int Int) (inv) (x)))) ,
   ((( &( "input" ) )) # Ptr |-> (input))
@@ -3935,7 +4085,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.exa
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (tmp_p : Int) (costs : (List (List Int))) (x : Int) (inv : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib.Spec  input_values ((@Prod.mk Int Int) (inv) (x)))) ,
   ((( &( "input" ) )) # Ptr |-> (input))
@@ -3954,7 +4105,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.exa
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_entail_wit_1 : Prop :=
+noncomputable def solver_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (retval : Int) (cells : (List (Option Int))) (retval_2 : Int) (cells_2 : (List (Option Int))) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cells_2)) = n)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (((@Zlength (Option Int)) (cells)) = n)) (PreH5 : (1 <= ((@Zlength Int) (input_values)))) (PreH6 : (((@Zlength Int) (input_values)) <= 300000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (input_values)))) ,
@@ -3995,12 +4147,14 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (ce
   &&  emp
 )
 
-noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (n : Int) (retval : Int) (cells : (List (Option Int))) (retval_2 : Int) (cells_2 : (List (Option Int))) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cells_2)) = n)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (((@Zlength (Option Int)) (cells)) = n)) (PreH5 : (1 <= ((@Zlength Int) (input_values)))) (PreH6 : (((@Zlength Int) (input_values)) <= 300000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (input_values)))) ,
   (InputCopyPrefix input_values cells (0 : Int))
 
-noncomputable def solver_entail_wit_2 : Prop :=
+noncomputable def solver_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength (Option Int)) (a_cells)) = n)) (PreH9 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH10 : (InputCopyPrefix input_values a_cells i)) ,
@@ -4042,17 +4196,20 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (n : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength (Option Int)) (a_cells)) = n)) (PreH9 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH10 : (InputCopyPrefix input_values a_cells i)) ,
   (InputCopyPrefix input_values ((@replace_Znth (Option Int)) (i) (((@Option.some Int) ((Znth i input_values (0 : Int))))) (a_cells)) (i + 1))
 
-noncomputable def solver_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (n : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength (Option Int)) (a_cells)) = n)) (PreH9 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH10 : (InputCopyPrefix input_values a_cells i)) ,
   (((@Zlength (Option Int)) (((@replace_Znth (Option Int)) (i) (((@Option.some Int) ((Znth i input_values (0 : Int))))) (a_cells)))) = n)
 
-noncomputable def solver_entail_wit_3 : Prop :=
+noncomputable def solver_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (__default : (List Int)),
@@ -4110,7 +4267,8 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3
   ** (int64Array2.undef_full (( &( "cost" ) ) + ((0 : Int) * (sizeof(INT64) * 2))) (30 - (0 : Int)) 2)
 )
 
-noncomputable def solver_entail_wit_4 : Prop :=
+noncomputable def solver_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
@@ -4172,7 +4330,8 @@ forall (PreH1 : (b < 30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3
   ** (int64Array2.undef_full (( &( "cost" ) ) + ((b + 1) * (sizeof(INT64) * 2))) ((30 - b) - 1) 2)
 )
 
-noncomputable def solver_entail_wit_5 : Prop :=
+noncomputable def solver_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
@@ -4234,7 +4393,8 @@ forall (PreH1 : ((0 : Int) <= 9223372036854775807)) (PreH2 : ((0 : Int) >= (-922
   ** (int64Array2.undef_full (( &( "cost" ) ) + ((b + 1) * (sizeof(INT64) * 2))) (30 - (b + 1)) 2)
 )
 
-noncomputable def solver_entail_wit_6 : Prop :=
+noncomputable def solver_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (cost_cells : (List (List (Option Int)))) (zero_rows : (List (List Int))) (b : Int) ,
 forall (__default : (List Int)),
@@ -4292,7 +4452,8 @@ forall (PreH1 : (b >= 30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH
   ** (int64Array2.full ( &( "cost" ) ) 30 2 zero_costs)
 )
 
-noncomputable def solver_entail_wit_7 : Prop :=
+noncomputable def solver_entail_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
@@ -4342,25 +4503,29 @@ forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_7_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_7_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (n : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) (after : (List Int)) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) n 29)) (PreH2 : (CostBound cost_after ((0 : Int) + (((29 + 1) * (n - (0 : Int))) * (n - (0 : Int)))))) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i after (0 : Int))) ∧ ((Znth i after (0 : Int)) <= 1000000000)))) (PreH4 : (n = ((@Zlength Int) (input_values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH8 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH9 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH10 : (CostBound zero_costs (0 : Int))) (PreH11 : (((30 * n) * n) <= 9223372036854775807)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
   (XorChoicePrefix input_values cost_after (0 : Int) (0 : Int) (0 : Int))
 
-noncomputable def solver_entail_wit_7_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_7_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (n : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) (after : (List Int)) (scratch_after : (List (Option Int))) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) n 29)) (PreH2 : (CostBound cost_after ((0 : Int) + (((29 + 1) * (n - (0 : Int))) * (n - (0 : Int)))))) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i after (0 : Int))) ∧ ((Znth i after (0 : Int)) <= 1000000000)))) (PreH4 : (n = ((@Zlength Int) (input_values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH8 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH9 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH10 : (CostBound zero_costs (0 : Int))) (PreH11 : (((30 * n) * n) <= 9223372036854775807)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
   (((@Zlength (Option Int)) (scratch_after)) = n)
 
-noncomputable def solver_entail_wit_7_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_7_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (n : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) (after : (List Int)) (cost_after : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (SolveEffect input_values after zero_costs cost_after (0 : Int) n 29)) (PreH2 : (CostBound cost_after ((0 : Int) + (((29 + 1) * (n - (0 : Int))) * (n - (0 : Int)))))) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i after (0 : Int))) ∧ ((Znth i after (0 : Int)) <= 1000000000)))) (PreH4 : (n = ((@Zlength Int) (input_values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 300000)) (PreH7 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH8 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH9 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH10 : (CostBound zero_costs (0 : Int))) (PreH11 : (((30 * n) * n) <= 9223372036854775807)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
   (((@Zlength Int) (after)) = n)
 
-noncomputable def solver_entail_wit_8 : Prop :=
+noncomputable def solver_entail_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -4428,7 +4593,8 @@ forall (PreH1 : (b < 30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3
   ** (int64Array2.full (( &( "cost" ) ) + ((b + 1) * (sizeof(INT64) * 2))) ((30 - b) - 1) 2 ((@sublist (List Int)) ((b + 1)) (30) (costs_2)))
 )
 
-noncomputable def solver_entail_wit_9_1 : Prop :=
+noncomputable def solver_entail_wit_9_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -4496,7 +4662,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) <= 9223372036854775
   &&  (int64Array2.full ( &( "cost" ) ) 30 2 costs_2)
 )
 
-noncomputable def solver_entail_wit_9_2 : Prop :=
+noncomputable def solver_entail_wit_9_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (__default : (List Int)),
@@ -4564,7 +4731,8 @@ forall (PreH1 : ((Znth 1 (Znth b costs __default) (0 : Int)) <= 9223372036854775
   &&  (int64Array2.full ( &( "cost" ) ) 30 2 costs_2)
 )
 
-noncomputable def solver_entail_wit_10 : Prop :=
+noncomputable def solver_entail_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (PreH1 : (b >= 30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b <= 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
@@ -4598,12 +4766,14 @@ forall (PreH1 : (b >= 30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH
   &&  emp
 )
 
-noncomputable def solver_entail_wit_10_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_10_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (n : Int) (current : (List Int)) (tmp_cells : (List (Option Int))) (costs : (List (List Int))) (b : Int) (inv : Int) (x : Int) ,
 forall (PreH1 : (b >= 30)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : ((0 : Int) <= b)) (PreH6 : (b <= 30)) (PreH7 : ((0 : Int) <= inv)) (PreH8 : (inv <= 90000000000)) (PreH9 : ((0 : Int) <= x)) (PreH10 : (x < 1073741824)) (PreH11 : (((@Zlength Int) (current)) = n)) (PreH12 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k current (0 : Int))) ∧ ((Znth k current (0 : Int)) <= 1000000000)))) (PreH15 : (XorChoicePrefix input_values costs b inv x)) ,
   ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib.Spec  input_values ((@Prod.mk Int Int) (inv) (x)))
 
-noncomputable def solver_return_wit_1 : Prop :=
+noncomputable def solver_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (costs : (List (List Int))) (x : Int) (inv : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib.Spec  input_values ((@Prod.mk Int Int) (inv) (x)))) ,
   (intArray.full input n input_values)
@@ -4622,7 +4792,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.exa
   ** ((out_inv) # Int64 |-> (inv_2))
   ** ((out_x) # Int |-> (x_2))
 
-noncomputable def solver_partial_solve_wit_1 : Prop :=
+noncomputable def solver_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (a_before : Int) (tmp_before : Int) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (input_values)))) (PreH2 : (((@Zlength Int) (input_values)) <= 300000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH4 : (n = ((@Zlength Int) (input_values)))) ,
   (intArray.full input n input_values)
@@ -4645,7 +4816,8 @@ forall (PreH1 : (1 <= ((@Zlength Int) (input_values)))) (PreH2 : (((@Zlength Int
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 
-noncomputable def solver_partial_solve_wit_2 : Prop :=
+noncomputable def solver_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (tmp_before : Int) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (retval : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cells)) = n)) (PreH3 : (1 <= ((@Zlength Int) (input_values)))) (PreH4 : (((@Zlength Int) (input_values)) <= 300000)) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth i input_values (0 : Int))) ∧ ((Znth i input_values (0 : Int)) <= 1000000000)))) (PreH6 : (n = ((@Zlength Int) (input_values)))) ,
   (intArray.mixed_full retval n cells)
@@ -4672,7 +4844,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (((@Zlength (Option Int)) (cell
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 
-noncomputable def solver_partial_solve_wit_3 : Prop :=
+noncomputable def solver_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength (Option Int)) (a_cells)) = n)) (PreH9 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH10 : (InputCopyPrefix input_values a_cells i)) ,
   (intArray.full input n input_values)
@@ -4704,7 +4877,8 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 
-noncomputable def solver_partial_solve_wit_4 : Prop :=
+noncomputable def solver_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (a_cells : (List (Option Int))) (tmp_cells : (List (Option Int))) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 300000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength (Option Int)) (a_cells)) = n)) (PreH9 : (((@Zlength (Option Int)) (tmp_cells)) = n)) (PreH10 : (InputCopyPrefix input_values a_cells i)) ,
   (intArray.full input n input_values)
@@ -4736,7 +4910,8 @@ forall (PreH1 : (i < n)) (PreH2 : (n = ((@Zlength Int) (input_values)))) (PreH3 
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 
-noncomputable def solver_partial_solve_wit_5_pure : Prop :=
+noncomputable def solver_partial_solve_wit_5_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) ,
 forall (__default : (List Int)),
@@ -4776,7 +4951,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (n >= INT_MIN)) (PreH3 : (n = ((@Zlengt
   “ forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b zero_costs __default) (0 : Int))))) ”
 )
 
-noncomputable def solver_partial_solve_wit_5_pure_split_goal_1 : Prop :=
+noncomputable def solver_partial_solve_wit_5_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n <= INT_MAX)) (PreH2 : (n >= INT_MIN)) (PreH3 : (n = ((@Zlength Int) (input_values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 300000)) (PreH6 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH7 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH8 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH9 : (CostBound zero_costs (0 : Int))) (PreH10 : (((30 * n) * n) <= 9223372036854775807)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
@@ -4795,7 +4971,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (n >= INT_MIN)) (PreH3 : (n = ((@Zlengt
 |--
   “ forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((0 : Int) <= (Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)))) ∧ ((0 : Int) <= (Znth 1 (Znth b zero_costs __default) (0 : Int))))) ”
 
-noncomputable def solver_partial_solve_wit_5_aux : Prop :=
+noncomputable def solver_partial_solve_wit_5_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (tmp_cells : (List (Option Int))) (zero_costs : (List (List Int))) ,
 forall (__default : (List Int)),
 forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 300000)) (PreH4 : (((@Zlength (Option Int)) (tmp_cells)) = ((@Zlength Int) (input_values)))) (PreH5 : (((@Zlength (List Int)) (zero_costs)) = 30)) (PreH6 : forall (b : Int), ((((0 : Int) <= b) ∧ (b < 30)) -> (((((@Zlength Int) ((Znth b zero_costs __default))) = 2) ∧ ((Znth (0 : Int) (Znth b zero_costs __default) (0 : Int)) = (0 : Int))) ∧ ((Znth 1 (Znth b zero_costs __default) (0 : Int)) = (0 : Int))))) (PreH7 : (CostBound zero_costs (0 : Int))) (PreH8 : (((30 * n) * n) <= 9223372036854775807)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (input_values)))) -> (((0 : Int) <= (Znth k input_values (0 : Int))) ∧ ((Znth k input_values (0 : Int)) <= 1000000000)))) ,
@@ -4840,9 +5017,11 @@ forall (PreH1 : (n = ((@Zlength Int) (input_values)))) (PreH2 : (1 <= n)) (PreH3
   ** ((out_inv) # Int64 |->_)
   ** ((out_x) # Int |->_)
 
-noncomputable def solver_partial_solve_wit_5 : Prop := solver_partial_solve_wit_5_pure -> solver_partial_solve_wit_5_aux
+noncomputable def solver_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  solver_partial_solve_wit_5_pure (programVariables := programVariables) -> solver_partial_solve_wit_5_aux (programVariables := programVariables)
 
-noncomputable def solver_partial_solve_wit_6 : Prop :=
+noncomputable def solver_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (costs : (List (List Int))) (x : Int) (inv : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib.Spec  input_values ((@Prod.mk Int Int) (inv) (x)))) ,
   (intArray.full input n input_values)
@@ -4866,7 +5045,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.exa
   ** ((out_inv) # Int64 |-> (inv))
   ** ((out_x) # Int |-> (x))
 
-noncomputable def solver_partial_solve_wit_7 : Prop :=
+noncomputable def solver_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input_values : (List Int)) (input : Int) (n : Int) (out_inv : Int) (out_x : Int) (a_p : Int) (tmp_p : Int) (costs : (List (List Int))) (x : Int) (inv : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib.Spec  input_values ((@Prod.mk Int Int) (inv) (x)))) ,
   (intArray.full input n input_values)
@@ -4889,129 +5069,129 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ( SimpleC.EE.LLM_bench.Codeforces.exa
   ** ((out_x) # Int |-> (x))
 
 
-structure VC_Correct : Type where
-  proof_of_solve_safety_wit_1 : solve_safety_wit_1
-  proof_of_solve_safety_wit_2 : solve_safety_wit_2
-  proof_of_solve_safety_wit_3 : solve_safety_wit_3
-  proof_of_solve_safety_wit_4 : solve_safety_wit_4
-  proof_of_solve_safety_wit_5 : solve_safety_wit_5
-  proof_of_solve_safety_wit_6 : solve_safety_wit_6
-  proof_of_solve_safety_wit_7 : solve_safety_wit_7
-  proof_of_solve_safety_wit_8 : solve_safety_wit_8
-  proof_of_solve_safety_wit_10 : solve_safety_wit_10
-  proof_of_solve_safety_wit_11 : solve_safety_wit_11
-  proof_of_solve_safety_wit_12 : solve_safety_wit_12
-  proof_of_solve_safety_wit_14 : solve_safety_wit_14
-  proof_of_solve_safety_wit_15 : solve_safety_wit_15
-  proof_of_solve_safety_wit_16 : solve_safety_wit_16
-  proof_of_solve_safety_wit_17 : solve_safety_wit_17
-  proof_of_solve_safety_wit_18 : solve_safety_wit_18
-  proof_of_solve_safety_wit_19 : solve_safety_wit_19
-  proof_of_solve_safety_wit_20 : solve_safety_wit_20
-  proof_of_solve_safety_wit_21 : solve_safety_wit_21
-  proof_of_solve_safety_wit_22 : solve_safety_wit_22
-  proof_of_solve_safety_wit_23 : solve_safety_wit_23
-  proof_of_solve_safety_wit_24 : solve_safety_wit_24
-  proof_of_solve_safety_wit_25 : solve_safety_wit_25
-  proof_of_solve_safety_wit_26 : solve_safety_wit_26
-  proof_of_solve_safety_wit_27 : solve_safety_wit_27
-  proof_of_solve_safety_wit_28 : solve_safety_wit_28
-  proof_of_solve_safety_wit_29 : solve_safety_wit_29
-  proof_of_solve_safety_wit_30 : solve_safety_wit_30
-  proof_of_solve_safety_wit_31 : solve_safety_wit_31
-  proof_of_solve_safety_wit_32 : solve_safety_wit_32
-  proof_of_solve_safety_wit_33 : solve_safety_wit_33
-  proof_of_solve_safety_wit_34 : solve_safety_wit_34
-  proof_of_solve_safety_wit_35 : solve_safety_wit_35
-  proof_of_solve_safety_wit_36 : solve_safety_wit_36
-  proof_of_solve_safety_wit_37 : solve_safety_wit_37
-  proof_of_solve_safety_wit_38 : solve_safety_wit_38
-  proof_of_solve_safety_wit_39 : solve_safety_wit_39
-  proof_of_solve_safety_wit_40 : solve_safety_wit_40
-  proof_of_solve_safety_wit_41 : solve_safety_wit_41
-  proof_of_solve_safety_wit_42 : solve_safety_wit_42
-  proof_of_solve_partial_solve_wit_1 : solve_partial_solve_wit_1
-  proof_of_solve_partial_solve_wit_2 : solve_partial_solve_wit_2
-  proof_of_solve_partial_solve_wit_3 : solve_partial_solve_wit_3
-  proof_of_solve_partial_solve_wit_4 : solve_partial_solve_wit_4
-  proof_of_solve_partial_solve_wit_5 : solve_partial_solve_wit_5
-  proof_of_solve_partial_solve_wit_6 : solve_partial_solve_wit_6
-  proof_of_solve_partial_solve_wit_7 : solve_partial_solve_wit_7
-  proof_of_solve_partial_solve_wit_8 : solve_partial_solve_wit_8
-  proof_of_solve_partial_solve_wit_9 : solve_partial_solve_wit_9
-  proof_of_solve_partial_solve_wit_10 : solve_partial_solve_wit_10
-  proof_of_solver_safety_wit_1 : solver_safety_wit_1
-  proof_of_solver_safety_wit_2 : solver_safety_wit_2
-  proof_of_solver_safety_wit_3 : solver_safety_wit_3
-  proof_of_solver_safety_wit_4 : solver_safety_wit_4
-  proof_of_solver_safety_wit_5 : solver_safety_wit_5
-  proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_8 : solver_safety_wit_8
-  proof_of_solver_safety_wit_9 : solver_safety_wit_9
-  proof_of_solver_safety_wit_10 : solver_safety_wit_10
-  proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
-  proof_of_solver_safety_wit_15 : solver_safety_wit_15
-  proof_of_solver_safety_wit_16 : solver_safety_wit_16
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
-  proof_of_solver_safety_wit_21 : solver_safety_wit_21
-  proof_of_solver_safety_wit_23 : solver_safety_wit_23
-  proof_of_solver_safety_wit_25 : solver_safety_wit_25
-  proof_of_solver_safety_wit_26 : solver_safety_wit_26
-  proof_of_solver_safety_wit_27 : solver_safety_wit_27
-  proof_of_solver_safety_wit_28 : solver_safety_wit_28
-  proof_of_solver_safety_wit_29 : solver_safety_wit_29
-  proof_of_solver_safety_wit_30 : solver_safety_wit_30
-  proof_of_solver_safety_wit_31 : solver_safety_wit_31
-  proof_of_solver_return_wit_1 : solver_return_wit_1
-  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
-  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
-  proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
-  proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4
-  proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5
-  proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6
-  proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7
-  proof_of_solve_safety_wit_9 : solve_safety_wit_9
-  proof_of_solve_safety_wit_13 : solve_safety_wit_13
-  proof_of_solve_entail_wit_1 : solve_entail_wit_1
-  proof_of_solve_entail_wit_2_1 : solve_entail_wit_2_1
-  proof_of_solve_entail_wit_2_2 : solve_entail_wit_2_2
-  proof_of_solve_entail_wit_3 : solve_entail_wit_3
-  proof_of_solve_entail_wit_4_1 : solve_entail_wit_4_1
-  proof_of_solve_entail_wit_4_2 : solve_entail_wit_4_2
-  proof_of_solve_entail_wit_5 : solve_entail_wit_5
-  proof_of_solve_entail_wit_6 : solve_entail_wit_6
-  proof_of_solve_entail_wit_7_1 : solve_entail_wit_7_1
-  proof_of_solve_entail_wit_7_2 : solve_entail_wit_7_2
-  proof_of_solve_entail_wit_8 : solve_entail_wit_8
-  proof_of_solve_entail_wit_9 : solve_entail_wit_9
-  proof_of_solve_entail_wit_10 : solve_entail_wit_10
-  proof_of_solve_entail_wit_11 : solve_entail_wit_11
-  proof_of_solve_entail_wit_12 : solve_entail_wit_12
-  proof_of_solve_return_wit_1 : solve_return_wit_1
-  proof_of_solve_return_wit_2 : solve_return_wit_2
-  proof_of_solve_return_wit_3 : solve_return_wit_3
-  proof_of_solve_partial_solve_wit_9_pure : solve_partial_solve_wit_9_pure
-  proof_of_solve_partial_solve_wit_10_pure : solve_partial_solve_wit_10_pure
-  proof_of_solver_safety_wit_20 : solver_safety_wit_20
-  proof_of_solver_safety_wit_22 : solver_safety_wit_22
-  proof_of_solver_safety_wit_24 : solver_safety_wit_24
-  proof_of_solver_entail_wit_1 : solver_entail_wit_1
-  proof_of_solver_entail_wit_2 : solver_entail_wit_2
-  proof_of_solver_entail_wit_3 : solver_entail_wit_3
-  proof_of_solver_entail_wit_4 : solver_entail_wit_4
-  proof_of_solver_entail_wit_5 : solver_entail_wit_5
-  proof_of_solver_entail_wit_6 : solver_entail_wit_6
-  proof_of_solver_entail_wit_7 : solver_entail_wit_7
-  proof_of_solver_entail_wit_8 : solver_entail_wit_8
-  proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1
-  proof_of_solver_entail_wit_9_2 : solver_entail_wit_9_2
-  proof_of_solver_entail_wit_10 : solver_entail_wit_10
-  proof_of_solver_partial_solve_wit_5_pure : solver_partial_solve_wit_5_pure
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_solve_safety_wit_1 : solve_safety_wit_1 (programVariables := programVariables)
+  proof_of_solve_safety_wit_2 : solve_safety_wit_2 (programVariables := programVariables)
+  proof_of_solve_safety_wit_3 : solve_safety_wit_3 (programVariables := programVariables)
+  proof_of_solve_safety_wit_4 : solve_safety_wit_4 (programVariables := programVariables)
+  proof_of_solve_safety_wit_5 : solve_safety_wit_5 (programVariables := programVariables)
+  proof_of_solve_safety_wit_6 : solve_safety_wit_6 (programVariables := programVariables)
+  proof_of_solve_safety_wit_7 : solve_safety_wit_7 (programVariables := programVariables)
+  proof_of_solve_safety_wit_8 : solve_safety_wit_8 (programVariables := programVariables)
+  proof_of_solve_safety_wit_10 : solve_safety_wit_10 (programVariables := programVariables)
+  proof_of_solve_safety_wit_11 : solve_safety_wit_11 (programVariables := programVariables)
+  proof_of_solve_safety_wit_12 : solve_safety_wit_12 (programVariables := programVariables)
+  proof_of_solve_safety_wit_14 : solve_safety_wit_14 (programVariables := programVariables)
+  proof_of_solve_safety_wit_15 : solve_safety_wit_15 (programVariables := programVariables)
+  proof_of_solve_safety_wit_16 : solve_safety_wit_16 (programVariables := programVariables)
+  proof_of_solve_safety_wit_17 : solve_safety_wit_17 (programVariables := programVariables)
+  proof_of_solve_safety_wit_18 : solve_safety_wit_18 (programVariables := programVariables)
+  proof_of_solve_safety_wit_19 : solve_safety_wit_19 (programVariables := programVariables)
+  proof_of_solve_safety_wit_20 : solve_safety_wit_20 (programVariables := programVariables)
+  proof_of_solve_safety_wit_21 : solve_safety_wit_21 (programVariables := programVariables)
+  proof_of_solve_safety_wit_22 : solve_safety_wit_22 (programVariables := programVariables)
+  proof_of_solve_safety_wit_23 : solve_safety_wit_23 (programVariables := programVariables)
+  proof_of_solve_safety_wit_24 : solve_safety_wit_24 (programVariables := programVariables)
+  proof_of_solve_safety_wit_25 : solve_safety_wit_25 (programVariables := programVariables)
+  proof_of_solve_safety_wit_26 : solve_safety_wit_26 (programVariables := programVariables)
+  proof_of_solve_safety_wit_27 : solve_safety_wit_27 (programVariables := programVariables)
+  proof_of_solve_safety_wit_28 : solve_safety_wit_28 (programVariables := programVariables)
+  proof_of_solve_safety_wit_29 : solve_safety_wit_29 (programVariables := programVariables)
+  proof_of_solve_safety_wit_30 : solve_safety_wit_30 (programVariables := programVariables)
+  proof_of_solve_safety_wit_31 : solve_safety_wit_31 (programVariables := programVariables)
+  proof_of_solve_safety_wit_32 : solve_safety_wit_32 (programVariables := programVariables)
+  proof_of_solve_safety_wit_33 : solve_safety_wit_33 (programVariables := programVariables)
+  proof_of_solve_safety_wit_34 : solve_safety_wit_34 (programVariables := programVariables)
+  proof_of_solve_safety_wit_35 : solve_safety_wit_35 (programVariables := programVariables)
+  proof_of_solve_safety_wit_36 : solve_safety_wit_36 (programVariables := programVariables)
+  proof_of_solve_safety_wit_37 : solve_safety_wit_37 (programVariables := programVariables)
+  proof_of_solve_safety_wit_38 : solve_safety_wit_38 (programVariables := programVariables)
+  proof_of_solve_safety_wit_39 : solve_safety_wit_39 (programVariables := programVariables)
+  proof_of_solve_safety_wit_40 : solve_safety_wit_40 (programVariables := programVariables)
+  proof_of_solve_safety_wit_41 : solve_safety_wit_41 (programVariables := programVariables)
+  proof_of_solve_safety_wit_42 : solve_safety_wit_42 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_1 : solve_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_2 : solve_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_3 : solve_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_4 : solve_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_5 : solve_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_6 : solve_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_7 : solve_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_8 : solve_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_9 : solve_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_10 : solve_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_solver_safety_wit_1 : solver_safety_wit_1 (programVariables := programVariables)
+  proof_of_solver_safety_wit_2 : solver_safety_wit_2 (programVariables := programVariables)
+  proof_of_solver_safety_wit_3 : solver_safety_wit_3 (programVariables := programVariables)
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4 (programVariables := programVariables)
+  proof_of_solver_safety_wit_5 : solver_safety_wit_5 (programVariables := programVariables)
+  proof_of_solver_safety_wit_6 : solver_safety_wit_6 (programVariables := programVariables)
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7 (programVariables := programVariables)
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8 (programVariables := programVariables)
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9 (programVariables := programVariables)
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10 (programVariables := programVariables)
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11 (programVariables := programVariables)
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12 (programVariables := programVariables)
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13 (programVariables := programVariables)
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14 (programVariables := programVariables)
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15 (programVariables := programVariables)
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16 (programVariables := programVariables)
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17 (programVariables := programVariables)
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18 (programVariables := programVariables)
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19 (programVariables := programVariables)
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21 (programVariables := programVariables)
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23 (programVariables := programVariables)
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25 (programVariables := programVariables)
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26 (programVariables := programVariables)
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27 (programVariables := programVariables)
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28 (programVariables := programVariables)
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29 (programVariables := programVariables)
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30 (programVariables := programVariables)
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31 (programVariables := programVariables)
+  proof_of_solver_return_wit_1 : solver_return_wit_1 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_solve_safety_wit_9 : solve_safety_wit_9 (programVariables := programVariables)
+  proof_of_solve_safety_wit_13 : solve_safety_wit_13 (programVariables := programVariables)
+  proof_of_solve_entail_wit_1 : solve_entail_wit_1 (programVariables := programVariables)
+  proof_of_solve_entail_wit_2_1 : solve_entail_wit_2_1 (programVariables := programVariables)
+  proof_of_solve_entail_wit_2_2 : solve_entail_wit_2_2 (programVariables := programVariables)
+  proof_of_solve_entail_wit_3 : solve_entail_wit_3 (programVariables := programVariables)
+  proof_of_solve_entail_wit_4_1 : solve_entail_wit_4_1 (programVariables := programVariables)
+  proof_of_solve_entail_wit_4_2 : solve_entail_wit_4_2 (programVariables := programVariables)
+  proof_of_solve_entail_wit_5 : solve_entail_wit_5 (programVariables := programVariables)
+  proof_of_solve_entail_wit_6 : solve_entail_wit_6 (programVariables := programVariables)
+  proof_of_solve_entail_wit_7_1 : solve_entail_wit_7_1 (programVariables := programVariables)
+  proof_of_solve_entail_wit_7_2 : solve_entail_wit_7_2 (programVariables := programVariables)
+  proof_of_solve_entail_wit_8 : solve_entail_wit_8 (programVariables := programVariables)
+  proof_of_solve_entail_wit_9 : solve_entail_wit_9 (programVariables := programVariables)
+  proof_of_solve_entail_wit_10 : solve_entail_wit_10 (programVariables := programVariables)
+  proof_of_solve_entail_wit_11 : solve_entail_wit_11 (programVariables := programVariables)
+  proof_of_solve_entail_wit_12 : solve_entail_wit_12 (programVariables := programVariables)
+  proof_of_solve_return_wit_1 : solve_return_wit_1 (programVariables := programVariables)
+  proof_of_solve_return_wit_2 : solve_return_wit_2 (programVariables := programVariables)
+  proof_of_solve_return_wit_3 : solve_return_wit_3 (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_9_pure : solve_partial_solve_wit_9_pure (programVariables := programVariables)
+  proof_of_solve_partial_solve_wit_10_pure : solve_partial_solve_wit_10_pure (programVariables := programVariables)
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20 (programVariables := programVariables)
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22 (programVariables := programVariables)
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24 (programVariables := programVariables)
+  proof_of_solver_entail_wit_1 : solver_entail_wit_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_2 : solver_entail_wit_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_3 : solver_entail_wit_3 (programVariables := programVariables)
+  proof_of_solver_entail_wit_4 : solver_entail_wit_4 (programVariables := programVariables)
+  proof_of_solver_entail_wit_5 : solver_entail_wit_5 (programVariables := programVariables)
+  proof_of_solver_entail_wit_6 : solver_entail_wit_6 (programVariables := programVariables)
+  proof_of_solver_entail_wit_7 : solver_entail_wit_7 (programVariables := programVariables)
+  proof_of_solver_entail_wit_8 : solver_entail_wit_8 (programVariables := programVariables)
+  proof_of_solver_entail_wit_9_1 : solver_entail_wit_9_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_9_2 : solver_entail_wit_9_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_10 : solver_entail_wit_10 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_5_pure : solver_partial_solve_wit_5_pure (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_goal

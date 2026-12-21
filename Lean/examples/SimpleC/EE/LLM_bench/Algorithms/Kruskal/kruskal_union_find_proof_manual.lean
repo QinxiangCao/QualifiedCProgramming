@@ -11,6 +11,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SumLib KruskalUnionFind SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic MonadLib.StateRelMonad
@@ -19,6 +21,13 @@ local instance : SacContext := ⟨naive_C_Rules⟩
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 attribute [local irreducible] UnionFindADT.UF
+
+-- The private union-find representation and both public environments must agree on pointer size.
+example (va : String → addr) (vt : String → c_object_type) :
+    (SimpleC.EE.LLM_bench.Data_structures.union_find.union_find_owner_c_program.ProgramCEnv va vt).cenv_ptr_size =
+      (union_find_def_h_program.ProgramCEnv va vt).cenv_ptr_size ∧
+    (union_find_def_h_program.ProgramCEnv va vt).cenv_ptr_size =
+      (kruskal_union_find_c_program.ProgramCEnv va vt).cenv_ptr_size := ⟨rfl, rfl⟩
 
 theorem proof_of_swap_edge_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.swap_edge_entail_wit_1 := by
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.swap_edge_entail_wit_1
@@ -133,6 +142,7 @@ theorem proof_of_swap_edge_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Algor
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.swap_edge_partial_solve_wit_1_pure
   left
   intro n l_u l_v l_w u v w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "u" ) )) # Ptr |-> (u))
   ** ((( &( "v" ) )) # Ptr |-> (v))
   ** ((( &( "w" ) )) # Ptr |-> (w))
@@ -157,6 +167,7 @@ theorem proof_of_swap_edge_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Algor
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.swap_edge_partial_solve_wit_2_pure
   left
   intro n l_u l_v l_w u v w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.seg u j n ((@replace_Znth Int) ((j - j)) ((Znth i l_u (0 : Int))) (((@sublist Int) (j) (n) (l_u)))))
   ** (naive_C_Rules.IntArray.full u j ((@replace_Znth Int) (i) ((Znth j l_u (0 : Int))) (((@sublist Int) ((0 : Int)) (j) (l_u)))))
   ** ((( &( "u" ) )) # Ptr |-> (u))
@@ -181,6 +192,7 @@ theorem proof_of_swap_edge_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Algor
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.swap_edge_partial_solve_wit_3_pure
   left
   intro n l_u l_v l_w u v w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.seg v j n ((@replace_Znth Int) ((j - j)) ((Znth i l_v (0 : Int))) (((@sublist Int) (j) (n) (l_v)))))
   ** (naive_C_Rules.IntArray.full v j ((@replace_Znth Int) (i) ((Znth j l_v (0 : Int))) (((@sublist Int) ((0 : Int)) (j) (l_v)))))
   ** (naive_C_Rules.IntArray.seg u j n ((@replace_Znth Int) ((j - j)) ((Znth i l_u (0 : Int))) (((@sublist Int) (j) (n) (l_u)))))
@@ -205,6 +217,7 @@ theorem proof_of_swap_edge_partial_solve_wit_4_pure : SimpleC.EE.LLM_bench.Algor
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.swap_edge_partial_solve_wit_4_pure
   left
   intro n l_u l_v l_w u v w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "u" ) )) # Ptr |-> (u))
   ** ((( &( "v" ) )) # Ptr |-> (v))
   ** ((( &( "w" ) )) # Ptr |-> (w))
@@ -229,6 +242,7 @@ theorem proof_of_swap_edge_partial_solve_wit_5_pure : SimpleC.EE.LLM_bench.Algor
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.swap_edge_partial_solve_wit_5_pure
   left
   intro n l_u l_v l_w u v w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.seg u i n ((@replace_Znth Int) ((i - i)) ((Znth j l_u (0 : Int))) (((@sublist Int) (i) (n) (l_u)))))
   ** (naive_C_Rules.IntArray.full u i ((@replace_Znth Int) (j) ((Znth i l_u (0 : Int))) (((@sublist Int) ((0 : Int)) (i) (l_u)))))
   ** ((( &( "u" ) )) # Ptr |-> (u))
@@ -253,6 +267,7 @@ theorem proof_of_swap_edge_partial_solve_wit_6_pure : SimpleC.EE.LLM_bench.Algor
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.swap_edge_partial_solve_wit_6_pure
   left
   intro n l_u l_v l_w u v w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.seg v i n ((@replace_Znth Int) ((i - i)) ((Znth j l_v (0 : Int))) (((@sublist Int) (i) (n) (l_v)))))
   ** (naive_C_Rules.IntArray.full v i ((@replace_Znth Int) (j) ((Znth i l_v (0 : Int))) (((@sublist Int) ((0 : Int)) (i) (l_v)))))
   ** (naive_C_Rules.IntArray.seg u i n ((@replace_Znth Int) ((i - i)) ((Znth j l_u (0 : Int))) (((@sublist Int) (i) (n) (l_u)))))
@@ -277,6 +292,7 @@ theorem proof_of_partitionByWeight_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithm
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_entail_wit_1
   left
   intro orig_u orig_v orig_w edge_order l_u l_v l_w n u v w left right PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "j" ) )) # Int |-> (left))
   ** ((( &( "i" ) )) # Int |-> (left))
   ** (naive_C_Rules.IntArray.full w n l_w)
@@ -334,6 +350,7 @@ theorem proof_of_partitionByWeight_entail_wit_2_1 : SimpleC.EE.LLM_bench.Algorit
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_entail_wit_2_1
   left
   intro orig_u orig_v orig_w edge_order l_u l_v l_w n u v w left right l_u1 l_v1 l_w1 edge_order1 pivot_w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full u n ((@replace_Znth Int) (j) ((Znth i l_u1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_u1 (0 : Int))) (l_u1)))))
   ** (naive_C_Rules.IntArray.full v n ((@replace_Znth Int) (j) ((Znth i l_v1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_v1 (0 : Int))) (l_v1)))))
   ** (naive_C_Rules.IntArray.full w n ((@replace_Znth Int) (j) ((Znth i l_w1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_w1 (0 : Int))) (l_w1)))))
@@ -391,6 +408,7 @@ theorem proof_of_partitionByWeight_entail_wit_2_2 : SimpleC.EE.LLM_bench.Algorit
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_entail_wit_2_2
   left
   intro orig_u orig_v orig_w edge_order l_u l_v l_w n u v w left right l_u1 l_v1 l_w1 edge_order1 pivot_w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full w n l_w1)
   ** ((( &( "u" ) )) # Ptr |-> (u))
   ** ((( &( "v" ) )) # Ptr |-> (v))
@@ -477,6 +495,7 @@ theorem proof_of_partitionByWeight_partial_solve_wit_3_pure : SimpleC.EE.LLM_ben
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_partial_solve_wit_3_pure
   left
   intro orig_u orig_v orig_w edge_order l_u l_v l_w n u v w left right l_u1 l_v1 l_w1 edge_order1 pivot_w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full w n l_w1)
   ** ((( &( "u" ) )) # Ptr |-> (u))
   ** ((( &( "v" ) )) # Ptr |-> (v))
@@ -501,6 +520,7 @@ theorem proof_of_partitionByWeight_partial_solve_wit_4_pure : SimpleC.EE.LLM_ben
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.partitionByWeight_partial_solve_wit_4_pure
   left
   intro orig_u orig_v orig_w edge_order l_u l_v l_w n u v w left right l_u1 l_v1 l_w1 edge_order1 pivot_w i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "u" ) )) # Ptr |-> (u))
   ** ((( &( "v" ) )) # Ptr |-> (v))
   ** ((( &( "w" ) )) # Ptr |-> (w))
@@ -629,6 +649,7 @@ theorem proof_of_kruskal_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_entail_wit_1
   left
   intro orig_u orig_v orig_w g X u v w n m l_u1 l_v1 l_w1 edge_order1 retval repr_of retval_2 retval_3 retval_4 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> ((0 : Int)))
   ** ((( &( "chosen" ) )) # Int |-> ((0 : Int)))
   ** (naive_C_Rules.IntArray.undef_full retval_4 (n - 1))
@@ -722,6 +743,7 @@ theorem proof_of_kruskal_entail_wit_2 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_entail_wit_2
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of i chosen uf out_u out_v out_w retval retval_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (UF uf n repr_of)
   ** (naive_C_Rules.IntArray.full w m l_w)
   ** (naive_C_Rules.IntArray.full v m l_v)
@@ -792,6 +814,7 @@ theorem proof_of_kruskal_entail_wit_3 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_entail_wit_3
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of i chosen edge_u edge_v edge_w root_u root_v uf out_u out_v out_w repr_of1 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (UF uf n repr_of1)
   ** (naive_C_Rules.IntArray.seg out_w (0 : Int) (chosen + 1) (l_out_w ++ (edge_w :: (@List.nil Int))))
   ** (naive_C_Rules.IntArray.undef_seg out_w (chosen + 1) (n - 1))
@@ -888,6 +911,7 @@ theorem proof_of_kruskal_entail_wit_4 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_entail_wit_4
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of i chosen edge_u edge_v edge_w root_u root_v uf out_u out_v out_w PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (UF uf n repr_of)
   ** (naive_C_Rules.IntArray.full u m l_u)
   ** (naive_C_Rules.IntArray.full v m l_v)
@@ -961,6 +985,7 @@ theorem proof_of_kruskal_entail_wit_5_1 : SimpleC.EE.LLM_bench.Algorithms.Kruska
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_entail_wit_5_1
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w l_out_u1 l_out_v1 l_out_w1 s s_next repr_of repr_of1 e i chosen root_u root_v edge_u edge_v edge_w uf out_u out_v out_w PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (UF uf n repr_of1)
   ** (naive_C_Rules.IntArray.full u m l_u)
   ** (naive_C_Rules.IntArray.full v m l_v)
@@ -1025,6 +1050,7 @@ theorem proof_of_kruskal_entail_wit_5_2 : SimpleC.EE.LLM_bench.Algorithms.Kruska
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_entail_wit_5_2
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of i chosen root_u root_v edge_u edge_v edge_w uf out_u out_v out_w PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (UF uf n repr_of)
   ** (naive_C_Rules.IntArray.full u m l_u)
   ** (naive_C_Rules.IntArray.full v m l_v)
@@ -1089,6 +1115,7 @@ theorem proof_of_kruskal_entail_wit_6 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_entail_wit_6
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w s_after repr_of_after i chosen edge_u edge_v edge_w root_u root_v uf out_u out_v out_w PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> ((i + 1)))
   ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "chosen" ) )) # Int |-> (chosen))
@@ -1170,6 +1197,7 @@ theorem proof_of_kruskal_return_wit_1 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_return_wit_1
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of i chosen out_u out_v out_w retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((&((retval # "mst_tree")  ->ₛ "ru")) # Ptr |-> (out_u))
   ** ((&((retval # "mst_tree")  ->ₛ "rv")) # Ptr |-> (out_v))
   ** ((&((retval # "mst_tree")  ->ₛ "rw")) # Ptr |-> (out_w))
@@ -1230,6 +1258,7 @@ theorem proof_of_kruskal_return_wit_2 : SimpleC.EE.LLM_bench.Algorithms.Kruskal.
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_return_wit_2
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of i chosen out_u out_v out_w retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((&((retval # "mst_tree")  ->ₛ "ru")) # Ptr |-> (out_u))
   ** ((&((retval # "mst_tree")  ->ₛ "rv")) # Ptr |-> (out_v))
   ** ((&((retval # "mst_tree")  ->ₛ "rw")) # Ptr |-> (out_w))
@@ -1284,6 +1313,7 @@ theorem proof_of_kruskal_partial_solve_wit_9_pure : SimpleC.EE.LLM_bench.Algorit
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_partial_solve_wit_9_pure
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of i chosen uf out_u out_v out_w PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "root_u" ) )) # Int |->_)
   ** (naive_C_Rules.IntArray.full w m l_w)
   ** ((( &( "edge_w" ) )) # Int |-> ((Znth i l_w (0 : Int))))
@@ -1320,6 +1350,7 @@ theorem proof_of_kruskal_partial_solve_wit_10_pure : SimpleC.EE.LLM_bench.Algori
   unfold SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal.kruskal_partial_solve_wit_10_pure
   left
   intro orig_u orig_v orig_w g X u v w n m l_u l_v l_w edge_order l_out_u l_out_v l_out_w s repr_of i chosen uf out_u out_v out_w retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "root_v" ) )) # Int |->_)
   ** (UF uf n repr_of)
   ** ((( &( "root_u" ) )) # Int |-> (retval))

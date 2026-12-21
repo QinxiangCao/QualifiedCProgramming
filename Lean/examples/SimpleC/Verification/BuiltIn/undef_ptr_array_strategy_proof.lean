@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.Verification.BuiltIn.undef_ptr_array_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -17,8 +19,7 @@ open scoped SimpleC.SL.SAC
 
 local instance undef_ptr_arrayStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+private noncomputable abbrev proofRules : AggregateRules := naive_C_Rules
 
 
 theorem undef_ptr_array_strategy1_correctness : SimpleC.Verification.BuiltIn.undef_ptr_array_strategy_goal.undef_ptr_array_strategy1 := by

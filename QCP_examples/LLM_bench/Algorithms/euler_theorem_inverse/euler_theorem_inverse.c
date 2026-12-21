@@ -10,7 +10,7 @@
  * This small example deliberately uses int throughout, following 2.cpp.
  */
 
-/*@ Extern Coq
+/*@ Extern
       (Zgcd : Z -> Z -> Z)
       (EulerPhi : Z -> Z -> Prop)
       (ModularPower : Z -> Z -> Z -> Z -> Prop)

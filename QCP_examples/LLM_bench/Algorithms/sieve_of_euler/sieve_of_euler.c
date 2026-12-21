@@ -3,7 +3,7 @@
 
 
 
-/*@ Extern Coq
+/*@ Extern
       (Z::divide : Z -> Z -> Prop)
       (EulerSieveResult : Z -> Z -> list Z -> list Z -> Prop)
       (Modern::PrimePrefixList : Z -> Z -> list Z -> Prop)

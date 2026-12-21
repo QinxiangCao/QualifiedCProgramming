@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_goal_c
 open SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto
 open SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_goal.VC_Correct (programVariables := programVariables) where
   proof_of_energyNecklace_safety_wit_1 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_safety_wit_1
   proof_of_energyNecklace_safety_wit_2 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_safety_wit_2
   proof_of_energyNecklace_safety_wit_3 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_safety_wit_3
@@ -55,8 +57,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_neck
   proof_of_energyNecklace_safety_wit_50 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_safety_wit_50
   proof_of_energyNecklace_safety_wit_51 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_safety_wit_51
   proof_of_energyNecklace_safety_wit_52 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_safety_wit_52
-  proof_of_energyNecklace_entail_wit_13 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_manual.proof_of_energyNecklace_entail_wit_13
-  proof_of_energyNecklace_entail_wit_21 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_manual.proof_of_energyNecklace_entail_wit_21
+  proof_of_energyNecklace_entail_wit_13 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_entail_wit_13
+  proof_of_energyNecklace_entail_wit_21 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_entail_wit_21
   proof_of_energyNecklace_return_wit_1 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_return_wit_1
   proof_of_energyNecklace_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_partial_solve_wit_1
   proof_of_energyNecklace_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto.proof_of_energyNecklace_partial_solve_wit_2

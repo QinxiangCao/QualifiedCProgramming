@@ -93,7 +93,6 @@ Proof.
     + unfold SolverReturnBridge. left. auto.
 Qed.
 
-
 Lemma verified_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).

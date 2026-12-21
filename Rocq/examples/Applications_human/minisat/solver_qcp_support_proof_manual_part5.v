@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_support_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -130,7 +131,7 @@ Proof.
           (Znth 1 (sublist 0 (retval_2 - 1) heap_now) 0) n activity0
           msat_fp64_zero).
       * dump_pre_spatial. exact Hchild_range.
-      * unfold StoreDoubleAsElement.storeA, double_Znth.
+      * unfold double_Znth.
         split_pure_spatial.
         -- msat_cancel_sound; cancel.
         -- split_pures; dump_pre_spatial; solve [auto | lia].
@@ -207,7 +208,7 @@ Proof.
     H_order_select_loop_inv ltac:(lia) H_Znth) as Hpost.
   sep_apply_l_atomic (IntArray.full_to_seg orderpos_ptr n
     (replace_Znth (Znth 0 heap_now 0) (-1) orderpos_now)).
-  sep_apply (Veci.rep_ptr_rep &( s # "solver_t" ->ₛ "order") heap (@nil Z)).
+  sep_apply (Veci.rep_ptr_rep &( s # struct "solver_t" ->ₛ "order") heap (@nil Z)).
   Exists (@nil Z) (replace_Znth (Znth 0 heap_now 0) (-1) orderpos_now) seed_value_now seed_shadow_now.
   msat_manual_entailer_with ltac:(lia).
 Qed.

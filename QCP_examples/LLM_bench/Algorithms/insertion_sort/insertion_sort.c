@@ -4,9 +4,9 @@
 
 
 
-/*@ Extern Coq (Permutation : list Z -> list Z -> Prop) */
-/*@ Extern Coq (increasing : list Z -> Prop) */
-/*@ Extern Coq (strict_lowerbound : Z -> list Z -> Prop) */
+/*@ Extern (Permutation : list Z -> list Z -> Prop) */
+/*@ Extern (increasing : list Z -> Prop) */
+/*@ Extern (strict_lowerbound : Z -> list Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.insertion_sort.insertion_sort_lib */
 
 int* sortArray(int* nums, int numsSize, int* returnSize) 

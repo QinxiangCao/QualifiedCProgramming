@@ -9,46 +9,46 @@
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_lib */
 /*@ Import Coq Require Import ListLib.Base.Positional */
-/*@ Extern Coq (St :: *) */
-/*@ Extern Coq V := Z */
-/*@ Extern Coq (E :: *) */
-/*@ Extern Coq (G :: *) */
-/*@ Extern Coq (Prim2: G -> program St unit) */
-/*@ Extern Coq (Prim2_loop: G -> Z -> program St unit) */
-/*@ Extern Coq (initSt: G -> V -> St) */
-/*@ Extern Coq (initStPred: G -> V -> St -> Prop) */
-/*@ Extern Coq (PrimEnv: G -> V -> Prop) */
-/*@ Extern Coq (prim_adjacency_matrix_graph_model: Z -> G -> Z -> list (list Z) -> Prop) */
-/*@ Extern Coq (prim_result_matrix_matches: list (list Z) -> G -> Z -> Prop) */
-/*@ Extern Coq (result_matrix_parent_prefix: G -> V -> list (list Z) -> list (list Z) -> list Z -> list E -> Z -> Z -> Prop) */
-/*@ Extern Coq (vertex_parent_matches_edge_parent: G -> V -> list Z -> list E -> Prop) */
-/*@ Extern Coq (inf_matrix: Z -> Z -> Z -> list (list Z)) */
-/*@ Extern Coq (set_matrix_entry: list (list Z) -> Z -> Z -> Z -> list (list Z)) */
-/*@ Extern Coq (set_undirected_matrix_entry: list (list Z) -> Z -> Z -> Z -> list (list Z)) */
-/*@ Extern Coq (PtrArray::undef_full : Z -> Z -> Assertion) */
-/*@ Extern Coq (PtrArray::undef_seg : Z -> Z -> Z -> Assertion) */
-/*@ Extern Coq (prim_result_weight: G -> Z -> Prop) */
-/*@ Extern Coq (prim_input_weight_bound: Z -> Z -> Prop) */
-/*@ Extern Coq (prim_result_weight_in_int64_range: G -> Prop) */
-/*@ Extern Coq (lowcost_prefix_sum: Z -> list Z -> Z) */
-/*@ Extern Coq (lowcost_sum_matches_state: St -> list Z -> Prop) */
-/*@ Extern Coq (lowcost_values_in_range: Z -> list Z -> Prop) */
-/*@ Extern Coq (prim_state_is: St -> St -> Prop) */
-/*@ Extern Coq (prim_state_graph_matches: G -> St -> Prop) */
-/*@ Extern Coq (return_is_mst: G -> G -> Prop) */
-/*@ Extern Coq (visited_matches_state: G -> St -> list Z -> Prop) */
-/*@ Extern Coq (state_vertex_count: St -> Z) */
-/*@ Extern Coq (growing_subgraph_state: G -> St -> Prop) */
-/*@ Extern Coq (default_edge_list: Z -> list E) */
-/*@ Extern Coq (lowcost_parent_match: G -> St -> list Z -> list E -> Z -> Prop) */
-/*@ Extern Coq (selected_edges_match_state: G -> V -> St -> list E -> Prop) */
-/*@ Extern Coq (candidate_vertex_exists_in_range: Z -> G -> St -> list Z -> list E -> Z -> Prop) */
-/*@ Extern Coq (min_vertex_in_range: G -> St -> Z -> Z -> V -> list Z -> list E -> Prop) */
-/*@ Extern Coq (selected_parent_edge_is_min_cut_edge: G -> St -> list E -> V -> Prop) */
-/*@ Extern Coq (selected_parent_pair: G -> St -> list E -> V -> V -> V -> Prop) */
-/*@ Extern Coq (selected_parent_add_to_mst: G -> St -> St -> list E -> V -> Prop) */
-/*@ Extern Coq (scan_matrix_row_prefix_update: G -> list (list Z) -> Z -> St -> V -> Z -> list Z -> list E -> list Z -> list E -> Prop) */
-/*@ Extern Coq (scan_matrix_row_full_update: Z -> G -> list (list Z) -> Z -> St -> V -> list Z -> list E -> list Z -> list E -> Prop) */
+/*@ Extern (St :: *) */
+/*@ Extern V := Z */
+/*@ Extern (E :: *) */
+/*@ Extern (G :: *) */
+/*@ Extern (Prim2: G -> program St unit) */
+/*@ Extern (Prim2_loop: G -> Z -> program St unit) */
+/*@ Extern (initSt: G -> V -> St) */
+/*@ Extern (initStPred: G -> V -> St -> Prop) */
+/*@ Extern (PrimEnv: G -> V -> Prop) */
+/*@ Extern (prim_adjacency_matrix_graph_model: Z -> G -> Z -> list (list Z) -> Prop) */
+/*@ Extern (prim_result_matrix_matches: list (list Z) -> G -> Z -> Prop) */
+/*@ Extern (result_matrix_parent_prefix: G -> V -> list (list Z) -> list (list Z) -> list Z -> list E -> Z -> Z -> Prop) */
+/*@ Extern (vertex_parent_matches_edge_parent: G -> V -> list Z -> list E -> Prop) */
+/*@ Extern (inf_matrix: Z -> Z -> Z -> list (list Z)) */
+/*@ Extern (set_matrix_entry: list (list Z) -> Z -> Z -> Z -> list (list Z)) */
+/*@ Extern (set_undirected_matrix_entry: list (list Z) -> Z -> Z -> Z -> list (list Z)) */
+/*@ Extern (PtrArray::undef_full : Z -> Z -> Assertion) */
+/*@ Extern (PtrArray::undef_seg : Z -> Z -> Z -> Assertion) */
+/*@ Extern (prim_result_weight: G -> Z -> Prop) */
+/*@ Extern (prim_input_weight_bound: Z -> Z -> Prop) */
+/*@ Extern (prim_result_weight_in_int64_range: G -> Prop) */
+/*@ Extern (lowcost_prefix_sum: Z -> list Z -> Z) */
+/*@ Extern (lowcost_sum_matches_state: St -> list Z -> Prop) */
+/*@ Extern (lowcost_values_in_range: Z -> list Z -> Prop) */
+/*@ Extern (prim_state_is: St -> St -> Prop) */
+/*@ Extern (prim_state_graph_matches: G -> St -> Prop) */
+/*@ Extern (return_is_mst: G -> G -> Prop) */
+/*@ Extern (visited_matches_state: G -> St -> list Z -> Prop) */
+/*@ Extern (state_vertex_count: St -> Z) */
+/*@ Extern (growing_subgraph_state: G -> St -> Prop) */
+/*@ Extern (default_edge_list: Z -> list E) */
+/*@ Extern (lowcost_parent_match: G -> St -> list Z -> list E -> Z -> Prop) */
+/*@ Extern (selected_edges_match_state: G -> V -> St -> list E -> Prop) */
+/*@ Extern (candidate_vertex_exists_in_range: Z -> G -> St -> list Z -> list E -> Z -> Prop) */
+/*@ Extern (min_vertex_in_range: G -> St -> Z -> Z -> V -> list Z -> list E -> Prop) */
+/*@ Extern (selected_parent_edge_is_min_cut_edge: G -> St -> list E -> V -> Prop) */
+/*@ Extern (selected_parent_pair: G -> St -> list E -> V -> V -> V -> Prop) */
+/*@ Extern (selected_parent_add_to_mst: G -> St -> St -> list E -> V -> Prop) */
+/*@ Extern (scan_matrix_row_prefix_update: G -> list (list Z) -> Z -> St -> V -> Z -> list Z -> list E -> list Z -> list E -> Prop) */
+/*@ Extern (scan_matrix_row_full_update: Z -> G -> list (list Z) -> Z -> St -> V -> list Z -> list E -> list Z -> list E -> Prop) */
 
 int* malloc_int_array(int n)
 /*@ Require n > 0 && emp

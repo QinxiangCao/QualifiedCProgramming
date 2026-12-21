@@ -23,14 +23,10 @@ lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_g
 lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
   by simp
 
-lemma legacy_solver_entail_wit_1_split_goal_3__retired:
-  "(\<forall> (text::(int list)) (n_pre::int).
-      ((1 <= n_pre) \<longrightarrow>
-      (n_pre <= 200000) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < n_pre)) \<longrightarrow> ((97 <= (Znth i text 0)) & ((Znth i text 0) <= 122)))) \<longrightarrow>
-      (n_pre = (Zlength text)) \<longrightarrow>
-      (\<forall> j::int. (((0 <= j) & (j < n_pre)) \<longrightarrow> ((97 <= (Znth j text 0)) & ((Znth j text 0) <= 122))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_3: "vc.solver_entail_wit_1_split_goal_3"
   by blast
+*)
 
 lemma proof_of_solver_entail_wit_2_2_split_goal_1: "vc.solver_entail_wit_2_2_split_goal_1"
   proof -
@@ -77,13 +73,25 @@ lemma proof_of_solver_entail_wit_2_3_split_goal_2: "vc.solver_entail_wit_2_3_spl
 lemma proof_of_solver_entail_wit_1 [P040_81A_plug_in_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises H for arg0 arg1
   proof -
-    note S1 = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), OF H]
-    note S2 = proof_of_solver_entail_wit_1_split_goal_2[rule_format (no_asm), OF H]
-    show ?thesis using S1 S2
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-          DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)]]
+    note S1 = proof_of_solver_entail_wit_1_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)]]
+    show ?thesis using S0 S1
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -121,28 +129,28 @@ lemma proof_of_solver_entail_wit_2_1 [P040_81A_plug_in_goal_vc_proofs]: "vc.solv
       obtain arr0 tail0 where join0: "FunAssertion.SL.join arr0 tail0 mem0"
         and arr0: "arr0 \<in> CharArray.full out0 top0 stk0"
         and tail0: "tail0 \<in> CharArray.undef_seg out0 top0 (n0+1)"
-        using mem0 unfolding DerivedNamesSig.sepcon_def by blast
+        using mem0 unfolding DerivedNamesSig.sepcon_def by (blast 6)
       have parts0: "arr0 \<in> ?S (CharArray.seg out0 0 (top0-1) ?st)
         (CharArray.seg out0 (top0-1) top0 (sublist (top0-1) top0 stk0))"
-        using split arr0 unfolding DerivedNamesSig.derivable1_def by blast
+        using split arr0 unfolding DerivedNamesSig.derivable1_def by (blast 6)
       obtain pref0 cell0 where join1: "FunAssertion.SL.join pref0 cell0 arr0"
         and pref0: "pref0 \<in> CharArray.seg out0 0 (top0-1) ?st"
         and cell0: "cell0 \<in> CharArray.seg out0 (top0-1) top0 (sublist (top0-1) top0 stk0)"
-        using parts0 unfolding DerivedNamesSig.sepcon_def by blast
+        using parts0 unfolding DerivedNamesSig.sepcon_def by (blast 6)
       have pref1: "pref0 \<in> CharArray.full out0 (top0-1) ?st"
         using left pref0 unfolding DerivedNamesSig.derivable1_def by simp
       have cell1: "cell0 \<in> CharArray.undef_seg out0 (top0-1) top0"
-        using forget cell0 unfolding DerivedNamesSig.derivable1_def by blast
+        using forget cell0 unfolding DerivedNamesSig.derivable1_def by (blast 6)
       obtain rest0 where join2: "FunAssertion.SL.join cell0 tail0 rest0"
         and join3: "FunAssertion.SL.join pref0 rest0 mem0"
-        using FunAssertion.SL.join_assoc[OF join1 join0] by blast
+        using FunAssertion.SL.join_assoc[OF join1 join0] by (blast 6)
       have rest1: "rest0 \<in> ?S (CharArray.undef_seg out0 (top0-1) top0)
         (CharArray.undef_seg out0 top0 (n0+1))"
-        using join2 cell1 tail0 unfolding DerivedNamesSig.sepcon_def by blast
+        using join2 cell1 tail0 unfolding DerivedNamesSig.sepcon_def by (blast 6)
       have rest2: "rest0 \<in> CharArray.undef_seg out0 (top0-1) (n0+1)"
-        using merge rest1 unfolding DerivedNamesSig.derivable1_def by blast
+        using merge rest1 unfolding DerivedNamesSig.derivable1_def by (blast 6)
       show "mem0 \<in> ?S (CharArray.full out0 (top0-1) ?st) (CharArray.undef_seg out0 (top0-1) (n0+1))"
-        using join3 pref1 rest2 unfolding DerivedNamesSig.sepcon_def by blast
+        using join3 pref1 rest2 unfolding DerivedNamesSig.sepcon_def by (blast 6)
     qed
     have arithmetic: "0 \<le> idx0+1" "idx0+1 \<le> n0" "0 \<le> top0-1" "top0-1 \<le> idx0+1"
       using H(8,3,11,2) by linarith+
@@ -214,3 +222,4 @@ qed
 end
 
 end
+

@@ -1,7 +1,12 @@
-From Stdlib Require Import ZArith List String.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Lists.List.
+Require Import Coq.Strings.String.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
-From Stdlib Require Import Lia.
-From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
+Require Import Coq.micromega.Lia.
+From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.SL.PredModule Require Import ArrayLib.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P087_1513F_swapping_problem_c_program.
+#[local] Existing Instance P087_1513F_swapping_problem_c_program.ProgramCEnv | 0.
 Local Open Scope Z_scope.
 Import ListNotations.
 Import naive_C_Rules.
@@ -32,14 +37,14 @@ Definition Spec (a b : list Z) (out : Z) : Prop :=
 (** A [Seg] value is represented by its left and right endpoints. *)
 Definition store_segment
     (base : addr) (i : Z) (segment : Z * Z) : Assertion :=
-  let p := base + i * sizeof_front_end_type (FET_alias "anonymous struct 1") in
-  (&((p) # "anonymous struct 1" ->ₛ "l") # Int |-> fst segment) **
-  (&((p) # "anonymous struct 1" ->ₛ "r") # Int |-> snd segment).
+  let p := base + i * sizeof_front_end_type (FET_alias "Seg") in
+  (&((p) # "Seg" ->ₛ "l") # Int |-> fst segment) **
+  (&((p) # "Seg" ->ₛ "r") # Int |-> snd segment).
 
 Definition undef_segment (base : addr) (i : Z) : Assertion :=
-  let p := base + i * sizeof_front_end_type (FET_alias "anonymous struct 1") in
-  (&((p) # "anonymous struct 1" ->ₛ "l") # Int |->_) **
-  (&((p) # "anonymous struct 1" ->ₛ "r") # Int |->_).
+  let p := base + i * sizeof_front_end_type (FET_alias "Seg") in
+  (&((p) # "Seg" ->ₛ "l") # Int |->_) **
+  (&((p) # "Seg" ->ₛ "r") # Int |->_).
 
 Module SegArray.
 Definition full
@@ -50,7 +55,7 @@ Definition undef_full (base : addr) (n : Z) : Assertion :=
 End SegArray.
 
 Definition SegmentAllocationSize (size capacity : Z) : Prop :=
-  size = capacity * sizeof_front_end_type (FET_alias "anonymous struct 1").
+  size = capacity * sizeof_front_end_type (FET_alias "Seg").
 
 Definition SegmentProper (s : Z * Z) : Prop := fst s < snd s.
 
@@ -171,7 +176,7 @@ Proof.
   intros s t. unfold IntervalOverlap. apply Z.le_max_l.
 Qed.
 
-From Stdlib Require Import Permutation.
+Require Import Coq.Sorting.Permutation.
 Lemma segments_bounded_znth_bounds__priority_overlap_safety_bounds :
   forall segments i default,
     SegmentsBounded segments ->
@@ -242,31 +247,7 @@ Lemma store_array_rec_split_to_rec__overlap_prefix_construction :
         (sublist (mid - lo) (hi - lo) values).
 Proof.
   intros A storeA x lo mid hi values Hbounds.
-  generalize dependent lo. revert mid hi.
-  induction values as [|a values IH]; intros; simpl store_array_rec.
-  - do 2 rewrite Zsublist_of_nil.
-    simpl store_array_rec. LLM_pre_process ltac:(lia).
-  - prop_apply (store_array_rec_length A storeA x lo hi (a :: values)).
-    Intros_p Hlen.
-    destruct (Z_lt_ge_dec mid (lo + 1)).
-    + assert (mid = lo) by lia; subst mid.
-      rewrite Zsublist_nil by lia.
-      replace (lo - lo) with 0 by lia.
-      rewrite sublist_cons1; try lia.
-      simpl store_array_rec.
-      rewrite sublist_self by
-        (rewrite Zlength_correct; simpl in Hlen; lia).
-      LLM_pre_process ltac:(lia).
-      simpl in Hlen; lia.
-    + rewrite sublist_cons1 by lia.
-      rewrite sublist_cons2; try lia.
-      2:{ rewrite Zlength_correct, Hlen. lia. }
-      replace (mid - lo - 1) with (mid - (lo + 1)) by lia.
-      replace (hi - lo - 1) with (hi - (lo + 1)) by lia.
-      cbn [store_array_rec].
-      sep_apply_l_atomic (IH mid hi (lo + 1) ltac:(lia)).
-      simpl store_array_rec.
-      LLM_pre_process ltac:(lia).
+  apply (indexed_seg_split (storeA x) lo mid hi values Hbounds).
 Qed.
 Lemma store_array_rec_merge_to_rec__overlap_prefix_construction :
   forall (A : Type) (storeA : addr -> Z -> A -> Assertion)
@@ -275,17 +256,8 @@ Lemma store_array_rec_merge_to_rec__overlap_prefix_construction :
     store_array_rec storeA x mid hi right |--
     store_array_rec storeA x lo hi (left ++ right).
 Proof.
-  intros A storeA x lo mid hi left.
-  generalize dependent lo.
-  induction left as [|a left IH]; intros; simpl store_array_rec.
-  - Intros_p Hmid.
-    Intros_p Hnil.
-    subst mid.
-    asrt_simpl.
-    reflexivity.
-  - simpl. cancel (storeA x lo a).
-    sep_apply_l_atomic (IH (lo + 1) right).
-    LLM_pre_process ltac:(lia).
+  intros A storeA x lo mid hi left right.
+  apply (indexed_seg_merge (storeA x) lo mid hi left right).
 Qed.
 Lemma store_array_rec_sublist_merge_to_rec__overlap_prefix_construction :
   forall (A : Type) (storeA : addr -> Z -> A -> Assertion)
@@ -316,34 +288,8 @@ Proof.
   intros x value.
   rewrite (IntArray.full_unfold x 1 nil value).
   rewrite (IntArray.seg_empty x 1).
-  replace (x + 0 * sizeof(INT)) with x by
-    (rewrite Z.mul_0_l, Z.add_0_r; reflexivity).
   cancel (x # Int |-> value).
   LLM_pre_process ltac:(lia).
-Qed.
-Lemma store_array_rec_snoc__overlap_prefix_construction :
-  forall (A : Type) (storeA : addr -> Z -> A -> Assertion)
-         x lo hi (values : list A) value,
-    Zlength values = hi - lo ->
-    store_array_rec storeA x lo hi values ** storeA x hi value |--
-    store_array_rec storeA x lo (hi + 1) (values ++ value :: nil).
-Proof.
-  intros A storeA x lo hi values.
-  generalize dependent lo. generalize dependent hi.
-  induction values as [|a values IH]; intros hi lo value Hlen;
-    simpl store_array_rec.
-  - Intros_p Hbounds.
-    Intros_p Hnil.
-    rewrite Zlength_nil in Hlen.
-    subst hi.
-    simpl store_array_rec.
-    split_pure_spatial.
-    + asrt_simpl. reflexivity.
-    + split_pures; dump_pre_spatial; reflexivity.
-  - cancel (storeA x lo a).
-    rewrite Zlength_cons in Hlen.
-    sep_apply_l_atomic (IH hi (lo + 1) value ltac:(lia)).
-    reflexivity.
 Qed.
 Lemma int_full_snoc_cell_merge__overlap_prefix_construction :
   forall x n (values : list Z) value,
@@ -353,39 +299,32 @@ Lemma int_full_snoc_cell_merge__overlap_prefix_construction :
     IntArray.full x (n + 1) (values ++ value :: nil).
 Proof.
   intros x n values value Hlen.
-  unfold IntArray.full, store_array,
-    StoreIntAsElement.storeA.
-  apply (store_array_rec_snoc__overlap_prefix_construction
-    Z (fun (base : addr) (idx value0 : Z) =>
-      (base + idx * sizeof(INT)) # Int |-> value0)
-    x 0 n values value).
-  lia.
+  sep_apply_l_atomic
+    (int_cell_to_full_one__overlap_prefix_construction
+      (x + n * sizeof(INT)) value).
+  pose proof (IntArray.full_merge_to_full x n (n + 1)
+    values (value :: nil)
+    ltac:(pose proof (Zlength_nonneg values); lia)) as Hmerge.
+  replace (n + 1 - n) with 1 in Hmerge by lia.
+  sep_apply_l_atomic Hmerge.
+  cancel.
 Qed.
 Lemma segarray_rec_shift__overlap_prefix_construction :
   forall x shift lo hi segments,
     store_array_rec store_segment x lo hi segments |--
     store_array_rec store_segment
-      (x + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+      (x + shift * sizeof_front_end_type (FET_alias "Seg"))
       (lo - shift) (hi - shift) segments.
 Proof.
   intros x shift lo hi segments.
-  generalize dependent lo. revert hi.
-  induction segments as [|segment segments IH]; intros;
-    simpl store_array_rec.
-  - LLM_pre_process ltac:(lia).
-  - unfold store_segment.
-    assert (Hsize :
-      sizeof_front_end_type (FET_alias "anonymous struct 1") =
-      sizeof_alias_type "anonymous struct 1") by reflexivity.
-    rewrite Hsize.
-    replace
-      (x + shift * sizeof_alias_type "anonymous struct 1" +
-       (lo - shift) * sizeof_alias_type "anonymous struct 1")
-      with (x + lo * sizeof_alias_type "anonymous struct 1") by ring.
-    cancel.
-    sep_apply_l_atomic (IH hi (lo + 1)).
-    replace (lo + 1 - shift) with (lo - shift + 1) by lia.
-    LLM_pre_process ltac:(lia).
+  apply (indexed_seg_reindex (store_segment x)
+    (store_segment (x + shift * sizeof_front_end_type (FET_alias "Seg")))
+    shift lo hi segments).
+  intros i segment. unfold store_segment.
+  replace (x + shift * sizeof_front_end_type (FET_alias "Seg") +
+    (i - shift) * sizeof_front_end_type (FET_alias "Seg"))
+    with (x + i * sizeof_front_end_type (FET_alias "Seg")) by ring.
+  reflexivity.
 Qed.
 Lemma prefix_right_maxima_nil__overlap_prefix_construction :
   forall segments,
@@ -559,18 +498,20 @@ Proof.
 Qed.
 Lemma store_array_rec_rebase_segment__overlap_binary_search :
   forall values p q lo lo' hi hi',
-    p + lo * sizeof_front_end_type (FET_alias "anonymous struct 1") =
-      q + lo' * sizeof_front_end_type (FET_alias "anonymous struct 1") ->
+    p + lo * sizeof_front_end_type (FET_alias "Seg") =
+      q + lo' * sizeof_front_end_type (FET_alias "Seg") ->
     hi - lo = hi' - lo' ->
     store_array_rec store_segment p lo hi values |--
       store_array_rec store_segment q lo' hi' values.
 Proof.
-  induction values as [|a values IH]; intros; simpl.
-  - LLM_pre_process ltac:(lia || nia).
-  - unfold store_segment.
-    rewrite <- H.
-    cancel.
-    apply IH; lia.
+  intros values p q lo lo' hi hi' Haddr Hrange.
+  replace lo' with (lo - (lo - lo')) by lia.
+  replace hi' with (hi - (lo - lo')) by lia.
+  apply indexed_seg_reindex. intros i a.
+  unfold store_segment.
+  replace (q + (i - (lo - lo')) * sizeof_front_end_type (FET_alias "Seg")) with
+    (p + i * sizeof_front_end_type (FET_alias "Seg")) by nia.
+  reflexivity.
 Qed.
 Lemma store_array_rec_decompose_segment__overlap_binary_search :
   forall prefix row suffix p lo hi,
@@ -579,17 +520,7 @@ Lemma store_array_rec_decompose_segment__overlap_binary_search :
       store_segment p (lo + Zlength prefix) row **
       store_array_rec store_segment p (lo + Zlength prefix + 1) hi suffix.
 Proof.
-  induction prefix as [|a prefix IH]; intros; simpl.
-  - rewrite Zlength_nil.
-    replace (lo + 0) with lo by lia.
-    LLM_pre_process ltac:(lia || nia).
-  - rewrite Zlength_cons.
-    replace (Z.succ (Zlength prefix)) with (Zlength prefix + 1) by lia.
-    replace (lo + (Zlength prefix + 1)) with
-      ((lo + 1) + Zlength prefix) by lia.
-    cancel (store_segment p lo a).
-    sep_apply_l_atomic (IH row suffix p (lo + 1) hi).
-    cancel.
+  intros. apply indexed_seg_decompose.
 Qed.
 Lemma store_array_rec_compose_segment__overlap_binary_search :
   forall prefix row suffix p lo hi,
@@ -598,17 +529,7 @@ Lemma store_array_rec_compose_segment__overlap_binary_search :
     store_array_rec store_segment p (lo + Zlength prefix + 1) hi suffix |--
       store_array_rec store_segment p lo hi (List.app prefix (row :: suffix)).
 Proof.
-  induction prefix as [|a prefix IH]; intros; simpl.
-  - rewrite Zlength_nil.
-    replace (lo + 0) with lo by lia.
-    LLM_pre_process ltac:(lia || nia).
-  - rewrite Zlength_cons.
-    replace (Z.succ (Zlength prefix)) with (Zlength prefix + 1) by lia.
-    replace (lo + (Zlength prefix + 1)) with
-      ((lo + 1) + Zlength prefix) by lia.
-    cancel (store_segment p lo a).
-    sep_apply_l_atomic (IH row suffix p (lo + 1) hi).
-    cancel.
+  intros. apply indexed_seg_compose.
 Qed.
 Lemma store_array_rec_compose_segment_at__overlap_binary_search :
   forall prefix row suffix p lo mid hi,
@@ -629,7 +550,7 @@ Lemma seg_array_full_split_at__overlap_binary_search :
       SegArray.full base i (sublist 0 i values) **
       store_segment base i (Znth i values d) **
       SegArray.full
-        (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+        (base + (i + 1) * sizeof_front_end_type (FET_alias "Seg"))
         (n - i - 1) (sublist (i + 1) n values).
 Proof.
   intros base n values i d Hlen Hi.
@@ -643,12 +564,12 @@ Proof.
   replace (i - 0) with i by lia.
   replace (0 + i) with i by lia.
   rewrite Hlen.
-  sep_apply_l_atomic
-    (store_array_rec_rebase_segment__overlap_binary_search
-       (sublist (i + 1) n values) base
-       (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-       (i + 1) 0 n (n - i - 1) ltac:(ring) ltac:(lia)).
-  cancel.
+  cancel (store_array_rec store_segment base 0 i (sublist 0 i values)).
+  cancel (store_segment base i (Znth i values d)).
+  apply (store_array_rec_rebase_segment__overlap_binary_search
+    (sublist (i + 1) n values) base
+    (base + (i + 1) * sizeof_front_end_type (FET_alias "Seg"))
+    (i + 1) 0 n (n - i - 1)); ring.
 Qed.
 Lemma seg_array_full_merge_at__overlap_binary_search :
   forall base n values i d,
@@ -656,23 +577,34 @@ Lemma seg_array_full_merge_at__overlap_binary_search :
     SegArray.full base i (sublist 0 i values) **
     store_segment base i (Znth i values d) **
     SegArray.full
-      (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+      (base + (i + 1) * sizeof_front_end_type (FET_alias "Seg"))
       (n - i - 1) (sublist (i + 1) n values) |--
     SegArray.full base n values.
 Proof.
   intros base n values i d Hlen Hi.
-  unfold SegArray.full, store_array.
-  sep_apply_l_atomic
+  pose proof
     (store_array_rec_rebase_segment__overlap_binary_search
        (sublist (i + 1) n values)
-       (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-       base 0 (i + 1) (n - i - 1) n
-       ltac:(ring) ltac:(lia)).
-  sep_apply_l_atomic
+       (base + (i + 1) * sizeof_front_end_type (FET_alias "Seg"))
+       base 0 (i + 1) (n - i - 1) n) as Hrebase.
+  specialize (Hrebase ltac:(ring) ltac:(ring)).
+  change (SegArray.full
+    (base + (i + 1) * sizeof_front_end_type (FET_alias "Seg"))
+    (n - i - 1) (sublist (i + 1) n values) |--
+    indexed_seg (store_segment base) (i + 1) n (sublist (i + 1) n values)) in Hrebase.
+  sep_apply_l_atomic Hrebase.
+  pose proof
     (store_array_rec_compose_segment_at__overlap_binary_search
        (sublist 0 i values) (Znth i values d)
        (sublist (i + 1) n values) base 0 i n
-       ltac:(rewrite Zlength_sublist; lia)).
+       ltac:(rewrite Zlength_sublist; lia)) as Hcompose.
+  change (SegArray.full base i (sublist 0 i values) **
+    store_segment base i (Znth i values d) **
+    indexed_seg (store_segment base) (i + 1) n (sublist (i + 1) n values) |--
+    SegArray.full base n
+      (List.app (sublist 0 i values) (Znth i values d :: sublist (i + 1) n values)))
+    in Hcompose.
+  sep_apply_l_atomic Hcompose.
   rewrite <- Hlen.
   rewrite <- (list_split_at_Znth__overlap_binary_search values d i) by lia.
   cancel.
@@ -681,12 +613,12 @@ Lemma seg_array_full_merge_at_flat__overlap_binary_search :
   forall base n values i d,
     Zlength values = n -> 0 <= i < n ->
     SegArray.full base i (sublist 0 i values) **
-    ((&(((base + (i * sizeof ("anonymous struct 1"))))
-         # "anonymous struct 1" ->ₛ "l")) # Int |-> fst (Znth i values d)) **
-    ((&(((base + (i * sizeof ("anonymous struct 1"))))
-         # "anonymous struct 1" ->ₛ "r")) # Int |-> snd (Znth i values d)) **
+    ((&(((base + (i * sizeof ("Seg"))))
+         # "Seg" ->ₛ "l")) # Int |-> fst (Znth i values d)) **
+    ((&(((base + (i * sizeof ("Seg"))))
+         # "Seg" ->ₛ "r")) # Int |-> snd (Znth i values d)) **
     SegArray.full
-      (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+      (base + (i + 1) * sizeof_front_end_type (FET_alias "Seg"))
       (n - i - 1) (sublist (i + 1) n values) |--
     SegArray.full base n values.
 Proof.
@@ -696,14 +628,14 @@ Proof.
        base n values i d Hlen Hi).
   unfold store_segment.
   cancel (SegArray.full base i (sublist 0 i values)).
-  cancel ((&(((base + (i * sizeof ("anonymous struct 1"))))
-                # "anonymous struct 1" ->ₛ "l")) # Int
+  cancel ((&(((base + (i * sizeof ("Seg"))))
+                # "Seg" ->ₛ "l")) # Int
             |-> fst (Znth i values d)).
-  cancel ((&(((base + (i * sizeof ("anonymous struct 1"))))
-                # "anonymous struct 1" ->ₛ "r")) # Int
+  cancel ((&(((base + (i * sizeof ("Seg"))))
+                # "Seg" ->ₛ "r")) # Int
             |-> snd (Znth i values d)).
   cancel (SegArray.full
-    (base + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+    (base + (i + 1) * sizeof_front_end_type (FET_alias "Seg"))
     (n - i - 1) (sublist (i + 1) n values)).
 Qed.
 Lemma Znth_in_bounds__overlap_directed_scan_step :
@@ -1183,24 +1115,24 @@ Qed.
 Lemma store_segment_shift__overlap_directed_scan_step :
   forall x off idx segment,
     store_segment (x + off * sizeof_front_end_type
-      (FET_alias "anonymous struct 1")) idx segment =
+      (FET_alias "Seg")) idx segment =
     store_segment x (idx + off) segment.
 Proof.
   intros x off idx [sl sr].
-  unfold store_segment; simpl.
-  replace (x + off * sizeof ("anonymous struct 1") +
-    idx * sizeof ("anonymous struct 1"))
-    with (x + (idx + off) * sizeof ("anonymous struct 1")) by ring.
+  unfold store_segment; cbn [fst snd].
+  replace (x + off * sizeof ("Seg") +
+    idx * sizeof ("Seg"))
+    with (x + (idx + off) * sizeof ("Seg")) by ring.
   reflexivity.
 Qed.
 Lemma store_segment_fold__overlap_directed_scan_step :
   forall (base : addr) (i : Z) (segment : Z * Z),
     (&(((base + i * sizeof_front_end_type
-          (FET_alias "anonymous struct 1"))) #
-        "anonymous struct 1" ->ₛ "l") # Int |-> fst segment) **
+          (FET_alias "Seg"))) #
+        "Seg" ->ₛ "l") # Int |-> fst segment) **
     (&(((base + i * sizeof_front_end_type
-          (FET_alias "anonymous struct 1"))) #
-        "anonymous struct 1" ->ₛ "r") # Int |-> snd segment) |--
+          (FET_alias "Seg"))) #
+        "Seg" ->ₛ "r") # Int |-> snd segment) |--
     store_segment base i segment.
 Proof.
   intros base i segment.
@@ -1210,18 +1142,17 @@ Qed.
 Lemma store_segment_array_shift__overlap_directed_scan_step :
   forall values x off lo hi,
     store_array_rec store_segment
-      (x + off * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+      (x + off * sizeof_front_end_type (FET_alias "Seg"))
       lo hi values |--
     store_array_rec store_segment x (lo + off) (hi + off) values.
 Proof.
-  induction values as [|segment values IH]; intros x off lo hi;
-    cbn [store_array_rec].
-  - LLM_pre_process ltac:(lia || nia).
-  - rewrite (store_segment_shift__overlap_directed_scan_step
-      x off lo segment).
-    cancel (store_segment x (lo + off) segment).
-    replace (lo + off + 1) with (lo + 1 + off) by lia.
-    apply (IH x off (lo + 1) hi).
+  intros values x off lo hi.
+  replace (lo + off) with (lo - (-off)) by lia.
+  replace (hi + off) with (hi - (-off)) by lia.
+  apply indexed_seg_reindex.
+  intros i segment.
+  replace (i - -off) with (i + off) by lia.
+  apply store_segment_shift__overlap_directed_scan_step.
 Qed.
 Lemma store_array_rec_merge__overlap_directed_scan_step :
   forall (A : Type) (storeA : addr -> Z -> A -> Assertion)
@@ -1230,23 +1161,7 @@ Lemma store_array_rec_merge__overlap_directed_scan_step :
     store_array_rec storeA x mid hi second |--
     store_array_rec storeA x lo hi (first ++ second).
 Proof.
-  intros A storeA x lo mid hi first.
-  generalize dependent lo.
-  induction first as [|a first IH]; intros lo second; simpl store_array_rec.
-  - LLM_pre_process ltac:(lia || nia).
-    replace lo with mid by lia. reflexivity.
-  - cancel (storeA x lo a).
-    sep_apply_l_atomic (IH (lo + 1) second).
-    LLM_pre_process ltac:(lia || nia).
-Qed.
-Lemma store_array_rec_single__overlap_directed_scan_step :
-  forall (A : Type) (storeA : addr -> Z -> A -> Assertion) x lo value,
-    storeA x lo value |--
-    store_array_rec storeA x lo (lo + 1) [value].
-Proof.
-  intros A storeA x lo value.
-  cbn [store_array_rec].
-  LLM_pre_process ltac:(lia || nia).
+  intros. apply indexed_seg_merge.
 Qed.
 Lemma store_array_rec_snoc__overlap_directed_scan_step :
   forall (A : Type) (storeA : addr -> Z -> A -> Assertion)
@@ -1254,15 +1169,7 @@ Lemma store_array_rec_snoc__overlap_directed_scan_step :
     store_array_rec storeA x lo mid first ** storeA x mid value |--
     store_array_rec storeA x lo (mid + 1) (first ++ [value]).
 Proof.
-  intros A storeA x lo mid first value.
-  sep_apply_l_atomic
-    (store_array_rec_single__overlap_directed_scan_step
-      A storeA x mid value).
-  sep_apply_l_atomic
-    (store_array_rec_merge__overlap_directed_scan_step
-      A storeA x lo mid (mid + 1) first [value]).
-  cbn [store_array_rec].
-  LLM_pre_process ltac:(lia || nia).
+  intros. apply indexed_seg_append.
 Qed.
 Lemma seg_array_merge_current__overlap_directed_scan_step :
   forall x n i values d,
@@ -1270,31 +1177,14 @@ Lemma seg_array_merge_current__overlap_directed_scan_step :
     SegArray.full x i (sublist 0 i values) **
     store_segment x i (Znth i values d) **
     SegArray.full
-      (x + (i + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+      (x + (i + 1) * sizeof_front_end_type (FET_alias "Seg"))
       (n - i - 1) (sublist (i + 1) n values) |--
     SegArray.full x n values.
 Proof.
   intros x n i values d Hn Hi.
-  unfold SegArray.full, store_array.
-  sep_apply_l_atomic
-    (store_array_rec_snoc__overlap_directed_scan_step
-      (Z * Z) store_segment x 0 i (sublist 0 i values)
-      (Znth i values d)).
-  sep_apply_l_atomic
-    (store_segment_array_shift__overlap_directed_scan_step
-      (sublist (i + 1) n values) x (i + 1) 0 (n - i - 1)).
-  replace (0 + (i + 1)) with (i + 1) by lia.
-  replace (n - i - 1 + (i + 1)) with n by lia.
-  sep_apply_l_atomic
-    (store_array_rec_merge__overlap_directed_scan_step
-      (Z * Z) store_segment x 0 (i + 1) n
-      (sublist 0 i values ++ [Znth i values d])
-      (sublist (i + 1) n values)).
-  rewrite <- (sublist_single d i values) by lia.
-  rewrite <- sublist_split by lia.
-  rewrite <- sublist_split by lia.
-  rewrite (sublist_self values n Hn).
-  reflexivity.
+  apply (seg_array_full_merge_at__overlap_binary_search x n values i d).
+  - symmetry. exact Hn.
+  - exact Hi.
 Qed.
 Lemma directed_overlap_maximum_empty_left__overlap_returns_and_contract :
   forall left right,
@@ -1347,16 +1237,16 @@ Lemma undef_segment_shift__solver_initialization_and_frame :
   forall base shift i,
     undef_segment base i |--
     undef_segment
-      (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+      (base + shift * sizeof_front_end_type (FET_alias "Seg"))
       (i - shift).
 Proof.
   intros base shift i.
   unfold undef_segment.
   replace
-    (base + i * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+    (base + i * sizeof_front_end_type (FET_alias "Seg"))
     with
-    (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1") +
-     (i - shift) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+    (base + shift * sizeof_front_end_type (FET_alias "Seg") +
+     (i - shift) * sizeof_front_end_type (FET_alias "Seg"))
     by lia.
   cancel.
 Qed.
@@ -1364,34 +1254,17 @@ Lemma undef_segment_rec_shift__solver_initialization_and_frame :
   forall len base shift lo hi,
     store_undef_array_rec undef_segment base lo hi len |--
     store_undef_array_rec undef_segment
-      (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
+      (base + shift * sizeof_front_end_type (FET_alias "Seg"))
       (lo - shift) (hi - shift) len.
 Proof.
-  induction len; intros base shift lo hi; simpl.
-  - Intros_p Hlohi.
-    split_pure_spatial.
-    + cancel.
-    + dump_pre_spatial. lia.
-  - sep_apply
-      (IHlen base shift (lo + 1) hi).
-    sep_apply
-      (undef_segment_shift__solver_initialization_and_frame base shift lo).
-    replace (lo + 1 - shift) with (lo - shift + 1) by lia.
-    cancel
-      (undef_segment
-        (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-        (lo - shift)).
-    change
-      (store_undef_array_rec undef_segment
-        (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-        (lo - shift + 1) (hi - shift) len |--
-       store_undef_array_rec undef_segment
-        (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-        (lo - shift + 1) (hi - shift) len).
-    cancel
-      (store_undef_array_rec undef_segment
-        (base + shift * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-        (lo - shift + 1) (hi - shift) len).
+  intros len base shift lo hi.
+  apply indexed_undef_seg_reindex.
+  intros i. unfold undef_segment.
+  replace
+    (base + shift * sizeof_front_end_type (FET_alias "Seg") +
+     (i - shift) * sizeof_front_end_type (FET_alias "Seg"))
+    with (base + i * sizeof_front_end_type (FET_alias "Seg")) by lia.
+  reflexivity.
 Qed.
 Lemma Zrange_zero_succ__solver_scan_transitions_and_exit :
   forall i, 0 <= i -> Zrange 0 (i + 1) = (Zrange 0 i ++ [i])%list.
@@ -1597,23 +1470,8 @@ Lemma store_segment_array_rec_snoc__solver_scan_transitions_and_exit :
     store_array_rec store_segment base lo (hi + 1)
       (segments ++ [segment])%list.
 Proof.
-  intros segments.
-  induction segments as [|head tail IH]; intros segment base lo hi Hlo Hhi.
-  - simpl.
-    rewrite Zlength_nil in Hhi.
-    subst hi.
-    simpl.
-    replace (lo + 0) with lo by lia.
-    split_pure_spatial.
-    + Intros_p Hlo_eq.
-      Intros_p Hnil_eq.
-      cancel.
-    + split_pures; dump_pre_spatial; auto.
-  - simpl.
-    rewrite Zlength_cons in Hhi.
-    unfold Z.succ in Hhi.
-    sep_apply (IH segment base (lo + 1) hi); try lia.
-    cancel.
+  intros segments segment base lo hi Hlo Hhi.
+  apply indexed_seg_append.
 Qed.
 Lemma segarray_full_snoc__solver_scan_transitions_and_exit :
   forall base n segments segment,
@@ -1622,18 +1480,14 @@ Lemma segarray_full_snoc__solver_scan_transitions_and_exit :
     SegArray.full base (n + 1) (segments ++ [segment])%list.
 Proof.
   intros base n segments segment Hlen.
-  unfold SegArray.full, store_array.
-  sep_apply
-    (store_segment_array_rec_snoc__solver_scan_transitions_and_exit
-       segments segment base 0 n); try lia.
-  cancel.
+  apply indexed_seg_append.
 Qed.
 Lemma store_segment_lr_to_store_segment__solver_scan_transitions_and_exit :
   forall base i l r,
-    ((&(((base + (i * sizeof ("anonymous struct 1"))))
-           # "anonymous struct 1" ->ₛ "l")) # Int |-> l) **
-    ((&(((base + (i * sizeof ("anonymous struct 1"))))
-           # "anonymous struct 1" ->ₛ "r")) # Int |-> r) |--
+    ((&(((base + (i * sizeof ("Seg"))))
+           # "Seg" ->ₛ "l")) # Int |-> l) **
+    ((&(((base + (i * sizeof ("Seg"))))
+           # "Seg" ->ₛ "r")) # Int |-> r) |--
     store_segment base i (l, r).
 Proof.
   intros base i l r.
@@ -1645,10 +1499,10 @@ Lemma segarray_full_snoc_lr__solver_scan_transitions_and_exit :
   forall base n segments l r,
     n = Zlength segments ->
     SegArray.full base n segments **
-      ((&(((base + (n * sizeof ("anonymous struct 1"))))
-             # "anonymous struct 1" ->ₛ "l")) # Int |-> l) **
-      ((&(((base + (n * sizeof ("anonymous struct 1"))))
-             # "anonymous struct 1" ->ₛ "r")) # Int |-> r) |--
+      ((&(((base + (n * sizeof ("Seg"))))
+             # "Seg" ->ₛ "l")) # Int |-> l) **
+      ((&(((base + (n * sizeof ("Seg"))))
+             # "Seg" ->ₛ "r")) # Int |-> r) |--
     SegArray.full base (n + 1) (segments ++ [(l, r)])%list.
 Proof.
   intros base n segments l r Hlen.

@@ -18,11 +18,11 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P086_639D_bear_and_contrib
 
 /* QCP_INSERT_BEGIN:shard09-P086-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P086_639D_bear_and_contribution_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> list Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P086-solver-support */
-/*@ Extern Coq
+/*@ Extern
       (ZSum : list Z -> Z)
       (HeapParent : Z -> Z)
       (HeapOrderedFrom : list Z -> Z -> Z -> Prop)
@@ -31,7 +31,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P086_639D_bear_and_contrib
       (Nondecreasing : list Z -> Prop)
       (Permutation : list Z -> list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (PushSiftState : list Z -> list Z -> Z -> Z -> Z -> Prop)
       (PopSiftState : list Z -> list Z -> Z -> Z -> Prop)
       (SiftState : list Z -> list Z -> list Z -> list Z -> Z -> Z -> Z -> Prop)

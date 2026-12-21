@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_proof_auto.
@@ -187,6 +188,21 @@ Proof.
     + assumption.
 Qed.
 
+(* Already exported by the generated auto proof.
+Lemma proof_of_decide_entail_wit_5_split_goal_1 : decide_entail_wit_5_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z.eq_dec x i) as [Heq | Hne].
+  - subst x. assumption.
+  - apply PreH5. lia.
+Qed.
+
+Lemma proof_of_decide_entail_wit_5 : decide_entail_wit_5.
+Proof.
+  aggressive_pre_process.
+  pose proof (@proof_of_decide_entail_wit_5_split_goal_1 F original_count snap ranks logical_dl n live cap i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16) as Hinstantiated. Goal_apply Hinstantiated.
+Qed.
+*)
 
 Lemma verified_decide_entail_wit_5 : decide_entail_wit_5.
 Proof.

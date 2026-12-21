@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -38,25 +40,15 @@ theorem int_single_zero (p v : Int) : naive_C_Rules.store_int p v |-- naive_C_Ru
   have h:=naive_C_Rules.IntArray.seg_single p 0 v
   change naive_C_Rules.store_int (p+0*4) v |-- naive_C_Rules.IntArray.seg p 0 1 [v] at h
   simpa only[Int.zero_mul,Int.add_zero] using h
-private theorem shape_values_rec (storeA : Int   →   Int   →   Int   →   naive_C_Rules.expr)
-    (count : Nat) (x lo hi : Int) :
-    naive_C_Rules.store_undef_array_rec (fun p i=>naive_C_Rules.exp Int (fun a=>storeA p i a)) x lo hi count
-      |-- EX L : List Int, naive_C_Rules.store_array_rec storeA x lo hi L := by
-  induction count generalizing lo with
-  | zero =>
-    intro heap hh
-    exact ⟨[],hh.1,rfl,hh.2⟩
-  | succ count ih =>
-    intro heap hh
-    obtain ⟨h1,h2,hj,⟨a,ha⟩,ht⟩:=hh
-    obtain ⟨L,hL⟩:=ih (lo+1) h2 ht
-    exact ⟨a::L,h1,h2,hj,ha,hL⟩
-
 private theorem shape_values (x n : Int) :
-    naive_C_Rules.IntArray.full_shape x n |-- EX L : List Int,naive_C_Rules.IntArray.full x n L :=
-  shape_values_rec naive_C_Rules.IntArray.elementStore.storeA n.toNat x 0 n
+    naive_C_Rules.IntArray.full_shape x n |-- EX L : List Int,naive_C_Rules.IntArray.full x n L := by
+  sep_apply (naive_C_Rules.IntArray.full_shape_to_full x n)
+  Intros values
+  Exists values
+  cancel
 
 private noncomputable def canonical_bfs_safety_wit_18 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (queue_data : (List Int)) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (v : Int) (far : Int) (e : Int) (q : Int) ,
 forall (PreH1 : ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int))  <  (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : ((0 : Int)  <  l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Int) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v  <  nv)) (PreH13 : ((0 : Int) <= far)) (PreH14 : (far  <  nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e  <  ((2 * nv) - 2))) (PreH17 : ((e ≠ (-1)) -> (((((0 : Int) <= (Znth e to_data (0 : Int))) ∧ ((Znth e to_data (0 : Int))  <  nv)) ∧ ((-1) <= (Znth e next_data (0 : Int)))) ∧ ((Znth e next_data (0 : Int))  <  ((2 * nv) - 2))))) (PreH18 : (((e ≠ (-1)) ∧ ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int))  <  (0 : Int))) -> (r  <  nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e)) ,
@@ -131,6 +123,7 @@ theorem proof_of_bfs_safety_wit_18 : SimpleC.EE.LLM_bench.Codeforces.examples_sh
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_bfs_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : ((0 : Int) <= src)) (PreH5 : (src  <  nv)) (PreH6 : (GraphPre nv edges)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) ,
@@ -274,6 +267,7 @@ theorem proof_of_bfs_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   solve | cancel | entailer!
 
 private noncomputable def canonical_bfs_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (i : Int) (q : Int) ,
 forall (PreH1 : (i  <  nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : ((0 : Int) <= src)) (PreH5 : (src  <  nv)) (PreH6 : (GraphPre nv edges)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH8 : (l = (0 : Int))) (PreH9 : (r = 1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= nv)) (PreH12 : (((@Zlength Int) (parent_data)) = nv)) (PreH13 : (((@Zlength Int) (dist_data)) = nv)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j  <  i)) -> ((Znth j parent_data (0 : Int)) = (-1)))) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j  <  i)) -> ((Znth j dist_data (0 : Int)) = (-1)))) ,
@@ -351,6 +345,7 @@ theorem proof_of_bfs_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   exact ⟨hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_bfs_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (i : Int) (q : Int) ,
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : ((0 : Int) <= src)) (PreH5 : (src  <  nv)) (PreH6 : (GraphPre nv edges)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH8 : (l = (0 : Int))) (PreH9 : (r = 1)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= nv)) (PreH12 : (((@Zlength Int) (parent_data)) = nv)) (PreH13 : (((@Zlength Int) (dist_data)) = nv)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j  <  i)) -> ((Znth j parent_data (0 : Int)) = (-1)))) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j  <  i)) -> ((Znth j dist_data (0 : Int)) = (-1)))) ,
@@ -424,6 +419,7 @@ theorem proof_of_bfs_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_bfs_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (queue_data : (List Int)) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (far : Int) (q : Int) ,
 forall (PreH1 : ((Znth (Znth (l - (0 : Int)) queue_data (0 : Int)) dist_data (0 : Int)) > (Znth far dist_data (0 : Int)))) (PreH2 : (l  <  r)) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Int) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : ((0 : Int) <= far)) (PreH12 : (far  <  nv)) (PreH13 : forall (qindex : Int), ((((0 : Int) <= qindex) ∧ (qindex  <  r)) -> (((0 : Int) <= (Znth qindex queue_data (0 : Int))) ∧ ((Znth qindex queue_data (0 : Int))  <  nv)))) (PreH14 : (BFSQueueState nv edges src l far queue_data parent_data dist_data)) ,
@@ -521,6 +517,7 @@ theorem proof_of_bfs_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hp1,hp2,hp3,hp4,hsp heap hh⟩
 
 private noncomputable def canonical_bfs_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (queue_data : (List Int)) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (far : Int) (q : Int) ,
 forall (PreH1 : ((Znth (Znth (l - (0 : Int)) queue_data (0 : Int)) dist_data (0 : Int)) <= (Znth far dist_data (0 : Int)))) (PreH2 : (l  <  r)) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : ((0 : Int) <= l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Int) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : ((0 : Int) <= far)) (PreH12 : (far  <  nv)) (PreH13 : forall (qindex : Int), ((((0 : Int) <= qindex) ∧ (qindex  <  r)) -> (((0 : Int) <= (Znth qindex queue_data (0 : Int))) ∧ ((Znth qindex queue_data (0 : Int))  <  nv)))) (PreH14 : (BFSQueueState nv edges src l far queue_data parent_data dist_data)) ,
@@ -618,6 +615,7 @@ theorem proof_of_bfs_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hp1,hp2,hp3,hp4,hsp heap hh⟩
 
 private noncomputable def canonical_bfs_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (queue_data : (List Int)) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (v : Int) (far : Int) (e : Int) (q : Int) ,
 forall (PreH1 : ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int))  <  (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : ((0 : Int)  <  l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Int) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v  <  nv)) (PreH13 : ((0 : Int) <= far)) (PreH14 : (far  <  nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e  <  ((2 * nv) - 2))) (PreH17 : ((e ≠ (-1)) -> (((((0 : Int) <= (Znth e to_data (0 : Int))) ∧ ((Znth e to_data (0 : Int))  <  nv)) ∧ ((-1) <= (Znth e next_data (0 : Int)))) ∧ ((Znth e next_data (0 : Int))  <  ((2 * nv) - 2))))) (PreH18 : (((e ≠ (-1)) ∧ ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int))  <  (0 : Int))) -> (r  <  nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e)) ,
@@ -703,6 +701,7 @@ theorem proof_of_bfs_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_bfs_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (queue_data : (List Int)) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (v : Int) (far : Int) (e : Int) (q : Int) ,
 forall (PreH1 : ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int)) >= (0 : Int))) (PreH2 : (e ≠ (-1))) (PreH3 : (1 <= nv)) (PreH4 : (nv <= 100000)) (PreH5 : (GraphPre nv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : ((0 : Int)  <  l)) (PreH8 : (l <= r)) (PreH9 : (r = ((@Zlength Int) (queue_data)))) (PreH10 : (r <= nv)) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v  <  nv)) (PreH13 : ((0 : Int) <= far)) (PreH14 : (far  <  nv)) (PreH15 : ((-1) <= e)) (PreH16 : (e  <  ((2 * nv) - 2))) (PreH17 : ((e ≠ (-1)) -> (((((0 : Int) <= (Znth e to_data (0 : Int))) ∧ ((Znth e to_data (0 : Int))  <  nv)) ∧ ((-1) <= (Znth e next_data (0 : Int)))) ∧ ((Znth e next_data (0 : Int))  <  ((2 * nv) - 2))))) (PreH18 : (((e ≠ (-1)) ∧ ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int))  <  (0 : Int))) -> (r  <  nv))) (PreH19 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e)) ,
@@ -785,6 +784,7 @@ theorem proof_of_bfs_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_bfs_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (queue_data : (List Int)) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (v : Int) (far : Int) (e : Int) (q : Int) ,
 forall (PreH1 : (e = (-1))) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (GraphPre nv edges)) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH6 : ((0 : Int)  <  l)) (PreH7 : (l <= r)) (PreH8 : (r = ((@Zlength Int) (queue_data)))) (PreH9 : (r <= nv)) (PreH10 : ((0 : Int) <= v)) (PreH11 : (v  <  nv)) (PreH12 : ((0 : Int) <= far)) (PreH13 : (far  <  nv)) (PreH14 : ((-1) <= e)) (PreH15 : (e  <  ((2 * nv) - 2))) (PreH16 : ((e ≠ (-1)) -> (((((0 : Int) <= (Znth e to_data (0 : Int))) ∧ ((Znth e to_data (0 : Int))  <  nv)) ∧ ((-1) <= (Znth e next_data (0 : Int)))) ∧ ((Znth e next_data (0 : Int))  <  ((2 * nv) - 2))))) (PreH17 : (((e ≠ (-1)) ∧ ((Znth (Znth e to_data (0 : Int)) dist_data (0 : Int))  <  (0 : Int))) -> (r  <  nv))) (PreH18 : (BFSAdjState nv edges src l far queue_data parent_data dist_data head_data to_data next_data v e)) ,
@@ -854,6 +854,7 @@ theorem proof_of_bfs_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_bfs_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (src : Int) (parent : Int) (dist : Int) (queue_data : (List Int)) (parent_data : (List Int)) (dist_data : (List Int)) (l : Int) (r : Int) (far : Int) (q : Int) ,
 forall (PreH1 : (l >= r)) (PreH2 : (1 <= nv)) (PreH3 : (nv <= 100000)) (PreH4 : (GraphPre nv edges)) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH6 : ((0 : Int) <= l)) (PreH7 : (l <= r)) (PreH8 : (r = ((@Zlength Int) (queue_data)))) (PreH9 : (r <= nv)) (PreH10 : ((0 : Int) <= far)) (PreH11 : (far  <  nv)) (PreH12 : forall (qindex : Int), ((((0 : Int) <= qindex) ∧ (qindex  <  r)) -> (((0 : Int) <= (Znth qindex queue_data (0 : Int))) ∧ ((Znth qindex queue_data (0 : Int))  <  nv)))) (PreH13 : (BFSQueueState nv edges src l far queue_data parent_data dist_data)) ,
@@ -932,6 +933,7 @@ theorem proof_of_bfs_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   exact ⟨queue_data,hp0,hp1,hp2,hp3,hp4,hsp heap hh⟩
 
 private noncomputable def canonical_solver_safety_wit_22 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (degree_data : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
@@ -1011,6 +1013,7 @@ theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_safety_wit_24 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (degree_data : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
@@ -1094,6 +1097,7 @@ theorem proof_of_solver_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (nn : Int) (k : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (__default : (Int × Int)),
@@ -1180,6 +1184,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -1254,6 +1259,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -1349,6 +1355,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (degree_data : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
@@ -1450,6 +1457,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (degree_data : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
@@ -1525,6 +1533,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (parent_data : (List Int)) (dist_data : (List Int)) ,
 forall (PreH1 : (BFSResult nv edges (0 : Int) parent_data dist_data retval_3)) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (ec = ((2 * nv) - 2))) (PreH5 : (1 <= nv)) (PreH6 : (nv <= 100000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 1000000000)) (PreH9 : (Pre nv k edges)) (PreH10 : (GraphPre nv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (DegreePrefix nv edges (nv - 1) degree_data)) ,
@@ -1622,6 +1631,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨parent_data,dist_data,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (ok : Int) (ec : Int) (p : Int) (d : Int) (retval : Int) (parent_data : (List Int)) (dist_data : (List Int)) ,
 forall (PreH1 : (BFSResult nv edges a parent_data dist_data retval)) (PreH2 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH3 : (ok = 1)) (PreH4 : (ec = ((2 * nv) - 2))) (PreH5 : (1 <= nv)) (PreH6 : (nv <= 100000)) (PreH7 : (1 <= k)) (PreH8 : (k <= 1000000000)) (PreH9 : (GraphPre nv edges)) (PreH10 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH11 : (DegreePrefix nv edges (nv - 1) degree_data)) ,
@@ -1704,6 +1714,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_8_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ok : Int) (ec : Int) (p : Int) (d : Int) ,
 forall (PreH1 : ((Znth b second_dist (0 : Int)) ≠ (2 * k))) (PreH2 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH3 : (BFSResult nv edges a second_parent second_dist b)) (PreH4 : ((0 : Int) <= a)) (PreH5 : (a  <  nv)) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b  <  nv)) (PreH8 : (ok = 1)) (PreH9 : (ec = ((2 * nv) - 2))) (PreH10 : (1 <= nv)) (PreH11 : (nv <= 100000)) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (GraphPre nv edges)) (PreH15 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH16 : (DegreePrefix nv edges (nv - 1) degree_data)) ,
@@ -1782,6 +1793,7 @@ theorem proof_of_solver_entail_wit_8_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_8_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ok : Int) (ec : Int) (p : Int) (d : Int) ,
 forall (PreH1 : ((Znth b second_dist (0 : Int)) = (2 * k))) (PreH2 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH3 : (BFSResult nv edges a second_parent second_dist b)) (PreH4 : ((0 : Int) <= a)) (PreH5 : (a  <  nv)) (PreH6 : ((0 : Int) <= b)) (PreH7 : (b  <  nv)) (PreH8 : (ok = 1)) (PreH9 : (ec = ((2 * nv) - 2))) (PreH10 : (1 <= nv)) (PreH11 : (nv <= 100000)) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (GraphPre nv edges)) (PreH15 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH16 : (DegreePrefix nv edges (nv - 1) degree_data)) ,
@@ -1860,6 +1872,7 @@ theorem proof_of_solver_entail_wit_8_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (ok : Int) (i : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (i  <  k)) (PreH2 : (ok ≠ (0 : Int))) (PreH3 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH4 : (BFSResult nv edges a second_parent second_dist b)) (PreH5 : (GraphPre nv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH8 : (ec = ((2 * nv) - 2))) (PreH9 : (1 <= nv)) (PreH10 : (nv <= 100000)) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (DiameterDecision k second_dist b ok)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= k)) (PreH16 : ((0 : Int) <= center)) (PreH17 : (center  <  nv)) (PreH18 : (AncestorAfter second_parent b i center)) ,
@@ -1940,6 +1953,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (ok : Int) (i : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (ok ≠ (0 : Int))) (PreH3 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH4 : (BFSResult nv edges a second_parent second_dist b)) (PreH5 : (GraphPre nv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH8 : (ec = ((2 * nv) - 2))) (PreH9 : (1 <= nv)) (PreH10 : (nv <= 100000)) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (DiameterDecision k second_dist b ok)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= k)) (PreH16 : ((0 : Int) <= center)) (PreH17 : (center  <  nv)) (PreH18 : (AncestorAfter second_parent b i center)) (PreH19 : (ok ≠ (0 : Int))) ,
@@ -2063,6 +2077,7 @@ theorem proof_of_solver_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨first_parent,first_dist,second_parent,second_dist,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_13_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ok : Int) (ec : Int) (center : Int) (p : Int) (d : Int) (retval : Int) (parent_data : (List Int)) (dist_data : (List Int)) ,
 forall (PreH1 : (BFSResult nv edges center parent_data dist_data retval)) (PreH2 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH3 : (BFSResult nv edges a second_parent second_dist b)) (PreH4 : (GraphPre nv edges)) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH6 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH7 : (ok = 1)) (PreH8 : (1 <= nv)) (PreH9 : (nv <= 100000)) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (ec = ((2 * nv) - 2))) (PreH13 : ((0 : Int) <= center)) (PreH14 : (center  <  nv)) (PreH15 : (AncestorAfter second_parent b k center)) (PreH16 : ((Znth b second_dist (0 : Int)) = (2 * k))) ,
@@ -2144,6 +2159,7 @@ theorem proof_of_solver_entail_wit_13_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨second_parent,second_dist,hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_13_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (ok : Int) (i : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (ok = (0 : Int))) (PreH2 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH3 : (BFSResult nv edges a second_parent second_dist b)) (PreH4 : (GraphPre nv edges)) (PreH5 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH6 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH7 : (ec = ((2 * nv) - 2))) (PreH8 : (1 <= nv)) (PreH9 : (nv <= 100000)) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (DiameterDecision k second_dist b ok)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= center)) (PreH16 : (center  <  nv)) (PreH17 : (AncestorAfter second_parent b i center)) (PreH18 : (ok = (0 : Int))) ,
@@ -2223,6 +2239,7 @@ theorem proof_of_solver_entail_wit_13_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨second_parent,second_dist,hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_14_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (v : Int) (ok : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : ((Znth v degree_data (0 : Int)) ≠ 1)) (PreH2 : ((Znth v center_dist (0 : Int)) = k)) (PreH3 : ((Znth v center_dist (0 : Int)) <= k)) (PreH4 : (v  <  nv)) (PreH5 : (ok ≠ (0 : Int))) (PreH6 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH7 : (BFSResult nv edges a second_parent second_dist b)) (PreH8 : (GraphPre nv edges)) (PreH9 : (1 <= k)) (PreH10 : (k <= 1000000000)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH13 : (ec = ((2 * nv) - 2))) (PreH14 : ((0 : Int) <= v)) (PreH15 : (v <= nv)) (PreH16 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok)) ,
@@ -2302,6 +2319,7 @@ theorem proof_of_solver_entail_wit_14_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨second_parent,second_dist,hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_14_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (v : Int) (ok : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : ((Znth v center_dist (0 : Int)) > k)) (PreH2 : (v  <  nv)) (PreH3 : (ok ≠ (0 : Int))) (PreH4 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH5 : (BFSResult nv edges a second_parent second_dist b)) (PreH6 : (GraphPre nv edges)) (PreH7 : (1 <= k)) (PreH8 : (k <= 1000000000)) (PreH9 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH10 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH11 : (ec = ((2 * nv) - 2))) (PreH12 : ((0 : Int) <= v)) (PreH13 : (v <= nv)) (PreH14 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok)) ,
@@ -2381,6 +2399,7 @@ theorem proof_of_solver_entail_wit_14_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨second_parent,second_dist,hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_14_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (v : Int) (ok : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : ((Znth v degree_data (0 : Int))  <  3)) (PreH2 : (v = center)) (PreH3 : ((Znth v center_dist (0 : Int))  <  k)) (PreH4 : ((Znth v center_dist (0 : Int)) ≠ k)) (PreH5 : ((Znth v center_dist (0 : Int)) <= k)) (PreH6 : (v  <  nv)) (PreH7 : (ok ≠ (0 : Int))) (PreH8 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH9 : (BFSResult nv edges a second_parent second_dist b)) (PreH10 : (GraphPre nv edges)) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH15 : (ec = ((2 * nv) - 2))) (PreH16 : ((0 : Int) <= v)) (PreH17 : (v <= nv)) (PreH18 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok)) ,
@@ -2460,6 +2479,7 @@ theorem proof_of_solver_entail_wit_14_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨second_parent,second_dist,hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_14_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (v : Int) (ok : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : ((Znth v degree_data (0 : Int))  <  4)) (PreH2 : (v ≠ center)) (PreH3 : (v ≠ center)) (PreH4 : ((Znth v center_dist (0 : Int))  <  k)) (PreH5 : ((Znth v center_dist (0 : Int)) ≠ k)) (PreH6 : ((Znth v center_dist (0 : Int)) <= k)) (PreH7 : (v  <  nv)) (PreH8 : (ok ≠ (0 : Int))) (PreH9 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH10 : (BFSResult nv edges a second_parent second_dist b)) (PreH11 : (GraphPre nv edges)) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH16 : (ec = ((2 * nv) - 2))) (PreH17 : ((0 : Int) <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok)) ,
@@ -2539,6 +2559,7 @@ theorem proof_of_solver_entail_wit_14_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨second_parent,second_dist,hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_14_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (v : Int) (ok : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : ((Znth v degree_data (0 : Int)) >= 4)) (PreH2 : (v ≠ center)) (PreH3 : (v ≠ center)) (PreH4 : ((Znth v center_dist (0 : Int))  <  k)) (PreH5 : ((Znth v center_dist (0 : Int)) ≠ k)) (PreH6 : ((Znth v center_dist (0 : Int)) <= k)) (PreH7 : (v  <  nv)) (PreH8 : (ok ≠ (0 : Int))) (PreH9 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH10 : (BFSResult nv edges a second_parent second_dist b)) (PreH11 : (GraphPre nv edges)) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH16 : (ec = ((2 * nv) - 2))) (PreH17 : ((0 : Int) <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok)) ,
@@ -2623,6 +2644,7 @@ theorem proof_of_solver_entail_wit_14_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨second_parent,second_dist,hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_14_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (v : Int) (ok : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (v = center)) (PreH2 : ((Znth v degree_data (0 : Int)) >= 3)) (PreH3 : (v = center)) (PreH4 : ((Znth v center_dist (0 : Int))  <  k)) (PreH5 : ((Znth v center_dist (0 : Int)) ≠ k)) (PreH6 : ((Znth v center_dist (0 : Int)) <= k)) (PreH7 : (v  <  nv)) (PreH8 : (ok ≠ (0 : Int))) (PreH9 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH10 : (BFSResult nv edges a second_parent second_dist b)) (PreH11 : (GraphPre nv edges)) (PreH12 : (1 <= k)) (PreH13 : (k <= 1000000000)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH16 : (ec = ((2 * nv) - 2))) (PreH17 : ((0 : Int) <= v)) (PreH18 : (v <= nv)) (PreH19 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok)) ,
@@ -2707,6 +2729,7 @@ theorem proof_of_solver_entail_wit_14_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨second_parent,second_dist,hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_14_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (v : Int) (ok : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : ((Znth v center_dist (0 : Int)) >= k)) (PreH2 : ((Znth v degree_data (0 : Int)) = 1)) (PreH3 : ((Znth v center_dist (0 : Int)) = k)) (PreH4 : ((Znth v center_dist (0 : Int)) <= k)) (PreH5 : (v  <  nv)) (PreH6 : (ok ≠ (0 : Int))) (PreH7 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH8 : (BFSResult nv edges a second_parent second_dist b)) (PreH9 : (GraphPre nv edges)) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH14 : (ec = ((2 * nv) - 2))) (PreH15 : ((0 : Int) <= v)) (PreH16 : (v <= nv)) (PreH17 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok)) ,
@@ -2791,6 +2814,7 @@ theorem proof_of_solver_entail_wit_14_7 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨second_parent,second_dist,hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_15_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (v : Int) (ok : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (ok = (0 : Int))) (PreH2 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH3 : (BFSResult nv edges a second_parent second_dist b)) (PreH4 : (GraphPre nv edges)) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH8 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH9 : (ec = ((2 * nv) - 2))) (PreH10 : ((0 : Int) <= v)) (PreH11 : (v <= nv)) (PreH12 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok)) ,
@@ -2861,6 +2885,7 @@ theorem proof_of_solver_entail_wit_15_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨first_parent,first_dist,second_parent,second_dist,hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_15_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (b : Int) (ec : Int) (v : Int) (ok : Int) (center : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (v >= nv)) (PreH2 : (ok ≠ (0 : Int))) (PreH3 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH4 : (BFSResult nv edges a second_parent second_dist b)) (PreH5 : (GraphPre nv edges)) (PreH6 : (1 <= k)) (PreH7 : (k <= 1000000000)) (PreH8 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH9 : (DegreePrefix nv edges (nv - 1) degree_data)) (PreH10 : (ec = ((2 * nv) - 2))) (PreH11 : ((0 : Int) <= v)) (PreH12 : (v <= nv)) (PreH13 : (SolverDecision nv k edges second_parent second_dist b center center_parent center_dist degree_data v ok)) ,
@@ -2932,6 +2957,7 @@ theorem proof_of_solver_entail_wit_15_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨first_parent,first_dist,second_parent,second_dist,hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (ptr : Int) (ptr_2 : Int) (ptr_3 : Int) (ptr_4 : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (ec : Int) (ok : Int) (center : Int) (b : Int) (a : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (GraphPre nv edges)) (PreH5 : (SolverCertificate nv k edges first_parent first_dist a second_parent second_dist b center center_parent center_dist degree_data ok)) (PreH6 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_lib.Spec  nv k edges ok)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) ,
@@ -2979,6 +3005,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact hsp heap hh
 
 private noncomputable def canonical_solver_partial_solve_wit_23_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (a : Int) (ok : Int) (ec : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (BFSResult nv edges (0 : Int) first_parent first_dist a)) (PreH2 : (ok = 1)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= nv)) (PreH5 : (nv <= 100000)) (PreH6 : (1 <= k)) (PreH7 : (k <= 1000000000)) (PreH8 : (GraphPre nv edges)) (PreH9 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH10 : (DegreePrefix nv edges (nv - 1) degree_data)) ,
@@ -3054,6 +3081,7 @@ theorem proof_of_solver_partial_solve_wit_23_pure : SimpleC.EE.LLM_bench.Codefor
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_34_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (ec : Int) (ok : Int) (center : Int) (b : Int) (a : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (GraphPre nv edges)) (PreH5 : (SolverCertificate nv k edges first_parent first_dist a second_parent second_dist b center center_parent center_dist degree_data ok)) (PreH6 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_lib.Spec  nv k edges ok)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) ,
@@ -3136,6 +3164,7 @@ theorem proof_of_solver_partial_solve_wit_34_pure : SimpleC.EE.LLM_bench.Codefor
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_35_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (ptr : Int) (to_p : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (ec : Int) (ok : Int) (center : Int) (b : Int) (a : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (GraphPre nv edges)) (PreH5 : (SolverCertificate nv k edges first_parent first_dist a second_parent second_dist b center center_parent center_dist degree_data ok)) (PreH6 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_lib.Spec  nv k edges ok)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) ,
@@ -3216,6 +3245,7 @@ theorem proof_of_solver_partial_solve_wit_35_pure : SimpleC.EE.LLM_bench.Codefor
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_36_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (ptr : Int) (ptr_2 : Int) (next_p : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (ec : Int) (ok : Int) (center : Int) (b : Int) (a : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (GraphPre nv edges)) (PreH5 : (SolverCertificate nv k edges first_parent first_dist a second_parent second_dist b center center_parent center_dist degree_data ok)) (PreH6 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_lib.Spec  nv k edges ok)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) ,
@@ -3294,6 +3324,7 @@ theorem proof_of_solver_partial_solve_wit_36_pure : SimpleC.EE.LLM_bench.Codefor
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_37_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (ptr : Int) (ptr_2 : Int) (ptr_3 : Int) (deg_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (ec : Int) (ok : Int) (center : Int) (b : Int) (a : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (GraphPre nv edges)) (PreH5 : (SolverCertificate nv k edges first_parent first_dist a second_parent second_dist b center center_parent center_dist degree_data ok)) (PreH6 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_lib.Spec  nv k edges ok)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) ,
@@ -3370,6 +3401,7 @@ theorem proof_of_solver_partial_solve_wit_37_pure : SimpleC.EE.LLM_bench.Codefor
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_38_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (ptr : Int) (ptr_2 : Int) (ptr_3 : Int) (ptr_4 : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (ec : Int) (ok : Int) (center : Int) (b : Int) (a : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (GraphPre nv edges)) (PreH5 : (SolverCertificate nv k edges first_parent first_dist a second_parent second_dist b center center_parent center_dist degree_data ok)) (PreH6 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_lib.Spec  nv k edges ok)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) ,
@@ -3442,35 +3474,10 @@ theorem proof_of_solver_partial_solve_wit_38_pure : SimpleC.EE.LLM_bench.Codefor
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
   have hp1 : (((@Zlength Int) (center_parent)) = nv) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
-  have hresult :
-    ((( &( "nn" ) )) # Int |-> (nv))
-  ** ((( &( "eu" ) )) # Ptr |-> (eu))
-  ** ((( &( "ev" ) )) # Ptr |-> (ev))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "ec" ) )) # Int |-> (ec))
-  ** ((( &( "ok" ) )) # Int |-> (ok))
-  ** ((( &( "center" ) )) # Int |-> (center))
-  ** ((( &( "b" ) )) # Int |-> (b))
-  ** ((( &( "a" ) )) # Int |-> (a))
-  ** (naive_C_Rules.IntArray.full eu (nv - 1) eu_data)
-  ** (naive_C_Rules.IntArray.full ev (nv - 1) ev_data)
-  ** ((( &( "n" ) )) # Int |-> (nv))
-  ** ((( &( "head" ) )) # Ptr |-> (ptr))
-  ** ((( &( "to" ) )) # Ptr |-> (ptr_2))
-  ** ((( &( "nxt" ) )) # Ptr |-> (ptr_3))
-  ** ((( &( "deg" ) )) # Ptr |-> (ptr_4))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** (naive_C_Rules.IntArray.full p nv center_parent)
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** (naive_C_Rules.IntArray.full d nv center_dist)
-    |-- “ ((0 : Int) <= nv) ” &&
-  “ (((@Zlength Int) (center_parent)) = nv) ” := by
-    intro heap hh
-    exact ⟨hp0,hp1⟩
-  apply naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ hresult
-  solve | cancel | entailer!
+  split_pures <;> dump_pre_spatial <;> assumption
 
 private noncomputable def canonical_solver_partial_solve_wit_39_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (k : Int) (eu : Int) (ev : Int) (first_parent : (List Int)) (first_dist : (List Int)) (second_parent : (List Int)) (second_dist : (List Int)) (center_parent : (List Int)) (center_dist : (List Int)) (ptr : Int) (ptr_2 : Int) (ptr_3 : Int) (ptr_4 : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (degree_data : (List Int)) (ec : Int) (ok : Int) (center : Int) (b : Int) (a : Int) (p : Int) (d : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (GraphPre nv edges)) (PreH5 : (SolverCertificate nv k edges first_parent first_dist a second_parent second_dist b center center_parent center_dist degree_data ok)) (PreH6 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_lib.Spec  nv k edges ok)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) ,
@@ -3541,31 +3548,41 @@ theorem proof_of_solver_partial_solve_wit_39_pure : SimpleC.EE.LLM_bench.Codefor
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
   have hp1 : (((@Zlength Int) (center_dist)) = nv) := by
     first | assumption | rfl | omega | (simp only[Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN,Int.sub_zero] <;> first | assumption | rfl | omega)
-  have hresult :
-    ((( &( "nn" ) )) # Int |-> (nv))
-  ** ((( &( "eu" ) )) # Ptr |-> (eu))
-  ** ((( &( "ev" ) )) # Ptr |-> (ev))
-  ** ((( &( "k" ) )) # Int64 |-> (k))
-  ** ((( &( "ec" ) )) # Int |-> (ec))
-  ** ((( &( "ok" ) )) # Int |-> (ok))
-  ** ((( &( "center" ) )) # Int |-> (center))
-  ** ((( &( "b" ) )) # Int |-> (b))
-  ** ((( &( "a" ) )) # Int |-> (a))
-  ** (naive_C_Rules.IntArray.full eu (nv - 1) eu_data)
-  ** (naive_C_Rules.IntArray.full ev (nv - 1) ev_data)
-  ** ((( &( "n" ) )) # Int |-> (nv))
-  ** ((( &( "head" ) )) # Ptr |-> (ptr))
-  ** ((( &( "to" ) )) # Ptr |-> (ptr_2))
-  ** ((( &( "nxt" ) )) # Ptr |-> (ptr_3))
-  ** ((( &( "deg" ) )) # Ptr |-> (ptr_4))
-  ** ((( &( "p" ) )) # Ptr |-> (p))
-  ** ((( &( "d" ) )) # Ptr |-> (d))
-  ** (naive_C_Rules.IntArray.full d nv center_dist)
-    |-- “ ((0 : Int) <= nv) ” &&
-  “ (((@Zlength Int) (center_dist)) = nv) ” := by
-    intro heap hh
-    exact ⟨hp0,hp1⟩
-  apply naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ hresult
-  solve | cancel | entailer!
+  split_pures <;> dump_pre_spatial <;> assumption
+
+theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_52 := by
+  intro nv edges eu_data ev_data k eu ev first_parent first_dist second_parent second_dist center_parent center_dist head_p to_p next_p deg_p head_data to_data next_data degree_data a b ec v ok center p d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  have hn := PreH8.1.1
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_54 := by
+  intro nv edges eu_data ev_data k eu ev first_parent first_dist second_parent second_dist center_parent center_dist head_p to_p next_p deg_p head_data to_data next_data degree_data a b ec v ok center p d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  have hn := PreH6.1.1
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+theorem proof_of_solver_safety_wit_56 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_56 := by
+  intro nv edges eu_data ev_data k eu ev first_parent first_dist second_parent second_dist center_parent center_dist head_p to_p next_p deg_p head_data to_data next_data degree_data a b ec v ok center p d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  have hn := PreH10.1.1
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_58 := by
+  intro nv edges eu_data ev_data k eu ev first_parent first_dist second_parent second_dist center_parent center_dist head_p to_p next_p deg_p head_data to_data next_data degree_data a b ec v ok center p d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  have hn := PreH11.1.1
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+theorem proof_of_solver_safety_wit_60 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_60 := by
+  intro nv edges eu_data ev_data k eu ev first_parent first_dist second_parent second_dist center_parent center_dist head_p to_p next_p deg_p head_data to_data next_data degree_data a b ec v ok center p d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  have hn := PreH11.1.1
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+theorem proof_of_solver_safety_wit_62 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_62 := by
+  intro nv edges eu_data ev_data k eu ev first_parent first_dist second_parent second_dist center_parent center_dist head_p to_p next_p deg_p head_data to_data next_data degree_data a b ec v ok center p d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  have hn := PreH11.1.1
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+theorem proof_of_solver_safety_wit_64 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_goal.solver_safety_wit_64 := by
+  intro nv edges eu_data ev_data k eu ev first_parent first_dist second_parent second_dist center_parent center_dist head_p to_p next_p deg_p head_data to_data next_data degree_data a b ec v ok center p d PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  have hn := PreH9.1.1
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P057_1067B_multihedgehog_proof_manual

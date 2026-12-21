@@ -19,12 +19,12 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_a
 
 /* QCP_INSERT_BEGIN:shard09-P047-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P047-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (Z::abs : Z -> Z)
       (GcdValue : Z -> Z -> Z)
       (OutputPrefix : list Z -> list Z -> Z -> Prop)

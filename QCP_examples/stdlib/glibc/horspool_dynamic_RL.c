@@ -24,8 +24,8 @@
 #include "verification_list.h"
 /*@ Import Coq Require Import SimpleC.EE.stdlib.glibc.horspool_dynamic_lib */
 /*@ Import Coq Local Open Scope monad */
-/*@ Extern Coq (program :: * => * => *) (unit :: *) */
-/*@ Extern Coq
+/*@ Extern (program :: * => * => *) (unit :: *) */
+/*@ Extern
  (safeExec : {Sigma} {A} -> (Sigma -> Prop) -> program Sigma A -> (A -> Sigma -> Prop) -> Prop)
  (return : {Sigma} {A} -> A -> program Sigma A)
  (ATrue : {A} -> A -> Prop)
@@ -34,7 +34,7 @@
 */
 /*@ Printing Coq Name program := MonadErr.M */
 /*@ Printing Strategy Name program := MonadErr.M */
-/*@ Extern Coq
+/*@ Extern
  (UCharArray::full : Z -> Z -> list Z -> Assertion)
  (UCharArray::seg : Z -> Z -> Z -> list Z -> Assertion)
  (UCharArray::undef_full : Z -> Z -> Assertion)

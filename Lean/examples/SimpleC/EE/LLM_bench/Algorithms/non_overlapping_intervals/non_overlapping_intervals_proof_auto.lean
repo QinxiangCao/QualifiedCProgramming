@@ -1,160 +1,164 @@
 import SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal
+import SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_proof_manual
 
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_proof_auto
 
-theorem proof_of_swap_intervals_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.non_overlapping_intervals_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_swap_intervals_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_intervals_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_2 := by
+theorem proof_of_swap_intervals_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_intervals_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_3 := by
+theorem proof_of_swap_intervals_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_intervals_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_4 := by
+theorem proof_of_swap_intervals_partial_solve_wit_4 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_intervals_partial_solve_wit_5 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_5 := by
+theorem proof_of_swap_intervals_partial_solve_wit_5 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_intervals_partial_solve_wit_6 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_6 := by
+theorem proof_of_swap_intervals_partial_solve_wit_6 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_intervals_partial_solve_wit_7 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_7 := by
+theorem proof_of_swap_intervals_partial_solve_wit_7 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_swap_intervals_partial_solve_wit_8 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_8 := by
+theorem proof_of_swap_intervals_partial_solve_wit_8 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.swap_intervals_partial_solve_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_1 := by
+theorem proof_of_partition_intervals_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_2 := by
+theorem proof_of_partition_intervals_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_3 := by
+theorem proof_of_partition_intervals_safety_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_4 := by
+theorem proof_of_partition_intervals_safety_wit_4 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_5 := by
+theorem proof_of_partition_intervals_safety_wit_5 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_6 := by
+theorem proof_of_partition_intervals_safety_wit_6 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_7 := by
+theorem proof_of_partition_intervals_safety_wit_7 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_8 := by
+theorem proof_of_partition_intervals_safety_wit_8 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_9 := by
+theorem proof_of_partition_intervals_safety_wit_9 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_9 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_10 := by
+theorem proof_of_partition_intervals_safety_wit_10 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_10 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+export SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_proof_manual (proof_of_partition_intervals_safety_wit_11)
+
+theorem proof_of_partition_intervals_safety_wit_12 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_12 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_partition_intervals_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_11 := by
+theorem proof_of_partition_intervals_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_safety_wit_12 := by
+theorem proof_of_partition_intervals_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_1 := by
+theorem proof_of_partition_intervals_partial_solve_wit_4 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_2 := by
+theorem proof_of_quicksort_intervals_range_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_3 := by
+theorem proof_of_quicksort_intervals_range_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_partition_intervals_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.partition_intervals_partial_solve_wit_4 := by
+theorem proof_of_quicksort_intervals_range_safety_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_range_safety_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_safety_wit_1 := by
+theorem proof_of_quicksort_intervals_range_safety_wit_4 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_range_safety_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_safety_wit_2 := by
+theorem proof_of_quicksort_intervals_range_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_range_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_safety_wit_3 := by
+theorem proof_of_quicksort_intervals_range_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_range_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_safety_wit_4 := by
+theorem proof_of_quicksort_intervals_range_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_range_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_1 := by
+theorem proof_of_quicksort_intervals_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_range_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_2 := by
+theorem proof_of_quicksort_intervals_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_range_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_range_partial_solve_wit_3 := by
+theorem proof_of_quicksort_intervals_safety_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_safety_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_safety_wit_1 := by
+theorem proof_of_quicksort_intervals_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_safety_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_safety_wit_2 := by
+theorem proof_of_eraseOverlapIntervals_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_safety_wit_3 := by
+theorem proof_of_eraseOverlapIntervals_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_quicksort_intervals_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.quicksort_intervals_partial_solve_wit_1 := by
+theorem proof_of_eraseOverlapIntervals_safety_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_1 := by
+theorem proof_of_eraseOverlapIntervals_safety_wit_4 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_2 := by
+theorem proof_of_eraseOverlapIntervals_safety_wit_5 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_3 := by
+theorem proof_of_eraseOverlapIntervals_safety_wit_6 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_4 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_4 := by
+theorem proof_of_eraseOverlapIntervals_safety_wit_7 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_5 := by
+theorem proof_of_eraseOverlapIntervals_safety_wit_8 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_6 := by
+theorem proof_of_eraseOverlapIntervals_safety_wit_9 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_9 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_7 := by
+export SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_proof_manual (proof_of_eraseOverlapIntervals_safety_wit_10)
+
+theorem proof_of_eraseOverlapIntervals_safety_wit_11 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_11 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+export SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_proof_manual (proof_of_eraseOverlapIntervals_safety_wit_12)
+
+theorem proof_of_eraseOverlapIntervals_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_8 := by
+theorem proof_of_eraseOverlapIntervals_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_9 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_9 := by
+theorem proof_of_eraseOverlapIntervals_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_eraseOverlapIntervals_safety_wit_10 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_10 := by
-  sorry
-
-theorem proof_of_eraseOverlapIntervals_safety_wit_11 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_11 := by
-  sorry
-
-theorem proof_of_eraseOverlapIntervals_safety_wit_12 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_safety_wit_12 := by
-  sorry
-
-theorem proof_of_eraseOverlapIntervals_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_1 := by
-  sorry
-
-theorem proof_of_eraseOverlapIntervals_partial_solve_wit_2 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_2 := by
-  sorry
-
-theorem proof_of_eraseOverlapIntervals_partial_solve_wit_3 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_3 := by
-  sorry
-
-theorem proof_of_eraseOverlapIntervals_partial_solve_wit_4 : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_4 := by
+theorem proof_of_eraseOverlapIntervals_partial_solve_wit_4 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_intervals_goal.eraseOverlapIntervals_partial_solve_wit_4 (programVariables := programVariables) := by
   sorry
 
 

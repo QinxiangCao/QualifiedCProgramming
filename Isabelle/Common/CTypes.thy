@@ -13,12 +13,15 @@ text \<open>
 
 datatype (plugins del: "quickcheck") Signedness = Signed | Unsigned
 
-datatype (plugins del: "quickcheck") IntSize = I8 | I16 | I32 | I64
+datatype (plugins del: "quickcheck") IntSize = I8 | I16 | I32 | I64 | I128
 
 datatype (plugins del: "quickcheck") CBasicType =
     CT_void
   | CT_bool
   | CT_int Signedness IntSize
+  | CT_float
+  | CT_double
+  | CT_long_double
 
 fun Signedness_eqdec :: "Signedness \<Rightarrow> Signedness \<Rightarrow> bool" where
   "Signedness_eqdec Signed Signed = True"
@@ -34,6 +37,7 @@ fun IntSize_eqdec :: "IntSize \<Rightarrow> IntSize \<Rightarrow> bool" where
 | "IntSize_eqdec I16 I16 = True"
 | "IntSize_eqdec I32 I32 = True"
 | "IntSize_eqdec I64 I64 = True"
+| "IntSize_eqdec I128 I128 = True"
 | "IntSize_eqdec _ _ = False"
 
 lemma IntSize_eqdec_eq [simp]:
@@ -43,6 +47,9 @@ lemma IntSize_eqdec_eq [simp]:
 fun CBasicType_eqdec :: "CBasicType \<Rightarrow> CBasicType \<Rightarrow> bool" where
   "CBasicType_eqdec CT_void CT_void = True"
 | "CBasicType_eqdec CT_bool CT_bool = True"
+| "CBasicType_eqdec CT_float CT_float = True"
+| "CBasicType_eqdec CT_double CT_double = True"
+| "CBasicType_eqdec CT_long_double CT_long_double = True"
 | "CBasicType_eqdec (CT_int s1 i1) (CT_int s2 i2) =
     (Signedness_eqdec s1 s2 \<and> IntSize_eqdec i1 i2)"
 | "CBasicType_eqdec _ _ = False"
@@ -72,6 +79,7 @@ fun eqb :: "IntSize \<Rightarrow> IntSize \<Rightarrow> bool" where
 | "eqb I16 I16 = True"
 | "eqb I32 I32 = True"
 | "eqb I64 I64 = True"
+| "eqb I128 I128 = True"
 | "eqb _ _ = False"
 
 lemma eqb_eq [simp]: "eqb x y \<longleftrightarrow> x = y"
@@ -85,6 +93,9 @@ begin
 fun eqb :: "CBasicType \<Rightarrow> CBasicType \<Rightarrow> bool" where
   "eqb CT_void CT_void = True"
 | "eqb CT_bool CT_bool = True"
+| "eqb CT_float CT_float = True"
+| "eqb CT_double CT_double = True"
+| "eqb CT_long_double CT_long_double = True"
 | "eqb (CT_int s1 i1) (CT_int s2 i2) =
     (Signedness.eqb s1 s2 \<and> IntSize.eqb i1 i2)"
 | "eqb _ _ = False"
@@ -99,6 +110,7 @@ fun int_width :: "IntSize \<Rightarrow> nat" where
 | "int_width I16 = 16"
 | "int_width I32 = 32"
 | "int_width I64 = 64"
+| "int_width I128 = 128"
 
 definition int_width_Z :: "IntSize \<Rightarrow> int" where
   "int_width_Z i = int (int_width i)"
@@ -108,6 +120,7 @@ fun int_size_bytes :: "IntSize \<Rightarrow> nat" where
 | "int_size_bytes I16 = 2"
 | "int_size_bytes I32 = 4"
 | "int_size_bytes I64 = 8"
+| "int_size_bytes I128 = 16"
 
 fun max_int :: "Signedness \<Rightarrow> IntSize \<Rightarrow> int" where
   "max_int Signed I8 = 2 ^ 7 - 1"
@@ -118,12 +131,15 @@ fun max_int :: "Signedness \<Rightarrow> IntSize \<Rightarrow> int" where
 | "max_int Unsigned I32 = 2 ^ 32 - 1"
 | "max_int Signed I64 = 2 ^ 63 - 1"
 | "max_int Unsigned I64 = 2 ^ 64 - 1"
+| "max_int Signed I128 = 2 ^ 127 - 1"
+| "max_int Unsigned I128 = 2 ^ 128 - 1"
 
 fun min_int :: "Signedness \<Rightarrow> IntSize \<Rightarrow> int" where
   "min_int Signed I8 = - (2 ^ 7)"
 | "min_int Signed I16 = - (2 ^ 15)"
 | "min_int Signed I32 = - (2 ^ 31)"
 | "min_int Signed I64 = - (2 ^ 63)"
+| "min_int Signed I128 = - (2 ^ 127)"
 | "min_int Unsigned _ = 0"
 
 end

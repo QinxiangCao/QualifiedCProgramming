@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -23,80 +25,49 @@ set_option maxErrors 1000
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
-private theorem rec_append (base lo mid hi:Int) (xs ys:List Road) (hlen:Zlength xs=mid-lo):
-    naive_C_Rules.logic_equiv (naive_C_Rules.store_array_rec store_road_edge base lo hi (xs++ys))
-      (naive_C_Rules.store_array_rec store_road_edge base lo mid xs ** naive_C_Rules.store_array_rec store_road_edge base mid hi ys):=by
-  induction xs generalizing lo with
-  | nil=>
-    have he:mid=lo:=by change 0=mid-lo at hlen;omega
-    subst mid
-    change naive_C_Rules.logic_equiv (naive_C_Rules.store_array_rec store_road_edge base lo hi ys)
-      ((“lo=lo” && “([]:List Road)=[]” && emp) ** naive_C_Rules.store_array_rec store_road_edge base lo hi ys)
-    constructor <;> entailer!
-  | cons x xs ih=>
-    have hl:Zlength xs=mid-(lo+1):=by simp only[Zlength_cons] at hlen;omega
-    change naive_C_Rules.logic_equiv
-      (store_road_edge base lo x ** naive_C_Rules.store_array_rec store_road_edge base (lo+1) hi (xs++ys))
-      ((store_road_edge base lo x ** naive_C_Rules.store_array_rec store_road_edge base (lo+1) mid xs) **
-        naive_C_Rules.store_array_rec store_road_edge base mid hi ys)
-    constructor
-    · change (store_road_edge base lo x ** naive_C_Rules.store_array_rec store_road_edge base (lo+1) hi (xs++ys)) |--
-        ((store_road_edge base lo x ** naive_C_Rules.store_array_rec store_road_edge base (lo+1) mid xs) ** naive_C_Rules.store_array_rec store_road_edge base mid hi ys)
-      have hh:=ih (lo+1) hl
-      sep_apply hh.1
-      cancel
-    · have hh:=ih (lo+1) hl
-      sep_apply hh.2
-      cancel
+section
+
 private theorem segment_snoc (base n:Int) (xs:List Road) (x:Road) (hlen:Zlength xs=n):
     EdgeArray.full base n xs ** store_road_edge base n x |-- EdgeArray.full base (n+1) (xs++[x]):=by
-  have hone:store_road_edge base n x |-- naive_C_Rules.store_array_rec store_road_edge base n (n+1) [x]:=by
-    change store_road_edge base n x |-- store_road_edge base n x ** (“n+1=n+1” && “([]:List Road)=[]” && emp)
-    entailer!
-  unfold EdgeArray.full SimpleC.SL.SeparationLogic.AggregateRules.store_array SimpleC.SL.CommonAssertion.DerivedPredSig.store_array
-  sep_apply hone
-  sep_apply (rec_append base 0 n (n+1) xs [x] (by simpa only[Int.sub_zero] using hlen)).2
-  cancel
+  exact SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_append
+    naive_C_Rules.toSeparationLogicSig (store_road_edge base) 0 n xs x
 
 private theorem undef_road_edge_shift (base k i:Int):
-    undef_road_edge (base+k*sizeof(struct "anonymous struct 1")) (i-k)=undef_road_edge base i:=by
+    undef_road_edge (base+k*sizeof("Edge")) (i-k)=undef_road_edge base i:=by
   unfold undef_road_edge
-  have he:base+k*sizeof(struct "anonymous struct 1")+(i-k)*sizeof(struct "anonymous struct 1")=
-      base+i*sizeof(struct "anonymous struct 1"):=by ring
-  rw[he]
-private theorem undef_rec_rebase (base k lo hi:Int) (count:Nat):
-    naive_C_Rules.logic_equiv (naive_C_Rules.store_undef_array_rec undef_road_edge base lo hi count)
-      (naive_C_Rules.store_undef_array_rec undef_road_edge (base+k*sizeof(struct "anonymous struct 1")) (lo-k) (hi-k) count):=by
-  induction count generalizing lo with
-  | zero=>
-    constructor <;> intro st hh
-    · exact ⟨by change lo-k=hi-k;have he:lo=hi:=hh.1;omega,hh.2⟩
-    · exact ⟨by change lo=hi;have he:lo-k=hi-k:=hh.1;omega,hh.2⟩
-  | succ count ih=>
-    change naive_C_Rules.logic_equiv
-      (undef_road_edge base lo ** naive_C_Rules.store_undef_array_rec undef_road_edge base (lo+1) hi count)
-      (undef_road_edge (base+k*sizeof(struct "anonymous struct 1")) (lo-k) **
-        naive_C_Rules.store_undef_array_rec undef_road_edge (base+k*sizeof(struct "anonymous struct 1")) (lo-k+1) (hi-k) count)
-    rw[undef_road_edge_shift,show lo-k+1=(lo+1)-k from by omega]
-    exact ⟨naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (fun _ hh=>hh) (ih (lo+1)).1,
-      naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (fun _ hh=>hh) (ih (lo+1)).2⟩
+  have he:base+k*sizeof("Edge")+(i-k)*sizeof("Edge")=
+      base+i*sizeof("Edge"):=by ring
+  exact congrArg (fun p : Int =>
+    ((&((p # "Edge") ->ₛ "u")) # Int |->_) **
+    ((&((p # "Edge") ->ₛ "v")) # Int |->_) **
+    ((&((p # "Edge") ->ₛ "w")) # Int64 |->_)) he
 private theorem undef_full_head (base n:Int) (hn:0 < n):EdgeArray.undef_full base n |--
-    undef_road_edge base 0 ** EdgeArray.undef_full (base+sizeof(struct "anonymous struct 1")) (n-1):=by
-  unfold EdgeArray.undef_full SimpleC.SL.SeparationLogic.AggregateRules.store_undef_array SimpleC.SL.CommonAssertion.DerivedPredSig.store_undef_array
-  have he:n.toNat=(n-1).toNat+1:=by omega
-  conv_lhs=>rw[he]
-  change undef_road_edge base 0 ** naive_C_Rules.store_undef_array_rec undef_road_edge base 1 n (n-1).toNat |-- _
-  have hh:= (undef_rec_rebase base 1 1 n (n-1).toNat).1
-  simp only[Int.one_mul,Int.sub_self] at hh
-  exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (fun _ hh=>hh) hh
+    undef_road_edge base 0 ** EdgeArray.undef_full (base+sizeof("Edge")) (n-1):=by
+  have hs : EdgeArray.undef_full base n |-- undef_road_edge base 0 **
+      indexed_undef_seg naive_C_Rules.toSeparationLogicSig (undef_road_edge base) 1 n (n-1).toNat :=
+    (SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_undef_full_unfold
+      naive_C_Rules.toSeparationLogicSig (undef_road_edge base) n hn).1
+  have ht : indexed_undef_seg naive_C_Rules.toSeparationLogicSig (undef_road_edge base) 1 n (n-1).toNat
+      |-- indexed_undef_seg naive_C_Rules.toSeparationLogicSig (undef_road_edge (base + 1*sizeof("Edge")))
+        (1-1) (n-1) (n-1).toNat :=
+    SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_undef_seg_reindex
+      naive_C_Rules.toSeparationLogicSig (undef_road_edge base)
+      (undef_road_edge (base + 1*sizeof("Edge"))) 1 1 n (n-1).toNat
+      (fun i => (undef_road_edge_shift base 1 i).symm)
+  simp only [Int.one_mul, Int.sub_self] at ht
+  sep_apply hs
+  sep_apply ht
+  cancel
 private theorem segment_empty (base:Int):naive_C_Rules.logic_equiv (EdgeArray.full base 0 []) emp:=by
   constructor <;> intro st hh
-  · exact hh.2.2
-  · exact ⟨rfl,rfl,hh⟩
+  · exact hh.2
+  · exact ⟨rfl,hh⟩
 private theorem undef_road_edge_empty (base:Int):naive_C_Rules.logic_equiv (EdgeArray.undef_full base 0) emp:=by
   constructor <;> intro st hh
   · exact hh.2
   · exact ⟨rfl,hh⟩
+
+end
 
 private theorem road_bounds (n k : Int) (roads : List Road) (i : Int) (d : Road)
     (hp : Pre n k roads) (hi : 0  ≤  i ∧ i  <  Zlength roads) :
@@ -148,24 +119,29 @@ private theorem identity_snoc (xs : List Int) (hi : ∀ j,0  ≤  j ∧ j  <  Zl
   · have he : j=Zlength xs := by omega
     rw[he,app_Znth2 0 xs [Zlength xs] (Zlength xs) (le_refl _),Int.sub_self,Znth0_cons]
 
+section
+
 private theorem edge_access (base m i : Int) (roads : List Road) (d : Road) (hi : 0  ≤  i ∧ i  <  m) :
     EdgeArray.full base m roads |-- EdgeArray.missing_i base i 0 m roads ** store_road_edge base i (Znth i roads d) := by
   unfold EdgeArray.full EdgeArray.missing_i
-  sep_apply (naive_C_Rules.store_array_split_to_missing_i Road store_road_edge base i m roads d hi)
+  sep_apply (naive_C_Rules.store_array_split_to_missing_i Road (store_road_edge base) i m roads d hi)
   cancel
 
 private theorem edge_merge (base m i : Int) (roads : List Road) (d : Road) (hi : 0  ≤  i ∧ i  <  m) :
     EdgeArray.missing_i base i 0 m roads ** store_road_edge base i (Znth i roads d) |-- EdgeArray.full base m roads := by
   unfold EdgeArray.full EdgeArray.missing_i
-  sep_apply (naive_C_Rules.store_array_missing_i_merge_to_array Road store_road_edge base i m (Znth i roads d) roads hi)
+  sep_apply (naive_C_Rules.store_array_missing_i_merge_to_array Road (store_road_edge base) i m (Znth i roads d) roads hi)
   rw[replace_Znth_Znth]
   cancel
 
+
+end
 
 theorem proof_of_cmp_edge_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.cmp_edge_entail_wit_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.cmp_edge_entail_wit_1
   left
   intro left right x y
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   try have hpn:=hp.1
   try have hpk:=hp.2.1
@@ -173,13 +149,13 @@ theorem proof_of_cmp_edge_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.example
   have hsp:
     (EdgeArray.full x 1 (left :: (@List.nil ((Int × Int) × Int))))
   ** (EdgeArray.full y 1 (right :: (@List.nil ((Int × Int) × Int))))
-    |-- ((&((x # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 (left)) - 1)))
-  ** ((&((x # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 (left)) - 1)))
-  ** ((&((x # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (left))))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 (right)) - 1)))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 (right)) - 1)))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (right)))) := by
-    simp only[EdgeArray.full,SimpleC.SL.SeparationLogic.AggregateRules.store_array,DerivedPredSig.store_array,SimpleC.SL.SeparationLogic.AggregateRules.store_array_rec,DerivedPredSig.store_array_rec,store_road_edge,ztriple_1,ztriple_2,ztriple_3,Int.zero_mul,Int.add_zero]
+    |-- ((&((x # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 (left)) - 1)))
+  ** ((&((x # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 (left)) - 1)))
+  ** ((&((x # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (left))))
+  ** ((&((y # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 (right)) - 1)))
+  ** ((&((y # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 (right)) - 1)))
+  ** ((&((y # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (right)))) := by
+    simp only[EdgeArray.full,SimpleC.SL.SeparationLogic.AggregateRules.store_array,DerivedPredSig.store_array,DerivedPredSig.indexed_full,SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_unfold,SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_empty,store_road_edge,ztriple_1,ztriple_2,ztriple_3,Int.zero_mul,Int.add_zero]
     entailer!
   exact hsp heap hh
 
@@ -187,21 +163,22 @@ theorem proof_of_cmp_edge_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.cmp_edge_return_wit_1
   left
   intro left right x y H1 H2
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hcmp:RoadCompareResult left right 0:=by dsimp only[RoadCompareResult,ztriple_3] at *;omega
   try have hpn:=hp.1
   try have hpk:=hp.2.1
   try have hpm:=hp.2.2.1
   have hsp:
-    ((&((x # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 (left)) - 1)))
-  ** ((&((x # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 (left)) - 1)))
-  ** ((&((x # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (left))))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 (right)) - 1)))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 (right)) - 1)))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (right))))
+    ((&((x # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 (left)) - 1)))
+  ** ((&((x # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 (left)) - 1)))
+  ** ((&((x # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (left))))
+  ** ((&((y # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 (right)) - 1)))
+  ** ((&((y # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 (right)) - 1)))
+  ** ((&((y # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (right))))
     |-- (EdgeArray.full x 1 (left :: (@List.nil ((Int × Int) × Int))))
   ** (EdgeArray.full y 1 (right :: (@List.nil ((Int × Int) × Int)))) := by
-    simp only[EdgeArray.full,SimpleC.SL.SeparationLogic.AggregateRules.store_array,DerivedPredSig.store_array,SimpleC.SL.SeparationLogic.AggregateRules.store_array_rec,DerivedPredSig.store_array_rec,store_road_edge,ztriple_1,ztriple_2,ztriple_3,Int.zero_mul,Int.add_zero]
+    simp only[EdgeArray.full,SimpleC.SL.SeparationLogic.AggregateRules.store_array,DerivedPredSig.store_array,DerivedPredSig.indexed_full,SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_unfold,SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_empty,store_road_edge,ztriple_1,ztriple_2,ztriple_3,Int.zero_mul,Int.add_zero]
     entailer!
   have hp0 : (RoadCompareResult left right ((0 : Int) - (0 : Int))) := by
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
@@ -211,21 +188,22 @@ theorem proof_of_cmp_edge_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.cmp_edge_return_wit_2
   left
   intro left right x y H1 H2
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hcmp:RoadCompareResult left right (-1):=by dsimp only[RoadCompareResult,ztriple_3] at *;omega
   try have hpn:=hp.1
   try have hpk:=hp.2.1
   try have hpm:=hp.2.2.1
   have hsp:
-    ((&((x # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 (left)) - 1)))
-  ** ((&((x # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 (left)) - 1)))
-  ** ((&((x # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (left))))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 (right)) - 1)))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 (right)) - 1)))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (right))))
+    ((&((x # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 (left)) - 1)))
+  ** ((&((x # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 (left)) - 1)))
+  ** ((&((x # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (left))))
+  ** ((&((y # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 (right)) - 1)))
+  ** ((&((y # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 (right)) - 1)))
+  ** ((&((y # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (right))))
     |-- (EdgeArray.full x 1 (left :: (@List.nil ((Int × Int) × Int))))
   ** (EdgeArray.full y 1 (right :: (@List.nil ((Int × Int) × Int)))) := by
-    simp only[EdgeArray.full,SimpleC.SL.SeparationLogic.AggregateRules.store_array,DerivedPredSig.store_array,SimpleC.SL.SeparationLogic.AggregateRules.store_array_rec,DerivedPredSig.store_array_rec,store_road_edge,ztriple_1,ztriple_2,ztriple_3,Int.zero_mul,Int.add_zero]
+    simp only[EdgeArray.full,SimpleC.SL.SeparationLogic.AggregateRules.store_array,DerivedPredSig.store_array,DerivedPredSig.indexed_full,SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_unfold,SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_empty,store_road_edge,ztriple_1,ztriple_2,ztriple_3,Int.zero_mul,Int.add_zero]
     entailer!
   have hp0 : (RoadCompareResult left right ((0 : Int) - 1)) := by
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
@@ -235,21 +213,22 @@ theorem proof_of_cmp_edge_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.cmp_edge_return_wit_3
   left
   intro left right x y H1 H2
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hcmp:RoadCompareResult left right 1:=by dsimp only[RoadCompareResult,ztriple_3] at *;omega
   try have hpn:=hp.1
   try have hpk:=hp.2.1
   try have hpm:=hp.2.2.1
   have hsp:
-    ((&((x # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 (left)) - 1)))
-  ** ((&((x # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 (left)) - 1)))
-  ** ((&((x # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (left))))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 (right)) - 1)))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 (right)) - 1)))
-  ** ((&((y # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (right))))
+    ((&((x # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 (left)) - 1)))
+  ** ((&((x # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 (left)) - 1)))
+  ** ((&((x # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (left))))
+  ** ((&((y # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 (right)) - 1)))
+  ** ((&((y # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 (right)) - 1)))
+  ** ((&((y # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 (right))))
     |-- (EdgeArray.full x 1 (left :: (@List.nil ((Int × Int) × Int))))
   ** (EdgeArray.full y 1 (right :: (@List.nil ((Int × Int) × Int)))) := by
-    simp only[EdgeArray.full,SimpleC.SL.SeparationLogic.AggregateRules.store_array,DerivedPredSig.store_array,SimpleC.SL.SeparationLogic.AggregateRules.store_array_rec,DerivedPredSig.store_array_rec,store_road_edge,ztriple_1,ztriple_2,ztriple_3,Int.zero_mul,Int.add_zero]
+    simp only[EdgeArray.full,SimpleC.SL.SeparationLogic.AggregateRules.store_array,DerivedPredSig.store_array,DerivedPredSig.indexed_full,SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_unfold,SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_empty,store_road_edge,ztriple_1,ztriple_2,ztriple_3,Int.zero_mul,Int.add_zero]
     entailer!
   have hp0 : (RoadCompareResult left right (1 - (0 : Int))) := by
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
@@ -404,6 +383,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_1
   right
   intro roads n m k input retval __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hc:ClosestRoadPrefix k roads 0 (Z.shiftl 1 62):=Or.inl ⟨rfl,by decide⟩
   try have hpn:=hp.1
@@ -414,7 +394,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   ** (EdgeArray.full input m roads)
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.full retval (0 : Int) ((@sublist ((Int × Int) × Int)) ((0 : Int)) ((0 : Int)) (roads)))
-  ** (EdgeArray.undef_full (retval + ((0 : Int) * sizeof(struct "anonymous struct 1"))) (m - (0 : Int))) := by
+  ** (EdgeArray.undef_full (retval + ((0 : Int) * sizeof("Edge"))) (m - (0 : Int))) := by
     rw[Zsublist_nil roads 0 0 (by omega)]
     simp only[Int.zero_mul,Int.add_zero,Int.sub_zero]
     have he:EdgeArray.full retval 0 []=emp:=by
@@ -430,6 +410,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_2
   left
   intro roads n m k input i closest e __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   try have hpn:=hp.1
   try have hpk:=hp.2.1
@@ -437,19 +418,19 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   have hsp:
     (EdgeArray.full input m roads)
   ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
-  ** (EdgeArray.undef_full (e + (i * sizeof(struct "anonymous struct 1"))) (m - i))
+  ** (EdgeArray.undef_full (e + (i * sizeof("Edge"))) (m - i))
     |-- (EdgeArray.missing_i input i (0 : Int) m roads)
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
   ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |->_)
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |->_)
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |->_)
-  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((m - i) - 1)) := by
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |->_)
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |->_)
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |->_)
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof("Edge"))) ((m - i) - 1)) := by
     sep_apply (edge_access input m i roads __default ⟨H9,H1⟩)
-    sep_apply (undef_full_head (e+i*sizeof(struct "anonymous struct 1")) (m-i) (by omega))
-    have he:e+i*sizeof(struct "anonymous struct 1")+sizeof(struct "anonymous struct 1")=e+(i+1)*sizeof(struct "anonymous struct 1"):=by ring
+    sep_apply (undef_full_head (e+i*sizeof("Edge")) (m-i) (by omega))
+    have he:e+i*sizeof("Edge")+sizeof("Edge")=e+(i+1)*sizeof("Edge"):=by ring
     simp only[store_road_edge,undef_road_edge,Int.zero_mul,Int.add_zero,he]
     cancel
   have hp0 : (m = ((@Zlength ((Int × Int) × Int)) (roads))) := by
@@ -468,6 +449,7 @@ theorem proof_of_solver_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_3_1
   right
   intro roads n m k input i closest e __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hp:=H10
   have hb:=road_bounds n k roads i __default H10 (by omega)
@@ -483,25 +465,25 @@ theorem proof_of_solver_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.example
   try have hpm:=hp.2.2.1
   have hsp:
     (EdgeArray.missing_i input i (0 : Int) m roads)
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
   ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
-  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((m - i) - 1))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof("Edge"))) ((m - i) - 1))
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.full e (i + 1) ((@sublist ((Int × Int) × Int)) ((0 : Int)) ((i + 1)) (roads)))
-  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) (m - (i + 1))) := by
-    have hfields: ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
-      ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
-      ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge input i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof("Edge"))) (m - (i + 1))) := by
+    have hfields: ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
+      ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
+      ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge input i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfields
     sep_apply (edge_merge input m i roads __default ⟨H11,H12⟩)
-    have hfold: ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge e i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+    have hfold: ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge e i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfold
     sep_apply (segment_snoc e i (sublist 0 i roads) (Znth i roads __default) (by
       have hl:=ListLib.Zlength_sublist 0 i roads ⟨by omega,H11⟩ (by change i ≤ Zlength roads;omega);simpa only[Int.sub_zero] using hl))
@@ -527,6 +509,7 @@ theorem proof_of_solver_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_3_2
   right
   intro roads n m k input i closest e __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hp:=H10
   have hb:=road_bounds n k roads i __default H10 (by omega)
@@ -542,25 +525,25 @@ theorem proof_of_solver_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.example
   try have hpm:=hp.2.2.1
   have hsp:
     (EdgeArray.missing_i input i (0 : Int) m roads)
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
   ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
-  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((m - i) - 1))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof("Edge"))) ((m - i) - 1))
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.full e (i + 1) ((@sublist ((Int × Int) × Int)) ((0 : Int)) ((i + 1)) (roads)))
-  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) (m - (i + 1))) := by
-    have hfields: ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
-      ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
-      ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge input i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof("Edge"))) (m - (i + 1))) := by
+    have hfields: ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
+      ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
+      ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge input i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfields
     sep_apply (edge_merge input m i roads __default ⟨H11,H12⟩)
-    have hfold: ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge e i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+    have hfold: ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge e i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfold
     sep_apply (segment_snoc e i (sublist 0 i roads) (Znth i roads __default) (by
       have hl:=ListLib.Zlength_sublist 0 i roads ⟨by omega,H11⟩ (by change i ≤ Zlength roads;omega);simpa only[Int.sub_zero] using hl))
@@ -586,6 +569,7 @@ theorem proof_of_solver_entail_wit_3_3 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_3_3
   right
   intro roads n m k input i closest e __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hp:=H10
   have hb:=road_bounds n k roads i __default H10 (by omega)
@@ -601,25 +585,25 @@ theorem proof_of_solver_entail_wit_3_3 : SimpleC.EE.LLM_bench.Codeforces.example
   try have hpm:=hp.2.2.1
   have hsp:
     (EdgeArray.missing_i input i (0 : Int) m roads)
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
   ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
-  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((m - i) - 1))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof("Edge"))) ((m - i) - 1))
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.full e (i + 1) ((@sublist ((Int × Int) × Int)) ((0 : Int)) ((i + 1)) (roads)))
-  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) (m - (i + 1))) := by
-    have hfields: ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
-      ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
-      ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge input i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof("Edge"))) (m - (i + 1))) := by
+    have hfields: ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
+      ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
+      ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge input i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfields
     sep_apply (edge_merge input m i roads __default ⟨H11,H12⟩)
-    have hfold: ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge e i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+    have hfold: ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge e i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfold
     sep_apply (segment_snoc e i (sublist 0 i roads) (Znth i roads __default) (by
       have hl:=ListLib.Zlength_sublist 0 i roads ⟨by omega,H11⟩ (by change i ≤ Zlength roads;omega);simpa only[Int.sub_zero] using hl))
@@ -647,6 +631,7 @@ theorem proof_of_solver_entail_wit_3_4 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_3_4
   right
   intro roads n m k input i closest e __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hp:=H10
   have hb:=road_bounds n k roads i __default H10 (by omega)
@@ -662,25 +647,25 @@ theorem proof_of_solver_entail_wit_3_4 : SimpleC.EE.LLM_bench.Codeforces.example
   try have hpm:=hp.2.2.1
   have hsp:
     (EdgeArray.missing_i input i (0 : Int) m roads)
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
-  ** ((&(((input + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((input + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
   ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
-  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((m - i) - 1))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i roads __default)))))
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof("Edge"))) ((m - i) - 1))
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.full e (i + 1) ((@sublist ((Int × Int) × Int)) ((0 : Int)) ((i + 1)) (roads)))
-  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof(struct "anonymous struct 1"))) (m - (i + 1))) := by
-    have hfields: ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
-      ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
-      ((&(((input+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge input i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+  ** (EdgeArray.undef_full (e + ((i + 1) * sizeof("Edge"))) (m - (i + 1))) := by
+    have hfields: ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
+      ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
+      ((&(((input+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge input i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfields
     sep_apply (edge_merge input m i roads __default ⟨H11,H12⟩)
-    have hfold: ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge e i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+    have hfold: ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i roads __default)) |-- store_road_edge e i (Znth i roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfold
     sep_apply (segment_snoc e i (sublist 0 i roads) (Znth i roads __default) (by
       have hl:=ListLib.Zlength_sublist 0 i roads ⟨by omega,H11⟩ (by change i ≤ Zlength roads;omega);simpa only[Int.sub_zero] using hl))
@@ -708,6 +693,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_4
   right
   intro roads n m k input i closest e H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:i=m:=by omega
   have hc:ClosestRoadPrefix k roads m closest:=he ▸ H12
@@ -718,11 +704,11 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   have hsp:
     (EdgeArray.full input m roads)
   ** (EdgeArray.full e i ((@sublist ((Int × Int) × Int)) ((0 : Int)) (i) (roads)))
-  ** (EdgeArray.undef_full (e + (i * sizeof(struct "anonymous struct 1"))) (m - i))
+  ** (EdgeArray.undef_full (e + (i * sizeof("Edge"))) (m - i))
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.full e m roads) := by
     rw[he,sublist_self roads m H7,Int.sub_self]
-    sep_apply (undef_road_edge_empty (e+m*sizeof(struct "anonymous struct 1"))).1
+    sep_apply (undef_road_edge_empty (e+m*sizeof("Edge"))).1
     cancel
   have hp0 : (ClosestRoadPrefix k roads m closest) := by
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
@@ -738,15 +724,11 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   try have hpn:=hp.1
   try have hpk:=hp.2.1
   try have hpm:=hp.2.2.1
-  have hsp:
-    TT && emp
-    |-- emp := by
-    exact fun _ h=>h.2
   have hp0 : forall (j : Int), ((((0 : Int) <= j) ∧ (j  <  (0 : Int))) -> ((Znth j (@List.nil Int) (0 : Int)) = j)) := by
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
   have hp1 : (((@Zlength Int) ((@List.nil Int))) = (0 : Int)) := by
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
-  exact ⟨hp0,hp1,hsp heap hh⟩
+  exact ⟨hp0,hp1,hh.2.1⟩
 
 theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_6 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_6
@@ -771,6 +753,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_7
   right
   intro roads n m k input sorted_roads sorted_raw order initialized_parents i closest e p H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:i=n:=by omega
   have hi:∀j,0 ≤ j ∧ j < n  →  Znth j initialized_parents 0=j:=by rw[←he];exact H16
@@ -860,6 +843,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_9
   right
   intro roads n m k input sorted_roads sorted_raw order parent selected i used sum closest e __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hb:=sorted_bounds n k roads sorted_roads sorted_raw order i __default H7 H20 (by omega)
   try have hpn:=hp.1
@@ -870,9 +854,9 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   ** (EdgeArray.full e m sorted_roads)
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.missing_i e i (0 : Int) m sorted_roads)
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default))))) := by
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default))))) := by
     sep_apply (edge_access e m i sorted_roads __default ⟨H10,H2⟩)
     dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3]
     cancel
@@ -890,6 +874,7 @@ theorem proof_of_solver_entail_wit_10_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_10_1
   right
   intro roads n m k input sorted_roads sorted_raw order parents chosen i used sum closest e retval parents_2 retval_2 parents_after __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsort:=H38
   have hpre:=H25
@@ -916,14 +901,14 @@ theorem proof_of_solver_entail_wit_10_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hsp:
     (EdgeArray.full input m roads)
   ** (EdgeArray.missing_i e i (0 : Int) m sorted_roads)
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.full e m (sorted_roads)) := by
-    have hfold: ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i sorted_roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i sorted_roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i sorted_roads __default)) |-- store_road_edge e i (Znth i sorted_roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+    have hfold: ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i sorted_roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i sorted_roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i sorted_roads __default)) |-- store_road_edge e i (Znth i sorted_roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfold
     sep_apply (edge_merge e m i sorted_roads __default (by omega))
     cancel
@@ -976,6 +961,7 @@ theorem proof_of_solver_entail_wit_10_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_10_2
   right
   intro roads n m k input sorted_roads sorted_raw order parents chosen i used sum closest e retval parents_2 retval_2 parents_after __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsort:=H38
   have hpre:=H25
@@ -1002,14 +988,14 @@ theorem proof_of_solver_entail_wit_10_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hsp:
     (EdgeArray.full input m roads)
   ** (EdgeArray.missing_i e i (0 : Int) m sorted_roads)
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.full e m (sorted_roads)) := by
-    have hfold: ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i sorted_roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i sorted_roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i sorted_roads __default)) |-- store_road_edge e i (Znth i sorted_roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+    have hfold: ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i sorted_roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i sorted_roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i sorted_roads __default)) |-- store_road_edge e i (Znth i sorted_roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfold
     sep_apply (edge_merge e m i sorted_roads __default (by omega))
     cancel
@@ -1061,6 +1047,7 @@ theorem proof_of_solver_entail_wit_10_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_10_3
   right
   intro roads n m k input sorted_roads sorted_raw order parents chosen i used sum closest e retval parents_2 retval_2 parents_after __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsort:=H37
   have hpre:=H24
@@ -1082,14 +1069,14 @@ theorem proof_of_solver_entail_wit_10_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hsp:
     (EdgeArray.full input m roads)
   ** (EdgeArray.missing_i e i (0 : Int) m sorted_roads)
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
-  ** ((&(((e + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "u")) # Int |-> (((ztriple_1 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "v")) # Int |-> (((ztriple_2 ((Znth i sorted_roads __default))) - 1)))
+  ** ((&(((e + (i * sizeof("Edge"))) # "Edge")  ->ₛ "w")) # Int64 |-> ((ztriple_3 ((Znth i sorted_roads __default)))))
     |-- (EdgeArray.full input m roads)
   ** (EdgeArray.full e m (sorted_roads)) := by
-    have hfold: ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i sorted_roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i sorted_roads __default)-1)) **
-      ((&(((e+i*sizeof(struct "anonymous struct 1")) # "anonymous struct 1") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i sorted_roads __default)) |-- store_road_edge e i (Znth i sorted_roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
+    have hfold: ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "u")) # Int |-> (ztriple_1 (Znth i sorted_roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "v")) # Int |-> (ztriple_2 (Znth i sorted_roads __default)-1)) **
+      ((&(((e+i*sizeof("Edge")) # "Edge") ->ₛ "w")) # Int64 |-> ztriple_3 (Znth i sorted_roads __default)) |-- store_road_edge e i (Znth i sorted_roads __default):=by dsimp only[store_road_edge,ztriple_1,ztriple_2,ztriple_3];exact fun _ h=>h
     sep_apply hfold
     sep_apply (edge_merge e m i sorted_roads __default (by omega))
     cancel
@@ -1140,6 +1127,7 @@ theorem proof_of_solver_entail_wit_10_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_solver_entail_wit_11_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_11_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_11_1
   intro roads n m k input sorted_roads sorted_raw order parent selected i used sum closest e p H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hm:=H22.2.2.2
   have he:i=Zlength roads:=by omega
@@ -1201,6 +1189,7 @@ theorem proof_of_solver_entail_wit_11_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
 theorem proof_of_solver_entail_wit_11_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_11_2 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_entail_wit_11_2
   intro roads n m k input sorted_roads sorted_raw order parent selected i used sum closest e p H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hm:=H23.2.2.2
   have hu:used=n-1:=by omega
@@ -1262,12 +1251,13 @@ theorem proof_of_solver_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforc
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_partial_solve_wit_1_pure
   right
   intro roads n m k input __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
-  have hall:EdgeAllocationSize (unsigned_last_nbits (m*sizeof(struct "anonymous struct 1")) 32) m:=by unfold EdgeAllocationSize;rw[unsigned_last_nbits_eq _ 32 H9]
+  have hall:EdgeAllocationSize (unsigned_last_nbits (m*sizeof("Edge")) 32) m:=by unfold EdgeAllocationSize;rw[unsigned_last_nbits_eq _ 32 H9]
   try have hpn:=hp.1
   try have hpk:=hp.2.1
   try have hpm:=hp.2.2.1
-  have hp0 : (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof(struct "anonymous struct 1"))) (32)) m) := by
+  have hp0 : (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof("Edge"))) (32)) m) := by
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
   exact hp0
 
@@ -1275,12 +1265,13 @@ theorem proof_of_solver_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Codeforc
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_partial_solve_wit_2_pure
   right
   intro roads n m k input closest e H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
-  have hall:EdgeAllocationSize sizeof(struct "anonymous struct 1") 1:=by unfold EdgeAllocationSize;rw[Int.one_mul]
+  have hall:EdgeAllocationSize sizeof("Edge") 1:=by unfold EdgeAllocationSize;rw[Int.one_mul]
   try have hpn:=hp.1
   try have hpk:=hp.2.1
   try have hpm:=hp.2.2.1
-  have hp0 : (EdgeAllocationSize sizeof(struct "anonymous struct 1") 1) := by
+  have hp0 : (EdgeAllocationSize sizeof("Edge") 1) := by
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
   exact hp0
 
@@ -1348,5 +1339,28 @@ theorem proof_of_solver_partial_solve_wit_11_pure : SimpleC.EE.LLM_bench.Codefor
   have hp0 : ((0 : Int) <= n) := by
     first | assumption | rfl | omega | (simp only[Int.sub_zero,Int.add_sub_cancel,Int.sub_add_cancel,Int.sub_self,Int.mul_one,Int.one_mul,Int.add_zero,Zlength_replace_Znth,Zlength_cons,Zlength_nil,Zlength_app,INT_MAX,INT_MIN] <;> first | assumption | rfl | omega) | (intro j hj; first | exact hb j hj | exact hparents j hj | omega) | (simp only[H11] <;> assumption) | (convert hc using 1 <;> omega)
   exact hp0
+
+theorem proof_of_solver_safety_wit_26 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_safety_wit_26 (programVariables := programVariables) := by
+  LLM_pre_process (omega)
+  have hweight := (sorted_bounds n k roads sorted_roads sorted_raw order i __default PreH19 PreH32 ⟨PreH22, by omega⟩).2.2
+  split_pures <;> dump_pre_spatial <;> omega
+
+theorem proof_of_solver_safety_wit_27 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_safety_wit_27 (programVariables := programVariables) := by
+  LLM_pre_process (omega)
+  rename_i hm _ _ _ _ _ _ _ _ _ _ _
+  have hm_max : m < 2147483648 := hm.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_solver_safety_wit_29 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_safety_wit_29 (programVariables := programVariables) := by
+  LLM_pre_process (omega)
+  rename_i hm _ _ _ _ _ _ _ _ _ _ _
+  have hm_max : m < 2147483648 := hm.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_solver_safety_wit_31 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_goal.solver_safety_wit_31 (programVariables := programVariables) := by
+  LLM_pre_process (omega)
+  rename_i hm _ _ _ _ _ _ _ _ _ _ _
+  have hm_max : m < 2147483648 := hm.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_proof_manual

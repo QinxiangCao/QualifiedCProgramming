@@ -27,6 +27,8 @@ theorem arrays_distinct (a b m k:Int) (xs ys:List Int) (hm:0<m) (hk:0<k):
     dsimp only[mpz_store,Int.zero_mul,Int.add_zero]
     unfold store_Z
     Intros ptr_b size_b cap_b ptr_a size_a cap_a
+    let vars : CEnv := inferInstance
+    letI : CEnv := gmp_def_h_program.ProgramCEnv vars.variable_address vars.variable_type
     have ha : store_bytes_Z SacContext.endian SacContext.rules (&((a+0*mpz_sizeof) # "__mpz_struct" ->ₛ "_mp_alloc")) 4 cap_a |-- (&((a+0*mpz_sizeof) # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap_a) := by
       intro st hs
       exact ⟨by assumption,hs⟩
@@ -40,5 +42,5 @@ theorem arrays_distinct (a b m k:Int) (xs ys:List Int) (hm:0<m) (hk:0<k):
     entailer!
   · entailer!
 theorem array_length (a n:Int) (xs:List Int):mpz_array a n xs |-- “Zlength xs=n”:=by
-  exact naive_C_Rules.store_array_Zlength Int mpz_store a n xs
+  exact naive_C_Rules.store_array_Zlength Int (mpz_store a) n xs
 end SimpleC.EE.test_code_verify.gmp_ownership_model

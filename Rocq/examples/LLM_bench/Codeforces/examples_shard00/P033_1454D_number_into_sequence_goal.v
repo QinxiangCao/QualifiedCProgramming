@@ -1,33 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P033_1454D_number_into_sequence_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P033_1454D_number_into_sequence_c_program_spec.
+Import P033_1454D_number_into_sequence_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i64;  * i64], i32)%ctype :=
-  fun F =>
-HoareFun ([i64;  * i64], i32)%ctype
-  (fun '((_ as n), (_ as out)) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 10000000000) ”
-  &&  (Int64Array.undef_full out 64 )))
-  (fun '((_ as n), (_ as out)) retval =>
-  (EX (result: (@list Z)) ,
-  “ (Spec n result ) ”
-  &&  “ (retval = ((@Zlength Z) (result))) ”
-  &&  (Int64Array.full out retval result )
-  **  (Int64Array.undef_seg out retval 64 )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

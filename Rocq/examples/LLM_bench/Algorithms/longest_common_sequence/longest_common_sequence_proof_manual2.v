@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.longest_common_sequence Require Import longest_common_sequence_goal.
+From SimpleC.EE.LLM_bench.Algorithms.longest_common_sequence Require Import longest_common_sequence_c_program.
+#[local] Existing Instance longest_common_sequence_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.longest_common_sequence Require Import longest_common_sequence_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.longest_common_sequence.longest_common_sequence_lib.

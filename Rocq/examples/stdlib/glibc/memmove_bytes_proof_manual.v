@@ -10,13 +10,13 @@ Proof.
  LLM_pre_process ltac:(lia || int_auto). mm_addr.
  destruct PreH4 as [v Hv]. destruct PreH3 as [H1|H2].
  - Right. Exists v.
-   sep_apply (mm_extract_byte b1 n1 m p v H1 Hv).
+   sep_apply_l_atomic (mm_extract_byte b1 n1 m p v H1 Hv).
    split_pure_spatial; [cancel|].
    split_pures; dump_pre_spatial; try assumption; try lia.
    replace (p + -b1) with (p-b1) by ring.
    rewrite mm_cells_nth by lia. replace (b1+(p-b1)) with p by ring. exact Hv.
  - Left. Exists v.
-   sep_apply (mm_extract_byte b2 n2 m p v H2 Hv).
+   sep_apply_l_atomic (mm_extract_byte b2 n2 m p v H2 Hv).
    split_pure_spatial; [cancel|].
    split_pures; dump_pre_spatial; try assumption; try lia.
    replace (p + -b2) with (p-b2) by ring.
@@ -27,16 +27,16 @@ Lemma proof_of_mm_load_byte_return_wit_1 : mm_load_byte_return_wit_1.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  prop_apply (store_uchar_range p v). Intros.
- sep_apply (mm_restore_byte b1 n1 m p v ltac:(lia) PreH1).
- split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [assumption | int_auto | lia] ].
+ sep_apply_l_atomic (mm_restore_byte b1 n1 m p v ltac:(lia) PreH1).
+ split_pure_spatial; [cancel | split_pures; dump_pre_spatial; first [assumption | lia | int_auto]].
 Qed.
 
 Lemma proof_of_mm_load_byte_return_wit_2 : mm_load_byte_return_wit_2.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  prop_apply (store_uchar_range p v). Intros.
- sep_apply (mm_restore_byte b2 n2 m p v ltac:(lia) PreH1).
- split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [assumption | int_auto | lia] ].
+ sep_apply_l_atomic (mm_restore_byte b2 n2 m p v ltac:(lia) PreH1).
+ split_pure_spatial; [cancel | split_pures; dump_pre_spatial; first [assumption | lia | int_auto]].
 Qed.
 
 Lemma proof_of_mm_store_byte_entail_wit_1 : mm_store_byte_entail_wit_1.
@@ -44,9 +44,9 @@ Proof.
  LLM_pre_process ltac:(lia || int_auto).
  destruct PreH3 as [H1|H2].
  - Left.
-   sep_apply (mm_extract_writable b1 n1 m p H1). split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [assumption | int_auto | lia] ].
+   sep_apply_l_atomic (mm_extract_writable b1 n1 m p H1). split_pure_spatial; [cancel | split_pures; dump_pre_spatial; first [assumption | lia | int_auto]].
  - Right.
-   sep_apply (mm_extract_writable b2 n2 m p H2). split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [assumption | int_auto | lia] ].
+   sep_apply_l_atomic (mm_extract_writable b2 n2 m p H2). split_pure_spatial; [cancel | split_pures; dump_pre_spatial; first [assumption | lia | int_auto]].
 Qed.
 
 Lemma proof_of_mm_store_byte_return_wit_1 : mm_store_byte_return_wit_1.
@@ -56,7 +56,7 @@ Proof.
  { destruct (Z.eq_dec n2 0) as [->|Hnz]; [reflexivity|].
    apply mm_cells_write_outside; [lia|]. unfold mm_separated in PreH3; lia. }
  rewrite E.
- sep_apply (mm_restore_written b1 n1 m p value ltac:(lia)). cancel.
+ sep_apply_l_atomic (mm_restore_written b1 n1 m p value ltac:(lia)). cancel.
 Qed.
 
 Lemma proof_of_mm_store_byte_return_wit_2 : mm_store_byte_return_wit_2.
@@ -66,5 +66,5 @@ Proof.
  { destruct (Z.eq_dec n1 0) as [->|Hnz]; [reflexivity|].
    apply mm_cells_write_outside; [lia|]. unfold mm_separated in PreH3; lia. }
  rewrite E.
- sep_apply (mm_restore_written b2 n2 m p value ltac:(lia)). cancel.
+ sep_apply_l_atomic (mm_restore_written b2 n2 m p value ltac:(lia)). cancel.
 Qed.

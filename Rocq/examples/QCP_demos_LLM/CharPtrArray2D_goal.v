@@ -1,34 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_LLM Require Import CharPtrArray2D_c_program.
 From SimpleC.EE.QCP_demos_LLM Require Import ptr_array2_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import ptr_array2_strategy_proof.
-
-Module Specs.
-Module check_dict_case.
-Definition default : naive_C_Rules.Spec ([ *  * i8; i32], i32)%ctype :=
-  fun F =>
-ALL (rows: (@list (@list Z))),
-HoareFun ([ *  * i8; i32], i32)%ctype
-  (fun '((_ as keys), (_ as dict_size)) =>
-  (“ (0 <= dict_size) ”
-  &&  “ (dict_size <= 100) ”
-  &&  “ (((@Zlength (@list Z)) (rows)) = dict_size) ”
-  &&  “ forall (k : Z), (((0 <= k) /\ (k < dict_size)) -> (((0 < ((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))))) /\ (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) <= 100)) /\ (((@Znth Z) ((((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 )) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) = 0))) ”
-  &&  “ forall (k : Z), forall (i : Z), (((((0 <= k) /\ (k < dict_size)) /\ (0 <= i)) /\ (i < (((@Zlength Z) (((@Znth (@list Z)) (k) (rows) ((@nil Z))))) - 1 ))) -> (((@Znth Z) (i) (((@Znth (@list Z)) (k) (rows) ((@nil Z)))) (0)) <> 0)) ”
-  &&  (CharPtrArray2.full keys dict_size rows )))
-  (fun '((_ as keys), (_ as dict_size)) retval =>
-  ((CharPtrArray2.full keys dict_size rows )))
-  F.
-End check_dict_case.
-End Specs.
-
-Module FnPtrSpec.
-Module check_dict_case.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "check_dict_case" ) ) Specs.check_dict_case.default.
-End check_dict_case.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_LLM Require Import CharPtrArray2D_c_program_spec.
+Import CharPtrArray2D_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Local Open Scope sac_scope.
 
 (*----- Function check_dict_case -----*)
 

@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.hashtable.hashtbl_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_c_program.
 
 Lemma proof_of_hashtbl_remove_entail_wit_1 : hashtbl_remove_entail_wit_1.
 Proof.
@@ -53,11 +54,11 @@ Proof.
     simpl dll.
     split_pure_spatial.
     + rewrite Hbucket_null.
-      cbv delta [addr]; sepcon_right_assoc; cancel
-        (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
-      cbv delta [addr]; sepcon_right_assoc; cancel
+      cancel
+        (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
+      cancel
         (@store_map_missing_i Z (Z * list Z) store_sll b (retval % 211)).
-      cbv delta [addr]; sepcon_right_assoc; repeat cancel.
+      repeat cancel.
     + split_pures.
       all: dump_pre_spatial.
       all: try unfold not_key.
@@ -105,7 +106,22 @@ Proof.
     normalize.
     Exists bucket_next.
     split_pure_spatial.
-    + cbv delta [addr]; sepcon_right_assoc; repeat cancel.
+    + change addr with Z.
+      cancel (dllseg top (Znth (retval % 211) lh 0) 0 dl_prev dl_up).
+      cancel (dll (Znth (retval % 211) lh 0) dl_prev (Znth (retval % 211) lh 0 :: dl_tail)).
+      cancel (&(((Znth (retval % 211) lh 0)) # struct "blist" ->ₛ "next") # Ptr |-> bucket_next).
+      cancel (sll bucket_next bucket_tail).
+      cancel (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
+      cancel (@store_map_missing_i Z (Z * list Z) store_sll b (retval % 211)).
+      cancel (store_string key k).
+      cancel (PtrArray.missing_i h_bucks (retval % 211) 0 211 lh).
+      cancel (store_map store_name m1_node).
+      cancel (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top).
+      cancel (store_map store_uint m2).
+      cancel (removed # Int |->_).
+      change ((h_bucks + (retval % 211) * sizeof(PTR)) # Ptr |-> Znth (retval % 211) lh 0 |--
+        (h_bucks + (retval % 211) * sizeof(PTR)) # Ptr |-> Znth (retval % 211) lh 0).
+      cancel ((h_bucks + (retval % 211) * sizeof(PTR)) # Ptr |-> Znth (retval % 211) lh 0).
     + rewrite Hsplit in PreH5.
       split_pures.
       all: dump_pre_spatial.
@@ -125,7 +141,7 @@ Proof.
   sep_apply_l_atomic Hmap_normalized.
   clear Hmap_normalized.
   pose proof (store_map_merge store_uint
-      (&(itv # "blist" ->ₛ "val")) val m2 PreH12) as Hmap_normalized.
+      (&(itv # struct "blist" ->ₛ "val")) val m2 PreH12) as Hmap_normalized.
   cbv delta [addr] in Hmap_normalized.
   cbv delta [addr].
   sep_apply_l_atomic Hmap_normalized.
@@ -186,7 +202,19 @@ Proof.
     simpl dll.
     split_pure_spatial.
     + rewrite Hnext_null.
-      cbv delta [addr]; sepcon_right_assoc; repeat cancel.
+      change addr with Z.
+      cancel (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
+      cancel (&(itv # struct "blist" ->ₛ "next") # Ptr |-> 0).
+      cancel (@store_map_missing_i Z (Z * list Z) store_sll bucket_map ind).
+      cancel (sllbseg (h_bucks + ind * sizeof(PTR))
+        (&(itv # struct "blist" ->ₛ "next")) (l_prev ++ itv :: nil)).
+      cancel (store_string key k).
+      cancel (PtrArray.missing_i h_bucks ind 0 211 lh).
+      cancel (store_map store_name m1_node).
+      cancel (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top).
+      cancel (dllseg top 0 0 local_dl_prev (dl_up ++ itv :: dl_downres)).
+      cancel (removed # Int |->_).
+      cancel (store_map store_uint m2).
     + split_pures.
       all: dump_pre_spatial.
       all: simpl in Hbucket_lists.
@@ -231,7 +259,22 @@ Proof.
     normalize.
     Exists next_next.
     split_pure_spatial.
-    + cbv delta [addr]; sepcon_right_assoc; repeat cancel.
+    + change addr with Z.
+      cancel (dllseg top b_next 0 local_dl_prev local_dl_up).
+      cancel (dll b_next local_dl_prev (b_next :: dl_tail)).
+      cancel (&(b_next # struct "blist" ->ₛ "next") # Ptr |-> next_next).
+      cancel (sll next_next next_tail).
+      cancel (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
+      cancel (&(itv # struct "blist" ->ₛ "next") # Ptr |-> b_next).
+      cancel (@store_map_missing_i Z (Z * list Z) store_sll bucket_map ind).
+      cancel (sllbseg (h_bucks + ind * sizeof(PTR))
+        (&(itv # struct "blist" ->ₛ "next")) (l_prev ++ itv :: nil)).
+      cancel (store_string key k).
+      cancel (PtrArray.missing_i h_bucks ind 0 211 lh).
+      cancel (store_map store_name m1_node).
+      cancel (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top).
+      cancel (removed # Int |->_).
+      cancel (store_map store_uint m2).
     + rewrite Hdll_split in PreH25.
       split_pures.
       all: dump_pre_spatial.
@@ -277,13 +320,13 @@ Proof.
     exists l_prev.
     exact PreH9. }
   set (Rbefore :=
-    &(h # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
+    &(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
   set (Rmid := @store_map_missing_i Z (Z * list Z) store_sll bucket_map ind).
   set (Rtail :=
     store_string key k **
     (PtrArray.missing_i h_bucks ind 0 211 lh **
      (@store_map (list Z) Z store_name m1_node **
-      (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top **
+      (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top **
        (dllseg top 0 0 dl_prev dl_up **
         (dll 0 dl_prev (@nil addr) **
          (removed # Int |-> 0 ** @store_map Z Z store_uint m2))))))).
@@ -353,7 +396,10 @@ Proof.
       unfold store_sll.
       rewrite !app_nil_r.
       unfold NBUCK, NULL.
-      cbv delta [addr]; sepcon_right_assoc; repeat cancel.
+      repeat cancel.
+      change (store_map_missing_i store_sll bucket_map' ind |--
+        store_map_missing_i store_sll bucket_map' ind).
+      cancel.
     + split_pures.
       * dump_pre_spatial.
         exact PreH3.
@@ -376,7 +422,7 @@ Lemma proof_of_hashtbl_remove_return_wit_2 : hashtbl_remove_return_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst k_list.
-  assert (Hm1 : m1 k = Some (&(itv # "blist" ->ₛ "val"))).
+  assert (Hm1 : m1 k = Some (&(itv # struct "blist" ->ₛ "val"))).
   { unfold node_value_map in PreH14.
     rewrite PreH14.
     unfold map_fun.
@@ -501,11 +547,13 @@ Proof.
     symmetry.
     apply KP.remove_map_diff.
     congruence. }
-  change (h_bucks + ind * sizeof(PTR))
-    with (h_bucks + ind * (sizeof(PTR))).
-  sep_apply_l_atomic
-    (PtrArray.missing_i_merge_to_full
-      h_bucks ind 211 bucket_head lh Hind).
+  pose proof (PtrArray.missing_i_merge_to_full
+    h_bucks ind 211 bucket_head lh Hind) as Hmerge_bucket.
+  change ((h_bucks + ind * sizeof(PTR)) # Ptr |-> bucket_head **
+    PtrArray.missing_i h_bucks ind 0 211 lh |--
+    PtrArray.full h_bucks 211 (replace_Znth ind bucket_head lh))
+    in Hmerge_bucket.
+  sep_apply_l_atomic Hmerge_bucket.
   change (sll bucket_head (l_prev ++ l_resres))
     with (store_sll ind (bucket_head, (l_prev ++ l_resres)%list)).
   pose proof (store_map_missing_update__remove_success_returns
@@ -523,8 +571,8 @@ Proof.
   sep_apply Hmap_step.
   clear Hmap_step.
   assert (Huint_outside :
-    forall p, p <> &(itv # "blist" ->ₛ "val") ->
-      m2 p = PV.remove_map m2 (&(itv # "blist" ->ₛ "val")) p).
+    forall p, p <> &(itv # struct "blist" ->ₛ "val") ->
+      m2 p = PV.remove_map m2 (&(itv # struct "blist" ->ₛ "val")) p).
   { intros p Hneq.
     symmetry.
     apply PV.remove_map_diff.
@@ -533,9 +581,9 @@ Proof.
     symmetry.
     exact Heq. }
   pose proof (store_map_missing_to_none__remove_success_returns
-      store_uint m2 (PV.remove_map m2 (&(itv # "blist" ->ₛ "val")))
-      (&(itv # "blist" ->ₛ "val"))
-      (PV.remove_map_same m2 (&(itv # "blist" ->ₛ "val")))
+      store_uint m2 (PV.remove_map m2 (&(itv # struct "blist" ->ₛ "val")))
+      (&(itv # struct "blist" ->ₛ "val"))
+      (PV.remove_map_same m2 (&(itv # struct "blist" ->ₛ "val")))
       Huint_outside) as Hmap_normalized.
   cbv delta [addr] in Hmap_normalized.
   cbv delta [addr].
@@ -552,15 +600,15 @@ Proof.
     top h_bucks b_new.
   split_pure_spatial.
   - unfold NULL, NBUCK.
-    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top).
-    cbv delta [addr]; sepcon_right_assoc; cancel
+    cancel (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top).
+    cancel
       (dll top 0
         (dl_up_prefix ++ dl_prev :: b_down :: dl_down_tail)).
-    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
+    cancel (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
     apply
       (remove_return_spatial_reorder__remove_success_returns
         removed key itv key_addr val dl_prev b_down h_bucks
-        k (PV.remove_map m2 (&(itv # "blist" ->ₛ "val")))
+        k (PV.remove_map m2 (&(itv # struct "blist" ->ₛ "val")))
         (KP.remove_map m1_node k) b_new
         (replace_Znth ind bucket_head lh)).
   - split_pures.
@@ -602,7 +650,7 @@ Lemma proof_of_hashtbl_remove_return_wit_4 : hashtbl_remove_return_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst k_list.
-  assert (Hm1 : m1 k = Some (&(itv # "blist" ->ₛ "val"))).
+  assert (Hm1 : m1 k = Some (&(itv # struct "blist" ->ₛ "val"))).
   { unfold node_value_map in PreH12.
     rewrite PreH12.
     unfold map_fun.
@@ -715,11 +763,13 @@ Proof.
     symmetry.
     apply KP.remove_map_diff.
     congruence. }
-  change (h_bucks + ind * sizeof(PTR))
-    with (h_bucks + ind * (sizeof(PTR))).
-  sep_apply_l_atomic
-    (PtrArray.missing_i_merge_to_full
-      h_bucks ind 211 bucket_head lh Hind).
+  pose proof (PtrArray.missing_i_merge_to_full
+    h_bucks ind 211 bucket_head lh Hind) as Hmerge_bucket.
+  change ((h_bucks + ind * sizeof(PTR)) # Ptr |-> bucket_head **
+    PtrArray.missing_i h_bucks ind 0 211 lh |--
+    PtrArray.full h_bucks 211 (replace_Znth ind bucket_head lh))
+    in Hmerge_bucket.
+  sep_apply_l_atomic Hmerge_bucket.
   change (sll bucket_head (l_prev ++ l_resres))
     with (store_sll ind (bucket_head, (l_prev ++ l_resres)%list)).
   pose proof (store_map_missing_update__remove_success_returns
@@ -737,8 +787,8 @@ Proof.
   sep_apply Hmap_step.
   clear Hmap_step.
   assert (Huint_outside :
-    forall p, p <> &(itv # "blist" ->ₛ "val") ->
-      m2 p = PV.remove_map m2 (&(itv # "blist" ->ₛ "val")) p).
+    forall p, p <> &(itv # struct "blist" ->ₛ "val") ->
+      m2 p = PV.remove_map m2 (&(itv # struct "blist" ->ₛ "val")) p).
   { intros p Hneq.
     symmetry.
     apply PV.remove_map_diff.
@@ -747,9 +797,9 @@ Proof.
     symmetry.
     exact Heq. }
   pose proof (store_map_missing_to_none__remove_success_returns
-      store_uint m2 (PV.remove_map m2 (&(itv # "blist" ->ₛ "val")))
-      (&(itv # "blist" ->ₛ "val"))
-      (PV.remove_map_same m2 (&(itv # "blist" ->ₛ "val")))
+      store_uint m2 (PV.remove_map m2 (&(itv # struct "blist" ->ₛ "val")))
+      (&(itv # struct "blist" ->ₛ "val"))
+      (PV.remove_map_same m2 (&(itv # struct "blist" ->ₛ "val")))
       Huint_outside) as Hmap_normalized.
   cbv delta [addr] in Hmap_normalized.
   cbv delta [addr].
@@ -766,13 +816,13 @@ Proof.
     b_down h_bucks b_new.
   split_pure_spatial.
   - unfold NULL, NBUCK.
-    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "top") # Ptr |-> b_down).
-    cbv delta [addr]; sepcon_right_assoc; cancel (dll b_down 0 (b_down :: dl_down_tail)).
-    cbv delta [addr]; sepcon_right_assoc; cancel (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
+    cancel (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> b_down).
+    cancel (dll b_down 0 (b_down :: dl_down_tail)).
+    cancel (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
     apply
       (remove_return_spatial_reorder__remove_success_returns
         removed key itv key_addr val 0 b_down h_bucks
-        k (PV.remove_map m2 (&(itv # "blist" ->ₛ "val")))
+        k (PV.remove_map m2 (&(itv # struct "blist" ->ₛ "val")))
         (KP.remove_map m1_node k) b_new
         (replace_Znth ind bucket_head lh)).
   - split_pures.

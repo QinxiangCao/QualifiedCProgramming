@@ -1,33 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P057_1355C_count_triangles_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P057_1355C_count_triangles_c_program_spec.
+Import P057_1355C_count_triangles_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P057_1355C_count_triangles_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i64; i64; i64; i64], i64)%ctype :=
-  fun F =>
-HoareFun ([i64; i64; i64; i64], i64)%ctype
-  (fun '((_ as A), ((_ as B), ((_ as C), (_ as D)))) =>
-  (“ (1 <= A) ”
-  &&  “ (A <= B) ”
-  &&  “ (B <= C) ”
-  &&  “ (C <= D) ”
-  &&  “ (D <= 500000) ”
-  &&  emp))
-  (fun '((_ as A), ((_ as B), ((_ as C), (_ as D)))) retval =>
-  (“ (Spec A B C D retval ) ”
-  &&  emp))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

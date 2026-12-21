@@ -1,6 +1,12 @@
 theory sll_lib
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "sll_c_program"
 begin
+
+abbreviation sll_list_data where
+  "sll_list_data p \<equiv> field_address_for_arch CArch.Arch32.ptr_size sll_c_program.ProgramCEnv p (COT_base (FET_struct ''list'')) ''data''"
+
+abbreviation sll_list_next where
+  "sll_list_next p \<equiv> field_address_for_arch CArch.Arch32.ptr_size sll_c_program.ProgramCEnv p (COT_base (FET_struct ''list'')) ''next''"
 
 context QCP32BE_Operations
 begin
@@ -11,22 +17,22 @@ notation derivable1 (infix "|--" 40)
 fun sll :: "addr \<Rightarrow> int list \<Rightarrow> FunAssertion.SL.model Model_L" where
   "sll x [] = (\<lceil>x = NULL\<rceil>\<^sub>p && emp)"
 | "sll x (a # l) = (\<lceil>x \<noteq> NULL\<rceil>\<^sub>p && exp (\<lambda>y.
-    (store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''data''))) a
-     \<star>\<^sub>p store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''next''))) y)
+    (store_int (sll_list_data x) a
+     \<star>\<^sub>p store_ptr (sll_list_next x) y)
      \<star>\<^sub>p sll y l))"
 
 fun sllseg :: "addr \<Rightarrow> addr \<Rightarrow> int list \<Rightarrow> FunAssertion.SL.model Model_L" where
   "sllseg x y [] = (\<lceil>x = y\<rceil>\<^sub>p && emp)"
 | "sllseg x y (a # l) = (\<lceil>x \<noteq> NULL\<rceil>\<^sub>p && exp (\<lambda>z.
-    (store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''data''))) a
-     \<star>\<^sub>p store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''next''))) z)
+    (store_int (sll_list_data x) a
+     \<star>\<^sub>p store_ptr (sll_list_next x) z)
      \<star>\<^sub>p sllseg z y l))"
 
 fun sllbseg :: "addr \<Rightarrow> addr \<Rightarrow> int list \<Rightarrow> FunAssertion.SL.model Model_L" where
   "sllbseg x y [] = (\<lceil>x = y\<rceil>\<^sub>p && emp)"
 | "sllbseg x y (a # l) = exp (\<lambda>z. \<lceil>z \<noteq> NULL\<rceil>\<^sub>p &&
-    ((store_ptr x z \<star>\<^sub>p store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const z (FET_alias ''list'')) ''data''))) a)
-     \<star>\<^sub>p sllbseg (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const z (FET_alias ''list'')) ''next''))) y l))"
+    ((store_ptr x z \<star>\<^sub>p store_int (sll_list_data z) a)
+     \<star>\<^sub>p sllbseg (sll_list_next z) y l))"
 
 interpretation SL: LogicTheoremSig FunAssertion.SL.join FunAssertion.SL.is_unit
   by unfold_locales
@@ -99,8 +105,8 @@ lemma sll_zero:
 lemma sll_not_zero:
   "x \<noteq> NULL \<Longrightarrow> sll x l |-- exp (\<lambda>y. exp (\<lambda>a. exp (\<lambda>l0.
      \<lceil>l = a # l0\<rceil>\<^sub>p &&
-       ((store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''data''))) a
-         \<star>\<^sub>p store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''next''))) y)
+       ((store_int (sll_list_data x) a
+         \<star>\<^sub>p store_ptr (sll_list_next x) y)
          \<star>\<^sub>p sll y l0))))"
   by (cases l; auto simp: derivable1_def andp_def coq_prop_def exp_def)
 
@@ -110,8 +116,8 @@ lemma sll_not_zero':
 
 lemma sllseg_len1:
   "x \<noteq> NULL \<Longrightarrow>
-    store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''data''))) a
-      \<star>\<^sub>p store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''next''))) y
+    store_int (sll_list_data x) a
+      \<star>\<^sub>p store_ptr (sll_list_next x) y
     |-- sllseg x y [a]"
   by (auto simp: derivable1_def andp_def coq_prop_def exp_def)
 
@@ -150,8 +156,8 @@ qed
 lemma sllseg_unfold_head:
   "p \<noteq> q \<Longrightarrow> sllseg p q l |-- exp (\<lambda>a. exp (\<lambda>z. exp (\<lambda>l'.
      \<lceil>l = a # l'\<rceil>\<^sub>p &&
-       ((store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''data''))) a
-         \<star>\<^sub>p store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''list'')) ''next''))) z)
+       ((store_int (sll_list_data p) a
+         \<star>\<^sub>p store_ptr (sll_list_next p) z)
          \<star>\<^sub>p sllseg z q l'))))"
   by (cases l; auto simp: derivable1_def andp_def coq_prop_def exp_def)
 
@@ -173,14 +179,14 @@ next
     assume M: "m\<in>sllbseg x y (a#l) \<star>\<^sub>p store_ptr y z"
     obtain u where U: "u\<noteq>NULL" and S:
       "m\<in>store_ptr x u \<star>\<^sub>p
-        (store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const u (FET_alias ''list'')) ''data''))) a
-        \<star>\<^sub>p (sllbseg (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const u (FET_alias ''list'')) ''next''))) y l
+        (store_int (sll_list_data u) a
+        \<star>\<^sub>p (sllbseg (sll_list_next u) y l
         \<star>\<^sub>p store_ptr y z))"
       using M
       apply (simp only: sllbseg.simps sep_exp_left sep_pure_left sep_assoc)
       by (auto simp: exp_def andp_def coq_prop_def split: if_splits)
-    let ?N = "eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const u (FET_alias ''list'')) ''next''))"
-    let ?D = "store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const u (FET_alias ''list'')) ''data''))) a"
+    let ?N = "sll_list_next u"
+    let ?D = "store_int (sll_list_data u) a"
     have F: "store_ptr x u \<star>\<^sub>p (?D \<star>\<^sub>p (sllbseg ?N y l \<star>\<^sub>p store_ptr y z))
       \<subseteq> store_ptr x u \<star>\<^sub>p (?D \<star>\<^sub>p exp (\<lambda>t. store_ptr ?N t \<star>\<^sub>p sllseg t z l))"
       by (rule sep_subset, rule sep_subset, rule IH)
@@ -197,8 +203,8 @@ qed
 
 lemma sllbseg_len1:
   "y \<noteq> 0 \<Longrightarrow> store_ptr x y \<star>\<^sub>p
-    store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const y (FET_alias ''list'')) ''data''))) a
-    |-- sllbseg x (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const y (FET_alias ''list'')) ''next''))) [a]"
+    store_int (sll_list_data y) a
+    |-- sllbseg x (sll_list_next y) [a]"
   by (auto simp: NULL_def derivable1_def andp_def coq_prop_def exp_def)
 
 lemma sllbseg_sllbseg:
@@ -258,8 +264,8 @@ next
     obtain y d p t dp where RES:
       "FunAssertion.SL.join dp t m"
       "FunAssertion.SL.join d p dp"
-      "d\<in>store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''data''))) a"
-      "p\<in>store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''next''))) y"
+      "d\<in>store_int (sll_list_data x) a"
+      "p\<in>store_ptr (sll_list_next x) y"
       "t\<in>QCP32BE_Operations.sll y l"
       using M unfolding QCP32BE_Operations.sll.simps andp_def coq_prop_def exp_def sepcon_def by blast
     have D: "d\<in>store_align4_n 1"

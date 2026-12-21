@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program
+import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program_spec
 import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_lib
 import SimpleC.EE.QCP_demos_LLM.graph_matrix_lib
 import MonadLib.StateRelMonad.safeexec_lib
@@ -11,82 +12,92 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program
 open SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_lib
 open MonadLib MonadLib.StateRelMonad
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance prim_adjacency_matrix_return_matrix_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (retval : Int) ,
 forall (PreH1 : (src = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH5 : (prim_input_weight_bound n 1000000000)) (PreH6 : (PrimEnv g src)) (PreH7 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -99,7 +110,8 @@ forall (PreH1 : (src = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_2 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -113,7 +125,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_3 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg visited (0 : Int) (i + 1) (((@repeat_Z Int) ((0 : Int)) (i)) ++ ((0 : Int) :: (@List.nil Int))))
@@ -127,7 +140,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_4 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg visited (0 : Int) (i + 1) (((@repeat_Z Int) ((0 : Int)) (i)) ++ ((0 : Int) :: (@List.nil Int))))
@@ -141,7 +155,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_5 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (retval : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.undef_full retval n)
@@ -156,7 +171,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_6 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -172,7 +188,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_7 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg lowcost (0 : Int) (i + 1) (((@repeat_Z Int) (1000000000) (i)) ++ (1000000000 :: (@List.nil Int))))
@@ -188,7 +205,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_8 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg lowcost (0 : Int) (i + 1) (((@repeat_Z Int) (1000000000) (i)) ++ (1000000000 :: (@List.nil Int))))
@@ -204,7 +222,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_9 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (retval : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.undef_full retval n)
@@ -221,7 +240,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_10 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -238,7 +258,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_11 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -256,7 +277,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_12 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg vertex_parent (0 : Int) (i + 1) (((@repeat_Z Int) ((-1)) (i)) ++ ((-1) :: (@List.nil Int))))
@@ -274,7 +296,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_13 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg vertex_parent (0 : Int) (i + 1) (((@repeat_Z Int) ((-1)) (i)) ++ ((-1) :: (@List.nil Int))))
@@ -292,7 +315,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_14 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -310,7 +334,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_15 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -328,7 +353,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_16 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.full lowcost n ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))
@@ -345,7 +371,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_17_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_17_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 >= n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH7 : (prim_input_weight_bound n 1000000000)) (PreH8 : (PrimEnv g src)) (PreH9 : (i >= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i_2))
@@ -361,7 +388,8 @@ forall (PreH1 : (i_2 >= n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int
 |--
   “ False ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_18_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_18_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH7 : (prim_input_weight_bound n 1000000000)) (PreH8 : (PrimEnv g src)) (PreH9 : (i >= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "minIndex" ) )) # Int |->_)
@@ -378,7 +406,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int)
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_19_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_19_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH7 : (prim_input_weight_bound n 1000000000)) (PreH8 : (PrimEnv g src)) (PreH9 : (i >= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "minIndex" ) )) # Int |->_)
@@ -396,7 +425,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_20_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_20_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH7 : (prim_input_weight_bound n 1000000000)) (PreH8 : (PrimEnv g src)) (PreH9 : (i >= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "min" ) )) # Int |->_)
@@ -415,7 +445,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int)
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_21_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_21_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH7 : (prim_input_weight_bound n 1000000000)) (PreH8 : (PrimEnv g src)) (PreH9 : (i >= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -435,7 +466,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_22_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_22_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (INT_MIN <= min)) (PreH13 : (min <= INT_MAX)) (PreH14 : (i = (0 : Int))) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH16 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH17 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH18 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH21 : (l_edge_parent = (default_edge_list (n)))) (PreH22 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (intArray.full visited n l_visited)
@@ -455,7 +487,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_23_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_23_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (INT_MIN <= min)) (PreH13 : (min <= INT_MAX)) (PreH14 : (1 <= i)) (PreH15 : (i < n)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH17 : (growing_subgraph_state g s)) (PreH18 : (visited_matches_state g s l_visited)) (PreH19 : ((state_vertex_count (s)) = i)) (PreH20 : (selected_edges_match_state g src s l_edge_parent)) (PreH21 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (lowcost_sum_matches_state s l_lowcost)) (PreH24 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH25 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH26 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH27 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH28 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH29 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full visited n l_visited)
@@ -475,7 +508,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_24_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_24_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH19 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH20 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : (l_edge_parent = (default_edge_list (n)))) (PreH24 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -495,7 +529,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_25_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_25_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH19 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH20 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : (l_edge_parent = (default_edge_list (n)))) (PreH24 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -515,7 +550,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_26_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_26_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (selected_edges_match_state g src s l_edge_parent)) (PreH23 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (lowcost_sum_matches_state s l_lowcost)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH27 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH28 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH29 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH30 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH31 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -535,7 +571,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_27_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_27_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (selected_edges_match_state g src s l_edge_parent)) (PreH23 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (lowcost_sum_matches_state s l_lowcost)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH27 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH28 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH29 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH30 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH31 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -555,7 +592,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_28_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_28_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (selected_edges_match_state g src s l_edge_parent)) (PreH22 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH27 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH28 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH29 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH30 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full visited n l_visited)
@@ -575,7 +613,8 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_29_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_29_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (selected_edges_match_state g src s l_edge_parent)) (PreH22 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH27 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH28 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH29 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH30 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full visited n l_visited)
@@ -595,7 +634,8 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_30_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_30_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH18 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH19 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH20 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH21 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH22 : (l_edge_parent = (default_edge_list (n)))) (PreH23 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (intArray.full visited n l_visited)
@@ -615,7 +655,8 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_31_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_31_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH18 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH19 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH20 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH21 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH22 : (l_edge_parent = (default_edge_list (n)))) (PreH23 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (intArray.full visited n l_visited)
@@ -635,7 +676,8 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_32_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_32_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH19 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH20 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : (l_edge_parent = (default_edge_list (n)))) (PreH24 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -655,7 +697,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visit
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_33_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_33_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH19 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH20 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : (l_edge_parent = (default_edge_list (n)))) (PreH24 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -675,7 +718,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visit
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_34_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_34_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (selected_edges_match_state g src s l_edge_parent)) (PreH23 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (lowcost_sum_matches_state s l_lowcost)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH27 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH28 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH29 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH30 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH31 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -695,7 +739,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visit
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_35_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_35_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (selected_edges_match_state g src s l_edge_parent)) (PreH23 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (lowcost_sum_matches_state s l_lowcost)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH27 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH28 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH29 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH30 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH31 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -715,7 +760,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visit
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_36_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_36_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (INT_MIN <= min)) (PreH12 : (min <= INT_MAX)) (PreH13 : (i = (0 : Int))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH15 : (min = (0 : Int))) (PreH16 : (minIndex = (0 : Int))) (PreH17 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH18 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH19 : (l_edge_parent = (default_edge_list (n)))) (PreH20 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH21 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   ((( &( "j" ) )) # Int |-> (n))
@@ -735,7 +781,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_37_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_37_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (u : Int) (v : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (INT_MIN <= min)) (PreH12 : (min <= INT_MAX)) (PreH13 : (1 <= i)) (PreH14 : (i < n)) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH16 : (growing_subgraph_state g s)) (PreH17 : (visited_matches_state g s l_visited)) (PreH18 : ((state_vertex_count (s)) = i)) (PreH19 : (selected_edges_match_state g src s l_edge_parent)) (PreH20 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH21 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH22 : (lowcost_sum_matches_state s l_lowcost)) (PreH23 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH24 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (minIndex ≠ (-1))) (PreH26 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent minIndex u v)) (PreH29 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
   ((( &( "j" ) )) # Int |-> (n))
@@ -755,7 +802,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_38_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_38_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) > minIndex)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= minIndex)) (PreH5 : (minIndex < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (INT_MIN <= min)) (PreH13 : (min <= INT_MAX)) (PreH14 : (i = (0 : Int))) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH16 : (min = (0 : Int))) (PreH17 : (minIndex = (0 : Int))) (PreH18 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH19 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH20 : (l_edge_parent = (default_edge_list (n)))) (PreH21 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH22 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   ((( &( "j" ) )) # Int |-> (n))
@@ -774,7 +822,8 @@ forall (PreH1 : ((0 : Int) > minIndex)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <
 |--
   “ False ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_39_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_39_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (u : Int) (v : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) > minIndex)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= minIndex)) (PreH5 : (minIndex < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (INT_MIN <= min)) (PreH13 : (min <= INT_MAX)) (PreH14 : (1 <= i)) (PreH15 : (i < n)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH17 : (growing_subgraph_state g s)) (PreH18 : (visited_matches_state g s l_visited)) (PreH19 : ((state_vertex_count (s)) = i)) (PreH20 : (selected_edges_match_state g src s l_edge_parent)) (PreH21 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (lowcost_sum_matches_state s l_lowcost)) (PreH24 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH25 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH26 : (minIndex ≠ (-1))) (PreH27 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH28 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH29 : (selected_parent_pair g s l_edge_parent minIndex u v)) (PreH30 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
   ((( &( "j" ) )) # Int |-> (n))
@@ -793,7 +842,8 @@ forall (PreH1 : ((0 : Int) > minIndex)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <
 |--
   “ False ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_40_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_40_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (u : Int) (v : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (minIndex >= n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= minIndex)) (PreH6 : (minIndex < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (selected_edges_match_state g src s l_edge_parent)) (PreH22 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (minIndex ≠ (-1))) (PreH28 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH29 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH30 : (selected_parent_pair g s l_edge_parent minIndex u v)) (PreH31 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
   ((( &( "j" ) )) # Int |-> (n))
@@ -812,7 +862,8 @@ forall (PreH1 : (minIndex >= n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 
 |--
   “ False ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_41_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_41_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (minIndex >= n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= minIndex)) (PreH6 : (minIndex < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : (min = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH21 : (l_edge_parent = (default_edge_list (n)))) (PreH22 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   ((( &( "j" ) )) # Int |-> (n))
@@ -831,7 +882,8 @@ forall (PreH1 : (minIndex >= n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 
 |--
   “ False ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_42_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_42_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= minIndex)) (PreH6 : (minIndex < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : (min = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH21 : (l_edge_parent = (default_edge_list (n)))) (PreH22 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   ((( &( "j" ) )) # Int |-> (n))
@@ -851,7 +903,8 @@ forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_43_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_43_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (u : Int) (v : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= minIndex)) (PreH6 : (minIndex < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (selected_edges_match_state g src s l_edge_parent)) (PreH22 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (minIndex ≠ (-1))) (PreH28 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH29 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH30 : (selected_parent_pair g s l_edge_parent minIndex u v)) (PreH31 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
   ((( &( "j" ) )) # Int |-> (n))
@@ -871,7 +924,8 @@ forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_44_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_44_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (row_ptr : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH6 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (selected_edges_match_state g src s l_edge_parent0)) (PreH23 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost0)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH27 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH28 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH29 : (growing_subgraph_state g s_after)) (PreH30 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH31 : ((state_vertex_count (s_after)) = (i + 1))) (PreH32 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH35 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent0)) ,
   ((( &( "selected_row" ) )) # Ptr |-> (row_ptr))
@@ -894,7 +948,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_45_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_45_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (s : St) (s_after : St) (row_ptr : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH6 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : (minIndex = (0 : Int))) (PreH17 : (min = (0 : Int))) (PreH18 : (s_after = (initSt (g) (src)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH20 : (growing_subgraph_state g s_after)) (PreH21 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH22 : ((state_vertex_count (s_after)) = 1)) (PreH23 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH24 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH25 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH26 : (l_edge_parent0 = (default_edge_list (n)))) (PreH27 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH28 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH29 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent0)) ,
   ((( &( "selected_row" ) )) # Ptr |-> (row_ptr))
@@ -917,7 +972,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_46_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_46_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH9 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH10 : (src = (0 : Int))) (PreH11 : (2 <= n)) (PreH12 : (n < INT_MAX)) (PreH13 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH14 : (prim_input_weight_bound n 1000000000)) (PreH15 : (PrimEnv g src)) (PreH16 : (INT_MIN <= min)) (PreH17 : (min <= INT_MAX)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (selected_edges_match_state g src s l_edge_parent0)) (PreH26 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH29 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_after)) = (i + 1))) (PreH33 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH36 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH37 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH38 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH39 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH40 : ((0 : Int) <= j)) (PreH41 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
   (intArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))
@@ -941,7 +997,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_47_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_47_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH9 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH10 : (src = (0 : Int))) (PreH11 : (2 <= n)) (PreH12 : (n < INT_MAX)) (PreH13 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH14 : (prim_input_weight_bound n 1000000000)) (PreH15 : (PrimEnv g src)) (PreH16 : (INT_MIN <= min)) (PreH17 : (min <= INT_MAX)) (PreH18 : (i = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (s_after = (initSt (g) (src)))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH23 : (growing_subgraph_state g s_after)) (PreH24 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH25 : ((state_vertex_count (s_after)) = 1)) (PreH26 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH27 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH28 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH29 : (l_edge_parent0 = (default_edge_list (n)))) (PreH30 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH31 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH32 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH35 : ((0 : Int) <= j)) (PreH36 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
   (intArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))
@@ -965,7 +1022,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_48_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_48_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH2 : (w ≠ 1000000000)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH10 : (src = (0 : Int))) (PreH11 : (2 <= n)) (PreH12 : (n < INT_MAX)) (PreH13 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH14 : (prim_input_weight_bound n 1000000000)) (PreH15 : (PrimEnv g src)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH20 : (growing_subgraph_state g s)) (PreH21 : (visited_matches_state g s l_visited)) (PreH22 : ((state_vertex_count (s)) = i)) (PreH23 : (selected_edges_match_state g src s l_edge_parent0)) (PreH24 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH25 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH26 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH27 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH28 : (growing_subgraph_state g s_after)) (PreH29 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH30 : ((state_vertex_count (s_after)) = (i + 1))) (PreH31 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH32 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH33 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH34 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH35 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH36 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH37 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "w" ) )) # Int |-> (w))
@@ -993,7 +1051,8 @@ forall (PreH1 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_49_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_49_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH2 : (w ≠ 1000000000)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH10 : (src = (0 : Int))) (PreH11 : (2 <= n)) (PreH12 : (n < INT_MAX)) (PreH13 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH14 : (prim_input_weight_bound n 1000000000)) (PreH15 : (PrimEnv g src)) (PreH16 : (i = (0 : Int))) (PreH17 : (minIndex = (0 : Int))) (PreH18 : (min = (0 : Int))) (PreH19 : (s_after = (initSt (g) (src)))) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH21 : (growing_subgraph_state g s_after)) (PreH22 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH23 : ((state_vertex_count (s_after)) = 1)) (PreH24 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH26 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH27 : (l_edge_parent0 = (default_edge_list (n)))) (PreH28 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH29 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH30 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH31 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH32 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "w" ) )) # Int |-> (w))
@@ -1021,7 +1080,8 @@ forall (PreH1 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_50_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_50_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (i = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (s_after = (initSt (g) (src)))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH23 : (growing_subgraph_state g s_after)) (PreH24 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH25 : ((state_vertex_count (s_after)) = 1)) (PreH26 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH27 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH28 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH29 : (l_edge_parent0 = (default_edge_list (n)))) (PreH30 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH31 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH32 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1048,7 +1108,8 @@ forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Zn
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_51_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_51_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (i = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (s_after = (initSt (g) (src)))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH23 : (growing_subgraph_state g s_after)) (PreH24 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH25 : ((state_vertex_count (s_after)) = 1)) (PreH26 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH27 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH28 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH29 : (l_edge_parent0 = (default_edge_list (n)))) (PreH30 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH31 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH32 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1075,7 +1136,8 @@ forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Zn
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_52_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_52_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (selected_edges_match_state g src s l_edge_parent0)) (PreH26 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH29 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_after)) = (i + 1))) (PreH33 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH36 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH37 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH38 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH39 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1102,7 +1164,8 @@ forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Zn
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_53_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_53_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (selected_edges_match_state g src s l_edge_parent0)) (PreH26 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH29 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_after)) = (i + 1))) (PreH33 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH36 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH37 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH38 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH39 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1129,7 +1192,8 @@ forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Zn
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_54_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_54_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (i = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (s_after = (initSt (g) (src)))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH23 : (growing_subgraph_state g s_after)) (PreH24 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH25 : ((state_vertex_count (s_after)) = 1)) (PreH26 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH27 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH28 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH29 : (l_edge_parent0 = (default_edge_list (n)))) (PreH30 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH31 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH32 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1156,7 +1220,8 @@ forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Z
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_55_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_55_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (i = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (s_after = (initSt (g) (src)))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH23 : (growing_subgraph_state g s_after)) (PreH24 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH25 : ((state_vertex_count (s_after)) = 1)) (PreH26 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH27 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH28 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH29 : (l_edge_parent0 = (default_edge_list (n)))) (PreH30 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH31 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH32 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1183,7 +1248,8 @@ forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Z
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_56_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_56_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (selected_edges_match_state g src s l_edge_parent0)) (PreH26 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH29 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_after)) = (i + 1))) (PreH33 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH36 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH37 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH38 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH39 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1210,7 +1276,8 @@ forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Z
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_57_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_57_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (selected_edges_match_state g src s l_edge_parent0)) (PreH26 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH29 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_after)) = (i + 1))) (PreH33 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH36 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH37 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH38 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH39 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1237,7 +1304,8 @@ forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Z
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_58_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_58_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) ≠ (0 : Int))) (PreH2 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH3 : (w ≠ 1000000000)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= minIndex)) (PreH9 : (minIndex < n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (1 <= i)) (PreH18 : (i < n)) (PreH19 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (selected_edges_match_state g src s l_edge_parent0)) (PreH25 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH27 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH28 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH29 : (growing_subgraph_state g s_after)) (PreH30 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH31 : ((state_vertex_count (s_after)) = (i + 1))) (PreH32 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH35 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH36 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH37 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH38 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1264,7 +1332,8 @@ forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visite
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_59_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_59_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) ≠ (0 : Int))) (PreH2 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH3 : (w ≠ 1000000000)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= minIndex)) (PreH9 : (minIndex < n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (1 <= i)) (PreH18 : (i < n)) (PreH19 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (selected_edges_match_state g src s l_edge_parent0)) (PreH25 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH27 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH28 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH29 : (growing_subgraph_state g s_after)) (PreH30 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH31 : ((state_vertex_count (s_after)) = (i + 1))) (PreH32 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH35 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH36 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH37 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH38 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1291,7 +1360,8 @@ forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visite
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_60_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_60_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) ≠ (0 : Int))) (PreH2 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH3 : (w ≠ 1000000000)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= minIndex)) (PreH9 : (minIndex < n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (i = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (min = (0 : Int))) (PreH20 : (s_after = (initSt (g) (src)))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH22 : (growing_subgraph_state g s_after)) (PreH23 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH24 : ((state_vertex_count (s_after)) = 1)) (PreH25 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH27 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH28 : (l_edge_parent0 = (default_edge_list (n)))) (PreH29 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH30 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH31 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH32 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH33 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1318,7 +1388,8 @@ forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visite
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_61_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_61_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) ≠ (0 : Int))) (PreH2 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH3 : (w ≠ 1000000000)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= minIndex)) (PreH9 : (minIndex < n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (i = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (min = (0 : Int))) (PreH20 : (s_after = (initSt (g) (src)))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH22 : (growing_subgraph_state g s_after)) (PreH23 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH24 : ((state_vertex_count (s_after)) = 1)) (PreH25 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH27 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH28 : (l_edge_parent0 = (default_edge_list (n)))) (PreH29 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH30 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH31 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH32 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH33 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |-> (minIndex))
@@ -1345,7 +1416,8 @@ forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visite
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_62_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_62_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))) (0 : Int)) = 1000000000)) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (INT_MIN <= min)) (PreH18 : (min <= INT_MAX)) (PreH19 : (1 <= i)) (PreH20 : (i < n)) (PreH21 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH23 : (growing_subgraph_state g s)) (PreH24 : (visited_matches_state g s l_visited)) (PreH25 : ((state_vertex_count (s)) = i)) (PreH26 : (selected_edges_match_state g src s l_edge_parent0)) (PreH27 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH28 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH29 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH30 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH31 : (growing_subgraph_state g s_after)) (PreH32 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH33 : ((state_vertex_count (s_after)) = (i + 1))) (PreH34 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH35 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH36 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH37 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH40 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH41 : ((0 : Int) <= j)) (PreH42 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
   (intArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))
@@ -1368,7 +1440,8 @@ forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_63_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_63_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))) (0 : Int)) = 1000000000)) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (INT_MIN <= min)) (PreH18 : (min <= INT_MAX)) (PreH19 : (1 <= i)) (PreH20 : (i < n)) (PreH21 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH23 : (growing_subgraph_state g s)) (PreH24 : (visited_matches_state g s l_visited)) (PreH25 : ((state_vertex_count (s)) = i)) (PreH26 : (selected_edges_match_state g src s l_edge_parent0)) (PreH27 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH28 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH29 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH30 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH31 : (growing_subgraph_state g s_after)) (PreH32 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH33 : ((state_vertex_count (s_after)) = (i + 1))) (PreH34 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH35 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH36 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH37 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH40 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH41 : ((0 : Int) <= j)) (PreH42 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
   (intArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))
@@ -1391,7 +1464,8 @@ forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_64_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_64_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))) (0 : Int)) = 1000000000)) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (INT_MIN <= min)) (PreH18 : (min <= INT_MAX)) (PreH19 : (i = (0 : Int))) (PreH20 : (minIndex = (0 : Int))) (PreH21 : (min = (0 : Int))) (PreH22 : (s_after = (initSt (g) (src)))) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH24 : (growing_subgraph_state g s_after)) (PreH25 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH26 : ((state_vertex_count (s_after)) = 1)) (PreH27 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH28 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH29 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH30 : (l_edge_parent0 = (default_edge_list (n)))) (PreH31 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH32 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH33 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH36 : ((0 : Int) <= j)) (PreH37 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
   (intArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))
@@ -1414,7 +1488,8 @@ forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_65_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_65_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))) (0 : Int)) = 1000000000)) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (INT_MIN <= min)) (PreH18 : (min <= INT_MAX)) (PreH19 : (i = (0 : Int))) (PreH20 : (minIndex = (0 : Int))) (PreH21 : (min = (0 : Int))) (PreH22 : (s_after = (initSt (g) (src)))) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH24 : (growing_subgraph_state g s_after)) (PreH25 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH26 : ((state_vertex_count (s_after)) = 1)) (PreH27 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH28 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH29 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH30 : (l_edge_parent0 = (default_edge_list (n)))) (PreH31 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH32 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH33 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH36 : ((0 : Int) <= j)) (PreH37 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
   (intArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))
@@ -1437,7 +1512,8 @@ forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_66_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_66_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (1 <= i)) (PreH25 : (i < n)) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -1457,7 +1533,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_67_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_67_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (i = (0 : Int))) (PreH25 : (minIndex = (0 : Int))) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -1477,7 +1554,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_68_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_68_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (1 <= i)) (PreH25 : (i < n)) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "min" ) )) # Int |->_)
@@ -1496,7 +1574,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_69_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_69_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (i = (0 : Int))) (PreH25 : (minIndex = (0 : Int))) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "min" ) )) # Int |->_)
@@ -1515,7 +1594,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_70_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_70_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (1 <= i)) (PreH25 : (i < n)) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |->_)
@@ -1532,7 +1612,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_71_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_71_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (1 <= i)) (PreH25 : (i < n)) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |->_)
@@ -1550,7 +1631,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_72_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_72_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (i = (0 : Int))) (PreH25 : (minIndex = (0 : Int))) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |->_)
@@ -1567,7 +1649,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_73_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_73_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (i = (0 : Int))) (PreH25 : (minIndex = (0 : Int))) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   ((( &( "minIndex" ) )) # Int |->_)
@@ -1585,7 +1668,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_74_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_74_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (growing_subgraph_state g s_after)) (PreH16 : (visited_matches_state g s_after l_visited)) (PreH17 : ((state_vertex_count (s_after)) = (i + 1))) (PreH18 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH19 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH20 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH21 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1602,7 +1686,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_75_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_75_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (growing_subgraph_state g s_after)) (PreH16 : (visited_matches_state g s_after l_visited)) (PreH17 : ((state_vertex_count (s_after)) = (i + 1))) (PreH18 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH19 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH20 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH21 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1619,7 +1704,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_76_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_76_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (i = (0 : Int))) (PreH6 : (minIndex = (0 : Int))) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (growing_subgraph_state g s_after)) (PreH16 : (visited_matches_state g s_after l_visited)) (PreH17 : ((state_vertex_count (s_after)) = (i + 1))) (PreH18 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH19 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH20 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH21 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1636,7 +1722,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_77_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_77_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (i = (0 : Int))) (PreH6 : (minIndex = (0 : Int))) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (growing_subgraph_state g s_after)) (PreH16 : (visited_matches_state g s_after l_visited)) (PreH17 : ((state_vertex_count (s_after)) = (i + 1))) (PreH18 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH19 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH20 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH21 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1653,7 +1740,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_78_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_78_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i_2 >= n)) (PreH3 : (1 <= i_2)) (PreH4 : (i_2 <= n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (growing_subgraph_state g s)) (PreH12 : (visited_matches_state g s l_visited_2)) (PreH13 : ((state_vertex_count (s)) = i_2)) (PreH14 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH15 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH16 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH17 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH18 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH19 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= minIndex)) (PreH24 : (minIndex < n)) (PreH25 : (1 <= i)) (PreH26 : (i < n)) (PreH27 : (src = (0 : Int))) (PreH28 : (2 <= n)) (PreH29 : (n < INT_MAX)) (PreH30 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH31 : (prim_input_weight_bound n 1000000000)) (PreH32 : (PrimEnv g src)) (PreH33 : (INT_MIN <= min)) (PreH34 : (min <= INT_MAX)) (PreH35 : (growing_subgraph_state g s_after)) (PreH36 : (visited_matches_state g s_after l_visited)) (PreH37 : ((state_vertex_count (s_after)) = (i + 1))) (PreH38 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH39 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH40 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH41 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH42 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   (ptrArray.undef_full retval n)
@@ -1672,7 +1760,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i_2 >= n)) (PreH3 : (1 <= i_2)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_79_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_79_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i_2 >= n)) (PreH3 : (1 <= i_2)) (PreH4 : (i_2 <= n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (growing_subgraph_state g s)) (PreH12 : (visited_matches_state g s l_visited_2)) (PreH13 : ((state_vertex_count (s)) = i_2)) (PreH14 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH15 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH16 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH17 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH18 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH19 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= minIndex)) (PreH24 : (minIndex < n)) (PreH25 : (i = (0 : Int))) (PreH26 : (minIndex = (0 : Int))) (PreH27 : (src = (0 : Int))) (PreH28 : (2 <= n)) (PreH29 : (n < INT_MAX)) (PreH30 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH31 : (prim_input_weight_bound n 1000000000)) (PreH32 : (PrimEnv g src)) (PreH33 : (INT_MIN <= min)) (PreH34 : (min <= INT_MAX)) (PreH35 : (growing_subgraph_state g s_after)) (PreH36 : (visited_matches_state g s_after l_visited)) (PreH37 : ((state_vertex_count (s_after)) = (i + 1))) (PreH38 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH39 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH40 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH41 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH42 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   (ptrArray.undef_full retval n)
@@ -1691,7 +1780,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i_2 >= n)) (PreH3 : (1 <= i_2)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_80_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_80_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) (retval : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -1714,7 +1804,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_81_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_81_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (row_ptr : Int) (row_prefix : (List Int)) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (j : Int) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH18 : (row_prefix = ((@repeat_Z Int) (1000000000) (j)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   ((( &( "j" ) )) # Int |-> (j))
@@ -1738,7 +1829,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_82_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_82_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (row_ptr : Int) (row_prefix : (List Int)) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (j : Int) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH18 : (row_prefix = ((@repeat_Z Int) (1000000000) (j)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.seg row_ptr (0 : Int) (j + 1) (row_prefix ++ (1000000000 :: (@List.nil Int))))
@@ -1762,7 +1854,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_83_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_83_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (row_ptr : Int) (row_prefix : (List Int)) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (j : Int) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH18 : (row_prefix = ((@repeat_Z Int) (1000000000) (j)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.seg row_ptr (0 : Int) (j + 1) (row_prefix ++ (1000000000 :: (@List.nil Int))))
@@ -1786,7 +1879,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_84_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_84_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (row_ptr : Int) (row_prefix : (List Int)) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (j : Int) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH18 : (row_prefix = ((@repeat_Z Int) (1000000000) (j)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1809,7 +1903,8 @@ forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_85_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_85_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (row_ptr : Int) (row_prefix : (List Int)) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (j : Int) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH18 : (row_prefix = ((@repeat_Z Int) (1000000000) (j)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1832,7 +1927,8 @@ forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_86_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_86_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -1852,7 +1948,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_87_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_87_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full vertex_parent n l_vertex_parent)
@@ -1872,7 +1969,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_88_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_88_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (p : Int) (w : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p < n)) (PreH5 : (w = (Znth i (Znth p matrix __default) (0 : Int)))) (PreH6 : (p = (Znth i l_vertex_parent (0 : Int)))) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (growing_subgraph_state g s_after)) (PreH14 : ((state_vertex_count (s_after)) = n)) (PreH15 : (prim_state_graph_matches rg s_after)) (PreH16 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH17 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH18 : (result_matrix_parent_prefix g src matrix (set_undirected_matrix_entry (result_matrix) (p) (i) (w)) l_vertex_parent l_edge_parent 1000000000 (i + 1))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -1892,7 +1990,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_89_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_89_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (p : Int) (w : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p < n)) (PreH5 : (w = (Znth i (Znth p matrix __default) (0 : Int)))) (PreH6 : (p = (Znth i l_vertex_parent (0 : Int)))) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (growing_subgraph_state g s_after)) (PreH14 : ((state_vertex_count (s_after)) = n)) (PreH15 : (prim_state_graph_matches rg s_after)) (PreH16 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH17 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH18 : (result_matrix_parent_prefix g src matrix (set_undirected_matrix_entry (result_matrix) (p) (i) (w)) l_vertex_parent l_edge_parent 1000000000 (i + 1))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -1912,7 +2011,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_90_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_90_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) > (Znth i l_vertex_parent (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (growing_subgraph_state g s_after)) (PreH12 : ((state_vertex_count (s_after)) = n)) (PreH13 : (prim_state_graph_matches rg s_after)) (PreH14 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH15 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH16 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full vertex_parent n l_vertex_parent)
@@ -1931,7 +2031,8 @@ forall (PreH1 : ((0 : Int) > (Znth i l_vertex_parent (0 : Int)))) (PreH2 : (i < 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_91_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_91_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) > (Znth i l_vertex_parent (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (growing_subgraph_state g s_after)) (PreH12 : ((state_vertex_count (s_after)) = n)) (PreH13 : (prim_state_graph_matches rg s_after)) (PreH14 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH15 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH16 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full vertex_parent n l_vertex_parent)
@@ -1950,7 +2051,8 @@ forall (PreH1 : ((0 : Int) > (Znth i l_vertex_parent (0 : Int)))) (PreH2 : (i < 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_92_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_92_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth i l_vertex_parent (0 : Int)) >= n)) (PreH2 : ((0 : Int) <= (Znth i l_vertex_parent (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full vertex_parent n l_vertex_parent)
@@ -1969,7 +2071,8 @@ forall (PreH1 : ((Znth i l_vertex_parent (0 : Int)) >= n)) (PreH2 : ((0 : Int) <
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_93_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_safety_wit_93_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth i l_vertex_parent (0 : Int)) >= n)) (PreH2 : ((0 : Int) <= (Znth i l_vertex_parent (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full vertex_parent n l_vertex_parent)
@@ -1988,7 +2091,8 @@ forall (PreH1 : ((Znth i l_vertex_parent (0 : Int)) >= n)) (PreH2 : ((0 : Int) <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (retval : Int) ,
 forall (PreH1 : (src = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH5 : (prim_input_weight_bound n 1000000000)) (PreH6 : (PrimEnv g src)) (PreH7 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
@@ -2017,12 +2121,14 @@ forall (PreH1 : (src = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (P
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) ,
 forall (PreH1 : (src = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH5 : (prim_input_weight_bound n 1000000000)) (PreH6 : (PrimEnv g src)) (PreH7 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (((@repeat_Z Int) ((0 : Int)) ((0 : Int))) = (@List.nil Int))
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_2 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
@@ -2052,12 +2158,14 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((((@repeat_Z Int) ((0 : Int)) (i)) ++ ((0 : Int) :: (@List.nil Int))) = ((@repeat_Z Int) ((0 : Int)) ((i + 1))))
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_3 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (retval : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
@@ -2089,17 +2197,20 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (((@repeat_Z Int) ((0 : Int)) (i)) = ((@repeat_Z Int) ((0 : Int)) (n)))
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_3_split_goal_2 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (((@repeat_Z Int) (1000000000) ((0 : Int))) = (@List.nil Int))
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_4 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
@@ -2131,12 +2242,14 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_4_split_goal_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((((@repeat_Z Int) (1000000000) (i)) ++ (1000000000 :: (@List.nil Int))) = ((@repeat_Z Int) (1000000000) ((i + 1))))
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_5 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (retval : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
@@ -2170,17 +2283,20 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_5_split_goal_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_5_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (((@repeat_Z Int) (1000000000) (i)) = ((@repeat_Z Int) (1000000000) (n)))
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_5_split_goal_2 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_5_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (((@repeat_Z Int) ((-1)) ((0 : Int))) = (@List.nil Int))
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_6 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
@@ -2214,12 +2330,14 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_6_split_goal_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_6_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   ((((@repeat_Z Int) ((-1)) (i)) ++ ((-1) :: (@List.nil Int))) = ((@repeat_Z Int) ((-1)) ((i + 1))))
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_7_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_7_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
@@ -2259,12 +2377,14 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_7_boot_split_goal_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_7_boot_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (((@repeat_Z Int) ((-1)) (i)) = ((@repeat_Z Int) ((-1)) (n)))
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_8_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_8_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int))) (PreH4 : (2 <= n)) (PreH5 : (n < INT_MAX)) (PreH6 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH7 : (prim_input_weight_bound n 1000000000)) (PreH8 : (PrimEnv g src)) (PreH9 : (i >= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
@@ -2319,7 +2439,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (i_2 = (0 : Int))) (PreH3 : (src = (0 : Int)
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_1_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_1_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH19 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH20 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : (l_edge_parent = (default_edge_list (n)))) (PreH24 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
@@ -2373,7 +2494,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_2_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_2_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (selected_edges_match_state g src s l_edge_parent)) (PreH23 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (lowcost_sum_matches_state s l_lowcost)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH27 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH28 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH29 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH30 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH31 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
@@ -2438,7 +2560,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_3_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_3_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (selected_edges_match_state g src s l_edge_parent)) (PreH22 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH27 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH28 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH29 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH30 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
@@ -2499,7 +2622,8 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) 
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_4_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_4_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH18 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH19 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH20 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH21 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH22 : (l_edge_parent = (default_edge_list (n)))) (PreH23 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
@@ -2551,7 +2675,8 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) ≠ (0 : Int))) (PreH2 : (j < n)) 
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_5_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_5_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH19 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH20 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : (l_edge_parent = (default_edge_list (n)))) (PreH24 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
@@ -2603,7 +2728,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visit
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_6_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_9_6_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (selected_edges_match_state g src s l_edge_parent)) (PreH23 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (lowcost_sum_matches_state s l_lowcost)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH27 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH28 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH29 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH30 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH31 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
@@ -2664,7 +2790,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) >= min)) (PreH2 : ((Znth j l_visit
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_10_1_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_10_1_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (INT_MIN <= min)) (PreH13 : (min <= INT_MAX)) (PreH14 : (i = (0 : Int))) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH16 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH17 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH18 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH21 : (l_edge_parent = (default_edge_list (n)))) (PreH22 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
@@ -2717,7 +2844,8 @@ forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 :
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_10_2_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_10_2_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (INT_MIN <= min)) (PreH13 : (min <= INT_MAX)) (PreH14 : (1 <= i)) (PreH15 : (i < n)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH17 : (growing_subgraph_state g s)) (PreH18 : (visited_matches_state g s l_visited)) (PreH19 : ((state_vertex_count (s)) = i)) (PreH20 : (selected_edges_match_state g src s l_edge_parent)) (PreH21 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (lowcost_sum_matches_state s l_lowcost)) (PreH24 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH25 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH26 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH27 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH28 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH29 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
@@ -2785,7 +2913,8 @@ forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 :
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_11_1_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_11_1_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= minIndex)) (PreH6 : (minIndex < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : (min = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH21 : (l_edge_parent = (default_edge_list (n)))) (PreH22 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
@@ -2870,7 +2999,8 @@ forall (PreH1 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH
   ** (intArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_11_2_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_11_2_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (u : Int) (v : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= minIndex)) (PreH6 : (minIndex < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (selected_edges_match_state g src s l_edge_parent)) (PreH22 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (minIndex ≠ (-1))) (PreH28 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH29 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH30 : (selected_parent_pair g s l_edge_parent minIndex u v)) (PreH31 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
@@ -2970,7 +3100,8 @@ forall (PreH1 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH
   ** (intArray.full row_ptr ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_12_1_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_12_1_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (row_ptr : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH6 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (selected_edges_match_state g src s l_edge_parent0)) (PreH23 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost0)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH27 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH28 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH29 : (growing_subgraph_state g s_after)) (PreH30 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH31 : ((state_vertex_count (s_after)) = (i + 1))) (PreH32 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH35 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent0)) ,
@@ -3056,7 +3187,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_12_2_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_12_2_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (s : St) (s_after : St) (row_ptr : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH6 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : (minIndex = (0 : Int))) (PreH17 : (min = (0 : Int))) (PreH18 : (s_after = (initSt (g) (src)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH20 : (growing_subgraph_state g s_after)) (PreH21 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH22 : ((state_vertex_count (s_after)) = 1)) (PreH23 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH24 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH25 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH26 : (l_edge_parent0 = (default_edge_list (n)))) (PreH27 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH28 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH29 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent0)) ,
@@ -3133,7 +3265,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_13_1_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_13_1_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))) (0 : Int)) ≠ 1000000000)) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (INT_MIN <= min)) (PreH18 : (min <= INT_MAX)) (PreH19 : (1 <= i)) (PreH20 : (i < n)) (PreH21 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH23 : (growing_subgraph_state g s)) (PreH24 : (visited_matches_state g s l_visited)) (PreH25 : ((state_vertex_count (s)) = i)) (PreH26 : (selected_edges_match_state g src s l_edge_parent0)) (PreH27 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH28 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH29 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH30 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH31 : (growing_subgraph_state g s_after)) (PreH32 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH33 : ((state_vertex_count (s_after)) = (i + 1))) (PreH34 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH35 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH36 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH37 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH40 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH41 : ((0 : Int) <= j)) (PreH42 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
@@ -3221,7 +3354,8 @@ forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_13_2_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_13_2_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))) (0 : Int)) ≠ 1000000000)) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (INT_MIN <= min)) (PreH18 : (min <= INT_MAX)) (PreH19 : (i = (0 : Int))) (PreH20 : (minIndex = (0 : Int))) (PreH21 : (min = (0 : Int))) (PreH22 : (s_after = (initSt (g) (src)))) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH24 : (growing_subgraph_state g s_after)) (PreH25 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH26 : ((state_vertex_count (s_after)) = 1)) (PreH27 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH28 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH29 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH30 : (l_edge_parent0 = (default_edge_list (n)))) (PreH31 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH32 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH33 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH36 : ((0 : Int) <= j)) (PreH37 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
@@ -3323,7 +3457,8 @@ forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int
   ** (intArray.missing_i vertex_parent j (0 : Int) n l_vertex_parent_2)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_1_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_1_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (i = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (s_after = (initSt (g) (src)))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH23 : (growing_subgraph_state g s_after)) (PreH24 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH25 : ((state_vertex_count (s_after)) = 1)) (PreH26 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH27 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH28 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH29 : (l_edge_parent0 = (default_edge_list (n)))) (PreH30 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH31 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH32 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -3433,7 +3568,8 @@ forall (PreH1 : (minIndex <= INT_MAX)) (PreH2 : (w <= INT_MAX)) (PreH3 : (((@Znt
   ** (intArray.full vertex_parent n l_vertex_parent_2)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_2_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_2_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w < ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (selected_edges_match_state g src s l_edge_parent0)) (PreH26 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH29 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_after)) = (i + 1))) (PreH33 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH36 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH37 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH38 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH39 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -3557,7 +3693,8 @@ forall (PreH1 : (minIndex <= INT_MAX)) (PreH2 : (w <= INT_MAX)) (PreH3 : (((@Znt
   ** (intArray.full vertex_parent n l_vertex_parent_2)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_3_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_3_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (i = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (s_after = (initSt (g) (src)))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH23 : (growing_subgraph_state g s_after)) (PreH24 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH25 : ((state_vertex_count (s_after)) = 1)) (PreH26 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH27 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH28 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH29 : (l_edge_parent0 = (default_edge_list (n)))) (PreH30 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH31 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH32 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -3667,7 +3804,8 @@ forall (PreH1 : (((@Znth Int) (j) (l_vertex_parent) ((-1))) <= INT_MAX)) (PreH2 
   ** (intArray.full vertex_parent n l_vertex_parent_2)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_4_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_4_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (w >= ((@Znth Int) (j) (l_lowcost) ((0 : Int))))) (PreH2 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) = (0 : Int))) (PreH3 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH4 : (w ≠ 1000000000)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= minIndex)) (PreH10 : (minIndex < n)) (PreH11 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH12 : (src = (0 : Int))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH16 : (prim_input_weight_bound n 1000000000)) (PreH17 : (PrimEnv g src)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (selected_edges_match_state g src s l_edge_parent0)) (PreH26 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH29 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_after)) = (i + 1))) (PreH33 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH36 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH37 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH38 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH39 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -3791,7 +3929,8 @@ forall (PreH1 : (((@Znth Int) (j) (l_vertex_parent) ((-1))) <= INT_MAX)) (PreH2 
   ** (intArray.full vertex_parent n l_vertex_parent_2)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_5_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_5_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) ≠ (0 : Int))) (PreH2 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH3 : (w ≠ 1000000000)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= minIndex)) (PreH9 : (minIndex < n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (1 <= i)) (PreH18 : (i < n)) (PreH19 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH21 : (growing_subgraph_state g s)) (PreH22 : (visited_matches_state g s l_visited)) (PreH23 : ((state_vertex_count (s)) = i)) (PreH24 : (selected_edges_match_state g src s l_edge_parent0)) (PreH25 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH26 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH27 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH28 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH29 : (growing_subgraph_state g s_after)) (PreH30 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH31 : ((state_vertex_count (s_after)) = (i + 1))) (PreH32 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH35 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH36 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH37 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH38 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -3915,7 +4054,8 @@ forall (PreH1 : (((@Znth Int) (j) (l_vertex_parent) ((-1))) <= INT_MAX)) (PreH2 
   ** (intArray.full vertex_parent n l_vertex_parent_2)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_6_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_6_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (w : Int) (minIndex : Int) (j : Int) (i : Int) (min : Int) (selected_row : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (((@Znth Int) (j) (((@replace_Znth Int) (minIndex) (1) (l_visited))) ((0 : Int))) ≠ (0 : Int))) (PreH2 : (w = ((@Znth Int) (j) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int)))) ((0 : Int))))) (PreH3 : (w ≠ 1000000000)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= minIndex)) (PreH9 : (minIndex < n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (i = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (min = (0 : Int))) (PreH20 : (s_after = (initSt (g) (src)))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH22 : (growing_subgraph_state g s_after)) (PreH23 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH24 : ((state_vertex_count (s_after)) = 1)) (PreH25 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH27 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH28 : (l_edge_parent0 = (default_edge_list (n)))) (PreH29 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH30 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH31 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH32 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH33 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -4025,7 +4165,8 @@ forall (PreH1 : (((@Znth Int) (j) (l_vertex_parent) ((-1))) <= INT_MAX)) (PreH2 
   ** (intArray.full vertex_parent n l_vertex_parent_2)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_7_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_7_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))) (0 : Int)) = 1000000000)) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (INT_MIN <= min)) (PreH18 : (min <= INT_MAX)) (PreH19 : (1 <= i)) (PreH20 : (i < n)) (PreH21 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH23 : (growing_subgraph_state g s)) (PreH24 : (visited_matches_state g s l_visited)) (PreH25 : ((state_vertex_count (s)) = i)) (PreH26 : (selected_edges_match_state g src s l_edge_parent0)) (PreH27 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH28 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH29 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH30 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH31 : (growing_subgraph_state g s_after)) (PreH32 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH33 : ((state_vertex_count (s_after)) = (i + 1))) (PreH34 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH35 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH36 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH37 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH40 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH41 : ((0 : Int) <= j)) (PreH42 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
@@ -4111,7 +4252,8 @@ forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_8_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_14_8_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))) (0 : Int)) = 1000000000)) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= minIndex)) (PreH8 : (minIndex < n)) (PreH9 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH10 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH11 : (src = (0 : Int))) (PreH12 : (2 <= n)) (PreH13 : (n < INT_MAX)) (PreH14 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH15 : (prim_input_weight_bound n 1000000000)) (PreH16 : (PrimEnv g src)) (PreH17 : (INT_MIN <= min)) (PreH18 : (min <= INT_MAX)) (PreH19 : (i = (0 : Int))) (PreH20 : (minIndex = (0 : Int))) (PreH21 : (min = (0 : Int))) (PreH22 : (s_after = (initSt (g) (src)))) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH24 : (growing_subgraph_state g s_after)) (PreH25 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH26 : ((state_vertex_count (s_after)) = 1)) (PreH27 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH28 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH29 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH30 : (l_edge_parent0 = (default_edge_list (n)))) (PreH31 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH32 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH33 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH36 : ((0 : Int) <= j)) (PreH37 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
@@ -4188,7 +4330,8 @@ forall (PreH1 : ((Znth j ((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_15_1_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_15_1_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH9 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH10 : (src = (0 : Int))) (PreH11 : (2 <= n)) (PreH12 : (n < INT_MAX)) (PreH13 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH14 : (prim_input_weight_bound n 1000000000)) (PreH15 : (PrimEnv g src)) (PreH16 : (INT_MIN <= min)) (PreH17 : (min <= INT_MAX)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (selected_edges_match_state g src s l_edge_parent0)) (PreH26 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH29 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_after)) = (i + 1))) (PreH33 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH36 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH37 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH38 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH39 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH40 : ((0 : Int) <= j)) (PreH41 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
@@ -4272,7 +4415,8 @@ forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 :
   &&  (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_15_2_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_15_2_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH9 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH10 : (src = (0 : Int))) (PreH11 : (2 <= n)) (PreH12 : (n < INT_MAX)) (PreH13 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH14 : (prim_input_weight_bound n 1000000000)) (PreH15 : (PrimEnv g src)) (PreH16 : (INT_MIN <= min)) (PreH17 : (min <= INT_MAX)) (PreH18 : (i = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (s_after = (initSt (g) (src)))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH23 : (growing_subgraph_state g s_after)) (PreH24 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH25 : ((state_vertex_count (s_after)) = 1)) (PreH26 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH27 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH28 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH29 : (l_edge_parent0 = (default_edge_list (n)))) (PreH30 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH31 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH32 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH35 : ((0 : Int) <= j)) (PreH36 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
@@ -4356,7 +4500,8 @@ forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 :
   &&  (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_16_1_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_16_1_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (1 <= i)) (PreH12 : (i < n)) (PreH13 : ((i = (0 : Int)) -> (min = (0 : Int)))) (PreH14 : (((1 <= i) ∧ (i < n)) -> (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int)))))) (PreH15 : (INT_MIN <= min)) (PreH16 : (min <= INT_MAX)) (PreH17 : (growing_subgraph_state g s_after)) (PreH18 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH19 : ((state_vertex_count (s_after)) = (i + 1))) (PreH20 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH21 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH22 : (scan_matrix_row_full_update n g matrix 1000000000 s_after minIndex l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH23 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) ,
@@ -4411,7 +4556,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_16_2_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_16_2_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (i = (0 : Int))) (PreH12 : (minIndex = (0 : Int))) (PreH13 : ((i = (0 : Int)) -> (min = (0 : Int)))) (PreH14 : (((1 <= i) ∧ (i < n)) -> (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int)))))) (PreH15 : (INT_MIN <= min)) (PreH16 : (min <= INT_MAX)) (PreH17 : (growing_subgraph_state g s_after)) (PreH18 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH19 : ((state_vertex_count (s_after)) = (i + 1))) (PreH20 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH21 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH22 : (scan_matrix_row_full_update n g matrix 1000000000 s_after minIndex l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH23 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) ,
@@ -4466,7 +4612,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_17_1_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_17_1_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (1 <= i)) (PreH25 : (i < n)) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -4532,7 +4679,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_17_2_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_17_2_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (i = (0 : Int))) (PreH25 : (minIndex = (0 : Int))) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -4598,7 +4746,8 @@ forall (PreH1 : (i_2 < n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (s
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_18_1_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_18_1_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (growing_subgraph_state g s_after)) (PreH16 : (visited_matches_state g s_after l_visited)) (PreH17 : ((state_vertex_count (s_after)) = (i + 1))) (PreH18 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH19 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH20 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH21 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) ,
@@ -4673,7 +4822,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_18_2_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_18_2_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIndex)) (PreH4 : (minIndex < n)) (PreH5 : (i = (0 : Int))) (PreH6 : (minIndex = (0 : Int))) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (growing_subgraph_state g s_after)) (PreH16 : (visited_matches_state g s_after l_visited)) (PreH17 : ((state_vertex_count (s_after)) = (i + 1))) (PreH18 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH19 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH20 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH21 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) ,
@@ -4748,7 +4898,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= minIn
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_19_1_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_19_1_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i_2 >= n)) (PreH3 : (1 <= i_2)) (PreH4 : (i_2 <= n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (growing_subgraph_state g s)) (PreH12 : (visited_matches_state g s l_visited_2)) (PreH13 : ((state_vertex_count (s)) = i_2)) (PreH14 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH15 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH16 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH17 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH18 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH19 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= minIndex)) (PreH24 : (minIndex < n)) (PreH25 : (1 <= i)) (PreH26 : (i < n)) (PreH27 : (src = (0 : Int))) (PreH28 : (2 <= n)) (PreH29 : (n < INT_MAX)) (PreH30 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH31 : (prim_input_weight_bound n 1000000000)) (PreH32 : (PrimEnv g src)) (PreH33 : (INT_MIN <= min)) (PreH34 : (min <= INT_MAX)) (PreH35 : (growing_subgraph_state g s_after)) (PreH36 : (visited_matches_state g s_after l_visited)) (PreH37 : ((state_vertex_count (s_after)) = (i + 1))) (PreH38 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH39 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH40 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH41 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH42 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -4805,7 +4956,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i_2 >= n)) (PreH3 : (1 <= i_2)
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_19_2_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_19_2_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i_2 >= n)) (PreH3 : (1 <= i_2)) (PreH4 : (i_2 <= n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (growing_subgraph_state g s)) (PreH12 : (visited_matches_state g s l_visited_2)) (PreH13 : ((state_vertex_count (s)) = i_2)) (PreH14 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH15 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH16 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH17 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH18 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH19 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH20 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH21 : ((0 : Int) <= i)) (PreH22 : (i < n)) (PreH23 : ((0 : Int) <= minIndex)) (PreH24 : (minIndex < n)) (PreH25 : (i = (0 : Int))) (PreH26 : (minIndex = (0 : Int))) (PreH27 : (src = (0 : Int))) (PreH28 : (2 <= n)) (PreH29 : (n < INT_MAX)) (PreH30 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH31 : (prim_input_weight_bound n 1000000000)) (PreH32 : (PrimEnv g src)) (PreH33 : (INT_MIN <= min)) (PreH34 : (min <= INT_MAX)) (PreH35 : (growing_subgraph_state g s_after)) (PreH36 : (visited_matches_state g s_after l_visited)) (PreH37 : ((state_vertex_count (s_after)) = (i + 1))) (PreH38 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH39 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH40 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH41 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH42 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
@@ -4862,7 +5014,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i_2 >= n)) (PreH3 : (1 <= i_2)
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_20_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_20_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) (retval : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -4920,7 +5073,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_21_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_21_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (row_ptr : Int) (row_prefix : (List Int)) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (j : Int) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH18 : (row_prefix = ((@repeat_Z Int) (1000000000) (j)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -4979,7 +5133,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_22_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_22_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (row_ptr : Int) (row_prefix : (List Int)) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (j : Int) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH18 : (row_prefix = ((@repeat_Z Int) (1000000000) (j)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -5043,7 +5198,8 @@ forall (PreH1 : (j >= n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 :
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_23_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_23_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -5102,7 +5258,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   ** (intPtrArray2.full mst n result_matrix_2)
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_24_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_24_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
@@ -5171,7 +5328,8 @@ forall (PreH1 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH
   ** (intArray.full row_ptr n (Znth (Znth i l_vertex_parent (0 : Int)) matrix __default))
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_25_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_25_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (row_ptr : Int) (i : Int) (p : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
@@ -5246,7 +5404,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (
   ** (intArray.full row_ptr_2 n (Znth p result_matrix_2 __default))
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_26_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_26_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (mst_row : Int) (i : Int) (p : Int) (w : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
@@ -5322,7 +5481,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (
   ** (intArray.full mst_row_2 n (Znth i (set_matrix_entry (result_matrix_2) (p) (i) (w)) __default))
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_27_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_27_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (mst_row : Int) (i : Int) (p : Int) (w : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
@@ -5394,7 +5554,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (
   ** (intPtrArray2.full mst n (set_undirected_matrix_entry (result_matrix_2) (p) (i) (w)))
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_28_1_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_28_1_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (p : Int) (w : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
@@ -5444,7 +5605,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_28_2_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_28_2_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((0 : Int) > (Znth i l_vertex_parent (0 : Int)))) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= n)) (PreH5 : (src = (0 : Int))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH9 : (prim_input_weight_bound n 1000000000)) (PreH10 : (PrimEnv g src)) (PreH11 : (growing_subgraph_state g s_after)) (PreH12 : ((state_vertex_count (s_after)) = n)) (PreH13 : (prim_state_graph_matches rg s_after)) (PreH14 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH15 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH16 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -5492,7 +5654,8 @@ forall (PreH1 : ((0 : Int) > (Znth i l_vertex_parent (0 : Int)))) (PreH2 : (i < 
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_28_3_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_entail_wit_28_3_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth i l_vertex_parent (0 : Int)) >= n)) (PreH2 : ((0 : Int) <= (Znth i l_vertex_parent (0 : Int)))) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -5540,7 +5703,8 @@ forall (PreH1 : ((Znth i l_vertex_parent (0 : Int)) >= n)) (PreH2 : ((0 : Int) <
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_return_wit_1_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_return_wit_1_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_vertex_parent : (List Int)) (result_matrix : (List (List Int))) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -5564,7 +5728,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   &&  emp
 )
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_1 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) ,
 forall (PreH1 : (src = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (PreH4 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH5 : (prim_input_weight_bound n 1000000000)) (PreH6 : (PrimEnv g src)) (PreH7 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -5579,7 +5744,8 @@ forall (PreH1 : (src = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n < INT_MAX)) (P
   “ ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X) ”
   &&  (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_2 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg visited (0 : Int) i ((@repeat_Z Int) ((0 : Int)) (i)))
@@ -5601,7 +5767,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   ** (intArray.seg visited (0 : Int) i ((@repeat_Z Int) ((0 : Int)) (i)))
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_3 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.seg visited (0 : Int) i ((@repeat_Z Int) ((0 : Int)) (i)))
@@ -5622,7 +5789,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   &&  (intArray.seg visited (0 : Int) i ((@repeat_Z Int) ((0 : Int)) (i)))
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_4 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.full visited n ((@repeat_Z Int) ((0 : Int)) (n)))
@@ -5646,7 +5814,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   ** (intArray.seg lowcost (0 : Int) i ((@repeat_Z Int) (1000000000) (i)))
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_5 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (intArray.full visited n ((@repeat_Z Int) ((0 : Int)) (n)))
@@ -5669,7 +5838,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   ** (intArray.seg lowcost (0 : Int) i ((@repeat_Z Int) (1000000000) (i)))
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_6 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -5695,7 +5865,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   ** (intArray.full lowcost n ((@repeat_Z Int) (1000000000) (n)))
   ** (intArray.seg vertex_parent (0 : Int) i ((@repeat_Z Int) ((-1)) (i)))
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_7 : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (i : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -5720,7 +5891,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   ** (intArray.full visited n ((@repeat_Z Int) ((0 : Int)) (n)))
   ** (intArray.seg vertex_parent (0 : Int) i ((@repeat_Z Int) ((-1)) (i)))
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_8_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_8_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (INT_MIN <= min)) (PreH13 : (min <= INT_MAX)) (PreH14 : (i = (0 : Int))) (PreH15 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH16 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH17 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH18 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH21 : (l_edge_parent = (default_edge_list (n)))) (PreH22 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -5757,7 +5929,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_9_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_9_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (INT_MIN <= min)) (PreH13 : (min <= INT_MAX)) (PreH14 : (1 <= i)) (PreH15 : (i < n)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH17 : (growing_subgraph_state g s)) (PreH18 : (visited_matches_state g s l_visited)) (PreH19 : ((state_vertex_count (s)) = i)) (PreH20 : (selected_edges_match_state g src s l_edge_parent)) (PreH21 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH22 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH23 : (lowcost_sum_matches_state s l_lowcost)) (PreH24 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH25 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH26 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH27 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH28 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH29 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -5800,7 +5973,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_10_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_10_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (selected_edges_match_state g src s l_edge_parent)) (PreH22 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH27 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH28 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH29 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH30 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full visited n l_visited)
@@ -5844,7 +6018,8 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH2 : (j < n)) (P
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_11_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_11_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH2 : (j < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j <= n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH18 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH19 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH20 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH21 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH22 : (l_edge_parent = (default_edge_list (n)))) (PreH23 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH24 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (intArray.full visited n l_visited)
@@ -5882,7 +6057,8 @@ forall (PreH1 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH2 : (j < n)) (P
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_12_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_12_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (i = (0 : Int))) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH18 : ((j = (0 : Int)) -> ((min = 1000000000) ∧ (minIndex = (-1))))) (PreH19 : ((1 <= j) -> ((min = (0 : Int)) ∧ (minIndex = (0 : Int))))) (PreH20 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) (PreH21 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH22 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH23 : (l_edge_parent = (default_edge_list (n)))) (PreH24 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH25 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -5921,7 +6097,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_13_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_13_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (j : Int) (i : Int) (min : Int) (minIndex : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visited (0 : Int)) = (0 : Int))) (PreH3 : (j < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j <= n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : (src = (0 : Int))) (PreH9 : (2 <= n)) (PreH10 : (n < INT_MAX)) (PreH11 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH12 : (prim_input_weight_bound n 1000000000)) (PreH13 : (PrimEnv g src)) (PreH14 : (INT_MIN <= min)) (PreH15 : (min <= INT_MAX)) (PreH16 : (1 <= i)) (PreH17 : (i < n)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH19 : (growing_subgraph_state g s)) (PreH20 : (visited_matches_state g s l_visited)) (PreH21 : ((state_vertex_count (s)) = i)) (PreH22 : (selected_edges_match_state g src s l_edge_parent)) (PreH23 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH24 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH25 : (lowcost_sum_matches_state s l_lowcost)) (PreH26 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH27 : ((i < n) -> (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000))) (PreH28 : (min_vertex_in_range g s j 1000000000 minIndex l_lowcost l_edge_parent)) (PreH29 : ((minIndex = (-1)) -> (min = 1000000000))) (PreH30 : ((minIndex ≠ (-1)) -> (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int)))))) (PreH31 : ((minIndex ≠ (-1)) -> (((0 : Int) <= minIndex) ∧ (minIndex < j)))) ,
   (intArray.full lowcost n l_lowcost)
@@ -5966,7 +6143,8 @@ forall (PreH1 : ((Znth j l_lowcost (0 : Int)) < min)) (PreH2 : ((Znth j l_visite
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_14_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_14_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= minIndex)) (PreH6 : (minIndex < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (i = (0 : Int))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g) (src)) (Prim2 (g)) X)) (PreH17 : (min = (0 : Int))) (PreH18 : (minIndex = (0 : Int))) (PreH19 : (l_lowcost = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH20 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH21 : (l_edge_parent = (default_edge_list (n)))) (PreH22 : (l_vertex_parent = ((@repeat_Z Int) ((-1)) (n)))) (PreH23 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -6003,7 +6181,8 @@ forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 :
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_15_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_15_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s : St) (u : Int) (v : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= minIndex)) (PreH6 : (minIndex < n)) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (INT_MIN <= min)) (PreH14 : (min <= INT_MAX)) (PreH15 : (1 <= i)) (PreH16 : (i < n)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i - 1))) X)) (PreH18 : (growing_subgraph_state g s)) (PreH19 : (visited_matches_state g s l_visited)) (PreH20 : ((state_vertex_count (s)) = i)) (PreH21 : (selected_edges_match_state g src s l_edge_parent)) (PreH22 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH23 : (lowcost_parent_match g s l_lowcost l_edge_parent 1000000000)) (PreH24 : (lowcost_sum_matches_state s l_lowcost)) (PreH25 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH26 : (candidate_vertex_exists_in_range n g s l_lowcost l_edge_parent 1000000000)) (PreH27 : (minIndex ≠ (-1))) (PreH28 : (min = ((@Znth Int) (minIndex) (l_lowcost) ((0 : Int))))) (PreH29 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent minIndex)) (PreH30 : (selected_parent_pair g s l_edge_parent minIndex u v)) (PreH31 : (min_vertex_in_range g s n 1000000000 minIndex l_lowcost l_edge_parent)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -6048,7 +6227,8 @@ forall (PreH1 : (minIndex < n)) (PreH2 : ((0 : Int) <= minIndex)) (PreH3 : ((0 :
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_16_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_16_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (u : Int) (v : Int) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH9 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH10 : (src = (0 : Int))) (PreH11 : (2 <= n)) (PreH12 : (n < INT_MAX)) (PreH13 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH14 : (prim_input_weight_bound n 1000000000)) (PreH15 : (PrimEnv g src)) (PreH16 : (INT_MIN <= min)) (PreH17 : (min <= INT_MAX)) (PreH18 : (1 <= i)) (PreH19 : (i < n)) (PreH20 : (min = ((@Znth Int) (minIndex) (l_lowcost0) ((0 : Int))))) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) (i)) X)) (PreH22 : (growing_subgraph_state g s)) (PreH23 : (visited_matches_state g s l_visited)) (PreH24 : ((state_vertex_count (s)) = i)) (PreH25 : (selected_edges_match_state g src s l_edge_parent0)) (PreH26 : (lowcost_parent_match g s l_lowcost0 l_edge_parent0 1000000000)) (PreH27 : (selected_parent_edge_is_min_cut_edge g s l_edge_parent0 minIndex)) (PreH28 : (selected_parent_pair g s l_edge_parent0 minIndex u v)) (PreH29 : (selected_parent_add_to_mst g s s_after l_edge_parent0 minIndex)) (PreH30 : (growing_subgraph_state g s_after)) (PreH31 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH32 : ((state_vertex_count (s_after)) = (i + 1))) (PreH33 : (selected_edges_match_state g src s_after l_edge_parent0)) (PreH34 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH35 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH36 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH37 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH38 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH39 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH40 : ((0 : Int) <= j)) (PreH41 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
   (intPtrArray2.missing_i graph n minIndex row_ptr matrix)
@@ -6107,7 +6287,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_17_boot : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_17_boot [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost0 : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent0 : (List E)) (l_edge_parent : (List E)) (s : St) (s_after : St) (row_ptr : Int) (j : Int) (i : Int) (minIndex : Int) (min : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= minIndex)) (PreH7 : (minIndex < n)) (PreH8 : (((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))) = n)) (PreH9 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH10 : (src = (0 : Int))) (PreH11 : (2 <= n)) (PreH12 : (n < INT_MAX)) (PreH13 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH14 : (prim_input_weight_bound n 1000000000)) (PreH15 : (PrimEnv g src)) (PreH16 : (INT_MIN <= min)) (PreH17 : (min <= INT_MAX)) (PreH18 : (i = (0 : Int))) (PreH19 : (minIndex = (0 : Int))) (PreH20 : (min = (0 : Int))) (PreH21 : (s_after = (initSt (g) (src)))) (PreH22 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s_after)) (Prim2_loop (g) ((0 : Int))) X)) (PreH23 : (growing_subgraph_state g s_after)) (PreH24 : (visited_matches_state g s_after ((@replace_Znth Int) (minIndex) (1) (l_visited)))) (PreH25 : ((state_vertex_count (s_after)) = 1)) (PreH26 : (lowcost_sum_matches_state s_after l_lowcost0)) (PreH27 : (lowcost_values_in_range 1000000000 l_lowcost0)) (PreH28 : (l_lowcost0 = ((@replace_Znth Int) ((0 : Int)) ((0 : Int)) (((@repeat_Z Int) (1000000000) (n)))))) (PreH29 : (l_edge_parent0 = (default_edge_list (n)))) (PreH30 : (l_visited = ((@repeat_Z Int) ((0 : Int)) (n)))) (PreH31 : (scan_matrix_row_prefix_update g matrix 1000000000 s_after minIndex j l_lowcost0 l_edge_parent0 l_lowcost l_edge_parent)) (PreH32 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH33 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH34 : (lowcost_values_in_range 1000000000 l_lowcost)) (PreH35 : ((0 : Int) <= j)) (PreH36 : (j <= ((@Zlength Int) (((@Znth (List Int)) (minIndex) (matrix) ((@List.nil Int))))))) ,
   (intPtrArray2.missing_i graph n minIndex row_ptr matrix)
@@ -6161,7 +6342,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_18_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_18_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 >= n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (1 <= i)) (PreH25 : (i < n)) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -6218,7 +6400,8 @@ forall (PreH1 : (i_2 >= n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (
   ** (intArray.full lowcost n l_lowcost_2)
   ** (intArray.full vertex_parent n l_vertex_parent_2)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_19_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_19_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (i : Int) (minIndex : Int) (min : Int) (l_visited_2 : (List Int)) (l_lowcost_2 : (List Int)) (l_vertex_parent_2 : (List Int)) (l_edge_parent_2 : (List E)) (s : St) (i_2 : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i_2 >= n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s)) (PreH11 : (visited_matches_state g s l_visited_2)) (PreH12 : ((state_vertex_count (s)) = i_2)) (PreH13 : (selected_edges_match_state g src s l_edge_parent_2)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent_2 l_edge_parent_2)) (PreH15 : (lowcost_parent_match g s l_lowcost_2 l_edge_parent_2 1000000000)) (PreH16 : (lowcost_sum_matches_state s l_lowcost_2)) (PreH17 : (lowcost_values_in_range 1000000000 l_lowcost_2)) (PreH18 : ((i_2 < n) -> (candidate_vertex_exists_in_range n g s l_lowcost_2 l_edge_parent_2 1000000000))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_is (s)) (Prim2_loop (g) ((i_2 - 1))) X)) (PreH20 : ((0 : Int) <= i)) (PreH21 : (i < n)) (PreH22 : ((0 : Int) <= minIndex)) (PreH23 : (minIndex < n)) (PreH24 : (i = (0 : Int))) (PreH25 : (minIndex = (0 : Int))) (PreH26 : (src = (0 : Int))) (PreH27 : (2 <= n)) (PreH28 : (n < INT_MAX)) (PreH29 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH30 : (prim_input_weight_bound n 1000000000)) (PreH31 : (PrimEnv g src)) (PreH32 : (INT_MIN <= min)) (PreH33 : (min <= INT_MAX)) (PreH34 : (growing_subgraph_state g s_after)) (PreH35 : (visited_matches_state g s_after l_visited)) (PreH36 : ((state_vertex_count (s_after)) = (i + 1))) (PreH37 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH38 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH39 : (lowcost_parent_match g s_after l_lowcost l_edge_parent 1000000000)) (PreH40 : (lowcost_sum_matches_state s_after l_lowcost)) (PreH41 : (lowcost_values_in_range 1000000000 l_lowcost)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -6275,7 +6458,8 @@ forall (PreH1 : (i_2 >= n)) (PreH2 : (1 <= i_2)) (PreH3 : (i_2 <= n)) (PreH4 : (
   ** (intArray.full lowcost n l_lowcost_2)
   ** (intArray.full vertex_parent n l_vertex_parent_2)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_20_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_20_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (ptrArray.undef_seg mst i n)
@@ -6309,7 +6493,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_21_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_21_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) (retval : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intArray.undef_full retval n)
@@ -6345,7 +6530,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_22_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_22_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (row_ptr : Int) (row_prefix : (List Int)) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (j : Int) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < n)) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix = (inf_matrix (i) (n) (1000000000)))) (PreH18 : (row_prefix = ((@repeat_Z Int) (1000000000) (j)))) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (intPtrArray2.full mst i result_matrix)
@@ -6388,7 +6574,8 @@ forall (PreH1 : (j < n)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j <= n)) (PreH4 : 
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_23_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_23_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -6420,7 +6607,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : 
   ** (intArray.full visited n l_visited)
   ** (intArray.full lowcost n l_lowcost)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_24_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_24_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (row_ptr : Int) (i : Int) (p : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p < n)) (PreH5 : (p = (Znth i l_vertex_parent (0 : Int)))) (PreH6 : (src = (0 : Int))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH10 : (prim_input_weight_bound n 1000000000)) (PreH11 : (PrimEnv g src)) (PreH12 : (growing_subgraph_state g s_after)) (PreH13 : ((state_vertex_count (s_after)) = n)) (PreH14 : (prim_state_graph_matches rg s_after)) (PreH15 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH16 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH17 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH18 : (prim_adjacency_matrix_graph_model n g 1000000000 matrix)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -6460,7 +6648,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_25_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_25_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (mst_row : Int) (i : Int) (p : Int) (w : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p < n)) (PreH5 : (w = (Znth i (Znth p matrix __default) (0 : Int)))) (PreH6 : (p = (Znth i l_vertex_parent (0 : Int)))) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (growing_subgraph_state g s_after)) (PreH14 : ((state_vertex_count (s_after)) = n)) (PreH15 : (prim_state_graph_matches rg s_after)) (PreH16 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH17 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH18 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -6500,7 +6689,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_26_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_26_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (result_matrix : (List (List Int))) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (l_edge_parent : (List E)) (s_after : St) (rg : G) (mst_row : Int) (i : Int) (p : Int) (w : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (PreH4 : (p < n)) (PreH5 : (w = (Znth i (Znth p matrix __default) (0 : Int)))) (PreH6 : (p = (Znth i l_vertex_parent (0 : Int)))) (PreH7 : (src = (0 : Int))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH11 : (prim_input_weight_bound n 1000000000)) (PreH12 : (PrimEnv g src)) (PreH13 : (growing_subgraph_state g s_after)) (PreH14 : ((state_vertex_count (s_after)) = n)) (PreH15 : (prim_state_graph_matches rg s_after)) (PreH16 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH17 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH18 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
@@ -6540,7 +6730,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= p)) (
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_27_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_27_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_visited : (List Int)) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (result_matrix : (List (List Int))) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (visited : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -6571,7 +6762,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   ** (intArray.full lowcost n l_lowcost)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_28_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_28_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_lowcost : (List Int)) (l_vertex_parent : (List Int)) (result_matrix : (List (List Int))) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (lowcost : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -6600,7 +6792,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   ** (intPtrArray2.full mst n result_matrix)
   ** (intArray.full vertex_parent n l_vertex_parent)
 
-noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_29_running : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_partial_solve_wit_29_running [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (X : (Unit -> (St -> Prop))) (n : Int) (graph : Int) (l_vertex_parent : (List Int)) (result_matrix : (List (List Int))) (l_edge_parent : (List E)) (s_after : St) (rg : G) (i : Int) (mst : Int) (vertex_parent : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 : (src = (0 : Int))) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : ((n * sizeof(PTR)) <= UINT_MAX)) (PreH8 : (prim_input_weight_bound n 1000000000)) (PreH9 : (PrimEnv g src)) (PreH10 : (growing_subgraph_state g s_after)) (PreH11 : ((state_vertex_count (s_after)) = n)) (PreH12 : (prim_state_graph_matches rg s_after)) (PreH13 : (selected_edges_match_state g src s_after l_edge_parent)) (PreH14 : (vertex_parent_matches_edge_parent g src l_vertex_parent l_edge_parent)) (PreH15 : (result_matrix_parent_prefix g src matrix result_matrix l_vertex_parent l_edge_parent 1000000000 i)) (PreH16 : ((@MonadLib.StateRelMonad.safeExec St Unit) (prim_state_graph_matches (rg)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  St) _ Unit) ( Unit.unit )) X)) ,
   (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
@@ -6627,7 +6820,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= n)) (PreH4 :
   ** (GraphMatrixPtr.store_graph n (prim_adjacency_matrix_graph_model (n) (g) (1000000000)) graph matrix)
   ** (intPtrArray2.full mst n result_matrix)
 
-noncomputable def prim_adjacency_matrix_return_matrix_low_level_spec_entail_high_level_spec : Prop :=
+noncomputable def prim_adjacency_matrix_return_matrix_low_level_spec_entail_high_level_spec [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (matrix : (List (List Int))) (g : G) (src : Int) (n : Int) (graph : Int) ,
   (“ (src = (0 : Int)) ” &&
   “ (2 <= n) ” &&
@@ -6664,181 +6858,181 @@ noncomputable def prim_adjacency_matrix_return_matrix_low_level_spec_entail_high
   ** (intPtrArray2.full retval n result_matrix)))
 
 
-structure VC_Correct : Type where
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_1 : prim_adjacency_matrix_return_matrix_safety_wit_1
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_2 : prim_adjacency_matrix_return_matrix_safety_wit_2
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_3 : prim_adjacency_matrix_return_matrix_safety_wit_3
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_4 : prim_adjacency_matrix_return_matrix_safety_wit_4
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_5 : prim_adjacency_matrix_return_matrix_safety_wit_5
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_6 : prim_adjacency_matrix_return_matrix_safety_wit_6
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_7 : prim_adjacency_matrix_return_matrix_safety_wit_7
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_8 : prim_adjacency_matrix_return_matrix_safety_wit_8
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_9 : prim_adjacency_matrix_return_matrix_safety_wit_9
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_10 : prim_adjacency_matrix_return_matrix_safety_wit_10
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_11 : prim_adjacency_matrix_return_matrix_safety_wit_11
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_12 : prim_adjacency_matrix_return_matrix_safety_wit_12
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_13 : prim_adjacency_matrix_return_matrix_safety_wit_13
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_14 : prim_adjacency_matrix_return_matrix_safety_wit_14
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_15 : prim_adjacency_matrix_return_matrix_safety_wit_15
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_16 : prim_adjacency_matrix_return_matrix_safety_wit_16
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_17_boot : prim_adjacency_matrix_return_matrix_safety_wit_17_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_18_boot : prim_adjacency_matrix_return_matrix_safety_wit_18_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_19_boot : prim_adjacency_matrix_return_matrix_safety_wit_19_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_20_boot : prim_adjacency_matrix_return_matrix_safety_wit_20_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_21_boot : prim_adjacency_matrix_return_matrix_safety_wit_21_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_22_boot : prim_adjacency_matrix_return_matrix_safety_wit_22_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_23_boot : prim_adjacency_matrix_return_matrix_safety_wit_23_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_24_boot : prim_adjacency_matrix_return_matrix_safety_wit_24_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_25_boot : prim_adjacency_matrix_return_matrix_safety_wit_25_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_26_boot : prim_adjacency_matrix_return_matrix_safety_wit_26_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_27_boot : prim_adjacency_matrix_return_matrix_safety_wit_27_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_28_boot : prim_adjacency_matrix_return_matrix_safety_wit_28_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_29_boot : prim_adjacency_matrix_return_matrix_safety_wit_29_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_30_boot : prim_adjacency_matrix_return_matrix_safety_wit_30_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_31_boot : prim_adjacency_matrix_return_matrix_safety_wit_31_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_32_boot : prim_adjacency_matrix_return_matrix_safety_wit_32_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_33_boot : prim_adjacency_matrix_return_matrix_safety_wit_33_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_34_boot : prim_adjacency_matrix_return_matrix_safety_wit_34_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_35_boot : prim_adjacency_matrix_return_matrix_safety_wit_35_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_36_boot : prim_adjacency_matrix_return_matrix_safety_wit_36_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_37_boot : prim_adjacency_matrix_return_matrix_safety_wit_37_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_38_boot : prim_adjacency_matrix_return_matrix_safety_wit_38_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_39_boot : prim_adjacency_matrix_return_matrix_safety_wit_39_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_40_boot : prim_adjacency_matrix_return_matrix_safety_wit_40_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_41_boot : prim_adjacency_matrix_return_matrix_safety_wit_41_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_42_boot : prim_adjacency_matrix_return_matrix_safety_wit_42_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_43_boot : prim_adjacency_matrix_return_matrix_safety_wit_43_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_44_boot : prim_adjacency_matrix_return_matrix_safety_wit_44_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_45_boot : prim_adjacency_matrix_return_matrix_safety_wit_45_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_46_boot : prim_adjacency_matrix_return_matrix_safety_wit_46_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_47_boot : prim_adjacency_matrix_return_matrix_safety_wit_47_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_48_boot : prim_adjacency_matrix_return_matrix_safety_wit_48_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_49_boot : prim_adjacency_matrix_return_matrix_safety_wit_49_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_50_boot : prim_adjacency_matrix_return_matrix_safety_wit_50_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_51_boot : prim_adjacency_matrix_return_matrix_safety_wit_51_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_52_boot : prim_adjacency_matrix_return_matrix_safety_wit_52_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_53_boot : prim_adjacency_matrix_return_matrix_safety_wit_53_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_54_boot : prim_adjacency_matrix_return_matrix_safety_wit_54_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_55_boot : prim_adjacency_matrix_return_matrix_safety_wit_55_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_56_boot : prim_adjacency_matrix_return_matrix_safety_wit_56_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_57_boot : prim_adjacency_matrix_return_matrix_safety_wit_57_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_58_boot : prim_adjacency_matrix_return_matrix_safety_wit_58_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_59_boot : prim_adjacency_matrix_return_matrix_safety_wit_59_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_60_boot : prim_adjacency_matrix_return_matrix_safety_wit_60_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_61_boot : prim_adjacency_matrix_return_matrix_safety_wit_61_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_62_boot : prim_adjacency_matrix_return_matrix_safety_wit_62_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_63_boot : prim_adjacency_matrix_return_matrix_safety_wit_63_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_64_boot : prim_adjacency_matrix_return_matrix_safety_wit_64_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_65_boot : prim_adjacency_matrix_return_matrix_safety_wit_65_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_66_running : prim_adjacency_matrix_return_matrix_safety_wit_66_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_67_running : prim_adjacency_matrix_return_matrix_safety_wit_67_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_68_running : prim_adjacency_matrix_return_matrix_safety_wit_68_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_69_running : prim_adjacency_matrix_return_matrix_safety_wit_69_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_70_running : prim_adjacency_matrix_return_matrix_safety_wit_70_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_71_running : prim_adjacency_matrix_return_matrix_safety_wit_71_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_72_running : prim_adjacency_matrix_return_matrix_safety_wit_72_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_73_running : prim_adjacency_matrix_return_matrix_safety_wit_73_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_74_boot : prim_adjacency_matrix_return_matrix_safety_wit_74_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_75_boot : prim_adjacency_matrix_return_matrix_safety_wit_75_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_76_boot : prim_adjacency_matrix_return_matrix_safety_wit_76_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_77_boot : prim_adjacency_matrix_return_matrix_safety_wit_77_boot
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_78_running : prim_adjacency_matrix_return_matrix_safety_wit_78_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_79_running : prim_adjacency_matrix_return_matrix_safety_wit_79_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_80_running : prim_adjacency_matrix_return_matrix_safety_wit_80_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_81_running : prim_adjacency_matrix_return_matrix_safety_wit_81_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_82_running : prim_adjacency_matrix_return_matrix_safety_wit_82_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_83_running : prim_adjacency_matrix_return_matrix_safety_wit_83_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_84_running : prim_adjacency_matrix_return_matrix_safety_wit_84_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_85_running : prim_adjacency_matrix_return_matrix_safety_wit_85_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_86_running : prim_adjacency_matrix_return_matrix_safety_wit_86_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_87_running : prim_adjacency_matrix_return_matrix_safety_wit_87_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_88_running : prim_adjacency_matrix_return_matrix_safety_wit_88_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_89_running : prim_adjacency_matrix_return_matrix_safety_wit_89_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_90_running : prim_adjacency_matrix_return_matrix_safety_wit_90_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_91_running : prim_adjacency_matrix_return_matrix_safety_wit_91_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_92_running : prim_adjacency_matrix_return_matrix_safety_wit_92_running
-  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_93_running : prim_adjacency_matrix_return_matrix_safety_wit_93_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_1 : prim_adjacency_matrix_return_matrix_partial_solve_wit_1
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_2 : prim_adjacency_matrix_return_matrix_partial_solve_wit_2
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_3 : prim_adjacency_matrix_return_matrix_partial_solve_wit_3
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_4 : prim_adjacency_matrix_return_matrix_partial_solve_wit_4
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_5 : prim_adjacency_matrix_return_matrix_partial_solve_wit_5
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_6 : prim_adjacency_matrix_return_matrix_partial_solve_wit_6
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_7 : prim_adjacency_matrix_return_matrix_partial_solve_wit_7
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_8_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_8_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_9_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_9_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_10_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_10_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_11_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_11_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_12_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_12_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_13_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_13_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_14_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_14_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_15_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_15_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_16_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_16_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_17_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_17_boot
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_18_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_18_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_19_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_19_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_20_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_20_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_21_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_21_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_22_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_22_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_23_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_23_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_24_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_24_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_25_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_25_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_26_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_26_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_27_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_27_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_28_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_28_running
-  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_29_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_29_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_1 : prim_adjacency_matrix_return_matrix_entail_wit_1
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_2 : prim_adjacency_matrix_return_matrix_entail_wit_2
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_3 : prim_adjacency_matrix_return_matrix_entail_wit_3
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_4 : prim_adjacency_matrix_return_matrix_entail_wit_4
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_5 : prim_adjacency_matrix_return_matrix_entail_wit_5
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_6 : prim_adjacency_matrix_return_matrix_entail_wit_6
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_7_boot : prim_adjacency_matrix_return_matrix_entail_wit_7_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_8_boot : prim_adjacency_matrix_return_matrix_entail_wit_8_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_1_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_2_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_3_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_3_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_4_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_4_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_5_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_5_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_6_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_6_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_10_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_10_1_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_10_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_10_2_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_11_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_11_1_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_11_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_11_2_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_12_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_12_1_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_12_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_12_2_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_13_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_13_1_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_13_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_13_2_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_1_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_2_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_3_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_3_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_4_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_4_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_5_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_5_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_6_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_6_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_7_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_7_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_8_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_8_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_15_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_15_1_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_15_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_15_2_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_16_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_16_1_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_16_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_16_2_boot
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_17_1_running : prim_adjacency_matrix_return_matrix_entail_wit_17_1_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_17_2_running : prim_adjacency_matrix_return_matrix_entail_wit_17_2_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_18_1_running : prim_adjacency_matrix_return_matrix_entail_wit_18_1_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_18_2_running : prim_adjacency_matrix_return_matrix_entail_wit_18_2_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_19_1_running : prim_adjacency_matrix_return_matrix_entail_wit_19_1_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_19_2_running : prim_adjacency_matrix_return_matrix_entail_wit_19_2_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_20_running : prim_adjacency_matrix_return_matrix_entail_wit_20_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_21_running : prim_adjacency_matrix_return_matrix_entail_wit_21_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_22_running : prim_adjacency_matrix_return_matrix_entail_wit_22_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_23_running : prim_adjacency_matrix_return_matrix_entail_wit_23_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_24_running : prim_adjacency_matrix_return_matrix_entail_wit_24_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_25_running : prim_adjacency_matrix_return_matrix_entail_wit_25_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_26_running : prim_adjacency_matrix_return_matrix_entail_wit_26_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_27_running : prim_adjacency_matrix_return_matrix_entail_wit_27_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_28_1_running : prim_adjacency_matrix_return_matrix_entail_wit_28_1_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_28_2_running : prim_adjacency_matrix_return_matrix_entail_wit_28_2_running
-  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_28_3_running : prim_adjacency_matrix_return_matrix_entail_wit_28_3_running
-  proof_of_prim_adjacency_matrix_return_matrix_return_wit_1_running : prim_adjacency_matrix_return_matrix_return_wit_1_running
-  proof_of_prim_adjacency_matrix_return_matrix_low_level_spec_entail_high_level_spec : prim_adjacency_matrix_return_matrix_low_level_spec_entail_high_level_spec
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_1 : prim_adjacency_matrix_return_matrix_safety_wit_1 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_2 : prim_adjacency_matrix_return_matrix_safety_wit_2 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_3 : prim_adjacency_matrix_return_matrix_safety_wit_3 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_4 : prim_adjacency_matrix_return_matrix_safety_wit_4 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_5 : prim_adjacency_matrix_return_matrix_safety_wit_5 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_6 : prim_adjacency_matrix_return_matrix_safety_wit_6 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_7 : prim_adjacency_matrix_return_matrix_safety_wit_7 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_8 : prim_adjacency_matrix_return_matrix_safety_wit_8 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_9 : prim_adjacency_matrix_return_matrix_safety_wit_9 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_10 : prim_adjacency_matrix_return_matrix_safety_wit_10 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_11 : prim_adjacency_matrix_return_matrix_safety_wit_11 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_12 : prim_adjacency_matrix_return_matrix_safety_wit_12 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_13 : prim_adjacency_matrix_return_matrix_safety_wit_13 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_14 : prim_adjacency_matrix_return_matrix_safety_wit_14 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_15 : prim_adjacency_matrix_return_matrix_safety_wit_15 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_16 : prim_adjacency_matrix_return_matrix_safety_wit_16 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_17_boot : prim_adjacency_matrix_return_matrix_safety_wit_17_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_18_boot : prim_adjacency_matrix_return_matrix_safety_wit_18_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_19_boot : prim_adjacency_matrix_return_matrix_safety_wit_19_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_20_boot : prim_adjacency_matrix_return_matrix_safety_wit_20_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_21_boot : prim_adjacency_matrix_return_matrix_safety_wit_21_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_22_boot : prim_adjacency_matrix_return_matrix_safety_wit_22_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_23_boot : prim_adjacency_matrix_return_matrix_safety_wit_23_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_24_boot : prim_adjacency_matrix_return_matrix_safety_wit_24_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_25_boot : prim_adjacency_matrix_return_matrix_safety_wit_25_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_26_boot : prim_adjacency_matrix_return_matrix_safety_wit_26_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_27_boot : prim_adjacency_matrix_return_matrix_safety_wit_27_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_28_boot : prim_adjacency_matrix_return_matrix_safety_wit_28_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_29_boot : prim_adjacency_matrix_return_matrix_safety_wit_29_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_30_boot : prim_adjacency_matrix_return_matrix_safety_wit_30_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_31_boot : prim_adjacency_matrix_return_matrix_safety_wit_31_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_32_boot : prim_adjacency_matrix_return_matrix_safety_wit_32_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_33_boot : prim_adjacency_matrix_return_matrix_safety_wit_33_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_34_boot : prim_adjacency_matrix_return_matrix_safety_wit_34_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_35_boot : prim_adjacency_matrix_return_matrix_safety_wit_35_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_36_boot : prim_adjacency_matrix_return_matrix_safety_wit_36_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_37_boot : prim_adjacency_matrix_return_matrix_safety_wit_37_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_38_boot : prim_adjacency_matrix_return_matrix_safety_wit_38_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_39_boot : prim_adjacency_matrix_return_matrix_safety_wit_39_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_40_boot : prim_adjacency_matrix_return_matrix_safety_wit_40_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_41_boot : prim_adjacency_matrix_return_matrix_safety_wit_41_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_42_boot : prim_adjacency_matrix_return_matrix_safety_wit_42_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_43_boot : prim_adjacency_matrix_return_matrix_safety_wit_43_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_44_boot : prim_adjacency_matrix_return_matrix_safety_wit_44_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_45_boot : prim_adjacency_matrix_return_matrix_safety_wit_45_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_46_boot : prim_adjacency_matrix_return_matrix_safety_wit_46_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_47_boot : prim_adjacency_matrix_return_matrix_safety_wit_47_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_48_boot : prim_adjacency_matrix_return_matrix_safety_wit_48_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_49_boot : prim_adjacency_matrix_return_matrix_safety_wit_49_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_50_boot : prim_adjacency_matrix_return_matrix_safety_wit_50_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_51_boot : prim_adjacency_matrix_return_matrix_safety_wit_51_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_52_boot : prim_adjacency_matrix_return_matrix_safety_wit_52_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_53_boot : prim_adjacency_matrix_return_matrix_safety_wit_53_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_54_boot : prim_adjacency_matrix_return_matrix_safety_wit_54_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_55_boot : prim_adjacency_matrix_return_matrix_safety_wit_55_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_56_boot : prim_adjacency_matrix_return_matrix_safety_wit_56_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_57_boot : prim_adjacency_matrix_return_matrix_safety_wit_57_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_58_boot : prim_adjacency_matrix_return_matrix_safety_wit_58_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_59_boot : prim_adjacency_matrix_return_matrix_safety_wit_59_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_60_boot : prim_adjacency_matrix_return_matrix_safety_wit_60_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_61_boot : prim_adjacency_matrix_return_matrix_safety_wit_61_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_62_boot : prim_adjacency_matrix_return_matrix_safety_wit_62_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_63_boot : prim_adjacency_matrix_return_matrix_safety_wit_63_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_64_boot : prim_adjacency_matrix_return_matrix_safety_wit_64_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_65_boot : prim_adjacency_matrix_return_matrix_safety_wit_65_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_66_running : prim_adjacency_matrix_return_matrix_safety_wit_66_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_67_running : prim_adjacency_matrix_return_matrix_safety_wit_67_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_68_running : prim_adjacency_matrix_return_matrix_safety_wit_68_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_69_running : prim_adjacency_matrix_return_matrix_safety_wit_69_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_70_running : prim_adjacency_matrix_return_matrix_safety_wit_70_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_71_running : prim_adjacency_matrix_return_matrix_safety_wit_71_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_72_running : prim_adjacency_matrix_return_matrix_safety_wit_72_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_73_running : prim_adjacency_matrix_return_matrix_safety_wit_73_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_74_boot : prim_adjacency_matrix_return_matrix_safety_wit_74_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_75_boot : prim_adjacency_matrix_return_matrix_safety_wit_75_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_76_boot : prim_adjacency_matrix_return_matrix_safety_wit_76_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_77_boot : prim_adjacency_matrix_return_matrix_safety_wit_77_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_78_running : prim_adjacency_matrix_return_matrix_safety_wit_78_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_79_running : prim_adjacency_matrix_return_matrix_safety_wit_79_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_80_running : prim_adjacency_matrix_return_matrix_safety_wit_80_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_81_running : prim_adjacency_matrix_return_matrix_safety_wit_81_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_82_running : prim_adjacency_matrix_return_matrix_safety_wit_82_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_83_running : prim_adjacency_matrix_return_matrix_safety_wit_83_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_84_running : prim_adjacency_matrix_return_matrix_safety_wit_84_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_85_running : prim_adjacency_matrix_return_matrix_safety_wit_85_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_86_running : prim_adjacency_matrix_return_matrix_safety_wit_86_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_87_running : prim_adjacency_matrix_return_matrix_safety_wit_87_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_88_running : prim_adjacency_matrix_return_matrix_safety_wit_88_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_89_running : prim_adjacency_matrix_return_matrix_safety_wit_89_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_90_running : prim_adjacency_matrix_return_matrix_safety_wit_90_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_91_running : prim_adjacency_matrix_return_matrix_safety_wit_91_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_92_running : prim_adjacency_matrix_return_matrix_safety_wit_92_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_safety_wit_93_running : prim_adjacency_matrix_return_matrix_safety_wit_93_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_1 : prim_adjacency_matrix_return_matrix_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_2 : prim_adjacency_matrix_return_matrix_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_3 : prim_adjacency_matrix_return_matrix_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_4 : prim_adjacency_matrix_return_matrix_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_5 : prim_adjacency_matrix_return_matrix_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_6 : prim_adjacency_matrix_return_matrix_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_7 : prim_adjacency_matrix_return_matrix_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_8_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_8_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_9_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_9_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_10_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_10_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_11_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_11_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_12_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_12_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_13_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_13_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_14_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_14_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_15_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_15_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_16_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_16_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_17_boot : prim_adjacency_matrix_return_matrix_partial_solve_wit_17_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_18_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_18_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_19_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_19_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_20_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_20_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_21_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_21_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_22_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_22_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_23_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_23_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_24_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_24_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_25_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_25_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_26_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_26_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_27_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_27_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_28_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_28_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_partial_solve_wit_29_running : prim_adjacency_matrix_return_matrix_partial_solve_wit_29_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_1 : prim_adjacency_matrix_return_matrix_entail_wit_1 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_2 : prim_adjacency_matrix_return_matrix_entail_wit_2 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_3 : prim_adjacency_matrix_return_matrix_entail_wit_3 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_4 : prim_adjacency_matrix_return_matrix_entail_wit_4 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_5 : prim_adjacency_matrix_return_matrix_entail_wit_5 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_6 : prim_adjacency_matrix_return_matrix_entail_wit_6 (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_7_boot : prim_adjacency_matrix_return_matrix_entail_wit_7_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_8_boot : prim_adjacency_matrix_return_matrix_entail_wit_8_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_1_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_2_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_3_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_3_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_4_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_4_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_5_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_5_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_9_6_boot : prim_adjacency_matrix_return_matrix_entail_wit_9_6_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_10_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_10_1_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_10_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_10_2_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_11_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_11_1_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_11_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_11_2_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_12_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_12_1_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_12_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_12_2_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_13_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_13_1_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_13_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_13_2_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_1_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_2_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_3_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_3_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_4_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_4_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_5_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_5_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_6_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_6_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_7_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_7_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_14_8_boot : prim_adjacency_matrix_return_matrix_entail_wit_14_8_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_15_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_15_1_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_15_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_15_2_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_16_1_boot : prim_adjacency_matrix_return_matrix_entail_wit_16_1_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_16_2_boot : prim_adjacency_matrix_return_matrix_entail_wit_16_2_boot (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_17_1_running : prim_adjacency_matrix_return_matrix_entail_wit_17_1_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_17_2_running : prim_adjacency_matrix_return_matrix_entail_wit_17_2_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_18_1_running : prim_adjacency_matrix_return_matrix_entail_wit_18_1_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_18_2_running : prim_adjacency_matrix_return_matrix_entail_wit_18_2_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_19_1_running : prim_adjacency_matrix_return_matrix_entail_wit_19_1_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_19_2_running : prim_adjacency_matrix_return_matrix_entail_wit_19_2_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_20_running : prim_adjacency_matrix_return_matrix_entail_wit_20_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_21_running : prim_adjacency_matrix_return_matrix_entail_wit_21_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_22_running : prim_adjacency_matrix_return_matrix_entail_wit_22_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_23_running : prim_adjacency_matrix_return_matrix_entail_wit_23_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_24_running : prim_adjacency_matrix_return_matrix_entail_wit_24_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_25_running : prim_adjacency_matrix_return_matrix_entail_wit_25_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_26_running : prim_adjacency_matrix_return_matrix_entail_wit_26_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_27_running : prim_adjacency_matrix_return_matrix_entail_wit_27_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_28_1_running : prim_adjacency_matrix_return_matrix_entail_wit_28_1_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_28_2_running : prim_adjacency_matrix_return_matrix_entail_wit_28_2_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_entail_wit_28_3_running : prim_adjacency_matrix_return_matrix_entail_wit_28_3_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_return_wit_1_running : prim_adjacency_matrix_return_matrix_return_wit_1_running (programVariables := programVariables)
+  proof_of_prim_adjacency_matrix_return_matrix_low_level_spec_entail_high_level_spec : prim_adjacency_matrix_return_matrix_low_level_spec_entail_high_level_spec (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_return_matrix_goal

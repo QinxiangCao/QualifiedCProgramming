@@ -195,7 +195,7 @@ lemma proof_of_query_entail_wit_2_split_goal_1: "vc.query_entail_wit_2_split_goa
 
 lemma proof_of_query_entail_wit_2_split_goal_2: "vc.query_entail_wit_2_split_goal_2"
   proof (intro allI impI)
-  fix l st_l :: "int list" and n K left right len k pow :: int
+  fix l :: "int list" and st_l :: "int list" and n :: int and K :: int and left :: int and right :: int and len :: int and k :: int and pow :: int
   assume H: "pow*2 \<le> len" "n \<le> 100000" "1 \<le> K" "K \<le> 30"
     "n*K \<le> 1000000" "n < rmq_lib.Power2 K" "0 \<le> left" "left \<le> right"
     "right < n" "len = right-left+1" "0 \<le> k" "k < K" "pow = rmq_lib.Power2 k"
@@ -203,7 +203,7 @@ lemma proof_of_query_entail_wit_2_split_goal_2: "vc.query_entail_wit_2_split_goa
   have B: "1 \<le> len \<and> len \<le> n \<and> 1 \<le> K \<and> n < rmq_lib.Power2 K \<and> 0 \<le> k \<and> k < K \<and> 1 \<le> pow"
     using H by linarith
   have S: "0 \<le> k \<and> pow = rmq_lib.Power2 k \<and> rmq_lib.Power2 k \<le> len" using H by simp
-  show "k+1 < K" using rmq_lib.QueryLogBounds_step[OF H(1) B S] by blast
+  show "k+1 < K" using rmq_lib.QueryLogBounds_step[OF H(1) B S] by (blast 6)
 qed
 
 lemma proof_of_query_entail_wit_3_split_goal_1: "vc.query_entail_wit_3_split_goal_1"
@@ -212,7 +212,7 @@ lemma proof_of_query_entail_wit_3_split_goal_1: "vc.query_entail_wit_3_split_goa
   proof -
     have R: "0 \<le> right-pow+1" "right-pow+1 < n" using H by linarith+
     have P: "0 < K" using H by linarith
-    show ?thesis using row_column_bounds__query[OF R P H(11,12)] by blast
+    show ?thesis using row_column_bounds__query[OF R P H(11,12)] by (blast 6)
   qed
   done
 
@@ -222,7 +222,7 @@ lemma proof_of_query_entail_wit_3_split_goal_2: "vc.query_entail_wit_3_split_goa
   proof -
     have R: "0 \<le> right-pow+1" "right-pow+1 < n" using H by linarith+
     have P: "0 < K" using H by linarith
-    show ?thesis using row_column_bounds__query[OF R P H(11,12)] by blast
+    show ?thesis using row_column_bounds__query[OF R P H(11,12)] by (blast 6)
   qed
   done
 
@@ -232,7 +232,7 @@ lemma proof_of_query_entail_wit_3_split_goal_3: "vc.query_entail_wit_3_split_goa
   proof -
     have R: "left < n" using H by linarith
     have P: "0 < K" using H by linarith
-    show ?thesis using row_column_bounds__query[OF H(7) R P H(11,12)] by blast
+    show ?thesis using row_column_bounds__query[OF H(7) R P H(11,12)] by (blast 6)
   qed
   done
 
@@ -284,7 +284,7 @@ lemma proof_of_build_safety_wit_14 [rmq_goal_vc_proofs]: "vc.build_safety_wit_14
     note U = proof_of_build_safety_wit_14_split_goal_1[ rule_format, OF H]
     note L = proof_of_build_safety_wit_14_split_goal_2[ rule_format, OF H]
     show ?thesis using U L
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by (blast 6)
   qed
   done
 
@@ -296,7 +296,7 @@ lemma proof_of_build_safety_wit_32 [rmq_goal_vc_proofs]: "vc.build_safety_wit_32
     note U = proof_of_build_safety_wit_32_split_goal_1[ rule_format, OF H]
     note L = proof_of_build_safety_wit_32_split_goal_2[ rule_format, OF H]
     show ?thesis using U L
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by (blast 6)
   qed
   done
 
@@ -361,8 +361,8 @@ lemma proof_of_build_entail_wit_7 [rmq_goal_vc_proofs]: "vc.build_entail_wit_7"
   apply (intro allI impI)
   subgoal premises H for l n K st j half len
   proof -
-    note S1 = proof_of_build_entail_wit_7_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len]]
-    have Q1: "rmq_lib.STLevelPrefix l st K n j 0" using S1 H by blast
+    note S1 = proof_of_build_entail_wit_7_split_goal_1[ THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len]]
+    have Q1: "rmq_lib.STLevelPrefix l st K n j 0" by (rule S1[rule_format (no_asm), OF H])
     show ?thesis using Q1
       by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
   qed
@@ -373,14 +373,14 @@ lemma proof_of_build_entail_wit_8 [rmq_goal_vc_proofs]: "vc.build_entail_wit_8"
   apply (intro allI impI)
   subgoal premises H for l n K st j half len i
   proof -
-    note S1 = proof_of_build_entail_wit_8_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
-    have Q1: "i*K+j < n*K" using S1 H by blast
-    note S2 = proof_of_build_entail_wit_8_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
-    have Q2: "(i+half)*K+j-1 < n*K" using S2 H by blast
-    note S3 = proof_of_build_entail_wit_8_split_goal_3[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
-    have Q3: "0 \<le> (i+half)*K+j-1" using S3 H by blast
-    note S4 = proof_of_build_entail_wit_8_split_goal_4[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
-    have Q4: "i*K+j-1 < n*K" using S4 H by blast
+    note S1 = proof_of_build_entail_wit_8_split_goal_1[ THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    have Q1: "i*K+j < n*K" by (rule S1[rule_format (no_asm), OF H])
+    note S2 = proof_of_build_entail_wit_8_split_goal_2[ THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    have Q2: "(i+half)*K+j-1 < n*K" by (rule S2[rule_format (no_asm), OF H])
+    note S3 = proof_of_build_entail_wit_8_split_goal_3[ THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    have Q3: "0 \<le> (i+half)*K+j-1" by (rule S3[rule_format (no_asm), OF H])
+    note S4 = proof_of_build_entail_wit_8_split_goal_4[ THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    have Q4: "i*K+j-1 < n*K" by (rule S4[rule_format (no_asm), OF H])
     show ?thesis using Q1 Q2 Q3 Q4
       by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
   qed
@@ -400,7 +400,7 @@ lemma proof_of_build_entail_wit_9_1 [rmq_goal_vc_proofs]: "vc.build_entail_wit_9
     have LENGTH_NEW: "Zlength ?xs = n*K"
       using FL H(21)
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def DerivedNamesSig.sepcon_def
-      by blast
+      by (blast 6)
     have LENGTH: "Zlength st = n*K"
       using LENGTH_NEW by (simp add: Positional.replace_Znth_def Positional.replace_nth_def)
     have IDX: "0 \<le> i*K+j \<and> i*K+j < Zlength st" using H(17,18) LENGTH by simp
@@ -411,9 +411,9 @@ lemma proof_of_build_entail_wit_9_1 [rmq_goal_vc_proofs]: "vc.build_entail_wit_9
     have B2: "0 \<le> i+half \<and> 0 \<le> j-1 \<and> j-1 < j \<and> i+half+Power2 (j-1) \<le> n"
       using H(7,9,10,11,12) HP DOUBLE by linarith
     have C1: "STCellRangeMax l st K i (j-1)"
-      using spec[OF spec[OF H(19)[unfolded STBuiltBeforeLevel_def], of i], of "j-1"] B1 by blast
+      using spec[OF spec[OF H(19)[unfolded STBuiltBeforeLevel_def], of i], of "j-1"] B1 by (blast 6)
     have C2: "STCellRangeMax l st K (i+half) (j-1)"
-      using spec[OF spec[OF H(19)[unfolded STBuiltBeforeLevel_def], of "i+half"], of "j-1"] B2 by blast
+      using spec[OF spec[OF H(19)[unfolded STBuiltBeforeLevel_def], of "i+half"], of "j-1"] B2 by (blast 6)
     have CMP: "?a \<ge> ?b" using H(1) by simp
     have AE: "?a = Znth (i*K+(j-1)) st 0" by (simp add: algebra_simps)
     have BE: "?b = Znth ((i+half)*K+(j-1)) st 0" by (simp add: algebra_simps)
@@ -438,14 +438,20 @@ lemma proof_of_build_entail_wit_9_2 [rmq_goal_vc_proofs]: "vc.build_entail_wit_9
   apply (intro allI impI)
   subgoal premises H for l n K st j half len i
   proof -
-    note S1 = proof_of_build_entail_wit_9_2_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
-    note S2 = proof_of_build_entail_wit_9_2_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
-    note S3 = proof_of_build_entail_wit_9_2_split_goal_3[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    note S1 = proof_of_build_entail_wit_9_2_split_goal_1[
+      THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st],
+      THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    note S2 = proof_of_build_entail_wit_9_2_split_goal_2[
+      THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st],
+      THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    note S3 = proof_of_build_entail_wit_9_2_split_goal_3[
+      THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st],
+      THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
     have P: "STLevelPrefix l (replace_Znth (i*K+j) (Znth ((i+half)*K+j-1) st 0) st) K n j (i+1)"
-      using S1 H by blast
+      by (rule S1[rule_format (no_asm), OF H])
     have B: "STBuiltBeforeLevel l (replace_Znth (i*K+j) (Znth ((i+half)*K+j-1) st 0) st) K n j"
-      using S2 H by blast
-    have IN: "i+1 \<le> n" using S3 H by blast
+      by (rule S2[rule_format (no_asm), OF H])
+    have IN: "i+1 \<le> n" by (rule S3[rule_format (no_asm), OF H])
     show ?thesis using P B IN
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
       by auto
@@ -457,12 +463,12 @@ lemma proof_of_build_entail_wit_10 [rmq_goal_vc_proofs]: "vc.build_entail_wit_10
   apply (intro allI impI)
   subgoal premises H for l n K st j half len i
   proof -
-    note S1 = proof_of_build_entail_wit_10_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
-    have Q1: "rmq_lib.STBuiltBeforeLevel l st K n (j+1)" using S1 H by blast
-    note S2 = proof_of_build_entail_wit_10_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
-    have Q2: "len*2 = rmq_lib.Power2 (j+1)" using S2 H by blast
-    note S3 = proof_of_build_entail_wit_10_split_goal_3[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
-    have Q3: "len = rmq_lib.Power2 ((j+1)-1)" using S3 H by blast
+    note S1 = proof_of_build_entail_wit_10_split_goal_1[ THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    have Q1: "rmq_lib.STBuiltBeforeLevel l st K n (j+1)" by (rule S1[rule_format (no_asm), OF H])
+    note S2 = proof_of_build_entail_wit_10_split_goal_2[ THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    have Q2: "len*2 = rmq_lib.Power2 (j+1)" by (rule S2[rule_format (no_asm), OF H])
+    note S3 = proof_of_build_entail_wit_10_split_goal_3[ THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len], THEN spec[where x=i]]
+    have Q3: "len = rmq_lib.Power2 ((j+1)-1)" by (rule S3[rule_format (no_asm), OF H])
     show ?thesis using Q1 Q2 Q3
       by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
   qed
@@ -473,8 +479,8 @@ lemma proof_of_build_return_wit_1 [rmq_goal_vc_proofs]: "vc.build_return_wit_1"
   apply (intro allI impI)
   subgoal premises H for l n K st j half len
   proof -
-    note S1 = proof_of_build_return_wit_1_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len]]
-    have Q1: "rmq_lib.STBuilt l st K n" using S1 H by blast
+    note S1 = proof_of_build_return_wit_1_split_goal_1[ THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=K], THEN spec[where x=st], THEN spec[where x=j], THEN spec[where x=half], THEN spec[where x=len]]
+    have Q1: "rmq_lib.STBuilt l st K n" by (rule S1[rule_format (no_asm), OF H])
     show ?thesis using Q1
       by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
   qed
@@ -549,3 +555,5 @@ lemma proof_of_query_return_wit_2 [rmq_goal_vc_proofs]: "vc.query_return_wit_2"
 end
 
 end
+
+

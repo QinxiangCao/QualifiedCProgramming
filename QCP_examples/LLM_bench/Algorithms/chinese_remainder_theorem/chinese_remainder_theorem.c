@@ -10,7 +10,7 @@
  * uses long long; all reduced residue operations fit in int.
  */
 
-/*@ Extern Coq
+/*@ Extern
       (Zgcd: Z -> Z -> Z)
       (CRTProduct: list Z -> Z)
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)

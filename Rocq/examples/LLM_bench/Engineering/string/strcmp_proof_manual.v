@@ -80,7 +80,6 @@ Proof.
   - Goal_apply proof_of_strcmp_entail_wit_1_split_goal_3.
 Qed.
 
-
 Lemma proof_of_strcmp_entail_wit_2_split_goal_1 : strcmp_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -98,7 +97,6 @@ Qed.
 Lemma proof_of_strcmp_entail_wit_2 : strcmp_entail_wit_2.
 Proof.
   aggressive_pre_process.
-
   - Goal_apply proof_of_strcmp_entail_wit_2_split_goal_1.
   - Goal_apply proof_of_strcmp_entail_wit_2_split_goal_2.
 Qed.
@@ -206,7 +204,6 @@ Proof.
   - Goal_apply proof_of_strncmp_entail_wit_1_split_goal_3.
 Qed.
 
-
 Lemma proof_of_strncmp_entail_wit_2_split_goal_1 : strncmp_entail_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -224,7 +221,6 @@ Qed.
 Lemma proof_of_strncmp_entail_wit_2 : strncmp_entail_wit_2.
 Proof.
   aggressive_pre_process.
-
   - Goal_apply proof_of_strncmp_entail_wit_2_split_goal_1.
   - Goal_apply proof_of_strncmp_entail_wit_2_split_goal_2.
 Qed.

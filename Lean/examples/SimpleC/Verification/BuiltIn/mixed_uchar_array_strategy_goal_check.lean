@@ -2,7 +2,16 @@ import SimpleC.Verification.BuiltIn.mixed_uchar_array_strategy_proof
 
 namespace SimpleC.Verification.BuiltIn.mixed_uchar_array_strategy_goal_check
 
-def mixed_uchar_array_Strategy_Correctness : SimpleC.Verification.BuiltIn.mixed_uchar_array_strategy_goal.mixed_uchar_array_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def mixed_uchar_array_Strategy_Correctness [programVariables : CEnv] : SimpleC.Verification.BuiltIn.mixed_uchar_array_strategy_goal.mixed_uchar_array_Strategy_Correct (programVariables := programVariables) where
   mixed_uchar_array_strategy101_correctness := SimpleC.Verification.BuiltIn.mixed_uchar_array_strategy_proof.mixed_uchar_array_strategy101_correctness
   mixed_uchar_array_strategy102_correctness := SimpleC.Verification.BuiltIn.mixed_uchar_array_strategy_proof.mixed_uchar_array_strategy102_correctness
   mixed_uchar_array_strategy103_correctness := SimpleC.Verification.BuiltIn.mixed_uchar_array_strategy_proof.mixed_uchar_array_strategy103_correctness

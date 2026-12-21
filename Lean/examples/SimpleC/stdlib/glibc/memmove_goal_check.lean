@@ -1,12 +1,15 @@
 import SimpleC.stdlib.glibc.memmove_proof_auto
 import SimpleC.stdlib.glibc.memmove_proof_manual
+import SimpleC.stdlib.glibc.memmove_loops_h_program_spec_proof
 
 namespace SimpleC.stdlib.glibc.memmove_goal_check
 
 open SimpleC.stdlib.glibc.memmove_proof_auto
 open SimpleC.stdlib.glibc.memmove_proof_manual
 
-def VC_Correctness : SimpleC.stdlib.glibc.memmove_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_goal.VC_Correct (programVariables := programVariables) where
   proof_of_memmove_safety_wit_1 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_safety_wit_1
   proof_of_memmove_safety_wit_2 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_safety_wit_2
   proof_of_memmove_safety_wit_3 := SimpleC.stdlib.glibc.memmove_proof_auto.proof_of_memmove_safety_wit_3
@@ -23,6 +26,6 @@ def VC_Correctness : SimpleC.stdlib.glibc.memmove_goal.VC_Correct where
   proof_of_memmove_byte_memory_spec_entail_right_overlap := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_byte_memory_spec_entail_right_overlap
   proof_of_memmove_byte_memory_spec_entail_left_overlap := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_byte_memory_spec_entail_left_overlap
   proof_of_memmove_byte_memory_spec_entail_separated := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_memmove_byte_memory_spec_entail_separated
-  proof_of_mm_copy_forward_default_entail_direction_spec := SimpleC.stdlib.glibc.memmove_proof_manual.proof_of_mm_copy_forward_default_entail_direction_spec
+  proof_of_mm_copy_forward_default_entail_direction_spec := SimpleC.stdlib.glibc.memmove_loops_h_program_spec_proof.proof_of_mm_copy_forward_default_entail_direction_spec
 
 end SimpleC.stdlib.glibc.memmove_goal_check

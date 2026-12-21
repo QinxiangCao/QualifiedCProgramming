@@ -76,29 +76,33 @@ Inductive tick_ret : Set :=
   | TickRunning : tick_ret
   | TickOk : tick_ret.
 
+Import CNotation.
+Section WithTickLayout.
+Context {CEnv : CNotation.CEnv}.
+
 (* arm-cortex-m4硬件：时钟初始化后，存到某个时钟结构体的地址 *)
 Definition storeArchTick (gt: Z) (att : archTickTimer): Assertion :=
-  &(gt # "ArchTickTimer" ->ₛ "freq") # UInt |-> att.(freqNum) **
-  &(gt # "ArchTickTimer" ->ₛ "irqNum") # Int |-> att.(irqNum) **
-  &(gt # "ArchTickTimer" ->ₛ "periodMax") # UInt64 |-> att.(periodMax).
+  &(gt # struct "ArchTickTimer" ->ₛ "freq") # UInt |-> att.(freqNum) **
+  &(gt # struct "ArchTickTimer" ->ₛ "irqNum") # Int |-> att.(irqNum) **
+  &(gt # struct "ArchTickTimer" ->ₛ "periodMax") # UInt64 |-> att.(periodMax).
 
 (* arm-cortex-m4硬件：时钟初始化前存，某个时钟结构体的地址随机存内容 *)
 Definition storeUndefArchTick (gt: Z): Assertion :=
-  &(gt # "ArchTickTimer" ->ₛ "freq") # UInt |->_ **
-  &(gt # "ArchTickTimer" ->ₛ "irqNum") # Int |->_ **
-  &(gt # "ArchTickTimer" ->ₛ "periodMax") # UInt64 |->_.
+  &(gt # struct "ArchTickTimer" ->ₛ "freq") # UInt |->_ **
+  &(gt # struct "ArchTickTimer" ->ₛ "irqNum") # Int |->_ **
+  &(gt # struct "ArchTickTimer" ->ₛ "periodMax") # UInt64 |->_.
 
 (* arm-cortex-m4硬件：时钟周期数、控制位、计数值存到某个地址 *)
 Definition storeCoreTimer (ct : Z) (ts : tickState) : Assertion :=
-  &(ct # "CORE_TIM_TYPE" ->ₛ "ctrl") # UInt |-> ts.(ts_ctrl) **
-  &(ct # "CORE_TIM_TYPE" ->ₛ "load") # UInt |-> ts.(ts_period) **
-  &(ct # "CORE_TIM_TYPE" ->ₛ "val") # UInt |-> ts.(ts_val).
+  &(ct # struct "CORE_TIM_TYPE" ->ₛ "ctrl") # UInt |-> ts.(ts_ctrl) **
+  &(ct # struct "CORE_TIM_TYPE" ->ₛ "load") # UInt |-> ts.(ts_period) **
+  &(ct # struct "CORE_TIM_TYPE" ->ₛ "val") # UInt |-> ts.(ts_val).
 
 (* arm-cortex-m4硬件：时钟周期数、控制位、计数值的存储地址随机存内容 *)
 Definition storeUndefCoreTimer (ct : Z) : Assertion :=
-  &(ct # "CORE_TIM_TYPE" ->ₛ "ctrl") # UInt |->_ **
-  &(ct # "CORE_TIM_TYPE" ->ₛ "load") # UInt |->_ **
-  &(ct # "CORE_TIM_TYPE" ->ₛ "val") # UInt |->_.
+  &(ct # struct "CORE_TIM_TYPE" ->ₛ "ctrl") # UInt |->_ **
+  &(ct # struct "CORE_TIM_TYPE" ->ₛ "load") # UInt |->_ **
+  &(ct # struct "CORE_TIM_TYPE" ->ₛ "val") # UInt |->_.
 
 (* 全局变量，系统基准时间表示谓词 *)
 Definition storeTimerBase (ts : tickState) : Assertion :=
@@ -171,6 +175,8 @@ Definition tick_init_tset (att : archTickTimer) (archTickAddr : addr) : Assertio
        &("g_cyclesPerTick") # UInt |->_ **
        &("g_sysTimerIsInit") # UInt |-> 0 **
        &("g_sysTickTimer") # Ptr |-> archTickAddr.
+
+End WithTickLayout.
 
 (* los_tick_LOS_SysCycleGet函数的if条件判定函数-返回tickState *)
 

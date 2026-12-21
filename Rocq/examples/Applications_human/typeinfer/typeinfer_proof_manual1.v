@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.typeinfer Require Import typeinfer_c_program.
 From SimpleC.EE.Applications_human.typeinfer Require Import typeinfer_goal.
 From SimpleC.EE.Applications_human.typeinfer Require Import typeinfer_lib.
 From SimpleC.EE.Applications_human.typeinfer Require Import sound_pv.
@@ -42,13 +43,13 @@ Qed.
 Lemma to_aux : forall t1 tr1,
   store_type t1 tr1
   |-- EX t1_t : Z,
-    &( t1 # "atype" ->ₛ "t") # Int |-> t1_t **
+    &( t1 # struct "atype" ->ₛ "t") # Int |-> t1_t **
     store_type_aux t1 t1_t tr1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   destruct tr1.
   + Exists 3.
-    simpl store_type.
+    cbn [store_type].
     unfold store_type_aux.
     Intros_p Hlo.
     Intros_p Hhi.
@@ -56,13 +57,13 @@ Proof.
     - cancel.
     - repeat split_pures; dump_pre_spatial; try reflexivity; try lia.
   + Exists 0.
-    simpl store_type.
+    cbn [store_type].
     unfold store_type_aux.
     split_pure_spatial.
     - cancel.
     - repeat split_pures; dump_pre_spatial; try reflexivity; assumption.
   + Exists 2.
-    simpl store_type.
+    cbn [store_type].
     unfold store_type_aux.
     Intros p1 p2.
     Exists p1 p2.
@@ -72,7 +73,7 @@ Proof.
       cancel.
     - repeat split_pures; dump_pre_spatial; try reflexivity; assumption.
   + Exists 1.
-    simpl store_type.
+    cbn [store_type].
     unfold store_type_aux.
     Intros p1 p2.
     Exists p1 p2.
@@ -84,13 +85,13 @@ Proof.
 Qed.
 
 Lemma from_aux : forall t1 tr1 t1_t,
-    &( t1 # "atype" ->ₛ "t") # Int |-> t1_t **
+    &( t1 # struct "atype" ->ₛ "t") # Int |-> t1_t **
     store_type_aux t1 t1_t tr1
   |-- store_type t1 tr1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   destruct tr1.
-  + simpl store_type_aux.
+  + cbn [store_type_aux].
     unfold store_type.
     Intros_p Htag.
     Intros_p Hlo.
@@ -99,13 +100,13 @@ Proof.
     split_pure_spatial.
     - cancel.
     - repeat split_pures; dump_pre_spatial; try reflexivity; try lia.
-  + simpl store_type_aux.
+  + cbn [store_type_aux].
     unfold store_type.
     Intros_p Htag.
     rewrite Htag.
     cancel.
-  + simpl store_type_aux.
-    simpl store_type.
+  + cbn [store_type_aux].
+    cbn [store_type].
     Intros p1 p2.
     Exists p1 p2.
     rewrite H.
@@ -113,8 +114,8 @@ Proof.
     cancel.
     cancel.
     cancel.
-  + simpl store_type_aux.
-    simpl store_type.
+  + cbn [store_type_aux].
+    cbn [store_type].
     Intros p1 p2.
     Exists p1 p2.
     rewrite H.
@@ -136,7 +137,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
   destruct tr1.
-  + simpl store_type_aux.
+  + cbn [store_type_aux].
     Exists n.
     Intros_p Htag.
     Intros_p Hlo.
@@ -183,8 +184,8 @@ Proof.
       cancel.
     }
     sep_apply Haddr.
-    cancel (&( t1 # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> n).
-    rewrite (store_array_missing_i_merge_to_array _  (store_type_addr s) &( "res") n 100 tp L).
+    cancel (&( t1 # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> n).
+    rewrite (store_array_missing_i_merge_to_array _ (store_type_addr s &( "res")) n 100 tp L).
     2: auto.
     assert (L = @replace_Znth addr n tp L) as Hreplace. {
       subst.
@@ -255,18 +256,18 @@ Proof.
     unfold store_solution.
     Exists L.
     sep_apply Haddr.
-    sep_apply (store_array_missing_i_merge_to_array _ (store_type_addr s)
-      &( "res") n 100 tp L).
+    sep_apply (store_array_missing_i_merge_to_array _ (store_type_addr s &( "res"))
+      n 100 tp L).
     2: auto.
     assert (
-      (&( t1 # "atype" ->ₛ "t") # Int |-> t1_t **
-       &( t1 # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> n)
+      (&( t1 # struct "atype" ->ₛ "t") # Int |-> t1_t **
+       &( t1 # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> n)
       |-- store_type t1 tr1) as Htype. {
       subst.
-      simpl store_type.
-      repeat progress (split_pure_spatial || split_pures).
-      all: try cancel.
-      all: dump_pre_spatial; int_auto.
+      cbn [store_type].
+      split_pure_spatial.
+      - cancel.
+      - split_pures; dump_pre_spatial; int_auto.
     }
     sep_apply Htype.
     assert (L = @replace_Znth addr n tp L) as Hreplace. {
@@ -292,14 +293,14 @@ Qed.
 
 Lemma not_var_helper: forall t1 tr1 t1_t,
   t1_t <> 3 ->
-  &( t1 # "atype" ->ₛ "t") # Int |-> t1_t **
+  &( t1 # struct "atype" ->ₛ "t") # Int |-> t1_t **
   store_type_aux t1 t1_t tr1
   |-- “ not_var tr1 ”.
 Proof.
   intros.
   destruct tr1.
   + simpl not_var.
-    simpl store_type_aux.
+    cbn [store_type_aux].
     Intros_p Htag.
     exfalso; lia.
   + dump_pre_spatial.
@@ -382,7 +383,7 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
   destruct tr2.
-  + simpl store_type_aux.
+  + cbn [store_type_aux].
     Exists n.
     Intros_p Htag.
     Intros_p Hlo.
@@ -430,8 +431,8 @@ Proof.
       cancel.
     }
     sep_apply Haddr.
-    cancel (&( t2 # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> n).
-    rewrite (store_array_missing_i_merge_to_array _  (store_type_addr s) &( "res") n 100 tp L).
+    cancel (&( t2 # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> n).
+    rewrite (store_array_missing_i_merge_to_array _ (store_type_addr s &( "res")) n 100 tp L).
     2: auto.
     assert (L = @replace_Znth addr n tp L) as Hreplace. {
       subst.
@@ -501,18 +502,18 @@ Proof.
     unfold store_solution.
     Exists L.
     sep_apply Haddr.
-    sep_apply (store_array_missing_i_merge_to_array _ (store_type_addr s)
-      &( "res") n 100 tp L).
+    sep_apply (store_array_missing_i_merge_to_array _ (store_type_addr s &( "res"))
+      n 100 tp L).
     2: auto.
     assert (
-      (&( t2 # "atype" ->ₛ "t") # Int |-> t2_t **
-       &( t2 # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> n)
+      (&( t2 # struct "atype" ->ₛ "t") # Int |-> t2_t **
+       &( t2 # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> n)
       |-- store_type t2 tr2) as Htype. {
       subst.
-      simpl store_type.
-      repeat progress (split_pure_spatial || split_pures).
-      all: try cancel.
-      all: dump_pre_spatial; int_auto.
+      cbn [store_type].
+      split_pure_spatial.
+      - cancel.
+      - split_pures; dump_pre_spatial; int_auto.
     }
     sep_apply Htype.
     assert (L = @replace_Znth addr n tp L) as Hreplace. {

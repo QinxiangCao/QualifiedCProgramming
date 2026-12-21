@@ -6,6 +6,8 @@ set_option maxRecDepth 6000
 
 namespace SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -18,8 +20,7 @@ open scoped SimpleC.SL.SAC
 local instance mixed_bool_arrayStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
 
-private noncomputable abbrev boolArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
 
 theorem mixed_bool_array_strategy101_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy101 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy101
@@ -39,6 +40,7 @@ theorem mixed_bool_array_strategy103_correctness : SimpleC.Verification.BuiltIn.
 theorem mixed_bool_array_strategy1_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy1 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy1
   pre_process_default
+  simp only [sizeof_bool]
   prop_apply (boolArray.mixed_full_Zlength p n l)
   Intros
   rename_i hlen
@@ -56,7 +58,7 @@ theorem mixed_bool_array_strategy1_correctness : SimpleC.Verification.BuiltIn.mi
   have hznth : Znth i l (none : Option Int) = some v1 :=
     hindep.trans hvalue
   fold_arch
-  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA,
+  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at,
     hznth]
   subst v
   entailer!
@@ -82,6 +84,7 @@ theorem mixed_bool_array_strategy6_correctness : SimpleC.Verification.BuiltIn.mi
 theorem mixed_bool_array_strategy7_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy7 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy7
   pre_process_default
+  simp only [sizeof_bool]
   prop_apply (boolArray.mixed_seg_Zlength p x y l)
   Intros
   rename_i hlen
@@ -99,7 +102,7 @@ theorem mixed_bool_array_strategy7_correctness : SimpleC.Verification.BuiltIn.mi
   have hznth : Znth (i - x) l (none : Option Int) = some v1 :=
     hindep.trans heq.symm
   fold_arch
-  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA,
+  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at,
     hznth]
   subst v
   entailer!
@@ -154,6 +157,7 @@ theorem mixed_bool_array_strategy10_correctness : SimpleC.Verification.BuiltIn.m
 theorem mixed_bool_array_strategy13_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy13 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy13
   pre_process_default
+  simp only [sizeof_bool]
   sep_apply (boolArray.mixed_full_split_to_mixed_missing_i p i n l none)
   all_goals try (constructor <;> omega)
   entailer!
@@ -162,7 +166,7 @@ theorem mixed_bool_array_strategy13_correctness : SimpleC.Verification.BuiltIn.m
   cases hvalue : Znth i l (none : Option Int) with
   | none => entailer!
   | some value =>
-      simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA,
+      simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at,
         hvalue] at *
       sep_apply (naive_C_Rules.store_bool_undef_store_bool _ value)
       entailer!
@@ -170,6 +174,7 @@ theorem mixed_bool_array_strategy13_correctness : SimpleC.Verification.BuiltIn.m
 theorem mixed_bool_array_strategy2_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy2 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy2
   pre_process_default
+  simp only [sizeof_bool]
   fold_arch
   rename_i hi0 hin heq hstore
   have hreplace : replace_Znth i (some v) l = l := by
@@ -177,7 +182,7 @@ theorem mixed_bool_array_strategy2_correctness : SimpleC.Verification.BuiltIn.mi
     exact replace_Znth_Znth i l __default_app1_Z
   have hmerge := boolArray.mixed_missing_i_merge_to_mixed_full
     p i n (some v) l (by constructor <;> omega)
-  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA] at hmerge
+  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at] at hmerge
   sep_apply hmerge
   rw [hreplace]
   entailer!
@@ -185,6 +190,7 @@ theorem mixed_bool_array_strategy2_correctness : SimpleC.Verification.BuiltIn.mi
 theorem mixed_bool_array_strategy11_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy11 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy11
   pre_process_default
+  simp only [sizeof_bool]
   fold_arch
   rename_i hxi hiy heq hstore
   have hreplace : replace_Znth (i - x) (some v) l = l := by
@@ -192,7 +198,7 @@ theorem mixed_bool_array_strategy11_correctness : SimpleC.Verification.BuiltIn.m
     exact replace_Znth_Znth (i - x) l __default_app1_Z
   have hmerge := boolArray.mixed_missing_i_merge_to_mixed_seg
     p x i y (some v) l (by constructor <;> omega)
-  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA] at hmerge
+  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at] at hmerge
   sep_apply hmerge
   rw [hreplace]
   entailer!
@@ -200,10 +206,11 @@ theorem mixed_bool_array_strategy11_correctness : SimpleC.Verification.BuiltIn.m
 theorem mixed_bool_array_strategy3_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy3 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy3
   pre_process_default
+  simp only [sizeof_bool]
   fold_arch
   have hmerge := boolArray.mixed_missing_i_merge_to_mixed_full
     p i n (some v) l (by constructor <;> omega)
-  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA] at hmerge
+  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at] at hmerge
   sep_apply hmerge
   entailer!
 
@@ -213,29 +220,30 @@ theorem mixed_bool_array_strategy14_correctness : SimpleC.Verification.BuiltIn.m
   fold_arch
   have hmerge := boolArray.mixed_missing_i_merge_to_mixed_full
     p i n none l (by constructor <;> omega)
-  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA] at hmerge
-  dsimp only [DerivedPredSig.undef_store_bool] at hmerge
-  refine naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ hmerge
+  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at] at hmerge
+  sep_apply_right hmerge
   entailer!
 
 theorem mixed_bool_array_strategy12_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy12 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy12
   pre_process_default
+  simp only [sizeof_bool]
   fold_arch
   have hmerge := boolArray.mixed_missing_i_merge_to_mixed_seg
     p x i y (some v) l (by constructor <;> omega)
-  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA] at hmerge
+  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at] at hmerge
   sep_apply hmerge
   entailer!
 
 theorem mixed_bool_array_strategy15_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy15 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy15
   pre_process_default
+  simp only [sizeof_bool]
   sep_apply (boolArray.undef_missing_i_to_mixed_missing_i p i 0 n)
   fold_arch
   have hmerge := boolArray.mixed_missing_i_merge_to_mixed_full
     p i n (some v) (repeat_Z none n) (by constructor <;> omega)
-  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA] at hmerge
+  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at] at hmerge
   simp only [Int.sub_zero]
   refine naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ hmerge
   entailer!
@@ -243,11 +251,12 @@ theorem mixed_bool_array_strategy15_correctness : SimpleC.Verification.BuiltIn.m
 theorem mixed_bool_array_strategy16_correctness : SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy16 := by
   unfold SimpleC.Verification.BuiltIn.mixed_bool_array_strategy_goal.mixed_bool_array_strategy16
   pre_process_default
+  simp only [sizeof_bool]
   sep_apply (boolArray.undef_missing_i_to_mixed_missing_i p i x y)
   fold_arch
   have hmerge := boolArray.mixed_missing_i_merge_to_mixed_seg
     p x i y (some v) (repeat_Z none (y - x)) (by constructor <;> omega)
-  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA] at hmerge
+  simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixed_at] at hmerge
   refine naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ hmerge
   entailer!
 

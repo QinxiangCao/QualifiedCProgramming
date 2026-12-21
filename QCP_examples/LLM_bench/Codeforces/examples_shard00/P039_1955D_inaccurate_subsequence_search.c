@@ -8,7 +8,7 @@
 #define MAXA 1000000
 static int need[MAXA + 1], have[MAXA + 1];
 
-/*@ Extern Coq (z_min : Z -> Z -> Z) */
+/*@ Extern (z_min : Z -> Z -> Z) */
 static int minimum(int a, int b)
 /*@ Require emp
     Ensure __return == z_min(a, b) && emp
@@ -18,13 +18,13 @@ static int minimum(int a, int b)
 }
 
 /* QCP_INSERT_BEGIN:P039_1955D_inaccurate_subsequence_search.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> list Z -> Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_lib */
 /* QCP_INSERT_END:P039_1955D_inaccurate_subsequence_search.support */
-/*@ Extern Coq
+/*@ Extern
       (FrequencyTable : list Z -> list Z -> Prop)
       (TableMatchScore : list Z -> list Z -> Z -> Prop)
       (CountedGoodWindows : Z -> list Z -> list Z -> Z -> Z -> Prop)

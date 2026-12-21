@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.
+#[local] Existing Instance P043_649C_pechat_uslovii_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P043_649C_pechat_uslovii_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P043_649C_pechat_uslovii_proof_auto.

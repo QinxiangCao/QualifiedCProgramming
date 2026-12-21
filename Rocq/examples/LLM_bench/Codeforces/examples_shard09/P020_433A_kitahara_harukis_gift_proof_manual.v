@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P020_433A_kitahara_harukis_gift_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P020_433A_kitahara_harukis_gift_c_program.
+#[local] Existing Instance P020_433A_kitahara_harukis_gift_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P020_433A_kitahara_harukis_gift_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.StdLib.string_lib.
@@ -172,9 +174,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_spatial : solver_entail_wit_4_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  simpl.
-  rewrite Z.add_0_r.
-  cancel (CharArray.undef_full &( "reach") 205).
 Qed.
 
 
@@ -191,9 +190,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_split_goal_spatial : solver_entail_wit_5_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  simpl.
-  rewrite Z.add_0_r.
-  cancel (CharArray.full &( "reach") 205 (repeat_Z 0 205)).
 Qed.
 
 

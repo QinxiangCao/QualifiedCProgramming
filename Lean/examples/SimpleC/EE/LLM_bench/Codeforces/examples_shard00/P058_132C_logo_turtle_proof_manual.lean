@@ -3,12 +3,29 @@ set_option maxHeartbeats 400000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+
+theorem proof_of_solver_safety_wit_152 : solver_safety_wit_152 := by
+  LLM_pre_process (omega)
+  have hW : 0 ≤ W := by omega
+  have hlo := Int.mul_nonneg (show 0 ≤ c * 2 + d by omega) hW
+  have hhi := Int.mul_le_mul_of_nonneg_right (show c * 2 + d ≤ 101 by omega) hW
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_solver_safety_wit_153 : solver_safety_wit_153 := by
+  LLM_pre_process (omega)
+  have hW : 0 ≤ W := by omega
+  have hlo := Int.mul_nonneg (show 0 ≤ c * 2 + d by omega) hW
+  have hhi := Int.mul_le_mul_of_nonneg_right (show c * 2 + d ≤ 101 by omega) hW
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
 private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
 
 private theorem cell_bound_le (limit f d w s : Int) (hc : f*2+d+1≤(limit+1)*2) (hw : 0≤w) (hs : s≤w) :

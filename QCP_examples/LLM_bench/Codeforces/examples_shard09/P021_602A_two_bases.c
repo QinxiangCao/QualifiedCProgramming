@@ -12,13 +12,13 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_lib
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> Z -> list Z -> list Z -> Prop)
       (Spec : Z -> Z -> list Z -> list Z -> Z -> Prop)
       (SolverReturnBridge : Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_lib */
-/*@ Extern Coq
+/*@ Extern
       (numeral : Z -> list Z -> Z)
       (Z::pow : Z -> Z -> Z)
 */

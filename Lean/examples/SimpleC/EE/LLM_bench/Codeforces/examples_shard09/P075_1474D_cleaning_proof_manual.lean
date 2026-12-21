@@ -6,14 +6,16 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P075_1474D_cleaning_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P075_1474D_cleaning_goal P075_1474D_cleaning_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
 
 private theorem app_left (l r : List Int) (i : Int) (h : 0 ≤ i ∧ i < Zlength l) : Znth i (l++r) 0=Znth i l 0 := ListLib.app_Znth1 0 l r i h
 
@@ -69,7 +71,10 @@ private theorem int64Array_materialize (ptr lo hi : Int) (h : lo ≤ hi) :
     sep_apply (int64Array.seg_shape_empty ptr hi)
     refine Automation.exp_right_rule (CRules := naive_C_Rules) ([] : List Int) ?_
     split_pure_spatial
-    · exact fun _ hs => ⟨rfl,rfl,hs⟩
+    · sep_apply_r_atomic (int64Array.seg_empty ptr hi hi).2
+      split_pure_spatial
+      · cancel
+      · dump_pre_spatial; rfl
     · dump_pre_spatial
       simp only [Zlength_nil,Int.sub_self]
   | succ n ih =>
@@ -120,7 +125,10 @@ private theorem charArray_materialize (ptr lo hi : Int) (h : lo ≤ hi) :
     sep_apply (charArray.seg_shape_empty ptr hi)
     refine Automation.exp_right_rule (CRules := naive_C_Rules) ([] : List Int) ?_
     split_pure_spatial
-    · exact fun _ hs => ⟨rfl,rfl,hs⟩
+    · sep_apply_r_atomic (charArray.seg_empty ptr hi hi).2
+      split_pure_spatial
+      · cancel
+      · dump_pre_spatial; rfl
     · dump_pre_spatial
       simp only [Zlength_nil,Int.sub_self]
   | succ n ih =>

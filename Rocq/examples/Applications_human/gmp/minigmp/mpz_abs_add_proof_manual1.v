@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_abs_add_proof_
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_abs_add_c_program.
 
 Lemma proof_of_mpz_abs_add_safety_wit_3_non_alias_split_goal_1 : mpz_abs_add_safety_wit_3_non_alias_split_goal_1.
 Proof.
@@ -129,13 +130,13 @@ Proof.
   Intros bptr bsize bcap.
   Exists rptr rsize rcap bptr bsize bcap.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (store_int_range (&(a # "__mpz_struct" ->ₛ "_mp_size")) rsize).
+  prop_apply (store_int_range (&(a # struct "__mpz_struct" ->ₛ "_mp_size")) rsize).
   Intros.
-  prop_apply (store_int_range (&(a # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(a # struct "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros.
-  prop_apply (store_int_range (&(b # "__mpz_struct" ->ₛ "_mp_size")) bsize).
+  prop_apply (store_int_range (&(b # struct "__mpz_struct" ->ₛ "_mp_size")) bsize).
   Intros.
-  prop_apply (store_int_range (&(b # "__mpz_struct" ->ₛ "_mp_alloc")) bcap).
+  prop_apply (store_int_range (&(b # struct "__mpz_struct" ->ₛ "_mp_alloc")) bcap).
   Intros.
   match goal with
   | H : Int.min_signed <= rsize <= Int.max_signed |- _ =>
@@ -273,7 +274,7 @@ Proof. Abort.
 Lemma proof_of_mpz_abs_add_entail_wit_4_rp_eq_ap : mpz_abs_add_entail_wit_4_rp_eq_ap.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) z__mp_alloc).
+  prop_apply (store_int_range (&(r # struct "__mpz_struct" ->ₛ "_mp_alloc")) z__mp_alloc).
   Intros.
   match goal with
   | H : Int.min_signed <= z__mp_alloc <= Int.max_signed |- _ =>
@@ -295,7 +296,7 @@ Qed.
 Lemma proof_of_mpz_abs_add_entail_wit_5_rp_eq_bp : mpz_abs_add_entail_wit_5_rp_eq_bp.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  prop_apply (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) z__mp_alloc).
+  prop_apply (store_int_range (&(r # struct "__mpz_struct" ->ₛ "_mp_alloc")) z__mp_alloc).
   Intros.
   match goal with
   | H : Int.min_signed <= z__mp_alloc <= Int.max_signed |- _ =>

@@ -13,19 +13,19 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P039_435B_pasha_maximizes_
 
 // #include <stdio.h>
 // #include <string.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (GreedyProgress : list Z -> Z -> list Z -> Z -> Z -> Prop)
       (FirstMaximumPrefix : list Z -> Z -> Z -> Z -> Prop)
       (ReachableFirstMaximum : list Z -> Z -> Z -> Z -> Prop)
       (move_left : list Z -> Z -> Z -> list Z)
 */
-/*@ Extern Coq
+/*@ Extern
       (GreedyExchangeClosure : list Z -> Z -> Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (GreedySelectionReady : list Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P039_435B_pasha_maximizes_lib */

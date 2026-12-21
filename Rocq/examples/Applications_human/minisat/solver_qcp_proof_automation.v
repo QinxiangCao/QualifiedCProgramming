@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_h_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -41,7 +42,7 @@ Tactic Notation "msat_order_select_cursor_ranges" ident(s_v) ident(cap_v)
     ident(h1) ident(h2) ident(h3) ident(h4) ident(h5) ident(h6) :=
   assert (h1 : INT_MIN <= cap_v <= INT_MAX) by lia;
   assert (h2 : INT_MIN <= Zlength heap_v <= INT_MAX) by lia;
-  prop_rewrite (store_int_range (&(s_v # "solver_t" ->ₛ "size")) n_v);
+  prop_rewrite (store_int_range (&(s_v # struct "solver_t" ->ₛ "size")) n_v);
   Intros_p h3;
   prop_rewrite (store_int_range (&("size")) size_v);
   Intros_p h4;
@@ -107,7 +108,7 @@ Ltac msat_sift_next_reads
         (DoubleArray.seg_split_to_missing_i activity_ptr 0
           (Znth (2 * selected + 1) heap 0) n activity0 msat_fp64_zero);
       [ dump_pre_spatial; exact Hleft_range
-      | unfold StoreDoubleAsElement.storeA, double_Znth;
+      | unfold double_Znth;
         replace (Znth (2 * selected + 1) heap 0 - 0)
           with (Znth (2 * selected + 1) heap 0) by lia;
         cancel ]
@@ -295,7 +296,7 @@ Ltac msat_order_select_sift_close
       Exists sift_seed_shadow_now sift_seed_value_now
         (replace_Znth i x sift_heap_now) (replace_Znth x i sift_orderpos_now);
       rewrite <- (Zlength_replace_Znth sift_heap_now i x);
-      sep_apply (Veci.rep_intro &(s_pre # "solver_t" ->ₛ "order") order_ptr (replace_Znth i x sift_heap_now) order_cap _ _ _ eq_refl eq_refl eq_refl ltac:(rewrite Zlength_replace_Znth; lia) ltac:(lia) ltac:(vec_buf_solve));
+      sep_apply (Veci.rep_intro &(s_pre # struct "solver_t" ->ₛ "order") order_ptr (replace_Znth i x sift_heap_now) order_cap _ _ _ eq_refl eq_refl eq_refl ltac:(rewrite Zlength_replace_Znth; lia) ltac:(lia) ltac:(vec_buf_solve));
       ((Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]))
   end.
 
@@ -371,7 +372,7 @@ Ltac msat_clause_remove_close
     unfold clause_remove_result, wmap_remove_first;
     subst next_stats;
     split_pure_spatial;
-    [ cancel; cancel (&( s # "solver_t" ->ₛ "size") # Int |-> n)
+    [ cancel; cancel (&( s # struct "solver_t" ->ₛ "size") # Int |-> n)
     | dump_pre_spatial;
       split;
       [ exists found0, found1;
@@ -607,7 +608,7 @@ Proof.
 Qed.
 
 (* Close the two watch holes of [clause_new] with the pushed watch vectors. *)
-Lemma wlists_clause_new_refold : forall wl M c words,
+Lemma wlists_clause_new_refold `{cenv_inst : CNotation.CEnv} : forall wl M c words,
   Zlength (ms_wm M) = 2 * ms_size M ->
   0 <= lit_neg_c (Znth 0 words 0) < 2 * ms_size M ->
   0 <= lit_neg_c (Znth 1 words 0) < 2 * ms_size M ->
@@ -637,7 +638,7 @@ Proof.
   cancel.
 Qed.
 
-Lemma record_pending_install : forall s begin lvl n F Aarr Ainst M words c wl,
+Lemma record_pending_install `{cenv_inst : CNotation.CEnv} : forall s begin lvl n F Aarr Ainst M words c wl,
  msolver_inv n F Aarr Ainst M -> record_clause_cert n F M words ->
  mt_qhead (ms_core M) = ms_qtail M ->
  ms_capacity_root_propagation_pending M = 0 -> msolver_seed_shadow M ->
@@ -690,7 +691,7 @@ Proof.
  - dump_pre_spatial. exact Halloc.
 Qed.
 
-Lemma record_rep_open : forall s M wl lvl,
+Lemma record_rep_open `{cenv_inst : CNotation.CEnv} : forall s M wl lvl,
   solver_rep_levels_wl_at s M wl lvl
   |-- solver_record_rep_at s M wl lvl (db_words (ms_learnt M)).
 Proof.
@@ -721,7 +722,7 @@ Proof.
   exact Hpost.
 Qed.
 
-Lemma record_rep_close : forall s M wl lvl,
+Lemma record_rep_close `{cenv_inst : CNotation.CEnv} : forall s M wl lvl,
   solver_record_rep_at s M wl lvl (db_words (ms_learnt M))
   |-- solver_rep_levels_wl_at s M wl lvl.
 Proof.
@@ -737,7 +738,7 @@ Proof.
   msat_entailer_with lia.
 Qed.
 
-Lemma record_rep_enqueue_focus : forall s M lvl wl stored,
+Lemma record_rep_enqueue_focus `{cenv_inst : CNotation.CEnv} : forall s M lvl wl stored,
   solver_record_rep_at s M wl lvl stored |--
   EX asg : Z,
     enqueue_state_at s asg lvl (ms_size M) (ms_cap M) (ms_qtail M)
@@ -758,7 +759,7 @@ Proof.
   msat_entailer_with ltac:(unfold solver_shape in H; tauto).
 Qed.
 
-Lemma record_enqueue_refold :
+Lemma record_enqueue_refold `{cenv_inst : CNotation.CEnv} :
   forall s assigns_ptr levels_ptr l c n cap qtail
          assigns levels reasons trail lim M reason_opt wl stored,
     n = ms_size M -> cap = ms_cap M -> qtail = ms_qtail M ->
@@ -1219,23 +1220,8 @@ Tactic Notation "msat_binary_keep_new_stats"
   unfold Znth in hprop;
   cbn in hprop;
   rewrite hprop;
-  assert (Hprop_address :
-    &(s_v # "solver_t" ->ₛ "stats" .ₛ "propagations") =
-    &(&(s_v # "solver_t" ->ₛ "stats") ->ₛ "propagations")) by (
-      csimpl;
-      reflexivity
-  );
-  assert (Hinspect_address :
-    &(s_v # "solver_t" ->ₛ "stats" .ₛ "inspects") =
-    &(&(s_v # "solver_t" ->ₛ "stats") ->ₛ "inspects")) by (
-      csimpl;
-      reflexivity
-  );
-  rewrite Hprop_address, Hinspect_address,
-    (msat_nested_field_addr_alias s_v "solver_t" "stats" "stats_t"
-       "propagations" _ eq_refl),
-    (msat_nested_field_addr_alias s_v "solver_t" "stats" "stats_t"
-       "inspects" _ eq_refl);
+  rewrite (msat_dot_field_addr_arrow s_v "propagations"),
+          (msat_dot_field_addr_arrow s_v "inspects");
   cancel;
   lazymatch goal with |- ?A |-- ?B => unify A B; change (A |-- A) end; cancel.
 
@@ -1431,7 +1417,7 @@ Tactic Notation "msat_propagate_unit_scan_refold" ident(hcm) ident(hmem)
   msat_cancel_sound;
   exact (stats_propagate_scan_refold__propagate s pc (ms_stats mc)).
 
-Definition propagation_scan_finish_arm_normal (condition finalized : Prop)
+Definition propagation_scan_finish_arm_normal `{cenv_inst : CNotation.CEnv} (condition finalized : Prop)
     (trl_finish rsn_finish : Z) (Mfinish : msolver) (lvl_finish levels_entry : Z)
     (n : Z) (F : cnf) (A_arr : list literal) (K : solver_propagation_context)
     (M0 : msolver) (confl jj : Z) (watch_memory retained : list Z)
@@ -1451,15 +1437,15 @@ Definition propagation_scan_finish_arm_normal (condition finalized : Prop)
   &&  “ ((ms_qtail (Mfinish)) <= (ms_size (Mfinish))) ”
   &&  “ ((ms_size (Mfinish)) <= (ms_cap (Mfinish))) ”
   &&  “ ((Zlength ((mt_trail ((ms_core (Mfinish)))))) = (ms_qtail (Mfinish))) ”
-  &&  ((&((s_pre)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (Mfinish)))))
-  **  ((&((s_pre)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mfinish)))
-  **  ((&((s_pre)  # "solver_t" ->ₛ "simpdb_props")) # Int  |-> (ms_simpdb_props (Mfinish)))
-  **  ((&((s_pre)  # "solver_t" ->ₛ "wlists")) # Ptr  |-> wl)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_entry)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn_finish)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "levels")) # Ptr  |-> lvl_finish)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trl_finish)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "binary")) # Ptr  |-> (ms_binary (Mfinish)))
+  &&  ((&((s_pre)  # struct "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (Mfinish)))))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mfinish)))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "simpdb_props")) # Int  |-> (ms_simpdb_props (Mfinish)))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "wlists")) # Ptr  |-> wl)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_entry)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn_finish)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "levels")) # Ptr  |-> lvl_finish)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "trail")) # Ptr  |-> trl_finish)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "binary")) # Ptr  |-> (ms_binary (Mfinish)))
   **  (CharArray.seg assigns_entry 0 (ms_size (Mfinish)) (mt_assigns ((ms_core (Mfinish)))) )
   **  (solver_char_tail assigns_entry (ms_size (Mfinish)) (ms_cap (Mfinish)) )
   **  (PtrArray.seg rsn_finish 0 (ms_size (Mfinish)) (ms_reason_words (Mfinish)) )
@@ -1468,14 +1454,14 @@ Definition propagation_scan_finish_arm_normal (condition finalized : Prop)
   **  (solver_int_tail lvl_finish (ms_size (Mfinish)) (ms_cap (Mfinish)) )
   **  (IntArray.seg trl_finish 0 (ms_qtail (Mfinish)) (mt_trail ((ms_core (Mfinish)))) )
   **  (solver_int_tail trl_finish (ms_qtail (Mfinish)) (ms_cap (Mfinish)) )
-  **  (Veci.rep &((s_pre)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mfinish)))) )
+  **  (Veci.rep &((s_pre)  # struct "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mfinish)))) )
   **  (wlists_rep wl (ms_size (Mfinish)) (ms_wm (Mfinish)) )
   **  (clause_db_rep (ms_prob (Mfinish)) )
   **  (clause_db_rep (ms_learnt (Mfinish)) )
   **  (solver_binary_rep Mfinish )
-  **  ((&((s_pre)  # "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> (stats_propagations ((ms_stats
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> (stats_propagations ((ms_stats
   (Mfinish)))))
-  **  ((&((s_pre)  # "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (stats_inspects ((ms_stats (Mfinish)))))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (stats_inspects ((ms_stats (Mfinish)))))
   **  (solver_propagate_frame s_pre Mfinish )
 
   **  ((( &( "begin" ) )) # Ptr  |->_)
@@ -1719,7 +1705,7 @@ Proof.
   msat_manual_entailer_with ltac:(lia).
 Qed.
 
-Lemma msat_propagate_watch_current_write_refold :
+Lemma msat_propagate_watch_current_write_refold `{cenv_inst : CNotation.CEnv} :
 forall
   (watch_memory: (@list Z))
   (ii: Z)
@@ -1792,7 +1778,7 @@ Proof.
     rewrite Zlength_app in Hlength. lia.
 Qed.
 
-Lemma msat_binary_conflict_exit_package :
+Lemma msat_binary_conflict_exit_package {cenv_inst : CNotation.CEnv} :
   forall (n : Z) (F : cnf) (A_arr : list literal)
          (K : solver_propagation_context) (M0 Mentry Mscan : msolver)
          (p scan_current s begin i j endvar copy_src copy_dst ii jj : Z)
@@ -4173,7 +4159,7 @@ Proof.
     + rewrite Zlength_replace_Znth. exact Hlenmem.
 Qed.
 
-Lemma msat_propagate_real_migrated_exit :
+Lemma msat_propagate_real_migrated_exit {cenv_inst : CNotation.CEnv} :
   forall n F A_arr K M0 Mentry Mscan prob_after learnt_after p scan_wm logical_words
     candidate scan_current clause_contents watch0 false_lit lits stop k
     offset retained rest raw_suffix source_words moved garbage watch_memory candidate_post_memory
@@ -4492,14 +4478,14 @@ Proof.
   - exfalso. destruct Hbad as [Hnz _]. lia.
 Qed.
 
-Lemma msat_propagate_scan_begin_binary_rep :
+Lemma msat_propagate_scan_begin_binary_rep {cenv_inst : CNotation.CEnv} :
   forall (M : msolver) (simpdb_props propagation_count : Z),
     solver_binary_rep
       (msolver_propagation_scan_begin M simpdb_props propagation_count) =
     solver_binary_rep M.
 Proof. reflexivity. Qed.
 
-Lemma msat_propagate_scan_begin_frame_eq :
+Lemma msat_propagate_scan_begin_frame_eq {cenv_inst : CNotation.CEnv} :
   forall (s : Z) (M : msolver) (simpdb_props propagation_count : Z),
     Zlength (ms_stats M) = 11 ->
     solver_propagate_frame s
@@ -4640,7 +4626,7 @@ Ltac msat_propagate_scan_begin trl rsn simp :=
         rewrite Znth_replace_Znth_Same by lia; reflexivity ]
   end.
 
-Lemma msat_propagate_unit_conflict_binary_rep :
+Lemma msat_propagate_unit_conflict_binary_rep {cenv_inst : CNotation.CEnv} :
   forall (Mscan : msolver) (prob' learnt' : dbmap) (wm : list (list Z)),
     solver_binary_rep
       (msolver_propagation_db_wmap_update Mscan prob' learnt' wm) =
@@ -4651,7 +4637,7 @@ Proof.
   reflexivity.
 Qed.
 
-Lemma msat_propagate_unit_conflict_frame_eq :
+Lemma msat_propagate_unit_conflict_frame_eq {cenv_inst : CNotation.CEnv} :
   forall (s : Z) (Mscan : msolver) (prob' learnt' : dbmap)
          (wm : list (list Z)),
     map fst prob' = map fst (ms_prob Mscan) ->
@@ -5619,10 +5605,10 @@ Ltac msat_search_decision_lit_var_entail :=
       msat_search_close_decision_lit_var_entail H2 H7 He Hs r2 rv Ms
   end.
 
-Lemma msat_stats_starts_refold :
+Lemma msat_stats_starts_refold `{cenv_inst : CNotation.CEnv} :
   forall p st v,
     Zlength st = 11 ->
-    (&( p # "stats_t" ->ₛ "starts") # UInt64 |-> v) **
+    (&( p # struct "stats_t" ->ₛ "starts") # UInt64 |-> v) **
     stats_without_starts_rep p st
     |-- stats_rep p (replace_Znth 0 v st).
 Proof.
@@ -5828,18 +5814,18 @@ Ltac msat_simplify_propagation_frame Msp Mp sp ap lp wl :=
       solve [auto | lia] ] ].
 
 (* ===== solver_simplify delete-step helpers ===== *)
-Lemma msat_simplify13_db_rest_after_remove :
+Lemma msat_simplify13_db_rest_after_remove `{cenv_inst : CNotation.CEnv} :
   forall s type b Mcur c wm' stats' reasons lvl wl asg,
     (type = 0 /\ b = false) \/ (type = 1 /\ b = true) ->
     solver_simplify_db_rest_at s type
       (msolver_remove_clause Mcur b c wm' stats') reasons lvl wl asg =
-    (&(s # "solver_t" ->ₛ "size") # Int |-> ms_size Mcur **
+    (&(s # struct "solver_t" ->ₛ "size") # Int |-> ms_size Mcur **
      solver_wlists_handle s wl **
      wlists_rep wl (ms_size Mcur) wm' **
-     &(s # "solver_t" ->ₛ "reasons") # Ptr |-> reasons **
+     &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> reasons **
      PtrArray.seg reasons 0 (ms_size Mcur) (ms_reason_words Mcur) **
      solver_ptr_tail reasons (ms_size Mcur) (ms_cap Mcur) **
-     stats_rep &(s # "solver_t" ->ₛ "stats") stats' **
+     stats_rep &(s # struct "solver_t" ->ₛ "stats") stats' **
      solver_simplify_clause_frame_at s type Mcur asg lvl).
 Proof.
   intros s type b Mcur c wm' stats' reasons lvl wl asg Htype.
@@ -6038,16 +6024,16 @@ Proof.
   destruct Htype as [[-> ->] | [-> ->]]; reflexivity.
 Qed.
 
-Lemma msat_simplify_close_learnt :
+Lemma msat_simplify_close_learnt `{cenv_inst : CNotation.CEnv} :
   forall s M reasons lvl wl asg,
   mt_lim (ms_core M) = (@nil Z) ->
   solver_shape M ->
   Vecp.rep (solver_selected_vec s 1)
     (db_words (solver_selected_db 1 M)) **
   clause_db_rep (solver_selected_db 1 M) **
-  &(s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+  &(s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
   CharArray.seg asg 0 (ms_size M) (mt_assigns (ms_core M)) **
-  Veci.rep &(s # "solver_t" ->ₛ "trail_lim") (@nil Z) **
+  Veci.rep &(s # struct "solver_t" ->ₛ "trail_lim") (@nil Z) **
   solver_simplify_db_rest_at s 1 M reasons lvl wl asg
   |-- solver_rep_reasons_levels_wl_at s M reasons lvl wl.
 Proof.
@@ -8176,7 +8162,7 @@ Ltac msat_analyze_cancel_heap_tail :=
       exact Hheap
   end.
 
-Lemma ms_analyze_db_triple_positive :
+Lemma ms_analyze_db_triple_positive `{cenv_inst : CNotation.CEnv} :
   forall prob learnt b lits,
     clause_db_rep prob
     ** clause_db_rep learnt
@@ -8341,7 +8327,7 @@ Tactic Notation "msat_analyze_focus_clause_db" ident(cc) ident(Mc) tactic3(binar
 
 (* The pointer bound is the
    one fact the VC gets from the frame rather than from the databases. *)
-Lemma analysis_focus_clause_db_close :
+Lemma analysis_focus_clause_db_close `{cenv_inst : CNotation.CEnv} :
   forall anz_n Mdone c is_learnt2 clause_words2 lits,
     db_wf anz_n (msolver_db Mdone) ->
     solver_shape Mdone ->
@@ -8470,21 +8456,22 @@ Proof.
   }
 Qed.
 
-Lemma analyze_stats_frame_close :
+Lemma analyze_stats_frame_close `{cenv_inst : CNotation.CEnv}
+    {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model} :
   forall s Mdone,
-    stats_analyze_frame &(s # "solver_t" ->ₛ "stats")
+    stats_analyze_frame &(s # struct "solver_t" ->ₛ "stats")
         (ms_stats Mdone) **
-    &(s # "solver_t" ->ₛ "stats" .ₛ "max_literals") # UInt64
+    &(s # struct "solver_t" ->ₛ "stats" .ₛ "max_literals") # UInt64
       |-> Znth 9 (ms_stats Mdone) 0 **
-    &(s # "solver_t" ->ₛ "stats" .ₛ "tot_literals") # UInt64
+    &(s # struct "solver_t" ->ₛ "stats" .ₛ "tot_literals") # UInt64
       |-> Znth 10 (ms_stats Mdone) 0
-    |-- stats_rep &(s # "solver_t" ->ₛ "stats") (ms_stats Mdone).
+    |-- stats_rep &(s # struct "solver_t" ->ₛ "stats") (ms_stats Mdone).
 Proof.
   intros s Mdone.
-    unfold stats_analyze_frame, stats_rep.
-    (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
-    csimpl.
-    msat_manual_entailer_with ltac:(lia).
+  rewrite !msat_dot_field_addr_arrow.
+  unfold stats_analyze_frame, stats_rep, stats_max_literals, stats_tot_literals.
+  simpl eval_addr_expr.
+  Intros. split_pure_spatial; [cancel | dump_pre_spatial; lia].
 Qed.
 
 (* Traverse both
@@ -8783,7 +8770,7 @@ Ltac msat_reducedb_remove_current nn FF AA AI MM ww ii jj ss lp :=
   let Hlearnnext := fresh "Hlearnnext" in
   match goal with
   | _ : vec_buf_ok ?cp ?lr |- _ =>
-      sep_apply (Vecp.rep_ptr_intro &(ss # "solver_t" ->ₛ "learnts") lr ww cp _ _ _ eq_refl eq_refl eq_refl);
+      sep_apply (Vecp.rep_ptr_intro &(ss # struct "solver_t" ->ₛ "learnts") lr ww cp _ _ _ eq_refl eq_refl eq_refl);
       [ | pose proof (Zlength_nonneg ww); first [lia | vec_buf_solve] .. ]
   end;
   bind_fact (msolver_inv nn FF AA AI MM) as Hinv;
@@ -8854,7 +8841,8 @@ Ltac msat_reducedb_remove_current nn FF AA AI MM ww ii jj ss lp :=
    The step lemma is the normal-case VC itself: the opened watch vector of the
    scan is folded back into [Vecp.rep_ptr]; the conclusion is the first
    (non-[scan_begin]) disjunct of the real_satisfied VCs. *)
-Lemma propagation_scan_real_satisfied_step__shared_propagate_normal :
+Lemma propagation_scan_real_satisfied_step__shared_propagate_normal `{cenv_inst : CNotation.CEnv}
+    {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model} :
 forall (s_pre: Z) (wlists_entry: Z) (levels_entry: Z) (assigns_entry: Z) (M0: msolver)
   (K: solver_propagation_context) (A_arr: (@list literal)) (F: cnf) (n: Z) (begin: Z) (ws: Z)
   (confl: Z) (p: Z) (Mscan: msolver) (watch_memory: (@list Z)) (logical_words: (@list Z))
@@ -8897,67 +8885,67 @@ forall (s_pre: Z) (wlists_entry: Z) (levels_entry: Z) (assigns_entry: Z) (M0: ms
   **  (solver_wlists_handle s_pre wlists_entry )
   **  (VecpArray.missing_i wlists_entry p 0 (2 * n ) scan_wm )
   **  (solver_char_tail assigns_entry (ms_size (Mscan)) (ms_cap (Mscan)) )
-  **  ((&((s_pre)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn_scan)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_entry)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trl_scan)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn_scan)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "levels")) # Ptr  |-> levels_entry)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "trail")) # Ptr  |-> trl_scan)
   **  (PtrArray.seg rsn_scan 0 (ms_size (Mscan)) (ms_reason_words (Mscan)) )
   **  (solver_ptr_tail rsn_scan (ms_size (Mscan)) (ms_cap (Mscan)) )
   **  (IntArray.seg levels_entry 0 (ms_size (Mscan)) (mt_levels ((ms_core (Mscan)))) )
   **  (solver_int_tail levels_entry (ms_size (Mscan)) (ms_cap (Mscan)) )
   **  (IntArray.seg trl_scan 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
   **  (solver_int_tail trl_scan (ms_qtail (Mscan)) (ms_cap (Mscan)) )
-  **  (Veci.rep &((s_pre)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
-  **  ((&((s_pre)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (Mscan)))))
-  **  ((&((s_pre)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  ((&((s_pre)  # "solver_t" ->ₛ "simpdb_props")) # Int  |-> simp_count)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_entry)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "binary")) # Ptr  |-> (ms_binary (Mscan)))
+  **  (Veci.rep &((s_pre)  # struct "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (Mscan)))))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "simpdb_props")) # Int  |-> simp_count)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_entry)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "binary")) # Ptr  |-> (ms_binary (Mscan)))
   **  (solver_binary_rep Mscan )
-  **  ((&((s_pre)  # "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> prop_count)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (stats_inspects ((ms_stats (Mscan)))))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> prop_count)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (stats_inspects ((ms_stats (Mscan)))))
   **  (solver_propagate_frame s_pre Mscan )
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "true" ) )) # Int  |-> 1)
 |--
   EX (trl_next: Z)  (rsn_next: Z)  (prop_count_next: Z)  (simp_count_next: Z)  (next_wm: (@list (@list Z)))  (logical_next: (@list Z))  (source_words_next: (@list Z))  (moved_next: (@list Z))  (garbage_next: (@list Z))  (memory_next: (@list Z))  (ii_next: Z)  (jj_next: Z)  (retained_next: (@list Z))  (rest_next: (@list Z))  (Mentry_next: msolver)  (Mnext: msolver)  (lvl_next: Z) ,
-  “ (lvl_next = levels_entry) ” 
-  &&  “ ((mt_qhead ((ms_core (M0)))) < (ms_qtail (M0))) ” 
-  &&  “ (solver_shape Mnext ) ” 
-  &&  “ (msolver_seed_shadow Mnext ) ” 
-  &&  “ (propagation_caller_frame M0 Mnext ) ” 
-  &&  “ (propagation_scan_frontier Mentry_next Mnext p ) ” 
-  &&  “ (solver_propagation_scan_semantics n F A_arr K Mnext p confl retained_next rest_next ) ” 
-  &&  “ (minisat_propagation_reuse_scan M0 Mnext p confl rest_next ) ” 
-  &&  “ (propagation_watch_scan_physical source_words_next retained_next moved_next rest_next garbage_next memory_next ii_next jj_next ) ” 
-  &&  “ (logical_next = (app (retained_next) (rest_next))) ” 
-  &&  “ ((ms_wm (Mnext)) = (replace_Znth (p) (logical_next) (next_wm))) ” 
-  &&  “ (0 <= p) ” 
-  &&  “ (p < (2 * n )) ” 
-  &&  “ (ws = (Vecp.slot (wlists_entry) (p))) ” 
-  &&  “ ((begin + ((Zlength (source_words)) * sizeof(PTR))) = (begin + ((Zlength (source_words_next)) * sizeof(PTR)))) ” 
-  &&  “ ((Zlength (memory_next)) = (Zlength (source_words_next))) ” 
-  &&  “ ((begin + ((ii + 1 ) * sizeof(PTR))) = (begin + (ii_next * sizeof(PTR)))) ” 
-  &&  “ ((begin + ((jj + 1 ) * sizeof(PTR))) = (begin + (jj_next * sizeof(PTR)))) ” 
-  &&  “ (0 <= jj_next) ” 
-  &&  “ (jj_next <= ii_next) ” 
-  &&  “ (0 <= ii_next) ” 
-  &&  “ (ii_next <= (Zlength (source_words_next))) ” 
-  &&  “ (ii_next <> 0) ” 
-  &&  “ (simp_count_next = (ms_simpdb_props (Mnext))) ” 
-  &&  “ (prop_count_next = (stats_propagations ((ms_stats (Mnext))))) ” 
-  &&  “ (0 <= (Zlength (source_words_next))) ” 
+  “ (lvl_next = levels_entry) ”
+  &&  “ ((mt_qhead ((ms_core (M0)))) < (ms_qtail (M0))) ”
+  &&  “ (solver_shape Mnext ) ”
+  &&  “ (msolver_seed_shadow Mnext ) ”
+  &&  “ (propagation_caller_frame M0 Mnext ) ”
+  &&  “ (propagation_scan_frontier Mentry_next Mnext p ) ”
+  &&  “ (solver_propagation_scan_semantics n F A_arr K Mnext p confl retained_next rest_next ) ”
+  &&  “ (minisat_propagation_reuse_scan M0 Mnext p confl rest_next ) ”
+  &&  “ (propagation_watch_scan_physical source_words_next retained_next moved_next rest_next garbage_next memory_next ii_next jj_next ) ”
+  &&  “ (logical_next = (app (retained_next) (rest_next))) ”
+  &&  “ ((ms_wm (Mnext)) = (replace_Znth (p) (logical_next) (next_wm))) ”
+  &&  “ (0 <= p) ”
+  &&  “ (p < (2 * n )) ”
+  &&  “ (ws = (Vecp.slot (wlists_entry) (p))) ”
+  &&  “ ((begin + ((Zlength (source_words)) * sizeof(PTR))) = (begin + ((Zlength (source_words_next)) * sizeof(PTR)))) ”
+  &&  “ ((Zlength (memory_next)) = (Zlength (source_words_next))) ”
+  &&  “ ((begin + ((ii + 1 ) * sizeof(PTR))) = (begin + (ii_next * sizeof(PTR)))) ”
+  &&  “ ((begin + ((jj + 1 ) * sizeof(PTR))) = (begin + (jj_next * sizeof(PTR)))) ”
+  &&  “ (0 <= jj_next) ”
+  &&  “ (jj_next <= ii_next) ”
+  &&  “ (0 <= ii_next) ”
+  &&  “ (ii_next <= (Zlength (source_words_next))) ”
+  &&  “ (ii_next <> 0) ”
+  &&  “ (simp_count_next = (ms_simpdb_props (Mnext))) ”
+  &&  “ (prop_count_next = (stats_propagations ((ms_stats (Mnext))))) ”
+  &&  “ (0 <= (Zlength (source_words_next))) ”
   &&  “ ((Zlength (source_words_next)) <= INT_MAX) ”
   &&  (Vecp.rep_ptr ws begin memory_next )
   **  (solver_wlists_handle s_pre wlists_entry )
   **  (VecpArray.missing_i wlists_entry p 0 (2 * n ) next_wm )
   **  (clause_db_rep (ms_prob (Mnext)) )
   **  (clause_db_rep (ms_learnt (Mnext)) )
-  **  ((&((s_pre)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn_next)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "levels")) # Ptr  |-> lvl_next)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trl_next)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn_next)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "levels")) # Ptr  |-> lvl_next)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "trail")) # Ptr  |-> trl_next)
   **  (CharArray.seg assigns_entry 0 (ms_size (Mnext)) (mt_assigns ((ms_core (Mnext)))) )
   **  (solver_char_tail assigns_entry (ms_size (Mnext)) (ms_cap (Mnext)) )
-  **  ((&((s_pre)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (Mnext)))))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (Mnext)))))
   **  (solver_propagation_scan_core_at s_pre Mnext assigns_entry rsn_next lvl_next trl_next simp_count_next prop_count_next )
   **  ((( &( "l_Undef" ) )) # Char  |-> 0)
   **  ((( &( "true" ) )) # Int  |-> 1).
@@ -9298,7 +9286,7 @@ Ltac msat_propagate_binary_keep :=
       H_simp_count H_prop_count s
   ].
 
-Lemma propagation_scan_finish_step__shared_solver_propagate_normal :
+Lemma propagation_scan_finish_step__shared_solver_propagate_normal `{cenv_inst : CNotation.CEnv} :
   forall (s_pre: Z) (levels_entry: Z) (assigns_entry: Z) (M0: msolver) (K:
     solver_propagation_context) (A_arr: (@list literal)) (F: cnf) (n: Z) (i: Z) (endvar: Z) (p:
     Z) (confl: Z) (ws: Z) (begin: Z) (j: Z) (Mscan: msolver) (watch_memory: (@list Z))
@@ -9359,24 +9347,24 @@ Lemma propagation_scan_finish_step__shared_solver_propagate_normal :
   **  (clause_db_rep (ms_learnt (Mscan)) )
   **  (CharArray.seg assigns_entry 0 (ms_size (Mscan)) (mt_assigns ((ms_core (Mscan)))) )
   **  (solver_char_tail assigns_entry (ms_size (Mscan)) (ms_cap (Mscan)) )
-  **  ((&((s_pre)  # "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn_scan)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "levels")) # Ptr  |-> levels_entry)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "trail")) # Ptr  |-> trl_scan)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "reasons")) # Ptr  |-> rsn_scan)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "levels")) # Ptr  |-> levels_entry)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "trail")) # Ptr  |-> trl_scan)
   **  (PtrArray.seg rsn_scan 0 (ms_size (Mscan)) (ms_reason_words (Mscan)) )
   **  (solver_ptr_tail rsn_scan (ms_size (Mscan)) (ms_cap (Mscan)) )
   **  (IntArray.seg levels_entry 0 (ms_size (Mscan)) (mt_levels ((ms_core (Mscan)))) )
   **  (solver_int_tail levels_entry (ms_size (Mscan)) (ms_cap (Mscan)) )
   **  (IntArray.seg trl_scan 0 (ms_qtail (Mscan)) (mt_trail ((ms_core (Mscan)))) )
   **  (solver_int_tail trl_scan (ms_qtail (Mscan)) (ms_cap (Mscan)) )
-  **  (Veci.rep &((s_pre)  # "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
-  **  ((&((s_pre)  # "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (Mscan)))))
-  **  ((&((s_pre)  # "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
-  **  ((&((s_pre)  # "solver_t" ->ₛ "simpdb_props")) # Int  |-> simp_count)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_entry)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "binary")) # Ptr  |-> (ms_binary (Mscan)))
+  **  (Veci.rep &((s_pre)  # struct "solver_t" ->ₛ "trail_lim") (mt_lim ((ms_core (Mscan)))) )
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "qhead")) # Int  |-> (mt_qhead ((ms_core (Mscan)))))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "qtail")) # Int  |-> (ms_qtail (Mscan)))
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "simpdb_props")) # Int  |-> simp_count)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "assigns")) # Ptr  |-> assigns_entry)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "binary")) # Ptr  |-> (ms_binary (Mscan)))
   **  (solver_binary_rep Mscan )
-  **  ((&((s_pre)  # "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> prop_count)
-  **  ((&((s_pre)  # "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (unsigned_last_nbits (((stats_inspects
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "stats" .ₛ "propagations")) # UInt64  |-> prop_count)
+  **  ((&((s_pre)  # struct "solver_t" ->ₛ "stats" .ₛ "inspects")) # UInt64  |-> (unsigned_last_nbits (((stats_inspects
   ((ms_stats (Mscan)))) + (unsigned_last_nbits ((((begin + (jj * sizeof(PTR))) - retval ) ÷ sizeof(PTR)
     )) (64)) )) (64)))
   **  (solver_propagate_frame s_pre Mscan )
@@ -9492,13 +9480,13 @@ Ltac msat_propagate_finish_normal_close Hfinish :=
   end.
 
 
-Lemma solver_reason_levels_join__analyze :
+Lemma solver_reason_levels_join__analyze `{cenv_inst : CNotation.CEnv} :
   forall s M rsn lvl trl tgs wl,
     solver_shape M ->
-    (&(s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn) **
+    (&(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn) **
     (PtrArray.seg rsn 0 (ms_size M) (ms_reason_words M) **
      (solver_ptr_tail rsn (ms_size M) (ms_cap M) **
-      ((&(s # "solver_t" ->ₛ "levels") # Ptr |-> lvl) **
+      ((&(s # struct "solver_t" ->ₛ "levels") # Ptr |-> lvl) **
        (IntArray.seg lvl 0 (ms_size M) (mt_levels (ms_core M)) **
         (solver_int_tail lvl (ms_size M) (ms_cap M) **
          solver_reason_levels_frame_at s M trl tgs wl)))))

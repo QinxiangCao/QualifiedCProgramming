@@ -4,13 +4,15 @@ begin
 
 named_theorems P027_1800D_remove_two_letters_goal_vc_proofs "Primary VC proofs"
 
-locale P027_1800D_remove_two_letters_goal_Operations = QCP32BE_Operations 
+locale P027_1800D_remove_two_letters_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
@@ -19,9 +21,9 @@ abbreviation solver_safety_wit_1 :: "bool" where
       ((Zlength text) <= 200000) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength text))) \<longrightarrow> ((97 <= (Znth i text 0)) & ((Znth i text 0) <= 122)))) \<longrightarrow>
       (n = (Zlength text)) \<longrightarrow>
-      ((  (&(''answer'') # INT |->_)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''answer'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>((n - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (n - 1))\<rceil>\<^sub>p))))"
 
@@ -32,9 +34,9 @@ abbreviation solver_safety_wit_2 :: "bool" where
       ((Zlength text) <= 200000) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength text))) \<longrightarrow> ((97 <= (Znth i text 0)) & ((Znth i text 0) <= 122)))) \<longrightarrow>
       (n = (Zlength text)) \<longrightarrow>
-      ((  (&(''answer'') # INT |->_)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''answer'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -45,10 +47,10 @@ abbreviation solver_safety_wit_3 :: "bool" where
       ((Zlength text) <= 200000) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength text))) \<longrightarrow> ((97 <= (Znth i text 0)) & ((Znth i text 0) <= 122)))) \<longrightarrow>
       (n = (Zlength text)) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''answer'') # INT |-> (n - 1))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> (n - 1))
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -66,10 +68,10 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (answer = ((n - 1) - (EqualGapTwoCount text i :: int))) \<longrightarrow>
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
-      ((  (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> answer)
+      ((  ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> answer)
   ** (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>((i + 2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 2))\<rceil>\<^sub>p))))"
 
@@ -87,10 +89,10 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (answer = ((n - 1) - (EqualGapTwoCount text i :: int))) \<longrightarrow>
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
-      ((  (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> answer)
+      ((  ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> answer)
   ** (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
@@ -110,10 +112,10 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> answer)) |-- (  \<lceil>((i + 2) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> answer)) |-- (  \<lceil>((i + 2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 2))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_7 :: "bool" where
@@ -132,10 +134,10 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> answer)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> answer)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_8 :: "bool" where
@@ -155,10 +157,10 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> answer)) |-- (  \<lceil>((answer - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> answer)) |-- (  \<lceil>((answer - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (answer - 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_9 :: "bool" where
@@ -178,10 +180,10 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> answer)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> answer)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_10 :: "bool" where
@@ -201,10 +203,10 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> (answer - 1))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> (answer - 1))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_11 :: "bool" where
@@ -224,10 +226,10 @@ abbreviation solver_safety_wit_11 :: "bool" where
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> (answer - 1))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> (answer - 1))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_12 :: "bool" where
@@ -247,10 +249,10 @@ abbreviation solver_safety_wit_12 :: "bool" where
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> answer)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> answer)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_13 :: "bool" where
@@ -270,10 +272,10 @@ abbreviation solver_safety_wit_13 :: "bool" where
       (1 <= answer) \<longrightarrow>
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''answer'') # INT |-> answer)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''answer'') # INT |-> answer)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_entail_wit_1 :: "bool" where
@@ -300,7 +302,7 @@ abbreviation solver_entail_wit_1 :: "bool" where
 (\<forall> (text::(int list)) (n::int).
       ((3 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 200000) \<longrightarrow>
-      (\<forall> i_id420::int. (((0 <= i_id420) & (i_id420 < (Zlength text))) \<longrightarrow> ((97 <= (Znth i_id420 text 0)) & ((Znth i_id420 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> i_id469::int. (((0 <= i_id469) & (i_id469 < (Zlength text))) \<longrightarrow> ((97 <= (Znth i_id469 text 0)) & ((Znth i_id469 text 0) <= 122)))) \<longrightarrow>
       (n = (Zlength text)) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>((n - 1) = ((n - 1) - (EqualGapTwoCount text (0::int) :: int)))\<rceil>\<^sub>p &&
   \<lceil>((EqualGapTwoCount text (0::int) :: int) <= 0)\<rceil>\<^sub>p &&
@@ -353,7 +355,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(3 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 200000)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id425::int. (((0 <= k_id425) & (k_id425 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id425 text 0)) & ((Znth k_id425 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id474::int. (((0 <= k_id474) & (k_id474 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id474 text 0)) & ((Znth k_id474 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(n = (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>(((i + 1) + 2) <= n)\<rceil>\<^sub>p &&
@@ -369,7 +371,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
       ((i + 2) < n) \<longrightarrow>
       (3 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 200000) \<longrightarrow>
-      (\<forall> k_id426::int. (((0 <= k_id426) & (k_id426 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id426 text 0)) & ((Znth k_id426 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> k_id475::int. (((0 <= k_id475) & (k_id475 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id475 text 0)) & ((Znth k_id475 text 0) <= 122)))) \<longrightarrow>
       (n = (Zlength text)) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       ((i + 2) <= n) \<longrightarrow>
@@ -475,7 +477,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
       (answer <= (n - 1)) \<longrightarrow>
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>(3 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 200000)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id432::int. (((0 <= k_id432) & (k_id432 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id432 text 0)) & ((Znth k_id432 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id481::int. (((0 <= k_id481) & (k_id481 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id481 text 0)) & ((Znth k_id481 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(n = (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>(((i + 1) + 2) <= n)\<rceil>\<^sub>p &&
@@ -491,7 +493,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
       ((i + 2) < n) \<longrightarrow>
       (3 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 200000) \<longrightarrow>
-      (\<forall> k_id433::int. (((0 <= k_id433) & (k_id433 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id433 text 0)) & ((Znth k_id433 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> k_id482::int. (((0 <= k_id482) & (k_id482 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id482 text 0)) & ((Znth k_id482 text 0) <= 122)))) \<longrightarrow>
       (n = (Zlength text)) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       ((i + 2) <= n) \<longrightarrow>
@@ -582,7 +584,7 @@ abbreviation solver_return_wit_1 :: "bool" where
       (((i + 2) >= n) \<longrightarrow>
       (3 <= (Zlength text)) \<longrightarrow>
       ((Zlength text) <= 200000) \<longrightarrow>
-      (\<forall> k_id438::int. (((0 <= k_id438) & (k_id438 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id438 text 0)) & ((Znth k_id438 text 0) <= 122)))) \<longrightarrow>
+      (\<forall> k_id487::int. (((0 <= k_id487) & (k_id487 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id487 text 0)) & ((Znth k_id487 text 0) <= 122)))) \<longrightarrow>
       (n = (Zlength text)) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       ((i + 2) <= n) \<longrightarrow>
@@ -629,7 +631,7 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>((i + 2) < n)\<rceil>\<^sub>p &&
   \<lceil>(3 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 200000)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id441::int. (((0 <= k_id441) & (k_id441 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id441 text 0)) & ((Znth k_id441 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id490::int. (((0 <= k_id490) & (k_id490 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id490 text 0)) & ((Znth k_id490 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(n = (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>((i + 2) <= n)\<rceil>\<^sub>p &&
@@ -638,7 +640,7 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
   \<lceil>(answer = ((n - 1) - (EqualGapTwoCount text i :: int)))\<rceil>\<^sub>p &&
   \<lceil>(1 <= answer)\<rceil>\<^sub>p &&
   \<lceil>(answer <= (n - 1))\<rceil>\<^sub>p
-  &&  (store_char (s + (i * sizeof(CHAR))) (Znth i (text @ ((0::int) # ([] :: int list))) 0))
+  &&  (store_char (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (text @ ((0::int) # ([] :: int list))) 0))
   ** (CharArray.missing_i s i (0::int) (n + 1) (text @ ((0::int) # ([] :: int list))))))))"
 
 abbreviation solver_partial_solve_wit_2 :: "bool" where
@@ -659,7 +661,7 @@ abbreviation solver_partial_solve_wit_2 :: "bool" where
       ((  (CharArray.full s (n + 1) (text @ ((0::int) # ([] :: int list))))) |-- (  \<lceil>((i + 2) < n)\<rceil>\<^sub>p &&
   \<lceil>(3 <= (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>((Zlength text) <= 200000)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id443::int. (((0 <= k_id443) & (k_id443 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id443 text 0)) & ((Znth k_id443 text 0) <= 122))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id492::int. (((0 <= k_id492) & (k_id492 < (Zlength text))) \<longrightarrow> ((97 <= (Znth k_id492 text 0)) & ((Znth k_id492 text 0) <= 122))))\<rceil>\<^sub>p &&
   \<lceil>(n = (Zlength text))\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>((i + 2) <= n)\<rceil>\<^sub>p &&
@@ -668,7 +670,7 @@ abbreviation solver_partial_solve_wit_2 :: "bool" where
   \<lceil>(answer = ((n - 1) - (EqualGapTwoCount text i :: int)))\<rceil>\<^sub>p &&
   \<lceil>(1 <= answer)\<rceil>\<^sub>p &&
   \<lceil>(answer <= (n - 1))\<rceil>\<^sub>p
-  &&  (store_char (s + ((i + 2) * sizeof(CHAR))) (Znth (i + 2) (text @ ((0::int) # ([] :: int list))) 0))
+  &&  (store_char (s + ((i + 2) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth (i + 2) (text @ ((0::int) # ([] :: int list))) 0))
   ** (CharArray.missing_i s (i + 2) (0::int) (n + 1) (text @ ((0::int) # ([] :: int list))))))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["CharArray.missing_i", "Spec", "EqualGapTwoCount", "CharArray.full", "Zlength"]\<close>

@@ -19,11 +19,11 @@
  * or returns 0 when no pair exists. */
 /* QCP_INSERT_BEGIN:shard09-P062-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> option(list Z * list Z) -> Prop)
       (pair : {A B} -> A -> B -> A * B)
 */
-/*@ Extern Coq
+/*@ Extern
       (GambitX : Z -> Z -> list Z)
       (GambitY : Z -> Z -> Z -> list Z)
       (EncodeDigits : list Z -> list Z)

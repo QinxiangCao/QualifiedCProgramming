@@ -5,14 +5,15 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.multiple_knapsack.multiple_knapsack_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open multiple_knapsack_goal multiple_knapsack_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem queue_drop_pack (old qi qv : List Int) (head tail r w v cnt k cap : Int)
     (hs : MKQueueDropSafety old qi qv head tail r w k cap)
@@ -342,6 +343,7 @@ theorem proof_of_multipleKnapsack_entail_wit_15 : multipleKnapsack_entail_wit_15
   have he : i = n_pre := by omega
   have ht : MKDPTable weights_l values_l counts_l n_pre capacity_pre dp_l := ⟨⟨PreH2,by omega⟩,PreH4,PreH9,by simpa only [he] using PreH15⟩
   have ha := MKDPTable_final_capacity_implies_MultipleKnapsackAnswer weights_l values_l counts_l capacity_pre dp_l n_pre PreH6 PreH7 PreH8 PreH4 ht
+  letI : CEnv := multiple_knapsack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (scratch_cleanup (&("dp")) capacity_pre dp_l (by omega))
     sep_apply (scratch_cleanup (&("old")) capacity_pre old_l (by omega))

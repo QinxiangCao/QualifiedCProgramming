@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -18,12 +20,12 @@ open scoped SimpleC.SL.SAC
 local instance array2StrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
 
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+private noncomputable abbrev proofRules : AggregateRules := naive_C_Rules
 
 theorem array2_char_strategy1_correctness : SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy1
   pre_process_default
+  simp only [sizeof_char]
   pureIntros
   subst_vars
   prop_apply (proofRules.CharArray2.full_Zlength p n m rows)
@@ -39,6 +41,7 @@ theorem array2_char_strategy1_correctness : SimpleC.EE.LLM_bench.Codeforces.arra
 theorem array2_char_strategy6_correctness : SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy6 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy6
   pre_process_default
+  simp only [sizeof_char]
   pureIntros
   subst_vars
   have haddr : p+(i*m+j)*sizeof(CHAR) = p+i*m*sizeof(CHAR)+j*sizeof(CHAR) := by ring
@@ -56,6 +59,7 @@ theorem array2_char_strategy6_correctness : SimpleC.EE.LLM_bench.Codeforces.arra
 theorem array2_char_strategy7_correctness : SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy7 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy7
   pre_process_default
+  simp only [sizeof_char]
   pureIntros
   subst_vars
   have haddr : p+i*(sizeof(CHAR)*m) = p+i*m*sizeof(CHAR) := by ring
@@ -83,6 +87,7 @@ theorem array2_char_strategy5_correctness : SimpleC.EE.LLM_bench.Codeforces.arra
 theorem array2_char_strategy2_correctness : SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy2 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy2
   pre_process_default
+  simp only [sizeof_char]
   pureIntros
   subst_vars
   have hmerge := proofRules.CharArray2.missing_i_merge_to_full p i n m rows (Znth i rows __default_app1_Z) (by omega)
@@ -95,6 +100,7 @@ theorem array2_char_strategy2_correctness : SimpleC.EE.LLM_bench.Codeforces.arra
 theorem array2_char_strategy8_correctness : SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy8 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy8
   pre_process_default
+  simp only [sizeof_char]
   pureIntros
   subst_vars
   have hmerge := proofRules.CharArray2.missing_i_merge_to_full p i n m rows (Znth i rows __default_app1_Z) (by omega)
@@ -107,6 +113,7 @@ theorem array2_char_strategy8_correctness : SimpleC.EE.LLM_bench.Codeforces.arra
 theorem array2_char_strategy9_correctness : SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy9 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.array2_char_strategy_goal.array2_char_strategy9
   pre_process_default
+  simp only [sizeof_char]
   pureIntros
   subst_vars
   have hmerge := proofRules.CharArray2.missing_i_merge_to_full p i n m rows (Znth i rows __default_app1_Z) (by omega)

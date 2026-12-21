@@ -5,14 +5,14 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P041_1054C_candies_distribution.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> option (list Z) -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (IntArray::undef_full : Z -> Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P041_1054C_candies_distribution_lib */
 /* QCP_INSERT_END:P041_1054C_candies_distribution.support */
-/*@ Extern Coq
+/*@ Extern
       (CandyCandidatePrefix : Z -> list Z -> list Z -> Z -> list Z -> Prop)
       (CandyLeftCount : list Z -> Z -> Z -> Z -> Prop)
       (CandyRightCount : list Z -> Z -> Z -> Z -> Prop)

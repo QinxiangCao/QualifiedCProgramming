@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_goal.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_c_program.
+#[local] Existing Instance prim_forward_star_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_forward_star_proof_auto.
 Import naive_C_Rules.
 From MonadLib Require Export MonadLib.

@@ -12,6 +12,8 @@ set_option Elab.async false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib CF00P082 SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -34,6 +36,7 @@ theorem proof_of_solver_safety_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_1
   left
   intro n k PreH1 PreH2 PreH3 PreH4
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "W" ) )) # Int |->_)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "k" ) )) # Int |-> (k))
@@ -48,6 +51,7 @@ theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_12
   left
   intro n k dl pl W i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + 1)) (1) (dl)))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -68,6 +72,7 @@ theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_27
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -92,6 +97,7 @@ theorem proof_of_solver_safety_wit_32 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_32
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -118,6 +124,7 @@ theorem proof_of_solver_safety_wit_35 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_35
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -142,6 +149,7 @@ theorem proof_of_solver_safety_wit_42 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_42
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -170,6 +178,7 @@ theorem proof_of_solver_safety_wit_46 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_46
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
   ** ((( &( "j" ) )) # Int |-> (j))
@@ -191,6 +200,7 @@ theorem proof_of_solver_safety_wit_52 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_52
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
   ** ((( &( "j" ) )) # Int |-> (j))
@@ -212,6 +222,7 @@ theorem proof_of_solver_safety_wit_58 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_58
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
   ** ((( &( "j" ) )) # Int |-> (j))
@@ -233,6 +244,7 @@ theorem proof_of_solver_safety_wit_64 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_64
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
   ** ((( &( "j" ) )) # Int |-> (j))
@@ -254,6 +266,7 @@ theorem proof_of_solver_safety_wit_70 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_70
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) + (Znth (((i - 1) * W) + k) pl (0 : Int))) - (Znth (((i - 2) * W) + k) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
   ** (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -279,6 +292,7 @@ theorem proof_of_solver_safety_wit_75 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_75
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) + (Znth (((i - 1) * W) + k) pl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
   ** (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -304,6 +318,7 @@ theorem proof_of_solver_safety_wit_80 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_80
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
   ** (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -329,6 +344,7 @@ theorem proof_of_solver_safety_wit_85 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_85
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)))
   ** (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -354,6 +370,7 @@ theorem proof_of_solver_safety_wit_102 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_102
   left
   intro n k dl pl W j dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -378,6 +395,7 @@ theorem proof_of_solver_safety_wit_104 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_safety_wit_104
   left
   intro n k dl pl W j dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -431,6 +449,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_2
   left
   intro n k dl pl W i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -566,6 +585,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_6
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -615,6 +635,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_7
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "val" ) )) # Int64 |-> ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int))))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -671,6 +692,7 @@ theorem proof_of_solver_entail_wit_8_1 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_8_1
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -735,6 +757,7 @@ theorem proof_of_solver_entail_wit_8_2 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_8_2
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "val" ) )) # Int64 |-> ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int))))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -794,6 +817,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_9
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -864,6 +888,7 @@ theorem proof_of_solver_entail_wit_10_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_10_1
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -938,6 +963,7 @@ theorem proof_of_solver_entail_wit_10_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_10_2
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -1002,6 +1028,7 @@ theorem proof_of_solver_entail_wit_10_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_10_3
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -1063,6 +1090,7 @@ theorem proof_of_solver_entail_wit_10_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_10_4
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pref ((n + 1) * W) pl)
   ** ((( &( "val" ) )) # Int64 |-> ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int))))
   ** ((( &( "i" ) )) # Int |-> (i))
@@ -1119,6 +1147,7 @@ theorem proof_of_solver_entail_wit_11_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_11_3
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem ((Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) - (Znth (((i - 2) * W) + (j - 1)) dl (0 : Int))) 998244353) + 998244353) 998244353)) (dl)))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -1181,6 +1210,7 @@ theorem proof_of_solver_entail_wit_11_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_11_4
   left
   intro n k dl pl W j i dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) ((@replace_Znth Int) (((i * W) + j)) ((Z.rem ((Z.rem (Znth (((i - 1) * W) + (j - 1)) pl (0 : Int)) 998244353) + 998244353) 998244353)) (dl)))
   ** ((( &( "i" ) )) # Int |-> (i))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -1447,6 +1477,7 @@ theorem proof_of_solver_entail_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_14
   left
   intro n k dl pl W j dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "k" ) )) # Int |-> (k))
   ** ((( &( "W" ) )) # Int |-> (W))
@@ -1485,6 +1516,7 @@ theorem proof_of_solver_entail_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_entail_wit_15
   left
   intro n k dl pl W j dp pref PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full dp ((n + 1) * W) dl)
   ** ((( &( "ans" ) )) # Int64 |-> ((Znth ((n * W) + k) dl (0 : Int))))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -1579,6 +1611,7 @@ theorem proof_of_solver_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforc
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_partial_solve_wit_1_pure
   left
   intro n k retval PreH1 PreH2 PreH3 PreH4 PreH5
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "pref" ) )) # Ptr |->_)
   ** (naive_C_Rules.Int64Array.full retval (unsigned_last_nbits (((n + 1) * (k + 1))) (32)) ((@repeat_Z Int) ((0 : Int)) ((unsigned_last_nbits (((n + 1) * (k + 1))) (32)))))
   ** ((( &( "dp" ) )) # Ptr |-> (retval))
@@ -1597,6 +1630,7 @@ theorem proof_of_solver_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Codeforc
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_goal.solver_partial_solve_wit_2_pure
   left
   intro n k PreH1 PreH2 PreH3 PreH4
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P082_1989E_distance_to_different_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "dp" ) )) # Ptr |->_)
   ** ((( &( "W" ) )) # Int |-> ((k + 1)))
   ** ((( &( "n" ) )) # Int |-> (n))

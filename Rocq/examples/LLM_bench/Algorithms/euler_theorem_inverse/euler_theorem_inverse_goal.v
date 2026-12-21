@@ -1,76 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse Require Import euler_theorem_inverse_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse Require Import euler_theorem_inverse_c_program_spec.
+Import euler_theorem_inverse_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.euler_theorem_inverse.euler_theorem_inverse_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module euler_theorem_inverse.
-Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32], i32)%ctype
-  (fun '((_ as value), (_ as modulus)) =>
-  (“ (0 < value) ”
-  &&  “ (value < modulus) ”
-  &&  “ (2 <= modulus) ”
-  &&  “ (modulus <= 46341) ”
-  &&  “ ((Zgcd (value) (modulus)) = 1) ”
-  &&  emp))
-  (fun '((_ as value), (_ as modulus)) retval =>
-  (“ (0 <= retval) ”
-  &&  “ (retval < modulus) ”
-  &&  “ (EulerTheoremInverse value modulus retval ) ”
-  &&  emp))
-  F.
-End euler_theorem_inverse.
-Module modular_power.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32], i32)%ctype
-  (fun '((_ as base), ((_ as exponent), (_ as modulus))) =>
-  (“ (0 <= base) ”
-  &&  “ (base < modulus) ”
-  &&  “ (0 <= exponent) ”
-  &&  “ (2 <= modulus) ”
-  &&  “ (modulus <= 46341) ”
-  &&  emp))
-  (fun '((_ as base), ((_ as exponent), (_ as modulus))) retval =>
-  (“ (0 <= retval) ”
-  &&  “ (retval < modulus) ”
-  &&  “ (ModularPower base exponent modulus retval ) ”
-  &&  emp))
-  F.
-End modular_power.
-Module euler_phi.
-Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32], i32)%ctype
-  (fun value =>
-  (“ (2 <= value) ”
-  &&  “ (value <= 46341) ”
-  &&  emp))
-  (fun value retval =>
-  (“ (1 <= retval) ”
-  &&  “ (retval <= value) ”
-  &&  “ (EulerPhi value retval ) ”
-  &&  emp))
-  F.
-End euler_phi.
-End Specs.
-
-Module FnPtrSpec.
-Module euler_theorem_inverse.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "euler_theorem_inverse" ) ) Specs.euler_theorem_inverse.default.
-End euler_theorem_inverse.
-Module modular_power.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "modular_power" ) ) Specs.modular_power.default.
-End modular_power.
-Module euler_phi.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "euler_phi" ) ) Specs.euler_phi.default.
-End euler_phi.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function euler_phi -----*)
 

@@ -6,7 +6,7 @@
 // #include <stdlib.h>
 #include "string.h"
 /* QCP_INSERT_BEGIN:P070_886D_restoration_of_string.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list (list Z) -> Prop)
       (Spec : list (list Z) -> option (list Z) -> Prop)
       (InitState : list Z -> list Z -> list Z -> Prop)

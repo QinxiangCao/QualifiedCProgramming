@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.alpha_equiv Require Import thm_apply_c_program.
 From SimpleC.EE.Applications_human.alpha_equiv Require Import thm_apply_goal.
 From SimpleC.EE.Applications_human.alpha_equiv Require Import thm_apply_lib.
 Import naive_C_Rules.
@@ -33,10 +34,10 @@ Proof.
     unfold store_term, store_term'.
     Intros x; Exists x.
     split_pure_spatial.
-    - cancel (&( thm # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> x).
+    - cancel (&( thm # struct "term" ->ₛ "content" .ₛ "Var") # Ptr |-> x).
       cancel (store_string x var).
       cancel (sll_var_sub_list lis (VarSub name t0 :: l0)).
-      cancel (&( thm # "term" ->ₛ "type") # Int |-> termtypeID (TermVar var)).
+      cancel (&( thm # struct "term" ->ₛ "type") # Int |-> termtypeID (TermVar var)).
     - unfold NULL in *; split_pures; dump_pre_spatial; try reflexivity; try assumption.
   + pose proof thm_subst_allres_const ctype content (VarSub name t0) l0 as Hall.
     rewrite Hall.
@@ -44,9 +45,9 @@ Proof.
     rewrite Hsubst.
     unfold store_term, store_term'.
     split_pure_spatial.
-    - cancel (&( thm # "term" ->ₛ "type") # Int |-> termtypeID (TermConst ctype content)).
-      cancel (&( thm # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID ctype).
-      cancel (&( thm # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> content).
+    - cancel (&( thm # struct "term" ->ₛ "type") # Int |-> termtypeID (TermConst ctype content)).
+      cancel (&( thm # struct "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID ctype).
+      cancel (&( thm # struct "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> content).
       cancel (sll_var_sub_list lis (VarSub name t0 :: l0)).
     - unfold NULL in *; split_pures; dump_pre_spatial; try reflexivity; try assumption.
   + pose proof thm_subst_allres_apply t1 t2 (VarSub name t0) l0 as Hall.
@@ -57,9 +58,9 @@ Proof.
     fold store_term.
     Intros x sy; Exists x sy.
     split_pure_spatial.
-    - cancel (&( thm # "term" ->ₛ "type") # Int |-> termtypeID (TermApply t1 t2)).
-      cancel (&( thm # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> x).
-      cancel (&( thm # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> sy).
+    - cancel (&( thm # struct "term" ->ₛ "type") # Int |-> termtypeID (TermApply t1 t2)).
+      cancel (&( thm # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> x).
+      cancel (&( thm # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> sy).
       cancel (store_term x t1).
       cancel (store_term sy t2).
       cancel (sll_var_sub_list lis (VarSub name t0 :: l0)).
@@ -79,7 +80,9 @@ Proof.
   rewrite PreH11, PreH8.
   sep_apply sll_var_sub_list_fold; [ | unfold NULL; lia | unfold NULL; lia].
   rewrite PreH7.
-  sep_apply store_sub_thm_res_fold; [ | unfold NULL; lia].
+  pose proof (store_sub_thm_res_fold retval retval_2 st sv qterm l0 thm qt qvar y PreH5) as Hfold.
+  simpl eval_addr_expr in Hfold |- *.
+  sep_apply_l_atomic Hfold.
   cancel.
 Qed.
 
@@ -163,12 +166,12 @@ Proof.
   Intros y a l0 y0.
   Exists a l0 y0 y.
   split_pure_spatial.
-  - cancel (&( thm # "term" ->ₛ "type") # Int |-> termtypeID t).
-    cancel (store_term' thm t).
-    cancel (&( lis # "var_sub_list" ->ₛ "cur") # Ptr |-> y0).
+  - cancel (store_term' thm t).
     cancel (store_var_sub y0 a).
-    cancel (&( lis # "var_sub_list" ->ₛ "next") # Ptr |-> y).
-    cancel.
+    repeat first [ rewrite ast_h_program.record_eval_addr_expr_struct_term_type
+                 | rewrite ast_h_program.record_eval_addr_expr_struct_var_sub_list_cur
+                 | rewrite ast_h_program.record_eval_addr_expr_struct_var_sub_list_next ].
+    repeat progress cancel; try reflexivity.
   - split_pures.
     + dump_pre_spatial.
       unfold NULL in H.
@@ -187,17 +190,11 @@ Proof.
   Intros sy sz.
   Exists name t0 sy sz y z qtype qvar body.
   split_pure_spatial.
-  - cancel (&( lis # "var_sub_list" ->ₛ "cur") # Ptr |-> lis_cur).
-    cancel (&( thm # "term" ->ₛ "type") # Int |-> termtypeID t).
-    cancel (&( thm # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID qtype).
-    cancel (&( thm # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y).
-    cancel (&( thm # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z).
-    cancel (store_string y qvar).
+  - cancel (store_string y qvar).
     cancel (store_term z body).
-    cancel (&( lis_cur # "var_sub" ->ₛ "var") # Ptr |-> sy).
-    cancel (&( lis_cur # "var_sub" ->ₛ "sub_term") # Ptr |-> sz).
     cancel (store_string sy name).
     cancel (store_term sz t0).
+    simpl eval_addr_expr. repeat progress cancel.
   - split_pures; dump_pre_spatial.
     + unfold NULL in H0.
       exact H0.
@@ -218,9 +215,15 @@ Proof.
   unfold ctID in PreH11.
   destruct llctype; try lia.
   Exists t1' t2'.
-  sep_apply (store_term_const_fold_order__implication_returns v_3 CImpl llcctnt PreH14).
-  sep_apply (store_term_apply_fold_order__implication_returns v v_3 v_4 (TermConst CImpl llcctnt) lr PreH17).
-  sep_apply (store_term_apply_fold_order__implication_returns t v v_2 (TermApply (TermConst CImpl llcctnt) lr) rt PreH20).
+  pose proof (store_term_const_fold_order__implication_returns v_3 CImpl llcctnt PreH14) as Hfold1.
+  simpl eval_addr_expr in Hfold1 |- *.
+  sep_apply Hfold1.
+  pose proof (store_term_apply_fold_order__implication_returns v v_3 v_4 (TermConst CImpl llcctnt) lr PreH17) as Hfold2.
+  simpl eval_addr_expr in Hfold2.
+  sep_apply Hfold2.
+  pose proof (store_term_apply_fold_order__implication_returns t v v_2 (TermApply (TermConst CImpl llcctnt) lr) rt PreH20) as Hfold3.
+  simpl eval_addr_expr in Hfold3.
+  sep_apply Hfold3.
   cancel.
 Qed.
 
@@ -239,31 +242,35 @@ Proof.
   Exists v v_2.
   rewrite PreH15.
   rewrite PreH12.
-  sep_apply (store_term_const_fold_order__implication_returns v_3 llctype llcctnt PreH14).
-  sep_apply (store_term_apply_fold_order__implication_returns v v_3 v_4 (TermConst llctype llcctnt) lr PreH17).
+  pose proof (store_term_const_fold_order__implication_returns v_3 llctype llcctnt PreH14) as Hfold1.
+  simpl eval_addr_expr in Hfold1 |- *.
+  sep_apply Hfold1.
+  pose proof (store_term_apply_fold_order__implication_returns v v_3 v_4 (TermConst llctype llcctnt) lr PreH17) as Hfold2.
+  simpl eval_addr_expr in Hfold2.
+  sep_apply Hfold2.
   unfold store_imply_res.
   unfold sep_impl.
   destruct llctype.
   - split_pure_spatial.
-    + cancel.
+    + repeat progress cancel.
     + unfold NULL in *; split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
   - split_pure_spatial.
-    + cancel.
+    + repeat progress cancel.
     + unfold NULL in *; split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
   - split_pure_spatial.
-    + cancel.
+    + repeat progress cancel.
     + unfold NULL in *; split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
   - split_pure_spatial.
-    + cancel.
+    + repeat progress cancel.
     + unfold NULL in *; split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
   - split_pure_spatial.
-    + cancel.
+    + repeat progress cancel.
     + unfold NULL in *; split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
   - split_pure_spatial.
-    + cancel.
+    + repeat progress cancel.
     + unfold NULL in *; split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
   - split_pure_spatial.
-    + cancel.
+    + repeat progress cancel.
     + unfold NULL in *; split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
   - unfold ctID in PreH11; contradiction.
 Qed.
@@ -287,6 +294,7 @@ Proof.
   sep_apply ((store_term_fold_out v_3 ll) PreH8).
   unfold store_imply_res.
   unfold sep_impl.
+  simpl eval_addr_expr.
   destruct ll.
   - split_pure_spatial.
     + cancel.
@@ -316,6 +324,7 @@ Proof.
   sep_apply ((store_term_fold_out v lt) PreH6).
   unfold store_imply_res.
   unfold sep_impl.
+  simpl eval_addr_expr.
   destruct lt.
   - split_pure_spatial.
     + cancel.
@@ -409,9 +418,9 @@ Proof.
   | Heq : trm = TermApply lt rt |- _ => rewrite Heq
   end.
   split_pure_spatial.
-  - cancel (&( t # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y).
+  - cancel (&( t # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y).
     cancel (store_term y lt).
-    cancel (&( t # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z).
+    cancel (&( t # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z).
     cancel (store_term z rt).
   - dump_pre_spatial; reflexivity.
   - unfold NULL; exact PreH1.
@@ -455,10 +464,10 @@ Proof.
   Intros ll lr y z.
   Exists ll lr y z.
   split_pure_spatial.
-  + cancel (&( t # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> v).
-    cancel (&( v # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y).
+  + cancel (&( t # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> v).
+    cancel (&( v # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y).
     cancel (store_term y ll).
-    cancel (&( v # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z).
+    cancel (&( v # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z).
     cancel (store_term z lr).
   + split_pures; dump_pre_spatial; assumption.
   + unfold NULL in *; exact PreH1.
@@ -498,8 +507,7 @@ Proof.
   | Heq : ll = TermConst ty ct |- _ => rewrite <- Heq
   end.
   split_pure_spatial.
-  cancel.
-  all: repeat cancel.
+  simpl eval_addr_expr. repeat progress cancel.
   dump_pre_spatial; reflexivity.
   exact PreH1.
   exact PreH2.
@@ -526,10 +534,12 @@ Proof.
   split_pure_spatial.
   - sep_apply (store_term_cell_fold retval_3 pa r); [ | exact PreH2].
     sep_apply (sllbseg_one r tail_ptr retval_3); [ | exact PreH2].
-    unfold sllbseg_term_list.
-    sep_apply (sllbseg_sllbseg store_term_cell "term_list" "next"
-      (&("check_list")) tail_ptr (&(retval_3 # "term_list" ->ₛ "next")) l (r::nil)).
-    cancel.
+    assert (Hjoin : sllbseg_term_list (&("check_list")) tail_ptr l **
+                    sllbseg_term_list tail_ptr (&(retval_3 # struct "term_list" ->ₛ "next")) (r::nil) |--
+                    sllbseg_term_list (&("check_list")) (&(retval_3 # struct "term_list" ->ₛ "next")) (l ++ (r::nil))).
+    { unfold sllbseg_term_list. apply sllbseg_sllbseg. }
+    simpl eval_addr_expr in Hjoin |- *.
+    sep_apply_r_atomic Hjoin. repeat progress cancel.
   - repeat split_pures; dump_pre_spatial;
       try assumption; try reflexivity; try lia.
     rewrite PreH4 in PreH5.
@@ -622,8 +632,8 @@ Proof.
   Exists content t4 t2 y z.
   inversion Heq; subst.
   split_pure_spatial.
-  - cancel (&( p # "imply_prop" ->ₛ "assum") # Ptr |-> y).
-    cancel (&( p # "imply_prop" ->ₛ "concl") # Ptr |-> z).
+  - cancel (&( p # struct "imply_prop" ->ₛ "assum") # Ptr |-> y).
+    cancel (&( p # struct "imply_prop" ->ₛ "concl") # Ptr |-> z).
     cancel (store_term y assum).
     cancel (store_term z concl).
   - dump_pre_spatial; subst; reflexivity.
@@ -668,8 +678,7 @@ Proof.
     Exists (SRBool 0) (thm_subst' t l).
     unfold store_solve_res, restypeID.
     split_pure_spatial.
-    + repeat rewrite <- sepcon_right_assoc.
-      repeat cancel.
+    + simpl eval_addr_expr. repeat progress cancel.
     + split_pures; dump_pre_spatial.
       * unfold thm_app_rel in PreH6.
         cbn [thm_app] in PreH6.
@@ -697,7 +706,7 @@ Proof.
   Exists (SRBool 1) local_t.
   unfold store_solve_res, restypeID.
   split_pure_spatial.
-  - repeat cancel.
+  - simpl eval_addr_expr. repeat progress cancel.
   - split_pures; dump_pre_spatial.
     + unfold thm_app_rel in PreH8.
       cbn [thm_app] in PreH8.
@@ -727,7 +736,7 @@ Proof.
   Exists (SRTList l_2) local_t.
   unfold store_solve_res, restypeID. Exists retval_5.
   split_pure_spatial.
-  - repeat cancel.
+  - simpl eval_addr_expr. repeat progress cancel.
   - split_pures; dump_pre_spatial.
     + exact PreH1.
     + unfold NULL; exact PreH9.
@@ -761,8 +770,9 @@ Lemma proof_of_thm_apply_which_implies_wit_3_split_goal_spatial : thm_apply_whic
 Proof.
   LLM_pre_process ltac:(int_auto).
   subst.
-  rewrite store_solve_res'_equiv.
-  sepcon_right_assoc; cancel.
+  pose proof (store_solve_res'_equiv res 0) as Hres.
+  simpl eval_addr_expr in Hres |- *.
+  rewrite Hres. cancel.
 Qed.
 
 Lemma proof_of_thm_apply_which_implies_wit_3 : thm_apply_which_implies_wit_3.

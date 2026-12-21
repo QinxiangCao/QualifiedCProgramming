@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_state_search_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
@@ -242,7 +243,6 @@ Proof.
   cbn.
   unfold clause_act_addr, clause_lits_addr, msat_seed_default.
   cbn [Pos.to_nat].
-  rewrite <- !msat_dot_field_addr_arrow.
   unfold Pos.to_nat.
   cbn [Pos.iter_op Nat.add].
   msat_cancel_sound.

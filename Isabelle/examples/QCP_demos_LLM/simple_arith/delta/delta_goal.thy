@@ -4,13 +4,15 @@ begin
 
 named_theorems delta_goal_vc_proofs "Primary VC proofs"
 
-locale delta_goal_Operations = QCP32BE_Operations 
+locale delta_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation delta_safety_wit_1 :: "bool" where
   "delta_safety_wit_1 \<equiv>
@@ -20,8 +22,8 @@ abbreviation delta_safety_wit_1 :: "bool" where
       (x <= 100) \<longrightarrow>
       (0 <= y) \<longrightarrow>
       (y <= 100) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>((y - x) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>((y - x) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (y - x))\<rceil>\<^sub>p))))"
 
 abbreviation delta_safety_wit_2 :: "bool" where
@@ -32,8 +34,8 @@ abbreviation delta_safety_wit_2 :: "bool" where
       (x <= 100) \<longrightarrow>
       (0 <= y) \<longrightarrow>
       (y <= 100) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>((x - y) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>((x - y) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x - y))\<rceil>\<^sub>p))))"
 
 abbreviation delta_return_wit_1 :: "bool" where

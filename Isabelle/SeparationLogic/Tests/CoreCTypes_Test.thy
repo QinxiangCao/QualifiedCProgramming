@@ -56,6 +56,16 @@ lemma signatures_do_not_merge_by_arity:
     (CT_function (CT_basic CT_bool) [CT_alias ''y'' 0])"
   by (simp add: SimpleCtype.eqb_def)
 
+lemma extended_scalar_signatures:
+  "int_width I128 = 128"
+  "int_size_bytes I128 = 16"
+  "min_int Signed I128 = - (2 ^ 127)"
+  "max_int Unsigned I128 = 2 ^ 128 - 1"
+  "\<not> SimpleCtype.eqb (CT_basic (CT_int Signed I128)) (CT_basic (CT_int Signed I64))"
+  "\<not> SimpleCtype.eqb (CT_basic CT_float) (CT_basic CT_double)"
+  "\<not> SimpleCtype.eqb (CT_basic CT_double) (CT_basic CT_long_double)"
+  by (simp_all add: SimpleCtype.eqb_def)
+
 lemma boolean_reflection_preserves_selected_branch:
   "FieldName.eqb_spec (CFN_unnamed 1) (CFN_unnamed 1)"
   "\<not> TypeName.eqb_spec (CTN_named ''x'') (CTN_named ''y'')"

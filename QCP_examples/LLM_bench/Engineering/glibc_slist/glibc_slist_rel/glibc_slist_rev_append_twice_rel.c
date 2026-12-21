@@ -3,7 +3,7 @@
 /*@ Import Coq Require Import glibc_slist_rev_append_twice_rel_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_twice_rel_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_twice_rel_lib */
-/*@ Extern Coq 
+/*@ Extern
                (glibc_slist_clean_rev_append_twice_M: list Z -> list Z -> program unit (list Z))
                (glibc_slist_clean_rev_append_twice_M_loop: list Z -> list Z -> program unit (list Z))
                (glibc_slist_clean_rev_append_twice_M_loop_end: (list Z) -> program unit (list Z))

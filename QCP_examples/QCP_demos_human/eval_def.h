@@ -3,10 +3,10 @@
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.eval_lib */
 /*@ Import Lean open SimpleC.EE.QCP_demos_LLM */
 
-/*@ Extern Coq (expr :: *) */
-/*@ Extern Coq (binop :: *) */
-/*@ Extern Coq (unop :: *) */
-/*@ Extern Coq (store_expr : Z -> expr -> Assertion)
+/*@ Extern (expr :: *) */
+/*@ Extern (binop :: *) */
+/*@ Extern (unop :: *) */
+/*@ Extern (store_expr : Z -> expr -> Assertion)
                (store_expr_aux : Z -> Z -> expr -> Assertion)
                (EConst: Z -> expr)
                (EVar: Z -> expr)

@@ -20,13 +20,13 @@
  * Byte loads and stores are factored through proved helpers. */
 #include "memmove_bytes.h"
 typedef unsigned long long size_t;
-/*@ Extern Coq
+/*@ Extern
  (mm_snapshot : mm_memory -> Z -> Z -> Z -> mm_memory)
  (mm_access : mm_memory -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
 */
 
 /*@ Import Coq Require Import SimpleC.EE.stdlib.glibc.memmove_contract_lib */
-/*@ Extern Coq (mm_forward_ok : Z -> Z -> Z -> Prop) */
+/*@ Extern (mm_forward_ok : Z -> Z -> Z -> Prop) */
 
 void mm_copy_forward(unsigned char *dest, const unsigned char *src, size_t n)
 /*@ direction_spec <= default
@@ -110,15 +110,6 @@ void mm_copy_backward(unsigned char *dest, const unsigned char *src, size_t n)
 
 /* Lean stdlib goal-model support: source-linked definitions only. */
 /*@ Import Lean import SimpleC.stdlib.glibc.memmove_contract_lib */
-/*@ Import Lean import SimpleC.stdlib.glibc.memmove_lib */
-/*@ Import Lean import SimpleC.stdlib.glibc.memmove_model */
 /*@ Printing Lean Name mm_access := SimpleC.stdlib.glibc.memmove_lib.mm_access */
-/*@ Printing Lean Name mm_cells := SimpleC.stdlib.glibc.memmove_lib.mm_cells */
 /*@ Printing Lean Name mm_forward_ok := SimpleC.stdlib.glibc.memmove_contract_lib.mm_forward_ok */
-/*@ Printing Lean Name mm_in := SimpleC.stdlib.glibc.memmove_lib.mm_in */
-/*@ Printing Lean Name mm_initialized := SimpleC.stdlib.glibc.memmove_lib.mm_initialized */
-/*@ Printing Lean Name mm_lookup := SimpleC.stdlib.glibc.memmove_lib.mm_lookup */
-/*@ Printing Lean Name mm_memory := SimpleC.stdlib.glibc.memmove_model.mm_memory */
-/*@ Printing Lean Name mm_separated := SimpleC.stdlib.glibc.memmove_lib.mm_separated */
 /*@ Printing Lean Name mm_snapshot := SimpleC.stdlib.glibc.memmove_model.mm_snapshot */
-/*@ Printing Lean Name mm_write := SimpleC.stdlib.glibc.memmove_model.mm_write */

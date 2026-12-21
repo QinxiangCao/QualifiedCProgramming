@@ -1,6 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.SL Require Import ArrayLibCore.
-From Stdlib Require Export Sorted.
+From Coq Require Export Sorting.Sorted.
 Import naive_C_Rules.
 Import ListNotations.
 Local Open Scope sac.
@@ -84,38 +83,37 @@ Qed.
 Local Lemma qsort_reprs_array_from {A} (repr : list Z -> A -> Assertion)
     base size values lo :
   (EX rows : list (list Z),
-    store_array_rec (UCharArray2.row_store size) base lo
+    indexed_seg (UCharArray2.row_at base size) lo
       (lo + Zlength values) rows **
     (“ List.length rows = List.length values ” &&
      iter_sepcon (map (fun '(bytes, a) => repr bytes a) (combine rows values)))) --||--
-  store_array_rec
-    (fun p i => qsort_element_at repr (p + i * size) size)
-    base lo (lo + Zlength values) values.
+  indexed_seg (fun i => qsort_element_at repr (base + i * size) size)
+    lo (lo + Zlength values) values.
 Proof.
   revert lo.
   induction values as [|a values IH]; intro lo.
-  - rewrite Zlength_nil, Z.add_0_r. cbn [store_array_rec].
+  - rewrite Zlength_nil, Z.add_0_r. cbn [indexed_seg].
     split.
-    + Intros rows. destruct rows; cbn [length combine map store_array_rec] in *;
+    + Intros rows. destruct rows; cbn [length combine map indexed_seg] in *;
         rewrite ?logic_equiv_iter_sepcon_nil; entailer!.
-    + Exists (@nil (list Z)). cbn [length combine map store_array_rec].
+    + Exists (@nil (list Z)). cbn [length combine map indexed_seg].
       rewrite logic_equiv_iter_sepcon_nil. entailer!.
-  - cbn [store_array_rec].
+  - cbn [indexed_seg].
     replace (lo + Zlength (a :: values)) with
       (lo + 1 + Zlength values) by (rewrite Zlength_cons; lia).
     split.
     + Intros rows. destruct rows as [|bytes rows].
       { cbn [length] in *. discriminate. }
       cbn [length] in *.
-      cbn [store_array_rec combine map]. rewrite logic_equiv_iter_sepcon_cons.
-      rewrite <- IH. unfold UCharArray2.row_store, UCharArray2.row_addr.
+      cbn [indexed_seg combine map]. rewrite logic_equiv_iter_sepcon_cons.
+      rewrite <- IH. unfold UCharArray2.row_at, UCharArray2.row_addr.
       change StoreUCharAsElement.sizeA with 1. rewrite Z.mul_1_r.
       unfold qsort_element_at. Exists bytes rows. entailer!.
     + unfold qsort_element_at at 1. Intros bytes.
       rewrite <- IH. Intros rows.
       Exists (bytes :: rows).
-      cbn [length store_array_rec combine map]. rewrite logic_equiv_iter_sepcon_cons.
-      unfold UCharArray2.row_store, UCharArray2.row_addr.
+      cbn [length indexed_seg combine map]. rewrite logic_equiv_iter_sepcon_cons.
+      unfold UCharArray2.row_at, UCharArray2.row_addr.
       change StoreUCharAsElement.sizeA with 1. rewrite Z.mul_1_r.
       entailer!.
 Qed.
@@ -125,8 +123,8 @@ Lemma qsort_reprs_array {A} (repr : list Z -> A -> Assertion)
   (EX rows : list (list Z),
     UCharArray2.full base (Zlength values) size rows **
     qsort_reprs repr values rows) --||--
-  store_array (fun p i => qsort_element_at repr (p + i * size) size)
-    base (Zlength values) values.
+  indexed_full (fun i => qsort_element_at repr (base + i * size) size)
+    (Zlength values) values.
 Proof. apply (qsort_reprs_array_from repr base size values 0). Qed.
 
 Definition qsort_at {A} (values : list A) (index : Z) (value : A) : Prop :=
@@ -335,19 +333,19 @@ Qed.
 
 Definition qsort_reprs_missing {A} (repr : list Z -> A -> Assertion)
     (holes : list Z) (xs : list A) (rows : list (list Z)) : Assertion :=
-  store_array_missing_rec (list Z * A)%type (fun _ _ '(bytes, a) => repr bytes a)
-    holes 0 0 (Zlength xs) (combine rows xs).
+  indexed_missing (list Z * A)%type (fun _ '(bytes, a) => repr bytes a)
+    holes 0 (Zlength xs) (combine rows xs).
 
 Local Lemma qsort_repr_array_iter {A} (repr : list Z -> A -> Assertion)
     (pairs : list (list Z * A)) lo :
-  store_array_rec (fun _ _ '(bytes, a) => repr bytes a)
-    0 lo (lo + Zlength pairs) pairs --||--
+  indexed_seg (fun _ '(bytes, a) => repr bytes a)
+    lo (lo + Zlength pairs) pairs --||--
   iter_sepcon (map (fun '(bytes, a) => repr bytes a) pairs).
 Proof.
   revert lo. induction pairs as [|[bytes a] rest IH]; intro lo.
   - rewrite Zlength_nil, Z.add_0_r, logic_equiv_iter_sepcon_nil.
-    cbn [map store_array_rec]. split; entailer!.
-  - cbn [map store_array_rec]. rewrite logic_equiv_iter_sepcon_cons.
+    cbn [map indexed_seg]. split; entailer!.
+  - cbn [map indexed_seg]. rewrite logic_equiv_iter_sepcon_cons.
     replace (lo + Zlength ((bytes, a) :: rest)) with
       (lo + 1 + Zlength rest) by (rewrite Zlength_cons; lia).
     now rewrite IH.
@@ -360,7 +358,7 @@ Proof.
   intro Hlen. unfold qsort_reprs_missing, qsort_reprs.
   assert (Hcombine : Zlength (combine rows xs) = Zlength xs).
   { rewrite Zlength_combine, Hlen, Z.min_id. reflexivity. }
-  rewrite store_array_missing_rec_empty, <- Hcombine.
+  rewrite indexed_missing_empty, <- Hcombine.
   rewrite (qsort_repr_array_iter repr (combine rows xs) 0).
   rewrite !Zlength_correct in Hlen. split; entailer!; lia.
 Qed.
@@ -375,8 +373,8 @@ Proof.
   assert (Hval : Znth i xs a = a).
   { unfold Znth. apply nth_error_nth. exact (proj2 Hat). }
   unfold qsort_reprs_missing.
-  pose proof (store_array_missing_rec_split (list Z * A)%type
-    (fun _ _ '(bytes, v) => repr bytes v) 0 holes 0 (Zlength xs) i
+  pose proof (indexed_missing_split (list Z * A)%type
+    (fun _ '(bytes, v) => repr bytes v) holes 0 (Zlength xs) i
     (combine rows xs) ([], a) Hi Hfresh) as H.
   rewrite Z.sub_0_r, Znth_combine, Hval in H by lia.
   exact H.
@@ -390,8 +388,8 @@ Local Lemma qsort_reprs_missing_merge {A} (repr : list Z -> A -> Assertion)
 Proof.
   intros Hi Hfresh. unfold qsort_reprs_missing.
   rewrite Zlength_replace_Znth, <- replace_Znth_combine.
-  pose proof (store_array_missing_rec_merge (list Z * A)%type
-    (fun _ _ '(row, v) => repr row v) 0 holes 0 (Zlength xs) i
+  pose proof (indexed_missing_merge (list Z * A)%type
+    (fun _ '(row, v) => repr row v) holes 0 (Zlength xs) i
     (bytes, a) (combine rows xs) Hi Hfresh) as H.
   now rewrite Z.sub_0_r in H.
 Qed.
@@ -457,20 +455,12 @@ Proof.
   Exists (replace_Znth j rj (replace_Znth i ri rows)). entailer!.
 Qed.
 
-From Stdlib Require Import Vector.
+From Coq Require Import Vectors.Vector.
 Import VectorNotations.
 
 Lemma uchar_four p b0 b1 b2 b3 :
   UCharArray.full p 4 [b0; b1; b2; b3]%list --||--
   store_bytes_as store_uchar p [b0; b1; b2; b3]%vector.
 Proof.
-  unfold UCharArray.full, store_array.
-  cbn [store_array_rec StoreUCharAsElement.storeA store_bytes_as].
-  cbv [Vector.hd Vector.tl Vector.caseS].
-  simpl_nonptr_sizeof.
-  cbn [Z.add Z.mul Pos.add Pos.mul Pos.add_carry].
-  rewrite ?Z.add_0_r.
-  replace (p + 1 + 1) with (p + 2) by lia.
-  replace (p + 2 + 1) with (p + 3) by lia.
-  split; entailer!.
+  exact (uchar_full_bytes 4 p [b0; b1; b2; b3]%vector).
 Qed.

@@ -1,8 +1,8 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.optimized_selection_sort.optimized_selection_sort_lib */
 /*@ Import Isabelle imports optimized_selection_sort_lib */
-/*@ Extern Coq (Permutation : list Z -> list Z -> Prop) */
-/*@ Extern Coq (increasing : list Z -> Prop) */
-/*@ Extern Coq
+/*@ Extern (Permutation : list Z -> list Z -> Prop) */
+/*@ Extern (increasing : list Z -> Prop) */
+/*@ Extern
       (optimized_selection_sort_result : list Z -> list Z -> Prop)
       (selection_minimum : list Z -> Z -> Prop)
  */

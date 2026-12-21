@@ -96,8 +96,6 @@ Proof.
   apply paint_scan_state_init__scan_transitions.
 Qed.
 
-
-
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.

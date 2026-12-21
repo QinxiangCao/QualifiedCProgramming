@@ -1,51 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_normalized_size_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module mpn_normalized_size.
-Definition read0 : naive_C_Rules.Spec ([ * u32; i32], i32)%ctype :=
-  fun F =>
-ALL (val: Z),
-HoareFun ([ * u32; i32], i32)%ctype
-  (fun '((_ as xp), (_ as n)) =>
-  (“ (n > 0) ”
-  &&  (mpd_store_Z UINT_MOD xp val n )))
-  (fun '((_ as xp), (_ as n)) retval =>
-  (“ (0 <= retval) ”
-  &&  “ (retval <= n) ”
-  &&  (mpd_store_Z_compact_read0 xp val retval )
-  **  (UIntArray.undef_seg xp (Zmax (retval) (1)) n )))
-  F.
-Definition plain : naive_C_Rules.Spec ([ * u32; i32], i32)%ctype :=
-  fun F =>
-ALL (val: Z),
-HoareFun ([ * u32; i32], i32)%ctype
-  (fun '((_ as xp), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  (mpd_store_Z UINT_MOD xp val n )))
-  (fun '((_ as xp), (_ as n)) retval =>
-  (“ (0 <= retval) ”
-  &&  “ (retval <= n) ”
-  &&  (mpd_store_Z_compact UINT_MOD xp val retval )
-  **  (UIntArray.undef_seg xp retval n )))
-  F.
-End mpn_normalized_size.
-End Specs.
-
-Module FnPtrSpec.
-Module mpn_normalized_size.
-Definition read0 : Assertion :=
-  func_ptr_spec ( &( "mpn_normalized_size" ) ) Specs.mpn_normalized_size.read0.
-Definition plain : Assertion :=
-  func_ptr_spec ( &( "mpn_normalized_size" ) ) Specs.mpn_normalized_size.plain.
-End mpn_normalized_size.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_normalized_size_c_program_spec.
+Import mpn_normalized_size_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function mpn_normalized_size -----*)
 

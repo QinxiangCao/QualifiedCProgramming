@@ -28,7 +28,7 @@ void free(void *ptr)
 */;
 
 /* QCP_INSERT_BEGIN:P071_2044H_hard_demon_problem.support */
-/*@ Extern Coq
+/*@ Extern
       (Z::pow : Z -> Z -> Z)
       (zquad_1 : Z * Z * Z * Z -> Z)
       (zquad_2 : Z * Z * Z * Z -> Z)

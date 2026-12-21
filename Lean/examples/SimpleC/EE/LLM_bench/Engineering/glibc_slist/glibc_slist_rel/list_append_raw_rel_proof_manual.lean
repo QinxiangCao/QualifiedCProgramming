@@ -2,6 +2,8 @@ import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -15,6 +17,7 @@ local instance : SacContext := ⟨naive_C_Rules⟩
 theorem proof_of_list_append_raw_entail_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_goal.list_append_raw_entail_wit_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (sll_not_zero' x l1 PreH1)
   Intros_p hn
   entailer!
@@ -28,6 +31,7 @@ theorem proof_of_list_append_raw_entail_wit_1 : SimpleC.EE.LLM_bench.Engineering
 theorem proof_of_list_append_raw_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_goal.list_append_raw_return_wit_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold residual_prog_in_list_append_raw_M_call_1 at PreH1
   err_prog_nf in PreH1
   Exists (l2_2 ++ v :: l2)
@@ -40,6 +44,7 @@ theorem proof_of_list_append_raw_return_wit_1 : SimpleC.EE.LLM_bench.Engineering
 theorem proof_of_list_append_raw_return_wit_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_goal.list_append_raw_return_wit_2 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l1 PreH1)
   Intros_p he
   subst l1

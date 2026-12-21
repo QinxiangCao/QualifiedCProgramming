@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -30,6 +32,7 @@ private theorem quot_need (D p:Int) (hd:0≤D) : Z.quot D p+1=TeamNeed D p := by
   rw[he];rfl
 
 private noncomputable def canonical_solver_safety_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (powers : (List Int)) (p : Int) (n : Int) (d : Int) (sorted : (List Int)) (i : Int) (wins : Int) (used : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= d)) (PreH3 : (d <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (sorted)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation powers sorted)) (PreH9 : ( AUXLib.mono_noninc  sorted)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (wins = i)) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= n)) (PreH15 : (BasketballGreedyPrefix sorted d i used)) ,
@@ -72,6 +75,7 @@ theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   constructor <;> change _≤_ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (powers : (List Int)) (p : Int) (n : Int) (d : Int) (sorted : (List Int)) (i : Int) (wins : Int) (used : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= d)) (PreH3 : (d <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (sorted)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation powers sorted)) (PreH9 : ( AUXLib.mono_noninc  sorted)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (wins = i)) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= n)) (PreH15 : (BasketballGreedyPrefix sorted d i used)) ,
@@ -114,6 +118,7 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   constructor <;> change _≤_ <;> omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (powers : (List Int)) (p : Int) (n : Int) (d : Int) (l1 : (List Int)) ,
 forall (PreH1 : (Permutation powers l1)) (PreH2 : ( AUXLib.mono_noninc  l1)) (PreH3 : (1 <= d)) (PreH4 : (d <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i powers (0 : Int))) ∧ ((Znth i powers (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (powers)))) ,
@@ -159,6 +164,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨prefix_zero l1 d,(fun j hj=>hb j (by omega)),hl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (powers : (List Int)) (p : Int) (n : Int) (d : Int) (sorted : (List Int)) (i : Int) (wins : Int) (used : Int) ,
 forall (PreH1 : ((used + ((Z.quot d (Znth i sorted (0 : Int))) + 1)) > n)) (PreH2 : (i < n)) (PreH3 : (1 <= d)) (PreH4 : (d <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation powers sorted)) (PreH10 : ( AUXLib.mono_noninc  sorted)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (wins = i)) (PreH14 : ((0 : Int) <= used)) (PreH15 : (used <= n)) (PreH16 : (BasketballGreedyPrefix sorted d i used)) ,
@@ -202,6 +208,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨cutoff_spec powers sorted d n i used H5 H7 H3 (fun j hj=>(H8 j hj).1) H9 H10 ⟨H11,H2⟩ H16 H15 H1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (powers : (List Int)) (p : Int) (n : Int) (d : Int) (sorted : (List Int)) (i : Int) (wins : Int) (used : Int) ,
 forall (PreH1 : ((used + ((Z.quot d (Znth i sorted (0 : Int))) + 1)) <= n)) (PreH2 : (i < n)) (PreH3 : (1 <= d)) (PreH4 : (d <= 1000000000)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (((@Zlength Int) (sorted)) = n)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 1000000000)))) (PreH9 : (Permutation powers sorted)) (PreH10 : ( AUXLib.mono_noninc  sorted)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (wins = i)) (PreH14 : ((0 : Int) <= used)) (PreH15 : (used <= n)) (PreH16 : (BasketballGreedyPrefix sorted d i used)) ,
@@ -248,6 +255,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hs,(by change 0≤_;omega),hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (powers : (List Int)) (p : Int) (n : Int) (d : Int) (sorted : (List Int)) (i : Int) (wins : Int) (used : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= d)) (PreH3 : (d <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (sorted)) = n)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k sorted (0 : Int))) ∧ ((Znth k sorted (0 : Int)) <= 1000000000)))) (PreH8 : (Permutation powers sorted)) (PreH9 : ( AUXLib.mono_noninc  sorted)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (wins = i)) (PreH13 : ((0 : Int) <= used)) (PreH14 : (used <= n)) (PreH15 : (BasketballGreedyPrefix sorted d i used)) ,

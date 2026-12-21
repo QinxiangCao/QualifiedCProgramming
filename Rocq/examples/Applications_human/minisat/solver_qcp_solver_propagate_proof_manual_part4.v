@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -111,7 +112,7 @@ Proof.
   subst qtail' assigns' levels' reasons' trail'.
   assert (Hconfl : confl = ms_binary Mscan) by lia.
   subst confl.
-  prop_apply_p (valid_store_ptr &( s # "solver_t" ->ₛ "binary") (ms_binary Mscan)).
+  prop_apply_p (valid_store_ptr &( s # struct "solver_t" ->ₛ "binary") (ms_binary Mscan)).
   Intros.
   unfold valid_ptr_value in *.
   destruct H as [_ [Hbinlo Hbinhi]].
@@ -576,17 +577,14 @@ Proof.
   cancel.
   Exists scratch_base0 (retval_2 :: lit_neg_c p :: nil) tagged_enqueue_conflict_memory (ii + 1) (jj + 1).
   cancel.
-  unfold IntArray.full, IntArray.seg, store_array.
   split_pure_spatial.
   - rewrite H_Znth in H_retval_2.
     rewrite H_retval_ptr, <- H_scratch_base0.
-    simpl.
+    rewrite IntArray.full_unfold, IntArray.seg_unfold, IntArray.seg_empty.
+    rewrite Z.mul_0_l, Z.add_0_r, Z.mul_1_l.
     split_pure_spatial.
-    + change (sizeof (INT)) with 4 in *.
+    + cancel (solver_propagate_frame s Mscan).
       cancel.
-      cancel.
-      cancel (solver_propagate_frame s Mscan).
-      repeat cancel.
     + split_pures; dump_pre_spatial; reflexivity.
   - split_pures; dump_pre_spatial;
       solve [auto | lia | msat_binary_copy_start_close raw_suffix H_watch_memory
@@ -840,11 +838,12 @@ Proof.
   rewrite !sublist_cons2, sublist_self by (rewrite ?Zlength_cons; lia).
   sep_apply_l_atomic (IntArray.full_unfold clause_base (Zlength (a0 :: a1 :: tail)) (a1 :: tail) a0).
   sep_apply_l_atomic (IntArray.seg_unfold clause_base 1 (Zlength (a0 :: a1 :: tail)) tail a1).
-  csimpl.
+  rewrite Z.mul_0_l, Z.add_0_r.
+  change (sizeof(INT)) with 4.
   change (Znth 0 (a0 :: a1 :: tail) 0) with a0.
   change (Znth 1 (a0 :: a1 :: tail) 0) with a1.
   replace (1 + 1) with 2 by lia.
-  msat_manual_entailer_with ltac:(lia).
+  split_pure_spatial; [cancel | dump_pre_spatial; assumption].
 Qed.
 
 

@@ -12,12 +12,8 @@ Qed.
 Lemma strstr_rel_cleanup_strategy2_correctness : strstr_rel_cleanup_strategy2.
 Proof.
   pre_process_default.
-  change (StoreUInt64AsElement.storeA p 0 v **
-          UInt64Array.undef_seg p 1 n |-- UInt64Array.undef_full p n).
-  sep_apply (StoreUInt64AsElement.store_to_undefstore p 0 v).
+  sep_apply_l_atomic (store_uint64_undef_store_uint64 (p + 0 * sizeof(UINT64)) v).
   rewrite <- (UInt64Array.undef_seg_unfold p 0 n) by lia.
-  sep_apply UInt64Array.undef_seg_to_undef_full.
-  replace (p + 0 * sizeof(UINT64)) with p by lia.
-  replace (n - 0) with n by lia.
-  cancel.
+  sep_apply_l_atomic (UInt64Array.undef_seg_to_undef_full p 0 n).
+  rewrite Z.mul_0_l, Z.add_0_r, Z.sub_0_r. cancel.
 Qed.

@@ -14,6 +14,8 @@ open scoped SimpleC.SL.SAC
 
 local instance sll_shape_libSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 def listrep (x : addr) : Assertion :=
   EX l : List Int, sll x l
 

@@ -13,12 +13,12 @@
 
 /* QCP_INSERT_BEGIN:shard09-P033-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P033-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (ISqrtSpec : Z -> Z -> Prop)
       (LuxuryCountUpto : Z -> Z -> Prop)
       (SqrtSearchBounds : Z -> Z -> Z -> Prop)

@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_c_program_spec.
 From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_goal.
 From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_proof_auto.
 Import naive_C_Rules.
@@ -175,13 +176,3 @@ Proof.
   apply _derivable1_andp_intros; apply derivable1s_coq_prop_r; prove_slot_address.
 Qed.
 
-Lemma proof_of_qsort_default_entail_pure_bytes : qsort_default_entail_pure_bytes.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  Exists A (qsort_pure_repr repr) le original rows.
-  apply sepcon_cancel_end.
-  - rewrite qsort_reprs_pure. entailer_with ltac:(lia || int_auto).
-  - apply_sepcon_adjoint. elim_emp.
-    Intros result sorted_rows. Exists result sorted_rows.
-    rewrite qsort_reprs_pure. entailer_with ltac:(lia || int_auto).
-Qed.

@@ -66,7 +66,7 @@ static int one_pair(int a, int b)
     return bp[r] - bp[l] == 0;
 }
 /* QCP_INSERT_BEGIN:P099_1535F_string_distance.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list (list Z) -> Prop)
       (Spec : list (list Z) -> Z -> Prop)
 */

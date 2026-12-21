@@ -7,6 +7,9 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 set_option maxHeartbeats 500000
 set_option maxRecDepth 3000
@@ -25,6 +28,7 @@ theorem proof_of_upd_safety_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_goal.upd_safety_wit_1
   left
   intro total bit_l m bit nvals i v bit_cur i_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full bit total ((@replace_Znth Int) (i_2) (v) (bit_cur)))
   ** ((( &( "bit" ) )) # Ptr |-> (bit))
   ** ((( &( "nvals" ) )) # Int |-> (nvals))
@@ -42,6 +46,7 @@ theorem proof_of_upd_safety_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_goal.upd_safety_wit_3
   left
   intro total bit_l m bit nvals i v bit_cur i_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full bit total bit_cur)
   ** ((( &( "bit" ) )) # Ptr |-> (bit))
   ** ((( &( "nvals" ) )) # Int |-> (nvals))
@@ -157,6 +162,7 @@ theorem proof_of_qry_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_goal.qry_safety_wit_4
   left
   intro total nvals bit_l m bit i i_2 r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full bit total bit_l)
   ** ((( &( "bit" ) )) # Ptr |-> (bit))
   ** ((( &( "i" ) )) # Int |-> (i_2))
@@ -173,6 +179,7 @@ theorem proof_of_qry_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_sha
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_goal.qry_safety_wit_6
   left
   intro total nvals bit_l m bit i i_2 r PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full bit total bit_l)
   ** ((( &( "bit" ) )) # Ptr |-> (bit))
   ** ((( &( "i" ) )) # Int |-> (i_2))

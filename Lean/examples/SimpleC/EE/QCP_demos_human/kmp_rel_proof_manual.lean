@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_human.kmp_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -136,8 +138,6 @@ theorem proof_of_constr_entail_wit_1 : SimpleC.EE.QCP_demos_human.kmp_rel_goal.c
     entailer!
 
 theorem proof_of_constr_entail_wit_2 : SimpleC.EE.QCP_demos_human.kmp_rel_goal.constr_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_human.kmp_rel_goal.constr_entail_wit_2
-  simp only [array_context_eq, char_context_eq, CNotationSig.sizeof_int]
   left
   pre_process
   prop_apply (intArray.full_Zlength vnext (i+1) (replace_Znth i retval (vnext0 ++ [a])))
@@ -462,57 +462,25 @@ theorem proof_of_inner_low_level_spec_entail_bind_spec : SimpleC.EE.QCP_demos_hu
   entailer!
 
 theorem proof_of_constr_which_implies_wit_1 : SimpleC.EE.QCP_demos_human.kmp_rel_goal.constr_which_implies_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.kmp_rel_goal.constr_which_implies_wit_1
-  simp only [array_context_eq, char_context_eq, CNotationSig.sizeof_int]
   left
-  pre_process
-  prop_apply (intArray.full_length (vnext + i *
-    4) (n - i) l0)
-  Intros
-  have hlen : Int.ofNat l0.length = n - i := by assumption
+  intro n l0 i vnext PreH1 state hs
+  have hlen : Int.ofNat l0.length = n - i :=
+    intArray.full_length (vnext + i * sizeof(INT)) (n - i) l0 state hs
   cases l0 with
   | nil => simp at hlen; omega
   | cons z tail =>
-    Exists z tail
-    rel_rw [intArray.full_unfold]
-    have hvalid : naive_C_Rules.derivable1
-        (intArray.storeA (vnext + i * 4) 0 z)
-        (naive_C_Rules.coq_prop
-          ((Int.min_signed <= z ∧ z <= Int.max_signed) ∧
-            isvalidptr_int (vnext + i * 4))) := by
-      intro state h
-      have hv := valid_store_int naive_C_Rules
-        (vnext + i * 4 + 0 * 4) z state h
-      refine ⟨hv.1, ?_⟩
-      rcases hv.2 with ⟨⟨hlo, _, hhi⟩, halign⟩
-      exact ⟨by simpa only [Int.zero_mul, Int.add_zero] using hlo,
-        by change vnext + i * 4 + 3 ≤ 4294967295; change vnext + i * 4 + 0 * 4 + 4 - 1 ≤ 4294967295 at hhi; omega,
-        by simpa only [Int.zero_mul, Int.add_zero, SimpleC.SL.CArch.CArchSig.aligned,
-          Z.modulo, aligned_4, Int.fmod_eq_emod_of_nonneg _ (by decide : (0 : Int) ≤ 4)] using halign⟩
-    prop_apply hvalid
-    Intros_p hstore
-    rcases hstore with ⟨⟨hzmin, hzmax⟩, hptr⟩
-    have hseg : naive_C_Rules.derivable1
-        (intArray.seg (vnext + i * 4) 1 (n - i) tail)
-        (intArray.full (vnext + (i + 1) * 4)
-          (n - (i + 1)) tail) := by
-      have h := intArray.seg_to_full
-        (vnext + i * 4) 1 (n - i) tail
-      have hsize : intArray.elementStore.sizeA = 4 := rfl
-      have haddr : vnext + i * 4 + 1 * 4 =
-          vnext + (i + 1) * 4 := by
-        rw [Int.add_mul]
-        omega
-      have hcount : n - i - 1 =
-          n - (i + 1) := by omega
-      rw [hsize, haddr, hcount] at h
-      exact h
-    sep_apply hseg
-    entailer!
-    intro state hbytes
-    simpa only [Int.zero_mul, Int.add_zero] using hbytes
-    all_goals
-      rename_i hraw
-      simpa only [Int.zero_mul, Int.add_zero] using hraw
+    refine ⟨z, tail, rfl, ?_⟩
+    have hstep :
+        intArray.full (vnext + i * sizeof(INT)) (n - i) (z :: tail) |--
+        ((vnext + i * sizeof(INT)) # INT |-> z) **
+        intArray.full (vnext + i * sizeof(INT) + 1 * sizeof(INT)) (n - i - 1) tail := by
+      rel_rw [intArray.full_unfold]
+      sep_apply (intArray.seg_to_full (vnext + i * sizeof(INT)) 1 (n - i) tail)
+      change intArray.full (vnext + i * sizeof(INT) + 1 * sizeof(INT)) (n - i - 1) tail **
+        ((vnext + i * sizeof(INT)) # INT |-> z) |-- _
+      cancel
+    rw [show vnext + (i + 1) * sizeof(INT) = vnext + i * sizeof(INT) + 1 * sizeof(INT) by omega,
+        show n - (i + 1) = n - i - 1 by omega]
+    exact hstep state hs
 
 end SimpleC.EE.QCP_demos_human.kmp_rel_proof_manual

@@ -1,5 +1,9 @@
 import SimpleC.SL.Assertion
 import SimpleC.SL.ConAssertion
+import SimpleC.SL.ArrayByteBridge
+import SimpleC.SL.ArrayInitializedByteBridge
+import SimpleC.SL.ScalarByteBridge
+import SimpleC.SL.ArrayUndefByteBridge
 import SimpleC.SL.Array2Lib
 import SimpleC.SL.Array3Lib
 import SimpleC.SL.MapLib
@@ -105,36 +109,52 @@ abbrev front_end_type_value (_self : AggregateRules) :=
 open SimpleC.SL.CArch
 open SimpleC.SL.StoreAux
 
--- Coq's `Include CNotationSig self.Arch` exposes these declarations directly.
-noncomputable abbrev sizeof_front_end_type (self : AggregateRules) :=
-  CNotation.CNotationSig.sizeof_front_end_type self.Arch
-abbrev sizeof_int (self : AggregateRules) := CNotation.CNotationSig.sizeof_int self.Arch
-abbrev sizeof_char (self : AggregateRules) := CNotation.CNotationSig.sizeof_char self.Arch
-abbrev sizeof_bool (self : AggregateRules) := CNotation.CNotationSig.sizeof_bool self.Arch
-abbrev sizeof_int64 (self : AggregateRules) := CNotation.CNotationSig.sizeof_int64 self.Arch
-abbrev sizeof_short (self : AggregateRules) := CNotation.CNotationSig.sizeof_short self.Arch
-abbrev sizeof_uint (self : AggregateRules) := CNotation.CNotationSig.sizeof_uint self.Arch
-abbrev sizeof_uchar (self : AggregateRules) := CNotation.CNotationSig.sizeof_uchar self.Arch
-abbrev sizeof_uint64 (self : AggregateRules) := CNotation.CNotationSig.sizeof_uint64 self.Arch
-abbrev sizeof_int128 (self : AggregateRules) := CNotation.CNotationSig.sizeof_int128 self.Arch
-abbrev sizeof_uint128 (self : AggregateRules) := CNotation.CNotationSig.sizeof_uint128 self.Arch
-abbrev sizeof_ushort (self : AggregateRules) := CNotation.CNotationSig.sizeof_ushort self.Arch
-abbrev sizeof_float (self : AggregateRules) := CNotation.CNotationSig.sizeof_float self.Arch
-abbrev sizeof_double (self : AggregateRules) := CNotation.CNotationSig.sizeof_double self.Arch
-abbrev sizeof_long_double (self : AggregateRules) :=
-  CNotation.CNotationSig.sizeof_long_double self.Arch
-abbrev sizeof_ptr (self : AggregateRules) := CNotation.CNotationSig.sizeof_ptr self.Arch
-abbrev eval_addr (self : AggregateRules) := CNotation.CNotationSig.eval_addr self.Arch
-abbrev addr_of_array_subst (self : AggregateRules) :=
-  CNotation.CNotationSig.addr_of_array_subst self.Arch
-abbrev addr_of_array_subst' (self : AggregateRules) :=
-  CNotation.CNotationSig.addr_of_array_subst' self.Arch
-abbrev const_array_pi (self : AggregateRules) :=
-  CNotation.CNotationSig.const_array_pi self.Arch
-abbrev const_array_pi' (self : AggregateRules) :=
-  CNotation.CNotationSig.const_array_pi' self.Arch
-abbrev addr_of_arrow_field (self : AggregateRules) :=
-  CNotation.CNotationSig.addr_of_arrow_field self.Arch
+-- Qualifying a layout operation with R must select R.Arch, not the ambient default.
+abbrev sizeof_bool (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_bool env ⟨self.Arch⟩
+abbrev sizeof_front_end_type (self : AggregateRules) [env : CNotation.CEnv]
+    (ty : CNotation.front_end_type) :=
+  @CNotation.sizeof_front_end_type env ⟨self.Arch⟩ ty
+abbrev sizeof_int (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_int env ⟨self.Arch⟩
+abbrev sizeof_char (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_char env ⟨self.Arch⟩
+abbrev sizeof_int64 (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_int64 env ⟨self.Arch⟩
+abbrev sizeof_short (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_short env ⟨self.Arch⟩
+abbrev sizeof_uint (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_uint env ⟨self.Arch⟩
+abbrev sizeof_uchar (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_uchar env ⟨self.Arch⟩
+abbrev sizeof_uint64 (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_uint64 env ⟨self.Arch⟩
+abbrev sizeof_int128 (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_int128 env ⟨self.Arch⟩
+abbrev sizeof_uint128 (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_uint128 env ⟨self.Arch⟩
+abbrev sizeof_ushort (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_ushort env ⟨self.Arch⟩
+abbrev sizeof_float (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_float env ⟨self.Arch⟩
+abbrev sizeof_double (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_double env ⟨self.Arch⟩
+abbrev sizeof_long_double (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_long_double env ⟨self.Arch⟩
+abbrev sizeof_ptr (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.sizeof_ptr env ⟨self.Arch⟩
+abbrev eval_addr (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.eval_addr env ⟨self.Arch⟩
+abbrev addr_of_array_subst (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.addr_of_array_subst env ⟨self.Arch⟩
+abbrev addr_of_array_subst' (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.addr_of_array_subst' env ⟨self.Arch⟩
+abbrev const_array_pi (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.const_array_pi env ⟨self.Arch⟩
+abbrev const_array_pi' (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.const_array_pi' env ⟨self.Arch⟩
+abbrev addr_of_arrow_field (self : AggregateRules) [env : CNotation.CEnv] :=
+  @CNotation.addr_of_arrow_field env ⟨self.Arch⟩
 
 -- Direct declarations from `DerivedPredSig` that are not covered by the
 -- architecture-sensitive store compatibility aliases below.
@@ -153,11 +173,8 @@ abbrev vec4 (_self : AggregateRules) := DerivedPredSig.vec4
 abbrev vec8 (_self : AggregateRules) := DerivedPredSig.vec8
 abbrev ptr_size_pos (self : AggregateRules) := DerivedPredSig.ptr_size_pos self.Arch
 abbrev ptr_align_pos (self : AggregateRules) := DerivedPredSig.ptr_align_pos self.Arch
-abbrev ptr_align_power_two (self : AggregateRules) := DerivedPredSig.ptr_align_power_two self.Arch
-abbrev addr_max_unsigned_nonneg (self : AggregateRules) := DerivedPredSig.addr_max_unsigned_nonneg self.Arch
-abbrev addr_max_unsigned_fits_ptr (self : AggregateRules) := DerivedPredSig.addr_max_unsigned_fits_ptr self.Arch
-abbrev valid_ptr_value_range (self : AggregateRules) := DerivedPredSig.valid_ptr_value_range self.Arch
-abbrev aligned_weaken (self : AggregateRules) := DerivedPredSig.aligned_weaken self.Arch
+abbrev ptr_aligned_aligned_4 (self : AggregateRules) :=
+  DerivedPredSig.ptr_aligned_aligned_4 self.Arch
 abbrev merge_n_bytes_self (self : AggregateRules) :=
   DerivedPredSig.merge_n_bytes_self self.Endian
 abbrev merge_byte_equiv_merge_n_bytes (self : AggregateRules) :=
@@ -237,6 +254,12 @@ export SimpleC.SL.CommonAssertion.DerivedPredSig (
   Invalid_store
   Invalid_undef_store
   dup_data_at_error
+  indexed_seg
+  indexed_missing_i
+  indexed_full
+  indexed_undef_seg
+  indexed_undef_missing_i
+  indexed_undef_full
   store_array_rec
   store_array_missing_i_rec
   store_array
@@ -251,8 +274,6 @@ export SimpleC.SL.CommonAssertion.DerivedPredSig (
   typed_poly_store
   poly_store
   poly_undef_store
-  struct_padding
-  union_padding
   coq_prop_andp_left
   coq_prop_andp_right
   coq_prop_imply
@@ -514,8 +535,6 @@ abbrev store_uchar_undef_store_uchar (self : AggregateRules) :=
   StoreLibSig.store_uchar_undef_store_uchar (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_bool_undef_store_bool (self : AggregateRules) :=
   StoreLibSig.store_bool_undef_store_bool (Arch := self.Arch) self
-abbrev valid_store_bool (self : AggregateRules) :=
-  StoreLibSig.valid_store_bool (Arch := self.Arch) self
 abbrev store_ushort_range (self : AggregateRules) :=
   StoreLibSig.store_ushort_range (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_ushort_undef_store_ushort (self : AggregateRules) :=
@@ -592,6 +611,8 @@ abbrev undef_store_uint_undef_store_char (self : AggregateRules) :=
   StoreLibSig.undef_store_uint_undef_store_char (Arch := self.Arch) self
 abbrev undef_store_int_undef_store_char (self : AggregateRules) :=
   StoreLibSig.undef_store_int_undef_store_char (Arch := self.Arch) self
+abbrev valid_store_bool (self : AggregateRules) :=
+  StoreLibSig.valid_store_bool (Arch := self.Arch) self
 abbrev valid_store_char (self : AggregateRules) :=
   StoreLibSig.valid_store_char (Arch := self.Arch) (Endian := self.Endian) self
 abbrev valid_store_uchar (self : AggregateRules) :=
@@ -649,8 +670,12 @@ abbrev valid_store_ptr (self : AggregateRules) :=
   StoreLibSig.valid_store_ptr (Arch := self.Arch) (Endian := self.Endian) self
 abbrev valid_undef_store_ptr (self : AggregateRules) :=
   StoreLibSig.valid_undef_store_ptr (Arch := self.Arch) self
+abbrev undef_store_bool_align (self : AggregateRules) :=
+  StoreLibSig.undef_store_bool_align (Arch := self.Arch) self
 abbrev undef_store_char_align (self : AggregateRules) :=
   StoreLibSig.undef_store_char_align (Arch := self.Arch) self
+abbrev store_bool_align (self : AggregateRules) :=
+  StoreLibSig.store_bool_align (Arch := self.Arch) self
 abbrev store_char_align (self : AggregateRules) :=
   StoreLibSig.store_char_align (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_byte_align1 (self : AggregateRules) :=
@@ -659,10 +684,6 @@ abbrev undef_store_uchar_align (self : AggregateRules) :=
   StoreLibSig.undef_store_uchar_align (Arch := self.Arch) self
 abbrev store_uchar_align (self : AggregateRules) :=
   StoreLibSig.store_uchar_align (Arch := self.Arch) (Endian := self.Endian) self
-abbrev undef_store_bool_align (self : AggregateRules) :=
-  StoreLibSig.undef_store_bool_align (Arch := self.Arch) self
-abbrev store_bool_align (self : AggregateRules) :=
-  StoreLibSig.store_bool_align (Arch := self.Arch) self
 abbrev undef_store_int_align4 (self : AggregateRules) :=
   StoreLibSig.undef_store_int_align4 (Arch := self.Arch) self
 abbrev store_int_align4 (self : AggregateRules) :=
@@ -738,6 +759,11 @@ abbrev store_align_valid (self : AggregateRules) :=
   StoreLibSig.store_align_valid (Arch := self.Arch) self
 abbrev store_align_merge (self : AggregateRules) :=
   StoreLibSig.store_align_merge (Arch := self.Arch) self
+noncomputable abbrev store_align_chunks (self : AggregateRules) :=
+  StoreLibSig.store_align_chunks (Arch := self.Arch) self
+abbrev store_align_chunks_size := StoreLibSig.store_align_chunks_size
+abbrev store_align_chunks_merge (self : AggregateRules) :=
+  StoreLibSig.store_align_chunks_merge (Arch := self.Arch) self
 abbrev undef_store_short_align (self : AggregateRules) :=
   StoreLibSig.undef_store_short_align (Arch := self.Arch) self
 abbrev store_short_align (self : AggregateRules) :=
@@ -748,6 +774,9 @@ abbrev store_ushort_align (self : AggregateRules) :=
   StoreLibSig.store_ushort_align (Arch := self.Arch) (Endian := self.Endian) self
 abbrev store_align_n_valid (self : AggregateRules) :=
   StoreLibSig.store_align_n_valid (Arch := self.Arch) self
+
+abbrev store_align_n_range (self : AggregateRules) :=
+  StoreLibSig.store_align_n_range (Arch := self.Arch) self
 abbrev store_align4_to_store_align (self : AggregateRules) :=
   StoreLibSig.store_align4_to_store_align (Arch := self.Arch) self
 abbrev store_ptr_store_uint (self : AggregateRules) :=
@@ -804,8 +833,8 @@ abbrev ptrArray2LibSig (self : AggregateRules) :
     self.storeLibSig self.arrayLibSig
 
 -- Module-type and functor-result entry points flattened by the source Includes.
-abbrev ELEMENT_STORE (self : AggregateRules) :=
-  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ELEMENT_STORE
+abbrev ELEMENT_CELL (self : AggregateRules) :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ELEMENT_CELL
     self.Arch self.Endian self self.derivedPredSig self.storeLibSig
 abbrev ArrayLib (self : AggregateRules) :=
   SimpleC.SL.ArrayLib.ArrayLibSig.ArrayFacade
@@ -852,6 +881,34 @@ abbrev store_array_missing_i_merge_to_rec (self : AggregateRules) :=
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.store_array_missing_i_merge_to_rec self
 abbrev store_array_missing_i_merge_to_array (self : AggregateRules) :=
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.store_array_missing_i_merge_to_array self
+abbrev indexed_missing_i_merge_to_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_missing_i_merge_to_full self
+abbrev indexed_seg_empty (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_empty self (A := A)
+abbrev indexed_seg_unfold (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_unfold self (A := A)
+abbrev indexed_seg_empty_intro (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_empty_intro self (A := A)
+abbrev indexed_seg_merge (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_merge self (A := A)
+abbrev indexed_seg_append (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_append self (A := A)
+abbrev indexed_seg_reindex (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_reindex self (A := A)
+abbrev indexed_seg_decompose (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_decompose self (A := A)
+abbrev indexed_seg_compose (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_compose self (A := A)
+abbrev indexed_seg_split (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_seg_split self (A := A)
+abbrev indexed_undef_seg_empty (self : AggregateRules) :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_undef_seg_empty self
+abbrev indexed_undef_seg_unfold (self : AggregateRules) :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_undef_seg_unfold self
+abbrev indexed_undef_full_unfold (self : AggregateRules) :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_undef_full_unfold self
+abbrev indexed_undef_seg_reindex (self : AggregateRules) :=
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.indexed_undef_seg_reindex self
 abbrev repeat_Z (_self : AggregateRules) {A : Type u} :=
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.repeat_Z (A := A)
 abbrev repeat_Z_tail (_self : AggregateRules) {A : Type u} :=
@@ -927,9 +984,154 @@ abbrev aligned_8_aligned_4 (_self : AggregateRules) :=
 abbrev dup_data_at_error_prop (_self : AggregateRules) : Prop :=
   SimpleC.SL.CommonAssertion.DerivedPredSig.dup_data_at_error_prop
 
-noncomputable abbrev StoreBoolAsElement (self : AggregateRules) :=
-  SimpleC.SL.ArrayLib.StoreBoolAsElement
+noncomputable abbrev union_uchar_chunks (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_uchar_chunks
     self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_chunks_size (_self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_uchar_chunks_size
+abbrev union_uchar_chunks_size_nonnegative (_self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_uchar_chunks_size_nonnegative
+abbrev union_uchar_chunks_to_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_uchar_chunks_to_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_chunks (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_uchar_full_to_chunks
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_aligned_weaken (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_aligned_weaken self.Arch
+abbrev union_aligned_add_stride (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_aligned_add_stride self.Arch
+abbrev union_undef_char_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_undef_char_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_char (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_uchar_full_to_undef_char
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_uchar_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_undef_uchar_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_uchar (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_uchar_full_to_undef_uchar
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_bool_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_undef_bool_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_bool (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.union_uchar_full_to_undef_bool
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+
+abbrev union_bytes_to_indexed_uchar (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_bytes_to_indexed_uchar
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_indexed_uchar_to_bytes (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_indexed_uchar_to_bytes
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_integer_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_integer_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_integer (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_integer
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+
+abbrev union_undef_short_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_short_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_short (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_short
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_ushort_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_ushort_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_ushort (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_ushort
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_int_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_int_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_int (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_int
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_uint_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_uint_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_uint (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_uint
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_int64_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_int64_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_int64 (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_int64
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_uint64_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_uint64_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_uint64 (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_uint64
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_int128_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_int128_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_int128 (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_int128
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_uint128_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_uint128_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_uint128 (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_uint128
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_ptr_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_ptr_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_ptr (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_ptr
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev uchar_indexed_seg_bytes (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.uchar_indexed_seg_bytes
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev uchar_full_bytes (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.uchar_full_bytes
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev uchar_full_to_store_integer (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.uchar_full_to_store_integer
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev uchar_full_to_store_uinteger (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.uchar_full_to_store_uinteger
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev store_integer (self : AggregateRules) :=
+  DerivedPredSig.store_integer self.Arch self.Endian self
+abbrev store_uinteger (self : AggregateRules) :=
+  DerivedPredSig.store_uinteger self.Arch self.Endian self
+abbrev store_int_integer (self : AggregateRules) :=
+  DerivedPredSig.store_int_integer self.Arch self.Endian self
+abbrev store_int64_integer (self : AggregateRules) :=
+  DerivedPredSig.store_int64_integer self.Arch self.Endian self
+abbrev undef_store_integer (self : AggregateRules) :=
+  DerivedPredSig.undef_store_integer self.Arch self
+abbrev valid_signed_value (_self : AggregateRules) := DerivedPredSig.valid_signed_value
+abbrev valid_unsigned_value (_self : AggregateRules) := DerivedPredSig.valid_unsigned_value
+abbrev union_undef_float_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_float_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_float (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_float
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_double_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_double_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_double (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_double
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_undef_long_double_to_uchar_full (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_undef_long_double_to_uchar_full
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev union_uchar_full_to_undef_long_double (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.ArrayLibSig.union_uchar_full_to_undef_long_double
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+
+noncomputable abbrev StoreBoolAsElement (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreBoolAsElement self.Arch self.Endian self self.derivedPredSig self.storeLibSig
 noncomputable abbrev StoreCharAsElement (self : AggregateRules) :=
   SimpleC.SL.ArrayLib.StoreCharAsElement self.Arch self.Endian self self.derivedPredSig self.storeLibSig
 noncomputable abbrev StoreUCharAsElement (self : AggregateRules) :=
@@ -973,9 +1175,63 @@ noncomputable abbrev StoreFiniteLongDoubleAsElement (self : AggregateRules) :=
 noncomputable abbrev StorePtrAsElement (self : AggregateRules) :=
   SimpleC.SL.ArrayLib.StorePtrAsElement self.Arch self.Endian self self.derivedPredSig self.storeLibSig
 
-noncomputable abbrev BoolArray (self : AggregateRules) :=
-  SimpleC.SL.ArrayLib.BoolArray
+abbrev StoreBoolAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreBoolAsElement_sizeA_eq
     self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreCharAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreCharAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreUCharAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreUCharAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreShortAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreShortAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreUShortAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreUShortAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreIntAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreIntAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreUIntAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreUIntAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreInt64AsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreInt64AsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreUInt64AsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreUInt64AsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreInt128AsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreInt128AsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreUInt128AsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreUInt128AsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StorePtrAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StorePtrAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreFloatAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreFloatAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreDoubleAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreDoubleAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreLongDoubleAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreLongDoubleAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreFiniteFloatAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreFiniteFloatAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreFiniteDoubleAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreFiniteDoubleAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+abbrev StoreFiniteLongDoubleAsElement_sizeA_eq (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.StoreFiniteLongDoubleAsElement_sizeA_eq
+    self.Arch self.Endian self self.derivedPredSig self.storeLibSig
+
+noncomputable abbrev BoolArray (self : AggregateRules) :=
+  SimpleC.SL.ArrayLib.BoolArray self.Arch self.Endian self self.derivedPredSig self.storeLibSig
 noncomputable abbrev CharArray (self : AggregateRules) :=
   SimpleC.SL.ArrayLib.CharArray self.Arch self.Endian self self.derivedPredSig self.storeLibSig
 noncomputable abbrev UCharArray (self : AggregateRules) :=
@@ -1217,6 +1473,18 @@ abbrev Invalid_store (self : AggregateRules) {A : Type} :=
   SimpleC.SL.CommonAssertion.DerivedPredSig.Invalid_store (A := A) self
 abbrev Invalid_undef_store (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.Invalid_undef_store self
 abbrev dup_data_at_error (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.dup_data_at_error self
+abbrev indexed_seg (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.CommonAssertion.DerivedPredSig.indexed_seg (A := A) self
+abbrev indexed_missing_i (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.CommonAssertion.DerivedPredSig.indexed_missing_i (A := A) self
+abbrev indexed_full (self : AggregateRules) {A : Type} :=
+  SimpleC.SL.CommonAssertion.DerivedPredSig.indexed_full (A := A) self
+abbrev indexed_undef_seg (self : AggregateRules) :=
+  SimpleC.SL.CommonAssertion.DerivedPredSig.indexed_undef_seg self
+abbrev indexed_undef_missing_i (self : AggregateRules) :=
+  SimpleC.SL.CommonAssertion.DerivedPredSig.indexed_undef_missing_i self
+abbrev indexed_undef_full (self : AggregateRules) :=
+  SimpleC.SL.CommonAssertion.DerivedPredSig.indexed_undef_full self
 abbrev store_array_rec (self : AggregateRules) {A : Type} :=
   SimpleC.SL.CommonAssertion.DerivedPredSig.store_array_rec (A := A) self
 abbrev store_array_missing_i_rec (self : AggregateRules) {A : Type} :=
@@ -1226,8 +1494,6 @@ abbrev store_array (self : AggregateRules) {A : Type} :=
 abbrev store_undef_array_rec (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.store_undef_array_rec self
 abbrev store_undef_array_missing_i_rec (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.store_undef_array_missing_i_rec self
 abbrev store_undef_array (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.store_undef_array self
-abbrev struct_padding (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.struct_padding self
-abbrev union_padding (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.union_padding self
 abbrev coq_prop_andp_left (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.coq_prop_andp_left self
 abbrev coq_prop_andp_right (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.coq_prop_andp_right self
 abbrev coq_prop_imply (self : AggregateRules) := SimpleC.SL.CommonAssertion.DerivedPredSig.coq_prop_imply self
@@ -1312,16 +1578,6 @@ abbrev undef_store_byte (self : AggregateRules) :=
   DerivedPredSig.undef_store_byte (CRules := self.toSeparationLogicSig)
 abbrev undef_store_bytes (self : AggregateRules) :=
   DerivedPredSig.undef_store_bytes (CRules := self.toSeparationLogicSig)
-abbrev valid_signed_value (self : AggregateRules) :=
-  DerivedPredSig.valid_signed_value
-abbrev valid_unsigned_value (self : AggregateRules) :=
-  DerivedPredSig.valid_unsigned_value
-abbrev store_integer (self : AggregateRules) :=
-  DerivedPredSig.store_integer (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
-abbrev store_uinteger (self : AggregateRules) :=
-  DerivedPredSig.store_uinteger (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
-abbrev undef_store_integer (self : AggregateRules) :=
-  DerivedPredSig.undef_store_integer (Arch := self.Arch) (CRules := self.toSeparationLogicSig)
 abbrev store_bytes_eqm (self : AggregateRules) :=
   StoreLibSig.store_bytes_eqm (CRules := self.toSeparationLogicSig)
 abbrev store_bytes_append (self : AggregateRules) :=
@@ -1450,8 +1706,6 @@ abbrev store_int_footprint (self : AggregateRules) :=
   StoreLibSig.store_int_footprint (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
 abbrev store_uint_footprint (self : AggregateRules) :=
   StoreLibSig.store_uint_footprint (Arch := self.Arch) (Endian := self.Endian) (CRules := self.toSeparationLogicSig)
-abbrev store_align_n_range (self : AggregateRules) :=
-  StoreLibSig.store_align_n_range (Arch := self.Arch) (CRules := self.toSeparationLogicSig)
 
 end AggregateRules
 

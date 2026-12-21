@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.bst_fp_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -33,6 +35,7 @@ theorem bst_fp_strategy1_correctness : SimpleC.EE.QCP_demos_LLM.generated.bst_fp
   all_goals (eExists; eExists; entailer!)
 
 theorem bst_fp_strategy2_correctness : SimpleC.EE.QCP_demos_LLM.generated.bst_fp_strategy_goal.bst_fp_strategy2 := by
+  letI : CEnv := bst_fp_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.bst_fp_strategy_goal.bst_fp_strategy2
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)

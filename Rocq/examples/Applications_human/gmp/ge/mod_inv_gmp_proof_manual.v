@@ -10,13 +10,13 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.ge Require Import mod_inv_gmp_c_program.
 
 Lemma proof_of_mpz_odd_positive_entail_wit_1_split_goal_spatial :
   mpz_odd_positive_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  sep_apply (store_Z_to_store_Z_read0_nonzero x z); try lia.
-  cancel.
+  apply store_Z_to_store_Z_read0_nonzero. lia.
 Qed.
 
 Lemma proof_of_mpz_odd_positive_entail_wit_1 :

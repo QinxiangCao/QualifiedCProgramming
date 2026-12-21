@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P080_1204E_natasha_sasha_and_prefix_sums_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P080_1204E_natasha_sasha_and_prefix_sums_c_program.
+#[local] Existing Instance P080_1204E_natasha_sasha_and_prefix_sums_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P080_1204E_natasha_sasha_and_prefix_sums_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_lib.
@@ -872,10 +874,10 @@ Proof.
   assert (Hi : i = N+1) by (clear - PreH4 PreH11; lia). rewrite Hi in *.
   Exists fl (retval :: nil).
   split_pure_spatial.
-  - unfold Int64Array.full, store_array.
-    fold (Int64Array.seg fac 0 (N+1) fl).
+  - sep_apply_l_atomic (Int64Array.seg_to_full fac 0 (N+1) fl).
+    rewrite Z.mul_0_l, Z.add_0_r, Z.sub_0_r.
     sep_apply_l_atomic (Int64Array.seg_single ifac N retval).
-    cancel (Int64Array.seg fac 0 (N+1) fl).
+    cancel (Int64Array.full fac (N+1) fl).
     cancel (Int64Array.undef_seg ifac 0 N).
     cancel (Int64Array.seg ifac N (N+1) (retval :: nil)).
   - split_pures; dump_pre_spatial; try assumption; try solve [match goal with |- _ <= _ => clear PreH1; lia | |- _ = _ => clear PreH1; lia end].
@@ -928,7 +930,9 @@ LLM_pre_process ltac:(idtac).
 subst i.
 Exists fl il (repeat_Z 0 ((n+1)*(m+1))) (repeat_Z 0 ((n+1)*(m+1))).
 split_pure_spatial.
-- unfold Int64Array.full, Int64Array.seg, store_array. cancel.
+- sep_apply_l_atomic (Int64Array.seg_to_full ifac 0 (N+1) il).
+  rewrite Z.mul_0_l, Z.add_0_r, Z.sub_0_r.
+  cancel.
 - split_pures; dump_pre_spatial; try lia; try assumption.
   all: try (unfold repeat_Z; rewrite Zlength_correct, repeat_length, Z2Nat.id by nia; reflexivity).
   all: intros j Hj.

@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_state_search_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
@@ -194,13 +195,13 @@ Proof.
   assert (Hstats_root_len :
       Zlength (replace_Znth 4 conflicts_now (ms_stats Mconf)) = 11).
   { rewrite Zlength_replace_Znth; exact Hstats_base_len. }
-  set (stats_ptr := &(s # "solver_t" ->ₛ "stats")).
+  set (stats_ptr := &(s # struct "solver_t" ->ₛ "stats")).
   assert (Hconflicts_addr :
-      &(s # "solver_t" ->ₛ "stats" .ₛ "conflicts") =
-      &(stats_ptr # "stats_t" ->ₛ "conflicts"))
+      &(s # struct "solver_t" ->ₛ "stats" .ₛ "conflicts") =
+      &(stats_ptr # struct "stats_t" ->ₛ "conflicts"))
     by (unfold stats_ptr; csimpl; reflexivity).
   assert (Hstats_refold :
-      (&(stats_ptr # "stats_t" ->ₛ "conflicts") # UInt64
+      (&(stats_ptr # struct "stats_t" ->ₛ "conflicts") # UInt64
           |-> conflicts_now) **
       stats_without_conflicts_rep stats_ptr (ms_stats Mconf)
       |-- stats_rep stats_ptr
@@ -217,7 +218,7 @@ Proof.
   unfold Mrootconf.
   rewrite scalars_rep_cla_inc_stats_eq, vecs_rep_cla_inc_stats_eq, fp_rep_cla_inc_stats_eq.
   unfold msolver_with_cla_inc_stats.
-  cbn.
+  cbn -[eval_addr_expr].
   Exists act asg opos rsn trl tgs.
   rewrite Hconflicts_addr.
   fold stats_ptr.
@@ -323,13 +324,15 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_simplify_safety_wit_22 : solver_simplify_safety_wit_22.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_simplify_safety_wit_19 : solver_simplify_safety_wit_19.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold solver_simplify_outer_loop.
   Intros Mnext.
   LLM_pre_process ltac:(lia).
 Qed.
+*)
 
 
 Lemma proof_of_solver_simplify_which_implies_wit_5 : solver_simplify_which_implies_wit_5.
@@ -1026,4 +1029,21 @@ Qed.
 Lemma proof_of_solver_search_entail_wit_6_split_goal_5 : solver_search_entail_wit_6_split_goal_5.
 Proof.
   (LLM_pre_process ltac:(lia || int_auto)); msat_search_model_copy_entry H_model_ready n F A_arr A_inst Mselected.
+Qed.
+
+Lemma proof_of_solver_simplify_safety_wit_20 : solver_simplify_safety_wit_20.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (Vecp.rep_ptr_bounds cs cls words_next).
+  Intros_p Hvec.
+  unfold solver_simplify_compaction_step, solver_simplify_db_compaction_inv in PreH7.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_simplify_safety_wit_22 : solver_simplify_safety_wit_22.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold solver_simplify_outer_loop.
+  Intros Mnext.
+  split_pures; dump_pre_spatial; lia.
 Qed.

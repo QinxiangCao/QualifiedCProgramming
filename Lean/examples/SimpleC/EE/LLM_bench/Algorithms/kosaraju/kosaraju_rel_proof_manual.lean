@@ -1,8 +1,7 @@
 import SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal
 import SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_proof_auto
 
-import SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_proof_manual
-import SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs2_proof_manual
+import SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_proof_lib
 import SimpleC.EE.LLM_bench.Algorithms.kosaraju.transpose_final
 import SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_schedule_step
 import SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_phase2_initial
@@ -12,6 +11,8 @@ set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 
 open AUXLib SumLib Kosaraju SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
@@ -27,6 +28,7 @@ theorem proof_of_transpose_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.kosara
   unfold SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.transpose_safety_wit_6
   left
   intro g fadj_col_l fadj_row_l radj_col_l pos_l n fadj_col fadj_row radj_col radj_row pos rr_m m j v PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full radj_row (n + 1) rr_m)
   ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "j" ) )) # Int |-> (j))
@@ -1577,6 +1579,7 @@ theorem proof_of_kosaraju_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Algori
   unfold SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_partial_solve_wit_2_pure
   left
   intro g fadj_col_l fadj_row_l sid_l n fadj_col fadj_row sid PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "radj_col" ) )) # Ptr |->_)
   ** (naive_C_Rules.IntArray.full fadj_row (n + 1) fadj_row_l)
   ** ((( &( "m" ) )) # Int |-> ((Znth n fadj_row_l (0 : Int))))
@@ -1597,6 +1600,7 @@ theorem proof_of_kosaraju_partial_solve_wit_10_pure : SimpleC.EE.LLM_bench.Algor
   unfold SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_partial_solve_wit_10_pure
   left
   intro g fadj_col_l fadj_row_l sid_l n fadj_col fadj_row sid radj_col_l0 radj_row_l0 pos_l0 fin_l0 vis1_zero vis2_zero m timer radj_col radj_row pos vis1 fin vis2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "fadj_col" ) )) # Ptr |-> (fadj_col))
@@ -1641,6 +1645,7 @@ theorem proof_of_kosaraju_partial_solve_wit_12_pure : SimpleC.EE.LLM_bench.Algor
   unfold SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.kosaraju_partial_solve_wit_12_pure
   left
   intro g fadj_col_l fadj_row_l sid_l n fadj_col fadj_row sid fin_l0 vis1_zero vis2_zero vis1_m fin_m radj_col_l radj_row_l pos_l m timer u radj_col radj_row pos vis1 fin vis2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int |-> (m))
   ** ((( &( "fadj_col" ) )) # Ptr |-> (fadj_col))
@@ -1689,21 +1694,5 @@ theorem proof_of_transpose_low_level_spec_entail_high_level_spec : SimpleC.EE.LL
   refine Automation.exp_right_rule (CRules := SacContext.rules) rr ?_
   refine Automation.exp_right_rule (CRules := SacContext.rules) ps ?_
   entailer!
-
-theorem proof_of_dfs2_low_level_spec_entail_bind_spec : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.dfs2_low_level_spec_entail_bind_spec := by
-  exact SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs2_proof_manual.proof_of_dfs2_low_level_spec_entail_bind_spec
-
-theorem proof_of_dfs2_low_level_spec_entail_phase2_spec : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.dfs2_low_level_spec_entail_phase2_spec := by
-  exact SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs2_proof_manual.proof_of_dfs2_low_level_spec_entail_phase2_spec
-
-theorem proof_of_dfs2_low_level_spec_entail_high_level_spec : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.dfs2_low_level_spec_entail_high_level_spec := by
-  exact SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs2_proof_manual.proof_of_dfs2_low_level_spec_entail_high_level_spec
-
-theorem proof_of_dfs1_low_level_spec_entail_bind_spec : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.dfs1_low_level_spec_entail_bind_spec := by
-  exact SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_proof_manual.proof_of_dfs1_low_level_spec_entail_bind_spec
-
-theorem proof_of_dfs1_low_level_spec_entail_high_level_spec : SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_goal.dfs1_low_level_spec_entail_high_level_spec := by
-  exact SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs1_proof_manual.proof_of_dfs1_low_level_spec_entail_high_level_spec
-
 
 end SimpleC.EE.LLM_bench.Algorithms.kosaraju.kosaraju_rel_proof_manual

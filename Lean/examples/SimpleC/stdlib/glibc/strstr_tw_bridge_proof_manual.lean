@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.stdlib.glibc.strstr_tw_bridge_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 example : SimpleC.stdlib.glibc.strstr_tw_bridge_goal.strstr_tw_bridge_entail_wit_1_split_goal_1 := by
   sorry
 

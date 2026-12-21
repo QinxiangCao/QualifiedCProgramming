@@ -1,226 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_div_qr_2_preinv_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module mpn_div_qr_2_preinv.
-Definition optional : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * struct "gmp_div_inverse"], void)%ctype :=
-  fun F =>
-ALL (qp0: Z),
-ALL (np0: Z),
-ALL (nn0: Z),
-ALL (inv0: Z),
-ALL (l_np: (@list Z)),
-ALL (d_orig: Z),
-HoareFun ([ * u32;  * u32; i32;  * struct "gmp_div_inverse"], void)%ctype
-  (fun '((_ as qp), ((_ as np), ((_ as nn), (_ as inv)))) =>
-  (“ (qp0 = qp) ”
-  &&  “ (np0 = np) ”
-  &&  “ (nn0 = nn) ”
-  &&  “ (inv0 = inv) ”
-  &&  “ (nn >= 2) ”
-  &&  “ (nn <= INT_MAX) ”
-  &&  “ (((@Zlength Z) (l_np)) = nn) ”
-  &&  “ (list_within_bound UINT_MOD l_np ) ”
-  &&  (optional_q_undef qp (nn - 1 ) )
-  **  (UIntArray.full np nn l_np )
-  **  (store_div_inverse inv 2 d_orig )))
-  (fun '((_ as qp), ((_ as np), ((_ as nn), (_ as inv)))) (_ : unit) =>
-  (EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z))  (qv: Z)  (rv: Z) ,
-  “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
-  &&  “ (((@Zlength Z) (l_rem)) = 2) ”
-  &&  “ (((@Zlength Z) (l_tail)) = (nn0 - 2 )) ”
-  &&  “ (list_within_bound UINT_MOD l_q ) ”
-  &&  “ (list_within_bound UINT_MOD l_rem ) ”
-  &&  “ (list_within_bound UINT_MOD l_tail ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_q)) = qv) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_rem)) = rv) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_np)) = ((qv * d_orig ) + rv )) ”
-  &&  “ (0 <= rv) ”
-  &&  “ (rv < d_orig) ”
-  &&  (optional_q_full qp0 (nn0 - 1 ) l_q )
-  **  (UIntArray.seg np0 0 2 l_rem )
-  **  (UIntArray.seg np0 2 nn0 l_tail )
-  **  (store_div_inverse inv0 2 d_orig )))
-  F.
-Definition bare : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * struct "gmp_div_inverse"], void)%ctype :=
-  fun F =>
-ALL (qp0: Z),
-ALL (np0: Z),
-ALL (nn0: Z),
-ALL (inv0: Z),
-ALL (l_np: (@list Z)),
-ALL (d_orig: Z),
-HoareFun ([ * u32;  * u32; i32;  * struct "gmp_div_inverse"], void)%ctype
-  (fun '((_ as qp), ((_ as np), ((_ as nn), (_ as inv)))) =>
-(orp
-  (“ (qp0 = qp) ”
-  &&  “ (np0 = np) ”
-  &&  “ (nn0 = nn) ”
-  &&  “ (inv0 = inv) ”
-  &&  “ (nn >= 2) ”
-  &&  “ (nn <= INT_MAX) ”
-  &&  “ (((@Zlength Z) (l_np)) = nn) ”
-  &&  “ (list_within_bound UINT_MOD l_np ) ”
-  &&  “ (qp <> 0) ”
-  &&  (UIntArray.undef_full qp (nn - 1 ) )
-  **  (UIntArray.full np nn l_np )
-  **  (store_div_inverse inv 2 d_orig ))
-  (“ (qp0 = qp) ”
-  &&  “ (np0 = np) ”
-  &&  “ (nn0 = nn) ”
-  &&  “ (inv0 = inv) ”
-  &&  “ (nn >= 2) ”
-  &&  “ (nn <= INT_MAX) ”
-  &&  “ (((@Zlength Z) (l_np)) = nn) ”
-  &&  “ (list_within_bound UINT_MOD l_np ) ”
-  &&  “ (qp = 0) ”
-  &&  (UIntArray.full np nn l_np )
-  **  (store_div_inverse inv 2 d_orig ))))
-  (fun '((_ as qp), ((_ as np), ((_ as nn), (_ as inv)))) (_ : unit) =>
-(orp
-  (EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z))  (qv: Z)  (rv: Z) ,
-  “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
-  &&  “ (((@Zlength Z) (l_rem)) = 2) ”
-  &&  “ (((@Zlength Z) (l_tail)) = (nn0 - 2 )) ”
-  &&  “ (list_within_bound UINT_MOD l_q ) ”
-  &&  “ (list_within_bound UINT_MOD l_rem ) ”
-  &&  “ (list_within_bound UINT_MOD l_tail ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_q)) = qv) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_rem)) = rv) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_np)) = ((qv * d_orig ) + rv )) ”
-  &&  “ (0 <= rv) ”
-  &&  “ (rv < d_orig) ”
-  &&  “ (qp0 = 0) ”
-  &&  (UIntArray.seg np0 0 2 l_rem )
-  **  (UIntArray.seg np0 2 nn0 l_tail )
-  **  (store_div_inverse inv0 2 d_orig ))
-  (EX (l_q_2: (@list Z))  (l_rem_2: (@list Z))  (l_tail_2: (@list Z))  (qv_2: Z)  (rv_2: Z) ,
-  “ (((@Zlength Z) (l_q_2)) = (nn0 - 1 )) ”
-  &&  “ (((@Zlength Z) (l_rem_2)) = 2) ”
-  &&  “ (((@Zlength Z) (l_tail_2)) = (nn0 - 2 )) ”
-  &&  “ (list_within_bound UINT_MOD l_q_2 ) ”
-  &&  “ (list_within_bound UINT_MOD l_rem_2 ) ”
-  &&  “ (list_within_bound UINT_MOD l_tail_2 ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_q_2)) = qv_2) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_rem_2)) = rv_2) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_np)) = ((qv_2 * d_orig ) + rv_2 )) ”
-  &&  “ (0 <= rv_2) ”
-  &&  “ (rv_2 < d_orig) ”
-  &&  “ (qp0 <> 0) ”
-  &&  (UIntArray.full qp0 (nn0 - 1 ) l_q_2 )
-  **  (UIntArray.seg np0 0 2 l_rem_2 )
-  **  (UIntArray.seg np0 2 nn0 l_tail_2 )
-  **  (store_div_inverse inv0 2 d_orig ))))
-  F.
-End mpn_div_qr_2_preinv.
-Module gmp_udiv_qr_3by2.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; u32; u32; u32; u32; u32; u32], void)%ctype :=
-  fun F =>
-HoareFun ([ * u32;  * u32;  * u32; u32; u32; u32; u32; u32; u32], void)%ctype
-  (fun '((_ as q), ((_ as r1), ((_ as r0), ((_ as n2), ((_ as n1), ((_ as n0), ((_ as d1), ((_ as d0), (_ as dinv))))))))) =>
-  (“ (0 <= n2) ”
-  &&  “ (n2 <= UINT_MAX) ”
-  &&  “ (0 <= n1) ”
-  &&  “ (n1 <= UINT_MAX) ”
-  &&  “ (0 <= n0) ”
-  &&  “ (n0 <= UINT_MAX) ”
-  &&  “ (((n2 * UINT_MOD ) + n1 ) < ((d1 * UINT_MOD ) + d0 )) ”
-  &&  “ ((UINT_MOD ÷ 2 ) <= d1) ”
-  &&  “ (d1 <= UINT_MAX) ”
-  &&  “ (0 <= d0) ”
-  &&  “ (d0 <= UINT_MAX) ”
-  &&  “ (0 <= dinv) ”
-  &&  “ (dinv <= UINT_MAX) ”
-  &&  “ (((dinv + UINT_MOD ) * ((UINT_MOD * d1 ) + d0 ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 )) ”
-  &&  “ (((Z.pow (UINT_MOD) (3)) - 1 ) < (((dinv + UINT_MOD ) + 1 ) * ((UINT_MOD * d1 ) + d0 ) )) ”
-  &&  ((q) # UInt  |->_)
-  **  ((r1) # UInt  |->_)
-  **  ((r0) # UInt  |->_)))
-  (fun '((_ as q), ((_ as r1), ((_ as r0), ((_ as n2), ((_ as n1), ((_ as n0), ((_ as d1), ((_ as d0), (_ as dinv))))))))) (_ : unit) =>
-  (EX (qv: Z)  (rv1: Z)  (rv0: Z) ,
-  “ (0 <= qv) ”
-  &&  “ (qv <= UINT_MAX) ”
-  &&  “ (0 <= rv1) ”
-  &&  “ (rv1 <= UINT_MAX) ”
-  &&  “ (0 <= rv0) ”
-  &&  “ (rv0 <= UINT_MAX) ”
-  &&  “ (((rv1 * UINT_MOD ) + rv0 ) < ((d1 * UINT_MOD ) + d0 )) ”
-  &&  “ ((((n2 * (Z.pow (UINT_MOD) (2)) ) + (n1 * UINT_MOD ) ) + n0 ) = (((qv * ((d1 * UINT_MOD ) + d0 ) ) + (rv1 * UINT_MOD ) ) + rv0 )) ”
-  &&  ((q) # UInt  |-> qv)
-  **  ((r1) # UInt  |-> rv1)
-  **  ((r0) # UInt  |-> rv0)))
-  F.
-End gmp_udiv_qr_3by2.
-Module mpn_lshift.
-Definition nonalias : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
-  fun F =>
-ALL (l_up: (@list Z)),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
-  (“ (rp <> up) ”
-  &&  “ (n > 0) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (1 <= cnt) ”
-  &&  “ (cnt < 32) ”
-  &&  “ (((@Zlength Z) (l_up)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_up ) ”
-  &&  (UIntArray.undef_full rp n )
-  **  (UIntArray.full up n l_up )))
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
-  (EX (l_out: (@list Z)) ,
-  “ (((@Zlength Z) (l_out)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_out ) ”
-  &&  “ (((list_to_Z (UINT_MOD) (l_out)) + (retval * (Z.pow (UINT_MOD) (n)) ) ) = ((list_to_Z (UINT_MOD) (l_up)) * (Z.pow (2) (cnt)) )) ”
-  &&  (UIntArray.full rp n l_out )
-  **  (UIntArray.full up n l_up )))
-  F.
-Definition inplace : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
-  fun F =>
-ALL (l_up: (@list Z)),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
-  (“ (rp = up) ”
-  &&  “ (n > 0) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (1 <= cnt) ”
-  &&  “ (cnt < 32) ”
-  &&  “ (((@Zlength Z) (l_up)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_up ) ”
-  &&  (UIntArray.full up n l_up )))
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
-  (EX (l_out: (@list Z)) ,
-  “ (((@Zlength Z) (l_out)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_out ) ”
-  &&  “ (((list_to_Z (UINT_MOD) (l_out)) + (retval * (Z.pow (UINT_MOD) (n)) ) ) = ((list_to_Z (UINT_MOD) (l_up)) * (Z.pow (2) (cnt)) )) ”
-  &&  (UIntArray.full rp n l_out )))
-  F.
-End mpn_lshift.
-End Specs.
-
-Module FnPtrSpec.
-Module mpn_div_qr_2_preinv.
-Definition optional : Assertion :=
-  func_ptr_spec ( &( "mpn_div_qr_2_preinv" ) ) Specs.mpn_div_qr_2_preinv.optional.
-Definition bare : Assertion :=
-  func_ptr_spec ( &( "mpn_div_qr_2_preinv" ) ) Specs.mpn_div_qr_2_preinv.bare.
-End mpn_div_qr_2_preinv.
-Module gmp_udiv_qr_3by2.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_udiv_qr_3by2" ) ) Specs.gmp_udiv_qr_3by2.default.
-End gmp_udiv_qr_3by2.
-Module mpn_lshift.
-Definition nonalias : Assertion :=
-  func_ptr_spec ( &( "mpn_lshift" ) ) Specs.mpn_lshift.nonalias.
-Definition inplace : Assertion :=
-  func_ptr_spec ( &( "mpn_lshift" ) ) Specs.mpn_lshift.inplace.
-End mpn_lshift.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_div_qr_2_preinv_c_program_spec.
+Import mpn_div_qr_2_preinv_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function mpn_div_qr_2_preinv -----*)
 
@@ -232,10 +20,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -255,10 +43,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -279,10 +67,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -302,10 +90,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -326,10 +114,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -350,10 +138,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -373,10 +161,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "qp" ) )) # Ptr  |-> qp0)
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -396,10 +184,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "qp" ) )) # Ptr  |-> qp0)
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -420,10 +208,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -444,10 +232,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -467,10 +255,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -490,10 +278,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -514,10 +302,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -538,10 +326,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -561,10 +349,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "qp" ) )) # Ptr  |-> qp0)
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -584,10 +372,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "qp" ) )) # Ptr  |-> qp0)
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -608,10 +396,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -632,10 +420,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -655,10 +443,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "qp" ) )) # Ptr  |-> qp0)
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -678,10 +466,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "qp" ) )) # Ptr  |-> qp0)
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
   **  ((( &( "shift" ) )) # UInt  |-> shift_orig)
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "d1" ) )) # UInt  |-> d1_orig)
@@ -708,10 +496,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -733,10 +521,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -756,10 +544,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -781,10 +569,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -808,10 +596,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ False ”
 .
@@ -834,10 +622,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ False ”
 .
@@ -858,10 +646,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ False ”
 .
@@ -882,10 +670,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ False ”
 .
@@ -909,10 +697,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
@@ -937,10 +725,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -965,10 +753,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
@@ -993,10 +781,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1018,10 +806,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
@@ -1043,10 +831,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1068,10 +856,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((i - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i - 1 )) ”
@@ -1093,10 +881,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  ((( &( "i" ) )) # Int  |-> i)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1116,10 +904,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1141,10 +929,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1164,10 +952,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1189,10 +977,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1212,10 +1000,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ False ”
 .
@@ -1236,10 +1024,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ False ”
 .
@@ -1258,10 +1046,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ False ”
 .
@@ -1282,10 +1070,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ False ”
 .
@@ -1304,10 +1092,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((32 - shift_orig ) <= 31) ”
   &&  “ (0 <= (32 - shift_orig )) ”
@@ -1327,10 +1115,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 31) ”
   &&  “ (0 <= shift_orig) ”
@@ -1350,10 +1138,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (32 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 32) ”
@@ -1375,10 +1163,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((32 - shift_orig ) <= 31) ”
   &&  “ (0 <= (32 - shift_orig )) ”
@@ -1400,10 +1188,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 31) ”
   &&  “ (0 <= shift_orig) ”
@@ -1425,10 +1213,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (32 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 32) ”
@@ -1448,10 +1236,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> (Z.lor (Z.shiftr r0 shift_orig) (unsigned_last_nbits ((Z.shiftl r1 (32 - shift_orig ))) (32))))
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 31) ”
   &&  “ (0 <= shift_orig) ”
@@ -1473,10 +1261,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 31) ”
   &&  “ (0 <= shift_orig) ”
@@ -1496,10 +1284,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> (Z.shiftr r1 shift_orig))
   **  ((( &( "r0" ) )) # UInt  |-> (Z.lor (Z.shiftr r0 shift_orig) (unsigned_last_nbits ((Z.shiftl r1 (32 - shift_orig ))) (32))))
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1521,10 +1309,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1544,10 +1332,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1569,10 +1357,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1592,10 +1380,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "r1" ) )) # UInt  |-> (Z.shiftr r1 shift_orig))
   **  ((( &( "r0" ) )) # UInt  |-> (Z.lor (Z.shiftr r0 shift_orig) (unsigned_last_nbits ((Z.shiftl r1 (32 - shift_orig ))) (32))))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1616,10 +1404,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> (Z.shiftr r1 shift_orig))
   **  ((( &( "r0" ) )) # UInt  |-> (Z.lor (Z.shiftr r0 shift_orig) (unsigned_last_nbits ((Z.shiftl r1 (32 - shift_orig ))) (32))))
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1639,10 +1427,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1663,10 +1451,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -1707,10 +1495,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (qp: Z
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (qp: Z) (np: Z) (nn: Z) (inv: Z)  (PreH1 : (qp0 = qp)) (PreH2 : (np0 = np)) (PreH3 : (nn0 = nn)) (PreH4 : (inv0 = inv)) (PreH5 : (nn >= 2)) (PreH6 : (nn <= INT_MAX)) (PreH7 : (((@Zlength Z) (l_np)) = nn)) (PreH8 : (list_within_bound UINT_MOD l_np )) (PreH9 : (qp <> 0)),
@@ -1742,10 +1530,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (qp: Z
   &&  “ (qp0 <> 0) ”
   &&  (UIntArray.undef_full qp0 (nn0 - 1 ) )
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ).
 
 Definition mpn_div_qr_2_preinv_entail_wit_1_2 :=
@@ -1781,10 +1569,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (qp: Z
   **  ((( &( "np" ) )) # Ptr  |-> np0)
   **  ((( &( "inv" ) )) # Ptr  |-> inv0)
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (qp: Z) (np: Z) (nn: Z) (inv: Z)  (PreH1 : (qp0 = qp)) (PreH2 : (np0 = np)) (PreH3 : (nn0 = nn)) (PreH4 : (inv0 = inv)) (PreH5 : (nn >= 2)) (PreH6 : (nn <= INT_MAX)) (PreH7 : (((@Zlength Z) (l_np)) = nn)) (PreH8 : (list_within_bound UINT_MOD l_np )) (PreH9 : (qp = 0)),
@@ -1814,10 +1602,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (qp: Z
   &&  “ (list_within_bound UINT_MOD l_np ) ”
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ).
 
 Definition mpn_div_qr_2_preinv_entail_wit_2_1 :=
@@ -1825,10 +1613,10 @@ Definition mpn_div_qr_2_preinv_entail_wit_2_1 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (((@Zlength Z) (l_out)) = nn0)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : (((list_to_Z (UINT_MOD) (l_out)) + (retval * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH4 : (shift_orig > 0)) (PreH5 : (nn0 >= 2)) (PreH6 : (nn0 <= INT_MAX)) (PreH7 : (0 <= shift_orig)) (PreH8 : (shift_orig < 32)) (PreH9 : (0 < d_orig)) (PreH10 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH12 : (d1_orig <= UINT_MAX)) (PreH13 : (0 <= d0_orig)) (PreH14 : (d0_orig <= UINT_MAX)) (PreH15 : (0 <= di_orig)) (PreH16 : (di_orig <= UINT_MAX)) (PreH17 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH18 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH19 : (((@Zlength Z) (l_np)) = nn0)) (PreH20 : (list_within_bound UINT_MOD l_np )) (PreH21 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 l_out )
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_cur: (@list Z))  (l_done: (@list Z))  (qv_done: Z)  (remv: Z)  (carry: Z) ,
   “ (0 < d_orig) ”
@@ -1868,10 +1656,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 ((nn0 - 2 ) + 1 ) )
   **  (UIntArray.seg qp0 ((nn0 - 2 ) + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (nn0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (((@Zlength Z) (l_out)) = nn0)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : (((list_to_Z (UINT_MOD) (l_out)) + (retval * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH4 : (shift_orig > 0)) (PreH5 : (nn0 >= 2)) (PreH6 : (nn0 <= INT_MAX)) (PreH7 : (0 <= shift_orig)) (PreH8 : (shift_orig < 32)) (PreH9 : (0 < d_orig)) (PreH10 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH12 : (d1_orig <= UINT_MAX)) (PreH13 : (0 <= d0_orig)) (PreH14 : (d0_orig <= UINT_MAX)) (PreH15 : (0 <= di_orig)) (PreH16 : (di_orig <= UINT_MAX)) (PreH17 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH18 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH19 : (((@Zlength Z) (l_np)) = nn0)) (PreH20 : (list_within_bound UINT_MOD l_np )) (PreH21 : (qp0 <> 0)),
@@ -1918,10 +1706,10 @@ Definition mpn_div_qr_2_preinv_entail_wit_2_2 :=
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (((@Zlength Z) (l_out)) = nn0)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : (((list_to_Z (UINT_MOD) (l_out)) + (retval * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH4 : (shift_orig > 0)) (PreH5 : (nn0 >= 2)) (PreH6 : (nn0 <= INT_MAX)) (PreH7 : (0 <= shift_orig)) (PreH8 : (shift_orig < 32)) (PreH9 : (0 < d_orig)) (PreH10 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH12 : (d1_orig <= UINT_MAX)) (PreH13 : (0 <= d0_orig)) (PreH14 : (d0_orig <= UINT_MAX)) (PreH15 : (0 <= di_orig)) (PreH16 : (di_orig <= UINT_MAX)) (PreH17 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH18 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH19 : (((@Zlength Z) (l_np)) = nn0)) (PreH20 : (list_within_bound UINT_MOD l_np )) (PreH21 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_out )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_cur: (@list Z))  (l_done: (@list Z))  (qv_done: Z)  (remv: Z)  (carry: Z) ,
   “ (0 < d_orig) ”
@@ -1959,10 +1747,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) )) ”
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (nn0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (((@Zlength Z) (l_out)) = nn0)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : (((list_to_Z (UINT_MOD) (l_out)) + (retval * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH4 : (shift_orig > 0)) (PreH5 : (nn0 >= 2)) (PreH6 : (nn0 <= INT_MAX)) (PreH7 : (0 <= shift_orig)) (PreH8 : (shift_orig < 32)) (PreH9 : (0 < d_orig)) (PreH10 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH12 : (d1_orig <= UINT_MAX)) (PreH13 : (0 <= d0_orig)) (PreH14 : (d0_orig <= UINT_MAX)) (PreH15 : (0 <= di_orig)) (PreH16 : (di_orig <= UINT_MAX)) (PreH17 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH18 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH19 : (((@Zlength Z) (l_np)) = nn0)) (PreH20 : (list_within_bound UINT_MOD l_np )) (PreH21 : (qp0 = 0)),
@@ -1991,10 +1779,10 @@ Definition mpn_div_qr_2_preinv_entail_wit_2_3 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (nn0 >= 2)) (PreH3 : (nn0 <= INT_MAX)) (PreH4 : (0 <= shift_orig)) (PreH5 : (shift_orig < 32)) (PreH6 : (0 < d_orig)) (PreH7 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH8 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH9 : (d1_orig <= UINT_MAX)) (PreH10 : (0 <= d0_orig)) (PreH11 : (d0_orig <= UINT_MAX)) (PreH12 : (0 <= di_orig)) (PreH13 : (di_orig <= UINT_MAX)) (PreH14 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH15 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH16 : (((@Zlength Z) (l_np)) = nn0)) (PreH17 : (list_within_bound UINT_MOD l_np )) (PreH18 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 l_np )
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_cur: (@list Z))  (l_done: (@list Z))  (qv_done: Z)  (remv: Z)  (carry: Z) ,
   “ (0 < d_orig) ”
@@ -2035,10 +1823,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 ((nn0 - 2 ) + 1 ) )
   **  (UIntArray.seg qp0 ((nn0 - 2 ) + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (nn0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (nn0 >= 2)) (PreH3 : (nn0 <= INT_MAX)) (PreH4 : (0 <= shift_orig)) (PreH5 : (shift_orig < 32)) (PreH6 : (0 < d_orig)) (PreH7 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH8 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH9 : (d1_orig <= UINT_MAX)) (PreH10 : (0 <= d0_orig)) (PreH11 : (d0_orig <= UINT_MAX)) (PreH12 : (0 <= di_orig)) (PreH13 : (di_orig <= UINT_MAX)) (PreH14 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH15 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH16 : (((@Zlength Z) (l_np)) = nn0)) (PreH17 : (list_within_bound UINT_MOD l_np )) (PreH18 : (qp0 <> 0)),
@@ -2084,10 +1872,10 @@ Definition mpn_div_qr_2_preinv_entail_wit_2_4 :=
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (nn0 >= 2)) (PreH3 : (nn0 <= INT_MAX)) (PreH4 : (0 <= shift_orig)) (PreH5 : (shift_orig < 32)) (PreH6 : (0 < d_orig)) (PreH7 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH8 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH9 : (d1_orig <= UINT_MAX)) (PreH10 : (0 <= d0_orig)) (PreH11 : (d0_orig <= UINT_MAX)) (PreH12 : (0 <= di_orig)) (PreH13 : (di_orig <= UINT_MAX)) (PreH14 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH15 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH16 : (((@Zlength Z) (l_np)) = nn0)) (PreH17 : (list_within_bound UINT_MOD l_np )) (PreH18 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_cur: (@list Z))  (l_done: (@list Z))  (qv_done: Z)  (remv: Z)  (carry: Z) ,
   “ (0 < d_orig) ”
@@ -2126,10 +1914,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (l_cur = l_np) ”
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (nn0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (nn0 >= 2)) (PreH3 : (nn0 <= INT_MAX)) (PreH4 : (0 <= shift_orig)) (PreH5 : (shift_orig < 32)) (PreH6 : (0 < d_orig)) (PreH7 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH8 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH9 : (d1_orig <= UINT_MAX)) (PreH10 : (0 <= d0_orig)) (PreH11 : (d0_orig <= UINT_MAX)) (PreH12 : (0 <= di_orig)) (PreH13 : (di_orig <= UINT_MAX)) (PreH14 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH15 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH16 : (((@Zlength Z) (l_np)) = nn0)) (PreH17 : (list_within_bound UINT_MOD l_np )) (PreH18 : (qp0 = 0)),
@@ -2156,11 +1944,10 @@ forall (qp0: Z) (nn0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig:
 Definition mpn_div_qr_2_preinv_entail_wit_3_1 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig = 0)) (PreH42 : (carry = 0)) (PreH43 : (l_cur = l_np)) (PreH44 : (qp0 = 0)) (PreH45 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= qv) ”
   &&  “ (qv <= UINT_MAX) ”
@@ -2208,11 +1995,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur )
-  **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_entail_wit_3_2 :=
@@ -2221,10 +2007,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   (EX (l_cur_2: (@list Z))  (l_done_2: (@list Z))  (qv_done_2: Z)  (remv_2: Z)  (carry_2: Z)  (r1_2: Z)  (r0_2: Z) ,
   “ (0 <= qv) ”
@@ -2274,10 +2060,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur_2 )
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur_2 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig))
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig))
   ||
   (EX (l_cur_3: (@list Z))  (l_done_3: (@list Z))  (qv_done_3: Z)  (remv_3: Z)  (carry_3: Z)  (r1_3: Z)  (r0_3: Z) ,
   “ (0 <= qv) ”
@@ -2326,20 +2112,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur_3 )
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur_3 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig))
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig))
 .
 
 Definition mpn_div_qr_2_preinv_entail_wit_3_3 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig > 0)) (PreH42 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH43 : (qp0 = 0)) (PreH44 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= qv) ”
   &&  “ (qv <= UINT_MAX) ”
@@ -2386,11 +2171,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur )
-  **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_entail_wit_3_4 :=
@@ -2399,10 +2183,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   (EX (l_cur_2: (@list Z))  (l_done_2: (@list Z))  (qv_done_2: Z)  (remv_2: Z)  (carry_2: Z)  (r1_2: Z)  (r0_2: Z) ,
   “ (0 <= qv) ”
@@ -2452,10 +2236,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur_2 )
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur_2 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig))
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig))
   ||
   (EX (l_cur_3: (@list Z))  (l_done_3: (@list Z))  (qv_done_3: Z)  (remv_3: Z)  (carry_3: Z)  (r1_3: Z)  (r0_3: Z) ,
   “ (0 <= qv) ”
@@ -2504,20 +2288,20 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur_3 )
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur_3 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig))
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig))
 .
 
 Definition mpn_div_qr_2_preinv_entail_wit_4_1 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig = 0)) (PreH42 : (carry = 0)) (PreH43 : (l_cur = l_np)) (PreH44 : (qp0 = 0)) (PreH45 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 l_cur )
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   (EX (l_cur_2: (@list Z))  (l_done_2: (@list Z))  (qv_done_2: Z)  (remv_2: Z)  (carry_2: Z)  (r1_2: Z)  (r0_2: Z) ,
   “ (0 <= qv) ”
@@ -2569,10 +2353,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur_2 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done_2 )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig))
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig))
   ||
   (EX (l_cur_3: (@list Z))  (l_done_3: (@list Z))  (qv_done_3: Z)  (remv_3: Z)  (carry_3: Z)  (r1_3: Z)  (r0_3: Z) ,
   “ (0 <= qv) ”
@@ -2623,22 +2407,21 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur_3 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done_3 )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig))
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig))
 .
 
 Definition mpn_div_qr_2_preinv_entail_wit_4_2 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig = 0)) (PreH42 : (carry = 0)) (PreH43 : (l_cur = l_np)) (PreH44 : (qp0 <> 0)) (PreH45 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= qv) ”
   &&  “ (qv <= UINT_MAX) ”
@@ -2686,23 +2469,22 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 <> 0) ”
   &&  “ (qp0 <> 0) ”
   &&  (UIntArray.full np0 nn0 l_cur )
-  **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_entail_wit_4_3 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig > 0)) (PreH42 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH43 : (qp0 = 0)) (PreH44 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 l_cur )
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   (EX (l_cur_2: (@list Z))  (l_done_2: (@list Z))  (qv_done_2: Z)  (remv_2: Z)  (carry_2: Z)  (r1_2: Z)  (r0_2: Z) ,
   “ (0 <= qv) ”
@@ -2754,10 +2536,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur_2 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done_2 )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig))
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig))
   ||
   (EX (l_cur_3: (@list Z))  (l_done_3: (@list Z))  (qv_done_3: Z)  (remv_3: Z)  (carry_3: Z)  (r1_3: Z)  (r0_3: Z) ,
   “ (0 <= qv) ”
@@ -2808,22 +2590,21 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur_3 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done_3 )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig))
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig))
 .
 
 Definition mpn_div_qr_2_preinv_entail_wit_4_4 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig > 0)) (PreH42 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH43 : (qp0 <> 0)) (PreH44 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= qv) ”
   &&  “ (qv <= UINT_MAX) ”
@@ -2870,13 +2651,12 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 <> 0) ”
   &&  “ (qp0 <> 0) ”
   &&  (UIntArray.full np0 nn0 l_cur )
-  **  ((( &( "n0" ) )) # UInt  |-> (Znth i l_cur 0))
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_entail_wit_5_1 :=
@@ -2886,10 +2666,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (((qp0 + (i * sizeof(UINT)))) # UInt  |-> qv)
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_cur_2: (@list Z))  (l_done_2: (@list Z))  (qv_done_2: Z)  (remv_2: Z)  (carry_2: Z) ,
   “ (0 < d_orig) ”
@@ -2930,10 +2710,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (UIntArray.full np0 nn0 l_cur_2 )
   **  (UIntArray.undef_seg qp0 0 ((i - 1 ) + 1 ) )
   **  (UIntArray.seg qp0 ((i - 1 ) + 1 ) (nn0 - 1 ) l_done_2 )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (nn0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (qv >= 0)) (PreH2 : (0 <= qv)) (PreH3 : (qv <= UINT_MAX)) (PreH4 : (0 <= rv1)) (PreH5 : (rv1 <= UINT_MAX)) (PreH6 : (0 <= rv0)) (PreH7 : (rv0 <= UINT_MAX)) (PreH8 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH9 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH10 : (i >= 0)) (PreH11 : (0 < d_orig)) (PreH12 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH13 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH14 : (d1_orig <= UINT_MAX)) (PreH15 : (0 <= d0_orig)) (PreH16 : (d0_orig <= UINT_MAX)) (PreH17 : (0 <= di_orig)) (PreH18 : (di_orig <= UINT_MAX)) (PreH19 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH20 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH21 : (0 <= shift_orig)) (PreH22 : (shift_orig < 32)) (PreH23 : (nn0 >= 2)) (PreH24 : (nn0 <= INT_MAX)) (PreH25 : ((-1) <= i)) (PreH26 : (i <= (nn0 - 2 ))) (PreH27 : (((@Zlength Z) (l_cur)) = nn0)) (PreH28 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH29 : (list_within_bound UINT_MOD l_cur )) (PreH30 : (list_within_bound UINT_MOD l_done )) (PreH31 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH32 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH33 : (0 <= carry)) (PreH34 : (carry <= UINT_MAX)) (PreH35 : (0 <= r1)) (PreH36 : (r1 <= UINT_MAX)) (PreH37 : (0 <= r0)) (PreH38 : (r0 <= UINT_MAX)) (PreH39 : (0 <= remv)) (PreH40 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH41 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH42 : (shift_orig = 0)) (PreH43 : (carry = 0)) (PreH44 : (l_cur = l_np)) (PreH45 : (qp0 <> 0)) (PreH46 : (qp0 <> 0)),
@@ -2983,10 +2763,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (((qp0 + (i * sizeof(UINT)))) # UInt  |-> qv)
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_cur_2: (@list Z))  (l_done_2: (@list Z))  (qv_done_2: Z)  (remv_2: Z)  (carry_2: Z) ,
   “ (0 < d_orig) ”
@@ -3026,10 +2806,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (UIntArray.full np0 nn0 l_cur_2 )
   **  (UIntArray.undef_seg qp0 0 ((i - 1 ) + 1 ) )
   **  (UIntArray.seg qp0 ((i - 1 ) + 1 ) (nn0 - 1 ) l_done_2 )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (nn0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (qv >= 0)) (PreH2 : (0 <= qv)) (PreH3 : (qv <= UINT_MAX)) (PreH4 : (0 <= rv1)) (PreH5 : (rv1 <= UINT_MAX)) (PreH6 : (0 <= rv0)) (PreH7 : (rv0 <= UINT_MAX)) (PreH8 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH9 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH10 : (i >= 0)) (PreH11 : (0 < d_orig)) (PreH12 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH13 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH14 : (d1_orig <= UINT_MAX)) (PreH15 : (0 <= d0_orig)) (PreH16 : (d0_orig <= UINT_MAX)) (PreH17 : (0 <= di_orig)) (PreH18 : (di_orig <= UINT_MAX)) (PreH19 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH20 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH21 : (0 <= shift_orig)) (PreH22 : (shift_orig < 32)) (PreH23 : (nn0 >= 2)) (PreH24 : (nn0 <= INT_MAX)) (PreH25 : ((-1) <= i)) (PreH26 : (i <= (nn0 - 2 ))) (PreH27 : (((@Zlength Z) (l_cur)) = nn0)) (PreH28 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH29 : (list_within_bound UINT_MOD l_cur )) (PreH30 : (list_within_bound UINT_MOD l_done )) (PreH31 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH32 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH33 : (0 <= carry)) (PreH34 : (carry <= UINT_MAX)) (PreH35 : (0 <= r1)) (PreH36 : (r1 <= UINT_MAX)) (PreH37 : (0 <= r0)) (PreH38 : (r0 <= UINT_MAX)) (PreH39 : (0 <= remv)) (PreH40 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH41 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH42 : (shift_orig > 0)) (PreH43 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH44 : (qp0 <> 0)) (PreH45 : (qp0 <> 0)),
@@ -3076,10 +2856,10 @@ Definition mpn_div_qr_2_preinv_entail_wit_5_3 :=
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig = 0)) (PreH42 : (carry = 0)) (PreH43 : (l_cur = l_np)) (PreH44 : (qp0 = 0)) (PreH45 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_cur_2: (@list Z))  (l_done_2: (@list Z))  (qv_done_2: Z)  (remv_2: Z)  (carry_2: Z) ,
   “ (0 < d_orig) ”
@@ -3118,10 +2898,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (l_cur_2 = l_np) ”
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur_2 )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (nn0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig = 0)) (PreH42 : (carry = 0)) (PreH43 : (l_cur = l_np)) (PreH44 : (qp0 = 0)) (PreH45 : (qp0 = 0)),
@@ -3145,10 +2925,10 @@ Definition mpn_div_qr_2_preinv_entail_wit_5_4 :=
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig > 0)) (PreH42 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH43 : (qp0 = 0)) (PreH44 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_cur_2: (@list Z))  (l_done_2: (@list Z))  (qv_done_2: Z)  (remv_2: Z)  (carry_2: Z) ,
   “ (0 < d_orig) ”
@@ -3186,10 +2966,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (((list_to_Z (UINT_MOD) (l_cur_2)) + (carry_2 * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) )) ”
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_cur_2 )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 ) \/
 (
 forall (qp0: Z) (nn0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z) (qv: Z) (rv1: Z) (rv0: Z)  (PreH1 : (0 <= qv)) (PreH2 : (qv <= UINT_MAX)) (PreH3 : (0 <= rv1)) (PreH4 : (rv1 <= UINT_MAX)) (PreH5 : (0 <= rv0)) (PreH6 : (rv0 <= UINT_MAX)) (PreH7 : (((rv1 * UINT_MOD ) + rv0 ) < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH8 : ((((r1 * (Z.pow (UINT_MOD) (2)) ) + (r0 * UINT_MOD ) ) + (Znth i l_cur 0) ) = (((qv * ((d1_orig * UINT_MOD ) + d0_orig ) ) + (rv1 * UINT_MOD ) ) + rv0 ))) (PreH9 : (i >= 0)) (PreH10 : (0 < d_orig)) (PreH11 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH12 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH13 : (d1_orig <= UINT_MAX)) (PreH14 : (0 <= d0_orig)) (PreH15 : (d0_orig <= UINT_MAX)) (PreH16 : (0 <= di_orig)) (PreH17 : (di_orig <= UINT_MAX)) (PreH18 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH19 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH20 : (0 <= shift_orig)) (PreH21 : (shift_orig < 32)) (PreH22 : (nn0 >= 2)) (PreH23 : (nn0 <= INT_MAX)) (PreH24 : ((-1) <= i)) (PreH25 : (i <= (nn0 - 2 ))) (PreH26 : (((@Zlength Z) (l_cur)) = nn0)) (PreH27 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH28 : (list_within_bound UINT_MOD l_cur )) (PreH29 : (list_within_bound UINT_MOD l_done )) (PreH30 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH31 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH32 : (0 <= carry)) (PreH33 : (carry <= UINT_MAX)) (PreH34 : (0 <= r1)) (PreH35 : (r1 <= UINT_MAX)) (PreH36 : (0 <= r0)) (PreH37 : (r0 <= UINT_MAX)) (PreH38 : (0 <= remv)) (PreH39 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH40 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH41 : (shift_orig > 0)) (PreH42 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH43 : (qp0 = 0)) (PreH44 : (qp0 = 0)),
@@ -3212,10 +2992,10 @@ Definition mpn_div_qr_2_preinv_return_wit_1 :=
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig > 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig > 0)) (PreH35 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH36 : (qp0 = 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (0) ((Z.lor (Z.shiftr r0 shift_orig) (unsigned_last_nbits ((Z.shiftl r1 (32 - shift_orig ))) (32)))) (((@replace_Znth Z) (1) ((Z.shiftr r1 shift_orig)) (l_cur)))) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z))  (qv: Z)  (rv: Z) ,
   “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
@@ -3237,10 +3017,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig <= UINT_MAX)) (PreH2 : (di_orig >= 0)) (PreH3 : (d0_orig >= 0)) (PreH4 : (d1_orig >= 0)) (PreH5 : (shift_orig >= 0)) (PreH6 : (shift_orig > 0)) (PreH7 : (i < 0)) (PreH8 : (0 < d_orig)) (PreH9 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH10 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH11 : (d1_orig <= UINT_MAX)) (PreH12 : (0 <= d0_orig)) (PreH13 : (d0_orig <= UINT_MAX)) (PreH14 : (0 <= di_orig)) (PreH15 : (di_orig <= UINT_MAX)) (PreH16 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH17 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH18 : (0 <= shift_orig)) (PreH19 : (shift_orig < 32)) (PreH20 : (nn0 >= 2)) (PreH21 : (nn0 <= INT_MAX)) (PreH22 : ((-1) <= i)) (PreH23 : (i <= (nn0 - 2 ))) (PreH24 : (((@Zlength Z) (l_cur)) = nn0)) (PreH25 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH26 : (list_within_bound UINT_MOD l_cur )) (PreH27 : (list_within_bound UINT_MOD l_done )) (PreH28 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH29 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH30 : (0 <= carry)) (PreH31 : (carry <= UINT_MAX)) (PreH32 : (0 <= r1)) (PreH33 : (r1 <= UINT_MAX)) (PreH34 : (0 <= r0)) (PreH35 : (r0 <= UINT_MAX)) (PreH36 : (0 <= remv)) (PreH37 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH38 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH39 : (shift_orig > 0)) (PreH40 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH41 : (qp0 = 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (0) ((Z.lor (Z.shiftr r0 shift_orig) (unsigned_last_nbits ((Z.shiftl r1 (32 - shift_orig ))) (32)))) (((@replace_Znth Z) (1) ((Z.shiftr r1 shift_orig)) (l_cur)))) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z)) ,
   “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
@@ -3263,10 +3043,10 @@ Definition mpn_div_qr_2_preinv_return_wit_2 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig > 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig > 0)) (PreH35 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH36 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (0) ((Z.lor (Z.shiftr r0 shift_orig) (unsigned_last_nbits ((Z.shiftl r1 (32 - shift_orig ))) (32)))) (((@replace_Znth Z) (1) ((Z.shiftr r1 shift_orig)) (l_cur)))) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z))  (qv: Z)  (rv: Z) ,
   “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
@@ -3290,10 +3070,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig <= UINT_MAX)) (PreH2 : (di_orig >= 0)) (PreH3 : (d0_orig >= 0)) (PreH4 : (d1_orig >= 0)) (PreH5 : (shift_orig >= 0)) (PreH6 : (shift_orig > 0)) (PreH7 : (i < 0)) (PreH8 : (0 < d_orig)) (PreH9 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH10 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH11 : (d1_orig <= UINT_MAX)) (PreH12 : (0 <= d0_orig)) (PreH13 : (d0_orig <= UINT_MAX)) (PreH14 : (0 <= di_orig)) (PreH15 : (di_orig <= UINT_MAX)) (PreH16 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH17 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH18 : (0 <= shift_orig)) (PreH19 : (shift_orig < 32)) (PreH20 : (nn0 >= 2)) (PreH21 : (nn0 <= INT_MAX)) (PreH22 : ((-1) <= i)) (PreH23 : (i <= (nn0 - 2 ))) (PreH24 : (((@Zlength Z) (l_cur)) = nn0)) (PreH25 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH26 : (list_within_bound UINT_MOD l_cur )) (PreH27 : (list_within_bound UINT_MOD l_done )) (PreH28 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH29 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH30 : (0 <= carry)) (PreH31 : (carry <= UINT_MAX)) (PreH32 : (0 <= r1)) (PreH33 : (r1 <= UINT_MAX)) (PreH34 : (0 <= r0)) (PreH35 : (r0 <= UINT_MAX)) (PreH36 : (0 <= remv)) (PreH37 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH38 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH39 : (shift_orig > 0)) (PreH40 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH41 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (0) ((Z.lor (Z.shiftr r0 shift_orig) (unsigned_last_nbits ((Z.shiftl r1 (32 - shift_orig ))) (32)))) (((@replace_Znth Z) (1) ((Z.shiftr r1 shift_orig)) (l_cur)))) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z)) ,
   “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
@@ -3316,10 +3096,10 @@ Definition mpn_div_qr_2_preinv_return_wit_3 :=
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig = 0)) (PreH35 : (carry = 0)) (PreH36 : (l_cur = l_np)) (PreH37 : (qp0 = 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (0) (r0) (((@replace_Znth Z) (1) (r1) (l_cur)))) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z))  (qv: Z)  (rv: Z) ,
   “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
@@ -3341,10 +3121,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
 (
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig <= UINT_MAX)) (PreH2 : (di_orig >= 0)) (PreH3 : (d0_orig >= 0)) (PreH4 : (d1_orig >= 0)) (PreH5 : (shift_orig >= 0)) (PreH6 : (shift_orig <= 0)) (PreH7 : (i < 0)) (PreH8 : (0 < d_orig)) (PreH9 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH10 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH11 : (d1_orig <= UINT_MAX)) (PreH12 : (0 <= d0_orig)) (PreH13 : (d0_orig <= UINT_MAX)) (PreH14 : (0 <= di_orig)) (PreH15 : (di_orig <= UINT_MAX)) (PreH16 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH17 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH18 : (0 <= shift_orig)) (PreH19 : (shift_orig < 32)) (PreH20 : (nn0 >= 2)) (PreH21 : (nn0 <= INT_MAX)) (PreH22 : ((-1) <= i)) (PreH23 : (i <= (nn0 - 2 ))) (PreH24 : (((@Zlength Z) (l_cur)) = nn0)) (PreH25 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH26 : (list_within_bound UINT_MOD l_cur )) (PreH27 : (list_within_bound UINT_MOD l_done )) (PreH28 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH29 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH30 : (0 <= carry)) (PreH31 : (carry <= UINT_MAX)) (PreH32 : (0 <= r1)) (PreH33 : (r1 <= UINT_MAX)) (PreH34 : (0 <= r0)) (PreH35 : (r0 <= UINT_MAX)) (PreH36 : (0 <= remv)) (PreH37 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH38 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH39 : (shift_orig = 0)) (PreH40 : (carry = 0)) (PreH41 : (l_cur = l_np)) (PreH42 : (qp0 = 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (0) (r0) (((@replace_Znth Z) (1) (r1) (l_cur)))) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z)) ,
   “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
@@ -3367,10 +3147,10 @@ Definition mpn_div_qr_2_preinv_return_wit_4 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig = 0)) (PreH35 : (carry = 0)) (PreH36 : (l_cur = l_np)) (PreH37 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (0) (r0) (((@replace_Znth Z) (1) (r1) (l_cur)))) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z))  (qv: Z)  (rv: Z) ,
   “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
@@ -3394,10 +3174,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig <= UINT_MAX)) (PreH2 : (di_orig >= 0)) (PreH3 : (d0_orig >= 0)) (PreH4 : (d1_orig >= 0)) (PreH5 : (shift_orig >= 0)) (PreH6 : (shift_orig <= 0)) (PreH7 : (i < 0)) (PreH8 : (0 < d_orig)) (PreH9 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH10 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH11 : (d1_orig <= UINT_MAX)) (PreH12 : (0 <= d0_orig)) (PreH13 : (d0_orig <= UINT_MAX)) (PreH14 : (0 <= di_orig)) (PreH15 : (di_orig <= UINT_MAX)) (PreH16 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH17 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH18 : (0 <= shift_orig)) (PreH19 : (shift_orig < 32)) (PreH20 : (nn0 >= 2)) (PreH21 : (nn0 <= INT_MAX)) (PreH22 : ((-1) <= i)) (PreH23 : (i <= (nn0 - 2 ))) (PreH24 : (((@Zlength Z) (l_cur)) = nn0)) (PreH25 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH26 : (list_within_bound UINT_MOD l_cur )) (PreH27 : (list_within_bound UINT_MOD l_done )) (PreH28 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH29 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH30 : (0 <= carry)) (PreH31 : (carry <= UINT_MAX)) (PreH32 : (0 <= r1)) (PreH33 : (r1 <= UINT_MAX)) (PreH34 : (0 <= r0)) (PreH35 : (r0 <= UINT_MAX)) (PreH36 : (0 <= remv)) (PreH37 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH38 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH39 : (shift_orig = 0)) (PreH40 : (carry = 0)) (PreH41 : (l_cur = l_np)) (PreH42 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (0) (r0) (((@replace_Znth Z) (1) (r1) (l_cur)))) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z)) ,
   “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
@@ -3420,10 +3200,10 @@ Definition mpn_div_qr_2_preinv_partial_solve_wit_1 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z)  (PreH1 : (shift_orig > 0)) (PreH2 : (nn0 >= 2)) (PreH3 : (nn0 <= INT_MAX)) (PreH4 : (0 <= shift_orig)) (PreH5 : (shift_orig < 32)) (PreH6 : (0 < d_orig)) (PreH7 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH8 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH9 : (d1_orig <= UINT_MAX)) (PreH10 : (0 <= d0_orig)) (PreH11 : (d0_orig <= UINT_MAX)) (PreH12 : (0 <= di_orig)) (PreH13 : (di_orig <= UINT_MAX)) (PreH14 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH15 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH16 : (((@Zlength Z) (l_np)) = nn0)) (PreH17 : (list_within_bound UINT_MOD l_np )) (PreH18 : (qp0 <> 0)),
   (UIntArray.undef_full qp0 (nn0 - 1 ) )
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (np0 = np0) ”
   &&  “ (nn0 > 0) ”
@@ -3452,19 +3232,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 <> 0) ”
   &&  (UIntArray.full np0 nn0 l_np )
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_2 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z)  (PreH1 : (shift_orig > 0)) (PreH2 : (nn0 >= 2)) (PreH3 : (nn0 <= INT_MAX)) (PreH4 : (0 <= shift_orig)) (PreH5 : (shift_orig < 32)) (PreH6 : (0 < d_orig)) (PreH7 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH8 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH9 : (d1_orig <= UINT_MAX)) (PreH10 : (0 <= d0_orig)) (PreH11 : (d0_orig <= UINT_MAX)) (PreH12 : (0 <= di_orig)) (PreH13 : (di_orig <= UINT_MAX)) (PreH14 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH15 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH16 : (((@Zlength Z) (l_np)) = nn0)) (PreH17 : (list_within_bound UINT_MOD l_np )) (PreH18 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (np0 = np0) ”
   &&  “ (nn0 > 0) ”
@@ -3492,20 +3272,20 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (list_within_bound UINT_MOD l_np ) ”
   &&  “ (qp0 = 0) ”
   &&  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_3 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (((@Zlength Z) (l_out)) = nn0)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : (((list_to_Z (UINT_MOD) (l_out)) + (retval * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH4 : (shift_orig > 0)) (PreH5 : (nn0 >= 2)) (PreH6 : (nn0 <= INT_MAX)) (PreH7 : (0 <= shift_orig)) (PreH8 : (shift_orig < 32)) (PreH9 : (0 < d_orig)) (PreH10 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH12 : (d1_orig <= UINT_MAX)) (PreH13 : (0 <= d0_orig)) (PreH14 : (d0_orig <= UINT_MAX)) (PreH15 : (0 <= di_orig)) (PreH16 : (di_orig <= UINT_MAX)) (PreH17 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH18 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH19 : (((@Zlength Z) (l_np)) = nn0)) (PreH20 : (list_within_bound UINT_MOD l_np )) (PreH21 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 l_out )
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (((@Zlength Z) (l_out)) = nn0) ”
   &&  “ (list_within_bound UINT_MOD l_out ) ”
@@ -3531,19 +3311,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (((np0 + ((nn0 - 1 ) * sizeof(UINT)))) # UInt  |-> (Znth (nn0 - 1 ) l_out 0))
   **  (UIntArray.missing_i np0 (nn0 - 1 ) 0 nn0 l_out )
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_4 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (((@Zlength Z) (l_out)) = nn0)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : (((list_to_Z (UINT_MOD) (l_out)) + (retval * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH4 : (shift_orig > 0)) (PreH5 : (nn0 >= 2)) (PreH6 : (nn0 <= INT_MAX)) (PreH7 : (0 <= shift_orig)) (PreH8 : (shift_orig < 32)) (PreH9 : (0 < d_orig)) (PreH10 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH11 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH12 : (d1_orig <= UINT_MAX)) (PreH13 : (0 <= d0_orig)) (PreH14 : (d0_orig <= UINT_MAX)) (PreH15 : (0 <= di_orig)) (PreH16 : (di_orig <= UINT_MAX)) (PreH17 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH18 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH19 : (((@Zlength Z) (l_np)) = nn0)) (PreH20 : (list_within_bound UINT_MOD l_np )) (PreH21 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_out )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (((@Zlength Z) (l_out)) = nn0) ”
   &&  “ (list_within_bound UINT_MOD l_out ) ”
@@ -3568,20 +3348,20 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (((np0 + ((nn0 - 1 ) * sizeof(UINT)))) # UInt  |-> (Znth (nn0 - 1 ) l_out 0))
   **  (UIntArray.missing_i np0 (nn0 - 1 ) 0 nn0 l_out )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_5 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (nn0 >= 2)) (PreH3 : (nn0 <= INT_MAX)) (PreH4 : (0 <= shift_orig)) (PreH5 : (shift_orig < 32)) (PreH6 : (0 < d_orig)) (PreH7 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH8 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH9 : (d1_orig <= UINT_MAX)) (PreH10 : (0 <= d0_orig)) (PreH11 : (d0_orig <= UINT_MAX)) (PreH12 : (0 <= di_orig)) (PreH13 : (di_orig <= UINT_MAX)) (PreH14 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH15 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH16 : (((@Zlength Z) (l_np)) = nn0)) (PreH17 : (list_within_bound UINT_MOD l_np )) (PreH18 : (qp0 <> 0)),
   (UIntArray.undef_full qp0 (nn0 - 1 ) )
   **  (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 0) ”
   &&  “ (nn0 >= 2) ”
@@ -3604,19 +3384,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (((np0 + ((nn0 - 1 ) * sizeof(UINT)))) # UInt  |-> (Znth (nn0 - 1 ) l_np 0))
   **  (UIntArray.missing_i np0 (nn0 - 1 ) 0 nn0 l_np )
   **  (UIntArray.undef_full qp0 (nn0 - 1 ) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_6 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (nn0 >= 2)) (PreH3 : (nn0 <= INT_MAX)) (PreH4 : (0 <= shift_orig)) (PreH5 : (shift_orig < 32)) (PreH6 : (0 < d_orig)) (PreH7 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH8 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH9 : (d1_orig <= UINT_MAX)) (PreH10 : (0 <= d0_orig)) (PreH11 : (d0_orig <= UINT_MAX)) (PreH12 : (0 <= di_orig)) (PreH13 : (di_orig <= UINT_MAX)) (PreH14 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH15 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH16 : (((@Zlength Z) (l_np)) = nn0)) (PreH17 : (list_within_bound UINT_MOD l_np )) (PreH18 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 0) ”
   &&  “ (nn0 >= 2) ”
@@ -3638,19 +3418,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (((np0 + ((nn0 - 1 ) * sizeof(UINT)))) # UInt  |-> (Znth (nn0 - 1 ) l_np 0))
   **  (UIntArray.missing_i np0 (nn0 - 1 ) 0 nn0 l_np )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_7 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (i >= 0)) (PreH2 : (0 < d_orig)) (PreH3 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH4 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH5 : (d1_orig <= UINT_MAX)) (PreH6 : (0 <= d0_orig)) (PreH7 : (d0_orig <= UINT_MAX)) (PreH8 : (0 <= di_orig)) (PreH9 : (di_orig <= UINT_MAX)) (PreH10 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH11 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH12 : (0 <= shift_orig)) (PreH13 : (shift_orig < 32)) (PreH14 : (nn0 >= 2)) (PreH15 : (nn0 <= INT_MAX)) (PreH16 : ((-1) <= i)) (PreH17 : (i <= (nn0 - 2 ))) (PreH18 : (((@Zlength Z) (l_cur)) = nn0)) (PreH19 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH20 : (list_within_bound UINT_MOD l_cur )) (PreH21 : (list_within_bound UINT_MOD l_done )) (PreH22 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH23 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH24 : (0 <= carry)) (PreH25 : (carry <= UINT_MAX)) (PreH26 : (0 <= r1)) (PreH27 : (r1 <= UINT_MAX)) (PreH28 : (0 <= r0)) (PreH29 : (r0 <= UINT_MAX)) (PreH30 : (0 <= remv)) (PreH31 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH32 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH33 : (shift_orig = 0)) (PreH34 : (carry = 0)) (PreH35 : (l_cur = l_np)) (PreH36 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (i >= 0) ”
   &&  “ (0 < d_orig) ”
@@ -3690,10 +3470,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (((np0 + (i * sizeof(UINT)))) # UInt  |-> (Znth i l_cur 0))
   **  (UIntArray.missing_i np0 i 0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_8 :=
@@ -3701,10 +3481,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (i >= 0) ”
   &&  “ (0 < d_orig) ”
@@ -3746,19 +3526,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.missing_i np0 i 0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_9 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (i >= 0)) (PreH2 : (0 < d_orig)) (PreH3 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH4 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH5 : (d1_orig <= UINT_MAX)) (PreH6 : (0 <= d0_orig)) (PreH7 : (d0_orig <= UINT_MAX)) (PreH8 : (0 <= di_orig)) (PreH9 : (di_orig <= UINT_MAX)) (PreH10 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH11 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH12 : (0 <= shift_orig)) (PreH13 : (shift_orig < 32)) (PreH14 : (nn0 >= 2)) (PreH15 : (nn0 <= INT_MAX)) (PreH16 : ((-1) <= i)) (PreH17 : (i <= (nn0 - 2 ))) (PreH18 : (((@Zlength Z) (l_cur)) = nn0)) (PreH19 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH20 : (list_within_bound UINT_MOD l_cur )) (PreH21 : (list_within_bound UINT_MOD l_done )) (PreH22 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH23 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH24 : (0 <= carry)) (PreH25 : (carry <= UINT_MAX)) (PreH26 : (0 <= r1)) (PreH27 : (r1 <= UINT_MAX)) (PreH28 : (0 <= r0)) (PreH29 : (r0 <= UINT_MAX)) (PreH30 : (0 <= remv)) (PreH31 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH32 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH33 : (shift_orig > 0)) (PreH34 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH35 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (i >= 0) ”
   &&  “ (0 < d_orig) ”
@@ -3797,10 +3577,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (((np0 + (i * sizeof(UINT)))) # UInt  |-> (Znth i l_cur 0))
   **  (UIntArray.missing_i np0 i 0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_10 :=
@@ -3808,10 +3588,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (i >= 0) ”
   &&  “ (0 < d_orig) ”
@@ -3852,10 +3632,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.missing_i np0 i 0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_11_pure :=
@@ -3874,10 +3654,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((Znth i l_np 0) <= UINT_MAX) ”
   &&  “ (0 <= (Znth i l_np 0)) ”
@@ -3888,10 +3668,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   (UIntArray.full np0 nn0 l_cur )
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= r1) ”
   &&  “ (r1 <= UINT_MAX) ”
@@ -3947,10 +3727,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  ((( &( "r1" ) )) # UInt  |->_)
   **  ((( &( "r0" ) )) # UInt  |->_)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_11 := mpn_div_qr_2_preinv_partial_solve_wit_11_pure -> mpn_div_qr_2_preinv_partial_solve_wit_11_aux.
@@ -3973,10 +3753,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((Znth i l_np 0) <= UINT_MAX) ”
   &&  “ (0 <= (Znth i l_np 0)) ”
@@ -3989,10 +3769,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= r1) ”
   &&  “ (r1 <= UINT_MAX) ”
@@ -4050,10 +3830,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_12 := mpn_div_qr_2_preinv_partial_solve_wit_12_pure -> mpn_div_qr_2_preinv_partial_solve_wit_12_aux.
@@ -4074,10 +3854,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((Znth i l_cur 0) <= UINT_MAX) ”
   &&  “ (0 <= (Znth i l_cur 0)) ”
@@ -4088,10 +3868,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   (UIntArray.full np0 nn0 l_cur )
   **  ((( &( "r1" ) )) # UInt  |-> r1)
   **  ((( &( "r0" ) )) # UInt  |-> r0)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= r1) ”
   &&  “ (r1 <= UINT_MAX) ”
@@ -4146,10 +3926,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  ((( &( "r1" ) )) # UInt  |->_)
   **  ((( &( "r0" ) )) # UInt  |->_)
   **  (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_13 := mpn_div_qr_2_preinv_partial_solve_wit_13_pure -> mpn_div_qr_2_preinv_partial_solve_wit_13_aux.
@@ -4172,10 +3952,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ ((Znth i l_cur 0) <= UINT_MAX) ”
   &&  “ (0 <= (Znth i l_cur 0)) ”
@@ -4188,10 +3968,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  ((( &( "r0" ) )) # UInt  |-> r0)
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= r1) ”
   &&  “ (r1 <= UINT_MAX) ”
@@ -4248,10 +4028,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_14 := mpn_div_qr_2_preinv_partial_solve_wit_14_pure -> mpn_div_qr_2_preinv_partial_solve_wit_14_aux.
@@ -4261,10 +4041,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= qv) ”
   &&  “ (qv <= UINT_MAX) ”
@@ -4315,10 +4095,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.undef_missing_i qp0 i 0 (i + 1 ) )
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_16 :=
@@ -4326,10 +4106,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (0 <= qv) ”
   &&  “ (qv <= UINT_MAX) ”
@@ -4379,19 +4159,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   **  (UIntArray.undef_missing_i qp0 i 0 (i + 1 ) )
   **  (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_17 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig > 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig > 0)) (PreH35 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH36 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig > 0) ”
   &&  “ (i < 0) ”
@@ -4431,10 +4211,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (((np0 + (1 * sizeof(UINT)))) # UInt  |->_)
   **  (UIntArray.missing_i np0 1 0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_18 :=
@@ -4442,10 +4222,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig > 0) ”
   &&  “ (i < 0) ”
@@ -4486,19 +4266,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (((np0 + (1 * sizeof(UINT)))) # UInt  |->_)
   **  (UIntArray.missing_i np0 1 0 nn0 l_cur )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_19 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig = 0)) (PreH35 : (carry = 0)) (PreH36 : (l_cur = l_np)) (PreH37 : (qp0 = 0)),
   (UIntArray.full np0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 0) ”
   &&  “ (i < 0) ”
@@ -4539,10 +4319,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (((np0 + (1 * sizeof(UINT)))) # UInt  |->_)
   **  (UIntArray.missing_i np0 1 0 nn0 l_cur )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_20 :=
@@ -4550,10 +4330,10 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   (UIntArray.full np0 nn0 l_cur )
   **  (UIntArray.undef_seg qp0 0 (i + 1 ) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 0) ”
   &&  “ (i < 0) ”
@@ -4595,19 +4375,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (((np0 + (1 * sizeof(UINT)))) # UInt  |->_)
   **  (UIntArray.missing_i np0 1 0 nn0 l_cur )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_21 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig > 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig > 0)) (PreH35 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH36 : (qp0 = 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (1) ((Z.shiftr r1 shift_orig)) (l_cur)) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig > 0) ”
   &&  “ (i < 0) ”
@@ -4647,20 +4427,20 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (((np0 + (0 * sizeof(UINT)))) # UInt  |->_)
   **  (UIntArray.missing_i np0 0 0 nn0 ((@replace_Znth Z) (1) ((Z.shiftr r1 shift_orig)) (l_cur)) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_22 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig > 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig > 0)) (PreH35 : (((list_to_Z (UINT_MOD) (l_cur)) + (carry * (Z.pow (UINT_MOD) (nn0)) ) ) = ((list_to_Z (UINT_MOD) (l_np)) * (Z.pow (2) (shift_orig)) ))) (PreH36 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (1) ((Z.shiftr r1 shift_orig)) (l_cur)) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig > 0) ”
   &&  “ (i < 0) ”
@@ -4701,19 +4481,19 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (((np0 + (0 * sizeof(UINT)))) # UInt  |->_)
   **  (UIntArray.missing_i np0 0 0 nn0 ((@replace_Znth Z) (1) ((Z.shiftr r1 shift_orig)) (l_cur)) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_23 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig = 0)) (PreH35 : (carry = 0)) (PreH36 : (l_cur = l_np)) (PreH37 : (qp0 = 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (1) (r1) (l_cur)) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 0) ”
   &&  “ (i < 0) ”
@@ -4754,20 +4534,20 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  “ (qp0 = 0) ”
   &&  (((np0 + (0 * sizeof(UINT)))) # UInt  |->_)
   **  (UIntArray.missing_i np0 0 0 nn0 ((@replace_Znth Z) (1) (r1) (l_cur)) )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
 
 Definition mpn_div_qr_2_preinv_partial_solve_wit_24 :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift_orig: Z) (d1_orig: Z) (d0_orig: Z) (di_orig: Z) (l_cur: (@list Z)) (l_done: (@list Z)) (qv_done: Z) (remv: Z) (carry: Z) (i: Z) (r1: Z) (r0: Z)  (PreH1 : (shift_orig <= 0)) (PreH2 : (i < 0)) (PreH3 : (0 < d_orig)) (PreH4 : (((d1_orig * UINT_MOD ) + d0_orig ) = (d_orig * (Z.pow (2) (shift_orig)) ))) (PreH5 : ((UINT_MOD ÷ 2 ) <= d1_orig)) (PreH6 : (d1_orig <= UINT_MAX)) (PreH7 : (0 <= d0_orig)) (PreH8 : (d0_orig <= UINT_MAX)) (PreH9 : (0 <= di_orig)) (PreH10 : (di_orig <= UINT_MAX)) (PreH11 : (((di_orig + UINT_MOD ) * ((UINT_MOD * d1_orig ) + d0_orig ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 ))) (PreH12 : (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di_orig + UINT_MOD ) + 1 ) * ((UINT_MOD * d1_orig ) + d0_orig ) ))) (PreH13 : (0 <= shift_orig)) (PreH14 : (shift_orig < 32)) (PreH15 : (nn0 >= 2)) (PreH16 : (nn0 <= INT_MAX)) (PreH17 : ((-1) <= i)) (PreH18 : (i <= (nn0 - 2 ))) (PreH19 : (((@Zlength Z) (l_cur)) = nn0)) (PreH20 : (((@Zlength Z) (l_done)) = ((nn0 - 2 ) - i ))) (PreH21 : (list_within_bound UINT_MOD l_cur )) (PreH22 : (list_within_bound UINT_MOD l_done )) (PreH23 : ((list_to_Z (UINT_MOD) (l_done)) = qv_done)) (PreH24 : (((r1 * UINT_MOD ) + r0 ) = remv)) (PreH25 : (0 <= carry)) (PreH26 : (carry <= UINT_MAX)) (PreH27 : (0 <= r1)) (PreH28 : (r1 <= UINT_MAX)) (PreH29 : (0 <= r0)) (PreH30 : (r0 <= UINT_MAX)) (PreH31 : (0 <= remv)) (PreH32 : (remv < ((d1_orig * UINT_MOD ) + d0_orig ))) (PreH33 : (((carry * (Z.pow (UINT_MOD) ((nn0 - (i + 1 ) ))) ) + (list_to_Z (UINT_MOD) (((@sublist Z) ((i + 1 )) (nn0) (l_cur)))) ) = ((qv_done * ((d1_orig * UINT_MOD ) + d0_orig ) ) + remv ))) (PreH34 : (shift_orig = 0)) (PreH35 : (carry = 0)) (PreH36 : (l_cur = l_np)) (PreH37 : (qp0 <> 0)),
   (UIntArray.full np0 nn0 ((@replace_Znth Z) (1) (r1) (l_cur)) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 |--
   “ (shift_orig <= 0) ”
   &&  “ (i < 0) ”
@@ -4809,125 +4589,11 @@ forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (shift
   &&  (((np0 + (0 * sizeof(UINT)))) # UInt  |->_)
   **  (UIntArray.missing_i np0 0 0 nn0 ((@replace_Znth Z) (1) (r1) (l_cur)) )
   **  (UIntArray.seg qp0 (i + 1 ) (nn0 - 1 ) l_done )
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "shift")) # UInt  |-> shift_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d1")) # UInt  |-> d1_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "d0")) # UInt  |-> d0_orig)
-  **  ((&((inv0)  # "gmp_div_inverse" ->ₛ "di")) # UInt  |-> di_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "shift")) # UInt  |-> shift_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d1")) # UInt  |-> d1_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "d0")) # UInt  |-> d0_orig)
+  **  ((&(((RE_const (inv0) (FET_struct "gmp_div_inverse"))) ->ₛ "di")) # UInt  |-> di_orig)
 .
-
-(* Shallow FunAssertion specs for mpn_div_qr_2_preinv. *)
-Definition mpn_div_qr_2_preinv_sig : FuncSig := ([ * u32;  * u32; i32;  * struct "gmp_div_inverse"], void)%ctype.
-
-Definition mpn_div_qr_2_preinv_optional : naive_C_Rules.Spec mpn_div_qr_2_preinv_sig :=
-  fun F =>
-ALL (qp0: Z),
-ALL (np0: Z),
-ALL (nn0: Z),
-ALL (inv0: Z),
-ALL (l_np: (@list Z)),
-ALL (d_orig: Z),
-HoareFun ([ * u32;  * u32; i32;  * struct "gmp_div_inverse"], void)%ctype
-  (fun '((_ as qp), ((_ as np), ((_ as nn), (_ as inv)))) =>
-  (“ (qp0 = qp) ”
-  &&  “ (np0 = np) ”
-  &&  “ (nn0 = nn) ”
-  &&  “ (inv0 = inv) ”
-  &&  “ (nn >= 2) ”
-  &&  “ (nn <= INT_MAX) ”
-  &&  “ (((@Zlength Z) (l_np)) = nn) ”
-  &&  “ (list_within_bound UINT_MOD l_np ) ”
-  &&  (optional_q_undef qp (nn - 1 ) )
-  **  (UIntArray.full np nn l_np )
-  **  (store_div_inverse inv 2 d_orig )))
-  (fun '((_ as qp), ((_ as np), ((_ as nn), (_ as inv)))) (_ : unit) =>
-  (EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z))  (qv: Z)  (rv: Z) ,
-  “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
-  &&  “ (((@Zlength Z) (l_rem)) = 2) ”
-  &&  “ (((@Zlength Z) (l_tail)) = (nn0 - 2 )) ”
-  &&  “ (list_within_bound UINT_MOD l_q ) ”
-  &&  “ (list_within_bound UINT_MOD l_rem ) ”
-  &&  “ (list_within_bound UINT_MOD l_tail ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_q)) = qv) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_rem)) = rv) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_np)) = ((qv * d_orig ) + rv )) ”
-  &&  “ (0 <= rv) ”
-  &&  “ (rv < d_orig) ”
-  &&  (optional_q_full qp0 (nn0 - 1 ) l_q )
-  **  (UIntArray.seg np0 0 2 l_rem )
-  **  (UIntArray.seg np0 2 nn0 l_tail )
-  **  (store_div_inverse inv0 2 d_orig )))
-  F.
-
-Definition mpn_div_qr_2_preinv_bare : naive_C_Rules.Spec mpn_div_qr_2_preinv_sig :=
-  fun F =>
-ALL (qp0: Z),
-ALL (np0: Z),
-ALL (nn0: Z),
-ALL (inv0: Z),
-ALL (l_np: (@list Z)),
-ALL (d_orig: Z),
-HoareFun ([ * u32;  * u32; i32;  * struct "gmp_div_inverse"], void)%ctype
-  (fun '((_ as qp), ((_ as np), ((_ as nn), (_ as inv)))) =>
-(orp
-  (“ (qp0 = qp) ”
-  &&  “ (np0 = np) ”
-  &&  “ (nn0 = nn) ”
-  &&  “ (inv0 = inv) ”
-  &&  “ (nn >= 2) ”
-  &&  “ (nn <= INT_MAX) ”
-  &&  “ (((@Zlength Z) (l_np)) = nn) ”
-  &&  “ (list_within_bound UINT_MOD l_np ) ”
-  &&  “ (qp <> 0) ”
-  &&  (UIntArray.undef_full qp (nn - 1 ) )
-  **  (UIntArray.full np nn l_np )
-  **  (store_div_inverse inv 2 d_orig ))
-  (“ (qp0 = qp) ”
-  &&  “ (np0 = np) ”
-  &&  “ (nn0 = nn) ”
-  &&  “ (inv0 = inv) ”
-  &&  “ (nn >= 2) ”
-  &&  “ (nn <= INT_MAX) ”
-  &&  “ (((@Zlength Z) (l_np)) = nn) ”
-  &&  “ (list_within_bound UINT_MOD l_np ) ”
-  &&  “ (qp = 0) ”
-  &&  (UIntArray.full np nn l_np )
-  **  (store_div_inverse inv 2 d_orig ))))
-  (fun '((_ as qp), ((_ as np), ((_ as nn), (_ as inv)))) (_ : unit) =>
-(orp
-  (EX (l_q: (@list Z))  (l_rem: (@list Z))  (l_tail: (@list Z))  (qv: Z)  (rv: Z) ,
-  “ (((@Zlength Z) (l_q)) = (nn0 - 1 )) ”
-  &&  “ (((@Zlength Z) (l_rem)) = 2) ”
-  &&  “ (((@Zlength Z) (l_tail)) = (nn0 - 2 )) ”
-  &&  “ (list_within_bound UINT_MOD l_q ) ”
-  &&  “ (list_within_bound UINT_MOD l_rem ) ”
-  &&  “ (list_within_bound UINT_MOD l_tail ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_q)) = qv) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_rem)) = rv) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_np)) = ((qv * d_orig ) + rv )) ”
-  &&  “ (0 <= rv) ”
-  &&  “ (rv < d_orig) ”
-  &&  “ (qp0 = 0) ”
-  &&  (UIntArray.seg np0 0 2 l_rem )
-  **  (UIntArray.seg np0 2 nn0 l_tail )
-  **  (store_div_inverse inv0 2 d_orig ))
-  (EX (l_q_2: (@list Z))  (l_rem_2: (@list Z))  (l_tail_2: (@list Z))  (qv_2: Z)  (rv_2: Z) ,
-  “ (((@Zlength Z) (l_q_2)) = (nn0 - 1 )) ”
-  &&  “ (((@Zlength Z) (l_rem_2)) = 2) ”
-  &&  “ (((@Zlength Z) (l_tail_2)) = (nn0 - 2 )) ”
-  &&  “ (list_within_bound UINT_MOD l_q_2 ) ”
-  &&  “ (list_within_bound UINT_MOD l_rem_2 ) ”
-  &&  “ (list_within_bound UINT_MOD l_tail_2 ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_q_2)) = qv_2) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_rem_2)) = rv_2) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l_np)) = ((qv_2 * d_orig ) + rv_2 )) ”
-  &&  “ (0 <= rv_2) ”
-  &&  “ (rv_2 < d_orig) ”
-  &&  “ (qp0 <> 0) ”
-  &&  (UIntArray.full qp0 (nn0 - 1 ) l_q_2 )
-  **  (UIntArray.seg np0 0 2 l_rem_2 )
-  **  (UIntArray.seg np0 2 nn0 l_tail_2 )
-  **  (store_div_inverse inv0 2 d_orig ))))
-  F.
 
 Definition mpn_div_qr_2_preinv_bare_entail_optional :=
 forall (qp0: Z) (np0: Z) (nn0: Z) (inv0: Z) (l_np: (@list Z)) (d_orig: Z) (qp: Z) (np: Z) (nn: Z) (inv: Z) ,

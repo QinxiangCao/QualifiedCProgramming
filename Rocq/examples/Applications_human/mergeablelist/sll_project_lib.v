@@ -1,6 +1,12 @@
-From Stdlib Require Import ZArith Bool List.
-From Corelib Require Import RelationClasses Morphisms.
-From Stdlib Require Import Psatz Permutation String.
+From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_def_h_program.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Permutation.
+Require Import String.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -10,11 +16,16 @@ Local Open Scope Z_scope.
 Local Open Scope sets.
 Import ListNotations.
 Local Open Scope list.
-From Stdlib Require Import String.
+Require Import String.
 Local Open Scope string.
 
 Import naive_C_Rules.
 Local Open Scope sac.
+
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_sll : @sll_project_def_h_program.RecordLayoutsll cenv_inst sll_project_def_h_program.ProgramArch.pointer_model}.
+Context {layout_sllb : @sll_project_def_h_program.RecordLayoutsllb cenv_inst sll_project_def_h_program.ProgramArch.pointer_model}.
 
 (* ================================================================
    Part 1: Predicate Definitions
@@ -28,8 +39,8 @@ Fixpoint sll (x: addr) (l: list Z): Assertion :=
     | nil     => “ x = NULL ” && emp
     | a :: l0 => “ x <> NULL ” && 
                  EX y: addr,
-                   &(x # "sll" ->ₛ "data") # UInt |-> a **
-                   &(x # "sll" ->ₛ "next") # Ptr |-> y **
+                   &(x # struct "sll" ->ₛ "data") # UInt |-> a **
+                   &(x # struct "sll" ->ₛ "next") # Ptr |-> y **
                    sll y l0
   end.
 
@@ -39,8 +50,8 @@ Fixpoint sllseg (x y: addr) (l: list Z): Assertion :=
     | nil     => “ x = y ” && emp
     | a :: l0 => “ x <> NULL ” && 
                  EX z: addr,
-                   &(x # "sll" ->ₛ "data") # UInt |-> a **
-                   &(x # "sll" ->ₛ "next") # Ptr |-> z **
+                   &(x # struct "sll" ->ₛ "data") # UInt |-> a **
+                   &(x # struct "sll" ->ₛ "next") # Ptr |-> z **
                    sllseg z y l0
   end.
 
@@ -53,8 +64,8 @@ Fixpoint sllbseg (x y: addr) (l: list Z): Assertion :=
     | a :: l0 => EX z: addr,
                    “ z <> NULL ” &&
                    x # Ptr |-> z **
-                   &(z # "sll" ->ₛ "data") # UInt |-> a **
-                   sllbseg (&(z # "sll" ->ₛ "next")) y l0
+                   &(z # struct "sll" ->ₛ "data") # UInt |-> a **
+                   sllbseg (&(z # struct "sll" ->ₛ "next")) y l0
   end.
 
 (* sllb: list box containing singly linked list
@@ -65,12 +76,12 @@ Definition sllb (x: addr) (l: list Z): Assertion :=
   “ x <> NULL ” &&
   match l with
   | nil =>
-      &(x # "sllb" ->ₛ "head") # Ptr |-> NULL **
-      &(x # "sllb" ->ₛ "ptail") # Ptr |-> (&(x # "sllb" ->ₛ "head"))
+      &(x # struct "sllb" ->ₛ "head") # Ptr |-> NULL **
+      &(x # struct "sllb" ->ₛ "ptail") # Ptr |-> (&(x # struct "sllb" ->ₛ "head"))
   | a :: l0 =>
       EX ptail_val: addr,
-        &(x # "sllb" ->ₛ "ptail") # Ptr |-> ptail_val **
-        sllbseg (&(x # "sllb" ->ₛ "head")) ptail_val (a :: l0) **
+        &(x # struct "sllb" ->ₛ "ptail") # Ptr |-> ptail_val **
+        sllbseg (&(x # struct "sllb" ->ₛ "head")) ptail_val (a :: l0) **
         ptail_val # Ptr |-> NULL
   end.
 
@@ -79,8 +90,8 @@ Definition sllb (x: addr) (l: list Z): Assertion :=
 Definition sllb_sll (x: addr) (l: list Z): Assertion :=
   “ x <> 0 ” &&
   EX h: addr,
-    &(x # "sllb" ->ₛ "head") # Ptr |-> h **
-    &(x # "sllb" ->ₛ "ptail") # Ptr |-> 0 **
+    &(x # struct "sllb" ->ₛ "head") # Ptr |-> h **
+    &(x # struct "sllb" ->ₛ "ptail") # Ptr |-> 0 **
     sll h l.
 
 (* sll_pt: sll with explicit tail pointer tracking
@@ -90,8 +101,8 @@ Definition sll_pt (h: addr) (pt: addr) (l: list Z): Assertion :=
   | nil => “ h = NULL ” && emp
   | a :: l0 =>
       “ h <> NULL ” &&
-      &(h # "sll" ->ₛ "data") # UInt |-> a **
-      sllbseg (&(h # "sll" ->ₛ "next")) pt l0 **
+      &(h # struct "sll" ->ₛ "data") # UInt |-> a **
+      sllbseg (&(h # struct "sll" ->ₛ "next")) pt l0 **
       pt # Ptr |-> NULL
   end.
 
@@ -124,8 +135,8 @@ Lemma sll_not_zero: forall x l,
   sll x l |--
     EX y a l0,
       “ l = a :: l0 ” &&
-      &(x # "sll" ->ₛ "data") # UInt |-> a **
-      &(x # "sll" ->ₛ "next") # Ptr |-> y **
+      &(x # struct "sll" ->ₛ "data") # UInt |-> a **
+      &(x # struct "sll" ->ₛ "next") # Ptr |-> y **
       sll y l0.
 Proof.
   intros. destruct l.
@@ -158,8 +169,8 @@ Qed.
 
 Lemma sllseg_len1: forall x a y,
   x <> NULL ->
-  &(x # "sll" ->ₛ "data") # UInt |-> a **
-  &(x # "sll" ->ₛ "next") # Ptr |-> y |--
+  &(x # struct "sll" ->ₛ "data") # UInt |-> a **
+  &(x # struct "sll" ->ₛ "next") # Ptr |-> y |--
   sllseg x y [a].
 Proof.
   intros. simpl sllseg. Exists y. entailer!.
@@ -197,8 +208,8 @@ Qed.
 Lemma sllbseg_len1: forall (x y: addr) (a: Z),
   y <> 0 ->
   x # Ptr |-> y **
-  &(y # "sll" ->ₛ "data") # UInt |-> a |--
-  sllbseg x (&(y # "sll" ->ₛ "next")) [a].
+  &(y # struct "sll" ->ₛ "data") # UInt |-> a |--
+  sllbseg x (&(y # struct "sll" ->ₛ "next")) [a].
 Proof.
   intros. simpl. Exists y. entailer!.
 Qed.
@@ -267,12 +278,12 @@ Lemma sllbseg_append_sllbseg: forall x pt1 l1 h2 pt2 a l2,
   h2 <> NULL ->
   sllbseg x pt1 l1 ** 
   pt1 # Ptr |-> h2 ** 
-  &(h2 # "sll" ->ₛ "data") # UInt |-> a **
-  sllbseg (&(h2 # "sll" ->ₛ "next")) pt2 l2 **
+  &(h2 # struct "sll" ->ₛ "data") # UInt |-> a **
+  sllbseg (&(h2 # struct "sll" ->ₛ "next")) pt2 l2 **
   pt2 # Ptr |-> NULL |--
   sllbseg x pt2 (l1 ++ a :: l2) ** pt2 # Ptr |-> NULL.
 Proof.
-  intros. revert x. induction l1; simpl; intros.
+  intros. revert x. induction l1; cbn [app sllbseg]; intros.
   + Intros. subst x. Exists h2. entailer!.
   + Intros u. Exists u.
     sep_apply IHl1. entailer!.
@@ -287,12 +298,12 @@ Lemma sllb_2_sllbseg: forall x l,
   sllb x l |--
   EX ptail_val: addr,
     “ x <> NULL ” &&
-    &(x # "sllb" ->ₛ "ptail") # Ptr |-> ptail_val **
-    sllbseg (&(x # "sllb" ->ₛ "head")) ptail_val l **
+    &(x # struct "sllb" ->ₛ "ptail") # Ptr |-> ptail_val **
+    sllbseg (&(x # struct "sllb" ->ₛ "head")) ptail_val l **
     ptail_val # Ptr |-> NULL.
 Proof.
   intros. unfold sllb. destruct l.
-  + Exists (&(x # "sllb" ->ₛ "head")).
+  + Exists (&(x # struct "sllb" ->ₛ "head")).
     simpl sllbseg. entailer!.
   + Intros ptail_val. Exists ptail_val. entailer!.
 Qed.
@@ -302,12 +313,12 @@ Lemma sllb_2_sll: forall x l,
   sllb x l |--
   EX head_val ptail_val: addr,
     “ x <> NULL ” &&
-    &(x # "sllb" ->ₛ "head") # Ptr |-> head_val **
-    &(x # "sllb" ->ₛ "ptail") # Ptr |-> ptail_val **
+    &(x # struct "sllb" ->ₛ "head") # Ptr |-> head_val **
+    &(x # struct "sllb" ->ₛ "ptail") # Ptr |-> ptail_val **
     sll head_val l.
 Proof.
   intros. unfold sllb. destruct l.
-  + Exists NULL (&(x # "sllb" ->ₛ "head")).
+  + Exists NULL (&(x # struct "sllb" ->ₛ "head")).
     simpl sll. entailer!.
   + Intros ptail_val. sep_apply sllbseg_0_sll'.
     Intros head_val. Exists head_val ptail_val. entailer!.
@@ -318,12 +329,12 @@ Lemma sllb_2_sll_pt: forall x l,
   sllb x l |--
   EX h pt: addr,
     “ x <> NULL ” &&
-    &(x # "sllb" ->ₛ "head") # Ptr |-> h **
-    &(x # "sllb" ->ₛ "ptail") # Ptr |-> pt **
+    &(x # struct "sllb" ->ₛ "head") # Ptr |-> h **
+    &(x # struct "sllb" ->ₛ "ptail") # Ptr |-> pt **
     sll_pt h pt l.
 Proof.
   intros. unfold sllb. destruct l; simpl.
-  + Exists NULL (&(x # "sllb" ->ₛ "head")).
+  + Exists NULL (&(x # struct "sllb" ->ₛ "head")).
     simpl sll_pt. entailer!.
   + Intros ptail_val. simpl sllbseg. Intros head_val.
     Exists head_val ptail_val. simpl sll_pt. entailer!.
@@ -332,12 +343,15 @@ Qed.
 (* Fold sllbseg back to sllb *)
 Lemma sllbseg_2_sllb: forall x pt l,
   x <> NULL ->
-  &(x # "sllb" ->ₛ "ptail") # Ptr |-> pt **
-  sllbseg (&(x # "sllb" ->ₛ "head")) pt l **
+  &(x # struct "sllb" ->ₛ "ptail") # Ptr |-> pt **
+  sllbseg (&(x # struct "sllb" ->ₛ "head")) pt l **
   pt # Ptr |-> NULL |--
   sllb x l.
 Proof.
   intros. unfold sllb. destruct l.
-  + simpl sllbseg. Intros. subst pt. entailer!.
-  + Exists pt. entailer!.
+  + cbn [sllbseg]. Intros. subst pt.
+    LLM_pre_process ltac:(assumption).
+  + Exists pt. LLM_pre_process ltac:(assumption).
 Qed.
+
+End WithCEnv.

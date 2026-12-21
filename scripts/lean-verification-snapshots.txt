@@ -1,0 +1,12 @@
+# Historical Lean inputs that remain in the Lake build, but are not generated
+# from the current shared QCP_examples inventory. Paths relative to Lean/examples.
+# Source programs no longer present in QCP_examples:
+SimpleC/EE/LLM_bench/Algorithms/catalan_10/catalan_10_goal.lean
+SimpleC/EE/LLM_bench/Algorithms/median_two_sorted_arrays/median_goal.lean
+SimpleC/EE/LLM_bench/Algorithms/stone_game/stone_game_goal.lean
+SimpleC/EE/LLM_bench/Algorithms/subarray_sum_less_than_k/subarray_sum_less_than_k_goal.lean
+# Programs excluded by generation_tasks.EXCLUDED:
+SimpleC/EE/LLM_bench/Codeforces/examples_shard00/P025_1207B_square_filling_goal.lean
+SimpleC/EE/QCP_demos_LLM/simple_arith/test_goal.lean
+# Replaced by SimpleC/Verification/int_ptr_array2_strategy_goal.lean:
+SimpleC/EE/QCP_demos_LLM/generated/int_ptr_array2_strategy_goal.lean

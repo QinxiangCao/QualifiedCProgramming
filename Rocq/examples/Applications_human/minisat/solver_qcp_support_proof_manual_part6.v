@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_support_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -54,7 +55,7 @@ Proof.
   sep_apply_l_atomic (PtrArray.full_to_seg learnts (Zlength words)
     (replace_Znth j (Znth (i - 0) words 0) words)).
   rewrite <- Hlenr.
-  sep_apply (Vecp.rep_ptr_intro &(s # "solver_t" ->ₛ "learnts") learnts (replace_Znth j (Znth (i - 0) words 0) words) cap _ _ _ eq_refl eq_refl eq_refl).
+  sep_apply (Vecp.rep_ptr_intro &(s # struct "solver_t" ->ₛ "learnts") learnts (replace_Znth j (Znth (i - 0) words 0) words) cap _ _ _ eq_refl eq_refl eq_refl).
   2: { pose proof (Zlength_nonneg words); first [lia | vec_buf_solve]. }
   2: { pose proof (Zlength_nonneg words); first [lia | vec_buf_solve]. }
   2: { pose proof (Zlength_nonneg words); first [lia | vec_buf_solve]. }
@@ -77,7 +78,7 @@ Proof.
   sep_apply_l_atomic (PtrArray.full_to_seg learnts (Zlength words)
     (replace_Znth j (Znth (i - 0) words 0) words)).
   rewrite <- (Zlength_replace_Znth words j (Znth (i - 0) words 0)).
-  sep_apply (Vecp.rep_ptr_intro &(s # "solver_t" ->ₛ "learnts") learnts (replace_Znth j (Znth (i - 0) words 0) words) cap _ _ _ eq_refl eq_refl eq_refl).
+  sep_apply (Vecp.rep_ptr_intro &(s # struct "solver_t" ->ₛ "learnts") learnts (replace_Znth j (Znth (i - 0) words 0) words) cap _ _ _ eq_refl eq_refl eq_refl).
   2: { rewrite ?Zlength_replace_Znth; first [lia | vec_buf_solve]. }
   2: { rewrite ?Zlength_replace_Znth; first [lia | vec_buf_solve]. }
   2: { rewrite ?Zlength_replace_Znth; first [lia | vec_buf_solve]. }
@@ -172,13 +173,12 @@ Qed.
 
 Lemma proof_of_clause_new_safety_wit_7 : clause_new_safety_wit_7.
 Proof.
-LLM_pre_process ltac:(lia || int_auto).
-rewrite PreH21.
-rewrite Z.shiftl_mul_pow2 by lia.
-change (2 ^ 1) with 2.
-change (2 ^ 31) with 2147483648.
-change (2 * Zlength cn_words + 1 <= 2147483647) in PreH9.
-split_pures; dump_pre_spatial; lia.
+  LLM_pre_process ltac:(lia || int_auto).
+  change (sizeof(INT)) with 4.
+  replace ((begin + Zlength cn_words * 4 - begin) ÷ 4)
+    with (Zlength cn_words) by lia.
+  rewrite !Z.shiftl_mul_pow2 by lia.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 
@@ -220,7 +220,7 @@ Lemma proof_of_order_select_entail_wit_10_3 : order_select_entail_wit_10_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   msat_order_select_orp_right.
-  prop_rewrite (store_int_range (&(s # "solver_t" ->ₛ "size")) n).
+  prop_rewrite (store_int_range (&(s # struct "solver_t" ->ₛ "size")) n).
   Intros.
   prop_rewrite (store_int_range (&("size")) size).
   Intros.

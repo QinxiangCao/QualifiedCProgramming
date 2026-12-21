@@ -228,7 +228,7 @@ example (l1 l2 : List Int) : sll_NC_Rules.GTrans l1 l2 := rfl
 example (p v : Int) :
     sll_NC_Rules.store_int p v =
       DerivedPredSigCompat.store_int sll_NC_Rules p v := rfl
-example : sll_NC_Rules.IntArray.elementStore =
+example : sll_NC_Rules.IntArray.elementCell =
     SimpleC.SL.ArrayLib.StoreIntAsElement
       Arch32 BigEndian sll_NC_Rules sll_NC_Rules.derivedPredSig
         sll_NC_Rules.storeLibSig := rfl

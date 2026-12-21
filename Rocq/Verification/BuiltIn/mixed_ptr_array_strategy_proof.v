@@ -40,7 +40,9 @@ Proof.
   subst v.
   rewrite (Znth_indep l i None inhabitant) by lia.
   rewrite Heq.
-  cbn [PtrArray.mixedstoreA].
+  cbn [PtrArray.mixed_at].
+  rewrite PtrArray.at_addr.
+  change (sizeof(PTR)) with ptr_size_Z.
   cancel.
 Qed.
 
@@ -81,7 +83,9 @@ Proof.
   subst v.
   rewrite (Znth_indep l (i - x) None inhabitant) by lia.
   rewrite <- Heq.
-  cbn [PtrArray.mixedstoreA].
+  cbn [PtrArray.mixed_at].
+  rewrite PtrArray.at_addr.
+  change (sizeof(PTR)) with ptr_size_Z.
   cancel.
 Qed.
 
@@ -131,9 +135,10 @@ Lemma mixed_ptr_array_strategy13_correctness : mixed_ptr_array_strategy13.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply (PtrArray.mixed_full_split_to_mixed_missing_i p i n l None).
   2: lia.
-  sep_apply PtrArray.mixedstoreA_to_undefstoreA.
+  sep_apply PtrArray.mixed_at_to_undef_at.
   cancel (PtrArray.mixed_missing_i p i 0 n l).
   apply_sepcon_adjoint.
   Intros.
@@ -144,10 +149,12 @@ Lemma mixed_ptr_array_strategy2_correctness : mixed_ptr_array_strategy2.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   prop_apply (PtrArray.mixed_missing_i_Zlength p i 0 n l).
   Intros.
   pose proof (PtrArray.mixed_missing_i_merge_to_mixed_full p i n (Some v) l) as Hmerge.
-  cbn [PtrArray.mixedstoreA] in Hmerge.
+  cbn [PtrArray.mixed_at] in Hmerge.
+  rewrite ?PtrArray.at_addr, ?PtrArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   match goal with Hread : Some v = Znth _ l _ |- _ => rewrite Hread end.
@@ -159,10 +166,12 @@ Lemma mixed_ptr_array_strategy11_correctness : mixed_ptr_array_strategy11.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   prop_apply (PtrArray.mixed_missing_i_Zlength p i x y l).
   Intros.
   pose proof (PtrArray.mixed_missing_i_merge_to_mixed_seg p x i y (Some v) l) as Hmerge.
-  cbn [PtrArray.mixedstoreA] in Hmerge.
+  cbn [PtrArray.mixed_at] in Hmerge.
+  rewrite ?PtrArray.at_addr, ?PtrArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   match goal with Hread : Some v = Znth _ l _ |- _ => rewrite Hread end.
@@ -174,8 +183,10 @@ Lemma mixed_ptr_array_strategy3_correctness : mixed_ptr_array_strategy3.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   pose proof (PtrArray.mixed_missing_i_merge_to_mixed_full p i n (Some v) l) as Hmerge.
-  cbn [PtrArray.mixedstoreA] in Hmerge.
+  cbn [PtrArray.mixed_at] in Hmerge.
+  rewrite ?PtrArray.at_addr, ?PtrArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   cancel.
@@ -185,8 +196,10 @@ Lemma mixed_ptr_array_strategy14_correctness : mixed_ptr_array_strategy14.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   pose proof (PtrArray.mixed_missing_i_merge_to_mixed_full p i n (None) l) as Hmerge.
-  cbn [PtrArray.mixedstoreA] in Hmerge.
+  cbn [PtrArray.mixed_at] in Hmerge.
+  rewrite ?PtrArray.at_addr, ?PtrArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   cancel.
@@ -196,8 +209,10 @@ Lemma mixed_ptr_array_strategy12_correctness : mixed_ptr_array_strategy12.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   pose proof (PtrArray.mixed_missing_i_merge_to_mixed_seg p x i y (Some v) l) as Hmerge.
-  cbn [PtrArray.mixedstoreA] in Hmerge.
+  cbn [PtrArray.mixed_at] in Hmerge.
+  rewrite ?PtrArray.at_addr, ?PtrArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   cancel.
@@ -207,9 +222,11 @@ Lemma mixed_ptr_array_strategy15_correctness : mixed_ptr_array_strategy15.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply (PtrArray.undef_missing_i_to_mixed_missing_i p i 0 n).
   pose proof (PtrArray.mixed_missing_i_merge_to_mixed_full p i n (Some v) (repeat None (Z.to_nat (n - 0)))) as Hmerge.
-  cbn [PtrArray.mixedstoreA] in Hmerge.
+  cbn [PtrArray.mixed_at] in Hmerge.
+  rewrite ?PtrArray.at_addr, ?PtrArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   replace (n - 0) with n by lia.
@@ -221,9 +238,11 @@ Lemma mixed_ptr_array_strategy16_correctness : mixed_ptr_array_strategy16.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply (PtrArray.undef_missing_i_to_mixed_missing_i p i x y).
   pose proof (PtrArray.mixed_missing_i_merge_to_mixed_seg p x i y (Some v) (repeat None (Z.to_nat (y - x)))) as Hmerge.
-  cbn [PtrArray.mixedstoreA] in Hmerge.
+  cbn [PtrArray.mixed_at] in Hmerge.
+  rewrite ?PtrArray.at_addr, ?PtrArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
 

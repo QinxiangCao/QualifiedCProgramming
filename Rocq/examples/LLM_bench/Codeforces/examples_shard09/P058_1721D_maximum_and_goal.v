@@ -1,97 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P058_1721D_maximum_and_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P058_1721D_maximum_and_c_program_spec.
+Import P058_1721D_maximum_and_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32;  * u32;  * u32], u32)%ctype :=
-  fun F =>
-ALL (left: (@list Z)),
-ALL (right: (@list Z)),
-HoareFun ([ * u32;  * u32; i32;  * u32;  * u32], u32)%ctype
-  (fun '((_ as a), ((_ as b), ((_ as n), ((_ as ka), (_ as kb))))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 100000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i left 0)) /\ ((Znth i left 0) < 1073741824))) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i right 0)) /\ ((Znth i right 0) < 1073741824))) ”
-  &&  “ (n = ((@Zlength Z) (left))) ”
-  &&  “ (((@Zlength Z) (right)) = n) ”
-  &&  (UIntArray.full a n left )
-  **  (UIntArray.full b n right )
-  **  (UIntArray.undef_full ka n )
-  **  (UIntArray.undef_full kb n )))
-  (fun '((_ as a), ((_ as b), ((_ as n), ((_ as ka), (_ as kb))))) retval =>
-  (“ (Spec left right retval ) ”
-  &&  (UIntArray.full a n left )
-  **  (UIntArray.full b n right )
-  **  (UIntArray.full_shape ka n )
-  **  (UIntArray.full_shape kb n )))
-  F.
-End solver.
-Module feasible.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32;  * u32;  * u32], i32)%ctype :=
-  fun F =>
-ALL (left: (@list Z)),
-ALL (right: (@list Z)),
-HoareFun ([ * u32;  * u32; i32; u32;  * u32;  * u32], i32)%ctype
-  (fun '((_ as a), ((_ as b), ((_ as n), ((_ as mask), ((_ as ka), (_ as kb)))))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 100000) ”
-  &&  “ (n = ((@Zlength Z) (left))) ”
-  &&  “ (((@Zlength Z) (right)) = n) ”
-  &&  “ (0 <= mask) ”
-  &&  “ (mask < 1073741824) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i left 0)) /\ ((Znth i left 0) < 1073741824))) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i right 0)) /\ ((Znth i right 0) < 1073741824))) ”
-  &&  (UIntArray.full a n left )
-  **  (UIntArray.full b n right )
-  **  (UIntArray.undef_full ka n )
-  **  (UIntArray.undef_full kb n )))
-  (fun '((_ as a), ((_ as b), ((_ as n), ((_ as mask), ((_ as ka), (_ as kb)))))) retval =>
-  (“ (0 <= retval) ”
-  &&  “ (retval <= 1) ”
-  &&  “ ((retval = 1) -> (MaskFeasible left right mask )) ”
-  &&  “ ((retval = 0) -> ~((MaskFeasible left right mask ))) ”
-  &&  (UIntArray.full a n left )
-  **  (UIntArray.full b n right )
-  **  (UIntArray.full_shape ka n )
-  **  (UIntArray.full_shape kb n )))
-  F.
-End feasible.
-Module quicksort.
-Definition default : naive_C_Rules.Spec ([ * u32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * u32; i32], void)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 200000) ”
-  &&  (UIntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (mono_nondec l1 ) ”
-  &&  (UIntArray.full arr n l1 )))
-  F.
-End quicksort.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module feasible.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "feasible" ) ) Specs.feasible.default.
-End feasible.
-Module quicksort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quicksort" ) ) Specs.quicksort.default.
-End quicksort.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function feasible -----*)
 

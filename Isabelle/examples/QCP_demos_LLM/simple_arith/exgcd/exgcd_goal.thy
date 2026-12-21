@@ -4,13 +4,15 @@ begin
 
 named_theorems exgcd_goal_vc_proofs "Primary VC proofs"
 
-locale exgcd_goal_Operations = QCP32BE_Operations 
+locale exgcd_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation exgcd_safety_wit_1 :: "bool" where
   "exgcd_safety_wit_1 \<equiv>
@@ -19,10 +21,10 @@ abbreviation exgcd_safety_wit_1 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -35,10 +37,10 @@ abbreviation exgcd_safety_wit_2 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -52,10 +54,10 @@ abbreviation exgcd_safety_wit_3 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>((1::int) ~= (INT_MIN))\<rceil>\<^sub>p))))"
 
@@ -68,10 +70,10 @@ abbreviation exgcd_safety_wit_4 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -85,10 +87,10 @@ abbreviation exgcd_safety_wit_5 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -103,10 +105,10 @@ abbreviation exgcd_safety_wit_6 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -121,10 +123,10 @@ abbreviation exgcd_safety_wit_7 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -138,10 +140,10 @@ abbreviation exgcd_safety_wit_8 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |-> (-1))
   ** (y # INT |->_)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -156,10 +158,10 @@ abbreviation exgcd_safety_wit_9 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |-> 0)
   ** (y # INT |->_)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -174,10 +176,10 @@ abbreviation exgcd_safety_wit_10 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |-> 1)
   ** (y # INT |->_)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -190,11 +192,11 @@ abbreviation exgcd_safety_wit_11 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''g'') # INT |->_)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''g'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>((a ~= (INT_MIN)) | (b ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(b ~= 0)\<rceil>\<^sub>p))))"
@@ -214,11 +216,11 @@ abbreviation exgcd_safety_wit_12 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x_v - ((a \<div> b) * y_v)))\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_13 :: "bool" where
@@ -236,11 +238,11 @@ abbreviation exgcd_safety_wit_13 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((a \<div> b) * y_v))\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_14 :: "bool" where
@@ -258,11 +260,11 @@ abbreviation exgcd_safety_wit_14 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((a ~= (INT_MIN)) | (b ~= (-1)))\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((a ~= (INT_MIN)) | (b ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(b ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_15 :: "bool" where
@@ -282,11 +284,11 @@ abbreviation exgcd_safety_wit_15 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x_v - ((a \<div> b) * y_v)))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (a::int) (b::int) (x::int) (y::int) (retval::int) (x_v::int) (y_v::int).
@@ -303,11 +305,11 @@ abbreviation exgcd_safety_wit_15 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x_v - ((a \<div> b) * y_v)))\<rceil>\<^sub>p)))))"
 
 abbreviation exgcd_safety_wit_15_split_goal_1 :: "bool" where
@@ -326,11 +328,11 @@ abbreviation exgcd_safety_wit_15_split_goal_1 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_15_split_goal_2 :: "bool" where
   "exgcd_safety_wit_15_split_goal_2 \<equiv>
@@ -348,11 +350,11 @@ abbreviation exgcd_safety_wit_15_split_goal_2 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((INT_MIN) <= (x_v - ((a \<div> b) * y_v)))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((INT_MIN) <= (x_v - ((a \<div> b) * y_v)))\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_16 :: "bool" where
   "exgcd_safety_wit_16 \<equiv>
@@ -371,11 +373,11 @@ abbreviation exgcd_safety_wit_16 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((a \<div> b) * y_v))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (a::int) (b::int) (x::int) (y::int) (retval::int) (x_v::int) (y_v::int).
@@ -392,11 +394,11 @@ abbreviation exgcd_safety_wit_16 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((a \<div> b) * y_v))\<rceil>\<^sub>p)))))"
 
 abbreviation exgcd_safety_wit_16_split_goal_1 :: "bool" where
@@ -415,11 +417,11 @@ abbreviation exgcd_safety_wit_16_split_goal_1 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_16_split_goal_2 :: "bool" where
   "exgcd_safety_wit_16_split_goal_2 \<equiv>
@@ -437,11 +439,11 @@ abbreviation exgcd_safety_wit_16_split_goal_2 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((INT_MIN) <= ((a \<div> b) * y_v))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((INT_MIN) <= ((a \<div> b) * y_v))\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_17 :: "bool" where
   "exgcd_safety_wit_17 \<equiv>
@@ -459,11 +461,11 @@ abbreviation exgcd_safety_wit_17 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((a ~= (INT_MIN)) | (b ~= (-1)))\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((a ~= (INT_MIN)) | (b ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(b ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_18 :: "bool" where
@@ -483,11 +485,11 @@ abbreviation exgcd_safety_wit_18 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x_v - ((a \<div> b) * y_v)))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (a::int) (b::int) (x::int) (y::int) (retval::int) (x_v::int) (y_v::int).
@@ -504,11 +506,11 @@ abbreviation exgcd_safety_wit_18 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x_v - ((a \<div> b) * y_v)))\<rceil>\<^sub>p)))))"
 
 abbreviation exgcd_safety_wit_18_split_goal_1 :: "bool" where
@@ -527,11 +529,11 @@ abbreviation exgcd_safety_wit_18_split_goal_1 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((x_v - ((a \<div> b) * y_v)) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_18_split_goal_2 :: "bool" where
   "exgcd_safety_wit_18_split_goal_2 \<equiv>
@@ -549,11 +551,11 @@ abbreviation exgcd_safety_wit_18_split_goal_2 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((INT_MIN) <= (x_v - ((a \<div> b) * y_v)))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((INT_MIN) <= (x_v - ((a \<div> b) * y_v)))\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_19 :: "bool" where
   "exgcd_safety_wit_19 \<equiv>
@@ -572,11 +574,11 @@ abbreviation exgcd_safety_wit_19 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((a \<div> b) * y_v))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (a::int) (b::int) (x::int) (y::int) (retval::int) (x_v::int) (y_v::int).
@@ -593,11 +595,11 @@ abbreviation exgcd_safety_wit_19 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((a \<div> b) * y_v))\<rceil>\<^sub>p)))))"
 
 abbreviation exgcd_safety_wit_19_split_goal_1 :: "bool" where
@@ -616,11 +618,11 @@ abbreviation exgcd_safety_wit_19_split_goal_1 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>(((a \<div> b) * y_v) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_19_split_goal_2 :: "bool" where
   "exgcd_safety_wit_19_split_goal_2 \<equiv>
@@ -638,11 +640,11 @@ abbreviation exgcd_safety_wit_19_split_goal_2 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((INT_MIN) <= ((a \<div> b) * y_v))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((INT_MIN) <= ((a \<div> b) * y_v))\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_safety_wit_20 :: "bool" where
   "exgcd_safety_wit_20 \<equiv>
@@ -660,11 +662,11 @@ abbreviation exgcd_safety_wit_20 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       ((  (y # INT |-> x_v)
   ** (x # INT |-> y_v)
-  ** (&(''g'') # INT |-> retval)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)) |-- (  \<lceil>((a ~= (INT_MIN)) | (b ~= (-1)))\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''g'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)) |-- (  \<lceil>((a ~= (INT_MIN)) | (b ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(b ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation exgcd_return_wit_1 :: "bool" where
@@ -1265,11 +1267,11 @@ abbreviation exgcd_partial_solve_wit_4_pure :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''g'') # INT |->_)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''g'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>((a % b) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(INT_MIN < (a % b))\<rceil>\<^sub>p))))) \<or>
@@ -1282,11 +1284,11 @@ abbreviation exgcd_partial_solve_wit_4_pure :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''g'') # INT |->_)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''g'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>(INT_MIN < (a % b))\<rceil>\<^sub>p &&
   \<lceil>((a % b) <= INT_MAX)\<rceil>\<^sub>p)))))"
@@ -1301,11 +1303,11 @@ abbreviation exgcd_partial_solve_wit_4_pure_split_goal_1 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''g'') # INT |->_)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''g'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>(INT_MIN < (a % b))\<rceil>\<^sub>p))))"
 
@@ -1319,11 +1321,11 @@ abbreviation exgcd_partial_solve_wit_4_pure_split_goal_2 :: "bool" where
       (a <= INT_MAX) \<longrightarrow>
       (INT_MIN < b) \<longrightarrow>
       (b <= INT_MAX) \<longrightarrow>
-      ((  (&(''g'') # INT |->_)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''x'') # PTR |-> x)
-  ** (&(''y'') # PTR |-> y)
+      ((  ((cenv_variable_address qcp_selected_env ''g'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''x'') # PTR |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # PTR |-> y)
   ** (x # INT |->_)
   ** (y # INT |->_)) |-- (  \<lceil>((a % b) <= INT_MAX)\<rceil>\<^sub>p))))"
 

@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -29,6 +31,7 @@ theorem proof_of_bfs_type_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_1
   left
   intro m edges goods hd nx tlst dist_before n a c dist H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsp:
     (naive_C_Rules.IntArray.seg a 1 (n + 1) goods)
@@ -84,6 +87,7 @@ theorem proof_of_bfs_type_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_2
   left
   intro m edges goods hd nx tlst n a c dist dl v H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hlen:=Zlength_replace_Znth dl v (-1)
   have hp:∀w,1≤w ∧ w<v+1→Znth w (replace_Znth v (-1) dl) 0=(-1):=by
@@ -146,6 +150,7 @@ theorem proof_of_bfs_type_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_3
   left
   intro m edges goods hd nx tlst n a c dist dl v H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hp:=init_nil n goods c dl (by intro w hw;exact H16 w (by omega))
   have hsp:
@@ -213,6 +218,7 @@ theorem proof_of_bfs_type_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.examp
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_4_1
   left
   intro m edges goods hd nx tlst n a c dist dl Q v qh qt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hp:=init_push n goods c Q dl v H21 H1 (by omega) (by omega)
   have hl:=push_length Q v
@@ -281,6 +287,7 @@ theorem proof_of_bfs_type_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.examp
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_4_2
   left
   intro m edges goods hd nx tlst n a c dist dl Q v qh qt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hp:=init_skip n goods c Q dl v H21 H1 (by omega)
   have hsp:
@@ -347,6 +354,7 @@ theorem proof_of_bfs_type_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_5
   left
   intro m edges goods hd nx tlst n a c dist dl Q v qh qt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:v=n+1:=by omega
   have hinit:BfsInit n goods c Q dl (n+1):=by rw[←he];exact H20
@@ -421,6 +429,7 @@ theorem proof_of_bfs_type_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_6
   left
   intro m edges goods hd nx tlst n a c dist dl Q qh qt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hnode:=H18.1 qh (by omega)
   have hdist:=H18.2.2.2.2.2.2.1 qh (by omega)
@@ -499,6 +508,7 @@ theorem proof_of_bfs_type_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_7
   left
   intro m edges goods hd nx tlst n a c dist dl Q qh qt u H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hhead:=H9.2.2.2.2.2.1 u (by omega)
   have hscan:=scan_entry n m edges hd nx tlst Q dl u H9 (by omega)
@@ -590,6 +600,7 @@ theorem proof_of_bfs_type_entail_wit_8_1 : SimpleC.EE.LLM_bench.Codeforces.examp
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_8_1
   left
   intro m edges goods hd nx tlst n a c dist dl Q qh qt u e H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hw:=H26 H2
   have hn:=H12 e (by omega)
@@ -702,6 +713,7 @@ theorem proof_of_bfs_type_entail_wit_8_2 : SimpleC.EE.LLM_bench.Codeforces.examp
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_8_2
   left
   intro m edges goods hd nx tlst n a c dist dl Q qh qt u e H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hw:=H26 H2
   have hn:=H12 e (by omega)
@@ -803,6 +815,7 @@ theorem proof_of_bfs_type_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_entail_wit_9
   left
   intro m edges goods hd nx tlst n a c dist dl Q qh qt u e H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hs:BfsScan m edges nx tlst Q dl u (-1):=by rw[←H1];exact H30
   have he:=scan_expand n m edges hd nx tlst Q dl qh u H9.symm H10 (by omega) H17 (by omega) H28 hs
@@ -876,6 +889,7 @@ theorem proof_of_bfs_type_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.bfs_type_return_wit_1
   left
   intro m edges goods hd nx tlst n a c dist dl Q qh qt H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:qh=Zlength Q:=by omega
   have hp:=bfs_result n edges goods c Q dl (by omega) H18 (by rw[←he];exact H19)
@@ -925,6 +939,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_1
   left
   intro tree_edges goods edge_u edge_v dist_before n m k s a eu ev cost __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hedges:=H11
   rw[←H13] at hedges
@@ -1006,6 +1021,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_2
   left
   intro tree_edges goods edge_u edge_v dist_before n m k s a eu ev cost hd0 v __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hlen:=push_length hd0 (-1)
   have hp:∀j,0≤j ∧ j<v→Znth j (hd0++[(-1)]) 0=(-1):=by
@@ -1091,6 +1107,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_3
   left
   intro tree_edges goods edge_u edge_v dist_before n m k s a eu ev cost hd0 v __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:v=n+1:=by omega
   have ha:=adjacency_init n tree_edges hd0 (by omega) (by intro u hu;exact H21 (u-1) (by omega))
@@ -1197,6 +1214,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_4
   left
   intro tree_edges goods edge_u edge_v dist_before n m k s a eu ev cost hd nx tlst i __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hedge:=H12 i (by omega)
   have hr:=H17 i (by omega)
@@ -1317,6 +1335,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_5
   left
   intro tree_edges goods edge_u edge_v dist_before n m k s a eu ev cost hd nx tlst i __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:i=m:=by omega
   have ha:AdjBuild n m tree_edges hd nx tlst:=by rw[←he];exact H24
@@ -1417,6 +1436,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_6
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows c __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hdefault:Znth c rows []=Znth c rows __default_2:=Znth_indep rows c [] __default_2 (by omega)
   have hsp:
@@ -1512,6 +1532,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_7
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows c dist_after __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hl:=Zlength_replace_Znth rows c dist_after
   have hr:=rows_step n k s c tree_edges goods rows dist_after (by omega) (by omega) H14 H3 H29 H2
@@ -1613,6 +1634,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_8
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows c __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:c=k+1:=by omega
   have hr:BfsRows n tree_edges goods rows (k+1):=by rw[←he];exact H28
@@ -1701,6 +1723,7 @@ theorem proof_of_solver_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_9_1
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows out v __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have ht:TmpPrefix n tree_edges goods v [] 0:=by intro j hj;omega
   have hsp:
@@ -1800,6 +1823,7 @@ theorem proof_of_solver_entail_wit_9_2 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_9_2
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows out tmpl v __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have ht:TmpPrefix n tree_edges goods v [] 0:=by intro j hj;omega
   have hsp:
@@ -1900,6 +1924,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_10
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows out tp v c __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hdefault:Znth c rows []=Znth c rows __default_2:=Znth_indep rows c [] __default_2 (by omega)
   have ht:=tmp_push n k c v tree_edges goods tp rows (by omega) (by omega) H30 H31 H28
@@ -2003,6 +2028,7 @@ theorem proof_of_solver_entail_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_11
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows out tp v c __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:c-1=k:=by omega
   have ht:TmpPrefix n tree_edges goods v tp k:=by rw[←he];exact H31
@@ -2099,6 +2125,7 @@ theorem proof_of_solver_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_12
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows out l v l1 __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hl:Zlength l1=k:=by
     have hget:
@@ -2228,6 +2255,7 @@ theorem proof_of_solver_entail_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_13
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows out l1 v i tp0 sum __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsum:=prefix_sum_step l1 i (by omega)
   have hsp:
@@ -2334,6 +2362,7 @@ theorem proof_of_solver_entail_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_entail_wit_14
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows out l1 v i tp0 sum __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:i=s:=by omega
   have hmin:=fair_min n s k tree_edges goods v tp0 l1 (by omega) (by omega) H13 H11 H32
@@ -2430,6 +2459,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_goal.solver_return_wit_1
   left
   intro tree_edges goods edge_u edge_v n m k s a eu ev cost hd nx tlst rows out tmpl v __default __default_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have he:v=n+1:=by omega
   have hs:Spec k s tree_edges goods out:=by

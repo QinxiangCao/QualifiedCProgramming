@@ -2,6 +2,8 @@ import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_re
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -14,6 +16,7 @@ local instance : SacContext := ⟨naive_C_Rules⟩
 theorem proof_of_list_tail_entail_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_goal.list_tail_entail_wit_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (sll_not_zero' x l1 PreH1)
   Intros_p hn
   have hsafe : safeExec ATrue (MonadErr.bind (list_tail_M_loop [] l1) list_tail_M_loop_end) X := by
@@ -28,6 +31,7 @@ theorem proof_of_list_tail_entail_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc
 theorem proof_of_list_tail_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_goal.list_tail_entail_wit_2 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l2
   prop_apply (sll_not_zero' y l0 PreH1)
   Intros_p hn
@@ -49,6 +53,7 @@ theorem proof_of_list_tail_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.glibc
 theorem proof_of_list_tail_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_goal.list_tail_return_wit_1 := by
   right
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst y l2
   sep_apply (sll_zero 0 l0 rfl)
   Intros_p he
@@ -65,6 +70,7 @@ theorem proof_of_list_tail_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc
 
 theorem proof_of_list_tail_low_level_spec_entail_high_level_spec : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_goal.list_tail_low_level_spec_entail_high_level_spec := by
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   prop_apply (sll_not_zero' x l1 (by assumption))
   Intros_p hn
   let X : (List Int × Int) → Unit → Prop := fun r _ => l1 = r.1 ++ [r.2]

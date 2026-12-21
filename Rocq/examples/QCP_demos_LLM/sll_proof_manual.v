@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_c_program.
+#[local] Existing Instance sll_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_proof_auto.
 Import naive_C_Rules.
@@ -334,7 +336,7 @@ Proof.
   cbn [poly_store].
   Exists y.
   split_pure_spatial.
-  - repeat progress cancel.
+  - simpl eval_addr_expr. repeat progress cancel.
   - dump_pre_spatial. assumption.
 Qed.
 
@@ -404,7 +406,7 @@ Proof.
   cbn [poly_store].
   Exists y.
   split_pure_spatial.
-  - repeat progress cancel.
+  - simpl eval_addr_expr. repeat progress cancel.
   - dump_pre_spatial. assumption.
 Qed.
 
@@ -483,7 +485,7 @@ Proof.
   Exists (l1a ++ a :: nil) xs q.
   split_pure_spatial.
   - sep_apply_l_atomic (sllbseg_len1 ptv ptvv a PreH2).
-    sep_apply_l_atomic (sllbseg_sllbseg (&("x")) ptv (&(ptvv # "list" ->ₛ "next")) l1a (a :: nil)).
+    sep_apply_l_atomic (sllbseg_sllbseg (&("x")) ptv (&(ptvv # struct "list" ->ₛ "next")) l1a (a :: nil)).
     cancel.
   - dump_pre_spatial.
     rewrite <- app_assoc. simpl. rewrite <- Htail. exact PreH1.

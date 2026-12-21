@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_support_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -42,7 +43,7 @@ Local Ltac msat_reducedb_remove_current_model_first nn FF AA AI MM ww ii jj ss l
   let Hlearnnext := fresh "Hlearnnext" in
   match goal with
   | _ : vec_buf_ok ?cp ?lr |- _ =>
-      sep_apply (Vecp.rep_ptr_intro &(ss # "solver_t" ->ₛ "learnts") lr ww cp _ _ _ eq_refl eq_refl eq_refl);
+      sep_apply (Vecp.rep_ptr_intro &(ss # struct "solver_t" ->ₛ "learnts") lr ww cp _ _ _ eq_refl eq_refl eq_refl);
       [ | pose proof (Zlength_nonneg ww); first [lia | vec_buf_solve] .. ]
   end;
   bind_fact (msolver_inv nn FF AA AI MM) as Hinv;
@@ -104,8 +105,8 @@ Local Ltac msat_reducedb_remove_current_model_first nn FF AA AI MM ww ii jj ss l
     rewrite (solver_db_mutation_frame_at_remove_learnt__reducedb
       ss MM lp (Znth (ii - 0) ww 0) wm st);
     unfold msolver_remove_clause, msolver_propagation_overlay, msolver_propagation_update;
-    cbn;
-    unfold db_nil, solver_wlists_handle, PtrArray.seg;
+    unfold db_nil, solver_wlists_handle;
+    cbn -[PtrArray.seg store_float];
     eval_ptr_size;
     msat_manual_entailer_with ltac:(int_auto) ].
 
@@ -278,7 +279,7 @@ Proof.
       (DoubleArray.seg_split_to_missing_i
          activity_ptr 0 0 n activity0 msat_fp64_zero).
     + dump_pre_spatial. lia.
-    + unfold StoreDoubleAsElement.storeA, double_Znth.
+    + unfold double_Znth.
       msat_manual_entailer_with ltac:(lia).
 Qed.
 
@@ -334,7 +335,7 @@ Proof.
   cbn -[Z.mul].
   Exists (fp32_of_real 0.0%R).
   unfold clause_hdr_addr, clause_act_addr, clause_lits_addr.
-  change (sizeof (INT)) with 4.
+  cbn -[Z.mul].
   Intros_p Hfloat.
   split_pure_spatial.
   - cancel.
@@ -382,7 +383,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_order_select_safety_wit_35 : order_select_safety_wit_35.
+Lemma proof_of_order_select_safety_wit_34 : order_select_safety_wit_34.
 Proof.
   msat_order_select_sift_child_bound size.
 Qed.
@@ -458,7 +459,7 @@ Lemma proof_of_clause_new_entail_wit_1_split_goal_1 : clause_new_entail_wit_1_sp
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst learnt endvar.
-  rewrite sizeof_int in *.
+  change (sizeof(INT)) with 4 in *.
   replace ((begin + Zlength cn_words * 4 - begin) ÷ 4)
     with (Zlength cn_words) in * by lia.
   rewrite Z.shiftl_mul_pow2 by lia.
@@ -690,7 +691,7 @@ Proof.
   sep_apply_l_atomic (PtrArray.full_to_seg learnts (Zlength words)
     (replace_Znth j (Znth (i - 0) words 0) words)).
   rewrite <- (Zlength_replace_Znth words j (Znth (i - 0) words 0)).
-  sep_apply (Vecp.rep_ptr_intro &(s # "solver_t" ->ₛ "learnts") learnts
+  sep_apply (Vecp.rep_ptr_intro &(s # struct "solver_t" ->ₛ "learnts") learnts
     (replace_Znth j (Znth (i - 0) words 0) words)
     cap _ _ _ eq_refl eq_refl eq_refl).
   2: { rewrite ?Zlength_replace_Znth; first [lia | vec_buf_solve]. }

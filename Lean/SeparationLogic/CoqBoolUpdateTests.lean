@@ -13,7 +13,7 @@ open scoped SimpleC SimpleC.SL.SAC
 noncomputable section
 
 #check FET_bool
-#check CNotationSig.sizeof_bool
+#check CNotation.sizeof_bool
 #check store_bool
 #check undef_store_bool
 #check store_bool_undef_store_bool
@@ -34,8 +34,8 @@ private abbrev Endian := SacContext.endian
 private abbrev R := SacContext.rules
 
 example : front_end_type_value FET_bool = Int := rfl
-example : CNotationSig.sizeof_front_end_type Arch FET_bool = 1 := rfl
-example : sizeof(BOOL) = (1 : Int) := CNotationSig.sizeof_bool Arch
+example [CEnv] : sizeof_front_end_type FET_bool = 1 := CNotation.sizeof_bool
+example : sizeof(BOOL) = (1 : Int) := rfl
 
 example (x : Int) : (x # BOOL : rvalue_expr) = RE_const x FET_bool := rfl
 example (x i : Int) :
@@ -148,37 +148,37 @@ private abbrev S := StoreAux.StoreLibSig.canonical Arch Endian R (D Arch Endian 
 private abbrev E := StoreBoolAsElement Arch Endian R (D Arch Endian R) (S Arch Endian R)
 private abbrev A := BoolArray Arch Endian R (D Arch Endian R) (S Arch Endian R)
 
-example : (A Arch Endian R).elementStore = E Arch Endian R := rfl
+example : (A Arch Endian R).elementCell = E Arch Endian R := rfl
 example : (Array2Lib.Array2LibSig.BoolArray2 Arch Endian R (D Arch Endian R)
-    (S Arch Endian R)).elementStore = E Arch Endian R := rfl
+    (S Arch Endian R)).elementCell = E Arch Endian R := rfl
 example : (Array3Lib.Array3LibSig.BoolArray3 Arch Endian R (D Arch Endian R)
-    (S Arch Endian R)).elementStore = E Arch Endian R := rfl
+    (S Arch Endian R)).elementCell = E Arch Endian R := rfl
 example : (PtrArray2Lib.PtrArray2LibSig.BoolPtrArray2 Arch Endian R (D Arch Endian R)
-    (S Arch Endian R)).elementStore = E Arch Endian R := rfl
+    (S Arch Endian R)).elementCell = E Arch Endian R := rfl
 
 example : (E Arch Endian R).A = Int := rfl
 example : (E Arch Endian R).sizeA = 1 := rfl
 example (x lo v : Int) :
-    (E Arch Endian R).storeA x lo v = store_bool Arch R (x + lo * 1) v := rfl
+    (A Arch Endian R).at_ x lo v = store_bool Arch R (x + lo * 1) v := rfl
 example (x lo : Int) :
-    (E Arch Endian R).undefstoreA x lo = undef_store_bool Arch R (x + lo * 1) := rfl
+    (A Arch Endian R).undef_at x lo = undef_store_bool Arch R (x + lo * 1) := rfl
 example (x lo v : Int) :
-    R.derivable1 ((E Arch Endian R).storeA x lo v) ((E Arch Endian R).undefstoreA x lo) :=
-  (E Arch Endian R).store_to_undefstore x lo v
+    R.derivable1 ((A Arch Endian R).at_ x lo v) ((A Arch Endian R).undef_at x lo) :=
+  (E Arch Endian R).cell_to_undef (x + lo * 1) v
 example (x n lo v : Int) :
-    R.logic_equiv ((E Arch Endian R).storeA (x + n * 1) lo v)
-      ((E Arch Endian R).storeA x (lo + n) v) :=
-  (E Arch Endian R).storeA_shift x n lo v
+    R.logic_equiv ((A Arch Endian R).at_ (x + n * 1) lo v)
+      ((A Arch Endian R).at_ x (n + lo) v) :=
+  (A Arch Endian R).at_shift x n lo v
 example (x n lo : Int) :
-    R.logic_equiv ((E Arch Endian R).undefstoreA (x + n * 1) lo)
-      ((E Arch Endian R).undefstoreA x (lo + n)) :=
-  (E Arch Endian R).undefstoreA_shift x n lo
+    R.logic_equiv ((A Arch Endian R).undef_at (x + n * 1) lo)
+      ((A Arch Endian R).undef_at x (n + lo)) :=
+  (A Arch Endian R).undef_at_shift x n lo
 example (x lo v : Int) :
-    R.derivable1 ((E Arch Endian R).storeA x lo v) (store_align_n Arch R 1) :=
-  (E Arch Endian R).store_to_align x lo v
+    R.derivable1 ((A Arch Endian R).at_ x lo v) (store_align_n Arch R 1) :=
+  (E Arch Endian R).cell_to_align (x + lo * 1) v
 example (x lo : Int) :
-    R.derivable1 ((E Arch Endian R).undefstoreA x lo) (store_align_n Arch R 1) :=
-  (E Arch Endian R).undefstore_to_align x lo
+    R.derivable1 ((A Arch Endian R).undef_at x lo) (store_align_n Arch R 1) :=
+  (E Arch Endian R).undef_cell_to_align (x + lo * 1)
 example : 0 < (E Arch Endian R).sizeA ∧ (E Arch Endian R).sizeA < Int.max_unsigned :=
   by change (0 : Int) < 1 ∧ 1 < Int.max_unsigned; decide
 
@@ -225,10 +225,13 @@ theorem invalid_bool (Arch : CArchSig) (x v : Int) (m : mem)
 
 example (Arch : CArchSig) :
     store_bool Arch SL 0 0 (single_byte_mem 0 0) :=
-  bool_heap Arch 0 0 ⟨⟨by omega, by decide, by have := Arch.addr_max_unsigned_nonneg; omega⟩, by simp [CArchSig.aligned, Z.modulo]⟩ (Or.inl rfl)
+  bool_heap Arch 0 0 ⟨⟨by omega, by omega, by
+    simpa using Arch.addr_max_unsigned_nonneg⟩,
+    by simp [CArchSig.aligned, Z.modulo]⟩ (Or.inl rfl)
 example (Arch : CArchSig) :
     store_bool Arch SL Arch.addr_max_unsigned 1 (single_byte_mem Arch.addr_max_unsigned 1) :=
-  bool_heap Arch _ 1 ⟨⟨Arch.addr_max_unsigned_nonneg, by decide, by omega⟩, by simp [CArchSig.aligned, Z.modulo]⟩ (Or.inr rfl)
+  bool_heap Arch _ 1 ⟨⟨Arch.addr_max_unsigned_nonneg, by omega, by simp⟩,
+    by simp [CArchSig.aligned, Z.modulo]⟩ (Or.inr rfl)
 
 example (Arch : CArchSig) (x : Int) :
     undef_store_bool Arch SL x = undef_store_uchar Arch SL x := by
@@ -387,12 +390,9 @@ end Aggregate
 open Lean Elab Command in
 run_cmd do
   let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-  for name in #[``CNotationSig.sizeof_bool, ``store_bool_undef_store_bool,
+  for name in #[``CNotation.sizeof_bool, ``store_bool_undef_store_bool,
       ``valid_store_bool, ``undef_store_bool_align, ``store_bool_align,
       ``bool_heap, ``invalid_bool] do
-    let allowed := if name == ``CNotationSig.sizeof_bool then allowed ++
-      #[``sizeof_struct_type, ``sizeof_union_type, ``sizeof_enum_type, ``sizeof_alias_type]
-      else allowed
     for axiomName in (← Lean.collectAxioms name) do
       unless allowed.contains axiomName do
         throwError "{name} depends on unexpected axiom {axiomName}"

@@ -1,3 +1,4 @@
+import SimpleC.SL.CNotation
 import AUXLib.BinaryTree
 import SimpleC.SL.SeparationLogic
 import Lean.Elab.Tactic.Omega
@@ -136,19 +137,22 @@ theorem tree_delete_same_def (x : key) (tr : tree) :
 abbrev map_insert := Map.insert
 abbrev map_delete := Map.delete
 
+section TreePredicates
+variable [CEnv] [SacArchContext]
+
 noncomputable abbrev tree_key_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "tree")) "key")
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "tree")) "key")
 
 noncomputable abbrev tree_value_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "tree")) "value")
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "tree")) "value")
 
 noncomputable abbrev tree_left_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "tree")) "left")
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "tree")) "left")
 
 noncomputable abbrev tree_right_addr (p : Int) : addr :=
-  addr_notation (LE_arrow_field (RE_const p (FET_alias "tree")) "right")
+  addr_notation (LE_arrow_field (RE_const p (FET_struct "tree")) "right")
 
-def store_tree (p : addr) : tree -> Assertion
+noncomputable def store_tree (p : addr) : tree -> Assertion
   | .empty => “ p = NULL ” && emp
   | .make_tree l k v r =>
       “ p ≠ NULL ” && “ INT_MIN <= k /\ k <= INT_MAX ” &&
@@ -159,7 +163,7 @@ def store_tree (p : addr) : tree -> Assertion
         store_ptr naive_C_Rules (tree_right_addr p) pr **
         store_tree pl l ** store_tree pr r)
 
-def store_ptb (p2 p2_root : addr) : partial_tree -> Assertion
+noncomputable def store_ptb (p2 p2_root : addr) : partial_tree -> Assertion
   | [] => “ p2 = p2_root ” && emp
   | LH k v tr :: pt =>
       EX p_fa : addr, EX p2_fa : addr, EX p_bro : addr,
@@ -180,7 +184,7 @@ def store_ptb (p2 p2_root : addr) : partial_tree -> Assertion
         store_ptr naive_C_Rules (tree_left_addr p_fa) p_bro **
         store_tree p_bro tr ** store_ptb p2_fa p2_root pt
 
-def store_pt (p p_root : addr) : partial_tree -> Assertion
+noncomputable def store_pt (p p_root : addr) : partial_tree -> Assertion
   | [] => “ p = p_root ” && emp
   | LH k v tr :: pt =>
       EX p_fa : addr, EX p_bro : addr,
@@ -203,10 +207,12 @@ attribute [irreducible] store_tree store_ptb store_pt
 
 namespace Bst
 
-def store_map (p : addr) (m : mapping) : Assertion :=
+noncomputable def store_map (p : addr) (m : mapping) : Assertion :=
   EX tr : tree, “ SearchTree tr ” && “ Abs tr m ” && store_tree p tr
 
 end Bst
+
+end TreePredicates
 
 theorem insert_SearchTree (tr : tree) (k v : Int) (h : SearchTree tr) :
     SearchTree (tree_insert k v tr) :=
@@ -518,6 +524,15 @@ theorem delete'_Abs (tr : tree) (m : mapping) (x : key)
   rw [AUXLib.BinaryTree.Map.delete_iff, habs]
   exact (tree_delete'_tree_kv tr x q w hst).symm
 
+theorem combine_tree_pt_assoc (pt1 pt2 : partial_tree) (tr : tree) :
+    combine_tree pt1 (combine_tree pt2 tr) = combine_tree (pt2 ++ pt1) tr := by
+  induction pt2 generalizing tr with
+  | nil => rfl
+  | cons h pt ih => cases h <;> simp only [combine_tree, List.cons_append] <;> apply ih
+
+section TreeFacts
+variable [CEnv] [SacArchContext]
+
 theorem store_ptb_LH (p2_fa p_fa p_bro k v : Int) (tr : tree)
     (hp : p_fa ≠ NULL) (hk : INT_MIN <= k /\ k <= INT_MAX) :
     store_ptr naive_C_Rules p2_fa p_fa **
@@ -699,12 +714,6 @@ theorem store_ptb_store_tree (p2_root p2 p : Int) (pt : partial_tree)
           Exists p_root
           entailer!
 
-theorem combine_tree_pt_assoc (pt1 pt2 : partial_tree) (tr : tree) :
-    combine_tree pt1 (combine_tree pt2 tr) = combine_tree (pt2 ++ pt1) tr := by
-  induction pt2 generalizing tr with
-  | nil => rfl
-  | cons h pt ih => cases h <;> simp only [combine_tree, List.cons_append] <;> apply ih
-
 theorem store_combine (p1 p2 : Int) (pt : partial_tree) (tr : tree) :
     store_tree p2 tr ** store_pt p2 p1 pt |--
       store_tree p1 (combine_tree pt tr) := by
@@ -728,5 +737,7 @@ theorem store_combine (p1 p2 : Int) (pt : partial_tree) (tr : tree) :
           sep_apply (store_tree_make_tree p_fa k v p_bro p2 sibling tr) <;>
             try assumption
           exact ih p_fa (make_tree sibling k v tr)
+
+end TreeFacts
 
 end SimpleC.EE.QCP_demos_LLM.bst_base_lib

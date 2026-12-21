@@ -1,374 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Require Import SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.test_code_verify Require Import test_row_roundtrip_mod_gmp_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_strategy_proof.
-
-Module Specs.
-Module row_elim_mod_gmp.
-Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32;  * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (M: matrix),
-ALL (entries: (@list Z)),
-ALL (modulus: Z),
-ALL (factor_value: Z),
-HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32;  * struct "__mpz_struct"], void)%ctype
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as pivot), ((_ as target), (_ as factor)))))) =>
-  (“ (aug <> 0) ”
-  &&  “ (p <> 0) ”
-  &&  “ (factor <> 0) ”
-  &&  “ (0 <= n) ”
-  &&  “ (n <= 256) ”
-  &&  “ (modulus > 0) ”
-  &&  “ (0 <= (n * (n + 1 ) )) ”
-  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
-  &&  “ (0 <= pivot) ”
-  &&  “ (pivot < n) ”
-  &&  “ (0 <= target) ”
-  &&  “ (target < n) ”
-  &&  “ (pivot <> target) ”
-  &&  “ (0 <= factor_value) ”
-  &&  “ (factor_value < modulus) ”
-  &&  “ (rep_matrix entries n (n + 1 ) M ) ”
-  &&  “ (mat_mod modulus n (n + 1 ) M ) ”
-  &&  (store_Z p modulus )
-  **  (store_Z factor factor_value )
-  **  (mpz_array aug (n * (n + 1 ) ) entries )))
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as pivot), ((_ as target), (_ as factor)))))) (_ : unit) =>
-  (EX (eliminated_matrix: matrix)  (result_entries: (@list Z)) ,
-  “ (eliminated_matrix = (matrix_row_elim_mod (modulus) (M) (pivot) (target) (factor_value))) ”
-  &&  “ (rep_matrix result_entries n (n + 1 ) eliminated_matrix ) ”
-  &&  “ (mat_mod modulus n (n + 1 ) eliminated_matrix ) ”
-  &&  (store_Z p modulus )
-  **  (store_Z factor factor_value )
-  **  (mpz_array aug (n * (n + 1 ) ) result_entries )))
-  F.
-End row_elim_mod_gmp.
-Module row_scale_mod_gmp.
-Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32;  * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (M: matrix),
-ALL (entries: (@list Z)),
-ALL (modulus: Z),
-ALL (factor_value: Z),
-HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32;  * struct "__mpz_struct"], void)%ctype
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as row), (_ as factor))))) =>
-  (“ (aug <> 0) ”
-  &&  “ (p <> 0) ”
-  &&  “ (factor <> 0) ”
-  &&  “ (0 <= n) ”
-  &&  “ (n <= 256) ”
-  &&  “ (modulus > 0) ”
-  &&  “ (0 <= (n * (n + 1 ) )) ”
-  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
-  &&  “ (0 <= row) ”
-  &&  “ (row < n) ”
-  &&  “ (0 <= factor_value) ”
-  &&  “ (factor_value < modulus) ”
-  &&  “ (rep_matrix entries n (n + 1 ) M ) ”
-  &&  “ (mat_mod modulus n (n + 1 ) M ) ”
-  &&  (store_Z p modulus )
-  **  (store_Z factor factor_value )
-  **  (mpz_array aug (n * (n + 1 ) ) entries )))
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as row), (_ as factor))))) (_ : unit) =>
-  (EX (scaled_matrix: matrix)  (result_entries: (@list Z)) ,
-  “ (scaled_matrix = (matrix_row_scale_mod (modulus) (M) (row) (factor_value))) ”
-  &&  “ (rep_matrix result_entries n (n + 1 ) scaled_matrix ) ”
-  &&  “ (mat_mod modulus n (n + 1 ) scaled_matrix ) ”
-  &&  (store_Z p modulus )
-  **  (store_Z factor factor_value )
-  **  (mpz_array aug (n * (n + 1 ) ) result_entries )))
-  F.
-End row_scale_mod_gmp.
-Module row_swap_mod_gmp.
-Definition low_level_spec : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32], void)%ctype :=
-  fun F =>
-ALL (M: matrix),
-ALL (entries: (@list Z)),
-ALL (modulus: Z),
-HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32], void)%ctype
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as row1), (_ as row2))))) =>
-  (“ (aug <> 0) ”
-  &&  “ (0 <= n) ”
-  &&  “ (n <= 256) ”
-  &&  “ (0 <= (n * (n + 1 ) )) ”
-  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
-  &&  “ (0 <= row1) ”
-  &&  “ (row1 < n) ”
-  &&  “ (0 <= row2) ”
-  &&  “ (row2 < n) ”
-  &&  “ (rep_matrix entries n (n + 1 ) M ) ”
-  &&  (store_Z p modulus )
-  **  (mpz_array aug (n * (n + 1 ) ) entries )))
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as row1), (_ as row2))))) (_ : unit) =>
-  (EX (swapped_matrix: matrix)  (result_entries: (@list Z)) ,
-  “ (swapped_matrix = (matrix_row_swap (M) (row1) (row2))) ”
-  &&  “ (rep_matrix result_entries n (n + 1 ) swapped_matrix ) ”
-  &&  (store_Z p modulus )
-  **  (mpz_array aug (n * (n + 1 ) ) result_entries )))
-  F.
-End row_swap_mod_gmp.
-Module mpz_clear.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (value: Z),
-HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun x =>
-  ((store_Z x value )))
-  (fun x (_ : unit) =>
-  (EX (size: Z)  (capacity: Z)  (limbs_ptr: Z) ,
-  ((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)))
-  F.
-End mpz_clear.
-Module free_mpz_struct.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (size: Z),
-ALL (capacity: Z),
-ALL (limbs_ptr: Z),
-HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun x =>
-  (((&((x)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((x)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)))
-  (fun x (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_mpz_struct.
-Module test_row_roundtrip_mod_gmp.
-Definition default : naive_C_Rules.Spec ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32;  * struct "__mpz_struct";  * struct "__mpz_struct"], cbool)%ctype :=
-  fun F =>
-ALL (original_matrix: matrix),
-ALL (original_entries: (@list Z)),
-ALL (modulus: Z),
-ALL (scale_value: Z),
-ALL (factor_value: Z),
-HoareFun ([i32;  * struct "__mpz_struct";  * struct "__mpz_struct"; i32; i32;  * struct "__mpz_struct";  * struct "__mpz_struct"], cbool)%ctype
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as row1), ((_ as row2), ((_ as scale), (_ as factor))))))) =>
-  (“ (p <> 0) ”
-  &&  “ (aug <> 0) ”
-  &&  “ (scale <> 0) ”
-  &&  “ (factor <> 0) ”
-  &&  “ (2 <= n) ”
-  &&  “ (n <= 256) ”
-  &&  “ (prime modulus ) ”
-  &&  “ (0 <= row1) ”
-  &&  “ (row1 < n) ”
-  &&  “ (0 <= row2) ”
-  &&  “ (row2 < n) ”
-  &&  “ (row1 <> row2) ”
-  &&  “ (0 < scale_value) ”
-  &&  “ (scale_value < modulus) ”
-  &&  “ (0 <= factor_value) ”
-  &&  “ (factor_value < modulus) ”
-  &&  “ (0 <= (n * (n + 1 ) )) ”
-  &&  “ ((n * (n + 1 ) ) <= INT_MAX) ”
-  &&  “ (((n * (n + 1 ) ) * mpz_sizeof ) <= UINT_MAX) ”
-  &&  “ (rep_matrix original_entries n (n + 1 ) original_matrix ) ”
-  &&  “ (mat_mod modulus n (n + 1 ) original_matrix ) ”
-  &&  (store_Z p modulus )
-  **  (store_Z scale scale_value )
-  **  (store_Z factor factor_value )
-  **  (mpz_array aug (n * (n + 1 ) ) original_entries )))
-  (fun '((_ as n), ((_ as p), ((_ as aug), ((_ as row1), ((_ as row2), ((_ as scale), (_ as factor))))))) retval =>
-  (EX (inverse_scale_value: Z)  (inverse_factor_value: Z)  (swapped_matrix: matrix)  (scaled_matrix: matrix)  (eliminated_matrix: matrix)  (after_inverse_elimination_matrix: matrix)  (after_inverse_scale_matrix: matrix)  (restored_matrix: matrix) ,
-  “ (mod_inverse_spec modulus scale_value inverse_scale_value ) ”
-  &&  “ (0 <= inverse_factor_value) ”
-  &&  “ (inverse_factor_value < modulus) ”
-  &&  “ (((factor_value + inverse_factor_value ) % ( modulus ) ) = 0) ”
-  &&  “ (swapped_matrix = (matrix_row_swap (original_matrix) (row1) (row2))) ”
-  &&  “ (scaled_matrix = (matrix_row_scale_mod (modulus) (swapped_matrix) (row1) (scale_value))) ”
-  &&  “ (eliminated_matrix = (matrix_row_elim_mod (modulus) (scaled_matrix) (row1) (row2) (factor_value))) ”
-  &&  “ (after_inverse_elimination_matrix = (matrix_row_elim_mod (modulus) (eliminated_matrix) (row1) (row2) (inverse_factor_value))) ”
-  &&  “ (after_inverse_scale_matrix = (matrix_row_scale_mod (modulus) (after_inverse_elimination_matrix) (row1) (inverse_scale_value))) ”
-  &&  “ (restored_matrix = (matrix_row_swap (after_inverse_scale_matrix) (row1) (row2))) ”
-  &&  “ (matrix_eq_on n (n + 1 ) restored_matrix original_matrix ) ”
-  &&  “ (retval = 1) ”
-  &&  (store_Z p modulus )
-  **  (store_Z scale scale_value )
-  **  (store_Z factor factor_value )
-  **  (mpz_array aug (n * (n + 1 ) ) original_entries )))
-  F.
-End test_row_roundtrip_mod_gmp.
-Module free_matrix_gmp.
-Definition default : naive_C_Rules.Spec ([i32; i32;  * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (entries: (@list Z)),
-HoareFun ([i32; i32;  * struct "__mpz_struct"], void)%ctype
-  (fun '((_ as rows), ((_ as cols), (_ as matrix_2))) =>
-  (“ (0 <= rows) ”
-  &&  “ (rows <= INT_MAX) ”
-  &&  “ (0 <= cols) ”
-  &&  “ (cols <= INT_MAX) ”
-  &&  “ ((rows * cols ) <= INT_MAX) ”
-  &&  “ (((rows * cols ) * mpz_sizeof ) <= UINT_MAX) ”
-  &&  “ (((rows * cols ) > 0) -> (matrix_2 <> 0)) ”
-  &&  (mpz_array matrix_2 (rows * cols ) entries )))
-  (fun '((_ as rows), ((_ as cols), (_ as matrix_2))) (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_matrix_gmp.
-Module create_inverse_coefficients_gmp.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct";  *  * struct "__mpz_struct";  *  * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (scale_value: Z),
-ALL (factor_value: Z),
-ALL (modulus: Z),
-HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct";  * struct "__mpz_struct";  *  * struct "__mpz_struct";  *  * struct "__mpz_struct"], void)%ctype
-  (fun '((_ as scale), ((_ as factor), ((_ as p), ((_ as inverse_scale), (_ as inverse_factor))))) =>
-  (“ (scale <> 0) ”
-  &&  “ (factor <> 0) ”
-  &&  “ (p <> 0) ”
-  &&  “ (inverse_scale <> 0) ”
-  &&  “ (inverse_factor <> 0) ”
-  &&  “ (inverse_scale <> inverse_factor) ”
-  &&  “ (prime modulus ) ”
-  &&  “ (0 < scale_value) ”
-  &&  “ (scale_value < modulus) ”
-  &&  “ (0 <= factor_value) ”
-  &&  “ (factor_value < modulus) ”
-  &&  (store_Z scale scale_value )
-  **  (store_Z factor factor_value )
-  **  (store_Z p modulus )
-  **  ((inverse_scale) # Ptr  |->_)
-  **  ((inverse_factor) # Ptr  |->_)))
-  (fun '((_ as scale), ((_ as factor), ((_ as p), ((_ as inverse_scale), (_ as inverse_factor))))) (_ : unit) =>
-  (EX (inverse_scale_ptr: Z)  (inverse_factor_ptr: Z)  (inverse_scale_value: Z)  (inverse_factor_value: Z) ,
-  “ (inverse_scale_ptr <> 0) ”
-  &&  “ (inverse_factor_ptr <> 0) ”
-  &&  “ (mod_inverse_spec modulus scale_value inverse_scale_value ) ”
-  &&  “ (0 <= inverse_scale_value) ”
-  &&  “ (inverse_scale_value < modulus) ”
-  &&  “ (0 <= inverse_factor_value) ”
-  &&  “ (inverse_factor_value < modulus) ”
-  &&  “ (((factor_value + inverse_factor_value ) % ( modulus ) ) = 0) ”
-  &&  “ ((factor_value = 0) -> (inverse_factor_value = 0)) ”
-  &&  “ ((factor_value <> 0) -> (inverse_factor_value = (modulus - factor_value ))) ”
-  &&  (store_Z scale scale_value )
-  **  (store_Z factor factor_value )
-  **  (store_Z p modulus )
-  **  ((inverse_scale) # Ptr  |-> inverse_scale_ptr)
-  **  ((inverse_factor) # Ptr  |-> inverse_factor_ptr)
-  **  (store_Z inverse_scale_ptr inverse_scale_value )
-  **  (store_Z inverse_factor_ptr inverse_factor_value )))
-  F.
-End create_inverse_coefficients_gmp.
-Module matrix_equal_gmp.
-Definition default : naive_C_Rules.Spec ([i32; i32;  * struct "__mpz_struct";  * struct "__mpz_struct"], cbool)%ctype :=
-  fun F =>
-ALL (left_entries: (@list Z)),
-ALL (right_entries: (@list Z)),
-ALL (left_matrix: matrix),
-ALL (right_matrix: matrix),
-HoareFun ([i32; i32;  * struct "__mpz_struct";  * struct "__mpz_struct"], cbool)%ctype
-  (fun '((_ as rows), ((_ as cols), ((_ as left), (_ as right)))) =>
-  (“ (0 <= rows) ”
-  &&  “ (rows <= INT_MAX) ”
-  &&  “ (0 <= cols) ”
-  &&  “ (cols <= INT_MAX) ”
-  &&  “ ((rows * cols ) <= INT_MAX) ”
-  &&  “ (((rows * cols ) * mpz_sizeof ) <= UINT_MAX) ”
-  &&  “ (((rows * cols ) > 0) -> (left <> 0)) ”
-  &&  “ (((rows * cols ) > 0) -> (right <> 0)) ”
-  &&  “ (rep_matrix left_entries rows cols left_matrix ) ”
-  &&  “ (rep_matrix right_entries rows cols right_matrix ) ”
-  &&  (mpz_array left (rows * cols ) left_entries )
-  **  (mpz_array right (rows * cols ) right_entries )))
-  (fun '((_ as rows), ((_ as cols), ((_ as left), (_ as right)))) retval =>
-  (“ (0 <= retval) ”
-  &&  “ (retval <= 1) ”
-  &&  “ ((retval = 1) -> (matrix_eq_on rows cols left_matrix right_matrix )) ”
-  &&  “ ((retval = 0) -> ~((matrix_eq_on rows cols left_matrix right_matrix ))) ”
-  &&  “ (rep_matrix left_entries rows cols left_matrix ) ”
-  &&  “ (rep_matrix right_entries rows cols right_matrix ) ”
-  &&  (mpz_array left (rows * cols ) left_entries )
-  **  (mpz_array right (rows * cols ) right_entries )))
-  F.
-End matrix_equal_gmp.
-Module copy_matrix_gmp.
-Definition default : naive_C_Rules.Spec ([i32; i32;  * struct "__mpz_struct"],  * struct "__mpz_struct")%ctype :=
-  fun F =>
-ALL (source_entries: (@list Z)),
-ALL (row_count: Z),
-ALL (column_count: Z),
-ALL (source_ptr: Z),
-HoareFun ([i32; i32;  * struct "__mpz_struct"],  * struct "__mpz_struct")%ctype
-  (fun '((_ as rows), ((_ as cols), (_ as source))) =>
-  (“ (rows = row_count) ”
-  &&  “ (cols = column_count) ”
-  &&  “ (source = source_ptr) ”
-  &&  “ (0 <= rows) ”
-  &&  “ (rows <= INT_MAX) ”
-  &&  “ (0 <= cols) ”
-  &&  “ (cols <= INT_MAX) ”
-  &&  “ ((rows * cols ) <= INT_MAX) ”
-  &&  “ (((rows * cols ) * mpz_sizeof ) <= UINT_MAX) ”
-  &&  “ (((rows * cols ) > 0) -> (source <> 0)) ”
-  &&  (mpz_array source (rows * cols ) source_entries )))
-  (fun '((_ as rows), ((_ as cols), (_ as source))) retval =>
-(orp
-  (“ ((row_count * column_count ) > 0) ”
-  &&  “ (retval <> 0) ”
-  &&  (mpz_array source_ptr (row_count * column_count ) source_entries )
-  **  (mpz_array retval (row_count * column_count ) source_entries ))
-  (“ ((row_count * column_count ) = 0) ”
-  &&  “ (retval = 0) ”
-  &&  (mpz_array source_ptr (row_count * column_count ) source_entries )
-  **  (mpz_array retval (row_count * column_count ) source_entries ))))
-  F.
-End copy_matrix_gmp.
-End Specs.
-
-Module FnPtrSpec.
-Module row_elim_mod_gmp.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "row_elim_mod_gmp" ) ) Specs.row_elim_mod_gmp.low_level_spec.
-End row_elim_mod_gmp.
-Module row_scale_mod_gmp.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "row_scale_mod_gmp" ) ) Specs.row_scale_mod_gmp.low_level_spec.
-End row_scale_mod_gmp.
-Module row_swap_mod_gmp.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "row_swap_mod_gmp" ) ) Specs.row_swap_mod_gmp.low_level_spec.
-End row_swap_mod_gmp.
-Module mpz_clear.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpz_clear" ) ) Specs.mpz_clear.default.
-End mpz_clear.
-Module free_mpz_struct.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_mpz_struct" ) ) Specs.free_mpz_struct.default.
-End free_mpz_struct.
-Module test_row_roundtrip_mod_gmp.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "test_row_roundtrip_mod_gmp" ) ) Specs.test_row_roundtrip_mod_gmp.default.
-End test_row_roundtrip_mod_gmp.
-Module free_matrix_gmp.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_matrix_gmp" ) ) Specs.free_matrix_gmp.default.
-End free_matrix_gmp.
-Module create_inverse_coefficients_gmp.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "create_inverse_coefficients_gmp" ) ) Specs.create_inverse_coefficients_gmp.default.
-End create_inverse_coefficients_gmp.
-Module matrix_equal_gmp.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "matrix_equal_gmp" ) ) Specs.matrix_equal_gmp.default.
-End matrix_equal_gmp.
-Module copy_matrix_gmp.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "copy_matrix_gmp" ) ) Specs.copy_matrix_gmp.default.
-End copy_matrix_gmp.
-End FnPtrSpec.
+From SimpleC.EE.test_code_verify Require Import test_row_roundtrip_mod_gmp_c_program_spec.
+Import test_row_roundtrip_mod_gmp_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Require Import SimpleC.EE.test_code_verify.test_row_roundtrip_mod_gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function test_row_roundtrip_mod_gmp -----*)
 
@@ -1819,9 +1462,9 @@ forall (original_matrix: matrix) (original_entries: (@list Z)) (modulus: Z) (sca
 
 Definition test_row_roundtrip_mod_gmp_partial_solve_wit_15 :=
 forall (original_matrix: matrix) (original_entries: (@list Z)) (modulus: Z) (scale_value: Z) (factor_value: Z) (n: Z) (p: Z) (aug: Z) (row1: Z) (row2: Z) (scale: Z) (factor: Z) (inverse_scale_value: Z) (inverse_factor_value: Z) (swapped_matrix: matrix) (scaled_matrix: matrix) (eliminated_matrix: matrix) (after_inverse_elimination_matrix: matrix) (after_inverse_scale_matrix: matrix) (restored_matrix: matrix) (retval: Z) (inverse_scale_ptr: Z) (inverse_factor_ptr: Z) (result_entries: (@list Z)) (result_entries_2: (@list Z)) (result_entries_3: (@list Z)) (eliminated_matrix_2: matrix) (result_entries_4: (@list Z)) (scaled_matrix_2: matrix) (result_entries_5: (@list Z)) (swapped_matrix_2: matrix) (result_entries_6: (@list Z)) (retval_2: Z) (size: Z) (capacity: Z) (limbs_ptr: Z)  (PreH1 : (0 <= retval_2)) (PreH2 : (retval_2 <= 1)) (PreH3 : ((retval_2 = 1) -> (matrix_eq_on n (n + 1 ) restored_matrix original_matrix ))) (PreH4 : ((retval_2 = 0) -> ~((matrix_eq_on n (n + 1 ) restored_matrix original_matrix )))) (PreH5 : (rep_matrix result_entries_6 n (n + 1 ) restored_matrix )) (PreH6 : (rep_matrix original_entries n (n + 1 ) original_matrix )) (PreH7 : (restored_matrix = (matrix_row_swap (after_inverse_scale_matrix) (row1) (row2)))) (PreH8 : (swapped_matrix_2 = (matrix_row_swap ((matrix_row_scale_mod (modulus) ((matrix_row_elim_mod (modulus) ((matrix_row_elim_mod (modulus) ((matrix_row_scale_mod (modulus) ((matrix_row_swap (original_matrix) (row1) (row2))) (row1) (scale_value))) (row1) (row2) (factor_value))) (row1) (row2) (inverse_factor_value))) (row1) (inverse_scale_value))) (row1) (row2)))) (PreH9 : (rep_matrix result_entries_6 n (n + 1 ) swapped_matrix_2 )) (PreH10 : (after_inverse_scale_matrix = (matrix_row_scale_mod (modulus) (after_inverse_elimination_matrix) (row1) (inverse_scale_value)))) (PreH11 : (scaled_matrix_2 = (matrix_row_scale_mod (modulus) (after_inverse_elimination_matrix) (row1) (inverse_scale_value)))) (PreH12 : (rep_matrix result_entries_5 n (n + 1 ) scaled_matrix_2 )) (PreH13 : (mat_mod modulus n (n + 1 ) scaled_matrix_2 )) (PreH14 : (after_inverse_elimination_matrix = (matrix_row_elim_mod (modulus) (eliminated_matrix) (row1) (row2) (inverse_factor_value)))) (PreH15 : (eliminated_matrix_2 = (matrix_row_elim_mod (modulus) (eliminated_matrix) (row1) (row2) (inverse_factor_value)))) (PreH16 : (rep_matrix result_entries_4 n (n + 1 ) eliminated_matrix_2 )) (PreH17 : (mat_mod modulus n (n + 1 ) eliminated_matrix_2 )) (PreH18 : (eliminated_matrix = (matrix_row_elim_mod (modulus) (scaled_matrix) (row1) (row2) (factor_value)))) (PreH19 : (rep_matrix result_entries_3 n (n + 1 ) eliminated_matrix )) (PreH20 : (mat_mod modulus n (n + 1 ) eliminated_matrix )) (PreH21 : (scaled_matrix = (matrix_row_scale_mod (modulus) (swapped_matrix) (row1) (scale_value)))) (PreH22 : (rep_matrix result_entries_2 n (n + 1 ) scaled_matrix )) (PreH23 : (mat_mod modulus n (n + 1 ) scaled_matrix )) (PreH24 : (swapped_matrix = (matrix_row_swap (original_matrix) (row1) (row2)))) (PreH25 : (rep_matrix result_entries n (n + 1 ) swapped_matrix )) (PreH26 : (inverse_scale_ptr <> 0)) (PreH27 : (inverse_factor_ptr <> 0)) (PreH28 : (mod_inverse_spec modulus scale_value inverse_scale_value )) (PreH29 : (0 <= inverse_scale_value)) (PreH30 : (inverse_scale_value < modulus)) (PreH31 : (0 <= inverse_factor_value)) (PreH32 : (inverse_factor_value < modulus)) (PreH33 : (((factor_value + inverse_factor_value ) % ( modulus ) ) = 0)) (PreH34 : ((factor_value = 0) -> (inverse_factor_value = 0))) (PreH35 : ((factor_value <> 0) -> (inverse_factor_value = (modulus - factor_value )))) (PreH36 : ((n * (n + 1 ) ) > 0)) (PreH37 : (retval <> 0)) (PreH38 : (p <> 0)) (PreH39 : (aug <> 0)) (PreH40 : (scale <> 0)) (PreH41 : (factor <> 0)) (PreH42 : (2 <= n)) (PreH43 : (n <= 256)) (PreH44 : (prime modulus )) (PreH45 : (0 <= row1)) (PreH46 : (row1 < n)) (PreH47 : (0 <= row2)) (PreH48 : (row2 < n)) (PreH49 : (row1 <> row2)) (PreH50 : (0 < scale_value)) (PreH51 : (scale_value < modulus)) (PreH52 : (0 <= factor_value)) (PreH53 : (factor_value < modulus)) (PreH54 : (0 <= (n * (n + 1 ) ))) (PreH55 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH56 : (((n * (n + 1 ) ) * mpz_sizeof ) <= UINT_MAX)) (PreH57 : (rep_matrix original_entries n (n + 1 ) original_matrix )) (PreH58 : (mat_mod modulus n (n + 1 ) original_matrix )),
-  ((&((inverse_factor_ptr)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((inverse_factor_ptr)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((inverse_factor_ptr)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)
+  ((&(((RE_const (inverse_factor_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (inverse_factor_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (inverse_factor_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)
   **  (mpz_array aug (n * (n + 1 ) ) original_entries )
   **  (store_Z p modulus )
   **  (store_Z inverse_scale_ptr inverse_scale_value )
@@ -1886,9 +1529,9 @@ forall (original_matrix: matrix) (original_entries: (@list Z)) (modulus: Z) (sca
   &&  “ (((n * (n + 1 ) ) * mpz_sizeof ) <= UINT_MAX) ”
   &&  “ (rep_matrix original_entries n (n + 1 ) original_matrix ) ”
   &&  “ (mat_mod modulus n (n + 1 ) original_matrix ) ”
-  &&  ((&((inverse_factor_ptr)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((inverse_factor_ptr)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((inverse_factor_ptr)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)
+  &&  ((&(((RE_const (inverse_factor_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (inverse_factor_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (inverse_factor_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)
   **  (mpz_array aug (n * (n + 1 ) ) original_entries )
   **  (store_Z p modulus )
   **  (store_Z inverse_scale_ptr inverse_scale_value )
@@ -1971,9 +1614,9 @@ forall (original_matrix: matrix) (original_entries: (@list Z)) (modulus: Z) (sca
 
 Definition test_row_roundtrip_mod_gmp_partial_solve_wit_17 :=
 forall (original_matrix: matrix) (original_entries: (@list Z)) (modulus: Z) (scale_value: Z) (factor_value: Z) (n: Z) (p: Z) (aug: Z) (row1: Z) (row2: Z) (scale: Z) (factor: Z) (inverse_scale_value: Z) (inverse_factor_value: Z) (swapped_matrix: matrix) (scaled_matrix: matrix) (eliminated_matrix: matrix) (after_inverse_elimination_matrix: matrix) (after_inverse_scale_matrix: matrix) (restored_matrix: matrix) (retval: Z) (inverse_scale_ptr: Z) (inverse_factor_ptr: Z) (result_entries: (@list Z)) (result_entries_2: (@list Z)) (result_entries_3: (@list Z)) (eliminated_matrix_2: matrix) (result_entries_4: (@list Z)) (scaled_matrix_2: matrix) (result_entries_5: (@list Z)) (swapped_matrix_2: matrix) (result_entries_6: (@list Z)) (retval_2: Z) (size: Z) (capacity: Z) (limbs_ptr: Z)  (PreH1 : (0 <= retval_2)) (PreH2 : (retval_2 <= 1)) (PreH3 : ((retval_2 = 1) -> (matrix_eq_on n (n + 1 ) restored_matrix original_matrix ))) (PreH4 : ((retval_2 = 0) -> ~((matrix_eq_on n (n + 1 ) restored_matrix original_matrix )))) (PreH5 : (rep_matrix result_entries_6 n (n + 1 ) restored_matrix )) (PreH6 : (rep_matrix original_entries n (n + 1 ) original_matrix )) (PreH7 : (restored_matrix = (matrix_row_swap (after_inverse_scale_matrix) (row1) (row2)))) (PreH8 : (swapped_matrix_2 = (matrix_row_swap ((matrix_row_scale_mod (modulus) ((matrix_row_elim_mod (modulus) ((matrix_row_elim_mod (modulus) ((matrix_row_scale_mod (modulus) ((matrix_row_swap (original_matrix) (row1) (row2))) (row1) (scale_value))) (row1) (row2) (factor_value))) (row1) (row2) (inverse_factor_value))) (row1) (inverse_scale_value))) (row1) (row2)))) (PreH9 : (rep_matrix result_entries_6 n (n + 1 ) swapped_matrix_2 )) (PreH10 : (after_inverse_scale_matrix = (matrix_row_scale_mod (modulus) (after_inverse_elimination_matrix) (row1) (inverse_scale_value)))) (PreH11 : (scaled_matrix_2 = (matrix_row_scale_mod (modulus) (after_inverse_elimination_matrix) (row1) (inverse_scale_value)))) (PreH12 : (rep_matrix result_entries_5 n (n + 1 ) scaled_matrix_2 )) (PreH13 : (mat_mod modulus n (n + 1 ) scaled_matrix_2 )) (PreH14 : (after_inverse_elimination_matrix = (matrix_row_elim_mod (modulus) (eliminated_matrix) (row1) (row2) (inverse_factor_value)))) (PreH15 : (eliminated_matrix_2 = (matrix_row_elim_mod (modulus) (eliminated_matrix) (row1) (row2) (inverse_factor_value)))) (PreH16 : (rep_matrix result_entries_4 n (n + 1 ) eliminated_matrix_2 )) (PreH17 : (mat_mod modulus n (n + 1 ) eliminated_matrix_2 )) (PreH18 : (eliminated_matrix = (matrix_row_elim_mod (modulus) (scaled_matrix) (row1) (row2) (factor_value)))) (PreH19 : (rep_matrix result_entries_3 n (n + 1 ) eliminated_matrix )) (PreH20 : (mat_mod modulus n (n + 1 ) eliminated_matrix )) (PreH21 : (scaled_matrix = (matrix_row_scale_mod (modulus) (swapped_matrix) (row1) (scale_value)))) (PreH22 : (rep_matrix result_entries_2 n (n + 1 ) scaled_matrix )) (PreH23 : (mat_mod modulus n (n + 1 ) scaled_matrix )) (PreH24 : (swapped_matrix = (matrix_row_swap (original_matrix) (row1) (row2)))) (PreH25 : (rep_matrix result_entries n (n + 1 ) swapped_matrix )) (PreH26 : (inverse_scale_ptr <> 0)) (PreH27 : (inverse_factor_ptr <> 0)) (PreH28 : (mod_inverse_spec modulus scale_value inverse_scale_value )) (PreH29 : (0 <= inverse_scale_value)) (PreH30 : (inverse_scale_value < modulus)) (PreH31 : (0 <= inverse_factor_value)) (PreH32 : (inverse_factor_value < modulus)) (PreH33 : (((factor_value + inverse_factor_value ) % ( modulus ) ) = 0)) (PreH34 : ((factor_value = 0) -> (inverse_factor_value = 0))) (PreH35 : ((factor_value <> 0) -> (inverse_factor_value = (modulus - factor_value )))) (PreH36 : ((n * (n + 1 ) ) > 0)) (PreH37 : (retval <> 0)) (PreH38 : (p <> 0)) (PreH39 : (aug <> 0)) (PreH40 : (scale <> 0)) (PreH41 : (factor <> 0)) (PreH42 : (2 <= n)) (PreH43 : (n <= 256)) (PreH44 : (prime modulus )) (PreH45 : (0 <= row1)) (PreH46 : (row1 < n)) (PreH47 : (0 <= row2)) (PreH48 : (row2 < n)) (PreH49 : (row1 <> row2)) (PreH50 : (0 < scale_value)) (PreH51 : (scale_value < modulus)) (PreH52 : (0 <= factor_value)) (PreH53 : (factor_value < modulus)) (PreH54 : (0 <= (n * (n + 1 ) ))) (PreH55 : ((n * (n + 1 ) ) <= INT_MAX)) (PreH56 : (((n * (n + 1 ) ) * mpz_sizeof ) <= UINT_MAX)) (PreH57 : (rep_matrix original_entries n (n + 1 ) original_matrix )) (PreH58 : (mat_mod modulus n (n + 1 ) original_matrix )),
-  ((&((inverse_scale_ptr)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((inverse_scale_ptr)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((inverse_scale_ptr)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)
+  ((&(((RE_const (inverse_scale_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (inverse_scale_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (inverse_scale_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)
   **  (mpz_array aug (n * (n + 1 ) ) original_entries )
   **  (store_Z p modulus )
   **  (store_Z factor factor_value )
@@ -2037,9 +1680,9 @@ forall (original_matrix: matrix) (original_entries: (@list Z)) (modulus: Z) (sca
   &&  “ (((n * (n + 1 ) ) * mpz_sizeof ) <= UINT_MAX) ”
   &&  “ (rep_matrix original_entries n (n + 1 ) original_matrix ) ”
   &&  “ (mat_mod modulus n (n + 1 ) original_matrix ) ”
-  &&  ((&((inverse_scale_ptr)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((inverse_scale_ptr)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> capacity)
-  **  ((&((inverse_scale_ptr)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)
+  &&  ((&(((RE_const (inverse_scale_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (inverse_scale_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> capacity)
+  **  ((&(((RE_const (inverse_scale_ptr) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> limbs_ptr)
   **  (mpz_array aug (n * (n + 1 ) ) original_entries )
   **  (store_Z p modulus )
   **  (store_Z factor factor_value )

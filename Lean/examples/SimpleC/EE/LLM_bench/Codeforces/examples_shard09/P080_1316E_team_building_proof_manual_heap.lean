@@ -15,6 +15,9 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
+
 
 open AUXLib SumLib CF09P080 SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
@@ -38,6 +41,7 @@ theorem proof_of_popcount_safety_wit_2 : SimpleC.EE.LLM_bench.Codeforces.example
   left
   intro v v_2 c PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "v" ) )) # UInt |-> (v_2))
   ** ((( &( "c" ) )) # Int |-> (c))
 |--
@@ -223,6 +227,7 @@ theorem proof_of_sift_people_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.exam
   left
   intro audience_values order_values n audience order root hi audience_now order_now root_2 child PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15
   have hshift60 : Z.shiftl 1 60=1152921504606846976 := by rfl
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full order n ((@replace_Znth Int) (child) ((Znth root_2 order_now (0 : Int))) (((@replace_Znth Int) (root_2) ((Znth child order_now (0 : Int))) (order_now)))))
   ** ((( &( "q" ) )) # Int |-> ((Znth root_2 order_now (0 : Int))))
   ** (naive_C_Rules.Int64Array.full audience n ((@replace_Znth Int) (child) ((Znth root_2 audience_now (0 : Int))) (((@replace_Znth Int) (root_2) ((Znth child audience_now (0 : Int))) (audience_now)))))

@@ -1,6 +1,12 @@
-From Stdlib Require Import ZArith Bool List.
-From Corelib Require Import RelationClasses Morphisms.
-From Stdlib Require Import Psatz Permutation String.
+From SimpleC.EE.Applications_human.cnf_trans Require Import smt_lang_h_program.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Permutation.
+Require Import String.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -9,7 +15,7 @@ Local Open Scope Z_scope.
 Local Open Scope sets.
 Import ListNotations.
 Local Open Scope list.
-From Stdlib Require Import String.
+Require Import String.
 Local Open Scope string.
 
 Import naive_C_Rules.
@@ -18,6 +24,8 @@ Local Open Scope sac.
 From SimpleC.EE.Applications_human Require Import super_poly_sll2.
 
 (* Module smt_lang_enums1. *)
+
+Unset Automatic Proposition Inductives.
 
 Inductive SmtPropBop : Type :=
   | SMTPROP_AND: SmtPropBop
@@ -64,21 +72,26 @@ Definition SmtPTID (t: smt_prop) : Z :=
     | SmtV _ => 7%Z
   end.
 
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
+Context {layout_SmtProp : @smt_lang_h_program.RecordLayoutSmtProp CEnv smt_lang_h_program.ProgramArch.pointer_model}.
+Context {layout_SmtProplist : @smt_lang_h_program.RecordLayoutSmtProplist CEnv smt_lang_h_program.ProgramArch.pointer_model}.
+
 Fixpoint store_SmtProp (x: addr) (s: smt_prop) : Assertion :=
-  “ x <> NULL ” && &(x # "SmtProp" ->ₛ "type") # Int |-> SmtPTID s **
+  “ x <> NULL ” && &(x # struct "SmtProp" ->ₛ "type") # Int |-> SmtPTID s **
   match s with
     | SmtB op lt rt => EX y z: addr,
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "op") # Int |-> SmtPBID op **
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop1") # Ptr |-> y **
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop2") # Ptr |-> z **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "op") # Int |-> SmtPBID op **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop1") # Ptr |-> y **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop2") # Ptr |-> z **
                         store_SmtProp y lt **
                         store_SmtProp z rt
     | SmtU op prop => EX y: addr,
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "op") # Int |-> SmtPUID op **
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "prop1") # Ptr |-> y **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "op") # Int |-> SmtPUID op **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "prop1") # Ptr |-> y **
                         store_SmtProp y prop
     | SmtV var => “ var <> 0 ” &&
-                  &(x # "SmtProp" ->ₛ "prop" .ₛ "Propvar") # Int |-> var
+                  &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Propvar") # Int |-> var
   end.
 
 
@@ -86,23 +99,23 @@ Definition store_SmtProp' (x: addr) (s: smt_prop) : Assertion :=
   match s with
     | SmtB op lt rt => “ x <> NULL ” &&
                        EX y z: addr,
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "op") # Int |-> SmtPBID op **
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop1") # Ptr |-> y **
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop2") # Ptr |-> z **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "op") # Int |-> SmtPBID op **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop1") # Ptr |-> y **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop2") # Ptr |-> z **
                         store_SmtProp y lt **
                         store_SmtProp z rt
     | SmtU op prop => “ x <> NULL ” &&
                       EX y: addr,
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "op") # Int |-> SmtPUID op **
-                        &(x # "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "prop1") # Ptr |-> y **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "op") # Int |-> SmtPUID op **
+                        &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "prop1") # Ptr |-> y **
                         store_SmtProp y prop
     | SmtV var => “ x <> NULL ” && “ var <> 0 ” &&
-                  &(x # "SmtProp" ->ₛ "prop" .ₛ "Propvar") # Int |-> var
+                  &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Propvar") # Int |-> var
   end.
 
 Lemma store_SmtProp_unfold: forall x s,
   store_SmtProp x s |--
-  &(x # "SmtProp" ->ₛ "type") # Int |-> SmtPTID s **
+  &(x # struct "SmtProp" ->ₛ "type") # Int |-> SmtPTID s **
   store_SmtProp' x s.
 Proof.
   intros.
@@ -111,7 +124,7 @@ Proof.
 Qed.
 
 Lemma store_SmtProp_fold: forall x s,
-  &(x # "SmtProp" ->ₛ "type") # Int |-> SmtPTID s **
+  &(x # struct "SmtProp" ->ₛ "type") # Int |-> SmtPTID s **
   store_SmtProp' x s |--
   store_SmtProp x s.
 Proof.
@@ -125,9 +138,9 @@ Lemma store_SmtProp'_Binary: forall x s,
   store_SmtProp' x s |--
   EX op lt rt, “ s = SmtB op lt rt ” && “ x <> NULL ” &&
   EX y z: addr,
-    &(x # "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "op") # Int |-> SmtPBID op **
-    &(x # "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop1") # Ptr |-> y **
-    &(x # "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop2") # Ptr |-> z **
+    &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "op") # Int |-> SmtPBID op **
+    &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop1") # Ptr |-> y **
+    &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Binary_prop" .ₛ "prop2") # Ptr |-> z **
     store_SmtProp y lt **
     store_SmtProp z rt.
 Proof.
@@ -145,8 +158,8 @@ Lemma store_SmtProp'_Unary: forall x s,
   store_SmtProp' x s |--
   EX op prop, “ s = SmtU op prop ” && “ x <> NULL ” &&
   EX y: addr,
-    &(x # "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "op") # Int |-> SmtPUID op **
-    &(x # "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "prop1") # Ptr |-> y **
+    &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "op") # Int |-> SmtPUID op **
+    &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "prop1") # Ptr |-> y **
     store_SmtProp y prop.
 Proof.
   intros.
@@ -162,7 +175,7 @@ Lemma store_SmtProp'_Var: forall x s,
   SmtPTID s = 7%Z ->
   store_SmtProp' x s |--
   EX v, “ s = SmtV v ” && “ x <> NULL ” && “ v <> 0 ” &&
-    &(x # "SmtProp" ->ₛ "prop" .ₛ "Propvar") # Int |-> v.
+    &(x # struct "SmtProp" ->ₛ "prop" .ₛ "Propvar") # Int |-> v.
 Proof.
   intros.
   destruct s; try discriminate H.
@@ -174,12 +187,12 @@ Qed.
 Definition store_SmtProp_cell (x: addr) (s: smt_prop): Assertion :=
   “ x <> NULL ” &&
   EX y: addr,
-   &(x # "SmtProplist" ->ₛ "prop") # Ptr |-> y **
+   &(x # struct "SmtProplist" ->ₛ "prop") # Ptr |-> y **
    store_SmtProp y s.
 
 (* Definition link_SmtProp_cell (x y: addr): Assertion :=
   “ x <> NULL ” &&
-  &(x # "SmtProplist" ->ₛ "next") # Ptr |-> y. *)
+  &(x # struct "SmtProplist" ->ₛ "next") # Ptr |-> y. *)
 
 (* Module smt_lang_store_lists2. *)
 
@@ -214,4 +227,6 @@ Proof.
     lia.
   - simpl. lia. (* SmtV *)
 Qed.
+
+End WithCEnv.
   

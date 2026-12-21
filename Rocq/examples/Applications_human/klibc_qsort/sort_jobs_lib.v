@@ -1,6 +1,8 @@
 From Stdlib Require Import Vector.
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_lib sort_jobs_def.
+From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_lib sort_jobs_c_program.
+Module JobPredicates := sort_jobs_c_program.RecordPredicates(naive_C_Rules).
+Import JobPredicates.
 Import naive_C_Rules.
 Local Open Scope sac.
 Local Open Scope Z_scope.
@@ -22,7 +24,7 @@ Definition compare_job (a b : RecordJob) : Z :=
 
 (* The byte view uses the field offsets of the verified C layout. *)
 Definition job_layout : Prop :=
-  forall p : Z, &(p # "Job" ->ₛ "priority") = p /\ &(p # "Job" ->ₛ "id") = p + 4.
+  forall p : Z, &(p # struct "Job" ->ₛ "priority") = p /\ &(p # struct "Job" ->ₛ "id") = p + 4.
 
 Import VectorNotations.
 Import ListNotations.
@@ -96,9 +98,9 @@ Lemma job_storage p job :
   “ aligned_4 p ” && qsort_element_at (qsort_pure_repr job_repr) p 8 job.
 Proof.
   intro Hlayout.
-  destruct (Hlayout p) as [Hpriority Hid].
-  unfold StructPredJob, qsort_element_at.
-  rewrite Hpriority, Hid, !job_uint_four.
+  unfold StructPredJob, StructPaddingJob, qsort_element_at. elim_emp.
+  rewrite record_eval_addr_expr_struct_Job_priority, record_eval_addr_expr_struct_Job_id.
+  rewrite Z.add_0_r, !job_uint_four.
   split.
   - Intros b0 b1 b2 b3 b4 b5 b6 b7.
     Exists ([b0; b1; b2; b3; b4; b5; b6; b7]%list).
@@ -162,15 +164,15 @@ Local Lemma job_array_cells p values :
   job_layout ->
   job_array_aligned p (Zlength values) ->
   forall i,
-  store_array_rec StoreStructJobAsElement.storeA p (Z.of_nat i)
+  StructJobArray.seg p (Z.of_nat i)
     (Z.of_nat i + Zlength values) values --||--
-  store_array_rec (fun p k => qsort_element_at (qsort_pure_repr job_repr) (p + k * 8) 8)
-    p (Z.of_nat i) (Z.of_nat i + Zlength values) values.
+  indexed_seg (fun k => qsort_element_at (qsort_pure_repr job_repr) (p + k * 8) 8)
+    (Z.of_nat i) (Z.of_nat i + Zlength values) values.
 Proof.
   intro Hlayout.
   induction values as [|job rest IH]; intros Halign i.
   - reflexivity.
-  - cbn [store_array_rec].
+  - rewrite StructJobArray.seg_unfold, indexed_seg_unfold.
     replace (Z.of_nat i + Zlength (job :: rest)) with
       (Z.of_nat (S i) + Zlength rest) by (rewrite Zlength_cons; lia).
     replace (Z.of_nat i + 1) with (Z.of_nat (S i)) by lia.
@@ -181,10 +183,8 @@ Proof.
       - intros _. apply Halign, Hnonempty.
       - exists (Z.of_nat i). lia. }
     rewrite IH by (intros _; apply Halign, Hnonempty).
-    unfold StoreStructJobAsElement.storeA.
-    change StoreStructJobAsElement.sizeA with 8.
-    rewrite (job_storage _ _ Hlayout).
-    split; apply derivable1_sepcon_mono; try reflexivity; entailer!.
+    rewrite (job_storage (p + Z.of_nat i * 8) job Hlayout).
+    split; Intros; [cancel | split_pure_spatial; [cancel | dump_pre_spatial; assumption]].
 Qed.
 
 Local Lemma job_array_base_aligned p values :
@@ -193,12 +193,11 @@ Local Lemma job_array_base_aligned p values :
   “ job_array_aligned p (Zlength values) ”.
 Proof.
   intro Hlayout.
-  unfold StructJobArray.full, store_array, job_array_aligned.
+  unfold job_array_aligned.
   destruct values as [|job rest].
-  - rewrite Zlength_nil. entailer!.
-  - cbn [store_array_rec StoreStructJobAsElement.storeA].
-    rewrite Z.mul_0_l, Z.add_0_r.
-    rewrite (job_storage p job Hlayout). entailer!.
+  - rewrite Zlength_nil. dump_pre_spatial. lia.
+  - rewrite StructJobArray.full_unfold, (job_storage p job Hlayout). Intros.
+    dump_pre_spatial. auto.
 Qed.
 
 Lemma job_array_to_bytes p count values :
@@ -215,7 +214,7 @@ Proof.
   transitivity (EX rows : list (list Z),
     UCharArray2.full p (Zlength values) 8 rows **
     qsort_reprs (qsort_pure_repr job_repr) values rows).
-  - rewrite qsort_reprs_array. unfold StructJobArray.full, store_array.
+  - rewrite qsort_reprs_array.
     apply (proj1 (job_array_cells p values Hlayout ltac:(assumption) 0)).
   - Intros rows. Exists rows. rewrite qsort_reprs_pure. entailer!.
 Qed.
@@ -233,6 +232,6 @@ Proof.
     UCharArray2.full p (Zlength values) 8 rows **
     qsort_reprs (qsort_pure_repr job_repr) values rows).
   - Intros rows. Exists rows. rewrite qsort_reprs_pure. entailer!.
-  - rewrite qsort_reprs_array. unfold StructJobArray.full, store_array.
+  - rewrite qsort_reprs_array.
     apply (proj2 (job_array_cells p values Hlayout Halign 0)).
 Qed.

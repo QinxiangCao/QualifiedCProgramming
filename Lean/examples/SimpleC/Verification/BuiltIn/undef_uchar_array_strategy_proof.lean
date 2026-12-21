@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.Verification.BuiltIn.undef_uchar_array_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -17,13 +19,13 @@ open scoped SimpleC.SL.SAC
 
 local instance undef_uchar_arrayStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+private noncomputable abbrev proofRules : AggregateRules := naive_C_Rules
 
 
 theorem undef_uchar_array_strategy1_correctness : SimpleC.Verification.BuiltIn.undef_uchar_array_strategy_goal.undef_uchar_array_strategy1 := by
   unfold SimpleC.Verification.BuiltIn.undef_uchar_array_strategy_goal.undef_uchar_array_strategy1
   pre_process_default
+  simp only [sizeof_uchar]
   pureIntros
   subst_vars
   sep_apply (proofRules.UCharArray.undef_full_split_to_undef_missing_i p i n (by omega))
@@ -43,6 +45,7 @@ theorem undef_uchar_array_strategy2_correctness : SimpleC.Verification.BuiltIn.u
 theorem undef_uchar_array_strategy3_correctness : SimpleC.Verification.BuiltIn.undef_uchar_array_strategy_goal.undef_uchar_array_strategy3 := by
   unfold SimpleC.Verification.BuiltIn.undef_uchar_array_strategy_goal.undef_uchar_array_strategy3
   pre_process_default
+  simp only [sizeof_uchar]
   pureIntros
   subst_vars
   sep_apply (proofRules.UCharArray.undef_seg_split_to_undef_missing_i p x x y (by omega))
@@ -54,6 +57,7 @@ theorem undef_uchar_array_strategy3_correctness : SimpleC.Verification.BuiltIn.u
 theorem undef_uchar_array_strategy4_correctness : SimpleC.Verification.BuiltIn.undef_uchar_array_strategy_goal.undef_uchar_array_strategy4 := by
   unfold SimpleC.Verification.BuiltIn.undef_uchar_array_strategy_goal.undef_uchar_array_strategy4
   pre_process_default
+  simp only [sizeof_uchar]
   pureIntros
   subst_vars
   sep_apply (proofRules.UCharArray.undef_seg_split_to_undef_missing_i p x i y (by omega))
@@ -150,6 +154,7 @@ theorem undef_uchar_array_strategy14_correctness : SimpleC.Verification.BuiltIn.
 theorem undef_uchar_array_strategy15_correctness : SimpleC.Verification.BuiltIn.undef_uchar_array_strategy_goal.undef_uchar_array_strategy15 := by
   unfold SimpleC.Verification.BuiltIn.undef_uchar_array_strategy_goal.undef_uchar_array_strategy15
   pre_process_default
+  simp only [sizeof_uchar]
   pureIntros
   subst_vars
   sep_apply (proofRules.UCharArray.undef_full_split_to_undef_missing_i p 0 n (by omega))

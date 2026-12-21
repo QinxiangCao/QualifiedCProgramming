@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_insert_sort_c_program.
+#[local] Existing Instance sll_insert_sort_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_insert_sort_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_insert_sort_proof_auto.
 Import naive_C_Rules.
@@ -12,7 +14,7 @@ Proof.
   Exists (@nil Z) l.
   simpl sllbseg.
   split_pure_spatial.
-  - cancel (&(node # "list" ->ₛ "data") # Int |-> a). cancel (sll p l). cancel.
+  - cancel (&(node # struct "list" ->ₛ "data") # Int |-> a). cancel (sll p l). cancel.
   - split_pures; dump_pre_spatial; simpl; auto.
 Qed.
 
@@ -21,9 +23,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists (l1 ++ x :: nil) l0 y.
   sep_apply_l_atomic (sllbseg_len1 p2 p2_v x ltac:(assumption)).
-  sep_apply_l_atomic (sllbseg_sllbseg ( &( "res" ) ) p2 (&(p2_v # "list" ->ₛ "next")) l1 (x :: nil)).
+  sep_apply_l_atomic (sllbseg_sllbseg ( &( "res" ) ) p2 (&(p2_v # struct "list" ->ₛ "next")) l1 (x :: nil)).
   split_pure_spatial.
-  - cancel (&(node # "list" ->ₛ "data") # Int |-> a). cancel (sll y l0). cancel (sllbseg (&( "res" )) (&(p2_v # "list" ->ₛ "next")) (l1 ++ x :: nil)). cancel (&(p2_v # "list" ->ₛ "next") # Ptr |-> y). cancel.
+  - cancel (&(node # struct "list" ->ₛ "data") # Int |-> a). cancel (sll y l0). cancel (sllbseg (&( "res" )) (&(p2_v # struct "list" ->ₛ "next")) (l1 ++ x :: nil)). cancel (&(p2_v # struct "list" ->ₛ "next") # Ptr |-> y). cancel.
   - split_pures; dump_pre_spatial; auto.
     + subst. rewrite <- app_assoc. reflexivity.
     + apply strict_upperbound_app; assumption.
@@ -77,7 +79,7 @@ Proof.
   simpl sll.
   Exists 0.
   split_pure_spatial.
-  - repeat progress cancel.
+  - simpl eval_addr_expr. repeat progress cancel.
   - split_pures; dump_pre_spatial; unfold NULL in *; lia.
 Qed.
 
@@ -97,7 +99,7 @@ Proof.
   simpl sll.
   Exists u unext.
   split_pure_spatial.
-  - repeat progress cancel.
+  - simpl eval_addr_expr. repeat progress cancel.
   - split_pures; dump_pre_spatial; unfold NULL in *; lia.
 Qed.
 

@@ -1,72 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.QCP_demos_human.bst_fp_lib.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_human Require Import bst_fp_insert_c_program.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_strategy_proof.
-
-Module Specs.
-Module insert.
-Definition low_level_spec : naive_C_Rules.Spec ([ *  * struct "tree"; i32; i32], void)%ctype :=
-  fun F =>
-ALL (tr: tree),
-HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
-  (fun '((_ as b), ((_ as x), (_ as value))) =>
-  (EX (b_v: Z) ,
-  “ (INT_MIN <= x) ”
-  &&  “ (x <= INT_MAX) ”
-  &&  ((b) # Ptr  |-> b_v)
-  **  (store_tree b_v 0 tr )))
-  (fun '((_ as b), ((_ as x), (_ as value))) (_ : unit) =>
-  (EX (b_v_2: Z) ,
-  ((b) # Ptr  |-> b_v_2)
-  **  (store_tree b_v_2 0 (tree_insert (x) (value) (tr)) )))
-  F.
-Definition high_level_spec : naive_C_Rules.Spec ([ *  * struct "tree"; i32; i32], void)%ctype :=
-  fun F =>
-ALL (m: mapping),
-HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
-  (fun '((_ as b), ((_ as x), (_ as value))) =>
-  (EX (b_v: Z) ,
-  “ (INT_MIN <= x) ”
-  &&  “ (x <= INT_MAX) ”
-  &&  ((b) # Ptr  |-> b_v)
-  **  (Bst.store_map b_v m )))
-  (fun '((_ as b), ((_ as x), (_ as value))) (_ : unit) =>
-  (EX (b_v_2: Z) ,
-  ((b) # Ptr  |-> b_v_2)
-  **  (Bst.store_map b_v_2 (map_insert (x) (value) (m)) )))
-  F.
-End insert.
-Module malloc_tree_node.
-Definition default : naive_C_Rules.Spec ([],  * struct "tree")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "tree")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "tree" ->ₛ "key")) # Int  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "left")) # Ptr  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "right")) # Ptr  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "father")) # Ptr  |->_)))
-  F.
-End malloc_tree_node.
-End Specs.
-
-Module FnPtrSpec.
-Module insert.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "insert" ) ) Specs.insert.low_level_spec.
-Definition high_level_spec : Assertion :=
-  func_ptr_spec ( &( "insert" ) ) Specs.insert.high_level_spec.
-End insert.
-Module malloc_tree_node.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_tree_node" ) ) Specs.malloc_tree_node.default.
-End malloc_tree_node.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_human Require Import bst_fp_insert_c_program_spec.
+Import bst_fp_insert_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_human.bst_fp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function insert -----*)
 
@@ -113,11 +53,11 @@ forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: 
 
 Definition insert_safety_wit_4 :=
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (b_v = 0)) (PreH3 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH4 : (INT_MIN <= x)) (PreH5 : (x <= INT_MAX)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> x)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((retval)  # "tree" ->ₛ "left")) # Ptr  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "right")) # Ptr  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "father")) # Ptr  |->_)
+  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> x)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |->_)
   **  ((( &( "fa" ) )) # Ptr  |-> fa)
   **  ((( &( "b" ) )) # Ptr  |-> b_2)
   **  (store_ptb b_2 b fa 0 pt0 )
@@ -132,11 +72,11 @@ forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: 
 
 Definition insert_safety_wit_5 :=
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (b_v = 0)) (PreH3 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH4 : (INT_MIN <= x)) (PreH5 : (x <= INT_MAX)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> x)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((retval)  # "tree" ->ₛ "left")) # Ptr  |-> 0)
-  **  ((&((retval)  # "tree" ->ₛ "right")) # Ptr  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "father")) # Ptr  |->_)
+  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> x)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |->_)
   **  ((( &( "fa" ) )) # Ptr  |-> fa)
   **  ((( &( "b" ) )) # Ptr  |-> b_2)
   **  (store_ptb b_2 b fa 0 pt0 )
@@ -180,12 +120,12 @@ Definition insert_entail_wit_2_1 :=
 (
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (l0: tree) (r0: tree) (b_v_key: Z) (b_v_value: Z) (b_v_left: Z) (b_v_right: Z)  (PreH1 : (x < b_v_key)) (PreH2 : (INT_MIN <= b_v_key)) (PreH3 : (b_v_key <= INT_MAX)) (PreH4 : (tr0 = (make_tree (l0) (b_v_key) (b_v_value) (r0)))) (PreH5 : (b_v <> 0)) (PreH6 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH7 : (INT_MIN <= x)) (PreH8 : (x <= INT_MAX)),
   ((b_2) # Ptr  |-> b_v)
-  **  ((&((b_v)  # "tree" ->ₛ "key")) # Int  |-> b_v_key)
-  **  ((&((b_v)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
-  **  ((&((b_v)  # "tree" ->ₛ "value")) # Int  |-> b_v_value)
-  **  ((&((b_v)  # "tree" ->ₛ "left")) # Ptr  |-> b_v_left)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> b_v_key)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> b_v_value)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> b_v_left)
   **  (store_tree b_v_left b_v l0 )
-  **  ((&((b_v)  # "tree" ->ₛ "right")) # Ptr  |-> b_v_right)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> b_v_right)
   **  (store_tree b_v_right b_v r0 )
   **  (store_ptb b_2 b fa 0 pt0 )
 |--
@@ -193,17 +133,17 @@ forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: 
   “ ((combine_tree (pt0_2) ((tree_insert (x) (value) (tr0_2)))) = (tree_insert (x) (value) (tr))) ”
   &&  “ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
-  &&  (store_ptb &((b_v)  # "tree" ->ₛ "left") b b_v 0 pt0_2 )
-  **  ((&((b_v)  # "tree" ->ₛ "left")) # Ptr  |-> b_v_2)
+  &&  (store_ptb &(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left") b b_v 0 pt0_2 )
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> b_v_2)
   **  (store_tree b_v_2 b_v tr0_2 )
 ) \/
 (
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (l0: tree) (r0: tree) (b_v_key: Z) (b_v_value: Z) (b_v_right: Z)  (PreH1 : (b_v_value <= INT_MAX)) (PreH2 : (b_v_value >= INT_MIN)) (PreH3 : (b_v_key >= INT_MIN)) (PreH4 : (x < b_v_key)) (PreH5 : (INT_MIN <= b_v_key)) (PreH6 : (b_v_key <= INT_MAX)) (PreH7 : (tr0 = (make_tree (l0) (b_v_key) (b_v_value) (r0)))) (PreH8 : (b_v <> 0)) (PreH9 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH10 : (INT_MIN <= x)) (PreH11 : (x <= INT_MAX)),
   ((b_2) # Ptr  |-> b_v)
-  **  ((&((b_v)  # "tree" ->ₛ "key")) # Int  |-> b_v_key)
-  **  ((&((b_v)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
-  **  ((&((b_v)  # "tree" ->ₛ "value")) # Int  |-> b_v_value)
-  **  ((&((b_v)  # "tree" ->ₛ "right")) # Ptr  |-> b_v_right)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> b_v_key)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> b_v_value)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> b_v_right)
   **  (store_tree b_v_right b_v r0 )
   **  (store_ptb b_2 b fa 0 pt0 )
 |--
@@ -211,19 +151,19 @@ forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: 
   “ ((combine_tree (pt0_2) ((tree_insert (x) (value) (l0)))) = (tree_insert (x) (value) (tr))) ”
   &&  “ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
-  &&  (store_ptb &((b_v)  # "tree" ->ₛ "left") b b_v 0 pt0_2 )
+  &&  (store_ptb &(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left") b b_v 0 pt0_2 )
 ).
 
 Definition insert_entail_wit_2_2 :=
 (
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (l0: tree) (r0: tree) (b_v_key: Z) (b_v_value: Z) (b_v_left: Z) (b_v_right: Z)  (PreH1 : (b_v_key < x)) (PreH2 : (x >= b_v_key)) (PreH3 : (INT_MIN <= b_v_key)) (PreH4 : (b_v_key <= INT_MAX)) (PreH5 : (tr0 = (make_tree (l0) (b_v_key) (b_v_value) (r0)))) (PreH6 : (b_v <> 0)) (PreH7 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH8 : (INT_MIN <= x)) (PreH9 : (x <= INT_MAX)),
   ((b_2) # Ptr  |-> b_v)
-  **  ((&((b_v)  # "tree" ->ₛ "key")) # Int  |-> b_v_key)
-  **  ((&((b_v)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
-  **  ((&((b_v)  # "tree" ->ₛ "value")) # Int  |-> b_v_value)
-  **  ((&((b_v)  # "tree" ->ₛ "left")) # Ptr  |-> b_v_left)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> b_v_key)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> b_v_value)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> b_v_left)
   **  (store_tree b_v_left b_v l0 )
-  **  ((&((b_v)  # "tree" ->ₛ "right")) # Ptr  |-> b_v_right)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> b_v_right)
   **  (store_tree b_v_right b_v r0 )
   **  (store_ptb b_2 b fa 0 pt0 )
 |--
@@ -231,17 +171,17 @@ forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: 
   “ ((combine_tree (pt0_2) ((tree_insert (x) (value) (tr0_2)))) = (tree_insert (x) (value) (tr))) ”
   &&  “ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
-  &&  (store_ptb &((b_v)  # "tree" ->ₛ "right") b b_v 0 pt0_2 )
-  **  ((&((b_v)  # "tree" ->ₛ "right")) # Ptr  |-> b_v_2)
+  &&  (store_ptb &(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right") b b_v 0 pt0_2 )
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> b_v_2)
   **  (store_tree b_v_2 b_v tr0_2 )
 ) \/
 (
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (l0: tree) (r0: tree) (b_v_key: Z) (b_v_value: Z) (b_v_left: Z)  (PreH1 : (b_v_value <= INT_MAX)) (PreH2 : (b_v_value >= INT_MIN)) (PreH3 : (b_v_key >= INT_MIN)) (PreH4 : (b_v_key < x)) (PreH5 : (x >= b_v_key)) (PreH6 : (INT_MIN <= b_v_key)) (PreH7 : (b_v_key <= INT_MAX)) (PreH8 : (tr0 = (make_tree (l0) (b_v_key) (b_v_value) (r0)))) (PreH9 : (b_v <> 0)) (PreH10 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH11 : (INT_MIN <= x)) (PreH12 : (x <= INT_MAX)),
   ((b_2) # Ptr  |-> b_v)
-  **  ((&((b_v)  # "tree" ->ₛ "key")) # Int  |-> b_v_key)
-  **  ((&((b_v)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
-  **  ((&((b_v)  # "tree" ->ₛ "value")) # Int  |-> b_v_value)
-  **  ((&((b_v)  # "tree" ->ₛ "left")) # Ptr  |-> b_v_left)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> b_v_key)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> b_v_value)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> b_v_left)
   **  (store_tree b_v_left b_v l0 )
   **  (store_ptb b_2 b fa 0 pt0 )
 |--
@@ -249,19 +189,19 @@ forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: 
   “ ((combine_tree (pt0_2) ((tree_insert (x) (value) (r0)))) = (tree_insert (x) (value) (tr))) ”
   &&  “ (INT_MIN <= x) ”
   &&  “ (x <= INT_MAX) ”
-  &&  (store_ptb &((b_v)  # "tree" ->ₛ "right") b b_v 0 pt0_2 )
+  &&  (store_ptb &(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right") b b_v 0 pt0_2 )
 ).
 
 Definition insert_return_wit_1 :=
 (
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (l0: tree) (r0: tree) (b_v_key: Z) (b_v_value: Z) (b_v_left: Z) (b_v_right: Z)  (PreH1 : (b_v_key >= x)) (PreH2 : (x >= b_v_key)) (PreH3 : (INT_MIN <= b_v_key)) (PreH4 : (b_v_key <= INT_MAX)) (PreH5 : (tr0 = (make_tree (l0) (b_v_key) (b_v_value) (r0)))) (PreH6 : (b_v <> 0)) (PreH7 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH8 : (INT_MIN <= x)) (PreH9 : (x <= INT_MAX)),
   ((b_2) # Ptr  |-> b_v)
-  **  ((&((b_v)  # "tree" ->ₛ "key")) # Int  |-> b_v_key)
-  **  ((&((b_v)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
-  **  ((&((b_v)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((b_v)  # "tree" ->ₛ "left")) # Ptr  |-> b_v_left)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> b_v_key)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> b_v_left)
   **  (store_tree b_v_left b_v l0 )
-  **  ((&((b_v)  # "tree" ->ₛ "right")) # Ptr  |-> b_v_right)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> b_v_right)
   **  (store_tree b_v_right b_v r0 )
   **  (store_ptb b_2 b fa 0 pt0 )
 |--
@@ -272,12 +212,12 @@ forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: 
 (
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (l0: tree) (r0: tree) (b_v_key: Z) (b_v_value: Z) (b_v_left: Z) (b_v_right: Z)  (PreH1 : (value <= INT_MAX)) (PreH2 : (value >= INT_MIN)) (PreH3 : (b_v_key >= INT_MIN)) (PreH4 : (b_v_key >= x)) (PreH5 : (x >= b_v_key)) (PreH6 : (INT_MIN <= b_v_key)) (PreH7 : (b_v_key <= INT_MAX)) (PreH8 : (tr0 = (make_tree (l0) (b_v_key) (b_v_value) (r0)))) (PreH9 : (b_v <> 0)) (PreH10 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH11 : (INT_MIN <= x)) (PreH12 : (x <= INT_MAX)),
   ((b_2) # Ptr  |-> b_v)
-  **  ((&((b_v)  # "tree" ->ₛ "key")) # Int  |-> b_v_key)
-  **  ((&((b_v)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
-  **  ((&((b_v)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((b_v)  # "tree" ->ₛ "left")) # Ptr  |-> b_v_left)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> b_v_key)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> b_v_left)
   **  (store_tree b_v_left b_v l0 )
-  **  ((&((b_v)  # "tree" ->ₛ "right")) # Ptr  |-> b_v_right)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> b_v_right)
   **  (store_tree b_v_right b_v r0 )
   **  (store_ptb b_2 b fa 0 pt0 )
 |--
@@ -289,11 +229,11 @@ forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: 
 Definition insert_return_wit_2 :=
 (
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (b_v = 0)) (PreH3 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH4 : (INT_MIN <= x)) (PreH5 : (x <= INT_MAX)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> x)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((retval)  # "tree" ->ₛ "left")) # Ptr  |-> 0)
-  **  ((&((retval)  # "tree" ->ₛ "right")) # Ptr  |-> 0)
-  **  ((&((retval)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
+  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> x)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
   **  (store_ptb b_2 b fa 0 pt0 )
   **  ((b_2) # Ptr  |-> retval)
   **  (store_tree b_v fa tr0 )
@@ -304,11 +244,11 @@ forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: 
 ) \/
 (
 forall (tr: tree) (b: Z) (x: Z) (value: Z) (pt0: partial_tree) (tr0: tree) (fa: Z) (b_2: Z) (b_v: Z) (retval: Z)  (PreH1 : (value <= INT_MAX)) (PreH2 : (value >= INT_MIN)) (PreH3 : (x >= INT_MIN)) (PreH4 : (retval <> 0)) (PreH5 : (b_v = 0)) (PreH6 : ((combine_tree (pt0) ((tree_insert (x) (value) (tr0)))) = (tree_insert (x) (value) (tr)))) (PreH7 : (INT_MIN <= x)) (PreH8 : (x <= INT_MAX)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> x)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((retval)  # "tree" ->ₛ "left")) # Ptr  |-> 0)
-  **  ((&((retval)  # "tree" ->ₛ "right")) # Ptr  |-> 0)
-  **  ((&((retval)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
+  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> x)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
   **  (store_ptb b_2 b fa 0 pt0 )
   **  ((b_2) # Ptr  |-> retval)
   **  (store_tree b_v fa tr0 )
@@ -360,12 +300,12 @@ forall (tr: tree) (tr0: tree) (b: Z) (b_v: Z) (fa: Z)  (PreH1 : (b_v <> 0)),
   &&  “ (b_v_key <= INT_MAX) ”
   &&  “ (tr0 = (make_tree (l0) (b_v_key) (b_v_value) (r0))) ”
   &&  ((b) # Ptr  |-> b_v)
-  **  ((&((b_v)  # "tree" ->ₛ "key")) # Int  |-> b_v_key)
-  **  ((&((b_v)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
-  **  ((&((b_v)  # "tree" ->ₛ "value")) # Int  |-> b_v_value)
-  **  ((&((b_v)  # "tree" ->ₛ "left")) # Ptr  |-> b_v_left)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> b_v_key)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> b_v_value)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> b_v_left)
   **  (store_tree b_v_left b_v l0 )
-  **  ((&((b_v)  # "tree" ->ₛ "right")) # Ptr  |-> b_v_right)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> b_v_right)
   **  (store_tree b_v_right b_v r0 )
 ) \/
 (
@@ -376,49 +316,14 @@ forall (tr: tree) (tr0: tree) (b_v: Z) (fa: Z)  (PreH1 : (b_v <> 0)),
   “ (INT_MIN <= b_v_key) ”
   &&  “ (b_v_key <= INT_MAX) ”
   &&  “ (tr0 = (make_tree (l0) (b_v_key) (b_v_value) (r0))) ”
-  &&  ((&((b_v)  # "tree" ->ₛ "key")) # Int  |-> b_v_key)
-  **  ((&((b_v)  # "tree" ->ₛ "father")) # Ptr  |-> fa)
-  **  ((&((b_v)  # "tree" ->ₛ "value")) # Int  |-> b_v_value)
-  **  ((&((b_v)  # "tree" ->ₛ "left")) # Ptr  |-> b_v_left)
+  &&  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> b_v_key)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "father")) # Ptr  |-> fa)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> b_v_value)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "left")) # Ptr  |-> b_v_left)
   **  (store_tree b_v_left b_v l0 )
-  **  ((&((b_v)  # "tree" ->ₛ "right")) # Ptr  |-> b_v_right)
+  **  ((&(((RE_const (b_v) (FET_struct "tree"))) ->ₛ "right")) # Ptr  |-> b_v_right)
   **  (store_tree b_v_right b_v r0 )
 ).
-
-(* Shallow FunAssertion specs for insert. *)
-Definition insert_sig : FuncSig := ([ *  * struct "tree"; i32; i32], void)%ctype.
-
-Definition insert_low_level_spec : naive_C_Rules.Spec insert_sig :=
-  fun F =>
-ALL (tr: tree),
-HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
-  (fun '((_ as b), ((_ as x), (_ as value))) =>
-  (EX (b_v: Z) ,
-  “ (INT_MIN <= x) ”
-  &&  “ (x <= INT_MAX) ”
-  &&  ((b) # Ptr  |-> b_v)
-  **  (store_tree b_v 0 tr )))
-  (fun '((_ as b), ((_ as x), (_ as value))) (_ : unit) =>
-  (EX (b_v_2: Z) ,
-  ((b) # Ptr  |-> b_v_2)
-  **  (store_tree b_v_2 0 (tree_insert (x) (value) (tr)) )))
-  F.
-
-Definition insert_high_level_spec : naive_C_Rules.Spec insert_sig :=
-  fun F =>
-ALL (m: mapping),
-HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
-  (fun '((_ as b), ((_ as x), (_ as value))) =>
-  (EX (b_v: Z) ,
-  “ (INT_MIN <= x) ”
-  &&  “ (x <= INT_MAX) ”
-  &&  ((b) # Ptr  |-> b_v)
-  **  (Bst.store_map b_v m )))
-  (fun '((_ as b), ((_ as x), (_ as value))) (_ : unit) =>
-  (EX (b_v_2: Z) ,
-  ((b) # Ptr  |-> b_v_2)
-  **  (Bst.store_map b_v_2 (map_insert (x) (value) (m)) )))
-  F.
 
 Definition insert_low_level_spec_entail_high_level_spec :=
 forall (m: mapping) (b: Z) (x: Z) (value: Z) ,

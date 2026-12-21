@@ -1,74 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P023_985A_chess_placing_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P023_985A_chess_placing_c_program_spec.
+Import P023_985A_chess_placing_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i64)%ctype :=
-  fun F =>
-ALL (positions: (@list Z)),
-HoareFun ([ * i32; i32], i64)%ctype
-  (fun '((_ as p), (_ as half)) =>
-  (“ (2 <= (2 * half )) ”
-  &&  “ ((2 * half ) <= 100) ”
-  &&  “ (Pre (2 * half ) positions ) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < half)) -> ((1 <= (Znth i positions 0)) /\ ((Znth i positions 0) <= (2 * half )))) ”
-  &&  “ (half = ((@Zlength Z) (positions))) ”
-  &&  (IntArray.full p half positions )))
-  (fun '((_ as p), (_ as half)) retval =>
-  (EX (p_after: (@list Z)) ,
-  “ (Spec (2 * half ) positions retval ) ”
-  &&  “ (Permutation positions p_after ) ”
-  &&  (IntArray.full p half p_after )))
-  F.
-End solver.
-Module iabs.
-Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32], i32)%ctype
-  (fun x =>
-  (“ ((-100) <= x) ”
-  &&  “ (x <= 100) ”
-  &&  emp))
-  (fun x retval =>
-  (“ (retval = (Z.abs (x))) ”
-  &&  emp))
-  F.
-End iabs.
-Module quicksort.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (mono_nondec l1 ) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End quicksort.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module iabs.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "iabs" ) ) Specs.iabs.default.
-End iabs.
-Module quicksort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quicksort" ) ) Specs.quicksort.default.
-End quicksort.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function iabs -----*)
 

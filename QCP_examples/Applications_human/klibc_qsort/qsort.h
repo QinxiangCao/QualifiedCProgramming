@@ -4,7 +4,7 @@
 typedef unsigned long long size_t;
 
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.klibc_qsort.qsort_lib */
-/*@ Extern Coq
+/*@ Extern
     (Sorted : {A} -> (A -> A -> Prop) -> list A -> Prop)
     (Permutation : {A} -> list A -> list A -> Prop)
     (Forall2 : {A B} -> (A -> B -> Prop) -> list A -> list B -> Prop)

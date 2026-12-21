@@ -1,5 +1,8 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program_spec
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.string_h_program
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.stddef_h_program
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_lib
 import SimpleC.stdlib.string_lib
 import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib
@@ -11,81 +14,93 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.string_h_program
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.stddef_h_program
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance P010_48A_rock_paper_scissors_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def beats_safety_wit_1 : Prop :=
+noncomputable def beats_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)) (PreH4 : (ib < 3)) (PreH5 : (ia ≠ ib)) (PreH6 : (((@Zlength (List Int)) (players)) = 3)) (PreH7 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH8 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
   ((( &( "ac" ) )) # Char |->_)
@@ -97,7 +112,8 @@ forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def beats_safety_wit_2 : Prop :=
+noncomputable def beats_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)) (PreH4 : (ib < 3)) (PreH5 : (ia ≠ ib)) (PreH6 : (((@Zlength (List Int)) (players)) = 3)) (PreH7 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH8 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -111,7 +127,8 @@ forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def beats_safety_wit_3 : Prop :=
+noncomputable def beats_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)) (PreH4 : (ib < 3)) (PreH5 : (ia ≠ ib)) (PreH6 : (((@Zlength (List Int)) (players)) = 3)) (PreH7 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH8 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -125,7 +142,8 @@ forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)
   “ (114 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 114) ”
 
-noncomputable def beats_safety_wit_4 : Prop :=
+noncomputable def beats_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 114)) (PreH2 : ((0 : Int) <= ia)) (PreH3 : (ia < 3)) (PreH4 : ((0 : Int) <= ib)) (PreH5 : (ib < 3)) (PreH6 : (ia ≠ ib)) (PreH7 : (((@Zlength (List Int)) (players)) = 3)) (PreH8 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH9 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -139,7 +157,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
   “ (115 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 115) ”
 
-noncomputable def beats_safety_wit_5 : Prop :=
+noncomputable def beats_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 115)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 114)) (PreH3 : ((0 : Int) <= ia)) (PreH4 : (ia < 3)) (PreH5 : ((0 : Int) <= ib)) (PreH6 : (ib < 3)) (PreH7 : (ia ≠ ib)) (PreH8 : (((@Zlength (List Int)) (players)) = 3)) (PreH9 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH10 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -153,7 +172,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
   “ (115 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 115) ”
 
-noncomputable def beats_safety_wit_6 : Prop :=
+noncomputable def beats_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH2 : ((0 : Int) <= ia)) (PreH3 : (ia < 3)) (PreH4 : ((0 : Int) <= ib)) (PreH5 : (ib < 3)) (PreH6 : (ia ≠ ib)) (PreH7 : (((@Zlength (List Int)) (players)) = 3)) (PreH8 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH9 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -167,7 +187,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
   “ (115 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 115) ”
 
-noncomputable def beats_safety_wit_7 : Prop :=
+noncomputable def beats_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 115)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 114)) (PreH4 : ((0 : Int) <= ia)) (PreH5 : (ia < 3)) (PreH6 : ((0 : Int) <= ib)) (PreH7 : (ib < 3)) (PreH8 : (ia ≠ ib)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -180,7 +201,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
 |--
   “ False ”
 
-noncomputable def beats_safety_wit_8 : Prop :=
+noncomputable def beats_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 115)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH3 : ((0 : Int) <= ia)) (PreH4 : (ia < 3)) (PreH5 : ((0 : Int) <= ib)) (PreH6 : (ib < 3)) (PreH7 : (ia ≠ ib)) (PreH8 : (((@Zlength (List Int)) (players)) = 3)) (PreH9 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH10 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -194,7 +216,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
   “ (112 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 112) ”
 
-noncomputable def beats_safety_wit_9 : Prop :=
+noncomputable def beats_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH3 : ((0 : Int) <= ia)) (PreH4 : (ia < 3)) (PreH5 : ((0 : Int) <= ib)) (PreH6 : (ib < 3)) (PreH7 : (ia ≠ ib)) (PreH8 : (((@Zlength (List Int)) (players)) = 3)) (PreH9 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH10 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -208,7 +231,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
   “ (112 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 112) ”
 
-noncomputable def beats_safety_wit_10 : Prop :=
+noncomputable def beats_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 114)) (PreH4 : ((0 : Int) <= ia)) (PreH5 : (ia < 3)) (PreH6 : ((0 : Int) <= ib)) (PreH7 : (ib < 3)) (PreH8 : (ia ≠ ib)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -222,7 +246,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
   “ (112 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 112) ”
 
-noncomputable def beats_safety_wit_11 : Prop :=
+noncomputable def beats_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH4 : ((0 : Int) <= ia)) (PreH5 : (ia < 3)) (PreH6 : ((0 : Int) <= ib)) (PreH7 : (ib < 3)) (PreH8 : (ia ≠ ib)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -236,7 +261,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
   “ (112 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 112) ”
 
-noncomputable def beats_safety_wit_12 : Prop :=
+noncomputable def beats_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -249,7 +275,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
 |--
   “ False ”
 
-noncomputable def beats_safety_wit_13 : Prop :=
+noncomputable def beats_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 112)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -262,7 +289,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
 |--
   “ False ”
 
-noncomputable def beats_safety_wit_14 : Prop :=
+noncomputable def beats_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH4 : ((0 : Int) <= ia)) (PreH5 : (ia < 3)) (PreH6 : ((0 : Int) <= ib)) (PreH7 : (ib < 3)) (PreH8 : (ia ≠ ib)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -276,7 +304,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
   “ (114 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 114) ”
 
-noncomputable def beats_return_wit_1 : Prop :=
+noncomputable def beats_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
@@ -299,7 +328,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
   &&  (charArray2.mixed_full g 3 16 game_mem)
 )
 
-noncomputable def beats_return_wit_1_split_goal_1 : Prop :=
+noncomputable def beats_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) = 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH4 : ((0 : Int) <= ia)) (PreH5 : (ia < 3)) (PreH6 : ((0 : Int) <= ib)) (PreH7 : (ib < 3)) (PreH8 : (ia ≠ ib)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -307,7 +337,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
 |--
   “ ((1 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (ia) (players) ((@List.nil Int))) ((@Znth (List Int)) (ib) (players) ((@List.nil Int))))) ”
 
-noncomputable def beats_return_wit_1_split_goal_spatial : Prop :=
+noncomputable def beats_return_wit_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) = 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH4 : ((0 : Int) <= ia)) (PreH5 : (ia < 3)) (PreH6 : ((0 : Int) <= ib)) (PreH7 : (ib < 3)) (PreH8 : (ia ≠ ib)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -315,7 +346,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
 |--
   (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def beats_return_wit_2 : Prop :=
+noncomputable def beats_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
@@ -338,7 +370,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
   &&  (charArray2.mixed_full g 3 16 game_mem)
 )
 
-noncomputable def beats_return_wit_2_split_goal_1 : Prop :=
+noncomputable def beats_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) = 115)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 114)) (PreH3 : ((0 : Int) <= ia)) (PreH4 : (ia < 3)) (PreH5 : ((0 : Int) <= ib)) (PreH6 : (ib < 3)) (PreH7 : (ia ≠ ib)) (PreH8 : (((@Zlength (List Int)) (players)) = 3)) (PreH9 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH10 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -346,7 +379,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
 |--
   “ ((1 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (ia) (players) ((@List.nil Int))) ((@Znth (List Int)) (ib) (players) ((@List.nil Int))))) ”
 
-noncomputable def beats_return_wit_2_split_goal_spatial : Prop :=
+noncomputable def beats_return_wit_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) = 115)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 114)) (PreH3 : ((0 : Int) <= ia)) (PreH4 : (ia < 3)) (PreH5 : ((0 : Int) <= ib)) (PreH6 : (ib < 3)) (PreH7 : (ia ≠ ib)) (PreH8 : (((@Zlength (List Int)) (players)) = 3)) (PreH9 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH10 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -354,7 +388,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
 |--
   (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def beats_return_wit_3 : Prop :=
+noncomputable def beats_return_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
@@ -377,7 +412,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
   &&  (charArray2.mixed_full g 3 16 game_mem)
 )
 
-noncomputable def beats_return_wit_3_split_goal_1 : Prop :=
+noncomputable def beats_return_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 114)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 112)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -385,7 +421,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
 |--
   “ (((0 : Int) = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (ia) (players) ((@List.nil Int))) ((@Znth (List Int)) (ib) (players) ((@List.nil Int)))))) ”
 
-noncomputable def beats_return_wit_3_split_goal_spatial : Prop :=
+noncomputable def beats_return_wit_3_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 114)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 112)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -393,7 +430,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
 |--
   (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def beats_return_wit_4 : Prop :=
+noncomputable def beats_return_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
@@ -416,7 +454,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
   &&  (charArray2.mixed_full g 3 16 game_mem)
 )
 
-noncomputable def beats_return_wit_4_split_goal_1 : Prop :=
+noncomputable def beats_return_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) = 114)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 112)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -424,7 +463,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
 |--
   “ ((1 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (ia) (players) ((@List.nil Int))) ((@Znth (List Int)) (ib) (players) ((@List.nil Int))))) ”
 
-noncomputable def beats_return_wit_4_split_goal_spatial : Prop :=
+noncomputable def beats_return_wit_4_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) = 114)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 112)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -432,7 +472,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib (
 |--
   (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def beats_return_wit_5 : Prop :=
+noncomputable def beats_return_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
@@ -455,7 +496,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
   &&  (charArray2.mixed_full g 3 16 game_mem)
 )
 
-noncomputable def beats_return_wit_5_split_goal_1 : Prop :=
+noncomputable def beats_return_wit_5_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH4 : ((0 : Int) <= ia)) (PreH5 : (ia < 3)) (PreH6 : ((0 : Int) <= ib)) (PreH7 : (ib < 3)) (PreH8 : (ia ≠ ib)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -463,7 +505,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
 |--
   “ (((0 : Int) = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (ia) (players) ((@List.nil Int))) ((@Znth (List Int)) (ib) (players) ((@List.nil Int)))))) ”
 
-noncomputable def beats_return_wit_5_split_goal_spatial : Prop :=
+noncomputable def beats_return_wit_5_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH4 : ((0 : Int) <= ia)) (PreH5 : (ia < 3)) (PreH6 : ((0 : Int) <= ib)) (PreH7 : (ib < 3)) (PreH8 : (ia ≠ ib)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -471,7 +514,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
 |--
   (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def beats_return_wit_6 : Prop :=
+noncomputable def beats_return_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
@@ -494,7 +538,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
   &&  (charArray2.mixed_full g 3 16 game_mem)
 )
 
-noncomputable def beats_return_wit_6_split_goal_1 : Prop :=
+noncomputable def beats_return_wit_6_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -502,7 +547,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
 |--
   “ (((0 : Int) = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (ia) (players) ((@List.nil Int))) ((@Znth (List Int)) (ib) (players) ((@List.nil Int)))))) ”
 
-noncomputable def beats_return_wit_6_split_goal_spatial : Prop :=
+noncomputable def beats_return_wit_6_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 115)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -510,7 +556,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
 |--
   (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def beats_return_wit_7 : Prop :=
+noncomputable def beats_return_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
@@ -533,7 +580,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
   &&  (charArray2.mixed_full g 3 16 game_mem)
 )
 
-noncomputable def beats_return_wit_7_split_goal_1 : Prop :=
+noncomputable def beats_return_wit_7_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 112)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -541,7 +589,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
 |--
   “ (((0 : Int) = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (ia) (players) ((@List.nil Int))) ((@Znth (List Int)) (ib) (players) ((@List.nil Int)))))) ”
 
-noncomputable def beats_return_wit_7_split_goal_spatial : Prop :=
+noncomputable def beats_return_wit_7_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 112)) (PreH2 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default)) ((0 : Int))) ≠ 112)) (PreH3 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) = 115)) (PreH4 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int))) ≠ 114)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -549,7 +598,8 @@ forall (PreH1 : (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia g
 |--
   (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def beats_partial_solve_wit_1_pure : Prop :=
+noncomputable def beats_partial_solve_wit_1_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
@@ -575,7 +625,8 @@ forall (PreH1 : (ib <= INT_MAX)) (PreH2 : (ia <= INT_MAX)) (PreH3 : (ib >= INT_M
   “ ( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_def  (Znth ia game_mem __default) (0 : Int)) ”
 )
 
-noncomputable def beats_partial_solve_wit_1_pure_split_goal_1 : Prop :=
+noncomputable def beats_partial_solve_wit_1_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (ib <= INT_MAX)) (PreH2 : (ia <= INT_MAX)) (PreH3 : (ib >= INT_MIN)) (PreH4 : (ia >= INT_MIN)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -587,7 +638,8 @@ forall (PreH1 : (ib <= INT_MAX)) (PreH2 : (ia <= INT_MAX)) (PreH3 : (ib >= INT_M
 |--
   “ ( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_def  (Znth ia game_mem __default) (0 : Int)) ”
 
-noncomputable def beats_partial_solve_wit_1_aux : Prop :=
+noncomputable def beats_partial_solve_wit_1_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)) (PreH4 : (ib < 3)) (PreH5 : (ia ≠ ib)) (PreH6 : (((@Zlength (List Int)) (players)) = 3)) (PreH7 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH8 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -606,9 +658,11 @@ forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)
   ** (charArray.mixed_missing_i (g + (ia * (sizeof(CHAR) * 16))) (0 : Int) (0 : Int) 16 (Znth ia game_mem __default))
   ** (charArray2.mixed_missing_i g ia (0 : Int) 3 16 game_mem)
 
-noncomputable def beats_partial_solve_wit_1 : Prop := beats_partial_solve_wit_1_pure -> beats_partial_solve_wit_1_aux
+noncomputable def beats_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  beats_partial_solve_wit_1_pure (programVariables := programVariables) -> beats_partial_solve_wit_1_aux (programVariables := programVariables)
 
-noncomputable def beats_partial_solve_wit_2_pure : Prop :=
+noncomputable def beats_partial_solve_wit_2_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
@@ -636,7 +690,8 @@ forall (PreH1 : (ib <= INT_MAX)) (PreH2 : (ia <= INT_MAX)) (PreH3 : (ib >= INT_M
   “ ( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_def  (Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default) (0 : Int)) ”
 )
 
-noncomputable def beats_partial_solve_wit_2_pure_split_goal_1 : Prop :=
+noncomputable def beats_partial_solve_wit_2_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : (ib <= INT_MAX)) (PreH2 : (ia <= INT_MAX)) (PreH3 : (ib >= INT_MIN)) (PreH4 : (ia >= INT_MIN)) (PreH5 : ((0 : Int) <= ia)) (PreH6 : (ia < 3)) (PreH7 : ((0 : Int) <= ib)) (PreH8 : (ib < 3)) (PreH9 : (ia ≠ ib)) (PreH10 : (((@Zlength (List Int)) (players)) = 3)) (PreH11 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH12 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -649,7 +704,8 @@ forall (PreH1 : (ib <= INT_MAX)) (PreH2 : (ia <= INT_MAX)) (PreH3 : (ib >= INT_M
 |--
   “ ( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_def  (Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default) (0 : Int)) ”
 
-noncomputable def beats_partial_solve_wit_2_aux : Prop :=
+noncomputable def beats_partial_solve_wit_2_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (ia : Int) (ib : Int) ,
 forall (__default : (List (Option Int))),
 forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)) (PreH4 : (ib < 3)) (PreH5 : (ia ≠ ib)) (PreH6 : (((@Zlength (List Int)) (players)) = 3)) (PreH7 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH8 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -668,9 +724,11 @@ forall (PreH1 : ((0 : Int) <= ia)) (PreH2 : (ia < 3)) (PreH3 : ((0 : Int) <= ib)
   ** (charArray.mixed_missing_i (g + (ib * (sizeof(CHAR) * 16))) (0 : Int) (0 : Int) 16 (Znth ib ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)) __default))
   ** (charArray2.mixed_missing_i g ib (0 : Int) 3 16 ( SimpleC.EE.LLM_bench.Codeforces.Array2.replace_mixed_row  (ia) (((@replace_Znth (Option Int)) ((0 : Int)) (((@Option.some Int) (( SimpleC.EE.LLM_bench.Codeforces.Array2.mixed_val  ((Znth ia game_mem __default)) ((0 : Int)))))) ((Znth ia game_mem __default)))) (game_mem)))
 
-noncomputable def beats_partial_solve_wit_2 : Prop := beats_partial_solve_wit_2_pure -> beats_partial_solve_wit_2_aux
+noncomputable def beats_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  beats_partial_solve_wit_2_pure (programVariables := programVariables) -> beats_partial_solve_wit_2_aux (programVariables := programVariables)
 
-noncomputable def solver_safety_wit_1 : Prop :=
+noncomputable def solver_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) ,
 forall (PreH1 : (((@Zlength (List Int)) (players)) = 3)) (PreH2 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH3 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (i) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (i) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (((@Znth (List Int)) (i) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (j) (((@Znth (List (Option Int))) (i) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (j) (((@Znth (List Int)) (i) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (i) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (i) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -680,7 +738,8 @@ forall (PreH1 : (((@Zlength (List Int)) (players)) = 3)) (PreH2 : (Pre ((@Znth (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_2 : Prop :=
+noncomputable def solver_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i <= 3)) (PreH3 : (((@Zlength (List Int)) (players)) = 3)) (PreH4 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH5 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH6 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -690,7 +749,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i <= 3)) (PreH3 : (((@Zlength (List 
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_3 : Prop :=
+noncomputable def solver_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : (((@Zlength (List Int)) (players)) = 3)) (PreH5 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH6 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -700,7 +760,8 @@ forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : 
   “ (((i + 1) ≠ (INT_MIN)) ∨ (3 ≠ (-1))) ” &&
   “ (3 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : (((@Zlength (List Int)) (players)) = 3)) (PreH5 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH6 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -710,7 +771,8 @@ forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : (((@Zlength (List Int)) (players)) = 3)) (PreH5 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH6 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -720,7 +782,8 @@ forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : (((@Zlength (List Int)) (players)) = 3)) (PreH5 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH6 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -730,7 +793,8 @@ forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : 
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 1)) (PreH4 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -740,7 +804,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 :
   “ (((i + 2) ≠ (INT_MIN)) ∨ (3 ≠ (-1))) ” &&
   “ (3 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 1)) (PreH4 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -750,7 +815,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 :
   “ ((i + 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 2)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 1)) (PreH4 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -760,7 +826,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 :
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 1)) (PreH4 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -770,7 +837,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 :
   “ (3 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 3) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= 1)) (PreH4 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH6 : (retval ≠ (0 : Int))) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= 1)) (PreH9 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH10 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH11 : (i < 3)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= 3)) (PreH14 : (((@Zlength (List Int)) (players)) = 3)) (PreH15 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH16 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH17 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -780,7 +848,8 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval_2)) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (i = (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= 1)) (PreH5 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH6 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH7 : (retval ≠ (0 : Int))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= 1)) (PreH10 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH11 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH12 : (i < 3)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= 3)) (PreH15 : (((@Zlength (List Int)) (players)) = 3)) (PreH16 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH17 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH18 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -790,7 +859,8 @@ forall (PreH1 : (i = (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : ((0
   “ (70 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 70) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (i ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= 1)) (PreH5 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH6 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH7 : (retval ≠ (0 : Int))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= 1)) (PreH10 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH11 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH12 : (i < 3)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= 3)) (PreH15 : (((@Zlength (List Int)) (players)) = 3)) (PreH16 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH17 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH18 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -800,7 +870,8 @@ forall (PreH1 : (i ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (i = 1)) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 : Int))) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= 1)) (PreH6 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH7 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH8 : (retval ≠ (0 : Int))) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval <= 1)) (PreH11 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH12 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= 3)) (PreH16 : (((@Zlength (List Int)) (players)) = 3)) (PreH17 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH18 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH19 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -810,7 +881,8 @@ forall (PreH1 : (i = 1)) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 :
   “ (77 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 77) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (i ≠ 1)) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 : Int))) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= 1)) (PreH6 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH7 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH8 : (retval ≠ (0 : Int))) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval <= 1)) (PreH11 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH12 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= 3)) (PreH16 : (((@Zlength (List Int)) (players)) = 3)) (PreH17 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH18 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH19 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -820,7 +892,8 @@ forall (PreH1 : (i ≠ 1)) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0
   “ (83 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 83) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i >= 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : (((@Zlength (List Int)) (players)) = 3)) (PreH5 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH6 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -829,7 +902,8 @@ forall (PreH1 : (i >= 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 :
   “ (63 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 63) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 1)) (PreH4 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -839,7 +913,8 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 1)) (PreH4 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -849,7 +924,8 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (0 : Int))) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= 1)) (PreH4 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH6 : (retval ≠ (0 : Int))) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= 1)) (PreH9 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH10 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH11 : (i < 3)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= 3)) (PreH14 : (((@Zlength (List Int)) (players)) = 3)) (PreH15 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH16 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH17 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -859,7 +935,8 @@ forall (PreH1 : (retval_2 = (0 : Int))) (PreH2 : ((0 : Int) <= retval_2)) (PreH3
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (0 : Int))) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= 1)) (PreH4 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH6 : (retval ≠ (0 : Int))) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= 1)) (PreH9 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH10 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH11 : (i < 3)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= 3)) (PreH14 : (((@Zlength (List Int)) (players)) = 3)) (PreH15 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH16 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH17 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -869,7 +946,8 @@ forall (PreH1 : (retval_2 = (0 : Int))) (PreH2 : ((0 : Int) <= retval_2)) (PreH3
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_entail_wit_1 : Prop :=
+noncomputable def solver_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) ,
 forall (PreH1 : (((@Zlength (List Int)) (players)) = 3)) (PreH2 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH3 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (i) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (i) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (((@Znth (List Int)) (i) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (j) (((@Znth (List (Option Int))) (i) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (j) (((@Znth (List Int)) (i) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (i) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (i) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
@@ -893,12 +971,14 @@ forall (PreH1 : (((@Zlength (List Int)) (players)) = 3)) (PreH2 : (Pre ((@Znth (
   &&  emp
 )
 
-noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) ,
 forall (PreH1 : (((@Zlength (List Int)) (players)) = 3)) (PreH2 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH3 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (i) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (i) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (((@Znth (List Int)) (i) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (j) (((@Znth (List (Option Int))) (i) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (j) (((@Znth (List Int)) (i) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (i) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (i) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) ,
   forall (k : Int), ((((0 : Int) <= k) ∧ (k < (0 : Int))) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))
 
-noncomputable def solver_entail_wit_2_1 : Prop :=
+noncomputable def solver_entail_wit_2_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 1)) (PreH4 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -912,7 +992,8 @@ forall (PreH1 : (retval = (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int))))))) ”
   &&  (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def solver_entail_wit_2_2 : Prop :=
+noncomputable def solver_entail_wit_2_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (0 : Int))) (PreH2 : ((0 : Int) <= retval_2)) (PreH3 : (retval_2 <= 1)) (PreH4 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH6 : (retval ≠ (0 : Int))) (PreH7 : ((0 : Int) <= retval)) (PreH8 : (retval <= 1)) (PreH9 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH10 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH11 : (i < 3)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= 3)) (PreH14 : (((@Zlength (List Int)) (players)) = 3)) (PreH15 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH16 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH17 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -926,7 +1007,8 @@ forall (PreH1 : (retval_2 = (0 : Int))) (PreH2 : ((0 : Int) <= retval_2)) (PreH3
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (i + 1))) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int))))))) ”
   &&  (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def solver_return_wit_1 : Prop :=
+noncomputable def solver_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i >= 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : (((@Zlength (List Int)) (players)) = 3)) (PreH5 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH6 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
@@ -948,7 +1030,8 @@ forall (PreH1 : (i >= 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 :
   &&  emp
 )
 
-noncomputable def solver_return_wit_2 : Prop :=
+noncomputable def solver_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (i = (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : ((0 : Int) <= retval_2)) (PreH4 : (retval_2 <= 1)) (PreH5 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH6 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH7 : (retval ≠ (0 : Int))) (PreH8 : ((0 : Int) <= retval)) (PreH9 : (retval <= 1)) (PreH10 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH11 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH12 : (i < 3)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= 3)) (PreH15 : (((@Zlength (List Int)) (players)) = 3)) (PreH16 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH17 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH18 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
@@ -970,7 +1053,8 @@ forall (PreH1 : (i = (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : ((0
   &&  emp
 )
 
-noncomputable def solver_return_wit_3 : Prop :=
+noncomputable def solver_return_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (i = 1)) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 : Int))) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= 1)) (PreH6 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH7 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH8 : (retval ≠ (0 : Int))) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval <= 1)) (PreH11 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH12 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= 3)) (PreH16 : (((@Zlength (List Int)) (players)) = 3)) (PreH17 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH18 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH19 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
@@ -992,7 +1076,8 @@ forall (PreH1 : (i = 1)) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 :
   &&  emp
 )
 
-noncomputable def solver_return_wit_4 : Prop :=
+noncomputable def solver_return_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (i ≠ 1)) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0 : Int))) (PreH4 : ((0 : Int) <= retval_2)) (PreH5 : (retval_2 <= 1)) (PreH6 : ((retval_2 ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int)))))) (PreH7 : ((retval_2 = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 2) 3)) (players) ((@List.nil Int))))))) (PreH8 : (retval ≠ (0 : Int))) (PreH9 : ((0 : Int) <= retval)) (PreH10 : (retval <= 1)) (PreH11 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH12 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH13 : (i < 3)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= 3)) (PreH16 : (((@Zlength (List Int)) (players)) = 3)) (PreH17 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH18 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH19 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH20 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
@@ -1014,7 +1099,8 @@ forall (PreH1 : (i ≠ 1)) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (retval_2 ≠ (0
   &&  emp
 )
 
-noncomputable def solver_partial_solve_wit_1_pure : Prop :=
+noncomputable def solver_partial_solve_wit_1_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : (((@Zlength (List Int)) (players)) = 3)) (PreH5 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH6 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
@@ -1040,7 +1126,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (i < 3)) (PreH
   “ forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int)))))) ”
 )
 
-noncomputable def solver_partial_solve_wit_1_pure_split_goal_1 : Prop :=
+noncomputable def solver_partial_solve_wit_1_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (i < 3)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= 3)) (PreH6 : (((@Zlength (List Int)) (players)) = 3)) (PreH7 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH8 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -1049,7 +1136,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (i < 3)) (PreH
 |--
   “ ((0 : Int) <= (Z.rem (i + 1) 3)) ”
 
-noncomputable def solver_partial_solve_wit_1_pure_split_goal_2 : Prop :=
+noncomputable def solver_partial_solve_wit_1_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (i < 3)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= 3)) (PreH6 : (((@Zlength (List Int)) (players)) = 3)) (PreH7 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH8 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -1058,7 +1146,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (i < 3)) (PreH
 |--
   “ ((Z.rem (i + 1) 3) < 3) ”
 
-noncomputable def solver_partial_solve_wit_1_pure_split_goal_3 : Prop :=
+noncomputable def solver_partial_solve_wit_1_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (i < 3)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= 3)) (PreH6 : (((@Zlength (List Int)) (players)) = 3)) (PreH7 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH8 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -1067,7 +1156,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (i < 3)) (PreH
 |--
   “ (i ≠ (Z.rem (i + 1) 3)) ”
 
-noncomputable def solver_partial_solve_wit_1_pure_split_goal_4 : Prop :=
+noncomputable def solver_partial_solve_wit_1_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (i < 3)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= 3)) (PreH6 : (((@Zlength (List Int)) (players)) = 3)) (PreH7 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH8 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   ((( &( "g" ) )) # Ptr |-> (g))
@@ -1076,7 +1166,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (i < 3)) (PreH
 |--
   “ forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int)))))) ”
 
-noncomputable def solver_partial_solve_wit_1_aux : Prop :=
+noncomputable def solver_partial_solve_wit_1_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) ,
 forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : (((@Zlength (List Int)) (players)) = 3)) (PreH5 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH6 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH7 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -1100,9 +1191,11 @@ forall (PreH1 : (i < 3)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= 3)) (PreH4 : 
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int))))))) ”
   &&  (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def solver_partial_solve_wit_1 : Prop := solver_partial_solve_wit_1_pure -> solver_partial_solve_wit_1_aux
+noncomputable def solver_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  solver_partial_solve_wit_1_pure (programVariables := programVariables) -> solver_partial_solve_wit_1_aux (programVariables := programVariables)
 
-noncomputable def solver_partial_solve_wit_2_pure : Prop :=
+noncomputable def solver_partial_solve_wit_2_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 1)) (PreH4 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
@@ -1128,7 +1221,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (retval ≠ (0
   “ forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int)))))) ”
 )
 
-noncomputable def solver_partial_solve_wit_2_pure_split_goal_1 : Prop :=
+noncomputable def solver_partial_solve_wit_2_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : ((0 : Int) <= retval)) (PreH5 : (retval <= 1)) (PreH6 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH7 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= 3)) (PreH11 : (((@Zlength (List Int)) (players)) = 3)) (PreH12 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH13 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH14 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -1137,7 +1231,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (retval ≠ (0
 |--
   “ ((0 : Int) <= (Z.rem (i + 2) 3)) ”
 
-noncomputable def solver_partial_solve_wit_2_pure_split_goal_2 : Prop :=
+noncomputable def solver_partial_solve_wit_2_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : ((0 : Int) <= retval)) (PreH5 : (retval <= 1)) (PreH6 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH7 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= 3)) (PreH11 : (((@Zlength (List Int)) (players)) = 3)) (PreH12 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH13 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH14 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -1146,7 +1241,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (retval ≠ (0
 |--
   “ ((Z.rem (i + 2) 3) < 3) ”
 
-noncomputable def solver_partial_solve_wit_2_pure_split_goal_3 : Prop :=
+noncomputable def solver_partial_solve_wit_2_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : ((0 : Int) <= retval)) (PreH5 : (retval <= 1)) (PreH6 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH7 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= 3)) (PreH11 : (((@Zlength (List Int)) (players)) = 3)) (PreH12 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH13 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH14 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -1155,7 +1251,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (retval ≠ (0
 |--
   “ (i ≠ (Z.rem (i + 2) 3)) ”
 
-noncomputable def solver_partial_solve_wit_2_pure_split_goal_4 : Prop :=
+noncomputable def solver_partial_solve_wit_2_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : ((0 : Int) <= retval)) (PreH5 : (retval <= 1)) (PreH6 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH7 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH8 : (i < 3)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= 3)) (PreH11 : (((@Zlength (List Int)) (players)) = 3)) (PreH12 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH13 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH14 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -1164,7 +1261,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (i >= INT_MIN)) (PreH3 : (retval ≠ (0
 |--
   “ forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((0 : Int) < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) ∧ (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16)) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int)))))) ”
 
-noncomputable def solver_partial_solve_wit_2_aux : Prop :=
+noncomputable def solver_partial_solve_wit_2_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (players : (List (List Int))) (game_mem : (List (List (Option Int)))) (g : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval <= 1)) (PreH4 : ((retval ≠ (0 : Int)) -> (Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int)))))) (PreH5 : ((retval = (0 : Int)) -> ¬((Beats ((@Znth (List Int)) (i) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (i + 1) 3)) (players) ((@List.nil Int))))))) (PreH6 : (i < 3)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= 3)) (PreH9 : (((@Zlength (List Int)) (players)) = 3)) (PreH10 : (Pre ((@Znth (List Int)) ((0 : Int)) (players) ((@List.nil Int))) ((@Znth (List Int)) (1) (players) ((@List.nil Int))) ((@Znth (List Int)) (2) (players) ((@List.nil Int))))) (PreH11 : (((@Zlength (List (Option Int))) (game_mem)) = 3)) (PreH12 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < 3)) -> ((((((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))) < 16) ∧ (((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int)))))) = 16)) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < ((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int))))))) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (((@Zlength Int) (((@Znth (List Int)) (row) (players) ((@List.nil Int)))))) (((@Znth (List (Option Int))) (row) (game_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int)))))))) ,
   (charArray2.mixed_full g 3 16 game_mem)
@@ -1193,65 +1291,66 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ((0 : Int) <= retval)) (PreH3 :
   “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ¬(((Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 1) 3)) (players) ((@List.nil Int)))) ∧ (Beats ((@Znth (List Int)) (k) (players) ((@List.nil Int))) ((@Znth (List Int)) ((Z.rem (k + 2) 3)) (players) ((@List.nil Int))))))) ”
   &&  (charArray2.mixed_full g 3 16 game_mem)
 
-noncomputable def solver_partial_solve_wit_2 : Prop := solver_partial_solve_wit_2_pure -> solver_partial_solve_wit_2_aux
+noncomputable def solver_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  solver_partial_solve_wit_2_pure (programVariables := programVariables) -> solver_partial_solve_wit_2_aux (programVariables := programVariables)
 
 
-structure VC_Correct : Type where
-  proof_of_beats_safety_wit_1 : beats_safety_wit_1
-  proof_of_beats_safety_wit_2 : beats_safety_wit_2
-  proof_of_beats_safety_wit_3 : beats_safety_wit_3
-  proof_of_beats_safety_wit_4 : beats_safety_wit_4
-  proof_of_beats_safety_wit_5 : beats_safety_wit_5
-  proof_of_beats_safety_wit_6 : beats_safety_wit_6
-  proof_of_beats_safety_wit_7 : beats_safety_wit_7
-  proof_of_beats_safety_wit_8 : beats_safety_wit_8
-  proof_of_beats_safety_wit_9 : beats_safety_wit_9
-  proof_of_beats_safety_wit_10 : beats_safety_wit_10
-  proof_of_beats_safety_wit_11 : beats_safety_wit_11
-  proof_of_beats_safety_wit_12 : beats_safety_wit_12
-  proof_of_beats_safety_wit_13 : beats_safety_wit_13
-  proof_of_beats_safety_wit_14 : beats_safety_wit_14
-  proof_of_beats_partial_solve_wit_1 : beats_partial_solve_wit_1
-  proof_of_beats_partial_solve_wit_2 : beats_partial_solve_wit_2
-  proof_of_solver_safety_wit_1 : solver_safety_wit_1
-  proof_of_solver_safety_wit_2 : solver_safety_wit_2
-  proof_of_solver_safety_wit_3 : solver_safety_wit_3
-  proof_of_solver_safety_wit_4 : solver_safety_wit_4
-  proof_of_solver_safety_wit_5 : solver_safety_wit_5
-  proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_8 : solver_safety_wit_8
-  proof_of_solver_safety_wit_9 : solver_safety_wit_9
-  proof_of_solver_safety_wit_10 : solver_safety_wit_10
-  proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
-  proof_of_solver_safety_wit_15 : solver_safety_wit_15
-  proof_of_solver_safety_wit_16 : solver_safety_wit_16
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
-  proof_of_solver_safety_wit_20 : solver_safety_wit_20
-  proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1
-  proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2
-  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
-  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
-  proof_of_beats_return_wit_1 : beats_return_wit_1
-  proof_of_beats_return_wit_2 : beats_return_wit_2
-  proof_of_beats_return_wit_3 : beats_return_wit_3
-  proof_of_beats_return_wit_4 : beats_return_wit_4
-  proof_of_beats_return_wit_5 : beats_return_wit_5
-  proof_of_beats_return_wit_6 : beats_return_wit_6
-  proof_of_beats_return_wit_7 : beats_return_wit_7
-  proof_of_beats_partial_solve_wit_1_pure : beats_partial_solve_wit_1_pure
-  proof_of_beats_partial_solve_wit_2_pure : beats_partial_solve_wit_2_pure
-  proof_of_solver_entail_wit_1 : solver_entail_wit_1
-  proof_of_solver_return_wit_1 : solver_return_wit_1
-  proof_of_solver_return_wit_2 : solver_return_wit_2
-  proof_of_solver_return_wit_3 : solver_return_wit_3
-  proof_of_solver_return_wit_4 : solver_return_wit_4
-  proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure
-  proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_beats_safety_wit_1 : beats_safety_wit_1 (programVariables := programVariables)
+  proof_of_beats_safety_wit_2 : beats_safety_wit_2 (programVariables := programVariables)
+  proof_of_beats_safety_wit_3 : beats_safety_wit_3 (programVariables := programVariables)
+  proof_of_beats_safety_wit_4 : beats_safety_wit_4 (programVariables := programVariables)
+  proof_of_beats_safety_wit_5 : beats_safety_wit_5 (programVariables := programVariables)
+  proof_of_beats_safety_wit_6 : beats_safety_wit_6 (programVariables := programVariables)
+  proof_of_beats_safety_wit_7 : beats_safety_wit_7 (programVariables := programVariables)
+  proof_of_beats_safety_wit_8 : beats_safety_wit_8 (programVariables := programVariables)
+  proof_of_beats_safety_wit_9 : beats_safety_wit_9 (programVariables := programVariables)
+  proof_of_beats_safety_wit_10 : beats_safety_wit_10 (programVariables := programVariables)
+  proof_of_beats_safety_wit_11 : beats_safety_wit_11 (programVariables := programVariables)
+  proof_of_beats_safety_wit_12 : beats_safety_wit_12 (programVariables := programVariables)
+  proof_of_beats_safety_wit_13 : beats_safety_wit_13 (programVariables := programVariables)
+  proof_of_beats_safety_wit_14 : beats_safety_wit_14 (programVariables := programVariables)
+  proof_of_beats_partial_solve_wit_1 : beats_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_beats_partial_solve_wit_2 : beats_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_solver_safety_wit_1 : solver_safety_wit_1 (programVariables := programVariables)
+  proof_of_solver_safety_wit_2 : solver_safety_wit_2 (programVariables := programVariables)
+  proof_of_solver_safety_wit_3 : solver_safety_wit_3 (programVariables := programVariables)
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4 (programVariables := programVariables)
+  proof_of_solver_safety_wit_5 : solver_safety_wit_5 (programVariables := programVariables)
+  proof_of_solver_safety_wit_6 : solver_safety_wit_6 (programVariables := programVariables)
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7 (programVariables := programVariables)
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8 (programVariables := programVariables)
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9 (programVariables := programVariables)
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10 (programVariables := programVariables)
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11 (programVariables := programVariables)
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12 (programVariables := programVariables)
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13 (programVariables := programVariables)
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14 (programVariables := programVariables)
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15 (programVariables := programVariables)
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16 (programVariables := programVariables)
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17 (programVariables := programVariables)
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18 (programVariables := programVariables)
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19 (programVariables := programVariables)
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20 (programVariables := programVariables)
+  proof_of_solver_entail_wit_2_1 : solver_entail_wit_2_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_2_2 : solver_entail_wit_2_2 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_beats_return_wit_1 : beats_return_wit_1 (programVariables := programVariables)
+  proof_of_beats_return_wit_2 : beats_return_wit_2 (programVariables := programVariables)
+  proof_of_beats_return_wit_3 : beats_return_wit_3 (programVariables := programVariables)
+  proof_of_beats_return_wit_4 : beats_return_wit_4 (programVariables := programVariables)
+  proof_of_beats_return_wit_5 : beats_return_wit_5 (programVariables := programVariables)
+  proof_of_beats_return_wit_6 : beats_return_wit_6 (programVariables := programVariables)
+  proof_of_beats_return_wit_7 : beats_return_wit_7 (programVariables := programVariables)
+  proof_of_beats_partial_solve_wit_1_pure : beats_partial_solve_wit_1_pure (programVariables := programVariables)
+  proof_of_beats_partial_solve_wit_2_pure : beats_partial_solve_wit_2_pure (programVariables := programVariables)
+  proof_of_solver_entail_wit_1 : solver_entail_wit_1 (programVariables := programVariables)
+  proof_of_solver_return_wit_1 : solver_return_wit_1 (programVariables := programVariables)
+  proof_of_solver_return_wit_2 : solver_return_wit_2 (programVariables := programVariables)
+  proof_of_solver_return_wit_3 : solver_return_wit_3 (programVariables := programVariables)
+  proof_of_solver_return_wit_4 : solver_return_wit_4 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_2_pure : solver_partial_solve_wit_2_pure (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_goal

@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.QCP_demos_tutorial Require Import swap_simple2_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_tutorial.swap_simple1_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := swap_simple2_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition swap_simple2_strategy0 :=
   forall (p : Z) (y : Z) (x : Z),
@@ -12,7 +20,7 @@ Definition swap_simple2_strategy0 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "b") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b"))) y))
     ) ** (
     ALL (v : Z),
       TT &&
@@ -20,7 +28,7 @@ Definition swap_simple2_strategy0 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "a") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a"))) v))
       ).
 
 Definition swap_simple2_strategy1 :=
@@ -32,7 +40,7 @@ Definition swap_simple2_strategy1 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "a") x))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a"))) x))
     ) ** (
     ALL (v : Z),
       TT &&
@@ -40,7 +48,7 @@ Definition swap_simple2_strategy1 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "b") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b"))) v))
       ).
 
 Definition swap_simple2_strategy2 :=
@@ -52,13 +60,13 @@ Definition swap_simple2_strategy2 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "b") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b"))) y))
     ) ** (
     TT &&
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "int_pair" ->ₛ "a")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a")))))
     ).
 
 Definition swap_simple2_strategy3 :=
@@ -70,13 +78,13 @@ Definition swap_simple2_strategy3 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "a") x))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a"))) x))
     ) ** (
     TT &&
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "int_pair" ->ₛ "b")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b")))))
     ).
 
 Module Type swap_simple2_Strategy_Correct.

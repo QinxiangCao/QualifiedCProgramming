@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_h_program solver_qcp_h_program solver_qcp_internal_h_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.minisat Require Export solver_qcp_support_lib.
 Import naive_C_Rules.
@@ -7,6 +8,14 @@ Local Open Scope list.
 Local Open Scope sac.
 
 (** ===== group: solver_lit_removable ===== *)
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
+
 Lemma removable_reason_scan_advance_level0__lit_removable :
   forall n M l minl base done stack tags tagged C v p i,
     removable_reason_scan_inv n M l minl base done stack tags tagged C v p i ->
@@ -931,18 +940,18 @@ Qed.
 Lemma solver_removable_scratch_refold_residual__lit_removable :
   forall s M rsn lvl trl tgs tagged_ptr tagged_cap stack wl,
     solver_shape M ->
-    (Veci.rep &(s # "solver_t" ->ₛ "stack") stack **
-     Veci.rep_at &(s # "solver_t" ->ₛ "tagged") tagged_ptr
+    (Veci.rep &(s # struct "solver_t" ->ₛ "stack") stack **
+     Veci.rep_at &(s # struct "solver_t" ->ₛ "tagged") tagged_ptr
        (ms_tagged M) tagged_cap **
      clause_db_rep (ms_prob M) **
      clause_db_rep (ms_learnt M) **
      CharArray.seg tgs 0 (ms_size M) (ms_tags M) **
      solver_removable_frame_at s M trl wl **
-     &(s # "solver_t" ->ₛ "tags") # Ptr |-> tgs **
+     &(s # struct "solver_t" ->ₛ "tags") # Ptr |-> tgs **
      solver_char_tail tgs (ms_size M) (ms_cap M) **
-     &(s # "solver_t" ->ₛ "size") # Int |-> ms_size M **
-     &(s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
-     &(s # "solver_t" ->ₛ "levels") # Ptr |-> lvl **
+     &(s # struct "solver_t" ->ₛ "size") # Int |-> ms_size M **
+     &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+     &(s # struct "solver_t" ->ₛ "levels") # Ptr |-> lvl **
      PtrArray.seg rsn 0 (ms_size M) (ms_reason_words M) **
      solver_ptr_tail rsn (ms_size M) (ms_cap M) **
      IntArray.seg lvl 0 (ms_size M) (mt_levels (ms_core M)) **
@@ -955,16 +964,16 @@ Proof. msat_removable_scratch_refold wl act asg opos. Qed.
 Lemma solver_removable_scratch_refold_return3__lit_removable :
   forall s M rsn lvl trl tgs tagged_ptr tagged_cap stack wl,
     solver_shape M ->
-    (Veci.rep &(s # "solver_t" ->ₛ "stack") stack **
-     Veci.rep_at &(s # "solver_t" ->ₛ "tagged") tagged_ptr
+    (Veci.rep &(s # struct "solver_t" ->ₛ "stack") stack **
+     Veci.rep_at &(s # struct "solver_t" ->ₛ "tagged") tagged_ptr
        (ms_tagged M) tagged_cap **
      CharArray.seg tgs 0 (ms_size M) (ms_tags M) **
      solver_removable_frame_at s M trl wl **
-     &(s # "solver_t" ->ₛ "tags") # Ptr |-> tgs **
+     &(s # struct "solver_t" ->ₛ "tags") # Ptr |-> tgs **
      solver_char_tail tgs (ms_size M) (ms_cap M) **
-     &(s # "solver_t" ->ₛ "size") # Int |-> ms_size M **
-     &(s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
-     &(s # "solver_t" ->ₛ "levels") # Ptr |-> lvl **
+     &(s # struct "solver_t" ->ₛ "size") # Int |-> ms_size M **
+     &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+     &(s # struct "solver_t" ->ₛ "levels") # Ptr |-> lvl **
      PtrArray.seg rsn 0 (ms_size M) (ms_reason_words M) **
      solver_ptr_tail rsn (ms_size M) (ms_cap M) **
      IntArray.seg lvl 0 (ms_size M) (mt_levels (ms_core M)) **
@@ -993,19 +1002,19 @@ Lemma solver_removable_scratch_refold_general__lit_removable :
     n = ms_size M ->
     solver_shape
       (msolver_scratch_update M tags tagged stack) ->
-    (Veci.rep &(s # "solver_t" ->ₛ "stack") stack **
+    (Veci.rep &(s # struct "solver_t" ->ₛ "stack") stack **
      CharArray.seg tgs 0 n tags **
      solver_removable_frame_at s M trl wl **
-     &(s # "solver_t" ->ₛ "size") # Int |-> n **
-     &(s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
-     &(s # "solver_t" ->ₛ "levels") # Ptr |-> lvl **
-     &(s # "solver_t" ->ₛ "tags") # Ptr |-> tgs **
+     &(s # struct "solver_t" ->ₛ "size") # Int |-> n **
+     &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+     &(s # struct "solver_t" ->ₛ "levels") # Ptr |-> lvl **
+     &(s # struct "solver_t" ->ₛ "tags") # Ptr |-> tgs **
      PtrArray.seg rsn 0 n (ms_reason_words M) **
      solver_ptr_tail rsn n (ms_cap M) **
      IntArray.seg lvl 0 n (mt_levels (ms_core M)) **
      solver_int_tail lvl n (ms_cap M) **
      solver_char_tail tgs n (ms_cap M) **
-     Veci.rep &(s # "solver_t" ->ₛ "tagged") tagged **
+     Veci.rep &(s # struct "solver_t" ->ₛ "tagged") tagged **
      clause_db_rep (ms_prob M) **
      clause_db_rep (ms_learnt M) **
      binary_scratch_rep (ms_binary M) (ms_binary_lits M) |--
@@ -4208,3 +4217,5 @@ Proof.
     * split; [exact Hscan_frontier|exact Hscan_sem].
 Qed.
 
+
+End WithCEnv.

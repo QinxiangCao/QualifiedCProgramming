@@ -14,7 +14,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_gard
 
 // #include <stdio.h>
 // #include <stdlib.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> Z -> Z -> Z -> Prop)
       (NoCompletion : Z -> Z -> Z -> Z -> Prop)
       (CompletesSquare : Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
@@ -22,7 +22,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_gard
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P027_459A_pashmak_and_garden_lib */
 
-/*@ Extern Coq (Z::abs : Z -> Z) */
+/*@ Extern (Z::abs : Z -> Z) */
 
 static int iabs(int x)
 /*@ Require

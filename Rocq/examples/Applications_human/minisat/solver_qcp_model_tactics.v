@@ -166,27 +166,27 @@ Tactic Notation "msat_removable_scratch_refold"
   unfold solver_rep_at;
   match goal with |- ?P |-- _ => change (P |-- “ solver_shape M ” &&
       (solver_scalars_rep s M ** solver_fp_rep s M **
-       (Vecp.rep &(s # "solver_t" ->ₛ "clauses")
+       (Vecp.rep &(s # struct "solver_t" ->ₛ "clauses")
           (map fst (ms_prob M)) **
-        Vecp.rep &(s # "solver_t" ->ₛ "learnts")
+        Vecp.rep &(s # struct "solver_t" ->ₛ "learnts")
           (map fst (ms_learnt M)) **
-        Veci.rep &(s # "solver_t" ->ₛ "tagged")
+        Veci.rep &(s # struct "solver_t" ->ₛ "tagged")
           (ms_tagged M) **
-        Veci.rep &(s # "solver_t" ->ₛ "stack") stack **
-        Veci.rep &(s # "solver_t" ->ₛ "order")
+        Veci.rep &(s # struct "solver_t" ->ₛ "stack") stack **
+        Veci.rep &(s # struct "solver_t" ->ₛ "order")
           (ms_order M) **
-        Veci.rep &(s # "solver_t" ->ₛ "trail_lim")
+        Veci.rep &(s # struct "solver_t" ->ₛ "trail_lim")
           (mt_lim (ms_core M)) **
-        Veci.rep &(s # "solver_t" ->ₛ "model")
+        Veci.rep &(s # struct "solver_t" ->ₛ "model")
           (ms_model M)) **
-       (&(s # "solver_t" ->ₛ "wlists") # Ptr |-> wl **
-        &(s # "solver_t" ->ₛ "activity") # Ptr |-> act **
-        &(s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
-        &(s # "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
-        &(s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
-        &(s # "solver_t" ->ₛ "trail") # Ptr |-> trl **
-        &(s # "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
-        &(s # "solver_t" ->ₛ "tags") # Ptr |-> tgs) **
+       (&(s # struct "solver_t" ->ₛ "wlists") # Ptr |-> wl **
+        &(s # struct "solver_t" ->ₛ "activity") # Ptr |-> act **
+        &(s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+        &(s # struct "solver_t" ->ₛ "orderpos") # Ptr |-> opos **
+        &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+        &(s # struct "solver_t" ->ₛ "trail") # Ptr |-> trl **
+        &(s # struct "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
+        &(s # struct "solver_t" ->ₛ "tags") # Ptr |-> tgs) **
        (DoubleArray.seg act 0 (ms_size M) (ms_activity M) **
         solver_double_tail act (ms_size M) (ms_cap M) **
         CharArray.seg asg 0 (ms_size M) (mt_assigns (ms_core M)) **
@@ -201,7 +201,7 @@ Tactic Notation "msat_removable_scratch_refold"
        wlists_rep wl (ms_size M) (ms_wm M) **
        clause_db_rep (ms_prob M) ** clause_db_rep (ms_learnt M) **
        binary_scratch_rep (ms_binary M) (ms_binary_lits M) **
-       stats_rep &(s # "solver_t" ->ₛ "stats") (ms_stats M) **
+       stats_rep &(s # struct "solver_t" ->ₛ "stats") (ms_stats M) **
        solver_levels_slice_at s M lvl)) end;
   unfold solver_scalars_rep, clause_new_scalars_frame,
     solver_levels_slice_at;
@@ -443,12 +443,12 @@ Tactic Notation "msat_propagate_scan_step_close" constr(a) constr(cc) constr(ii)
 Tactic Notation "msat_analyze_frame_bridge"
     ident(p) ident(wl) ident(asg) :=
   intros s M wl;
-  set (p := &( s # "solver_t" ->ₛ "stats"));
-  assert (Hmax : &( s # "solver_t" ->ₛ "stats" .ₛ "max_literals")
-                 = &( p # "stats_t" ->ₛ "max_literals"))
+  set (p := &( s # struct "solver_t" ->ₛ "stats"));
+  assert (Hmax : &( s # struct "solver_t" ->ₛ "stats" .ₛ "max_literals")
+                 = &( p # struct "stats_t" ->ₛ "max_literals"))
       by (unfold p; csimpl; reflexivity);
-  assert (Htot : &( s # "solver_t" ->ₛ "stats" .ₛ "tot_literals")
-                 = &( p # "stats_t" ->ₛ "tot_literals"))
+  assert (Htot : &( s # struct "solver_t" ->ₛ "stats" .ₛ "tot_literals")
+                 = &( p # struct "stats_t" ->ₛ "tot_literals"))
       by (unfold p; csimpl; reflexivity);
   rewrite Hmax, Htot;
   unfold p, solver_analyze_frame, solver_analyze_frame_cells, stats_analyze_frame, db_words,

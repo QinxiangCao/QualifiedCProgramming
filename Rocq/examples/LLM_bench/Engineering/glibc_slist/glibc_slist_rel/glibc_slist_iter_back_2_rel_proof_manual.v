@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import glibc_slist_iter_back_2_rel_c_program.
+#[local] Existing Instance glibc_slist_iter_back_2_rel_c_program.ProgramCEnv | 0.
 Require Import glibc_slist_iter_back_2_rel_goal.
 Require Import glibc_slist_iter_back_2_rel_proof_auto.
 Import naive_C_Rules.
@@ -79,10 +81,9 @@ Proof.
     split_pure_spatial.
     + simpl (sllseg x x (@nil Z)).
       repeat (split_pure_spatial || split_pures).
-      * cancel (&(x # "list" ->ₛ "next") # Ptr |-> y).
-        cancel (&(x # "list" ->ₛ "data") # Int |-> d).
-        cancel (sllseg y st l0).
+      * cancel (sllseg y st l0).
         cancel (sll st ldone).
+        simpl eval_addr_expr. repeat progress cancel.
       * dump_pre_spatial. reflexivity.
     + split_pure_and_solve.
       unfold glibc_slist_clean_iter_back_2_M_loop1 in PreH2 at 1.
@@ -146,7 +147,7 @@ Proof.
     split_pure_spatial.
     + sep_apply_left (sllseg_len1 node v y PreH4).
       sep_apply_left (sllseg_sllseg x node y lpre (v :: nil)).
-      cancel.
+      simpl eval_addr_expr. repeat progress cancel.
     + split_pure_and_solve.
       unfold glibc_slist_clean_iter_back_2_M_loop2 in PreH3 at 1.
       prog_nf in PreH3.
@@ -285,7 +286,9 @@ Proof.
     destruct ldone as [| done ldone0].
     - simpl sll. Intros z. subst; contradiction.
     - simpl sll. Intros z y0.
-      sep_apply (dup_store_int (&(st # "list" ->ₛ "data")) w done).
+      pose proof (dup_store_int (&(st # struct "list" ->ₛ "data")) w done) as Hdup.
+      simpl eval_addr_expr in Hdup |- *.
+      sep_apply_l_atomic Hdup.
       Intros. contradiction.
   }
   simpl (sllseg st st (@nil Z)). Intros.
@@ -300,11 +303,8 @@ Proof.
     split_pure_spatial.
     + cancel.
       repeat (split_pure_spatial || split_pures).
-      * cancel (&(x # "list" ->ₛ "data") # Int |-> v).
-        cancel (&(x # "list" ->ₛ "next") # Ptr |-> st).
-        cancel (sll st ldone).
-        cancel (&("node") # Ptr |-> x).
-        cancel (&("prev") # Ptr |-> 0).
+      * cancel (sll st ldone).
+        simpl eval_addr_expr. repeat progress cancel.
     + dump_pre_spatial. exact PreH5.
   - split_pure_and_solve.
     unfold glibc_slist_clean_iter_back_2_M_loop2 in PreH4 at 1.
@@ -362,7 +362,9 @@ Proof.
     destruct ldone as [| done ldone0].
     - simpl sll. Intros z. subst; contradiction.
     - simpl sll. Intros z y0.
-      sep_apply (dup_store_int (&(st # "list" ->ₛ "data")) w done).
+      pose proof (dup_store_int (&(st # struct "list" ->ₛ "data")) w done) as Hdup.
+      simpl eval_addr_expr in Hdup |- *.
+      sep_apply_l_atomic Hdup.
       Intros. contradiction.
   }
   simpl (sllseg st st (@nil Z)). Intros.
@@ -375,10 +377,8 @@ Proof.
     sep_apply store_ptr_undef_store_ptr.
     sep_apply store_ptr_undef_store_ptr.
     split_pure_spatial.
-    + cancel (&(node # "list" ->ₛ "data") # Int |-> v).
-      cancel (&(node # "list" ->ₛ "next") # Ptr |-> st).
-      cancel (sll st ldone).
-      reflexivity.
+    + cancel (sll st ldone).
+      simpl eval_addr_expr. repeat progress cancel.
     + dump_pre_spatial. exact PreH5.
   - split_pure_and_solve.
     + unfold glibc_slist_clean_iter_back_2_M_loop2 in PreH4 at 1.
@@ -471,7 +471,9 @@ Proof.
         contradiction.
       * simpl.
         Intros z y.
-        sep_apply (dup_store_int (&( st # "list" ->ₛ "data")) a b).
+        pose proof (dup_store_int (&( st # struct "list" ->ₛ "data")) a b) as Hdup.
+        simpl eval_addr_expr in Hdup |- *.
+        sep_apply_l_atomic Hdup.
         Intros. contradiction.
 Qed. 
 
@@ -485,7 +487,9 @@ Proof.
     destruct ldone as [| done ldone0].
     - simpl sll. Intros z. subst; contradiction.
     - simpl sll. Intros z y0.
-      sep_apply (dup_store_int (&(st # "list" ->ₛ "data")) w done).
+      pose proof (dup_store_int (&(st # struct "list" ->ₛ "data")) w done) as Hdup.
+      simpl eval_addr_expr in Hdup |- *.
+      sep_apply_l_atomic Hdup.
       Intros. contradiction.
   }
   simpl (sllseg st st (@nil Z)). Intros.

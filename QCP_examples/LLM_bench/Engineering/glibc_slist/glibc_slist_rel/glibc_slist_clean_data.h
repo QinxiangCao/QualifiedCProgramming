@@ -5,7 +5,7 @@ struct list {
 
 #include "safeexecE_def.h"
 
-/*@ Extern Coq (listrep : Z -> Assertion)
+/*@ Extern (listrep : Z -> Assertion)
                (lseg : Z -> Z -> Assertion)
                (sll : Z -> list Z -> Assertion)
                (sllseg : Z -> Z -> list Z -> Assertion)
@@ -15,6 +15,9 @@ struct list {
 
 /*@ Import Coq From SimpleC.EE.QCP_demos_LLM Require Import sll_lib */
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.sll_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_lib */
+/*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_free_rel_lib */
 /*@ Printing Lean Name sll := SimpleC.EE.QCP_demos_LLM.sll_lib.sll */
 /*@ Printing Lean Name sllseg := SimpleC.EE.QCP_demos_LLM.sll_lib.sllseg */
 /*@ Printing Lean Name sllbseg := SimpleC.EE.QCP_demos_LLM.sll_lib.sllbseg */
@@ -22,12 +25,15 @@ struct list {
 /*@ Import Coq Require Import glibc_slist_lib */
 /*@ include strategies "sll.strategies" */
 
-/*@ Extern Coq (maketuple: {A} {B} -> A -> B -> (A * B))
+/*@ Extern (maketuple: {A} {B} -> A -> B -> (A * B))
                (list_tail_M: list Z -> program unit (list Z * Z))
                (list_append_raw_M : list Z -> list Z -> program unit (list Z))
                (glibc_slist_clean_merge_M : list Z -> list Z -> program unit (list Z))
                (glibc_slist_clean_free_M : list Z -> program unit unit)
  */
+/*@ Printing Lean Name list_append_raw_M := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_lib.list_append_raw_M */
+/*@ Printing Lean Name list_tail_M := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_lib.list_tail_M */
+/*@ Printing Lean Name glibc_slist_clean_free_M := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_free_rel_lib.glibc_slist_clean_free_M */
 
 struct list *malloc_list_node(int data)
 /*@ With data0

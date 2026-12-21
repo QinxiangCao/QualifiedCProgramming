@@ -152,28 +152,28 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_2_split_goal_spatial : solver_entail_wit_4_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  fold (CharArray.mixedstoreA
-          (grid + i * (105 * sizeof (CHAR))) j (Some cell)).
-  sep_apply_l_atomic
-    (CharArray.mixed_missing_i_merge_to_mixed_full
-       (grid + i * (105 * sizeof (CHAR))) j 105
-       (Some cell) (Znth i grid_mem nil)).
-  - dump_pre_spatial. lia.
-  - rewrite <- PreH15.
+  pose proof (CharArray.mixed_missing_i_merge_to_mixed_full
+    (grid + i * (105 * sizeof (CHAR))) j 105
+    (Some cell) (Znth i grid_mem nil) ltac:(lia)) as Hmerge.
+  change ((grid + i * (105 * sizeof(CHAR)) + j * sizeof(CHAR)) # Char |-> cell **
+    CharArray.mixed_missing_i (grid + i * (105 * sizeof(CHAR))) j 0 105
+      (Znth i grid_mem nil) |--
+    CharArray.mixed_full (grid + i * (105 * sizeof(CHAR))) 105
+      (replace_Znth j (Some cell) (Znth i grid_mem nil))) in Hmerge.
+  sep_apply_l_atomic Hmerge.
+  rewrite <- PreH15.
     rewrite replace_Znth_Znth by lia.
     replace (grid + i * (105 * sizeof (CHAR)))
       with (CharArray2.row_addr grid 105 i) by
         (unfold CharArray2.row_addr; nia).
-    unfold CharArray.mixed_full, CharArray.mixedstoreA.
-    fold (CharArray2.ElemArray.mixed_full
-            (CharArray2.row_addr grid 105 i) 105
-            (Znth i grid_mem nil)).
     pose proof
       (CharArray2.mixed_missing_i_merge_to_mixed_full
          grid i r 105 grid_mem (Znth i grid_mem nil)
          ltac:(lia)) as Hmerge_outer.
-    unfold CharArray2.ElemArray.mixed_full,
-      CharArray2.ElemArray.mixedstoreA in Hmerge_outer.
+    change (CharArray.mixed_full (CharArray2.row_addr grid 105 i) 105
+      (Znth i grid_mem nil) ** CharArray2.mixed_missing_i grid i 0 r 105 grid_mem |--
+      CharArray2.mixed_full grid r 105
+        (replace_Znth i (Znth i grid_mem nil) grid_mem)) in Hmerge_outer.
     sep_apply_l_atomic Hmerge_outer.
     rewrite replace_Znth_Znth by lia.
     cancel.
@@ -399,14 +399,14 @@ Qed.
 Lemma proof_of_solver_which_implies_wit_1_split_goal_spatial : solver_which_implies_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic
-    (CharArray2.mixed_full_split_to_mixed_missing_i
-       grid i r 105 grid_mem ltac:(lia)).
-  unfold CharArray2.row_addr.
-  replace (grid + i * 105 * sizeof (CHAR)) with
-    (grid + i * (105 * sizeof (CHAR))) by ring.
-  unfold CharArray2.ElemArray.mixed_full, CharArray.mixed_full.
-  unfold CharArray2.ElemArray.mixedstoreA, CharArray.mixedstoreA.
+  pose proof (CharArray2.mixed_full_split_to_mixed_missing_i
+    grid i r 105 grid_mem ltac:(lia)) as Hsplit.
+  change (CharArray2.mixed_full grid r 105 grid_mem |--
+    CharArray.mixed_full (grid + i * 105 * sizeof(CHAR)) 105 (Znth i grid_mem nil) **
+    CharArray2.mixed_missing_i grid i 0 r 105 grid_mem) in Hsplit.
+  replace (grid + i * 105 * sizeof(CHAR)) with
+    (grid + i * (105 * sizeof(CHAR))) in Hsplit by ring.
+  sep_apply_l_atomic Hsplit.
   cancel.
 Qed.
 

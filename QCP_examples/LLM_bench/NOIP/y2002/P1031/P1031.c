@@ -1,6 +1,6 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.NOIP.y2002.P1031.p1031_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.NOIP.y2002.P1031.p1031_lib */
-/*@ Extern Coq
+/*@ Extern
     (MinimumCardMoves : list Z -> Z -> Prop)
     (prefix_imbalance_count : list Z -> Z -> Z -> Z)
     (sum : list Z -> Z)

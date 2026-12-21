@@ -99,7 +99,7 @@ static int cmpi(const void *A, const void *B)
     return *(const int *)A - *(const int *)B;
 }
 /* QCP_INSERT_BEGIN:P094_500F_new_year_shopping.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list (Z * Z * Z) -> list (Z * Z) -> list Z -> Prop)
       (ztriple_1 : Z * Z * Z -> Z)
       (ztriple_2 : Z * Z * Z -> Z)

@@ -2,6 +2,7 @@ From Stdlib Require Import ZArith Reals Psatz.
 From Corelib Require Import SpecFloat.
 
 From compcert.lib Require Import Integers.
+From AUXLib Require Export Defaults.
 From Flocq.Core Require Import Core.
 From Flocq.IEEE754 Require Import BinarySingleNaN Binary Bits.
 
@@ -11,6 +12,12 @@ Local Open Scope R_scope.
 Definition fp32 : Type := binary32.
 Definition fp64 : Type := binary64.
 Definition fp128 : Type := Binary.binary_float 113 16384.
+
+(* The constructor exists for every format; no architectural or source-record
+   assumptions are needed to inhabit a floating-point value type. *)
+#[global] Polymorphic Instance inhabited_binary_float@{u} (prec emax : Z)
+    : Inhabited@{u} (Binary.binary_float prec emax) :=
+  {| inhabitant := @Binary.B754_zero prec emax false |}.
 
 Definition fp32_nan_payload : positive := 1%positive.
 Lemma fp32_nan_payload_valid : Binary.nan_pl 24 fp32_nan_payload = true.

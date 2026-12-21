@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -186,12 +187,11 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_lit_removable_safety_wit_40 : solver_lit_removable_safety_wit_40.
-Proof.  LLM_pre_process ltac:(lia || int_auto).
-  unfold clause_hdr_word in PreH12.
-  apply _derivable1_andp_intros.
-  all: dump_pre_spatial.
-  all: destruct is_learnt_now; lia.
+Lemma proof_of_solver_lit_removable_safety_wit_36 : solver_lit_removable_safety_wit_36.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold clause_hdr_word in *.
+  destruct is_learnt_now; split_pures; dump_pre_spatial; lia.
 Qed.
 
 
@@ -632,4 +632,31 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists Mresolved phase Ccur words_resolved.
   msat_manual_entailer_with ltac:(first [assumption | lia]).
+Qed.
+
+Lemma proof_of_solver_lit_removable_safety_wit_30 : solver_lit_removable_safety_wit_30.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  change 31 with (Z.ones 5).
+  rewrite Z.land_ones by lia.
+  change (Z.ones 5) with 31.
+  change (2 ^ 5) with 32.
+  match goal with |- context [?x mod 32] =>
+    pose proof (Z.mod_pos_bound x 32 ltac:(lia)) as Hmask
+  end.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_lit_removable_safety_wit_38 : solver_lit_removable_safety_wit_38.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold clause_hdr_word in *.
+  destruct is_learnt_now; split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_lit_removable_safety_wit_40 : solver_lit_removable_safety_wit_40.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold clause_hdr_word in *.
+  destruct is_learnt_now; split_pures; dump_pre_spatial; lia.
 Qed.

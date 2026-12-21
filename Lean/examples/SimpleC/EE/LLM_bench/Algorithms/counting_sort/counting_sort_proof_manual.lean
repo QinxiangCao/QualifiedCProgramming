@@ -1,18 +1,18 @@
 import SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_goal
-import SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_proof_auto
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 8000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open counting_sort_goal counting_sort_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem nth_mem (l : List Int) (i : Int) (h : 0 ≤ i ∧ i < Zlength l) :
     Znth i l 0 ∈ l := by
@@ -383,6 +383,7 @@ theorem proof_of_sort_entail_wit_14_split_goal_1 : sort_entail_wit_14_split_goal
     exact PreH11
 
 theorem proof_of_sort_entail_wit_14_split_goal_spatial : sort_entail_wit_14_split_goal_spatial := by
+  letI : CEnv := counting_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold sort_entail_wit_14_split_goal_spatial
   intro input n_pre sorted_2 live bucket_starts i NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12 NewPreH13
   have PreH2 : ((0 : Int) <= n_pre) := NewPreH2
@@ -429,7 +430,14 @@ theorem proof_of_sort_safety_wit_13 : sort_safety_wit_13 := by
   have hb := PreH13 PreH1
   split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
 
+theorem proof_of_sort_safety_wit_21 : sort_safety_wit_21 := by
+  unfold sort_safety_wit_21
+  intro input a n positions bucket_ends output_mixed sorted i
+  intro _ _ hpos hbound _ _ _ _ hn _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
 theorem proof_of_sort_entail_wit_1 : sort_entail_wit_1 := by
+  letI : CEnv := counting_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold sort_entail_wit_1
   right
   intro input n_pre NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5
@@ -489,6 +497,7 @@ theorem proof_of_sort_entail_wit_2 : sort_entail_wit_2 := by
 
 
 theorem proof_of_sort_entail_wit_3 : sort_entail_wit_3 := by
+  letI : CEnv := counting_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold sort_entail_wit_3
   right
   intro input n_pre output_mixed_2 count_mixed value NewPreH1 NewPreH2 NewPreH3 NewPreH4 NewPreH5 NewPreH6 NewPreH7 NewPreH8 NewPreH9 NewPreH10 NewPreH11 NewPreH12
@@ -670,6 +679,7 @@ theorem proof_of_sort_entail_wit_11 : sort_entail_wit_11 := by
       | omega
 
 theorem proof_of_sort_entail_wit_12 : sort_entail_wit_12 := by
+  letI : CEnv := counting_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold sort_entail_wit_12
   right
   intro input n_pre positions bucket_ends output_mixed sorted_2 i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19

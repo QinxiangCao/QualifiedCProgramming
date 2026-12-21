@@ -385,11 +385,9 @@ Proof.
   lia.
 Qed.
 
-
 Lemma proof_of_solver_partial_solve_wit_1_pure : solver_partial_solve_wit_1_pure.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_partial_solve_wit_1_pure_split_goal_1.
   - Goal_apply proof_of_solver_partial_solve_wit_1_pure_split_goal_2.
-
 Qed.

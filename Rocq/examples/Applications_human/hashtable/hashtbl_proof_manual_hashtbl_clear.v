@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.hashtable.hashtbl_lib.
 Local Open Scope sac.
+#[local] Existing Instance hashtbl_c_program.ProgramCEnv.
 
 Lemma proof_of_hashtbl_clear_entail_wit_1 : hashtbl_clear_entail_wit_1.
 Proof.
@@ -77,18 +78,18 @@ Proof.
       (replace_Znth i 0 (replace_Znth i buck_i lh)) **
     (store_map store_name (KP.remove_keys m_rem ks_i) **
      (store_map store_uint m2 **
-      (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top **
+      (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top **
        (dll top 0 l **
-        (&(h # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks **
+        (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks **
          store_map_missing_first_i_Z store_sll b i))))) |--
     ((PtrArray.full h_bucks 211
         (replace_Znth i 0 (replace_Znth i buck_i lh)) **
       store_map store_name (KP.remove_keys m_rem ks_i)) **
      store_map_missing_first_i_Z store_sll b i) **
     (store_map store_uint m2 **
-     (&(h # "hashtbl" ->ₛ "top") # Ptr |-> top **
+     (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top **
       (dll top 0 l **
-       &(h # "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks)))).
+       &(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks)))).
   { normalize; sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto). }
   rewrite Hreframe.
   rewrite Hclear.

@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -19,6 +21,7 @@ local instance sll_dataStrategyProofSacContext : SacContext := { CRules := naive
 
 
 theorem sll_data_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy3 := by
+  letI : CEnv := sll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy3
   pre_process_default
   pureIntros
@@ -69,6 +72,7 @@ theorem sll_data_strategy15_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll
   · exact Or.inr ⟨h.1, trivial, h.2⟩
 
 theorem sll_data_strategy25_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy25 := by
+  letI : CEnv := sll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy25
   pre_process_default
   pureIntros
@@ -88,6 +92,7 @@ theorem sll_data_strategy23_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll
   all_goals (try first | exact fun _ h => h | exact fun _ h => ⟨by assumption, h⟩ | assumption | omega)
 
 theorem sll_data_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy6 := by
+  letI : CEnv := sll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy6
   pre_process_default
   pureIntros
@@ -97,6 +102,7 @@ theorem sll_data_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem sll_data_strategy10_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy10 := by
+  letI : CEnv := sll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy10
   pre_process_default
   pureIntros
@@ -107,6 +113,7 @@ theorem sll_data_strategy10_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem sll_data_strategy16_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy16 := by
+  letI : CEnv := sll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy16
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
@@ -120,6 +127,7 @@ theorem sll_data_strategy16_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll
   exact fun _ h => h
 
 theorem sll_data_strategy21_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy21 := by
+  letI : CEnv := sll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy21
   pre_process_default
   pureIntros
@@ -174,6 +182,7 @@ theorem sll_data_strategy17_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll
   exact fun _ h => ⟨_, Or.elim (by assumption : p≠0 ∨ 0≠p) id Ne.symm, by assumption, by assumption, h⟩
 
 theorem sll_data_strategy18_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy18 := by
+  letI : CEnv := sll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy18
   pre_process_default
   pureIntros
@@ -221,6 +230,7 @@ theorem sll_data_strategy7_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_
   all_goals (try first | exact fun _ h => h | exact fun _ h => ⟨by assumption, h⟩ | assumption | omega)
 
 theorem sll_data_strategy8_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy8 := by
+  letI : CEnv := sll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy8
   pre_process_default
   pureIntros
@@ -242,6 +252,7 @@ theorem sll_data_strategy9_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_
   exact fun _ h => ⟨_, Or.elim (by assumption : p≠0 ∨ 0≠p) id Ne.symm, by assumption, by assumption, h⟩
 
 theorem sll_data_strategy22_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy22 := by
+  letI : CEnv := sll_data_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_data_strategy_goal.sll_data_strategy22
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)

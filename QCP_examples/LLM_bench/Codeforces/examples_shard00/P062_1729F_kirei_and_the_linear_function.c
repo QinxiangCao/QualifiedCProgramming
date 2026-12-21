@@ -22,7 +22,7 @@ void free(void *ptr)
 */;
 
 /* QCP_INSERT_BEGIN:P062_1729F_kirei_and_the_linear_function.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> list (Z * Z * Z) -> list (Z * Z) -> Prop)
       (ztriple_1 : Z * Z * Z -> Z)
       (ztriple_2 : Z * Z * Z -> Z)
@@ -32,14 +32,14 @@ void free(void *ptr)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_lib */
 /* QCP_INSERT_END:P062_1729F_kirei_and_the_linear_function.support */
-/*@ Extern Coq
+/*@ Extern
       (DigitPrefixSums : list Z -> list Z -> Z -> Prop)
       (pos_init_stage : Z -> list (list (option Z)))
       (PositionsPrefix : list Z -> Z -> Z -> list (list Z) -> Prop)
       (QueryBestPrefix : list Z -> Z -> (Z * Z * Z) -> Z -> Z -> Z -> Prop)
       (QueryOutputPrefix : Z -> list Z -> list (Z * Z * Z) -> Z -> list Z -> list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (FlatPositionsPrefix : list Z -> Z -> Z -> list Z -> Prop)
 */
 static void

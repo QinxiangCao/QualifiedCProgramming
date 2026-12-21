@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_goal.VC_Correct (programVariables := programVariables) where
   proof_of_solver_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_1
   proof_of_solver_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_2
   proof_of_solver_safety_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_3
@@ -58,10 +60,10 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B
   proof_of_solver_safety_wit_49 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_49
   proof_of_solver_safety_wit_50 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_50
   proof_of_solver_safety_wit_51 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_safety_wit_51
-  proof_of_solver_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_manual.proof_of_solver_entail_wit_1
+  proof_of_solver_entail_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_entail_wit_1
   proof_of_solver_entail_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_entail_wit_2
   proof_of_solver_entail_wit_5_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_entail_wit_5_2
-  proof_of_solver_entail_wit_7_5 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_manual.proof_of_solver_entail_wit_7_5
+  proof_of_solver_entail_wit_7_5 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_entail_wit_7_5
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P004_2008B_square_or_not_proof_auto.proof_of_solver_partial_solve_wit_3

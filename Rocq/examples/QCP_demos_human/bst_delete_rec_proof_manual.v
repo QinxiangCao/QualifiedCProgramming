@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human Require Import bst_delete_rec_c_program.
+#[local] Existing Instance bst_delete_rec_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human Require Import bst_delete_rec_goal.
 From SimpleC.EE.QCP_demos_human Require Import bst_delete_rec_proof_auto.
 Import naive_C_Rules.
@@ -11,12 +13,19 @@ Proof.
   LLM_pre_process ltac:(int_auto).
   Exists (pt_2 ++ (RH t_key t_value l0 :: nil)) tr_ret_left retval_value retval_key retval_right retval_left.
   repeat (split_pure_spatial || split_pures).
-  - cancel (&(retval # "tree" ->ₛ "value") # Int |-> retval_value).
-    cancel (&(retval # "tree" ->ₛ "key") # Int |-> retval_key).
-    cancel (&(retval # "tree" ->ₛ "right") # Ptr |-> retval_right).
-    cancel (&(retval # "tree" ->ₛ "left") # Ptr |-> retval_left).
+  - cancel (&(retval # struct "tree" ->ₛ "value") # Int |-> retval_value).
+    cancel (&(retval # struct "tree" ->ₛ "key") # Int |-> retval_key).
+    cancel (&(retval # struct "tree" ->ₛ "right") # Ptr |-> retval_right).
+    cancel (&(retval # struct "tree" ->ₛ "left") # Ptr |-> retval_left).
     cancel (store_tree retval_left tr_ret_left).
-    sep_apply_l_atomic (store_pt_RH t_right t t_left t_key t_value l0).
+    pose proof (store_pt_RH t_right t t_left t_key t_value l0) as Hlayout1.
+  repeat first [
+    rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+    sep_apply_l_atomic Hlayout1.
     + dump_pre_spatial. exact PreH10.
     + dump_pre_spatial. split; [exact PreH7 | exact PreH8].
     + sep_apply_l_atomic (store_pt_app retval t_right t pt_2 (RH t_key t_value l0 :: nil)).
@@ -39,10 +48,10 @@ Proof.
   repeat (split_pure_spatial || split_pures).
   - simpl store_pt.
     split_pure_spatial.
-    + cancel (&(t # "tree" ->ₛ "value") # Int |-> t_value).
-      cancel (&(t # "tree" ->ₛ "key") # Int |-> t_key).
-      cancel (&(t # "tree" ->ₛ "right") # Ptr |-> t_right).
-      cancel (&(t # "tree" ->ₛ "left") # Ptr |-> t_left).
+    + cancel (&(t # struct "tree" ->ₛ "value") # Int |-> t_value).
+      cancel (&(t # struct "tree" ->ₛ "key") # Int |-> t_key).
+      cancel (&(t # struct "tree" ->ₛ "right") # Ptr |-> t_right).
+      cancel (&(t # struct "tree" ->ₛ "left") # Ptr |-> t_left).
       cancel.
     + dump_pre_spatial. reflexivity.
   - dump_pre_spatial. exact PreH5.
@@ -55,11 +64,18 @@ Qed.
 Lemma proof_of_get_pre_which_implies_wit_1 : get_pre_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic (store_tree_not_zero t tr PreH1).
+  pose proof (store_tree_not_zero t tr PreH1) as Hlayout2.
+  repeat first [
+    rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_l_atomic Hlayout2.
   Intros l0 k v r0 pl pr.
   Exists l0 r0 k v pl pr.
   split_pure_spatial.
-  - cbn [poly_store poly_undef_store]. sepcon_right_assoc. cancel.
+  - cbn [poly_store poly_undef_store]. cancel (store_tree pl l0). cancel.
   - split_pures; dump_pre_spatial; tauto.
 Qed.
 
@@ -75,7 +91,7 @@ Proof.
   Exists b_v.
   simpl.
   split_pure_spatial.
-  - cbn [poly_store poly_undef_store]. sepcon_right_assoc. cancel.
+  - cbn [poly_store poly_undef_store]. cancel (b # Ptr |-> b_v).
   - split_pures; dump_pre_spatial; auto.
 Qed.
 
@@ -84,10 +100,19 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst tr.
   cbn [tree_delete].
-  destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try (unfold Key.lt, Key.eq in *; lia).
-  sep_apply_r_atomic (store_tree_make_tree b_v p_key p_value b_v_2 p_right
-    (tree_delete x l0) r0 ltac:(lia) ltac:(lia)).
-  repeat progress cancel.
+  destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try Key.order.
+  pose proof (store_tree_make_tree b_v p_key p_value b_v_2 p_right
+    (tree_delete x l0) r0 ltac:(int_auto) ltac:(int_auto)) as Hfold1.
+  repeat first [
+    rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_r_atomic Hfold1.
+  repeat match goal with
+  | |- context [ ?P ** ?Q ] => first [progress cancel P | progress cancel Q]
+  end; cancel.
 Qed.
 
 Lemma proof_of_delete_return_wit_2 : delete_return_wit_2.
@@ -101,10 +126,19 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   subst tr.
   cbn [tree_delete].
-  destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try (unfold Key.lt, Key.eq in *; lia).
-  sep_apply_r_atomic (store_tree_make_tree b_v p_key p_value p_left b_v_2
-    l0 (tree_delete x r0) ltac:(lia) ltac:(lia)).
-  repeat progress cancel.
+  destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try Key.order.
+  pose proof (store_tree_make_tree b_v p_key p_value p_left b_v_2
+    l0 (tree_delete x r0) ltac:(int_auto) ltac:(int_auto)) as Hfold2.
+  repeat first [
+    rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_r_atomic Hfold2.
+  repeat match goal with
+  | |- context [ ?P ** ?Q ] => first [progress cancel P | progress cancel Q]
+  end; cancel.
 Qed.
 
 Lemma proof_of_delete_return_wit_3 : delete_return_wit_3.
@@ -121,7 +155,7 @@ Proof.
   dump_pre_spatial.
   rewrite PreH6, Hl.
   simpl.
-  destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try lia.
+  destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try Key.order.
   reflexivity.
 Qed.
 
@@ -143,11 +177,18 @@ Qed.
 Lemma proof_of_delete_return_wit_5_split_goal_spatial : delete_return_wit_5_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(int_auto).
-  assert (Hx : x = p_key) by lia.
+  assert (Hx : x = p_key) by Key.order.
   assert (Hdel : tree_delete x (make_tree l0 p_key p_value r0) = tree_pre_merge l0 r0).
-  { simpl. destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try lia; reflexivity. }
+  { simpl. destruct (Key.dec x p_key) as [[Hlt | Hgt] | Heq]; try Key.order; reflexivity. }
   rewrite PreH14, Hdel, PreH5.
-  sep_apply_l_atomic (store_tree_make_tree retval retval_key retval_value retval_left p_right tr_ret_left r0).
+  pose proof (store_tree_make_tree retval retval_key retval_value retval_left p_right tr_ret_left r0) as Hlayout3.
+  repeat first [
+    rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_l_atomic Hlayout3.
   - dump_pre_spatial. exact PreH4.
   - dump_pre_spatial. split; [exact PreH7 | exact PreH8].
   - sep_apply_l_atomic (store_combine p_left retval pt_2 (make_tree tr_ret_left retval_key retval_value r0)).
@@ -163,11 +204,18 @@ Qed.
 Lemma proof_of_delete_which_implies_wit_1 : delete_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply_l_atomic (store_tree_not_zero p tr PreH1).
+  pose proof (store_tree_not_zero p tr PreH1) as Hlayout4.
+  repeat first [
+    rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_l_atomic Hlayout4.
   Intros l0 k v r0 pl pr.
   Exists l0 r0 k v pl pr.
   split_pure_spatial.
-  - cbn [poly_store poly_undef_store]. sepcon_right_assoc. cancel.
+  - cbn [poly_store poly_undef_store]. cancel (store_tree pl l0). cancel.
   - split_pures; dump_pre_spatial; tauto.
 Qed.
 

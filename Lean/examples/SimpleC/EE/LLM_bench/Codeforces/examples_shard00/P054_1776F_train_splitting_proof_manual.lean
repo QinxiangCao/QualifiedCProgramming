@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_safety_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -81,6 +84,7 @@ theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
@@ -183,6 +187,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨repeat_Z (0:Int) n,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -279,6 +284,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨increment_two degrees (Znth i u_data 0) (Znth i v_data 0),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -377,6 +383,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨degrees,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -474,6 +481,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨degrees,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -559,6 +567,7 @@ theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -640,6 +649,7 @@ theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) ,
 forall (__default : (Int × Int)),
@@ -751,6 +761,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨degrees,([]:List Int),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -866,6 +877,7 @@ theorem proof_of_solver_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,labels++[1],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -981,6 +993,7 @@ theorem proof_of_solver_entail_wit_7_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,labels++[1],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -1097,6 +1110,7 @@ theorem proof_of_solver_entail_wit_7_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,labels++[2],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (deg : Int) (pivot : Int) ,
 forall (__default : (Int × Int)),
@@ -1208,6 +1222,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨degrees,([]:List Int),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
@@ -1322,6 +1337,7 @@ theorem proof_of_solver_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,labels++[2],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
@@ -1436,6 +1452,7 @@ theorem proof_of_solver_entail_wit_9_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,labels++[1],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
@@ -1550,6 +1567,7 @@ theorem proof_of_solver_entail_wit_9_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,labels++[1],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
@@ -1664,6 +1682,7 @@ theorem proof_of_solver_entail_wit_9_4 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,labels++[2],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
@@ -1778,6 +1797,7 @@ theorem proof_of_solver_entail_wit_9_5 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,labels++[3],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_9_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
@@ -1892,6 +1912,7 @@ theorem proof_of_solver_entail_wit_9_6 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨degrees,labels++[3],hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -1989,6 +2010,7 @@ theorem proof_of_solver_entail_wit_10_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨degrees,labels,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),
@@ -2082,6 +2104,7 @@ theorem proof_of_solver_entail_wit_10_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨degrees,labels,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hsp heap hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P054_1776F_train_splitting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (e : (List (Int × Int))) (u_data : (List Int)) (v_data : (List Int)) (n : Int) (m : Int) (u : Int) (v : Int) (colors : Int) (degrees : (List Int)) (labels : (List Int)) (deg : Int) (kinds : Int) (pivot : Int) (i : Int) (first : Int) ,
 forall (__default : (Int × Int)),

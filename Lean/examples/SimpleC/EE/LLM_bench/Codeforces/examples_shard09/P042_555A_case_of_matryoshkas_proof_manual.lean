@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P042_555A_case_of_matryoshkas_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P042_555A_case_of_matryoshkas_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -21,6 +23,7 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P042_555A_case_of_matryoshkas_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 100000)) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < k)) -> ((1 <= (Znth i (ChainLengths (chains)) (0 : Int))) ∧ ((Znth i (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH6 : (Pre n chains)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i (List.flatten (chains)) (0 : Int))) ∧ ((Znth i (List.flatten (chains)) (0 : Int)) <= n)))) (PreH8 : (k = ((@Zlength (List Int)) (chains)))) (PreH9 : (p = (usable_prefix (chains)))) ,
@@ -99,6 +102,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P042_555A_case_of_matryoshkas_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
 forall (PreH1 : (i < k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,
@@ -175,6 +179,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hh⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P042_555A_case_of_matryoshkas_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (chains : (List (List Int))) (n : Int) (m : Int) (k : Int) (p : Int) (i : Int) (ops : Int) ,
 forall (PreH1 : (i >= k)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (Pre n chains)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j (List.flatten (chains)) (0 : Int))) ∧ ((Znth j (List.flatten (chains)) (0 : Int)) <= n)))) (PreH6 : (k = ((@Zlength (List Int)) (chains)))) (PreH7 : (p = (usable_prefix (chains)))) (PreH8 : (1 <= k)) (PreH9 : (k <= n)) (PreH10 : (1 <= p)) (PreH11 : (p <= n)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < k)) -> ((1 <= (Znth j (ChainLengths (chains)) (0 : Int))) ∧ ((Znth j (ChainLengths (chains)) (0 : Int)) <= n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= k)) (PreH15 : ((0 : Int) <= ops)) (PreH16 : (ops <= n)) (PreH17 : (ops = (PrefixExtractionCost (chains) (i)))) ,

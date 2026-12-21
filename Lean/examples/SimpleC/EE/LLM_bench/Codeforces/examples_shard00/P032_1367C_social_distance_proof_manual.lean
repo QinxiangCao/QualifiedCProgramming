@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -22,6 +24,7 @@ private theorem read_char (xs : List Int) (i : Int) (hi:0≤i ∧ i<Zlength xs) 
   exact h.trans (Znth_indep xs i 0 48 hi)
 
 private noncomputable def canonical_solver_safety_wit_17 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (next_values : (List Int)) (i : Int) (answer : Int) (last : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : ((i - last) > k)) (PreH2 : ((Znth i (seats ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (seats)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH9 : (Pre k seats)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= answer)) (PreH13 : (answer <= i)) (PreH14 : (((-k) - 1) <= last)) (PreH15 : (last < i)) (PreH16 : ((0 : Int) <= nearest)) (PreH17 : (nearest <= (n + k))) (PreH18 : (RightNearest seats k (0 : Int) nearest)) (PreH19 : (PrefixPlacementState seats k i last answer)) (PreH20 : (RightNearestSuffix seats k (0 : Int) next_values)) ,
@@ -69,6 +72,7 @@ theorem proof_of_solver_safety_wit_17 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact h
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (seats)))) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (seats)))) (PreH5 : (((@Zlength Int) (seats)) <= 200000)) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (seats)))) -> (((Znth i seats (0 : Int)) = 48) ∨ ((Znth i seats (0 : Int)) = 49)))) (PreH7 : (Pre k seats)) ,
@@ -131,6 +135,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_2_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (suffix : (List Int)) (answer : Int) (last : Int) (i : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : ((Znth i (seats ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH2 : (i >= (0 : Int))) (PreH3 : (n = ((@Zlength Int) (seats)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH8 : (Pre k seats)) (PreH9 : (answer = (0 : Int))) (PreH10 : (last = ((-k) - 1))) (PreH11 : ((-1) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= nearest)) (PreH14 : (nearest <= (n + k))) (PreH15 : (RightNearest seats k (i + 1) nearest)) (PreH16 : (RightNearestSuffix seats k (i + 1) suffix)) ,
@@ -196,6 +201,7 @@ theorem proof_of_solver_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_2_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (suffix : (List Int)) (answer : Int) (last : Int) (i : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : ((Znth i (seats ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH2 : (i >= (0 : Int))) (PreH3 : (n = ((@Zlength Int) (seats)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH8 : (Pre k seats)) (PreH9 : (answer = (0 : Int))) (PreH10 : (last = ((-k) - 1))) (PreH11 : ((-1) <= i)) (PreH12 : (i < n)) (PreH13 : ((i + 1) <= nearest)) (PreH14 : (nearest <= (n + k))) (PreH15 : (RightNearest seats k (i + 1) nearest)) (PreH16 : (RightNearestSuffix seats k (i + 1) suffix)) ,
@@ -261,6 +267,7 @@ theorem proof_of_solver_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (suffix : (List Int)) (answer : Int) (last : Int) (i : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : (i < (0 : Int))) (PreH2 : (n = ((@Zlength Int) (seats)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH7 : (Pre k seats)) (PreH8 : (answer = (0 : Int))) (PreH9 : (last = ((-k) - 1))) (PreH10 : ((-1) <= i)) (PreH11 : (i < n)) (PreH12 : ((i + 1) <= nearest)) (PreH13 : (nearest <= (n + k))) (PreH14 : (RightNearest seats k (i + 1) nearest)) (PreH15 : (RightNearestSuffix seats k (i + 1) suffix)) ,
@@ -318,6 +325,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (next_values : (List Int)) (answer : Int) (last : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (seats)))) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH6 : (Pre k seats)) (PreH7 : (answer = (0 : Int))) (PreH8 : (last = ((-k) - 1))) (PreH9 : ((0 : Int) <= nearest)) (PreH10 : (nearest <= (n + k))) (PreH11 : (RightNearest seats k (0 : Int) nearest)) (PreH12 : (RightNearestSuffix seats k (0 : Int) next_values)) ,
@@ -362,6 +370,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨initial seats k H6,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (next_values : (List Int)) (i : Int) (answer : Int) (last : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : (((Znth i next_values (0 : Int)) - i) > k)) (PreH2 : ((i - last) > k)) (PreH3 : ((Znth i (seats ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (seats)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH10 : (Pre k seats)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= i)) (PreH15 : (((-k) - 1) <= last)) (PreH16 : (last < i)) (PreH17 : ((0 : Int) <= nearest)) (PreH18 : (nearest <= (n + k))) (PreH19 : (RightNearest seats k (0 : Int) nearest)) (PreH20 : (PrefixPlacementState seats k i last answer)) (PreH21 : (RightNearestSuffix seats k (0 : Int) next_values)) ,
@@ -411,6 +420,7 @@ theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨add seats next_values k i last answer H10 hi hzero H20 H2 H21 H1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (next_values : (List Int)) (i : Int) (answer : Int) (last : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : ((i - last) <= k)) (PreH2 : ((Znth i (seats ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (seats)))) (PreH5 : (1 <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH9 : (Pre k seats)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= answer)) (PreH13 : (answer <= i)) (PreH14 : (((-k) - 1) <= last)) (PreH15 : (last < i)) (PreH16 : ((0 : Int) <= nearest)) (PreH17 : (nearest <= (n + k))) (PreH18 : (RightNearest seats k (0 : Int) nearest)) (PreH19 : (PrefixPlacementState seats k i last answer)) (PreH20 : (RightNearestSuffix seats k (0 : Int) next_values)) ,
@@ -460,6 +470,7 @@ theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨skip_left seats k i last answer H9 hi hzero H19 H1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (next_values : (List Int)) (i : Int) (answer : Int) (last : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : (((Znth i next_values (0 : Int)) - i) <= k)) (PreH2 : ((i - last) > k)) (PreH3 : ((Znth i (seats ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : (i < n)) (PreH5 : (n = ((@Zlength Int) (seats)))) (PreH6 : (1 <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH10 : (Pre k seats)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= i)) (PreH15 : (((-k) - 1) <= last)) (PreH16 : (last < i)) (PreH17 : ((0 : Int) <= nearest)) (PreH18 : (nearest <= (n + k))) (PreH19 : (RightNearest seats k (0 : Int) nearest)) (PreH20 : (PrefixPlacementState seats k i last answer)) (PreH21 : (RightNearestSuffix seats k (0 : Int) next_values)) ,
@@ -509,6 +520,7 @@ theorem proof_of_solver_entail_wit_5_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨skip_right seats next_values k i last answer H10 hi hzero H20 H21 H1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (next_values : (List Int)) (i : Int) (answer : Int) (last : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : ((Znth i (seats ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (seats)))) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH8 : (Pre k seats)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= answer)) (PreH12 : (answer <= i)) (PreH13 : (((-k) - 1) <= last)) (PreH14 : (last < i)) (PreH15 : ((0 : Int) <= nearest)) (PreH16 : (nearest <= (n + k))) (PreH17 : (RightNearest seats k (0 : Int) nearest)) (PreH18 : (PrefixPlacementState seats k i last answer)) (PreH19 : (RightNearestSuffix seats k (0 : Int) next_values)) ,
@@ -555,6 +567,7 @@ theorem proof_of_solver_entail_wit_5_4 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨occupied_step seats k i last answer hi ho H18,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (seats : (List Int)) (s : Int) (n : Int) (k : Int) (next_values : (List Int)) (i : Int) (answer : Int) (last : Int) (nearest : Int) (next : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (seats)))) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j seats (0 : Int)) = 48) ∨ ((Znth j seats (0 : Int)) = 49)))) (PreH7 : (Pre k seats)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= answer)) (PreH11 : (answer <= i)) (PreH12 : (((-k) - 1) <= last)) (PreH13 : (last < i)) (PreH14 : ((0 : Int) <= nearest)) (PreH15 : (nearest <= (n + k))) (PreH16 : (RightNearest seats k (0 : Int) nearest)) (PreH17 : (PrefixPlacementState seats k i last answer)) (PreH18 : (RightNearestSuffix seats k (0 : Int) next_values)) ,

@@ -4,157 +4,163 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.stdlib.glibc.horspool_dynamic_RL_proof_auto
 
-theorem proof_of_hp_hash2_safety_wit_1 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_dynamic_RL_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_hp_hash2_safety_wit_1 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_hp_hash2_safety_wit_2 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_2 := by
+theorem proof_of_hp_hash2_safety_wit_2 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_hp_hash2_safety_wit_3 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_3 := by
+theorem proof_of_hp_hash2_safety_wit_3 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_hp_hash2_safety_wit_4 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_4 := by
+theorem proof_of_hp_hash2_safety_wit_4 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_hp_hash2_safety_wit_5 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_5 := by
+theorem proof_of_hp_hash2_safety_wit_5 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_hp_hash2_safety_wit_6 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_6 := by
+theorem proof_of_hp_hash2_safety_wit_6 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_hp_hash2_safety_wit_7 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_7 := by
+theorem proof_of_hp_hash2_safety_wit_7 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_safety_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_hp_hash2_partial_solve_wit_1 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_partial_solve_wit_1 := by
+theorem proof_of_hp_hash2_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_hp_hash2_partial_solve_wit_2 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_partial_solve_wit_2 := by
+theorem proof_of_hp_hash2_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.hp_hash2_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_1 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_1 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_1 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_2 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_2 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_2 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_3 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_3 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_3 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_4 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_4 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_4 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_5 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_5 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_5 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_6 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_6 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_6 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_7 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_7 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_7 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_8 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_8 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_8 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_9 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_9 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_9 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_9 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_10 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_10 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_10 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_10 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_11 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_11 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_11 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_11 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_12 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_12 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_12 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_12 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_13 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_13 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_13 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_13 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_14 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_14 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_14 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_14 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_15 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_15 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_15 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_15 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_16 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_16 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_16 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_16 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_17 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_17 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_17 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_17 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_18 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_18 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_18 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_18 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_19 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_19 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_19 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_19 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_20 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_20 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_20 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_20 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_21 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_21 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_21 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_21 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_22 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_22 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_22 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_22 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_23 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_23 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_23 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_23 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_24 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_24 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_24 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_24 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_25 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_25 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_25 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_25 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_26 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_26 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_26 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_26 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_safety_wit_27 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_27 := by
+theorem proof_of_horspool_memmem_refinement_safety_wit_27 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_safety_wit_27 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_entail_wit_1 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_entail_wit_1 := by
+theorem proof_of_horspool_memmem_refinement_entail_wit_1 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_entail_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_entail_wit_11_2 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_entail_wit_11_2 := by
+theorem proof_of_horspool_memmem_refinement_entail_wit_11_2 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_entail_wit_11_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_1 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_1 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_2 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_2 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_3 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_3 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_4 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_4 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_4 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_5 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_5 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_5 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_6 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_6 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_6 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_7 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_7 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_7 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_8 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_8 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_8 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_9 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_9 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_9 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_9 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_10 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_10 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_10 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_10 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_11 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_11 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_11 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_11 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_12 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_12 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_12 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_12 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_horspool_memmem_refinement_partial_solve_wit_13 : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_13 := by
+theorem proof_of_horspool_memmem_refinement_partial_solve_wit_13 [programVariables : CEnv] : SimpleC.stdlib.glibc.horspool_dynamic_RL_goal.horspool_memmem_refinement_partial_solve_wit_13 (programVariables := programVariables) := by
   sorry
 
 

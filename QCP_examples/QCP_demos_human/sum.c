@@ -1,4 +1,4 @@
-/*@ Extern Coq (sum : list Z -> Z)
+/*@ Extern (sum : list Z -> Z)
                (zeros: Z -> list Z)
 */
 /*@ Import Isabelle imports AUXLib.ListLib */

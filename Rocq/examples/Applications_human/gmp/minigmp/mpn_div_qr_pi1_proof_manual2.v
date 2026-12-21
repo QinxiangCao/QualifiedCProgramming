@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance mpn_div_qr_pi1_c_program.ProgramCEnv.
 
 Lemma proof_of_mpn_div_qr_pi1_entail_wit_9_1 : mpn_div_qr_pi1_entail_wit_9_1.
 Proof.
@@ -21,7 +22,7 @@ Proof.
       sep_apply_l_atomic (UIntArray.seg_single qp0 i 4294967295).
       sep_apply_l_atomic (UIntArray.seg_merge_to_seg qp0 i (i + 1) (nn0 - dn0 + 1) (4294967295 :: nil) l_done).
       * dump_pre_spatial; lia.
-      * simpl.
+      * cbn [app].
         sep_apply_l_atomic (UIntArray.seg_to_full np0 0 i l_low).
         replace (np0 + 0 * sizeof(UINT)) with np0 by lia.
         replace (i - 0) with i by ring.
@@ -262,7 +263,7 @@ Proof.
       (UIntArray.seg_merge_to_seg qp0 i (i + 1) (nn0 - dn0 + 1)
         (unsigned_last_nbits (q - 1) 32 :: nil) l_done).
     { dump_pre_spatial. clear -PreH9 PreH10. lia. }
-    simpl.
+    cbn [app].
     replace (UIntArray.full np_i (Zlength data_np) data_np) with
       (UIntArray.full np_i (dn0 - 1) data_np) by (f_equal; lia).
     sep_apply_l_atomic (UIntArray.seg_to_full np_i (dn0 - 1) dn0 l_np_tail).
@@ -429,7 +430,7 @@ Proof.
     sep_apply_l_atomic (UIntArray.seg_single qp0 i q).
     sep_apply_l_atomic (UIntArray.seg_merge_to_seg qp0 i (i + 1) (nn0 - dn0 + 1) (q :: nil) l_done).
     { dump_pre_spatial. clear -PreH26. lia. }
-    simpl.
+    cbn [app].
     sep_apply_l_atomic (UIntArray.seg_to_full np0 0 i l_low).
     replace (np0 + 0 * sizeof(UINT)) with np0 by lia.
     replace (i - 0) with i by ring.
@@ -586,7 +587,7 @@ Proof.
     sep_apply_l_atomic (UIntArray.seg_single qp0 i q).
     sep_apply_l_atomic (UIntArray.seg_merge_to_seg qp0 i (i + 1) (nn0 - dn0 + 1) (q :: nil) l_done).
     { dump_pre_spatial. clear -PreH26. lia. }
-    simpl.
+    cbn [app].
     sep_apply_l_atomic (UIntArray.seg_to_full np0 0 i l_low).
     replace (np0 + 0 * sizeof(UINT)) with np0 by lia.
     replace (i - 0) with i by ring.

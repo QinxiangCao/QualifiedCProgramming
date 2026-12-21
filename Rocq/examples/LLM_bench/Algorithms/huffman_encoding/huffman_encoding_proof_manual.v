@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.huffman_encoding Require Import huffman_encoding_goal.
+From SimpleC.EE.LLM_bench.Algorithms.huffman_encoding Require Import huffman_encoding_c_program.
+#[local] Existing Instance huffman_encoding_c_program.ProgramCEnv | 0.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_lib.
 Local Open Scope sac.

@@ -14,7 +14,7 @@
 /* QCP_INSERT_BEGIN:shard03-P004-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P004_1684A_digit_minimization_lib */
-/*@ Extern Coq
+/*@ Extern
       (DecimalDigits : Z -> list Z -> Prop)
       (DigitsAsChars : list Z -> list Z)
       (Spec : Z -> Z -> Prop)

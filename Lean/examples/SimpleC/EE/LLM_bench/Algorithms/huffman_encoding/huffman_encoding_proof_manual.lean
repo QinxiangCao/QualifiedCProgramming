@@ -4,14 +4,15 @@ import SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_proof_a
 set_option maxHeartbeats 4000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open huffman_encoding_goal huffman_encoding_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray :=
-  ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem forall_nth (P : Int → Prop) (l : List Int) (h : Forall P l)
     (i : Int) (hi : 0 ≤ i ∧ i < Zlength l) : P (Znth i l 0) := by
@@ -61,6 +62,7 @@ theorem proof_of_huffman_cost_entail_wit_1 : huffman_cost_entail_wit_1 := by
   right
   intro weights_l n_pre PreH1 PreH2 PreH3 low high
   refine Automation.exp_right_rule (CRules := naive_C_Rules) weights_l ?_
+  letI : CEnv := huffman_encoding_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (intArray.undef_full_split_to_undef_seg &("work") n_pre 8 ⟨by omega,by omega⟩)
     cancel <;> try exact fun _ h => h
@@ -207,6 +209,7 @@ theorem proof_of_huffman_cost_entail_wit_10 : huffman_cost_entail_wit_10 := by
     rw [he, sublist_zero_one__final_result work_l (by omega)] at hr
     have hz := huffman_singleton_optimal_zero__final_result _ remaining hr
     simpa only [hz, Int.add_zero] using hi
+  letI : CEnv := huffman_encoding_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.full_to_undef_full &("work") n work_l)
   sep_apply (intArray.undef_full_to_undef_seg &("work") n)
   sep_apply (intArray.undef_seg_merge_to_undef_full &("work") 0 n 8 ⟨by omega,by omega⟩)

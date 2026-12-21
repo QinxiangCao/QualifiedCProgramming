@@ -1,7 +1,9 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_goal.
 From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_proof_auto.
+From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_c_program.
 Import naive_C_Rules.
+#[local] Existing Instance pos_int_pair_c_program.ProgramCEnv | 0.
 Require Import SimpleC.EE.QCP_demos_tutorial.pos_int_pair_lib.
 Local Open Scope sac.
 
@@ -11,7 +13,7 @@ Proof.
   unfold store_pos_int_pair.
   Intros_p Ha.
   Intros_p Hb.
-  prop_apply_p (store_int_range (&(p # "int_pair" ->ₛ "a")) x0).
+  prop_apply_p (store_int_range (&(p # struct "int_pair" ->ₛ "a")) x0).
   Intros_p Hrange.
   dump_pre_spatial.
   change (x0 - 1 <= 2147483647).
@@ -37,7 +39,7 @@ Proof.
   unfold store_pos_int_pair.
   Intros_p Ha.
   Intros_p Hb.
-  prop_apply_p (store_int_range (&(p # "int_pair" ->ₛ "b")) y0).
+  prop_apply_p (store_int_range (&(p # struct "int_pair" ->ₛ "b")) y0).
   Intros_p Hrange.
   dump_pre_spatial.
   change (y0 - 1 <= 2147483647).

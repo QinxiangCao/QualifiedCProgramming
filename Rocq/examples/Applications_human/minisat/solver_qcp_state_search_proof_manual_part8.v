@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_state_search_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
@@ -113,11 +114,13 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_canceluntil_safety_wit_6 : solver_canceluntil_safety_wit_6.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_canceluntil_safety_wit_5 : solver_canceluntil_safety_wit_5.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  snv_shape; msat_manual_entailer_with ltac:(lia).
 Qed.
+*)
 
 
 Lemma proof_of_solver_canceluntil_which_implies_wit_5 : solver_canceluntil_which_implies_wit_5.
@@ -209,10 +212,12 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_search_safety_wit_22 : solver_search_safety_wit_22.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_search_safety_wit_19 : solver_search_safety_wit_19.
 Proof.
 msat_search_safety_qtail_gap.
 Qed.
+*)
 
 
 
@@ -388,7 +393,8 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_simplify_safety_wit_20 : solver_simplify_safety_wit_20.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_simplify_safety_wit_18 : solver_simplify_safety_wit_18.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   sep_apply (Vecp.rep_ptr_bounds cs cls words_next).
@@ -401,6 +407,7 @@ Proof.
     unfold solver_simplify_compaction_step, solver_simplify_db_compaction_inv in *.
     lia.
 Qed.
+*)
 
 
 
@@ -488,4 +495,29 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite Zlength_replace_Znth.
   split_pures; dump_pre_spatial; solve [auto | lia].
+Qed.
+
+Lemma proof_of_solver_canceluntil_safety_wit_6 : solver_canceluntil_safety_wit_6.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  match type of PreH2 with solver_shape ?st =>
+    prop_apply_p (store_int_range &(s # struct "solver_t" ->ₛ "qhead") (mt_qhead (ms_core st)))
+  end.
+  Intros_p Hhead.
+  change Int.max_signed with INT_MAX in Hhead.
+  unfold solver_shape in PreH2.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_search_safety_wit_22 : solver_search_safety_wit_22.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (Vecp.rep_ptr_bounds &(s # struct "solver_t" ->ₛ "learnts") p (db_words (ms_learnt Mclean))).
+  Intros_p Hvec.
+  prop_apply_p (store_int_range &(s # struct "solver_t" ->ₛ "qtail") (ms_qtail Mclean)).
+  Intros_p Htail.
+  change Int.max_signed with INT_MAX in Htail.
+  pose proof (msi_shape PreH6) as Hshape.
+  unfold solver_shape in Hshape.
+  split_pures; dump_pre_spatial; lia.
 Qed.

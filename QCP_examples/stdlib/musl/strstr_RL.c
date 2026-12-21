@@ -1,5 +1,5 @@
-/*@ Extern Coq (program :: * => * => *) (unit :: *) */
-/*@ Extern Coq
+/*@ Extern (program :: * => * => *) (unit :: *) */
+/*@ Extern
  (safeExec : {S} {A} -> (S -> Prop) -> program S A -> (A -> S -> Prop) -> Prop)
  (result_state : {S} {A} -> (S -> Prop) -> program S A -> (A -> S -> Prop))
  (ATrue : {A} -> A -> Prop)
@@ -33,13 +33,13 @@
 /*@ Import Coq Require Import SimpleC.EE.stdlib.musl.monad.factorization_refinement */
 
 /*@ Import Coq Require Import SimpleC.EE.stdlib.musl.monad.search_cursor_refinement */
-/*@ Extern Coq (search_cursor : list Z -> list Z -> Z -> Z -> Z -> Z -> Z -> Prop)
+/*@ Extern (search_cursor : list Z -> list Z -> Z -> Z -> Z -> Z -> Z -> Prop)
  (search_right_cursor : list Z -> list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
  (search_left_cursor : list Z -> list Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop) */
 typedef unsigned long long size_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
-/*@ Extern Coq (UCharArray::full : Z -> Z -> list Z -> Assertion)
+/*@ Extern (UCharArray::full : Z -> Z -> list Z -> Assertion)
 				(UInt64Array::full : Z -> Z -> list Z -> Assertion)
 				(UInt64Array::mixed_full : Z -> Z -> list (option Z) -> Assertion)
 				(Zlength : {A} -> list A -> Z)

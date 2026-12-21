@@ -3,7 +3,7 @@
 // #include <stdlib.h>
 #define MAXA 500000
 /* QCP_INSERT_BEGIN:P083_547C_mike_and_foam.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> list Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (Int64Array::full : Z -> Z -> list Z -> Assertion)

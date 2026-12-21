@@ -6,14 +6,14 @@
 #include "string.h"
 
 /* QCP_INSERT_BEGIN:P031_1194C_from_s_to_t.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> list Z -> Z -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
       (CharArray::undef_seg : Z -> Z -> Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P031_1194C_from_s_to_t_lib */
 /* QCP_INSERT_END:P031_1194C_from_s_to_t.support */
-/*@ Extern Coq
+/*@ Extern
       (CanInsertFromPool : list Z -> list Z -> list Z -> Prop)
       (GreedyPrefixMatch : list Z -> list Z -> Z -> Z -> Prop)
       (IsSubsequence : list Z -> list Z -> Prop)

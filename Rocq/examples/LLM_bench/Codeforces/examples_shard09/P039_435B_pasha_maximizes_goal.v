@@ -1,37 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P039_435B_pasha_maximizes_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P039_435B_pasha_maximizes_c_program_spec.
+Import P039_435B_pasha_maximizes_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P039_435B_pasha_maximizes_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i8; i32; i32], void)%ctype :=
-  fun F =>
-ALL (digits: (@list Z)),
-HoareFun ([ * i8; i32; i32], void)%ctype
-  (fun '((_ as d), ((_ as n), (_ as k))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 19) ”
-  &&  “ (0 <= k) ”
-  &&  “ (k <= 100) ”
-  &&  “ (n = ((@Zlength Z) (digits))) ”
-  &&  “ ((Znth 0 digits 0) <> 48) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((48 <= (Znth i digits 0)) /\ ((Znth i digits 0) <= 57))) ”
-  &&  (CharArray.full d (n + 1 ) ((@app Z) (digits) (((@cons Z) (0) ((@nil Z))))) )))
-  (fun '((_ as d), ((_ as n), (_ as k))) (_ : unit) =>
-  (EX (out: (@list Z)) ,
-  “ (Spec digits k out ) ”
-  &&  (CharArray.full d (n + 1 ) ((@app Z) (out) (((@cons Z) (0) ((@nil Z))))) )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

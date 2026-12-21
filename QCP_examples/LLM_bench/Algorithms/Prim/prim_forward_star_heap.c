@@ -13,69 +13,69 @@
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_forward_star_heap_lib */
 /*@ Import Coq From ListLib.Base Require Import Positional */
-/*@ Extern Coq (St :: *) */
-/*@ Extern Coq (E :: *) */
-/*@ Extern Coq V := Z */
-/*@ Extern Coq (G :: *) */
-/*@ Extern Coq (Prim2: G -> program St unit) */
-/*@ Extern Coq (Prim2_loop: G -> Z -> program St unit) */
-/*@ Extern Coq (initSt: G -> V -> St) */
-/*@ Extern Coq (initStPred: G -> V -> St -> Prop) */
-/*@ Extern Coq (PrimEnv: G -> V -> Prop) */
-/*@ Extern Coq (array_graph: Z -> Z -> list Z -> list Z -> list Z -> G -> Prop) */
-/*@ Extern Coq (directed_array_graph: G -> list Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (directed_array_graph_prefix: Z -> G -> list Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (prim_state_is: St -> St -> Prop) */
-/*@ Extern Coq (prim_state_graph_matches: G -> St -> Prop) */
-/*@ Extern Coq (return_is_mst: G -> G -> Prop) */
-/*@ Extern Coq (prim_result_graph_matches_array: Z -> list Z -> list Z -> list Z -> G -> G -> Prop) */
-/*@ Extern Coq (prim_result_graph_matches_array_prefix: Z -> Z -> list Z -> list Z -> list Z -> G -> G -> list Z -> list Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (first_link_matches_inserted_vertex_directed_edges: G -> Z -> list Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (first_link_matches_vertex_directed_edges: G -> list Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (growing_subgraph_state: G -> St -> Prop) */
-/*@ Extern Coq (visited_matches_state: G -> St -> list Z -> Prop) */
-/*@ Extern Coq (state_vertex_count: St -> Z) */
-/*@ Extern Coq (selected_edges_match_state: G -> V -> St -> list Z -> Prop) */
-/*@ Extern Coq (lowcost_parent_match: G -> St -> list Z -> list Z -> Z -> Prop) */
-/*@ Extern Coq (candidate_vertex_exists_in_range: Z -> G -> St -> list Z -> list Z -> Z -> Prop) */
-/*@ Extern Coq (min_vertex_in_range: G -> St -> Z -> Z -> V -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (selected_parent_edge_is_min_cut_edge: G -> St -> list Z -> V -> Prop) */
-/*@ Extern Coq (selected_parent_pair: G -> St -> list Z -> list Z -> list Z -> V -> V -> V -> Prop) */
-/*@ Extern Coq (selected_parent_add_to_mst: G -> St -> St -> list Z -> list Z -> list Z -> V -> Prop) */
-/*@ Extern Coq (selected_state_after_add: G -> V -> Z -> Z -> St -> St -> list Z -> list Z -> list Z -> list Z -> list Z -> V -> Prop) */
-/*@ Extern Coq (scan_one_directed_edge_update: G -> St -> list Z -> list Z -> list Z -> list Z -> Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (scan_minIndex_adjacency_update: G -> St -> list Z -> list Z -> list Z -> list Z -> list Z -> V -> list Z -> list Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (scan_minIndex_adjacency_prefix_update: G -> St -> list Z -> list Z -> list Z -> list Z -> list Z -> V -> Z -> list Z -> list Z -> list Z -> list Z -> Prop) */
-/*@ Extern Coq (partial_map_empty: partial_map) */
-/*@ Extern Coq (prim_queue_map_initial: partial_map -> partial_map -> V -> Z -> Prop) */
-/*@ Extern Coq (prim_queue_map_pop: partial_map -> partial_map -> V -> Z -> Prop) */
-/*@ Extern Coq (prim_queue_map_update_or_push:
+/*@ Extern (St :: *) */
+/*@ Extern (E :: *) */
+/*@ Extern V := Z */
+/*@ Extern (G :: *) */
+/*@ Extern (Prim2: G -> program St unit) */
+/*@ Extern (Prim2_loop: G -> Z -> program St unit) */
+/*@ Extern (initSt: G -> V -> St) */
+/*@ Extern (initStPred: G -> V -> St -> Prop) */
+/*@ Extern (PrimEnv: G -> V -> Prop) */
+/*@ Extern (array_graph: Z -> Z -> list Z -> list Z -> list Z -> G -> Prop) */
+/*@ Extern (directed_array_graph: G -> list Z -> list Z -> list Z -> Prop) */
+/*@ Extern (directed_array_graph_prefix: Z -> G -> list Z -> list Z -> list Z -> Prop) */
+/*@ Extern (prim_state_is: St -> St -> Prop) */
+/*@ Extern (prim_state_graph_matches: G -> St -> Prop) */
+/*@ Extern (return_is_mst: G -> G -> Prop) */
+/*@ Extern (prim_result_graph_matches_array: Z -> list Z -> list Z -> list Z -> G -> G -> Prop) */
+/*@ Extern (prim_result_graph_matches_array_prefix: Z -> Z -> list Z -> list Z -> list Z -> G -> G -> list Z -> list Z -> list Z -> list Z -> Prop) */
+/*@ Extern (first_link_matches_inserted_vertex_directed_edges: G -> Z -> list Z -> list Z -> list Z -> Prop) */
+/*@ Extern (first_link_matches_vertex_directed_edges: G -> list Z -> list Z -> list Z -> Prop) */
+/*@ Extern (growing_subgraph_state: G -> St -> Prop) */
+/*@ Extern (visited_matches_state: G -> St -> list Z -> Prop) */
+/*@ Extern (state_vertex_count: St -> Z) */
+/*@ Extern (selected_edges_match_state: G -> V -> St -> list Z -> Prop) */
+/*@ Extern (lowcost_parent_match: G -> St -> list Z -> list Z -> Z -> Prop) */
+/*@ Extern (candidate_vertex_exists_in_range: Z -> G -> St -> list Z -> list Z -> Z -> Prop) */
+/*@ Extern (min_vertex_in_range: G -> St -> Z -> Z -> V -> list Z -> list Z -> Prop) */
+/*@ Extern (selected_parent_edge_is_min_cut_edge: G -> St -> list Z -> V -> Prop) */
+/*@ Extern (selected_parent_pair: G -> St -> list Z -> list Z -> list Z -> V -> V -> V -> Prop) */
+/*@ Extern (selected_parent_add_to_mst: G -> St -> St -> list Z -> list Z -> list Z -> V -> Prop) */
+/*@ Extern (selected_state_after_add: G -> V -> Z -> Z -> St -> St -> list Z -> list Z -> list Z -> list Z -> list Z -> V -> Prop) */
+/*@ Extern (scan_one_directed_edge_update: G -> St -> list Z -> list Z -> list Z -> list Z -> Z -> list Z -> list Z -> Prop) */
+/*@ Extern (scan_minIndex_adjacency_update: G -> St -> list Z -> list Z -> list Z -> list Z -> list Z -> V -> list Z -> list Z -> list Z -> list Z -> Prop) */
+/*@ Extern (scan_minIndex_adjacency_prefix_update: G -> St -> list Z -> list Z -> list Z -> list Z -> list Z -> V -> Z -> list Z -> list Z -> list Z -> list Z -> Prop) */
+/*@ Extern (partial_map_empty: partial_map) */
+/*@ Extern (prim_queue_map_initial: partial_map -> partial_map -> V -> Z -> Prop) */
+/*@ Extern (prim_queue_map_pop: partial_map -> partial_map -> V -> Z -> Prop) */
+/*@ Extern (prim_queue_map_update_or_push:
       partial_map -> partial_map -> Z -> Z -> V -> Z -> Prop) */
-/*@ Extern Coq (prim_heap_map_matches_state:
+/*@ Extern (prim_heap_map_matches_state:
       G -> St -> list Z -> list Z -> Z -> partial_map -> Prop) */
-/*@ Extern Coq (prim_heap_map_matches_state_by:
+/*@ Extern (prim_heap_map_matches_state_by:
       G -> St -> (V -> E -> Prop) -> list Z -> list Z -> Z -> partial_map -> Prop) */
-/*@ Extern Coq (prim_heap_map_pop_selects_min_vertex:
+/*@ Extern (prim_heap_map_pop_selects_min_vertex:
       G -> St -> list Z -> list Z -> Z -> partial_map -> Z -> V -> Prop) */
-/*@ Extern Coq (scan_minIndex_adjacency_map_prefix_update:
+/*@ Extern (scan_minIndex_adjacency_map_prefix_update:
       G -> St -> list Z -> list Z -> list Z -> list Z -> list Z -> V -> Z ->
       list Z -> list Z -> partial_map -> list Z -> list Z -> partial_map -> Prop) */
-/*@ Extern Coq (scan_minIndex_adjacency_map_update:
+/*@ Extern (scan_minIndex_adjacency_map_update:
       G -> St -> list Z -> list Z -> list Z -> list Z -> list Z -> V ->
       list Z -> list Z -> partial_map -> list Z -> list Z -> partial_map -> Prop) */
-/*@ Extern Coq (prim_heap_loop_state:
+/*@ Extern (prim_heap_loop_state:
       G -> V -> Z -> St -> list Z -> list Z -> list Z -> partial_map ->
       (unit -> St -> Prop) -> Prop) */
-/*@ Extern Coq (prim_heap_after_pop_state:
+/*@ Extern (prim_heap_after_pop_state:
       G -> V -> Z -> St -> list Z -> list Z -> list Z ->
       partial_map -> partial_map -> V -> Z -> (unit -> St -> Prop) -> Prop) */
-/*@ Extern Coq (prim_heap_scan_state:
+/*@ Extern (prim_heap_scan_state:
       G -> V -> Z -> St -> St ->
       list Z -> list Z -> list Z -> list Z -> list Z ->
       list Z -> list Z -> list Z ->
       list Z -> list Z -> Z -> V -> Z -> partial_map ->
       list Z -> list Z -> partial_map -> (unit -> St -> Prop) -> Prop) */
-/*@ Extern Coq (prim_heap_done_state:
+/*@ Extern (prim_heap_done_state:
       G -> V -> St -> list Z -> list Z -> list Z -> partial_map ->
       (unit -> St -> Prop) -> Prop) */
 

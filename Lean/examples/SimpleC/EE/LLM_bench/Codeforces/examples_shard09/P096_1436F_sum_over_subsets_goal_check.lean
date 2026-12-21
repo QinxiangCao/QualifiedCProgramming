@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_s
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_goal.VC_Correct (programVariables := programVariables) where
   proof_of_powmod_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_powmod_safety_wit_1
   proof_of_powmod_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_powmod_safety_wit_2
   proof_of_powmod_safety_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_powmod_safety_wit_3
@@ -89,7 +91,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F
   proof_of_solver_safety_wit_23 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_solver_safety_wit_23
   proof_of_solver_safety_wit_24 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_solver_safety_wit_24
   proof_of_solver_safety_wit_25 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_solver_safety_wit_25
-  proof_of_solver_entail_wit_5 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_manual.proof_of_solver_entail_wit_5
+  proof_of_solver_entail_wit_5 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_solver_entail_wit_5
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_proof_auto.proof_of_solver_partial_solve_wit_3

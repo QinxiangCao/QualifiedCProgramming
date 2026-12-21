@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_support_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -197,7 +198,7 @@ Proof.
   sep_apply_l_atomic (IntArray.full_to_seg heap
     (Zlength sift_heap_now) heap').
   rewrite <- Hheaplen.
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   assert (Hsz2 : size = Zlength sift_heap_now) by lia.
   assert (Hsz : Zlength heap' = size) by lia.
   sep_apply
@@ -241,7 +242,7 @@ Proof.
   sep_apply_l_atomic (IntArray.full_to_seg heap
     (Zlength sift_heap_now) heap').
   rewrite <- Hheaplen.
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   Exists sift_heap_before heap' orderpos' sift_seed_value_now sift_seed_shadow_now.
   msat_manual_entailer_with ltac:(lia).
 Qed.
@@ -272,7 +273,7 @@ Proof.
   rewrite (Zsublist_nil heap_now 0 (retval_2 - 1)) by lia.
   Exists (@nil Z) (replace_Znth (Znth 0 heap_now (-1)) (-1) orderpos_now) seed_value_now seed_shadow_now.
   split_pure_spatial.
-  - cancel (Veci.rep_ptr &( s # "solver_t" ->ₛ "order") heap nil).
+  - cancel (Veci.rep_ptr &( s # struct "solver_t" ->ₛ "order") heap nil).
     cancel.
   - split_pures; dump_pre_spatial; solve [auto | lia].
 Qed.
@@ -371,9 +372,9 @@ Proof.
     rewrite Hwords.
     rewrite app_nil_r.
     unfold clause_new_scalars_frame, solver_vecs_without_learnts_rep.
-    sep_apply (Vecp.rep_ptr_rep &( s # "solver_t" ->ₛ "learnts") learnts
+    sep_apply (Vecp.rep_ptr_rep &( s # struct "solver_t" ->ₛ "learnts") learnts
       (sublist 0 j words)).
-    cancel (Vecp.rep &( s # "solver_t" ->ₛ "clauses") (map fst (ms_prob Mcur))).
+    cancel (Vecp.rep &( s # struct "solver_t" ->ₛ "clauses") (map fst (ms_prob Mcur))).
     cancel.
   - split_pures; dump_pre_spatial.
     + tauto.
@@ -382,15 +383,17 @@ Qed.
 
 
 
-Lemma proof_of_solver_reducedb_safety_wit_19 : solver_reducedb_safety_wit_19.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_reducedb_safety_wit_13 : solver_reducedb_safety_wit_13.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   msat_reducedb_open_state.
   bind_fact ( db_compaction_inv Mnext words_next (i + 1) j ) as H_db_compaction_inv.
-  sep_apply (Vecp.rep_ptr_bounds &( s # "solver_t" ->ₛ "learnts") learnts words_next).
+  sep_apply (Vecp.rep_ptr_bounds &( s # struct "solver_t" ->ₛ "learnts") learnts words_next).
   Intros.
   split_pures; dump_pre_spatial; unfold db_compaction_inv in H_db_compaction_inv; lia.
 Qed.
+*)
 
 
 
@@ -569,11 +572,13 @@ Proof.
 Qed.
 
 
-Lemma proof_of_clause_simplify_safety_wit_12 : clause_simplify_safety_wit_12.
+(* Already provided by the generated auto proof.
+Lemma proof_of_clause_simplify_safety_wit_11 : clause_simplify_safety_wit_11.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   msat_clause_simplify_hdr_word_safety.
 Qed.
+*)
 
 
 Lemma proof_of_clause_simplify_which_implies_wit_1_split_goal_1 : clause_simplify_which_implies_wit_1_split_goal_1.
@@ -681,7 +686,7 @@ Lemma proof_of_order_select_entail_wit_13_1 : order_select_entail_wit_13_1.
 Proof.
   msat_order_select_sift_promote_current H_Znth H_sift hp op false false
     H_Znth_2 H_Znth_3 H_Znth_4 H_Znth_5 H_Znth_6.
-  sep_apply_r_atomic (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "order") heap hp cap
+  sep_apply_r_atomic (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "order") heap hp cap
     (Zlength hp) (Zlength hp) (Zlength hp));
     [split_pures; dump_pre_spatial; first [vec_buf_solve | lia] .. | csimpl; cancel].
   repeat match goal with |- derivable1 ?L _ =>
@@ -698,7 +703,7 @@ Lemma proof_of_order_select_entail_wit_13_2 : order_select_entail_wit_13_2.
 Proof.
   msat_order_select_sift_promote_current H_Znth H_sift hp op true true
     H_Znth_2 H_Znth_3 H_Znth_4 H_Znth_5 H_Znth_6.
-  sep_apply_r_atomic (Veci.rep_ptr_intro &( s # "solver_t" ->ₛ "order") heap hp cap
+  sep_apply_r_atomic (Veci.rep_ptr_intro &( s # struct "solver_t" ->ₛ "order") heap hp cap
     _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   csimpl. cancel.
   repeat match goal with |- derivable1 ?L _ =>
@@ -803,4 +808,30 @@ Proof.
   cancel.
   Exists seed_value_now seed_shadow_now.
   msat_manual_entailer_with ltac:(lia).
+Qed.
+
+Lemma proof_of_clause_simplify_safety_wit_12 : clause_simplify_safety_wit_12.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  assert (Hbound : retval <= INT_MAX).
+  { rewrite PreH18. apply Z.quot_le_upper_bound; lia. }
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_reducedb_safety_wit_10 : solver_reducedb_safety_wit_10.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (Vecp.rep_ptr_bounds &(s # struct "solver_t" ->ₛ "learnts") learnts words_next).
+  Intros_p Hvec.
+  unfold solver_reducedb_loop_state, db_compaction_inv in PreH2.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_reducedb_safety_wit_19 : solver_reducedb_safety_wit_19.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply_l_atomic (Vecp.rep_ptr_bounds &(s # struct "solver_t" ->ₛ "learnts") learnts words_next).
+  Intros_p Hvec.
+  unfold solver_reducedb_loop_state, db_compaction_inv in PreH2.
+  split_pures; dump_pre_spatial; lia.
 Qed.

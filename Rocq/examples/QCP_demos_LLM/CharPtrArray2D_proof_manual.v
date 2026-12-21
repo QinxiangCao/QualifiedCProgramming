@@ -108,9 +108,10 @@ Proof.
     CharArray.full row_ptr (Zlength (Znth k rows nil)) (Znth k rows nil) **
     CharPtrArray2.missing_i keys dict_size k row_ptr rows |--
     CharPtrArray2.full keys dict_size (replace_Znth k (Znth k rows nil) rows)) in Hmerge.
-  sep_apply_l_atomic Hmerge.
-  rewrite replace_Znth_Znth by lia.
+  rewrite replace_Znth_Znth in Hmerge by lia.
+  sep_apply_r_atomic Hmerge.
   cancel.
+  cancel (CharArray.full row_ptr (Zlength (Znth k rows nil)) (Znth k rows nil)).
 Qed.
 
 Lemma proof_of_check_dict_case_entail_wit_6 : check_dict_case_entail_wit_6.
@@ -124,7 +125,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows nil) ltac:(lia)) as Hmerge.
-  unfold StorePtrAsElement.storeA in Hmerge.
   change CharPtrArray2.ElemArray.full with CharArray.full in Hmerge.
   rewrite replace_Znth_Znth in Hmerge by lia.
   sep_apply_r_atomic Hmerge.
@@ -143,7 +143,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows nil) ltac:(lia)) as Hmerge.
-  unfold StorePtrAsElement.storeA in Hmerge.
   change CharPtrArray2.ElemArray.full with CharArray.full in Hmerge.
   rewrite replace_Znth_Znth in Hmerge by lia.
   sep_apply_r_atomic Hmerge.
@@ -162,7 +161,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows nil) ltac:(lia)) as Hmerge.
-  unfold StorePtrAsElement.storeA in Hmerge.
   change CharPtrArray2.ElemArray.full with CharArray.full in Hmerge.
   rewrite replace_Znth_Znth in Hmerge by lia.
   sep_apply_r_atomic Hmerge.
@@ -181,7 +179,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows nil) ltac:(lia)) as Hmerge.
-  unfold StorePtrAsElement.storeA in Hmerge.
   change CharPtrArray2.ElemArray.full with CharArray.full in Hmerge.
   rewrite replace_Znth_Znth in Hmerge by lia.
   sep_apply_r_atomic Hmerge.
@@ -200,7 +197,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   pose proof (CharPtrArray2.missing_i_merge_to_full
     keys k dict_size row_ptr rows (Znth k rows nil) ltac:(lia)) as Hmerge.
-  unfold StorePtrAsElement.storeA in Hmerge.
   change CharPtrArray2.ElemArray.full with CharArray.full in Hmerge.
   rewrite replace_Znth_Znth in Hmerge by lia.
   sep_apply_r_atomic Hmerge.

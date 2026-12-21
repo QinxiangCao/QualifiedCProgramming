@@ -6,12 +6,12 @@
 // #include <stdlib.h>
 
 /* QCP_INSERT_BEGIN:P038_1903C_theofanis_nightmare.support */
-/*@ Extern Coq
+/*@ Extern
       (Int64Array::full : Z -> Z -> list Z -> Assertion)
       (Spec : list Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P038_1903C_theofanis_nightmare_lib */
-/*@ Extern Coq
+/*@ Extern
       (SuffixSum : list Z -> Z -> Z)
       (SuffixContributionSum : list Z -> Z -> Z -> Prop)
 */

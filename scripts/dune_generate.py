@@ -129,7 +129,7 @@ def rules(root: Path, targets: list[Path]) -> None:
         raise SystemExit('Dune configuration is outdated; run '
                          'dune build @gen-dune-config --auto-promote')
     for directory, name in names.items():
-        entries = (task_rule(task, tasks.outputs(task)) for task in grouped[directory])
+        entries = (task_rule(task, tasks.outputs(task, root=root)) for task in grouped[directory])
         content = f'; QCP_examples/{directory.as_posix()}\n' + '\n'.join(entries)
         Path(name).write_text(content)
 
@@ -154,11 +154,12 @@ def generate(root: Path, task: tasks.GenerationTask, destination: Path,
     if result.returncode:
         sys.stderr.write(result.stdout)
         raise SystemExit(result.returncode)
-    tasks.apply_proof_assembly_policy(task, proof_dir)
+    if not builtin:
+        tasks.validate_prebuilt_headers(task, proof_dir, root)
     names = sorted(path.stem for path in export_dir.glob('*.strategies')) if builtin else ()
     if builtin and not names:
         raise RuntimeError('Builtin export produced no strategy snapshots')
-    files = tasks.outputs(task, names)
+    files = tasks.outputs(task, names, root=root)
     for file in files:
         path = destination / file.candidate
         if not file.optional and not path.is_file():

@@ -13,14 +13,14 @@
 
 /* QCP_INSERT_BEGIN:shard09-P070-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P070_509E_pretty_song_lib */
-/*@ Extern Coq (R :: *) */
-/*@ Extern Coq
+/*@ Extern (R :: *) */
+/*@ Extern
       (Spec : list Z -> R -> Prop)
       (PrettyTerms : list Z -> list Z -> R -> Prop)
 */
 /* QCP_INSERT_END:shard09-P070-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (VowelPrefixCounts : list Z -> list Z -> Prop)
       (PrefixCountTotals : list Z -> list Z -> Prop)
       (PrettyTermPrefix : list Z -> list Z -> Prop)

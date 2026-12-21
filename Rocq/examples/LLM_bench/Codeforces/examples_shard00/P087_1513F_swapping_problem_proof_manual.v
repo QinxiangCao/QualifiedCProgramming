@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P087_1513F_swapping_problem_c_program.
+#[local] Existing Instance P087_1513F_swapping_problem_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P087_1513F_swapping_problem_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P087_1513F_swapping_problem_proof_auto.
 Import naive_C_Rules.
@@ -88,31 +90,9 @@ Proof.
   Exists sorted prefix.
   split_pure_spatial.
   - cancel (SegArray.full a na left).
-    unfold SegArray.full, store_array.
     sep_apply_l_atomic
-      (store_array_rec_split_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b 0 i nb sorted ltac:(lia)).
-    replace (i - 0) with i by lia.
-    replace (nb - 0) with nb by lia.
-    sep_apply_l_atomic
-      (store_array_rec_split_to_rec__overlap_prefix_construction
-         (Z * Z) store_segment b i (i + 1) nb
-         (sublist i nb sorted) ltac:(lia)).
-    replace (i + 1 - i) with 1 by lia.
-    rewrite !Zsublist_Zsublist by lia.
-    replace (0 + i) with i by lia.
-    replace (1 + i) with (i + 1) by lia.
-    replace (nb - i + i) with nb by lia.
-    rewrite (sublist_single inhabitant i sorted) by lia.
-    cbn [store_array_rec store_segment].
-    sep_apply_l_atomic
-      (segarray_rec_shift__overlap_prefix_construction
-         b (i + 1) (i + 1) nb
-         (sublist (i + 1) nb sorted)).
-    replace (i + 1 - (i + 1)) with 0 by lia.
-    replace (nb - (i + 1)) with ((nb - i) - 1) by lia.
-    Intros_p Hseg_end.
-    Intros_p Hseg_nil.
+      (seg_array_full_split_at__overlap_binary_search
+         b nb sorted i inhabitant ltac:(lia) ltac:(lia)).
     sep_apply_l_atomic
       (IntArray.undef_full_split_to_undef_full
          (pref + i * sizeof(INT)) 1 (nb - i) ltac:(lia)).
@@ -129,12 +109,18 @@ Proof.
     cancel (IntArray.undef_full
       (pref + (i + 1) * sizeof(INT)) (nb - i - 1)).
     cancel ((pref + i * sizeof(INT)) # Int |->_).
-    cancel (store_array_rec store_segment b 0 i
-      (sublist 0 i sorted)).
-    cancel (store_array_rec store_segment
-      (b + (i + 1) * sizeof_alias_type "anonymous struct 1")
-      0 (nb - i - 1) (sublist (i + 1) nb sorted)).
-    reflexivity.
+    cancel (SegArray.full b i (sublist 0 i sorted)).
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+      with (sizeof("Seg")).
+    change (&(((b + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i sorted inhabitant))
+      with (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i sorted inhabitant)).
+    change (&(((b + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i sorted inhabitant))
+      with (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i sorted inhabitant)).
+    cancel (SegArray.full
+      (b + (i + 1) * sizeof("Seg"))
+      (nb - i - 1) (sublist (i + 1) nb sorted)).
+    cancel (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i sorted inhabitant)).
+    cancel (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i sorted inhabitant)).
   - split_pures; dump_pre_spatial; try lia; try assumption.
 Qed.
 
@@ -145,7 +131,13 @@ Proof.
   { apply Znth_indep. lia. }
   Exists sorted (prefix ++ [Znth (i - 1) prefix 0]).
   split_pure_spatial.
-  - sep_apply_l_atomic
+  - change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+      with (sizeof("Seg")).
+    change (&(((b + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i sorted inhabitant))
+      with (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i sorted inhabitant)).
+    change (&(((b + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i sorted inhabitant))
+      with (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i sorted inhabitant)).
+    sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
          b nb sorted i inhabitant ltac:(lia) ltac:(lia)).
     sep_apply_l_atomic
@@ -168,7 +160,13 @@ Proof.
   { apply Znth_indep. lia. }
   Exists sorted (prefix ++ [snd (Znth i sorted inhabitant)]).
   split_pure_spatial.
-  - sep_apply_l_atomic
+  - change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+      with (sizeof("Seg")).
+    change (&(((b + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i sorted inhabitant))
+      with (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i sorted inhabitant)).
+    change (&(((b + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i sorted inhabitant))
+      with (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i sorted inhabitant)).
+    sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
          b nb sorted i inhabitant ltac:(lia) ltac:(lia)).
     sep_apply_l_atomic
@@ -194,7 +192,13 @@ Proof.
   { apply Znth_indep. lia. }
   Exists sorted (prefix ++ [snd (Znth i sorted inhabitant)]).
   split_pure_spatial.
-  - sep_apply_l_atomic
+  - change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+      with (sizeof("Seg")).
+    change (&(((b + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i sorted inhabitant))
+      with (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i sorted inhabitant)).
+    change (&(((b + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i sorted inhabitant))
+      with (&(((b + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i sorted inhabitant)).
+    sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
          b nb sorted i inhabitant ltac:(lia) ltac:(lia)).
     sep_apply_l_atomic
@@ -262,26 +266,35 @@ Proof.
          b nb sorted ((lo + hi) ÷ 2) inhabitant
          PreH15 Hmid_array).
     unfold store_segment.
-    cancel ((&(((a + (i * sizeof ("anonymous struct 1"))))
-                  # "anonymous struct 1" ->ₛ "l")) # Int
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")) with (sizeof("Seg")).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i left inhabitant))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i left inhabitant)).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i left inhabitant))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i left inhabitant)).
+    change (&(((b + ((lo + hi) ÷ 2) * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth ((lo + hi) ÷ 2) sorted inhabitant))
+      with (&(((b + ((lo + hi) ÷ 2) * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth ((lo + hi) ÷ 2) sorted inhabitant)).
+    change (&(((b + ((lo + hi) ÷ 2) * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth ((lo + hi) ÷ 2) sorted inhabitant))
+      with (&(((b + ((lo + hi) ÷ 2) * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth ((lo + hi) ÷ 2) sorted inhabitant)).
+    cancel ((&(((a + (i * sizeof ("Seg"))))
+                  # "Seg" ->ₛ "l")) # Int
               |-> fst (Znth i left inhabitant)).
-    cancel ((&(((a + (i * sizeof ("anonymous struct 1"))))
-                  # "anonymous struct 1" ->ₛ "r")) # Int
+    cancel ((&(((a + (i * sizeof ("Seg"))))
+                  # "Seg" ->ₛ "r")) # Int
               |-> snd (Znth i left inhabitant)).
-    cancel ((&(((b + (((lo + hi) ÷ 2) * sizeof ("anonymous struct 1"))))
-                  # "anonymous struct 1" ->ₛ "l")) # Int
+    cancel ((&(((b + (((lo + hi) ÷ 2) * sizeof ("Seg"))))
+                  # "Seg" ->ₛ "l")) # Int
               |-> fst (Znth ((lo + hi) ÷ 2) sorted inhabitant)).
-    cancel ((&(((b + (((lo + hi) ÷ 2) * sizeof ("anonymous struct 1"))))
-                  # "anonymous struct 1" ->ₛ "r")) # Int
+    cancel ((&(((b + (((lo + hi) ÷ 2) * sizeof ("Seg"))))
+                  # "Seg" ->ₛ "r")) # Int
               |-> snd (Znth ((lo + hi) ÷ 2) sorted inhabitant)).
     cancel (SegArray.full a i (sublist 0 i left)).
     cancel (SegArray.full
-      (a + (i + 1) * sizeof ("anonymous struct 1"))
+      (a + (i + 1) * sizeof ("Seg"))
       (na - i - 1) (sublist (i + 1) na left)).
     cancel (SegArray.full b ((lo + hi) ÷ 2)
       (sublist 0 ((lo + hi) ÷ 2) sorted)).
     cancel (SegArray.full
-      (b + (((lo + hi) ÷ 2) + 1) * sizeof ("anonymous struct 1"))
+      (b + (((lo + hi) ÷ 2) + 1) * sizeof ("Seg"))
       (nb - ((lo + hi) ÷ 2) - 1)
       (sublist (((lo + hi) ÷ 2) + 1) nb sorted)).
     cancel (IntArray.full pref nb prefix).
@@ -320,6 +333,11 @@ Proof.
   - sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
          a na left i inhabitant (eq_sym PreH2) ltac:(lia)).
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")) with (sizeof("Seg")).
+    change (&(((b + md * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth md sorted inhabitant))
+      with (&(((b + md * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth md sorted inhabitant)).
+    change (&(((b + md * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth md sorted inhabitant))
+      with (&(((b + md * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth md sorted inhabitant)).
     sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
          b nb sorted md inhabitant PreH16 ltac:(lia)).
@@ -361,6 +379,11 @@ Proof.
   - sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
          a na left i inhabitant (eq_sym PreH2) ltac:(lia)).
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")) with (sizeof("Seg")).
+    change (&(((b + md * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth md sorted inhabitant))
+      with (&(((b + md * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth md sorted inhabitant)).
+    change (&(((b + md * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth md sorted inhabitant))
+      with (&(((b + md * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth md sorted inhabitant)).
     sep_apply_l_atomic
       (seg_array_full_merge_at_flat__overlap_binary_search
          b nb sorted md inhabitant PreH16 ltac:(lia)).
@@ -379,15 +402,20 @@ Proof.
       (seg_array_full_split_at__overlap_binary_search
          a na left i inhabitant (eq_sym PreH2) ltac:(lia)).
     unfold store_segment.
-    cancel ((&(((a + (i * sizeof ("anonymous struct 1"))))
-                  # "anonymous struct 1" ->ₛ "l")) # Int
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")) with (sizeof("Seg")).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i left inhabitant))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i left inhabitant)).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i left inhabitant))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i left inhabitant)).
+    cancel ((&(((a + (i * sizeof ("Seg"))))
+                  # "Seg" ->ₛ "l")) # Int
               |-> fst (Znth i left inhabitant)).
-    cancel ((&(((a + (i * sizeof ("anonymous struct 1"))))
-                  # "anonymous struct 1" ->ₛ "r")) # Int
+    cancel ((&(((a + (i * sizeof ("Seg"))))
+                  # "Seg" ->ₛ "r")) # Int
               |-> snd (Znth i left inhabitant)).
     cancel (SegArray.full a i (sublist 0 i left)).
     cancel (SegArray.full
-      (a + (i + 1) * sizeof ("anonymous struct 1"))
+      (a + (i + 1) * sizeof ("Seg"))
       (na - i - 1) (sublist (i + 1) na left)).
     cancel (SegArray.full b nb sorted).
     cancel (IntArray.full pref nb prefix).
@@ -407,6 +435,11 @@ Proof.
   split_pure_spatial.
   - cancel (IntArray.full pref nb prefix).
     cancel (SegArray.full b nb sorted).
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")) with (sizeof("Seg")).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i left (0, 0))).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i left (0, 0))).
     sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
       a na left i (0, 0) ltac:(lia) ltac:(lia)).
     repeat progress cancel.
@@ -429,6 +462,11 @@ Proof.
   split_pure_spatial.
   - cancel (IntArray.full pref nb prefix).
     cancel (SegArray.full b nb sorted).
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")) with (sizeof("Seg")).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i left (0, 0))).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i left (0, 0))).
     sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
       a na left i (0, 0) ltac:(lia) ltac:(lia)).
     repeat progress cancel.
@@ -451,6 +489,11 @@ Proof.
   split_pure_spatial.
   - cancel (IntArray.full pref nb prefix).
     cancel (SegArray.full b nb sorted).
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")) with (sizeof("Seg")).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i left (0, 0))).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i left (0, 0))).
     sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
       a na left i (0, 0) ltac:(lia) ltac:(lia)).
     repeat progress cancel.
@@ -473,6 +516,11 @@ Proof.
   split_pure_spatial.
   - cancel (IntArray.full pref nb prefix).
     cancel (SegArray.full b nb sorted).
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")) with (sizeof("Seg")).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i left (0, 0))).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i left (0, 0))).
     sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
       a na left i (0, 0) ltac:(lia) ltac:(lia)).
     repeat progress cancel.
@@ -495,6 +543,11 @@ Proof.
   split_pure_spatial.
   - cancel (IntArray.full pref nb prefix).
     cancel (SegArray.full b nb sorted).
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")) with (sizeof("Seg")).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> fst (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> fst (Znth i left (0, 0))).
+    change (&(((a + i * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> snd (Znth i left (0, 0)))
+      with (&(((a + i * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> snd (Znth i left (0, 0))).
     sep_apply_r_atomic (seg_array_full_merge_at_flat__overlap_binary_search
       a na left i (0, 0) ltac:(lia) ltac:(lia)).
     repeat progress cancel.
@@ -558,9 +611,6 @@ Qed.
 Lemma proof_of_overlap_partial_solve_wit_1_pure_split_goal_1 : overlap_partial_solve_wit_1_pure_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
-  unfold SegmentAllocationSize.
-  ring.
 Qed.
 
 Lemma proof_of_overlap_partial_solve_wit_1_pure : overlap_partial_solve_wit_1_pure.
@@ -577,16 +627,18 @@ Proof.
     (solver_scan_state_zero__solver_initialization_and_frame values b_data)
     as Hzero.
   destruct Hzero as [Hscan [Hbound1 Hbound2]].
-  unfold SegArray.full, store_array.
-  simpl.
+  pose proof (indexed_seg_empty (store_segment retval) 0 0) as Hempty_x.
+  change (SegArray.full retval 0 nil = (“ 0 = 0 ” && emp)) in Hempty_x.
+  pose proof (indexed_seg_empty (store_segment retval_2) 0 0) as Hempty_y.
+  change (SegArray.full retval_2 0 nil = (“ 0 = 0 ” && emp)) in Hempty_y.
+  rewrite Hempty_x, Hempty_y.
+  rewrite Z.mul_0_l, !Z.add_0_r, Z.sub_0_r.
   split_pure_spatial.
-  - replace (retval + 0) with retval by lia.
-    replace (retval_2 + 0) with retval_2 by lia.
-    replace (n - 0) with n by lia.
+  - cancel (IntArray.full a n values).
+    cancel (IntArray.full b n b_data).
+    asrt_simpl.
     cancel (SegArray.undef_full retval_2 n).
     cancel (SegArray.undef_full retval n).
-    cancel (IntArray.full a n values).
-    cancel (IntArray.full b n b_data).
   - split_pures; dump_pre_spatial; simpl in *; try lia; eauto.
     + intros k Hk. apply PreH6. lia.
     + intros k Hk. apply PreH7. lia.
@@ -596,34 +648,39 @@ Lemma proof_of_solver_entail_wit_2 : solver_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists increasing decreasing.
-  unfold SegArray.undef_full, store_undef_array in *.
-  replace (Z.to_nat (n - nx))
-    with (S (Z.to_nat ((n - nx) - 1))) by lia.
-  simpl store_undef_array_rec.
+  change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+    with (sizeof("Seg")).
   split_pure_spatial.
-  - sep_apply
-      (undef_segment_rec_shift__solver_initialization_and_frame
-        (Z.to_nat (n - nx - 1))
-        (x + nx * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-        1 1 (n - nx)).
-    replace
-      (x + nx * sizeof_front_end_type (FET_alias "anonymous struct 1") +
-       1 * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-      with
-      (x + (nx + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-      by lia.
-    unfold undef_segment.
-    cancel (IntArray.full b n b_data).
+  - cancel (IntArray.full b n b_data).
     cancel (IntArray.full a n values).
     cancel (SegArray.full x nx increasing).
     cancel (SegArray.full y ny decreasing).
-    replace (1 - 1) with 0 by lia.
-    change (sizeof ("anonymous struct 1"))
-      with (sizeof_alias_type "anonymous struct 1") in *.
-    replace
-      (x + nx * sizeof_alias_type "anonymous struct 1" +
-       0 * sizeof_alias_type "anonymous struct 1")
-      with (x + nx * sizeof_alias_type "anonymous struct 1") by lia.
+    cancel (SegArray.undef_full (y + ny * sizeof("Seg")) (n - ny)).
+    pose proof (indexed_undef_full_unfold
+      (undef_segment (x + nx * sizeof("Seg"))) (n - nx) ltac:(lia)) as Hopen.
+    change (SegArray.undef_full (x + nx * sizeof("Seg")) (n - nx) --||--
+      undef_segment (x + nx * sizeof("Seg")) 0 **
+      indexed_undef_seg (undef_segment (x + nx * sizeof("Seg")))
+        1 (n - nx) (Z.to_nat (n - nx - 1))) in Hopen.
+    rewrite Hopen.
+    pose proof (undef_segment_rec_shift__solver_initialization_and_frame
+      (Z.to_nat (n - nx - 1)) (x + nx * sizeof("Seg")) 1 1 (n - nx)) as Htail.
+    change (indexed_undef_seg (undef_segment (x + nx * sizeof("Seg")))
+      1 (n - nx) (Z.to_nat (n - nx - 1)) |--
+      SegArray.undef_full (x + nx * sizeof("Seg") + 1 * sizeof("Seg"))
+        (n - nx - 1)) in Htail.
+    sep_apply_l_atomic Htail.
+    replace (x + nx * sizeof("Seg") + 1 * sizeof("Seg"))
+      with (x + (nx + 1) * sizeof("Seg")) by lia.
+    cancel (SegArray.undef_full (x + (nx + 1) * sizeof("Seg")) (n - nx - 1)).
+    change (&(((x + nx * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |->_)
+      with (&(((x + nx * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |->_).
+    change (&(((x + nx * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |->_)
+      with (&(((x + nx * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |->_).
+    unfold undef_segment.
+    rewrite Z.mul_0_l.
+    simpl eval_addr_expr.
+    rewrite !Z.add_0_r.
     cancel.
   - split_pures; dump_pre_spatial; try lia; eauto.
 Qed.
@@ -632,34 +689,39 @@ Lemma proof_of_solver_entail_wit_3 : solver_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists increasing decreasing.
-  unfold SegArray.undef_full, store_undef_array in *.
-  replace (Z.to_nat (n - ny))
-    with (S (Z.to_nat ((n - ny) - 1))) by lia.
-  simpl store_undef_array_rec.
+  change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+    with (sizeof("Seg")).
   split_pure_spatial.
-  - sep_apply
-      (undef_segment_rec_shift__solver_initialization_and_frame
-        (Z.to_nat (n - ny - 1))
-        (y + ny * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-        1 1 (n - ny)).
-    replace
-      (y + ny * sizeof_front_end_type (FET_alias "anonymous struct 1") +
-       1 * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-      with
-      (y + (ny + 1) * sizeof_front_end_type (FET_alias "anonymous struct 1"))
-      by lia.
-    unfold undef_segment.
-    cancel (IntArray.full b n b_data).
+  - cancel (IntArray.full b n b_data).
     cancel (IntArray.full a n values).
     cancel (SegArray.full x nx increasing).
     cancel (SegArray.full y ny decreasing).
-    replace (1 - 1) with 0 by lia.
-    change (sizeof ("anonymous struct 1"))
-      with (sizeof_alias_type "anonymous struct 1") in *.
-    replace
-      (y + ny * sizeof_alias_type "anonymous struct 1" +
-       0 * sizeof_alias_type "anonymous struct 1")
-      with (y + ny * sizeof_alias_type "anonymous struct 1") by lia.
+    cancel (SegArray.undef_full (x + nx * sizeof("Seg")) (n - nx)).
+    pose proof (indexed_undef_full_unfold
+      (undef_segment (y + ny * sizeof("Seg"))) (n - ny) ltac:(lia)) as Hopen.
+    change (SegArray.undef_full (y + ny * sizeof("Seg")) (n - ny) --||--
+      undef_segment (y + ny * sizeof("Seg")) 0 **
+      indexed_undef_seg (undef_segment (y + ny * sizeof("Seg")))
+        1 (n - ny) (Z.to_nat (n - ny - 1))) in Hopen.
+    rewrite Hopen.
+    pose proof (undef_segment_rec_shift__solver_initialization_and_frame
+      (Z.to_nat (n - ny - 1)) (y + ny * sizeof("Seg")) 1 1 (n - ny)) as Htail.
+    change (indexed_undef_seg (undef_segment (y + ny * sizeof("Seg")))
+      1 (n - ny) (Z.to_nat (n - ny - 1)) |--
+      SegArray.undef_full (y + ny * sizeof("Seg") + 1 * sizeof("Seg"))
+        (n - ny - 1)) in Htail.
+    sep_apply_l_atomic Htail.
+    replace (y + ny * sizeof("Seg") + 1 * sizeof("Seg"))
+      with (y + (ny + 1) * sizeof("Seg")) by lia.
+    cancel (SegArray.undef_full (y + (ny + 1) * sizeof("Seg")) (n - ny - 1)).
+    change (&(((y + ny * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |->_)
+      with (&(((y + ny * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |->_).
+    change (&(((y + ny * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |->_)
+      with (&(((y + ny * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |->_).
+    unfold undef_segment.
+    rewrite Z.mul_0_l.
+    simpl eval_addr_expr.
+    rewrite !Z.add_0_r.
     cancel.
   - split_pures; dump_pre_spatial; try lia; eauto.
 Qed.
@@ -672,6 +734,12 @@ Proof.
   Exists (increasing ++ [(Znth i values 0, Znth i b_data 0)])%list decreasing.
   split_pure_spatial.
   - replace (n - (nx + 1)) with (n - nx - 1) by lia.
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+      with (sizeof("Seg")).
+    change (&(((x + nx * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> Znth i values 0)
+      with (&(((x + nx * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> Znth i values 0).
+    change (&(((x + nx * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> Znth i b_data 0)
+      with (&(((x + nx * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> Znth i b_data 0).
     sep_apply (segarray_full_snoc_lr__solver_scan_transitions_and_exit x nx increasing (Znth i values 0) (Znth i b_data 0) ltac:(lia)).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
@@ -689,6 +757,12 @@ Proof.
   Exists increasing (decreasing ++ [(Znth i b_data 0, Znth i values 0)])%list.
   split_pure_spatial.
   - replace (n - (ny + 1)) with (n - ny - 1) by lia.
+    change (sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+      with (sizeof("Seg")).
+    change (&(((y + ny * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "l") # Int |-> Znth i b_data 0)
+      with (&(((y + ny * sizeof("Seg"))) # "Seg" ->ₛ "l") # Int |-> Znth i b_data 0).
+    change (&(((y + ny * sizeof("Seg"))) # struct "anonymous P087_1513F_swapping_problem struct 1" ->ₛ "r") # Int |-> Znth i values 0)
+      with (&(((y + ny * sizeof("Seg"))) # "Seg" ->ₛ "r") # Int |-> Znth i values 0).
     sep_apply (segarray_full_snoc_lr__solver_scan_transitions_and_exit y ny decreasing (Znth i b_data 0) (Znth i values 0) ltac:(lia)).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
@@ -918,10 +992,16 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (Z_le_gt_dec ny n) as [Hbound | Hbound].
   - dump_pre_spatial. lia.
-  - unfold SegArray.undef_full, store_undef_array.
-    assert (Hzero : Z.to_nat (n - ny) = 0%nat) by lia.
-    rewrite Hzero. cbn [store_undef_array_rec].
-    Intros_p Hempty. dump_pre_spatial. lia.
+  - assert (Hzero : Z.to_nat (n - ny) = 0%nat) by lia.
+    pose proof (indexed_undef_seg_empty
+      (undef_segment (y + ny * sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")))
+      0 (n - ny)) as Hempty.
+    rewrite <- Hzero in Hempty.
+    change (SegArray.undef_full
+      (y + ny * sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+      (n - ny) = (“ 0 = n - ny ” && emp)) in Hempty.
+    rewrite Hempty.
+    Intros_p Hlength. dump_pre_spatial. lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_11_pure : solver_partial_solve_wit_11_pure.
@@ -942,10 +1022,16 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct (Z_le_gt_dec nx n) as [Hbound | Hbound].
   - dump_pre_spatial. lia.
-  - unfold SegArray.undef_full, store_undef_array.
-    assert (Hzero : Z.to_nat (n - nx) = 0%nat) by lia.
-    rewrite Hzero. cbn [store_undef_array_rec].
-    Intros_p Hempty. dump_pre_spatial. lia.
+  - assert (Hzero : Z.to_nat (n - nx) = 0%nat) by lia.
+    pose proof (indexed_undef_seg_empty
+      (undef_segment (x + nx * sizeof(struct "anonymous P087_1513F_swapping_problem struct 1")))
+      0 (n - nx)) as Hempty.
+    rewrite <- Hzero in Hempty.
+    change (SegArray.undef_full
+      (x + nx * sizeof(struct "anonymous P087_1513F_swapping_problem struct 1"))
+      (n - nx) = (“ 0 = n - nx ” && emp)) in Hempty.
+    rewrite Hempty.
+    Intros_p Hlength. dump_pre_spatial. lia.
 Qed.
 
 Lemma proof_of_solver_partial_solve_wit_12_pure : solver_partial_solve_wit_12_pure.

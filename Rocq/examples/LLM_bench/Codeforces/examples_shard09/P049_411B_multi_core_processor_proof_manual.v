@@ -1,10 +1,13 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P049_411B_multi_core_processor_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P049_411B_multi_core_processor_c_program.
+#[local] Existing Instance P049_411B_multi_core_processor_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P049_411B_multi_core_processor_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P049_411B_multi_core_processor_lib.
 Local Open Scope sac.
+Module IntUndefBytes := ArrayUndefByteBridge(StoreIntAsElement).
 
 Lemma proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_goal_1.
 Proof.
@@ -135,50 +138,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_4_split_goal_spatial : solver_entail_wit_4_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hcell : forall p,
-    p # Int |->_ |-- UCharArray.undef_full p 4).
-  {
-    intros p.
-    unfold UCharArray.undef_full, store_undef_array.
-    simpl.
-    rewrite undef_store_int_undef_store_char.
-    Intros.
-    replace undef_store_uchar with undef_store_char by reflexivity.
-    split_pure_spatial.
-    - replace (p + 0) with p by lia. cancel.
-    - dump_pre_spatial. lia.
-  }
-  assert (Harray : forall p (array_len : nat),
-    IntArray.undef_full p (Z.of_nat array_len) |--
-    UCharArray.undef_full p (4 * Z.of_nat array_len)).
-  {
-    intros p array_len. revert p.
-    induction array_len as [|array_len IH]; intros p.
-    - simpl. rewrite IntArray.undef_full_empty.
-      rewrite UCharArray.undef_full_empty. cancel.
-    - rewrite Nat2Z.inj_succ.
-      rewrite (IntArray.undef_full_unfold p (Z.of_nat array_len) (@nil Z)) by lia.
-      sep_apply_l_atomic
-        (IntArray.undef_seg_to_undef_full p 1 (Z.succ (Z.of_nat array_len))).
-      replace (p + 0 * sizeof(INT)) with p by lia.
-      sep_apply_l_atomic (Hcell p).
-      try rewrite sizeof_int in *.
-      try rewrite sizeof_uchar in *.
-      replace (p + 1 * 4) with (p + 4) by lia.
-      replace (Z.succ (Z.of_nat array_len) - 1) with (Z.of_nat array_len) by lia.
-      sep_apply_l_atomic (IH (p + 4)).
-      replace (4 * Z.succ (Z.of_nat array_len)) with (4 + 4 * Z.of_nat array_len) by lia.
-      sep_apply_r_atomic
-        (UCharArray.undef_full_merge_to_undef_full
-          p 4 (4 + 4 * Z.of_nat array_len)).
-      + dump_pre_spatial. pose proof (Nat2Z.is_nonneg array_len). lia.
-      + replace (p + 4 * 1) with (p + 4) by lia.
-        replace (4 + 4 * Z.of_nat array_len - 4) with (4 * Z.of_nat array_len) by lia.
-        cancel.
-      rewrite sizeof_uchar.
-      replace (p + 4 * 1) with (p + 4) by lia.
-      cancel.
-  }
   sep_apply_l_atomic
     (IntArray.undef_full_split_to_undef_seg
       (&( "writers" )) (k + 1) 105 ltac:(lia)).
@@ -186,11 +145,13 @@ Proof.
     (IntArray.undef_seg_to_undef_full
       (&( "writers" )) 0 (k + 1)).
   replace ((&( "writers" )) + 0 * sizeof(INT)) with (&( "writers" )) by lia.
-  replace (k + 1 - 0) with (Z.of_nat (Z.to_nat (k + 1))) by lia.
-  sep_apply_l_atomic
-    (Harray (&( "writers" )) (Z.to_nat (k + 1))).
-  replace (Z.of_nat (Z.to_nat (k + 1))) with (k + 1) by lia.
-  rewrite sizeof_int.
+  replace (k + 1 - 0) with (k + 1) by lia.
+  pose proof (IntUndefBytes.undef_full_to_uchar_full
+    union_undef_int_to_uchar_full (&( "writers" )) (k + 1) ltac:(lia)) as Hbytes.
+  change (IntArray.undef_full (&( "writers" )) (k + 1) |--
+    UCharArray.undef_full (&( "writers" )) ((k + 1) * sizeof(INT))) in Hbytes.
+  sep_apply_l_atomic Hbytes.
+  replace (sizeof(INT) * (k + 1)) with ((k + 1) * sizeof(INT)) by ring.
   cancel.
 Qed.
 
@@ -218,32 +179,16 @@ Proof.
     IntArray.full p 1 (repeat 0 1%nat)).
   {
     intros p Halign.
-    unfold UCharArray.full, IntArray.full, store_array.
-    unfold StoreUCharAsElement.storeA, StoreIntAsElement.storeA.
-    rewrite sizeof_int, sizeof_uchar.
-    cbn.
-    replace (p + 0) with p by lia.
-    rewrite store_int_store_char.
-    Exists 0 0 0 0.
-    normalize.
+    change (UCharArray.full p 4 (repeat 0 4) |--
+      IntArray.full p 1 (0 :: nil)).
+    rewrite IntArray.full_unfold, IntArray.seg_empty.
     split_pure_spatial.
-    - Intros_p H4. Intros_p Hnil.
-      sep_apply (store_uchar_cast p 0).
-      sep_apply (store_uchar_cast (p + 1) 0).
-      sep_apply (store_uchar_cast (p + 2) 0).
-      sep_apply (store_uchar_cast (p + 3) 0).
-      replace (signed_last_nbits 0 8) with 0 by
-        (rewrite signed_last_nbits_eq; lia).
-      cancel.
-    - Intros_p H4'. Intros_p Hnil'.
-      split_pures.
-      + dump_pre_spatial; reflexivity.
-      + dump_pre_spatial; reflexivity.
-      + dump_pre_spatial; vm_compute; reflexivity.
-      + dump_pre_spatial; int_auto.
-        * pose proof Int.min_signed_neg; lia.
-        * pose proof Int.max_signed_pos; lia.
-      + dump_pre_spatial; exact Halign.
+    - apply (uchar_full_to_store_integer 4 4 p (Vector.const 0 4) 0).
+      + lia.
+      + exact Halign.
+      + reflexivity.
+      + unfold valid_signed_value. cbn. lia.
+    - dump_pre_spatial. reflexivity.
   }
   assert (Harray : forall (array_len : nat) p,
     aligned_4 p ->
@@ -251,11 +196,9 @@ Proof.
     IntArray.full p (Z.of_nat array_len) (repeat 0 array_len)).
   {
     induction array_len as [|array_len IH]; intros p Halign.
-    - unfold UCharArray.full, IntArray.full, store_array.
-      cbn. Intros_p Hzero. Intros_p Hnil.
-      split_pure_spatial.
-      + cancel emp.
-      + split_pures; dump_pre_spatial; auto.
+    - change (UCharArray.full p 0 nil |-- IntArray.full p 0 nil).
+      rewrite UCharArray.full_empty, IntArray.full_empty.
+      cancel.
     - replace (repeat 0 (4 * S array_len)%nat)
         with (repeat 0 4%nat ++ repeat 0 (4 * array_len)%nat).
       2:{ rewrite <- repeat_app. f_equal. lia. }
@@ -282,9 +225,9 @@ Proof.
         (UCharArray.seg_to_full p 4 (4 * Z.of_nat (S array_len))
           (repeat 0 (4 * array_len)%nat)).
       replace (p + 0 * sizeof(UCHAR)) with p by
-        (rewrite sizeof_uchar; lia).
+        lia.
       replace (p + 4 * sizeof(UCHAR)) with (p + 4) by
-        (rewrite sizeof_uchar; lia).
+        reflexivity.
       sep_apply_l_atomic (Hblock p Halign).
       assert (Halign4 : aligned_4 (p + 4)).
       {
@@ -299,7 +242,7 @@ Proof.
         (IntArray.full_merge_to_full p 1 (Z.of_nat (S array_len))
           (repeat 0 1%nat) (repeat 0 array_len) ltac:(lia)) as Hmerge.
       replace (p + 1 * sizeof(INT)) with (p + 4) in Hmerge by
-        (rewrite sizeof_int; lia).
+        reflexivity.
       replace (Z.of_nat (S array_len) - 1) with (Z.of_nat array_len) in Hmerge by lia.
       sep_apply Hmerge.
       cbn. reflexivity.
@@ -309,7 +252,6 @@ Proof.
     (Harray (Z.to_nat (k + 1)) (&( "writers" )) PreH18) as Hwhole.
   replace (Z.of_nat (Z.to_nat (k + 1))) with (k + 1) in Hwhole by lia.
   unfold repeat_Z.
-  rewrite sizeof_int.
   replace ((&( "writers" )) + 0 * 4) with (&( "writers" )) by lia.
   replace (Z.to_nat (4 * (k + 1)))
     with (4 * Z.to_nat (k + 1))%nat by lia.

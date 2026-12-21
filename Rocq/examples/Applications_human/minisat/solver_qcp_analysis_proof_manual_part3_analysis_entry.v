@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -79,6 +80,15 @@ Qed.
 
 
 
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_analyze_safety_wit_34_learnt : solver_analyze_safety_wit_34_learnt.
+Proof.
+ LLM_pre_process ltac:(lia || int_auto).
+ msat_analyze_scan_count_bound.
+Qed.
+*)
+
+
 Lemma proof_of_solver_analyze_safety_wit_35_learnt : solver_analyze_safety_wit_35_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
@@ -86,14 +96,8 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_37_learnt : solver_analyze_safety_wit_37_learnt.
-Proof.
- LLM_pre_process ltac:(lia || int_auto).
- msat_analyze_scan_count_bound.
-Qed.
-
-
-Lemma proof_of_solver_analyze_safety_wit_81 : solver_analyze_safety_wit_81.
+(* Retired VC; the current solver_analyze_safety_wit_58_learnt is in the generated auto proof.
+Lemma proof_of_solver_analyze_safety_wit_58 : solver_analyze_safety_wit_58.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   bind_fact ( analyze_backward_scan_inv anz_n anz_F anz_A_arr K Mresolved anz_focus words_resolved cnt ind Sresolved
@@ -143,6 +147,7 @@ Proof.
     split; lia. }
   msat_manual_entailer_with ltac:(lia).
 Qed.
+*)
 
 
 Lemma proof_of_solver_analyze_which_implies_wit_1 : solver_analyze_which_implies_wit_1.
@@ -224,7 +229,7 @@ Proof.
     (ms_tags M0) tags_now tagged_now
     (replace_Znth (Znth j tagged_now 0) 0 tags_rollback)).
   { eapply removable_rollback_step__lit_removable; eauto. }
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "tagged") tagged tagged_now cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "tagged") tagged tagged_now cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
   sep_apply_l_atomic
     (CharArray.missing_i_merge_to_full tags_ptr
       (Znth j tagged_now 0) lrm_n 0 tags_rollback).
@@ -334,7 +339,7 @@ Proof.
   pose proof (solver_shape_scratch_update__lit_removable
     M0 tags_now tagged_now stack_now
     Hshape ltac:(lia)) as Hshapeout.
-  sep_apply (Veci.rep_ptr_rep &(s # "solver_t" ->ₛ "stack") p stack_now).
+  sep_apply (Veci.rep_ptr_rep &(s # struct "solver_t" ->ₛ "stack") p stack_now).
   sep_apply
     (solver_removable_scratch_refold_general__lit_removable
       s M0 lrm_n reasons_ptr levels_ptr trail_ptr tags_ptr
@@ -368,7 +373,8 @@ Qed.
 
 
 
-Lemma proof_of_solver_lit_removable_safety_wit_36 : solver_lit_removable_safety_wit_36.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_lit_removable_safety_wit_34 : solver_lit_removable_safety_wit_34.
 Proof.  LLM_pre_process ltac:(lia || int_auto).
   match goal with
   | H : clause_hdr_word _ _ <= _ |- _ => unfold clause_hdr_word in H
@@ -377,6 +383,7 @@ Proof.  LLM_pre_process ltac:(lia || int_auto).
   all: dump_pre_spatial.
   all: destruct is_learnt_now; lia.
 Qed.
+*)
 
 
 Lemma proof_of_solver_lit_removable_which_implies_wit_1 : solver_lit_removable_which_implies_wit_1.

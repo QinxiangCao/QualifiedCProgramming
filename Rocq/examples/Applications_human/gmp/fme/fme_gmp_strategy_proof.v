@@ -8,6 +8,7 @@ Local Open Scope Z_scope.
 Local Open Scope monad.
 Local Open Scope sac.
 Local Open Scope string.
+#[local] Existing Instance fme_gmp_c_program.ProgramCEnv.
 
 Lemma fme_gmp_strategy5_correctness : fme_gmp_strategy5.
 Proof.
@@ -69,6 +70,7 @@ Qed.
 Lemma fme_gmp_strategy15_correctness : fme_gmp_strategy15.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "__mpz_struct")) with (sizeof("__mpz_struct")).
   assert (Hp_null : p <> NULL) by (unfold NULL; lia).
   sep_apply (mpz_coef_array_split p i n l); try lia; try exact Hp_null.
   cancel (mpz_coef_array_missing_i_rec p i 0 n l).
@@ -98,6 +100,7 @@ Qed.
 Lemma fme_gmp_strategy16_correctness : fme_gmp_strategy16.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "__mpz_struct")) with (sizeof("__mpz_struct")).
   change (store_Z (p + i * sizeof("__mpz_struct")) (coef_Znth i l 0))
     with (mpz_store p i (coef_Znth i l 0)).
   unfold mpz_coef_array_missing_i_rec.
@@ -207,7 +210,14 @@ Proof.
     Intros_p Hh.
     Exists h y.
     split_pure_spatial.
-    + normalize; repeat cancel.
+    + normalize.
+      rewrite ?fme_gmp_c_program.eval_addr_expr_alias_struct_tag_InequList_coef_608_610,
+        ?fme_gmp_c_program.eval_addr_expr_struct_InequList_coef_610,
+        ?fme_gmp_c_program.eval_addr_expr_alias_struct_tag_InequList_next_608_609,
+        ?fme_gmp_c_program.eval_addr_expr_struct_InequList_next_609.
+      cancel (mpz_coef_array h n c).
+      cancel (InequList y n l).
+      cancel.
     + repeat split_pures; dump_pre_spatial; assumption.
   - dump_pre_spatial; exact Hor.
 Qed.
@@ -215,6 +225,7 @@ Qed.
 Lemma fme_gmp_strategy17_correctness : fme_gmp_strategy17.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "__mpz_struct")) with (sizeof("__mpz_struct")).
   assert (Hp_null : p <> NULL) by (unfold NULL; lia).
   change (store_Z (p + i * sizeof("__mpz_struct")) v)
     with (mpz_store p i v).

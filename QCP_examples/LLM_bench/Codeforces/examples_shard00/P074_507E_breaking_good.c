@@ -10,7 +10,7 @@ typedef struct
     int to, next, id;
 } Adj;
 /* QCP_INSERT_BEGIN:P074_507E_breaking_good.support */
-/*@ Extern Coq
+/*@ Extern
       (ztriple_1 : Z * Z * Z -> Z)
       (ztriple_2 : Z * Z * Z -> Z)
       (ztriple_3 : Z * Z * Z -> Z)

@@ -4,13 +4,15 @@ begin
 
 named_theorems modular_power_goal_vc_proofs "Primary VC proofs"
 
-locale modular_power_goal_Operations = QCP32BE_Operations 
+locale modular_power_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation modular_power_safety_wit_1 :: "bool" where
   "modular_power_safety_wit_1 \<equiv>
@@ -20,10 +22,10 @@ abbreviation modular_power_safety_wit_1 :: "bool" where
       (0 <= b) \<longrightarrow>
       (2 <= modulus) \<longrightarrow>
       (modulus <= 100000) \<longrightarrow>
-      ((  (&(''result'') # INT |->_)
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''modulus'') # INT |-> modulus)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''result'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_2 :: "bool" where
@@ -37,10 +39,10 @@ abbreviation modular_power_safety_wit_2 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_3 :: "bool" where
@@ -55,10 +57,10 @@ abbreviation modular_power_safety_wit_3 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_4 :: "bool" where
@@ -73,10 +75,10 @@ abbreviation modular_power_safety_wit_4 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_5 :: "bool" where
@@ -91,10 +93,10 @@ abbreviation modular_power_safety_wit_5 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_6 :: "bool" where
@@ -110,10 +112,10 @@ abbreviation modular_power_safety_wit_6 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>(((result * a_2) ~= (-9223372036854775808)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>(((result * a_2) ~= (-9223372036854775808)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(modulus ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_7 :: "bool" where
@@ -129,10 +131,10 @@ abbreviation modular_power_safety_wit_7 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>((result * a_2) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>((result * a_2) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (result * a_2))\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_8 :: "bool" where
@@ -148,10 +150,10 @@ abbreviation modular_power_safety_wit_8 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> (signed_last_nbits ((result * a_2) % modulus) (32::int) :: int))) |-- (  \<lceil>(((a_2 * a_2) ~= (-9223372036854775808)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> (signed_last_nbits ((result * a_2) % modulus) (32::int) :: int))) |-- (  \<lceil>(((a_2 * a_2) ~= (-9223372036854775808)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(modulus ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_9 :: "bool" where
@@ -167,10 +169,10 @@ abbreviation modular_power_safety_wit_9 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> (signed_last_nbits ((result * a_2) % modulus) (32::int) :: int))) |-- (  \<lceil>((a_2 * a_2) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> (signed_last_nbits ((result * a_2) % modulus) (32::int) :: int))) |-- (  \<lceil>((a_2 * a_2) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (a_2 * a_2))\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_10 :: "bool" where
@@ -186,10 +188,10 @@ abbreviation modular_power_safety_wit_10 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>(((a_2 * a_2) ~= (-9223372036854775808)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>(((a_2 * a_2) ~= (-9223372036854775808)) | (modulus ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(modulus ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_11 :: "bool" where
@@ -205,10 +207,10 @@ abbreviation modular_power_safety_wit_11 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> a_2)
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>((a_2 * a_2) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a_2)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>((a_2 * a_2) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (a_2 * a_2))\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_12 :: "bool" where
@@ -224,10 +226,10 @@ abbreviation modular_power_safety_wit_12 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> (signed_last_nbits ((a_2 * a_2) % modulus) (32::int) :: int))
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> (signed_last_nbits ((result * a_2) % modulus) (32::int) :: int))) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (signed_last_nbits ((a_2 * a_2) % modulus) (32::int) :: int))
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> (signed_last_nbits ((result * a_2) % modulus) (32::int) :: int))) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_13 :: "bool" where
@@ -243,10 +245,10 @@ abbreviation modular_power_safety_wit_13 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> (signed_last_nbits ((a_2 * a_2) % modulus) (32::int) :: int))
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> (signed_last_nbits ((result * a_2) % modulus) (32::int) :: int))) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (signed_last_nbits ((a_2 * a_2) % modulus) (32::int) :: int))
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> (signed_last_nbits ((result * a_2) % modulus) (32::int) :: int))) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_14 :: "bool" where
@@ -262,10 +264,10 @@ abbreviation modular_power_safety_wit_14 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> (signed_last_nbits ((a_2 * a_2) % modulus) (32::int) :: int))
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (signed_last_nbits ((a_2 * a_2) % modulus) (32::int) :: int))
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>((b_2 ~= (INT_MIN)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_safety_wit_15 :: "bool" where
@@ -281,10 +283,10 @@ abbreviation modular_power_safety_wit_15 :: "bool" where
       (0 <= result) \<longrightarrow>
       (result < modulus) \<longrightarrow>
       (ModularPowerProgress a b modulus a_2 b_2 result) \<longrightarrow>
-      ((  (&(''modulus'') # INT |-> modulus)
-  ** (&(''a'') # INT |-> (signed_last_nbits ((a_2 * a_2) % modulus) (32::int) :: int))
-  ** (&(''b'') # INT |-> b_2)
-  ** (&(''result'') # INT |-> result)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''modulus'') # INT |-> modulus)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (signed_last_nbits ((a_2 * a_2) % modulus) (32::int) :: int))
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b_2)
+  ** ((cenv_variable_address qcp_selected_env ''result'') # INT |-> result)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation modular_power_entail_wit_1 :: "bool" where

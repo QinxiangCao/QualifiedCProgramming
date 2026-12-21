@@ -1,51 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.LiteOS Require Import OsGetSortLinkAttribute_c_program.
+From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
+From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
+From SimpleC.EE.Applications_human.LiteOS Require Import OsGetSortLinkAttribute_c_program_spec.
+Import OsGetSortLinkAttribute_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.glob_vars_and_defs.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.Los_Verify_State_def.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.sortlink.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.tick_backup.
-Local Open Scope sac.
-From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_goal.
-From SimpleC.EE.Applications_human Require Import los_sortlink_strategy_proof.
-
-Module Specs.
-Module OsGetSortLinkAttribute.
-Definition default : naive_C_Rules.Spec ([i32],  * struct "SortLinkAttribute")%ctype :=
-  fun F =>
-ALL (u: Z),
-HoareFun ([i32],  * struct "SortLinkAttribute")%ctype
-  (fun type =>
-  (“ (( &( "g_taskSortLink" ) ) <> 0) ”
-  &&  “ (( &( "g_swtmrSortLink" ) ) <> 0) ”
-  &&  “ (type = u) ”
-  &&  emp))
-  (fun type retval =>
-(orp
-  (“ (u <> 1) ”
-  &&  “ (u <> 2) ”
-  &&  “ (retval = 0) ”
-  &&  “ (type = u) ”
-  &&  emp)
-(orp
-  (“ (u = 2) ”
-  &&  “ (retval = ( &( "g_swtmrSortLink" ) )) ”
-  &&  “ (type = u) ”
-  &&  emp)
-  (“ (u = 1) ”
-  &&  “ (retval = ( &( "g_taskSortLink" ) )) ”
-  &&  “ (type = u) ”
-  &&  emp))))
-  F.
-End OsGetSortLinkAttribute.
-End Specs.
-
-Module FnPtrSpec.
-Module OsGetSortLinkAttribute.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "OsGetSortLinkAttribute" ) ) Specs.OsGetSortLinkAttribute.default.
-End OsGetSortLinkAttribute.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function OsGetSortLinkAttribute -----*)
 

@@ -4,7 +4,7 @@ begin
 
 text \<open>Rocq mirror: SeparationLogic/ArrayLibCore.v.\<close>
 
-locale ArrayLibCoreSig_Internal = StoreLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
+locale ArrayLibCoreSig_Internal = StoreLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -18,13 +18,6 @@ locale ArrayLibCoreSig_Internal = StoreLibSig_Internal arch_ptr_size arch_ptr_al
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
 
 
 
@@ -41,12 +34,12 @@ locale ArrayLibCoreSig = StoreLibSig arch_ptr_size arch_ptr_align arch_addr_max_
 begin
 
 sublocale retained?: ArrayLibCoreSig_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)"
   by unfold_locales
 
 end
 
-locale Element_Store_Operations_Internal = StoreLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
+locale Element_Cell_Operations_Internal = StoreLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -61,12 +54,13 @@ locale Element_Store_Operations_Internal = StoreLib_Operations_Internal arch_ptr
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool" +
   fixes sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 
 
 
-locale Element_Store_Operations = StoreLib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes
+
+locale Element_Cell_Operations = StoreLib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -77,17 +71,17 @@ locale Element_Store_Operations = StoreLib_Operations arch_ptr_size arch_ptr_ali
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list" +
   fixes sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
-sublocale retained?: Element_Store_Operations_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA storeA undefstoreA
+sublocale retained?: Element_Cell_Operations_Internal
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end
 
-locale ArrayLib_Operations_Internal = Element_Store_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+locale ArrayLib_Operations_Internal = Element_Cell_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -102,12 +96,38 @@ locale ArrayLib_Operations_Internal = Element_Store_Operations_Internal arch_ptr
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 
 
 
-locale ArrayLib_Operations = Element_Store_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+context ArrayLib_Operations_Internal
+begin
+
+definition index_addr :: "addr \<Rightarrow> int \<Rightarrow> addr" where
+  "index_addr x i = x + i * sizeA"
+
+abbreviation at_index :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L" where
+  "at_index x i a \<equiv> cell (x + i * sizeA) a"
+
+abbreviation undef_at :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L" where
+  "undef_at x i \<equiv> undef_cell (x + i * sizeA)"
+
+lemma at_addr: "at_index x i a = cell (x + i * sizeA) a"
+  by simp
+
+lemma undef_at_addr: "undef_at x i = undef_cell (x + i * sizeA)"
+  by simp
+
+lemma at_shift: "at_index (x+n*sizeA) lo a --||-- at_index x (lo+n) a"
+  by (simp add: algebra_simps logic_equiv_def derivable1_def)
+
+lemma undef_at_shift: "undef_at (x+n*sizeA) lo --||-- undef_at x (lo+n)"
+  by (simp add: algebra_simps logic_equiv_def derivable1_def)
+
+end
+
+locale ArrayLib_Operations = Element_Cell_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -118,18 +138,18 @@ locale ArrayLib_Operations = Element_Store_Operations arch_ptr_size arch_ptr_ali
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 sublocale retained?: ArrayLib_Operations_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA storeA undefstoreA
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end
 
-locale ELEMENT_STORE_Internal = ArrayLibCoreSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv +
-  Element_Store_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+locale ELEMENT_CELL_Internal = ArrayLibCoreSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 +
+  Element_Cell_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -143,31 +163,17 @@ locale ELEMENT_STORE_Internal = ArrayLibCoreSig_Internal arch_ptr_size arch_ptr_
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L" +
-  assumes store_to_undefstore:
-      "storeA x lo a |-- undefstoreA x lo"
-    and storeA_shift:
-      "storeA (x+n*sizeA) lo a --||-- storeA x (lo+n) a"
-    and undefstoreA_shift:
-      "undefstoreA (x+n*sizeA) lo --||-- undefstoreA x (lo+n)"
-    and store_to_align:
-      "storeA x lo a |-- store_align_n sizeA"
-    and undefstore_to_align:
-      "undefstoreA x lo |-- store_align_n sizeA"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L" +
+  assumes cell_to_undef: "cell p a |-- undef_cell p"
+    and cell_to_align: "cell p a |-- store_align_n sizeA"
+    and undef_cell_to_align: "undef_cell p |-- store_align_n sizeA"
 
 
 
-locale ELEMENT_STORE = ArrayLibCoreSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes +
-  Element_Store_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+locale ELEMENT_CELL = ArrayLibCoreSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes +
+  Element_Cell_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -178,25 +184,19 @@ locale ELEMENT_STORE = ArrayLibCoreSig arch_ptr_size arch_ptr_align arch_addr_ma
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L" +
-  assumes store_to_undefstore:
-      "storeA x lo a |-- undefstoreA x lo"
-    and storeA_shift:
-      "storeA (x+n*sizeA) lo a --||-- storeA x (lo+n) a"
-    and undefstoreA_shift:
-      "undefstoreA (x+n*sizeA) lo --||-- undefstoreA x (lo+n)"
-    and store_to_align:
-      "storeA x lo a |-- store_align_n sizeA"
-    and undefstore_to_align:
-      "undefstoreA x lo |-- store_align_n sizeA"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L" +
+  assumes cell_to_undef: "cell p a |-- undef_cell p"
+    and cell_to_align: "cell p a |-- store_align_n sizeA"
+    and undef_cell_to_align: "undef_cell p |-- store_align_n sizeA"
 begin
 
-sublocale retained?: ELEMENT_STORE_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA
-  by unfold_locales (fact store_to_undefstore storeA_shift undefstoreA_shift store_to_align undefstore_to_align)+
+sublocale retained?: ELEMENT_CELL_Internal
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
+  by unfold_locales (fact cell_to_undef cell_to_align undef_cell_to_align)+
 
 end
+
 
 context ArrayLibCoreSig_Internal
 begin
@@ -245,8 +245,8 @@ proof (induction l arbitrary:lo)
     fix w
     assume source: "w \<in> store_array_rec storeA x lo hi []"
     have source_expanded:
-        "w \<in> ((\<lceil>(lo=hi)\<rceil>\<^sub>p) && ((\<lceil>(([]::'a list)=[])\<rceil>\<^sub>p) && emp))"
-      using source by simp
+        "w \<in> ((\<lceil>(lo=hi)\<rceil>\<^sub>p) && emp)"
+      using source by (simp add: andp_def coq_prop_def)
     have guard: "w \<in> (\<lceil>(lo=hi)\<rceil>\<^sub>p)"
       by (rule andp_member_leftD[OF source_expanded])
     have raw: "w \<in> {w. lo=hi}" using guard unfolding coq_prop_def .
@@ -289,12 +289,8 @@ proof (cases l)
   proof (unfold Nil derivable1_def, intro allI impI)
     fix w
     assume source: "w \<in> store_array_rec storeA x lo lo []"
-    have expanded:
-        "w \<in> ((\<lceil>True\<rceil>\<^sub>p) && ((\<lceil>True\<rceil>\<^sub>p) && emp))"
-      using source by simp
-    have tail: "w \<in> ((\<lceil>True\<rceil>\<^sub>p) && emp)"
-      by (rule andp_member_rightD[OF expanded])
-    have emp_member: "w \<in> emp" by (rule andp_member_rightD[OF tail])
+    have emp_member: "w \<in> emp"
+      using source by (simp add: andp_def coq_prop_def)
     have pure_member: "w \<in> (\<lceil>(([]::'a list)=[])\<rceil>\<^sub>p)"
       by (rule coq_prop_memberI) simp
     show "w \<in> ((\<lceil>(([]::'a list)=[])\<rceil>\<^sub>p) && emp)"
@@ -357,7 +353,7 @@ lemma store_array_missing_i_rec_length_member:
 proof (induction l arbitrary:lo w)
   case Nil
   have false_member: "w \<in> (\<lceil>False\<rceil>\<^sub>p)"
-    using Nil.prems by (simp only: store_array_missing_i_rec.simps)
+    using Nil.prems by (simp only: store_array_missing_i_rec_simps)
   have impossible: False by (rule coq_prop_memberD[OF false_member])
   show ?case by (rule FalseE[OF impossible])
 next
@@ -368,7 +364,7 @@ next
     have expanded:
         "w \<in> (((\<lceil>True\<rceil>\<^sub>p) && (store_array_rec storeA x (lo+1) hi l)) || ((\<lceil>False\<rceil>\<^sub>p) && ((storeA x lo a) \<star>\<^sub>p (store_array_missing_i_rec storeA x lo (lo+1) hi l))))"
       using Cons.prems True
-      by (simp only: store_array_missing_i_rec.simps simp_thms less_irrefl)
+      by (simp only: store_array_missing_i_rec_simps simp_thms less_irrefl)
     from orp_memberD[OF expanded] have tail:
         "w \<in> store_array_rec storeA x (lo+1) hi l"
     proof
@@ -392,7 +388,7 @@ next
     have expanded:
         "w \<in> (((\<lceil>False\<rceil>\<^sub>p) && (store_array_rec storeA x (lo+1) hi l)) || ((\<lceil>(i>lo)\<rceil>\<^sub>p) && ((storeA x lo a) \<star>\<^sub>p (store_array_missing_i_rec storeA x i (lo+1) hi l))))"
       using Cons.prems False
-      by (simp only: store_array_missing_i_rec.simps simp_thms)
+      by (simp only: store_array_missing_i_rec_simps simp_thms)
     from orp_memberD[OF expanded] have branch:
         "w \<in> ((\<lceil>(i>lo)\<rceil>\<^sub>p) && ((storeA x lo a) \<star>\<^sub>p (store_array_missing_i_rec storeA x i (lo+1) hi l)))"
     proof
@@ -425,7 +421,7 @@ proof (unfold derivable1_def, intro allI impI)
   fix w
   assume source: "w \<in> store_array_missing_i_rec storeA x i lo hi l"
   have length_eq: "int (length l)=hi-lo"
-    by (rule store_array_missing_i_rec_length_member[OF source])
+    by (rule store_array_missing_i_rec_length_member[where storeA=storeA and x=x, OF source])
   show "w \<in> (\<lceil>(int (length l)=hi-lo)\<rceil>\<^sub>p)"
     by (rule coq_prop_memberI[OF length_eq])
 qed
@@ -460,7 +456,7 @@ lemma store_array_rec_split_to_missing_i:
 proof (induction xs arbitrary: lo)
   case Nil
   then show ?case
-    by (auto simp: store_array_rec.simps store_array_missing_i_rec.simps
+    by (auto simp: store_array_rec_simps store_array_missing_i_rec_simps
           derivable1_def sepcon_def andp_def coq_prop_def;
         linarith)
 next
@@ -469,7 +465,7 @@ next
   proof (cases "n=lo")
     case True
     then show ?thesis
-      by (auto simp: store_array_rec.simps store_array_missing_i_rec.simps
+      by (auto simp: store_array_rec_simps store_array_missing_i_rec_simps
             Znth_def derivable1_def sepcon_def orp_def andp_def coq_prop_def;
           blast)
   next
@@ -511,7 +507,7 @@ next
       "?A \<star>\<^sub>p ?M |--
         store_array_missing_i_rec storeA x n lo hi (a#xs)"
       using lt
-      by (auto simp: store_array_missing_i_rec.simps derivable1_def
+      by (auto simp: store_array_missing_i_rec_simps derivable1_def
             sepcon_def orp_def andp_def coq_prop_def;
           blast)
     have finish:
@@ -519,7 +515,7 @@ next
         ?B \<star>\<^sub>p store_array_missing_i_rec storeA x n lo hi (a#xs)"
       by (rule derivable1_sepcon_mono[OF derivable1_refl missing_intro])
     show ?thesis
-      by (simp only: store_array_rec.simps;
+      by (simp only: store_array_rec_simps;
           rule derivable1_trans[OF lifted derivable1_trans[OF middle finish]])
   qed
 qed
@@ -541,7 +537,7 @@ lemma store_array_missing_i_merge_to_rec:
 proof (induction xs arbitrary: lo)
   case Nil
   then show ?case
-    by (auto simp: store_array_missing_i_rec.simps store_array_rec.simps
+    by (auto simp: store_array_missing_i_rec_simps store_array_rec_simps
           replace_Znth_def replace_nth_def derivable1_def sepcon_def coq_prop_def;
         linarith)
 next
@@ -550,7 +546,7 @@ next
   proof (cases "n=lo")
     case True
     then show ?thesis
-      by (auto simp: store_array_missing_i_rec.simps store_array_rec.simps
+      by (auto simp: store_array_missing_i_rec_simps store_array_rec_simps
             replace_Znth_def replace_nth_def derivable1_def sepcon_def orp_def andp_def
             coq_prop_def;
           blast)
@@ -574,7 +570,7 @@ next
       "store_array_missing_i_rec storeA x n lo hi (old#xs) |--
         ?A \<star>\<^sub>p ?M"
       using lt
-      by (auto simp: store_array_missing_i_rec.simps derivable1_def
+      by (auto simp: store_array_missing_i_rec_simps derivable1_def
             sepcon_def orp_def andp_def coq_prop_def;
           blast)
     have exposed:
@@ -605,7 +601,7 @@ next
       by (rule derivable1_sepcon_mono[OF derivable1_refl ih])
     show ?thesis
       unfolding replacement
-      apply (simp only: store_array_rec.simps)
+      apply (simp only: store_array_rec_simps)
       by (rule derivable1_trans[OF exposed derivable1_trans[OF reorder finish]])
   qed
 qed
@@ -617,6 +613,14 @@ lemma store_array_missing_i_merge_to_array:
     store_array storeA x m (replace_Znth n a xs)"
   using store_array_missing_i_merge_to_rec[of 0 n m storeA x a xs]
     assms unfolding store_array_def by simp
+
+lemma indexed_missing_i_merge_to_full:
+  assumes "0 \<le> i" "i < n"
+  shows "P i a \<star>\<^sub>p indexed_missing_i P i 0 n xs |--
+    indexed_full P n (replace_Znth i a xs)"
+  using store_array_missing_i_merge_to_array
+    [where storeA="\<lambda>_. P" and x=0, OF assms]
+  by simp
 
 lemma store_undef_array_rec_append_equiv:
   "store_undef_array_rec storeF x lo hi (n1+n2) --||--
@@ -656,7 +660,7 @@ next
           store_undef_array_rec storeF x ((lo+1)+int n1) hi n2)"
     by (rule sepcon_cong[OF logic_equiv_refl tail])
   show ?case
-    apply (simp only: add_Suc store_undef_array_rec.simps)
+    apply (simp only: add_Suc store_undef_array_rec_simps)
     using logic_equiv_trans[OF lifted logic_equiv_sepcon_assoc]
     by (simp add: add.assoc)
 qed
@@ -668,7 +672,7 @@ lemma store_array_rec_append_merge:
 proof (induction xs arbitrary: lo)
   case Nil
   show ?case
-    apply (simp only: append_Nil store_array_rec.simps)
+    apply (simp only: append_Nil store_array_rec_simps)
     using unit_spec join_comm
     unfolding derivable1_def sepcon_def andp_def coq_prop_def emp_def
     by blast
@@ -687,7 +691,7 @@ next
       ?A \<star>\<^sub>p store_array_rec storeF x (lo+1) hi (xs@ys)"
     by (rule derivable1_sepcon_mono[OF derivable1_refl Cons.IH])
   show ?case
-    by (simp only: store_array_rec.simps append_Cons;
+    by (simp only: store_array_rec_simps append_Cons;
         rule derivable1_trans[OF assoc_back finish])
 qed
 
@@ -729,7 +733,7 @@ next
           store_array_rec storeF x ((lo+1)+int (length xs)) hi ys)"
     by (rule derivable1_sepcon_mono[OF derivable1_refl tail])
   show ?case
-    apply (simp only: append_Cons store_array_rec.simps length_Cons)
+    apply (simp only: append_Cons store_array_rec_simps length_Cons)
     using derivable1_trans[OF lifted derivable1_sepcon_assoc1]
     by (simp add: add.assoc)
 qed
@@ -743,7 +747,7 @@ proof (unfold derivable1_def, intro allI impI)
   fix w
   assume source: "w \<in> store_array_rec storeF x lo hi zs"
   have length_eq: "int (length zs) = hi-lo"
-    by (rule derivable_coq_propD[OF store_array_rec_length source])
+    by (rule derivable_coq_propD[OF store_array_rec_length[of storeF x lo hi zs] source])
   let ?k = "nat (mid-lo)"
   let ?p = "sublist 0 (mid-lo) zs"
   let ?q = "sublist (mid-lo) (hi-lo) zs"
@@ -798,8 +802,8 @@ next
   proof (cases "n=lo")
     case True
     then show ?thesis
-      by (auto simp: store_undef_array_rec.simps
-            store_undef_array_missing_i_rec.simps derivable1_def
+      by (auto simp: store_undef_array_rec_simps
+            store_undef_array_missing_i_rec_simps derivable1_def
             sepcon_def orp_def andp_def coq_prop_def;
           blast)
   next
@@ -832,7 +836,7 @@ next
       "?A \<star>\<^sub>p ?M |--
         store_undef_array_missing_i_rec storeF x n lo hi (Suc len)"
       using lt
-      by (auto simp: store_undef_array_missing_i_rec.simps derivable1_def
+      by (auto simp: store_undef_array_missing_i_rec_simps derivable1_def
             sepcon_def orp_def andp_def coq_prop_def;
           blast)
     have finish:
@@ -841,7 +845,7 @@ next
           store_undef_array_missing_i_rec storeF x n lo hi (Suc len)"
       by (rule derivable1_sepcon_mono[OF derivable1_refl missing_intro])
     show ?thesis
-      by (simp only: store_undef_array_rec.simps;
+      by (simp only: store_undef_array_rec_simps;
           rule derivable1_trans[OF lifted derivable1_trans[OF reorder finish]])
   qed
 qed
@@ -864,8 +868,8 @@ next
   proof (cases "n=lo")
     case True
     then show ?thesis
-      by (auto simp: store_undef_array_rec.simps
-            store_undef_array_missing_i_rec.simps derivable1_def
+      by (auto simp: store_undef_array_rec_simps
+            store_undef_array_missing_i_rec_simps derivable1_def
             sepcon_def orp_def andp_def coq_prop_def;
           blast)
   next
@@ -879,7 +883,7 @@ next
       "store_undef_array_missing_i_rec storeF x n lo hi (Suc len) |--
         ?A \<star>\<^sub>p ?M"
       using lt
-      by (auto simp: store_undef_array_missing_i_rec.simps derivable1_def
+      by (auto simp: store_undef_array_missing_i_rec_simps derivable1_def
             sepcon_def orp_def andp_def coq_prop_def;
           blast)
     have exposed:
@@ -907,7 +911,7 @@ next
         ?A \<star>\<^sub>p store_undef_array_rec storeF x (lo+1) hi len"
       by (rule derivable1_sepcon_mono[OF derivable1_refl ih])
     show ?thesis
-      by (simp only: store_undef_array_rec.simps;
+      by (simp only: store_undef_array_rec_simps;
           rule derivable1_trans[OF exposed derivable1_trans[OF reorder finish]])
   qed
 qed
@@ -1028,8 +1032,8 @@ qed
 
 end
 
-locale ArrayLib_Internal = ELEMENT_STORE_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv sizeA storeA undefstoreA +
-  ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+locale ArrayLib_Internal = ELEMENT_CELL_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell +
+  ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -1043,22 +1047,15 @@ locale ArrayLib_Internal = ELEMENT_STORE_Internal arch_ptr_size arch_ptr_align a
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 end
 
-locale ArrayLib = ELEMENT_STORE arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA +
-  ArrayLib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+locale ArrayLib = ELEMENT_CELL arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell +
+  ArrayLib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -1069,12 +1066,12 @@ locale ArrayLib = ELEMENT_STORE arch_ptr_size arch_ptr_align arch_addr_max_unsig
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 sublocale retained?: ArrayLib_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end
@@ -1084,59 +1081,73 @@ end
 context ArrayLib_Operations_Internal
 begin
 
-fun mixedstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'a option \<Rightarrow> 'm Model_L" where
-  "mixedstoreA x lo (Some a) = storeA x lo a"
-| "mixedstoreA x lo None = undefstoreA x lo"
+fun mixed_at :: "addr \<Rightarrow> int \<Rightarrow> 'a option \<Rightarrow> 'm Model_L" where
+  "mixed_at x lo (Some a) = at_index x lo a"
+| "mixed_at x lo None = undef_at x lo"
 
 definition seg :: "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'a list \<Rightarrow> 'm Model_L" where
-  "seg x lo hi xs = store_array_rec storeA x lo hi xs"
+  "seg x lo hi xs = indexed_seg (at_index x) lo hi xs"
 
 definition missing_i ::
   "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'a list \<Rightarrow> 'm Model_L" where
   "missing_i x i lo hi xs =
-    store_array_missing_i_rec storeA x i lo hi xs"
+    indexed_missing_i (at_index x) i lo hi xs"
 
 definition full :: "addr \<Rightarrow> int \<Rightarrow> 'a list \<Rightarrow> 'm Model_L" where
-  "full x n xs = store_array storeA x n xs"
+  "full x n xs = indexed_full (at_index x) n xs"
 
 definition undef_seg :: "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'm Model_L" where
   "undef_seg x lo hi =
-    store_undef_array_rec undefstoreA x lo hi (nat (hi-lo))"
+    indexed_undef_seg (undef_at x) lo hi (nat (hi-lo))"
 
 definition undef_missing_i ::
   "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'm Model_L" where
   "undef_missing_i x i lo hi =
-    store_undef_array_missing_i_rec undefstoreA x i lo hi (nat (hi-lo))"
+    indexed_undef_missing_i (undef_at x) i lo hi (nat (hi-lo))"
 
 definition undef_full :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L" where
-  "undef_full x n = store_undef_array undefstoreA x n"
+  "undef_full x n = indexed_undef_full (undef_at x) n"
 
 definition seg_shape :: "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'm Model_L" where
-  "seg_shape x lo hi = store_undef_array_rec
-    (\<lambda>p i. exp (\<lambda>a. storeA p i a)) x lo hi (nat (hi-lo))"
+  "seg_shape x lo hi = indexed_undef_seg
+    (\<lambda>i. exp (\<lambda>a. at_index x i a)) lo hi (nat (hi-lo))"
 
 definition missing_i_shape ::
   "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'm Model_L" where
-  "missing_i_shape x i lo hi = store_undef_array_missing_i_rec
-    (\<lambda>p j. exp (\<lambda>a. storeA p j a)) x i lo hi (nat (hi-lo))"
+  "missing_i_shape x i lo hi = indexed_undef_missing_i
+    (\<lambda>j. exp (\<lambda>a. at_index x j a)) i lo hi (nat (hi-lo))"
 
 definition full_shape :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L" where
-  "full_shape x n = store_undef_array
-    (\<lambda>p i. exp (\<lambda>a. storeA p i a)) x n"
+  "full_shape x n = indexed_undef_full
+    (\<lambda>i. exp (\<lambda>a. at_index x i a)) n"
 
 definition mixed_seg ::
   "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'a option list \<Rightarrow> 'm Model_L" where
-  "mixed_seg x lo hi xs = store_array_rec mixedstoreA x lo hi xs"
+  "mixed_seg x lo hi xs = indexed_seg (mixed_at x) lo hi xs"
 
 definition mixed_missing_i ::
   "addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
    'a option list \<Rightarrow> 'm Model_L" where
   "mixed_missing_i x i lo hi xs =
-    store_array_missing_i_rec mixedstoreA x i lo hi xs"
+    indexed_missing_i (mixed_at x) i lo hi xs"
 
 definition mixed_full ::
   "addr \<Rightarrow> int \<Rightarrow> 'a option list \<Rightarrow> 'm Model_L" where
-  "mixed_full x n xs = store_array mixedstoreA x n xs"
+  "mixed_full x n xs = indexed_full (mixed_at x) n xs"
+
+end
+
+context ArrayLib_Internal
+begin
+
+lemma store_to_undefstore: "at_index x lo a |-- undef_at x lo"
+  by (rule cell_to_undef)
+
+lemma store_to_align: "at_index x lo a |-- store_align_n sizeA"
+  by (rule cell_to_align)
+
+lemma undefstore_to_align: "undef_at x lo |-- store_align_n sizeA"
+  by (rule undef_cell_to_align)
 
 end
 
@@ -1145,13 +1156,13 @@ begin
 
 notation orp (infixr "||" 60)
 
-lemma mixedstoreA_to_undefstoreA:
-  "mixedstoreA x lo a |-- undefstoreA x lo"
+lemma mixed_at_to_undef_at:
+  "mixed_at x lo a |-- undef_at x lo"
   by (cases a; simp add: derivable1_refl store_to_undefstore)
 
-lemma mixedstoreA_shift:
-  "mixedstoreA (x+n*sizeA) lo a --||-- mixedstoreA x (lo+n) a"
-  by (cases a; simp add: storeA_shift undefstoreA_shift)
+lemma mixed_at_shift:
+  "mixed_at (x+n*sizeA) lo a --||-- mixed_at x (lo+n) a"
+  by (cases a; simp add: at_shift undef_at_shift)
 
 lemma seg_length:
   "seg x lo hi xs |-- \<lceil>int (length xs) = hi-lo\<rceil>\<^sub>p"
@@ -1166,103 +1177,103 @@ lemma seg_nil:
   unfolding seg_def by (rule store_array_rec_nil)
 
 lemma seg_single:
-  "storeA x lo a |-- seg x lo (lo+1) [a]"
+  "at_index x lo a |-- seg x lo (lo+1) [a]"
 proof -
-  have tail: "emp |-- \<lceil>True\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp)"
+  have tail: "emp |-- \<lceil>True\<rceil>\<^sub>p && emp"
     unfolding derivable1_def andp_def coq_prop_def by blast
-  have self: "storeA x lo a |-- storeA x lo a" by (rule derivable1_refl)
-  have add_emp: "storeA x lo a |-- storeA x lo a \<star>\<^sub>p emp"
+  have self: "at_index x lo a |-- at_index x lo a" by (rule derivable1_refl)
+  have add_emp: "at_index x lo a |-- at_index x lo a \<star>\<^sub>p emp"
     by (rule derivable1_sepcon_emp_r)
   have lifted:
-      "storeA x lo a \<star>\<^sub>p emp |-- storeA x lo a \<star>\<^sub>p
-        (\<lceil>True\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp))"
+      "at_index x lo a \<star>\<^sub>p emp |-- at_index x lo a \<star>\<^sub>p
+        (\<lceil>True\<rceil>\<^sub>p && emp)"
     by (rule derivable1_sepcon_mono[OF self tail])
   have spatial:
-      "storeA x lo a |-- storeA x lo a \<star>\<^sub>p
-        (\<lceil>True\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp))"
+      "at_index x lo a |-- at_index x lo a \<star>\<^sub>p
+        (\<lceil>True\<rceil>\<^sub>p && emp)"
     by (rule derivable1_trans[OF add_emp lifted])
   show ?thesis
-    apply (simp only: seg_def store_array_rec.simps simp_thms)
+    apply (simp only: seg_def store_array_rec_simps simp_thms)
     apply (rule spatial)
     done
 qed
 
 lemma mixed_seg_single:
-  "mixedstoreA x lo a |-- mixed_seg x lo (lo+1) [a]"
+  "mixed_at x lo a |-- mixed_seg x lo (lo+1) [a]"
 proof -
-  have tail: "emp |-- \<lceil>True\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp)"
+  have tail: "emp |-- \<lceil>True\<rceil>\<^sub>p && emp"
     unfolding derivable1_def andp_def coq_prop_def by blast
-  have self: "mixedstoreA x lo a |-- mixedstoreA x lo a"
+  have self: "mixed_at x lo a |-- mixed_at x lo a"
     by (rule derivable1_refl)
   have add_emp:
-      "mixedstoreA x lo a |-- mixedstoreA x lo a \<star>\<^sub>p emp"
+      "mixed_at x lo a |-- mixed_at x lo a \<star>\<^sub>p emp"
     by (rule derivable1_sepcon_emp_r)
   have lifted:
-      "mixedstoreA x lo a \<star>\<^sub>p emp |-- mixedstoreA x lo a \<star>\<^sub>p
-        (\<lceil>True\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp))"
+      "mixed_at x lo a \<star>\<^sub>p emp |-- mixed_at x lo a \<star>\<^sub>p
+        (\<lceil>True\<rceil>\<^sub>p && emp)"
     by (rule derivable1_sepcon_mono[OF self tail])
   have spatial:
-      "mixedstoreA x lo a |-- mixedstoreA x lo a \<star>\<^sub>p
-        (\<lceil>True\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp))"
+      "mixed_at x lo a |-- mixed_at x lo a \<star>\<^sub>p
+        (\<lceil>True\<rceil>\<^sub>p && emp)"
     by (rule derivable1_trans[OF add_emp lifted])
   show ?thesis
-    apply (simp only: mixed_seg_def store_array_rec.simps simp_thms)
+    apply (simp only: mixed_seg_def store_array_rec_simps simp_thms)
     apply (rule spatial)
     done
 qed
 
 lemma undef_seg_single:
-  "undefstoreA x lo |-- undef_seg x lo (lo+1)"
+  "undef_at x lo |-- undef_seg x lo (lo+1)"
 proof -
   have count: "nat (lo+1-lo) = Suc 0" by simp
   have tail: "emp |-- \<lceil>True\<rceil>\<^sub>p && emp"
     unfolding derivable1_def andp_def coq_prop_def by blast
-  have self: "undefstoreA x lo |-- undefstoreA x lo"
+  have self: "undef_at x lo |-- undef_at x lo"
     by (rule derivable1_refl)
   have add_emp:
-      "undefstoreA x lo |-- undefstoreA x lo \<star>\<^sub>p emp"
+      "undef_at x lo |-- undef_at x lo \<star>\<^sub>p emp"
     by (rule derivable1_sepcon_emp_r)
   have lifted:
-      "undefstoreA x lo \<star>\<^sub>p emp |-- undefstoreA x lo \<star>\<^sub>p
+      "undef_at x lo \<star>\<^sub>p emp |-- undef_at x lo \<star>\<^sub>p
         (\<lceil>True\<rceil>\<^sub>p && emp)"
     by (rule derivable1_sepcon_mono[OF self tail])
   have spatial:
-      "undefstoreA x lo |-- undefstoreA x lo \<star>\<^sub>p
+      "undef_at x lo |-- undef_at x lo \<star>\<^sub>p
         (\<lceil>True\<rceil>\<^sub>p && emp)"
     by (rule derivable1_trans[OF add_emp lifted])
   show ?thesis
-    apply (simp only: undef_seg_def count store_undef_array_rec.simps
+    apply (simp only: undef_seg_def count store_undef_array_rec_simps
         numeral_eq_Suc simp_thms)
     apply (rule spatial)
     done
 qed
 
 lemma seg_shape_single:
-  "storeA x lo a |-- seg_shape x lo (lo+1)"
+  "at_index x lo a |-- seg_shape x lo (lo+1)"
 proof -
   have count: "nat (lo+1-lo) = Suc 0" by simp
-  have existential: "storeA x lo a |-- exp (\<lambda>a. storeA x lo a)"
+  have existential: "at_index x lo a |-- exp (\<lambda>a. at_index x lo a)"
     unfolding derivable1_def exp_def by blast
   have tail: "emp |-- \<lceil>True\<rceil>\<^sub>p && emp"
     unfolding derivable1_def andp_def coq_prop_def by blast
   have add_emp:
-      "storeA x lo a |-- storeA x lo a \<star>\<^sub>p emp"
+      "at_index x lo a |-- at_index x lo a \<star>\<^sub>p emp"
     by (rule derivable1_sepcon_emp_r)
   have existential_lifted:
-      "storeA x lo a \<star>\<^sub>p emp |--
-       exp (\<lambda>a. storeA x lo a) \<star>\<^sub>p emp"
+      "at_index x lo a \<star>\<^sub>p emp |--
+       exp (\<lambda>a. at_index x lo a) \<star>\<^sub>p emp"
     by (rule derivable1_sepcon_mono[OF existential derivable1_refl])
   have tail_lifted:
-      "exp (\<lambda>a. storeA x lo a) \<star>\<^sub>p emp |--
-       exp (\<lambda>a. storeA x lo a) \<star>\<^sub>p (\<lceil>True\<rceil>\<^sub>p && emp)"
+      "exp (\<lambda>a. at_index x lo a) \<star>\<^sub>p emp |--
+       exp (\<lambda>a. at_index x lo a) \<star>\<^sub>p (\<lceil>True\<rceil>\<^sub>p && emp)"
     by (rule derivable1_sepcon_mono[OF derivable1_refl tail])
   have spatial:
-      "storeA x lo a |-- exp (\<lambda>a. storeA x lo a) \<star>\<^sub>p
+      "at_index x lo a |-- exp (\<lambda>a. at_index x lo a) \<star>\<^sub>p
         (\<lceil>True\<rceil>\<^sub>p && emp)"
     by (rule derivable1_trans[OF add_emp],
         rule derivable1_trans[OF existential_lifted tail_lifted])
   show ?thesis
-    apply (simp only: seg_shape_def count store_undef_array_rec.simps
+    apply (simp only: seg_shape_def count store_undef_array_rec_simps
         numeral_eq_Suc simp_thms)
     apply (rule spatial)
     done
@@ -1352,8 +1363,8 @@ lemma seg_empty:
   "seg x lo hi [] --||-- \<lceil>hi=lo\<rceil>\<^sub>p && emp"
 proof -
   have equation:
-      "seg x lo hi [] = \<lceil>lo=hi\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp)"
-    unfolding seg_def by (simp add: store_array_rec.simps)
+      "seg x lo hi [] = \<lceil>lo=hi\<rceil>\<^sub>p && emp"
+    unfolding seg_def by (simp add: store_array_rec_simps)
   show ?thesis unfolding equation logic_equiv_def derivable1_def
     andp_def coq_prop_def by blast
 qed
@@ -1363,8 +1374,8 @@ lemma mixed_seg_empty:
 proof -
   have equation:
       "mixed_seg x lo hi [] =
-       \<lceil>lo=hi\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp)"
-    unfolding mixed_seg_def by (simp add: store_array_rec.simps)
+       \<lceil>lo=hi\<rceil>\<^sub>p && emp"
+    unfolding mixed_seg_def by (simp add: store_array_rec_simps)
   show ?thesis unfolding equation logic_equiv_def derivable1_def
     andp_def coq_prop_def by blast
 qed
@@ -1372,26 +1383,26 @@ qed
 lemma undef_seg_empty:
   "undef_seg x lo lo --||-- emp"
   unfolding undef_seg_def logic_equiv_def derivable1_def andp_def coq_prop_def
-  by (simp add: store_undef_array_rec.simps andp_def coq_prop_def)
+  by (simp add: store_undef_array_rec_simps andp_def coq_prop_def)
 
 lemma seg_shape_empty:
   "seg_shape x lo lo --||-- emp"
   unfolding seg_shape_def logic_equiv_def derivable1_def andp_def coq_prop_def
-  by (simp add: store_undef_array_rec.simps andp_def coq_prop_def)
+  by (simp add: store_undef_array_rec_simps andp_def coq_prop_def)
 
 lemma seg_unfold:
-  "seg x lo hi (a#xs) --||-- storeA x lo a \<star>\<^sub>p seg x (lo+1) hi xs"
+  "seg x lo hi (a#xs) --||-- at_index x lo a \<star>\<^sub>p seg x (lo+1) hi xs"
   unfolding seg_def logic_equiv_def by (simp add: derivable1_refl)
 
 lemma mixed_seg_unfold:
   "mixed_seg x lo hi (a#xs) --||--
-    mixedstoreA x lo a \<star>\<^sub>p mixed_seg x (lo+1) hi xs"
+    mixed_at x lo a \<star>\<^sub>p mixed_seg x (lo+1) hi xs"
   unfolding mixed_seg_def logic_equiv_def by (simp add: derivable1_refl)
 
 lemma undef_seg_unfold:
   assumes "lo < hi"
   shows "undef_seg x lo hi --||--
-    undefstoreA x lo \<star>\<^sub>p undef_seg x (lo+1) hi"
+    undef_at x lo \<star>\<^sub>p undef_seg x (lo+1) hi"
 proof -
   have count: "nat (hi-lo) = Suc (nat (hi-(lo+1)))"
     using assms by simp
@@ -1402,7 +1413,7 @@ qed
 lemma seg_shape_unfold:
   assumes "lo < hi"
   shows "seg_shape x lo hi --||--
-    exp (\<lambda>a. storeA x lo a \<star>\<^sub>p seg_shape x (lo+1) hi)"
+    exp (\<lambda>a. at_index x lo a \<star>\<^sub>p seg_shape x (lo+1) hi)"
 proof -
   have count: "nat (hi-lo) = Suc (nat (hi-(lo+1)))"
     using assms by simp
@@ -1430,7 +1441,7 @@ lemma missing_i_unfold:
   "missing_i x i lo hi (a#xs) --||--
    (\<lceil>i=lo\<rceil>\<^sub>p && seg x (lo+1) hi xs) ||
    (\<lceil>i>lo\<rceil>\<^sub>p &&
-      (storeA x lo a \<star>\<^sub>p missing_i x i (lo+1) hi xs))"
+      (at_index x lo a \<star>\<^sub>p missing_i x i (lo+1) hi xs))"
   unfolding missing_i_def seg_def logic_equiv_def
   by (simp add: derivable1_refl)
 
@@ -1438,7 +1449,7 @@ lemma mixed_missing_i_unfold:
   "mixed_missing_i x i lo hi (a#xs) --||--
    (\<lceil>i=lo\<rceil>\<^sub>p && mixed_seg x (lo+1) hi xs) ||
    (\<lceil>i>lo\<rceil>\<^sub>p &&
-      (mixedstoreA x lo a \<star>\<^sub>p mixed_missing_i x i (lo+1) hi xs))"
+      (mixed_at x lo a \<star>\<^sub>p mixed_missing_i x i (lo+1) hi xs))"
   unfolding mixed_missing_i_def mixed_seg_def logic_equiv_def
   by (simp add: derivable1_refl)
 
@@ -1447,7 +1458,7 @@ lemma undef_missing_i_unfold:
   shows "undef_missing_i x i lo hi --||--
    (\<lceil>i=lo\<rceil>\<^sub>p && undef_seg x (lo+1) hi) ||
    (\<lceil>i>lo\<rceil>\<^sub>p &&
-      (undefstoreA x lo \<star>\<^sub>p undef_missing_i x i (lo+1) hi))"
+      (undef_at x lo \<star>\<^sub>p undef_missing_i x i (lo+1) hi))"
 proof -
   have count: "nat (hi-lo) = Suc (nat (hi-(lo+1)))"
     using assms by simp
@@ -1460,7 +1471,7 @@ lemma missing_i_shape_unfold:
   shows "missing_i_shape x i lo hi --||--
    (\<lceil>i=lo\<rceil>\<^sub>p && seg_shape x (lo+1) hi) ||
    (\<lceil>i>lo\<rceil>\<^sub>p &&
-      (exp (\<lambda>a. storeA x lo a) \<star>\<^sub>p
+      (exp (\<lambda>a. at_index x lo a) \<star>\<^sub>p
         missing_i_shape x i (lo+1) hi))"
 proof -
   have count: "nat (hi-lo) = Suc (nat (hi-(lo+1)))"
@@ -1474,8 +1485,8 @@ lemma full_empty:
   "full x n [] --||-- \<lceil>n=0\<rceil>\<^sub>p && emp"
 proof -
   have equation:
-      "full x n [] = \<lceil>0=n\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp)"
-    unfolding full_def store_array_def by (simp add: store_array_rec.simps)
+      "full x n [] = \<lceil>0=n\<rceil>\<^sub>p && emp"
+    unfolding full_def store_array_def by (simp add: store_array_rec_simps)
   show ?thesis unfolding equation logic_equiv_def derivable1_def
     andp_def coq_prop_def by blast
 qed
@@ -1485,8 +1496,8 @@ lemma mixed_full_empty:
 proof -
   have equation:
       "mixed_full x n [] =
-       \<lceil>0=n\<rceil>\<^sub>p && (\<lceil>True\<rceil>\<^sub>p && emp)"
-    unfolding mixed_full_def store_array_def by (simp add: store_array_rec.simps)
+       \<lceil>0=n\<rceil>\<^sub>p && emp"
+    unfolding mixed_full_def store_array_def by (simp add: store_array_rec_simps)
   show ?thesis unfolding equation logic_equiv_def derivable1_def
     andp_def coq_prop_def by blast
 qed
@@ -1495,33 +1506,33 @@ lemma undef_full_empty:
   "undef_full x 0 --||-- emp"
   unfolding undef_full_def store_undef_array_def logic_equiv_def
     derivable1_def andp_def coq_prop_def
-  by (simp add: store_undef_array_rec.simps andp_def coq_prop_def)
+  by (simp add: store_undef_array_rec_simps andp_def coq_prop_def)
 
 lemma full_shape_empty:
   "full_shape x 0 --||-- emp"
   unfolding full_shape_def store_undef_array_def logic_equiv_def
     derivable1_def andp_def coq_prop_def
-  by (simp add: store_undef_array_rec.simps andp_def coq_prop_def)
+  by (simp add: store_undef_array_rec_simps andp_def coq_prop_def)
 
 lemma full_unfold:
-  "full x n (a#xs) --||-- storeA x 0 a \<star>\<^sub>p seg x 1 n xs"
+  "full x n (a#xs) --||-- cell x a \<star>\<^sub>p seg x 1 n xs"
   unfolding full_def seg_def store_array_def logic_equiv_def
   by (simp add: derivable1_refl)
 
 lemma mixed_full_unfold:
   "mixed_full x n (a#xs) --||--
-    mixedstoreA x 0 a \<star>\<^sub>p mixed_seg x 1 n xs"
+    mixed_at x 0 a \<star>\<^sub>p mixed_seg x 1 n xs"
   unfolding mixed_full_def mixed_seg_def store_array_def logic_equiv_def
   by (simp add: derivable1_refl)
 
 lemma undef_full_unfold:
   "\<And>l :: 'a list. 0 \<le> n \<Longrightarrow> undef_full x (n+1) --||--
-    undefstoreA x 0 \<star>\<^sub>p undef_seg x 1 (n+1)"
+    undef_cell x \<star>\<^sub>p undef_seg x 1 (n+1)"
 proof -
   fix l :: "'a list"
   assume bound: "0 \<le> n"
   have count: "nat (n+1) = Suc (nat n)" using bound by simp
-  show "undef_full x (n+1) --||-- undefstoreA x 0 \<star>\<^sub>p undef_seg x 1 (n+1)"
+  show "undef_full x (n+1) --||-- undef_cell x \<star>\<^sub>p undef_seg x 1 (n+1)"
     unfolding undef_full_def undef_seg_def store_undef_array_def count
       logic_equiv_def
     by (simp add: derivable1_refl)
@@ -1529,12 +1540,12 @@ qed
 
 lemma full_shape_unfold:
   "\<And>l :: 'a list. 0 \<le> n \<Longrightarrow> full_shape x (n+1) --||--
-    exp (\<lambda>a. storeA x 0 a \<star>\<^sub>p seg_shape x 1 (n+1))"
+    exp (\<lambda>a. cell x a \<star>\<^sub>p seg_shape x 1 (n+1))"
 proof -
   fix l :: "'a list"
   assume bound: "0 \<le> n"
   have count: "nat (n+1) = Suc (nat n)" using bound by simp
-  show "full_shape x (n+1) --||-- exp (\<lambda>a. storeA x 0 a \<star>\<^sub>p seg_shape x 1 (n+1))"
+  show "full_shape x (n+1) --||-- exp (\<lambda>a. cell x a \<star>\<^sub>p seg_shape x 1 (n+1))"
     unfolding full_shape_def seg_shape_def store_undef_array_def count
     by (auto simp: logic_equiv_def derivable1_def sepcon_def exp_def)
 qed
@@ -1566,7 +1577,7 @@ proof (induction xs arbitrary: lo)
 next
   case (Cons a xs)
   show ?case
-    by (simp only: list.map store_array_rec.simps mixedstoreA.simps;
+    by (simp only: list.map store_array_rec_simps mixed_at.simps;
         rule derivable1_sepcon_mono[OF derivable1_refl Cons.IH])
 qed
 
@@ -1583,7 +1594,7 @@ proof (induction xs arbitrary: lo)
 next
   case (Cons a xs)
   show ?case
-    by (simp only: list.map store_array_rec.simps mixedstoreA.simps;
+    by (simp only: list.map store_array_rec_simps mixed_at.simps;
         rule derivable1_sepcon_mono[OF derivable1_refl Cons.IH])
 qed
 
@@ -1605,7 +1616,7 @@ next
     "\<And>p p' q q'. p |-- p' \<Longrightarrow> q |-- q' \<Longrightarrow> p || q |-- p' || q'"
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.orp_def by blast
   show ?case
-    by (simp only: list.map store_array_missing_i_rec.simps mixedstoreA.simps;
+    by (simp only: list.map store_array_missing_i_rec_simps mixed_at.simps;
         rule orp_mono[OF andp_mono[OF derivable1_refl segment_raw]
           andp_mono[OF derivable1_refl
             derivable1_sepcon_mono[OF derivable1_refl tail]]])
@@ -1629,7 +1640,7 @@ next
     "\<And>p p' q q'. p |-- p' \<Longrightarrow> q |-- q' \<Longrightarrow> p || q |-- p' || q'"
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.orp_def by blast
   show ?case
-    by (simp only: list.map store_array_missing_i_rec.simps mixedstoreA.simps;
+    by (simp only: list.map store_array_missing_i_rec_simps mixed_at.simps;
         rule orp_mono[OF andp_mono[OF derivable1_refl segment_raw]
           andp_mono[OF derivable1_refl
             derivable1_sepcon_mono[OF derivable1_refl tail]]])
@@ -1640,8 +1651,8 @@ lemma undef_seg_to_mixed_seg:
     mixed_seg x lo hi (replicate (nat (hi-lo)) None)"
 proof -
   have core:
-    "store_undef_array_rec undefstoreA x lo hi n |--
-      store_array_rec mixedstoreA x lo hi (replicate n None)" for n lo
+    "indexed_undef_seg (undef_at x) lo hi n |--
+      indexed_seg (mixed_at x) lo hi (replicate n None)" for n lo
   proof (induction n arbitrary: lo)
     case 0
     show ?case
@@ -1649,8 +1660,8 @@ proof -
   next
     case (Suc n)
     show ?case
-      by (simp only: replicate_Suc store_undef_array_rec.simps
-            store_array_rec.simps mixedstoreA.simps;
+      by (simp only: replicate_Suc store_undef_array_rec_simps
+            store_array_rec_simps mixed_at.simps;
           rule derivable1_sepcon_mono[OF derivable1_refl Suc.IH])
   qed
   show ?thesis
@@ -1672,8 +1683,8 @@ proof (induction xs arbitrary: mid)
 next
   case (Cons a xs)
   have head:
-    "storeA x (lo+mid) a --||-- storeA (x+lo*sizeA) mid a"
-    using logic_equiv_symm[OF storeA_shift[of x lo mid a]]
+    "at_index x (lo+mid) a --||-- at_index (x+lo*sizeA) mid a"
+    using logic_equiv_symm[OF at_shift[of x lo mid a]]
     by (simp add: add.commute)
   have tail:
     "seg x (lo+(mid+1)) (lo+hi) xs --||--
@@ -1685,7 +1696,7 @@ next
     unfolding logic_equiv_def derivable1_def sepcon_def by blast
   show ?case
     unfolding seg_def
-    apply (simp only: store_array_rec.simps)
+    apply (simp only: store_array_rec_simps)
     apply (rule sepcon_cong[OF head])
     using tail unfolding seg_def by (simp add: add.assoc)
 qed
@@ -1701,9 +1712,9 @@ proof (induction xs arbitrary: mid)
 next
   case (Cons a xs)
   have head:
-    "mixedstoreA x (lo+mid) a --||--
-      mixedstoreA (x+lo*sizeA) mid a"
-    using logic_equiv_symm[OF mixedstoreA_shift[of x lo mid a]]
+    "mixed_at x (lo+mid) a --||--
+      mixed_at (x+lo*sizeA) mid a"
+    using logic_equiv_symm[OF mixed_at_shift[of x lo mid a]]
     by (simp add: add.commute)
   have tail:
     "mixed_seg x (lo+(mid+1)) (lo+hi) xs --||--
@@ -1715,7 +1726,7 @@ next
     unfolding logic_equiv_def derivable1_def sepcon_def by blast
   show ?case
     unfolding mixed_seg_def
-    apply (simp only: store_array_rec.simps)
+    apply (simp only: store_array_rec_simps)
     apply (rule sepcon_cong[OF head])
     using tail unfolding mixed_seg_def by (simp add: add.assoc)
 qed
@@ -1738,8 +1749,8 @@ proof -
       p \<star>\<^sub>p q --||-- p' \<star>\<^sub>p q'"
     unfolding logic_equiv_def derivable1_def sepcon_def by blast
   have core:
-    "store_undef_array_rec undefstoreA x (lo+mid) (lo+hi) n --||--
-      store_undef_array_rec undefstoreA (x+lo*sizeA) mid hi n" for n mid
+    "indexed_undef_seg (undef_at x) (lo+mid) (lo+hi) n --||--
+      store_undef_array_rec undef_at (x+lo*sizeA) mid hi n" for n mid
   proof (induction n arbitrary: mid)
     case 0
     show ?case
@@ -1747,12 +1758,12 @@ proof -
   next
     case (Suc n)
     have head:
-      "undefstoreA x (lo+mid) --||--
-        undefstoreA (x+lo*sizeA) mid"
-      using logic_equiv_symm[OF undefstoreA_shift[of x lo mid]]
+      "undef_at x (lo+mid) --||--
+        undef_at (x+lo*sizeA) mid"
+      using logic_equiv_symm[OF undef_at_shift[of x lo mid]]
       by (simp add: add.commute)
     show ?case
-      apply (simp only: store_undef_array_rec.simps)
+      apply (simp only: store_undef_array_rec_simps)
       apply (rule sepcon_cong[OF head])
       using Suc.IH[of "mid+1"] by (simp add: add.assoc)
   qed
@@ -1775,9 +1786,9 @@ proof -
     unfolding logic_equiv_def derivable1_def sepcon_def by blast
   have core:
     "store_undef_array_rec
-        (\<lambda>p i. exp (\<lambda>a. storeA p i a)) x (lo+mid) (lo+hi) n --||--
+        (\<lambda>p i. exp (\<lambda>a. at_index p i a)) x (lo+mid) (lo+hi) n --||--
       store_undef_array_rec
-        (\<lambda>p i. exp (\<lambda>a. storeA p i a))
+        (\<lambda>p i. exp (\<lambda>a. at_index p i a))
         (x+lo*sizeA) mid hi n" for n mid
   proof (induction n arbitrary: mid)
     case 0
@@ -1786,16 +1797,16 @@ proof -
   next
     case (Suc n)
     have stores:
-      "\<And>a. storeA x (lo+mid) a --||--
-        storeA (x+lo*sizeA) mid a"
-      using logic_equiv_symm[OF storeA_shift[of x lo mid]]
+      "\<And>a. at_index x (lo+mid) a --||--
+        at_index (x+lo*sizeA) mid a"
+      using logic_equiv_symm[OF at_shift[of x lo mid]]
       by (simp add: add.commute)
     have head:
-      "exp (\<lambda>a. storeA x (lo+mid) a) --||--
-        exp (\<lambda>a. storeA (x+lo*sizeA) mid a)"
+      "exp (\<lambda>a. at_index x (lo+mid) a) --||--
+        exp (\<lambda>a. at_index (x+lo*sizeA) mid a)"
       using stores unfolding logic_equiv_def derivable1_def exp_def by blast
     show ?case
-      apply (simp only: store_undef_array_rec.simps)
+      apply (simp only: store_undef_array_rec_simps)
       apply (rule sepcon_cong[OF head])
       using Suc.IH[of "mid+1"] by (simp add: add.assoc)
   qed
@@ -1840,8 +1851,8 @@ lemma seg_to_undef_seg:
   "seg x lo hi xs |-- undef_seg x lo hi"
 proof -
   have core:
-    "\<And>lo. store_array_rec storeA x lo hi xs |--
-      store_undef_array_rec undefstoreA x lo hi (length xs)"
+    "\<And>lo. indexed_seg (at_index x) lo hi xs |--
+      indexed_undef_seg (undef_at x) lo hi (length xs)"
   proof (induction xs)
     case Nil
     show ?case
@@ -1849,7 +1860,7 @@ proof -
   next
     case (Cons a xs)
     show ?case
-      by (simp only: store_array_rec.simps store_undef_array_rec.simps length_Cons;
+      by (simp only: store_array_rec_simps store_undef_array_rec_simps length_Cons;
           rule derivable1_sepcon_mono[OF store_to_undefstore Cons.IH])
   qed
   show ?thesis
@@ -1859,10 +1870,10 @@ proof -
     have length_eq: "int (length xs) = hi-lo"
       by (rule derivable_coq_propD[OF seg_length source])
     have count: "nat (hi-lo) = length xs" using length_eq by simp
-    have raw_source: "w \<in> store_array_rec storeA x lo hi xs"
+    have raw_source: "w \<in> indexed_seg (at_index x) lo hi xs"
       using source unfolding seg_def .
     have target:
-      "w \<in> store_undef_array_rec undefstoreA x lo hi (length xs)"
+      "w \<in> indexed_undef_seg (undef_at x) lo hi (length xs)"
       using core[of lo] raw_source unfolding derivable1_def by blast
     show "w \<in> undef_seg x lo hi"
       using target unfolding undef_seg_def count .
@@ -1873,8 +1884,8 @@ lemma mixed_seg_to_undef_seg:
   "mixed_seg x lo hi xs |-- undef_seg x lo hi"
 proof -
   have core:
-    "\<And>lo. store_array_rec mixedstoreA x lo hi xs |--
-      store_undef_array_rec undefstoreA x lo hi (length xs)"
+    "\<And>lo. indexed_seg (mixed_at x) lo hi xs |--
+      indexed_undef_seg (undef_at x) lo hi (length xs)"
   proof (induction xs)
     case Nil
     show ?case
@@ -1882,8 +1893,8 @@ proof -
   next
     case (Cons a xs)
     show ?case
-      by (simp only: store_array_rec.simps store_undef_array_rec.simps length_Cons;
-          rule derivable1_sepcon_mono[OF mixedstoreA_to_undefstoreA Cons.IH])
+      by (simp only: store_array_rec_simps store_undef_array_rec_simps length_Cons;
+          rule derivable1_sepcon_mono[OF mixed_at_to_undef_at Cons.IH])
   qed
   show ?thesis
   proof (unfold derivable1_def, intro allI impI)
@@ -1892,10 +1903,10 @@ proof -
     have length_eq: "int (length xs) = hi-lo"
       by (rule derivable_coq_propD[OF mixed_seg_length source])
     have count: "nat (hi-lo) = length xs" using length_eq by simp
-    have raw_source: "w \<in> store_array_rec mixedstoreA x lo hi xs"
+    have raw_source: "w \<in> indexed_seg (mixed_at x) lo hi xs"
       using source unfolding mixed_seg_def .
     have target:
-      "w \<in> store_undef_array_rec undefstoreA x lo hi (length xs)"
+      "w \<in> indexed_undef_seg (undef_at x) lo hi (length xs)"
       using core[of lo] raw_source unfolding derivable1_def by blast
     show "w \<in> undef_seg x lo hi"
       using target unfolding undef_seg_def count .
@@ -1906,11 +1917,11 @@ lemma seg_to_seg_shape:
   "seg x lo hi xs |-- seg_shape x lo hi"
 proof -
   have head:
-    "\<And>x lo a. storeA x lo a |-- exp (\<lambda>a. storeA x lo a)"
+    "\<And>x lo a. at_index x lo a |-- exp (\<lambda>a. at_index x lo a)"
     unfolding derivable1_def exp_def by blast
   have core:
-    "\<And>lo. store_array_rec storeA x lo hi xs |--
-      store_undef_array_rec (\<lambda>p i. exp (\<lambda>a. storeA p i a))
+    "\<And>lo. indexed_seg (at_index x) lo hi xs |--
+      store_undef_array_rec (\<lambda>p i. exp (\<lambda>a. at_index p i a))
         x lo hi (length xs)"
   proof (induction xs)
     case Nil
@@ -1919,7 +1930,7 @@ proof -
   next
     case (Cons a xs)
     show ?case
-      by (simp only: store_array_rec.simps store_undef_array_rec.simps length_Cons;
+      by (simp only: store_array_rec_simps store_undef_array_rec_simps length_Cons;
           rule derivable1_sepcon_mono[OF head Cons.IH])
   qed
   show ?thesis
@@ -1929,11 +1940,11 @@ proof -
     have length_eq: "int (length xs) = hi-lo"
       by (rule derivable_coq_propD[OF seg_length source])
     have count: "nat (hi-lo) = length xs" using length_eq by simp
-    have raw_source: "w \<in> store_array_rec storeA x lo hi xs"
+    have raw_source: "w \<in> indexed_seg (at_index x) lo hi xs"
       using source unfolding seg_def .
     have target:
       "w \<in> store_undef_array_rec
-        (\<lambda>p i. exp (\<lambda>a. storeA p i a)) x lo hi (length xs)"
+        (\<lambda>p i. exp (\<lambda>a. at_index p i a)) x lo hi (length xs)"
       using core[of lo] raw_source unfolding derivable1_def by blast
     show "w \<in> seg_shape x lo hi"
       using target unfolding seg_shape_def count .
@@ -1995,7 +2006,7 @@ proof -
       by (rule derivable_coq_propD[OF missing_i_length source])
     have end_eq: "hi = lo + int (length (xs@[a]))" using length_eq by linarith
     have generic:
-      "store_array_missing_i_rec storeA x (lo+int (length (xs@[a]))) lo hi
+      "indexed_missing_i (at_index x) (lo+int (length (xs@[a]))) lo hi
         (xs@[a]) |-- (\<lceil>False\<rceil>\<^sub>p)"
       by (rule store_array_missing_at_end_false)
     show "w \<in> (\<lceil>False\<rceil>\<^sub>p)"
@@ -2017,7 +2028,7 @@ proof -
       by (rule derivable_coq_propD[OF mixed_missing_i_length source])
     have end_eq: "hi = lo + int (length (xs@[a]))" using length_eq by linarith
     have generic:
-      "store_array_missing_i_rec mixedstoreA x (lo+int (length (xs@[a]))) lo hi
+      "indexed_missing_i (mixed_at x) (lo+int (length (xs@[a]))) lo hi
         (xs@[a]) |-- (\<lceil>False\<rceil>\<^sub>p)"
       by (rule store_array_missing_at_end_false)
     show "w \<in> (\<lceil>False\<rceil>\<^sub>p)"
@@ -2034,7 +2045,7 @@ lemma undef_missing_i_to_undef_seg_tail:
 proof -
   have end_rev: "lo + int (nat (hi-lo)) = hi" using assms by simp
   have generic:
-    "store_undef_array_missing_i_rec undefstoreA x
+    "indexed_undef_missing_i (undef_at x)
       (lo+int (nat (hi-lo))) lo hi (nat (hi-lo)) |-- (\<lceil>False\<rceil>\<^sub>p)"
     by (rule store_undef_array_missing_at_end_false)
   have false_rule: "undef_missing_i x hi lo hi |-- (\<lceil>False\<rceil>\<^sub>p)"
@@ -2051,7 +2062,7 @@ proof -
   have end_rev: "lo + int (nat (hi-lo)) = hi" using assms by simp
   have generic:
     "store_undef_array_missing_i_rec
-      (\<lambda>p j. exp (\<lambda>a. storeA p j a)) x
+      (\<lambda>p j. exp (\<lambda>a. at_index p j a)) x
       (lo+int (nat (hi-lo))) lo hi (nat (hi-lo)) |-- (\<lceil>False\<rceil>\<^sub>p)"
     by (rule store_undef_array_missing_at_end_false)
   have false_rule: "missing_i_shape x hi lo hi |-- (\<lceil>False\<rceil>\<^sub>p)"
@@ -2065,15 +2076,15 @@ lemma missing_i_to_undef_missing_i:
   "missing_i x i lo hi xs |-- undef_missing_i x i lo hi"
 proof -
   have array_core:
-    "store_array_rec storeA x lo hi ys |--
-      store_undef_array_rec undefstoreA x lo hi (length ys)" for ys lo
+    "indexed_seg (at_index x) lo hi ys |--
+      indexed_undef_seg (undef_at x) lo hi (length ys)" for ys lo
   proof (induction ys arbitrary: lo)
     case Nil
     show ?case by (simp add: derivable1_def andp_def coq_prop_def)
   next
     case (Cons a ys)
     show ?case
-      by (simp only: store_array_rec.simps store_undef_array_rec.simps length_Cons;
+      by (simp only: store_array_rec_simps store_undef_array_rec_simps length_Cons;
           rule derivable1_sepcon_mono[OF store_to_undefstore Cons.IH])
   qed
   have andp_mono:
@@ -2085,8 +2096,8 @@ proof -
       p || q |-- p' || q'"
     unfolding derivable1_def orp_def by blast
   have core:
-    "store_array_missing_i_rec storeA x i lo hi ys |--
-      store_undef_array_missing_i_rec undefstoreA x i lo hi (length ys)"
+    "indexed_missing_i (at_index x) i lo hi ys |--
+      indexed_undef_missing_i (undef_at x) i lo hi (length ys)"
     for ys lo
   proof (induction ys arbitrary: lo)
     case Nil
@@ -2094,8 +2105,8 @@ proof -
   next
     case (Cons a ys)
     show ?case
-      by (simp only: store_array_missing_i_rec.simps
-            store_undef_array_missing_i_rec.simps length_Cons;
+      by (simp only: store_array_missing_i_rec_simps
+            store_undef_array_missing_i_rec_simps length_Cons;
           rule orp_mono[OF andp_mono[OF derivable1_refl array_core]
             andp_mono[OF derivable1_refl
               derivable1_sepcon_mono[OF store_to_undefstore Cons.IH]]])
@@ -2108,10 +2119,10 @@ proof -
       by (rule derivable_coq_propD[OF missing_i_length source])
     have count: "nat (hi-lo) = length xs" using length_eq by simp
     have raw_source:
-      "w \<in> store_array_missing_i_rec storeA x i lo hi xs"
+      "w \<in> indexed_missing_i (at_index x) i lo hi xs"
       using source unfolding missing_i_def .
     have target:
-      "w \<in> store_undef_array_missing_i_rec undefstoreA x i lo hi
+      "w \<in> indexed_undef_missing_i (undef_at x) i lo hi
         (length xs)"
       using core[of lo xs] raw_source unfolding derivable1_def by blast
     show "w \<in> undef_missing_i x i lo hi"
@@ -2123,16 +2134,16 @@ lemma mixed_missing_i_to_undef_missing_i:
   "mixed_missing_i x i lo hi xs |-- undef_missing_i x i lo hi"
 proof -
   have array_core:
-    "store_array_rec mixedstoreA x lo hi ys |--
-      store_undef_array_rec undefstoreA x lo hi (length ys)" for ys lo
+    "indexed_seg (mixed_at x) lo hi ys |--
+      indexed_undef_seg (undef_at x) lo hi (length ys)" for ys lo
   proof (induction ys arbitrary: lo)
     case Nil
     show ?case by (simp add: derivable1_def andp_def coq_prop_def)
   next
     case (Cons a ys)
     show ?case
-      by (simp only: store_array_rec.simps store_undef_array_rec.simps length_Cons;
-          rule derivable1_sepcon_mono[OF mixedstoreA_to_undefstoreA Cons.IH])
+      by (simp only: store_array_rec_simps store_undef_array_rec_simps length_Cons;
+          rule derivable1_sepcon_mono[OF mixed_at_to_undef_at Cons.IH])
   qed
   have andp_mono:
     "\<And>p p' q q'. p |-- p' \<Longrightarrow> q |-- q' \<Longrightarrow>
@@ -2143,8 +2154,8 @@ proof -
       p || q |-- p' || q'"
     unfolding derivable1_def orp_def by blast
   have core:
-    "store_array_missing_i_rec mixedstoreA x i lo hi ys |--
-      store_undef_array_missing_i_rec undefstoreA x i lo hi (length ys)"
+    "indexed_missing_i (mixed_at x) i lo hi ys |--
+      indexed_undef_missing_i (undef_at x) i lo hi (length ys)"
     for ys lo
   proof (induction ys arbitrary: lo)
     case Nil
@@ -2152,11 +2163,11 @@ proof -
   next
     case (Cons a ys)
     show ?case
-      by (simp only: store_array_missing_i_rec.simps
-            store_undef_array_missing_i_rec.simps length_Cons;
+      by (simp only: store_array_missing_i_rec_simps
+            store_undef_array_missing_i_rec_simps length_Cons;
           rule orp_mono[OF andp_mono[OF derivable1_refl array_core]
             andp_mono[OF derivable1_refl
-              derivable1_sepcon_mono[OF mixedstoreA_to_undefstoreA Cons.IH]]])
+              derivable1_sepcon_mono[OF mixed_at_to_undef_at Cons.IH]]])
   qed
   show ?thesis
   proof (unfold derivable1_def, intro allI impI)
@@ -2166,10 +2177,10 @@ proof -
       by (rule derivable_coq_propD[OF mixed_missing_i_length source])
     have count: "nat (hi-lo) = length xs" using length_eq by simp
     have raw_source:
-      "w \<in> store_array_missing_i_rec mixedstoreA x i lo hi xs"
+      "w \<in> indexed_missing_i (mixed_at x) i lo hi xs"
       using source unfolding mixed_missing_i_def .
     have target:
-      "w \<in> store_undef_array_missing_i_rec undefstoreA x i lo hi
+      "w \<in> indexed_undef_missing_i (undef_at x) i lo hi
         (length xs)"
       using core[of lo xs] raw_source unfolding derivable1_def by blast
     show "w \<in> undef_missing_i x i lo hi"
@@ -2182,16 +2193,16 @@ lemma undef_missing_i_to_mixed_missing_i:
     mixed_missing_i x i lo hi (replicate (nat (hi-lo)) None)"
 proof -
   have array_core:
-    "store_undef_array_rec undefstoreA x lo hi n |--
-      store_array_rec mixedstoreA x lo hi (replicate n None)" for n lo
+    "indexed_undef_seg (undef_at x) lo hi n |--
+      indexed_seg (mixed_at x) lo hi (replicate n None)" for n lo
   proof (induction n arbitrary: lo)
     case 0
     show ?case by (simp add: derivable1_def andp_def coq_prop_def)
   next
     case (Suc n)
     show ?case
-      by (simp only: replicate_Suc store_undef_array_rec.simps
-            store_array_rec.simps mixedstoreA.simps;
+      by (simp only: replicate_Suc store_undef_array_rec_simps
+            store_array_rec_simps mixed_at.simps;
           rule derivable1_sepcon_mono[OF derivable1_refl Suc.IH])
   qed
   have andp_mono:
@@ -2203,8 +2214,8 @@ proof -
       p || q |-- p' || q'"
     unfolding derivable1_def orp_def by blast
   have core:
-    "store_undef_array_missing_i_rec undefstoreA x i lo hi n |--
-      store_array_missing_i_rec mixedstoreA x i lo hi (replicate n None)"
+    "indexed_undef_missing_i (undef_at x) i lo hi n |--
+      indexed_missing_i (mixed_at x) i lo hi (replicate n None)"
     for n lo
   proof (induction n arbitrary: lo)
     case 0
@@ -2212,8 +2223,8 @@ proof -
   next
     case (Suc n)
     show ?case
-      by (simp only: replicate_Suc store_undef_array_missing_i_rec.simps
-            store_array_missing_i_rec.simps mixedstoreA.simps;
+      by (simp only: replicate_Suc store_undef_array_missing_i_rec_simps
+            store_array_missing_i_rec_simps mixed_at.simps;
           rule orp_mono[OF andp_mono[OF derivable1_refl array_core]
             andp_mono[OF derivable1_refl
               derivable1_sepcon_mono[OF derivable1_refl Suc.IH]]])
@@ -2226,11 +2237,11 @@ lemma missing_i_to_missing_i_shape:
   "missing_i x i lo hi xs |-- missing_i_shape x i lo hi"
 proof -
   have head:
-    "\<And>x lo a. storeA x lo a |-- exp (\<lambda>a. storeA x lo a)"
+    "\<And>x lo a. at_index x lo a |-- exp (\<lambda>a. at_index x lo a)"
     unfolding derivable1_def exp_def by blast
   have array_core:
-    "store_array_rec storeA x lo hi ys |--
-      store_undef_array_rec (\<lambda>p j. exp (\<lambda>a. storeA p j a))
+    "indexed_seg (at_index x) lo hi ys |--
+      store_undef_array_rec (\<lambda>p j. exp (\<lambda>a. at_index p j a))
         x lo hi (length ys)" for ys lo
   proof (induction ys arbitrary: lo)
     case Nil
@@ -2238,7 +2249,7 @@ proof -
   next
     case (Cons a ys)
     show ?case
-      by (simp only: store_array_rec.simps store_undef_array_rec.simps length_Cons;
+      by (simp only: store_array_rec_simps store_undef_array_rec_simps length_Cons;
           rule derivable1_sepcon_mono[OF head Cons.IH])
   qed
   have andp_mono:
@@ -2250,9 +2261,9 @@ proof -
       p || q |-- p' || q'"
     unfolding derivable1_def orp_def by blast
   have core:
-    "store_array_missing_i_rec storeA x i lo hi ys |--
+    "indexed_missing_i (at_index x) i lo hi ys |--
       store_undef_array_missing_i_rec
-        (\<lambda>p j. exp (\<lambda>a. storeA p j a)) x i lo hi (length ys)"
+        (\<lambda>p j. exp (\<lambda>a. at_index p j a)) x i lo hi (length ys)"
     for ys lo
   proof (induction ys arbitrary: lo)
     case Nil
@@ -2260,8 +2271,8 @@ proof -
   next
     case (Cons a ys)
     show ?case
-      by (simp only: store_array_missing_i_rec.simps
-            store_undef_array_missing_i_rec.simps length_Cons;
+      by (simp only: store_array_missing_i_rec_simps
+            store_undef_array_missing_i_rec_simps length_Cons;
           rule orp_mono[OF andp_mono[OF derivable1_refl array_core]
             andp_mono[OF derivable1_refl
               derivable1_sepcon_mono[OF head Cons.IH]]])
@@ -2274,11 +2285,11 @@ proof -
       by (rule derivable_coq_propD[OF missing_i_length source])
     have count: "nat (hi-lo) = length xs" using length_eq by simp
     have raw_source:
-      "w \<in> store_array_missing_i_rec storeA x i lo hi xs"
+      "w \<in> indexed_missing_i (at_index x) i lo hi xs"
       using source unfolding missing_i_def .
     have target:
       "w \<in> store_undef_array_missing_i_rec
-        (\<lambda>p j. exp (\<lambda>a. storeA p j a)) x i lo hi (length xs)"
+        (\<lambda>p j. exp (\<lambda>a. at_index p j a)) x i lo hi (length xs)"
       using core[of lo xs] raw_source unfolding derivable1_def by blast
     show "w \<in> missing_i_shape x i lo hi"
       using target unfolding missing_i_shape_def count .
@@ -2315,21 +2326,21 @@ lemma full_to_full_shape:
 lemma seg_split_to_missing_i:
   assumes "lo \<le> n" "n < m"
   shows "seg x lo m xs |--
-    storeA x n (Znth (n-lo) xs d) \<star>\<^sub>p missing_i x n lo m xs"
+    at_index x n (Znth (n-lo) xs d) \<star>\<^sub>p missing_i x n lo m xs"
   unfolding seg_def missing_i_def
   by (rule store_array_rec_split_to_missing_i[OF assms])
 
 lemma full_split_to_missing_i:
   assumes "0 \<le> n" "n < m"
   shows "full x m xs |--
-    storeA x n (Znth n xs d) \<star>\<^sub>p missing_i x n 0 m xs"
+    at_index x n (Znth n xs d) \<star>\<^sub>p missing_i x n 0 m xs"
   unfolding full_def missing_i_def
   by (rule store_array_split_to_missing_i[OF assms])
 
 lemma mixed_seg_split_to_mixed_missing_i:
   assumes "lo \<le> n" "n < m"
   shows "mixed_seg x lo m xs |--
-    mixedstoreA x n (Znth (n-lo) xs d) \<star>\<^sub>p
+    mixed_at x n (Znth (n-lo) xs d) \<star>\<^sub>p
       mixed_missing_i x n lo m xs"
   unfolding mixed_seg_def mixed_missing_i_def
   by (rule store_array_rec_split_to_missing_i[OF assms])
@@ -2337,35 +2348,35 @@ lemma mixed_seg_split_to_mixed_missing_i:
 lemma mixed_full_split_to_mixed_missing_i:
   assumes "0 \<le> n" "n < m"
   shows "mixed_full x m xs |--
-    mixedstoreA x n (Znth n xs d) \<star>\<^sub>p
+    mixed_at x n (Znth n xs d) \<star>\<^sub>p
       mixed_missing_i x n 0 m xs"
   unfolding mixed_full_def mixed_missing_i_def
   by (rule store_array_split_to_missing_i[OF assms])
 
 lemma missing_i_merge_to_seg:
   assumes "lo \<le> n" "n < m"
-  shows "storeA x n a \<star>\<^sub>p missing_i x n lo m xs |--
+  shows "at_index x n a \<star>\<^sub>p missing_i x n lo m xs |--
     seg x lo m (replace_Znth (n-lo) a xs)"
   unfolding missing_i_def seg_def
   by (rule store_array_missing_i_merge_to_rec[OF assms])
 
 lemma missing_i_merge_to_full:
   assumes "0 \<le> n" "n < m"
-  shows "storeA x n a \<star>\<^sub>p missing_i x n 0 m xs |--
+  shows "at_index x n a \<star>\<^sub>p missing_i x n 0 m xs |--
     full x m (replace_Znth n a xs)"
   unfolding missing_i_def full_def
   by (rule store_array_missing_i_merge_to_array[OF assms])
 
 lemma mixed_missing_i_merge_to_mixed_seg:
   assumes "lo \<le> n" "n < m"
-  shows "mixedstoreA x n a \<star>\<^sub>p mixed_missing_i x n lo m xs |--
+  shows "mixed_at x n a \<star>\<^sub>p mixed_missing_i x n lo m xs |--
     mixed_seg x lo m (replace_Znth (n-lo) a xs)"
   unfolding mixed_missing_i_def mixed_seg_def
   by (rule store_array_missing_i_merge_to_rec[OF assms])
 
 lemma mixed_missing_i_merge_to_mixed_full:
   assumes "0 \<le> n" "n < m"
-  shows "mixedstoreA x n a \<star>\<^sub>p mixed_missing_i x n 0 m xs |--
+  shows "mixed_at x n a \<star>\<^sub>p mixed_missing_i x n 0 m xs |--
     mixed_full x m (replace_Znth n a xs)"
   unfolding mixed_missing_i_def mixed_full_def
   by (rule store_array_missing_i_merge_to_array[OF assms])
@@ -2373,26 +2384,26 @@ lemma mixed_missing_i_merge_to_mixed_full:
 lemma undef_seg_split_to_undef_missing_i:
   assumes bounds: "lo \<le> n" "n < m"
   shows "undef_seg x lo m |--
-    undefstoreA x n \<star>\<^sub>p undef_missing_i x n lo m"
+    undef_at x n \<star>\<^sub>p undef_missing_i x n lo m"
 proof -
   let ?xs = "replicate (nat (m-lo)) None"
   have represented: "undef_seg x lo m |-- mixed_seg x lo m ?xs"
     by (rule undef_seg_to_mixed_seg)
   have split:
     "mixed_seg x lo m ?xs |--
-      mixedstoreA x n (Znth (n-lo) ?xs None) \<star>\<^sub>p
+      mixed_at x n (Znth (n-lo) ?xs None) \<star>\<^sub>p
         mixed_missing_i x n lo m ?xs"
     by (rule mixed_seg_split_to_mixed_missing_i[OF bounds])
   have znth_none: "Znth k (replicate len None) None = None" for k len
     by (simp add: Znth_def nth_replicate)
   have first:
     "undef_seg x lo m |--
-      undefstoreA x n \<star>\<^sub>p mixed_missing_i x n lo m ?xs"
+      undef_at x n \<star>\<^sub>p mixed_missing_i x n lo m ?xs"
     using derivable1_trans[OF represented split]
     by (simp add: znth_none)
   have finish:
-    "undefstoreA x n \<star>\<^sub>p mixed_missing_i x n lo m ?xs |--
-      undefstoreA x n \<star>\<^sub>p undef_missing_i x n lo m"
+    "undef_at x n \<star>\<^sub>p mixed_missing_i x n lo m ?xs |--
+      undef_at x n \<star>\<^sub>p undef_missing_i x n lo m"
     by (rule derivable1_sepcon_mono[OF derivable1_refl
           mixed_missing_i_to_undef_missing_i])
   show ?thesis by (rule derivable1_trans[OF first finish])
@@ -2401,24 +2412,24 @@ qed
 lemma undef_full_split_to_undef_missing_i:
   assumes "0 \<le> n" "n < m"
   shows "undef_full x m |--
-    undefstoreA x n \<star>\<^sub>p undef_missing_i x n 0 m"
+    undef_at x n \<star>\<^sub>p undef_missing_i x n 0 m"
   by (rule derivable1_trans[OF undef_full_to_undef_seg
         undef_seg_split_to_undef_missing_i[OF assms]])
 
 lemma undef_missing_i_merge_to_undef_seg:
   assumes bounds: "lo \<le> n" "n < m"
-  shows "undefstoreA x n \<star>\<^sub>p undef_missing_i x n lo m |--
+  shows "undef_at x n \<star>\<^sub>p undef_missing_i x n lo m |--
     undef_seg x lo m"
 proof -
   let ?xs = "replicate (nat (m-lo)) None"
   have expose:
-    "undefstoreA x n \<star>\<^sub>p undef_missing_i x n lo m |--
-      mixedstoreA x n None \<star>\<^sub>p mixed_missing_i x n lo m ?xs"
-    by (simp only: mixedstoreA.simps;
+    "undef_at x n \<star>\<^sub>p undef_missing_i x n lo m |--
+      mixed_at x n None \<star>\<^sub>p mixed_missing_i x n lo m ?xs"
+    by (simp only: mixed_at.simps;
         rule derivable1_sepcon_mono[OF derivable1_refl
           undef_missing_i_to_mixed_missing_i])
   have merged:
-    "mixedstoreA x n None \<star>\<^sub>p mixed_missing_i x n lo m ?xs |--
+    "mixed_at x n None \<star>\<^sub>p mixed_missing_i x n lo m ?xs |--
       mixed_seg x lo m (replace_Znth (n-lo) None ?xs)"
     by (rule mixed_missing_i_merge_to_mixed_seg[OF bounds])
   have replace_same:
@@ -2436,7 +2447,7 @@ proof -
     then show ?thesis unfolding replace_Znth_def replace_nth_def .
   qed
   have middle:
-    "undefstoreA x n \<star>\<^sub>p undef_missing_i x n lo m |--
+    "undef_at x n \<star>\<^sub>p undef_missing_i x n lo m |--
       mixed_seg x lo m ?xs"
     using derivable1_trans[OF expose merged]
     by (simp add: replace_same)
@@ -2446,7 +2457,7 @@ qed
 
 lemma undef_missing_i_merge_to_undef_full:
   assumes "0 \<le> n" "n < m"
-  shows "undefstoreA x n \<star>\<^sub>p undef_missing_i x n 0 m |--
+  shows "undef_at x n \<star>\<^sub>p undef_missing_i x n 0 m |--
     undef_full x m"
   using derivable1_trans[OF
       undef_missing_i_merge_to_undef_seg[OF assms]
@@ -2456,26 +2467,26 @@ lemma undef_missing_i_merge_to_undef_full:
 lemma mixed_seg_split_to_undef_missing_i:
   assumes "lo \<le> n" "n < m"
   shows "mixed_seg x lo m xs |--
-    undefstoreA x n \<star>\<^sub>p undef_missing_i x n lo m"
+    undef_at x n \<star>\<^sub>p undef_missing_i x n lo m"
   by (rule derivable1_trans[OF mixed_seg_to_undef_seg
         undef_seg_split_to_undef_missing_i[OF assms]])
 
 lemma mixed_full_split_to_undef_missing_i:
   assumes "0 \<le> n" "n < m"
   shows "mixed_full x m xs |--
-    undefstoreA x n \<star>\<^sub>p undef_missing_i x n 0 m"
+    undef_at x n \<star>\<^sub>p undef_missing_i x n 0 m"
   by (rule derivable1_trans[OF mixed_full_to_undef_full
         undef_full_split_to_undef_missing_i[OF assms]])
 
 lemma mixed_missing_i_merge_to_undef_seg:
   assumes "lo \<le> n" "n < m"
-  shows "mixedstoreA x n a \<star>\<^sub>p mixed_missing_i x n lo m xs |--
+  shows "mixed_at x n a \<star>\<^sub>p mixed_missing_i x n lo m xs |--
     undef_seg x lo m"
 proof -
   have forget:
-    "mixedstoreA x n a \<star>\<^sub>p mixed_missing_i x n lo m xs |--
-      undefstoreA x n \<star>\<^sub>p undef_missing_i x n lo m"
-    by (rule derivable1_sepcon_mono[OF mixedstoreA_to_undefstoreA
+    "mixed_at x n a \<star>\<^sub>p mixed_missing_i x n lo m xs |--
+      undef_at x n \<star>\<^sub>p undef_missing_i x n lo m"
+    by (rule derivable1_sepcon_mono[OF mixed_at_to_undef_at
           mixed_missing_i_to_undef_missing_i])
   show ?thesis
     by (rule derivable1_trans[OF forget
@@ -2484,7 +2495,7 @@ qed
 
 lemma mixed_missing_i_merge_to_undef_full:
   assumes "0 \<le> n" "n < m"
-  shows "mixedstoreA x n a \<star>\<^sub>p mixed_missing_i x n 0 m xs |--
+  shows "mixed_at x n a \<star>\<^sub>p mixed_missing_i x n 0 m xs |--
     undef_full x m"
   using derivable1_trans[OF
       mixed_missing_i_merge_to_undef_seg[OF assms]
@@ -2494,16 +2505,16 @@ lemma mixed_missing_i_merge_to_undef_full:
 lemma seg_shape_split_to_missing_i_shape:
   assumes bounds: "lo \<le> n" "n < m"
   shows "seg_shape x lo m |--
-    exp (\<lambda>a. storeA x n a \<star>\<^sub>p missing_i_shape x n lo m)"
+    exp (\<lambda>a. at_index x n a \<star>\<^sub>p missing_i_shape x n lo m)"
 proof -
   have extracted:
     "seg_shape x lo m |--
-      exp (\<lambda>a. storeA x n a) \<star>\<^sub>p missing_i_shape x n lo m"
+      exp (\<lambda>a. at_index x n a) \<star>\<^sub>p missing_i_shape x n lo m"
     unfolding seg_shape_def missing_i_shape_def
     by (rule store_undef_array_rec_split_missing[OF refl bounds])
   have distribute:
-    "exp (\<lambda>a. storeA x n a) \<star>\<^sub>p missing_i_shape x n lo m |--
-      exp (\<lambda>a. storeA x n a \<star>\<^sub>p missing_i_shape x n lo m)"
+    "exp (\<lambda>a. at_index x n a) \<star>\<^sub>p missing_i_shape x n lo m |--
+      exp (\<lambda>a. at_index x n a \<star>\<^sub>p missing_i_shape x n lo m)"
     by (rule derivable1_exp_sepcon_l)
   show ?thesis by (rule derivable1_trans[OF extracted distribute])
 qed
@@ -2511,23 +2522,23 @@ qed
 lemma full_shape_split_to_missing_i_shape:
   assumes "0 \<le> n" "n < m"
   shows "full_shape x m |--
-    exp (\<lambda>a. storeA x n a \<star>\<^sub>p missing_i_shape x n 0 m)"
+    exp (\<lambda>a. at_index x n a \<star>\<^sub>p missing_i_shape x n 0 m)"
   by (rule derivable1_trans[OF full_shape_to_seg_shape
         seg_shape_split_to_missing_i_shape[OF assms]])
 
 lemma missing_i_shape_merge_to_seg_shape:
   assumes bounds: "lo \<le> n" "n < m"
-  shows "storeA x n a \<star>\<^sub>p missing_i_shape x n lo m |--
+  shows "at_index x n a \<star>\<^sub>p missing_i_shape x n lo m |--
     seg_shape x lo m"
 proof -
-  have inject: "storeA x n a |-- exp (\<lambda>a. storeA x n a)"
+  have inject: "at_index x n a |-- exp (\<lambda>a. at_index x n a)"
     unfolding derivable1_def exp_def by blast
   have lifted:
-    "storeA x n a \<star>\<^sub>p missing_i_shape x n lo m |--
-      exp (\<lambda>a. storeA x n a) \<star>\<^sub>p missing_i_shape x n lo m"
+    "at_index x n a \<star>\<^sub>p missing_i_shape x n lo m |--
+      exp (\<lambda>a. at_index x n a) \<star>\<^sub>p missing_i_shape x n lo m"
     by (rule derivable1_sepcon_mono[OF inject derivable1_refl])
   have merged:
-    "exp (\<lambda>a. storeA x n a) \<star>\<^sub>p missing_i_shape x n lo m |--
+    "exp (\<lambda>a. at_index x n a) \<star>\<^sub>p missing_i_shape x n lo m |--
       seg_shape x lo m"
     unfolding missing_i_shape_def seg_shape_def
     by (rule store_undef_array_missing_merge[OF refl bounds])
@@ -2536,7 +2547,7 @@ qed
 
 lemma missing_i_shape_merge_to_full_shape:
   assumes "0 \<le> n" "n < m"
-  shows "storeA x n a \<star>\<^sub>p missing_i_shape x n 0 m |--
+  shows "at_index x n a \<star>\<^sub>p missing_i_shape x n 0 m |--
     full_shape x m"
   using derivable1_trans[OF
       missing_i_shape_merge_to_seg_shape[OF assms]
@@ -2561,14 +2572,14 @@ proof -
   have split: "mid = lo + int ?n1" using bounds by simp
   have split_rev: "lo + int ?n1 = mid" using split by simp
   have eq:
-    "store_undef_array_rec undefstoreA x lo hi (?n1+?n2) --||--
-      store_undef_array_rec undefstoreA x lo (lo+int ?n1) ?n1 \<star>\<^sub>p
-        store_undef_array_rec undefstoreA x (lo+int ?n1) hi ?n2"
+    "indexed_undef_seg (undef_at x) lo hi (?n1+?n2) --||--
+      indexed_undef_seg (undef_at x) lo (lo+int ?n1) ?n1 \<star>\<^sub>p
+        indexed_undef_seg (undef_at x) (lo+int ?n1) hi ?n2"
     by (rule store_undef_array_rec_append_equiv)
   have forward:
-    "store_undef_array_rec undefstoreA x lo hi (?n1+?n2) |--
-      store_undef_array_rec undefstoreA x lo (lo+int ?n1) ?n1 \<star>\<^sub>p
-        store_undef_array_rec undefstoreA x (lo+int ?n1) hi ?n2"
+    "indexed_undef_seg (undef_at x) lo hi (?n1+?n2) |--
+      indexed_undef_seg (undef_at x) lo (lo+int ?n1) ?n1 \<star>\<^sub>p
+        indexed_undef_seg (undef_at x) (lo+int ?n1) hi ?n2"
     using eq unfolding logic_equiv_def by blast
   from forward show ?thesis
     unfolding undef_seg_def count split_rev .
@@ -2579,7 +2590,7 @@ lemma seg_shape_split_to_seg_shape:
   shows "seg_shape x lo hi |--
     seg_shape x lo mid \<star>\<^sub>p seg_shape x mid hi"
 proof -
-  let ?storeF = "\<lambda>p i. exp (\<lambda>a. storeA p i a)"
+  let ?storeF = "\<lambda>p i. exp (\<lambda>a. at_index p i a)"
   let ?n1 = "nat (mid-lo)"
   let ?n2 = "nat (hi-mid)"
   have count: "nat (hi-lo) = ?n1+?n2" using bounds by simp
@@ -2731,14 +2742,14 @@ proof -
   have split: "mid = lo + int ?n1" using bounds by simp
   have split_rev: "lo + int ?n1 = mid" using split by simp
   have eq:
-    "store_undef_array_rec undefstoreA x lo hi (?n1+?n2) --||--
-      store_undef_array_rec undefstoreA x lo (lo+int ?n1) ?n1 \<star>\<^sub>p
-        store_undef_array_rec undefstoreA x (lo+int ?n1) hi ?n2"
+    "indexed_undef_seg (undef_at x) lo hi (?n1+?n2) --||--
+      indexed_undef_seg (undef_at x) lo (lo+int ?n1) ?n1 \<star>\<^sub>p
+        indexed_undef_seg (undef_at x) (lo+int ?n1) hi ?n2"
     by (rule store_undef_array_rec_append_equiv)
   have backward:
-    "store_undef_array_rec undefstoreA x lo (lo+int ?n1) ?n1 \<star>\<^sub>p
-        store_undef_array_rec undefstoreA x (lo+int ?n1) hi ?n2 |--
-      store_undef_array_rec undefstoreA x lo hi (?n1+?n2)"
+    "indexed_undef_seg (undef_at x) lo (lo+int ?n1) ?n1 \<star>\<^sub>p
+        indexed_undef_seg (undef_at x) (lo+int ?n1) hi ?n2 |--
+      indexed_undef_seg (undef_at x) lo hi (?n1+?n2)"
     using eq unfolding logic_equiv_def by blast
   from backward show ?thesis
     unfolding undef_seg_def count split_rev .
@@ -2749,7 +2760,7 @@ lemma seg_shape_merge_to_seg_shape:
   shows "seg_shape x lo mid \<star>\<^sub>p seg_shape x mid hi |--
     seg_shape x lo hi"
 proof -
-  let ?storeF = "\<lambda>p i. exp (\<lambda>a. storeA p i a)"
+  let ?storeF = "\<lambda>p i. exp (\<lambda>a. at_index p i a)"
   let ?n1 = "nat (mid-lo)"
   let ?n2 = "nat (hi-mid)"
   have count: "nat (hi-lo) = ?n1+?n2" using bounds by simp
@@ -2931,20 +2942,20 @@ lemma seg_shape_to_undef_seg:
   "seg_shape x lo hi |-- undef_seg x lo hi"
 proof -
   have head:
-    "\<And>x lo. exp (\<lambda>a. storeA x lo a) |-- undefstoreA x lo"
+    "\<And>x lo. exp (\<lambda>a. at_index x lo a) |-- undef_at x lo"
     using store_to_undefstore
     unfolding derivable1_def exp_def by blast
   have core:
     "store_undef_array_rec
-        (\<lambda>p i. exp (\<lambda>a. storeA p i a)) x lo hi n |--
-      store_undef_array_rec undefstoreA x lo hi n" for n lo
+        (\<lambda>p i. exp (\<lambda>a. at_index p i a)) x lo hi n |--
+      indexed_undef_seg (undef_at x) lo hi n" for n lo
   proof (induction n arbitrary: lo)
     case 0
     show ?case by (simp add: derivable1_refl)
   next
     case (Suc n)
     show ?case
-      by (simp only: store_undef_array_rec.simps;
+      by (simp only: store_undef_array_rec_simps;
           rule derivable1_sepcon_mono[OF head Suc.IH])
   qed
   show ?thesis
@@ -2958,13 +2969,13 @@ lemma full_shape_to_undef_full:
       undef_seg_to_undef_full[of x 0 n]]] by simp
 
 lemma store_undef_array_rec_to_align:
-  "store_undef_array_rec undefstoreA x lo hi n |--
+  "indexed_undef_seg (undef_at x) lo hi n |--
    store_align_n (int n * sizeA)"
 proof (induction n arbitrary: lo)
   case 0
   have erase:
-    "store_undef_array_rec undefstoreA x lo hi 0 |-- emp"
-    by (simp only: store_undef_array_rec.simps;
+    "indexed_undef_seg (undef_at x) lo hi 0 |-- emp"
+    by (simp only: store_undef_array_rec_simps;
         rule derivable1_andp_elim2)
   have interval: "interval_list 0 0 addr_max_unsigned []"
     by (rule ListLib.interval_list_nil)
@@ -2975,8 +2986,8 @@ proof (induction n arbitrary: lo)
 next
   case (Suc n)
   have combined:
-    "undefstoreA x lo \<star>\<^sub>p
-       store_undef_array_rec undefstoreA x (lo+1) hi n |--
+    "undef_at x lo \<star>\<^sub>p
+       indexed_undef_seg (undef_at x) (lo+1) hi n |--
      store_align_n sizeA \<star>\<^sub>p store_align_n (int n * sizeA)"
     by (rule derivable1_sepcon_mono[OF undefstore_to_align Suc.IH])
   have merged:
@@ -2984,8 +2995,8 @@ next
      store_align_n (sizeA + int n * sizeA)"
     by (rule store_align_merge)
   have result:
-    "undefstoreA x lo \<star>\<^sub>p
-       store_undef_array_rec undefstoreA x (lo+1) hi n |--
+    "undef_at x lo \<star>\<^sub>p
+       indexed_undef_seg (undef_at x) (lo+1) hi n |--
      store_align_n (sizeA + int n * sizeA)"
     by (rule derivable1_trans[OF combined merged])
   show ?case using result by (simp add: algebra_simps)
@@ -2997,7 +3008,7 @@ proof (cases "lo \<le> hi")
   case True
   have count: "int (nat (hi-lo)) = hi-lo" using True by simp
   have core:
-    "store_undef_array_rec undefstoreA x lo hi (nat (hi-lo)) |--
+    "indexed_undef_seg (undef_at x) lo hi (nat (hi-lo)) |--
      store_align_n (int (nat (hi-lo)) * sizeA)"
     by (rule store_undef_array_rec_to_align)
   show ?thesis unfolding undef_seg_def using core count by simp
@@ -3005,7 +3016,7 @@ next
   case False
   then have count: "nat (hi-lo) = 0" by simp
   show ?thesis
-    unfolding undef_seg_def count store_undef_array_rec.simps
+    unfolding undef_seg_def count store_undef_array_rec_simps
       derivable1_def andp_def coq_prop_def
     using False by simp
 qed

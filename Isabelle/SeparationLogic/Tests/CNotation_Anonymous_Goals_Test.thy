@@ -1,46 +1,46 @@
 theory CNotation_Anonymous_Goals_Test imports "SimpleC_SL.CNotation" begin
 
-text \<open>Named target tests for the five proved source anonymous Goals that
-  do not use the excluded inverse axiom. Aborted parser Goals are not theorems.\<close>
+text \<open>Source notation patterns under an arbitrary program environment.
+  Replacing a typed expression by its evaluated address inside a field context
+  requires preserving its object type. There is no generic field inverse.\<close>
 
-context TestNotations_Internal opening simplec_c_notation
+context CEnv opening simplec_c_notation
 begin
 
 lemma source_goal_nested_arrow_to_dot:
   "&(&(p # ''TaskCB'' ->ₛ ''pend_list'') ->ₛ ''pstPrev'') =
     &(p # ''TaskCB'' ->ₛ ''pend_list'' .ₛ ''pstPrev'')"
-  by (rule sym, rule eval_addr_expr_congr[proper_rule], rule addr_of_arrow_field)
+  by (rule sym, rule addr_of_arrow_field)
 
 lemma source_goal_dot_to_nested_arrow:
   "&(p # ''TaskCB'' ->ₛ ''pend_list'' .ₛ ''pstPrev'') =
     &(&(p # ''TaskCB'' ->ₛ ''pend_list'') ->ₛ ''pstPrev'')"
-  by (rule eval_addr_expr_congr[proper_rule], rule addr_of_arrow_field)
+  by (rule addr_of_arrow_field)
 
 lemma source_goal_array_left_multiply:
-  "let q = p + 10 * sizeof(''TaskCB'') in
+  assumes size: "sizeof(''TaskCB'') = n"
+  shows "let q = p + 10 * n in
     &(q # ''TaskCB'' ->ₛ ''pend_list'') =
     &((p # ''TaskCB'' + 10) ->ₛ ''pend_list'')"
   apply (simp only: Let_def)
-  apply const_array_simpl
-  apply (rule refl)
-  done
+  using size by (simp add: eval_addr_expr_addr_of eval_lvalue_expr_arrow_field
+    eval_addr_expr_const const_array_pi rvalue_expr_type_with_env_def mult.commute)
 
 lemma source_goal_array_right_multiply:
-  "let q = p + sizeof(''TaskCB'') * 10 in
+  assumes size: "sizeof(''TaskCB'') = n"
+  shows "let q = p + n * 10 in
     &(q # ''TaskCB'' ->ₛ ''pend_list'') =
     &((p # ''TaskCB'' + 10) ->ₛ ''pend_list'')"
   apply (simp only: Let_def)
-  apply const_array_simpl
-  apply (rule refl)
-  done
+  using size by (simp add: eval_addr_expr_addr_of eval_lvalue_expr_arrow_field
+    eval_addr_expr_const const_array_pi rvalue_expr_type_with_env_def mult.commute)
 
 lemma source_goal_evaluated_variable:
-  "let q = eval_addr_expr (RE_addr_of (LE_var ''x'')) in
+  assumes type: "variable_type ''x'' = COT_base (FET_alias ''LOS_TaskCB'')"
+  shows "let q = variable_address ''x'' in
     &(q # ''LOS_TaskCB'' ->ₛ ''pend_list'') = &(&(''x'') ->ₛ ''pend_list'')"
-  apply (simp only: Let_def)
-  apply csimpl
-  apply (rule refl)
-  done
+  using type by (simp add: Let_def eval_addr_expr_addr_of eval_lvalue_expr_arrow_field
+    eval_lvalue_expr_var eval_addr_expr_const rvalue_expr_type_with_env_def lvalue_expr_type_with_env_def)
 
 end
 end

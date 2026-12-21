@@ -1112,18 +1112,22 @@ Record bigint_ent: Type := {
     sign: Prop;
 }.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Definition store_Z (x: addr) (n: Z): Assertion :=
   EX (ptr: addr) (size cap: Z),
     “ Zabs size <= cap ” &&
     “ same_sign n size ” && mpd_store_Z_compact UINT_MOD ptr (Z.abs n) (Z.abs size) ** UIntArray.undef_seg ptr (Z.abs size) cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
-    &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
+    &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
 
 Definition store_Z_dummy (x dummy_ptr: addr): Assertion :=
-  &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> 0 **
-  &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0 **
-  &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> dummy_ptr.
+  &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> 0 **
+  &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0 **
+  &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> dummy_ptr.
 
 Definition mpd_read0_data (data: list Z): list Z :=
   match data with
@@ -1157,17 +1161,17 @@ Definition store_Z_read0 (x: addr) (n: Z): Assertion :=
     “ same_sign n size ” &&
     mpd_store_Z_compact_read0 ptr (Z.abs n) (Z.abs size) **
     UIntArray.undef_seg ptr (Zmax (Z.abs size) 1) cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
-    &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
+    &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
 
 Definition store_Z_remain_size (x: addr) (n: Z) (real_size: Z): Assertion :=
   EX (ptr: addr) (old_size cap: Z),
     “ Zabs real_size <= cap ” &&
     “ same_sign n real_size ” && mpd_store_Z_compact UINT_MOD ptr (Z.abs n) (Z.abs real_size) ** UIntArray.undef_seg ptr (Z.abs real_size) cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> old_size **
-    &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
+    &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> old_size **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
 
 Definition store_Z_with_old_size (x: addr) (old_n n real_size: Z): Assertion :=
   EX (ptr: addr) (old_size cap: Z),
@@ -1177,9 +1181,9 @@ Definition store_Z_with_old_size (x: addr) (old_n n real_size: Z): Assertion :=
     “ same_sign n real_size ” &&
     mpd_store_Z_compact UINT_MOD ptr (Z.abs n) (Z.abs real_size) **
     UIntArray.undef_seg ptr (Z.abs real_size) cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> old_size **
-    &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
+    &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> old_size **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
 
 Lemma mpd_store_Z_bound: forall ptr n size,
   mpd_store_Z UINT_MOD ptr n size |--
@@ -1704,7 +1708,7 @@ Proof.
   Intros ptr1 size1 cap1 ptr2 size2 cap2.
   destruct (Z.eq_dec x y) as [Heq | Hneq].
   - subst y.
-    sep_apply (dup_store_int (&(x # "__mpz_struct" ->ₛ "_mp_size")) size1 size2).
+    sep_apply (dup_store_int (&(x # struct "__mpz_struct" ->ₛ "_mp_size")) size1 size2).
     Intros_p Hfalse.
     contradiction.
   - dump_pre_spatial. exact Hneq.
@@ -1810,11 +1814,11 @@ Qed.
 
 Lemma store_Z_zero_from_fields : forall x ptr old_size c old_val,
   Zabs old_size <= c -> same_sign old_val old_size ->
-  &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0 **
+  &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0 **
   UIntArray.undef_seg ptr (Zabs old_size) c **
   mpd_store_Z_compact UINT_MOD ptr (Zabs old_val) (Zabs old_size) **
-  &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr **
-  &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> c
+  &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr **
+  &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> c
   |-- store_Z x 0.
 Proof.
   intros.
@@ -1839,11 +1843,11 @@ Qed.
 
 Lemma store_Z_from_fields : forall x ptr size c z,
   Zabs size <= c -> same_sign z size ->
-  &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
+  &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
   UIntArray.undef_seg ptr (Zabs size) c **
   mpd_store_Z_compact UINT_MOD ptr (Zabs z) (Zabs size) **
-  &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr **
-  &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> c
+  &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr **
+  &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> c
   |-- store_Z x z.
 Proof.
   intros.
@@ -1852,19 +1856,19 @@ Proof.
   split_pure_spatial.
   - cancel (mpd_store_Z_compact UINT_MOD ptr (Zabs z) (Zabs size)).
     cancel (UIntArray.undef_seg ptr (Zabs size) c).
-    cancel (&(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size).
-    cancel (&(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> c).
-    cancel (&(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
+    cancel (&(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> size).
+    cancel (&(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> c).
+    cancel (&(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
   - split_pures; dump_pre_spatial; assumption.
 Qed.
 
 Lemma store_Z_from_zero_fields : forall x ptr c,
   0 <= c ->
-  &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0 **
+  &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0 **
   UIntArray.undef_seg ptr 0 c **
   mpd_store_Z_compact UINT_MOD ptr 0 0 **
-  &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr **
-  &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> c
+  &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr **
+  &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> c
   |-- store_Z x 0.
 Proof.
   intros.
@@ -2536,9 +2540,9 @@ Proof.
   rewrite UIntArray.full_empty.
   rewrite UIntArray.undef_seg_empty.
   split_pure_spatial.
-  - cancel (&(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
-    cancel (&(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> 0).
-    cancel (&(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> dummy_ptr).
+  - cancel (&(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> 0).
+    cancel (&(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> 0).
+    cancel (&(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> dummy_ptr).
   - split_pures; dump_pre_spatial;
       try rewrite list_to_Z_nil; try rewrite Zlength_nil; simpl;
       try apply same_sign_refl; try reflexivity; try lia; auto.
@@ -2556,9 +2560,9 @@ Lemma store_Z_read0_from_compact_read0_tail :
     UIntArray.undef_seg ptr (Zmax abss 1) mid **
     UIntArray.seg ptr mid hi l_tail **
     UIntArray.undef_seg ptr hi cap_len **
-    &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
-    &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap_len **
-    &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr |--
+    &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap_len **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr |--
       store_Z_read0 x n.
 Proof.
   intros.
@@ -2733,3 +2737,5 @@ Proof.
   - dump_pre_spatial.
     rewrite list_to_Z_nil in H. lia.
 Qed.
+
+End WithCEnv.

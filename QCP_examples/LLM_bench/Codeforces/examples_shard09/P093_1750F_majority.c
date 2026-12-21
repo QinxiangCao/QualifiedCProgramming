@@ -20,14 +20,14 @@
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_lib */
 /*@ Import Lean open CF09P093 */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P093-solver-support */
 
 /* Pure closed form for pow2[k] == 2^k mod m; lets the loop invariants name
  * the value instead of inlining Z.pow. */
-/*@ Extern Coq
+/*@ Extern
       (Pow2Mod : Z -> Z -> Z)
       (SomeList : list Z -> list (option Z))
 */
@@ -36,7 +36,7 @@
  * index. These let the loop invariants say what A / Q / Brow / P hold rather
  * than only that they are owned; without that, A[i] carries no meaning in
  * the logic and any semantic claim about it is unprovable. */
-/*@ Extern Coq
+/*@ Extern
       (Zeros : Z -> list Z)
       (SomeListUndefTail : list Z -> list (option Z))
       (DPA : Z -> Z -> Z -> list Z)

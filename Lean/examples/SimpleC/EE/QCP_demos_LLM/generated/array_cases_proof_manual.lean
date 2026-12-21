@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.generated.array_cases_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -124,8 +126,6 @@ theorem proof_of_array_copy1_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.a
   rw [hz]
   sep_apply (intArray.undef_full_to_undef_seg dest n)
   entailer!
-  rel_rw [intArray.seg_empty]
-  entailer!
 
 theorem proof_of_array_copy1_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.array_cases_goal.array_copy1_entail_wit_2 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.array_cases_goal.array_copy1_entail_wit_2
@@ -160,8 +160,6 @@ theorem proof_of_array_concat_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.
   have hz : sublist 0 0 l1 = [] := rfl
   rw [hz]
   sep_apply (intArray.undef_full_to_undef_seg ret (n+m))
-  entailer!
-  rel_rw [intArray.seg_empty]
   entailer!
 
 theorem proof_of_array_concat_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.array_cases_goal.array_concat_entail_wit_2 := by
@@ -413,6 +411,7 @@ theorem proof_of_array_to_list_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated
   prop_apply (intArray.full_Zlength a n l)
   Intros_p hlen
   subst retval_next
+  letI : CEnv := array_cases_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sllseg_len1 tail v retval (by simpa only [NULL] using PreH7))
   sep_apply (sllseg_sllseg head tail retval (sublist 0 (i-1) l) [v])
   rw [PreH10, prefix_step l (i-1) (by omega)]
@@ -432,6 +431,7 @@ theorem proof_of_array_to_list_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated
   Intros_p hlen
   have hi : i = n := by omega
   subst i
+  letI : CEnv := array_cases_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sllseg_len1 tail v 0 (by simpa only [NULL] using PreH5))
   sep_apply (sllseg_0_sll tail [v])
   sep_apply (sllseg_sll head tail (sublist 0 (n-1) l) [v])
@@ -454,8 +454,6 @@ theorem proof_of_array_to_list_return_wit_2 : SimpleC.EE.QCP_demos_LLM.generated
     omega
   subst l
   simp only [sll]
-  entailer!
-  rel_rw [intArray.full_empty]
   entailer!
 
 end SimpleC.EE.QCP_demos_LLM.generated.array_cases_proof_manual

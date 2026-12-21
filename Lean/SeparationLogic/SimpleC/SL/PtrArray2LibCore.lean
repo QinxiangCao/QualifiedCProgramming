@@ -39,12 +39,12 @@ variable {CRules : SeparationLogicSig}
 variable {DePredSig : DerivedPredSig Arch Endian CRules}
 variable {SLibSig : StoreLibSig Arch Endian CRules DePredSig}
 
-/-- Coq `Module ElemArray := ArrayLib ES`, represented as a transparent
+/-- Coq `Module ElemArray := ArrayLib EC`, represented as a transparent
 first-class view so the complete migrated `ArrayFacade` API remains available. -/
-abbrev ElemArray (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig) :
+abbrev ElemArray (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig) :
     SimpleC.SL.ArrayLib.ArrayLibSig.ArrayFacade
       Arch Endian CRules DePredSig SLibSig :=
-  ⟨ES⟩
+  ⟨EC⟩
 
 /-- Compatibility names for the helpers moved to ListLib in the source. -/
 abbrev remove_Znth {B : Type} (i : Int) (l : List B) : List B :=
@@ -103,45 +103,45 @@ theorem iter_sepcon_merge_remove_Znth (CRules : SeparationLogicSig)
   simpa only [remove_Znth, ListLib.map_remove_Znth, ListLib.map_replace_Znth] using
     CRules.iter_sepcon_merge_remove_Znth i (l.map P) (P v) hm
 
-def row_block (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (pr : addr × List ES.A) : CRules.expr :=
-  (ElemArray ES).full pr.1 (Zlength pr.2) pr.2
+def row_block (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (pr : addr × List EC.A) : CRules.expr :=
+  (ElemArray EC).full pr.1 (Zlength pr.2) pr.2
 
-def mixed_row_block (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (pr : addr × List (Option ES.A)) : CRules.expr :=
-  (ElemArray ES).mixed_full pr.1 (Zlength pr.2) pr.2
+def mixed_row_block (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (pr : addr × List (Option EC.A)) : CRules.expr :=
+  (ElemArray EC).mixed_full pr.1 (Zlength pr.2) pr.2
 
-def row_blocks (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (row_ptrs : List Int) (rows : List (List ES.A)) : CRules.expr :=
-  CRules.toContext.iter_sepcon ((combine row_ptrs rows).map (row_block ES))
+def row_blocks (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (row_ptrs : List Int) (rows : List (List EC.A)) : CRules.expr :=
+  CRules.toContext.iter_sepcon ((combine row_ptrs rows).map (row_block EC))
 
-def mixed_row_blocks (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (row_ptrs : List Int) (rows : List (List (Option ES.A))) : CRules.expr :=
+def mixed_row_blocks (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (row_ptrs : List Int) (rows : List (List (Option EC.A))) : CRules.expr :=
   CRules.toContext.iter_sepcon
-    ((combine row_ptrs rows).map (mixed_row_block ES))
+    ((combine row_ptrs rows).map (mixed_row_block EC))
 
-def row_blocks_missing_i (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (i : Int) (row_ptrs : List Int) (rows : List (List ES.A)) : CRules.expr :=
+def row_blocks_missing_i (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (i : Int) (row_ptrs : List Int) (rows : List (List EC.A)) : CRules.expr :=
   CRules.toContext.iter_sepcon
-    ((remove_Znth i (combine row_ptrs rows)).map (row_block ES))
+    ((remove_Znth i (combine row_ptrs rows)).map (row_block EC))
 
-def mixed_row_blocks_missing_i (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+def mixed_row_blocks_missing_i (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (i : Int) (row_ptrs : List Int)
-    (rows : List (List (Option ES.A))) : CRules.expr :=
+    (rows : List (List (Option EC.A))) : CRules.expr :=
   CRules.toContext.iter_sepcon
-    ((remove_Znth i (combine row_ptrs rows)).map (mixed_row_block ES))
+    ((remove_Znth i (combine row_ptrs rows)).map (mixed_row_block EC))
 
-noncomputable def full (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x : addr) (n : Int) (rows : List (List ES.A)) : CRules.expr :=
+noncomputable def full (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x : addr) (n : Int) (rows : List (List EC.A)) : CRules.expr :=
   CRules.exp (List Int) fun row_ptrs =>
     CRules.andp
       (CRules.coq_prop (Zlength row_ptrs = n ∧ Zlength rows = n))
       (CRules.sepcon
         ((PtrArray Arch Endian CRules DePredSig SLibSig).full x n row_ptrs)
-        (row_blocks ES row_ptrs rows))
+        (row_blocks EC row_ptrs rows))
 
-noncomputable def missing_i (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x : addr) (n i row_ptr : Int) (rows : List (List ES.A)) : CRules.expr :=
+noncomputable def missing_i (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x : addr) (n i row_ptr : Int) (rows : List (List EC.A)) : CRules.expr :=
   CRules.exp (List Int) fun row_ptrs =>
     CRules.andp
       (CRules.coq_prop
@@ -149,21 +149,21 @@ noncomputable def missing_i (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLi
           row_ptr = Znth i row_ptrs 0))
       (CRules.sepcon
         ((PtrArray Arch Endian CRules DePredSig SLibSig).missing_i x i 0 n row_ptrs)
-        (row_blocks_missing_i ES i row_ptrs rows))
+        (row_blocks_missing_i EC i row_ptrs rows))
 
-noncomputable def mixed_full (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x : addr) (n : Int) (rows : List (List (Option ES.A))) : CRules.expr :=
+noncomputable def mixed_full (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x : addr) (n : Int) (rows : List (List (Option EC.A))) : CRules.expr :=
   CRules.exp (List Int) fun row_ptrs =>
     CRules.andp
       (CRules.coq_prop (Zlength row_ptrs = n ∧ Zlength rows = n))
       (CRules.sepcon
         ((PtrArray Arch Endian CRules DePredSig SLibSig).full x n row_ptrs)
-        (mixed_row_blocks ES row_ptrs rows))
+        (mixed_row_blocks EC row_ptrs rows))
 
 noncomputable def mixed_missing_i
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x : addr) (n i row_ptr : Int)
-    (rows : List (List (Option ES.A))) : CRules.expr :=
+    (rows : List (List (Option EC.A))) : CRules.expr :=
   CRules.exp (List Int) fun row_ptrs =>
     CRules.andp
       (CRules.coq_prop
@@ -171,31 +171,39 @@ noncomputable def mixed_missing_i
           row_ptr = Znth i row_ptrs 0))
       (CRules.sepcon
         ((PtrArray Arch Endian CRules DePredSig SLibSig).missing_i x i 0 n row_ptrs)
-        (mixed_row_blocks_missing_i ES i row_ptrs rows))
+        (mixed_row_blocks_missing_i EC i row_ptrs rows))
 
-noncomputable def undef_full (_ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+noncomputable def undef_full (_EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x : addr) (n : Int) : CRules.expr :=
   (PtrArray Arch Endian CRules DePredSig SLibSig).undef_full x n
 
-theorem full_Zlength (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n : Int) (rows : List (List ES.A)) :
-    CRules.derivable1 (full ES x n rows)
+theorem full_Zlength (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n : Int) (rows : List (List EC.A)) :
+    CRules.derivable1 (full EC x n rows)
       (CRules.coq_prop (Zlength rows = n)) := by
   intro state
   rintro ⟨_rowPtrs, hlen, _hspatial⟩
   exact hlen.2
 
-theorem mixed_full_Zlength (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x n : Int) (rows : List (List (Option ES.A))) :
-    CRules.derivable1 (mixed_full ES x n rows)
+theorem missing_i_Zlength (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n i row_ptr : Int) (rows : List (List EC.A)) :
+    CRules.derivable1 (missing_i EC x n i row_ptr rows)
+      (CRules.coq_prop (Zlength rows = n)) := by
+  intro state
+  rintro ⟨_rowPtrs, hlen, _hspatial⟩
+  exact hlen.2.1
+
+theorem mixed_full_Zlength (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x n : Int) (rows : List (List (Option EC.A))) :
+    CRules.derivable1 (mixed_full EC x n rows)
       (CRules.coq_prop (Zlength rows = n)) := by
   intro state
   rintro ⟨_rowPtrs, hlen, _hspatial⟩
   exact hlen.2
 
-theorem undef_full_valid (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+theorem undef_full_valid (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (x n : Int) :
-    CRules.derivable1 (undef_full ES x n) (CRules.coq_prop (0 <= n)) := by
+    CRules.derivable1 (undef_full EC x n) (CRules.coq_prop (0 <= n)) := by
   exact (PtrArray Arch Endian CRules DePredSig SLibSig).undef_full_valid x n
 
 theorem Zlength_combine_eq {B C : Type} (l1 : List B) (l2 : List C)
@@ -206,76 +214,76 @@ theorem Zlength_combine_eq {B C : Type} (l1 : List B) (l2 : List C)
   simp only [combine, List.length_zip, hnat, Nat.min_self]
 
 theorem row_blocks_split_to_missing_i
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (i : Int) (row_ptrs : List Int) (rows : List (List ES.A))
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (i : Int) (row_ptrs : List Int) (rows : List (List EC.A))
     (hi : 0 <= i ∧ i < Zlength row_ptrs)
     (hlen : Zlength row_ptrs = Zlength rows) :
-    CRules.derivable1 (row_blocks ES row_ptrs rows)
+    CRules.derivable1 (row_blocks EC row_ptrs rows)
       (CRules.sepcon
-        (ArrayLib.full ES (Znth i row_ptrs 0)
+        (ArrayLib.full EC (Znth i row_ptrs 0)
           (Zlength (Znth i rows [])) (Znth i rows []))
-        (row_blocks_missing_i ES i row_ptrs rows)) := by
+        (row_blocks_missing_i EC i row_ptrs rows)) := by
   have hcombine : 0 <= i ∧ i < Zlength (combine row_ptrs rows) := by
     rw [Zlength_combine_eq row_ptrs rows hlen]
     exact hi
-  have hsplit := iter_sepcon_split_remove_Znth CRules (row_block ES) i
+  have hsplit := iter_sepcon_split_remove_Znth CRules (row_block EC) i
     (combine row_ptrs rows) (0, []) hcombine
   have hselected := Znth_combine i row_ptrs rows 0 [] hi hlen
   simpa only [row_blocks, row_blocks_missing_i, row_block, hselected] using hsplit
 
 theorem mixed_row_blocks_split_to_missing_i
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (i : Int) (row_ptrs : List Int)
-    (rows : List (List (Option ES.A)))
+    (rows : List (List (Option EC.A)))
     (hi : 0 <= i ∧ i < Zlength row_ptrs)
     (hlen : Zlength row_ptrs = Zlength rows) :
-    CRules.derivable1 (mixed_row_blocks ES row_ptrs rows)
+    CRules.derivable1 (mixed_row_blocks EC row_ptrs rows)
       (CRules.sepcon
-        (ArrayLib.mixed_full ES (Znth i row_ptrs 0)
+        (ArrayLib.mixed_full EC (Znth i row_ptrs 0)
           (Zlength (Znth i rows [])) (Znth i rows []))
-        (mixed_row_blocks_missing_i ES i row_ptrs rows)) := by
+        (mixed_row_blocks_missing_i EC i row_ptrs rows)) := by
   have hcombine : 0 <= i ∧ i < Zlength (combine row_ptrs rows) := by
     rw [Zlength_combine_eq row_ptrs rows hlen]
     exact hi
-  have hsplit := iter_sepcon_split_remove_Znth CRules (mixed_row_block ES) i
+  have hsplit := iter_sepcon_split_remove_Znth CRules (mixed_row_block EC) i
     (combine row_ptrs rows) (0, []) hcombine
   have hselected := Znth_combine i row_ptrs rows 0 [] hi hlen
   simpa only [mixed_row_blocks, mixed_row_blocks_missing_i,
     mixed_row_block, hselected] using hsplit
 
 theorem row_blocks_missing_i_merge_to_full
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (i : Int) (row_ptrs : List Int) (rows : List (List ES.A))
-    (row : List ES.A) (hi : 0 <= i ∧ i < Zlength row_ptrs)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (i : Int) (row_ptrs : List Int) (rows : List (List EC.A))
+    (row : List EC.A) (hi : 0 <= i ∧ i < Zlength row_ptrs)
     (hlen : Zlength row_ptrs = Zlength rows) :
     CRules.derivable1
       (CRules.sepcon
-        (ArrayLib.full ES (Znth i row_ptrs 0) (Zlength row) row)
-        (row_blocks_missing_i ES i row_ptrs rows))
-      (row_blocks ES row_ptrs (replace_Znth i row rows)) := by
+        (ArrayLib.full EC (Znth i row_ptrs 0) (Zlength row) row)
+        (row_blocks_missing_i EC i row_ptrs rows))
+      (row_blocks EC row_ptrs (replace_Znth i row rows)) := by
   have hcombine : 0 <= i ∧ i < Zlength (combine row_ptrs rows) := by
     rw [Zlength_combine_eq row_ptrs rows hlen]
     exact hi
-  have hmerge := iter_sepcon_merge_remove_Znth CRules (row_block ES) i
+  have hmerge := iter_sepcon_merge_remove_Znth CRules (row_block EC) i
     (combine row_ptrs rows) (Znth i row_ptrs 0, row) hcombine
   have hreplace := combine_replace_Znth_r i row_ptrs rows 0 row hi hlen
   simpa only [row_blocks, row_blocks_missing_i, row_block, hreplace] using hmerge
 
 theorem mixed_row_blocks_missing_i_merge_to_full
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
     (i : Int) (row_ptrs : List Int)
-    (rows : List (List (Option ES.A))) (row : List (Option ES.A))
+    (rows : List (List (Option EC.A))) (row : List (Option EC.A))
     (hi : 0 <= i ∧ i < Zlength row_ptrs)
     (hlen : Zlength row_ptrs = Zlength rows) :
     CRules.derivable1
       (CRules.sepcon
-        (ArrayLib.mixed_full ES (Znth i row_ptrs 0) (Zlength row) row)
-        (mixed_row_blocks_missing_i ES i row_ptrs rows))
-      (mixed_row_blocks ES row_ptrs (replace_Znth i row rows)) := by
+        (ArrayLib.mixed_full EC (Znth i row_ptrs 0) (Zlength row) row)
+        (mixed_row_blocks_missing_i EC i row_ptrs rows))
+      (mixed_row_blocks EC row_ptrs (replace_Znth i row rows)) := by
   have hcombine : 0 <= i ∧ i < Zlength (combine row_ptrs rows) := by
     rw [Zlength_combine_eq row_ptrs rows hlen]
     exact hi
-  have hmerge := iter_sepcon_merge_remove_Znth CRules (mixed_row_block ES) i
+  have hmerge := iter_sepcon_merge_remove_Znth CRules (mixed_row_block EC) i
     (combine row_ptrs rows) (Znth i row_ptrs 0, row) hcombine
   have hreplace := combine_replace_Znth_r i row_ptrs rows 0 row hi hlen
   simpa only [mixed_row_blocks, mixed_row_blocks_missing_i,
@@ -325,16 +333,16 @@ private theorem sepcon_interchange (CRules : SeparationLogicSig)
         (CRules.sepcon Q S)).left
 
 theorem full_split_to_missing_i
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i n : Int) (rows : List (List ES.A)) (h : 0 <= i ∧ i < n) :
-    CRules.derivable1 (full ES x n rows)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i n : Int) (rows : List (List EC.A)) (h : 0 <= i ∧ i < n) :
+    CRules.derivable1 (full EC x n rows)
       (CRules.exp Int fun row_ptr =>
         CRules.sepcon
           (CRules.sepcon
-            ((StorePtrAsElement Arch Endian CRules DePredSig SLibSig).storeA x i row_ptr)
-            (ArrayLib.full ES row_ptr (Zlength (Znth i rows []))
+            (DerivedPredSig.store_ptr Arch Endian CRules (x + i * Arch.ptr_size_Z) row_ptr)
+            (ArrayLib.full EC row_ptr (Zlength (Znth i rows []))
               (Znth i rows [])))
-          (missing_i ES x n i row_ptr rows)) := by
+          (missing_i EC x n i row_ptr rows)) := by
   intro state
   rintro ⟨row_ptrs, hrowPtrs, hspatial⟩
   rcases hrowPtrs with ⟨hrowPtrs, hrows⟩
@@ -343,7 +351,7 @@ theorem full_split_to_missing_i
   have hptr := (PtrArray Arch Endian CRules DePredSig SLibSig).full_split_to_missing_i
     x i n row_ptrs (0 : Int) h
   have hrow := row_blocks_split_to_missing_i
-    ES i row_ptrs rows hiPtrs hlenRows
+    EC i row_ptrs rows hiPtrs hlenRows
   have hsplit := CRules.toContext.derivable1_sepcon_mono _ _ _ _ hptr hrow
     state hspatial
   have hreordered := sepcon_interchange CRules _ _ _ _ state hsplit
@@ -354,16 +362,16 @@ theorem full_split_to_missing_i
   exact ⟨row_ptrs, ⟨hrowPtrs, hrows, rfl⟩, hinner⟩
 
 theorem missing_i_merge_to_full
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i n row_ptr : Int) (rows : List (List ES.A)) (row : List ES.A)
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i n row_ptr : Int) (rows : List (List EC.A)) (row : List EC.A)
     (h : 0 <= i ∧ i < n) :
     CRules.derivable1
       (CRules.sepcon
         (CRules.sepcon
-          ((StorePtrAsElement Arch Endian CRules DePredSig SLibSig).storeA x i row_ptr)
-          (ArrayLib.full ES row_ptr (Zlength row) row))
-        (missing_i ES x n i row_ptr rows))
-      (full ES x n (replace_Znth i row rows)) := by
+          (DerivedPredSig.store_ptr Arch Endian CRules (x + i * Arch.ptr_size_Z) row_ptr)
+          (ArrayLib.full EC row_ptr (Zlength row) row))
+        (missing_i EC x n i row_ptr rows))
+      (full EC x n (replace_Znth i row rows)) := by
   intro state
   rintro ⟨s1, s2, hjoin, hstoreElem, hmissing⟩
   rcases hmissing with ⟨row_ptrs, hrowPtrs, hptrRows⟩
@@ -373,23 +381,23 @@ theorem missing_i_merge_to_full
   have hlenRows : Zlength row_ptrs = Zlength rows := by omega
   have hfour : CRules.sepcon
       (CRules.sepcon
-        ((StorePtrAsElement Arch Endian CRules DePredSig SLibSig).storeA x i
+        ((PtrArray Arch Endian CRules DePredSig SLibSig).at_ x i
           (Znth i row_ptrs (0 : Int)))
-        (ArrayLib.full ES (Znth i row_ptrs (0 : Int)) (Zlength row) row))
+        (ArrayLib.full EC (Znth i row_ptrs (0 : Int)) (Zlength row) row))
       (CRules.sepcon
         ((PtrArray Arch Endian CRules DePredSig SLibSig).missing_i x i 0 n row_ptrs)
-        (row_blocks_missing_i ES i row_ptrs rows)) state :=
+        (row_blocks_missing_i EC i row_ptrs rows)) state :=
     ⟨s1, s2, hjoin, hstoreElem, hptrRows⟩
   have hreordered := sepcon_interchange CRules
-    ((StorePtrAsElement Arch Endian CRules DePredSig SLibSig).storeA x i
+    ((PtrArray Arch Endian CRules DePredSig SLibSig).at_ x i
       (Znth i row_ptrs (0 : Int)))
-    (ArrayLib.full ES (Znth i row_ptrs (0 : Int)) (Zlength row) row)
+    (ArrayLib.full EC (Znth i row_ptrs (0 : Int)) (Zlength row) row)
     ((PtrArray Arch Endian CRules DePredSig SLibSig).missing_i x i 0 n row_ptrs)
-    (row_blocks_missing_i ES i row_ptrs rows) state hfour
+    (row_blocks_missing_i EC i row_ptrs rows) state hfour
   have hptr := (PtrArray Arch Endian CRules DePredSig SLibSig).missing_i_merge_to_full
     x i n (Znth i row_ptrs (0 : Int)) row_ptrs h
   have hrow := row_blocks_missing_i_merge_to_full
-    ES i row_ptrs rows row hiPtrs hlenRows
+    EC i row_ptrs rows row hiPtrs hlenRows
   have hspatial := CRules.toContext.derivable1_sepcon_mono _ _ _ _ hptr hrow
     state hreordered
   rw [replace_Znth_Znth i row_ptrs (0 : Int)] at hspatial
@@ -397,17 +405,17 @@ theorem missing_i_merge_to_full
   exact ⟨hrowPtrs, by simpa only [Zlength_replace_Znth] using hrows⟩
 
 theorem mixed_full_split_to_mixed_missing_i
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i n : Int) (rows : List (List (Option ES.A)))
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i n : Int) (rows : List (List (Option EC.A)))
     (h : 0 <= i ∧ i < n) :
-    CRules.derivable1 (mixed_full ES x n rows)
+    CRules.derivable1 (mixed_full EC x n rows)
       (CRules.exp Int fun row_ptr =>
         CRules.sepcon
           (CRules.sepcon
-            ((StorePtrAsElement Arch Endian CRules DePredSig SLibSig).storeA x i row_ptr)
-            (ArrayLib.mixed_full ES row_ptr (Zlength (Znth i rows []))
+            (DerivedPredSig.store_ptr Arch Endian CRules (x + i * Arch.ptr_size_Z) row_ptr)
+            (ArrayLib.mixed_full EC row_ptr (Zlength (Znth i rows []))
               (Znth i rows [])))
-          (mixed_missing_i ES x n i row_ptr rows)) := by
+          (mixed_missing_i EC x n i row_ptr rows)) := by
   intro state
   rintro ⟨row_ptrs, hrowPtrs, hspatial⟩
   rcases hrowPtrs with ⟨hrowPtrs, hrows⟩
@@ -416,7 +424,7 @@ theorem mixed_full_split_to_mixed_missing_i
   have hptr := (PtrArray Arch Endian CRules DePredSig SLibSig).full_split_to_missing_i
     x i n row_ptrs (0 : Int) h
   have hrow := mixed_row_blocks_split_to_missing_i
-    ES i row_ptrs rows hiPtrs hlenRows
+    EC i row_ptrs rows hiPtrs hlenRows
   have hsplit := CRules.toContext.derivable1_sepcon_mono _ _ _ _ hptr hrow
     state hspatial
   have hreordered := sepcon_interchange CRules _ _ _ _ state hsplit
@@ -427,16 +435,16 @@ theorem mixed_full_split_to_mixed_missing_i
   exact ⟨row_ptrs, ⟨hrowPtrs, hrows, rfl⟩, hinner⟩
 
 theorem mixed_missing_i_merge_to_mixed_full
-    (ES : ELEMENT_STORE Arch Endian CRules DePredSig SLibSig)
-    (x i n row_ptr : Int) (rows : List (List (Option ES.A)))
-    (row : List (Option ES.A)) (h : 0 <= i ∧ i < n) :
+    (EC : ELEMENT_CELL Arch Endian CRules DePredSig SLibSig)
+    (x i n row_ptr : Int) (rows : List (List (Option EC.A)))
+    (row : List (Option EC.A)) (h : 0 <= i ∧ i < n) :
     CRules.derivable1
       (CRules.sepcon
         (CRules.sepcon
-          ((StorePtrAsElement Arch Endian CRules DePredSig SLibSig).storeA x i row_ptr)
-          (ArrayLib.mixed_full ES row_ptr (Zlength row) row))
-        (mixed_missing_i ES x n i row_ptr rows))
-      (mixed_full ES x n (replace_Znth i row rows)) := by
+          (DerivedPredSig.store_ptr Arch Endian CRules (x + i * Arch.ptr_size_Z) row_ptr)
+          (ArrayLib.mixed_full EC row_ptr (Zlength row) row))
+        (mixed_missing_i EC x n i row_ptr rows))
+      (mixed_full EC x n (replace_Znth i row rows)) := by
   intro state
   rintro ⟨s1, s2, hjoin, hstoreElem, hmissing⟩
   rcases hmissing with ⟨row_ptrs, hrowPtrs, hptrRows⟩
@@ -446,23 +454,23 @@ theorem mixed_missing_i_merge_to_mixed_full
   have hlenRows : Zlength row_ptrs = Zlength rows := by omega
   have hfour : CRules.sepcon
       (CRules.sepcon
-        ((StorePtrAsElement Arch Endian CRules DePredSig SLibSig).storeA x i
+        ((PtrArray Arch Endian CRules DePredSig SLibSig).at_ x i
           (Znth i row_ptrs (0 : Int)))
-        (ArrayLib.mixed_full ES (Znth i row_ptrs (0 : Int)) (Zlength row) row))
+        (ArrayLib.mixed_full EC (Znth i row_ptrs (0 : Int)) (Zlength row) row))
       (CRules.sepcon
         ((PtrArray Arch Endian CRules DePredSig SLibSig).missing_i x i 0 n row_ptrs)
-        (mixed_row_blocks_missing_i ES i row_ptrs rows)) state :=
+        (mixed_row_blocks_missing_i EC i row_ptrs rows)) state :=
     ⟨s1, s2, hjoin, hstoreElem, hptrRows⟩
   have hreordered := sepcon_interchange CRules
-    ((StorePtrAsElement Arch Endian CRules DePredSig SLibSig).storeA x i
+    ((PtrArray Arch Endian CRules DePredSig SLibSig).at_ x i
       (Znth i row_ptrs (0 : Int)))
-    (ArrayLib.mixed_full ES (Znth i row_ptrs (0 : Int)) (Zlength row) row)
+    (ArrayLib.mixed_full EC (Znth i row_ptrs (0 : Int)) (Zlength row) row)
     ((PtrArray Arch Endian CRules DePredSig SLibSig).missing_i x i 0 n row_ptrs)
-    (mixed_row_blocks_missing_i ES i row_ptrs rows) state hfour
+    (mixed_row_blocks_missing_i EC i row_ptrs rows) state hfour
   have hptr := (PtrArray Arch Endian CRules DePredSig SLibSig).missing_i_merge_to_full
     x i n (Znth i row_ptrs (0 : Int)) row_ptrs h
   have hrow := mixed_row_blocks_missing_i_merge_to_full
-    ES i row_ptrs rows row hiPtrs hlenRows
+    EC i row_ptrs rows row hiPtrs hlenRows
   have hspatial := CRules.toContext.derivable1_sepcon_mono _ _ _ _ hptr hrow
     state hreordered
   rw [replace_Znth_Znth i row_ptrs (0 : Int)] at hspatial

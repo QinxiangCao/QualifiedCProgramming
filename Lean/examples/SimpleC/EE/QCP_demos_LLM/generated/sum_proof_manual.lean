@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.generated.sum_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -62,10 +64,6 @@ private theorem initial_sum (l : List Int) : (0 : Int) = sum (sublist 0 0 l) := 
   simp [sublist, sum]
 
 
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
-private theorem array_context_eq : proofRules.IntArray = naive_C_Rules.IntArray := rfl
-
 private theorem sum_add_safe (l : List Int) (n ret i : Int)
     (hi : i < n) (hi0 : 0 <= i) (hn : n < 100) (hlen : Zlength l = n)
     (hret : ret = sum (sublist 0 i l))
@@ -80,180 +78,141 @@ private theorem sum_add_safe (l : List Int) (n ret i : Int)
   · exact sum_add_safe_nonzero l n ret i hi hi0 hn hz hlen hret hbound
 
 theorem proof_of_arr_sum_safety_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_safety_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_safety_wit_3
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have hsafe := sum_add_safe l n ret i (by omega) (by omega) (by omega) (by assumption) (by assumption) (by assumption)
-  entailer!
+  split_pures <;> dump_pre_spatial <;> omega
 
 theorem proof_of_arr_sum_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_entail_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
-  entailer!
+  LLM_pre_process (omega)
 
 theorem proof_of_arr_sum_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_entail_wit_2
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_step_eq l n ret i (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_return_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_at_end l n ret i (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_do_while_safety_wit_8 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_safety_wit_8 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_safety_wit_8
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have hsafe := sum_add_safe l n ret i (by omega) (by omega) (by omega) (by assumption) (by assumption) (by assumption)
-  entailer!
+  split_pures <;> dump_pre_spatial <;> omega
 
 theorem proof_of_arr_sum_do_while_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_entail_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_step_eq l n ret i (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_do_while_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_entail_wit_2
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_step_eq l n 0 0 (by omega) (by omega) (by assumption) (initial_sum l)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_do_while_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_do_while_return_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_at_end l n ret i (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_for_safety_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_for_safety_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_for_safety_wit_3
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have hsafe := sum_add_safe l n ret i (by omega) (by omega) (by omega) (by assumption) (by assumption) (by assumption)
-  entailer!
+  split_pures <;> dump_pre_spatial <;> omega
 
 theorem proof_of_arr_sum_for_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_for_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_for_entail_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
-  entailer!
+  LLM_pre_process (omega)
 
 theorem proof_of_arr_sum_for_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_for_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_for_entail_wit_2
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_step_eq l n ret i (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_for_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_for_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_for_return_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_at_end l n ret i (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_which_implies_safety_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_which_implies_safety_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_which_implies_safety_wit_3
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have hsafe := sum_add_safe l n ret i (by omega) (by omega) (by omega) (by assumption) (by assumption) (by assumption)
-  entailer!
+  split_pures <;> dump_pre_spatial <;> omega
 
 theorem proof_of_arr_sum_which_implies_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_which_implies_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_which_implies_entail_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
-  entailer!
+  LLM_pre_process (omega)
 
 theorem proof_of_arr_sum_which_implies_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_which_implies_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_which_implies_entail_wit_2
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_step_eq l n ret i (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_which_implies_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_which_implies_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_which_implies_return_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_at_end l n ret i (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_update_safety_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_update_safety_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_update_safety_wit_3
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   have hread : Znth i l1 0 = Znth i l 0 := PreH10 i (by omega)
   rw [hread]
   have hsafe := sum_add_safe l n ret i (by omega) (by omega) (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pures <;> dump_pre_spatial <;> omega
 
 theorem proof_of_arr_sum_update_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_update_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_update_entail_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
+  Intros_p hlen
   Exists l
-  entailer_with (omega)
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_update_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_update_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_update_entail_wit_2
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   have heq := sum_step_eq l n ret i (by omega) (by omega) PreH6.symm PreH11
   rw [← PreH10 i (by omega)] at heq
   Exists (replace_Znth i 0 l1)
@@ -269,40 +228,37 @@ theorem proof_of_arr_sum_update_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generate
     intro k hk
     rw [Znth_replace_Znth_Diff 0 l1 i k 0 (by omega) (by omega) (by omega)]
     exact PreH10 k (by omega)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_update_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_update_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_update_return_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   have heq := sum_at_end l n ret i (by omega) (by omega) PreH6.symm PreH11
+  rw [show i = n by omega] at PreH9
   Exists l1
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_pointer_safety_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_safety_wit_4 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_safety_wit_4
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have hsafe := sum_add_safe l n ret i (by omega) (by omega) (by omega) (by assumption) (by assumption) (by assumption)
-  entailer!
+  split_pures <;> dump_pre_spatial <;> omega
 
 theorem proof_of_arr_sum_pointer_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_entail_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
-  entailer!
+  Intros_p hlen
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial
+    all_goals first | assumption | exact initial_sum l | trivial | omega
 
 theorem proof_of_arr_sum_pointer_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_entail_wit_2
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   have hlt : i < n := by
     by_contra hh
     have hi : i = n := by omega
@@ -313,23 +269,21 @@ theorem proof_of_arr_sum_pointer_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generat
     subst endp
     change a + n * 4 ≠ a + i * 4
     omega
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_pointer_entail_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_entail_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_entail_wit_3
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
   Intros
   have heq := sum_step_eq l n ret i (by omega) (by omega) (by assumption) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 theorem proof_of_arr_sum_pointer_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.sum_goal.arr_sum_pointer_return_wit_1
-  simp only [array_context_eq]
-  left
-  pre_process
+  LLM_pre_process (omega)
   have hi : i = n := by
     subst endp
     change Z.quot ((a + n * 4) - (a + i * 4)) 4 = 0 at PreH1
@@ -339,6 +293,8 @@ theorem proof_of_arr_sum_pointer_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generat
     change (a + n * 4) - (a + i * 4) < 4 at PreH1
     omega
   have heq := sum_at_end l n ret i (by omega) (by omega) (by omega) (by assumption)
-  entailer!
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega | (intros; omega)
 
 end SimpleC.EE.QCP_demos_LLM.generated.sum_proof_manual

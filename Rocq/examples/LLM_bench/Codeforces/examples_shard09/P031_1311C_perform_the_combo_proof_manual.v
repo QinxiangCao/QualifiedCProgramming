@@ -4,55 +4,9 @@ From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P031_1311C_
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_lib.
 Local Open Scope sac.
-
-Lemma int64_undef_to_uchar8 : forall p,
-  p # Int64 |->_ |-- UCharArray.undef_full p 8.
-Proof.
-  intros p.
-  unfold UCharArray.undef_full, store_undef_array.
-  simpl.
-  unfold StoreUCharAsElement.undefstoreA.
-  rewrite (undef_store_int_expand 8 4 p).
-  rewrite ?(undef_store_int_expand 1 1).
-  Intros_p Hvalid.
-  cbn [undef_store_bytes].
-  normalize.
-  split_pure_spatial.
-  - simpl.
-    replace (p + 0) with p by lia.
-    replace (p + 0 + 1) with (p + 1) by lia.
-    replace (p + 0 + 2) with (p + 2) by lia.
-    replace (p + 0 + 3) with (p + 3) by lia.
-    replace (p + 0 + 4) with (p + 4) by lia.
-    replace (p + 0 + 5) with (p + 5) by lia.
-    replace (p + 0 + 6) with (p + 6) by lia.
-    replace (p + 0 + 7) with (p + 7) by lia.
-    replace (p + 1 + 1 + 1 + 1 + 1 + 1 + 1) with (p + 7) by lia.
-    replace (p + 1 + 1 + 1 + 1 + 1 + 1) with (p + 6) by lia.
-    replace (p + 1 + 1 + 1 + 1 + 1) with (p + 5) by lia.
-    replace (p + 1 + 1 + 1 + 1) with (p + 4) by lia.
-    replace (p + 1 + 1 + 1) with (p + 3) by lia.
-    replace (p + 1 + 1) with (p + 2) by lia.
-    repeat cancel.
-  - split_pures.
-    all: dump_pre_spatial.
-    all: unfold aligned, Arch.aligned in *.
-    all: rewrite ?Z.mod_1_r.
-    all: lia.
-Qed.
-
-Lemma int64_undef_full_to_uchar8 : forall p,
-  Int64Array.undef_full p 1 |-- UCharArray.undef_full p 8.
-Proof.
-  intros p.
-  rewrite (Int64Array.undef_full_unfold p 0 (@nil Z)) by lia.
-  replace (p + 0 * sizeof(INT64)) with p by lia.
-  sep_apply (int64_undef_to_uchar8 p).
-  replace (0 + 1) with 1 by lia.
-  rewrite Int64Array.undef_seg_empty.
-  rewrite sepcon_emp_equiv.
-  cancel.
-Qed.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P031_1311C_perform_the_combo_c_program.
+#[local] Existing Instance P031_1311C_perform_the_combo_c_program.ProgramCEnv | 0.
+Module Int64UndefBytes := ArrayUndefByteBridge(StoreInt64AsElement).
 
 Lemma proof_of_memset_entail_wit_1_split_goal_1 : memset_entail_wit_1_split_goal_1.
 Proof.
@@ -140,44 +94,11 @@ Qed.
 Lemma proof_of_solver_entail_wit_1_split_goal_spatial : solver_entail_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof int64_undef_full_to_uchar8 as Hone.
-  assert (Hall : forall p k, 0 <= k ->
-    Int64Array.undef_full p k |-- UCharArray.undef_full p (8 * k)).
-  {
-    intros p k Hk.
-    remember (Z.to_nat k) as q eqn:Hq.
-    replace k with (Z.of_nat q) by lia.
-    clear Hk Hq k.
-    revert p.
-    induction q as [|q IHq]; intros p.
-    - rewrite Int64Array.undef_full_empty.
-      replace (8 * 0) with 0 by lia.
-      rewrite UCharArray.undef_full_empty.
-      cancel emp.
-    - replace (Z.of_nat (S q)) with (Z.of_nat q + 1) by lia.
-      sep_apply_l_atomic
-        (Int64Array.undef_full_split_to_undef_full p (Z.of_nat q)
-          (Z.of_nat q + 1)).
-      + dump_pre_spatial.
-        lia.
-      + sep_apply (IHq p).
-        replace (Z.of_nat q + 1 - Z.of_nat q) with 1 by lia.
-        sep_apply (Hone (p + Z.of_nat q * sizeof(INT64))).
-        sep_apply_r_atomic
-          (UCharArray.undef_full_merge_to_undef_full p (8 * Z.of_nat q)
-            (8 * (Z.of_nat q + 1))).
-        * dump_pre_spatial. lia.
-        * rewrite sizeof_int64, sizeof_uchar.
-          replace (8 * (Z.of_nat q + 1) - 8 * Z.of_nat q) with 8 by lia.
-          replace (p + Z.of_nat q * 8) with (p + 8 * Z.of_nat q) by lia.
-          cancel (UCharArray.undef_full p (8 * Z.of_nat q)).
-          replace (p + 8 * Z.of_nat q * 1) with (p + 8 * Z.of_nat q) by lia.
-          cancel (UCharArray.undef_full (p + 8 * Z.of_nat q) 8).
-  }
-  sep_apply_l_atomic (Hall (&( "diff" )) (n + 1) ltac:(lia)).
-  rewrite sizeof_int64.
-  replace (&( "diff" ) + 0 * 8) with (&( "diff" )) by lia.
-  cancel (UCharArray.undef_full (&( "diff" )) (8 * (n + 1))).
+  replace (&( "diff" ) + 0 * sizeof(INT64)) with (&( "diff" )) by lia.
+  replace (sizeof(INT64) * (n + 1)) with ((n + 1) * sizeof(INT64)) by ring.
+  apply Int64UndefBytes.undef_full_to_uchar_full.
+  - exact union_undef_int64_to_uchar_full.
+  - lia.
 Qed.
 
 
@@ -206,29 +127,16 @@ Proof.
     Int64Array.full p 1 (repeat_Z 0 1)).
   {
     intros p Halign.
-    unfold UCharArray.full, Int64Array.full, store_array, repeat_Z.
-    simpl.
-    unfold StoreUCharAsElement.storeA, StoreInt64AsElement.storeA.
-    rewrite store_int64_store_uchar.
-    Exists 0 0 0 0 0 0 0 0.
-    LLM_pre_process ltac:(lia || int_auto).
+    change (UCharArray.full p 8 (repeat 0 8) |--
+      Int64Array.full p 1 (0 :: nil)).
+    rewrite Int64Array.full_unfold, Int64Array.seg_empty.
     split_pure_spatial.
-    - replace (p + 0) with p by lia.
-      replace (p + 0 + 1) with (p + 1) by lia.
-      replace (p + 0 + 2) with (p + 2) by lia.
-      replace (p + 0 + 3) with (p + 3) by lia.
-      replace (p + 0 + 4) with (p + 4) by lia.
-      replace (p + 0 + 5) with (p + 5) by lia.
-      replace (p + 0 + 6) with (p + 6) by lia.
-      replace (p + 0 + 7) with (p + 7) by lia.
-      repeat cancel.
-    - split_pures.
-      all: dump_pre_spatial.
-      all: try reflexivity.
-      all: try (vm_compute; split; intros Hbad; discriminate Hbad).
-      all: try (vm_compute; split; reflexivity).
-      replace (p + 0) with p by lia.
-      exact Halign.
+    - apply (uchar_full_to_store_integer 8 4 p (Vector.const 0 8) 0).
+      + lia.
+      + exact Halign.
+      + reflexivity.
+      + unfold valid_signed_value. cbn. lia.
+    - dump_pre_spatial. reflexivity.
   }
   assert (Hall : forall p k, 0 <= k -> aligned_4 p ->
     UCharArray.full p (8 * k) (repeat_Z 0 (8 * k)) |--
@@ -278,7 +186,6 @@ Proof.
           - lia. }
         rewrite Hprefix, Hsuffix.
         replace (8 * (Z.of_nat q + 1) - 8 * Z.of_nat q) with 8 by lia.
-        rewrite sizeof_uchar.
         replace (p + 8 * Z.of_nat q * 1) with (p + 8 * Z.of_nat q) by lia.
         sep_apply (IHq p Halign).
         sep_apply (Hone (p + 8 * Z.of_nat q)
@@ -298,19 +205,18 @@ Proof.
           (Int64Array.full_merge_to_full p (Z.of_nat q) (Z.of_nat q + 1)
             (repeat_Z 0 (Z.of_nat q)) (repeat_Z 0 1)).
         * dump_pre_spatial. lia.
-        * rewrite sizeof_int64.
-          replace (Z.of_nat q + 1 - Z.of_nat q) with 1 by lia.
+        * replace (Z.of_nat q + 1 - Z.of_nat q) with 1 by lia.
           cancel (Int64Array.full p (Z.of_nat q) (repeat_Z 0 (Z.of_nat q))).
           replace (p + Z.of_nat q * 8) with (p + 8 * Z.of_nat q) by lia.
           replace (repeat_Z 0 1) with (0 :: nil) by reflexivity.
           cancel (Int64Array.full (p + 8 * Z.of_nat q) 1 (0 :: nil)).
   }
-  rewrite sizeof_int64.
   replace (&( "diff" ) + 0 * 8) with (&( "diff" )) by lia.
+  pose proof PreH11 as Hdiffalign.
+  rewrite Z.mul_0_l, Z.add_0_r in Hdiffalign.
   sep_apply_l_atomic
     (Hall (&( "diff" )) (n + 1) ltac:(lia)
-      ltac:(replace (&( "diff" )) with
-        (&( "diff" ) + 0 * sizeof(INT64)) by ring; exact PreH11)).
+      Hdiffalign).
   cancel (Int64Array.full (&( "diff" )) (n + 1)
     (repeat_Z 0 (n + 1))).
 Qed.
@@ -450,54 +356,10 @@ Qed.
 Lemma proof_of_solver_entail_wit_5_split_goal_spatial : solver_entail_wit_5_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hcell : forall p,
-    p # Int64 |->_ |-- UCharArray.undef_full p 8).
-  {
-    intros p.
-    apply int64_undef_to_uchar8.
-  }
-  assert (Harray : forall p (k : nat),
-    Int64Array.undef_full p (Z.of_nat k) |--
-    UCharArray.undef_full p (8 * Z.of_nat k)).
-  {
-    intros p k.
-    revert p.
-    induction k as [|k IH]; intros p.
-    - simpl.
-      rewrite Int64Array.undef_full_empty.
-      rewrite UCharArray.undef_full_empty.
-      cancel.
-    - rewrite Nat2Z.inj_succ.
-      rewrite (Int64Array.undef_full_unfold
-        p (Z.of_nat k) (@nil Z)) by lia.
-      sep_apply_l_atomic
-        (Int64Array.undef_seg_to_undef_full
-          p 1 (Z.succ (Z.of_nat k))).
-      replace (p + 0 * sizeof(INT64)) with p by lia.
-      sep_apply_l_atomic (Hcell p).
-      try rewrite sizeof_int64 in *.
-      try rewrite sizeof_uchar in *.
-      replace (p + 1 * 8) with (p + 8) by lia.
-      replace (Z.succ (Z.of_nat k) - 1) with (Z.of_nat k) by lia.
-      sep_apply_l_atomic (IH (p + 8)).
-      replace (8 * Z.succ (Z.of_nat k))
-        with (8 + 8 * Z.of_nat k) by lia.
-      sep_apply_r_atomic
-        (UCharArray.undef_full_merge_to_undef_full
-          p 8 (8 + 8 * Z.of_nat k)).
-      + dump_pre_spatial. pose proof (Nat2Z.is_nonneg k). lia.
-      + replace (p + 8 * 1) with (p + 8) by lia.
-        replace (8 + 8 * Z.of_nat k - 8)
-          with (8 * Z.of_nat k) by lia.
-        cancel.
-      rewrite sizeof_uchar.
-      replace (p + 8 * 1) with (p + 8) by lia.
-      cancel.
-  }
-  sep_apply_l_atomic (Harray cnt 26%nat).
-  rewrite sizeof_int64.
-  replace (Z.of_nat 26) with 26 by reflexivity.
-  cancel.
+  replace (sizeof(INT64) * 26) with (26 * sizeof(INT64)) by ring.
+  apply Int64UndefBytes.undef_full_to_uchar_full.
+  - exact union_undef_int64_to_uchar_full.
+  - lia.
 Qed.
 
 
@@ -528,28 +390,15 @@ Proof.
     Int64Array.full p 1 (repeat 0 1%nat)).
   {
     intros p Halign.
-    unfold UCharArray.full, Int64Array.full, store_array.
-    unfold StoreUCharAsElement.storeA, StoreInt64AsElement.storeA.
-    rewrite sizeof_int64, sizeof_uchar.
-    cbn.
-    replace (p + 0) with p by lia.
-    rewrite store_int64_store_uchar.
-    Exists 0 0 0 0 0 0 0 0.
+    cbn [List.repeat].
+    rewrite Int64Array.full_unfold, Int64Array.seg_empty.
     split_pure_spatial.
-    - Intros_p H8. Intros_p Hnil.
-      cancel (store_uchar p 0).
-      cancel (store_uchar (p + 1) 0).
-      cancel (store_uchar (p + 2) 0).
-      cancel (store_uchar (p + 3) 0).
-      cancel (store_uchar (p + 4) 0).
-      cancel (store_uchar (p + 5) 0).
-      cancel (store_uchar (p + 6) 0).
-      cancel (store_uchar (p + 7) 0).
-    - split_pures.
-      all: dump_pre_spatial.
-      all: try (unfold merge_int64; reflexivity).
-      all: try int_auto.
-      all: auto.
+    - apply (uchar_full_to_store_integer 8 4 p (Vector.const 0 8) 0).
+      + lia.
+      + exact Halign.
+      + reflexivity.
+      + unfold valid_signed_value. cbn. lia.
+    - dump_pre_spatial. reflexivity.
   }
   assert (Harray : forall (array_len : nat) p,
     aligned_4 p ->
@@ -557,12 +406,9 @@ Proof.
     Int64Array.full p (Z.of_nat array_len) (repeat 0 array_len)).
   {
     induction array_len as [|array_len IH]; intros p Halign.
-    - unfold UCharArray.full, Int64Array.full, store_array.
-      cbn.
-      Intros_p Hzero. Intros_p Hnil.
-      split_pure_spatial.
-      + cancel emp.
-      + split_pures; dump_pre_spatial; auto.
+    - cbn [repeat Z.of_nat Z.mul].
+      rewrite UCharArray.full_empty, Int64Array.full_empty.
+      Intros. split_pure_spatial; [cancel | dump_pre_spatial; reflexivity].
     - replace (repeat 0 (8 * S array_len)%nat)
         with (repeat 0 8%nat ++ repeat 0 (8 * array_len)%nat).
       2:{ rewrite <- repeat_app. f_equal. lia. }
@@ -588,10 +434,8 @@ Proof.
       sep_apply_l_atomic
         (UCharArray.seg_to_full p 8 (8 * Z.of_nat (S array_len))
           (repeat 0 (8 * array_len)%nat)).
-      replace (p + 0 * sizeof(UCHAR)) with p by
-        (rewrite sizeof_uchar; lia).
-      replace (p + 8 * sizeof(UCHAR)) with (p + 8) by
-        (rewrite sizeof_uchar; lia).
+      replace (p + 0 * sizeof(UCHAR)) with p by ring.
+      change (p + 8 * sizeof(UCHAR)) with (p + 8).
       sep_apply_l_atomic (Hblock p Halign).
       assert (Halign8 : aligned_4 (p + 8)).
       {
@@ -605,8 +449,7 @@ Proof.
       pose proof
         (Int64Array.full_merge_to_full p 1 (Z.of_nat (S array_len))
           (repeat 0 1%nat) (repeat 0 array_len) ltac:(lia)) as Hmerge.
-      replace (p + 1 * sizeof(INT64)) with (p + 8) in Hmerge by
-        (rewrite sizeof_int64; lia).
+      change (p + 1 * sizeof(INT64)) with (p + 8) in Hmerge.
       replace (Z.of_nat (S array_len) - 1) with (Z.of_nat array_len) in Hmerge by lia.
       sep_apply Hmerge.
       cbn.

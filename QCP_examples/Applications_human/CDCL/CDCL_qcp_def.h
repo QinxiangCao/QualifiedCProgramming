@@ -7,15 +7,15 @@
 
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.CDCL.CDCL_qcp_lib */
 
-/*@ Extern Coq
+/*@ Extern
       (PtrArray::undef_seg : Z -> Z -> Z -> Assertion)
 */
 
-/*@ Extern Coq (repeat_Z : {A} -> A -> Z -> list A) */
-/*@ Extern Coq (dense_snapshot :: *) */
-/*@ Extern Coq (cnf :: *) */
-/*@ Extern Coq (Assignment :: *) */
-/*@ Extern Coq
+/*@ Extern (repeat_Z : {A} -> A -> Z -> list A) */
+/*@ Extern (dense_snapshot :: *) */
+/*@ Extern (cnf :: *) */
+/*@ Extern (Assignment :: *) */
+/*@ Extern
       (snap_values : dense_snapshot -> list Z)
       (snap_reasons : dense_snapshot -> list Z)
       (snap_levels : dense_snapshot -> list Z)
@@ -52,9 +52,9 @@
         list Z -> dense_snapshot -> Assertion)
 */
 
-/*@ Extern Coq (literal :: *) */
-/*@ Extern Coq (cdcl_view :: *) */
-/*@ Extern Coq
+/*@ Extern (literal :: *) */
+/*@ Extern (cdcl_view :: *) */
+/*@ Extern
       (assignment : cdcl_view -> Z -> option bool)
       (level_of : cdcl_view -> Z -> option Z)
       (reason_of : cdcl_view -> Z -> option Z)
@@ -63,7 +63,7 @@
       (cdcl_view_of_snapshot :
         Z -> dense_snapshot -> (Z -> option nat) -> Z -> cdcl_view)
 */
-/*@ Extern Coq
+/*@ Extern
       (rho_of_values : Z -> list Z -> Assignment)
       (models : Assignment -> cnf -> Prop)
       (cnf_wf : Z -> cnf -> Prop)
@@ -73,7 +73,7 @@
       (dense_decode : list Z -> list literal)
       (dense_cancel_union : list Z -> list Z -> list Z)
 */
-/*@ Extern Coq
+/*@ Extern
       (snapshot_lengths : Z -> Z -> dense_snapshot -> Prop)
       (snapshot_cells_wf : Z -> Z -> dense_snapshot -> Prop)
       (coherent_snapshot :
@@ -81,7 +81,7 @@
       (stable_search_facts :
         Z -> dense_snapshot -> (Z -> option nat) -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (bcp_ready : cdcl_view -> Prop)
       (propagation_quiescent : cdcl_view -> Prop)
       (decision_ready : cdcl_view -> Prop)
@@ -101,7 +101,7 @@
 /* Public solver-contract vocabulary: the input state, the three result arms,
    and the four components they are composed from.  Same order as in
    CDCL_qcp_lib.v. */
-/*@ Extern Coq
+/*@ Extern
       (all_unassigned_cells : Z -> dense_snapshot -> Prop)
       (store_cnf :
         cnf -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z ->
@@ -133,7 +133,7 @@
    Family convention for the positional signature is
      (s values reasons levels states true_counts unassigned row_table
       n live cap dl : Z) (snap : dense_snapshot). */
-/*@ Extern Coq
+/*@ Extern
       (solver_state :
         Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z ->
         dense_snapshot -> Assertion)
@@ -151,7 +151,7 @@
         dense_snapshot -> (Z -> option nat) -> Assertion)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (current_learning_exit_cert :
         cnf -> cdcl_view -> list literal -> Prop)
       (clause_vars_assigned : cdcl_view -> list literal -> Prop)
@@ -163,7 +163,7 @@
       (dense_summaries_restored :
         Z -> Z -> Z -> dense_snapshot -> dense_snapshot -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (unit_scan : cdcl_view -> Z -> Z -> Prop)
       (unit_variable_scan :
         cdcl_view -> Z -> Z -> Z -> Z -> Prop)
@@ -196,7 +196,7 @@
         Z -> Z -> Z -> Z -> Z ->
         cnf -> list Z -> list Z -> list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (bcp_outcome : cdcl_view -> cdcl_view -> Z -> Z -> Z -> Prop)
       (snapshot_installs :
         list Z -> dense_snapshot -> dense_snapshot -> Prop)
@@ -204,7 +204,7 @@
         cnf -> cdcl_view -> cdcl_view -> cdcl_view -> Z -> Z -> Z ->
         list literal -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (solver_loop_state :
         Z -> cnf -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z ->
         dense_snapshot -> (Z -> option nat) -> Z -> Assertion)
@@ -234,7 +234,7 @@
    convention follows solver_state -- s, the ten array/size ghosts, dl --
    then the four explicit lists (values/reasons/levels/rows), then the three
    clause-summary lists. */
-/*@ Extern Coq
+/*@ Extern
       (solver_explicit_state :
         Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z ->
         list Z -> list Z -> list Z -> list (list Z) ->
@@ -254,7 +254,7 @@
      (s values reasons levels states true_counts unassigned row_table
       n live cap dl : Z), then (focus row_ptr : Z), then the explicit
    variable-side lists, the row table and the three summary lists. */
-/*@ Extern Coq
+/*@ Extern
       (solver_row_focus_state :
         Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z -> Z ->
         list Z -> list Z -> list Z -> list (list Z) ->
@@ -274,7 +274,7 @@
    hidden-disjunction exception, design risk 4) -- plus the single-use
    clause-update head bcp_clause_update_state (rules 79/80), snapshot-keyed
    per ruling A9: variable side at new_snap, row table at snap. */
-/*@ Extern Coq
+/*@ Extern
       (bcp_conflict_prefix : Z -> Z -> list Z -> Prop)
       (bcp_assignment_delta :
         Z -> dense_snapshot -> dense_snapshot ->

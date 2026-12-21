@@ -1,35 +1,48 @@
+import SimpleC.SL.CNotation
 import SimpleC.EE.QCP_demos_LLM.sll_lib
 
+open SimpleC.EE SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.SeparationLogic
 open scoped SimpleC.SL.SAC
 local instance sll_shape_libSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [CEnv]
+
 namespace SimpleC.EE.QCP_demos_LLM.generated.sll_auto_goal
 
-def listrep (x : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sll x l
-def lseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllseg x y l
-def listboxseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllbseg x y l
+noncomputable def listrep (x : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sll x l
+noncomputable def lseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllseg x y l
+noncomputable def listboxseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllbseg x y l
 def sll_tag (_ : Int) : Prop := True
 
 end SimpleC.EE.QCP_demos_LLM.generated.sll_auto_goal
 
+namespace SimpleC.EE.QCP_demos_LLM.generated.sll_auto_c_program_spec
+export SimpleC.EE.QCP_demos_LLM.generated.sll_auto_goal (listrep)
+end SimpleC.EE.QCP_demos_LLM.generated.sll_auto_c_program_spec
+
 namespace SimpleC.EE.QCP_demos_LLM.generated.array_auto_goal
 
-def listrep (x : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sll x l
-def lseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllseg x y l
-def listboxseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllbseg x y l
+noncomputable def listrep (x : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sll x l
+noncomputable def lseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllseg x y l
+noncomputable def listboxseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllbseg x y l
 def sll_tag (_ : Int) : Prop := True
 
 end SimpleC.EE.QCP_demos_LLM.generated.array_auto_goal
 
+namespace SimpleC.EE.QCP_demos_LLM.generated.array_auto_c_program_spec
+export SimpleC.EE.QCP_demos_LLM.generated.array_auto_goal (listrep)
+end SimpleC.EE.QCP_demos_LLM.generated.array_auto_c_program_spec
+
 namespace SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal
 
-def listrep (x : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sll x l
-def lseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllseg x y l
-def listboxseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllbseg x y l
+noncomputable def listrep (x : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sll x l
+noncomputable def lseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllseg x y l
+noncomputable def listboxseg (x y : Int) : Assertion := EX l : List Int, SimpleC.EE.QCP_demos_LLM.sllbseg x y l
 def sll_tag (_ : Int) : Prop := True
 
+open SimpleC.EE
 open SimpleC.SL.CNotation
 open SimpleC.EE.QCP_demos_LLM.sll_lib
 

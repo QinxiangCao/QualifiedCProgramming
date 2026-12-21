@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -9,6 +11,33 @@ open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_solver_safety_wit_137 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_137 := by
+  intro text qs ql_data qr_data qk_data s w m ql qr qk out1 out2 prefix_values position_values out1_prefix out2_prefix n pre z a l r k v best2 best1 __default
+  intro PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68
+  intro _ _
+  change a + 1 ≤ 2147483647 ∧ -2147483648 ≤ a + 1
+  omega
+
+theorem proof_of_solver_safety_wit_141 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_141 := by
+  intro text qs ql_data qr_data qk_data s w m ql qr qk out1 out2 prefix_values position_values out1_prefix out2_prefix n pre z a l r k v best2 best1 __default
+  intro PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56 PreH57 PreH58 PreH59 PreH60 PreH61 PreH62 PreH63 PreH64 PreH65 PreH66 PreH67 PreH68
+  intro _ _
+  change a + 1 ≤ 2147483647 ∧ -2147483648 ≤ a + 1
+  omega
+
+theorem proof_of_solver_safety_wit_160 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_160 := by
+  LLM_pre_process (omega)
+  rename_i hm _ _ _ _ _ _ _ _
+  have hm_max : m < 2147483648 := hm.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_solver_safety_wit_162 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_goal.solver_safety_wit_162 := by
+  LLM_pre_process (omega)
+  rename_i hm _ _ _ _ _ _ _ _
+  have hm_max : m < 2147483648 := hm.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
 
 
 
@@ -23,6 +52,7 @@ private theorem repeat_length (x n:Int) (hn:0 ≤ n):Zlength (repeat_Z x n)=n :=
   exact Int.toNat_of_nonneg hn
 
 private noncomputable def canonical_solver_safety_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -92,6 +122,7 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   constructor <;> change _ ≤ _ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
 private noncomputable def canonical_solver_safety_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -161,6 +192,7 @@ theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   constructor <;> change _ ≤ _ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
 private noncomputable def canonical_solver_safety_wit_27 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -228,6 +260,7 @@ theorem proof_of_solver_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
 private noncomputable def canonical_solver_safety_wit_62 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -306,6 +339,7 @@ theorem proof_of_solver_safety_wit_62 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> norm_num only[INT_MAX,INT_MIN] <;> omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (retval : Int) (retval_2 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -375,6 +409,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   · exact repeat_length 0 (retval+1) (by omega)
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -446,6 +481,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   · rw[Zlength_replace_Znth];exact H18
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -506,6 +542,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_3
   right
   intro text qs ql_data qr_data qk_data w m prefix_values n pre i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hd:Forall (fun c:Int=>48 ≤ c ∧ c ≤ 57) text:=(Forall_Znth _ 0 text).mpr H10
   have he:i=n:=by omega
   subst i
@@ -519,6 +556,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   all_goals assumption
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (r : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -586,6 +624,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact fun state hh=>hh
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (n : Int) (pre : Int) (r : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -653,6 +692,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨flat_initial text w,repeat_length (-1) 18 (by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -753,6 +793,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨Int.emod_lt_of_pos _ (by omega),Int.emod_nonneg _ (by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -825,6 +866,7 @@ theorem proof_of_solver_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp,by rw[Zlength_replace_Znth];exact H30,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -897,6 +939,7 @@ theorem proof_of_solver_entail_wit_7_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp,by rw[Zlength_replace_Znth];exact H31,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -968,6 +1011,7 @@ theorem proof_of_solver_entail_wit_7_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (n : Int) (pre : Int) (i : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1039,6 +1083,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨output_zero text w qs,H22,by change 0 ≤ m;omega,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1163,6 +1208,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨Int.emod_lt_of_pos _ (by omega),Int.emod_nonneg _ (by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1248,6 +1294,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨best_initial text w (Znth z qs __default),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_11_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1401,6 +1448,7 @@ theorem proof_of_solver_entail_wit_11_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hh:=he.2 (by omega);omega
 
 private noncomputable def canonical_solver_entail_wit_11_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1554,6 +1602,7 @@ theorem proof_of_solver_entail_wit_11_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact Int.tmod_lt_of_pos _ (by omega)
 
 private noncomputable def canonical_solver_entail_wit_12_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1659,6 +1708,7 @@ theorem proof_of_solver_entail_wit_12_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1765,6 +1815,7 @@ theorem proof_of_solver_entail_wit_12_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1870,6 +1921,7 @@ theorem proof_of_solver_entail_wit_12_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -1976,6 +2028,7 @@ theorem proof_of_solver_entail_wit_12_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -2083,6 +2136,7 @@ theorem proof_of_solver_entail_wit_12_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -2189,6 +2243,7 @@ theorem proof_of_solver_entail_wit_12_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -2296,6 +2351,7 @@ theorem proof_of_solver_entail_wit_12_7 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -2402,6 +2458,7 @@ theorem proof_of_solver_entail_wit_12_8 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -2510,6 +2567,7 @@ theorem proof_of_solver_entail_wit_12_9 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -2617,6 +2675,7 @@ theorem proof_of_solver_entail_wit_12_10 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -2725,6 +2784,7 @@ theorem proof_of_solver_entail_wit_12_11 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -2832,6 +2892,7 @@ theorem proof_of_solver_entail_wit_12_12 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -2939,6 +3000,7 @@ theorem proof_of_solver_entail_wit_12_13 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_14 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3047,6 +3109,7 @@ theorem proof_of_solver_entail_wit_12_14 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_15 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3154,6 +3217,7 @@ theorem proof_of_solver_entail_wit_12_15 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_16 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3262,6 +3326,7 @@ theorem proof_of_solver_entail_wit_12_16 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_17 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3354,6 +3419,7 @@ theorem proof_of_solver_entail_wit_12_17 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_18 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3446,6 +3512,7 @@ theorem proof_of_solver_entail_wit_12_18 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_19 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3555,6 +3622,7 @@ theorem proof_of_solver_entail_wit_12_19 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_20 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3660,6 +3728,7 @@ theorem proof_of_solver_entail_wit_12_20 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_21 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3769,6 +3838,7 @@ theorem proof_of_solver_entail_wit_12_21 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_12_22 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3874,6 +3944,7 @@ theorem proof_of_solver_entail_wit_12_22 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hstep,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (a : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -3959,6 +4030,7 @@ theorem proof_of_solver_entail_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨H40,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_14_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -4029,6 +4101,7 @@ theorem proof_of_solver_entail_wit_14_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_14_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) (l : Int) (r : Int) (k : Int) (v : Int) (best2 : Int) (best1 : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -4099,6 +4172,7 @@ theorem proof_of_solver_entail_wit_14_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_15 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_prefix : (List Int)) (out2_prefix : (List Int)) (n : Int) (pre : Int) (z : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -4165,6 +4239,7 @@ theorem proof_of_solver_entail_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨H23,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (qs : (List ((Int × Int) × Int))) (ql_data : (List Int)) (qr_data : (List Int)) (qk_data : (List Int)) (s : Int) (w : Int) (m : Int) (ql : Int) (qr : Int) (qk : Int) (out1 : Int) (out2 : Int) (prefix_values : (List Int)) (position_values : (List Int)) (out1_data_now : (List Int)) (out2_data_now : (List Int)) (n : Int) (pre : Int) ,
 forall (__default : ((Int × Int) × Int)),
@@ -4218,6 +4293,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨pairs,hs,by change Zlength pairs=m;omega,by change Zlength out1_data_now=m;omega,by change Zlength out2_data_now=m;omega,fun i hi=>hr i (by change 0 ≤ i ∧ i< m at hi;omega),hh⟩
 
 private noncomputable def canonical_solver_which_implies_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P062_1729F_kirei_and_the_linear_function_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (s : Int) ,
 forall (PreH1 : (2 <= ((@Zlength Int) (text)))) (PreH2 : (((@Zlength Int) (text)) <= 200000)) (PreH3 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (text)))) -> ((48 <= (Znth j text (0 : Int))) ∧ ((Znth j text (0 : Int)) <= 57)))) ,

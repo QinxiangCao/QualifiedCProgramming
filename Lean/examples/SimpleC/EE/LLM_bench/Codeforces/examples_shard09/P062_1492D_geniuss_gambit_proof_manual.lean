@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -39,6 +41,7 @@ private theorem bytes_ascii (a b:Int) : SimpleC.stdlib.string_lib.all_ascii (rep
   exact (Forall_Znth (fun z=>0≤z ∧ z≤127) 0 _).mp hf
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) ,
 forall (PreH1 : ((0 : Int) <= a)) (PreH2 : (1 <= b)) (PreH3 : ((0 : Int) <= k)) (PreH4 : (k <= (a + b))) (PreH5 : ((a + b) <= 200000)) ,
@@ -74,6 +77,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨rfl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) (i : Int) ,
 forall (PreH1 : (i < b)) (PreH2 : (n = (a + b))) (PreH3 : ((0 : Int) <= a)) (PreH4 : (1 <= b)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= b)) ,
@@ -110,6 +114,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨(repeat_snoc 49 i H8).symm,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) (i : Int) ,
 forall (PreH1 : (i >= b)) (PreH2 : (n = (a + b))) (PreH3 : ((0 : Int) <= a)) (PreH4 : (1 <= b)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= b)) ,
@@ -147,6 +152,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   simpa only[Int.sub_self,show repeat_Z (48:Int) 0=[] by rfl,List.append_nil] using hh
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (n = (a + b))) (PreH3 : ((0 : Int) <= a)) (PreH4 : (1 <= b)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)) ,
@@ -186,6 +192,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact congrArg (List.append (repeat_Z (49:Int) b)) (repeat_snoc 48 (i-b) (by omega)).symm
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = (a + b))) (PreH3 : ((0 : Int) <= a)) (PreH4 : (1 <= b)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b <= i)) (PreH9 : (i <= n)) ,
@@ -227,6 +234,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   simpa only[hi,show n-b=a by omega,List.append_assoc] using hh
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (k = (0 : Int))) (PreH2 : (n = (a + b))) (PreH3 : ((0 : Int) <= a)) (PreH4 : (1 <= b)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : ((0 : Int) <= n)) (PreH9 : ((n + 1) < INT_MAX)) (PreH10 : ( SimpleC.stdlib.string_lib.all_ascii  (((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) (PreH11 : (((@Zlength Int) ((((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) = (n + 1))) ,
@@ -262,6 +270,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨pair_zero a b H4 H5,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (b < 2)) (PreH2 : (a ≠ (0 : Int))) (PreH3 : (k ≠ (0 : Int))) (PreH4 : (n = (a + b))) (PreH5 : ((0 : Int) <= a)) (PreH6 : (1 <= b)) (PreH7 : ((0 : Int) <= k)) (PreH8 : (k <= n)) (PreH9 : (n <= 200000)) (PreH10 : ((0 : Int) <= n)) (PreH11 : ((n + 1) < INT_MAX)) (PreH12 : ( SimpleC.stdlib.string_lib.all_ascii  (((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) (PreH13 : (((@Zlength Int) ((((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) = (n + 1))) ,
   (naive_C_Rules.CharArray.full y (n + 1) (((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))
@@ -302,6 +311,7 @@ theorem proof_of_solver_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨H5,by change 0<k;omega,H6,H7,H8,H9,H10,H1,himp,naive_C_Rules.toContext.derivable1_sepcon_comm _ _ state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (a = (0 : Int))) (PreH2 : (k ≠ (0 : Int))) (PreH3 : (n = (a + b))) (PreH4 : ((0 : Int) <= a)) (PreH5 : (1 <= b)) (PreH6 : ((0 : Int) <= k)) (PreH7 : (k <= n)) (PreH8 : (n <= 200000)) (PreH9 : ((0 : Int) <= n)) (PreH10 : ((n + 1) < INT_MAX)) (PreH11 : ( SimpleC.stdlib.string_lib.all_ascii  (((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) (PreH12 : (((@Zlength Int) ((((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) = (n + 1))) ,
   (naive_C_Rules.CharArray.full y (n + 1) (((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))
@@ -354,6 +364,7 @@ theorem proof_of_solver_entail_wit_7_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨H4,by change 0<k;omega,H5,H6,H7,H8,H9,H1,himp,naive_C_Rules.toContext.derivable1_sepcon_comm _ _ state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_7_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (k > (n - 2))) (PreH2 : (b >= 2)) (PreH3 : (a ≠ (0 : Int))) (PreH4 : (k ≠ (0 : Int))) (PreH5 : (n = (a + b))) (PreH6 : ((0 : Int) <= a)) (PreH7 : (1 <= b)) (PreH8 : ((0 : Int) <= k)) (PreH9 : (k <= n)) (PreH10 : (n <= 200000)) (PreH11 : ((0 : Int) <= n)) (PreH12 : ((n + 1) < INT_MAX)) (PreH13 : ( SimpleC.stdlib.string_lib.all_ascii  (((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) (PreH14 : (((@Zlength Int) ((((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) = (n + 1))) ,
@@ -390,6 +401,7 @@ theorem proof_of_solver_entail_wit_7_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨impossible_span a b k H2 (by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_9_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (1 <= (b - 1))) (PreH2 : ((b - 1) < ((b - 1) + k))) (PreH3 : (((b - 1) + k) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k <= a)) (PreH11 : (k <= (n - 2))) (PreH12 : (b >= 2)) (PreH13 : (a ≠ (0 : Int))) (PreH14 : (k ≠ (0 : Int))) (PreH15 : (n = (a + b))) (PreH16 : ((0 : Int) <= a)) (PreH17 : (1 <= b)) (PreH18 : ((0 : Int) <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : ((0 : Int) <= n)) (PreH22 : ((n + 1) < INT_MAX)) (PreH23 : ( SimpleC.stdlib.string_lib.all_ascii  (((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) (PreH24 : (((@Zlength Int) ((((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) = (n + 1))) ,
@@ -435,6 +447,7 @@ theorem proof_of_solver_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨pair_positive a b k (by omega) H12 (by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_9_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (1 <= ((n - 1) - k))) (PreH2 : (((n - 1) - k) < (n - 1))) (PreH3 : ((n - 1) < n)) (PreH4 : (k <= INT_MAX)) (PreH5 : (b <= INT_MAX)) (PreH6 : (a <= INT_MAX)) (PreH7 : (k >= INT_MIN)) (PreH8 : (b >= INT_MIN)) (PreH9 : (a >= INT_MIN)) (PreH10 : (k > a)) (PreH11 : (k <= (n - 2))) (PreH12 : (b >= 2)) (PreH13 : (a ≠ (0 : Int))) (PreH14 : (k ≠ (0 : Int))) (PreH15 : (n = (a + b))) (PreH16 : ((0 : Int) <= a)) (PreH17 : (1 <= b)) (PreH18 : ((0 : Int) <= k)) (PreH19 : (k <= n)) (PreH20 : (n <= 200000)) (PreH21 : ((0 : Int) <= n)) (PreH22 : ((n + 1) < INT_MAX)) (PreH23 : ( SimpleC.stdlib.string_lib.all_ascii  (((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) (PreH24 : (((@Zlength Int) ((((@repeat_Z Int) (49) (b)) ++ (((@repeat_Z Int) (48) (a)) ++ ((0 : Int) :: (@List.nil Int)))))) = (n + 1))) ,
@@ -480,6 +493,7 @@ theorem proof_of_solver_entail_wit_9_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨pair_positive a b k (by omega) H12 (by omega),hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (n = (a + b))) (PreH2 : ((0 : Int) <= a)) (PreH3 : (1 <= b)) (PreH4 : ((0 : Int) <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : ((0 : Int) < k)) (PreH8 : ((0 : Int) < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i) = k)) (PreH15 : (k > a)) (PreH16 : (j = (n - 1))) (PreH17 : (i = (j - k))) (PreH18 : (CanonicalGambit a b k)) ,
@@ -537,6 +551,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
     simpa only[H1,bytes_eq] using hh
 
 private noncomputable def canonical_solver_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (n = (a + b))) (PreH2 : ((0 : Int) <= a)) (PreH3 : (1 <= b)) (PreH4 : ((0 : Int) <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 200000)) (PreH7 : ((0 : Int) < k)) (PreH8 : ((0 : Int) < a)) (PreH9 : (2 <= b)) (PreH10 : (k <= (n - 2))) (PreH11 : (1 <= i)) (PreH12 : (i < j)) (PreH13 : (j < n)) (PreH14 : ((j - i) = k)) (PreH15 : (k <= a)) (PreH16 : (i = (b - 1))) (PreH17 : (j = (i + k))) (PreH18 : (CanonicalGambit a b k)) ,
@@ -594,6 +609,7 @@ theorem proof_of_solver_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
     simpa only[H1,bytes_eq] using hh
 
 private noncomputable def canonical_solver_return_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (n = (a + b))) (PreH2 : ((0 : Int) < k)) (PreH3 : ((0 : Int) <= a)) (PreH4 : (1 <= b)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (k > (n - 2))) (PreH9 : (GambitImpossible a b k)) ,
@@ -631,6 +647,7 @@ theorem proof_of_solver_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
     (naive_C_Rules.CharArray.full_to_full_shape y (a+b+1) _)) state hh
 
 private noncomputable def canonical_solver_return_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (n = (a + b))) (PreH2 : ((0 : Int) < k)) (PreH3 : ((0 : Int) <= a)) (PreH4 : (1 <= b)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (b < 2)) (PreH9 : (GambitImpossible a b k)) ,
@@ -668,6 +685,7 @@ theorem proof_of_solver_return_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
     (naive_C_Rules.CharArray.full_to_full_shape y (a+b+1) _)) state hh
 
 private noncomputable def canonical_solver_return_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (n = (a + b))) (PreH2 : ((0 : Int) < k)) (PreH3 : ((0 : Int) <= a)) (PreH4 : (1 <= b)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (a = (0 : Int))) (PreH9 : (GambitImpossible a b k)) ,
@@ -706,6 +724,7 @@ theorem proof_of_solver_return_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
     (naive_C_Rules.CharArray.full_to_full_shape y (a+b+1) _)) state hh
 
 private noncomputable def canonical_solver_return_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P062_1492D_geniuss_gambit_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (a : Int) (b : Int) (k : Int) (x : Int) (y : Int) (n : Int) ,
 forall (PreH1 : (n = (a + b))) (PreH2 : (k = (0 : Int))) (PreH3 : ((0 : Int) <= a)) (PreH4 : (1 <= b)) (PreH5 : ((0 : Int) <= k)) (PreH6 : (k <= n)) (PreH7 : (n <= 200000)) (PreH8 : (CanonicalGambit a b k)) ,

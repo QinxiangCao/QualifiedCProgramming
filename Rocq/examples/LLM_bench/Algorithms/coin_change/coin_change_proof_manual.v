@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_c_program.
+#[local] Existing Instance coin_change_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.coin_change Require Import coin_change_goal.
 From SimpleC.EE.LLM_bench.Algorithms.coin_change Require Import coin_change_proof_auto.

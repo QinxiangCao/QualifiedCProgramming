@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_go
 open SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_proof_auto
 open SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_goal.VC_Correct (programVariables := programVariables) where
   proof_of_point_cmp_xy_safety_wit_2 := SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_proof_auto.proof_of_point_cmp_xy_safety_wit_2
   proof_of_point_cmp_xy_safety_wit_3 := SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_proof_auto.proof_of_point_cmp_xy_safety_wit_3
   proof_of_point_cmp_xy_safety_wit_5 := SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_proof_auto.proof_of_point_cmp_xy_safety_wit_5

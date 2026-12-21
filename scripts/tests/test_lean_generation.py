@@ -1,5 +1,7 @@
 """Inventory and publication boundaries for generation-only Lean refreshes."""
+import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -10,6 +12,57 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import binaries
 import generate_lean as lean
 import generation_tasks as rocq
+
+
+def test_union_find_private_layout_matches_sketch(tmp_path):
+    """Only the implementation owns the record; never verify its example functions."""
+    bench = ROOT / "Lean/examples/SimpleC/EE/LLM_bench"
+    adt = bench / "Data_structures/union_find"
+    client = bench / "Algorithms/Kruskal"
+    owner = adt / "union_find_owner_c_program.lean"
+    for path in (owner, client / "union_find_def_h_program.lean", client / "kruskal_union_find_c_program.lean"):
+        program = path.read_text(encoding="utf-8")
+        assert "programABI : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩" in program
+        assert "cenv_ptr_size := 4" in program
+    for path in (adt / "union_find_adt_lib.lean", client / "kruskal_union_find_goal.lean",
+                 client / "union_find_def_h_program_spec.lean"):
+        assert "SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩" in path.read_text(encoding="utf-8")
+
+    sketch = ROOT / "QCP_examples/LLM_bench/Data_structures/union_find/union_find.c"
+    records = re.findall(r"\bstruct\s+union_find\s*\{[^{}]*\}\s*;", sketch.read_text(encoding="utf-8"))
+    assert len(records) == 1
+    if not os.environ.get("QCP_BIN_DIR"):
+        pytest.skip("Set QCP_BIN_DIR to compare the private layout against symexec output")
+    source = tmp_path / "union_find_owner.c"
+    source.write_text(records[0] + "\n", encoding="utf-8")
+    subprocess.run([str(binaries.find_binary("symexec")), "--input-file=" + str(source),
+                    "--lean-def-only", "--no-coq-gen", "--no-exec-info",
+                    "--arch", "32", "--endian", "big", "--lean-output-dir=" + str(tmp_path),
+                    "--lean-logic-path=SimpleC.EE.LLM_bench.Data_structures.union_find"],
+                   cwd=ROOT, check=True, timeout=60)
+    assert (tmp_path / owner.name).read_text(encoding="utf-8") == owner.read_text(encoding="utf-8")
+
+
+def test_libc_abi_and_lean_stem(monkeypatch, tmp_path):
+    monkeypatch.setattr(lean, "find_binary", lambda tool: tool)
+    inputs = {Path(item.source).name: item for item in lean.read_manifest()}
+    for name in ("two-way_RL.c", "two-way_dynamic_RL.c"):
+        item = inputs[name]
+        assert item.generated_stem == Path(name).stem.replace("-", "_")
+        args = lean.command(item, tmp_path)
+        assert args.count("--input-file-name=" + item.stem + ".c") == 1
+    args = lean.command(inputs["strlen_word.c"], tmp_path)
+    assert args[args.index("--arch") + 1] == "64"
+    assert args[args.index("--endian") + 1] == "little"
+
+
+def test_strategy_references_consumer_not_generated_subfolder(monkeypatch, tmp_path):
+    monkeypatch.setattr(lean, "find_binary", lambda tool: tool)
+    inputs = {item.source: item for item in lean.read_manifest()}
+    for folder in ("QCP_demos_LLM", "QCP_demos_human"):
+        item = inputs[f"QCP_examples/{folder}/eval.strategies"]
+        args = lean.command(item, tmp_path)
+        assert f"--def-file-name=SimpleC.EE.{folder}.eval_c_program" in args
 
 
 def test_lean_inventory_matches_rocq_without_applications():
@@ -101,6 +154,63 @@ def test_success_refreshes_definitions_without_overwriting_proofs(tmp_path, monk
         assert (target / f"demo_{suffix}.lean").read_text() == "existing " + suffix
 
 
+def test_header_imports_are_idempotent_and_spec_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(lean, "ROOT", tmp_path)
+    target = tmp_path / "Lean/examples/SimpleC/EE"
+    target.mkdir(parents=True)
+    (target / "demo_h_program_spec.imports").write_text("Demo.Lib\nDemo.Lib\n")
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    for suffix in ("goal", "goal_check", "h_program", "h_program_spec", "c_program_spec"):
+        (candidate / f"demo_{suffix}.lean").write_text("import Demo.Base\n")
+    lean.publish(item(), candidate)
+    lean.publish(item(), candidate)
+    assert (target / "demo_h_program_spec.lean").read_text() == "import Demo.Lib\nimport Demo.Base\n"
+    for suffix in ("h_program", "c_program_spec", "goal", "goal_check"):
+        assert (target / f"demo_{suffix}.lean").read_text() == "import Demo.Base\n"
+
+
+def test_header_spec_can_open_an_explicit_namespace(tmp_path, monkeypatch):
+    monkeypatch.setattr(lean, "ROOT", tmp_path)
+    target = tmp_path / "Lean/examples/SimpleC/EE"
+    target.mkdir(parents=True)
+    config = target / "demo_h_program_spec.imports"
+    config.write_text("Demo.Lib\nopen Shared.Queue\nopen Shared.Queue\n")
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    for suffix in ("goal", "goal_check", "h_program_spec"):
+        (candidate / f"demo_{suffix}.lean").write_text("import Demo.Base\nnamespace Demo\nend Demo\n")
+    lean.publish(item(), candidate)
+    lean.publish(item(), candidate)
+    assert (target / "demo_h_program_spec.lean").read_text() == (
+        "import Demo.Lib\nimport Demo.Base\nnamespace Demo\nopen Shared.Queue\nend Demo\n"
+    )
+    config.write_text("open Demo.Queue; invalid\n")
+    with pytest.raises(RuntimeError, match="Invalid Lean"):
+        lean.publish(item(), candidate)
+
+
+def test_c_model_import_is_scoped_to_its_spec_and_goal(tmp_path, monkeypatch):
+    monkeypatch.setattr(lean, "ROOT", tmp_path)
+    target = tmp_path / "Lean/examples/SimpleC/EE"
+    target.mkdir(parents=True)
+    (target / "demo_c_program_spec.imports").write_text("Demo.Lib\nopen Shared.Numbers\n")
+    candidate = tmp_path / "candidate"
+    candidate.mkdir()
+    base = "import Demo.Base\nnamespace Demo\nend Demo\n"
+    unchanged = ("h_program", "h_program_spec", "c_program", "goal_check", "proof_auto", "proof_manual")
+    for suffix in (*unchanged, "goal", "c_program_spec"):
+        (candidate / f"demo_{suffix}.lean").write_text(base)
+    for _ in range(2):
+        lean.publish(item(), candidate)
+    for suffix in ("goal", "c_program_spec"):
+        assert (target / f"demo_{suffix}.lean").read_text() == (
+            "import Demo.Lib\nimport Demo.Base\nnamespace Demo\nopen Shared.Numbers\nend Demo\n"
+        )
+    for suffix in unchanged:
+        assert (target / f"demo_{suffix}.lean").read_text() == base
+
+
 def test_partial_success_cannot_publish(tmp_path, monkeypatch):
     monkeypatch.setattr(lean, "ROOT", tmp_path)
     candidate = tmp_path / "candidate"
@@ -111,94 +221,30 @@ def test_partial_success_cannot_publish(tmp_path, monkeypatch):
     assert not (tmp_path / "Lean/examples").exists()
 
 
-def manual_policy_fixture(tmp_path, monkeypatch):
+def test_publish_keeps_generated_assignments_and_existing_manual(tmp_path, monkeypatch):
+    case = next(i for i in lean.read_manifest()
+                if i.source == "QCP_examples/LLM_bench/Engineering/string/memchr.c")
     monkeypatch.setattr(lean, "ROOT", tmp_path)
-    monkeypatch.setattr(lean, "PREFER_MANUAL_FIELDS", {
-        "QCP_examples/demo.c": {"proof_of_loop": "proved_loop"},
-    })
-    destination = tmp_path / "Lean/examples/SimpleC/EE"
+    destination = tmp_path / "Lean/examples" / case.output
     destination.mkdir(parents=True)
-    manual = destination / "demo_proof_manual.lean"
-    manual.write_text("theorem proved_loop : True := by trivial\n", encoding="utf-8")
+    manual = destination / "memchr_proof_manual.lean"
+    name = "proof_of_memchr_entail_wit_2"
+    manual.write_text(f"theorem {name} : True := by trivial\n", encoding="utf-8")
     candidate = tmp_path / "candidate"
     candidate.mkdir()
-    (candidate / "demo_goal.lean").write_text(
-        "structure VC_Correct where\n  proof_of_loop : True\n  proof_of_other : True\n", encoding="utf-8")
-    (candidate / "demo_goal_check.lean").write_text(
-        "import SimpleC.EE.demo_proof_manual\n"
-        "def VC_Correctness : VC_Correct where\n"
-        "  proof_of_loop := SimpleC.EE.demo_proof_auto.proof_of_loop\n"
-        "  proof_of_other := SimpleC.EE.demo_proof_auto.proof_of_other\n", encoding="utf-8")
-    return destination, candidate, manual
-
-
-def test_manual_policy_preserves_full_interface_and_other_owners(tmp_path, monkeypatch):
-    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
-    old_manual = manual.read_bytes()
-    old_goal = (candidate / "demo_goal.lean").read_bytes()
-    lean.publish(item(), candidate)
-    checker = (destination / "demo_goal_check.lean").read_text(encoding="utf-8")
-    assert "proof_of_loop := SimpleC.EE.demo_proof_manual.proved_loop\n" in checker
-    assert "  proof_of_other := SimpleC.EE.demo_proof_auto.proof_of_other\n" in checker
-    assert "def VC_Correctness : VC_Correct where" in checker
-    assert manual.read_bytes() == old_manual
-    assert (destination / "demo_goal.lean").read_bytes() == old_goal
-    lean.publish(item(), candidate)
-    assert (destination / "demo_goal_check.lean").read_text(encoding="utf-8") == checker
-
-
-def test_manual_policy_follows_imported_case_parts(tmp_path, monkeypatch):
-    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
-    manual.write_text("import SimpleC.EE.demo_manual_return\n", encoding="utf-8")
-    (destination / "demo_manual_return.lean").write_text(
-        "import SimpleC.EE.demo_manual_commit\n", encoding="utf-8")
-    (destination / "demo_manual_commit.lean").write_text(
-        "theorem proved_loop : True := by trivial\n", encoding="utf-8")
-    lean.publish(item(), candidate)
-    assert "demo_proof_manual.proved_loop" in (destination / "demo_goal_check.lean").read_text()
-
-
-def test_excluded_checker_refresh_preserves_goals_and_proofs(tmp_path, monkeypatch):
-    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
-    monkeypatch.setattr(lean, "MANUAL_CHECKER_INPUTS", {item().source: item()})
-    for suffix in ("goal", "goal_check"):
-        data = (candidate / f"demo_{suffix}.lean").read_text(encoding="utf-8")
-        data = data.replace("SimpleC.EE.demo_proof_auto.proof_of_loop", "proof_of_loop")
-        (destination / f"demo_{suffix}.lean").write_text(data, encoding="utf-8")
-    auto = destination / "demo_proof_auto.lean"
-    auto.write_bytes(b"existing automatic source")
-    protected = {p: p.read_bytes() for p in [manual, auto, destination / "demo_goal.lean"]}
-    checker = lean.refresh_manual_checker(item().source)
-    assert "proof_of_loop := SimpleC.EE.demo_proof_manual.proved_loop" in checker.read_text()
-    assert all(p.read_bytes() == value for p, value in protected.items())
-    with pytest.raises(KeyError):
-        lean.refresh_manual_checker("QCP_examples/not-configured.c")
-
-
-@pytest.mark.parametrize("other", ["demo_manual_unimported", "other_manual_part", "demo_proof_auto"])
-def test_manual_policy_cannot_use_unreachable_or_nonmanual_declarations(tmp_path, monkeypatch, other):
-    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
-    manual.write_text("" if other == "demo_manual_unimported" else f"import SimpleC.EE.{other}\n", encoding="utf-8")
-    (destination / (other + ".lean")).write_text("theorem proved_loop : True := by trivial\n", encoding="utf-8")
-    with pytest.raises(RuntimeError, match="Missing public manual proof"):
-        lean.publish(item(), candidate)
-    assert not (destination / "demo_goal_check.lean").exists()
-
-
-@pytest.mark.parametrize("missing", ["manual", "helper", "field", "assignment"])
-def test_manual_policy_rejects_stale_configuration_before_publication(tmp_path, monkeypatch, missing):
-    destination, candidate, manual = manual_policy_fixture(tmp_path, monkeypatch)
-    if missing == "manual":
-        manual.unlink()
-    elif missing == "helper":
-        manual.write_text("theorem other : True := by trivial\n", encoding="utf-8")
-    elif missing == "field":
-        (candidate / "demo_goal.lean").write_text("structure VC_Correct where\n", encoding="utf-8")
-    else:
-        (candidate / "demo_goal_check.lean").write_text("def VC_Correctness := 0\n", encoding="utf-8")
-    with pytest.raises(RuntimeError):
-        lean.publish(item(), candidate)
-    assert not (destination / "demo_goal_check.lean").exists()
+    goal = candidate / "memchr_goal.lean"
+    goal.write_text(f"structure VC_Correct where\n  {name} : True\n", encoding="utf-8")
+    checker = candidate / "memchr_goal_check.lean"
+    namespace = case.output.replace("/", ".")
+    checker.write_text(
+        f"import {namespace}.memchr_proof_manual\n"
+        f"def VC_Correctness : VC_Correct where\n"
+        f"  {name} := {namespace}.memchr_proof_auto.{name}\n", encoding="utf-8")
+    expected = {p.name: p.read_bytes() for p in (goal, checker, manual)}
+    for _ in range(2):
+        lean.publish(case, candidate)
+        for filename, value in expected.items():
+            assert (destination / filename).read_bytes() == value
 
 
 def test_failed_file_replacement_keeps_previous_contents(tmp_path, monkeypatch):
@@ -244,6 +290,22 @@ def test_auto_scaffold_refresh_preserves_actual_proofs(tmp_path, monkeypatch, bo
     (candidate / auto.name).write_text(new, encoding="utf-8")
     lean.publish(item(), candidate)
     assert auto.read_text(encoding="utf-8") == (new if refresh else old)
+
+
+@pytest.mark.parametrize("body,template", [("sorry", True), ("exact reviewed_proof", False)])
+def test_auto_scaffold_with_program_context(tmp_path, body, template):
+    auto = tmp_path / "demo_proof_auto.lean"
+    auto.write_text(
+        "import SimpleC.EE.demo_goal\n\nset_option linter.unusedVariables false\n\n"
+        "namespace SimpleC.EE.demo_proof_auto\n\n"
+        "open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion\n\n"
+        "local instance : SacContext := SimpleC.EE.demo_goal.demo_goalSacContext\n"
+        "local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩\n"
+        "local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩\n\n"
+        "theorem proof_of_x [programVariables : CEnv] : SimpleC.EE.demo_goal.x "
+        f"(programVariables := programVariables) := by\n  {body}\n\n"
+        "end SimpleC.EE.demo_proof_auto\n", encoding="utf-8")
+    assert lean.is_auto_template(auto) is template
 
 
 def test_failed_process_cannot_publish_even_complete_outputs(tmp_path, monkeypatch):

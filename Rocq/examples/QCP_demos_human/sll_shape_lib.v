@@ -16,6 +16,10 @@ Import naive_C_Rules.
 Local Open Scope sac.
 From SimpleC.EE.QCP_demos_human Require Export sll_lib.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Definition listrep (x : addr) : Assertion :=
   EX l: list Z, sll x l.
 
@@ -32,29 +36,29 @@ Proof.
   intros.
   unfold listrep.
   Intros l.
-  sep_apply sll_zero; auto. entailer!.
+  sep_apply sll_zero; auto. Intros. cancel.
 Qed.
 
-Lemma listrep_nonzero : forall (x : Z), x <> NULL -> listrep x |-- EX y a, &(x # "list" ->ₛ "data") # Int |-> a ** &(x # "list" ->ₛ "next") # Ptr |-> y ** listrep y.
+Lemma listrep_nonzero : forall (x : Z), x <> NULL -> listrep x |-- EX y a, &(x # struct "list" ->ₛ "data") # Int |-> a ** &(x # struct "list" ->ₛ "next") # Ptr |-> y ** listrep y.
 Proof.
   intros.
   unfold listrep.
   Intros l. 
   sep_apply (sll_not_zero x l); auto.
   Intros y a l0.
-  Exists y a l0. entailer!.
+  Exists y a l0. cancel.
 Qed.
 
 Lemma lseg_len1: forall x a y,
   x <> NULL ->
-  &(x # "list" ->ₛ "data") # Int |-> a **
-  &(x # "list" ->ₛ "next") # Ptr |-> y |--
+  &(x # struct "list" ->ₛ "data") # Int |-> a **
+  &(x # struct "list" ->ₛ "next") # Ptr |-> y |--
   lseg x y.
 Proof.
   intros. unfold lseg.
   sep_apply sllseg_len1; auto.
   Exists [a].
-  entailer!.
+  cancel.
 Qed.
 
 Lemma lseg_lseg: forall x y z,
@@ -64,7 +68,7 @@ Proof.
   intros.
   unfold lseg.
   Intros l1 l2. Exists (l1 ++ l2)%list.
-  sep_apply (sllseg_sllseg x y); entailer!.
+  sep_apply (sllseg_sllseg x y). cancel.
 Qed.
 
 Lemma lseg_listrep : forall (x y : addr), 
@@ -74,5 +78,7 @@ Proof.
   unfold lseg, listrep.
   Intros l1 l2. Exists (l1 ++ l2)%list.
   sep_apply (sllseg_sll x y); auto.
-  entailer!.
+  cancel.
 Qed.
+
+End WithCEnv.

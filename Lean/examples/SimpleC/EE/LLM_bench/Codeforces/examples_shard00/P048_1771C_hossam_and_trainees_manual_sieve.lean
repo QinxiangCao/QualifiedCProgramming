@@ -5,6 +5,9 @@ set_option linter.style.nameCheck false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 2000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P048_1771C_hossam_and_trainees_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib MaxMinLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic

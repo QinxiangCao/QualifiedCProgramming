@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.
+#[local] Existing Instance manacher_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.manacher Require Import manacher_goal.
 Import naive_C_Rules.

@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import functional_queue_c_program.
+#[local] Existing Instance functional_queue_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import functional_queue_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import functional_queue_proof_auto.
 Import naive_C_Rules.
@@ -20,8 +22,8 @@ Proof.
   unfold store_queue.
   Exists ql1 p_v l1 (x :: l2).
   split_pure_spatial.
-  - cancel (&(q # "queue" ->ₛ "l1") # Ptr |-> ql1).
-    cancel (&(q # "queue" ->ₛ "l2") # Ptr |-> p_v).
+  - cancel (&(q # struct "queue" ->ₛ "l1") # Ptr |-> ql1).
+    cancel (&(q # struct "queue" ->ₛ "l2") # Ptr |-> p_v).
     cancel (sll p_v (x :: l2)).
     cancel (sll ql1 l1).
   - split_pures. dump_pre_spatial.
@@ -73,8 +75,8 @@ Proof.
     split_pure_spatial.
     + cancel (sll ql2 l2).
       cancel (sll ql1 (x :: tail)).
-      cancel (&(q # "queue" ->ₛ "l1") # Ptr |-> ql1).
-      cancel (&(q # "queue" ->ₛ "l2") # Ptr |-> ql2).
+      cancel (&(q # struct "queue" ->ₛ "l1") # Ptr |-> ql1).
+      cancel (&(q # struct "queue" ->ₛ "l2") # Ptr |-> ql2).
     + split_pures; dump_pre_spatial; simpl app; congruence.
 Qed.
 
@@ -87,8 +89,8 @@ Proof.
   simpl (sll 0 (@nil Z)).
   split_pure_spatial.
   - cancel (sll ql1 (x :: l)).
-    cancel (&(q # "queue" ->ₛ "l1") # Ptr |-> ql1).
-    cancel (&(q # "queue" ->ₛ "l2") # Ptr |-> 0).
+    cancel (&(q # struct "queue" ->ₛ "l1") # Ptr |-> ql1).
+    cancel (&(q # struct "queue" ->ₛ "l2") # Ptr |-> 0).
   - split_pures; dump_pre_spatial; reflexivity.
 Qed.
 
@@ -98,8 +100,8 @@ Proof.
   unfold store_queue.
   Exists p_v ql2 l1_tail l2.
   split_pure_spatial.
-  - cancel (&(q # "queue" ->ₛ "l1") # Ptr |-> p_v).
-    cancel (&(q # "queue" ->ₛ "l2") # Ptr |-> ql2).
+  - cancel (&(q # struct "queue" ->ₛ "l1") # Ptr |-> p_v).
+    cancel (&(q # struct "queue" ->ₛ "l2") # Ptr |-> ql2).
     cancel (sll p_v l1_tail).
     cancel (sll ql2 l2).
   - split_pures. dump_pre_spatial.

@@ -1,6 +1,12 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
 Import naive_C_Rules.
-Local Open Scope sac.
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition undef_char_array_strategy13 :=
   forall (i : Z) (y : Z) (x : Z) (p : Z),

@@ -1,35 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_linear Require Import container_with_most_water_linear_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_linear Require Import container_with_most_water_linear_c_program_spec.
+Import container_with_most_water_linear_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_linear.container_with_most_water_linear_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module maxAreaLinear.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as height), (_ as heightSize)) =>
-  (“ (2 <= heightSize) ”
-  &&  “ (heightSize <= 100000) ”
-  &&  “ (height <> 0) ”
-  &&  “ (((@Zlength Z) (l)) = heightSize) ”
-  &&  “ ((@Forall Z) (Z.le (0)) l ) ”
-  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
-  &&  (IntArray.full height heightSize l )))
-  (fun '((_ as height), (_ as heightSize)) retval =>
-  (“ (MaximumContainerArea l retval ) ”
-  &&  (IntArray.full height heightSize l )))
-  F.
-End maxAreaLinear.
-End Specs.
-
-Module FnPtrSpec.
-Module maxAreaLinear.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "maxAreaLinear" ) ) Specs.maxAreaLinear.default.
-End maxAreaLinear.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function maxAreaLinear -----*)
 

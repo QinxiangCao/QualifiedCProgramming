@@ -8,7 +8,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and
 // #include <stdlib.h>
 
 /* QCP_INSERT_BEGIN:P047_1523C_compression_and_expansion.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> Prop)
       (Spec : list Z -> list (list Z) -> Prop)
       (concat : list (list Z) -> list Z)
@@ -17,7 +17,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and
       (IntArray::undef_seg : Z -> Z -> Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and_expansion_lib */
-/*@ Extern Coq
+/*@ Extern
       (CurrentItem : list (list Z) -> Z -> list Z -> Prop)
       (PopTarget : list Z -> list Z -> Z -> Prop)
       (FlatPrefix : list (list Z) -> Z -> list Z -> Prop)
@@ -26,7 +26,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P047_1523C_compression_and
       (IntArray::mixed_full : Z -> Z -> list (option Z) -> Assertion)
       (IntArray::mixed_missing_i : Z -> Z -> Z -> Z -> list (option Z) -> Assertion)
 */
-/*@ Extern Coq
+/*@ Extern
       (BoundedItem : Z -> list Z -> Prop)
 */
 /* QCP_INSERT_END:P047_1523C_compression_and_expansion.support */

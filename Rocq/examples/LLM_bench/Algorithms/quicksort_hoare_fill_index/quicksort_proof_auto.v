@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index Require Import quicksort_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index Require Import quicksort_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index Require Import quicksort_c_program_spec.
+Import quicksort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_partition_safety_wit_1 : partition_safety_wit_1.
 Proof. Admitted.

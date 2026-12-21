@@ -3,7 +3,7 @@
 // #include <stdlib.h>
 #define MOD 998244353LL
 /* QCP_INSERT_BEGIN:P077_1704E_count_seconds.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Spec : list Z -> list (Z * Z) -> Z -> Prop)

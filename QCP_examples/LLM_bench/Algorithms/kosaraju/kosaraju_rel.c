@@ -7,8 +7,8 @@
 /*@ Import Lean open Kosaraju */
 /*@ Import Lean open SumLib */
 
-/*@ Extern Coq (KSt :: *) (AdjGraph :: *) (unit :: *) */
-/*@ Extern Coq
+/*@ Extern (KSt :: *) (AdjGraph :: *) (unit :: *) */
+/*@ Extern
                (mutually_reachable: AdjGraph -> Z -> Z -> Prop)
                (fin_values_in_int_range: list Z -> Z -> Prop)
                (order_spec: list Z -> list Z -> Z -> Prop)
@@ -33,7 +33,7 @@
                (dfs2_phase2_post: AdjGraph -> Z -> list Z -> list Z -> list Z -> list Z -> Z -> Prop)
                (AdjGraphValid: AdjGraph -> Prop)
                 */
-/*@ Extern Coq
+/*@ Extern
                (dfs_finish: AdjGraph -> Z -> program KSt unit)
                (dfs_finish_schedule: AdjGraph -> Z -> Z -> program KSt unit)
                (dfs_finish_scheduleK: AdjGraph -> Z -> Z -> unit -> program KSt unit)

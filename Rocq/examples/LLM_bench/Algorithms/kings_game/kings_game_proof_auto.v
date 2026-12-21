@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.kings_game Require Import kings_game_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.kings_game Require Import kings_game_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.kings_game Require Import kings_game_c_program_spec.
+Import kings_game_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.kings_game.kings_game_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_swap_ministers_safety_wit_1 : swap_ministers_safety_wit_1.
 Proof. Admitted.

@@ -350,7 +350,8 @@ Definition DPBestPrefix
     0 best.
 
 
-From Stdlib Require Import Permutation Classical_Prop.
+From Stdlib Require Import Sorting.Permutation.
+From Stdlib Require Import Sorting.Permutation Logic.Classical_Prop.
 Lemma fold_perm__interval_rows : forall (a b : list Z),
   Permutation a b ->
   fold_right (fun _ acc => 1 + acc) 0 a =
@@ -1530,4 +1531,186 @@ Proof.
     apply Znth_map. lia.
   - intros Hi. rewrite app_Znth2 by (rewrite Zlength_map,Hlen; lia).
     apply Znth_repeat.
+Qed.
+
+(* Compatibility between native matrix rows and the existing mathematical
+   scan and table predicates. The rows have one common physical width. *)
+Lemma p1026_concat_length {A : Type} (rows : list (list A)) width :
+  Forall (fun row => Zlength row = width) rows ->
+  Zlength (concat rows) = Zlength rows * width.
+Proof.
+  intro Hshape. induction Hshape as [|row rows Hrow Hshape IH].
+  - change (0 = 0 * width). lia.
+  - change (Zlength (row ++ concat rows) = Zlength (row :: rows) * width).
+    rewrite Zlength_app, Zlength_cons, Hrow, IH. ring.
+Qed.
+
+Lemma p1026_concat_nth {A : Type} (rows : list (list A)) width i j (d : A) :
+  Forall (fun row => Zlength row = width) rows ->
+  0 <= i < Zlength rows -> 0 <= j < width ->
+  Znth (i * width + j) (concat rows) d =
+  Znth j (Znth i rows nil) d.
+Proof.
+  intros Hshape. revert i j.
+  induction Hshape as [|row rows Hrow Hshape IH]; intros i j Hi Hj.
+  - change (0 <= i < 0) in Hi. lia.
+  - rewrite Zlength_cons in Hi.
+    change (Znth (i * width + j) (row ++ concat rows) d =
+            Znth j (Znth i (row :: rows) nil) d).
+    destruct (Z.eq_dec i 0) as [->|Hnonzero].
+    + rewrite Znth0_cons.
+      replace (0 * width + j) with j by ring.
+      apply app_Znth1. lia.
+    + rewrite app_Znth2 by nia. rewrite Hrow.
+      rewrite Znth_cons by lia.
+      replace (i * width + j - width) with ((i - 1) * width + j) by ring.
+      apply IH; lia.
+Qed.
+
+Lemma p1026_concat_replace {A : Type}
+    (rows : list (list A)) width i j value :
+  Forall (fun row => Zlength row = width) rows ->
+  0 <= i < Zlength rows -> 0 <= j < width ->
+  concat (replace_Znth i (replace_Znth j value (Znth i rows nil)) rows) =
+  replace_Znth (i * width + j) value (concat rows).
+Proof.
+  intros Hshape. revert i j.
+  induction Hshape as [|row rows Hrow Hshape IH]; intros i j Hi Hj.
+  - change (0 <= i < 0) in Hi. lia.
+  - rewrite Zlength_cons in Hi.
+    destruct (Z.eq_dec i 0) as [->|Hnonzero].
+    + rewrite Znth0_cons. simpl (concat (replace_Znth 0 _ _)).
+      change (replace_Znth j value row ++ concat rows =
+              replace_Znth (0 * width + j) value (row ++ concat rows)).
+      replace (0 * width + j) with j by ring.
+      symmetry. apply replace_Znth_app_l; lia.
+    + rewrite Znth_cons by lia. rewrite replace_Znth_cons by lia.
+      change (row ++ concat (replace_Znth (i - 1)
+                 (replace_Znth j value (Znth (i - 1) rows nil)) rows) =
+              replace_Znth (i * width + j) value (row ++ concat rows)).
+      rewrite replace_Znth_app_r by nia.
+      rewrite (replace_Znth_nothing (i * width + j) row value) by nia.
+      rewrite Hrow, IH by lia.
+      replace (i * width + j - width) with ((i - 1) * width + j) by ring.
+      reflexivity.
+Qed.
+
+Lemma p1026_Forall_concat {A : Type} (P : A -> Prop) (rows : list (list A)) :
+  Forall (Forall P) rows -> Forall P (concat rows).
+Proof.
+  intro H. induction H as [|row rows Hrow Hrows IH]; simpl.
+  - constructor.
+  - apply Forall_app. split; assumption.
+Qed.
+
+
+Lemma p1026_concat_injective {A : Type}
+    (left right : list (list A)) width :
+  Zlength left = Zlength right ->
+  Forall (fun row => Zlength row = width) left ->
+  Forall (fun row => Zlength row = width) right ->
+  concat left = concat right -> left = right.
+Proof.
+  intros Hcount Hleft. revert right Hcount.
+  induction Hleft as [|row left Hrow Hleft IH];
+    intros [|other right] Hcount Hright Hconcat.
+  - reflexivity.
+  - change (0 = Zlength (other :: right)) in Hcount.
+    rewrite Zlength_cons in Hcount. pose proof (Zlength_nonneg right). lia.
+  - change (Zlength (row :: left) = 0) in Hcount.
+    rewrite Zlength_cons in Hcount. pose proof (Zlength_nonneg left). lia.
+  - pose proof (Forall_inv Hright) as Hother.
+    pose proof (Forall_inv_tail Hright) as Htail.
+    change (row ++ concat left = other ++ concat right) in Hconcat.
+    assert (Hwidth : length row = length other).
+    { cbn beta in Hrow, Hother. rewrite Zlength_correct in Hrow, Hother. lia. }
+    assert (Hheads : row = other).
+    { pose proof (f_equal (firstn (length row)) Hconcat) as Hfirst.
+      rewrite firstn_app, firstn_all, Nat.sub_diag, app_nil_r in Hfirst.
+      rewrite Hwidth, firstn_app, firstn_all, Nat.sub_diag, app_nil_r in Hfirst.
+      exact Hfirst. }
+    subst other. apply app_inv_head in Hconcat.
+    rewrite !Zlength_cons in Hcount.
+    f_equal. apply IH; auto; lia.
+Qed.
+
+From SimpleC.SL Require Import SeparationLogic.
+Import naive_C_Rules.
+Local Open Scope sac.
+
+(* A matrix's spatial predicate records the width of each physical row.
+   Expose that fact once for the pure compatibility lemmas above. *)
+Lemma p1026_store_array_rows_width {A : Type}
+    (store_row : Z -> list A -> Assertion) width
+    (Hwidth : forall i row, store_row i row |-- “ Zlength row = width ”)
+    (rows : list (list A)) :
+  forall lo hi,
+    indexed_seg store_row lo hi rows
+    |-- “ Forall (fun row => Zlength row = width) rows ”.
+Proof.
+  induction rows as [|row rows IH]; intros lo hi; simpl.
+  - apply dump_spatial_left. constructor.
+  - prop_apply (Hwidth lo row).
+    Intros_p Hhead.
+    prop_apply (IH (lo + 1) hi).
+    Intros_p Htail.
+    apply dump_spatial_left. constructor; assumption.
+Qed.
+
+Lemma p1026_full_row_width p n width rows :
+  IntArray2.full p n width rows
+  |-- “ Forall (fun row => Zlength row = width) rows ”.
+Proof.
+  unfold IntArray2.full, indexed_full.
+  apply p1026_store_array_rows_width.
+  intros i row. unfold IntArray2.row_at.
+  apply IntArray.full_Zlength.
+Qed.
+
+Lemma p1026_mixed_row_width p n width rows :
+  IntArray2.mixed_full p n width rows
+  |-- “ Forall (fun row => Zlength row = width) rows ”.
+Proof.
+  unfold IntArray2.mixed_full, indexed_full.
+  apply p1026_store_array_rows_width.
+  intros i row. unfold IntArray2.mixed_row_at.
+  apply IntArray.mixed_full_Zlength.
+Qed.
+
+
+Lemma matrix_shape_before_write__count_initialization {A : Type}
+    (rows : list (list A)) (default : list A) i j (v : A) width :
+  0 <= i < Zlength rows ->
+  Forall (fun row => Zlength row = width)
+    (replace_Znth i (replace_Znth j v (Znth i rows default)) rows) ->
+  Forall (fun row => Zlength row = width) rows.
+Proof.
+  intros Hi Hupdated.
+  assert (Hnth : forall k, 0 <= k < Zlength rows ->
+    Zlength (Znth k rows default) = width).
+  { intros k Hk.
+    pose proof (Forall_Znth_Zlength _ _ default k Hupdated
+      ltac:(rewrite Zlength_replace_Znth; exact Hk)) as Hupdated_k.
+    destruct (Z.eq_dec i k) as [<- | Hneq].
+    - rewrite Znth_replace_Znth_Same, Zlength_replace_Znth in Hupdated_k by exact Hi.
+      exact Hupdated_k.
+    - rewrite Znth_replace_Znth_Diff in Hupdated_k by assumption.
+      exact Hupdated_k. }
+  apply Forall_forall. intros row Hin.
+  apply In_nth with (d := default) in Hin.
+  destruct Hin as [k [Hk Heq]].
+  rewrite <- Heq.
+  specialize (Hnth (Z.of_nat k)).
+  unfold Znth in Hnth. rewrite Nat2Z.id in Hnth.
+  apply Hnth. rewrite Zlength_correct. lia.
+Qed.
+Lemma repeat_rows_concat__count_initialization {A : Type}
+    (v : A) (rows columns : nat) :
+  concat (repeat (repeat v columns) rows) = repeat v (rows * columns).
+Proof.
+  induction rows as [|rows IH].
+  - reflexivity.
+  - change (repeat v columns ++ concat (repeat (repeat v columns) rows) =
+      repeat v (columns + rows * columns)).
+    rewrite IH, repeat_app. reflexivity.
 Qed.

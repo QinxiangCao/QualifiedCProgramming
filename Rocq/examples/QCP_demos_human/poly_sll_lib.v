@@ -4,6 +4,7 @@ From Stdlib Require Import Psatz Permutation String.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.EE.QCP_demos_human Require Import poly_sll_def_h_program.
 Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -13,13 +14,15 @@ Local Open Scope string.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+#[local] Existing Instance poly_sll_def_h_program.ProgramCEnv | 0.
+
 Fixpoint sll {A: Type} (storeA: addr -> A -> Assertion) (x: addr) (l: list A): Assertion :=
   match l with
     | nil     => “ x = NULL ” && emp
     | a :: l0 => “ x <> NULL ” && 
                  EX h y: addr,
-                   &(x # "list" ->ₛ "data") # Ptr |-> h **
-                   &(x # "list" ->ₛ "next") # Ptr |-> y **
+                   &(x # struct "list" ->ₛ "data") # Ptr |-> h **
+                   &(x # struct "list" ->ₛ "next") # Ptr |-> y **
                    storeA h a **
                    sll storeA y l0
   end.
@@ -29,8 +32,8 @@ Fixpoint sllseg {A : Type} (storeA : addr -> A -> Assertion) (x : addr) (y : add
     | nil     => “ x = y ” && emp
     | a :: l0 => “ x <> NULL ” && 
                  EX h q: addr,
-                   &(x # "list" ->ₛ "data") # Ptr |-> h **
-                   &(x # "list" ->ₛ "next") # Ptr |-> q **
+                   &(x # struct "list" ->ₛ "data") # Ptr |-> h **
+                   &(x # struct "list" ->ₛ "next") # Ptr |-> q **
                    storeA h a **
                    sllseg storeA q y l0
   end.
@@ -55,8 +58,8 @@ Lemma sll_not_zero: forall A (storeA: addr -> A -> Assertion) x l,
   sll storeA x l |--
     EX h y a l0,
       “ l = a :: l0 ” &&
-      &(x # "list" ->ₛ "data") # Ptr |-> h **
-      &(x # "list" ->ₛ "next") # Ptr |-> y **
+      &(x # struct "list" ->ₛ "data") # Ptr |-> h **
+      &(x # struct "list" ->ₛ "next") # Ptr |-> y **
       storeA h a **
       sll storeA y l0.
 Proof.

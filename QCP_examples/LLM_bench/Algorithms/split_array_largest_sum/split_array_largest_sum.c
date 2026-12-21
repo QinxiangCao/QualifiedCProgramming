@@ -7,7 +7,7 @@ open SimpleC.EE.LLM_bench.Algorithms.split_array_largest_sum.split_array_largest
 
 
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Z::le : Z -> Z -> Prop)
       (Z::gt : Z -> Z -> Prop)

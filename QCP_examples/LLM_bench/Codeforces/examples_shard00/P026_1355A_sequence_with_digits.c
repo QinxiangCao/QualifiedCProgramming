@@ -6,7 +6,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P026_1355A_sequence_with_d
 /* Codeforces 1355/A - Sequence with Digits */
 // #include <stdio.h>
 
-/*@ Extern Coq
+/*@ Extern
       (DigitRecurrenceStep : Z -> Z -> Prop)
       (DigitScanState : Z -> Z -> Z -> Z -> Prop)
       (SequencePrefix : Z -> Z -> Z -> Prop)
@@ -42,7 +42,7 @@ static long long step(long long x)
 }
 
 /* QCP_INSERT_BEGIN:P026_1355A_sequence_with_digits.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P026_1355A_sequence_with_digits_lib */

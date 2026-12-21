@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human Require Import bst_fp_insert_c_program.
+#[local] Existing Instance bst_fp_insert_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_insert_goal.
 From SimpleC.EE.QCP_demos_human Require Import bst_fp_insert_proof_auto.
 Import naive_C_Rules.
@@ -19,19 +21,22 @@ Qed.
 Lemma proof_of_insert_entail_wit_2_1 : insert_entail_wit_2_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  pose proof (store_ptb_LH b_2 b_v b_v_right fa b_v_key b_v_value r0
+    ltac:(unfold NULL; assumption) ltac:(int_auto)) as Hnode.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hnode.
+  sep_apply store_ptb_app.
+  cbn [app].
   Exists (LH b_v_key b_v_value r0 :: pt0) l0 b_v_left.
   split_pure_spatial.
-  - cancel ((&((b_v) # "tree" ->ₛ "left")) # Ptr |-> b_v_left).
-    cancel (store_tree b_v_left b_v l0).
-    cbn [store_ptb].
-    Exists b_2 b_v_right fa.
-    split_pure_spatial.
-    + cancel (b_2 # Ptr |-> b_v).
-      cancel ((&(b_v # "tree" ->ₛ "key")) # Int |-> b_v_key).
-      cancel ((&(b_v # "tree" ->ₛ "value")) # Int |-> b_v_value).
-      cancel ((&(b_v # "tree" ->ₛ "father")) # Ptr |-> fa).
-      cancel.
-    + split_pures; dump_pre_spatial; unfold NULL; auto; lia.
+  - cancel (store_tree b_v_left b_v l0).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption.
     subst tr0.
     cbn [combine_tree tree_insert] in *.
@@ -42,19 +47,22 @@ Qed.
 Lemma proof_of_insert_entail_wit_2_2 : insert_entail_wit_2_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  pose proof (store_ptb_RH b_2 b_v b_v_left fa b_v_key b_v_value l0
+    ltac:(unfold NULL; assumption) ltac:(int_auto)) as Hnode.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hnode.
+  sep_apply store_ptb_app.
+  cbn [app].
   Exists (RH b_v_key b_v_value l0 :: pt0) r0 b_v_right.
   split_pure_spatial.
-  - cancel ((&((b_v) # "tree" ->ₛ "right")) # Ptr |-> b_v_right).
-    cancel (store_tree b_v_right b_v r0).
-    cbn [store_ptb].
-    Exists b_2 b_v_left fa.
-    split_pure_spatial.
-    + cancel (b_2 # Ptr |-> b_v).
-      cancel ((&(b_v # "tree" ->ₛ "key")) # Int |-> b_v_key).
-      cancel ((&(b_v # "tree" ->ₛ "value")) # Int |-> b_v_value).
-      cancel ((&(b_v # "tree" ->ₛ "father")) # Ptr |-> fa).
-      cancel.
-    + split_pures; dump_pre_spatial; unfold NULL; auto; lia.
+  - cancel (store_tree b_v_right b_v r0).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption.
     subst tr0.
     cbn [combine_tree tree_insert] in *.
@@ -73,8 +81,16 @@ Proof.
     destruct (Key.dec x b_v_key) as [[Hlt | Hgt] | Heq]; try Key.order.
     subst. exact PreH7.
   }
-  sep_apply (store_tree_make_tree b_v b_v_key value b_v_left b_v_right fa l0 r0
-    PreH6 ltac:(lia)).
+  pose proof (store_tree_make_tree b_v b_v_key value b_v_left b_v_right fa l0 r0
+    PreH6 ltac:(int_auto)) as Hlayout1.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hlayout1.
   sep_apply (store_ptb_store_tree b b_2 b_v fa 0 pt0
     (make_tree l0 b_v_key value r0)).
   Intros root.
@@ -90,7 +106,15 @@ Proof.
   Intros_p Hempty.
   rewrite Hempty in PreH3.
   simpl in PreH3.
-  sep_apply (store_tree_size_1 retval fa x value PreH1 ltac:(lia)).
+  pose proof (store_tree_size_1 retval fa x value PreH1 ltac:(int_auto)) as Hlayout2.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hlayout2.
   sep_apply (store_ptb_store_tree b b_2 retval fa 0 pt0
     (make_tree empty x value empty)).
   Intros root.
@@ -102,7 +126,15 @@ Qed.
 Lemma proof_of_insert_which_implies_wit_1 : insert_which_implies_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  sep_apply (store_tree_not_zero b_v fa tr0 ltac:(assumption)).
+  pose proof (store_tree_not_zero b_v fa tr0 ltac:(assumption)) as Hlayout3.
+  repeat first [
+    rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_father in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_fp_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply Hlayout3.
   Intros l0 k v r0 pl pr.
   Exists l0 r0 k v pl pr.
   split_pure_spatial.

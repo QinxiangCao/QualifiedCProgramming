@@ -2,7 +2,7 @@
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.simple_arith.test_prime_lib */
 /*@ Import Isabelle imports test_prime_lib */
 
-/*@ Extern Coq (prime : Z -> Prop)
+/*@ Extern (prime : Z -> Prop)
                (HasFactorBetween : Z -> Z -> Z -> Prop)
  */
 

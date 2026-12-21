@@ -1,34 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P001_1031A_golden_plate_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P001_1031A_golden_plate_c_program_spec.
+Import P001_1031A_golden_plate_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P001_1031A_golden_plate_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32], i64)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32], i64)%ctype
-  (fun '((_ as w), ((_ as h), (_ as k))) =>
-  (“ (3 <= w) ”
-  &&  “ (w <= 100) ”
-  &&  “ (3 <= h) ”
-  &&  “ (h <= 100) ”
-  &&  “ (1 <= k) ”
-  &&  “ ((Z.mul (4) (k)) <= ((Z.min (w) (h)) + 1 )) ”
-  &&  emp))
-  (fun '((_ as w), ((_ as h), (_ as k))) retval =>
-  (“ (Spec w h k retval ) ”
-  &&  emp))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

@@ -6,8 +6,8 @@ struct tree{
     struct tree *rchild;
 };
 
-/*@ Extern Coq (tree :: *) */
-/*@ Extern Coq (store_tree : Z -> tree -> Assertion)
+/*@ Extern (tree :: *) */
+/*@ Extern (store_tree : Z -> tree -> Assertion)
                (store_tree_shape : Z -> Assertion)
                (store_non_empty_tree : Z -> Assertion)
                (make_tree : tree -> tree -> tree)

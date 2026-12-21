@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.generated.functional_queue_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -14,6 +16,7 @@ open SimpleC.EE.QCP_demos_LLM.functional_queue_lib
 
 theorem proof_of_dequeue_entail_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_LLM.generated.functional_queue_goal.dequeue_entail_wit_2_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.functional_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero ql1 l1 (by simpa [NULL] using PreH1))
   pureIntros
   subst l1
@@ -22,6 +25,7 @@ theorem proof_of_dequeue_entail_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_LLM.ge
 
 theorem proof_of_dequeue_entail_wit_2_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.generated.functional_queue_goal.dequeue_entail_wit_2_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.functional_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero ql1 l1 (by simpa [NULL] using PreH1))
   entailer!
 

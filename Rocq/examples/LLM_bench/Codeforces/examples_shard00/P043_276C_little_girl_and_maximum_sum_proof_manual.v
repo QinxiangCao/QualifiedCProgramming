@@ -116,18 +116,6 @@ Proof.
   unfold repeat_Z. apply DifferencePrefix_zero__difference_initialization. lia.
 Qed.
 
-
-
-
-
-
-
-
-
-
-
-
-
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.

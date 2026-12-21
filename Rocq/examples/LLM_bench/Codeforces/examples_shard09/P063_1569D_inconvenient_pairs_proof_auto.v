@@ -1,9 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P063_1569D_inconvenient_pairs_c_program.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P063_1569D_inconvenient_pairs_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P063_1569D_inconvenient_pairs_c_program_spec.
+Import P063_1569D_inconvenient_pairs_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_lib.
 Require Import AUXLib.MonotonicList.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_strip_safety_wit_1 : strip_safety_wit_1.
 Proof. Admitted.

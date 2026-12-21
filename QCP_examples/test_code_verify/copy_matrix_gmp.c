@@ -9,7 +9,7 @@ typedef unsigned int size_t;
 #endif
 
 /*@ Import Coq Require Import SimpleC.EE.test_code_verify.copy_matrix_gmp_lib */
-/*@ Extern Coq
+/*@ Extern
       (mpz_sizeof : Z)
       (mpz_store : Z -> Z -> Z -> Assertion)
       (mpz_array : Z -> Z -> list Z -> Assertion)

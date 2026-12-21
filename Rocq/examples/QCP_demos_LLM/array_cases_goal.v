@@ -1,229 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.QCP_demos_LLM.sll_lib.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_LLM Require Import array_cases_c_program.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
-
-Module Specs.
-Module array_to_list.
-Definition default : naive_C_Rules.Spec ([ * i32; i32],  * struct "list")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32],  * struct "list")%ctype
-  (fun '((_ as a), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  (IntArray.full a n l )))
-  (fun '((_ as a), (_ as n)) retval =>
-  ((sll retval l )
-  **  (IntArray.full a n l )))
-  F.
-End array_to_list.
-Module malloc_list.
-Definition default : naive_C_Rules.Spec ([i32],  * struct "list")%ctype :=
-  fun F =>
-ALL (data0: Z),
-HoareFun ([i32],  * struct "list")%ctype
-  (fun data =>
-  (“ (data = data0) ”
-  &&  emp))
-  (fun data retval =>
-  (EX (retval_next: Z) ,
-  “ (retval <> 0) ”
-  &&  “ (retval_next = 0) ”
-  &&  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> data0)
-  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)))
-  F.
-End malloc_list.
-Module memset.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
-  fun F =>
-HoareFun ([ * i32; i32; i32], void)%ctype
-  (fun '((_ as a), ((_ as n), (_ as value))) =>
-  (“ (0 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  (IntArray.undef_full a n )))
-  (fun '((_ as a), ((_ as n), (_ as value))) (_ : unit) =>
-  (EX (l: (@list Z)) ,
-  “ (((@Zlength Z) (l)) = n) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((Znth i l 0) = value)) ”
-  &&  (IntArray.full a n l )))
-  F.
-End memset.
-Module array_max.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as a), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (0 <= (Znth i l 0))) ”
-  &&  (IntArray.full a n l )))
-  (fun '((_ as a), (_ as n)) retval =>
-  (“ ((n = 0) -> (retval = (-1))) ”
-  &&  “ ((0 < n) -> (exists (i : Z), (((0 <= i) /\ (i < n)) /\ (retval = (Znth i l 0))) /\ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((Znth i l 0) <= retval)))) ”
-  &&  (IntArray.full a n l )))
-  F.
-End array_max.
-Module pointwise_mul.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], void)%ctype :=
-  fun F =>
-ALL (l1: (@list Z)),
-ALL (l2: (@list Z)),
-HoareFun ([ * u32;  * u32;  * u32; i32], void)%ctype
-  (fun '((_ as a), ((_ as b), ((_ as c), (_ as n)))) =>
-  (“ (0 <= n) ”
-  &&  “ (n < 100) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l1 0)) /\ ((Znth i l1 0) < 100))) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l2 0)) /\ ((Znth i l2 0) < 100))) ”
-  &&  (UIntArray.full a n l1 )
-  **  (UIntArray.full b n l2 )
-  **  (UIntArray.undef_full c n )))
-  (fun '((_ as a), ((_ as b), ((_ as c), (_ as n)))) (_ : unit) =>
-  (EX (l3: (@list Z)) ,
-  “ (((@Zlength Z) (l3)) = n) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((Znth i l3 0) = ((Znth i l1 0) * (Znth i l2 0) ))) ”
-  &&  (UIntArray.full a n l1 )
-  **  (UIntArray.full b n l2 )
-  **  (UIntArray.full c n l3 )))
-  F.
-End pointwise_mul.
-Module array_vector_sum.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32;  * u32; i32], void)%ctype :=
-  fun F =>
-ALL (l1: (@list Z)),
-ALL (l2: (@list Z)),
-HoareFun ([ * u32;  * u32;  * u32; i32], void)%ctype
-  (fun '((_ as ret), ((_ as a), ((_ as b), (_ as n)))) =>
-  (“ (0 <= n) ”
-  &&  “ (n < 100) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l1 0)) /\ ((Znth i l1 0) < 100))) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l2 0)) /\ ((Znth i l2 0) < 100))) ”
-  &&  (UIntArray.full a n l1 )
-  **  (UIntArray.full b n l2 )
-  **  (UIntArray.undef_full ret n )))
-  (fun '((_ as ret), ((_ as a), ((_ as b), (_ as n)))) (_ : unit) =>
-  (EX (l3: (@list Z)) ,
-  “ (((@Zlength Z) (l3)) = n) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((Znth i l3 0) = ((Znth i l1 0) + (Znth i l2 0) ))) ”
-  &&  (UIntArray.full a n l1 )
-  **  (UIntArray.full b n l2 )
-  **  (UIntArray.full ret n l3 )))
-  F.
-End array_vector_sum.
-Module array_swap.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l1: (@list Z)),
-ALL (l2: (@list Z)),
-HoareFun ([ * i32;  * i32; i32], void)%ctype
-  (fun '((_ as a), ((_ as b), (_ as n))) =>
-  (“ (0 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (((@Zlength Z) (l1)) = n) ”
-  &&  “ (((@Zlength Z) (l2)) = n) ”
-  &&  (IntArray.full a n l1 )
-  **  (IntArray.full b n l2 )))
-  (fun '((_ as a), ((_ as b), (_ as n))) (_ : unit) =>
-  ((IntArray.full a n l2 )
-  **  (IntArray.full b n l1 )))
-  F.
-End array_swap.
-Module array_concat.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32;  * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l1: (@list Z)),
-ALL (l2: (@list Z)),
-HoareFun ([ * i32;  * i32; i32;  * i32; i32], void)%ctype
-  (fun '((_ as ret), ((_ as a), ((_ as n), ((_ as b), (_ as m))))) =>
-  (“ (0 <= n) ”
-  &&  “ (0 <= m) ”
-  &&  “ ((n + m ) < INT_MAX) ”
-  &&  (IntArray.full a n l1 )
-  **  (IntArray.full b m l2 )
-  **  (IntArray.undef_full ret (n + m ) )))
-  (fun '((_ as ret), ((_ as a), ((_ as n), ((_ as b), (_ as m))))) (_ : unit) =>
-  ((IntArray.full a n l1 )
-  **  (IntArray.full b m l2 )
-  **  (IntArray.full ret (n + m ) ((@app Z) (l1) (l2)) )))
-  F.
-End array_concat.
-Module array_copy1.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32;  * i32; i32], void)%ctype
-  (fun '((_ as dest), ((_ as src), (_ as n))) =>
-  (“ (0 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  (IntArray.undef_full dest n )
-  **  (IntArray.full src n l )))
-  (fun '((_ as dest), ((_ as src), (_ as n))) (_ : unit) =>
-  ((IntArray.full dest n l )
-  **  (IntArray.full src n l )))
-  F.
-End array_copy1.
-Module arr_sum.
-Definition default : naive_C_Rules.Spec ([i32;  * u32], u32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([i32;  * u32], u32)%ctype
-  (fun '((_ as n), (_ as a)) =>
-  (“ (0 <= n) ”
-  &&  “ (n < 100) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i l 0)) /\ ((Znth i l 0) < 100))) ”
-  &&  (UIntArray.full a n l )))
-  (fun '((_ as n), (_ as a)) retval =>
-  (“ (retval = (sum (l))) ”
-  &&  (UIntArray.full a n l )))
-  F.
-End arr_sum.
-End Specs.
-
-Module FnPtrSpec.
-Module array_to_list.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "array_to_list" ) ) Specs.array_to_list.default.
-End array_to_list.
-Module malloc_list.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_list" ) ) Specs.malloc_list.default.
-End malloc_list.
-Module memset.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "memset" ) ) Specs.memset.default.
-End memset.
-Module array_max.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "array_max" ) ) Specs.array_max.default.
-End array_max.
-Module pointwise_mul.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "pointwise_mul" ) ) Specs.pointwise_mul.default.
-End pointwise_mul.
-Module array_vector_sum.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "array_vector_sum" ) ) Specs.array_vector_sum.default.
-End array_vector_sum.
-Module array_swap.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "array_swap" ) ) Specs.array_swap.default.
-End array_swap.
-Module array_concat.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "array_concat" ) ) Specs.array_concat.default.
-End array_concat.
-Module array_copy1.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "array_copy1" ) ) Specs.array_copy1.default.
-End array_copy1.
-Module arr_sum.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "arr_sum" ) ) Specs.arr_sum.default.
-End arr_sum.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_LLM Require Import array_cases_c_program_spec.
+Import array_cases_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_LLM.sll_lib.
+Local Open Scope sac_scope.
 
 (*----- Function arr_sum -----*)
 
@@ -1928,8 +1711,8 @@ forall (l: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n <> 0)) (PreH2 : (0 <= n)) (PreH
 
 Definition array_to_list_safety_wit_4 :=
 forall (l: (@list Z)) (a: Z) (n: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (n <> 0)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
-  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> (Znth 0 l 0))
-  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
+  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "data")) # Int  |-> (Znth 0 l 0))
+  **  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval_next)
   **  (IntArray.full a n l )
   **  ((( &( "i" ) )) # Int  |->_)
   **  ((( &( "tail" ) )) # Ptr  |-> retval)
@@ -1943,16 +1726,16 @@ forall (l: (@list Z)) (a: Z) (n: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retv
 
 Definition array_to_list_safety_wit_5 :=
 forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (head <> 0)) (PreH7 : (tail <> 0)) (PreH8 : (0 < n)) (PreH9 : (n < INT_MAX)) (PreH10 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> (Znth i l 0))
-  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
+  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "data")) # Int  |-> (Znth i l 0))
+  **  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval_next)
   **  (IntArray.full a n l )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "head" ) )) # Ptr  |-> head)
   **  ((( &( "tail" ) )) # Ptr  |-> retval)
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
@@ -1961,16 +1744,16 @@ forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z
 
 Definition array_to_list_safety_wit_6 :=
 forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (head <> 0)) (PreH7 : (tail <> 0)) (PreH8 : (0 < n)) (PreH9 : (n < INT_MAX)) (PreH10 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> (Znth i l 0))
-  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
+  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "data")) # Int  |-> (Znth i l 0))
+  **  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval_next)
   **  (IntArray.full a n l )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "head" ) )) # Ptr  |-> head)
   **  ((( &( "tail" ) )) # Ptr  |-> retval)
   **  ((( &( "a" ) )) # Ptr  |-> a)
   **  ((( &( "n" ) )) # Int  |-> n)
-  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 |--
   “ (1 <= INT_MAX) ”
@@ -1980,8 +1763,8 @@ forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z
 Definition array_to_list_entail_wit_1 :=
 (
 forall (l: (@list Z)) (a: Z) (n: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (n <> 0)) (PreH4 : (0 <= n)) (PreH5 : (n < INT_MAX)),
-  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> (Znth 0 l 0))
-  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
+  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "data")) # Int  |-> (Znth 0 l 0))
+  **  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval_next)
   **  (IntArray.full a n l )
 |--
   EX (v: Z) ,
@@ -1992,8 +1775,8 @@ forall (l: (@list Z)) (a: Z) (n: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retv
   &&  “ (0 < n) ”
   &&  “ (n < INT_MAX) ”
   &&  “ (v = ((@Znth Z) ((1 - 1 )) (l) (0))) ”
-  &&  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  &&  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
   **  (sllseg retval retval ((@sublist Z) (0) ((1 - 1 )) (l)) )
   **  (IntArray.full a n l )
 ) \/
@@ -2013,11 +1796,11 @@ forall (l: (@list Z)) (n: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0
 Definition array_to_list_entail_wit_2 :=
 (
 forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retval_next: Z)  (PreH1 : (retval <> 0)) (PreH2 : (retval_next = 0)) (PreH3 : (i < n)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (head <> 0)) (PreH7 : (tail <> 0)) (PreH8 : (0 < n)) (PreH9 : (n < INT_MAX)) (PreH10 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> (Znth i l 0))
-  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> retval_next)
+  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "data")) # Int  |-> (Znth i l 0))
+  **  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval_next)
   **  (IntArray.full a n l )
-  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 |--
   EX (v_2: Z) ,
@@ -2028,15 +1811,15 @@ forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z
   &&  “ (0 < n) ”
   &&  “ (n < INT_MAX) ”
   &&  “ (v_2 = ((@Znth Z) (((i + 1 ) - 1 )) (l) (0))) ”
-  &&  ((&((retval)  # "list" ->ₛ "data")) # Int  |-> v_2)
-  **  ((&((retval)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  &&  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v_2)
+  **  ((&(((RE_const (retval) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
   **  (sllseg head retval ((@sublist Z) (0) (((i + 1 ) - 1 )) (l)) )
   **  (IntArray.full a n l )
 ) \/
 (
 forall (l: (@list Z)) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retval_next: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : (retval <> 0)) (PreH4 : (retval_next = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (head <> 0)) (PreH9 : (tail <> 0)) (PreH10 : (0 < n)) (PreH11 : (n < INT_MAX)) (PreH12 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
+  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 |--
   “ ((Znth i l 0) = ((@Znth Z) (((i + 1 ) - 1 )) (l) (0))) ”
@@ -2046,8 +1829,8 @@ forall (l: (@list Z)) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retv
 
 Definition array_to_list_entail_wit_2_split_goal_1 :=
 forall (l: (@list Z)) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retval_next: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : (retval <> 0)) (PreH4 : (retval_next = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (head <> 0)) (PreH9 : (tail <> 0)) (PreH10 : (0 < n)) (PreH11 : (n < INT_MAX)) (PreH12 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
+  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 |--
   “ ((Znth i l 0) = ((@Znth Z) (((i + 1 ) - 1 )) (l) (0))) ”
@@ -2055,8 +1838,8 @@ forall (l: (@list Z)) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retv
 
 Definition array_to_list_entail_wit_2_split_goal_2 :=
 forall (l: (@list Z)) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retval_next: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : (retval <> 0)) (PreH4 : (retval_next = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (head <> 0)) (PreH9 : (tail <> 0)) (PreH10 : (0 < n)) (PreH11 : (n < INT_MAX)) (PreH12 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
+  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 |--
   “ ((Znth i l 0) = ((@Znth Z) (((i + 1 ) - 1 )) (l) (0))) ”
@@ -2064,8 +1847,8 @@ forall (l: (@list Z)) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retv
 
 Definition array_to_list_entail_wit_2_split_goal_spatial :=
 forall (l: (@list Z)) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retval_next: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : (retval <> 0)) (PreH4 : (retval_next = 0)) (PreH5 : (i < n)) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (head <> 0)) (PreH9 : (tail <> 0)) (PreH10 : (0 < n)) (PreH11 : (n < INT_MAX)) (PreH12 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> retval)
+  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> retval)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 |--
   (sllseg head retval ((@sublist Z) (0) (((i + 1 ) - 1 )) (l)) )
@@ -2074,8 +1857,8 @@ forall (l: (@list Z)) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z) (retval: Z) (retv
 Definition array_to_list_return_wit_1 :=
 (
 forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z)  (PreH1 : (i >= n)) (PreH2 : (1 <= i)) (PreH3 : (i <= n)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (0 < n)) (PreH7 : (n < INT_MAX)) (PreH8 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
   **  (IntArray.full a n l )
 |--
@@ -2084,16 +1867,16 @@ forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z)  (PreH1 : 
 ) \/
 (
 forall (l: (@list Z)) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z)  (PreH1 : (v <= INT_MAX)) (PreH2 : (v >= INT_MIN)) (PreH3 : (i >= n)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (head <> 0)) (PreH7 : (tail <> 0)) (PreH8 : (0 < n)) (PreH9 : (n < INT_MAX)) (PreH10 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 |--
   EX (x: Z)  (l0: (@list Z))  (y: Z) ,
   “ (head <> 0) ”
   &&  “ (l = ((@cons Z) (x) (l0))) ”
   &&  (sll y l0 )
-  **  ((&((head)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((head)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (head) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (head) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
 ).
 
 Definition array_to_list_return_wit_2 :=
@@ -2141,8 +1924,8 @@ forall (l: (@list Z)) (a: Z) (n: Z)  (PreH1 : (n <> 0)) (PreH2 : (0 <= n)) (PreH
 
 Definition array_to_list_partial_solve_wit_3 :=
 forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= i)) (PreH3 : (i <= n)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (0 < n)) (PreH7 : (n < INT_MAX)) (PreH8 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
-  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
   **  (IntArray.full a n l )
 |--
@@ -2156,16 +1939,16 @@ forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z)  (PreH1 : 
   &&  “ (v = ((@Znth Z) ((i - 1 )) (l) (0))) ”
   &&  (((a + (i * sizeof(INT)))) # Int  |-> (Znth i l 0))
   **  (IntArray.missing_i a i 0 n l )
-  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 .
 
 Definition array_to_list_partial_solve_wit_4 :=
 forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z)  (PreH1 : (i < n)) (PreH2 : (1 <= i)) (PreH3 : (i <= n)) (PreH4 : (head <> 0)) (PreH5 : (tail <> 0)) (PreH6 : (0 < n)) (PreH7 : (n < INT_MAX)) (PreH8 : (v = ((@Znth Z) ((i - 1 )) (l) (0)))),
   (IntArray.full a n l )
-  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 |--
   “ ((Znth i l 0) = (Znth i l 0)) ”
@@ -2178,8 +1961,8 @@ forall (l: (@list Z)) (a: Z) (n: Z) (v: Z) (i: Z) (head: Z) (tail: Z)  (PreH1 : 
   &&  “ (n < INT_MAX) ”
   &&  “ (v = ((@Znth Z) ((i - 1 )) (l) (0))) ”
   &&  (IntArray.full a n l )
-  **  ((&((tail)  # "list" ->ₛ "data")) # Int  |-> v)
-  **  ((&((tail)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "data")) # Int  |-> v)
+  **  ((&(((RE_const (tail) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
   **  (sllseg head tail ((@sublist Z) (0) ((i - 1 )) (l)) )
 .
 

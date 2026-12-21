@@ -1,90 +1,13 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import int_array_merge_rel_c_program.
+From SimpleC.Verification Require Import safeexec_strategy_goal.
+From SimpleC.Verification Require Import safeexec_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import int_array_merge_rel_c_program_spec.
+Import int_array_merge_rel_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 From SimpleC.Verification Require Import SafeExecPrelude.
 Require Import SimpleC.EE.QCP_demos_LLM.int_array_merge_rel_lib.
-Local Open Scope sac.
-From SimpleC.Verification Require Import safeexec_strategy_goal.
-From SimpleC.Verification Require Import safeexec_strategy_proof.
-
-Module Specs.
-Module mergeSort.
-Definition low_level_spec : naive_C_Rules.Spec ([ * i32; i32; i32;  * i32], void)%ctype :=
-  fun F =>
-ALL (s1: (@list Z)),
-ALL (X: ((@list Z) -> (unit -> Prop))),
-HoareFun ([ * i32; i32; i32;  * i32], void)%ctype
-  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) =>
-  (“ ((@safeExec unit (@list Z)) (@ATrue unit) (gmergesortrec (s1)) X ) ”
-  &&  “ (0 <= l) ”
-  &&  “ (l <= r) ”
-  &&  “ ((r + 1 ) <= INT_MAX) ”
-  &&  (IntArray.seg arr l (r + 1 ) s1 )
-  **  (IntArray.seg ret l (r + 1 ) s1 )))
-  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) (_ : unit) =>
-  (EX (s2: (@list Z))  (s3: (@list Z)) ,
-  “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (s2)) X ) ”
-  &&  (IntArray.seg arr l (r + 1 ) s3 )
-  **  (IntArray.seg ret l (r + 1 ) s2 )))
-  F.
-Definition low_level_spec_aux : naive_C_Rules.Spec ([ * i32; i32; i32;  * i32], void)%ctype :=
-  fun F =>
-ALL B : Type,
-ALL (l0: (@list Z)),
-ALL (c: ((@list Z) -> (@ StateRelMonad.M  unit B))),
-ALL (X: (B -> (unit -> Prop))),
-HoareFun ([ * i32; i32; i32;  * i32], void)%ctype
-  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) =>
-  (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ (@list Z) B) ((gmergesortrec (l0))) (c)) X ) ”
-  &&  “ (0 <= l) ”
-  &&  “ (l <= r) ”
-  &&  “ ((r + 1 ) <= INT_MAX) ”
-  &&  (IntArray.seg arr l (r + 1 ) l0 )
-  **  (IntArray.seg ret l (r + 1 ) l0 )))
-  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) (_ : unit) =>
-  (EX (l1: (@list Z))  (l2: (@list Z)) ,
-  “ ((@safeExec unit B) (@ATrue unit) ((@applyf (@list Z) (@ StateRelMonad.M  unit B)) (c) (l1)) X ) ”
-  &&  (IntArray.seg arr l (r + 1 ) l2 )
-  **  (IntArray.seg ret l (r + 1 ) l1 )))
-  F.
-End mergeSort.
-Module merge.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i32; i32;  * i32], void)%ctype :=
-  fun F =>
-ALL (s1: (@list Z)),
-ALL (s2: (@list Z)),
-ALL (l0: (@list Z)),
-ALL (X: ((@list Z) -> (unit -> Prop))),
-HoareFun ([ * i32; i32; i32; i32;  * i32], void)%ctype
-  (fun '((_ as arr), ((_ as p), ((_ as q), ((_ as r), (_ as ret))))) =>
-  (“ ((@safeExec unit (@list Z)) (@ATrue unit) (merge_rel (s1) (s2)) X ) ”
-  &&  “ (0 <= p) ”
-  &&  “ (p <= q) ”
-  &&  “ (q < r) ”
-  &&  “ ((r + 1 ) <= INT_MAX) ”
-  &&  (IntArray.seg arr p (q + 1 ) s1 )
-  **  (IntArray.seg arr (q + 1 ) (r + 1 ) s2 )
-  **  (IntArray.seg ret p (r + 1 ) l0 )))
-  (fun '((_ as arr), ((_ as p), ((_ as q), ((_ as r), (_ as ret))))) (_ : unit) =>
-  (EX (s3: (@list Z))  (l1: (@list Z)) ,
-  “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (s3)) X ) ”
-  &&  (IntArray.seg arr p (r + 1 ) l1 )
-  **  (IntArray.seg ret p (r + 1 ) s3 )))
-  F.
-End merge.
-End Specs.
-
-Module FnPtrSpec.
-Module mergeSort.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "mergeSort" ) ) Specs.mergeSort.low_level_spec.
-Definition low_level_spec_aux : Assertion :=
-  func_ptr_spec ( &( "mergeSort" ) ) Specs.mergeSort.low_level_spec_aux.
-End mergeSort.
-Module merge.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "merge" ) ) Specs.merge.default.
-End merge.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function merge -----*)
 
@@ -1742,49 +1665,6 @@ forall (X: ((@list Z) -> (unit -> Prop))) (arr: Z) (l: Z) (r: Z) (ret: Z) (m: Z)
   **  (IntArray.seg arr (m + 1 ) (r + 1 ) s2 )
   **  (IntArray.seg ret l (r + 1 ) l0 )
 .
-
-(* Shallow FunAssertion specs for mergeSort. *)
-Definition mergeSort_sig : FuncSig := ([ * i32; i32; i32;  * i32], void)%ctype.
-
-Definition mergeSort_low_level_spec : naive_C_Rules.Spec mergeSort_sig :=
-  fun F =>
-ALL (s1: (@list Z)),
-ALL (X: ((@list Z) -> (unit -> Prop))),
-HoareFun ([ * i32; i32; i32;  * i32], void)%ctype
-  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) =>
-  (“ ((@safeExec unit (@list Z)) (@ATrue unit) (gmergesortrec (s1)) X ) ”
-  &&  “ (0 <= l) ”
-  &&  “ (l <= r) ”
-  &&  “ ((r + 1 ) <= INT_MAX) ”
-  &&  (IntArray.seg arr l (r + 1 ) s1 )
-  **  (IntArray.seg ret l (r + 1 ) s1 )))
-  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) (_ : unit) =>
-  (EX (s2: (@list Z))  (s3: (@list Z)) ,
-  “ ((@safeExec unit (@list Z)) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ (@list Z)) (s2)) X ) ”
-  &&  (IntArray.seg arr l (r + 1 ) s3 )
-  **  (IntArray.seg ret l (r + 1 ) s2 )))
-  F.
-
-Definition mergeSort_low_level_spec_aux : naive_C_Rules.Spec mergeSort_sig :=
-  fun F =>
-ALL B : Type,
-ALL (l0: (@list Z)),
-ALL (c: ((@list Z) -> (@ StateRelMonad.M  unit B))),
-ALL (X: (B -> (unit -> Prop))),
-HoareFun ([ * i32; i32; i32;  * i32], void)%ctype
-  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) =>
-  (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ (@list Z) B) ((gmergesortrec (l0))) (c)) X ) ”
-  &&  “ (0 <= l) ”
-  &&  “ (l <= r) ”
-  &&  “ ((r + 1 ) <= INT_MAX) ”
-  &&  (IntArray.seg arr l (r + 1 ) l0 )
-  **  (IntArray.seg ret l (r + 1 ) l0 )))
-  (fun '((_ as arr), ((_ as l), ((_ as r), (_ as ret)))) (_ : unit) =>
-  (EX (l1: (@list Z))  (l2: (@list Z)) ,
-  “ ((@safeExec unit B) (@ATrue unit) ((@applyf (@list Z) (@ StateRelMonad.M  unit B)) (c) (l1)) X ) ”
-  &&  (IntArray.seg arr l (r + 1 ) l2 )
-  **  (IntArray.seg ret l (r + 1 ) l1 )))
-  F.
 
 Definition mergeSort_low_level_spec_entail_low_level_spec_aux :=
 forall (B: Type) (l0: (@list Z)) (c: ((@list Z) -> (@ StateRelMonad.M  unit B))) (X: (B -> (unit -> Prop))) (arr: Z) (l: Z) (r: Z) (ret: Z) ,

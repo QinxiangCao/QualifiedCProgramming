@@ -1,127 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_make_odd_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module mpz_make_odd.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], u64)%ctype :=
-  fun F =>
-ALL (z: Z),
-HoareFun ([ * struct "__mpz_struct"], u64)%ctype
-  (fun r =>
-  (“ (z > 0) ”
-  &&  (store_Z r z )))
-  (fun r retval =>
-  (EX (odd: Z) ,
-  “ (0 <= retval) ”
-  &&  “ (odd > 0) ”
-  &&  “ ((odd % ( 2 ) ) = 1) ”
-  &&  “ (z = (odd * (Z.pow (2) (retval)) )) ”
-  &&  (store_Z r odd )))
-  F.
-End mpz_make_odd.
-Module mpn_scan1.
-Definition default : naive_C_Rules.Spec ([ * u32; u64], u64)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (n: Z),
-HoareFun ([ * u32; u64], u64)%ctype
-  (fun '((_ as ptr), (_ as bit)) =>
-  (“ (n > 0) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (bit >= 0) ”
-  &&  “ ((bit ÷ 32 ) < n) ”
-  &&  “ (((@Zlength Z) (l)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l ) ”
-  &&  “ (mpn_scan1_target l bit ) ”
-  &&  (UIntArray.full ptr n l )))
-  (fun '((_ as ptr), (_ as bit)) retval =>
-  (“ (mpn_scan1_result l bit retval ) ”
-  &&  “ ((retval ÷ 32 ) < n) ”
-  &&  (UIntArray.full ptr n l )))
-  F.
-End mpn_scan1.
-Module mpn_common_scan.
-Definition found : naive_C_Rules.Spec ([u32; i32;  * u32; i32; u32], u64)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (n: Z),
-ALL (pos: Z),
-HoareFun ([u32; i32;  * u32; i32; u32], u64)%ctype
-  (fun '((_ as limb), ((_ as i), ((_ as up), ((_ as un), (_ as ux))))) =>
-  (“ (n >= 0) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (((@Zlength Z) (l)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l ) ”
-  &&  “ (mpn_common_scan_target l limb i un ux pos ) ”
-  &&  (UIntArray.full up n l )))
-  (fun '((_ as limb), ((_ as i), ((_ as up), ((_ as un), (_ as ux))))) retval =>
-  (“ (mpn_common_scan_result l limb i un ux pos retval ) ”
-  &&  (UIntArray.full up n l )))
-  F.
-End mpn_common_scan.
-Module mpz_tdiv_q_2exp.
-Definition eq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"; u64], void)%ctype :=
-  fun F =>
-ALL (z: Z),
-HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"; u64], void)%ctype
-  (fun '((_ as r), ((_ as u), (_ as cnt))) =>
-  (“ (r = u) ”
-  &&  “ (cnt >= 0) ”
-  &&  “ ((cnt ÷ 32 ) <= INT_MAX) ”
-  &&  (store_Z r z )))
-  (fun '((_ as r), ((_ as u), (_ as cnt))) (_ : unit) =>
-  (“ (r = u) ”
-  &&  (store_Z r (Z.quot (z) ((Z.pow (2) (cnt)))) )))
-  F.
-End mpz_tdiv_q_2exp.
-Module gmp_ctz.
-Definition default : naive_C_Rules.Spec ([u32], u32)%ctype :=
-  fun F =>
-HoareFun ([u32], u32)%ctype
-  (fun x =>
-  (“ (0 < x) ”
-  &&  “ (x <= UINT_MAX) ”
-  &&  emp))
-  (fun x retval =>
-  (EX (odd: Z) ,
-  “ (0 <= retval) ”
-  &&  “ (retval < 32) ”
-  &&  “ (odd > 0) ”
-  &&  “ ((odd % ( 2 ) ) = 1) ”
-  &&  “ (x = (odd * (Z.pow (2) (retval)) )) ”
-  &&  emp))
-  F.
-End gmp_ctz.
-End Specs.
-
-Module FnPtrSpec.
-Module mpz_make_odd.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpz_make_odd" ) ) Specs.mpz_make_odd.default.
-End mpz_make_odd.
-Module mpn_scan1.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpn_scan1" ) ) Specs.mpn_scan1.default.
-End mpn_scan1.
-Module mpn_common_scan.
-Definition found : Assertion :=
-  func_ptr_spec ( &( "mpn_common_scan" ) ) Specs.mpn_common_scan.found.
-End mpn_common_scan.
-Module mpz_tdiv_q_2exp.
-Definition eq : Assertion :=
-  func_ptr_spec ( &( "mpz_tdiv_q_2exp" ) ) Specs.mpz_tdiv_q_2exp.eq.
-End mpz_tdiv_q_2exp.
-Module gmp_ctz.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_ctz" ) ) Specs.gmp_ctz.default.
-End gmp_ctz.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_make_odd_c_program_spec.
+Import mpz_make_odd_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function mpn_common_scan -----*)
 
@@ -933,9 +820,9 @@ Definition mpn_scan1_partial_solve_wit_2 := mpn_scan1_partial_solve_wit_2_pure -
 Definition mpz_make_odd_safety_wit_1 :=
 forall (z: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z) (l: (@list Z))  (PreH1 : (z > 0)) (PreH2 : (size > 0)) (PreH3 : (size <= cap)) (PreH4 : (cap >= 0)) (PreH5 : (((@Zlength Z) (l)) = size)) (PreH6 : ((list_to_Z (UINT_MOD) (l)) = z)) (PreH7 : (list_within_bound UINT_MOD l )) (PreH8 : ((last (l) (1)) >= 1)) (PreH9 : (same_sign z size )) (PreH10 : (mpn_scan1_target l 0 )),
   ((( &( "r" ) )) # Ptr  |-> r)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  ((( &( "shift" ) )) # UInt64  |->_)
   **  (UIntArray.full ptr size l )
   **  (UIntArray.undef_seg ptr size cap )
@@ -960,9 +847,9 @@ forall (z: Z) (r: Z)  (PreH1 : (z > 0)),
   &&  “ ((last (l) (1)) >= 1) ”
   &&  “ (same_sign z size ) ”
   &&  “ (mpn_scan1_target l 0 ) ”
-  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (UIntArray.full ptr size l )
   **  (UIntArray.undef_seg ptr size cap )
 ) \/
@@ -990,9 +877,9 @@ Definition mpz_make_odd_entail_wit_2 :=
 (
 forall (z: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z) (l: (@list Z)) (retval: Z)  (PreH1 : (mpn_scan1_result l 0 retval )) (PreH2 : ((retval ÷ 32 ) < size)) (PreH3 : (z > 0)) (PreH4 : (size > 0)) (PreH5 : (size <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (((@Zlength Z) (l)) = size)) (PreH8 : ((list_to_Z (UINT_MOD) (l)) = z)) (PreH9 : (list_within_bound UINT_MOD l )) (PreH10 : ((last (l) (1)) >= 1)) (PreH11 : (same_sign z size )) (PreH12 : (mpn_scan1_target l 0 )),
   (UIntArray.full ptr size l )
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (UIntArray.undef_seg ptr size cap )
 |--
   EX (ptr_2: Z)  (size_2: Z)  (cap_2: Z)  (l_2: (@list Z)) ,
@@ -1008,9 +895,9 @@ forall (z: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z) (l: (@list Z)) (retval: Z)  (Pr
   &&  “ ((last (l_2) (1)) >= 1) ”
   &&  “ (same_sign z size_2 ) ”
   &&  “ (mpn_scan1_result l_2 0 retval ) ”
-  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size_2)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  &&  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size_2)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
   **  (UIntArray.full ptr_2 size_2 l_2 )
   **  (UIntArray.undef_seg ptr_2 size_2 cap_2 )
 ) \/
@@ -1030,9 +917,9 @@ forall (z: Z) (size: Z) (cap: Z) (l: (@list Z)) (retval: Z)  (PreH1 : (mpn_scan1
 Definition mpz_make_odd_entail_wit_3 :=
 (
 forall (z: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z) (l: (@list Z)) (shift: Z)  (PreH1 : (z > 0)) (PreH2 : (shift >= 0)) (PreH3 : ((shift ÷ 32 ) < size)) (PreH4 : (size > 0)) (PreH5 : (size <= cap)) (PreH6 : (cap >= 0)) (PreH7 : (((@Zlength Z) (l)) = size)) (PreH8 : ((list_to_Z (UINT_MOD) (l)) = z)) (PreH9 : (list_within_bound UINT_MOD l )) (PreH10 : ((last (l) (1)) >= 1)) (PreH11 : (same_sign z size )) (PreH12 : (mpn_scan1_result l 0 shift )),
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (UIntArray.full ptr size l )
   **  (UIntArray.undef_seg ptr size cap )
 |--
@@ -1135,9 +1022,9 @@ forall (z: Z) (r: Z) (odd: Z) (shift: Z)  (PreH1 : (odd = (Z.quot (z) ((Z.pow (2
 Definition mpz_make_odd_partial_solve_wit_1_pure :=
 forall (z: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z) (l: (@list Z))  (PreH1 : (z > 0)) (PreH2 : (size > 0)) (PreH3 : (size <= cap)) (PreH4 : (cap >= 0)) (PreH5 : (((@Zlength Z) (l)) = size)) (PreH6 : ((list_to_Z (UINT_MOD) (l)) = z)) (PreH7 : (list_within_bound UINT_MOD l )) (PreH8 : ((last (l) (1)) >= 1)) (PreH9 : (same_sign z size )) (PreH10 : (mpn_scan1_target l 0 )),
   ((( &( "r" ) )) # Ptr  |-> r)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  ((( &( "shift" ) )) # UInt64  |->_)
   **  (UIntArray.full ptr size l )
   **  (UIntArray.undef_seg ptr size cap )
@@ -1147,9 +1034,9 @@ forall (z: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z) (l: (@list Z))  (PreH1 : (z > 0
 
 Definition mpz_make_odd_partial_solve_wit_1_aux :=
 forall (z: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z) (l: (@list Z))  (PreH1 : (z > 0)) (PreH2 : (size > 0)) (PreH3 : (size <= cap)) (PreH4 : (cap >= 0)) (PreH5 : (((@Zlength Z) (l)) = size)) (PreH6 : ((list_to_Z (UINT_MOD) (l)) = z)) (PreH7 : (list_within_bound UINT_MOD l )) (PreH8 : ((last (l) (1)) >= 1)) (PreH9 : (same_sign z size )) (PreH10 : (mpn_scan1_target l 0 )),
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (UIntArray.full ptr size l )
   **  (UIntArray.undef_seg ptr size cap )
 |--
@@ -1171,9 +1058,9 @@ forall (z: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z) (l: (@list Z))  (PreH1 : (z > 0
   &&  “ (same_sign z size ) ”
   &&  “ (mpn_scan1_target l 0 ) ”
   &&  (UIntArray.full ptr size l )
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (UIntArray.undef_seg ptr size cap )
 .
 

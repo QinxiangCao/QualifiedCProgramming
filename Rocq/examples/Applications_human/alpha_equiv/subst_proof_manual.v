@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.alpha_equiv Require Import subst_c_program.
 From SimpleC.EE.Applications_human.alpha_equiv Require Import subst_goal.
 Import naive_C_Rules.
 From SimpleC.EE.QCP_demos_human Require Import sll_merge_rel_lib.
@@ -229,9 +230,8 @@ Proof.
     Intros var y.
     Exists y var.
     split_pure_spatial.
-    - cancel (&( t # "term" ->ₛ "content" .ₛ "Var") # Ptr |-> y).
-      cancel (&( t # "term" ->ₛ "type") # Int |-> termtypeID trm).
-      cancel (store_string y var).
+    - cancel (store_string y var).
+      simpl eval_addr_expr. cancel.
     - split_pures; dump_pre_spatial; try assumption.
 Qed. 
 
@@ -242,9 +242,7 @@ Proof.
     Intros y z.
     Exists z y.
     split_pure_spatial.
-    - cancel (&( t # "term" ->ₛ "content" .ₛ "Const" .ₛ "type") # Int |-> ctID y).
-      cancel (&( t # "term" ->ₛ "content" .ₛ "Const" .ₛ "content") # Int |-> z).
-      cancel (&( t # "term" ->ₛ "type") # Int |-> termtypeID trm).
+    - simpl eval_addr_expr. repeat progress cancel.
     - split_pures; dump_pre_spatial; try assumption.
 Qed. 
 
@@ -255,9 +253,9 @@ Proof.
     Intros lt rt y z.
     Exists y z lt rt.
     split_pure_spatial.
-    - cancel (&( t # "term" ->ₛ "type") # Int |-> termtypeID trm).
-      cancel (&( t # "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y).
-      cancel (&( t # "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z).
+    - cancel (&( t # struct "term" ->ₛ "type") # Int |-> termtypeID trm).
+      cancel (&( t # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y).
+      cancel (&( t # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z).
       cancel (store_term y lt).
       cancel (store_term z rt).
     - split_pures; dump_pre_spatial; try assumption.
@@ -270,10 +268,10 @@ Proof.
     Intros typ v b y z.
     Exists y z typ v b.
     split_pure_spatial.
-    - cancel (&( t # "term" ->ₛ "type") # Int |-> termtypeID trm).
-      cancel (&( t # "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID typ).
-      cancel (&( t # "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y).
-      cancel (&( t # "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z).
+    - cancel (&( t # struct "term" ->ₛ "type") # Int |-> termtypeID trm).
+      cancel (&( t # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID typ).
+      cancel (&( t # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y).
+      cancel (&( t # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z).
       cancel (store_string y v).
       cancel (store_term z b).
     - split_pures; dump_pre_spatial; try assumption.
@@ -503,7 +501,8 @@ Proof.
   Intros var y.
   Exists y var.
   split_pure_spatial.
-  - repeat cancel.
+  - cancel (store_string y var).
+    simpl eval_addr_expr. cancel.
   - split_pures; dump_pre_spatial; try assumption.
 Qed. 
 
@@ -514,7 +513,8 @@ Proof.
     unfold store_term.
     Exists y.
     split_pure_spatial.
-    - cancel.
+    - cancel (store_string y var).
+      simpl eval_addr_expr. cancel.
     - split_pures; dump_pre_spatial; try assumption; reflexivity.
 Qed.
 
@@ -525,7 +525,7 @@ Proof.
   Intros y z.
   Exists z y.
   split_pure_spatial.
-  - repeat cancel.
+  - simpl eval_addr_expr. repeat progress cancel.
   - split_pures; dump_pre_spatial; try assumption.
 Qed. 
 
@@ -536,7 +536,11 @@ Proof.
   Intros lt rt y z.
   Exists y z lt rt.
   split_pure_spatial.
-  - repeat cancel.
+  - cancel (&( t # struct "term" ->ₛ "type") # Int |-> termtypeID trm).
+    cancel (&( t # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "left") # Ptr |-> y).
+    cancel (&( t # struct "term" ->ₛ "content" .ₛ "Apply" .ₛ "right") # Ptr |-> z).
+    cancel (store_term y lt).
+    cancel (store_term z rt).
   - split_pures; dump_pre_spatial; try assumption.
 Qed.
 
@@ -547,6 +551,11 @@ Proof.
   Intros typ v b y z.
   Exists y z typ v b.
   split_pure_spatial.
-  - repeat cancel.
+  - cancel (&( t # struct "term" ->ₛ "type") # Int |-> termtypeID trm).
+    cancel (&( t # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "type") # Int |-> qtID typ).
+    cancel (&( t # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "var") # Ptr |-> y).
+    cancel (&( t # struct "term" ->ₛ "content" .ₛ "Quant" .ₛ "body") # Ptr |-> z).
+    cancel (store_string y v).
+    cancel (store_term z b).
   - split_pures; dump_pre_spatial; try assumption.
 Qed.

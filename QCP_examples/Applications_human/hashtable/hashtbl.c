@@ -1,7 +1,7 @@
 #include "hashtbl.h"
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.hashtable.hashtbl_lib */
 
-/*@ Extern Coq (zeros: Z -> list Z)
+/*@ Extern (zeros: Z -> list Z)
                (sll : Z -> list Z -> Assertion)
                (sllseg: Z -> Z -> list Z -> Assertion)
                (sllbseg: Z -> Z -> list Z -> Assertion)

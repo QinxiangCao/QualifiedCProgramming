@@ -11,15 +11,17 @@ CURRENT_DIR = .
 -include CONFIGURE
 COQC = $(COQBIN)coqc
 COQDEP = $(COQBIN)coqdep
-COQ_FLAG = -R flocq/src Flocq -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R Verification SimpleC.Verification -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R CoreLang SimpleC.CoreLang -R examples/Applications_human/cdcllib CDCLLib -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib -R MaxMinLib MaxMinLib -R GraphLib GraphLib -R SumLib SumLib -R tracelib TraceLib -R coq-record-update/src RecordUpdate -Q algorithms Algorithms
+COQ_FLAG = -R flocq/src Flocq -R SeparationLogic SimpleC.SL -R unifysl Logic -R sets SetsClass -R compcert_lib compcert.lib -R auxlibs AUXLib -R examples SimpleC.EE -R stdlib SimpleC.StdLib -R Verification SimpleC.Verification -R StrategyLib SimpleC.StrategyLib -R Common SimpleC.Common -R CoreLang SimpleC.CoreLang -R cdcllib CDCLLib -R fixedpoints FP -R MonadLib MonadLib -R listlib ListLib -R MaxMinLib MaxMinLib -R GraphLib GraphLib -R SumLib SumLib -R tracelib TraceLib -R coq-record-update/src RecordUpdate -Q algorithms Algorithms
 DEP_FLAG = $(COQ_FLAG)
 
 # Mirror the coq.theory roots and include_subdirs settings in dune.
 RECURSIVE_ROOTS = Common auxlibs compcert_lib sets unifysl \
   StrategyLib fixedpoints MonadLib MaxMinLib GraphLib SumLib listlib stdlib Verification \
-  tracelib algorithms
+  tracelib algorithms SeparationLogic/PredModule
 FLAT_ROOTS = CoreLang SeparationLogic coq-record-update/src
-EXAMPLE_ROOTS = examples/Applications_human examples/LLM_bench examples/stdlib \
+# CDCLLib stays in the applications group but has a separate logical root.
+examples-applications_DIR = examples/Applications_human cdcllib
+EXAMPLE_ROOTS = $(examples-applications_DIR) examples/LLM_bench examples/stdlib \
   examples/QCP_demos_LLM examples/QCP_demos_human examples/QCP_demos_tutorial \
   examples/test_code_verify
 CORE_ROOTS = $(RECURSIVE_ROOTS) $(FLAT_ROOTS) flocq/src
@@ -52,13 +54,7 @@ EXCLUDED_FILES = \
   unifysl/Extensions/Semantics/ModalSeparation.v \
   unifysl/Extensions/ShallowEmbedded/MonoPredicateStable.v \
   unifysl/Extensions/Sound/StableSound.v \
-  unifysl/temp.v \
-  examples/QCP_demos_LLM/sll_data_strategy_goal.v \
-  examples/QCP_demos_LLM/sll_data_strategy_goal_check.v \
-  examples/QCP_demos_LLM/sll_data_strategy_proof.v \
-  examples/QCP_demos_LLM/dll_data_strategy_goal.v \
-  examples/QCP_demos_LLM/dll_data_strategy_goal_check.v \
-  examples/QCP_demos_LLM/dll_data_strategy_proof.v
+  unifysl/temp.v
 
 # Flocq's dune file uses an explicit module whitelist.
 FLOCQ_FILES = \
@@ -111,23 +107,29 @@ EXAMPLE_FILES := $(sort $(filter-out $(EXCLUDED_FILES),\
   $(foreach d,$(EXAMPLE_ROOTS),$(call find_coq,$(d)/))))
 ALL_FILES := $(CORE_FILES) $(EXAMPLE_FILES)
 
-# Public build groups. coqdep supplies all transitive and cross-group edges.
-GROUPS = core examples examples-applications examples-qcp-democases \
-  examples-qcp-demo-tutorial examples-qcp-demo-feature-cases examples-function-pointers \
-  examples-llm-friendly-cases examples-llm-bench coq-record-update tracelib algorithms convex-hull
+# Use the source directories themselves as phony goals, even when they exist.
+DIRECTORY_GROUPS = $(CORE_ROOTS) $(EXAMPLE_ROOTS) examples/Applications_human/convex_hull
+$(foreach d,$(DIRECTORY_GROUPS),$(eval $(d)_DIR := $(d)))
+
+# Keep the historical names for scripts that build or clean these groups.
+examples-stdlib_DIR = examples/stdlib
+LEGACY_GROUPS = examples-stdlib examples-applications examples-qcp-democases examples-qcp-demo-tutorial \
+  examples-llm-friendly-cases examples-llm-bench coq-record-update convex-hull
+examples-qcp-democases_DIR = examples/QCP_demos_human
+examples-qcp-demo-tutorial_DIR = examples/QCP_demos_tutorial
+examples-llm-friendly-cases_DIR = examples/QCP_demos_LLM
+examples-llm-bench_DIR = examples/LLM_bench
+coq-record-update_DIR = coq-record-update/src
+convex-hull_DIR = examples/Applications_human/convex_hull
+
+TREE_GROUPS = $(DIRECTORY_GROUPS) $(LEGACY_GROUPS)
+FILE_GROUPS = examples-qcp-demo-feature-cases examples-function-pointers
+GROUPS = core examples $(TREE_GROUPS) $(FILE_GROUPS)
+$(foreach g,$(TREE_GROUPS),$(eval $(g)_FILES := $(filter $(addsuffix /%,$($(g)_DIR)),$(ALL_FILES))))
 core_FILES := $(CORE_FILES)
 examples_FILES := $(EXAMPLE_FILES)
-examples-applications_FILES := $(filter examples/Applications_human/%,$(EXAMPLE_FILES))
-examples-qcp-democases_FILES := $(filter examples/QCP_demos_human/%,$(EXAMPLE_FILES))
-examples-qcp-demo-tutorial_FILES := $(filter examples/QCP_demos_tutorial/%,$(EXAMPLE_FILES))
 examples-qcp-demo-feature-cases_FILES := $(filter $(addprefix examples/QCP_demos_tutorial/,branch_destruct% branch_join_private_condition% multiinv_examples% func_ptr_%),$(EXAMPLE_FILES))
 examples-function-pointers_FILES := $(filter examples/QCP_demos_tutorial/func_ptr_% examples/LLM_bench/Algorithms/quicksort_func_ptr/%,$(EXAMPLE_FILES))
-examples-llm-friendly-cases_FILES := $(filter examples/QCP_demos_LLM/%,$(EXAMPLE_FILES))
-examples-llm-bench_FILES := $(filter examples/LLM_bench/%,$(EXAMPLE_FILES))
-coq-record-update_FILES := $(filter coq-record-update/src/%,$(CORE_FILES))
-tracelib_FILES := $(filter tracelib/%,$(CORE_FILES))
-algorithms_FILES := $(filter algorithms/%,$(CORE_FILES))
-convex-hull_FILES := $(filter examples/Applications_human/convex_hull/%,$(EXAMPLE_FILES))
 
 .PHONY: all $(GROUPS) list-sources
 all: $(ALL_FILES:.v=.vo)
@@ -211,20 +213,9 @@ clean: clean-core clean-examples clean-deps
 clean-core:
 	@$(call REMOVE_TREE_OUTPUTS,$(CORE_ROOTS))
 clean-examples:
-	@$(call REMOVE_TREE_OUTPUTS,examples)
+	@$(call REMOVE_TREE_OUTPUTS,examples cdcllib)
 
 # Use directories for normal groups, so deleted sources leave no stale output.
-examples-applications_DIR = examples/Applications_human
-examples-qcp-democases_DIR = examples/QCP_demos_human
-examples-qcp-demo-tutorial_DIR = examples/QCP_demos_tutorial
-examples-llm-friendly-cases_DIR = examples/QCP_demos_LLM
-examples-llm-bench_DIR = examples/LLM_bench
-coq-record-update_DIR = coq-record-update/src
-tracelib_DIR = tracelib
-algorithms_DIR = algorithms
-convex-hull_DIR = examples/Applications_human/convex_hull
-FILE_GROUPS = examples-qcp-demo-feature-cases examples-function-pointers
-TREE_GROUPS = $(filter-out core examples $(FILE_GROUPS),$(GROUPS))
 $(addprefix clean-,$(TREE_GROUPS)):
 	@$(call REMOVE_TREE_OUTPUTS,$($(patsubst clean-%,%,$@)_DIR))
 $(addprefix clean-,$(FILE_GROUPS)):

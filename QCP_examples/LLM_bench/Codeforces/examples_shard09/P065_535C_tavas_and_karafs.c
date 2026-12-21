@@ -13,17 +13,17 @@
 
 /* QCP_INSERT_BEGIN:shard09-P065-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P065_535C_tavas_and_karafs_lib */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A B} -> A * B -> A)
       (snd : {A B} -> A * B -> B)
       (Spec : Z -> Z -> list(Z * Z * Z) -> list Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P065-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (QueryAnswer : Z -> Z -> (Z * Z * Z) -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (pair : {A B} -> A -> B -> A * B)
 */
 

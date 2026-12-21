@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler Require Import sieve_of_euler_goal.
+From SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler Require Import sieve_of_euler_c_program.
+#[local] Existing Instance sieve_of_euler_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler Require Import sieve_of_euler_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_lib.

@@ -1,3 +1,12 @@
+#ifndef QCP_STRING_H
+#define QCP_STRING_H
+
+/* Contracts used by the verified QCP implementations in
+ * ../LLM_bench/Engineering/string/. See README.md for proof interfaces and
+ * the trust boundary of automatically discharged safety obligations.
+ * These are the existing QCP int/ASCII contracts, not host libc prototypes.
+ * The glibc byte/word implementations have separate machine-model contracts.
+ */
 #include "stddef.h"
 
 /*@ Import Coq Require Import SimpleC.StdLib.string_lib */
@@ -19,8 +28,8 @@
 /*@ Printing Lean Name strncat_result := SimpleC.stdlib.string_lib.strncat_result */
 /*@ Printing Lean Name memmove_content := SimpleC.stdlib.string_lib.memmove_content */
 
-/*@ Extern Coq (memmove_content : list Z -> Z -> Z -> Z -> list Z)
- (store_string : Z -> list Z -> Assertion)
+/*@ Extern (memmove_content : list Z -> Z -> Z -> Z -> list Z)
+               (store_string : Z -> list Z -> Assertion)
                (all_ascii : list Z -> Prop)
                (no_inner_nul : list Z -> Prop)
                (valid_string : list Z -> Prop)
@@ -179,3 +188,5 @@ char *strncat(char *dest, char *src, int n)
              store_string(src, src_str)
 */
 ;
+
+#endif /* QCP_STRING_H */

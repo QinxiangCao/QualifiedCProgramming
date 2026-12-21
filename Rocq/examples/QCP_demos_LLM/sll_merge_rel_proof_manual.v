@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_merge_rel_c_program.
+#[local] Existing Instance sll_merge_rel_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_merge_rel_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_merge_rel_proof_auto.
 Import naive_C_Rules.
@@ -24,16 +26,13 @@ Proof.
   Exists l1_new. Exists (ydata :: l2_new). Exists (l3 ++ (xdata :: nil))%list.
   simpl sll. Exists ynext.
   repeat (split_pure_spatial || split_pures).
-  + cancel (&((y) # "list" ->ₛ"data") # Int |-> ydata).
-    cancel (&((y) # "list" ->ₛ"next") # Ptr |-> ynext).
+  + cancel (sll xnext l1_new).
     cancel (sll ynext l2_new).
-    cancel (sll xnext l1_new).
     sep_apply_l_atomic (sllbseg_len1 t x xdata).
     * dump_pre_spatial. exact PreH3.
-    * sep_apply_l_atomic (store_ptr_undef_store_ptr (&((x) # "list" ->ₛ"next")) xnext).
-      cancel (&((x) # "list" ->ₛ"next") # Ptr |->_).
-      sep_apply_l_atomic (sllbseg_sllbseg (&( "ret")) t (&((x) # "list" ->ₛ"next")) l3 (xdata :: nil)).
-      cancel (sllbseg (&( "ret")) (&((x) # "list" ->ₛ"next")) (l3 ++ (xdata :: nil))%list).
+    * sep_apply_l_atomic (store_ptr_undef_store_ptr (&((x) # struct "list" ->ₛ"next")) xnext).
+      sep_apply_l_atomic (sllbseg_sllbseg (&( "ret")) t (&((x) # struct "list" ->ₛ"next")) l3 (xdata :: nil)).
+      simpl eval_addr_expr. repeat progress cancel.
   + dump_pre_spatial.
     rewrite PreH5 in PreH2.
     rewrite PreH6 in PreH2.
@@ -54,16 +53,13 @@ Proof.
   Exists (xdata :: l1_new). Exists l2_new. Exists (l3 ++ (ydata :: nil))%list.
   simpl sll. Exists xnext.
   repeat (split_pure_spatial || split_pures).
-  + cancel (&((x) # "list" ->ₛ"data") # Int |-> xdata).
-    cancel (&((x) # "list" ->ₛ"next") # Ptr |-> xnext).
-    cancel (sll xnext l1_new).
+  + cancel (sll xnext l1_new).
     cancel (sll ynext l2_new).
     sep_apply_l_atomic (sllbseg_len1 t y ydata).
     * dump_pre_spatial. exact PreH4.
-    * sep_apply_l_atomic (store_ptr_undef_store_ptr (&((y) # "list" ->ₛ"next")) ynext).
-      cancel (&((y) # "list" ->ₛ"next") # Ptr |->_).
-      sep_apply_l_atomic (sllbseg_sllbseg (&( "ret")) t (&((y) # "list" ->ₛ"next")) l3 (ydata :: nil)).
-      cancel (sllbseg (&( "ret")) (&((y) # "list" ->ₛ"next")) (l3 ++ (ydata :: nil))%list).
+    * sep_apply_l_atomic (store_ptr_undef_store_ptr (&((y) # struct "list" ->ₛ"next")) ynext).
+      sep_apply_l_atomic (sllbseg_sllbseg (&( "ret")) t (&((y) # struct "list" ->ₛ"next")) l3 (ydata :: nil)).
+      simpl eval_addr_expr. repeat progress cancel.
   + dump_pre_spatial.
     rewrite PreH5 in PreH2.
     rewrite PreH6 in PreH2.
@@ -353,10 +349,7 @@ Qed.
 Lemma proof_of_merge_sort3_low_level_spec_entail_low_level_spec_aux : merge_sort3_low_level_spec_entail_low_level_spec_aux.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : safeExec _ (bind _ _) _ |- _ =>
-    apply safeExec_bind in H as (Xcallee & Hfirst & Hcont)
-  end.
-  Exists l Xcallee.
+  Exists l (fun r => weakestpre (c r) X).
   split_pure_spatial.
   - cancel (sll x l).
     Intros_r retval.
@@ -365,8 +358,15 @@ Proof.
     Exists lout.
     split_pure_spatial.
     + cancel (sll retval lout).
-    + dump_pre_spatial. unfold applyf. exact (Hcont ATrue lout Hret).
-  - repeat split_pures; dump_pre_spatial; assumption.
+    + dump_pre_spatial. unfold applyf.
+      apply safeExec_ret in Hret as [st [Hpre Hwp]].
+      exists st. split; assumption.
+  - repeat split_pures; dump_pre_spatial; try assumption.
+    match goal with Hbind : safeExec _ (bind _ _) _ |- _ =>
+      destruct Hbind as [st [Hpre Hwp]];
+      unfold safe in Hwp; rewrite wp_bind in Hwp;
+      exists st; split; assumption
+    end.
 Qed.
 
 Lemma proof_of_merge_sort3_low_level_spec_entail_high_level_spec : merge_sort3_low_level_spec_entail_high_level_spec.
@@ -395,10 +395,7 @@ Qed.
 Lemma proof_of_merge_sort2_low_level_spec_entail_low_level_spec_aux : merge_sort2_low_level_spec_entail_low_level_spec_aux.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : safeExec _ (bind _ _) _ |- _ =>
-    apply safeExec_bind in H as (Xcallee & Hfirst & Hcont)
-  end.
-  Exists l Xcallee.
+  Exists l (fun r => weakestpre (c r) X).
   split_pure_spatial.
   - cancel (sll x l).
     Intros_r retval.
@@ -407,8 +404,15 @@ Proof.
     Exists lout.
     split_pure_spatial.
     + cancel (sll retval lout).
-    + dump_pre_spatial. unfold applyf. exact (Hcont ATrue lout Hret).
-  - repeat split_pures; dump_pre_spatial; assumption.
+    + dump_pre_spatial. unfold applyf.
+      apply safeExec_ret in Hret as [st [Hpre Hwp]].
+      exists st. split; assumption.
+  - repeat split_pures; dump_pre_spatial; try assumption.
+    match goal with Hbind : safeExec _ (bind _ _) _ |- _ =>
+      destruct Hbind as [st [Hpre Hwp]];
+      unfold safe in Hwp; rewrite wp_bind in Hwp;
+      exists st; split; assumption
+    end.
 Qed.
 
 Lemma proof_of_merge_sort2_low_level_spec_entail_high_level_spec : merge_sort2_low_level_spec_entail_high_level_spec.
@@ -437,10 +441,7 @@ Qed.
 Lemma proof_of_merge_sort_low_level_spec_entail_low_level_spec_aux : merge_sort_low_level_spec_entail_low_level_spec_aux.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : safeExec _ (bind _ _) _ |- _ =>
-    apply safeExec_bind in H as (Xcallee & Hfirst & Hcont)
-  end.
-  Exists l Xcallee.
+  Exists l (fun r => weakestpre (c r) X).
   split_pure_spatial.
   - cancel (sll x l).
     Intros_r retval.
@@ -449,8 +450,15 @@ Proof.
     Exists lout.
     split_pure_spatial.
     + cancel (sll retval lout).
-    + dump_pre_spatial. unfold applyf. exact (Hcont ATrue lout Hret).
-  - repeat split_pures; dump_pre_spatial; assumption.
+    + dump_pre_spatial. unfold applyf.
+      apply safeExec_ret in Hret as [st [Hpre Hwp]].
+      exists st. split; assumption.
+  - repeat split_pures; dump_pre_spatial; try assumption.
+    match goal with Hbind : safeExec _ (bind _ _) _ |- _ =>
+      destruct Hbind as [st [Hpre Hwp]];
+      unfold safe in Hwp; rewrite wp_bind in Hwp;
+      exists st; split; assumption
+    end.
 Qed.
 
 Lemma proof_of_merge_sort_low_level_spec_entail_high_level_spec : merge_sort_low_level_spec_entail_high_level_spec.
@@ -479,10 +487,7 @@ Qed.
 Lemma proof_of_split_rec_low_level_spec_entail_low_level_spec_aux : split_rec_low_level_spec_entail_low_level_spec_aux.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  match goal with H : safeExec _ (bind _ _) _ |- _ =>
-    apply safeExec_bind in H as (Xcallee & Hfirst & Hcont)
-  end.
-  Exists l l1 l2 Xcallee pv qv.
+  Exists l l1 l2 (fun r => weakestpre (c r) X) pv qv.
   split_pure_spatial.
   - cancel (sll x l).
     cancel (p # Ptr |-> pv).
@@ -497,8 +502,15 @@ Proof.
       cancel (q # Ptr |-> qvout).
       cancel (sll pvout s1out).
       cancel (sll qvout s2out).
-    + dump_pre_spatial. unfold applyf. exact (Hcont ATrue (maketuple s1out s2out) Hret).
-  - dump_pre_spatial. exact Hfirst.
+    + dump_pre_spatial. unfold applyf.
+      apply safeExec_ret in Hret as [st [Hpre Hwp]].
+      exists st. split; assumption.
+  - dump_pre_spatial.
+    match goal with Hbind : safeExec _ (bind _ _) _ |- _ =>
+      destruct Hbind as [st [Hpre Hwp]];
+      unfold safe in Hwp; rewrite wp_bind in Hwp;
+      exists st; split; assumption
+    end.
 Qed.
 
 Lemma proof_of_split_rec_low_level_spec_entail_high_level_spec : split_rec_low_level_spec_entail_high_level_spec.
@@ -507,7 +519,10 @@ Proof.
   Exists l (@nil Z) (@nil Z) X pv qv.
   apply derivable1s_emp_sepcon_unfold.
   - split_pure_spatial.
-    + sepcon_assoc_change. cancel.
+    + cancel (sll x l).
+      cancel (p # Ptr |-> pv).
+      cancel (q # Ptr |-> qv).
+      cancel.
     + dump_pre_spatial. exact H.
   - apply wand_identity__split_rec.
 Qed.

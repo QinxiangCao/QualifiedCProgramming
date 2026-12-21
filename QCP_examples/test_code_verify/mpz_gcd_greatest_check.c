@@ -4,7 +4,7 @@
 #include "../Applications_human/gmp/minigmp/gmp_def.h"
 
 /*@ Import Coq Require Import SimpleC.EE.test_code_verify.mpz_gcd_greatest_check_lib */
-/*@ Extern Coq (Z::divide : Z -> Z -> Prop) */
+/*@ Extern (Z::divide : Z -> Z -> Prop) */
 
 mpz_ptr malloc_mpz_struct()
 /*@ Require emp

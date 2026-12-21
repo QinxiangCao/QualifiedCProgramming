@@ -1,6 +1,13 @@
-From Stdlib Require Import ZArith Bool String List.
-From Corelib Require Import RelationClasses Morphisms.
-From Stdlib Require Import Psatz Permutation.
+From SimpleC.EE.QCP_demos_LLM Require Import bst_def_h_program.
+#[local] Existing Instance bst_def_h_program.ProgramCEnv | 0.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Bool.Bool.
+Require Import Coq.Strings.String.
+Require Import Coq.Lists.List.
+Require Import Coq.Classes.RelationClasses.
+Require Import Coq.Classes.Morphisms.
+Require Import Coq.micromega.Psatz.
+Require Import Coq.Sorting.Permutation.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -11,7 +18,8 @@ Local Open Scope string.
 Local Open Scope list.
 Import naive_C_Rules.
 Local Open Scope sac.
-From Stdlib Require Import Orders OrdersFacts.
+Require Import Coq.Structures.Orders.
+Require Import Coq.Structures.OrdersFacts.
 From AUXLib Require Import BinaryTree OrdersDecFact.
 
 Definition key := Z.
@@ -299,10 +307,10 @@ Fixpoint store_tree (p: addr) (tr: tree): Assertion :=
       “ p <> NULL ” &&
       “ INT_MIN <= k <= INT_MAX ” &&
       EX pl pr: addr,
-        &(p # "tree" ->ₛ "key") # Int |-> k **
-        &(p # "tree" ->ₛ "value") # Int |-> v **
-        &(p # "tree" ->ₛ "left") # Ptr |-> pl **
-        &(p # "tree" ->ₛ "right") # Ptr |-> pr **
+        &(p # struct "tree" ->ₛ "key") # Int |-> k **
+        &(p # struct "tree" ->ₛ "value") # Int |-> v **
+        &(p # struct "tree" ->ₛ "left") # Ptr |-> pl **
+        &(p # struct "tree" ->ₛ "right") # Ptr |-> pr **
         store_tree pl tr_l **
         store_tree pr tr_r
   end.
@@ -315,22 +323,22 @@ Fixpoint store_ptb (p2 p2_root: addr) (pt: partial_tree): Assertion :=
       EX p_fa p2_fa p_bro ,
         “ p_fa <> NULL ” &&
         “ INT_MIN <= k <= INT_MAX ” &&
-        “ &(p_fa # "tree" ->ₛ "left") = p2 ” &&
+        “ &(p_fa # struct "tree" ->ₛ "left") = p2 ” &&
         p2_fa # Ptr |-> p_fa **
-        &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-        &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-        &(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro **
+        &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+        &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+        &(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro **
         store_tree p_bro tr **
         store_ptb p2_fa p2_root pt'
   | RH k v tr :: pt' =>
       EX p_fa p2_fa p_bro ,
         “ p_fa <> NULL ” &&
         “ INT_MIN <= k <= INT_MAX ” &&
-        “ &(p_fa # "tree" ->ₛ "right") = p2 ” &&
+        “ &(p_fa # struct "tree" ->ₛ "right") = p2 ” &&
         p2_fa # Ptr |-> p_fa **
-        &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-        &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-        &(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro **
+        &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+        &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+        &(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro **
         store_tree p_bro tr **
         store_ptb p2_fa p2_root pt'
   end.
@@ -343,20 +351,20 @@ Fixpoint store_pt (p p_root: Z) (pt: partial_tree): Assertion :=
       EX p_fa p_bro,
         “ p_fa <> NULL ” &&
         “ INT_MIN <= k <= INT_MAX ” &&
-        &(p_fa # "tree" ->ₛ "left") # Ptr |-> p **
-        &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-        &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-        &(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro **
+        &(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p **
+        &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+        &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+        &(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro **
         store_tree p_bro tr **
         store_pt p_fa p_root pt'
   | RH k v tr :: pt' =>
       EX p_fa p_bro ,
         “ p_fa <> NULL ” &&
         “ INT_MIN <= k <= INT_MAX ” &&
-        &(p_fa # "tree" ->ₛ "right") # Ptr |-> p **
-        &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-        &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-        &(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro **
+        &(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p **
+        &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+        &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+        &(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro **
         store_tree p_bro tr **
         store_pt p_fa p_root pt'
   end.
@@ -1431,11 +1439,11 @@ Theorem store_ptb_LH:
     p_fa <> NULL ->
     INT_MIN <= k <= INT_MAX ->
     p2_fa # Ptr |-> p_fa **
-    &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-    &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-    &(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro **
+    &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro **
     store_tree p_bro tr |--
-    store_ptb (&(p_fa # "tree" ->ₛ "left")) p2_fa
+    store_ptb (&(p_fa # struct "tree" ->ₛ "left")) p2_fa
       (LH k v tr :: nil).
 Proof.
   intros p2_fa p_fa p_bro k v tr Hfa Hk.
@@ -1445,9 +1453,9 @@ Proof.
   Exists p_bro.
   repeat (split_pure_spatial || split_pures).
   - cancel (p2_fa # Ptr |-> p_fa).
-    cancel (&(p_fa # "tree" ->ₛ "key") # Int |-> k).
-    cancel (&(p_fa # "tree" ->ₛ "value") # Int |-> v).
-    cancel (&(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro).
+    cancel (&(p_fa # struct "tree" ->ₛ "key") # Int |-> k).
+    cancel (&(p_fa # struct "tree" ->ₛ "value") # Int |-> v).
+    cancel (&(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro).
     cancel (store_tree p_bro tr).
   - dump_pre_spatial.
     exact Hfa.
@@ -1463,10 +1471,10 @@ Theorem store_pt_LH:
   forall p p_fa p_bro k v tr,
     p_fa <> NULL ->
     INT_MIN <= k <= INT_MAX ->
-    &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-    &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-    &(p_fa # "tree" ->ₛ "left") # Ptr |-> p **
-    &(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro **
+    &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p **
+    &(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro **
     store_tree p_bro tr |--
     store_pt p p_fa (LH k v tr :: nil).
 Proof.
@@ -1475,10 +1483,10 @@ Proof.
   Exists p_fa.
   Exists p_bro.
   repeat (split_pure_spatial || split_pures).
-  - cancel (&(p_fa # "tree" ->ₛ "left") # Ptr |-> p).
-    cancel (&(p_fa # "tree" ->ₛ "key") # Int |-> k).
-    cancel (&(p_fa # "tree" ->ₛ "value") # Int |-> v).
-    cancel (&(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro).
+  - cancel (&(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p).
+    cancel (&(p_fa # struct "tree" ->ₛ "key") # Int |-> k).
+    cancel (&(p_fa # struct "tree" ->ₛ "value") # Int |-> v).
+    cancel (&(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro).
     cancel (store_tree p_bro tr).
   - dump_pre_spatial.
     exact Hfa.
@@ -1493,11 +1501,11 @@ Theorem store_ptb_RH:
     p_fa <> NULL ->
     INT_MIN <= k <= INT_MAX ->
     p2_fa # Ptr |-> p_fa **
-    &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-    &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-    &(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro **
+    &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro **
     store_tree p_bro tr |--
-    store_ptb (&(p_fa # "tree" ->ₛ "right")) p2_fa
+    store_ptb (&(p_fa # struct "tree" ->ₛ "right")) p2_fa
       (RH k v tr :: nil).
 Proof.
   intros p2_fa p_fa p_bro k v tr Hfa Hk.
@@ -1507,9 +1515,9 @@ Proof.
   Exists p_bro.
   repeat (split_pure_spatial || split_pures).
   - cancel (p2_fa # Ptr |-> p_fa).
-    cancel (&(p_fa # "tree" ->ₛ "key") # Int |-> k).
-    cancel (&(p_fa # "tree" ->ₛ "value") # Int |-> v).
-    cancel (&(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro).
+    cancel (&(p_fa # struct "tree" ->ₛ "key") # Int |-> k).
+    cancel (&(p_fa # struct "tree" ->ₛ "value") # Int |-> v).
+    cancel (&(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro).
     cancel (store_tree p_bro tr).
   - dump_pre_spatial.
     exact Hfa.
@@ -1526,10 +1534,10 @@ Theorem store_pt_RH:
   forall p p_fa p_bro k v tr,
     p_fa <> NULL ->
     INT_MIN <= k <= INT_MAX ->
-    &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-    &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-    &(p_fa # "tree" ->ₛ "right") # Ptr |-> p **
-    &(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro **
+    &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p **
+    &(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro **
     store_tree p_bro tr |--
     store_pt p p_fa (RH k v tr :: nil).
 Proof.
@@ -1538,10 +1546,10 @@ Proof.
   Exists p_fa.
   Exists p_bro.
   repeat (split_pure_spatial || split_pures).
-  - cancel (&(p_fa # "tree" ->ₛ "right") # Ptr |-> p).
-    cancel (&(p_fa # "tree" ->ₛ "key") # Int |-> k).
-    cancel (&(p_fa # "tree" ->ₛ "value") # Int |-> v).
-    cancel (&(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro).
+  - cancel (&(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p).
+    cancel (&(p_fa # struct "tree" ->ₛ "key") # Int |-> k).
+    cancel (&(p_fa # struct "tree" ->ₛ "value") # Int |-> v).
+    cancel (&(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro).
     cancel (store_tree p_bro tr).
   - dump_pre_spatial.
     exact Hfa.
@@ -1574,9 +1582,9 @@ Proof.
       Exists p_bro.
       repeat (split_pure_spatial || split_pures).
       * cancel (p2_fa # Ptr |-> p_fa).
-        cancel (&(p_fa # "tree" ->ₛ "key") # Int |-> k).
-        cancel (&(p_fa # "tree" ->ₛ "value") # Int |-> v).
-        cancel (&(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro).
+        cancel (&(p_fa # struct "tree" ->ₛ "key") # Int |-> k).
+        cancel (&(p_fa # struct "tree" ->ₛ "value") # Int |-> v).
+        cancel (&(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro).
         cancel (store_tree p_bro t).
         apply (IHpt1 p2_fa p2_mid p2_root pt2).
       * dump_pre_spatial.
@@ -1594,9 +1602,9 @@ Proof.
       Exists p_bro.
       repeat (split_pure_spatial || split_pures).
       * cancel (p2_fa # Ptr |-> p_fa).
-        cancel (&(p_fa # "tree" ->ₛ "key") # Int |-> k).
-        cancel (&(p_fa # "tree" ->ₛ "value") # Int |-> v).
-        cancel (&(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro).
+        cancel (&(p_fa # struct "tree" ->ₛ "key") # Int |-> k).
+        cancel (&(p_fa # struct "tree" ->ₛ "value") # Int |-> v).
+        cancel (&(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro).
         cancel (store_tree p_bro t).
         apply (IHpt1 p2_fa p2_mid p2_root pt2).
       * dump_pre_spatial.
@@ -1627,10 +1635,10 @@ Proof.
       Exists p_fa.
       Exists p_bro.
       repeat (split_pure_spatial || split_pures).
-      * cancel (&(p_fa # "tree" ->ₛ "left") # Ptr |-> p2).
-        cancel (&(p_fa # "tree" ->ₛ "key") # Int |-> k).
-        cancel (&(p_fa # "tree" ->ₛ "value") # Int |-> v).
-        cancel (&(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro).
+      * cancel (&(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p2).
+        cancel (&(p_fa # struct "tree" ->ₛ "key") # Int |-> k).
+        cancel (&(p_fa # struct "tree" ->ₛ "value") # Int |-> v).
+        cancel (&(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro).
         cancel (store_tree p_bro t).
         apply (IHpt1 p_fa p2_mid p2_root pt2).
       * dump_pre_spatial.
@@ -1643,10 +1651,10 @@ Proof.
       Exists p_fa.
       Exists p_bro.
       repeat (split_pure_spatial || split_pures).
-      * cancel (&(p_fa # "tree" ->ₛ "right") # Ptr |-> p2).
-        cancel (&(p_fa # "tree" ->ₛ "key") # Int |-> k).
-        cancel (&(p_fa # "tree" ->ₛ "value") # Int |-> v).
-        cancel (&(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro).
+      * cancel (&(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p2).
+        cancel (&(p_fa # struct "tree" ->ₛ "key") # Int |-> k).
+        cancel (&(p_fa # struct "tree" ->ₛ "value") # Int |-> v).
+        cancel (&(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro).
         cancel (store_tree p_bro t).
         apply (IHpt1 p_fa p2_mid p2_root pt2).
       * dump_pre_spatial.
@@ -1684,10 +1692,10 @@ Theorem store_tree_not_zero:
       “ INT_MIN <= k <= INT_MAX ” &&
       “ p <> NULL ” &&
       “ INT_MIN <= k <= INT_MAX ” &&
-      &(p # "tree" ->ₛ "key") # Int |-> k **
-      &(p # "tree" ->ₛ "value") # Int |-> v **
-      &(p # "tree" ->ₛ "left") # Ptr |-> pl **
-      &(p # "tree" ->ₛ "right") # Ptr |-> pr **
+      &(p # struct "tree" ->ₛ "key") # Int |-> k **
+      &(p # struct "tree" ->ₛ "value") # Int |-> v **
+      &(p # struct "tree" ->ₛ "left") # Ptr |-> pl **
+      &(p # struct "tree" ->ₛ "right") # Ptr |-> pr **
       store_tree pl l0 **
       store_tree pr r0.
 Proof.
@@ -1706,10 +1714,10 @@ Proof.
     Exists pl.
     Exists pr.
     repeat (split_pure_spatial || split_pures).
-    + cancel (&(p # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(p # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(p # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(p # "tree" ->ₛ "right") # Ptr |-> pr).
+    + cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+      cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+      cancel (&(p # struct "tree" ->ₛ "left") # Ptr |-> pl).
+      cancel (&(p # struct "tree" ->ₛ "right") # Ptr |-> pr).
       cancel (store_tree pl tr1).
       cancel (store_tree pr tr2).
     + dump_pre_spatial.
@@ -1726,10 +1734,10 @@ Theorem store_tree_size_1:
   forall p k v,
     p <> 0 ->
     INT_MIN <= k <= INT_MAX ->
-    &(p # "tree" ->ₛ "key") # Int |-> k **
-    &(p # "tree" ->ₛ "value") # Int |-> v **
-    &(p # "tree" ->ₛ "left") # Ptr |-> 0 **
-    &(p # "tree" ->ₛ "right") # Ptr |-> 0
+    &(p # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p # struct "tree" ->ₛ "left") # Ptr |-> 0 **
+    &(p # struct "tree" ->ₛ "right") # Ptr |-> 0
     |-- store_tree p (make_tree empty k v empty).
 Proof.
   intros p k v Hp Hk.
@@ -1737,10 +1745,10 @@ Proof.
   Exists 0.
   Exists 0.
   repeat (split_pure_spatial || split_pures).
-  - cancel (&(p # "tree" ->ₛ "key") # Int |-> k).
-    cancel (&(p # "tree" ->ₛ "value") # Int |-> v).
-    cancel (&(p # "tree" ->ₛ "left") # Ptr |-> 0).
-    cancel (&(p # "tree" ->ₛ "right") # Ptr |-> 0).
+  - cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+    cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+    cancel (&(p # struct "tree" ->ₛ "left") # Ptr |-> 0).
+    cancel (&(p # struct "tree" ->ₛ "right") # Ptr |-> 0).
   - dump_pre_spatial.
     exact Hp.
   - dump_pre_spatial.
@@ -1755,10 +1763,10 @@ Theorem store_tree_make_tree:
   forall p k v pl pr l0 r0,
     p <> 0 ->
     INT_MIN <= k <= INT_MAX ->
-    &(p # "tree" ->ₛ "key") # Int |-> k **
-    &(p # "tree" ->ₛ "value") # Int |-> v **
-    &(p # "tree" ->ₛ "left") # Ptr |-> pl **
-    &(p # "tree" ->ₛ "right") # Ptr |-> pr **
+    &(p # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p # struct "tree" ->ₛ "left") # Ptr |-> pl **
+    &(p # struct "tree" ->ₛ "right") # Ptr |-> pr **
     store_tree pl l0 **
     store_tree pr r0
     |-- store_tree p (make_tree l0 k v r0).
@@ -1768,10 +1776,10 @@ Proof.
   Exists pl.
   Exists pr.
   repeat (split_pure_spatial || split_pures).
-  - cancel (&(p # "tree" ->ₛ "key") # Int |-> k).
-    cancel (&(p # "tree" ->ₛ "value") # Int |-> v).
-    cancel (&(p # "tree" ->ₛ "left") # Ptr |-> pl).
-    cancel (&(p # "tree" ->ₛ "right") # Ptr |-> pr).
+  - cancel (&(p # struct "tree" ->ₛ "key") # Int |-> k).
+    cancel (&(p # struct "tree" ->ₛ "value") # Int |-> v).
+    cancel (&(p # struct "tree" ->ₛ "left") # Ptr |-> pl).
+    cancel (&(p # struct "tree" ->ₛ "right") # Ptr |-> pr).
     cancel (store_tree pl l0).
     cancel (store_tree pr r0).
   - dump_pre_spatial.
@@ -1798,7 +1806,7 @@ Proof.
     Exists p.
     cancel.
   - destruct a.
-    + simpl.
+    + cbn [store_ptb combine_tree].
       Intros p_fa.
       Intros p2_fa.
       Intros p_bro.
@@ -1812,7 +1820,7 @@ Proof.
         Intros p_root.
         Exists p_root.
         cancel.
-    + simpl.
+    + cbn [store_ptb combine_tree].
       Intros p_fa.
       Intros p2_fa.
       Intros p_bro.
@@ -1862,7 +1870,7 @@ Proof.
     subst p1.
     cancel.
   - destruct a.
-    + simpl.
+    + cbn [store_pt combine_tree].
       Intros p_fa.
       Intros p_bro.
       sep_apply_l_atomic (store_tree_make_tree p_fa k v p2 p_bro tr t).
@@ -1871,7 +1879,7 @@ Proof.
       * dump_pre_spatial.
         exact H0.
       * apply (IHpt p1 p_fa (make_tree tr k v t)).
-    + simpl.
+    + cbn [store_pt combine_tree].
       Intros p_fa.
       Intros p_bro.
       sep_apply_l_atomic (store_tree_make_tree p_fa k v p_bro p2 t tr).

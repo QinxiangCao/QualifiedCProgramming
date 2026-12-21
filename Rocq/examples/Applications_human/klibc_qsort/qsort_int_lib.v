@@ -52,15 +52,14 @@ Qed.
 Local Lemma int_array_cells base values :
   int_array_aligned base (Zlength values) ->
   forall i,
-  store_array_rec StoreIntAsElement.storeA base (Z.of_nat i)
+  IntArray.seg base (Z.of_nat i)
     (Z.of_nat i + Zlength values) values --||--
-  store_array_rec
-    (fun p k => qsort_element_at (qsort_pure_repr int_repr) (p + k * 4) 4)
-    base (Z.of_nat i) (Z.of_nat i + Zlength values) values.
+  indexed_seg (fun k => qsort_element_at (qsort_pure_repr int_repr) (base + k * 4) 4)
+    (Z.of_nat i) (Z.of_nat i + Zlength values) values.
 Proof.
   induction values as [|v rest IH]; intros Halign i.
   - reflexivity.
-  - cbn [store_array_rec].
+  - rewrite IntArray.seg_unfold, indexed_seg_unfold.
     replace (Z.of_nat i + Zlength (v :: rest)) with
       (Z.of_nat (S i) + Zlength rest) by (rewrite Zlength_cons; lia).
     replace (Z.of_nat i + 1) with (Z.of_nat (S i)) by lia.
@@ -68,21 +67,19 @@ Proof.
     { apply Halign. rewrite Zlength_cons. pose proof (Zlength_nonneg rest). lia. }
     pose proof (int_aligned_offset base (Z.of_nat i) Hbase) as Hslot.
     rewrite IH by (intro; exact Hbase).
-    unfold StoreIntAsElement.storeA.
-    change (sizeof(INT)) with 4.
-    rewrite int_element.
-    split; apply derivable1_sepcon_mono; try reflexivity; entailer!.
+    rewrite (int_element (base + Z.of_nat i * 4) v).
+    split; Intros; [cancel | split_pure_spatial; [cancel | dump_pre_spatial; assumption]].
 Qed.
 
 Lemma int_array_base_aligned base count values :
   IntArray.full base count values |-- “ int_array_aligned base count ”.
 Proof.
   prop_apply (IntArray.full_Zlength base count values). Intros. subst count.
-  unfold IntArray.full, store_array, int_array_aligned.
+  unfold int_array_aligned.
   destruct values as [|v rest].
-  - rewrite Zlength_nil. entailer!.
-  - cbn [store_array_rec StoreIntAsElement.storeA].
-    rewrite Z.mul_0_l, Z.add_0_r, int_element. entailer!.
+  - rewrite Zlength_nil. dump_pre_spatial. lia.
+  - rewrite IntArray.full_unfold, (int_element base v). Intros.
+    dump_pre_spatial. auto.
 Qed.
 
 Lemma int_array_bytes base count values :
@@ -96,7 +93,7 @@ Proof.
   transitivity (EX rows : list (list Z),
     UCharArray2.full base (Zlength values) 4 rows **
     qsort_reprs (qsort_pure_repr int_repr) values rows).
-  - rewrite qsort_reprs_array. unfold IntArray.full, store_array.
+  - rewrite qsort_reprs_array.
     exact (int_array_cells base values Halign 0).
   - split; Intros rows; Exists rows; rewrite qsort_reprs_pure; entailer!.
 Qed.

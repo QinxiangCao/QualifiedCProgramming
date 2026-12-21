@@ -1,4 +1,4 @@
-/*@ Extern Coq (IntArray3::full : Z -> Z -> Z -> Z -> list (list (list Z)) -> Assertion)
+/*@ Extern (IntArray3::full : Z -> Z -> Z -> Z -> list (list (list Z)) -> Assertion)
                (IntArray3::missing_i : Z -> Z -> Z -> Z -> Z -> Z -> list (list (list Z)) -> Assertion)
                (IntArray2::full : Z -> Z -> Z -> list (list Z) -> Assertion)
                (IntArray2::missing_i : Z -> Z -> Z -> Z -> Z -> list (list Z) -> Assertion)

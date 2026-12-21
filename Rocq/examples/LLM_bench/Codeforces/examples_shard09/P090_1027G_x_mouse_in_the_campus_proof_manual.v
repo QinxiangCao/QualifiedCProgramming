@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_c_program.
+#[local] Existing Instance P090_1027G_x_mouse_in_the_campus_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P090_1027G_x_mouse_in_the_campus_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P090_1027G_x_mouse_in_the_campus_proof_auto.

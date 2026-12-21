@@ -31,9 +31,9 @@ lemma proof_of_enqueue_return_wit_2_split_goal_spatial: "vc.enqueue_return_wit_2
   subgoal premises h for l q x l0 tv t hd tn tp p
   proof -
     let ?sep = "DerivedNamesSig.sepcon FunAssertion.SL.join"
-    let ?D = "\<lambda>a v. rules.store_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const a (FET_alias ''list'')) ''data''))) v"
-    let ?N = "\<lambda>a v. rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const a (FET_alias ''list'')) ''next''))) v"
-    let ?V = "\<lambda>a v. rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const a (FET_alias ''list'')) ''prev''))) v"
+    let ?D = "\<lambda>a v. rules.store_int (dll_queue_list_data a) v"
+    let ?N = "\<lambda>a v. rules.store_ptr (dll_queue_list_next a) v"
+    let ?V = "\<lambda>a v. rules.store_ptr (dll_queue_list_prev a) v"
     let ?S = "dll_queue_lib.QCP32BE_Operations.dllseg"
     have T: "?sep (?sep (?D t tv) (?N t p)) (?V t tp) \<subseteq> ?S t p tp t [tv]"
       using dll_queue_lib.QCP32BE_Operations.dllseg_len1[where x=t and a=tv and nx=p and px=tp] h(6)
@@ -58,8 +58,8 @@ lemma proof_of_enqueue_return_wit_2_split_goal_spatial: "vc.enqueue_return_wit_2
       apply (intro allI impI)
       subgoal premises m for heap
       proof -
-        have F: "heap \<in> ?sep (?sep (rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const q (FET_alias ''queue'')) ''head''))) hd) (rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const q (FET_alias ''queue'')) ''tail''))) p)) (?S hd 0 0 p ((l0 @ [tv]) @ [x]))"
-          using m sll_lib.QCP32BE_Operations.sep_subset[OF A, where A="?sep (rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const q (FET_alias ''queue'')) ''head''))) hd) (rules.store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const q (FET_alias ''queue'')) ''tail''))) p)"]
+        have F: "heap \<in> ?sep (?sep (rules.store_ptr (dll_queue_queue_head q) hd) (rules.store_ptr (dll_queue_queue_tail q) p)) (?S hd 0 0 p ((l0 @ [tv]) @ [x]))"
+          using m sll_lib.QCP32BE_Operations.sep_subset[OF A, where A="?sep (rules.store_ptr (dll_queue_queue_head q) hd) (rules.store_ptr (dll_queue_queue_tail q) p)"]
           by (simp only: sll_lib.QCP32BE_Operations.sep_assoc sll_lib.QCP32BE_Operations.sep_comm sep_left_comm__queue_resources; blast)
         show ?thesis
           unfolding dll_queue_lib.QCP32BE_Operations.store_queue_def DerivedNamesSig.exp_def
@@ -131,10 +131,10 @@ lemma proof_of_enqueue_entail_wit_2 [dll_queue_goal_vc_proofs]: "vc.enqueue_enta
   done
 
 lemma proof_of_enqueue_return_wit_1 [dll_queue_goal_vc_proofs]: "vc.enqueue_return_wit_1"
-  by (rule disjI2; rule proof_of_enqueue_return_wit_1_split_goal_spatial)
+  using proof_of_enqueue_return_wit_1_split_goal_spatial by blast
 
 lemma proof_of_enqueue_return_wit_2 [dll_queue_goal_vc_proofs]: "vc.enqueue_return_wit_2"
-  by (rule disjI2; rule proof_of_enqueue_return_wit_2_split_goal_spatial)
+  by (rule disjI2, rule proof_of_enqueue_return_wit_2_split_goal_spatial)
 
 lemma proof_of_dequeue_entail_wit_1 [dll_queue_goal_vc_proofs]: "vc.dequeue_entail_wit_1"
   apply (rule disjI1)
@@ -161,10 +161,10 @@ lemma proof_of_dequeue_entail_wit_2 [dll_queue_goal_vc_proofs]: "vc.dequeue_enta
   done
 
 lemma proof_of_dequeue_return_wit_1 [dll_queue_goal_vc_proofs]: "vc.dequeue_return_wit_1"
-  by (rule disjI2; rule proof_of_dequeue_return_wit_1_split_goal_spatial)
+  using proof_of_dequeue_return_wit_1_split_goal_spatial by blast
 
 lemma proof_of_dequeue_return_wit_2 [dll_queue_goal_vc_proofs]: "vc.dequeue_return_wit_2"
-  by (rule disjI2; rule proof_of_dequeue_return_wit_2_split_goal_spatial)
+  by (rule disjI2, rule proof_of_dequeue_return_wit_2_split_goal_spatial)
 
 end
 

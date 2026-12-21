@@ -5,6 +5,7 @@ From Corelib Require Import Nat.
 From Stdlib Require Import Permutation String.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.EE.Applications_human.fme Require Export fme_c_program.
 Local Open Scope Z_scope.
 Import ListNotations.
 Local Open Scope list.
@@ -14,6 +15,7 @@ Local Open Scope string.
 Import naive_C_Rules.
 From SimpleC.EE.Applications_human.fme Require Import algorithm.
 Local Open Scope sac.
+#[local] Existing Instance fme_c_program.ProgramCEnv.
 
 Notation "'Zto_nat'" := (Z.to_nat).
 
@@ -55,9 +57,9 @@ Fixpoint InequList (x: addr) (coef_len: Z) (lp: LP): Assertion :=
     | a::lp' => “ x <> NULL ” &&
                 EX c y: addr, 
                   “ c <> NULL ” &&
-                  &(x # "InequList" ->ₛ "coef") # Ptr |-> c **
+                  &(x # struct "InequList" ->ₛ "coef") # Ptr |-> c **
                   coef_array c coef_len a ** 
-                  &(x # "InequList" ->ₛ "next") # Ptr |-> y **
+                  &(x # struct "InequList" ->ₛ "next") # Ptr |-> y **
                   InequList y coef_len lp'
   end.
 
@@ -67,9 +69,9 @@ Fixpoint InequList_seg (x y: addr) (coef_len: Z) (lp: LP): Assertion :=
     | a::lp' => “ x <> NULL ” &&
                 EX c z: addr,
                   “ c <> NULL ” &&
-                  &(x # "InequList" ->ₛ "coef") # Ptr |-> c **
+                  &(x # struct "InequList" ->ₛ "coef") # Ptr |-> c **
                   coef_array c coef_len a **
-                  &(x # "InequList" ->ₛ "next") # Ptr |-> z **
+                  &(x # struct "InequList" ->ₛ "next") # Ptr |-> z **
                   InequList_seg z y coef_len lp'
   end.
 
@@ -107,9 +109,9 @@ Fixpoint construct_new_constraints (lp1 lp2: LP): LP :=
 
 Definition BoundPair (x: addr) (coef_len: Z) (bp: BP): Assertion :=
   EX u l r,
-    &(x # "InequList" ->ₛ "upper") # Ptr |-> u **
-    &(x # "InequList" ->ₛ "lower") # Ptr |-> l **
-    &(x # "InequList" ->ₛ "remain") # Ptr |-> r **
+    &(x # struct "BoundPair" ->ₛ "upper") # Ptr |-> u **
+    &(x # struct "BoundPair" ->ₛ "lower") # Ptr |-> l **
+    &(x # struct "BoundPair" ->ₛ "remain") # Ptr |-> r **
     InequList u coef_len bp.(upper) **
     InequList l coef_len bp.(lower) **
     InequList r coef_len bp.(remain).

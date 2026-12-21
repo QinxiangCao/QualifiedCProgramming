@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.sliding_window_maximum Require Import sliding_window_maximum_c_program.
+#[local] Existing Instance sliding_window_maximum_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.sliding_window_maximum Require Import sliding_window_maximum_goal.
 Require Import AUXLib.MonotonicList.
 Import naive_C_Rules.

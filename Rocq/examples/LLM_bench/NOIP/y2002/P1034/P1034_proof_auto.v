@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2002.P1034 Require Import P1034_c_program.
 From SimpleC.EE.LLM_bench.NOIP.y2002.P1034 Require Import P1034_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.NOIP.y2002.P1034 Require Import P1034_c_program_spec.
+Import P1034_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.NOIP.y2002.P1034.P1034_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_p1034_bound_safety_wit_1 : p1034_bound_safety_wit_1.
 Proof. Admitted.

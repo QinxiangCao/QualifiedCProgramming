@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.string.search_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic SimpleC.stdlib.string_lib
@@ -24,9 +26,13 @@ theorem proof_of_memchr_entail_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.s
   exact ⟨fun k hk => by omega, hs.2⟩
 
 theorem proof_of_memchr_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.search_goal.memchr_entail_wit_2 := by
-  intro bytes s c n i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 state hs
-  exact ⟨PreH3, PreH4, PreH5, PreH6, PreH7, PreH8, (by change 0 ≤ i + 1; omega), (by change i + 1 ≤ n; omega),
-    prefix_neq_extend bytes c i PreH11 PreH1, hs⟩
+  LLM_pre_process (omega)
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first
+      | assumption
+      | omega
+      | exact prefix_neq_extend bytes c i (by assumption) (by assumption)
 
 theorem proof_of_memchr_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.search_goal.memchr_return_wit_1 := by
   right
@@ -40,7 +46,7 @@ theorem proof_of_memchr_return_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.s
   right
   intro bytes s c n i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 state hs
   refine ⟨Or.inl ⟨i, ⟨by omega, by omega⟩, by assumption, by assumption, ?_⟩, hs.2⟩
-  simp only [CNotationSig.sizeof_char, Int.mul_one]
+  simp only [sizeof_char, Int.mul_one]
 
 theorem proof_of_strchr_entail_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.search_goal.strchr_entail_wit_1 := by
   right
@@ -78,7 +84,7 @@ theorem proof_of_strchr_return_wit_2 : SimpleC.EE.LLM_bench.Engineering.string.s
     first | exact hp | simpa only [show c = 0 by assumption] using hp
   · apply Or.inl
     refine ⟨by first | assumption | rfl, ?_⟩
-    simp only [CNotationSig.sizeof_char, Int.mul_one]
+    simp only [sizeof_char, Int.mul_one]
     omega
 
 theorem proof_of_strchr_return_wit_3 : SimpleC.EE.LLM_bench.Engineering.string.search_goal.strchr_return_wit_3 := by
@@ -88,6 +94,10 @@ theorem proof_of_strchr_return_wit_3 : SimpleC.EE.LLM_bench.Engineering.string.s
   have he : Znth i (c_string str) 0 = c := by assumption
   rw [c_string_Znth_inside str i 0 ⟨by assumption, hi⟩] at he
   refine ⟨Or.inl ⟨i, ⟨by assumption, hi⟩, he, by assumption, ?_⟩, hs.2⟩
-  simp only [CNotationSig.sizeof_char, Int.mul_one]
+  simp only [sizeof_char, Int.mul_one]
+
+theorem proof_of_strchr_safety_wit_6 : SimpleC.EE.LLM_bench.Engineering.string.search_goal.strchr_safety_wit_6 := by
+  intro str s c i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  split_pures <;> dump_pre_spatial <;> decide
 
 end SimpleC.EE.LLM_bench.Engineering.string.search_proof_manual

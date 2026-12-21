@@ -5,41 +5,24 @@ set_option linter.style.nameCheck false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 2000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_manual_spatial
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-
-private theorem shape_rec (storeA : Int → Int → Int → SacContext.rules.expr)
-    (k : Nat) (x lo hi : Int) :
-    store_undef_array_rec SacContext.rules (fun x lo => EX a : Int, storeA x lo a) x lo hi k |--
-      EX l : List Int, store_array_rec SacContext.rules storeA x lo hi l := by
-  induction k generalizing lo with
-  | zero =>
-    simp only [store_undef_array_rec]
-    Intros_p he
-    Exists ([] : List Int)
-    simp only [store_array_rec]
-    split_pure_spatial
-    · cancel
-    · split_pures <;> dump_pre_spatial
-      all_goals solve | assumption | rfl | trivial
-  | succ k ih =>
-    simp only [store_undef_array_rec]
-    Intros a
-    sep_apply (ih (lo+1))
-    Intros l
-    Exists (a::l)
-    simp only [store_array_rec]
-    cancel
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
 
 private theorem shape_full (x n : Int) :
     intArray.full_shape x n |-- EX l : List Int, intArray.full x n l := by
-  apply shape_rec
+  sep_apply (intArray.full_shape_to_full x n)
+  Intros values
+  Exists values
+  cancel
 
 private theorem undef_singleton (p : Int) :
     intArray.undef_full p 1 |-- (p # Int |->_) := by
@@ -109,20 +92,22 @@ theorem proof_of_solver_which_implies_wit_1 : solver_which_implies_wit_1 := by
     (undef_singleton bi_pre) (undef_singleton bj_pre)
 
 theorem proof_of_solver_which_implies_wit_2 : solver_which_implies_wit_2 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold solver_which_implies_wit_2
   right
   Exists ([none] : List (Option Int)) ([none] : List (Option Int))
   split_pure_spatial
-  · rel_rw [intArray.mixed_full_unfold (&("ci")) 1 [] none,
-      intArray.mixed_full_unfold (&("cj")) 1 [] none,
-      intArray.mixed_seg_empty (&("ci")) 1,intArray.mixed_seg_empty (&("cj")) 1]
-    simp only [SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.mixedstoreA]
-    entailer!
-    all_goals try simp only [Int.zero_mul,Int.add_zero] at *
-    all_goals first | assumption | exact naive_C_Rules.toContext.derivable1_refl _
+  · have singleton (p : Int) : (p # Int |->_) |-- intArray.mixed_full p 1 [none] := by
+      have hs := intArray.mixed_seg_single p 0 none
+      change ((p + 0 * 4) # Int |->_) |-- intArray.mixed_full p 1 [none] at hs
+      simpa only [Int.zero_mul, Int.add_zero] using hs
+    sep_apply_right (singleton (&("ci")))
+    sep_apply_right (singleton (&("cj")))
+    LLM_pre_process (assumption)
   · split_pures <;> dump_pre_spatial <;> rfl
 
 theorem proof_of_solver_which_implies_wit_3_split_goal_spatial : solver_which_implies_wit_3_split_goal_spatial := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro bi_pre bj_pre ci_values cj_values old_is old_js PreH1 PreH2 PreH3 PreH4
   sep_apply (singleton_to_cell (&("ci")) ci_values PreH1)
   sep_apply (singleton_to_cell (&("cj")) cj_values PreH2)
@@ -137,6 +122,7 @@ theorem proof_of_solver_which_implies_wit_3 : solver_which_implies_wit_3 := by
   exact proof_of_solver_which_implies_wit_3_split_goal_spatial bi_pre bj_pre ci_values cj_values old_is old_js PreH1 PreH2 PreH3 PreH4
 
 theorem proof_of_solver_which_implies_wit_4 : solver_which_implies_wit_4 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold solver_which_implies_wit_4
   left
   intro ci_values cj_values
@@ -147,6 +133,7 @@ theorem proof_of_solver_which_implies_wit_4 : solver_which_implies_wit_4 := by
   cancel
 
 theorem proof_of_solver_which_implies_wit_5 : solver_which_implies_wit_5 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold solver_which_implies_wit_5
   right
   intro bi_pre bj_pre bi_values bj_values
@@ -187,6 +174,12 @@ theorem proof_of_feasible_entail_wit_5_2_split_goal_spatial : feasible_entail_wi
   intro rows old_bi old_bj a_pre n_pre m_pre x_pre reps_2 full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
   exact matrix_cell_restore a_pre n_pre m_pre i j rows __default__List_Z PreH12 ⟨PreH19,PreH20⟩ ⟨PreH21,PreH4⟩
 
+theorem proof_of_feasible_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.feasible_safety_wit_14 := by
+  intro rows old_bi old_bj a n m x rep bi bj reps full_2 i j mask __default h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 h13 h14 h15 h16 h17 h18 h19 h20 h21 h22 h23 h24 h25 h26 h27
+  have hlo : 0 ≤ i * m := mul_nonneg h16 (by omega)
+  have hhi : i * m ≤ 300000 * 8 := mul_le_mul (by omega) h6 (by omega) (by decide)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_manual_spatial
 
 /- Recursively audit all ten source Qed and the public singleton helper. -/
@@ -204,11 +197,7 @@ run_cmd do
     ``SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_manual_spatial.proof_of_feasible_entail_wit_5_2_split_goal_spatial,
     ``SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_manual_spatial.cell_to_singleton
   ]
-  /- The five CNotation constants are existing address/type-size interpretation parameters. -/
-  let allowed := #[``propext, ``Classical.choice, ``Quot.sound,
-    ``SimpleC.SL.CNotation.eval_addr_expr, ``SimpleC.SL.CNotation.sizeof_struct_type,
-    ``SimpleC.SL.CNotation.sizeof_union_type, ``SimpleC.SL.CNotation.sizeof_enum_type,
-    ``SimpleC.SL.CNotation.sizeof_alias_type]
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
   let mut allAxioms : Array Lean.Name := #[]
   for decl in proved do
     let axioms ← Lean.collectAxioms decl

@@ -8,7 +8,7 @@
 typedef unsigned long size_t;
 
 /* QCP_INSERT_BEGIN:P054_1776F_train_splitting.support */
-/*@ Extern Coq
+/*@ Extern
       (pair : {A} {B} -> A -> B -> A * B)
       (Pre : Z -> list (Z * Z) -> Prop)
       (fst : {A} {B} -> A * B -> A)

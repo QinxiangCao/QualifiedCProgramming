@@ -8,13 +8,13 @@
 typedef unsigned long size_t;
 
 /* QCP_INSERT_BEGIN:P032_1367C_social_distance.support */
-/*@ Extern Coq
+/*@ Extern
       (CharArray::full : Z -> Z -> list Z -> Assertion)
       (Pre : Z -> list Z -> Prop)
       (Spec : Z -> list Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P032_1367C_social_distance_lib */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (IntArray::seg : Z -> Z -> Z -> list Z -> Assertion)
       (IntArray::undef_full : Z -> Z -> Assertion)

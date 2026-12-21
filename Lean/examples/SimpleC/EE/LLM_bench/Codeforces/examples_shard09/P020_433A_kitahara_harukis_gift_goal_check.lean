@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_ha
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_goal.VC_Correct (programVariables := programVariables) where
   proof_of_solver_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_safety_wit_1
   proof_of_solver_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_safety_wit_2
   proof_of_solver_safety_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_safety_wit_3
@@ -33,8 +35,8 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_
   proof_of_solver_safety_wit_25 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_safety_wit_25
   proof_of_solver_safety_wit_26 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_safety_wit_26
   proof_of_solver_safety_wit_27 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_safety_wit_27
-  proof_of_solver_entail_wit_7 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_manual.proof_of_solver_entail_wit_7
-  proof_of_solver_entail_wit_11 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_manual.proof_of_solver_entail_wit_11
+  proof_of_solver_entail_wit_7 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_entail_wit_7
+  proof_of_solver_entail_wit_11 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_entail_wit_11
   proof_of_solver_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_partial_solve_wit_1
   proof_of_solver_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_partial_solve_wit_2
   proof_of_solver_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P020_433A_kitahara_harukis_gift_proof_auto.proof_of_solver_partial_solve_wit_3

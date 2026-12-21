@@ -131,21 +131,21 @@ if [ "$LSP" -eq 1 ]; then BIN="lsp"; else BIN="symexec"; fi
 case "$UNAME_S" in
   Darwin)
     case "$UNAME_M" in
-      arm64|aarch64) DRIVER="$MAIN_ROOT/mac-arm64-binary/$BIN" ;;
-      x86_64|amd64)  DRIVER="$MAIN_ROOT/mac-x86-64-binary/$BIN" ;;
+      arm64|aarch64) DRIVER="$MAIN_ROOT/bin/macos-arm64/$BIN" ;;
+      x86_64|amd64)  DRIVER="$MAIN_ROOT/bin/macos-x86_64/$BIN" ;;
       *) die "unsupported macOS architecture for symexec: $UNAME_M" ;;
     esac ;;
   Linux)
     case "$UNAME_M" in
-      x86_64|amd64) DRIVER="$MAIN_ROOT/linux-binary/$BIN" ;;
+      x86_64|amd64) DRIVER="$MAIN_ROOT/bin/linux/$BIN" ;;
       *) die "unsupported Linux architecture for bundled symexec: $UNAME_M" ;;
     esac ;;
-  MINGW*|MSYS*|CYGWIN*) DRIVER="$MAIN_ROOT/win-binary/$BIN.exe" ;;
+  MINGW*|MSYS*|CYGWIN*) DRIVER="$MAIN_ROOT/bin/windows/$BIN.exe" ;;
   *) die "unsupported platform for symexec: $UNAME_S/$UNAME_M" ;;
 esac
 
-[ -f "$DRIVER" ]  || die "canonical symexec driver not found: $DRIVER"
-[ -x "$DRIVER" ]  || die "canonical symexec driver is not executable: $DRIVER (see scripts/fix-binary-exec-bit.sh)"
+[ -f "$DRIVER" ]  || die "driver not found: $DRIVER (see Install QCP Binaries in README.md)"
+[ -x "$DRIVER" ]  || die "driver is not executable: $DRIVER (check its execute permission)"
 
 # ---- canonical include / SLP / extra flags --------------------------------
 # Derived by the controller's own resolver, which walks the target's include

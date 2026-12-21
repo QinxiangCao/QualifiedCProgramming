@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -26,11 +27,13 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_propagate_safety_wit_248_scan_same : solver_propagate_safety_wit_248_scan_same.
+(* Retired VC; the current solver_propagate_safety_wit_212_scan_move is in the generated auto proof.
+Lemma proof_of_solver_propagate_safety_wit_212_scan_same : solver_propagate_safety_wit_212_scan_same.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  subst retval. pose proof (lit_sign_c_range candidate). rewrite signed_last_nbits_8_lit_sign. msat_manual_entailer_with ltac:(int_auto || lia).
 Qed.
+*)
 
 
 Lemma proof_of_solver_propagate_which_implies_wit_10 : solver_propagate_which_implies_wit_10.
@@ -58,7 +61,7 @@ Proof.
     (sublist (jj + 1) ii candidate_post_memory)).
   Intros_p Hlo. Intros_p Hmid.
   rewrite <- H_Znth.
-  unfold StorePtrAsElement.storeA.
+
   sep_apply_l_atomic (PtrArray.seg_single begin jj
     (Znth ii candidate_post_memory 0)).
   sep_apply_l_atomic (PtrArray.seg_merge_to_seg begin 0 jj (jj + 1)
@@ -401,6 +404,7 @@ Proof.
   Exists act opos tgs.
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
   cancel.
+  rewrite !msat_dot_field_addr_arrow.
   csimpl.
   cancel.
 Qed.
@@ -430,7 +434,7 @@ bind_fact ( i = begin + copy_src * sizeof ( PTR ) ) as H_i.
   destruct (Z.eq_dec copy_dst copy_src) as [Heq | Hneq].
   - subst copy_dst.
     Left; intros.
-    unfold StorePtrAsElement.storeA.
+
     sep_apply_l_atomic (PtrArray.full_split_to_missing_i begin copy_src
       (Zlength source_words) copy_memory 0).
     + dump_pre_spatial. lia.
@@ -477,8 +481,7 @@ bind_fact ( i = begin + copy_src * sizeof ( PTR ) ) as H_i.
                 with (Zlength source_words) by lia.
               rewrite (sublist_single 0 copy_src copy_memory) by lia.
               rewrite (sublist_single 0 copy_dst copy_memory) by lia.
-              unfold PtrArray.seg at 1 4.
-              simpl.
+              rewrite !PtrArray.seg_unfold, !PtrArray.seg_empty.
               (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
               rewrite H_i, H_j.
               cancel.
@@ -492,7 +495,7 @@ Proof.
   subst jj.
   rewrite <- PreH4.
   unfold propagation_ptr_segment.
-  unfold StorePtrAsElement.storeA.
+
   prop_apply_p (PtrArray.seg_valid begin 0 ii
     (sublist 0 ii candidate_post_memory)).
   Intros_p Hlo.
@@ -583,7 +586,7 @@ Proof.
     cancel (Vecp.rep_ptr (Vecp.slot wlists_entry p) begin copy_memory).
     cancel (clause_db_rep (ms_prob Mroute)).
     cancel (clause_db_rep (ms_learnt Mroute)).
-    cancel (&( s # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core Mroute)).
+    cancel (&( s # struct "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core Mroute)).
     cancel.
   - split_pures; dump_pre_spatial;
       solve [assumption | reflexivity | tauto | (rewrite app_nil_r; reflexivity) | lia].
@@ -763,11 +766,16 @@ Qed.
 
 
 
+Section BinaryKeep2.
+(* Keep the nested stats address intact for msat_dot_field_addr_arrow. *)
+Local Arguments eval_addr_expr : simpl never.
+
 Lemma proof_of_solver_propagate_entail_wit_19_2_binary_keep : solver_propagate_entail_wit_19_2_binary_keep.
 Proof.
   LLM_pre_process ltac:(lia || int_auto). unfold stats_propagations, stats_inspects in *.
   msat_propagate_binary_keep.
 Qed.
+End BinaryKeep2.
 
 
 

@@ -3,14 +3,16 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P047_1582D_vupsen_pupsen_and_0_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
 
 private theorem first_three (values : List Int) (h : 3 ≤ Zlength values) :
     sublist 0 3 values=[Znth 0 values 0,Znth 1 values 0,Znth 2 values 0] := by
@@ -424,7 +426,7 @@ theorem proof_of_solver_entail_wit_5_1_split_goal_spatial : solver_entail_wit_5_
   intro values n_pre b_pre written_2 start i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   sep_apply (int64Array.undef_seg_split_to_undef_seg b_pre i (i+2) n_pre (by omega))
   sep_apply (int64Array.undef_seg_to_undef_full b_pre i (i+2))
-  simp only [show i+2-i=2 by omega,show int64Array.elementStore.sizeA=sizeof(INT64) from rfl]
+  simp only [show i+2-i=2 by omega,show int64Array.sizeA=sizeof(INT64) from rfl]
   cancel <;> try exact fun _ h => h
 
 theorem proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1 := by
@@ -436,7 +438,7 @@ theorem proof_of_solver_entail_wit_5_2_split_goal_spatial : solver_entail_wit_5_
   intro values n_pre b_pre written_2 start i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
   sep_apply (int64Array.undef_seg_split_to_undef_seg b_pre i (i+2) n_pre (by omega))
   sep_apply (int64Array.undef_seg_to_undef_full b_pre i (i+2))
-  simp only [show i+2-i=2 by omega,show int64Array.elementStore.sizeA=sizeof(INT64) from rfl]
+  simp only [show i+2-i=2 by omega,show int64Array.sizeA=sizeof(INT64) from rfl]
   cancel <;> try exact fun _ h => h
 
 theorem proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2 := by

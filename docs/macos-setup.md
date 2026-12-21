@@ -30,8 +30,16 @@ git submodule sync --recursive
 git submodule update --init --recursive
 ```
 
-For QIDE or VC generation, [install the macOS binaries](../README.md)
-for Apple Silicon or Intel. Skip this step when compiling existing proofs.
+For QIDE or VC generation, use a QIDE account with download access and Python
+3.8+ to download and verify the QCP 2.2.2 archive for Apple Silicon or Intel:
+
+```bash
+python3 scripts/qcp-download.py -o .tmp/qcp-downloads
+```
+
+Then [install the tools](../README.md#install-into-the-repository) for your Mac.
+If you need access, [request a package](../README.md#request-and-verify-a-package-manually).
+Skip the QCP tools when compiling existing proofs.
 
 ## Proof Backend Setup
 

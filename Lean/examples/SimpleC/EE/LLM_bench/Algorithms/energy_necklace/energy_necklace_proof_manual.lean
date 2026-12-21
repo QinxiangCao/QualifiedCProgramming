@@ -1,16 +1,53 @@
 import SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_goal
-import SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_auto
 
 set_option maxHeartbeats 4000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open energy_necklace_goal energy_necklace_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+
+theorem proof_of_energyNecklace_safety_wit_25 : energyNecklace_safety_wit_25 := by
+  LLM_pre_process (omega)
+  have hw : 0 ≤ width := by omega
+  have hlo := Int.mul_nonneg (show 0 ≤ split + 1 by omega) hw
+  have hhi := Int.mul_le_mul_of_nonneg_right (show split + 1 ≤ 200 by omega) hw
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_energyNecklace_safety_wit_46 : energyNecklace_safety_wit_46 := by
+  LLM_pre_process (omega)
+  have hw : 0 ≤ width := by omega
+  have hlo := Int.mul_nonneg (show 0 ≤ start by omega) hw
+  have hhi := Int.mul_le_mul_of_nonneg_right (show start ≤ 100 by omega) hw
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_energyNecklace_safety_wit_47 : energyNecklace_safety_wit_47 := by
+  LLM_pre_process (omega)
+  have hw : 0 ≤ width := by omega
+  have hlo := Int.mul_nonneg (show 0 ≤ start by omega) hw
+  have hhi := Int.mul_le_mul_of_nonneg_right (show start ≤ 100 by omega) hw
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_energyNecklace_safety_wit_48 : energyNecklace_safety_wit_48 := by
+  LLM_pre_process (omega)
+  have hw : 0 ≤ width := by omega
+  have hlo := Int.mul_nonneg (show 0 ≤ start by omega) hw
+  have hhi := Int.mul_le_mul_of_nonneg_right (show start ≤ 100 by omega) hw
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_energyNecklace_safety_wit_49 : energyNecklace_safety_wit_49 := by
+  LLM_pre_process (omega)
+  have hw : 0 ≤ width := by omega
+  have hlo := Int.mul_nonneg (show 0 ≤ start by omega) hw
+  have hhi := Int.mul_le_mul_of_nonneg_right (show start ≤ 100 by omega) hw
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 private theorem app_nth (l : List Int) (x i : Int) (hi : 0 ≤ i ∧ i < Zlength l) :
     Znth i (l++[x]) 0 = Znth i l 0 := ListLib.app_Znth1 0 l [x] i hi
@@ -429,6 +466,7 @@ theorem proof_of_energyNecklace_entail_wit_1 : energyNecklace_entail_wit_1 := by
   right
   intro beads_l n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
   have hz : Forall2 Eq (sublist 0 0 ([] : List Int)) (sublist 0 0 beads_l) := by simp only [Zsublist_of_nil,Zsublist_nil beads_l 0 0 (by omega)]; exact .nil
+  letI : CEnv := energy_necklace_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (intArray.undef_full_split_to_undef_seg (&("vals")) (2*n_pre) 200 (by omega))
     sep_apply (intArray.undef_full_split_to_undef_seg (&("dp")) ((2*n_pre)*(2*n_pre)) 40000 (by constructor <;> nlinarith))
@@ -540,6 +578,7 @@ theorem proof_of_energyNecklace_entail_wit_22 : energyNecklace_entail_wit_22 := 
   intro beads_l n_pre vals_l dp_l total width start_2 answer PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32
   have hp : EnergyAnswerProgress beads_l vals_l dp_l n_pre total width start_2 answer := ⟨PreH14,PreH13,PreH3,⟨PreH8,PreH9⟩,⟨PreH10,PreH11⟩,PreH28⟩
   have ha := EnergyAnswerProgress_finish__answer_loop beads_l vals_l dp_l n_pre total width start_2 answer PreH4 hp PreH1 PreH9
+  letI : CEnv := energy_necklace_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · have he : total*width=(2*n_pre)*(2*n_pre) := by rw [PreH3,PreH2]
     rw [he]

@@ -12,7 +12,7 @@
 /*@ Printing Isabelle Name In := List.ListMem */
 /*@ Printing Isabelle Name NoDup := List.distinct */
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Prop)
       (AlmostPrime : Z -> Prop)
       (In : Z -> list Z -> Prop)

@@ -18,10 +18,19 @@ Module Type CArchSig.
     addr_max_unsigned < 2 ^ (8 * Z.of_nat ptr_size).
 End CArchSig.
 
+(* Address evaluation needs the architecture even without a program layout.
+   Rules expose this instance; importing a program must not change it. *)
+(* Resolve the selected ABI once. A failed layout check must not retry
+   another imported architecture to make its evidence goal succeed. *)
+Local Set Typeclasses Unique Instances.
+Class PointerModel := { pointer_bytes : Z }.
+Local Unset Typeclasses Unique Instances.
+
 (* Shared definitions and consequences of the architecture laws. *)
 Module CArch (Impl : CArchSig).
   Include Impl.
   Definition ptr_size_Z : Z := Z.of_nat ptr_size.
+  #[export] Instance pointer_model : PointerModel := {| pointer_bytes := ptr_size_Z |}.
   Definition ptr_width_Z : Z := 8 * ptr_size_Z.
   Definition aligned (align p : Z) : Prop := p mod align = 0.
   Definition valid_addr_range (p len : Z) : Prop :=

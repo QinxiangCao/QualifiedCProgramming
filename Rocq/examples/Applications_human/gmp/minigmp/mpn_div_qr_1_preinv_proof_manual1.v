@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance mpn_div_qr_1_preinv_c_program.ProgramCEnv.
 
 Lemma proof_of_mpn_div_qr_1_preinv_entail_wit_1_1 : mpn_div_qr_1_preinv_entail_wit_1_1.
 Proof.
@@ -141,10 +142,10 @@ Proof.
     cancel (UIntArray.full tp nn0 l_out).
     cancel (UIntArray.full np0 nn0 l_np).
     cancel ((( &( "tn" ) )) # Int  |-> nn0).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.
     + rewrite Zlength_nil. lia.
     + rewrite list_to_Z_nil.
@@ -223,10 +224,10 @@ Proof.
     cancel (UIntArray.seg qp0 0 nn0 l_out).
     cancel (UIntArray.full np0 nn0 l_np).
     cancel ((( &( "tn" ) )) # Int  |-> tn).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
     cancel.
     Intros.
     repeat cancel.
@@ -254,10 +255,10 @@ Proof.
     cancel (UIntArray.full np0 nn0 l_np).
     cancel (UIntArray.undef_seg qp0 0 nn0).
     cancel ((( &( "tn" ) )) # Int  |-> 0).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
     cancel.
     Intros.
     repeat cancel.
@@ -288,10 +289,10 @@ Proof.
   split_pure_spatial.
   - cancel (UIntArray.full np0 nn0 l_np).
     cancel ((( &( "tn" ) )) # Int  |-> 0).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - assert (Hshift : shift_orig = 0) by lia.
     assert (Hd1_pos : 0 < d1_orig).
     {
@@ -318,10 +319,10 @@ Proof.
     cancel (UIntArray.seg qp0 0 (nn + 1) (sublist 0 (nn + 1) l_cur)).
     cancel (UIntArray.seg qp0 (nn + 1) nn0 l_done).
     cancel (UIntArray.full np0 nn0 l_np).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - split_pures; dump_pre_spatial;
       try solve [ assumption | reflexivity
                 | match goal with
@@ -343,10 +344,10 @@ Proof.
     cancel (UIntArray.full np nn0 l_cur).
     cancel (UIntArray.undef_seg qp0 0 (nn + 1)).
     cancel (UIntArray.seg qp0 (nn + 1) nn0 l_done).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> 0).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> 0).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - split_pures; dump_pre_spatial;
       try solve [ replace (0 * UINT_MOD ^ nn0 + list_to_Z UINT_MOD l_cur)
                     with (carry * UINT_MOD ^ nn0 + list_to_Z UINT_MOD l_cur)
@@ -431,10 +432,10 @@ Proof.
         cancel (UIntArray.seg qp0 nn nn0 (qv :: l_done)).
         cancel ((( &( "tn" ) )) # Int  |-> tn).
         cancel (UIntArray.full np0 nn0 l_np).
-        cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-        cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-        cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-        cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+        cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+        cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+        cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+        cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   -
     split_pures; dump_pre_spatial;
       try solve [ assumption | reflexivity
@@ -510,10 +511,10 @@ Proof.
       cancel (UIntArray.seg qp0 nn nn0 (qv :: l_done)).
       cancel ((( &( "tn" ) )) # Int  |-> tn).
       cancel (UIntArray.full np nn0 l_cur).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   -
     split_pures; dump_pre_spatial;
       try solve [ assumption | reflexivity
@@ -570,10 +571,10 @@ Proof.
   split_pure_spatial.
   - cancel (UIntArray.full np nn0 l_cur).
     cancel (UIntArray.full np0 nn0 l_np).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - split_pures; dump_pre_spatial;
       try solve [ assumption | reflexivity
                 | match goal with
@@ -638,10 +639,10 @@ Proof.
   split_pure_spatial.
   - cancel (UIntArray.full np nn0 l_cur).
     cancel ((( &( "tn" ) )) # Int  |-> tn).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - split_pures; dump_pre_spatial;
       try solve [ assumption | reflexivity
                 | match goal with
@@ -701,10 +702,10 @@ Proof.
     cancel ((( &( "tp" ) )) # Ptr  |-> tp).
     cancel ((( &( "tn" ) )) # Int  |-> tn).
     cancel (UIntArray.full np0 nn0 l_np).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - assert (Hnn : nn = -1) by lia.
     split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.
     rewrite Hnn in PreH30.
@@ -737,10 +738,10 @@ Proof.
     cancel ((( &( "tn" ) )) # Int  |-> tn).
     cancel (UIntArray.full qp0 nn0 l_done).
     cancel (UIntArray.full np0 nn0 l_np).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.
     rewrite Hnn in PreH30.
     replace (-1 + 1) with 0 in PreH30 by ring.
@@ -787,10 +788,10 @@ Proof.
     cancel ((( &( "tn" ) )) # Int  |-> 0).
     cancel (UIntArray.full qp0 nn0 l_done).
     cancel (UIntArray.full np0 nn0 l_np).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.
 Qed.
 
@@ -807,10 +808,10 @@ Proof.
     cancel (UIntArray.full np0 nn0 l_np).
     cancel (mpd_store_Z_compact UINT_MOD tp 0 0).
     cancel (UIntArray.undef_seg tp 0 nn0).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-    cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+    cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
   - assert (Hnn : nn = -1) by lia.
     assert (Hquot : carry * UINT_MOD ^ nn0 + list_to_Z UINT_MOD l_cur = qv_done * d1_orig + r).
     {

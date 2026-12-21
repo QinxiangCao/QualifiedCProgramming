@@ -47,34 +47,59 @@ lemma proof_of_sortArray_entail_wit_2_split_goal_1: "vc.sortArray_entail_wit_2_s
     by (rule iffD2[OF selection_sort_lib.selection_minimum_index[OF conjI[OF LO order_refl] B] ALL])
 qed
 
-lemma proof_of_sortArray_entail_wit_2_split_goal_2: "(\<forall> (l::(int list)) (numsSize_pre::int) (a_2::(int list)) (i_2::int).
-      (((Zlength a_2) = numsSize_pre) \<longrightarrow>
-      (i_2 < numsSize_pre) \<longrightarrow>
-      (1 <= numsSize_pre) \<longrightarrow>
-      (numsSize_pre <= 50000) \<longrightarrow>
-      (0 <= i_2) \<longrightarrow>
-      (i_2 <= numsSize_pre) \<longrightarrow>
-      ((\<lambda>xs ys. mset xs = mset ys) l a_2) \<longrightarrow>
-      (ListLib.increasing (sublist (0::int) i_2 a_2 :: (int list))) \<longrightarrow>
-      (\<forall> p_2::int. (\<forall> q_2::int. (((((0 <= p_2) & (p_2 < i_2)) & (i_2 <= q_2)) & (q_2 < numsSize_pre)) \<longrightarrow> ((Znth p_2 a_2 0) <= (Znth q_2 a_2 0))))) \<longrightarrow>
-      (\<forall> p::int. (\<forall> q::int. (((((0 <= p) & (p < i_2)) & (i_2 <= q)) & (q < numsSize_pre)) \<longrightarrow> ((Znth p a_2 0) <= (Znth q a_2 0)))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_sortArray_entail_wit_2_split_goal_2: "vc.sortArray_entail_wit_2_split_goal_2"
   by blast
+*)
 
 lemma proof_of_sortArray_entail_wit_3_1_split_goal_1: "vc.sortArray_entail_wit_3_1_split_goal_1"
   by (intro allI impI; rule swap_minimum__selection; (assumption | (simp_all add: replace_Znth_def replace_nth_def; linarith)))
 
 lemma proof_of_sortArray_entail_wit_3_1_split_goal_2: "vc.sortArray_entail_wit_3_1_split_goal_2"
   apply (intro allI impI)
-  subgoal premises H for l n a i j
+  subgoal premises H for l n a i j p q
   proof -
-    have LEN: "Zlength a = n"
-      using H(1) by (simp add: replace_Znth_def replace_nth_def)
-    have IJ: "i < j" using H(8) by linarith
-    have J: "j < Zlength a" using H(3) LEN by simp
-    have CROSS: "\<forall>p q. 0 \<le> p \<and> p < i \<and> i \<le> q \<and> q < Zlength a
-      \<longrightarrow> Znth p a 0 \<le> Znth q a 0"
-      using H(12) LEN by blast
-    show ?thesis using swap_cross__selection[OF H(6) IJ J CROSS] LEN H(14) by blast
+    let ?x = "replace_Znth i (Znth j a 0) a"
+    let ?y = "replace_Znth j (Znth i a 0) ?x"
+    have len: "Zlength a = n" using H(1) by (simp only: Zlength_replace_Znth)
+    have lenx: "Zlength ?x = n" by (simp only: Zlength_replace_Znth len)
+    have lb: "Znth p ?y 0 = Znth p a 0"
+    proof -
+      have P: "Znth p ?y 0 = Znth p ?x 0"
+        by (rule Znth_replace_Znth_Diff; use H(3,6,8,14) lenx in linarith)
+      show ?thesis unfolding P by (rule Znth_replace_Znth_Diff; use H(6,7,14) len in linarith)
+    qed
+    have cross: "Znth p a 0 \<le> Znth r a 0" if "i \<le> r" "r < n" for r
+    proof -
+      have B: "((0 \<le> p \<and> p < i) \<and> i \<le> r) \<and> r < n" using H(14) that by linarith
+      show ?thesis by (rule H(12)[THEN spec, THEN spec, THEN mp, OF B])
+    qed
+    have ge: "0 \<le> q" "q < n" using H(6,14) by linarith+
+    show ?thesis
+    proof (cases "q = j")
+      case True
+      have R: "Znth j ?y 0 = Znth i a 0"
+        by (rule Znth_replace_Znth_Same; use H(3,6,8) lenx in linarith)
+      show ?thesis using lb True R cross[OF order_refl H(7)] by simp
+    next
+      case False
+      have R: "Znth q ?y 0 = Znth q ?x 0"
+        by (rule Znth_replace_Znth_Diff; use H(3,6,8) ge False lenx in linarith)
+      show ?thesis
+      proof (cases "q = i")
+        case True
+        have S: "Znth i ?x 0 = Znth j a 0"
+          by (rule Znth_replace_Znth_Same; use H(6,7) len in linarith)
+        have ij: "i \<le> j" using H(8) by linarith
+        show ?thesis using lb R True S cross[OF ij H(3)] by simp
+      next
+        case False
+        have S: "Znth q ?x 0 = Znth q a 0"
+          by (rule Znth_replace_Znth_Diff; use H(6,7) len ge False in linarith)
+        have iq: "i \<le> q" using H(14) by linarith
+        show ?thesis using lb R S cross[OF iq ge(2)] by simp
+      qed
+    qed
   qed
   done
 
@@ -128,29 +153,119 @@ lemma proof_of_sortArray_entail_wit_1 [selection_sort_goal_vc_proofs]: "vc.sortA
     proof_of_sortArray_entail_wit_1_split_goal_2[THEN spec[where x=l], THEN spec[where x=n]]
     proof_of_sortArray_entail_wit_1_split_goal_3[THEN spec[where x=l], THEN spec[where x=n]] H
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-    by blast
+    by (blast 6)
   done
 
 lemma proof_of_sortArray_entail_wit_2 [selection_sort_goal_vc_proofs]: "vc.sortArray_entail_wit_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for l n a i
-    using proof_of_sortArray_entail_wit_2_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i]]
-    proof_of_sortArray_entail_wit_2_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i]] H
-    unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-    by blast
+  subgoal premises H for arg0 arg1 arg2 arg3
+  proof -
+    note S0 = proof_of_sortArray_entail_wit_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
+  qed
   done
 
 lemma proof_of_sortArray_entail_wit_3_1 [selection_sort_goal_vc_proofs]: "vc.sortArray_entail_wit_3_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for l n a i j
-    using proof_of_sortArray_entail_wit_3_1_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=j]]
-    proof_of_sortArray_entail_wit_3_1_split_goal_3[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=j]]
-    proof_of_sortArray_entail_wit_3_1_split_goal_4[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=j]] H
-    proof_of_sortArray_entail_wit_3_1_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=j]]
-    unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-    by blast
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4
+  proof -
+    note S0 = proof_of_sortArray_entail_wit_3_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)]]
+    note S1 = proof_of_sortArray_entail_wit_3_1_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)]]
+    note S2 = proof_of_sortArray_entail_wit_3_1_split_goal_3[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)]]
+    note S3 = proof_of_sortArray_entail_wit_3_1_split_goal_4[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)]]
+    show ?thesis using S0 S1 S2 S3
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
+  qed
   done
 
 lemma proof_of_sortArray_entail_wit_3_2 [selection_sort_goal_vc_proofs]: "vc.sortArray_entail_wit_3_2"
@@ -159,7 +274,7 @@ lemma proof_of_sortArray_entail_wit_3_2 [selection_sort_goal_vc_proofs]: "vc.sor
   subgoal premises H for l n a i j
     using proof_of_sortArray_entail_wit_3_2_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=j]] H
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-    by blast
+    by (blast 6)
   done
 
 lemma proof_of_sortArray_entail_wit_4 [selection_sort_goal_vc_proofs]: "vc.sortArray_entail_wit_4"
@@ -169,7 +284,7 @@ lemma proof_of_sortArray_entail_wit_4 [selection_sort_goal_vc_proofs]: "vc.sortA
     using proof_of_sortArray_entail_wit_4_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=j]]
     proof_of_sortArray_entail_wit_4_split_goal_2[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i], THEN spec[where x=j]] H
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-    by blast
+    by (blast 6)
   done
 
 lemma proof_of_sortArray_return_wit_1 [selection_sort_goal_vc_proofs]: "vc.sortArray_return_wit_1"
@@ -178,9 +293,11 @@ lemma proof_of_sortArray_return_wit_1 [selection_sort_goal_vc_proofs]: "vc.sortA
   subgoal premises H for l n a i
     using proof_of_sortArray_return_wit_1_split_goal_1[THEN spec[where x=l], THEN spec[where x=n], THEN spec[where x=a], THEN spec[where x=i]] H
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-    by blast
+    by (blast 6)
   done
 
 end
 
 end
+
+

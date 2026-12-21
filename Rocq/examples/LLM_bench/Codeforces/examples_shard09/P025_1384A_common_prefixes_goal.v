@@ -1,48 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
-Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_lib.
-Local Open Scope sac.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P025_1384A_common_prefixes_c_program.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i8.[201]], void)%ctype :=
-  fun F =>
-ALL (_ : Inhabited (@list Z)),
-ALL (prefix_lengths: (@list Z)),
-HoareFun ([ * i32; i32;  * i8.[201]], void)%ctype
-  (fun '((_ as a), ((_ as n), (_ as out))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 100) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i prefix_lengths 0)) /\ ((Znth i prefix_lengths 0) <= 50))) ”
-  &&  “ (n = ((@Zlength Z) (prefix_lengths))) ”
-  &&  (IntArray.full a n prefix_lengths )
-  **  (CharArray2.undef_full out (n + 1 ) 201 )))
-  (fun '((_ as a), ((_ as n), (_ as out))) (_ : unit) =>
-  (EX (out_spec: (@list (@list Z)))  (out_rows: (@list (@list Z))) ,
-  “ (Spec prefix_lengths out_spec ) ”
-  &&  “ (((@Zlength (@list Z)) (out_spec)) = (n + 1 )) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < (n + 1 ))) -> (((@Zlength Z) ((Znth i out_spec inhabitant))) = 200)) ”
-  &&  “ (((@Zlength (@list Z)) (out_rows)) = (n + 1 )) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < (n + 1 ))) -> ((Znth i out_rows inhabitant) = ((@app Z) ((Znth i out_spec inhabitant)) (((@cons Z) (0) ((@nil Z))))))) ”
-  &&  (IntArray.full a n prefix_lengths )
-  **  (CharArray2.full out (n + 1 ) 201 out_rows )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P025_1384A_common_prefixes_c_program_spec.
+Import P025_1384A_common_prefixes_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
+Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_lib.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

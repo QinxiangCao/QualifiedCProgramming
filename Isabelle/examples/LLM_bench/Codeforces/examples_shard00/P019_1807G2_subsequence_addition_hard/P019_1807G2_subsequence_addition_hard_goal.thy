@@ -1,16 +1,18 @@
 theory P019_1807G2_subsequence_addition_hard_goal
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "P019_1807G2_subsequence_addition_hard_lib"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "P019_1807G2_subsequence_addition_hard_lib" "P019_1807G2_subsequence_addition_hard_c_program"
 begin
 
 named_theorems P019_1807G2_subsequence_addition_hard_goal_vc_proofs "Primary VC proofs"
 
-locale P019_1807G2_subsequence_addition_hard_goal_Operations = QCP32BE_Operations 
+locale P019_1807G2_subsequence_addition_hard_goal_Operations = QCP32BE_Operations  + CEnv P019_1807G2_subsequence_addition_hard_c_program.ProgramCEnv
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> P019_1807G2_subsequence_addition_hard_c_program.ProgramCEnv"
 
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
@@ -24,8 +26,8 @@ abbreviation solver_safety_wit_1 :: "bool" where
       ((Zlength input) <= 200000) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength input))) \<longrightarrow> ((1 <= (Znth i input 0)) & ((Znth i input 0) <= 200000)))) \<longrightarrow>
       ((  (IntArray.full a n sorted)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_2 :: "bool" where
@@ -40,8 +42,8 @@ abbreviation solver_safety_wit_2 :: "bool" where
       ((Zlength input) <= 200000) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength input))) \<longrightarrow> ((1 <= (Znth i input 0)) & ((Znth i input 0) <= 200000)))) \<longrightarrow>
       ((  (IntArray.full a n sorted)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_3 :: "bool" where
@@ -57,8 +59,8 @@ abbreviation solver_safety_wit_3 :: "bool" where
       ((Zlength input) <= 200000) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength input))) \<longrightarrow> ((1 <= (Znth i input 0)) & ((Znth i input 0) <= 200000)))) \<longrightarrow>
       ((  (IntArray.full a n sorted)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_4 :: "bool" where
@@ -73,10 +75,10 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (1 <= (Zlength input)) \<longrightarrow>
       ((Zlength input) <= 200000) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength input))) \<longrightarrow> ((1 <= (Znth i input 0)) & ((Znth i input 0) <= 200000)))) \<longrightarrow>
-      ((  (undef_store_int64 &(''sum''))
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''sum''))
   ** (IntArray.full a n sorted)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_5 :: "bool" where
@@ -91,11 +93,11 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (1 <= (Zlength input)) \<longrightarrow>
       ((Zlength input) <= 200000) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength input))) \<longrightarrow> ((1 <= (Znth i input 0)) & ((Znth i input 0) <= 200000)))) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (store_int64 &(''sum'') 1)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''sum'') 1)
   ** (IntArray.full a n sorted)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_6 :: "bool" where
@@ -117,10 +119,10 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (sum <= (200000 * i)) \<longrightarrow>
       (PrefixAdditionState sorted i sum) \<longrightarrow>
       ((  (IntArray.full a n sorted)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''sum'') sum)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''sum'') sum)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_7 :: "bool" where
@@ -142,10 +144,10 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (sum <= (200000 * i)) \<longrightarrow>
       (PrefixAdditionState sorted i sum) \<longrightarrow>
       ((  (IntArray.full a n sorted)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''sum'') sum)) |-- (  \<lceil>((sum + (Znth i sorted 0)) <= 9223372036854775807)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''sum'') sum)) |-- (  \<lceil>((sum + (Znth i sorted 0)) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (sum + (Znth i sorted 0)))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_8 :: "bool" where
@@ -167,10 +169,10 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (sum <= (200000 * i)) \<longrightarrow>
       (PrefixAdditionState sorted i sum) \<longrightarrow>
       ((  (IntArray.full a n sorted)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''sum'') (sum + (Znth i sorted 0)))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''sum'') (sum + (Znth i sorted 0)))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_9 :: "bool" where
@@ -192,10 +194,10 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (sum <= (200000 * i)) \<longrightarrow>
       (PrefixAdditionState sorted i sum) \<longrightarrow>
       ((  (IntArray.full a n sorted)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (store_int64 &(''sum'') (sum + (Znth i sorted 0)))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''sum'') (sum + (Znth i sorted 0)))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_10 :: "bool" where
@@ -215,9 +217,9 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (1 <= sum) \<longrightarrow>
       (sum <= (200000 * i)) \<longrightarrow>
       (PrefixAdditionState sorted i sum) \<longrightarrow>
-      ((  (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (store_int64 &(''sum'') sum)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''sum'') sum)
   ** (IntArray.full a n sorted)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -259,9 +261,9 @@ abbreviation solver_entail_wit_1 :: "bool" where
       (n = (Zlength input)) \<longrightarrow>
       (1 <= (Zlength input)) \<longrightarrow>
       ((Zlength input) <= 200000) \<longrightarrow>
-      (\<forall> i_id459::int. (((0 <= i_id459) & (i_id459 < (Zlength input))) \<longrightarrow> ((1 <= (Znth i_id459 input 0)) & ((Znth i_id459 input 0) <= 200000)))) \<longrightarrow>
+      (\<forall> i_id509::int. (((0 <= i_id509) & (i_id509 < (Zlength input))) \<longrightarrow> ((1 <= (Znth i_id509 input 0)) & ((Znth i_id509 input 0) <= 200000)))) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(PrefixAdditionState sorted (1::int) (1::int))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id460::int. (((0 <= k_id460) & (k_id460 < n)) \<longrightarrow> ((1 <= (Znth k_id460 sorted 0)) & ((Znth k_id460 sorted 0) <= 200000))))\<rceil>\<^sub>p
+  \<lceil>(\<forall> k_id510::int. (((0 <= k_id510) & (k_id510 < n)) \<longrightarrow> ((1 <= (Znth k_id510 sorted 0)) & ((Znth k_id510 sorted 0) <= 200000))))\<rceil>\<^sub>p
   &&  emp)))))"
 
 abbreviation solver_entail_wit_1_split_goal_1 :: "bool" where
@@ -319,7 +321,7 @@ abbreviation solver_entail_wit_2 :: "bool" where
   \<lceil>((\<lambda>xs ys. mset xs = mset ys) input sorted_2)\<rceil>\<^sub>p &&
   \<lceil>(ListLib.increasing sorted_2)\<rceil>\<^sub>p &&
   \<lceil>(FullDecisionSpecBridge input sorted_2)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id465::int. (((0 <= k_id465) & (k_id465 < n)) \<longrightarrow> ((1 <= (Znth k_id465 sorted_2 0)) & ((Znth k_id465 sorted_2 0) <= 200000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id515::int. (((0 <= k_id515) & (k_id515 < n)) \<longrightarrow> ((1 <= (Znth k_id515 sorted_2 0)) & ((Znth k_id515 sorted_2 0) <= 200000))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= n)\<rceil>\<^sub>p &&
   \<lceil>(1 <= (sum + (Znth i sorted 0)))\<rceil>\<^sub>p &&
@@ -337,7 +339,7 @@ abbreviation solver_entail_wit_2 :: "bool" where
       ((\<lambda>xs ys. mset xs = mset ys) input sorted) \<longrightarrow>
       (ListLib.increasing sorted) \<longrightarrow>
       (FullDecisionSpecBridge input sorted) \<longrightarrow>
-      (\<forall> k_id466::int. (((0 <= k_id466) & (k_id466 < n)) \<longrightarrow> ((1 <= (Znth k_id466 sorted 0)) & ((Znth k_id466 sorted 0) <= 200000)))) \<longrightarrow>
+      (\<forall> k_id516::int. (((0 <= k_id516) & (k_id516 < n)) \<longrightarrow> ((1 <= (Znth k_id516 sorted 0)) & ((Znth k_id516 sorted 0) <= 200000)))) \<longrightarrow>
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (1 <= sum) \<longrightarrow>
@@ -397,7 +399,7 @@ abbreviation solver_return_wit_1 :: "bool" where
       ((\<lambda>xs ys. mset xs = mset ys) input sorted) \<longrightarrow>
       (ListLib.increasing sorted) \<longrightarrow>
       (FullDecisionSpecBridge input sorted) \<longrightarrow>
-      (\<forall> k_id469::int. (((0 <= k_id469) & (k_id469 < n)) \<longrightarrow> ((1 <= (Znth k_id469 sorted 0)) & ((Znth k_id469 sorted 0) <= 200000)))) \<longrightarrow>
+      (\<forall> k_id519::int. (((0 <= k_id519) & (k_id519 < n)) \<longrightarrow> ((1 <= (Znth k_id519 sorted 0)) & ((Znth k_id519 sorted 0) <= 200000)))) \<longrightarrow>
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (1 <= sum) \<longrightarrow>
@@ -458,7 +460,7 @@ abbreviation solver_return_wit_2 :: "bool" where
       ((\<lambda>xs ys. mset xs = mset ys) input sorted) \<longrightarrow>
       (ListLib.increasing sorted) \<longrightarrow>
       (FullDecisionSpecBridge input sorted) \<longrightarrow>
-      (\<forall> k_id472::int. (((0 <= k_id472) & (k_id472 < n)) \<longrightarrow> ((1 <= (Znth k_id472 sorted 0)) & ((Znth k_id472 sorted 0) <= 200000)))) \<longrightarrow>
+      (\<forall> k_id522::int. (((0 <= k_id522) & (k_id522 < n)) \<longrightarrow> ((1 <= (Znth k_id522 sorted 0)) & ((Znth k_id522 sorted 0) <= 200000)))) \<longrightarrow>
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (1 <= sum) \<longrightarrow>
@@ -513,7 +515,7 @@ abbreviation solver_return_wit_3 :: "bool" where
       (n = (Zlength input)) \<longrightarrow>
       (1 <= (Zlength input)) \<longrightarrow>
       ((Zlength input) <= 200000) \<longrightarrow>
-      (\<forall> i_id475::int. (((0 <= i_id475) & (i_id475 < (Zlength input))) \<longrightarrow> ((1 <= (Znth i_id475 input 0)) & ((Znth i_id475 input 0) <= 200000)))) \<longrightarrow>
+      (\<forall> i_id525::int. (((0 <= i_id525) & (i_id525 < (Zlength input))) \<longrightarrow> ((1 <= (Znth i_id525 input 0)) & ((Znth i_id525 input 0) <= 200000)))) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(Spec input (0::int))\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -542,7 +544,7 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
   \<lceil>(n = (Zlength input))\<rceil>\<^sub>p &&
   \<lceil>(1 <= (Zlength input))\<rceil>\<^sub>p &&
   \<lceil>((Zlength input) <= 200000)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> i_id478::int. (((0 <= i_id478) & (i_id478 < (Zlength input))) \<longrightarrow> ((1 <= (Znth i_id478 input 0)) & ((Znth i_id478 input 0) <= 200000))))\<rceil>\<^sub>p
+  \<lceil>(\<forall> i_id528::int. (((0 <= i_id528) & (i_id528 < (Zlength input))) \<longrightarrow> ((1 <= (Znth i_id528 input 0)) & ((Znth i_id528 input 0) <= 200000))))\<rceil>\<^sub>p
   &&  (IntArray.full a n input)))))"
 
 abbreviation solver_partial_solve_wit_2 :: "bool" where
@@ -563,8 +565,8 @@ abbreviation solver_partial_solve_wit_2 :: "bool" where
   \<lceil>(n = (Zlength input))\<rceil>\<^sub>p &&
   \<lceil>(1 <= (Zlength input))\<rceil>\<^sub>p &&
   \<lceil>((Zlength input) <= 200000)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> i_id480::int. (((0 <= i_id480) & (i_id480 < (Zlength input))) \<longrightarrow> ((1 <= (Znth i_id480 input 0)) & ((Znth i_id480 input 0) <= 200000))))\<rceil>\<^sub>p
-  &&  ((a + (0 * sizeof(INT))) # INT |-> (Znth 0 sorted 0))
+  \<lceil>(\<forall> i_id530::int. (((0 <= i_id530) & (i_id530 < (Zlength input))) \<longrightarrow> ((1 <= (Znth i_id530 input 0)) & ((Znth i_id530 input 0) <= 200000))))\<rceil>\<^sub>p
+  &&  ((a + (0 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth 0 sorted 0))
   ** (IntArray.missing_i a (0::int) (0::int) n sorted)))))"
 
 abbreviation solver_partial_solve_wit_3 :: "bool" where
@@ -592,13 +594,13 @@ abbreviation solver_partial_solve_wit_3 :: "bool" where
   \<lceil>((\<lambda>xs ys. mset xs = mset ys) input sorted)\<rceil>\<^sub>p &&
   \<lceil>(ListLib.increasing sorted)\<rceil>\<^sub>p &&
   \<lceil>(FullDecisionSpecBridge input sorted)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id482::int. (((0 <= k_id482) & (k_id482 < n)) \<longrightarrow> ((1 <= (Znth k_id482 sorted 0)) & ((Znth k_id482 sorted 0) <= 200000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id532::int. (((0 <= k_id532) & (k_id532 < n)) \<longrightarrow> ((1 <= (Znth k_id532 sorted 0)) & ((Znth k_id532 sorted 0) <= 200000))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
   \<lceil>(1 <= sum)\<rceil>\<^sub>p &&
   \<lceil>(sum <= (200000 * i))\<rceil>\<^sub>p &&
   \<lceil>(PrefixAdditionState sorted i sum)\<rceil>\<^sub>p
-  &&  ((a + (i * sizeof(INT))) # INT |-> (Znth i sorted 0))
+  &&  ((a + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i sorted 0))
   ** (IntArray.missing_i a i (0::int) n sorted)))))"
 
 abbreviation solver_partial_solve_wit_4 :: "bool" where
@@ -628,13 +630,13 @@ abbreviation solver_partial_solve_wit_4 :: "bool" where
   \<lceil>((\<lambda>xs ys. mset xs = mset ys) input sorted)\<rceil>\<^sub>p &&
   \<lceil>(ListLib.increasing sorted)\<rceil>\<^sub>p &&
   \<lceil>(FullDecisionSpecBridge input sorted)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id484::int. (((0 <= k_id484) & (k_id484 < n)) \<longrightarrow> ((1 <= (Znth k_id484 sorted 0)) & ((Znth k_id484 sorted 0) <= 200000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id534::int. (((0 <= k_id534) & (k_id534 < n)) \<longrightarrow> ((1 <= (Znth k_id534 sorted 0)) & ((Znth k_id534 sorted 0) <= 200000))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
   \<lceil>(1 <= sum)\<rceil>\<^sub>p &&
   \<lceil>(sum <= (200000 * i))\<rceil>\<^sub>p &&
   \<lceil>(PrefixAdditionState sorted i sum)\<rceil>\<^sub>p
-  &&  ((a + (i * sizeof(INT))) # INT |-> (Znth i sorted 0))
+  &&  ((a + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i sorted 0))
   ** (IntArray.missing_i a i (0::int) n sorted)))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["IntArray.missing_i", "Spec", "PrefixAdditionState", "IntArray.full", "FullDecisionSpecBridge", "Zlength", "ListLib.increasing", "(\<lambda>xs ys. mset xs = mset ys)"]\<close>

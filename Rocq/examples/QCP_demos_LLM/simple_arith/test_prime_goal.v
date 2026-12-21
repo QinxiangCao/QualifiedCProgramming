@@ -1,57 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM.simple_arith Require Import test_prime_c_program.
+From SimpleC.EE.QCP_demos_LLM.simple_arith Require Import test_prime_c_program_spec.
+Import test_prime_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.simple_arith.test_prime_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module test_prime_sqrt.
-Definition default : naive_C_Rules.Spec ([u32], i32)%ctype :=
-  fun F =>
-HoareFun ([u32], i32)%ctype
-  (fun x =>
-  (“ (0 <= x) ”
-  &&  “ (x <= 1000000000) ”
-  &&  emp))
-  (fun x retval =>
-(orp
-  (“ (retval = 0) ”
-  &&  “ ~((prime x )) ”
-  &&  emp)
-  (“ (retval = 1) ”
-  &&  “ (prime x ) ”
-  &&  emp)))
-  F.
-End test_prime_sqrt.
-Module test_prime.
-Definition default : naive_C_Rules.Spec ([u32], i32)%ctype :=
-  fun F =>
-HoareFun ([u32], i32)%ctype
-  (fun x =>
-  (“ (0 <= x) ”
-  &&  “ (x <= 1000000000) ”
-  &&  emp))
-  (fun x retval =>
-(orp
-  (“ (retval = 0) ”
-  &&  “ ~((prime x )) ”
-  &&  emp)
-  (“ (retval = 1) ”
-  &&  “ (prime x ) ”
-  &&  emp)))
-  F.
-End test_prime.
-End Specs.
-
-Module FnPtrSpec.
-Module test_prime_sqrt.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "test_prime_sqrt" ) ) Specs.test_prime_sqrt.default.
-End test_prime_sqrt.
-Module test_prime.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "test_prime" ) ) Specs.test_prime.default.
-End test_prime.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function test_prime -----*)
 

@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2000.P1017 Require Import P1017_c_program.
+From SimpleC.EE.LLM_bench.NOIP.y2000.P1017 Require Import P1017_c_program_spec.
+Import P1017_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.NOIP.y2000.P1017.P1017_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function P1017 -----*)
 

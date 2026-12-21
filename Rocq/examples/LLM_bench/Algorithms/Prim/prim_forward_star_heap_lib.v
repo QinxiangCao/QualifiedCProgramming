@@ -2,7 +2,8 @@ From Stdlib Require Import ZArith Lia List Permutation ClassicalDescription.
 From ListLib.Base Require Import Positional.
 Require Import ListLib.General.Length.
 From SimpleC.SL Require Import IntLib.
-From SimpleC.SL Require Import Mem SeparationLogic ArrayLib.
+From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.SL.PredModule Require Import ArrayLib.
 Require Import SetsClass.SetsClass.
 From AUXLib Require Import ListLib.
 From SumLib Require Import ZRange.
@@ -696,7 +697,7 @@ Proof.
   - rewrite IntArray.full_unfold.
     destruct (Z.eq_dec idx 0) as [Heq | Hneq].
     + subst idx. simpl.
-      sep_apply (store_int_range (p + 0 * sizeof(INT)) a).
+      sep_apply (store_int_range p a).
       LLM_pre_process ltac:(lia).
     + sep_apply (IntArray.seg_to_full p 1 n l).
       assert (Hrange : 0 <= idx - 1 < Zlength l).
@@ -1068,54 +1069,6 @@ Proof.
   cancel.
 Qed.
 
-Lemma IntArray_missing_i_replace_same_rec :
-  forall p i lo hi (l : list Z) v,
-    lo <= i < hi ->
-    Zlength l = hi - lo ->
-    store_array_missing_i_rec
-      (fun (x : addr) (lo a : Z) => (x + lo * sizeof(INT)) # Int |-> a)
-      p i lo hi l |--
-    store_array_missing_i_rec
-      (fun (x : addr) (lo a : Z) => (x + lo * sizeof(INT)) # Int |-> a)
-      p i lo hi (replace_Znth (i - lo) v l).
-Proof.
-  intros p i lo hi l v Hi Hlen.
-  revert p i lo hi v Hi Hlen.
-  induction l as [| a l IH]; intros p i lo hi v Hi Hlen; simpl in *.
-  - rewrite Zlength_nil in Hlen; lia.
-  - destruct (Z.eq_dec i lo) as [Hi0 | Hi0].
-    + subst i.
-      replace (lo - lo) with 0 by lia.
-      replace (replace_Znth 0 v (a :: l)) with (v :: l).
-      2:{
-        unfold replace_Znth.
-        simpl.
-        reflexivity.
-      }
-      simpl.
-      Split.
-      * Left; cancel.
-      * Intros_p Hfalse.
-        lia.
-    + replace (replace_Znth (i - lo) v (a :: l))
-        with (a :: replace_Znth (i - (lo + 1)) v l).
-      2:{
-        rewrite replace_Znth_cons by lia.
-        replace (i - lo - 1) with (i - (lo + 1)) by lia.
-        reflexivity.
-      }
-      simpl.
-      assert (lo + 1 <= i < hi) by lia.
-      assert (Zlength l = hi - (lo + 1)) by (rewrite Zlength_cons in Hlen; lia).
-      Split.
-      * Intros_p Heq.
-        lia.
-      * Intros_p Hgt.
-        Right.
-        sep_apply (IH p i (lo + 1) hi v H H0).
-        andp_cancel.
-Qed.
-
 Lemma IntArray_missing_i_replace_same :
   forall p i n (l : list Z) v,
     0 <= i < n ->
@@ -1124,9 +1077,8 @@ Lemma IntArray_missing_i_replace_same :
       IntArray.missing_i p i 0 n (replace_Znth i v l).
 Proof.
   intros p i n l v Hi Hlen.
-  unfold IntArray.missing_i.
   replace (replace_Znth i v l) with (replace_Znth (i - 0) v l) by (f_equal; lia).
-  apply IntArray_missing_i_replace_same_rec; lia.
+  apply IntArray.missing_i_replace_same; lia.
 Qed.
 
 Lemma store_heap_pair_from_full_prefix :

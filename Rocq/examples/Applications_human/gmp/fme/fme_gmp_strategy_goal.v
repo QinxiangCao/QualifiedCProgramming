@@ -1,9 +1,17 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.gmp.fme Require Import fme_gmp_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.fme.fme_gmp_lib.
 Local Open Scope monad.
-Local Open Scope sac.
+Module Export StrategyPredicates := fme_gmp_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition fme_gmp_strategy5 :=
   TT &&
@@ -142,7 +150,7 @@ Definition fme_gmp_strategy15 :=
       emp -*
       TT &&
       emp **
-      ((store_Z (p + (i * (sizeof_front_end_type (FET_alias ("__mpz_struct"))))) v))
+      ((store_Z (p + (i * (sizeof_front_end_type (FET_struct ("__mpz_struct"))))) v))
       ).
 
 Definition fme_gmp_strategy115 :=
@@ -175,7 +183,7 @@ Definition fme_gmp_strategy16 :=
     (“ (p <> 0) ”) &&
     emp **
     ((mpz_coef_array_missing_i_rec p i 0 n l)) **
-    ((store_Z (p + (i * (sizeof_front_end_type (FET_alias ("__mpz_struct"))))) (coef_Znth i l 0)))
+    ((store_Z (p + (i * (sizeof_front_end_type (FET_struct ("__mpz_struct"))))) (coef_Znth i l 0)))
     |--
     (
     TT &&
@@ -261,9 +269,9 @@ Definition fme_gmp_strategy11 :=
       TT &&
       (“ (h <> 0) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "coef") h)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "coef"))) h)) **
       ((mpz_coef_array h n x)) **
-      ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "next") y)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "next"))) y)) **
       ((InequList y n l))
       ) ** (
       TT &&
@@ -287,9 +295,9 @@ Definition fme_gmp_strategy12 :=
       TT &&
       (“ (h <> 0) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "coef") h)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "coef"))) h)) **
       ((mpz_coef_array h n x)) **
-      ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "next") y)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "next"))) y)) **
       ((InequList y n l)) -*
       TT &&
       emp **
@@ -304,7 +312,7 @@ Definition fme_gmp_strategy17 :=
     (“ (p <> 0) ”) &&
     emp **
     ((mpz_coef_array_missing_i_rec p i 0 n l)) **
-    ((store_Z (p + (i * (sizeof_front_end_type (FET_alias ("__mpz_struct"))))) v))
+    ((store_Z (p + (i * (sizeof_front_end_type (FET_struct ("__mpz_struct"))))) v))
     |--
     (
     TT &&
@@ -335,10 +343,10 @@ Definition fme_gmp_strategy9 :=
       ALL (q : Z),
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "coef") q) || (poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "next") q)) -*
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "coef"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "next"))) q)) -*
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "coef") q) || (poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "next") q))
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "coef"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "next"))) q))
         ).
 
 Definition fme_gmp_strategy10 :=

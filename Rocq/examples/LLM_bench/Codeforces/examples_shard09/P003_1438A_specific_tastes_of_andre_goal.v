@@ -1,31 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P003_1438A_specific_tastes_of_andre_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P003_1438A_specific_tastes_of_andre_c_program_spec.
+Import P003_1438A_specific_tastes_of_andre_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P003_1438A_specific_tastes_of_andre_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i32;  * i32], void)%ctype :=
-  fun F =>
-HoareFun ([i32;  * i32], void)%ctype
-  (fun '((_ as n), (_ as out)) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 100) ”
-  &&  (IntArray.undef_full out n )))
-  (fun '((_ as n), (_ as out)) (_ : unit) =>
-  (EX (out_spec: (@list Z)) ,
-  “ (Spec n out_spec ) ”
-  &&  (IntArray.full out n out_spec )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

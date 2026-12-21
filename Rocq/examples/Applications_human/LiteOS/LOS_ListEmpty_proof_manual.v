@@ -7,6 +7,8 @@ Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.tick_backup.
 Local Open Scope sac.
 
+From SimpleC.EE.Applications_human.LiteOS Require Import LOS_ListEmpty_c_program.
+
 Lemma proof_of_LOS_ListEmpty_return_wit_1_split_goal_1 :
   LOS_ListEmpty_return_wit_1_split_goal_1.
 Proof.
@@ -28,8 +30,8 @@ Proof.
     unfold store_dll.
     Exists h pt.
     cancel.
-    cancel (&( node # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
-    cancel (&( node # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).
+    cancel (&( node # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
+    cancel (&( node # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).
 Qed.
 
 Lemma proof_of_LOS_ListEmpty_return_wit_1 : LOS_ListEmpty_return_wit_1.
@@ -48,8 +50,8 @@ Lemma dllseg_neq:
     “ l = a :: l0 ” &&
     “ x = a.(ptr) ” &&
     storeA x a.(dll_data) **
-    &(x # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> px ** 
-    &(x # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z **
+    &(x # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> px ** 
+    &(x # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z **
     dllseg storeA z x y py l0.
 Proof.
   intros.
@@ -59,8 +61,8 @@ Proof.
     Exists z0 d l.
     split_pure_spatial.
     - cancel (storeA x d.(dll_data)).
-      cancel (&( x # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> px).
-      cancel (&( x # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z0).
+      cancel (&( x # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> px).
+      cancel (&( x # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z0).
       cancel (dllseg storeA z0 x y py l).
     - split_pures; dump_pre_spatial; try reflexivity; try exact H0.
 Qed.
@@ -76,9 +78,9 @@ Proof.
     dump_pre_spatial.
     reflexivity.
     -
-    simpl.
+    cbn [DllPredicates.dllseg].
     Intros z.
-    prop_apply (dup_store_ptr (&(node # "LOS_DL_LIST" ->ₛ "pstPrev")) node pt).
+    prop_apply (dup_store_ptr (&(node # struct "LOS_DL_LIST" ->ₛ "pstPrev")) node pt).
     LLM_pre_process ltac:(int_auto).
 Qed.
 
@@ -89,8 +91,8 @@ Proof.
     unfold store_dll.
     Exists h pt.
     cancel.
-    cancel (&( node # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
-    cancel (&( node # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).
+    cancel (&( node # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
+    cancel (&( node # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).
 Qed.
 
 Lemma proof_of_LOS_ListEmpty_return_wit_2 : LOS_ListEmpty_return_wit_2.

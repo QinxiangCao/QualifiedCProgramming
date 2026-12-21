@@ -15,14 +15,14 @@
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P080_1316E_team_building_lib */
 /*@ Import Lean open CF09P080 */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list Z -> list(list Z) -> Prop)
       (Spec : Z -> list Z -> list(list Z) -> Z -> Prop)
       (concat : list(list Z) -> list Z)
 */
 /* QCP_INSERT_END:shard09-P080-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (BitCount : Z -> Z -> Prop)
       (PeoplePermutation : list Z -> list Z -> list Z -> list Z -> Prop)
       (PeopleHeapParentsFrom : list Z -> Z -> Z -> Prop)
@@ -30,7 +30,7 @@
       (increasing : list Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (BitCountProgress : Z -> Z -> Z -> Prop)
       (PeopleSiftProgress : list Z -> list Z -> list Z -> list Z -> Z -> Z -> Z -> Z -> Prop)
       (PeopleSelectedLargerChild : list Z -> Z -> Z -> Z -> Prop)
@@ -45,7 +45,7 @@
       (TeamCopyPrefix : list Z -> list Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (BoundedTeamDPTable : list Z -> list(list Z) -> list Z -> Z -> Z -> Z -> list Z -> Prop)
       (BoundedTeamNextRowProgress : list Z -> list Z -> list(list Z) -> Z -> Z -> Z -> list Z -> list Z -> Z -> Prop)
       (BoundedTeamRoleUpdateProgress : list Z -> list Z -> list(list Z) -> Z -> Z -> Z -> list Z -> list Z -> Z -> Z -> Prop)

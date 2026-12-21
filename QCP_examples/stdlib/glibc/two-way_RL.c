@@ -1,6 +1,6 @@
 #include "verification_stdlib.h"
 #include "verification_list.h"
-/*@ Extern Coq (UCharArray::full : Z -> Z -> list Z -> Assertion)
+/*@ Extern (UCharArray::full : Z -> Z -> list Z -> Assertion)
                (UCharArray::missing_i: Z -> Z -> Z -> Z -> list Z -> Assertion)
                (UCharArray::seg: Z -> Z -> Z -> list Z -> Assertion)
                (UCharArray::undef_full: Z -> Z -> Assertion)
@@ -13,9 +13,9 @@
 #include "int_array_def.h"
 #include "safeexecE_two_way_def.h"
 
-/*@ Extern Coq addr := Z */
+/*@ Extern addr := Z */
 
-/*@ Extern Coq (ATrue: {A} -> A -> Prop)
+/*@ Extern (ATrue: {A} -> A -> Prop)
                 (maketuple: {A} {B} -> A -> B -> (A * B))
                 (applyf: {A} {B} -> (A -> B) -> A -> B)
                 (critical_factorization_spec: list Z -> (Z * Z) -> Prop)

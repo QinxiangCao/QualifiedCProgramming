@@ -5,15 +5,17 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 600
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P040_1983C_have_your_cake_and_eat_it_too_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P040_1983C_have_your_cake_and_eat_it_too_goal P040_1983C_have_your_cake_and_eat_it_too_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev matrix := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev matrix := naive_C_Rules.Int64PtrArray2
 
 private theorem row_length (a b c : List Int) (who : Int) (hw : 0≤who ∧ who<3)
     (hb : Zlength b=Zlength a) (hc : Zlength c=Zlength a) : Zlength (Znth who [a,b,c] [])=Zlength a := by
@@ -44,8 +46,10 @@ private theorem sum_snoc (row : List Int) (start i : Int) (hs : 0≤start ∧ st
 
 private theorem merge_row (a b c : List Int) (v who row_ptr n : Int) (hw : 0≤who ∧ who<3)
     (hn : n=Zlength (Znth who [a,b,c] [])) :
+    letI : CEnv := P040_1983C_have_your_cake_and_eat_it_too_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
     (matrix.missing_i v 3 who row_ptr [a,b,c] ** ((v+who*sizeof(PTR)) # Ptr |-> row_ptr) **
       int64Array.full row_ptr n (Znth who [a,b,c] [])) |-- matrix.full v 3 [a,b,c] := by
+  letI : CEnv := P040_1983C_have_your_cake_and_eat_it_too_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hm := matrix.missing_i_merge_to_full v who 3 row_ptr [a,b,c] (Znth who [a,b,c] []) hw
   rw [replace_Znth_Znth] at hm
   change ((((v+who*sizeof(PTR)) # Ptr |-> row_ptr) ** int64Array.full row_ptr (Zlength (Znth who [a,b,c] [])) (Znth who [a,b,c] [])) ** matrix.missing_i v 3 who row_ptr [a,b,c]) |-- matrix.full v 3 [a,b,c] at hm
@@ -55,9 +59,11 @@ private theorem merge_row (a b c : List Int) (v who row_ptr n : Int) (hw : 0≤w
 
 private theorem split_row (a b c : List Int) (v who n : Int) (hw : 0≤who ∧ who<3)
     (hn : n=Zlength (Znth who [a,b,c] [])) :
+    letI : CEnv := P040_1983C_have_your_cake_and_eat_it_too_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
     matrix.full v 3 [a,b,c] |-- EX row_ptr : Int,
       matrix.missing_i v 3 who row_ptr [a,b,c] ** ((v+who*sizeof(PTR)) # Ptr |-> row_ptr) **
       int64Array.full row_ptr n (Znth who [a,b,c] []) := by
+  letI : CEnv := P040_1983C_have_your_cake_and_eat_it_too_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hm := matrix.full_split_to_missing_i v who 3 [a,b,c] hw
   change matrix.full v 3 [a,b,c] |-- EX row_ptr : Int, ((((v+who*sizeof(PTR)) # Ptr |-> row_ptr) ** int64Array.full row_ptr (Zlength (Znth who [a,b,c] [])) (Znth who [a,b,c] [])) ** matrix.missing_i v 3 who row_ptr [a,b,c]) at hm
   sep_apply hm
@@ -795,15 +801,10 @@ theorem proof_of_try_order_entail_wit_14 : try_order_entail_wit_14 := by
   sep_apply (intArray.undef_full_to_undef_seg out_pre 6)
   split_pure_spatial
   · simp only [Int.mul_zero]
-    have he : emp |-- intArray.seg out_pre 0 0 [] := by
-      intro s hs
-      exact ⟨rfl,rfl,hs⟩
-    have hf : ((matrix.full v_pre 3 [a,b,c] ** emp) ** intArray.undef_seg out_pre 0 6) |-- ((matrix.full v_pre 3 [a,b,c] ** intArray.seg out_pre 0 0 []) ** intArray.undef_seg out_pre 0 6) :=
-      naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
-        (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (naive_C_Rules.toContext.derivable1_refl _) he)
-        (naive_C_Rules.toContext.derivable1_refl _)
-    apply naive_C_Rules.toContext.derivable1_trans _ _ _ ?_ hf
-    cancel
+    sep_apply_r_atomic (intArray.seg_empty out_pre 0 0).2
+    split_pure_spatial
+    · cancel
+    · dump_pre_spatial; rfl
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | omega | (intro j hj; omega)
 
@@ -999,6 +1000,7 @@ theorem proof_of_solver_entail_wit_6 : solver_entail_wit_6 := by
   rw [List.append_assoc] at he
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (sublist 0 (3*z) table_2) ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) (sublist (3*(z+1)) 18 table_2) ?_
+  letI : CEnv := P040_1983C_have_your_cake_and_eat_it_too_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (intArray.full_split_to_seg (&("orders")) (3*z) 18 table_2 (by omega))
     sep_apply (intArray.seg_split_to_seg (&("orders")) (3*z) (3*(z+1)) 18 (sublist (3*z) 18 table_2) (by omega))
@@ -1006,7 +1008,6 @@ theorem proof_of_solver_entail_wit_6 : solver_entail_wit_6 := by
     sep_apply (intArray.seg_to_full (&("orders")) (3*z) (3*(z+1)) (OrderFor z))
     rw [show 3*(z+1)-3*z=3 by omega]
     cancel
-    exact naive_C_Rules.toContext.derivable1_refl _
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | rfl | (rw [←he]; exact PreH15)
 
@@ -1017,6 +1018,7 @@ theorem proof_of_solver_entail_wit_9 : solver_entail_wit_9 := by
   refine Automation.exp_right_rule (CRules := naive_C_Rules) before_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) after_2 ?_
   refine Automation.exp_right_rule (CRules := naive_C_Rules) result_2 ?_
+  letI : CEnv := P040_1983C_have_your_cake_and_eat_it_too_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · rw [PreH18]
     sep_apply (merge_orders (&("orders")) z before_2 after_2 ⟨PreH15,PreH16⟩)
@@ -1037,6 +1039,7 @@ theorem proof_of_solver_entail_wit_10 : solver_entail_wit_10 := by
       subst k
       exact ⟨OrderFor z,PreH23,PreH2⟩
   refine Automation.exp_right_rule (CRules := naive_C_Rules) table_2 ?_
+  letI : CEnv := P040_1983C_have_your_cake_and_eat_it_too_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · rw [PreH17,PreH19]
     sep_apply (merge_orders (&("orders")) z before after ⟨PreH14,PreH15⟩)

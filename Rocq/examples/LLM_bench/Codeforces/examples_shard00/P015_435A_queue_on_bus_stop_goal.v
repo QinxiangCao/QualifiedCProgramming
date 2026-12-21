@@ -1,35 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P015_435A_queue_on_bus_stop_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P015_435A_queue_on_bus_stop_c_program_spec.
+Import P015_435A_queue_on_bus_stop_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P015_435A_queue_on_bus_stop_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (groups_data: (@list Z)),
-HoareFun ([ * i32; i32; i32], i32)%ctype
-  (fun '((_ as groups), ((_ as n), (_ as capacity))) =>
-  (“ (1 <= ((@Zlength Z) (groups_data))) ”
-  &&  “ (((@Zlength Z) (groups_data)) <= 100) ”
-  &&  “ (1 <= capacity) ”
-  &&  “ (capacity <= 100) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (groups_data)))) -> ((1 <= (Znth i groups_data 0)) /\ ((Znth i groups_data 0) <= capacity))) ”
-  &&  “ (n = ((@Zlength Z) (groups_data))) ”
-  &&  (IntArray.full groups n groups_data )))
-  (fun '((_ as groups), ((_ as n), (_ as capacity))) retval =>
-  (“ (Spec capacity groups_data retval ) ”
-  &&  (IntArray.full groups n groups_data )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

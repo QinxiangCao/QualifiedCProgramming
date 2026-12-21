@@ -1,82 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P036_1201C_maximum_median_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P036_1201C_maximum_median_c_program_spec.
+Import P036_1201C_maximum_median_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i64], i64)%ctype :=
-  fun F =>
-ALL (values: (@list Z)),
-HoareFun ([ * i32; i32; i64], i64)%ctype
-  (fun '((_ as a), ((_ as n), (_ as k))) =>
-  (“ (1 <= k) ”
-  &&  “ (k <= 1000000000) ”
-  &&  “ (Pre k values ) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= 200000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
-  &&  “ (n = ((@Zlength Z) (values))) ”
-  &&  (IntArray.full a n values )))
-  (fun '((_ as a), ((_ as n), (_ as k))) retval =>
-  (EX (a_after: (@list Z)) ,
-  “ (Spec k values retval ) ”
-  &&  “ (Permutation values a_after ) ”
-  &&  (IntArray.full a n a_after )))
-  F.
-End solver.
-Module cost.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i64], i64)%ctype :=
-  fun F =>
-ALL (sorted: (@list Z)),
-HoareFun ([ * i32; i32; i64], i64)%ctype
-  (fun '((_ as a), ((_ as n), (_ as m))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 200000) ”
-  &&  “ (0 <= m) ”
-  &&  “ (m <= 2000000000) ”
-  &&  “ (((@Zlength Z) (sorted)) = n) ”
-  &&  “ (mono_nondec sorted ) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i sorted 0)) /\ ((Znth i sorted 0) <= 1000000000))) ”
-  &&  (IntArray.full a n sorted )))
-  (fun '((_ as a), ((_ as n), (_ as m))) retval =>
-  (“ (retval = (MedianRaiseCost (sorted) (m))) ”
-  &&  (IntArray.full a n sorted )))
-  F.
-End cost.
-Module quicksort.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 200000) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (mono_nondec l1 ) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End quicksort.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module cost.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "cost" ) ) Specs.cost.default.
-End cost.
-Module quicksort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quicksort" ) ) Specs.quicksort.default.
-End quicksort.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function cost -----*)
 

@@ -4,7 +4,7 @@ begin
 
 named_theorems linear_modular_inverse_goal_vc_proofs "Primary VC proofs"
 
-locale linear_modular_inverse_goal_Operations = QCP32BE_Operations 
+locale linear_modular_inverse_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,14 +12,16 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation linear_modular_inverse_safety_wit_1 :: "bool" where
   "linear_modular_inverse_safety_wit_1 \<equiv>
     (\<forall> (p::int) (inverse::int).
       ((PrimeForLinearInverse p) \<longrightarrow>
       (2 <= p) \<longrightarrow>
       (p <= 46340) \<longrightarrow>
-      ((  (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)
   ** (IntArray.undef_seg inverse (1::int) p)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -29,8 +31,8 @@ abbreviation linear_modular_inverse_safety_wit_2 :: "bool" where
       ((PrimeForLinearInverse p) \<longrightarrow>
       (2 <= p) \<longrightarrow>
       (p <= 46340) \<longrightarrow>
-      ((  (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)
   ** (IntArray.undef_seg inverse (1::int) p)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -40,11 +42,11 @@ abbreviation linear_modular_inverse_safety_wit_3 :: "bool" where
       ((PrimeForLinearInverse p) \<longrightarrow>
       (2 <= p) \<longrightarrow>
       (p <= 46340) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** ((inverse + (1 * sizeof(INT))) # INT |-> 1)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((inverse + (1 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> 1)
   ** (IntArray.undef_seg inverse ((1::int) + 1) p)
-  ** (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation linear_modular_inverse_safety_wit_4 :: "bool" where
@@ -58,10 +60,10 @@ abbreviation linear_modular_inverse_safety_wit_4 :: "bool" where
       (i <= p) \<longrightarrow>
       ((Zlength values) = (i - 1)) \<longrightarrow>
       (ModularInversePrefix p i values) \<longrightarrow>
-      ((  (&(''quotient'') # INT |->_)
-  ** (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''quotient'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.seg inverse (1::int) i values)
   ** (IntArray.undef_seg inverse i p)) |-- (  \<lceil>((p ~= (INT_MIN)) | (i ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(i ~= 0)\<rceil>\<^sub>p))))"
@@ -77,11 +79,11 @@ abbreviation linear_modular_inverse_safety_wit_5 :: "bool" where
       (i <= p) \<longrightarrow>
       ((Zlength values) = (i - 1)) \<longrightarrow>
       (ModularInversePrefix p i values) \<longrightarrow>
-      ((  (&(''remainder'') # INT |->_)
-  ** (&(''quotient'') # INT |-> (p \<div> i))
-  ** (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''remainder'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''quotient'') # INT |-> (p \<div> i))
+  ** ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.seg inverse (1::int) i values)
   ** (IntArray.undef_seg inverse i p)) |-- (  \<lceil>((p ~= (INT_MIN)) | (i ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(i ~= 0)\<rceil>\<^sub>p))))"
@@ -105,11 +107,11 @@ abbreviation linear_modular_inverse_safety_wit_6 :: "bool" where
       ((Zlength values) = (i - 1)) \<longrightarrow>
       (ModularInversePrefix p i values) \<longrightarrow>
       ((  (IntArray.seg inverse (1::int) i values)
-  ** (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''quotient'') # INT |-> quotient)
-  ** (&(''remainder'') # INT |-> remainder)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''quotient'') # INT |-> quotient)
+  ** ((cenv_variable_address qcp_selected_env ''remainder'') # INT |-> remainder)
   ** (IntArray.undef_seg inverse i p)) |-- (  \<lceil>((((p - quotient) * (Znth (remainder - 1) values 0)) ~= (INT_MIN)) | (p ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(p ~= 0)\<rceil>\<^sub>p))))"
 
@@ -132,11 +134,11 @@ abbreviation linear_modular_inverse_safety_wit_7 :: "bool" where
       ((Zlength values) = (i - 1)) \<longrightarrow>
       (ModularInversePrefix p i values) \<longrightarrow>
       ((  (IntArray.seg inverse (1::int) i values)
-  ** (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''quotient'') # INT |-> quotient)
-  ** (&(''remainder'') # INT |-> remainder)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''quotient'') # INT |-> quotient)
+  ** ((cenv_variable_address qcp_selected_env ''remainder'') # INT |-> remainder)
   ** (IntArray.undef_seg inverse i p)) |-- (  \<lceil>(((p - quotient) * (Znth (remainder - 1) values 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((p - quotient) * (Znth (remainder - 1) values 0)))\<rceil>\<^sub>p))))"
 
@@ -158,11 +160,11 @@ abbreviation linear_modular_inverse_safety_wit_8 :: "bool" where
       ((Znth (remainder - 1) values 0) < p) \<longrightarrow>
       ((Zlength values) = (i - 1)) \<longrightarrow>
       (ModularInversePrefix p i values) \<longrightarrow>
-      ((  (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''quotient'') # INT |-> quotient)
-  ** (&(''remainder'') # INT |-> remainder)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''quotient'') # INT |-> quotient)
+  ** ((cenv_variable_address qcp_selected_env ''remainder'') # INT |-> remainder)
   ** (IntArray.seg inverse (1::int) i values)
   ** (IntArray.undef_seg inverse i p)) |-- (  \<lceil>((p - quotient) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (p - quotient))\<rceil>\<^sub>p))))"
@@ -187,9 +189,9 @@ abbreviation linear_modular_inverse_safety_wit_9 :: "bool" where
       (ModularInversePrefix p i values) \<longrightarrow>
       ((  (IntArray.seg inverse (1::int) (i + 1) (values @ ((((p - quotient) * (Znth (remainder - 1) values 0)) % p) # ([] :: int list))))
   ** (IntArray.undef_seg inverse (i + 1) p)
-  ** (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation linear_modular_inverse_safety_wit_10 :: "bool" where
@@ -212,9 +214,9 @@ abbreviation linear_modular_inverse_safety_wit_10 :: "bool" where
       (ModularInversePrefix p i values) \<longrightarrow>
       ((  (IntArray.seg inverse (1::int) (i + 1) (values @ ((((p - quotient) * (Znth (remainder - 1) values 0)) % p) # ([] :: int list))))
   ** (IntArray.undef_seg inverse (i + 1) p)
-  ** (&(''p'') # INT |-> p)
-  ** (&(''inverse'') # PTR |-> inverse)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''p'') # INT |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''inverse'') # PTR |-> inverse)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation linear_modular_inverse_entail_wit_1 :: "bool" where
@@ -224,7 +226,7 @@ abbreviation linear_modular_inverse_entail_wit_1 :: "bool" where
       ((PrimeForLinearInverse p) \<longrightarrow>
       (2 <= p) \<longrightarrow>
       (p <= 46340) \<longrightarrow>
-      ((  ((inverse + (1 * sizeof(INT))) # INT |-> 1)
+      ((  ((inverse + (1 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> 1)
   ** (IntArray.undef_seg inverse ((1::int) + 1) p)) |-- (  EX values::(int list).
   \<lceil>(PrimeForLinearInverse p)\<rceil>\<^sub>p &&
   \<lceil>(2 <= p)\<rceil>\<^sub>p &&
@@ -242,7 +244,7 @@ abbreviation linear_modular_inverse_entail_wit_1 :: "bool" where
       (PrimeForLinearInverse p) \<longrightarrow>
       (2 <= p) \<longrightarrow>
       (p <= 46340) \<longrightarrow>
-      ((  ((inverse + (1 * sizeof(INT))) # INT |-> 1)) |-- (  EX values::(int list).
+      ((  ((inverse + (1 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> 1)) |-- (  EX values::(int list).
   \<lceil>(PrimeForLinearInverse p)\<rceil>\<^sub>p &&
   \<lceil>(2 <= p)\<rceil>\<^sub>p &&
   \<lceil>(p <= 46340)\<rceil>\<^sub>p &&
@@ -509,7 +511,7 @@ abbreviation linear_modular_inverse_partial_solve_wit_1 :: "bool" where
       ((  (IntArray.undef_seg inverse (1::int) p)) |-- (  \<lceil>(PrimeForLinearInverse p)\<rceil>\<^sub>p &&
   \<lceil>(2 <= p)\<rceil>\<^sub>p &&
   \<lceil>(p <= 46340)\<rceil>\<^sub>p
-  &&  ((inverse + (1 * sizeof(INT))) # INT |->_)
+  &&  ((inverse + (1 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.undef_seg inverse ((1::int) + 1) p)))))"
 
 abbreviation linear_modular_inverse_partial_solve_wit_2 :: "bool" where
@@ -546,7 +548,7 @@ abbreviation linear_modular_inverse_partial_solve_wit_2 :: "bool" where
   \<lceil>((Znth (remainder - 1) values 0) < p)\<rceil>\<^sub>p &&
   \<lceil>((Zlength values) = (i - 1))\<rceil>\<^sub>p &&
   \<lceil>(ModularInversePrefix p i values)\<rceil>\<^sub>p
-  &&  ((inverse + (remainder * sizeof(INT))) # INT |-> (Znth (remainder - 1) values 0))
+  &&  ((inverse + (remainder * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (remainder - 1) values 0))
   ** (IntArray.missing_i inverse remainder (1::int) i values)
   ** (IntArray.undef_seg inverse i p)))))"
 
@@ -584,7 +586,7 @@ abbreviation linear_modular_inverse_partial_solve_wit_3 :: "bool" where
   \<lceil>((Znth (remainder - 1) values 0) < p)\<rceil>\<^sub>p &&
   \<lceil>((Zlength values) = (i - 1))\<rceil>\<^sub>p &&
   \<lceil>(ModularInversePrefix p i values)\<rceil>\<^sub>p
-  &&  ((inverse + (i * sizeof(INT))) # INT |->_)
+  &&  ((inverse + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.undef_seg inverse (i + 1) p)
   ** (IntArray.seg inverse (1::int) i values)))))"
 

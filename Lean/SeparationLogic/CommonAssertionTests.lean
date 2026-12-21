@@ -152,6 +152,12 @@ def acceptsDerivedPredModule (CRules : SeparationLogicSig)
 #check Invalid_undef_store
 #check dup_data_at_error
 #check dup_data_at_error_prop
+#check indexed_seg
+#check indexed_missing_i
+#check indexed_full
+#check indexed_undef_seg
+#check indexed_undef_missing_i
+#check indexed_undef_full
 #check store_array_rec
 #check store_array_missing_i_rec
 #check store_array
@@ -166,8 +172,6 @@ def acceptsDerivedPredModule (CRules : SeparationLogicSig)
 #check typed_poly_store
 #check poly_store
 #check poly_undef_store
-#check struct_padding
-#check union_padding
 #check derivable1_wand_sepcon_adjoint
 #check all_list
 
@@ -238,7 +242,6 @@ example (x : Int) : (x # UChar |->_) = undef_store_uchar SacContext.arch SacCont
 #check fun (x : Int) => x # Ptr |->_
 #check fun (x value : Int) (ty : front_end_type) => x # ty |-> value
 #check fun (x : Int) (ty : front_end_type) => x # ty |->_
-#check fun (x : lvalue_expr) => Padding(x, "S")
 #check fun (xs : List Int) (x : Int) => xs +:: x
 
 -- Source edge behavior: negative lengths produce zero cells.
@@ -1469,6 +1472,53 @@ example (x value : Int)
     store_ptr TestRules x value |-- store_ptr TestRules x value := by
   fail_if_success sep_apply hRule
   exact TestRules.toContext.derivable1_refl _
+
+-- Record-specific generated padding must not silently fall back to emp.
+-- Preserve the generic-integer wrapper support already present in democases.
+-- These are public cancellation consumers, not new normalization tactics.
+example (n : Nat) (align x v : Int) (P : SacContext.Assertion) :
+    DerivedPredSig.store_integer SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian TestRules n align x v ** P |--
+      P ** DerivedPredSig.store_integer SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian TestRules n align x v := by
+  cancel
+
+example (n : Nat) (align x v : Int) (P : SacContext.Assertion) :
+    DerivedPredSig.store_uinteger SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian TestRules n align x v ** P |--
+      P ** DerivedPredSig.store_uinteger SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian TestRules n align x v := by
+  cancel
+
+example (n : Nat) (align x : Int) (P : SacContext.Assertion) :
+    DerivedPredSig.undef_store_integer SimpleC.SL.CArch.Arch32 TestRules n align x ** P |--
+      P ** DerivedPredSig.undef_store_integer SimpleC.SL.CArch.Arch32 TestRules n align x := by
+  cancel
+
+example : True := by
+  fail_if_success
+    have : DerivedPredSig.store_integer SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian TestRules 4 4 0 0 |--
+        DerivedPredSig.store_integer SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian TestRules 4 4 0 1 := by
+      cancel
+  trivial
+
+example : True := by
+  fail_if_success
+    have : DerivedPredSig.store_uinteger SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian TestRules 4 4 0 0 |--
+        DerivedPredSig.store_uinteger SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian TestRules 4 4 0 1 := by
+      cancel
+  trivial
+
+example : True := by
+  fail_if_success
+    have : DerivedPredSig.undef_store_integer SimpleC.SL.CArch.Arch32 TestRules 4 4 0 |--
+        DerivedPredSig.undef_store_integer SimpleC.SL.CArch.Arch32 TestRules 4 4 4 := by
+      cancel
+  trivial
+
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for name in #[`SimpleC.SL.CommonAssertion.DerivedPredSig.struct_padding,
+                `SimpleC.SL.CommonAssertion.DerivedPredSig.union_padding] do
+    if (env.find? name).isSome then
+      throwError "Removed placeholder padding API has reappeared: {name}"
 
 example (P Q : SacContext.Assertion) : P |-- P := by
   sepcon_contains P (Q ** P)

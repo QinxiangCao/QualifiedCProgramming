@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.magic_items Require Import magic_items_goal.
+From SimpleC.EE.LLM_bench.Algorithms.magic_items Require Import magic_items_c_program.
+#[local] Existing Instance magic_items_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.magic_items Require Import magic_items_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_lib.
@@ -689,7 +691,12 @@ Proof.
   destruct (magic_init_tail__dp_initialization dl j Hdl PreH8 PreH18 PreH19) as [tail [Heq Htail]].
   Exists dl.
   split_pure_spatial.
-  - rewrite Hj. unfold IntArray.full, IntArray.seg, store_array. repeat progress cancel.
+  - rewrite Hj.
+    pose proof (IntArray.seg_to_full (&("dp")) 0 (k+1) dl) as Hfull.
+    replace ((&("dp")) + 0 * sizeof(INT)) with (&("dp")) in Hfull by lia.
+    replace (k+1-0) with (k+1) in Hfull by lia.
+    sep_apply_l_atomic Hfull.
+    repeat progress cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     + rewrite Heq. constructor; [lia|].
       eapply Forall_impl; [|exact Htail]. intros x Hx. subst x. lia.

@@ -1,5 +1,7 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program
+import SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program_spec
+import SimpleC.EE.LLM_bench.Algorithms.Dijkstra.priority_queue_index_def_h_program
 import MonadLib.StateRelMonad.safeexec_lib
 import SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_lib
 
@@ -10,84 +12,95 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program
+open SimpleC.EE.LLM_bench.Algorithms.Dijkstra.priority_queue_index_def_h_program
 open MonadLib MonadLib.StateRelMonad
 open SimpleC.EE.LLM_bench.Data_structures.priority_queue_index.priority_queue_index_lib
 open DijkstraLinkedForwardStar
 open DijkstraIndexQueue
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance Dijkstra_linked_forward_star_index_queue_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def dijkstra_linked_forward_star_init_safety_wit_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dist0 : (List Int)) (vertex_count : Int) (source : Int) (dist : Int) ,
 forall (PreH1 : ((0 : Int) < vertex_count)) (PreH2 : (vertex_count <= 10)) (PreH3 : ((0 : Int) <= source)) (PreH4 : (source < vertex_count)) (PreH5 : (vector_shape dist0)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -99,7 +112,8 @@ forall (PreH1 : ((0 : Int) < vertex_count)) (PreH2 : (vertex_count <= 10)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_init_safety_wit_2 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : ((0 : Int) < vertex_count)) (PreH2 : (vertex_count <= 10)) (PreH3 : ((0 : Int) <= source)) (PreH4 : (source < vertex_count)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= 10)) (PreH7 : (dist_init_loop i dist_cur)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -111,7 +125,8 @@ forall (PreH1 : ((0 : Int) < vertex_count)) (PreH2 : (vertex_count <= 10)) (PreH
   “ (10 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 10) ”
 
-noncomputable def dijkstra_linked_forward_star_init_safety_wit_3 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -123,7 +138,8 @@ forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def dijkstra_linked_forward_star_init_safety_wit_4 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
   (intArray.full dist 10 ((@replace_Znth Int) (i) (1000000000) (dist_cur)))
@@ -135,7 +151,8 @@ forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def dijkstra_linked_forward_star_init_safety_wit_5 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
   (intArray.full dist 10 ((@replace_Znth Int) (i) (1000000000) (dist_cur)))
@@ -147,7 +164,8 @@ forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def dijkstra_linked_forward_star_init_safety_wit_6 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -158,7 +176,8 @@ forall (PreH1 : (i >= 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_init_entail_wit_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (dist0 : (List Int)) (vertex_count : Int) (source : Int) (dist : Int) ,
 forall (PreH1 : ((0 : Int) < vertex_count)) (PreH2 : (vertex_count <= 10)) (PreH3 : ((0 : Int) <= source)) (PreH4 : (source < vertex_count)) (PreH5 : (vector_shape dist0)) ,
@@ -183,12 +202,14 @@ forall (PreH1 : ((0 : Int) < vertex_count)) (PreH2 : (vertex_count <= 10)) (PreH
   &&  emp
 )
 
-noncomputable def dijkstra_linked_forward_star_init_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dist0 : (List Int)) (vertex_count : Int) (source : Int) ,
 forall (PreH1 : ((0 : Int) < vertex_count)) (PreH2 : (vertex_count <= 10)) (PreH3 : ((0 : Int) <= source)) (PreH4 : (source < vertex_count)) (PreH5 : (vector_shape dist0)) ,
   (dist_init_loop (0 : Int) dist0)
 
-noncomputable def dijkstra_linked_forward_star_init_entail_wit_2 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
@@ -213,12 +234,14 @@ forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_
   &&  emp
 )
 
-noncomputable def dijkstra_linked_forward_star_init_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (vertex_count : Int) (source : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
   (dist_init_loop (i + 1) ((@replace_Znth Int) (i) (1000000000) (dist_cur)))
 
-noncomputable def dijkstra_linked_forward_star_init_return_wit_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
@@ -237,12 +260,14 @@ forall (PreH1 : (i >= 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex
   &&  emp
 )
 
-noncomputable def dijkstra_linked_forward_star_init_return_wit_1_split_goal_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (vertex_count : Int) (source : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
   (dijkstra_init_dist vertex_count source ((@replace_Znth Int) (source) ((0 : Int)) (dist_cur)))
 
-noncomputable def dijkstra_linked_forward_star_init_partial_solve_wit_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
   (intArray.full dist 10 dist_cur)
@@ -258,7 +283,8 @@ forall (PreH1 : (i < 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_
   &&  (((dist + (i * sizeof(INT)))) # Int |->_)
   ** (intArray.missing_i dist i (0 : Int) 10 dist_cur)
 
-noncomputable def dijkstra_linked_forward_star_init_partial_solve_wit_2 : Prop :=
+noncomputable def dijkstra_linked_forward_star_init_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (vertex_count : Int) (source : Int) (dist : Int) (dist_cur : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex_count <= 10)) (PreH4 : ((0 : Int) <= source)) (PreH5 : (source < vertex_count)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= 10)) (PreH8 : (dist_init_loop i dist_cur)) ,
   (intArray.full dist 10 dist_cur)
@@ -274,7 +300,8 @@ forall (PreH1 : (i >= 10)) (PreH2 : ((0 : Int) < vertex_count)) (PreH3 : (vertex
   &&  (((dist + (source * sizeof(INT)))) # Int |->_)
   ** (intArray.missing_i dist source (0 : Int) 10 dist_cur)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (dist0 : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (dist1 : (List Int)) ,
 forall (PreH1 : (dijkstra_init_dist vertex_count source dist1)) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : ((0 : Int) < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : ((0 : Int) <= edge_count)) (PreH9 : (edge_count <= 100000)) (PreH10 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH11 : (vector_shape dist0)) (PreH12 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "queue_size" ) )) # Int |->_)
@@ -297,7 +324,8 @@ forall (PreH1 : (dijkstra_init_dist vertex_count source dist1)) (PreH2 : (graph_
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_2 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_init : (Int -> Prop)) (dist_init : (List Int)) (queue_set_initial_after : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : ((0 : Int) < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init)) (PreH9 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH10 : (visited_set_empty visited_init)) (PreH11 : (queue_set_empty = ((@list_to_multiset (Int × Int)) ((@List.nil (Int × Int)))))) (PreH12 : (index_queue_push_result queue_set_empty queue_set_initial_after source (0 : Int))) (PreH13 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -319,7 +347,8 @@ forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_coun
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_3 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_init : (Int -> Prop)) (dist_init : (List Int)) (queue_set_initial_after : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : ((0 : Int) < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init)) (PreH9 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH10 : (visited_set_empty visited_init)) (PreH11 : (queue_set_empty = ((@list_to_multiset (Int × Int)) ((@List.nil (Int × Int)))))) (PreH12 : (index_queue_push_result queue_set_empty queue_set_initial_after source (0 : Int))) (PreH13 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -341,7 +370,8 @@ forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_coun
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_4 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_init : (Int -> Prop)) (dist_init : (List Int)) (queue_set_initial_after : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : ((0 : Int) < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init)) (PreH9 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH10 : (visited_set_empty visited_init)) (PreH11 : (queue_set_empty = ((@list_to_multiset (Int × Int)) ((@List.nil (Int × Int)))))) (PreH12 : (index_queue_push_result queue_set_empty queue_set_initial_after source (0 : Int))) (PreH13 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -363,7 +393,8 @@ forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_coun
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_5 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_init : (Int -> Prop)) (dist_init : (List Int)) (queue_set_initial_after : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : ((0 : Int) < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init)) (PreH9 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH10 : (visited_set_empty visited_init)) (PreH11 : (queue_set_empty = ((@list_to_multiset (Int × Int)) ((@List.nil (Int × Int)))))) (PreH12 : (index_queue_push_result queue_set_empty queue_set_initial_after source (0 : Int))) (PreH13 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) ((@multiset_insert (Int × Int)) (queue_set_empty) ((heap_item ((0 : Int)) (source)))) (queue_size + 1))
@@ -385,7 +416,8 @@ forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_coun
   “ ((queue_size + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (queue_size + 1)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_6 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_init : (Int -> Prop)) (dist_init : (List Int)) (queue_set_initial_after : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : ((0 : Int) < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init)) (PreH9 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH10 : (visited_set_empty visited_init)) (PreH11 : (queue_set_empty = ((@list_to_multiset (Int × Int)) ((@List.nil (Int × Int)))))) (PreH12 : (index_queue_push_result queue_set_empty queue_set_initial_after source (0 : Int))) (PreH13 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) ((@multiset_insert (Int × Int)) (queue_set_empty) ((heap_item ((0 : Int)) (source)))) (queue_size + 1))
@@ -407,7 +439,8 @@ forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_coun
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_7 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_set : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count)) (PreH6 : (vertex_valid g source)) (PreH7 : (nonnegative_edges g)) (PreH8 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set)) (PreH9 : (dijkstra_heap_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set X)) (PreH10 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -429,7 +462,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_8 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_size : Int) ,
 forall (PreH1 : (queue_size ≠ (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set)) (PreH10 : (dijkstra_heap_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set X)) (PreH11 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "cur_distance" ) )) # Int |->_)
@@ -453,7 +487,8 @@ forall (PreH1 : (queue_size ≠ (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_9 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_size : Int) ,
 forall (PreH1 : (queue_size ≠ (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set)) (PreH10 : (dijkstra_heap_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set X)) (PreH11 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "cur_distance" ) )) # Int |->_)
@@ -477,7 +512,8 @@ forall (PreH1 : (queue_size ≠ (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_10 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_size : Int) (popped : (Int × Int)) (key_out_v : Int) (data_out_v : Int) ,
 forall (PreH1 : (key_out_v = (item_key (popped)))) (PreH2 : (data_out_v = (item_data (popped)))) (PreH3 : (multiset_minimum queue_set popped)) (PreH4 : (queue_size ≠ (0 : Int))) (PreH5 : ((0 : Int) <= queue_size)) (PreH6 : (queue_size <= 100000)) (PreH7 : (100000 <= heap_capacity)) (PreH8 : ((edge_count + 1) <= heap_capacity)) (PreH9 : (graph_has_size g vertex_count)) (PreH10 : (vertex_valid g source)) (PreH11 : (nonnegative_edges g)) (PreH12 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set)) (PreH13 : (dijkstra_heap_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set X)) (PreH14 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "cur_distance" ) )) # Int |-> (key_out_v))
@@ -501,7 +537,8 @@ forall (PreH1 : (key_out_v = (item_key (popped)))) (PreH2 : (data_out_v = (item_
   “ ((queue_size - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (queue_size - 1)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_11 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_size : Int) (popped : (Int × Int)) (key_out_v : Int) (data_out_v : Int) ,
 forall (PreH1 : (key_out_v = (item_key (popped)))) (PreH2 : (data_out_v = (item_data (popped)))) (PreH3 : (multiset_minimum queue_set popped)) (PreH4 : (queue_size ≠ (0 : Int))) (PreH5 : ((0 : Int) <= queue_size)) (PreH6 : (queue_size <= 100000)) (PreH7 : (100000 <= heap_capacity)) (PreH8 : ((edge_count + 1) <= heap_capacity)) (PreH9 : (graph_has_size g vertex_count)) (PreH10 : (vertex_valid g source)) (PreH11 : (nonnegative_edges g)) (PreH12 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set)) (PreH13 : (dijkstra_heap_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set X)) (PreH14 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "cur_distance" ) )) # Int |-> (key_out_v))
@@ -525,7 +562,8 @@ forall (PreH1 : (key_out_v = (item_key (popped)))) (PreH2 : (data_out_v = (item_
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_12 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count)) (PreH6 : (vertex_valid g source)) (PreH7 : (nonnegative_edges g)) (PreH8 : ((0 : Int) <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : ((0 : Int) <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH13 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH14 : ((0 : Int) <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -549,7 +587,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (Pre
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_13 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count)) (PreH6 : (vertex_valid g source)) (PreH7 : (nonnegative_edges g)) (PreH8 : ((0 : Int) <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : ((0 : Int) <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH13 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH14 : (edge = (-1))) (PreH15 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH16 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -573,7 +612,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (Pre
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_14 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count)) (PreH6 : (vertex_valid g source)) (PreH7 : (nonnegative_edges g)) (PreH8 : ((0 : Int) <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : ((0 : Int) <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH13 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH14 : (edge = (-1))) (PreH15 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH16 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -598,7 +638,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (Pre
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_15 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count)) (PreH6 : (vertex_valid g source)) (PreH7 : (nonnegative_edges g)) (PreH8 : ((0 : Int) <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : ((0 : Int) <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH13 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH14 : ((0 : Int) <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -623,7 +664,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (Pre
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_16 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : (edge ≠ (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH14 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH15 : (edge = (-1))) (PreH16 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -647,7 +689,8 @@ forall (PreH1 : (edge ≠ (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (q
 |--
   “ False ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_17 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : (edge = (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH14 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH15 : ((0 : Int) <= edge)) (PreH16 : (edge < edge_count)) (PreH17 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH18 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -671,7 +714,8 @@ forall (PreH1 : (edge = (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (que
 |--
   “ False ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_18 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count)) (PreH6 : (vertex_valid g source)) (PreH7 : (nonnegative_edges g)) (PreH8 : ((0 : Int) <= cur_vertex)) (PreH9 : (cur_vertex < vertex_count)) (PreH10 : ((0 : Int) <= cur_distance)) (PreH11 : (cur_distance <= 1000000000)) (PreH12 : ((0 : Int) <= edge)) (PreH13 : (edge < edge_count)) (PreH14 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH15 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH16 : ((0 : Int) <= neighbor)) (PreH17 : (neighbor < vertex_count)) (PreH18 : (neighbor < 10)) (PreH19 : ((0 : Int) <= edge_weight)) (PreH20 : (edge_weight <= 1000000000)) (PreH21 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH22 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH23 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH24 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -698,7 +742,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size <= 100000)) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_19 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : (edge_weight < (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH23 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH24 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH25 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -724,7 +769,8 @@ forall (PreH1 : (edge_weight < (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) (
 |--
   “ False ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_20 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : (edge_weight >= (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH23 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH24 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH25 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -751,7 +797,8 @@ forall (PreH1 : (edge_weight >= (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) 
   “ ((1000000000 - edge_weight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (1000000000 - edge_weight)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_21 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : (edge_weight >= (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH23 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH24 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH25 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -778,7 +825,8 @@ forall (PreH1 : (edge_weight >= (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) 
   “ (1000000000 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1000000000) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_22 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : (cur_distance <= (1000000000 - edge_weight))) (PreH2 : (edge_weight >= (0 : Int))) (PreH3 : ((0 : Int) <= queue_size)) (PreH4 : (queue_size <= 100000)) (PreH5 : (100000 <= heap_capacity)) (PreH6 : ((edge_count + 1) <= heap_capacity)) (PreH7 : (graph_has_size g vertex_count)) (PreH8 : (vertex_valid g source)) (PreH9 : (nonnegative_edges g)) (PreH10 : ((0 : Int) <= cur_vertex)) (PreH11 : (cur_vertex < vertex_count)) (PreH12 : ((0 : Int) <= cur_distance)) (PreH13 : (cur_distance <= 1000000000)) (PreH14 : ((0 : Int) <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH17 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH18 : ((0 : Int) <= neighbor)) (PreH19 : (neighbor < vertex_count)) (PreH20 : (neighbor < 10)) (PreH21 : ((0 : Int) <= edge_weight)) (PreH22 : (edge_weight <= 1000000000)) (PreH23 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH24 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH25 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH26 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "candidate" ) )) # Int |->_)
@@ -806,7 +854,8 @@ forall (PreH1 : (cur_distance <= (1000000000 - edge_weight))) (PreH2 : (edge_wei
   “ ((cur_distance + edge_weight) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (cur_distance + edge_weight)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_23 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (queue_set_before : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_after : (List Int)) (queue_set_after : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) (candidate : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight))) (PreH23 : ((0 : Int) <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH26 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_set_before)) (PreH27 : (dijkstra_heap_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_set_before X)) (PreH28 : (index_queue_push_result queue_set_before queue_set_after neighbor candidate)) (PreH29 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -834,7 +883,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_24 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (queue_set_before : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_after : (List Int)) (queue_set_after : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) (candidate : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight))) (PreH23 : ((0 : Int) <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH26 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_set_before)) (PreH27 : (dijkstra_heap_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_set_before X)) (PreH28 : (index_queue_push_result queue_set_before queue_set_after neighbor candidate)) (PreH29 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -862,7 +912,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_25 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (queue_set_before : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_after : (List Int)) (queue_set_after : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) (candidate : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight))) (PreH23 : ((0 : Int) <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH26 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_set_before)) (PreH27 : (dijkstra_heap_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_set_before X)) (PreH28 : (index_queue_push_result queue_set_before queue_set_after neighbor candidate)) (PreH29 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) ((@multiset_insert (Int × Int)) (queue_set_before) ((heap_item (candidate) (neighbor)))) (queue_size + 1))
@@ -890,7 +941,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH
   “ ((queue_size + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (queue_size + 1)) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_26 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (queue_set_before : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_after : (List Int)) (queue_set_after : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) (candidate : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight))) (PreH23 : ((0 : Int) <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH26 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_set_before)) (PreH27 : (dijkstra_heap_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_set_before X)) (PreH28 : (index_queue_push_result queue_set_before queue_set_after neighbor candidate)) (PreH29 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) ((@multiset_insert (Int × Int)) (queue_set_before) ((heap_item (candidate) (neighbor)))) (queue_size + 1))
@@ -918,7 +970,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (dist0 : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (dist1 : (List Int)) ,
 forall (PreH1 : (dijkstra_init_dist vertex_count source dist1)) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : ((0 : Int) < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : ((0 : Int) <= edge_count)) (PreH9 : (edge_count <= 100000)) (PreH10 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH11 : (vector_shape dist0)) (PreH12 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
@@ -972,7 +1025,8 @@ forall (PreH1 : (dijkstra_init_dist vertex_count source dist1)) (PreH2 : (graph_
   &&  (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) ((@list_to_multiset (Int × Int)) ((@List.nil (Int × Int)))) (0 : Int))
 )
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_2 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_init : (Int -> Prop)) (dist_init : (List Int)) (queue_set_initial_after : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : ((0 : Int) < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init)) (PreH9 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH10 : (visited_set_empty visited_init)) (PreH11 : (queue_set_empty = ((@list_to_multiset (Int × Int)) ((@List.nil (Int × Int)))))) (PreH12 : (index_queue_push_result queue_set_empty queue_set_initial_after source (0 : Int))) (PreH13 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
@@ -1014,7 +1068,8 @@ forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_coun
   &&  emp
 )
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_3 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_size : Int) (popped : (Int × Int)) (key_out_v : Int) (data_out_v : Int) ,
 forall (PreH1 : (key_out_v = (item_key (popped)))) (PreH2 : (data_out_v = (item_data (popped)))) (PreH3 : (multiset_minimum queue_set popped)) (PreH4 : (queue_size ≠ (0 : Int))) (PreH5 : ((0 : Int) <= queue_size)) (PreH6 : (queue_size <= 100000)) (PreH7 : (100000 <= heap_capacity)) (PreH8 : ((edge_count + 1) <= heap_capacity)) (PreH9 : (graph_has_size g vertex_count)) (PreH10 : (vertex_valid g source)) (PreH11 : (nonnegative_edges g)) (PreH12 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set)) (PreH13 : (dijkstra_heap_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set X)) (PreH14 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
@@ -1070,7 +1125,8 @@ forall (PreH1 : (key_out_v = (item_key (popped)))) (PreH2 : (data_out_v = (item_
   &&  emp
 )
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_4 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_set_before : (multiset (Int × Int))) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) ,
 forall (PreH1 : (cur_distance = (Znth cur_vertex dist_cur (0 : Int)))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size < 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set_before)) (PreH10 : (storage_index cur_vertex)) (PreH11 : ((0 : Int) <= cur_vertex)) (PreH12 : (cur_vertex < vertex_count)) (PreH13 : (cur_vertex < 10)) (PreH14 : ((0 : Int) <= cur_distance)) (PreH15 : (cur_distance <= 1000000000)) (PreH16 : (index_queue_pop_result queue_set_before queue_set_2 cur_vertex cur_distance)) (PreH17 : (dijkstra_heap_after_pop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set_2 cur_vertex cur_distance X)) (PreH18 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full head vertex_count head_values)
@@ -1129,7 +1185,8 @@ forall (PreH1 : (cur_distance = (Znth cur_vertex dist_cur (0 : Int)))) (PreH2 : 
   ** (intArray.full dist 10 dist_edge)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_3 queue_size))
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_5 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : (edge ≠ (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH14 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH15 : ((0 : Int) <= edge)) (PreH16 : (edge < edge_count)) (PreH17 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH18 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
@@ -1191,7 +1248,8 @@ forall (PreH1 : (edge ≠ (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (q
   &&  emp
 )
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_6 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : ((cur_distance + edge_weight) < (Znth neighbor dist_edge (0 : Int)))) (PreH2 : (cur_distance <= (1000000000 - edge_weight))) (PreH3 : (edge_weight >= (0 : Int))) (PreH4 : ((0 : Int) <= queue_size)) (PreH5 : (queue_size <= 100000)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (graph_has_size g vertex_count)) (PreH9 : (vertex_valid g source)) (PreH10 : (nonnegative_edges g)) (PreH11 : ((0 : Int) <= cur_vertex)) (PreH12 : (cur_vertex < vertex_count)) (PreH13 : ((0 : Int) <= cur_distance)) (PreH14 : (cur_distance <= 1000000000)) (PreH15 : ((0 : Int) <= edge)) (PreH16 : (edge < edge_count)) (PreH17 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH18 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH19 : ((0 : Int) <= neighbor)) (PreH20 : (neighbor < vertex_count)) (PreH21 : (neighbor < 10)) (PreH22 : ((0 : Int) <= edge_weight)) (PreH23 : (edge_weight <= 1000000000)) (PreH24 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH25 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH26 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH27 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
@@ -1256,7 +1314,8 @@ forall (PreH1 : ((cur_distance + edge_weight) < (Znth neighbor dist_edge (0 : In
   &&  emp
 )
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_7_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_7_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (queue_set_before : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_after : (List Int)) (queue_set_after : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) (candidate : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight))) (PreH23 : ((0 : Int) <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH26 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_set_before)) (PreH27 : (dijkstra_heap_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_set_before X)) (PreH28 : (index_queue_push_result queue_set_before queue_set_after neighbor candidate)) (PreH29 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full next edge_count next_values)
@@ -1315,7 +1374,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH
   ** (intArray.full dist 10 dist_edge)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_2 (queue_size + 1)))
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_7_2 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_7_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : ((cur_distance + edge_weight) >= (Znth neighbor dist_edge (0 : Int)))) (PreH2 : (cur_distance <= (1000000000 - edge_weight))) (PreH3 : (edge_weight >= (0 : Int))) (PreH4 : ((0 : Int) <= queue_size)) (PreH5 : (queue_size <= 100000)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (graph_has_size g vertex_count)) (PreH9 : (vertex_valid g source)) (PreH10 : (nonnegative_edges g)) (PreH11 : ((0 : Int) <= cur_vertex)) (PreH12 : (cur_vertex < vertex_count)) (PreH13 : ((0 : Int) <= cur_distance)) (PreH14 : (cur_distance <= 1000000000)) (PreH15 : ((0 : Int) <= edge)) (PreH16 : (edge < edge_count)) (PreH17 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH18 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH19 : ((0 : Int) <= neighbor)) (PreH20 : (neighbor < vertex_count)) (PreH21 : (neighbor < 10)) (PreH22 : ((0 : Int) <= edge_weight)) (PreH23 : (edge_weight <= 1000000000)) (PreH24 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH25 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH26 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH27 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full next edge_count next_values)
@@ -1374,7 +1434,8 @@ forall (PreH1 : ((cur_distance + edge_weight) >= (Znth neighbor dist_edge (0 : I
   ** (intArray.full dist 10 dist_edge_2)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_3 queue_size))
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_7_3 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_7_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : (cur_distance > (1000000000 - edge_weight))) (PreH2 : (edge_weight >= (0 : Int))) (PreH3 : ((0 : Int) <= queue_size)) (PreH4 : (queue_size <= 100000)) (PreH5 : (100000 <= heap_capacity)) (PreH6 : ((edge_count + 1) <= heap_capacity)) (PreH7 : (graph_has_size g vertex_count)) (PreH8 : (vertex_valid g source)) (PreH9 : (nonnegative_edges g)) (PreH10 : ((0 : Int) <= cur_vertex)) (PreH11 : (cur_vertex < vertex_count)) (PreH12 : ((0 : Int) <= cur_distance)) (PreH13 : (cur_distance <= 1000000000)) (PreH14 : ((0 : Int) <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH17 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH18 : ((0 : Int) <= neighbor)) (PreH19 : (neighbor < vertex_count)) (PreH20 : (neighbor < 10)) (PreH21 : ((0 : Int) <= edge_weight)) (PreH22 : (edge_weight <= 1000000000)) (PreH23 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH24 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH25 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH26 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full next edge_count next_values)
@@ -1433,7 +1494,8 @@ forall (PreH1 : (cur_distance > (1000000000 - edge_weight))) (PreH2 : (edge_weig
   ** (intArray.full dist 10 dist_edge_2)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_3 queue_size))
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_8_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_8_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : (edge = (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH14 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH15 : (edge = (-1))) (PreH16 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
@@ -1473,7 +1535,8 @@ forall (PreH1 : (edge = (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (que
   &&  emp
 )
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_8_2 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_8_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_set_before : (multiset (Int × Int))) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) ,
 forall (PreH1 : (cur_distance ≠ (Znth cur_vertex dist_cur (0 : Int)))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size < 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set_before)) (PreH10 : (storage_index cur_vertex)) (PreH11 : ((0 : Int) <= cur_vertex)) (PreH12 : (cur_vertex < vertex_count)) (PreH13 : (cur_vertex < 10)) (PreH14 : ((0 : Int) <= cur_distance)) (PreH15 : (cur_distance <= 1000000000)) (PreH16 : (index_queue_pop_result queue_set_before queue_set_2 cur_vertex cur_distance)) (PreH17 : (dijkstra_heap_after_pop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set_2 cur_vertex cur_distance X)) (PreH18 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
@@ -1514,7 +1577,8 @@ forall (PreH1 : (cur_distance ≠ (Znth cur_vertex dist_cur (0 : Int)))) (PreH2 
   &&  emp
 )
 
-noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_9 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_entail_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_set : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set)) (PreH10 : (dijkstra_heap_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set X)) (PreH11 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
@@ -1564,7 +1628,8 @@ forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) (P
   ** (intArray.undef_full ( &( "queue_data" ) ) 100000)
 )
 
-noncomputable def dijkstra_linked_forward_star_index_queue_return_wit_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_out : (Int -> Prop)) (dist_out : (List Int)) (queue_set_out : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : (100000 <= heap_capacity)) (PreH6 : ((edge_count + 1) <= heap_capacity)) (PreH7 : (dijkstra_heap_loop_state g source visited_out dist_out queue_set_out)) (PreH8 : (dijkstra_heap_loop_refines g source head_values to_values weight_values next_values visited_out dist_out queue_set_out X)) (PreH9 : (forward_star_model g edge_count head_values to_values weight_values next_values)) (PreH10 : ((@MonadLib.StateRelMonad.safeExec state Unit) (graph_state_model (g) (visited_out) (dist_out)) ((@MonadLib.ret ( MonadLib.StateRelMonad.M  state) _ Unit) ( Unit.unit )) X)) ,
   (intArray.full head vertex_count head_values)
@@ -1581,7 +1646,8 @@ forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_coun
   ** (intArray.full next edge_count next_values)
   ** (intArray.full dist 10 dist_out_2)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (dist0 : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) ,
 forall (PreH1 : (graph_has_size g vertex_count)) (PreH2 : (vertex_valid g source)) (PreH3 : (nonnegative_edges g)) (PreH4 : ((0 : Int) < heap_capacity)) (PreH5 : (100000 <= heap_capacity)) (PreH6 : ((edge_count + 1) <= heap_capacity)) (PreH7 : ((0 : Int) <= edge_count)) (PreH8 : (edge_count <= 100000)) (PreH9 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH10 : (vector_shape dist0)) (PreH11 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
@@ -1627,7 +1693,8 @@ forall (PreH1 : (edge_count <= INT_MAX)) (PreH2 : (source <= INT_MAX)) (PreH3 : 
   “ (source < vertex_count) ”
 )
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure_split_goal_1 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (dist0 : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) ,
 forall (PreH1 : (edge_count <= INT_MAX)) (PreH2 : (source <= INT_MAX)) (PreH3 : (vertex_count <= INT_MAX)) (PreH4 : (edge_count >= INT_MIN)) (PreH5 : (source >= INT_MIN)) (PreH6 : (vertex_count >= INT_MIN)) (PreH7 : (graph_has_size g vertex_count)) (PreH8 : (vertex_valid g source)) (PreH9 : (nonnegative_edges g)) (PreH10 : ((0 : Int) < heap_capacity)) (PreH11 : (100000 <= heap_capacity)) (PreH12 : ((edge_count + 1) <= heap_capacity)) (PreH13 : ((0 : Int) <= edge_count)) (PreH14 : (edge_count <= 100000)) (PreH15 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH16 : (vector_shape dist0)) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -1646,7 +1713,8 @@ forall (PreH1 : (edge_count <= INT_MAX)) (PreH2 : (source <= INT_MAX)) (PreH3 : 
 |--
   “ ((0 : Int) < vertex_count) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure_split_goal_2 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (dist0 : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) ,
 forall (PreH1 : (edge_count <= INT_MAX)) (PreH2 : (source <= INT_MAX)) (PreH3 : (vertex_count <= INT_MAX)) (PreH4 : (edge_count >= INT_MIN)) (PreH5 : (source >= INT_MIN)) (PreH6 : (vertex_count >= INT_MIN)) (PreH7 : (graph_has_size g vertex_count)) (PreH8 : (vertex_valid g source)) (PreH9 : (nonnegative_edges g)) (PreH10 : ((0 : Int) < heap_capacity)) (PreH11 : (100000 <= heap_capacity)) (PreH12 : ((edge_count + 1) <= heap_capacity)) (PreH13 : ((0 : Int) <= edge_count)) (PreH14 : (edge_count <= 100000)) (PreH15 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH16 : (vector_shape dist0)) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -1665,7 +1733,8 @@ forall (PreH1 : (edge_count <= INT_MAX)) (PreH2 : (source <= INT_MAX)) (PreH3 : 
 |--
   “ (vertex_count <= 10) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure_split_goal_3 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (dist0 : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) ,
 forall (PreH1 : (edge_count <= INT_MAX)) (PreH2 : (source <= INT_MAX)) (PreH3 : (vertex_count <= INT_MAX)) (PreH4 : (edge_count >= INT_MIN)) (PreH5 : (source >= INT_MIN)) (PreH6 : (vertex_count >= INT_MIN)) (PreH7 : (graph_has_size g vertex_count)) (PreH8 : (vertex_valid g source)) (PreH9 : (nonnegative_edges g)) (PreH10 : ((0 : Int) < heap_capacity)) (PreH11 : (100000 <= heap_capacity)) (PreH12 : ((edge_count + 1) <= heap_capacity)) (PreH13 : ((0 : Int) <= edge_count)) (PreH14 : (edge_count <= 100000)) (PreH15 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH16 : (vector_shape dist0)) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -1684,7 +1753,8 @@ forall (PreH1 : (edge_count <= INT_MAX)) (PreH2 : (source <= INT_MAX)) (PreH3 : 
 |--
   “ ((0 : Int) <= source) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure_split_goal_4 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (dist0 : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) ,
 forall (PreH1 : (edge_count <= INT_MAX)) (PreH2 : (source <= INT_MAX)) (PreH3 : (vertex_count <= INT_MAX)) (PreH4 : (edge_count >= INT_MIN)) (PreH5 : (source >= INT_MIN)) (PreH6 : (vertex_count >= INT_MIN)) (PreH7 : (graph_has_size g vertex_count)) (PreH8 : (vertex_valid g source)) (PreH9 : (nonnegative_edges g)) (PreH10 : ((0 : Int) < heap_capacity)) (PreH11 : (100000 <= heap_capacity)) (PreH12 : ((edge_count + 1) <= heap_capacity)) (PreH13 : ((0 : Int) <= edge_count)) (PreH14 : (edge_count <= 100000)) (PreH15 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH16 : (vector_shape dist0)) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   ((( &( "vertex_count" ) )) # Int |-> (vertex_count))
@@ -1703,7 +1773,8 @@ forall (PreH1 : (edge_count <= INT_MAX)) (PreH2 : (source <= INT_MAX)) (PreH3 : 
 |--
   “ (source < vertex_count) ”
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_aux : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (dist0 : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) ,
 forall (PreH1 : (graph_has_size g vertex_count)) (PreH2 : (vertex_valid g source)) (PreH3 : (nonnegative_edges g)) (PreH4 : ((0 : Int) < heap_capacity)) (PreH5 : (100000 <= heap_capacity)) (PreH6 : ((edge_count + 1) <= heap_capacity)) (PreH7 : ((0 : Int) <= edge_count)) (PreH8 : (edge_count <= 100000)) (PreH9 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH10 : (vector_shape dist0)) (PreH11 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full head vertex_count head_values)
@@ -1734,9 +1805,11 @@ forall (PreH1 : (graph_has_size g vertex_count)) (PreH2 : (vertex_valid g source
   ** (intArray.full weight edge_count weight_values)
   ** (intArray.full next edge_count next_values)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1 : Prop := dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure -> dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_aux
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure (programVariables := programVariables) -> dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_aux (programVariables := programVariables)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_2 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (visited_init : (Int -> Prop)) (dist_init : (List Int)) (queue_set_initial_after : (multiset (Int × Int))) (queue_size : Int) ,
 forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_count)) (PreH3 : (vertex_valid g source)) (PreH4 : (nonnegative_edges g)) (PreH5 : ((0 : Int) < heap_capacity)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (dijkstra_init_dist vertex_count source dist_init)) (PreH9 : (dijkstra_heap_lfs_initial_refines g source head_values to_values weight_values next_values X)) (PreH10 : (visited_set_empty visited_init)) (PreH11 : (queue_set_empty = ((@list_to_multiset (Int × Int)) ((@List.nil (Int × Int)))))) (PreH12 : (index_queue_push_result queue_set_empty queue_set_initial_after source (0 : Int))) (PreH13 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full head vertex_count head_values)
@@ -1768,7 +1841,8 @@ forall (PreH1 : (queue_size = (0 : Int))) (PreH2 : (graph_has_size g vertex_coun
   ** (intArray.full next edge_count next_values)
   ** (intArray.full dist 10 dist_init)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_3 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_size : Int) ,
 forall (PreH1 : (queue_size ≠ (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set)) (PreH10 : (dijkstra_heap_loop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set X)) (PreH11 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full head vertex_count head_values)
@@ -1797,7 +1871,8 @@ forall (PreH1 : (queue_size ≠ (0 : Int))) (PreH2 : ((0 : Int) <= queue_size)) 
   ** (intArray.full next edge_count next_values)
   ** (intArray.full dist 10 dist_cur)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_4 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_set_before : (multiset (Int × Int))) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (100000 <= heap_capacity)) (PreH4 : ((edge_count + 1) <= heap_capacity)) (PreH5 : (graph_has_size g vertex_count)) (PreH6 : (vertex_valid g source)) (PreH7 : (nonnegative_edges g)) (PreH8 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set_before)) (PreH9 : (storage_index cur_vertex)) (PreH10 : ((0 : Int) <= cur_vertex)) (PreH11 : (cur_vertex < vertex_count)) (PreH12 : (cur_vertex < 10)) (PreH13 : ((0 : Int) <= cur_distance)) (PreH14 : (cur_distance <= 1000000000)) (PreH15 : (index_queue_pop_result queue_set_before queue_set_2 cur_vertex cur_distance)) (PreH16 : (dijkstra_heap_after_pop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set_2 cur_vertex cur_distance X)) (PreH17 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full head vertex_count head_values)
@@ -1832,7 +1907,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH
   ** (intArray.full next edge_count next_values)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_2 queue_size)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_5 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (dist_cur : (List Int)) (queue_set_before : (multiset (Int × Int))) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) ,
 forall (PreH1 : (cur_distance = (Znth cur_vertex dist_cur (0 : Int)))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size < 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : (dijkstra_heap_loop_state g source visited_cur dist_cur queue_set_before)) (PreH10 : (storage_index cur_vertex)) (PreH11 : ((0 : Int) <= cur_vertex)) (PreH12 : (cur_vertex < vertex_count)) (PreH13 : (cur_vertex < 10)) (PreH14 : ((0 : Int) <= cur_distance)) (PreH15 : (cur_distance <= 1000000000)) (PreH16 : (index_queue_pop_result queue_set_before queue_set_2 cur_vertex cur_distance)) (PreH17 : (dijkstra_heap_after_pop_refines g source head_values to_values weight_values next_values visited_cur dist_cur queue_set_2 cur_vertex cur_distance X)) (PreH18 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full dist 10 dist_cur)
@@ -1868,7 +1944,8 @@ forall (PreH1 : (cur_distance = (Znth cur_vertex dist_cur (0 : Int)))) (PreH2 : 
   ** (intArray.full next edge_count next_values)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_2 queue_size)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_6 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : (edge ≠ (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH14 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH15 : ((0 : Int) <= edge)) (PreH16 : (edge < edge_count)) (PreH17 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH18 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full head vertex_count head_values)
@@ -1904,7 +1981,8 @@ forall (PreH1 : (edge ≠ (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (q
   ** (intArray.full dist 10 dist_edge)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_2 queue_size)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_7 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) ,
 forall (PreH1 : (edge ≠ (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (queue_size <= 100000)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH14 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH15 : ((0 : Int) <= edge)) (PreH16 : (edge < edge_count)) (PreH17 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH18 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full «to» edge_count to_values)
@@ -1940,7 +2018,8 @@ forall (PreH1 : (edge ≠ (-1))) (PreH2 : ((0 : Int) <= queue_size)) (PreH3 : (q
   ** (intArray.full dist 10 dist_edge)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_2 queue_size)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_8 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : (cur_distance <= (1000000000 - edge_weight))) (PreH2 : (edge_weight >= (0 : Int))) (PreH3 : ((0 : Int) <= queue_size)) (PreH4 : (queue_size <= 100000)) (PreH5 : (100000 <= heap_capacity)) (PreH6 : ((edge_count + 1) <= heap_capacity)) (PreH7 : (graph_has_size g vertex_count)) (PreH8 : (vertex_valid g source)) (PreH9 : (nonnegative_edges g)) (PreH10 : ((0 : Int) <= cur_vertex)) (PreH11 : (cur_vertex < vertex_count)) (PreH12 : ((0 : Int) <= cur_distance)) (PreH13 : (cur_distance <= 1000000000)) (PreH14 : ((0 : Int) <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH17 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH18 : ((0 : Int) <= neighbor)) (PreH19 : (neighbor < vertex_count)) (PreH20 : (neighbor < 10)) (PreH21 : ((0 : Int) <= edge_weight)) (PreH22 : (edge_weight <= 1000000000)) (PreH23 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH24 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH25 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH26 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full head vertex_count head_values)
@@ -1984,7 +2063,8 @@ forall (PreH1 : (cur_distance <= (1000000000 - edge_weight))) (PreH2 : (edge_wei
   ** (intArray.full next edge_count next_values)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_2 queue_size)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_9 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : ((cur_distance + edge_weight) < (Znth neighbor dist_edge (0 : Int)))) (PreH2 : (cur_distance <= (1000000000 - edge_weight))) (PreH3 : (edge_weight >= (0 : Int))) (PreH4 : ((0 : Int) <= queue_size)) (PreH5 : (queue_size <= 100000)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (graph_has_size g vertex_count)) (PreH9 : (vertex_valid g source)) (PreH10 : (nonnegative_edges g)) (PreH11 : ((0 : Int) <= cur_vertex)) (PreH12 : (cur_vertex < vertex_count)) (PreH13 : ((0 : Int) <= cur_distance)) (PreH14 : (cur_distance <= 1000000000)) (PreH15 : ((0 : Int) <= edge)) (PreH16 : (edge < edge_count)) (PreH17 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH18 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH19 : ((0 : Int) <= neighbor)) (PreH20 : (neighbor < vertex_count)) (PreH21 : (neighbor < 10)) (PreH22 : ((0 : Int) <= edge_weight)) (PreH23 : (edge_weight <= 1000000000)) (PreH24 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH25 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH26 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH27 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full dist 10 dist_edge)
@@ -2029,7 +2109,8 @@ forall (PreH1 : ((cur_distance + edge_weight) < (Znth neighbor dist_edge (0 : In
   ** (intArray.full next edge_count next_values)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_2 queue_size)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_10 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (queue_set_before : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_after : (List Int)) (queue_set_after : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) (candidate : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight))) (PreH23 : ((0 : Int) <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH26 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_set_before)) (PreH27 : (dijkstra_heap_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_set_before X)) (PreH28 : (index_queue_push_result queue_set_before queue_set_after neighbor candidate)) (PreH29 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full head vertex_count head_values)
@@ -2077,7 +2158,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH
   ** (intArray.full next edge_count next_values)
   ** (intArray.full dist 10 dist_after)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_11 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (queue_set_before : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_after : (List Int)) (queue_set_after : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) (candidate : Int) ,
 forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH3 : (queue_size < heap_capacity)) (PreH4 : (100000 <= heap_capacity)) (PreH5 : ((edge_count + 1) <= heap_capacity)) (PreH6 : (graph_has_size g vertex_count)) (PreH7 : (vertex_valid g source)) (PreH8 : (nonnegative_edges g)) (PreH9 : ((0 : Int) <= cur_vertex)) (PreH10 : (cur_vertex < vertex_count)) (PreH11 : ((0 : Int) <= cur_distance)) (PreH12 : (cur_distance <= 1000000000)) (PreH13 : ((0 : Int) <= edge)) (PreH14 : (edge < edge_count)) (PreH15 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH16 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH17 : ((0 : Int) <= neighbor)) (PreH18 : (neighbor < vertex_count)) (PreH19 : (neighbor < 10)) (PreH20 : ((0 : Int) <= edge_weight)) (PreH21 : (edge_weight <= 1000000000)) (PreH22 : (candidate = (cur_distance + edge_weight))) (PreH23 : ((0 : Int) <= candidate)) (PreH24 : (candidate <= 1000000000)) (PreH25 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH26 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_after queue_set_before)) (PreH27 : (dijkstra_heap_after_relax_refines g source cur_vertex cur_distance edge neighbor candidate head_values to_values weight_values next_values visited_edge dist_after queue_set_before X)) (PreH28 : (index_queue_push_result queue_set_before queue_set_after neighbor candidate)) (PreH29 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) ((@multiset_insert (Int × Int)) (queue_set_before) ((heap_item (candidate) (neighbor)))) (queue_size + 1))
@@ -2124,7 +2206,8 @@ forall (PreH1 : ((0 : Int) <= queue_size)) (PreH2 : (queue_size < 100000)) (PreH
   ** (intArray.full weight edge_count weight_values)
   ** (intArray.full dist 10 dist_after)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_12 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : ((cur_distance + edge_weight) >= (Znth neighbor dist_edge (0 : Int)))) (PreH2 : (cur_distance <= (1000000000 - edge_weight))) (PreH3 : (edge_weight >= (0 : Int))) (PreH4 : ((0 : Int) <= queue_size)) (PreH5 : (queue_size <= 100000)) (PreH6 : (100000 <= heap_capacity)) (PreH7 : ((edge_count + 1) <= heap_capacity)) (PreH8 : (graph_has_size g vertex_count)) (PreH9 : (vertex_valid g source)) (PreH10 : (nonnegative_edges g)) (PreH11 : ((0 : Int) <= cur_vertex)) (PreH12 : (cur_vertex < vertex_count)) (PreH13 : ((0 : Int) <= cur_distance)) (PreH14 : (cur_distance <= 1000000000)) (PreH15 : ((0 : Int) <= edge)) (PreH16 : (edge < edge_count)) (PreH17 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH18 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH19 : ((0 : Int) <= neighbor)) (PreH20 : (neighbor < vertex_count)) (PreH21 : (neighbor < 10)) (PreH22 : ((0 : Int) <= edge_weight)) (PreH23 : (edge_weight <= 1000000000)) (PreH24 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH25 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH26 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH27 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full dist 10 dist_edge)
@@ -2169,7 +2252,8 @@ forall (PreH1 : ((cur_distance + edge_weight) >= (Znth neighbor dist_edge (0 : I
   ** (intArray.full weight edge_count weight_values)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_2 queue_size)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_13 : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (head_values : (List Int)) (to_values : (List Int)) (weight_values : (List Int)) (next_values : (List Int)) (X : (Unit -> (state -> Prop))) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) (queue_set_empty : (multiset (Int × Int))) (queue_set : (multiset (Int × Int))) (visited_cur : (Int -> Prop)) (visited_edge : (Int -> Prop)) (dist_edge : (List Int)) (queue_set_2 : (multiset (Int × Int))) (queue_size : Int) (cur_vertex : Int) (cur_distance : Int) (edge : Int) (neighbor : Int) (edge_weight : Int) ,
 forall (PreH1 : (cur_distance > (1000000000 - edge_weight))) (PreH2 : (edge_weight >= (0 : Int))) (PreH3 : ((0 : Int) <= queue_size)) (PreH4 : (queue_size <= 100000)) (PreH5 : (100000 <= heap_capacity)) (PreH6 : ((edge_count + 1) <= heap_capacity)) (PreH7 : (graph_has_size g vertex_count)) (PreH8 : (vertex_valid g source)) (PreH9 : (nonnegative_edges g)) (PreH10 : ((0 : Int) <= cur_vertex)) (PreH11 : (cur_vertex < vertex_count)) (PreH12 : ((0 : Int) <= cur_distance)) (PreH13 : (cur_distance <= 1000000000)) (PreH14 : ((0 : Int) <= edge)) (PreH15 : (edge < edge_count)) (PreH16 : (neighbor = ((@Znth Int) (edge) (to_values) ((0 : Int))))) (PreH17 : (edge_weight = ((@Znth Int) (edge) (weight_values) ((0 : Int))))) (PreH18 : ((0 : Int) <= neighbor)) (PreH19 : (neighbor < vertex_count)) (PreH20 : (neighbor < 10)) (PreH21 : ((0 : Int) <= edge_weight)) (PreH22 : (edge_weight <= 1000000000)) (PreH23 : (visited_set_add visited_cur cur_vertex visited_edge)) (PreH24 : (dijkstra_heap_edge_loop_state g source visited_edge cur_vertex cur_distance edge dist_edge queue_set_2)) (PreH25 : (dijkstra_heap_edge_loop_refines g source cur_vertex cur_distance edge head_values to_values weight_values next_values visited_edge dist_edge queue_set_2 X)) (PreH26 : (forward_star_model g edge_count head_values to_values weight_values next_values)) ,
   (intArray.full head vertex_count head_values)
@@ -2213,7 +2297,8 @@ forall (PreH1 : (cur_distance > (1000000000 - edge_weight))) (PreH2 : (edge_weig
   ** (intArray.full dist 10 dist_edge)
   ** (store_heap (( &( "queue_key" ) ) + ((0 : Int) * sizeof(INT))) (( &( "queue_data" ) ) + ((0 : Int) * sizeof(INT))) queue_set_2 queue_size)
 
-noncomputable def dijkstra_linked_forward_star_index_queue_low_level_spec_entail_high_level_spec : Prop :=
+noncomputable def dijkstra_linked_forward_star_index_queue_low_level_spec_entail_high_level_spec [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (g : G) (dist0 : (List Int)) (vertex_count : Int) (source : Int) (edge_count : Int) (head : Int) («to» : Int) (weight : Int) (next : Int) (dist : Int) ,
   (“ (graph_has_size g vertex_count) ” &&
   “ (vertex_valid g source) ” &&
@@ -2266,71 +2351,71 @@ noncomputable def dijkstra_linked_forward_star_index_queue_low_level_spec_entail
   ** (intArray.full dist 10 dist_out)))
 
 
-structure VC_Correct : Type where
-  proof_of_dijkstra_linked_forward_star_init_safety_wit_1 : dijkstra_linked_forward_star_init_safety_wit_1
-  proof_of_dijkstra_linked_forward_star_init_safety_wit_2 : dijkstra_linked_forward_star_init_safety_wit_2
-  proof_of_dijkstra_linked_forward_star_init_safety_wit_3 : dijkstra_linked_forward_star_init_safety_wit_3
-  proof_of_dijkstra_linked_forward_star_init_safety_wit_4 : dijkstra_linked_forward_star_init_safety_wit_4
-  proof_of_dijkstra_linked_forward_star_init_safety_wit_5 : dijkstra_linked_forward_star_init_safety_wit_5
-  proof_of_dijkstra_linked_forward_star_init_safety_wit_6 : dijkstra_linked_forward_star_init_safety_wit_6
-  proof_of_dijkstra_linked_forward_star_init_partial_solve_wit_1 : dijkstra_linked_forward_star_init_partial_solve_wit_1
-  proof_of_dijkstra_linked_forward_star_init_partial_solve_wit_2 : dijkstra_linked_forward_star_init_partial_solve_wit_2
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_1 : dijkstra_linked_forward_star_index_queue_safety_wit_1
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_2 : dijkstra_linked_forward_star_index_queue_safety_wit_2
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_3 : dijkstra_linked_forward_star_index_queue_safety_wit_3
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_4 : dijkstra_linked_forward_star_index_queue_safety_wit_4
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_5 : dijkstra_linked_forward_star_index_queue_safety_wit_5
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_6 : dijkstra_linked_forward_star_index_queue_safety_wit_6
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_7 : dijkstra_linked_forward_star_index_queue_safety_wit_7
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_8 : dijkstra_linked_forward_star_index_queue_safety_wit_8
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_9 : dijkstra_linked_forward_star_index_queue_safety_wit_9
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_10 : dijkstra_linked_forward_star_index_queue_safety_wit_10
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_11 : dijkstra_linked_forward_star_index_queue_safety_wit_11
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_12 : dijkstra_linked_forward_star_index_queue_safety_wit_12
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_13 : dijkstra_linked_forward_star_index_queue_safety_wit_13
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_14 : dijkstra_linked_forward_star_index_queue_safety_wit_14
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_15 : dijkstra_linked_forward_star_index_queue_safety_wit_15
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_16 : dijkstra_linked_forward_star_index_queue_safety_wit_16
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_17 : dijkstra_linked_forward_star_index_queue_safety_wit_17
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_18 : dijkstra_linked_forward_star_index_queue_safety_wit_18
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_19 : dijkstra_linked_forward_star_index_queue_safety_wit_19
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_20 : dijkstra_linked_forward_star_index_queue_safety_wit_20
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_21 : dijkstra_linked_forward_star_index_queue_safety_wit_21
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_22 : dijkstra_linked_forward_star_index_queue_safety_wit_22
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_23 : dijkstra_linked_forward_star_index_queue_safety_wit_23
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_24 : dijkstra_linked_forward_star_index_queue_safety_wit_24
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_25 : dijkstra_linked_forward_star_index_queue_safety_wit_25
-  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_26 : dijkstra_linked_forward_star_index_queue_safety_wit_26
-  proof_of_dijkstra_linked_forward_star_index_queue_return_wit_1 : dijkstra_linked_forward_star_index_queue_return_wit_1
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_1 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_1
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_2 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_2
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_3 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_3
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_4 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_4
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_5 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_5
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_6 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_6
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_7 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_7
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_8 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_8
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_9 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_9
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_10 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_10
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_11 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_11
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_12 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_12
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_13 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_13
-  proof_of_dijkstra_linked_forward_star_init_entail_wit_1 : dijkstra_linked_forward_star_init_entail_wit_1
-  proof_of_dijkstra_linked_forward_star_init_entail_wit_2 : dijkstra_linked_forward_star_init_entail_wit_2
-  proof_of_dijkstra_linked_forward_star_init_return_wit_1 : dijkstra_linked_forward_star_init_return_wit_1
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_1 : dijkstra_linked_forward_star_index_queue_entail_wit_1
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_2 : dijkstra_linked_forward_star_index_queue_entail_wit_2
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_3 : dijkstra_linked_forward_star_index_queue_entail_wit_3
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_4 : dijkstra_linked_forward_star_index_queue_entail_wit_4
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_5 : dijkstra_linked_forward_star_index_queue_entail_wit_5
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_6 : dijkstra_linked_forward_star_index_queue_entail_wit_6
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_7_1 : dijkstra_linked_forward_star_index_queue_entail_wit_7_1
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_7_2 : dijkstra_linked_forward_star_index_queue_entail_wit_7_2
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_7_3 : dijkstra_linked_forward_star_index_queue_entail_wit_7_3
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_8_1 : dijkstra_linked_forward_star_index_queue_entail_wit_8_1
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_8_2 : dijkstra_linked_forward_star_index_queue_entail_wit_8_2
-  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_9 : dijkstra_linked_forward_star_index_queue_entail_wit_9
-  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure : dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure
-  proof_of_dijkstra_linked_forward_star_index_queue_low_level_spec_entail_high_level_spec : dijkstra_linked_forward_star_index_queue_low_level_spec_entail_high_level_spec
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_dijkstra_linked_forward_star_init_safety_wit_1 : dijkstra_linked_forward_star_init_safety_wit_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_safety_wit_2 : dijkstra_linked_forward_star_init_safety_wit_2 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_safety_wit_3 : dijkstra_linked_forward_star_init_safety_wit_3 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_safety_wit_4 : dijkstra_linked_forward_star_init_safety_wit_4 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_safety_wit_5 : dijkstra_linked_forward_star_init_safety_wit_5 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_safety_wit_6 : dijkstra_linked_forward_star_init_safety_wit_6 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_partial_solve_wit_1 : dijkstra_linked_forward_star_init_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_partial_solve_wit_2 : dijkstra_linked_forward_star_init_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_1 : dijkstra_linked_forward_star_index_queue_safety_wit_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_2 : dijkstra_linked_forward_star_index_queue_safety_wit_2 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_3 : dijkstra_linked_forward_star_index_queue_safety_wit_3 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_4 : dijkstra_linked_forward_star_index_queue_safety_wit_4 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_5 : dijkstra_linked_forward_star_index_queue_safety_wit_5 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_6 : dijkstra_linked_forward_star_index_queue_safety_wit_6 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_7 : dijkstra_linked_forward_star_index_queue_safety_wit_7 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_8 : dijkstra_linked_forward_star_index_queue_safety_wit_8 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_9 : dijkstra_linked_forward_star_index_queue_safety_wit_9 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_10 : dijkstra_linked_forward_star_index_queue_safety_wit_10 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_11 : dijkstra_linked_forward_star_index_queue_safety_wit_11 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_12 : dijkstra_linked_forward_star_index_queue_safety_wit_12 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_13 : dijkstra_linked_forward_star_index_queue_safety_wit_13 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_14 : dijkstra_linked_forward_star_index_queue_safety_wit_14 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_15 : dijkstra_linked_forward_star_index_queue_safety_wit_15 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_16 : dijkstra_linked_forward_star_index_queue_safety_wit_16 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_17 : dijkstra_linked_forward_star_index_queue_safety_wit_17 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_18 : dijkstra_linked_forward_star_index_queue_safety_wit_18 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_19 : dijkstra_linked_forward_star_index_queue_safety_wit_19 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_20 : dijkstra_linked_forward_star_index_queue_safety_wit_20 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_21 : dijkstra_linked_forward_star_index_queue_safety_wit_21 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_22 : dijkstra_linked_forward_star_index_queue_safety_wit_22 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_23 : dijkstra_linked_forward_star_index_queue_safety_wit_23 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_24 : dijkstra_linked_forward_star_index_queue_safety_wit_24 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_25 : dijkstra_linked_forward_star_index_queue_safety_wit_25 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_safety_wit_26 : dijkstra_linked_forward_star_index_queue_safety_wit_26 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_return_wit_1 : dijkstra_linked_forward_star_index_queue_return_wit_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_1 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_2 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_3 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_4 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_5 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_6 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_7 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_8 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_9 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_10 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_11 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_12 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_13 : dijkstra_linked_forward_star_index_queue_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_entail_wit_1 : dijkstra_linked_forward_star_init_entail_wit_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_entail_wit_2 : dijkstra_linked_forward_star_init_entail_wit_2 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_init_return_wit_1 : dijkstra_linked_forward_star_init_return_wit_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_1 : dijkstra_linked_forward_star_index_queue_entail_wit_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_2 : dijkstra_linked_forward_star_index_queue_entail_wit_2 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_3 : dijkstra_linked_forward_star_index_queue_entail_wit_3 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_4 : dijkstra_linked_forward_star_index_queue_entail_wit_4 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_5 : dijkstra_linked_forward_star_index_queue_entail_wit_5 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_6 : dijkstra_linked_forward_star_index_queue_entail_wit_6 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_7_1 : dijkstra_linked_forward_star_index_queue_entail_wit_7_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_7_2 : dijkstra_linked_forward_star_index_queue_entail_wit_7_2 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_7_3 : dijkstra_linked_forward_star_index_queue_entail_wit_7_3 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_8_1 : dijkstra_linked_forward_star_index_queue_entail_wit_8_1 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_8_2 : dijkstra_linked_forward_star_index_queue_entail_wit_8_2 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_entail_wit_9 : dijkstra_linked_forward_star_index_queue_entail_wit_9 (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure : dijkstra_linked_forward_star_index_queue_partial_solve_wit_1_pure (programVariables := programVariables)
+  proof_of_dijkstra_linked_forward_star_index_queue_low_level_spec_entail_high_level_spec : dijkstra_linked_forward_star_index_queue_low_level_spec_entail_high_level_spec (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_index_queue_goal

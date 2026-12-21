@@ -34,7 +34,7 @@ FIXED_LOAD_PATH_MAPPINGS: tuple[tuple[str, str, str], ...] = (
     ("-R", "Rocq/StrategyLib", "SimpleC.StrategyLib"),
     ("-R", "Rocq/Common", "SimpleC.Common"),
     ("-R", "Rocq/CoreLang", "SimpleC.CoreLang"),
-    ("-R", "Rocq/examples/Applications_human/cdcllib", "CDCLLib"),
+    ("-R", "Rocq/cdcllib", "CDCLLib"),
     ("-R", "Rocq/fixedpoints", "FP"),
     ("-R", "Rocq/MonadLib", "MonadLib"),
     ("-R", "Rocq/listlib", "ListLib"),
@@ -68,7 +68,7 @@ TARGET_CASE_MODULE_SUFFIXES = (
 COQ_SIDE_PRODUCT_SUFFIXES = (".vo", ".vos", ".vok", ".glob")
 
 
-STANDARD_PREFIXES = ("Coq", "Ltac2")
+STANDARD_PREFIXES = ("Coq", "Stdlib", "Corelib", "Ltac2")
 
 
 STANDARD_MODULES = frozenset({"Nat", "Permutation", "String"})
@@ -184,7 +184,7 @@ def _regular_file(path: Path, *, label: str) -> Path:
 
 def _logical_root_for_relative(relative: Path) -> tuple[Path, str, str] | None:
     normalized = Path(relative.as_posix())
-    # Nested theories (such as CDCLLib under examples) override their parent.
+    # Prefer the most specific physical root for nested theories.
     for flag, physical, logical in sorted(
         FIXED_LOAD_PATH_MAPPINGS, key=lambda mapping: len(Path(mapping[1]).parts), reverse=True
     ):

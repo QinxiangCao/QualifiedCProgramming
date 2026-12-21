@@ -8,6 +8,8 @@ Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.tick_backup.
 Local Open Scope sac.
 
+#[local] Existing Instance OsDeleteNodeSortLink_c_program.ProgramCEnv.
+
 Lemma proof_of_OsDeleteNodeSortLink_which_implies_wit_1_split_goal_1 :
     OsDeleteNodeSortLink_which_implies_wit_1_split_goal_1.
 Proof.
@@ -28,8 +30,8 @@ Proof.
     rewrite map_app.
     rewrite map_cons.
     unfold sortedLinkNodeMapping at 2.
-    simpl.
-    cancel.
+    repeat rewrite eval_addr_expr_spec.
+    cbn. cancel.
 Qed.
 
 Lemma proof_of_OsDeleteNodeSortLink_which_implies_wit_1 : OsDeleteNodeSortLink_which_implies_wit_1.
@@ -45,10 +47,12 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     unfold storesortedLinkNode.
     Intros y.
-    simpl.
-    apply sortlink_arrow_field_inv_equiv in H.
-    setoid_rewrite H.
-    cancel.
+    rewrite !eval_addr_expr_spec in H.
+    cbn in H.
+    assert (sortList = y) by lia.
+    subst y.
+    repeat rewrite eval_addr_expr_spec.
+    cbn. cancel.
 Qed.
 
 Lemma proof_of_OsDeleteNodeSortLink_which_implies_wit_2 : OsDeleteNodeSortLink_which_implies_wit_2.
@@ -160,7 +164,8 @@ Proof.
           # UInt64 |-> unsigned_last_nbits (-1) 64).
         cancel (&( x # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt).
         cancel (&( x # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h).
-        cancel.
+        repeat rewrite eval_addr_expr_spec.
+        cbn. cancel.
       + dump_pre_spatial.
         reflexivity.
     - dump_pre_spatial.

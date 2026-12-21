@@ -4,6 +4,7 @@ Import naive_C_Rules.
 From SimpleC.EE.Applications_human.fme Require Import fme_lib.
 Import naive_C_Rules.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.fme Require Import fme_c_program.
 
 
 Lemma proof_of_gcd_return_wit_2 : gcd_return_wit_2.
@@ -89,7 +90,7 @@ Proof.
   set (re_after := x::re) in *.
   set (l1_after := l1 ++ x::nil).
   Exists l1_after l3 up lo re_after {| upper := up; lower := lo; remain := re_after |}.
-  split_pure_spatial; simpl.
+  split_pure_spatial; [cbn [re_after InequList] | simpl].
   - Exists cur_coef remain.
     split_pure_spatial.
     + sep_apply (store_ptr_undef_store_ptr (&( "cur_next")) cur_next).
@@ -114,7 +115,7 @@ Proof.
   set (lo_after := x::lo) in *.
   set (l1_after := l1 ++ x::nil).
   Exists l1_after l3 up lo_after re {| upper := up; lower := lo_after; remain := re |}.
-  split_pure_spatial; simpl.
+  split_pure_spatial; [cbn [lo_after InequList] | simpl].
   - Exists cur_coef lower.
     split_pure_spatial.
     + sep_apply (store_ptr_undef_store_ptr (&( "cur_next")) cur_next).
@@ -137,7 +138,7 @@ Proof.
   set (up_after := x::up) in *.
   set (l1_after := l1 ++ x::nil).
   Exists l1_after l3 up_after lo re {| upper := up_after; lower := lo; remain := re |}.
-  split_pure_spatial; simpl.
+  split_pure_spatial; [cbn [up_after InequList] | simpl].
   - Exists cur_coef upper.
     split_pure_spatial.
     + sep_apply (store_ptr_undef_store_ptr (&( "cur_next")) cur_next).

@@ -8,6 +8,7 @@ Local Open Scope string_scope.
 Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+#[local] Existing Instance mpz_make_odd_c_program.ProgramCEnv.
 Local Open Scope sac.
 
 Lemma proof_of_mpn_common_scan_safety_wit_3_split_goal_1 : mpn_common_scan_safety_wit_3_split_goal_1.
@@ -572,7 +573,7 @@ Proof.
       as [Hfactor [Hodd Hpositive]].
     prop_apply
       (store_int_range
-         (&(r # "__mpz_struct" ->ₛ "_mp_size")) size).
+         (&(r # struct "__mpz_struct" ->ₛ "_mp_size")) size).
     Intros.
     change Int.max_signed with 2147483647 in H.
     split_pures.

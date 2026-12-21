@@ -1,6 +1,6 @@
 
 
-/*@ Extern Coq (Zgcd: Z -> Z -> Z)
+/*@ Extern (Zgcd: Z -> Z -> Z)
                (Zmax: Z -> Z -> Z)
                (Zabs: Z -> Z)
  */

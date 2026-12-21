@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_human.bst_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.EE.QCP_demos_LLM
 open SimpleC.SL.CNotation

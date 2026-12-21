@@ -4,7 +4,7 @@ begin
 
 named_theorems test_prime_goal_vc_proofs "Primary VC proofs"
 
-locale test_prime_goal_Operations = QCP32BE_Operations 
+locale test_prime_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,12 +12,14 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation test_prime_safety_wit_1 :: "bool" where
   "test_prime_safety_wit_1 \<equiv>
     (\<forall> (x::int).
       ((0 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
-      ((  (store_uint &(''x'') x)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_safety_wit_2 :: "bool" where
@@ -26,7 +28,7 @@ abbreviation test_prime_safety_wit_2 :: "bool" where
       ((x < 2) \<longrightarrow>
       (0 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
-      ((  (store_uint &(''x'') x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_safety_wit_3 :: "bool" where
@@ -35,8 +37,8 @@ abbreviation test_prime_safety_wit_3 :: "bool" where
       ((x >= 2) \<longrightarrow>
       (0 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
-      ((  (&(''d'') # INT |->_)
-  ** (store_uint &(''x'') x)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |->_)
+  ** (store_uint (cenv_variable_address qcp_selected_env ''x'') x)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_safety_wit_4 :: "bool" where
@@ -48,8 +50,8 @@ abbreviation test_prime_safety_wit_4 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(d ~= 0)\<rceil>\<^sub>p))))"
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(d ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_safety_wit_5 :: "bool" where
   "test_prime_safety_wit_5 \<equiv>
@@ -60,8 +62,8 @@ abbreviation test_prime_safety_wit_5 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_safety_wit_6 :: "bool" where
@@ -74,8 +76,8 @@ abbreviation test_prime_safety_wit_6 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_safety_wit_7 :: "bool" where
@@ -88,8 +90,8 @@ abbreviation test_prime_safety_wit_7 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>((d + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>((d + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (d + 1))\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_safety_wit_8 :: "bool" where
@@ -102,8 +104,8 @@ abbreviation test_prime_safety_wit_8 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_safety_wit_9 :: "bool" where
@@ -115,8 +117,8 @@ abbreviation test_prime_safety_wit_9 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_entail_wit_1 :: "bool" where
@@ -293,7 +295,7 @@ abbreviation test_prime_sqrt_safety_wit_1 :: "bool" where
     (\<forall> (x::int).
       ((0 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
-      ((  (store_uint &(''x'') x)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_safety_wit_2 :: "bool" where
@@ -302,7 +304,7 @@ abbreviation test_prime_sqrt_safety_wit_2 :: "bool" where
       ((x < 2) \<longrightarrow>
       (0 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
-      ((  (store_uint &(''x'') x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_safety_wit_3 :: "bool" where
@@ -311,8 +313,8 @@ abbreviation test_prime_sqrt_safety_wit_3 :: "bool" where
       ((x >= 2) \<longrightarrow>
       (0 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
-      ((  (&(''d'') # INT |->_)
-  ** (store_uint &(''x'') x)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''d'') # INT |->_)
+  ** (store_uint (cenv_variable_address qcp_selected_env ''x'') x)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_safety_wit_4 :: "bool" where
@@ -323,8 +325,8 @@ abbreviation test_prime_sqrt_safety_wit_4 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>((d * d) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>((d * d) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (d * d))\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_safety_wit_5 :: "bool" where
@@ -336,8 +338,8 @@ abbreviation test_prime_sqrt_safety_wit_5 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(d ~= 0)\<rceil>\<^sub>p))))"
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(d ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_safety_wit_6 :: "bool" where
   "test_prime_sqrt_safety_wit_6 \<equiv>
@@ -348,8 +350,8 @@ abbreviation test_prime_sqrt_safety_wit_6 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_safety_wit_7 :: "bool" where
@@ -362,8 +364,8 @@ abbreviation test_prime_sqrt_safety_wit_7 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_safety_wit_8 :: "bool" where
@@ -376,8 +378,8 @@ abbreviation test_prime_sqrt_safety_wit_8 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>((d + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>((d + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (d + 1))\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_safety_wit_9 :: "bool" where
@@ -390,8 +392,8 @@ abbreviation test_prime_sqrt_safety_wit_9 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_safety_wit_10 :: "bool" where
@@ -403,8 +405,8 @@ abbreviation test_prime_sqrt_safety_wit_10 :: "bool" where
       (2 <= x) \<longrightarrow>
       (x <= 1000000000) \<longrightarrow>
       ~((HasFactorBetween x (2::int) d)) \<longrightarrow>
-      ((  (store_uint &(''x'') x)
-  ** (&(''d'') # INT |-> d)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_uint (cenv_variable_address qcp_selected_env ''x'') x)
+  ** ((cenv_variable_address qcp_selected_env ''d'') # INT |-> d)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation test_prime_sqrt_entail_wit_1 :: "bool" where

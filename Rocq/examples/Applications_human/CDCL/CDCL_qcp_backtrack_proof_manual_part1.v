@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_backtrack_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_backtrack_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_backtrack_proof_auto.
@@ -93,7 +94,10 @@ Proof.
   (* The precondition spells the clause summaries `seg p 0 live`, the shared
      head spells the same assertion `full p live`; equal by definition, not by
      syntax. *)
-  - unfold IntArray.full, IntArray.seg, store_array. cdcl_entailer.
+  - sep_apply_l_atomic (IntArray.seg_to_full unassigned 0 live (snap_unassigned current_snap)).
+    sep_apply_l_atomic (IntArray.seg_to_full true_counts 0 live (snap_true_counts current_snap)).
+    sep_apply_l_atomic (IntArray.seg_to_full states 0 live (snap_states current_snap)).
+    rewrite !Z.mul_0_l, !Z.add_0_r, !Z.sub_0_r. cancel.
   - subst after_snap.
     pose proof (cleared_snapshot_lengths_cells__backtrack_entry_clear_a
       n live current_snap i Hlen_cur Hcells_cur ltac:(split; lia)) as Hafter.
@@ -167,6 +171,13 @@ Proof.
   { rewrite <- Hstate_zero. apply replace_Znth_Znth. }
   rewrite Hstates_same in Hmix_new.
   backtrack_advance_epilogue current_ranks after_ranks after_snap current_snap row_ptr j row_table live.
+  { cancel (pending_backjump_rep F
+      (cdcl_view_of_snapshot n start_snap start_ranks conflict_dl)
+      (cdcl_view_of_snapshot n conflict_snap conflict_ranks conflict_dl)
+      (cdcl_view_of_snapshot n snap ranks conflict_dl) back_dl back_dl last learned).
+    cancel (PtrArray.undef_seg row_table live cap).
+    apply (installed_row_focus_merge_full_first
+      row_table live j row_ptr (snap_rows current_snap) ltac:(lia)). }
 Qed.
 
 
@@ -202,6 +213,13 @@ Proof.
   { rewrite <- Hstate_zero. apply replace_Znth_Znth. }
   rewrite Hstates_same in Hmix_new.
   backtrack_advance_epilogue current_ranks after_ranks after_snap current_snap row_ptr j row_table live.
+  { cancel (pending_backjump_rep F
+      (cdcl_view_of_snapshot n start_snap start_ranks conflict_dl)
+      (cdcl_view_of_snapshot n conflict_snap conflict_ranks conflict_dl)
+      (cdcl_view_of_snapshot n snap ranks conflict_dl) back_dl back_dl last learned).
+    cancel (PtrArray.undef_seg row_table live cap).
+    apply (installed_row_focus_merge_full_first
+      row_table live j row_ptr (snap_rows current_snap) ltac:(lia)). }
 Qed.
 
 
@@ -233,6 +251,13 @@ Proof.
     Hclear Hmix ltac:(lia) Hassign Hvar Hsat
     ltac:(right; left; repeat split; lia)) as Hmix_new.
   backtrack_advance_epilogue current_ranks after_ranks after_snap current_snap row_ptr j row_table live.
+  { cancel (pending_backjump_rep F
+      (cdcl_view_of_snapshot n start_snap start_ranks conflict_dl)
+      (cdcl_view_of_snapshot n conflict_snap conflict_ranks conflict_dl)
+      (cdcl_view_of_snapshot n snap ranks conflict_dl) back_dl back_dl last learned).
+    cancel (PtrArray.undef_seg row_table live cap).
+    apply (installed_row_focus_merge_full_first
+      row_table live j row_ptr (snap_rows current_snap) ltac:(lia)). }
 Qed.
 
 
@@ -264,6 +289,13 @@ Proof.
     Hclear Hmix ltac:(lia) Hassign Hvar Hsat
     ltac:(right; left; repeat split; lia)) as Hmix_new.
   backtrack_advance_epilogue current_ranks after_ranks after_snap current_snap row_ptr j row_table live.
+  { cancel (pending_backjump_rep F
+      (cdcl_view_of_snapshot n start_snap start_ranks conflict_dl)
+      (cdcl_view_of_snapshot n conflict_snap conflict_ranks conflict_dl)
+      (cdcl_view_of_snapshot n snap ranks conflict_dl) back_dl back_dl last learned).
+    cancel (PtrArray.undef_seg row_table live cap).
+    apply (installed_row_focus_merge_full_first
+      row_table live j row_ptr (snap_rows current_snap) ltac:(lia)). }
 Qed.
 
 
@@ -295,6 +327,13 @@ Proof.
     Hclear Hmix ltac:(lia) Hassign Hvar Hsat
     ltac:(right; right; left; repeat split; lia)) as Hmix_new.
   backtrack_advance_epilogue current_ranks after_ranks after_snap current_snap row_ptr j row_table live.
+  { cancel (pending_backjump_rep F
+      (cdcl_view_of_snapshot n start_snap start_ranks conflict_dl)
+      (cdcl_view_of_snapshot n conflict_snap conflict_ranks conflict_dl)
+      (cdcl_view_of_snapshot n snap ranks conflict_dl) back_dl back_dl last learned).
+    cancel (PtrArray.undef_seg row_table live cap).
+    apply (installed_row_focus_merge_full_first
+      row_table live j row_ptr (snap_rows current_snap) ltac:(lia)). }
 Qed.
 
 

@@ -11,12 +11,12 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> option(list Z) -> Prop)
       (P035ReturnBridge : option(list Z) -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P035_288A_polo_the_penguin_and_strings_lib */
-/*@ Extern Coq
+/*@ Extern
       (AlternatingPrefix : Z -> list Z)
       (IncreasingTail : Z -> list Z)
       (PoloCandidate : Z -> Z -> list Z)

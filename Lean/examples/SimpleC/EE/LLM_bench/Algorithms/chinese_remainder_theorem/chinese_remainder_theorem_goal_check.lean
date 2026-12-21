@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_rema
 open SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_proof_auto
 open SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_goal.VC_Correct (programVariables := programVariables) where
   proof_of_chinese_remainder_theorem_safety_wit_1 := SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_proof_auto.proof_of_chinese_remainder_theorem_safety_wit_1
   proof_of_chinese_remainder_theorem_safety_wit_2 := SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_proof_auto.proof_of_chinese_remainder_theorem_safety_wit_2
   proof_of_chinese_remainder_theorem_safety_wit_4 := SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_proof_auto.proof_of_chinese_remainder_theorem_safety_wit_4

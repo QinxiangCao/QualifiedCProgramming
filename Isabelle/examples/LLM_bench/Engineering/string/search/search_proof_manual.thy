@@ -14,6 +14,10 @@ unbundle qcp_typed_store
 
 local_setup \<open>Printer_External_Syntax.bind [("store_string", "(Stdlib_StringLib.store_string CharArray.full)"), ("valid_string", "Stdlib_StringLib.valid_string")]\<close>
 
+lemma selected_size_char:
+  "sizeof_for_arch CArch.Arch32.ptr_size search_c_program.ProgramCEnv FET_char = 1"
+  by (simp add: scalar_sizes_for_arch CArch.Arch32.ptr_size_def)
+
 lemma proof_of_memchr_entail_wit_1_split_goal_1: "vc.memchr_entail_wit_1_split_goal_1"
   by auto
 
@@ -28,6 +32,7 @@ lemma proof_of_memchr_return_wit_1_split_goal_1: "vc.memchr_return_wit_1_split_g
   done
 
 lemma proof_of_memchr_return_wit_2_split_goal_1: "vc.memchr_return_wit_2_split_goal_1"
+  unfolding selected_size_char
   apply (intro allI impI)
   subgoal premises h for bytes s c n i
   proof -
@@ -36,7 +41,7 @@ lemma proof_of_memchr_return_wit_2_split_goal_1: "vc.memchr_return_wit_2_split_g
       apply (rule disjI1)
       apply (rule exI[where x=i])
       using h(1,2,9,11)
-      by (simp add: CNotation.c_layout_operations_Internal.sizeof_char)
+      by (simp add: mult_1_right)
   qed
   done
 
@@ -48,20 +53,16 @@ lemma proof_of_strchr_entail_wit_1_split_goal_2: "vc.strchr_entail_wit_1_split_g
 
 lemma proof_of_strchr_entail_wit_2_split_goal_1: "vc.strchr_entail_wit_2_split_goal_1"
   apply (intro allI impI)
-  subgoal premises h for str c i k
-  proof -
-    have low: "0 \<le> i" by (fact h(7))
-    have top: "i \<le> Stdlib_StringLib.string_length str"
-      using h(8) by (simp add: Stdlib_StringLib.string_length_def StringLibSig.string_length_def)
-    have nz: "Znth i (Stdlib_StringLib.c_string str) 0 \<noteq> 0"
-      using h(2) by (simp add: Stdlib_StringLib.c_string_def StringLibSig.c_string_def)
+  subgoal premises H for str c i k
+  proof (cases "k = i")
+    case True
     have lt: "i < Stdlib_StringLib.string_length str"
-      by (rule Stdlib_StringLib.c_string_nonzero_index_lt[OF low top nz])
-    have current: "Znth i str 0 \<noteq> c"
-      using Stdlib_StringLib.c_string_Znth_inside[OF low lt, where d=0] h(1)
-      by (simp add: Stdlib_StringLib.c_string_def StringLibSig.c_string_def)
-    have h_cases: "k < i \<or> k = i" using h(10) by linarith
-    show ?thesis using h(9,10) current h_cases by blast
+      by (rule Stdlib_StringLib.c_string_nonzero_index_lt[OF H(7,8,2)])
+    show ?thesis using H(1) True Stdlib_StringLib.c_string_Znth_inside[OF H(7) lt, where d=0] by simp
+  next
+    case False
+    have B: "0 \<le> k \<and> k < i" using H(10) False by linarith
+    show ?thesis by (rule H(9)[THEN spec, THEN mp, OF B])
   qed
   done
 
@@ -89,6 +90,7 @@ lemma proof_of_strchr_return_wit_1_split_goal_1: "vc.strchr_return_wit_1_split_g
   done
 
 lemma proof_of_strchr_return_wit_2_split_goal_1: "vc.strchr_return_wit_2_split_goal_1"
+  unfolding selected_size_char
   apply (intro allI impI)
   subgoal premises h for str s c i
   proof -
@@ -97,11 +99,12 @@ lemma proof_of_strchr_return_wit_2_split_goal_1: "vc.strchr_return_wit_2_split_g
     have prefix: "\<forall>k. 0 \<le> k \<and> k < Stdlib_StringLib.string_length str \<longrightarrow> Znth k str 0 \<noteq> 0"
       using h(9) end_index h(1) by simp
     show ?thesis unfolding Stdlib_StringLib.strchr_result_def
-      using prefix end_index by (auto simp: CNotation.c_layout_operations_Internal.sizeof_char)
+      using prefix end_index by (auto simp: mult_1_right)
   qed
   done
 
 lemma proof_of_strchr_return_wit_3_split_goal_1: "vc.strchr_return_wit_3_split_goal_1"
+  unfolding selected_size_char
   apply (intro allI impI)
   subgoal premises h for str s c i
   proof -
@@ -112,7 +115,7 @@ lemma proof_of_strchr_return_wit_3_split_goal_1: "vc.strchr_return_wit_3_split_g
     show ?thesis unfolding Stdlib_StringLib.strchr_result_def
       apply (rule disjI1)
       apply (rule exI[where x=i])
-      using h(7,9) less read_eq by (simp add: CNotation.c_layout_operations_Internal.sizeof_char)
+      using h(7,9) less read_eq by (simp add: mult_1_right)
   qed
   done
 
@@ -143,16 +146,17 @@ lemma proof_of_memchr_return_wit_1 [search_goal_vc_proofs]: "vc.memchr_return_wi
   done
 
 lemma proof_of_memchr_return_wit_2 [search_goal_vc_proofs]: "vc.memchr_return_wit_2"
+  unfolding selected_size_char
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises h for bytes s c n i
   proof -
     have result: "Stdlib_StringLib.memchr_result bytes c n (s + i) s"
-      by (rule proof_of_memchr_return_wit_2_split_goal_1[simplified CNotation.c_layout_operations_Internal.sizeof_char mult_1_right, rule_format (no_asm)]; (fact h)+)
+      by (rule proof_of_memchr_return_wit_2_split_goal_1[unfolded selected_size_char, simplified mult_1_right, rule_format (no_asm)]; (fact h)+)
     show ?thesis
       by (auto simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
           DerivedNamesSig.coq_prop_def mem_Collect_eq result HOL.simp_thms
-          CNotation.c_layout_operations_Internal.sizeof_char mult_1_right)
+          mult_1_right)
   qed
   done
 
@@ -174,15 +178,37 @@ lemma proof_of_strchr_entail_wit_1 [search_goal_vc_proofs]: "vc.strchr_entail_wi
 lemma proof_of_strchr_entail_wit_2 [search_goal_vc_proofs]: "vc.strchr_entail_wit_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises h for str c i
+  subgoal premises H for arg0 arg1 arg2
   proof -
-    note S = proof_of_strchr_entail_wit_2_split_goal_2[
-      THEN spec[where x=str], THEN spec[where x=c], THEN spec[where x=i]]
-    note P = proof_of_strchr_entail_wit_2_split_goal_1[
-      THEN spec[where x=str], THEN spec[where x=c], THEN spec[where x=i]]
-    show ?thesis using S P h
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-      by auto
+    note S0 = proof_of_strchr_entail_wit_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)]]
+    note S1 = proof_of_strchr_entail_wit_2_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)]]
+    show ?thesis using S0 S1
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -199,22 +225,24 @@ lemma proof_of_strchr_return_wit_1 [search_goal_vc_proofs]: "vc.strchr_return_wi
   done
 
 lemma proof_of_strchr_return_wit_2 [search_goal_vc_proofs]: "vc.strchr_return_wit_2"
+  unfolding selected_size_char
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises h for str s c i
   proof -
-    note result = proof_of_strchr_return_wit_2_split_goal_1[rule_format (no_asm), OF h]
+    note result = proof_of_strchr_return_wit_2_split_goal_1[unfolded selected_size_char, rule_format (no_asm), OF h]
     show ?thesis using result
       by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
   qed
   done
 
 lemma proof_of_strchr_return_wit_3 [search_goal_vc_proofs]: "vc.strchr_return_wit_3"
+  unfolding selected_size_char
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises h for str s c i
   proof -
-    note result = proof_of_strchr_return_wit_3_split_goal_1[rule_format (no_asm), OF h]
+    note result = proof_of_strchr_return_wit_3_split_goal_1[unfolded selected_size_char, rule_format (no_asm), OF h]
     show ?thesis using result
       by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
   qed

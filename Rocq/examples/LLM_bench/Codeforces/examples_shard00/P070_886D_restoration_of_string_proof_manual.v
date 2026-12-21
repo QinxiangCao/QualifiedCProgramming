@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P070_886D_restoration_of_string_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P070_886D_restoration_of_string_c_program.
+#[local] Existing Instance P070_886D_restoration_of_string_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P070_886D_restoration_of_string_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.StdLib.string_lib.
@@ -189,7 +191,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-
 Lemma proof_of_solver_entail_wit_1_split_goal_4 : solver_entail_wit_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -204,7 +205,6 @@ Proof.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_2.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_3.
-
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_4.
 Qed.
 
@@ -828,21 +828,19 @@ Proof.
   destruct Hrow as [[[_ Hrow] _] _].
   pose proof
     (CharPtrArray2.missing_i_merge_to_full
-       words z n saved_s rows (Znth z rows (@nil Z))) as Hmerge.
-  unfold StorePtrAsElement.storeA in Hmerge.
-  change
-    (CharPtrArray2.ElemArray.full saved_s
-       (Zlength (Znth z rows (@nil Z))) (Znth z rows (@nil Z)))
-    with
-    (CharArray.full saved_s
-       (Zlength (Znth z rows (@nil Z))) (Znth z rows (@nil Z))) in Hmerge.
+       words z n saved_s rows (Znth z rows (@nil Z)) ltac:(lia)) as Hmerge.
+  rewrite replace_Znth_Znth in Hmerge by lia.
   rewrite Hrow in Hmerge.
+  change CharPtrArray2.ElemArray.full with CharArray.full in Hmerge.
   replace (Zlength (Znth z g (@nil Z)) + 1)
     with (Zlength (c_string (Znth z g (@nil Z)))) by
     (unfold c_string; rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
-  sep_apply Hmerge; try lia.
-  rewrite <- Hrow.
-  rewrite replace_Znth_Znth by lia.
+  sep_apply_r_atomic Hmerge.
+  cancel (CharPtrArray2.missing_i words n z saved_s rows).
+  cancel (CharArray.full saved_s (Zlength (c_string (Znth z g nil)))
+    (c_string (Znth z g nil))).
+  replace (words + z * ptr_size_Z) with (words + z * 4)
+    by (rewrite ptr_size_Z_eq_4; lia).
   cancel.
 Qed.
 
@@ -1221,14 +1219,13 @@ Proof.
     rewrite Hrowlen.
     rewrite <- Hrow.
     pose proof (CharPtrArray2.missing_i_merge_to_full
-      words z n saved_s rows (Znth z rows (@nil Z))) as Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    change (CharPtrArray2.ElemArray.full saved_s
-      (Zlength (Znth z rows (@nil Z))) (Znth z rows (@nil Z))) with
-      (CharArray.full saved_s (Zlength (Znth z rows (@nil Z)))
-        (Znth z rows (@nil Z))) in Hmerge.
-    sep_apply Hmerge; try lia.
-    rewrite replace_Znth_Znth by (rewrite PreH18; lia).
+      words z n saved_s rows (Znth z rows nil) ltac:(lia)) as Hmerge.
+    rewrite replace_Znth_Znth in Hmerge by lia.
+    change ((words + z * sizeof(PTR)) # Ptr |-> saved_s **
+      CharArray.full saved_s (Zlength (Znth z rows nil)) (Znth z rows nil) **
+      CharPtrArray2.missing_i words n z saved_s rows |--
+      CharPtrArray2.full words n rows) in Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
     all: try cancel; try lia; try (dump_pre_spatial; lia).
     all: try (split_pures; dump_pre_spatial; lia).
@@ -1269,14 +1266,13 @@ Proof.
     rewrite Hrowlen.
     rewrite <- Hrow.
     pose proof (CharPtrArray2.missing_i_merge_to_full
-      words z n saved_s rows (Znth z rows (@nil Z))) as Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    change (CharPtrArray2.ElemArray.full saved_s
-      (Zlength (Znth z rows (@nil Z))) (Znth z rows (@nil Z))) with
-      (CharArray.full saved_s (Zlength (Znth z rows (@nil Z)))
-        (Znth z rows (@nil Z))) in Hmerge.
-    sep_apply Hmerge; try lia.
-    rewrite replace_Znth_Znth by (rewrite PreH19; lia).
+      words z n saved_s rows (Znth z rows nil) ltac:(lia)) as Hmerge.
+    rewrite replace_Znth_Znth in Hmerge by lia.
+    change ((words + z * sizeof(PTR)) # Ptr |-> saved_s **
+      CharArray.full saved_s (Zlength (Znth z rows nil)) (Znth z rows nil) **
+      CharPtrArray2.missing_i words n z saved_s rows |--
+      CharPtrArray2.full words n rows) in Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
     all: try cancel; try lia; try (dump_pre_spatial; lia).
     all: try (split_pures; dump_pre_spatial; lia).
@@ -1332,14 +1328,13 @@ Proof.
     rewrite Hrowlen.
     rewrite <- Hrow.
     pose proof (CharPtrArray2.missing_i_merge_to_full
-      words z n saved_s rows (Znth z rows (@nil Z))) as Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    change (CharPtrArray2.ElemArray.full saved_s
-      (Zlength (Znth z rows (@nil Z))) (Znth z rows (@nil Z))) with
-      (CharArray.full saved_s (Zlength (Znth z rows (@nil Z)))
-        (Znth z rows (@nil Z))) in Hmerge.
-    sep_apply Hmerge; try lia.
-    rewrite replace_Znth_Znth by (rewrite PreH15; lia).
+      words z n saved_s rows (Znth z rows nil) ltac:(lia)) as Hmerge.
+    rewrite replace_Znth_Znth in Hmerge by lia.
+    change ((words + z * sizeof(PTR)) # Ptr |-> saved_s **
+      CharArray.full saved_s (Zlength (Znth z rows nil)) (Znth z rows nil) **
+      CharPtrArray2.missing_i words n z saved_s rows |--
+      CharPtrArray2.full words n rows) in Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
     all: try cancel; try lia; try (dump_pre_spatial; lia).
     all: try (split_pures; dump_pre_spatial; lia).

@@ -1,178 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_tdiv_q_2exp_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module mpz_tdiv_q_2exp.
-Definition eq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"; u64], void)%ctype :=
-  fun F =>
-ALL (z: Z),
-HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"; u64], void)%ctype
-  (fun '((_ as r), ((_ as u), (_ as cnt))) =>
-  (“ (r = u) ”
-  &&  “ (cnt >= 0) ”
-  &&  “ ((cnt ÷ 32 ) <= INT_MAX) ”
-  &&  (store_Z r z )))
-  (fun '((_ as r), ((_ as u), (_ as cnt))) (_ : unit) =>
-  (“ (r = u) ”
-  &&  (store_Z r (Z.quot (z) ((Z.pow (2) (cnt)))) )))
-  F.
-End mpz_tdiv_q_2exp.
-Module mpz_div_q_2exp.
-Definition eq_trunc : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"; u64; i32], void)%ctype :=
-  fun F =>
-ALL (z: Z),
-HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"; u64; i32], void)%ctype
-  (fun '((_ as q), ((_ as u), ((_ as bit_index), (_ as mode)))) =>
-  (“ (q = u) ”
-  &&  “ (mode = 2) ”
-  &&  “ (bit_index >= 0) ”
-  &&  “ ((bit_index ÷ 32 ) <= INT_MAX) ”
-  &&  (store_Z q z )))
-  (fun '((_ as q), ((_ as u), ((_ as bit_index), (_ as mode)))) (_ : unit) =>
-  (“ (q = u) ”
-  &&  (store_Z q (Z.quot (z) ((Z.pow (2) (bit_index)))) )))
-  F.
-End mpz_div_q_2exp.
-Module mpn_rshift.
-Definition shifted : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
-  fun F =>
-ALL (l_up: (@list Z)),
-ALL (off: Z),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) =>
-  (“ (n > 0) ”
-  &&  “ ((n + off ) <= INT_MAX) ”
-  &&  “ (off >= 0) ”
-  &&  “ (1 <= cnt) ”
-  &&  “ (cnt < 32) ”
-  &&  “ (up = (rp + (off * sizeof(UINT)))) ”
-  &&  “ (((@Zlength Z) (l_up)) = (n + off )) ”
-  &&  “ (list_within_bound UINT_MOD l_up ) ”
-  &&  (UIntArray.full rp (n + off ) l_up )))
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as cnt)))) retval =>
-  (EX (l_out: (@list Z)) ,
-  “ (((@Zlength Z) (l_out)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l_out ) ”
-  &&  “ (retval = (unsigned_last_nbits ((((@Znth Z) (off) (l_up) (0)) * (Z.pow (2) ((32 - cnt ))) )) (32))) ”
-  &&  “ ((list_to_Z (UINT_MOD) (((@sublist Z) (off) ((off + n )) (l_up)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (cnt)) ) + (retval ÷ (Z.pow (2) ((32 - cnt ))) ) )) ”
-  &&  (UIntArray.seg rp 0 n l_out )
-  **  (UIntArray.seg rp n (n + off ) ((@sublist Z) (n) ((n + off )) (l_up)) )))
-  F.
-End mpn_rshift.
-Module mpn_copyi.
-Definition shifted : naive_C_Rules.Spec ([ * u32;  * u32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (off: Z),
-HoareFun ([ * u32;  * u32; i32], void)%ctype
-  (fun '((_ as d), ((_ as s), (_ as n))) =>
-  (“ (n >= 0) ”
-  &&  “ ((n + off ) <= INT_MAX) ”
-  &&  “ (off >= 0) ”
-  &&  “ (s = (d + (off * sizeof(UINT)))) ”
-  &&  “ (((@Zlength Z) (l)) = (n + off )) ”
-  &&  “ (list_within_bound UINT_MOD l ) ”
-  &&  (UIntArray.full d (n + off ) l )))
-  (fun '((_ as d), ((_ as s), (_ as n))) (_ : unit) =>
-  ((UIntArray.seg d 0 n ((@sublist Z) (off) ((off + n )) (l)) )
-  **  (UIntArray.seg d n (n + off ) ((@sublist Z) (n) ((n + off )) (l)) )))
-  F.
-End mpn_copyi.
-Module mpz_neg.
-Definition eq : naive_C_Rules.Spec ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (z: Z),
-HoareFun ([ * struct "__mpz_struct";  * struct "__mpz_struct"], void)%ctype
-  (fun '((_ as rop), (_ as op)) =>
-  (“ (rop = op) ”
-  &&  (store_Z op z )))
-  (fun '((_ as rop), (_ as op)) (_ : unit) =>
-  (“ (rop = op) ”
-  &&  (store_Z op (-z) )))
-  F.
-End mpz_neg.
-Module mrz_realloc_if.
-Definition preserving : naive_C_Rules.Spec ([ * struct "__mpz_struct"; i32],  * u32)%ctype :=
-  fun F =>
-ALL (ptr: Z),
-ALL (old: Z),
-ALL (cap: Z),
-ALL (m: Z),
-HoareFun ([ * struct "__mpz_struct"; i32],  * u32)%ctype
-  (fun '((_ as z), (_ as n)) =>
-  (“ (cap >= 0) ”
-  &&  “ (cap <= INT_MAX) ”
-  &&  “ (n >= 0) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ ((Zabs (old)) <= cap) ”
-  &&  “ (same_sign m old ) ”
-  &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (m)) (Zabs (old)) )
-  **  (UIntArray.undef_seg ptr (Zabs (old)) cap )
-  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
-  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
-  (fun '((_ as z), (_ as n)) retval =>
-  (EX (z__mp_alloc: Z) ,
-  “ (same_sign m old ) ”
-  &&  “ (z__mp_alloc = (Z.max (n) (cap))) ”
-  &&  (mpd_store_Z_compact UINT_MOD retval (Zabs (m)) (Zabs (old)) )
-  **  (UIntArray.undef_seg retval (Zabs (old)) (Z.max (n) (cap)) )
-  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> old)
-  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
-  **  ((&((z)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval)))
-  F.
-End mrz_realloc_if.
-Module gmp_abs.
-Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32], i32)%ctype
-  (fun x =>
-  (“ (INT_MIN < x) ”
-  &&  “ (x <= INT_MAX) ”
-  &&  emp))
-  (fun x retval =>
-  (“ (retval = (Zabs (x))) ”
-  &&  emp))
-  F.
-End gmp_abs.
-End Specs.
-
-Module FnPtrSpec.
-Module mpz_tdiv_q_2exp.
-Definition eq : Assertion :=
-  func_ptr_spec ( &( "mpz_tdiv_q_2exp" ) ) Specs.mpz_tdiv_q_2exp.eq.
-End mpz_tdiv_q_2exp.
-Module mpz_div_q_2exp.
-Definition eq_trunc : Assertion :=
-  func_ptr_spec ( &( "mpz_div_q_2exp" ) ) Specs.mpz_div_q_2exp.eq_trunc.
-End mpz_div_q_2exp.
-Module mpn_rshift.
-Definition shifted : Assertion :=
-  func_ptr_spec ( &( "mpn_rshift" ) ) Specs.mpn_rshift.shifted.
-End mpn_rshift.
-Module mpn_copyi.
-Definition shifted : Assertion :=
-  func_ptr_spec ( &( "mpn_copyi" ) ) Specs.mpn_copyi.shifted.
-End mpn_copyi.
-Module mpz_neg.
-Definition eq : Assertion :=
-  func_ptr_spec ( &( "mpz_neg" ) ) Specs.mpz_neg.eq.
-End mpz_neg.
-Module mrz_realloc_if.
-Definition preserving : Assertion :=
-  func_ptr_spec ( &( "mrz_realloc_if" ) ) Specs.mrz_realloc_if.preserving.
-End mrz_realloc_if.
-Module gmp_abs.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_abs" ) ) Specs.gmp_abs.default.
-End gmp_abs.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_tdiv_q_2exp_c_program_spec.
+Import mpz_tdiv_q_2exp_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function mpz_div_q_2exp -----*)
 
@@ -187,9 +23,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |->_)
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -208,9 +44,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |->_)
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -229,9 +65,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |->_)
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -249,9 +85,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |->_)
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -271,9 +107,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -291,9 +127,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -312,9 +148,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -332,9 +168,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -352,9 +188,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -372,9 +208,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -393,9 +229,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -414,9 +250,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -435,9 +271,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -456,9 +292,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -476,9 +312,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -496,9 +332,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -517,9 +353,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -538,9 +374,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -559,9 +395,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -580,9 +416,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -601,9 +437,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -621,9 +457,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
@@ -644,9 +480,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -666,9 +502,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -688,9 +524,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -710,9 +546,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -732,9 +568,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -744,7 +580,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 
 Definition mpz_div_q_2exp_safety_wit_25 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : ((Znth ((qn - 1 ) - 0 ) l_out 0) <> 0)) (PreH2 : (((@Zlength Z) (l_out)) = qn)) (PreH3 : (list_within_bound UINT_MOD l_out )) (PreH4 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH5 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH6 : (bit_index_2 <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH12 : (bit_index_2 >= 0)) (PreH13 : (bit_index_2 < 32)) (PreH14 : (un <> 0)) (PreH15 : ((Zabs (un)) <= cap)) (PreH16 : (cap >= 0)) (PreH17 : (cap <= INT_MAX)) (PreH18 : (same_sign z un )) (PreH19 : (adjust = 0)) (PreH20 : (limb_cnt = (bit_index ÷ 32 ))) (PreH21 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH22 : (qn > 0)) (PreH23 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH24 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH25 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH26 : (list_within_bound UINT_MOD l )) (PreH27 : ((last (l) (1)) >= 1)) (PreH28 : (u__mp_size = un)) (PreH29 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH30 : (u__mp_d = qp)) (PreH31 : (adjust <> 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (qn - 0 ))
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> (qn - 0 ))
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
   **  ((( &( "q" ) )) # Ptr  |-> q)
@@ -755,8 +591,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> (qn - 0 ))
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -765,7 +601,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 
 Definition mpz_div_q_2exp_safety_wit_26 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : ((Znth ((qn - 1 ) - 0 ) l_out 0) = 0)) (PreH2 : (((@Zlength Z) (l_out)) = qn)) (PreH3 : (list_within_bound UINT_MOD l_out )) (PreH4 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH5 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH6 : (bit_index_2 <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH12 : (bit_index_2 >= 0)) (PreH13 : (bit_index_2 < 32)) (PreH14 : (un <> 0)) (PreH15 : ((Zabs (un)) <= cap)) (PreH16 : (cap >= 0)) (PreH17 : (cap <= INT_MAX)) (PreH18 : (same_sign z un )) (PreH19 : (adjust = 0)) (PreH20 : (limb_cnt = (bit_index ÷ 32 ))) (PreH21 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH22 : (qn > 0)) (PreH23 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH24 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH25 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH26 : (list_within_bound UINT_MOD l )) (PreH27 : ((last (l) (1)) >= 1)) (PreH28 : (u__mp_size = un)) (PreH29 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH30 : (u__mp_d = qp)) (PreH31 : (adjust <> 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (qn - 1 ))
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> (qn - 1 ))
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
   **  ((( &( "q" ) )) # Ptr  |-> q)
@@ -776,8 +612,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> (qn - 1 ))
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -786,7 +622,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 
 Definition mpz_div_q_2exp_safety_wit_27 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z)  (PreH1 : (bit_index_2 = 0)) (PreH2 : (q = u)) (PreH3 : (mode = 2)) (PreH4 : (bit_index >= 0)) (PreH5 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH6 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH7 : (bit_index_2 >= 0)) (PreH8 : (bit_index_2 < 32)) (PreH9 : (un <> 0)) (PreH10 : ((Zabs (un)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z un )) (PreH14 : (adjust = 0)) (PreH15 : (limb_cnt = (bit_index ÷ 32 ))) (PreH16 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH17 : (qn > 0)) (PreH18 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH19 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH20 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH21 : (list_within_bound UINT_MOD l )) (PreH22 : ((last (l) (1)) >= 1)) (PreH23 : (u__mp_size = un)) (PreH24 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH25 : (u__mp_d = qp)) (PreH26 : (adjust <> 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> qn)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> qn)
   **  (UIntArray.seg qp 0 qn ((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)) )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
   **  ((( &( "q" ) )) # Ptr  |-> q)
@@ -797,8 +633,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -807,7 +643,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 
 Definition mpz_div_q_2exp_safety_wit_28 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH2 : (mode <> 1)) (PreH3 : (size > 0)) (PreH4 : (retval = (Zabs (size)))) (PreH5 : (size <> 0)) (PreH6 : (q = u)) (PreH7 : (mode = 2)) (PreH8 : (bit_index >= 0)) (PreH9 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH10 : ((Zabs (size)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z size )),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> 0)
   **  ((( &( "q" ) )) # Ptr  |-> q)
   **  ((( &( "u" ) )) # Ptr  |-> u)
   **  ((( &( "mode" ) )) # Int  |-> mode)
@@ -817,8 +653,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -828,7 +664,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
 
 Definition mpz_div_q_2exp_safety_wit_29 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH2 : (mode <> 0)) (PreH3 : (size <= 0)) (PreH4 : (retval = (Zabs (size)))) (PreH5 : (size <> 0)) (PreH6 : (q = u)) (PreH7 : (mode = 2)) (PreH8 : (bit_index >= 0)) (PreH9 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH10 : ((Zabs (size)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z size )),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> 0)
   **  ((( &( "q" ) )) # Ptr  |-> q)
   **  ((( &( "u" ) )) # Ptr  |-> u)
   **  ((( &( "mode" ) )) # Int  |-> mode)
@@ -838,8 +674,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -849,7 +685,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
 
 Definition mpz_div_q_2exp_safety_wit_30 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : ((Znth ((qn - 1 ) - 0 ) l_out 0) <> 0)) (PreH2 : (((@Zlength Z) (l_out)) = qn)) (PreH3 : (list_within_bound UINT_MOD l_out )) (PreH4 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH5 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH6 : (bit_index_2 <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH12 : (bit_index_2 >= 0)) (PreH13 : (bit_index_2 < 32)) (PreH14 : (un <> 0)) (PreH15 : ((Zabs (un)) <= cap)) (PreH16 : (cap >= 0)) (PreH17 : (cap <= INT_MAX)) (PreH18 : (same_sign z un )) (PreH19 : (adjust = 0)) (PreH20 : (limb_cnt = (bit_index ÷ 32 ))) (PreH21 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH22 : (qn > 0)) (PreH23 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH24 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH25 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH26 : (list_within_bound UINT_MOD l )) (PreH27 : ((last (l) (1)) >= 1)) (PreH28 : (u__mp_size = un)) (PreH29 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH30 : (u__mp_d = qp)) (PreH31 : (adjust = 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (qn - 0 ))
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> (qn - 0 ))
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
   **  ((( &( "q" ) )) # Ptr  |-> q)
@@ -860,8 +696,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> (qn - 0 ))
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -871,7 +707,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 
 Definition mpz_div_q_2exp_safety_wit_31 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : ((Znth ((qn - 1 ) - 0 ) l_out 0) = 0)) (PreH2 : (((@Zlength Z) (l_out)) = qn)) (PreH3 : (list_within_bound UINT_MOD l_out )) (PreH4 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH5 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH6 : (bit_index_2 <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH12 : (bit_index_2 >= 0)) (PreH13 : (bit_index_2 < 32)) (PreH14 : (un <> 0)) (PreH15 : ((Zabs (un)) <= cap)) (PreH16 : (cap >= 0)) (PreH17 : (cap <= INT_MAX)) (PreH18 : (same_sign z un )) (PreH19 : (adjust = 0)) (PreH20 : (limb_cnt = (bit_index ÷ 32 ))) (PreH21 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH22 : (qn > 0)) (PreH23 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH24 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH25 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH26 : (list_within_bound UINT_MOD l )) (PreH27 : ((last (l) (1)) >= 1)) (PreH28 : (u__mp_size = un)) (PreH29 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH30 : (u__mp_d = qp)) (PreH31 : (adjust = 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (qn - 1 ))
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> (qn - 1 ))
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
   **  ((( &( "q" ) )) # Ptr  |-> q)
@@ -882,8 +718,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> (qn - 1 ))
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -893,7 +729,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 
 Definition mpz_div_q_2exp_safety_wit_32 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z)  (PreH1 : (bit_index_2 = 0)) (PreH2 : (q = u)) (PreH3 : (mode = 2)) (PreH4 : (bit_index >= 0)) (PreH5 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH6 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH7 : (bit_index_2 >= 0)) (PreH8 : (bit_index_2 < 32)) (PreH9 : (un <> 0)) (PreH10 : ((Zabs (un)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z un )) (PreH14 : (adjust = 0)) (PreH15 : (limb_cnt = (bit_index ÷ 32 ))) (PreH16 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH17 : (qn > 0)) (PreH18 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH19 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH20 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH21 : (list_within_bound UINT_MOD l )) (PreH22 : ((last (l) (1)) >= 1)) (PreH23 : (u__mp_size = un)) (PreH24 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH25 : (u__mp_d = qp)) (PreH26 : (adjust = 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> qn)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> qn)
   **  (UIntArray.seg qp 0 qn ((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)) )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
   **  ((( &( "q" ) )) # Ptr  |-> q)
@@ -904,8 +740,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -915,7 +751,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 
 Definition mpz_div_q_2exp_safety_wit_33 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (size < 0)) (PreH2 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH3 : (mode <> 1)) (PreH4 : (size > 0)) (PreH5 : (retval = (Zabs (size)))) (PreH6 : (size <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : ((Zabs (size)) <= cap)) (PreH12 : (cap >= 0)) (PreH13 : (cap <= INT_MAX)) (PreH14 : (same_sign z size )),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> 0)
   **  ((( &( "q" ) )) # Ptr  |-> q)
   **  ((( &( "u" ) )) # Ptr  |-> u)
   **  ((( &( "mode" ) )) # Int  |-> mode)
@@ -925,8 +761,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -935,7 +771,7 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
 
 Definition mpz_div_q_2exp_safety_wit_34 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (size >= 0)) (PreH2 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH3 : (mode <> 0)) (PreH4 : (size <= 0)) (PreH5 : (retval = (Zabs (size)))) (PreH6 : (size <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : ((Zabs (size)) <= cap)) (PreH12 : (cap >= 0)) (PreH13 : (cap <= INT_MAX)) (PreH14 : (same_sign z size )),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> 0)
   **  ((( &( "q" ) )) # Ptr  |-> q)
   **  ((( &( "u" ) )) # Ptr  |-> u)
   **  ((( &( "mode" ) )) # Int  |-> mode)
@@ -945,8 +781,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -967,9 +803,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z)  (PreH1 : (q = u)) (PreH2 :
   &&  “ (cap >= 0) ”
   &&  “ (cap <= INT_MAX) ”
   &&  “ (same_sign z size ) ”
-  &&  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 ) \/
@@ -986,9 +822,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z)  (PreH1 : (q = u)) (PreH2 :
   &&  “ (cap >= 0) ”
   &&  “ (cap <= INT_MAX) ”
   &&  “ (same_sign z size ) ”
-  &&  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 ).
@@ -998,9 +834,9 @@ Definition mpz_div_q_2exp_entail_wit_2_1 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval: Z) (retval_2: Z) (z__mp_alloc: Z)  (PreH1 : (same_sign z size )) (PreH2 : (z__mp_alloc = (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap)))) (PreH3 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) > 0)) (PreH4 : (mode <> 1)) (PreH5 : (size > 0)) (PreH6 : (retval = (Zabs (size)))) (PreH7 : (size <> 0)) (PreH8 : (q = u)) (PreH9 : (mode = 2)) (PreH10 : (bit_index >= 0)) (PreH11 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH12 : ((Zabs (size)) <= cap)) (PreH13 : (cap >= 0)) (PreH14 : (cap <= INT_MAX)) (PreH15 : (same_sign z size )),
   (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg retval_2 (Zabs (size)) (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap)) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
   EX (l: (@list Z))  (cap_2: Z)  (u__mp_size: Z)  (u__mp_alloc: Z)  (u__mp_d: Z) ,
   “ (q = u) ”
@@ -1027,9 +863,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval:
   &&  “ (u__mp_size = size) ”
   &&  “ (u__mp_alloc = (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2))) ”
   &&  “ (u__mp_d = retval_2) ”
-  &&  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  &&  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.full retval_2 ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) + (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) l )
   **  (UIntArray.undef_seg retval_2 ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) + (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2)) )
 ) \/
@@ -1037,9 +873,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval:
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval: Z) (retval_2: Z) (z__mp_alloc: Z)  (PreH1 : (z__mp_alloc <= INT_MAX)) (PreH2 : (size <= INT_MAX)) (PreH3 : (z__mp_alloc >= INT_MIN)) (PreH4 : (size >= INT_MIN)) (PreH5 : (same_sign z size )) (PreH6 : (z__mp_alloc = (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap)))) (PreH7 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) > 0)) (PreH8 : (mode <> 1)) (PreH9 : (size > 0)) (PreH10 : (retval = (Zabs (size)))) (PreH11 : (size <> 0)) (PreH12 : (q = u)) (PreH13 : (mode = 2)) (PreH14 : (bit_index >= 0)) (PreH15 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH16 : ((Zabs (size)) <= cap)) (PreH17 : (cap >= 0)) (PreH18 : (cap <= INT_MAX)) (PreH19 : (same_sign z size )),
   (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg retval_2 (Zabs (size)) (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap)) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
   EX (l: (@list Z))  (cap_2: Z) ,
   “ (q = u) ”
@@ -1061,9 +897,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval:
   &&  “ ((list_to_Z (UINT_MOD) (l)) = (Zabs (z))) ”
   &&  “ (list_within_bound UINT_MOD l ) ”
   &&  “ ((last (l) (1)) >= 1) ”
-  &&  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2)))
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  &&  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2)))
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> retval_2)
   **  (UIntArray.full retval_2 ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) + (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) l )
   **  (UIntArray.undef_seg retval_2 ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) + (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2)) )
 ).
@@ -1073,9 +909,9 @@ Definition mpz_div_q_2exp_entail_wit_2_2 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval: Z) (retval_2: Z) (z__mp_alloc: Z)  (PreH1 : (same_sign z size )) (PreH2 : (z__mp_alloc = (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap)))) (PreH3 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) > 0)) (PreH4 : (mode <> 0)) (PreH5 : (size <= 0)) (PreH6 : (retval = (Zabs (size)))) (PreH7 : (size <> 0)) (PreH8 : (q = u)) (PreH9 : (mode = 2)) (PreH10 : (bit_index >= 0)) (PreH11 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH12 : ((Zabs (size)) <= cap)) (PreH13 : (cap >= 0)) (PreH14 : (cap <= INT_MAX)) (PreH15 : (same_sign z size )),
   (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg retval_2 (Zabs (size)) (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap)) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
   EX (l: (@list Z))  (cap_2: Z)  (u__mp_size: Z)  (u__mp_alloc: Z)  (u__mp_d: Z) ,
   “ (q = u) ”
@@ -1102,9 +938,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval:
   &&  “ (u__mp_size = size) ”
   &&  “ (u__mp_alloc = (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2))) ”
   &&  “ (u__mp_d = retval_2) ”
-  &&  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  &&  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.full retval_2 ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) + (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) l )
   **  (UIntArray.undef_seg retval_2 ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) + (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2)) )
 ) \/
@@ -1112,9 +948,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval:
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval: Z) (retval_2: Z) (z__mp_alloc: Z)  (PreH1 : (z__mp_alloc <= INT_MAX)) (PreH2 : (size <= INT_MAX)) (PreH3 : (z__mp_alloc >= INT_MIN)) (PreH4 : (size >= INT_MIN)) (PreH5 : (same_sign z size )) (PreH6 : (z__mp_alloc = (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap)))) (PreH7 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) > 0)) (PreH8 : (mode <> 0)) (PreH9 : (size <= 0)) (PreH10 : (retval = (Zabs (size)))) (PreH11 : (size <> 0)) (PreH12 : (q = u)) (PreH13 : (mode = 2)) (PreH14 : (bit_index >= 0)) (PreH15 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH16 : ((Zabs (size)) <= cap)) (PreH17 : (cap >= 0)) (PreH18 : (cap <= INT_MAX)) (PreH19 : (same_sign z size )),
   (mpd_store_Z_compact UINT_MOD retval_2 (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg retval_2 (Zabs (size)) (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap)) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> z__mp_alloc)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> retval_2)
 |--
   EX (l: (@list Z))  (cap_2: Z) ,
   “ (q = u) ”
@@ -1136,9 +972,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval:
   &&  “ ((list_to_Z (UINT_MOD) (l)) = (Zabs (z))) ”
   &&  “ (list_within_bound UINT_MOD l ) ”
   &&  “ ((last (l) (1)) >= 1) ”
-  &&  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2)))
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> retval_2)
+  &&  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2)))
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> retval_2)
   **  (UIntArray.full retval_2 ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) + (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) l )
   **  (UIntArray.undef_seg retval_2 ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) + (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) (Z.max ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) )) (cap_2)) )
 ).
@@ -1146,13 +982,13 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (size: Z) (cap: Z) (retval:
 Definition mpz_div_q_2exp_entail_wit_3_1 :=
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (size < 0)) (PreH2 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH3 : (mode <> 0)) (PreH4 : (size <= 0)) (PreH5 : (retval = (Zabs (size)))) (PreH6 : (size <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : ((Zabs (size)) <= cap)) (PreH12 : (cap >= 0)) (PreH13 : (cap <= INT_MAX)) (PreH14 : (same_sign z size )),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> 0)
   **  ((( &( "bit_index" ) )) # UInt64  |-> (bit_index % ( 32 ) ))
   **  ((( &( "qn" ) )) # Int  |-> 0)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1168,8 +1004,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
 ) \/
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (cap >= INT_MIN)) (PreH2 : (size < 0)) (PreH3 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH4 : (mode <> 0)) (PreH5 : (size <= 0)) (PreH6 : (retval = (Zabs (size)))) (PreH7 : (size <> 0)) (PreH8 : (q = u)) (PreH9 : (mode = 2)) (PreH10 : (bit_index >= 0)) (PreH11 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH12 : ((Zabs (size)) <= cap)) (PreH13 : (cap >= 0)) (PreH14 : (cap <= INT_MAX)) (PreH15 : (same_sign z size )),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1182,22 +1018,22 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   &&  “ (same_sign z size ) ”
   &&  (UIntArray.undef_seg ptr_2 (Zabs (0)) cap_2 )
   **  (mpd_store_Z_compact UINT_MOD ptr_2 (Zabs ((Z.quot ((Zabs (z))) ((Z.pow (2) (bit_index)))))) (Zabs (0)) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
 ).
 
 Definition mpz_div_q_2exp_entail_wit_3_2 :=
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (un < 0)) (PreH2 : ((Znth ((qn - 1 ) - 0 ) l_out 0) <> 0)) (PreH3 : (((@Zlength Z) (l_out)) = qn)) (PreH4 : (list_within_bound UINT_MOD l_out )) (PreH5 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH6 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH7 : (bit_index_2 <> 0)) (PreH8 : (q = u)) (PreH9 : (mode = 2)) (PreH10 : (bit_index >= 0)) (PreH11 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH12 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH13 : (bit_index_2 >= 0)) (PreH14 : (bit_index_2 < 32)) (PreH15 : (un <> 0)) (PreH16 : ((Zabs (un)) <= cap)) (PreH17 : (cap >= 0)) (PreH18 : (cap <= INT_MAX)) (PreH19 : (same_sign z un )) (PreH20 : (adjust = 0)) (PreH21 : (limb_cnt = (bit_index ÷ 32 ))) (PreH22 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH23 : (qn > 0)) (PreH24 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH25 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH26 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH27 : (list_within_bound UINT_MOD l )) (PreH28 : ((last (l) (1)) >= 1)) (PreH29 : (u__mp_size = un)) (PreH30 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH31 : (u__mp_d = qp)) (PreH32 : (adjust = 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (qn - 0 ))
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> (qn - 0 ))
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
   **  ((( &( "bit_index" ) )) # UInt64  |-> bit_index_2)
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> (qn - 0 ))
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -1216,8 +1052,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (u__mp_alloc <= INT_MAX)) (PreH2 : (u__mp_alloc >= INT_MIN)) (PreH3 : (un < 0)) (PreH4 : ((Znth ((qn - 1 ) - 0 ) l_out 0) <> 0)) (PreH5 : (((@Zlength Z) (l_out)) = qn)) (PreH6 : (list_within_bound UINT_MOD l_out )) (PreH7 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH9 : (bit_index_2 <> 0)) (PreH10 : (q = u)) (PreH11 : (mode = 2)) (PreH12 : (bit_index >= 0)) (PreH13 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH14 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH15 : (bit_index_2 >= 0)) (PreH16 : (bit_index_2 < 32)) (PreH17 : (un <> 0)) (PreH18 : ((Zabs (un)) <= cap)) (PreH19 : (cap >= 0)) (PreH20 : (cap <= INT_MAX)) (PreH21 : (same_sign z un )) (PreH22 : (adjust = 0)) (PreH23 : (limb_cnt = (bit_index ÷ 32 ))) (PreH24 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH25 : (qn > 0)) (PreH26 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH27 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH28 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH29 : (list_within_bound UINT_MOD l )) (PreH30 : ((last (l) (1)) >= 1)) (PreH31 : (u__mp_size = un)) (PreH32 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH33 : (u__mp_d = qp)) (PreH34 : (adjust = 0)),
   (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   EX (ptr: Z)  (cap_2: Z) ,
@@ -1229,22 +1065,22 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (same_sign z un ) ”
   &&  (UIntArray.undef_seg ptr (Zabs ((qn - 0 ))) cap_2 )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs ((Z.quot ((Zabs (z))) ((Z.pow (2) (bit_index)))))) (Zabs ((qn - 0 ))) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
 ).
 
 Definition mpz_div_q_2exp_entail_wit_3_3 :=
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (un < 0)) (PreH2 : ((Znth ((qn - 1 ) - 0 ) l_out 0) = 0)) (PreH3 : (((@Zlength Z) (l_out)) = qn)) (PreH4 : (list_within_bound UINT_MOD l_out )) (PreH5 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH6 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH7 : (bit_index_2 <> 0)) (PreH8 : (q = u)) (PreH9 : (mode = 2)) (PreH10 : (bit_index >= 0)) (PreH11 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH12 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH13 : (bit_index_2 >= 0)) (PreH14 : (bit_index_2 < 32)) (PreH15 : (un <> 0)) (PreH16 : ((Zabs (un)) <= cap)) (PreH17 : (cap >= 0)) (PreH18 : (cap <= INT_MAX)) (PreH19 : (same_sign z un )) (PreH20 : (adjust = 0)) (PreH21 : (limb_cnt = (bit_index ÷ 32 ))) (PreH22 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH23 : (qn > 0)) (PreH24 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH25 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH26 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH27 : (list_within_bound UINT_MOD l )) (PreH28 : ((last (l) (1)) >= 1)) (PreH29 : (u__mp_size = un)) (PreH30 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH31 : (u__mp_d = qp)) (PreH32 : (adjust = 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (qn - 1 ))
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> (qn - 1 ))
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
   **  ((( &( "bit_index" ) )) # UInt64  |-> bit_index_2)
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> (qn - 1 ))
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -1263,8 +1099,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (u__mp_alloc <= INT_MAX)) (PreH2 : (u__mp_alloc >= INT_MIN)) (PreH3 : (un < 0)) (PreH4 : ((Znth ((qn - 1 ) - 0 ) l_out 0) = 0)) (PreH5 : (((@Zlength Z) (l_out)) = qn)) (PreH6 : (list_within_bound UINT_MOD l_out )) (PreH7 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH9 : (bit_index_2 <> 0)) (PreH10 : (q = u)) (PreH11 : (mode = 2)) (PreH12 : (bit_index >= 0)) (PreH13 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH14 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH15 : (bit_index_2 >= 0)) (PreH16 : (bit_index_2 < 32)) (PreH17 : (un <> 0)) (PreH18 : ((Zabs (un)) <= cap)) (PreH19 : (cap >= 0)) (PreH20 : (cap <= INT_MAX)) (PreH21 : (same_sign z un )) (PreH22 : (adjust = 0)) (PreH23 : (limb_cnt = (bit_index ÷ 32 ))) (PreH24 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH25 : (qn > 0)) (PreH26 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH27 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH28 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH29 : (list_within_bound UINT_MOD l )) (PreH30 : ((last (l) (1)) >= 1)) (PreH31 : (u__mp_size = un)) (PreH32 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH33 : (u__mp_d = qp)) (PreH34 : (adjust = 0)),
   (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   EX (ptr: Z)  (cap_2: Z) ,
@@ -1276,22 +1112,22 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (same_sign z un ) ”
   &&  (UIntArray.undef_seg ptr (Zabs ((qn - 1 ))) cap_2 )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs ((Z.quot ((Zabs (z))) ((Z.pow (2) (bit_index)))))) (Zabs ((qn - 1 ))) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
 ).
 
 Definition mpz_div_q_2exp_entail_wit_3_4 :=
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z)  (PreH1 : (un < 0)) (PreH2 : (bit_index_2 = 0)) (PreH3 : (q = u)) (PreH4 : (mode = 2)) (PreH5 : (bit_index >= 0)) (PreH6 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH7 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH8 : (bit_index_2 >= 0)) (PreH9 : (bit_index_2 < 32)) (PreH10 : (un <> 0)) (PreH11 : ((Zabs (un)) <= cap)) (PreH12 : (cap >= 0)) (PreH13 : (cap <= INT_MAX)) (PreH14 : (same_sign z un )) (PreH15 : (adjust = 0)) (PreH16 : (limb_cnt = (bit_index ÷ 32 ))) (PreH17 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH18 : (qn > 0)) (PreH19 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH20 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH21 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH22 : (list_within_bound UINT_MOD l )) (PreH23 : ((last (l) (1)) >= 1)) (PreH24 : (u__mp_size = un)) (PreH25 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH26 : (u__mp_d = qp)) (PreH27 : (adjust = 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> qn)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> qn)
   **  (UIntArray.seg qp 0 qn ((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)) )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
   **  ((( &( "bit_index" ) )) # UInt64  |-> bit_index_2)
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -1310,8 +1146,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z)  (PreH1 : (u__mp_alloc <= INT_MAX)) (PreH2 : (u__mp_alloc >= INT_MIN)) (PreH3 : (un < 0)) (PreH4 : (bit_index_2 = 0)) (PreH5 : (q = u)) (PreH6 : (mode = 2)) (PreH7 : (bit_index >= 0)) (PreH8 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH9 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH10 : (bit_index_2 >= 0)) (PreH11 : (bit_index_2 < 32)) (PreH12 : (un <> 0)) (PreH13 : ((Zabs (un)) <= cap)) (PreH14 : (cap >= 0)) (PreH15 : (cap <= INT_MAX)) (PreH16 : (same_sign z un )) (PreH17 : (adjust = 0)) (PreH18 : (limb_cnt = (bit_index ÷ 32 ))) (PreH19 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH20 : (qn > 0)) (PreH21 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH22 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH23 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH24 : (list_within_bound UINT_MOD l )) (PreH25 : ((last (l) (1)) >= 1)) (PreH26 : (u__mp_size = un)) (PreH27 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH28 : (u__mp_d = qp)) (PreH29 : (adjust = 0)),
   (UIntArray.seg qp 0 qn ((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)) )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   EX (ptr: Z)  (cap_2: Z) ,
@@ -1323,16 +1159,16 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (same_sign z un ) ”
   &&  (UIntArray.undef_seg ptr (Zabs (qn)) cap_2 )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs ((Z.quot ((Zabs (z))) ((Z.pow (2) (bit_index)))))) (Zabs (qn)) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
 ).
 
 Definition mpz_div_q_2exp_return_wit_1 :=
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (size = 0)) (PreH2 : (q = u)) (PreH3 : (mode = 2)) (PreH4 : (bit_index >= 0)) (PreH5 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH6 : ((Zabs (size)) <= cap)) (PreH7 : (cap >= 0)) (PreH8 : (cap <= INT_MAX)) (PreH9 : (same_sign z size )),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> 0)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1341,8 +1177,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
 ) \/
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (cap >= INT_MIN)) (PreH2 : (size = 0)) (PreH3 : (q = u)) (PreH4 : (mode = 2)) (PreH5 : (bit_index >= 0)) (PreH6 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH7 : ((Zabs (size)) <= cap)) (PreH8 : (cap >= 0)) (PreH9 : (cap <= INT_MAX)) (PreH10 : (same_sign z size )),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1352,8 +1188,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   &&  “ (q = u) ”
   &&  (UIntArray.undef_seg ptr_2 (Zabs (0)) cap_2 )
   **  (mpd_store_Z_compact UINT_MOD ptr_2 (Zabs ((Z.quot (z) ((Z.pow (2) (bit_index)))))) (Zabs (0)) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
 ).
 
 Definition mpz_div_q_2exp_return_wit_2 :=
@@ -1381,9 +1217,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (un: Z)  (PreH1 : (q = u)) (PreH2 : (
 Definition mpz_div_q_2exp_return_wit_3 :=
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (size >= 0)) (PreH2 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH3 : (mode <> 1)) (PreH4 : (size > 0)) (PreH5 : (retval = (Zabs (size)))) (PreH6 : (size <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : ((Zabs (size)) <= cap)) (PreH12 : (cap >= 0)) (PreH13 : (cap <= INT_MAX)) (PreH14 : (same_sign z size )),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> 0)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1392,8 +1228,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
 ) \/
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (cap >= INT_MIN)) (PreH2 : (size >= 0)) (PreH3 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH4 : (mode <> 1)) (PreH5 : (size > 0)) (PreH6 : (retval = (Zabs (size)))) (PreH7 : (size <> 0)) (PreH8 : (q = u)) (PreH9 : (mode = 2)) (PreH10 : (bit_index >= 0)) (PreH11 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH12 : ((Zabs (size)) <= cap)) (PreH13 : (cap >= 0)) (PreH14 : (cap <= INT_MAX)) (PreH15 : (same_sign z size )),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1403,18 +1239,18 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   &&  “ (q = u) ”
   &&  (UIntArray.undef_seg ptr_2 (Zabs (0)) cap_2 )
   **  (mpd_store_Z_compact UINT_MOD ptr_2 (Zabs ((Z.quot (z) ((Z.pow (2) (bit_index)))))) (Zabs (0)) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
 ).
 
 Definition mpz_div_q_2exp_return_wit_4 :=
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (un >= 0)) (PreH2 : ((Znth ((qn - 1 ) - 0 ) l_out 0) <> 0)) (PreH3 : (((@Zlength Z) (l_out)) = qn)) (PreH4 : (list_within_bound UINT_MOD l_out )) (PreH5 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH6 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH7 : (bit_index_2 <> 0)) (PreH8 : (q = u)) (PreH9 : (mode = 2)) (PreH10 : (bit_index >= 0)) (PreH11 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH12 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH13 : (bit_index_2 >= 0)) (PreH14 : (bit_index_2 < 32)) (PreH15 : (un <> 0)) (PreH16 : ((Zabs (un)) <= cap)) (PreH17 : (cap >= 0)) (PreH18 : (cap <= INT_MAX)) (PreH19 : (same_sign z un )) (PreH20 : (adjust = 0)) (PreH21 : (limb_cnt = (bit_index ÷ 32 ))) (PreH22 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH23 : (qn > 0)) (PreH24 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH25 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH26 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH27 : (list_within_bound UINT_MOD l )) (PreH28 : ((last (l) (1)) >= 1)) (PreH29 : (u__mp_size = un)) (PreH30 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH31 : (u__mp_d = qp)) (PreH32 : (adjust = 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (qn - 0 ))
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> (qn - 0 ))
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   “ (q = u) ”
@@ -1424,8 +1260,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (u__mp_alloc <= INT_MAX)) (PreH2 : (u__mp_alloc >= INT_MIN)) (PreH3 : (un >= 0)) (PreH4 : ((Znth ((qn - 1 ) - 0 ) l_out 0) <> 0)) (PreH5 : (((@Zlength Z) (l_out)) = qn)) (PreH6 : (list_within_bound UINT_MOD l_out )) (PreH7 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH9 : (bit_index_2 <> 0)) (PreH10 : (q = u)) (PreH11 : (mode = 2)) (PreH12 : (bit_index >= 0)) (PreH13 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH14 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH15 : (bit_index_2 >= 0)) (PreH16 : (bit_index_2 < 32)) (PreH17 : (un <> 0)) (PreH18 : ((Zabs (un)) <= cap)) (PreH19 : (cap >= 0)) (PreH20 : (cap <= INT_MAX)) (PreH21 : (same_sign z un )) (PreH22 : (adjust = 0)) (PreH23 : (limb_cnt = (bit_index ÷ 32 ))) (PreH24 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH25 : (qn > 0)) (PreH26 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH27 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH28 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH29 : (list_within_bound UINT_MOD l )) (PreH30 : ((last (l) (1)) >= 1)) (PreH31 : (u__mp_size = un)) (PreH32 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH33 : (u__mp_d = qp)) (PreH34 : (adjust = 0)),
   (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   EX (ptr: Z)  (cap_2: Z) ,
@@ -1434,18 +1270,18 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (q = u) ”
   &&  (UIntArray.undef_seg ptr (Zabs ((qn - 0 ))) cap_2 )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs ((Z.quot (z) ((Z.pow (2) (bit_index)))))) (Zabs ((qn - 0 ))) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
 ).
 
 Definition mpz_div_q_2exp_return_wit_5 :=
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (un >= 0)) (PreH2 : ((Znth ((qn - 1 ) - 0 ) l_out 0) = 0)) (PreH3 : (((@Zlength Z) (l_out)) = qn)) (PreH4 : (list_within_bound UINT_MOD l_out )) (PreH5 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH6 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH7 : (bit_index_2 <> 0)) (PreH8 : (q = u)) (PreH9 : (mode = 2)) (PreH10 : (bit_index >= 0)) (PreH11 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH12 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH13 : (bit_index_2 >= 0)) (PreH14 : (bit_index_2 < 32)) (PreH15 : (un <> 0)) (PreH16 : ((Zabs (un)) <= cap)) (PreH17 : (cap >= 0)) (PreH18 : (cap <= INT_MAX)) (PreH19 : (same_sign z un )) (PreH20 : (adjust = 0)) (PreH21 : (limb_cnt = (bit_index ÷ 32 ))) (PreH22 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH23 : (qn > 0)) (PreH24 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH25 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH26 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH27 : (list_within_bound UINT_MOD l )) (PreH28 : ((last (l) (1)) >= 1)) (PreH29 : (u__mp_size = un)) (PreH30 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH31 : (u__mp_d = qp)) (PreH32 : (adjust = 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> (qn - 1 ))
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> (qn - 1 ))
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   “ (q = u) ”
@@ -1455,8 +1291,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (u__mp_alloc <= INT_MAX)) (PreH2 : (u__mp_alloc >= INT_MIN)) (PreH3 : (un >= 0)) (PreH4 : ((Znth ((qn - 1 ) - 0 ) l_out 0) = 0)) (PreH5 : (((@Zlength Z) (l_out)) = qn)) (PreH6 : (list_within_bound UINT_MOD l_out )) (PreH7 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH8 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH9 : (bit_index_2 <> 0)) (PreH10 : (q = u)) (PreH11 : (mode = 2)) (PreH12 : (bit_index >= 0)) (PreH13 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH14 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH15 : (bit_index_2 >= 0)) (PreH16 : (bit_index_2 < 32)) (PreH17 : (un <> 0)) (PreH18 : ((Zabs (un)) <= cap)) (PreH19 : (cap >= 0)) (PreH20 : (cap <= INT_MAX)) (PreH21 : (same_sign z un )) (PreH22 : (adjust = 0)) (PreH23 : (limb_cnt = (bit_index ÷ 32 ))) (PreH24 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH25 : (qn > 0)) (PreH26 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH27 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH28 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH29 : (list_within_bound UINT_MOD l )) (PreH30 : ((last (l) (1)) >= 1)) (PreH31 : (u__mp_size = un)) (PreH32 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH33 : (u__mp_d = qp)) (PreH34 : (adjust = 0)),
   (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   EX (ptr: Z)  (cap_2: Z) ,
@@ -1465,18 +1301,18 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (q = u) ”
   &&  (UIntArray.undef_seg ptr (Zabs ((qn - 1 ))) cap_2 )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs ((Z.quot (z) ((Z.pow (2) (bit_index)))))) (Zabs ((qn - 1 ))) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
 ).
 
 Definition mpz_div_q_2exp_return_wit_6 :=
 (
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z)  (PreH1 : (un >= 0)) (PreH2 : (bit_index_2 = 0)) (PreH3 : (q = u)) (PreH4 : (mode = 2)) (PreH5 : (bit_index >= 0)) (PreH6 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH7 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH8 : (bit_index_2 >= 0)) (PreH9 : (bit_index_2 < 32)) (PreH10 : (un <> 0)) (PreH11 : ((Zabs (un)) <= cap)) (PreH12 : (cap >= 0)) (PreH13 : (cap <= INT_MAX)) (PreH14 : (same_sign z un )) (PreH15 : (adjust = 0)) (PreH16 : (limb_cnt = (bit_index ÷ 32 ))) (PreH17 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH18 : (qn > 0)) (PreH19 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH20 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH21 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH22 : (list_within_bound UINT_MOD l )) (PreH23 : ((last (l) (1)) >= 1)) (PreH24 : (u__mp_size = un)) (PreH25 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH26 : (u__mp_d = qp)) (PreH27 : (adjust = 0)),
-  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> qn)
+  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> qn)
   **  (UIntArray.seg qp 0 qn ((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)) )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   “ (q = u) ”
@@ -1486,8 +1322,8 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z)  (PreH1 : (u__mp_alloc <= INT_MAX)) (PreH2 : (u__mp_alloc >= INT_MIN)) (PreH3 : (un >= 0)) (PreH4 : (bit_index_2 = 0)) (PreH5 : (q = u)) (PreH6 : (mode = 2)) (PreH7 : (bit_index >= 0)) (PreH8 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH9 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH10 : (bit_index_2 >= 0)) (PreH11 : (bit_index_2 < 32)) (PreH12 : (un <> 0)) (PreH13 : ((Zabs (un)) <= cap)) (PreH14 : (cap >= 0)) (PreH15 : (cap <= INT_MAX)) (PreH16 : (same_sign z un )) (PreH17 : (adjust = 0)) (PreH18 : (limb_cnt = (bit_index ÷ 32 ))) (PreH19 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH20 : (qn > 0)) (PreH21 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH22 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH23 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH24 : (list_within_bound UINT_MOD l )) (PreH25 : ((last (l) (1)) >= 1)) (PreH26 : (u__mp_size = un)) (PreH27 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH28 : (u__mp_d = qp)) (PreH29 : (adjust = 0)),
   (UIntArray.seg qp 0 qn ((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)) )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   EX (ptr: Z)  (cap_2: Z) ,
@@ -1496,15 +1332,15 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (q = u) ”
   &&  (UIntArray.undef_seg ptr (Zabs (qn)) cap_2 )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs ((Z.quot (z) ((Z.pow (2) (bit_index)))))) (Zabs (qn)) )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
 ).
 
 Definition mpz_div_q_2exp_partial_solve_wit_1 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (size = 0)) (PreH2 : (q = u)) (PreH3 : (mode = 2)) (PreH4 : (bit_index >= 0)) (PreH5 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH6 : ((Zabs (size)) <= cap)) (PreH7 : (cap >= 0)) (PreH8 : (cap <= INT_MAX)) (PreH9 : (same_sign z size )),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1517,9 +1353,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   &&  “ (cap >= 0) ”
   &&  “ (cap <= INT_MAX) ”
   &&  “ (same_sign z size ) ”
-  &&  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 .
@@ -1536,9 +1372,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1556,9 +1392,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1576,9 +1412,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1587,9 +1423,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
 
 Definition mpz_div_q_2exp_partial_solve_wit_2_aux :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (size <> 0)) (PreH2 : (q = u)) (PreH3 : (mode = 2)) (PreH4 : (bit_index >= 0)) (PreH5 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH6 : ((Zabs (size)) <= cap)) (PreH7 : (cap >= 0)) (PreH8 : (cap <= INT_MAX)) (PreH9 : (same_sign z size )),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1604,9 +1440,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   &&  “ (cap >= 0) ”
   &&  “ (cap <= INT_MAX) ”
   &&  “ (same_sign z size ) ”
-  &&  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 .
@@ -1624,9 +1460,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1635,9 +1471,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
 
 Definition mpz_div_q_2exp_partial_solve_wit_3_aux :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) > 0)) (PreH2 : (mode <> 1)) (PreH3 : (size > 0)) (PreH4 : (retval = (Zabs (size)))) (PreH5 : (size <> 0)) (PreH6 : (q = u)) (PreH7 : (mode = 2)) (PreH8 : (bit_index >= 0)) (PreH9 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH10 : ((Zabs (size)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z size )),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1662,9 +1498,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   &&  “ (same_sign z size ) ”
   &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
 .
 
 Definition mpz_div_q_2exp_partial_solve_wit_3 := mpz_div_q_2exp_partial_solve_wit_3_pure -> mpz_div_q_2exp_partial_solve_wit_3_aux.
@@ -1680,9 +1516,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   **  ((( &( "limb_cnt" ) )) # Int  |-> (signed_last_nbits ((bit_index ÷ 32 )) (32)))
   **  ((( &( "qp" ) )) # Ptr  |->_)
   **  ((( &( "adjust" ) )) # Int  |-> 0)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1691,9 +1527,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
 
 Definition mpz_div_q_2exp_partial_solve_wit_4_aux :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) > 0)) (PreH2 : (mode <> 0)) (PreH3 : (size <= 0)) (PreH4 : (retval = (Zabs (size)))) (PreH5 : (size <> 0)) (PreH6 : (q = u)) (PreH7 : (mode = 2)) (PreH8 : (bit_index >= 0)) (PreH9 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH10 : ((Zabs (size)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z size )),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -1718,9 +1554,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   &&  “ (same_sign z size ) ”
   &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((q)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
 .
 
 Definition mpz_div_q_2exp_partial_solve_wit_4 := mpz_div_q_2exp_partial_solve_wit_4_pure -> mpz_div_q_2exp_partial_solve_wit_4_aux.
@@ -1736,9 +1572,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
@@ -1756,9 +1592,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
@@ -1777,9 +1613,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
@@ -1797,9 +1633,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
@@ -1809,9 +1645,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 
 Definition mpz_div_q_2exp_partial_solve_wit_5_aux :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z)  (PreH1 : (bit_index_2 <> 0)) (PreH2 : (q = u)) (PreH3 : (mode = 2)) (PreH4 : (bit_index >= 0)) (PreH5 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH6 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH7 : (bit_index_2 >= 0)) (PreH8 : (bit_index_2 < 32)) (PreH9 : (un <> 0)) (PreH10 : ((Zabs (un)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z un )) (PreH14 : (adjust = 0)) (PreH15 : (limb_cnt = (bit_index ÷ 32 ))) (PreH16 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH17 : (qn > 0)) (PreH18 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH19 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH20 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH21 : (list_within_bound UINT_MOD l )) (PreH22 : ((last (l) (1)) >= 1)) (PreH23 : (u__mp_size = un)) (PreH24 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH25 : (u__mp_d = qp)),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -1849,9 +1685,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (u__mp_alloc = (Z.max (qn) (cap))) ”
   &&  “ (u__mp_d = qp) ”
   &&  (UIntArray.full qp (qn + limb_cnt ) l )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 .
 
@@ -1861,9 +1697,9 @@ Definition mpz_div_q_2exp_partial_solve_wit_6 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : (((@Zlength Z) (l_out)) = qn)) (PreH2 : (list_within_bound UINT_MOD l_out )) (PreH3 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH4 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH5 : (bit_index_2 <> 0)) (PreH6 : (q = u)) (PreH7 : (mode = 2)) (PreH8 : (bit_index >= 0)) (PreH9 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH10 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH11 : (bit_index_2 >= 0)) (PreH12 : (bit_index_2 < 32)) (PreH13 : (un <> 0)) (PreH14 : ((Zabs (un)) <= cap)) (PreH15 : (cap >= 0)) (PreH16 : (cap <= INT_MAX)) (PreH17 : (same_sign z un )) (PreH18 : (adjust = 0)) (PreH19 : (limb_cnt = (bit_index ÷ 32 ))) (PreH20 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH21 : (qn > 0)) (PreH22 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH23 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH24 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH25 : (list_within_bound UINT_MOD l )) (PreH26 : ((last (l) (1)) >= 1)) (PreH27 : (u__mp_size = un)) (PreH28 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH29 : (u__mp_d = qp)),
   (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   “ (((@Zlength Z) (l_out)) = qn) ”
@@ -1898,9 +1734,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  (((qp + ((qn - 1 ) * sizeof(UINT)))) # UInt  |-> (Znth ((qn - 1 ) - 0 ) l_out 0))
   **  (UIntArray.missing_i qp (qn - 1 ) 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 .
 
@@ -1915,9 +1751,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
@@ -1934,9 +1770,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
@@ -1954,9 +1790,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   **  ((( &( "adjust" ) )) # Int  |-> adjust)
   **  ((( &( "limb_cnt" ) )) # Int  |-> limb_cnt)
   **  ((( &( "qn" ) )) # Int  |-> qn)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  ((( &( "qp" ) )) # Ptr  |-> qp)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
@@ -1966,9 +1802,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
 
 Definition mpz_div_q_2exp_partial_solve_wit_7_aux :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z)  (PreH1 : (bit_index_2 = 0)) (PreH2 : (q = u)) (PreH3 : (mode = 2)) (PreH4 : (bit_index >= 0)) (PreH5 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH6 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH7 : (bit_index_2 >= 0)) (PreH8 : (bit_index_2 < 32)) (PreH9 : (un <> 0)) (PreH10 : ((Zabs (un)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z un )) (PreH14 : (adjust = 0)) (PreH15 : (limb_cnt = (bit_index ÷ 32 ))) (PreH16 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH17 : (qn > 0)) (PreH18 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH19 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH20 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH21 : (list_within_bound UINT_MOD l )) (PreH22 : ((last (l) (1)) >= 1)) (PreH23 : (u__mp_size = un)) (PreH24 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH25 : (u__mp_d = qp)),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.full qp (qn + limb_cnt ) l )
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
@@ -2004,9 +1840,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (u__mp_alloc = (Z.max (qn) (cap))) ”
   &&  “ (u__mp_d = qp) ”
   &&  (UIntArray.full qp (qn + limb_cnt ) l )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 .
 
@@ -2014,9 +1850,9 @@ Definition mpz_div_q_2exp_partial_solve_wit_7 := mpz_div_q_2exp_partial_solve_wi
 
 Definition mpz_div_q_2exp_partial_solve_wit_8 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH2 : (mode <> 1)) (PreH3 : (size > 0)) (PreH4 : (retval = (Zabs (size)))) (PreH5 : (size <> 0)) (PreH6 : (q = u)) (PreH7 : (mode = 2)) (PreH8 : (bit_index >= 0)) (PreH9 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH10 : ((Zabs (size)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z size )),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -2033,18 +1869,18 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   &&  “ (cap >= 0) ”
   &&  “ (cap <= INT_MAX) ”
   &&  “ (same_sign z size ) ”
-  &&  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 .
 
 Definition mpz_div_q_2exp_partial_solve_wit_9 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : ((retval - (signed_last_nbits ((bit_index ÷ 32 )) (32)) ) <= 0)) (PreH2 : (mode <> 0)) (PreH3 : (size <= 0)) (PreH4 : (retval = (Zabs (size)))) (PreH5 : (size <> 0)) (PreH6 : (q = u)) (PreH7 : (mode = 2)) (PreH8 : (bit_index >= 0)) (PreH9 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH10 : ((Zabs (size)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z size )),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 |--
@@ -2061,9 +1897,9 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (ptr: Z) (size: Z) (cap: Z)
   &&  “ (cap >= 0) ”
   &&  “ (cap <= INT_MAX) ”
   &&  “ (same_sign z size ) ”
-  &&  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  &&  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (z)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
 .
@@ -2072,9 +1908,9 @@ Definition mpz_div_q_2exp_partial_solve_wit_10 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : ((Znth ((qn - 1 ) - 0 ) l_out 0) <> 0)) (PreH2 : (((@Zlength Z) (l_out)) = qn)) (PreH3 : (list_within_bound UINT_MOD l_out )) (PreH4 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH5 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH6 : (bit_index_2 <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH12 : (bit_index_2 >= 0)) (PreH13 : (bit_index_2 < 32)) (PreH14 : (un <> 0)) (PreH15 : ((Zabs (un)) <= cap)) (PreH16 : (cap >= 0)) (PreH17 : (cap <= INT_MAX)) (PreH18 : (same_sign z un )) (PreH19 : (adjust = 0)) (PreH20 : (limb_cnt = (bit_index ÷ 32 ))) (PreH21 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH22 : (qn > 0)) (PreH23 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH24 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH25 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH26 : (list_within_bound UINT_MOD l )) (PreH27 : ((last (l) (1)) >= 1)) (PreH28 : (u__mp_size = un)) (PreH29 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH30 : (u__mp_d = qp)),
   (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   “ ((Znth ((qn - 1 ) - 0 ) l_out 0) <> 0) ”
@@ -2107,11 +1943,11 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (u__mp_size = un) ”
   &&  “ (u__mp_alloc = (Z.max (qn) (cap))) ”
   &&  “ (u__mp_d = qp) ”
-  &&  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  &&  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 .
 
@@ -2119,9 +1955,9 @@ Definition mpz_div_q_2exp_partial_solve_wit_11 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z) (retval: Z) (l_out: (@list Z))  (PreH1 : ((Znth ((qn - 1 ) - 0 ) l_out 0) = 0)) (PreH2 : (((@Zlength Z) (l_out)) = qn)) (PreH3 : (list_within_bound UINT_MOD l_out )) (PreH4 : (retval = (unsigned_last_nbits ((((@Znth Z) (limb_cnt) (l) (0)) * (Z.pow (2) ((32 - bit_index_2 ))) )) (32)))) (PreH5 : ((list_to_Z (UINT_MOD) (((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)))) = (((list_to_Z (UINT_MOD) (l_out)) * (Z.pow (2) (bit_index_2)) ) + (retval ÷ (Z.pow (2) ((32 - bit_index_2 ))) ) ))) (PreH6 : (bit_index_2 <> 0)) (PreH7 : (q = u)) (PreH8 : (mode = 2)) (PreH9 : (bit_index >= 0)) (PreH10 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH11 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH12 : (bit_index_2 >= 0)) (PreH13 : (bit_index_2 < 32)) (PreH14 : (un <> 0)) (PreH15 : ((Zabs (un)) <= cap)) (PreH16 : (cap >= 0)) (PreH17 : (cap <= INT_MAX)) (PreH18 : (same_sign z un )) (PreH19 : (adjust = 0)) (PreH20 : (limb_cnt = (bit_index ÷ 32 ))) (PreH21 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH22 : (qn > 0)) (PreH23 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH24 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH25 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH26 : (list_within_bound UINT_MOD l )) (PreH27 : ((last (l) (1)) >= 1)) (PreH28 : (u__mp_size = un)) (PreH29 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH30 : (u__mp_d = qp)),
   (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   “ ((Znth ((qn - 1 ) - 0 ) l_out 0) = 0) ”
@@ -2154,11 +1990,11 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (u__mp_size = un) ”
   &&  “ (u__mp_alloc = (Z.max (qn) (cap))) ”
   &&  “ (u__mp_d = qp) ”
-  &&  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  &&  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
   **  (UIntArray.seg qp 0 qn l_out )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 .
 
@@ -2166,9 +2002,9 @@ Definition mpz_div_q_2exp_partial_solve_wit_12 :=
 forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bit_index_2: Z) (un: Z) (adjust: Z) (limb_cnt: Z) (qn: Z) (u__mp_size: Z) (u__mp_alloc: Z) (u__mp_d: Z) (qp: Z)  (PreH1 : (bit_index_2 = 0)) (PreH2 : (q = u)) (PreH3 : (mode = 2)) (PreH4 : (bit_index >= 0)) (PreH5 : ((bit_index ÷ 32 ) <= INT_MAX)) (PreH6 : (bit_index_2 = (bit_index % ( 32 ) ))) (PreH7 : (bit_index_2 >= 0)) (PreH8 : (bit_index_2 < 32)) (PreH9 : (un <> 0)) (PreH10 : ((Zabs (un)) <= cap)) (PreH11 : (cap >= 0)) (PreH12 : (cap <= INT_MAX)) (PreH13 : (same_sign z un )) (PreH14 : (adjust = 0)) (PreH15 : (limb_cnt = (bit_index ÷ 32 ))) (PreH16 : (qn = ((Zabs (un)) - limb_cnt ))) (PreH17 : (qn > 0)) (PreH18 : ((qn + limb_cnt ) = (Zabs (un)))) (PreH19 : (((@Zlength Z) (l)) = (qn + limb_cnt ))) (PreH20 : ((list_to_Z (UINT_MOD) (l)) = (Zabs (z)))) (PreH21 : (list_within_bound UINT_MOD l )) (PreH22 : ((last (l) (1)) >= 1)) (PreH23 : (u__mp_size = un)) (PreH24 : (u__mp_alloc = (Z.max (qn) (cap)))) (PreH25 : (u__mp_d = qp)),
   (UIntArray.seg qp 0 qn ((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)) )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> u__mp_size)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> u__mp_size)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 |--
   “ (bit_index_2 = 0) ”
@@ -2196,11 +2032,11 @@ forall (z: Z) (q: Z) (u: Z) (bit_index: Z) (mode: Z) (l: (@list Z)) (cap: Z) (bi
   &&  “ (u__mp_size = un) ”
   &&  “ (u__mp_alloc = (Z.max (qn) (cap))) ”
   &&  “ (u__mp_d = qp) ”
-  &&  ((&((q)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
+  &&  ((&(((RE_const (q) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
   **  (UIntArray.seg qp 0 qn ((@sublist Z) (limb_cnt) ((limb_cnt + qn )) (l)) )
   **  (UIntArray.seg qp qn (qn + limb_cnt ) ((@sublist Z) (qn) ((qn + limb_cnt )) (l)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> u__mp_alloc)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> u__mp_d)
   **  (UIntArray.undef_seg qp (qn + limb_cnt ) (Z.max (qn) (cap)) )
 .
 

@@ -1,8 +1,16 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.gmp.ge Require Import ge_gmp_array_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := ge_gmp_array_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition ge_gmp_array_strategy201 :=
   forall (p : Z) (n : Z) (i : Z) (l : (@list Z)),
@@ -24,7 +32,7 @@ Definition ge_gmp_array_strategy201 :=
       emp -*
       TT &&
       emp **
-      ((store_Z (p + (i * (sizeof_front_end_type (FET_alias ("__mpz_struct"))))) v))
+      ((store_Z (p + (i * (sizeof_front_end_type (FET_struct ("__mpz_struct"))))) v))
       ).
 
 Definition ge_gmp_array_strategy206 :=
@@ -35,7 +43,7 @@ Definition ge_gmp_array_strategy206 :=
     (“ (p <> 0) ”) &&
     emp **
     ((mpz_missing_i p i 0 n l)) **
-    ((store_Z (p + (i * (sizeof_front_end_type (FET_alias ("__mpz_struct"))))) (@Znth Z i l 0)))
+    ((store_Z (p + (i * (sizeof_front_end_type (FET_struct ("__mpz_struct"))))) (@Znth Z i l 0)))
     |--
     (
     TT &&
@@ -92,7 +100,7 @@ Definition ge_gmp_array_strategy202 :=
     (“ (p <> 0) ”) &&
     emp **
     ((mpz_missing_i p i 0 n l)) **
-    ((store_Z (p + (i * (sizeof_front_end_type (FET_alias ("__mpz_struct"))))) (@Znth Z i l 0)))
+    ((store_Z (p + (i * (sizeof_front_end_type (FET_struct ("__mpz_struct"))))) (@Znth Z i l 0)))
     |--
     (
     TT &&
@@ -113,7 +121,7 @@ Definition ge_gmp_array_strategy203 :=
     (“ (p <> 0) ”) &&
     emp **
     ((mpz_missing_i p i 0 n l)) **
-    ((store_Z (p + (i * (sizeof_front_end_type (FET_alias ("__mpz_struct"))))) v))
+    ((store_Z (p + (i * (sizeof_front_end_type (FET_struct ("__mpz_struct"))))) v))
     |--
     (
     TT &&

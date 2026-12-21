@@ -8,6 +8,7 @@ Local Open Scope monad.
 From AUXLib Require Import Idents relations.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 Local Open Scope sac.
+#[local] Existing Instance PointCEnv.
 
 Require Import SimpleC.EE.Applications_human.convex_hull.graham_scan_proof_manual1.
 
@@ -237,9 +238,11 @@ Proof.
     split_pure_spatial.
     + change (rev (t :: s :: T)) with (rev (s :: T) ++ t :: nil).
       replace (top - 1 + 1) with top by lia.
-      sep_apply_l_atomic (store_point_fold pivot pivot0).
-      cancel (store_point pivot pivot0).
       cancel (PointArray.full sorted_tail tail_n l).
+      pose proof (store_point_fold pivot pivot0) as Hpivot.
+      simpl eval_addr_expr in Hpivot |- *.
+      sep_apply_l_atomic Hpivot.
+      cancel (store_point pivot pivot0).
       assert (Htail_hi : top + 1 <= tail_n + 1) by lia.
       apply (point_array_seg_pop_tail hull top (tail_n + 1)
                (rev (s :: T)) t Htop_pop Htail_hi).
@@ -321,13 +324,15 @@ Proof.
         with (rev nil ++ Znth i l inhabitant :: nil).
       assert (Hhi_nonneg : 0 <= top + 1) by lia.
       assert (Hhi_bound : top + 1 + 1 <= tail_n + 1) by lia.
-      sep_apply_l_atomic (store_point_fold pivot pivot0).
+      pose proof (store_point_fold pivot pivot0) as Hpivot.
+      pose proof (store_point_fold (hull + (top + 1) * sizeof(struct "Point"))
+        (Znth i l inhabitant)) as Hpoint.
+      simpl eval_addr_expr in Hpivot, Hpoint |- *.
+      simpl sizeof_front_end_type in Hpoint |- *.
+      sep_apply_l_atomic Hpivot.
       cancel (store_point pivot pivot0).
       cancel (PointArray.full sorted_tail tail_n l).
-      sep_apply_l_atomic
-        (store_point_fold
-           (hull + (top + 1) * sizeof("Point"))
-           (Znth i l inhabitant)).
+      sep_apply_l_atomic Hpoint.
       eapply (point_array_seg_snoc_store_undef hull (top + 1)
                (tail_n + 1) (rev nil)
                (Znth i l inhabitant));
@@ -364,13 +369,15 @@ Proof.
         with (rev (t :: nil) ++ Znth i l inhabitant :: nil).
       assert (Hhi_nonneg : 0 <= top + 1) by lia.
       assert (Hhi_bound : top + 1 + 1 <= tail_n + 1) by lia.
-      sep_apply_l_atomic (store_point_fold pivot pivot0).
+      pose proof (store_point_fold pivot pivot0) as Hpivot.
+      pose proof (store_point_fold (hull + (top + 1) * sizeof(struct "Point"))
+        (Znth i l inhabitant)) as Hpoint.
+      simpl eval_addr_expr in Hpivot, Hpoint |- *.
+      simpl sizeof_front_end_type in Hpoint |- *.
+      sep_apply_l_atomic Hpivot.
       cancel (store_point pivot pivot0).
       cancel (PointArray.full sorted_tail tail_n l).
-      sep_apply_l_atomic
-        (store_point_fold
-           (hull + (top + 1) * sizeof("Point"))
-           (Znth i l inhabitant)).
+      sep_apply_l_atomic Hpoint.
       eapply (point_array_seg_snoc_store_undef hull (top + 1)
                (tail_n + 1) (rev (t :: nil))
                (Znth i l inhabitant));
@@ -422,13 +429,15 @@ Proof.
     split_pure_spatial.
     + change (rev (Znth i l inhabitant :: t :: s :: T))
         with (rev (t :: s :: T) ++ Znth i l inhabitant :: nil).
-      sep_apply_l_atomic (store_point_fold pivot pivot0).
+      pose proof (store_point_fold pivot pivot0) as Hpivot.
+      pose proof (store_point_fold (hull + (top + 1) * sizeof(struct "Point"))
+        (Znth i l inhabitant)) as Hpoint.
+      simpl eval_addr_expr in Hpivot, Hpoint |- *.
+      simpl sizeof_front_end_type in Hpoint |- *.
+      sep_apply_l_atomic Hpivot.
       cancel (store_point pivot pivot0).
       cancel (PointArray.full sorted_tail tail_n l).
-      sep_apply_l_atomic
-        (store_point_fold
-           (hull + (top + 1) * sizeof("Point"))
-           (Znth i l inhabitant)).
+      sep_apply_l_atomic Hpoint.
       apply (point_array_seg_snoc_store_undef hull (top + 1)
                (tail_n + 1) (rev (t :: s :: T))
                (Znth i l inhabitant)); lia.

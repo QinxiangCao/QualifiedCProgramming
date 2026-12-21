@@ -44,11 +44,7 @@ elab_rules : command
       let allowedAxioms := #[
         ``propext,
         ``Classical.choice,
-        ``Quot.sound,
-        ``SimpleC.SL.CNotation.sizeof_struct_type,
-        ``SimpleC.SL.CNotation.sizeof_union_type,
-        ``SimpleC.SL.CNotation.sizeof_enum_type,
-        ``SimpleC.SL.CNotation.sizeof_alias_type]
+        ``Quot.sound]
       for name in names do
         for axiomName in (← collectAxioms name) do
           unless allowedAxioms.contains axiomName do
@@ -58,6 +54,7 @@ elab_rules : command
 #check Array3LibSig
 #check Array3LibSig.canonical
 #check Array3Facade
+#check BoolArray3
 #check CharArray3
 #check UCharArray3
 #check ShortArray3
@@ -80,6 +77,7 @@ elab_rules : command
   Array3LibSig,
   Array3LibSig.canonical,
   Array3Facade,
+  BoolArray3,
   CharArray3,
   UCharArray3,
   ShortArray3,
@@ -99,12 +97,12 @@ elab_rules : command
   PtrArray3,
   Array3Facade.A,
   Array3Facade.sizeA,
-  Array3Facade.storeA,
-  Array3Facade.undefstoreA,
+  Array3Facade.cell,
+  Array3Facade.undef_cell,
   Array3Facade.plane_addr,
-  Array3Facade.plane_store,
-  Array3Facade.mixed_plane_store,
-  Array3Facade.undef_plane_store,
+  Array3Facade.plane_at,
+  Array3Facade.mixed_plane_at,
+  Array3Facade.undef_plane_at,
   Array3Facade.full,
   Array3Facade.missing_i,
   Array3Facade.mixed_full,
@@ -117,8 +115,8 @@ elab_rules : command
   Array3Facade.mixed_missing_i_Zlength,
   Array3Facade.full_valid,
   Array3Facade.mixed_full_valid,
-  Array3Facade.plane_store_to_undef_plane_store,
-  Array3Facade.mixed_plane_store_to_undef_plane_store,
+  Array3Facade.plane_at_to_undef_plane_at,
+  Array3Facade.mixed_plane_at_to_undef_plane_at,
   Array3Facade.full_split_to_missing_i,
   Array3Facade.missing_i_merge_to_full,
   Array3Facade.mixed_full_split_to_mixed_missing_i,
@@ -127,7 +125,7 @@ elab_rules : command
   Array3Facade.full_to_undef_full,
   Array3Facade.mixed_full_to_undef_full,
   Array3Facade.undef_full_valid
-] => 15874636972443413654
+] => 17840628589406020595
 
 noncomputable section
 
@@ -136,6 +134,10 @@ private abbrev TestDerived :=
 
 private abbrev TestStore :=
   SimpleC.SL.StoreAux.StoreLibSig.canonical Arch32 BigEndian SL TestDerived
+
+example : (BoolArray3 Arch32 BigEndian SL TestDerived TestStore).A = Int := rfl
+example : (BoolArray3 Arch32 BigEndian SL TestDerived TestStore).elementCell =
+    SimpleC.SL.ArrayLib.ArrayLibSig.StoreBoolAsElement Arch32 BigEndian SL TestDerived TestStore := rfl
 
 example : (CharArray3 Arch32 BigEndian SL TestDerived TestStore).A = Int := rfl
 example : (Int128Array3 Arch32 BigEndian SL TestDerived TestStore).A = Int := rfl
@@ -157,8 +159,8 @@ example (x m k : Int) :
       SL.andp (SL.coq_prop (0 = (-1 : Int))) SL.emp := rfl
 
 example (x i m k : Int) (plane : List (List (Option Int))) :
-    (IntArray3 Arch32 BigEndian SL TestDerived TestStore).mixed_plane_store
-        m k x i plane =
+    (IntArray3 Arch32 BigEndian SL TestDerived TestStore).mixed_plane_at
+        x m k i plane =
       (IntArray2 Arch32 BigEndian SL TestDerived TestStore).mixed_full
         ((IntArray3 Arch32 BigEndian SL TestDerived TestStore).plane_addr x m k i)
         m k plane := rfl
@@ -166,9 +168,9 @@ example (x i m k : Int) (plane : List (List (Option Int))) :
 example (x i m k : Int) :
     (IntArray3 Arch32 BigEndian SL TestDerived TestStore).undef_missing_i
         x i 3 1 m k =
-      store_undef_array_missing_i_rec SL
-        ((IntArray3 Arch32 BigEndian SL TestDerived TestStore).undef_plane_store m k)
-        x i 3 1 0 := rfl
+      indexed_undef_missing_i SL
+        ((IntArray3 Arch32 BigEndian SL TestDerived TestStore).undef_plane_at x m k)
+        i 3 1 0 := rfl
 
 example (x i n m k : Int) (planes : List (List (List Int)))
     (h : 0 <= i ∧ i < n) :

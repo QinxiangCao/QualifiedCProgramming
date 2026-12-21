@@ -5,6 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_c_program.
 
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc_proof_manual1.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc_proof_manual2.
@@ -66,7 +67,9 @@ Proof.
   Exists M0 s.
   split_pure_spatial.
   - sep_apply (proj1 (TypeinferRCFrameCompat.missing_payload_view M0 t2 (Node 3 (node_a n_2) 0) PreH4)).
-    sep_apply_l_atomic (close_variable_payload__variable_failure M0 t2 (node_a n_2) PreH4).
+    pose proof (close_variable_payload__variable_failure M0 t2 (node_a n_2) PreH4) as Hclose.
+    simpl eval_addr_expr in Hclose |- *.
+    sep_apply_l_atomic Hclose.
     cancel.
   - split_pures; dump_pre_spatial; solve [assumption | reflexivity | congruence | lia | eauto using proof_of_atype_unify2_return_wit_18_distinct_nodes_split_goal_1, proof_of_atype_unify2_return_wit_18_distinct_nodes_split_goal_2, proof_of_atype_unify2_return_wit_18_distinct_nodes_split_goal_3].
 Qed.
@@ -158,7 +161,9 @@ Proof.
   Exists M0 s.
   split_pure_spatial.
   - sep_apply (proj1 (TypeinferRCFrameCompat.missing_payload_view M0 t1 (Node 3 (node_a n) 0) PreH4)).
-    sep_apply_l_atomic (close_variable_payload__variable_failure M0 t1 (node_a n) PreH4).
+    pose proof (close_variable_payload__variable_failure M0 t1 (node_a n) PreH4) as Hclose.
+    simpl eval_addr_expr in Hclose |- *.
+    sep_apply_l_atomic Hclose.
     cancel.
   - split_pures; dump_pre_spatial; eauto using proof_of_atype_unify2_return_wit_21_same_node_split_goal_1, proof_of_atype_unify2_return_wit_21_same_node_split_goal_2, proof_of_atype_unify2_return_wit_21_same_node_split_goal_3.
     lia.
@@ -195,7 +200,9 @@ Proof.
   Exists M0 s.
   split_pure_spatial.
   - sep_apply (proj1 (TypeinferRCFrameCompat.missing_payload_view M0 t1 (Node 3 (node_a n) 0) PreH4)).
-    sep_apply_l_atomic (close_variable_payload__variable_failure M0 t1 (node_a n) PreH4).
+    pose proof (close_variable_payload__variable_failure M0 t1 (node_a n) PreH4) as Hclose.
+    simpl eval_addr_expr in Hclose |- *.
+    sep_apply_l_atomic Hclose.
     cancel.
   - split_pures; dump_pre_spatial; eauto using proof_of_atype_unify2_return_wit_22_distinct_nodes_split_goal_1, proof_of_atype_unify2_return_wit_22_distinct_nodes_split_goal_2, proof_of_atype_unify2_return_wit_22_distinct_nodes_split_goal_3.
     lia.
@@ -534,7 +541,9 @@ Proof.
     by (eapply live_nonzero__right_variable; eauto).
   sep_apply (proj1 (TypeinferRCFrameCompat.missing_payload_view
     M0 p (Node 3 v 0) H2)).
-  sep_apply (var_world_close__copy_update M0 p v H2).
+  pose proof (var_world_close__copy_update M0 p v H2) as Hclose.
+  simpl eval_addr_expr in Hclose |- *.
+  sep_apply_l_atomic Hclose.
   Exists M0.
   match goal with |- _ |-- ?Pre ** _ =>
     assert (Hpre : store_world M0 |-- Pre)

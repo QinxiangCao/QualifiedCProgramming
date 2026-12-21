@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal
 open AUXLib
 open SimpleC.SL.CNotation
@@ -20,6 +22,7 @@ local instance sll_shapeStrategyProofSacContext : SacContext := { CRules := naiv
 
 
 theorem sll_shape_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy3 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy3
   pre_process_default
   pureIntros
@@ -94,6 +97,7 @@ theorem sll_shape_strategy23_correctness : SimpleC.EE.QCP_demos_LLM.generated.sl
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem sll_shape_strategy25_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy25 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy25
   pre_process_default
   pureIntros
@@ -103,6 +107,7 @@ theorem sll_shape_strategy25_correctness : SimpleC.EE.QCP_demos_LLM.generated.sl
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem sll_shape_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy6 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy6
   pre_process_default
   pureIntros
@@ -112,6 +117,7 @@ theorem sll_shape_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem sll_shape_strategy10_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy10 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy10
   pre_process_default
   pureIntros
@@ -121,6 +127,7 @@ theorem sll_shape_strategy10_correctness : SimpleC.EE.QCP_demos_LLM.generated.sl
   all_goals (try exact fun _ h => h; try assumption)
 
 theorem sll_shape_strategy16_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy16 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy16
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
@@ -132,6 +139,7 @@ theorem sll_shape_strategy16_correctness : SimpleC.EE.QCP_demos_LLM.generated.sl
   cancel
 
 theorem sll_shape_strategy21_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy21 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy21
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
@@ -176,6 +184,7 @@ theorem sll_shape_strategy11_correctness : SimpleC.EE.QCP_demos_LLM.generated.sl
 
 
 theorem sll_shape_strategy17_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy17 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy17
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
@@ -187,6 +196,7 @@ theorem sll_shape_strategy17_correctness : SimpleC.EE.QCP_demos_LLM.generated.sl
   cancel
 
 theorem sll_shape_strategy18_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy18 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy18
   pre_process_default
   pureIntros
@@ -238,6 +248,7 @@ theorem sll_shape_strategy7_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
 
 theorem sll_shape_strategy8_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy8 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy8
   pre_process_default
   pureIntros
@@ -264,6 +275,7 @@ theorem sll_shape_strategy9_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll
   exact Or.elim (by assumption : p≠0 ∨ 0≠p) id Ne.symm
 
 theorem sll_shape_strategy22_correctness : SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy22 := by
+  letI : CEnv := sll_shape_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_LLM.generated.sll_shape_strategy_goal.sll_shape_strategy22
   pre_process_default
   pureIntros

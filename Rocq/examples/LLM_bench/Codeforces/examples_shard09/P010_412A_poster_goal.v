@@ -1,109 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
-Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.
-Local Open Scope sac.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P010_412A_poster_c_program.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i8; i32; i32;  * i8.[8]], i32)%ctype :=
-  fun F =>
-ALL (_ : Inhabited (@list Z)),
-ALL (cursor: Z),
-ALL (text: (@list Z)),
-ALL (out_before: (@list (@list Z))),
-HoareFun ([ * i8; i32; i32;  * i8.[8]], i32)%ctype
-  (fun '((_ as s), ((_ as n), ((_ as k), (_ as out)))) =>
-  (“ (1 <= k) ”
-  &&  “ (k <= n) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= 100) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((((((65 <= (Znth i text 0)) /\ ((Znth i text 0) <= 90)) \/ ((48 <= (Znth i text 0)) /\ ((Znth i text 0) <= 57))) \/ ((Znth i text 0) = 46)) \/ ((Znth i text 0) = 33)) \/ ((Znth i text 0) = 44)) \/ ((Znth i text 0) = 63))) ”
-  &&  “ (n = ((@Zlength Z) (text))) ”
-  &&  “ (k = cursor) ”
-  &&  “ (((@Zlength (@list Z)) (out_before)) = (3 * n )) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < (3 * n ))) -> (((@Zlength Z) ((Znth i out_before inhabitant))) = 8)) ”
-  &&  (CharArray.full s n text )
-  **  (CharArray2.full out (3 * n ) 8 out_before )))
-  (fun '((_ as s), ((_ as n), ((_ as k), (_ as out)))) retval =>
-  (EX (out_spec: (@list (Z * Z)))  (out_after: (@list (@list Z))) ,
-  “ (Spec cursor text out_spec ) ”
-  &&  “ (SolverOutputBridge (3 * n ) out_spec retval out_before out_after ) ”
-  &&  (CharArray.full s n text )
-  **  (CharArray2.full out (3 * n ) 8 out_after )))
-  F.
-End solver.
-Module write_print.
-Definition default : naive_C_Rules.Spec ([ * i8; i8], void)%ctype :=
-  fun F =>
-ALL (before: (@list Z)),
-HoareFun ([ * i8; i8], void)%ctype
-  (fun '((_ as dst), (_ as ch)) =>
-  (“ (((@Zlength Z) (before)) = 8) ”
-  &&  (CharArray.full dst 8 before )))
-  (fun '((_ as dst), (_ as ch)) (_ : unit) =>
-  (EX (after: (@list Z)) ,
-  “ (((@Zlength Z) (after)) = 8) ”
-  &&  “ (ActionSlotBridge (PrintAction (ch)) before after ) ”
-  &&  (CharArray.full dst 8 after )))
-  F.
-End write_print.
-Module write_right.
-Definition default : naive_C_Rules.Spec ([ * i8], void)%ctype :=
-  fun F =>
-ALL (before: (@list Z)),
-HoareFun ([ * i8], void)%ctype
-  (fun dst =>
-  (“ (((@Zlength Z) (before)) = 8) ”
-  &&  (CharArray.full dst 8 before )))
-  (fun dst (_ : unit) =>
-  (EX (after: (@list Z)) ,
-  “ (((@Zlength Z) (after)) = 8) ”
-  &&  “ (ActionSlotBridge RightAction before after ) ”
-  &&  (CharArray.full dst 8 after )))
-  F.
-End write_right.
-Module write_left.
-Definition default : naive_C_Rules.Spec ([ * i8], void)%ctype :=
-  fun F =>
-ALL (before: (@list Z)),
-HoareFun ([ * i8], void)%ctype
-  (fun dst =>
-  (“ (((@Zlength Z) (before)) = 8) ”
-  &&  (CharArray.full dst 8 before )))
-  (fun dst (_ : unit) =>
-  (EX (after: (@list Z)) ,
-  “ (((@Zlength Z) (after)) = 8) ”
-  &&  “ (ActionSlotBridge LeftAction before after ) ”
-  &&  (CharArray.full dst 8 after )))
-  F.
-End write_left.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module write_print.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "write_print" ) ) Specs.write_print.default.
-End write_print.
-Module write_right.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "write_right" ) ) Specs.write_right.default.
-End write_right.
-Module write_left.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "write_left" ) ) Specs.write_left.default.
-End write_left.
-End FnPtrSpec.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P010_412A_poster_c_program_spec.
+Import P010_412A_poster_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
+Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P010_412A_poster_lib.
+Local Open Scope sac_scope.
 
 (*----- Function write_left -----*)
 

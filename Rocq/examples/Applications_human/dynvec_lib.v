@@ -60,7 +60,7 @@ End VEC_LAYOUT.
     the statements of [ArrayLibCore.v].  An array library such as [IntArray]
     matches it structurally, and because [seg] and [undef_seg] are not
     inlined here, an instance unfolds to the library's own [IntArray.seg]. *)
-Module Type ARRAY_VIEW (ES : ELEMENT_STORE).
+Module Type ARRAY_VIEW (ES : ELEMENT_CELL).
   Parameter seg : addr -> Z -> Z -> list ES.A -> Assertion.
   Parameter undef_seg : addr -> Z -> Z -> Assertion.
   Axiom seg_empty : forall x lo hi, seg x lo hi nil --||-- “ hi = lo ” && emp.
@@ -75,7 +75,7 @@ Module Type ARRAY_VIEW (ES : ELEMENT_STORE).
     undef_seg x lo mid ** undef_seg x mid hi |-- undef_seg x lo hi.
 End ARRAY_VIEW.
 
-Module ArrayElems (ES : ELEMENT_STORE) (AL : ARRAY_VIEW ES) <: VEC_ELEMS.
+Module ArrayElems (ES : ELEMENT_CELL) (AL : ARRAY_VIEW ES) <: VEC_ELEMS.
   Definition A := ES.A.
   Definition seg := AL.seg.
   Definition undef_seg := AL.undef_seg.
@@ -124,50 +124,53 @@ Module DynVec (E : VEC_ELEMS) (L : VEC_LAYOUT).
 
 Definition A : Type := E.A.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+
 Local Ltac pure_close :=
   unfold vec_buf_ok in *;
   repeat match goal with H : _ /\ _ |- _ => destruct H end;
   solve [tauto | lia | intros; lia].
 
 Definition shell (v : Z) : Assertion :=
-  &( v # L.struct_name ->ₛ L.size_field) # Int |->_ **
-  &( v # L.struct_name ->ₛ L.cap_field) # Int |->_ **
-  &( v # L.struct_name ->ₛ L.ptr_field) # Ptr |->_.
+  &( v # struct L.struct_name ->ₛ L.size_field) # Int |->_ **
+  &( v # struct L.struct_name ->ₛ L.cap_field) # Int |->_ **
+  &( v # struct L.struct_name ->ₛ L.ptr_field) # Ptr |->_.
 
 (** The struct of an open vector: length [n], capacity [cap], buffer [p].
     Opening a vector to reach its buffer leaves this atom in place of the
     three field cells; only the vector unit's own bodies open it further. *)
 Definition header (v p n cap : Z) : Assertion :=
-  &( v # L.struct_name ->ₛ L.size_field) # Int |-> n **
-  &( v # L.struct_name ->ₛ L.cap_field) # Int |-> cap **
-  &( v # L.struct_name ->ₛ L.ptr_field) # Ptr |-> p.
+  &( v # struct L.struct_name ->ₛ L.size_field) # Int |-> n **
+  &( v # struct L.struct_name ->ₛ L.cap_field) # Int |-> cap **
+  &( v # struct L.struct_name ->ₛ L.ptr_field) # Ptr |-> p.
 
 Lemma header_fold : forall v p n cap,
-  &( v # L.struct_name ->ₛ L.size_field) # Int |-> n **
-  &( v # L.struct_name ->ₛ L.cap_field) # Int |-> cap **
-  &( v # L.struct_name ->ₛ L.ptr_field) # Ptr |-> p
+  &( v # struct L.struct_name ->ₛ L.size_field) # Int |-> n **
+  &( v # struct L.struct_name ->ₛ L.cap_field) # Int |-> cap **
+  &( v # struct L.struct_name ->ₛ L.ptr_field) # Ptr |-> p
   |-- header v p n cap.
 Proof. intros. unfold header. cancel. Qed.
 
 Lemma header_open : forall v p n cap,
   header v p n cap
-  |-- &( v # L.struct_name ->ₛ L.size_field) # Int |-> n **
-      &( v # L.struct_name ->ₛ L.cap_field) # Int |-> cap **
-      &( v # L.struct_name ->ₛ L.ptr_field) # Ptr |-> p.
+  |-- &( v # struct L.struct_name ->ₛ L.size_field) # Int |-> n **
+      &( v # struct L.struct_name ->ₛ L.cap_field) # Int |-> cap **
+      &( v # struct L.struct_name ->ₛ L.ptr_field) # Ptr |-> p.
 Proof. intros. unfold header. cancel. Qed.
 
 Lemma shell_fold : forall v,
-  &( v # L.struct_name ->ₛ L.size_field) # Int |->_ **
-  &( v # L.struct_name ->ₛ L.cap_field) # Int |->_ **
-  &( v # L.struct_name ->ₛ L.ptr_field) # Ptr |->_
+  &( v # struct L.struct_name ->ₛ L.size_field) # Int |->_ **
+  &( v # struct L.struct_name ->ₛ L.cap_field) # Int |->_ **
+  &( v # struct L.struct_name ->ₛ L.ptr_field) # Ptr |->_
   |-- shell v.
 Proof. intros. unfold shell. cancel. Qed.
 
 Lemma shell_open : forall v,
   shell v
-  |-- &( v # L.struct_name ->ₛ L.size_field) # Int |->_ **
-      &( v # L.struct_name ->ₛ L.cap_field) # Int |->_ **
-      &( v # L.struct_name ->ₛ L.ptr_field) # Ptr |->_.
+  |-- &( v # struct L.struct_name ->ₛ L.size_field) # Int |->_ **
+      &( v # struct L.struct_name ->ₛ L.cap_field) # Int |->_ **
+      &( v # struct L.struct_name ->ₛ L.ptr_field) # Ptr |->_.
 Proof. intros. unfold shell. cancel. Qed.
 
 (** The open vector.  A vector without capacity owns no buffer and stores
@@ -335,7 +338,7 @@ Proof.
   intros v0 l0 v1 l1.
   destruct (Z.eq_dec v0 v1) as [Heq | Hne].
   - subst v1. unfold rep, rep_at, header. Intros p0 c0 p1 c1.
-    sep_apply (dup_store_int (&( v0 # L.struct_name ->ₛ L.size_field))
+    sep_apply (dup_store_int (&( v0 # struct L.struct_name ->ₛ L.size_field))
                  (Zlength l0) (Zlength l1)).
     Intros. contradiction.
   - apply dump_spatial_left. exact Hne.
@@ -349,13 +352,14 @@ Qed.
     [VEC_STORE] below takes [slot] as a parameter and [VecArray] never
     computes with it, so another implementation can place its vectors
     differently (a padded stride, an offset inside a larger record, a
-    non-uniform layout).  The framework's [ELEMENT_STORE] instead fixes a
+    non-uniform layout).  The framework's [ELEMENT_CELL] instead fixes a
     contiguous affine layout through its shift and alignment axioms. *)
-Definition slot (base i : Z) : Z := base + i * sizeof(L.struct_name).
+Definition slot (base i : Z) : Z := base + i * sizeof(struct L.struct_name).
 
-Lemma slot_eq : forall base i, slot base i = base + i * sizeof(L.struct_name).
+Lemma slot_eq : forall base i, slot base i = base + i * sizeof(struct L.struct_name).
 Proof. reflexivity. Qed.
 
+End WithCEnv.
 End DynVec.
 
 (** * Arrays of vectors in the framework's array shape
@@ -368,29 +372,31 @@ End DynVec.
     once. *)
 Module Type VEC_STORE.
   Parameter Inline A : Type.
-  Parameter rep : Z -> list A -> Assertion.
-  Parameter slot : Z -> Z -> Z.
-  Parameter shell : Z -> Assertion.
+  Parameter rep : forall {cenv_inst : CNotation.CEnv}, Z -> list A -> Assertion.
+  Parameter slot : forall {cenv_inst : CNotation.CEnv}, Z -> Z -> Z.
+  Parameter shell : forall {cenv_inst : CNotation.CEnv}, Z -> Assertion.
 End VEC_STORE.
 
 Module VecArray (V : VEC_STORE).
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
 Definition vec_store (x : addr) (i : Z) (l : list V.A) : Assertion :=
   V.rep (V.slot x i) l.
 Definition seg (x lo hi : Z) (ls : list (list V.A)) : Assertion :=
-  store_array_rec vec_store x lo hi ls.
+  indexed_seg (vec_store x) lo hi ls.
 Definition full (x n : Z) (ls : list (list V.A)) : Assertion :=
-  store_array vec_store x n ls.
+  indexed_full (vec_store x) n ls.
 Definition missing_i (x i lo hi : Z) (ls : list (list V.A)) : Assertion :=
-  store_array_missing_i_rec vec_store x i lo hi ls.
+  indexed_missing_i (vec_store x) i lo hi ls.
 
 (** Uninitialized vector structs, the framework's [undefstoreA]. *)
 Definition vec_undef_store (x : addr) (i : Z) : Assertion := V.shell (V.slot x i).
 Definition undef_seg (x lo hi : Z) : Assertion :=
-  store_undef_array_rec vec_undef_store x lo hi (Z.to_nat (hi - lo)).
+  indexed_undef_seg (vec_undef_store x) lo hi (Z.to_nat (hi - lo)).
 Definition undef_missing_i (x i lo hi : Z) : Assertion :=
-  store_undef_array_missing_i_rec vec_undef_store x i lo hi (Z.to_nat (hi - lo)).
+  indexed_undef_missing_i (vec_undef_store x) i lo hi (Z.to_nat (hi - lo)).
 Definition undef_full (x n : Z) : Assertion :=
-  store_undef_array vec_undef_store x n.
+  indexed_undef_full (vec_undef_store x) n.
 
 Lemma seg_split_to_missing_i : forall x lo n m ls a,
   lo <= n < m ->
@@ -439,25 +445,25 @@ Proof. intros. apply store_array_Zlength. Qed.
 Lemma seg_single : forall x lo a,
   vec_store x lo a |-- seg x lo (lo + 1) (a :: nil).
 Proof.
-  intros. unfold seg. cbn [store_array_rec]. cancel.
+  intros. unfold seg. rewrite indexed_seg_unfold, indexed_seg_empty. cancel.
   split_pure_spatial; [cancel | split_pures; dump_pre_spatial; reflexivity ..].
 Qed.
 
 Lemma full_to_seg : forall x n ls,
   full x n ls |-- seg x 0 n ls.
-Proof. intros. unfold full, seg, store_array. cancel. Qed.
+Proof. intros. unfold full, seg, indexed_full. cancel. Qed.
 
 (** Only a segment that starts at slot [0] becomes [full]: ArrayLib's
     [seg_to_full] moves the base to element [lo], which needs the address
     arithmetic that [slot] keeps abstract. *)
 Lemma seg_to_full : forall x n ls,
   seg x 0 n ls |-- full x n ls.
-Proof. intros. unfold full, seg, store_array. cancel. Qed.
+Proof. intros. unfold full, seg, indexed_full. cancel. Qed.
 
 Lemma undef_full_to_undef_seg : forall x n,
   undef_full x n |-- undef_seg x 0 n.
 Proof.
-  intros. unfold undef_full, undef_seg, store_undef_array.
+  intros. unfold undef_full, undef_seg, indexed_undef_full.
   rewrite Z.sub_0_r. cancel.
 Qed.
 
@@ -491,7 +497,7 @@ Qed.
 Lemma full_empty : forall x n,
   full x n nil --||-- “ n = 0 ” && emp.
 Proof.
-  intros. unfold full, store_array. simpl.
+  intros. unfold full, indexed_full. simpl.
   split.
   - Intros. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; lia ..].
   - Intros. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [reflexivity | lia] ..].
@@ -500,7 +506,7 @@ Qed.
 Lemma undef_full_empty : forall x,
   undef_full x 0 --||-- emp.
 Proof.
-  intros. unfold undef_full, store_undef_array. simpl.
+  intros. unfold undef_full, indexed_undef_full. simpl.
   split.
   - Intros. cancel.
   - split_pure_spatial; [cancel | split_pures; dump_pre_spatial; reflexivity ..].
@@ -742,4 +748,5 @@ Proof.
   cancel.
 Qed.
 
+End WithCEnv.
 End VecArray.

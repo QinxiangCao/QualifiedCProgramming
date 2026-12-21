@@ -5,7 +5,7 @@
 /*@ Printing Lean Name prime := AUXLib.Prime.prime */
 
 /*@ Import Coq Require Import SimpleC.EE.test_code_verify.create_inverse_coefficients_gmp_lib */
-/*@ Extern Coq
+/*@ Extern
       (prime : Z -> Prop)
       (mod_inverse_spec : Z -> Z -> Z -> Prop)
 */

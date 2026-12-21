@@ -8,7 +8,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P012_1326A_bad_ugly_number
 
 /* QCP_INSERT_BEGIN:P012_1326A_bad_ugly_numbers.support */
 /*@ Import Isabelle imports P012_1326A_bad_ugly_numbers_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> option (list Z) -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
       (CharArray::undef_full : Z -> Z -> Assertion)

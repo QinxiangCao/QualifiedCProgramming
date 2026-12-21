@@ -4,13 +4,15 @@ begin
 
 named_theorems CharPtrArray2D_goal_vc_proofs "Primary VC proofs"
 
-locale CharPtrArray2D_goal_Operations = QCP32BE_Operations 
+locale CharPtrArray2D_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation check_dict_case_safety_wit_1 :: "bool" where
   "check_dict_case_safety_wit_1 \<equiv>
@@ -19,11 +21,11 @@ abbreviation check_dict_case_safety_wit_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth k rows ([] :: int list) :: (int list)))) & ((Zlength (Znth k rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth k rows ([] :: int list) :: (int list))) - 1) (Znth k rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> k_id488::int. (\<forall> i::int. (((((0 <= k_id488) & (k_id488 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id488 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id488 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
-      ((  (&(''isupper'') # INT |->_)
-  ** (&(''islower'') # INT |-> 0)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''dict_size'') # INT |-> dict_size)
+      (\<forall> k_id537::int. (\<forall> i::int. (((((0 <= k_id537) & (k_id537 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id537 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id537 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      ((  ((cenv_variable_address qcp_selected_env ''isupper'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
   ** (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -34,10 +36,10 @@ abbreviation check_dict_case_safety_wit_2 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth k rows ([] :: int list) :: (int list)))) & ((Zlength (Znth k rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth k rows ([] :: int list) :: (int list))) - 1) (Znth k rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> k_id491::int. (\<forall> i::int. (((((0 <= k_id491) & (k_id491 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id491 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id491 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
-      ((  (&(''islower'') # INT |->_)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''dict_size'') # INT |-> dict_size)
+      (\<forall> k_id540::int. (\<forall> i::int. (((((0 <= k_id540) & (k_id540 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id540 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id540 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      ((  ((cenv_variable_address qcp_selected_env ''islower'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
   ** (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -48,11 +50,11 @@ abbreviation check_dict_case_safety_wit_3 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth k rows ([] :: int list) :: (int list)))) & ((Zlength (Znth k rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth k rows ([] :: int list) :: (int list))) - 1) (Znth k rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> k_id494::int. (\<forall> i::int. (((((0 <= k_id494) & (k_id494 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id494 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id494 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
-      ((  (&(''isupper'') # INT |-> 0)
-  ** (&(''islower'') # INT |-> 0)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''dict_size'') # INT |-> dict_size)
+      (\<forall> k_id543::int. (\<forall> i::int. (((((0 <= k_id543) & (k_id543 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id543 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id543 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      ((  ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
   ** (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -64,11 +66,11 @@ abbreviation check_dict_case_safety_wit_4 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth k rows ([] :: int list) :: (int list)))) & ((Zlength (Znth k rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth k rows ([] :: int list) :: (int list))) - 1) (Znth k rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> k_id497::int. (\<forall> i::int. (((((0 <= k_id497) & (k_id497 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id497 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id497 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
-      ((  (&(''isupper'') # INT |-> 0)
-  ** (&(''islower'') # INT |-> 0)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''dict_size'') # INT |-> dict_size)
+      (\<forall> k_id546::int. (\<forall> i::int. (((((0 <= k_id546) & (k_id546 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id546 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id546 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      ((  ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
   ** (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -80,12 +82,12 @@ abbreviation check_dict_case_safety_wit_5 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth k rows ([] :: int list) :: (int list)))) & ((Zlength (Znth k rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth k rows ([] :: int list) :: (int list))) - 1) (Znth k rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> k_id500::int. (\<forall> i::int. (((((0 <= k_id500) & (k_id500 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id500 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id500 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
-      ((  (&(''k'') # INT |->_)
-  ** (&(''isupper'') # INT |-> 0)
-  ** (&(''islower'') # INT |-> 0)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''dict_size'') # INT |-> dict_size)
+      (\<forall> k_id549::int. (\<forall> i::int. (((((0 <= k_id549) & (k_id549 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id549 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id549 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      ((  ((cenv_variable_address qcp_selected_env ''k'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
   ** (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -98,20 +100,20 @@ abbreviation check_dict_case_safety_wit_6 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id503::int. (\<forall> i::int. (((((0 <= r_id503) & (r_id503 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id503 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id503 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id552::int. (\<forall> i::int. (((((0 <= r_id552) & (r_id552 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id552 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id552 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)
   ** (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -126,21 +128,21 @@ abbreviation check_dict_case_safety_wit_7 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id506::int. (\<forall> i0::int. (((((0 <= r_id506) & (r_id506 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id506 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id506 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id555::int. (\<forall> i0::int. (((((0 <= r_id555) & (r_id555 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id555 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id555 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_8 :: "bool" where
@@ -155,21 +157,21 @@ abbreviation check_dict_case_safety_wit_8 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id509::int. (\<forall> i0::int. (((((0 <= r_id509) & (r_id509 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id509 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id509 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id558::int. (\<forall> i0::int. (((((0 <= r_id558) & (r_id558 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id558 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id558 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(65 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(65 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 65)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_9 :: "bool" where
@@ -185,21 +187,21 @@ abbreviation check_dict_case_safety_wit_9 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id512::int. (\<forall> i0::int. (((((0 <= r_id512) & (r_id512 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id512 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id512 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id561::int. (\<forall> i0::int. (((((0 <= r_id561) & (r_id561 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id561 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id561 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(90 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(90 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 90)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_10 :: "bool" where
@@ -216,21 +218,21 @@ abbreviation check_dict_case_safety_wit_10 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id515::int. (\<forall> i0::int. (((((0 <= r_id515) & (r_id515 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id515 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id515 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id564::int. (\<forall> i0::int. (((((0 <= r_id564) & (r_id564 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id564 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id564 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(97 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(97 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 97)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_11 :: "bool" where
@@ -247,21 +249,21 @@ abbreviation check_dict_case_safety_wit_11 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id518::int. (\<forall> i0::int. (((((0 <= r_id518) & (r_id518 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id518 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id518 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id567::int. (\<forall> i0::int. (((((0 <= r_id567) & (r_id567 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id567 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id567 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(122 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(122 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 122)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_12 :: "bool" where
@@ -279,21 +281,21 @@ abbreviation check_dict_case_safety_wit_12 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id521::int. (\<forall> i0::int. (((((0 <= r_id521) & (r_id521 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id521 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id521 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id570::int. (\<forall> i0::int. (((((0 <= r_id570) & (r_id570 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id570 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id570 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(122 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(122 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 122)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_13 :: "bool" where
@@ -311,21 +313,21 @@ abbreviation check_dict_case_safety_wit_13 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id524::int. (\<forall> i0::int. (((((0 <= r_id524) & (r_id524 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id524 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id524 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id573::int. (\<forall> i0::int. (((((0 <= r_id573) & (r_id573 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id573 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id573 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_14 :: "bool" where
   "check_dict_case_safety_wit_14 \<equiv>
@@ -342,21 +344,21 @@ abbreviation check_dict_case_safety_wit_14 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id527::int. (\<forall> i0::int. (((((0 <= r_id527) & (r_id527 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id527 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id527 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id576::int. (\<forall> i0::int. (((((0 <= r_id576) & (r_id576 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id576 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id576 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_15 :: "bool" where
@@ -372,21 +374,21 @@ abbreviation check_dict_case_safety_wit_15 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id530::int. (\<forall> i0::int. (((((0 <= r_id530) & (r_id530 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id530 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id530 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id579::int. (\<forall> i0::int. (((((0 <= r_id579) & (r_id579 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id579 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id579 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_16 :: "bool" where
@@ -405,21 +407,21 @@ abbreviation check_dict_case_safety_wit_16 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id533::int. (\<forall> i0::int. (((((0 <= r_id533) & (r_id533 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id533 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id533 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id582::int. (\<forall> i0::int. (((((0 <= r_id582) & (r_id582 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id582 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id582 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_17 :: "bool" where
@@ -438,21 +440,21 @@ abbreviation check_dict_case_safety_wit_17 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id536::int. (\<forall> i0::int. (((((0 <= r_id536) & (r_id536 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id536 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id536 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id585::int. (\<forall> i0::int. (((((0 <= r_id585) & (r_id585 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id585 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id585 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(65 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(65 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 65)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_18 :: "bool" where
@@ -470,21 +472,21 @@ abbreviation check_dict_case_safety_wit_18 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id539::int. (\<forall> i0::int. (((((0 <= r_id539) & (r_id539 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id539 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id539 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id588::int. (\<forall> i0::int. (((((0 <= r_id588) & (r_id588 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id588 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id588 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(65 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(65 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 65)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_19 :: "bool" where
@@ -504,21 +506,21 @@ abbreviation check_dict_case_safety_wit_19 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id542::int. (\<forall> i0::int. (((((0 <= r_id542) & (r_id542 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id542 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id542 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id591::int. (\<forall> i0::int. (((((0 <= r_id591) & (r_id591 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id591 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id591 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_20 :: "bool" where
   "check_dict_case_safety_wit_20 \<equiv>
@@ -536,21 +538,21 @@ abbreviation check_dict_case_safety_wit_20 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id545::int. (\<forall> i0::int. (((((0 <= r_id545) & (r_id545 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id545 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id545 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id594::int. (\<forall> i0::int. (((((0 <= r_id594) & (r_id594 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id594 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id594 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_21 :: "bool" where
   "check_dict_case_safety_wit_21 \<equiv>
@@ -568,21 +570,21 @@ abbreviation check_dict_case_safety_wit_21 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id548::int. (\<forall> i0::int. (((((0 <= r_id548) & (r_id548 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id548 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id548 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id597::int. (\<forall> i0::int. (((((0 <= r_id597) & (r_id597 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id597 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id597 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(90 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(90 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 90)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_22 :: "bool" where
@@ -602,21 +604,21 @@ abbreviation check_dict_case_safety_wit_22 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id551::int. (\<forall> i0::int. (((((0 <= r_id551) & (r_id551 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id551 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id551 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id600::int. (\<forall> i0::int. (((((0 <= r_id600) & (r_id600 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id600 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id600 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(90 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(90 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 90)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_23 :: "bool" where
@@ -636,21 +638,21 @@ abbreviation check_dict_case_safety_wit_23 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id554::int. (\<forall> i0::int. (((((0 <= r_id554) & (r_id554 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id554 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id554 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id603::int. (\<forall> i0::int. (((((0 <= r_id603) & (r_id603 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id603 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id603 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_24 :: "bool" where
   "check_dict_case_safety_wit_24 \<equiv>
@@ -670,21 +672,21 @@ abbreviation check_dict_case_safety_wit_24 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id557::int. (\<forall> i0::int. (((((0 <= r_id557) & (r_id557 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id557 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id557 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id606::int. (\<forall> i0::int. (((((0 <= r_id606) & (r_id606 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id606 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id606 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_25 :: "bool" where
   "check_dict_case_safety_wit_25 \<equiv>
@@ -703,21 +705,21 @@ abbreviation check_dict_case_safety_wit_25 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id560::int. (\<forall> i0::int. (((((0 <= r_id560) & (r_id560 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id560 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id560 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id609::int. (\<forall> i0::int. (((((0 <= r_id609) & (r_id609 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id609 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id609 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_26 :: "bool" where
@@ -737,21 +739,21 @@ abbreviation check_dict_case_safety_wit_26 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id563::int. (\<forall> i0::int. (((((0 <= r_id563) & (r_id563 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id563 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id563 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id612::int. (\<forall> i0::int. (((((0 <= r_id612) & (r_id612 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id612 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id612 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(97 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(97 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 97)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_27 :: "bool" where
@@ -772,21 +774,21 @@ abbreviation check_dict_case_safety_wit_27 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id566::int. (\<forall> i0::int. (((((0 <= r_id566) & (r_id566 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id566 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id566 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id615::int. (\<forall> i0::int. (((((0 <= r_id615) & (r_id615 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id615 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id615 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(97 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(97 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 97)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_28 :: "bool" where
@@ -807,21 +809,21 @@ abbreviation check_dict_case_safety_wit_28 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id569::int. (\<forall> i0::int. (((((0 <= r_id569) & (r_id569 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id569 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id569 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id618::int. (\<forall> i0::int. (((((0 <= r_id618) & (r_id618 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id618 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id618 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_29 :: "bool" where
   "check_dict_case_safety_wit_29 \<equiv>
@@ -842,21 +844,21 @@ abbreviation check_dict_case_safety_wit_29 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id572::int. (\<forall> i0::int. (((((0 <= r_id572) & (r_id572 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id572 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id572 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id621::int. (\<forall> i0::int. (((((0 <= r_id621) & (r_id621 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id621 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id621 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_30 :: "bool" where
   "check_dict_case_safety_wit_30 \<equiv>
@@ -877,21 +879,21 @@ abbreviation check_dict_case_safety_wit_30 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id575::int. (\<forall> i0::int. (((((0 <= r_id575) & (r_id575 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id575 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id575 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id624::int. (\<forall> i0::int. (((((0 <= r_id624) & (r_id624 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id624 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id624 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(122 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(122 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 122)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_31 :: "bool" where
@@ -914,21 +916,21 @@ abbreviation check_dict_case_safety_wit_31 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id578::int. (\<forall> i0::int. (((((0 <= r_id578) & (r_id578 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id578 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id578 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id627::int. (\<forall> i0::int. (((((0 <= r_id627) & (r_id627 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id627 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id627 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_32 :: "bool" where
   "check_dict_case_safety_wit_32 \<equiv>
@@ -950,21 +952,21 @@ abbreviation check_dict_case_safety_wit_32 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id581::int. (\<forall> i0::int. (((((0 <= r_id581) & (r_id581 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id581 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id581 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id630::int. (\<forall> i0::int. (((((0 <= r_id630) & (r_id630 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id630 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id630 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_33 :: "bool" where
@@ -985,21 +987,21 @@ abbreviation check_dict_case_safety_wit_33 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id584::int. (\<forall> i0::int. (((((0 <= r_id584) & (r_id584 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id584 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id584 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id633::int. (\<forall> i0::int. (((((0 <= r_id633) & (r_id633 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id633 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id633 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((1 + islower) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((1 + islower) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (1 + islower))\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_34 :: "bool" where
@@ -1022,21 +1024,21 @@ abbreviation check_dict_case_safety_wit_34 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id587::int. (\<forall> i0::int. (((((0 <= r_id587) & (r_id587 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id587 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id587 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id636::int. (\<forall> i0::int. (((((0 <= r_id636) & (r_id636 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id636 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id636 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> 1)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((isupper + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((isupper + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (isupper + 1))\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_35 :: "bool" where
@@ -1059,21 +1061,21 @@ abbreviation check_dict_case_safety_wit_35 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id590::int. (\<forall> i0::int. (((((0 <= r_id590) & (r_id590 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id590 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id590 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id639::int. (\<forall> i0::int. (((((0 <= r_id639) & (r_id639 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id639 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id639 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> 1)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_36 :: "bool" where
@@ -1094,21 +1096,21 @@ abbreviation check_dict_case_safety_wit_36 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id593::int. (\<forall> i0::int. (((((0 <= r_id593) & (r_id593 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id593 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id593 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id642::int. (\<forall> i0::int. (((((0 <= r_id642) & (r_id642 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id642 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id642 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_37 :: "bool" where
@@ -1132,21 +1134,21 @@ abbreviation check_dict_case_safety_wit_37 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id596::int. (\<forall> i0::int. (((((0 <= r_id596) & (r_id596 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id596 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id596 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id645::int. (\<forall> i0::int. (((((0 <= r_id645) & (r_id645 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id645 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id645 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> 1)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_38 :: "bool" where
@@ -1168,21 +1170,21 @@ abbreviation check_dict_case_safety_wit_38 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id599::int. (\<forall> i0::int. (((((0 <= r_id599) & (r_id599 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id599 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id599 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id648::int. (\<forall> i0::int. (((((0 <= r_id648) & (r_id648 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id648 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id648 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_39 :: "bool" where
@@ -1207,21 +1209,21 @@ abbreviation check_dict_case_safety_wit_39 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id602::int. (\<forall> i0::int. (((((0 <= r_id602) & (r_id602 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id602 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id602 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id651::int. (\<forall> i0::int. (((((0 <= r_id651) & (r_id651 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id651 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id651 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> 1)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (keys::int) (dict_size::int) (row_ptr::int) (i::int) (k::int) (islower::int) (isupper::int).
@@ -1242,22 +1244,22 @@ abbreviation check_dict_case_safety_wit_39 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id604::int. (((0 <= r_id604) & (r_id604 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id604 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id604 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id604 rows ([] :: int list) :: (int list))) - 1) (Znth r_id604 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id605::int. (\<forall> i0_id606::int. (((((0 <= r_id605) & (r_id605 < dict_size)) & (0 <= i0_id606)) & (i0_id606 < ((Zlength (Znth r_id605 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id606 (Znth r_id605 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id653::int. (((0 <= r_id653) & (r_id653 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id653 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id653 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id653 rows ([] :: int list) :: (int list))) - 1) (Znth r_id653 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id654::int. (\<forall> i0_id655::int. (((((0 <= r_id654) & (r_id654 < dict_size)) & (0 <= i0_id655)) & (i0_id655 < ((Zlength (Znth r_id654 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id655 (Znth r_id654 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> 1)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p)))))"
 
 abbreviation check_dict_case_safety_wit_39_split_goal_1 :: "bool" where
@@ -1281,21 +1283,21 @@ abbreviation check_dict_case_safety_wit_39_split_goal_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id608::int. (\<forall> i0::int. (((((0 <= r_id608) & (r_id608 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id608 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id608 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id657::int. (\<forall> i0::int. (((((0 <= r_id657) & (r_id657 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id657 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id657 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> 1)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_39_split_goal_2 :: "bool" where
   "check_dict_case_safety_wit_39_split_goal_2 \<equiv>
@@ -1318,21 +1320,21 @@ abbreviation check_dict_case_safety_wit_39_split_goal_2 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id611::int. (\<forall> i0::int. (((((0 <= r_id611) & (r_id611 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id611 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id611 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id660::int. (\<forall> i0::int. (((((0 <= r_id660) & (r_id660 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id660 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id660 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> 1)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_40 :: "bool" where
   "check_dict_case_safety_wit_40 \<equiv>
@@ -1355,21 +1357,21 @@ abbreviation check_dict_case_safety_wit_40 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id614::int. (\<forall> i0::int. (((((0 <= r_id614) & (r_id614 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id614 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id614 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id663::int. (\<forall> i0::int. (((((0 <= r_id663) & (r_id663 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id663 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id663 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> 1)
-  ** (&(''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_41 :: "bool" where
@@ -1392,21 +1394,21 @@ abbreviation check_dict_case_safety_wit_41 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id617::int. (\<forall> i0::int. (((((0 <= r_id617) & (r_id617 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id617 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id617 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id666::int. (\<forall> i0::int. (((((0 <= r_id666) & (r_id666 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id666 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id666 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (keys::int) (dict_size::int) (row_ptr::int) (i::int) (k::int) (islower::int) (isupper::int).
@@ -1425,22 +1427,22 @@ abbreviation check_dict_case_safety_wit_41 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id619::int. (((0 <= r_id619) & (r_id619 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id619 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id619 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id619 rows ([] :: int list) :: (int list))) - 1) (Znth r_id619 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id620::int. (\<forall> i0_id621::int. (((((0 <= r_id620) & (r_id620 < dict_size)) & (0 <= i0_id621)) & (i0_id621 < ((Zlength (Znth r_id620 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id621 (Znth r_id620 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id668::int. (((0 <= r_id668) & (r_id668 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id668 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id668 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id668 rows ([] :: int list) :: (int list))) - 1) (Znth r_id668 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id669::int. (\<forall> i0_id670::int. (((((0 <= r_id669) & (r_id669 < dict_size)) & (0 <= i0_id670)) & (i0_id670 < ((Zlength (Znth r_id669 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id670 (Znth r_id669 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p)))))"
 
 abbreviation check_dict_case_safety_wit_41_split_goal_1 :: "bool" where
@@ -1462,21 +1464,21 @@ abbreviation check_dict_case_safety_wit_41_split_goal_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id623::int. (\<forall> i0::int. (((((0 <= r_id623) & (r_id623 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id623 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id623 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id672::int. (\<forall> i0::int. (((((0 <= r_id672) & (r_id672 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id672 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id672 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_41_split_goal_2 :: "bool" where
   "check_dict_case_safety_wit_41_split_goal_2 \<equiv>
@@ -1497,21 +1499,21 @@ abbreviation check_dict_case_safety_wit_41_split_goal_2 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id626::int. (\<forall> i0::int. (((((0 <= r_id626) & (r_id626 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id626 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id626 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id675::int. (\<forall> i0::int. (((((0 <= r_id675) & (r_id675 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id675 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id675 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_42 :: "bool" where
   "check_dict_case_safety_wit_42 \<equiv>
@@ -1532,21 +1534,21 @@ abbreviation check_dict_case_safety_wit_42 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id629::int. (\<forall> i0::int. (((((0 <= r_id629) & (r_id629 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id629 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id629 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id678::int. (\<forall> i0::int. (((((0 <= r_id678) & (r_id678 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id678 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id678 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''key'') # PTR |-> row_ptr)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # PTR |-> row_ptr)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> 1)
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation check_dict_case_safety_wit_43 :: "bool" where
@@ -1562,12 +1564,12 @@ abbreviation check_dict_case_safety_wit_43 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id632::int. (\<forall> i0::int. (((((0 <= r_id632) & (r_id632 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id632 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id632 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
-      ((  (&(''k'') # INT |-> k)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''dict_size'') # INT |-> dict_size)
+      (\<forall> r_id681::int. (\<forall> i0::int. (((((0 <= r_id681) & (r_id681 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id681 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id681 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      ((  ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
   ** (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>((k + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (k + 1))\<rceil>\<^sub>p))))"
 
@@ -1584,12 +1586,12 @@ abbreviation check_dict_case_safety_wit_44 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id635::int. (\<forall> i0::int. (((((0 <= r_id635) & (r_id635 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id635 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id635 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
-      ((  (&(''k'') # INT |-> k)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''dict_size'') # INT |-> dict_size)
+      (\<forall> r_id684::int. (\<forall> i0::int. (((((0 <= r_id684) & (r_id684 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id684 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id684 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      ((  ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
   ** (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -1603,15 +1605,15 @@ abbreviation check_dict_case_safety_wit_45 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id638::int. (\<forall> i::int. (((((0 <= r_id638) & (r_id638 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id638 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id638 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id687::int. (\<forall> i::int. (((((0 <= r_id687) & (r_id687 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id687 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id687 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
-      ((  (&(''dict_size'') # INT |-> dict_size)
-  ** (&(''keys'') # PTR |-> keys)
-  ** (&(''islower'') # INT |-> islower)
-  ** (&(''isupper'') # INT |-> isupper)
+      ((  ((cenv_variable_address qcp_selected_env ''dict_size'') # INT |-> dict_size)
+  ** ((cenv_variable_address qcp_selected_env ''keys'') # PTR |-> keys)
+  ** ((cenv_variable_address qcp_selected_env ''islower'') # INT |-> islower)
+  ** ((cenv_variable_address qcp_selected_env ''isupper'') # INT |-> isupper)
   ** (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -1623,14 +1625,14 @@ abbreviation check_dict_case_entail_wit_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth k rows ([] :: int list) :: (int list)))) & ((Zlength (Znth k rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth k rows ([] :: int list) :: (int list))) - 1) (Znth k rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> k_id641::int. (\<forall> i::int. (((((0 <= k_id641) & (k_id641 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id641 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id641 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> k_id690::int. (\<forall> i::int. (((((0 <= k_id690) & (k_id690 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id690 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id690 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       ((  (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>((0::int) <= 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
   \<lceil>(\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id644::int. (\<forall> i_id645::int. (((((0 <= r_id644) & (r_id644 < dict_size)) & (0 <= i_id645)) & (i_id645 < ((Zlength (Znth r_id644 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id645 (Znth r_id644 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id693::int. (\<forall> i_id694::int. (((((0 <= r_id693) & (r_id693 < dict_size)) & (0 <= i_id694)) & (i_id694 < ((Zlength (Znth r_id693 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id694 (Znth r_id693 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>((0::int) <= 0)\<rceil>\<^sub>p &&
   \<lceil>((0::int) <= 1)\<rceil>\<^sub>p &&
   \<lceil>((0::int) <= 0)\<rceil>\<^sub>p &&
@@ -1648,7 +1650,7 @@ abbreviation check_dict_case_entail_wit_2 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id648::int. (\<forall> i::int. (((((0 <= r_id648) & (r_id648 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id648 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id648 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id697::int. (\<forall> i::int. (((((0 <= r_id697) & (r_id697 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id697 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id697 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
@@ -1659,30 +1661,30 @@ abbreviation check_dict_case_entail_wit_2 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id650::int. (((0 <= r_id650) & (r_id650 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id650 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id650 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id650 rows ([] :: int list) :: (int list))) - 1) (Znth r_id650 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id651::int. (\<forall> i_id652::int. (((((0 <= r_id651) & (r_id651 < dict_size)) & (0 <= i_id652)) & (i_id652 < ((Zlength (Znth r_id651 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id652 (Znth r_id651 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id699::int. (((0 <= r_id699) & (r_id699 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id699 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id699 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id699 rows ([] :: int list) :: (int list))) - 1) (Znth r_id699 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id700::int. (\<forall> i_id701::int. (((((0 <= r_id700) & (r_id700 < dict_size)) & (0 <= i_id701)) & (i_id701 < ((Zlength (Znth r_id700 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id701 (Znth r_id700 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
   &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)
   ** (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))))))) \<or>
 (
-(\<forall> (rows::((int list) list)) (dict_size::int) (k::int) (islower::int) (isupper::int) (row_ptr_id646::int) default__List_Z.
+(\<forall> (rows::((int list) list)) (dict_size::int) (k::int) (islower::int) (isupper::int) (row_ptr_id695::int) default__List_Z.
       ((k < dict_size) \<longrightarrow>
       (0 <= k) \<longrightarrow>
       (k <= dict_size) \<longrightarrow>
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id653::int. (((0 <= r_id653) & (r_id653 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id653 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id653 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id653 rows ([] :: int list) :: (int list))) - 1) (Znth r_id653 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id654::int. (\<forall> i_id655::int. (((((0 <= r_id654) & (r_id654 < dict_size)) & (0 <= i_id655)) & (i_id655 < ((Zlength (Znth r_id654 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id655 (Znth r_id654 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id702::int. (((0 <= r_id702) & (r_id702 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id702 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id702 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id702 rows ([] :: int list) :: (int list))) - 1) (Znth r_id702 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id703::int. (\<forall> i_id704::int. (((((0 <= r_id703) & (r_id703 < dict_size)) & (0 <= i_id704)) & (i_id704 < ((Zlength (Znth r_id703 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id704 (Znth r_id703 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
-      ((  (CharArray.full row_ptr_id646 (Zlength (Znth k rows default__List_Z)) (Znth k rows default__List_Z))) |-- (  (CharArray.full row_ptr_id646 (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list))))))))"
+      ((  (CharArray.full row_ptr_id695 (Zlength (Znth k rows default__List_Z)) (Znth k rows default__List_Z))) |-- (  (CharArray.full row_ptr_id695 (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list))))))))"
 
 abbreviation check_dict_case_entail_wit_2_split_goal_spatial :: "bool" where
   "check_dict_case_entail_wit_2_split_goal_spatial \<equiv>
@@ -1694,7 +1696,7 @@ abbreviation check_dict_case_entail_wit_2_split_goal_spatial :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id657::int. (\<forall> i::int. (((((0 <= r_id657) & (r_id657 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id657 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id657 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id706::int. (\<forall> i::int. (((((0 <= r_id706) & (r_id706 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id706 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id706 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
@@ -1710,26 +1712,26 @@ abbreviation check_dict_case_entail_wit_3 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id660::int. (\<forall> i::int. (((((0 <= r_id660) & (r_id660 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id660 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id660 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id709::int. (\<forall> i::int. (((((0 <= r_id709) & (r_id709 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id709 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id709 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)
   ** (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))) |-- (  \<lceil>(0 <= k)\<rceil>\<^sub>p &&
   \<lceil>(k < dict_size)\<rceil>\<^sub>p &&
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id662::int. (((0 <= r_id662) & (r_id662 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id662 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id662 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id662 rows ([] :: int list) :: (int list))) - 1) (Znth r_id662 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id663::int. (\<forall> i_id664::int. (((((0 <= r_id663) & (r_id663 < dict_size)) & (0 <= i_id664)) & (i_id664 < ((Zlength (Znth r_id663 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id664 (Znth r_id663 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id711::int. (((0 <= r_id711) & (r_id711 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id711 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id711 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id711 rows ([] :: int list) :: (int list))) - 1) (Znth r_id711 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id712::int. (\<forall> i_id713::int. (((((0 <= r_id712) & (r_id712 < dict_size)) & (0 <= i_id713)) & (i_id713 < ((Zlength (Znth r_id712 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id713 (Znth r_id712 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
   &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)
   ** (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))))))"
 
 abbreviation check_dict_case_entail_wit_4 :: "bool" where
@@ -1742,13 +1744,13 @@ abbreviation check_dict_case_entail_wit_4 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id666::int. (\<forall> i::int. (((((0 <= r_id666) & (r_id666 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id666 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id666 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id715::int. (\<forall> i::int. (((((0 <= r_id715) & (r_id715 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id715 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id715 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)
   ** (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))) |-- (  \<lceil>((0::int) <= 0)\<rceil>\<^sub>p &&
   \<lceil>(0 < (Zlength (Znth k rows ([] :: int list) :: (int list))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= k)\<rceil>\<^sub>p &&
@@ -1756,14 +1758,14 @@ abbreviation check_dict_case_entail_wit_4 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id668::int. (((0 <= r_id668) & (r_id668 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id668 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id668 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id668 rows ([] :: int list) :: (int list))) - 1) (Znth r_id668 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id669::int. (\<forall> i0::int. (((((0 <= r_id669) & (r_id669 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id669 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id669 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id717::int. (((0 <= r_id717) & (r_id717 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id717 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id717 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id717 rows ([] :: int list) :: (int list))) - 1) (Znth r_id717 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id718::int. (\<forall> i0::int. (((((0 <= r_id718) & (r_id718 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id718 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id718 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
   &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)
   ** (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (dict_size::int) (k::int) (islower::int) (isupper::int).
@@ -1772,8 +1774,8 @@ abbreviation check_dict_case_entail_wit_4 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id671::int. (((0 <= r_id671) & (r_id671 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id671 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id671 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id671 rows ([] :: int list) :: (int list))) - 1) (Znth r_id671 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id672::int. (\<forall> i_id673::int. (((((0 <= r_id672) & (r_id672 < dict_size)) & (0 <= i_id673)) & (i_id673 < ((Zlength (Znth r_id672 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id673 (Znth r_id672 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id720::int. (((0 <= r_id720) & (r_id720 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id720 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id720 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id720 rows ([] :: int list) :: (int list))) - 1) (Znth r_id720 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id721::int. (\<forall> i_id722::int. (((((0 <= r_id721) & (r_id721 < dict_size)) & (0 <= i_id722)) & (i_id722 < ((Zlength (Znth r_id721 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i_id722 (Znth r_id721 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
@@ -1790,7 +1792,7 @@ abbreviation check_dict_case_entail_wit_4_split_goal_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id675::int. (\<forall> i::int. (((((0 <= r_id675) & (r_id675 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id675 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id675 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id724::int. (\<forall> i::int. (((((0 <= r_id724) & (r_id724 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id724 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id724 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
@@ -1819,28 +1821,28 @@ abbreviation check_dict_case_entail_wit_5_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id678::int. (\<forall> i0::int. (((((0 <= r_id678) & (r_id678 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id678 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id678 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id727::int. (\<forall> i0::int. (((((0 <= r_id727) & (r_id727 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id727 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id727 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) < (Zlength (Znth k rows ([] :: int list) :: (int list))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= k)\<rceil>\<^sub>p &&
   \<lceil>(k < dict_size)\<rceil>\<^sub>p &&
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id680::int. (((0 <= r_id680) & (r_id680 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id680 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id680 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id680 rows ([] :: int list) :: (int list))) - 1) (Znth r_id680 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id681::int. (\<forall> i0_id682::int. (((((0 <= r_id681) & (r_id681 < dict_size)) & (0 <= i0_id682)) & (i0_id682 < ((Zlength (Znth r_id681 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id682 (Znth r_id681 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id729::int. (((0 <= r_id729) & (r_id729 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id729 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id729 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id729 rows ([] :: int list) :: (int list))) - 1) (Znth r_id729 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id730::int. (\<forall> i0_id731::int. (((((0 <= r_id730) & (r_id730 < dict_size)) & (0 <= i0_id731)) & (i0_id731 < ((Zlength (Znth r_id730 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id731 (Znth r_id730 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>((0::int) <= 1)\<rceil>\<^sub>p &&
   \<lceil>((1::int) <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
   &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)
   ** (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (dict_size::int) (i::int) (k::int) (islower::int) (isupper::int).
@@ -1861,8 +1863,8 @@ abbreviation check_dict_case_entail_wit_5_1 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id683::int. (((0 <= r_id683) & (r_id683 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id683 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id683 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id683 rows ([] :: int list) :: (int list))) - 1) (Znth r_id683 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id684::int. (\<forall> i0_id685::int. (((((0 <= r_id684) & (r_id684 < dict_size)) & (0 <= i0_id685)) & (i0_id685 < ((Zlength (Znth r_id684 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id685 (Znth r_id684 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id732::int. (((0 <= r_id732) & (r_id732 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id732 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id732 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id732 rows ([] :: int list) :: (int list))) - 1) (Znth r_id732 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id733::int. (\<forall> i0_id734::int. (((((0 <= r_id733) & (r_id733 < dict_size)) & (0 <= i0_id734)) & (i0_id734 < ((Zlength (Znth r_id733 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id734 (Znth r_id733 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
@@ -1891,7 +1893,7 @@ abbreviation check_dict_case_entail_wit_5_1_split_goal_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id687::int. (\<forall> i0::int. (((((0 <= r_id687) & (r_id687 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id687 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id687 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id736::int. (\<forall> i0::int. (((((0 <= r_id736) & (r_id736 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id736 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id736 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
@@ -1918,28 +1920,28 @@ abbreviation check_dict_case_entail_wit_5_2 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id690::int. (\<forall> i0::int. (((((0 <= r_id690) & (r_id690 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id690 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id690 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id739::int. (\<forall> i0::int. (((((0 <= r_id739) & (r_id739 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id739 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id739 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) < (Zlength (Znth k rows ([] :: int list) :: (int list))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= k)\<rceil>\<^sub>p &&
   \<lceil>(k < dict_size)\<rceil>\<^sub>p &&
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id692::int. (((0 <= r_id692) & (r_id692 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id692 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id692 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id692 rows ([] :: int list) :: (int list))) - 1) (Znth r_id692 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id693::int. (\<forall> i0_id694::int. (((((0 <= r_id693) & (r_id693 < dict_size)) & (0 <= i0_id694)) & (i0_id694 < ((Zlength (Znth r_id693 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id694 (Znth r_id693 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id741::int. (((0 <= r_id741) & (r_id741 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id741 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id741 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id741 rows ([] :: int list) :: (int list))) - 1) (Znth r_id741 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id742::int. (\<forall> i0_id743::int. (((((0 <= r_id742) & (r_id742 < dict_size)) & (0 <= i0_id743)) & (i0_id743 < ((Zlength (Znth r_id742 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id743 (Znth r_id742 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>((0::int) <= 1)\<rceil>\<^sub>p &&
   \<lceil>((1::int) <= 1)\<rceil>\<^sub>p
   &&  (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)
   ** (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (dict_size::int) (i::int) (k::int) (islower::int) (isupper::int).
@@ -1958,8 +1960,8 @@ abbreviation check_dict_case_entail_wit_5_2 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id695::int. (((0 <= r_id695) & (r_id695 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id695 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id695 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id695 rows ([] :: int list) :: (int list))) - 1) (Znth r_id695 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id696::int. (\<forall> i0_id697::int. (((((0 <= r_id696) & (r_id696 < dict_size)) & (0 <= i0_id697)) & (i0_id697 < ((Zlength (Znth r_id696 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id697 (Znth r_id696 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id744::int. (((0 <= r_id744) & (r_id744 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id744 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id744 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id744 rows ([] :: int list) :: (int list))) - 1) (Znth r_id744 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id745::int. (\<forall> i0_id746::int. (((((0 <= r_id745) & (r_id745 < dict_size)) & (0 <= i0_id746)) & (i0_id746 < ((Zlength (Znth r_id745 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id746 (Znth r_id745 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
@@ -1986,7 +1988,7 @@ abbreviation check_dict_case_entail_wit_5_2_split_goal_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id699::int. (\<forall> i0::int. (((((0 <= r_id699) & (r_id699 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id699 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id699 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id748::int. (\<forall> i0::int. (((((0 <= r_id748) & (r_id748 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id748 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id748 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
@@ -2006,14 +2008,14 @@ abbreviation check_dict_case_entail_wit_6 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id702::int. (\<forall> i0::int. (((((0 <= r_id702) & (r_id702 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id702 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id702 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id751::int. (\<forall> i0::int. (((((0 <= r_id751) & (r_id751 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id751 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id751 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= k)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>(0 <= k)\<rceil>\<^sub>p &&
   \<lceil>(k < dict_size)\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
@@ -2022,8 +2024,8 @@ abbreviation check_dict_case_entail_wit_6 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id704::int. (((0 <= r_id704) & (r_id704 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id704 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id704 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id704 rows ([] :: int list) :: (int list))) - 1) (Znth r_id704 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id705::int. (\<forall> i0_id706::int. (((((0 <= r_id705) & (r_id705 < dict_size)) & (0 <= i0_id706)) & (i0_id706 < ((Zlength (Znth r_id705 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id706 (Znth r_id705 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p
+  \<lceil>(\<forall> r_id753::int. (((0 <= r_id753) & (r_id753 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id753 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id753 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id753 rows ([] :: int list) :: (int list))) - 1) (Znth r_id753 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id754::int. (\<forall> i0_id755::int. (((((0 <= r_id754) & (r_id754 < dict_size)) & (0 <= i0_id755)) & (i0_id755 < ((Zlength (Znth r_id754 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id755 (Znth r_id754 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p
   &&  (CharPtrArray2.full keys dict_size rows)))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (keys::int) (dict_size::int) (row_ptr::int) (i::int) (k::int) (islower::int) (isupper::int).
@@ -2035,15 +2037,15 @@ abbreviation check_dict_case_entail_wit_6 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id707::int. (((0 <= r_id707) & (r_id707 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id707 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id707 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id707 rows ([] :: int list) :: (int list))) - 1) (Znth r_id707 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id708::int. (\<forall> i0_id709::int. (((((0 <= r_id708) & (r_id708 < dict_size)) & (0 <= i0_id709)) & (i0_id709 < ((Zlength (Znth r_id708 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id709 (Znth r_id708 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id756::int. (((0 <= r_id756) & (r_id756 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id756 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id756 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id756 rows ([] :: int list) :: (int list))) - 1) (Znth r_id756 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id757::int. (\<forall> i0_id758::int. (((((0 <= r_id757) & (r_id757 < dict_size)) & (0 <= i0_id758)) & (i0_id758 < ((Zlength (Znth r_id757 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id758 (Znth r_id757 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
 
 abbreviation check_dict_case_entail_wit_6_split_goal_spatial :: "bool" where
   "check_dict_case_entail_wit_6_split_goal_spatial \<equiv>
@@ -2057,14 +2059,14 @@ abbreviation check_dict_case_entail_wit_6_split_goal_spatial :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id711::int. (\<forall> i0::int. (((((0 <= r_id711) & (r_id711 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id711 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id711 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id760::int. (\<forall> i0::int. (((((0 <= r_id760) & (r_id760 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id760 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id760 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
 
 abbreviation check_dict_case_entail_wit_7 :: "bool" where
   "check_dict_case_entail_wit_7 \<equiv>
@@ -2079,14 +2081,14 @@ abbreviation check_dict_case_entail_wit_7 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id714::int. (\<forall> i0::int. (((((0 <= r_id714) & (r_id714 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id714 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id714 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id763::int. (\<forall> i0::int. (((((0 <= r_id763) & (r_id763 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id763 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id763 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       ((  (CharPtrArray2.full keys dict_size rows)) |-- (  \<lceil>(0 <= (k + 1))\<rceil>\<^sub>p &&
   \<lceil>((k + 1) <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id716::int. (((0 <= r_id716) & (r_id716 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id716 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id716 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id716 rows ([] :: int list) :: (int list))) - 1) (Znth r_id716 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id717::int. (\<forall> i::int. (((((0 <= r_id717) & (r_id717 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id717 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id717 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id765::int. (((0 <= r_id765) & (r_id765 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id765 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id765 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id765 rows ([] :: int list) :: (int list))) - 1) (Znth r_id765 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id766::int. (\<forall> i::int. (((((0 <= r_id766) & (r_id766 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id766 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id766 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
@@ -2103,7 +2105,7 @@ abbreviation check_dict_case_return_wit_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id720::int. (\<forall> i::int. (((((0 <= r_id720) & (r_id720 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id720 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id720 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id769::int. (\<forall> i::int. (((((0 <= r_id769) & (r_id769 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth r_id769 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth r_id769 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
@@ -2132,14 +2134,14 @@ abbreviation check_dict_case_return_wit_2 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id723::int. (\<forall> i0::int. (((((0 <= r_id723) & (r_id723 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id723 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id723 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id772::int. (\<forall> i0::int. (((((0 <= r_id772) & (r_id772 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id772 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id772 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (keys::int) (dict_size::int) (row_ptr::int) (i::int) (k::int) (islower::int) (isupper::int).
       (((isupper + 1) = 2) \<longrightarrow>
@@ -2159,15 +2161,15 @@ abbreviation check_dict_case_return_wit_2 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id725::int. (((0 <= r_id725) & (r_id725 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id725 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id725 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id725 rows ([] :: int list) :: (int list))) - 1) (Znth r_id725 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id726::int. (\<forall> i0_id727::int. (((((0 <= r_id726) & (r_id726 < dict_size)) & (0 <= i0_id727)) & (i0_id727 < ((Zlength (Znth r_id726 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id727 (Znth r_id726 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id774::int. (((0 <= r_id774) & (r_id774 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id774 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id774 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id774 rows ([] :: int list) :: (int list))) - 1) (Znth r_id774 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id775::int. (\<forall> i0_id776::int. (((((0 <= r_id775) & (r_id775 < dict_size)) & (0 <= i0_id776)) & (i0_id776 < ((Zlength (Znth r_id775 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id776 (Znth r_id775 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
 
 abbreviation check_dict_case_return_wit_2_split_goal_spatial :: "bool" where
   "check_dict_case_return_wit_2_split_goal_spatial \<equiv>
@@ -2190,14 +2192,14 @@ abbreviation check_dict_case_return_wit_2_split_goal_spatial :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id729::int. (\<forall> i0::int. (((((0 <= r_id729) & (r_id729 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id729 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id729 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id778::int. (\<forall> i0::int. (((((0 <= r_id778) & (r_id778 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id778 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id778 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
 
 abbreviation check_dict_case_return_wit_3 :: "bool" where
   "check_dict_case_return_wit_3 \<equiv>
@@ -2219,14 +2221,14 @@ abbreviation check_dict_case_return_wit_3 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id732::int. (\<forall> i0::int. (((((0 <= r_id732) & (r_id732 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id732 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id732 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id781::int. (\<forall> i0::int. (((((0 <= r_id781) & (r_id781 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id781 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id781 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (keys::int) (dict_size::int) (row_ptr::int) (i::int) (k::int) (islower::int) (isupper::int).
       (((1 + islower) = 2) \<longrightarrow>
@@ -2244,15 +2246,15 @@ abbreviation check_dict_case_return_wit_3 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id734::int. (((0 <= r_id734) & (r_id734 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id734 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id734 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id734 rows ([] :: int list) :: (int list))) - 1) (Znth r_id734 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id735::int. (\<forall> i0_id736::int. (((((0 <= r_id735) & (r_id735 < dict_size)) & (0 <= i0_id736)) & (i0_id736 < ((Zlength (Znth r_id735 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id736 (Znth r_id735 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id783::int. (((0 <= r_id783) & (r_id783 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id783 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id783 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id783 rows ([] :: int list) :: (int list))) - 1) (Znth r_id783 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id784::int. (\<forall> i0_id785::int. (((((0 <= r_id784) & (r_id784 < dict_size)) & (0 <= i0_id785)) & (i0_id785 < ((Zlength (Znth r_id784 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id785 (Znth r_id784 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
 
 abbreviation check_dict_case_return_wit_3_split_goal_spatial :: "bool" where
   "check_dict_case_return_wit_3_split_goal_spatial \<equiv>
@@ -2273,14 +2275,14 @@ abbreviation check_dict_case_return_wit_3_split_goal_spatial :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id738::int. (\<forall> i0::int. (((((0 <= r_id738) & (r_id738 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id738 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id738 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id787::int. (\<forall> i0::int. (((((0 <= r_id787) & (r_id787 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id787 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id787 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
 
 abbreviation check_dict_case_return_wit_4 :: "bool" where
   "check_dict_case_return_wit_4 \<equiv>
@@ -2298,14 +2300,14 @@ abbreviation check_dict_case_return_wit_4 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id741::int. (\<forall> i0::int. (((((0 <= r_id741) & (r_id741 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id741 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id741 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id790::int. (\<forall> i0::int. (((((0 <= r_id790) & (r_id790 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id790 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id790 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (keys::int) (dict_size::int) (row_ptr::int) (i::int) (k::int) (islower::int) (isupper::int).
       (((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) < 97) \<longrightarrow>
@@ -2319,15 +2321,15 @@ abbreviation check_dict_case_return_wit_4 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id743::int. (((0 <= r_id743) & (r_id743 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id743 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id743 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id743 rows ([] :: int list) :: (int list))) - 1) (Znth r_id743 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id744::int. (\<forall> i0_id745::int. (((((0 <= r_id744) & (r_id744 < dict_size)) & (0 <= i0_id745)) & (i0_id745 < ((Zlength (Znth r_id744 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id745 (Znth r_id744 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id792::int. (((0 <= r_id792) & (r_id792 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id792 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id792 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id792 rows ([] :: int list) :: (int list))) - 1) (Znth r_id792 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id793::int. (\<forall> i0_id794::int. (((((0 <= r_id793) & (r_id793 < dict_size)) & (0 <= i0_id794)) & (i0_id794 < ((Zlength (Znth r_id793 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id794 (Znth r_id793 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
 
 abbreviation check_dict_case_return_wit_4_split_goal_spatial :: "bool" where
   "check_dict_case_return_wit_4_split_goal_spatial \<equiv>
@@ -2344,14 +2346,14 @@ abbreviation check_dict_case_return_wit_4_split_goal_spatial :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id747::int. (\<forall> i0::int. (((((0 <= r_id747) & (r_id747 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id747 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id747 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id796::int. (\<forall> i0::int. (((((0 <= r_id796) & (r_id796 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id796 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id796 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
 
 abbreviation check_dict_case_return_wit_5 :: "bool" where
   "check_dict_case_return_wit_5 \<equiv>
@@ -2367,14 +2369,14 @@ abbreviation check_dict_case_return_wit_5 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id750::int. (\<forall> i0::int. (((((0 <= r_id750) & (r_id750 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id750 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id750 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id799::int. (\<forall> i0::int. (((((0 <= r_id799) & (r_id799 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id799 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id799 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (keys::int) (dict_size::int) (row_ptr::int) (i::int) (k::int) (islower::int) (isupper::int).
       (((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) < 65) \<longrightarrow>
@@ -2386,15 +2388,15 @@ abbreviation check_dict_case_return_wit_5 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id752::int. (((0 <= r_id752) & (r_id752 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id752 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id752 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id752 rows ([] :: int list) :: (int list))) - 1) (Znth r_id752 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id753::int. (\<forall> i0_id754::int. (((((0 <= r_id753) & (r_id753 < dict_size)) & (0 <= i0_id754)) & (i0_id754 < ((Zlength (Znth r_id753 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id754 (Znth r_id753 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id801::int. (((0 <= r_id801) & (r_id801 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id801 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id801 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id801 rows ([] :: int list) :: (int list))) - 1) (Znth r_id801 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id802::int. (\<forall> i0_id803::int. (((((0 <= r_id802) & (r_id802 < dict_size)) & (0 <= i0_id803)) & (i0_id803 < ((Zlength (Znth r_id802 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id803 (Znth r_id802 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
 
 abbreviation check_dict_case_return_wit_5_split_goal_spatial :: "bool" where
   "check_dict_case_return_wit_5_split_goal_spatial \<equiv>
@@ -2409,14 +2411,14 @@ abbreviation check_dict_case_return_wit_5_split_goal_spatial :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id756::int. (\<forall> i0::int. (((((0 <= r_id756) & (r_id756 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id756 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id756 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id805::int. (\<forall> i0::int. (((((0 <= r_id805) & (r_id805 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id805 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id805 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
 
 abbreviation check_dict_case_return_wit_6 :: "bool" where
   "check_dict_case_return_wit_6 \<equiv>
@@ -2435,14 +2437,14 @@ abbreviation check_dict_case_return_wit_6 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id759::int. (\<forall> i0::int. (((((0 <= r_id759) & (r_id759 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id759 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id759 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id808::int. (\<forall> i0::int. (((((0 <= r_id808) & (r_id808 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id808 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id808 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))) \<or>
 (
 (\<forall> (rows::((int list) list)) (keys::int) (dict_size::int) (row_ptr::int) (i::int) (k::int) (islower::int) (isupper::int).
       (((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) > 122) \<longrightarrow>
@@ -2457,15 +2459,15 @@ abbreviation check_dict_case_return_wit_6 :: "bool" where
       (0 <= dict_size) \<longrightarrow>
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
-      (\<forall> r_id761::int. (((0 <= r_id761) & (r_id761 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id761 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id761 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id761 rows ([] :: int list) :: (int list))) - 1) (Znth r_id761 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id762::int. (\<forall> i0_id763::int. (((((0 <= r_id762) & (r_id762 < dict_size)) & (0 <= i0_id763)) & (i0_id763 < ((Zlength (Znth r_id762 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id763 (Znth r_id762 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id810::int. (((0 <= r_id810) & (r_id810 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id810 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id810 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id810 rows ([] :: int list) :: (int list))) - 1) (Znth r_id810 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
+      (\<forall> r_id811::int. (\<forall> i0_id812::int. (((((0 <= r_id811) & (r_id811 < dict_size)) & (0 <= i0_id812)) & (i0_id812 < ((Zlength (Znth r_id811 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id812 (Znth r_id811 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows))))))"
 
 abbreviation check_dict_case_return_wit_6_split_goal_spatial :: "bool" where
   "check_dict_case_return_wit_6_split_goal_spatial \<equiv>
@@ -2483,14 +2485,14 @@ abbreviation check_dict_case_return_wit_6_split_goal_spatial :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id765::int. (\<forall> i0::int. (((((0 <= r_id765) & (r_id765 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id765 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id765 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id814::int. (\<forall> i0::int. (((((0 <= r_id814) & (r_id814 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id814 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id814 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
 
 abbreviation check_dict_case_return_wit_7 :: "bool" where
   "check_dict_case_return_wit_7 \<equiv>
@@ -2500,7 +2502,7 @@ abbreviation check_dict_case_return_wit_7 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth k rows ([] :: int list) :: (int list)))) & ((Zlength (Znth k rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth k rows ([] :: int list) :: (int list))) - 1) (Znth k rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> k_id768::int. (\<forall> i::int. (((((0 <= k_id768) & (k_id768 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id768 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id768 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> k_id817::int. (\<forall> i::int. (((((0 <= k_id817) & (k_id817 < dict_size)) & (0 <= i)) & (i < ((Zlength (Znth k_id817 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i (Znth k_id817 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       ((  (CharPtrArray2.full keys dict_size rows)) |-- (  (CharPtrArray2.full keys dict_size rows)))))"
 
 abbreviation check_dict_case_partial_solve_wit_1 :: "bool" where
@@ -2514,13 +2516,13 @@ abbreviation check_dict_case_partial_solve_wit_1 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id771::int. (\<forall> i0::int. (((((0 <= r_id771) & (r_id771 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id771 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id771 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id820::int. (\<forall> i0::int. (((((0 <= r_id820) & (r_id820 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id820 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id820 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)
   ** (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))) |-- (  \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i < (Zlength (Znth k rows ([] :: int list) :: (int list))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= k)\<rceil>\<^sub>p &&
@@ -2528,16 +2530,16 @@ abbreviation check_dict_case_partial_solve_wit_1 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id773::int. (((0 <= r_id773) & (r_id773 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id773 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id773 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id773 rows ([] :: int list) :: (int list))) - 1) (Znth r_id773 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id774::int. (\<forall> i0_id775::int. (((((0 <= r_id774) & (r_id774 < dict_size)) & (0 <= i0_id775)) & (i0_id775 < ((Zlength (Znth r_id774 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id775 (Znth r_id774 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id822::int. (((0 <= r_id822) & (r_id822 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id822 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id822 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id822 rows ([] :: int list) :: (int list))) - 1) (Znth r_id822 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id823::int. (\<forall> i0_id824::int. (((((0 <= r_id823) & (r_id823 < dict_size)) & (0 <= i0_id824)) & (i0_id824 < ((Zlength (Znth r_id823 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id824 (Znth r_id823 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_2 :: "bool" where
   "check_dict_case_partial_solve_wit_2 \<equiv>
@@ -2551,14 +2553,14 @@ abbreviation check_dict_case_partial_solve_wit_2 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id777::int. (\<forall> i0::int. (((((0 <= r_id777) & (r_id777 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id777 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id777 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id826::int. (\<forall> i0::int. (((((0 <= r_id826) & (r_id826 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id826 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id826 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) ~= 0)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i < (Zlength (Znth k rows ([] :: int list) :: (int list))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= k)\<rceil>\<^sub>p &&
@@ -2566,16 +2568,16 @@ abbreviation check_dict_case_partial_solve_wit_2 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id779::int. (((0 <= r_id779) & (r_id779 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id779 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id779 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id779 rows ([] :: int list) :: (int list))) - 1) (Znth r_id779 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id780::int. (\<forall> i0_id781::int. (((((0 <= r_id780) & (r_id780 < dict_size)) & (0 <= i0_id781)) & (i0_id781 < ((Zlength (Znth r_id780 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id781 (Znth r_id780 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id828::int. (((0 <= r_id828) & (r_id828 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id828 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id828 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id828 rows ([] :: int list) :: (int list))) - 1) (Znth r_id828 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id829::int. (\<forall> i0_id830::int. (((((0 <= r_id829) & (r_id829 < dict_size)) & (0 <= i0_id830)) & (i0_id830 < ((Zlength (Znth r_id829 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id830 (Znth r_id829 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_3 :: "bool" where
   "check_dict_case_partial_solve_wit_3 \<equiv>
@@ -2590,14 +2592,14 @@ abbreviation check_dict_case_partial_solve_wit_3 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id783::int. (\<forall> i0::int. (((((0 <= r_id783) & (r_id783 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id783 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id783 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id832::int. (\<forall> i0::int. (((((0 <= r_id832) & (r_id832 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id832 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id832 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i < (Zlength (Znth k rows ([] :: int list) :: (int list))))\<rceil>\<^sub>p &&
@@ -2606,16 +2608,16 @@ abbreviation check_dict_case_partial_solve_wit_3 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id785::int. (((0 <= r_id785) & (r_id785 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id785 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id785 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id785 rows ([] :: int list) :: (int list))) - 1) (Znth r_id785 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id786::int. (\<forall> i0_id787::int. (((((0 <= r_id786) & (r_id786 < dict_size)) & (0 <= i0_id787)) & (i0_id787 < ((Zlength (Znth r_id786 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id787 (Znth r_id786 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id834::int. (((0 <= r_id834) & (r_id834 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id834 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id834 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id834 rows ([] :: int list) :: (int list))) - 1) (Znth r_id834 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id835::int. (\<forall> i0_id836::int. (((((0 <= r_id835) & (r_id835 < dict_size)) & (0 <= i0_id836)) & (i0_id836 < ((Zlength (Znth r_id835 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id836 (Znth r_id835 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_4 :: "bool" where
   "check_dict_case_partial_solve_wit_4 \<equiv>
@@ -2631,14 +2633,14 @@ abbreviation check_dict_case_partial_solve_wit_4 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id789::int. (\<forall> i0::int. (((((0 <= r_id789) & (r_id789 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id789 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id789 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id838::int. (\<forall> i0::int. (((((0 <= r_id838) & (r_id838 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id838 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id838 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) > 90)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) > 90)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
@@ -2648,16 +2650,16 @@ abbreviation check_dict_case_partial_solve_wit_4 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id791::int. (((0 <= r_id791) & (r_id791 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id791 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id791 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id791 rows ([] :: int list) :: (int list))) - 1) (Znth r_id791 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id792::int. (\<forall> i0_id793::int. (((((0 <= r_id792) & (r_id792 < dict_size)) & (0 <= i0_id793)) & (i0_id793 < ((Zlength (Znth r_id792 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id793 (Znth r_id792 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id840::int. (((0 <= r_id840) & (r_id840 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id840 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id840 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id840 rows ([] :: int list) :: (int list))) - 1) (Znth r_id840 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id841::int. (\<forall> i0_id842::int. (((((0 <= r_id841) & (r_id841 < dict_size)) & (0 <= i0_id842)) & (i0_id842 < ((Zlength (Znth r_id841 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id842 (Znth r_id841 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_5 :: "bool" where
   "check_dict_case_partial_solve_wit_5 \<equiv>
@@ -2673,14 +2675,14 @@ abbreviation check_dict_case_partial_solve_wit_5 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id795::int. (\<forall> i0::int. (((((0 <= r_id795) & (r_id795 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id795 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id795 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id844::int. (\<forall> i0::int. (((((0 <= r_id844) & (r_id844 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id844 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id844 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 90)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 90)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
@@ -2690,16 +2692,16 @@ abbreviation check_dict_case_partial_solve_wit_5 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id797::int. (((0 <= r_id797) & (r_id797 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id797 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id797 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id797 rows ([] :: int list) :: (int list))) - 1) (Znth r_id797 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id798::int. (\<forall> i0_id799::int. (((((0 <= r_id798) & (r_id798 < dict_size)) & (0 <= i0_id799)) & (i0_id799 < ((Zlength (Znth r_id798 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id799 (Znth r_id798 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id846::int. (((0 <= r_id846) & (r_id846 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id846 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id846 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id846 rows ([] :: int list) :: (int list))) - 1) (Znth r_id846 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id847::int. (\<forall> i0_id848::int. (((((0 <= r_id847) & (r_id847 < dict_size)) & (0 <= i0_id848)) & (i0_id848 < ((Zlength (Znth r_id847 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id848 (Znth r_id847 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_6 :: "bool" where
   "check_dict_case_partial_solve_wit_6 \<equiv>
@@ -2716,14 +2718,14 @@ abbreviation check_dict_case_partial_solve_wit_6 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id801::int. (\<forall> i0::int. (((((0 <= r_id801) & (r_id801 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id801 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id801 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id850::int. (\<forall> i0::int. (((((0 <= r_id850) & (r_id850 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id850 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id850 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 97)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 97)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) > 90)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) ~= 0)\<rceil>\<^sub>p &&
@@ -2734,16 +2736,16 @@ abbreviation check_dict_case_partial_solve_wit_6 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id803::int. (((0 <= r_id803) & (r_id803 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id803 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id803 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id803 rows ([] :: int list) :: (int list))) - 1) (Znth r_id803 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id804::int. (\<forall> i0_id805::int. (((((0 <= r_id804) & (r_id804 < dict_size)) & (0 <= i0_id805)) & (i0_id805 < ((Zlength (Znth r_id804 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id805 (Znth r_id804 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id852::int. (((0 <= r_id852) & (r_id852 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id852 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id852 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id852 rows ([] :: int list) :: (int list))) - 1) (Znth r_id852 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id853::int. (\<forall> i0_id854::int. (((((0 <= r_id853) & (r_id853 < dict_size)) & (0 <= i0_id854)) & (i0_id854 < ((Zlength (Znth r_id853 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id854 (Znth r_id853 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_7 :: "bool" where
   "check_dict_case_partial_solve_wit_7 \<equiv>
@@ -2761,14 +2763,14 @@ abbreviation check_dict_case_partial_solve_wit_7 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id807::int. (\<forall> i0::int. (((((0 <= r_id807) & (r_id807 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id807 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id807 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id856::int. (\<forall> i0::int. (((((0 <= r_id856) & (r_id856 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id856 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id856 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 122)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 122)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 97)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) > 90)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
@@ -2780,16 +2782,16 @@ abbreviation check_dict_case_partial_solve_wit_7 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id809::int. (((0 <= r_id809) & (r_id809 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id809 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id809 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id809 rows ([] :: int list) :: (int list))) - 1) (Znth r_id809 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id810::int. (\<forall> i0_id811::int. (((((0 <= r_id810) & (r_id810 < dict_size)) & (0 <= i0_id811)) & (i0_id811 < ((Zlength (Znth r_id810 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id811 (Znth r_id810 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id858::int. (((0 <= r_id858) & (r_id858 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id858 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id858 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id858 rows ([] :: int list) :: (int list))) - 1) (Znth r_id858 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id859::int. (\<forall> i0_id860::int. (((((0 <= r_id859) & (r_id859 < dict_size)) & (0 <= i0_id860)) & (i0_id860 < ((Zlength (Znth r_id859 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id860 (Znth r_id859 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_8 :: "bool" where
   "check_dict_case_partial_solve_wit_8 \<equiv>
@@ -2806,14 +2808,14 @@ abbreviation check_dict_case_partial_solve_wit_8 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id813::int. (\<forall> i0::int. (((((0 <= r_id813) & (r_id813 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id813 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id813 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id862::int. (\<forall> i0::int. (((((0 <= r_id862) & (r_id862 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id862 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id862 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 122)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 122)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 90)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) ~= 0)\<rceil>\<^sub>p &&
@@ -2824,16 +2826,16 @@ abbreviation check_dict_case_partial_solve_wit_8 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id815::int. (((0 <= r_id815) & (r_id815 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id815 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id815 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id815 rows ([] :: int list) :: (int list))) - 1) (Znth r_id815 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id816::int. (\<forall> i0_id817::int. (((((0 <= r_id816) & (r_id816 < dict_size)) & (0 <= i0_id817)) & (i0_id817 < ((Zlength (Znth r_id816 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id817 (Znth r_id816 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id864::int. (((0 <= r_id864) & (r_id864 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id864 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id864 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id864 rows ([] :: int list) :: (int list))) - 1) (Znth r_id864 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id865::int. (\<forall> i0_id866::int. (((((0 <= r_id865) & (r_id865 < dict_size)) & (0 <= i0_id866)) & (i0_id866 < ((Zlength (Znth r_id865 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id866 (Znth r_id865 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_9 :: "bool" where
   "check_dict_case_partial_solve_wit_9 \<equiv>
@@ -2851,14 +2853,14 @@ abbreviation check_dict_case_partial_solve_wit_9 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id819::int. (\<forall> i0::int. (((((0 <= r_id819) & (r_id819 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id819 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id819 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id868::int. (\<forall> i0::int. (((((0 <= r_id868) & (r_id868 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id868 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id868 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 122)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 90)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
@@ -2870,16 +2872,16 @@ abbreviation check_dict_case_partial_solve_wit_9 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id821::int. (((0 <= r_id821) & (r_id821 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id821 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id821 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id821 rows ([] :: int list) :: (int list))) - 1) (Znth r_id821 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id822::int. (\<forall> i0_id823::int. (((((0 <= r_id822) & (r_id822 < dict_size)) & (0 <= i0_id823)) & (i0_id823 < ((Zlength (Znth r_id822 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id823 (Znth r_id822 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id870::int. (((0 <= r_id870) & (r_id870 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id870 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id870 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id870 rows ([] :: int list) :: (int list))) - 1) (Znth r_id870 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id871::int. (\<forall> i0_id872::int. (((((0 <= r_id871) & (r_id871 < dict_size)) & (0 <= i0_id872)) & (i0_id872 < ((Zlength (Znth r_id871 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id872 (Znth r_id871 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_10 :: "bool" where
   "check_dict_case_partial_solve_wit_10 \<equiv>
@@ -2898,14 +2900,14 @@ abbreviation check_dict_case_partial_solve_wit_10 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id825::int. (\<forall> i0::int. (((((0 <= r_id825) & (r_id825 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id825 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id825 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id874::int. (\<forall> i0::int. (((((0 <= r_id874) & (r_id874 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id874 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id874 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 122)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 97)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) > 90)\<rceil>\<^sub>p &&
@@ -2918,16 +2920,16 @@ abbreviation check_dict_case_partial_solve_wit_10 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id827::int. (((0 <= r_id827) & (r_id827 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id827 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id827 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id827 rows ([] :: int list) :: (int list))) - 1) (Znth r_id827 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id828::int. (\<forall> i0_id829::int. (((((0 <= r_id828) & (r_id828 < dict_size)) & (0 <= i0_id829)) & (i0_id829 < ((Zlength (Znth r_id828 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id829 (Znth r_id828 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id876::int. (((0 <= r_id876) & (r_id876 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id876 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id876 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id876 rows ([] :: int list) :: (int list))) - 1) (Znth r_id876 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id877::int. (\<forall> i0_id878::int. (((((0 <= r_id877) & (r_id877 < dict_size)) & (0 <= i0_id878)) & (i0_id878 < ((Zlength (Znth r_id877 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id878 (Znth r_id877 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_11 :: "bool" where
   "check_dict_case_partial_solve_wit_11 \<equiv>
@@ -2946,14 +2948,14 @@ abbreviation check_dict_case_partial_solve_wit_11 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id831::int. (\<forall> i0::int. (((((0 <= r_id831) & (r_id831 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id831 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id831 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id880::int. (\<forall> i0::int. (((((0 <= r_id880) & (r_id880 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id880 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id880 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 90)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 90)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 122)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 90)\<rceil>\<^sub>p &&
@@ -2966,16 +2968,16 @@ abbreviation check_dict_case_partial_solve_wit_11 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id833::int. (((0 <= r_id833) & (r_id833 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id833 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id833 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id833 rows ([] :: int list) :: (int list))) - 1) (Znth r_id833 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id834::int. (\<forall> i0_id835::int. (((((0 <= r_id834) & (r_id834 < dict_size)) & (0 <= i0_id835)) & (i0_id835 < ((Zlength (Znth r_id834 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id835 (Znth r_id834 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id882::int. (((0 <= r_id882) & (r_id882 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id882 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id882 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id882 rows ([] :: int list) :: (int list))) - 1) (Znth r_id882 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id883::int. (\<forall> i0_id884::int. (((((0 <= r_id883) & (r_id883 < dict_size)) & (0 <= i0_id884)) & (i0_id884 < ((Zlength (Znth r_id883 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id884 (Znth r_id883 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_12 :: "bool" where
   "check_dict_case_partial_solve_wit_12 \<equiv>
@@ -2995,14 +2997,14 @@ abbreviation check_dict_case_partial_solve_wit_12 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id837::int. (\<forall> i0::int. (((((0 <= r_id837) & (r_id837 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id837 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id837 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id886::int. (\<forall> i0::int. (((((0 <= r_id886) & (r_id886 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id886 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id886 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) > 90)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) > 90)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 122)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 97)\<rceil>\<^sub>p &&
@@ -3016,16 +3018,16 @@ abbreviation check_dict_case_partial_solve_wit_12 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id839::int. (((0 <= r_id839) & (r_id839 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id839 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id839 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id839 rows ([] :: int list) :: (int list))) - 1) (Znth r_id839 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id840::int. (\<forall> i0_id841::int. (((((0 <= r_id840) & (r_id840 < dict_size)) & (0 <= i0_id841)) & (i0_id841 < ((Zlength (Znth r_id840 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id841 (Znth r_id840 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id888::int. (((0 <= r_id888) & (r_id888 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id888 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id888 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id888 rows ([] :: int list) :: (int list))) - 1) (Znth r_id888 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id889::int. (\<forall> i0_id890::int. (((((0 <= r_id889) & (r_id889 < dict_size)) & (0 <= i0_id890)) & (i0_id890 < ((Zlength (Znth r_id889 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id890 (Znth r_id889 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 abbreviation check_dict_case_partial_solve_wit_13 :: "bool" where
   "check_dict_case_partial_solve_wit_13 \<equiv>
@@ -3046,14 +3048,14 @@ abbreviation check_dict_case_partial_solve_wit_13 :: "bool" where
       (dict_size <= 100) \<longrightarrow>
       ((Zlength rows) = dict_size) \<longrightarrow>
       (\<forall> r::int. (((0 <= r) & (r < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r rows ([] :: int list) :: (int list))) - 1) (Znth r rows ([] :: int list) :: (int list)) (0::int) :: int) = 0)))) \<longrightarrow>
-      (\<forall> r_id843::int. (\<forall> i0::int. (((((0 <= r_id843) & (r_id843 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id843 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id843 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
+      (\<forall> r_id892::int. (\<forall> i0::int. (((((0 <= r_id892) & (r_id892 < dict_size)) & (0 <= i0)) & (i0 < ((Zlength (Znth r_id892 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0 (Znth r_id892 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0)))) \<longrightarrow>
       (0 <= islower) \<longrightarrow>
       (islower <= 1) \<longrightarrow>
       (0 <= isupper) \<longrightarrow>
       (isupper <= 1) \<longrightarrow>
       ((  (CharArray.full row_ptr (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 97)\<rceil>\<^sub>p &&
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)) |-- (  \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 97)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) > 90)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) >= 65)\<rceil>\<^sub>p &&
   \<lceil>((Znth i (Znth k rows ([] :: int list) :: (int list)) 0) <= 122)\<rceil>\<^sub>p &&
@@ -3068,22 +3070,22 @@ abbreviation check_dict_case_partial_solve_wit_13 :: "bool" where
   \<lceil>(0 <= dict_size)\<rceil>\<^sub>p &&
   \<lceil>(dict_size <= 100)\<rceil>\<^sub>p &&
   \<lceil>((Zlength rows) = dict_size)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id845::int. (((0 <= r_id845) & (r_id845 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id845 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id845 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id845 rows ([] :: int list) :: (int list))) - 1) (Znth r_id845 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> r_id846::int. (\<forall> i0_id847::int. (((((0 <= r_id846) & (r_id846 < dict_size)) & (0 <= i0_id847)) & (i0_id847 < ((Zlength (Znth r_id846 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id847 (Znth r_id846 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id894::int. (((0 <= r_id894) & (r_id894 < dict_size)) \<longrightarrow> (((0 < (Zlength (Znth r_id894 rows ([] :: int list) :: (int list)))) & ((Zlength (Znth r_id894 rows ([] :: int list) :: (int list))) <= 100)) & ((Znth ((Zlength (Znth r_id894 rows ([] :: int list) :: (int list))) - 1) (Znth r_id894 rows ([] :: int list) :: (int list)) (0::int) :: int) = 0))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> r_id895::int. (\<forall> i0_id896::int. (((((0 <= r_id895) & (r_id895 < dict_size)) & (0 <= i0_id896)) & (i0_id896 < ((Zlength (Znth r_id895 rows ([] :: int list) :: (int list))) - 1))) \<longrightarrow> ((Znth i0_id896 (Znth r_id895 rows ([] :: int list) :: (int list)) (0::int) :: int) ~= 0))))\<rceil>\<^sub>p &&
   \<lceil>(0 <= islower)\<rceil>\<^sub>p &&
   \<lceil>(islower <= 1)\<rceil>\<^sub>p &&
   \<lceil>(0 <= isupper)\<rceil>\<^sub>p &&
   \<lceil>(isupper <= 1)\<rceil>\<^sub>p
-  &&  (store_char (row_ptr + (i * sizeof(CHAR))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
+  &&  (store_char (row_ptr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i (Znth k rows ([] :: int list) :: (int list)) 0))
   ** (CharArray.missing_i row_ptr i (0::int) (Zlength (Znth k rows ([] :: int list) :: (int list))) (Znth k rows ([] :: int list) :: (int list)))
   ** (CharPtrArray2.missing_i keys dict_size k row_ptr rows)
-  ** ((keys + (k * sizeof(PTR))) # PTR |-> row_ptr)))))"
+  ** ((keys + (k * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr)))) # PTR |-> row_ptr)))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["CharArray.missing_i", "Znth", "Zlength", "CharArray.full", "CharPtrArray2.missing_i", "CharPtrArray2.full"]\<close>
 
 end
 
-locale VC_Correct = QCP32BE_Rules  + CharPtrArray2D_goal_Operations  + ptr_array2_strategy_goal.ptr_array2_Strategy_Correct 
+locale VC_Correct = QCP32BE_Rules  + CharPtrArray2D_goal_Operations  + qcp_strategy_1: ptr_array2_strategy_goal.ptr_array2_Strategy_Correct 
 +
   assumes proof_of_check_dict_case_safety_wit_1: "check_dict_case_safety_wit_1"
   and proof_of_check_dict_case_safety_wit_2: "check_dict_case_safety_wit_2"

@@ -20,14 +20,10 @@ lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_g
     using suffix_empty__chocolates[of xs0] h(4) by simp
   done
 
-lemma legacy_solver_entail_wit_1_split_goal_2__retired:
-  "(\<forall> (values::(int list)) (n_pre::int).
-      ((1 <= n_pre) \<longrightarrow>
-      (n_pre <= 200000) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < n_pre)) \<longrightarrow> ((1 <= (Znth i values 0)) & ((Znth i values 0) <= 1000000000)))) \<longrightarrow>
-      (n_pre = (Zlength values)) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < n_pre)) \<longrightarrow> ((1 <= (Znth k values 0)) & ((Znth k values 0) <= 1000000000))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
   by simp
+*)
 
 lemma proof_of_solver_entail_wit_2_1_split_goal_1: "vc.solver_entail_wit_2_1_split_goal_1"
   apply (intro allI impI)
@@ -119,12 +115,18 @@ lemma proof_of_solver_return_wit_1_split_goal_1: "vc.solver_return_wit_1_split_g
 lemma proof_of_solver_entail_wit_1 [P012_1139B_chocolates_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises H for arg0 arg1
   proof -
-    note S1 = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), OF H]
-    show ?thesis using S1
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-          DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -203,3 +205,4 @@ lemma proof_of_solver_return_wit_1 [P012_1139B_chocolates_goal_vc_proofs]: "vc.s
 end
 
 end
+

@@ -7,7 +7,7 @@
  */
 #include "qsort.h"
 
-/*@ Extern Coq
+/*@ Extern
     (qsort_element_at : {A} -> (list Z -> A -> Assertion) ->
         Z -> Z -> A -> Assertion)
     (qsort_comparison : {A} -> (A -> A -> Prop) -> A -> A -> Z -> Prop)

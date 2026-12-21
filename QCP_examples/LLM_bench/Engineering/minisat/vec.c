@@ -19,7 +19,7 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 **************************************************************************************************/
 // Modified to compile with MS Visual Studio 6.0 by Alan Mishchenko
 
-/*@ Extern Coq
+/*@ Extern
       (vec_alloc_ok : Z -> Z -> Prop)
       (vec_growth_ok : Z -> Z -> Prop)
       (vec_push_result : Z -> Z -> Z -> Z -> Z -> Prop)

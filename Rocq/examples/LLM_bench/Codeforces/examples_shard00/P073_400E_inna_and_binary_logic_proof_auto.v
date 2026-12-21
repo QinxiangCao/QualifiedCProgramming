@@ -1,9 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P073_400E_inna_and_binary_logic_c_program.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P073_400E_inna_and_binary_logic_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P073_400E_inna_and_binary_logic_c_program_spec.
+Import P073_400E_inna_and_binary_logic_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_lib.
-Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P073_400E_inna_and_binary_logic_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_pull_safety_wit_1 : pull_safety_wit_1.
 Proof. Admitted.

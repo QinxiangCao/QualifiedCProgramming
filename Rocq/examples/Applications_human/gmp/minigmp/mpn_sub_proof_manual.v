@@ -212,7 +212,6 @@ Proof.
     (ap + bn * sizeof(UINT)) 0 (an - bn) ltac:(lia)).
   sep_apply (UIntArray.undef_full_split_to_undef_missing_i
     (rp + bn * sizeof(UINT)) 0 (an - bn) ltac:(lia)).
-  unfold StoreUIntAsElement.undefstoreA.
   rewrite !Z.mul_0_l, !Z.add_0_r.
   destruct (Z.eq_dec (rp + bn * sizeof(UINT))
     (ap + bn * sizeof(UINT))) as [Heq | Hneq].
@@ -239,7 +238,6 @@ Proof.
     (ap + bn * sizeof(UINT)) 0 (an - bn) ltac:(lia)).
   sep_apply (UIntArray.undef_full_split_to_undef_missing_i
     (rp + bn * sizeof(UINT)) 0 (an - bn) ltac:(lia)).
-  unfold StoreUIntAsElement.undefstoreA.
   rewrite !Z.mul_0_l, !Z.add_0_r.
   destruct (Z.eq_dec (rp + bn * sizeof(UINT))
     (ap + bn * sizeof(UINT))) as [Heq | Hneq].
@@ -262,6 +260,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpn_sub_lib.
   sep_apply (mpn_sub_lib.mpd_partition__partition ap val_a bn an ltac:(lia)).
+  change (CNotation.sizeof_front_end_type CNotation.FET_uint) with 4.
   Intros hi lo. Exists lo hi. split_pure_spatial; [cancel | dump_pre_spatial; assumption].
 Qed.
 
@@ -270,6 +269,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpn_sub_lib.
   sep_apply (mpn_sub_lib.mpd_partition__partition ap val_a bn an ltac:(lia)).
+  change (CNotation.sizeof_front_end_type CNotation.FET_uint) with 4.
   Intros hi lo. Exists lo hi. split_pure_spatial; [cancel | dump_pre_spatial; assumption].
 Qed.
 
@@ -278,6 +278,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpn_sub_lib.
   sep_apply (mpn_sub_lib.mpd_partition__partition ap val_a bn an ltac:(lia)).
+  change (CNotation.sizeof_front_end_type CNotation.FET_uint) with 4.
   Intros hi lo. Exists lo hi. split_pure_spatial; [cancel | dump_pre_spatial; assumption].
 Qed.
 

@@ -17,8 +17,8 @@ open SimpleC.EE.LLM_bench.Algorithms.non_overlapping_intervals.non_overlapping_i
  * of removals.
  */
 
-/*@ Extern Coq (interval :: *) */
-/*@ Extern Coq
+/*@ Extern (interval :: *) */
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Forall2 : {A B} -> (A -> B -> Prop) -> list A -> list B -> Prop)
       (Z::le : Z -> Z -> Prop)

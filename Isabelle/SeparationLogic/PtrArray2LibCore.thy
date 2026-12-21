@@ -9,7 +9,7 @@ already constructed pointer-store array.  We retain those as two distinct
 locale interpretations.  In particular, this theory does not assume a fixed
 pointer width and does not identify the two element types.\<close>
 
-locale PtrArray2LibCoreSig_Internal = ArrayLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
+locale PtrArray2LibCoreSig_Internal = ArrayLibSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -23,13 +23,6 @@ locale PtrArray2LibCoreSig_Internal = ArrayLibSig_Internal arch_ptr_size arch_pt
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
 
 
 
@@ -46,13 +39,13 @@ locale PtrArray2LibCoreSig = ArrayLibSig arch_ptr_size arch_ptr_align arch_addr_
 begin
 
 sublocale retained?: PtrArray2LibCoreSig_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)"
   by unfold_locales
 
 end
 
-locale PtrArray2Lib_Operations_Internal = ArrayLibSig_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv +
-  Element_Store_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+locale PtrArray2Lib_Operations_Internal = ArrayLibSig_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 +
+  Element_Cell_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -66,31 +59,24 @@ locale PtrArray2Lib_Operations_Internal = ArrayLibSig_Operations_Internal arch_p
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
-sublocale ElemArray: ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA storeA undefstoreA
+sublocale ElemArray: ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   by unfold_locales
 
-sublocale StorePtrAsElement_Internal: StorePtrAsElement_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
+sublocale StorePtrAsElement_Internal: StorePtrAsElement_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64
   by unfold_locales
 
-sublocale PtrArray: ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 StorePtrAsElement_Internal.sizeA StorePtrAsElement_Internal.storeA StorePtrAsElement_Internal.undefstoreA
+sublocale PtrArray: ArrayLib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 ptr_size_Z store_ptr undef_store_ptr
   by unfold_locales
 
 end
 
 locale PtrArray2Lib_Operations = ArrayLibSig_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes +
-  Element_Store_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+  Element_Cell_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -101,21 +87,21 @@ locale PtrArray2Lib_Operations = ArrayLibSig_Operations arch_ptr_size arch_ptr_a
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 sublocale retained?: PtrArray2Lib_Operations_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end
 
 
 
-locale PtrArray2Lib_Internal = PtrArray2LibCoreSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv +
-  ELEMENT_STORE_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv sizeA storeA undefstoreA +
-  PtrArray2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv sizeA storeA undefstoreA
+locale PtrArray2Lib_Internal = PtrArray2LibCoreSig_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 +
+  ELEMENT_CELL_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell +
+  PtrArray2Lib_Operations_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -129,26 +115,19 @@ locale PtrArray2Lib_Internal = PtrArray2LibCoreSig_Internal arch_ptr_size arch_p
     and endian_merge_int :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
     and endian_merge_int64 :: "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
       int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
-sublocale ElemArray: ArrayLib_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv sizeA storeA undefstoreA
+sublocale ElemArray: ArrayLib_Internal arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes endian_merge_short endian_merge_int endian_merge_int64 sizeA cell undef_cell
   by unfold_locales
 
 end
 
 locale PtrArray2Lib = PtrArray2LibCoreSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes +
-  ELEMENT_STORE arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA +
-  PtrArray2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA storeA undefstoreA
+  ELEMENT_CELL arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell +
+  PtrArray2Lib_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes sizeA cell undef_cell
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -159,12 +138,12 @@ locale PtrArray2Lib = PtrArray2LibCoreSig arch_ptr_size arch_ptr_align arch_addr
     and endian_n_bytes_to_Z :: "nat \<Rightarrow> int list \<Rightarrow> int"
     and endian_Z_to_n_bytes :: "int \<Rightarrow> nat \<Rightarrow> int list"
     and sizeA :: int
-    and storeA :: "addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
-    and undefstoreA :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L"
+    and cell :: "addr \<Rightarrow> 'a \<Rightarrow> 'm Model_L"
+    and undef_cell :: "addr \<Rightarrow> 'm Model_L"
 begin
 
 sublocale retained?: PtrArray2Lib_Internal
-  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" CNotation.sizeof_struct_type CNotation.sizeof_union_type CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv sizeA storeA undefstoreA
+  arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit byte_vector_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes "(CEndian_Operations.merge_n_bytes endian_n_bytes_to_Z)" "(CEndian_Operations.merge_short endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int endian_n_bytes_to_Z)" "(CEndian_Operations.merge_int64 endian_n_bytes_to_Z)" sizeA cell undef_cell
   by unfold_locales
 
 end
@@ -513,7 +492,7 @@ next
   have nat_zero: "nat n = 0" using False by simp
   show ?thesis using False
     unfolding undef_full_def PtrArray.undef_full_def store_undef_array_def
-      nat_zero store_undef_array_rec.simps derivable1_def andp_def coq_prop_def
+      nat_zero store_undef_array_rec_simps derivable1_def andp_def coq_prop_def
     by auto
 qed
 
@@ -613,7 +592,7 @@ proof (induction xs arbitrary: lo)
   case Nil
   have neq: "lo \<noteq> hi" using Nil.prems by linarith
   show ?case
-    unfolding store_array_rec.simps store_array_missing_i_rec.simps
+    unfolding store_array_rec_simps store_array_missing_i_rec_simps
       derivable1_def sepcon_def andp_def coq_prop_def
     using neq by simp
 next
@@ -624,7 +603,7 @@ next
     have tail: "store_array_rec storeA x (lo+1) hi xs |--
         store_array_missing_i_rec storeA x i lo hi (a#xs)"
       using True
-      unfolding store_array_missing_i_rec.simps derivable1_def
+      unfolding store_array_missing_i_rec_simps derivable1_def
         orp_def andp_def coq_prop_def by blast
     have mono: "storeA x lo a \<star>\<^sub>p store_array_rec storeA x (lo+1) hi xs |--
         storeA x lo a \<star>\<^sub>p
@@ -661,7 +640,7 @@ next
     have branch_folded: "storeA x lo a \<star>\<^sub>p
           store_array_missing_i_rec storeA x i (lo+1) hi xs |--
         store_array_missing_i_rec storeA x i lo hi (a#xs)"
-      using branch unfolding store_array_missing_i_rec.simps .
+      using branch unfolding store_array_missing_i_rec_simps .
     have step3: "(storeA x lo a \<star>\<^sub>p
           store_array_missing_i_rec storeA x i (lo+1) hi xs) \<star>\<^sub>p
           storeA x i (Znth (i-(lo+1)) xs d) |--
@@ -680,7 +659,7 @@ next
       show ?thesis using nonnegative unfolding index by (simp add: Znth_cons algebra_simps)
     qed
     show ?thesis
-      unfolding store_array_rec.simps nth
+      unfolding store_array_rec_simps nth
       using step1 step2 step3 step4
       by (meson derivable1_trans)
   qed
@@ -703,7 +682,7 @@ lemma store_array_missing_i_merge_to_rec:
 proof (induction xs arbitrary: lo)
   case Nil
   then show ?case
-    unfolding store_array_missing_i_rec.simps derivable1_def
+    unfolding store_array_missing_i_rec_simps derivable1_def
       sepcon_def orp_def andp_def coq_prop_def
     by simp
 next
@@ -714,7 +693,7 @@ next
     have branch: "store_array_missing_i_rec storeA x i lo hi (b#xs) |--
         store_array_rec storeA x (lo+1) hi xs"
       using True
-      unfolding store_array_missing_i_rec.simps derivable1_def
+      unfolding store_array_missing_i_rec_simps derivable1_def
         orp_def andp_def coq_prop_def by blast
     have mono: "storeA x i a \<star>\<^sub>p
           store_array_missing_i_rec storeA x i lo hi (b#xs) |--
@@ -729,7 +708,7 @@ next
     have branch: "store_array_missing_i_rec storeA x i lo hi (b#xs) |--
         storeA x lo b \<star>\<^sub>p
           store_array_missing_i_rec storeA x i (lo+1) hi xs"
-      using greater unfolding store_array_missing_i_rec.simps
+      using greater unfolding store_array_missing_i_rec_simps
         derivable1_def orp_def andp_def coq_prop_def by blast
     have step1: "storeA x i a \<star>\<^sub>p
           store_array_missing_i_rec storeA x i lo hi (b#xs) |--
@@ -774,7 +753,7 @@ next
         b # replace_Znth (i-(lo+1)) a xs"
       unfolding replace_Znth_def replace_nth_def nat_shift by simp
     show ?thesis
-      unfolding replace store_array_rec.simps
+      unfolding replace store_array_rec_simps
       using step1 step2 step3
       by (meson derivable1_trans)
   qed
@@ -815,7 +794,7 @@ qed
 lemma full_split_to_missing_i:
   assumes "0 \<le> i" "i < n"
   shows "full x n rows |-- exp (\<lambda>row_ptr :: addr.
-    (StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+    (PtrArray.at_index x i row_ptr \<star>\<^sub>p
       ElemArray.full row_ptr (Zlength (Znth i rows [])) (Znth i rows []))
       \<star>\<^sub>p missing_i x n i row_ptr rows)"
 proof (unfold derivable1_def, intro allI impI)
@@ -829,7 +808,7 @@ proof (unfold derivable1_def, intro allI impI)
   have iptrs: "0 \<le> i" "i < Zlength row_ptrs" using assms lengths by auto
   have lens: "Zlength row_ptrs = Zlength rows" using lengths by simp
   have ptr_split: "PtrArray.full x n row_ptrs |--
-      StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
         PtrArray.missing_i x i 0 n row_ptrs"
     by (rule PtrArray.full_split_to_missing_i[OF assms])
   have row_split: "row_blocks row_ptrs rows |--
@@ -838,14 +817,14 @@ proof (unfold derivable1_def, intro allI impI)
       row_blocks_missing_i i row_ptrs rows"
     by (rule row_blocks_split_to_missing_i[OF iptrs lens])
   have split: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        PtrArray.missing_i x i 0 n row_ptrs) \<star>\<^sub>p
       (ElemArray.full (Znth i row_ptrs 0) (Zlength (Znth i rows []))
         (Znth i rows []) \<star>\<^sub>p row_blocks_missing_i i row_ptrs rows)"
     using derivable1_sepcon_mono[OF ptr_split row_split]
       spatial unfolding derivable1_def by blast
   have reordered: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        ElemArray.full (Znth i row_ptrs 0) (Zlength (Znth i rows []))
         (Znth i rows [])) \<star>\<^sub>p
       (PtrArray.missing_i x i 0 n row_ptrs \<star>\<^sub>p
@@ -857,14 +836,14 @@ proof (unfold derivable1_def, intro allI impI)
     unfolding missing_i_def derivable1_def exp_def andp_def coq_prop_def
     using lengths by blast
   have final: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        ElemArray.full (Znth i row_ptrs 0) (Zlength (Znth i rows []))
         (Znth i rows [])) \<star>\<^sub>p
        missing_i x n i (Znth i row_ptrs 0) rows"
     using derivable1_sepcon_mono[OF derivable1_refl missing]
       reordered unfolding derivable1_def by blast
   show "w \<in> exp (\<lambda>row_ptr.
-      (StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+      (PtrArray.at_index x i row_ptr \<star>\<^sub>p
        ElemArray.full row_ptr (Zlength (Znth i rows [])) (Znth i rows []))
        \<star>\<^sub>p missing_i x n i row_ptr rows)"
     unfolding exp_def using final by blast
@@ -872,18 +851,18 @@ qed
 
 lemma missing_i_merge_to_full:
   assumes "0 \<le> i" "i < n"
-  shows "(StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+  shows "(PtrArray.at_index x i row_ptr \<star>\<^sub>p
       ElemArray.full row_ptr (Zlength row) row) \<star>\<^sub>p
       missing_i x n i row_ptr rows |--
     full x n (replace_Znth i row rows)"
 proof (unfold derivable1_def, intro allI impI)
   fix w
   assume source: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+      (PtrArray.at_index x i row_ptr \<star>\<^sub>p
        ElemArray.full row_ptr (Zlength row) row) \<star>\<^sub>p
       missing_i x n i row_ptr rows"
   then obtain wa wm where out: "join wa wm w"
-    and value_part: "wa \<in> StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+    and value_part: "wa \<in> PtrArray.at_index x i row_ptr \<star>\<^sub>p
         ElemArray.full row_ptr (Zlength row) row"
     and missing_member: "wm \<in> missing_i x n i row_ptr rows"
     unfolding sepcon_def by blast
@@ -894,18 +873,18 @@ proof (unfold derivable1_def, intro allI impI)
       row_blocks_missing_i i row_ptrs rows"
     unfolding missing_i_def exp_def andp_def coq_prop_def by blast
   have four: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        ElemArray.full (Znth i row_ptrs 0) (Zlength row) row) \<star>\<^sub>p
       (PtrArray.missing_i x i 0 n row_ptrs \<star>\<^sub>p
        row_blocks_missing_i i row_ptrs rows)"
     using out value_part missing_spatial row_ptr unfolding sepcon_def by blast
   have reordered: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        PtrArray.missing_i x i 0 n row_ptrs) \<star>\<^sub>p
       (ElemArray.full (Znth i row_ptrs 0) (Zlength row) row \<star>\<^sub>p
        row_blocks_missing_i i row_ptrs rows)"
     using sepcon_interchange four unfolding derivable1_def by blast
-  have ptr_merge: "StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+  have ptr_merge: "PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
       PtrArray.missing_i x i 0 n row_ptrs |--
       PtrArray.full x n (replace_Znth i (Znth i row_ptrs 0) row_ptrs)"
     by (rule PtrArray.missing_i_merge_to_full[OF assms])
@@ -936,7 +915,7 @@ qed
 lemma mixed_full_split_to_mixed_missing_i:
   assumes "0 \<le> i" "i < n"
   shows "mixed_full x n rows |-- exp (\<lambda>row_ptr :: addr.
-    (StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+    (PtrArray.at_index x i row_ptr \<star>\<^sub>p
       ElemArray.mixed_full row_ptr (Zlength (Znth i rows [])) (Znth i rows []))
       \<star>\<^sub>p mixed_missing_i x n i row_ptr rows)"
 proof (unfold derivable1_def, intro allI impI)
@@ -950,7 +929,7 @@ proof (unfold derivable1_def, intro allI impI)
   have iptrs: "0 \<le> i" "i < Zlength row_ptrs" using assms lengths by auto
   have lens: "Zlength row_ptrs = Zlength rows" using lengths by simp
   have ptr_split: "PtrArray.full x n row_ptrs |--
-      StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
         PtrArray.missing_i x i 0 n row_ptrs"
     by (rule PtrArray.full_split_to_missing_i[OF assms])
   have row_split: "mixed_row_blocks row_ptrs rows |--
@@ -959,14 +938,14 @@ proof (unfold derivable1_def, intro allI impI)
       mixed_row_blocks_missing_i i row_ptrs rows"
     by (rule mixed_row_blocks_split_to_missing_i[OF iptrs lens])
   have split: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        PtrArray.missing_i x i 0 n row_ptrs) \<star>\<^sub>p
       (ElemArray.mixed_full (Znth i row_ptrs 0) (Zlength (Znth i rows []))
         (Znth i rows []) \<star>\<^sub>p mixed_row_blocks_missing_i i row_ptrs rows)"
     using derivable1_sepcon_mono[OF ptr_split row_split]
       spatial unfolding derivable1_def by blast
   have reordered: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        ElemArray.mixed_full (Znth i row_ptrs 0) (Zlength (Znth i rows []))
         (Znth i rows [])) \<star>\<^sub>p
       (PtrArray.missing_i x i 0 n row_ptrs \<star>\<^sub>p
@@ -978,14 +957,14 @@ proof (unfold derivable1_def, intro allI impI)
     unfolding mixed_missing_i_def derivable1_def exp_def andp_def coq_prop_def
     using lengths by blast
   have final: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        ElemArray.mixed_full (Znth i row_ptrs 0) (Zlength (Znth i rows []))
         (Znth i rows [])) \<star>\<^sub>p
        mixed_missing_i x n i (Znth i row_ptrs 0) rows"
     using derivable1_sepcon_mono[OF derivable1_refl missing]
       reordered unfolding derivable1_def by blast
   show "w \<in> exp (\<lambda>row_ptr.
-      (StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+      (PtrArray.at_index x i row_ptr \<star>\<^sub>p
        ElemArray.mixed_full row_ptr (Zlength (Znth i rows [])) (Znth i rows []))
        \<star>\<^sub>p mixed_missing_i x n i row_ptr rows)"
     unfolding exp_def using final by blast
@@ -993,18 +972,18 @@ qed
 
 lemma mixed_missing_i_merge_to_mixed_full:
   assumes "0 \<le> i" "i < n"
-  shows "(StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+  shows "(PtrArray.at_index x i row_ptr \<star>\<^sub>p
       ElemArray.mixed_full row_ptr (Zlength row) row) \<star>\<^sub>p
       mixed_missing_i x n i row_ptr rows |--
     mixed_full x n (replace_Znth i row rows)"
 proof (unfold derivable1_def, intro allI impI)
   fix w
   assume source: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+      (PtrArray.at_index x i row_ptr \<star>\<^sub>p
        ElemArray.mixed_full row_ptr (Zlength row) row) \<star>\<^sub>p
       mixed_missing_i x n i row_ptr rows"
   then obtain wa wm where out: "join wa wm w"
-    and value_part: "wa \<in> StorePtrAsElement_Internal.storeA x i row_ptr \<star>\<^sub>p
+    and value_part: "wa \<in> PtrArray.at_index x i row_ptr \<star>\<^sub>p
         ElemArray.mixed_full row_ptr (Zlength row) row"
     and missing_member: "wm \<in> mixed_missing_i x n i row_ptr rows"
     unfolding sepcon_def by blast
@@ -1015,18 +994,18 @@ proof (unfold derivable1_def, intro allI impI)
       mixed_row_blocks_missing_i i row_ptrs rows"
     unfolding mixed_missing_i_def exp_def andp_def coq_prop_def by blast
   have four: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        ElemArray.mixed_full (Znth i row_ptrs 0) (Zlength row) row) \<star>\<^sub>p
       (PtrArray.missing_i x i 0 n row_ptrs \<star>\<^sub>p
        mixed_row_blocks_missing_i i row_ptrs rows)"
     using out value_part missing_spatial row_ptr unfolding sepcon_def by blast
   have reordered: "w \<in>
-      (StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+      (PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
        PtrArray.missing_i x i 0 n row_ptrs) \<star>\<^sub>p
       (ElemArray.mixed_full (Znth i row_ptrs 0) (Zlength row) row \<star>\<^sub>p
        mixed_row_blocks_missing_i i row_ptrs rows)"
     using sepcon_interchange four unfolding derivable1_def by blast
-  have ptr_merge: "StorePtrAsElement_Internal.storeA x i (Znth i row_ptrs 0) \<star>\<^sub>p
+  have ptr_merge: "PtrArray.at_index x i (Znth i row_ptrs 0) \<star>\<^sub>p
       PtrArray.missing_i x i 0 n row_ptrs |--
       PtrArray.full x n (replace_Znth i (Znth i row_ptrs 0) row_ptrs)"
     by (rule PtrArray.missing_i_merge_to_full[OF assms])

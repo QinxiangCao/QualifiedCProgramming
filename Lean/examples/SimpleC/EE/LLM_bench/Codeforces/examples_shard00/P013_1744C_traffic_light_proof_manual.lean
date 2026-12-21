@@ -5,6 +5,8 @@ import ListLib.General.Length
 set_option maxHeartbeats 2000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -41,8 +43,7 @@ theorem proof_of_solver_entail_wit_1_red : solver_entail_wit_1_red := by
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first
-      | exact (proof_of_solver_entail_wit_1_red_split_goal_1 lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7)
+    exact proof_of_solver_entail_wit_1_red_split_goal_1 lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
 
 theorem proof_of_solver_entail_wit_2_yellow_split_goal_1 : solver_entail_wit_2_yellow_split_goal_1 := by
   unfold solver_entail_wit_2_yellow_split_goal_1
@@ -57,8 +58,7 @@ theorem proof_of_solver_entail_wit_2_yellow : solver_entail_wit_2_yellow := by
   split_pure_spatial
   · cancel
   · split_pures <;> dump_pre_spatial
-    all_goals first
-      | exact (proof_of_solver_entail_wit_2_yellow_split_goal_1 lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7)
+    exact proof_of_solver_entail_wit_2_yellow_split_goal_1 lights n_pre c_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
 
 theorem proof_of_solver_entail_wit_3_red_split_goal_1 : solver_entail_wit_3_red_split_goal_1 := by
   unfold solver_entail_wit_3_red_split_goal_1

@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human Require Import sum_c_program.
+#[local] Existing Instance sum_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human Require Import sum_goal.
 From SimpleC.EE.QCP_demos_human Require Import sum_proof_auto.
 Import naive_C_Rules.

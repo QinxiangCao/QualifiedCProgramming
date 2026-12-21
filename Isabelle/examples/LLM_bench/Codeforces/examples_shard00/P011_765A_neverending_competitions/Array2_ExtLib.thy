@@ -65,11 +65,11 @@ interpretation rules?: QCP32BE_Rules by unfold_locales
 unbundle qcp_sac
 
 lemma int_undef_rec_to_mixed_rec:
-  "store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
-    store_array_rec (IntArray2.mixed_row_store m) x lo hi (replicate k (replicate (nat m) None))"
+  "indexed_undef_seg (IntArray2.undef_row_store m x) lo hi k |--
+    indexed_seg (IntArray2.mixed_row_store m x) lo hi (replicate k (replicate (nat m) None))"
 proof (induction k arbitrary: lo)
   case 0
-  show ?case by (simp add: store_undef_array_rec.simps store_array_rec.simps
+  show ?case by (simp add: indexed_undef_seg.simps indexed_seg.simps
     DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
 next
   case (Suc k)
@@ -77,24 +77,24 @@ next
       IntArray2.mixed_row_store m x lo (replicate (nat m) None)"
     unfolding IntArray2.undef_row_store_def IntArray2.mixed_row_store_def
     by (rule IntArray.undef_full_to_mixed_full)
-  have tail: "store_undef_array_rec (IntArray2.undef_row_store m) x (lo+1) hi k |--
-      store_array_rec (IntArray2.mixed_row_store m) x (lo+1) hi (replicate k (replicate (nat m) None))"
+  have tail: "indexed_undef_seg (IntArray2.undef_row_store m x) (lo+1) hi k |--
+      indexed_seg (IntArray2.mixed_row_store m x) (lo+1) hi (replicate k (replicate (nat m) None))"
     by (rule Suc.IH)
   show ?case using head tail
-    unfolding store_undef_array_rec.simps store_array_rec.simps replicate.simps
+    unfolding indexed_undef_seg.simps indexed_seg.simps replicate.simps
       DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by blast
 qed
 
 lemma int_undef_full_to_mixed_full:
   "IntArray2.undef_full x n m |-- IntArray2.mixed_full x n m (Array2Convert.undef_rows n m)"
   unfolding IntArray2.undef_full_def IntArray2.mixed_full_def Array2Convert.undef_rows_def
-    store_undef_array_def store_array_def
+    indexed_undef_full_def indexed_full_def
   by (rule int_undef_rec_to_mixed_rec)
 
 lemma int_mixed_rec_to_rec:
   fixes rows :: "int list list"
-  shows "store_array_rec (IntArray2.mixed_row_store m) x lo hi (map (map Some) rows) |--
-    store_array_rec (IntArray2.row_store m) x lo hi rows"
+  shows "indexed_seg (IntArray2.mixed_row_store m x) lo hi (map (map Some) rows) |--
+    indexed_seg (IntArray2.row_store m x) lo hi rows"
 proof (induction rows arbitrary: lo)
   case Nil show ?case by (simp add: DerivedNamesSig.derivable1_def)
 next
@@ -103,19 +103,19 @@ next
     unfolding IntArray2.mixed_row_store_def IntArray2.row_store_def
     by (rule IntArray.mixed_full_to_full)
   show ?case using head Cons.IH[of "lo+1"]
-    unfolding list.map store_array_rec.simps
+    unfolding list.map indexed_seg.simps
       DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by blast
 qed
 
 lemma int_mixed_full_to_full:
   "IntArray2.mixed_full x n m (Array2.some_rows rows) |-- IntArray2.full x n m rows"
-  unfolding IntArray2.mixed_full_def IntArray2.full_def Array2.some_rows_def store_array_def
+  unfolding IntArray2.mixed_full_def IntArray2.full_def Array2.some_rows_def indexed_full_def
   by (rule int_mixed_rec_to_rec)
 
 lemma char_mixed_rec_to_rec:
   fixes rows :: "int list list"
-  shows "store_array_rec (CharArray2.mixed_row_store m) x lo hi (map (map Some) rows) |--
-    store_array_rec (CharArray2.row_store m) x lo hi rows"
+  shows "indexed_seg (CharArray2.mixed_row_store m x) lo hi (map (map Some) rows) |--
+    indexed_seg (CharArray2.row_store m x) lo hi rows"
 proof (induction rows arbitrary: lo)
   case Nil show ?case by (simp add: DerivedNamesSig.derivable1_def)
 next
@@ -124,21 +124,21 @@ next
     unfolding CharArray2.mixed_row_store_def CharArray2.row_store_def
     by (rule CharArray.mixed_full_to_full)
   show ?case using head Cons.IH[of "lo+1"]
-    unfolding list.map store_array_rec.simps
+    unfolding list.map indexed_seg.simps
       DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by blast
 qed
 
 lemma char_mixed_full_to_full:
   "CharArray2.mixed_full x n m (Array2.some_rows rows) |-- CharArray2.full x n m rows"
-  unfolding CharArray2.mixed_full_def CharArray2.full_def Array2.some_rows_def store_array_def
+  unfolding CharArray2.mixed_full_def CharArray2.full_def Array2.some_rows_def indexed_full_def
   by (rule char_mixed_rec_to_rec)
 
 lemma char_undef_rec_to_mixed_rec:
-  "store_undef_array_rec (CharArray2.undef_row_store m) x lo hi k |--
-    store_array_rec (CharArray2.mixed_row_store m) x lo hi (replicate k (replicate (nat m) None))"
+  "indexed_undef_seg (CharArray2.undef_row_store m x) lo hi k |--
+    indexed_seg (CharArray2.mixed_row_store m x) lo hi (replicate k (replicate (nat m) None))"
 proof (induction k arbitrary: lo)
   case 0
-  show ?case by (simp add: store_undef_array_rec.simps store_array_rec.simps
+  show ?case by (simp add: indexed_undef_seg.simps indexed_seg.simps
     DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
 next
   case (Suc k)
@@ -146,18 +146,18 @@ next
       CharArray2.mixed_row_store m x lo (replicate (nat m) None)"
     unfolding CharArray2.undef_row_store_def CharArray2.mixed_row_store_def
     by (rule CharArray.undef_full_to_mixed_full)
-  have tail: "store_undef_array_rec (CharArray2.undef_row_store m) x (lo+1) hi k |--
-      store_array_rec (CharArray2.mixed_row_store m) x (lo+1) hi (replicate k (replicate (nat m) None))"
+  have tail: "indexed_undef_seg (CharArray2.undef_row_store m x) (lo+1) hi k |--
+      indexed_seg (CharArray2.mixed_row_store m x) (lo+1) hi (replicate k (replicate (nat m) None))"
     by (rule Suc.IH)
   show ?case using head tail
-    unfolding store_undef_array_rec.simps store_array_rec.simps replicate.simps
+    unfolding indexed_undef_seg.simps indexed_seg.simps replicate.simps
       DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by blast
 qed
 
 lemma char_undef_full_to_mixed_full:
   "CharArray2.undef_full x n m |-- CharArray2.mixed_full x n m (Array2Convert.undef_rows n m)"
   unfolding CharArray2.undef_full_def CharArray2.mixed_full_def Array2Convert.undef_rows_def
-    store_undef_array_def store_array_def
+    indexed_undef_full_def indexed_full_def
   by (rule char_undef_rec_to_mixed_rec)
 
 end

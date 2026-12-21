@@ -11,7 +11,7 @@
 /* QCP_INSERT_BEGIN:shard03-P010-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P010_215A_bicycle_chain_lib */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> list Z -> Prop)
       (Spec : list Z -> list Z -> Z -> Prop)
 */

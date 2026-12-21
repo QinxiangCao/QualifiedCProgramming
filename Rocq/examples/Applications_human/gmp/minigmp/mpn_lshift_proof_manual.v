@@ -707,7 +707,10 @@ Proof.
   Exists (high_limb :: l_done).
   split_pure_spatial.
   - rewrite (UIntArray.full_unfold rp n l_done high_limb).
-    unfold StoreUIntAsElement.storeA. cancel (UIntArray.seg rp 1 n l_done). cancel.
+    rewrite Z.mul_0_l, Z.add_0_r.
+    cancel (UIntArray.full up n l_up).
+    cancel (UIntArray.seg rp 1 n l_done).
+    cancel (rp # UInt |-> high_limb).
   - split_pures; dump_pre_spatial.
     + rewrite Zlength_cons. lia.
     + cbn [list_within_bound]. split; [change (0 <= high_limb < 4294967296); change (0 <= high_limb <= 4294967295) in Hhead; lia | exact PreH10].
@@ -721,13 +724,12 @@ Proof.
   assert (Hsingle : replace_Znth 0 high_limb (sublist 0 1 l_up) = high_limb :: nil).
   { destruct l_up; [rewrite Zlength_nil in PreH7; lia | reflexivity]. }
   rewrite Hsingle, (UIntArray.full_unfold up 1 nil high_limb), UIntArray.seg_empty.
-  unfold StoreUIntAsElement.storeA.
   Intros.
-  prop_apply_p (store_uint_range (up + 0 * sizeof(UINT)) high_limb).
+  prop_apply_p (store_uint_range up high_limb).
   Intros_p Hhead.
   Exists (high_limb :: l_done).
   split_pure_spatial.
-  - rewrite PreH13, (UIntArray.full_unfold up n l_done high_limb). unfold StoreUIntAsElement.storeA. cancel (UIntArray.seg up 1 n l_done). cancel.
+  - rewrite PreH13, (UIntArray.full_unfold up n l_done high_limb). cancel (UIntArray.seg up 1 n l_done). cancel.
   - split_pures; dump_pre_spatial.
     + rewrite Zlength_cons. lia.
     + cbn [list_within_bound]. split; [change (0 <= high_limb < 4294967296); change (0 <= high_limb <= 4294967295) in Hhead; lia | exact PreH10].
@@ -741,14 +743,15 @@ Proof.
   assert (Hsingle : replace_Znth 0 high_limb (sublist 0 1 l_up) = high_limb :: nil).
   { destruct l_up; [rewrite Zlength_nil in PreH9; lia | reflexivity]. }
   rewrite Hsingle, (UIntArray.full_unfold up 1 nil high_limb), UIntArray.seg_empty.
-  unfold StoreUIntAsElement.storeA.
   Intros.
-  prop_apply_p (store_uint_range (up + 0 * sizeof(UINT)) high_limb).
+  prop_apply_p (store_uint_range up high_limb).
   Intros_p Hhead.
   Exists (high_limb :: l_done).
   split_pure_spatial.
   - rewrite PreH1, PreH2, UIntArray.undef_seg_empty.
-    sep_apply_l_atomic (UIntArray.seg_single up 0 high_limb). cbn [Z.add].
+    pose proof (UIntArray.seg_single up 0 high_limb) as Hhead_seg.
+    rewrite Z.mul_0_l, Z.add_0_r in Hhead_seg.
+    sep_apply_l_atomic Hhead_seg. cbn [Z.add].
     sep_apply (UIntArray.seg_merge_to_seg up 0 1 n (high_limb :: nil) l_done ltac:(lia)).
     cbn [app]. cancel.
   - split_pures; dump_pre_spatial.

@@ -1,12 +1,16 @@
 From SimpleC.Verification Require Import StrategyPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import pointf_array_strategy_goal.
+From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import pointf_array_c_program.
+#[local] Existing Instance pointf_array_c_program.ProgramCEnv | 0.
+Import ListNotations.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_lib.
 Local Open Scope sac.
 Local Open Scope string.
+Local Open Scope list_scope.
 
 Ltac normalize_pointf_size :=
-  repeat rewrite sizeof_PointF.
+  rewrite ?sizeof_struct_PointF_421, ?sizeof_PointF.
 
 Lemma pointf_array_strategy20_correctness : pointf_array_strategy20.
 Proof.
@@ -164,35 +168,28 @@ Proof.
     + cancel (PointFArray.undef_seg p 1 n).
       apply_sepcon_adjoint.
       cancel.
-      unfold StorePointFAsElement.undefstoreA, undef_pointf.
-      simpl.
+      unfold PointFArray.undef_at, PointFArray.index_addr.
+      rewrite sizeof_PointF.
+      replace (p + 0 * 8) with p by lia.
+      replace (p + 0) with p by lia.
       rewrite sepcon_emp_equiv.
-      cancel.
+      apply undef_pointf_unfold.
 Qed.
 
 Lemma pointf_array_strategy15_correctness : pointf_array_strategy15.
 Proof.
   pre_process_default; normalize_pointf_size.
   cbn [poly_store poly_undef_store].
-  sep_apply_l_atomic (PointFArray.undef_seg_split_to_undef_missing_i p x x y).
-  - dump_pre_spatial.
-    lia.
-  - sep_apply_l_atomic (PointFArray.undef_missing_i_to_undef_seg_head p x y).
-    + dump_pre_spatial.
-      lia.
-    + unfold StorePointFAsElement.undefstoreA, undef_pointf.
-      change StorePointFAsElement.sizeA with
-        (sizeof_front_end_type (FET_alias "PointF")).
-      cancel.
-      apply_sepcon_adjoint.
-      cancel.
-      cancel.
-      replace (p + x * 8)
-        with (p + x * sizeof_front_end_type (FET_alias "PointF"))
-        by (rewrite sizeof_PointF; lia).
-      change (sizeof ("PointF")) with (sizeof_alias_type "PointF").
-      rewrite sepcon_emp_equiv.
-      cancel.
+  pose proof (PointFArray.undef_seg_unfold p x y ltac:(lia)) as Hhead.
+  change (PointFArray.undef_seg p x y --||--
+    undef_pointf (p + x * sizeof_front_end_type (FET_alias "PointF")) **
+    PointFArray.undef_seg p (x + 1) y) in Hhead.
+  rewrite sizeof_PointF in Hhead.
+  rewrite Hhead.
+  cancel (PointFArray.undef_seg p (x + 1) y).
+  apply_sepcon_adjoint.
+  elim_emp.
+  apply undef_pointf_unfold.
 Qed.
 
 Lemma pointf_array_strategy29_correctness : pointf_array_strategy29.
@@ -212,7 +209,12 @@ Lemma pointf_array_strategy35_correctness : pointf_array_strategy35.
 Proof.
   pre_process_default; normalize_pointf_size.
   unfold store_pointf.
-  simpl.
+  change (pointf_x {| pointf_x := vx; pointf_y := vy |}) with vx.
+  change (pointf_y {| pointf_x := vx; pointf_y := vy |}) with vy.
+  replace (&(p # "PointF" ->ₛ "x")) with
+    (&(p # struct "PointF" ->ₛ "x")) by reflexivity.
+  replace (&(p # "PointF" ->ₛ "y")) with
+    (&(p # struct "PointF" ->ₛ "y")) by reflexivity.
   cancel.
 Qed.
 
@@ -221,7 +223,11 @@ Proof.
   pre_process_default; normalize_pointf_size.
   cbn [poly_store poly_undef_store].
   unfold store_pointf, pointf_get_x, pointf_get_y.
-  cancel ((&((p) # "PointF" ->ₛ "y") # Float |-> pointf_y a)).
+  replace (&(p # "PointF" ->ₛ "x")) with
+    (&(p # struct "PointF" ->ₛ "x")) by reflexivity.
+  replace (&(p # "PointF" ->ₛ "y")) with
+    (&(p # struct "PointF" ->ₛ "y")) by reflexivity.
+  cancel ((&((p) # struct "PointF" ->ₛ "y") # Float |-> pointf_y a)).
   Intros_r vx0.
   apply_sepcon_adjoint.
   Intros_p Hx.
@@ -234,7 +240,11 @@ Proof.
   pre_process_default; normalize_pointf_size.
   cbn [poly_store poly_undef_store].
   unfold store_pointf, pointf_get_x, pointf_get_y.
-  cancel ((&((p) # "PointF" ->ₛ "x") # Float |-> pointf_x a)).
+  replace (&(p # "PointF" ->ₛ "x")) with
+    (&(p # struct "PointF" ->ₛ "x")) by reflexivity.
+  replace (&(p # "PointF" ->ₛ "y")) with
+    (&(p # struct "PointF" ->ₛ "y")) by reflexivity.
+  cancel ((&((p) # struct "PointF" ->ₛ "x") # Float |-> pointf_x a)).
   Intros_r vy0.
   apply_sepcon_adjoint.
   Intros_p Hy.
@@ -293,47 +303,45 @@ Qed.
 Lemma pointf_array_strategy14_correctness : pointf_array_strategy14.
 Proof.
   pre_process_default; normalize_pointf_size.
-  sep_apply_l_atomic (PointFArray.undef_full_split_to_undef_missing_i p 0 n).
-  - dump_pre_spatial.
-    lia.
-  - sep_apply_l_atomic (PointFArray.undef_missing_i_to_undef_seg_head p 0 n).
-    + dump_pre_spatial.
-      lia.
-    + unfold StorePointFAsElement.undefstoreA, undef_pointf.
-      simpl.
-      unfold StorePointFAsElement.sizeA.
-      cancel.
-      apply derivable1_wand_sepcon_adjoint.
-      cancel.
-      rewrite sepcon_emp_equiv.
-      reflexivity.
+  cbn [poly_store poly_undef_store].
+  pose proof (PointFArray.undef_full_unfold p (n - 1) nil ltac:(lia)) as Hhead.
+  replace (n - 1 + 1) with n in Hhead by lia.
+  change (PointFArray.undef_full p n --||--
+    undef_pointf p ** PointFArray.undef_seg p 1 n) in Hhead.
+  rewrite Hhead.
+  replace (p + 0 * 8) with p by lia.
+  sep_apply_l_atomic (undef_pointf_unfold_y_first p).
+  replace (&(p # "PointF" ->ₛ "x")) with
+    (&(p # struct "PointF" ->ₛ "x")) by reflexivity.
+  replace (&(p # "PointF" ->ₛ "y")) with
+    (&(p # struct "PointF" ->ₛ "y")) by reflexivity.
+  cancel (&(p # struct "PointF" ->ₛ "y") # Float |->_).
+  cancel (PointFArray.undef_seg p 1 n).
+  apply_sepcon_adjoint.
+  elim_emp.
+  cancel.
 Qed.
 
 Lemma pointf_array_strategy16_correctness : pointf_array_strategy16.
 Proof.
   pre_process_default; normalize_pointf_size.
-  sep_apply_l_atomic (PointFArray.undef_seg_split_to_undef_missing_i p x x y).
-  - dump_pre_spatial.
-    lia.
-  - sep_apply_l_atomic (PointFArray.undef_missing_i_to_undef_seg_head p x y).
-    + dump_pre_spatial.
-      lia.
-    + unfold StorePointFAsElement.undefstoreA, undef_pointf.
-      simpl.
-      unfold StorePointFAsElement.sizeA.
-      rewrite sizeof_PointF.
-      replace (p + x * 8)
-        with (p + x * sizeof_front_end_type (FET_alias "PointF"))
-        by (rewrite sizeof_PointF; lia).
-      change (sizeof ("PointF")) with (sizeof_alias_type "PointF").
-      cancel.
-      apply derivable1_wand_sepcon_adjoint.
-      cancel.
-      apply derivable1_wand_sepcon_adjoint.
-      cancel.
-      cancel.
-      all: try (apply derivable1_wand_sepcon_adjoint; cancel;
-                rewrite sepcon_emp_equiv; reflexivity).
+  cbn [poly_store poly_undef_store].
+  pose proof (PointFArray.undef_seg_unfold p x y ltac:(lia)) as Hhead.
+  change (PointFArray.undef_seg p x y --||--
+    undef_pointf (p + x * sizeof_front_end_type (FET_alias "PointF")) **
+    PointFArray.undef_seg p (x + 1) y) in Hhead.
+  rewrite sizeof_PointF in Hhead.
+  rewrite Hhead.
+  sep_apply_l_atomic (undef_pointf_unfold_y_first (p + x * 8)).
+  replace (&(((Z.add p (Z.mul x 8))) # "PointF" ->ₛ "x")) with
+    (&(((Z.add p (Z.mul x 8))) # struct "PointF" ->ₛ "x")) by reflexivity.
+  replace (&(((Z.add p (Z.mul x 8))) # "PointF" ->ₛ "y")) with
+    (&(((Z.add p (Z.mul x 8))) # struct "PointF" ->ₛ "y")) by reflexivity.
+  cancel (&(((Z.add p (Z.mul x 8))) # struct "PointF" ->ₛ "y") # Float |->_).
+  cancel (PointFArray.undef_seg p (x + 1) y).
+  apply_sepcon_adjoint.
+  elim_emp.
+  cancel.
 Qed.
 
 Lemma pointf_array_strategy21_correctness : pointf_array_strategy21.
@@ -343,9 +351,13 @@ Proof.
   sep_apply_l_atomic (pointf_full_split_to_missing_i p i n l inhabitant).
   - dump_pre_spatial.
     lia.
-  - unfold StorePointFAsElement.storeA, store_pointf, pointf_get_x, pointf_get_y.
+  - unfold store_pointf, pointf_get_x, pointf_get_y.
     cancel (PointFArray.missing_i p i 0 n l).
-    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) # Float |-> pointf_y (Znth i l inhabitant))).
+    replace (&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) with
+      (&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "x")) by reflexivity.
+    replace (&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) with
+      (&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "y")) by reflexivity.
+    cancel (((&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "y")) # Float |-> pointf_y (Znth i l inhabitant))).
     Intros_r vx0.
     apply_sepcon_adjoint.
     Intros_p Hvx.
@@ -360,9 +372,13 @@ Proof.
   sep_apply_l_atomic (pointf_full_split_to_missing_i p i n l inhabitant).
   - dump_pre_spatial.
     lia.
-  - unfold StorePointFAsElement.storeA, store_pointf, pointf_get_x, pointf_get_y.
+  - unfold store_pointf, pointf_get_x, pointf_get_y.
     cancel (PointFArray.missing_i p i 0 n l).
-    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) # Float |-> pointf_x (Znth i l inhabitant))).
+    replace (&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) with
+      (&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "x")) by reflexivity.
+    replace (&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) with
+      (&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "y")) by reflexivity.
+    cancel (((&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "x")) # Float |-> pointf_x (Znth i l inhabitant))).
     Intros_r vy0.
     apply_sepcon_adjoint.
     Intros_p Hvy.
@@ -377,9 +393,13 @@ Proof.
   sep_apply_l_atomic (pointf_seg_split_to_missing_i p x i y l inhabitant).
   - dump_pre_spatial.
     lia.
-  - unfold StorePointFAsElement.storeA, store_pointf, pointf_get_x, pointf_get_y.
+  - unfold store_pointf, pointf_get_x, pointf_get_y.
     cancel (PointFArray.missing_i p i x y l).
-    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) # Float |-> pointf_y (Znth (i - x) l inhabitant))).
+    replace (&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) with
+      (&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "x")) by reflexivity.
+    replace (&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) with
+      (&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "y")) by reflexivity.
+    cancel (((&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "y")) # Float |-> pointf_y (Znth (i - x) l inhabitant))).
     Intros_r vx0.
     apply_sepcon_adjoint.
     Intros_p Hvx.
@@ -394,9 +414,13 @@ Proof.
   sep_apply_l_atomic (pointf_seg_split_to_missing_i p x i y l inhabitant).
   - dump_pre_spatial.
     lia.
-  - unfold StorePointFAsElement.storeA, store_pointf, pointf_get_x, pointf_get_y.
+  - unfold store_pointf, pointf_get_x, pointf_get_y.
     cancel (PointFArray.missing_i p i x y l).
-    cancel (((&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) # Float |-> pointf_x (Znth (i - x) l inhabitant))).
+    replace (&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "x")) with
+      (&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "x")) by reflexivity.
+    replace (&(((Z.add p (Z.mul i 8))) # "PointF" ->ₛ "y")) with
+      (&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "y")) by reflexivity.
+    cancel (((&(((Z.add p (Z.mul i 8))) # struct "PointF" ->ₛ "x")) # Float |-> pointf_x (Znth (i - x) l inhabitant))).
     Intros_r vy0.
     apply_sepcon_adjoint.
     Intros_p Hvy.

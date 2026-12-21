@@ -4,13 +4,15 @@ begin
 
 named_theorems swap_goal_vc_proofs "Primary VC proofs"
 
-locale swap_goal_Operations = QCP32BE_Operations 
+locale swap_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation swap_return_wit_1_eq :: "bool" where
   "swap_return_wit_1_eq \<equiv>

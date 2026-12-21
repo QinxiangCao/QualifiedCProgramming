@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P029_817A_treasure_hunt_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open SimpleC.SL.CommonAssertion SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.SeparationLogic
 open P029_817A_treasure_hunt_goal P029_817A_treasure_hunt_lib

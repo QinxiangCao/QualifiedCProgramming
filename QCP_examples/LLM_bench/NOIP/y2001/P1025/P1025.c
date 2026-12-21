@@ -1,6 +1,6 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.NOIP.y2001.P1025.p1025_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.NOIP.y2001.P1025.p1025_lib */
-/*@ Extern Coq
+/*@ Extern
       (PartitionCount : Z -> Z -> Z -> Prop)
  */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.NOIP.y2001.P1025.p1025_lib */

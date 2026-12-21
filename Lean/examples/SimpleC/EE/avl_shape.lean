@@ -1,4 +1,5 @@
 import SimpleC.SL.SeparationLogic
+import SimpleC.SL.CNotation
 
 namespace SimpleC.EE
 
@@ -10,6 +11,8 @@ open SimpleC.SL.SeparationLogic
 open scoped SimpleC.SL.SAC
 
 local instance avl_shapeSacContext : SacContext := ⟨naive_C_Rules⟩
+
+variable [CEnv]
 
 abbrev key := Int
 abbrev value := Int
@@ -23,11 +26,11 @@ def store_tree (p : addr) : tree -> Assertion
   | .make_tree l r =>
       EX pl : addr, EX pr : addr, EX k : Int, EX v : Int, EX h : Int,
         “ p ≠ NULL ” &&
-        ((&((p # "tree") ->ₛ "key")) # INT |-> (k)) **
-        ((&((p # "tree") ->ₛ "value")) # INT |-> (v)) **
-        ((&((p # "tree") ->ₛ "height")) # UCHAR |-> (h)) **
-        ((&((p # "tree") ->ₛ "lchild")) # PTR |-> (pl)) **
-        ((&((p # "tree") ->ₛ "rchild")) # PTR |-> (pr)) **
+        ((&((p # struct "tree") ->ₛ "key")) # INT |-> (k)) **
+        ((&((p # struct "tree") ->ₛ "value")) # INT |-> (v)) **
+        ((&((p # struct "tree") ->ₛ "height")) # UCHAR |-> (h)) **
+        ((&((p # struct "tree") ->ₛ "lchild")) # PTR |-> (pl)) **
+        ((&((p # struct "tree") ->ₛ "rchild")) # PTR |-> (pr)) **
         store_tree pl l ** store_tree pr r
 
 def store_tree_shape (p : addr) : Assertion :=
@@ -38,10 +41,10 @@ def store_non_empty_tree (p : addr) : Assertion :=
 
 def single_tree_node (p : addr) (k : key) (v : value) (h : Int)
     (l r : addr) : Assertion :=
-  ((&((p # "tree") ->ₛ "key")) # INT |-> (k)) **
-  ((&((p # "tree") ->ₛ "value")) # INT |-> (v)) **
-  ((&((p # "tree") ->ₛ "height")) # UCHAR |-> (h)) **
-  ((&((p # "tree") ->ₛ "lchild")) # PTR |-> (l)) **
-  ((&((p # "tree") ->ₛ "rchild")) # PTR |-> (r))
+  ((&((p # struct "tree") ->ₛ "key")) # INT |-> (k)) **
+  ((&((p # struct "tree") ->ₛ "value")) # INT |-> (v)) **
+  ((&((p # struct "tree") ->ₛ "height")) # UCHAR |-> (h)) **
+  ((&((p # struct "tree") ->ₛ "lchild")) # PTR |-> (l)) **
+  ((&((p # struct "tree") ->ₛ "rchild")) # PTR |-> (r))
 
 end SimpleC.EE

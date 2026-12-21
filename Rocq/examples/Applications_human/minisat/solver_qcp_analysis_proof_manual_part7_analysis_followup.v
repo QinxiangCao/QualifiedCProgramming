@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -564,13 +565,15 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_63_learnt : solver_analyze_safety_wit_63_learnt.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_analyze_safety_wit_48_learnt : solver_analyze_safety_wit_48_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures.
  - dump_pre_spatial. msat_analyze_bound_scan_index_by_nodup anz_n Ccur j Hinv clause_words2.
  - dump_pre_spatial. lia.
 Qed.
+*)
 
 
 Lemma proof_of_solver_analyze_which_implies_wit_4 : solver_analyze_which_implies_wit_4.

@@ -2,6 +2,7 @@
 #define UNION_FIND_DEF_H
 
 #include "verification_stdlib.h"
+/*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_lib */
 
 /*
  * Public Union-Find interface, designed as an encapsulated ADT.
@@ -18,7 +19,7 @@
 
 struct union_find;
 
-/*@ Extern Coq
+/*@ Extern
       (uf_initial : Z -> (Z -> Z) -> Prop)
       (uf_merge : Z -> (Z -> Z) -> Z -> Z -> (Z -> Z) -> Prop)
       (uf_same_class : (Z -> Z) -> Z -> Z -> Prop)

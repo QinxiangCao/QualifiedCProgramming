@@ -6,13 +6,15 @@ namespace SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_goal_check
 open SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto
 open SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_goal.VC_Correct (programVariables := programVariables) where
   proof_of_initCounts_safety_wit_1 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto.proof_of_initCounts_safety_wit_1
   proof_of_initCounts_safety_wit_2 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto.proof_of_initCounts_safety_wit_2
   proof_of_initCounts_safety_wit_3 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto.proof_of_initCounts_safety_wit_3
   proof_of_initCounts_safety_wit_4 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto.proof_of_initCounts_safety_wit_4
   proof_of_initCounts_safety_wit_5 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto.proof_of_initCounts_safety_wit_5
-  proof_of_initCounts_return_wit_1 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_manual.proof_of_initCounts_return_wit_1
+  proof_of_initCounts_return_wit_1 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto.proof_of_initCounts_return_wit_1
   proof_of_initCounts_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto.proof_of_initCounts_partial_solve_wit_1
   proof_of_initCounts_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto.proof_of_initCounts_partial_solve_wit_2
   proof_of_copyCounts_safety_wit_1 := SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_auto.proof_of_copyCounts_safety_wit_1

@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.catalan_numbers Require Import catalan_numbers_goal.
+From SimpleC.EE.LLM_bench.Algorithms.catalan_numbers Require Import catalan_numbers_c_program.
+#[local] Existing Instance catalan_numbers_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.catalan_numbers Require Import catalan_numbers_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_lib.

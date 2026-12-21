@@ -23,7 +23,8 @@ noncomputable def store_graph (n : Int) (model : List (List Int) → Prop)
     (p : Int) (rows : List (List Int)) : Assertion :=
   “ model rows ” && naive_C_Rules.IntPtrArray2.full p n rows
 
-noncomputable def row_rep (n : Int) (model : List (List Int) → Prop)
+noncomputable def row_rep [CEnv]
+    (n : Int) (model : List (List Int) → Prop)
     (p i row : Int) (rows : List (List Int)) : Assertion :=
   “ model rows ” &&
   ((p + i * sizeof(PTR)) # PTR |-> row) **

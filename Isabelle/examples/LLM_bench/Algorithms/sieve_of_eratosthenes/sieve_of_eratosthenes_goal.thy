@@ -4,7 +4,7 @@ begin
 
 named_theorems sieve_of_eratosthenes_goal_vc_proofs "Primary VC proofs"
 
-locale sieve_of_eratosthenes_goal_Operations = QCP32BE_Operations 
+locale sieve_of_eratosthenes_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,15 +12,17 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation solve_safety_wit_1 :: "bool" where
   "solve_safety_wit_1 \<equiv>
     (\<forall> (initial::(int list)) (n::int) (f::int).
       ((2 <= n) \<longrightarrow>
       (n <= 1000000000) \<longrightarrow>
       ((Zlength initial) = n) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''f'') # PTR |-> f)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
   ** (IntArray.seg f (1::int) (n + 1) initial)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -33,9 +35,9 @@ abbreviation solve_safety_wit_2 :: "bool" where
       (1 <= i) \<longrightarrow>
       (i <= (n + 1)) \<longrightarrow>
       (SieveInitPrefix n i current) \<longrightarrow>
-      ((  (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.seg f (1::int) (n + 1) current)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -49,9 +51,9 @@ abbreviation solve_safety_wit_3 :: "bool" where
       (i <= (n + 1)) \<longrightarrow>
       (SieveInitPrefix n i current) \<longrightarrow>
       ((  (IntArray.seg f (1::int) (n + 1) (replace_Znth (i - 1) (1::int) current :: (int list)))
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_4 :: "bool" where
@@ -64,9 +66,9 @@ abbreviation solve_safety_wit_4 :: "bool" where
       (i <= (n + 1)) \<longrightarrow>
       (SieveInitPrefix n i current) \<longrightarrow>
       ((  (IntArray.seg f (1::int) (n + 1) (replace_Znth (i - 1) (1::int) current :: (int list)))
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_5 :: "bool" where
@@ -78,8 +80,8 @@ abbreviation solve_safety_wit_5 :: "bool" where
       (1 <= i) \<longrightarrow>
       (i <= (n + 1)) \<longrightarrow>
       (SieveInitPrefix n i current) \<longrightarrow>
-      ((  (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.seg f (1::int) (n + 1) current)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -92,8 +94,8 @@ abbreviation solve_safety_wit_6 :: "bool" where
       (1 <= i) \<longrightarrow>
       (i <= (n + 1)) \<longrightarrow>
       (SieveInitPrefix n i current) \<longrightarrow>
-      ((  (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.seg f (1::int) (n + 1) current)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -107,8 +109,8 @@ abbreviation solve_safety_wit_7 :: "bool" where
       (i <= (n + 1)) \<longrightarrow>
       (SieveInitPrefix n i current) \<longrightarrow>
       ((  (IntArray.seg f (1::int) (n + 1) (replace_Znth ((1::int) - 1) (0::int) current :: (int list)))
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_8 :: "bool" where
@@ -121,8 +123,8 @@ abbreviation solve_safety_wit_8 :: "bool" where
       (i <= (n + 1)) \<longrightarrow>
       (SieveInitPrefix n i current) \<longrightarrow>
       ((  (IntArray.seg f (1::int) (n + 1) (replace_Znth ((1::int) - 1) (0::int) current :: (int list)))
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_9 :: "bool" where
@@ -134,10 +136,10 @@ abbreviation solve_safety_wit_9 :: "bool" where
       (1 <= i) \<longrightarrow>
       (i <= (n + 1)) \<longrightarrow>
       (SieveInitPrefix n i current) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
   ** (IntArray.seg f (1::int) (n + 1) (replace_Znth ((2::int) - 1) (1::int) (replace_Znth ((1::int) - 1) (0::int) current :: (int list)) :: (int list)))
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_10 :: "bool" where
@@ -150,9 +152,9 @@ abbreviation solve_safety_wit_10 :: "bool" where
       (i <= (n + 1)) \<longrightarrow>
       (SieveStage n i current) \<longrightarrow>
       ((  (IntArray.seg f (1::int) (n + 1) current)
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_11 :: "bool" where
@@ -165,11 +167,11 @@ abbreviation solve_safety_wit_11 :: "bool" where
       (2 <= i) \<longrightarrow>
       (i <= (n + 1)) \<longrightarrow>
       (SieveStage n i current) \<longrightarrow>
-      ((  (&(''j'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''j'') # INT |->_)
   ** (IntArray.seg f (1::int) (n + 1) current)
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>((i * 2) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>((i * 2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i * 2))\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_12 :: "bool" where
@@ -182,11 +184,11 @@ abbreviation solve_safety_wit_12 :: "bool" where
       (2 <= i) \<longrightarrow>
       (i <= (n + 1)) \<longrightarrow>
       (SieveStage n i current) \<longrightarrow>
-      ((  (&(''j'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''j'') # INT |->_)
   ** (IntArray.seg f (1::int) (n + 1) current)
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_13 :: "bool" where
@@ -200,10 +202,10 @@ abbreviation solve_safety_wit_13 :: "bool" where
       ((2 * i) <= j) \<longrightarrow>
       (j <= (n + i)) \<longrightarrow>
       (SieveMarkState n i j current) \<longrightarrow>
-      ((  (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.seg f (1::int) (n + 1) current)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -219,10 +221,10 @@ abbreviation solve_safety_wit_14 :: "bool" where
       (j <= (n + i)) \<longrightarrow>
       (SieveMarkState n i j current) \<longrightarrow>
       ((  (IntArray.seg f (1::int) (n + 1) (replace_Znth (j - 1) (0::int) current :: (int list)))
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)) |-- (  \<lceil>((j + i) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)) |-- (  \<lceil>((j + i) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + i))\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_15 :: "bool" where
@@ -236,9 +238,9 @@ abbreviation solve_safety_wit_15 :: "bool" where
       ((2 * i) <= j) \<longrightarrow>
       (j <= (n + i)) \<longrightarrow>
       (SieveMarkState n i j current) \<longrightarrow>
-      ((  (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.seg f (1::int) (n + 1) current)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -253,9 +255,9 @@ abbreviation solve_safety_wit_16 :: "bool" where
       ((2 * i) <= j) \<longrightarrow>
       (j <= (n + i)) \<longrightarrow>
       (SieveMarkState n i j current) \<longrightarrow>
-      ((  (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.seg f (1::int) (n + 1) current)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -270,9 +272,9 @@ abbreviation solve_safety_wit_17 :: "bool" where
       (i <= (n + 1)) \<longrightarrow>
       (SieveStage n i current) \<longrightarrow>
       ((  (IntArray.seg f (1::int) (n + 1) current)
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation solve_safety_wit_18 :: "bool" where
@@ -286,9 +288,9 @@ abbreviation solve_safety_wit_18 :: "bool" where
       (i <= (n + 1)) \<longrightarrow>
       (SieveStage n i current) \<longrightarrow>
       ((  (IntArray.seg f (1::int) (n + 1) current)
-  ** (&(''f'') # PTR |-> f)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''f'') # PTR |-> f)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation solve_entail_wit_1 :: "bool" where
@@ -627,7 +629,7 @@ abbreviation solve_partial_solve_wit_1 :: "bool" where
   \<lceil>(1 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= (n + 1))\<rceil>\<^sub>p &&
   \<lceil>(SieveInitPrefix n i current)\<rceil>\<^sub>p
-  &&  ((f + (i * sizeof(INT))) # INT |->_)
+  &&  ((f + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i f i (1::int) (n + 1) current)))))"
 
 abbreviation solve_partial_solve_wit_2 :: "bool" where
@@ -645,7 +647,7 @@ abbreviation solve_partial_solve_wit_2 :: "bool" where
   \<lceil>(1 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= (n + 1))\<rceil>\<^sub>p &&
   \<lceil>(SieveInitPrefix n i current)\<rceil>\<^sub>p
-  &&  ((f + (1 * sizeof(INT))) # INT |->_)
+  &&  ((f + (1 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i f (1::int) (1::int) (n + 1) current)))))"
 
 abbreviation solve_partial_solve_wit_3 :: "bool" where
@@ -663,7 +665,7 @@ abbreviation solve_partial_solve_wit_3 :: "bool" where
   \<lceil>(1 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= (n + 1))\<rceil>\<^sub>p &&
   \<lceil>(SieveInitPrefix n i current)\<rceil>\<^sub>p
-  &&  ((f + (2 * sizeof(INT))) # INT |->_)
+  &&  ((f + (2 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i f (2::int) (1::int) (n + 1) (replace_Znth ((1::int) - 1) (0::int) current :: (int list)))))))"
 
 abbreviation solve_partial_solve_wit_4 :: "bool" where
@@ -681,7 +683,7 @@ abbreviation solve_partial_solve_wit_4 :: "bool" where
   \<lceil>(2 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= (n + 1))\<rceil>\<^sub>p &&
   \<lceil>(SieveStage n i current)\<rceil>\<^sub>p
-  &&  ((f + (i * sizeof(INT))) # INT |-> (Znth (i - 1) current 0))
+  &&  ((f + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (i - 1) current 0))
   ** (IntArray.missing_i f i (1::int) (n + 1) current)))))"
 
 abbreviation solve_partial_solve_wit_5 :: "bool" where
@@ -703,7 +705,7 @@ abbreviation solve_partial_solve_wit_5 :: "bool" where
   \<lceil>((2 * i) <= j)\<rceil>\<^sub>p &&
   \<lceil>(j <= (n + i))\<rceil>\<^sub>p &&
   \<lceil>(SieveMarkState n i j current)\<rceil>\<^sub>p
-  &&  ((f + (j * sizeof(INT))) # INT |->_)
+  &&  ((f + (j * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i f j (1::int) (n + 1) current)))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["IntArray.missing_i", "PrimeIndicatorList", "SieveMarkState", "SieveStage", "replace_Znth", "SieveInitPrefix", "IntArray.seg", "Zlength"]\<close>

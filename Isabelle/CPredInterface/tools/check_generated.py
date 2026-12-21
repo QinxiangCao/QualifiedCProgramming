@@ -11,7 +11,7 @@ import tempfile
 import uuid
 import sys
 from proof_manifest import tokens, declarations, check_edit
-from package_paths import same_content_path
+from package_paths import same_content_path, validate_header_owner_dependencies, HEADER_OWNERSHIP_RECEIPT
 from package_replay import materialize, verify_inputs
 
 ISA = Path(__file__).resolve().parents[2]
@@ -22,11 +22,6 @@ def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def imported_source_contracts():
     return [{
-        'declaration': 'CNotation.fixed_source_contract',
-        'scope': 'imported-source-contract',
-        'condition': 'The fixed address operations satisfy the source CNotation contract, including its six source proof gaps.',
-        'excluded': ['addr_of_arrow_field_inv'],
-    }] + [{
         'declaration': 'SimpleCSeparationLogic.' + module + str(bits) + '.literal_pool_contract',
         'scope': 'imported-source-contract',
         'condition': 'This source module owns an independent literal pool satisfying the five StringLibSig laws; no concrete nonempty string pool is established.',
@@ -78,13 +73,15 @@ def inspect(directory):
     if [r for r in rows if r[0] == 'model'] != [['model', 'FunAssertion.SL.model']]:
         raise ValueError('missing or mismatched function assertion model')
     entries = [(r[1], r[2]) for r in rows if r[0] == 'goal']
+    if any(r[0] in ('header_definition', 'header_import') for r in rows) or (directory / HEADER_OWNERSHIP_RECEIPT).is_file():
+        validate_header_owner_dependencies(directory)
     if len({n for n, _ in entries}) != len(entries): raise ValueError('duplicate goal identities')
     files = dict(line.split('\t') for line in (directory / 'ISABELLE_FILES.tsv').read_text(encoding='utf-8').splitlines())
     for relative, expected in files.items():
         path = (directory / relative).resolve()
         if not path.is_relative_to(directory) or not path.is_file(): raise ValueError('invalid generated path: ' + relative)
         if not re.fullmatch(r'[0-9a-f]{64}', expected): raise ValueError('invalid generated digest')
-        if not relative.endswith(('_proof_auto.thy', '_proof_manual.thy', '_strategy_proof.thy')) and digest(path) != expected:
+        if not relative.endswith(('_proof_auto.thy', '_proof_manual.thy', '_strategy_proof.thy', '_h_program_spec_proof.thy')) and digest(path) != expected:
             raise ValueError('changed generator-owned file: ' + relative)
     goals = [directory / n for n in files if n.endswith('_goal.thy')]
     if len(goals) != 1: raise ValueError('expected one goal theory')
@@ -147,6 +144,10 @@ def isabelle_path(path):
 
 
 def owner(files, role):
+    # The immutable bridge imports the shared header proof and specializes it
+    # to the exact witness. Audit this fact like any other primary obligation.
+    if role == 'primary-header':
+        return next(n for n in files if n.endswith('_goal_check.thy'))
     suffix = '_strategy_proof.thy' if role == 'strategy' else '_proof_' + ('auto' if role == 'primary-auto' else 'manual') + '.thy'
     return next(n for n in files if n.endswith(suffix))
 
@@ -249,6 +250,36 @@ def validate_strategies(directory, roots, relocated):
     return sources
 
 
+def shared_program_imports(sources, directories):
+    """A global program is resolved by ROOT, even with an unqualified import."""
+    local = {p.stem: p for p in sources if p.stem.endswith(('_h_program', '_c_program'))}
+    inputs, owners = {}, {}
+    if not local:
+        return owners, inputs
+    for directory in dict.fromkeys(Path(d).resolve() for d in directories):
+        root = directory / 'ROOT'
+        if not root.is_file():
+            continue
+        raw = root.read_bytes()
+        words = [s for s, _, _ in tokens(raw.decode('utf-8'))]
+        for i, word in enumerate(words):
+            stem = word.strip('"')
+            if stem not in local or words[i+1:i+4] != ['(', 'global', ')']:
+                continue
+            source = local[stem]
+            candidate = directory / source.name
+            if stem in owners or not candidate.is_file():
+                raise ValueError('shared global program missing or ambiguous: ' + stem)
+            # Keep the bare name in strategy heap audits too.
+            owners[stem] = stem
+            content = candidate.read_bytes()
+            if source.read_bytes() != content:
+                raise ValueError('local program differs from global owner: ' + stem)
+            inputs[str(candidate)] = hashlib.sha256(content).hexdigest()
+            inputs[str(root)] = hashlib.sha256(raw).hexdigest()
+    return owners, inputs
+
+
 def shared_source_imports(sources, directories):
     """Reuse explicitly imported ancestors only when their source bytes match."""
     qualified = set()
@@ -260,7 +291,7 @@ def shared_source_imports(sources, directories):
             name = word.strip('"')
             if re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+', name):
                 qualified.add(name)
-    aliases, inputs = {}, {}
+    aliases, inputs = shared_program_imports(sources, directories)
     for source in sources:
         names = [name for name in qualified if name.rsplit('.', 1)[1] == source.stem]
         if not names:
@@ -487,8 +518,10 @@ def main():
         directory, root, names, entries, files, profile = inspect(args.generated)
         metadata_rows = [r.split('\t') for r in (directory / 'ISABELLE_GOALS.tsv').read_text(encoding='utf-8').splitlines()]
         source_inputs = registered_source_inputs(metadata_rows,args.input_source,directory) if args.mode in ('project','strict') else {}
-        shared_imports, shared_inputs = {}, {}
         sources = validate_sources(directory, entries, files, 'templates' if args.assigned_manual else args.mode, args.input_source)
+        shared_imports, shared_inputs = {}, {}
+        if args.mode not in ('project', 'strict'):
+            shared_imports, shared_inputs = shared_program_imports(sources, args.directory)
         strategy_hashes=validate_strategies(directory,args.directory,dict(value.split('=',1) for value in args.strategy_source)) if args.mode in ('project','strict') else {}
         if strategy_hashes and not args.no_strategy_heap_cache:
             from strategy_heap_cache import prepare
@@ -550,7 +583,7 @@ def main():
             if args.mode in ('templates', 'project'):
                 for source in audit_sources:
                     generated_proof = source.name in files and source.name.endswith(
-                        ('_proof_auto.thy', '_proof_manual.thy', '_strategy_proof.thy'))
+                        ('_proof_auto.thy', '_proof_manual.thy', '_strategy_proof.thy', '_h_program_spec_proof.thy'))
                     if generated_proof and (args.mode == 'templates' or source.name.endswith('_proof_auto.thy')):
                         content = source.read_text(encoding='utf-8')
                         source.write_text(localize_template_sorries(content), encoding='utf-8')

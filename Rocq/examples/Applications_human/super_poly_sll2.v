@@ -17,6 +17,8 @@ Section super_poly_sll2.
 Context {A: Type}.
 (* Context (storeA: addr -> A -> Assertion) (linkA: addr -> addr -> Assertion). *)
 Context (storeA: addr -> A -> Assertion) (s n: string).
+Context {CEnv : CNotation.CEnv}.
+Import CNotation.
 
 Fixpoint sll (x: addr) (l: list A): Assertion :=
   match l with
@@ -24,7 +26,7 @@ Fixpoint sll (x: addr) (l: list A): Assertion :=
     | a :: l0 => “ x <> NULL ” &&
                   EX y: addr,
                   storeA x a **
-                  &(x # s ->ₛ n) # Ptr |-> y **
+                  &(x # struct s ->ₛ n) # Ptr |-> y **
                   sll y l0
   end.
 
@@ -34,7 +36,7 @@ Fixpoint sllseg (x y: addr) (l: list A): Assertion :=
     | a :: l0 => “ x <> NULL ” &&
                   EX z: addr,
                   storeA x a **
-                  &(x # s ->ₛ n) # Ptr |-> z **
+                  &(x # struct s ->ₛ n) # Ptr |-> z **
                   sllseg z y l0
   end.
 
@@ -45,7 +47,7 @@ Fixpoint sllbseg (x y: addr) (l: list A): Assertion :=
                   “ x0 <> NULL ” &&
                   x # Ptr |-> x0 **
                   storeA x0 a **
-                  sllbseg (&(x0 # s ->ₛ n)) y l0
+                  sllbseg (&(x0 # struct s ->ₛ n)) y l0
   end.
 
 Definition append (l1 : list A) (l2 : list A) := app l1 l2.
@@ -68,7 +70,7 @@ Lemma sll_not_zero: forall x l,
     EX y a l0,
       “ l = a :: l0 ” &&
       storeA x a **
-      &(x # s ->ₛ n) # Ptr |-> y **
+      &(x # struct s ->ₛ n) # Ptr |-> y **
       sll y l0.
 Proof.
   intros.
@@ -100,7 +102,7 @@ Qed.
 Lemma sllseg_len1: forall x a y,
   x <> NULL ->
   storeA x a **
-  &(x # s ->ₛ n) # Ptr |-> y |--
+  &(x # struct s ->ₛ n) # Ptr |-> y |--
   sllseg x y (a :: nil).
 Proof.
   intros.
@@ -160,7 +162,7 @@ Lemma sllbseg_len1: forall (x y: addr) (a: A),
   y <> 0 ->
   x # Ptr |-> y **
   storeA y a |--
-  sllbseg x (&( y # s ->ₛ n)) (a :: nil).
+  sllbseg x (&( y # struct s ->ₛ n)) (a :: nil).
 Proof.
   intros.
   simpl.

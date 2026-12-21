@@ -1,6 +1,6 @@
 theory CNotation_Expression_Syntax_Test imports "SimpleC_SL.CNotation" begin
 ML \<open>val address_output_config = Config.get @{context} Adhoc_Overloading.show_variants;\<close>
-context c_layout_operations_Internal opening simplec_c_notation
+context CEnv opening simplec_c_notation
 begin
 ML \<open>
   val ctxt = @{context};
@@ -29,6 +29,8 @@ ML \<open>
       ("eval_addr_expr (RE_addr_of (LE_arrow_field (RE_add_pi (RE_const syntax_address " ^ constructor ^ ") syntax_index) syntax_field))"))) tags;
   val _ = check "&(syntax_address # struct syntax_tag ->ₛ syntax_field)"
     "eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const syntax_address (FET_struct syntax_tag)) syntax_field))";
+  val _ = check "&(syntax_address # union syntax_tag ->ₛ syntax_field)"
+    "eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const syntax_address (FET_union syntax_tag)) syntax_field))";
   val _ = check "&(syntax_address # syntax_tag ->ₛ syntax_field)"
     "eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const syntax_address (FET_alias syntax_tag)) syntax_field))";
   val _ = check "&((syntax_address # struct syntax_tag - syntax_index) ->ₛ syntax_field)"

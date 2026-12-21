@@ -5,13 +5,13 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P045_569A_music.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P045_569A_music_lib */
 /*@ Import Isabelle imports P045_569A_music_lib */
 /* QCP_INSERT_END:P045_569A_music.support */
-/*@ Extern Coq
+/*@ Extern
       (MusicLoopInvariant : Z -> Z -> Z -> Z -> Z -> Prop)
 */
 static int solver(long long t, long long s,

@@ -191,7 +191,6 @@ Proof.
     apply Zlength_nil_inv in Hnil; subst l0.
     cbn.
     Intros_p Hzero.
-    Intros_p Hnil_eq.
     cancel.
   - dump_pre_spatial.
     apply string_Zlength in Hstr.

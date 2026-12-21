@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_safety_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -74,6 +77,7 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_21 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
@@ -133,6 +137,7 @@ theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hu,hl⟩
 
 private noncomputable def canonical_solver_safety_wit_22 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),
@@ -191,51 +196,6 @@ theorem proof_of_solver_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examples
   have hl:(-9223372036854775808)≤Znth i values_sorted 0*Znth i frequencies_sorted 0 := by omega
   exact ⟨hu,hl⟩
 
-private noncomputable def canonical_solver_entail_wit_1 : Prop :=
-(
-forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (retval : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength (Int × Int)) (queries)) <= 200000)) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 200000)))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (queries)))) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth i queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth i queries __default))) <= ((@Prod.snd Int Int) ((Znth i queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) < ((@Zlength Int) (values)))))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH10 : (((@Zlength Int) (lefts)) = q)) (PreH11 : (((@Zlength Int) (rights)) = q)) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < q)) -> ((((@Prod.fst Int Int) ((Znth i queries __default))) = ((Znth i lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) = ((Znth i rights (0 : Int)) - 1))))) ,
-  (naive_C_Rules.Int64Array.full retval (n + 1) ((@repeat_Z Int) ((0 : Int)) ((n + 1))))
-  ** (naive_C_Rules.Int64Array.full a n values)
-  ** (naive_C_Rules.IntArray.full left q lefts)
-  ** (naive_C_Rules.IntArray.full right q rights)
-|--
-  EX diff_data : (List Int),
-  “ (retval ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength Int) (values))) ” &&
-  “ (q = ((@Zlength (Int × Int)) (queries))) ” &&
-  “ (((@Zlength Int) (lefts)) = q) ” &&
-  “ (((@Zlength Int) (rights)) = q) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 200000) ” &&
-  “ (1 <= q) ” &&
-  “ (q <= 200000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((@Prod.fst Int Int) ((Znth k queries __default))) = ((Znth k lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) = ((Znth k rights (0 : Int)) - 1)))) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= q) ” &&
-  “ (DifferencePrefix queries n (0 : Int) diff_data) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-(0 : Int)) <= (Znth k diff_data (0 : Int))) ∧ ((Znth k diff_data (0 : Int)) <= (0 : Int)))) ”
-  &&  (naive_C_Rules.Int64Array.full a n values)
-  ** (naive_C_Rules.IntArray.full left q lefts)
-  ** (naive_C_Rules.IntArray.full right q rights)
-  ** (naive_C_Rules.Int64Array.full retval (n + 1) diff_data)
-) ∨
-(
-forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (retval : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 200000)) (PreH4 : (1 <= ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength (Int × Int)) (queries)) <= 200000)) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 200000)))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (queries)))) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth i queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth i queries __default))) <= ((@Prod.snd Int Int) ((Znth i queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) < ((@Zlength Int) (values)))))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH10 : (((@Zlength Int) (lefts)) = q)) (PreH11 : (((@Zlength Int) (rights)) = q)) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < q)) -> ((((@Prod.fst Int Int) ((Znth i queries __default))) = ((Znth i lefts (0 : Int)) - 1)) ∧ (((@Prod.snd Int Int) ((Znth i queries __default))) = ((Znth i rights (0 : Int)) - 1))))) ,
-  TT && emp 
-|--
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-(0 : Int)) <= (Znth k ((@repeat_Z Int) ((0 : Int)) ((n + 1))) (0 : Int))) ∧ ((Znth k ((@repeat_Z Int) ((0 : Int)) ((n + 1))) (0 : Int)) <= (0 : Int)))) ” &&
-  “ (DifferencePrefix queries n (0 : Int) ((@repeat_Z Int) ((0 : Int)) ((n + 1)))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000))) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_1
   right
@@ -249,6 +209,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hb,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -329,6 +290,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨h1,h2,h3,h4,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -392,6 +354,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hb,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -448,6 +411,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨by simpa only[he] using H17,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -505,6 +469,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hb,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (diff_data : (List Int)) (diff : Int) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -584,6 +549,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (frequencies : (List Int)) (tail : (List Int)) (diff : Int) (sorted : (List Int)) ,
 forall (__default : (Int × Int)),
@@ -640,6 +606,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hb,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (contents : (List Int)) (tail : (List Int)) (diff : Int) (sorted : (List Int)) ,
 forall (__default : (Int × Int)),
@@ -725,62 +692,6 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   Exists contents sorted tail
   entailer!
 
-private noncomputable def canonical_solver_entail_wit_9 : Prop :=
-  (
-forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH4 : (((@Zlength Int) (lefts)) = q)) (PreH5 : (((@Zlength Int) (rights)) = q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 200000)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH12 : (((@Zlength Int) (values_sorted)) = n)) (PreH13 : (((@Zlength Int) (frequencies)) = n)) (PreH14 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH15 : (((@Zlength Int) (tail)) = 1)) (PreH16 : (Permutation values values_sorted)) (PreH17 : (increasing values_sorted)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH19 : (CoverageProfile queries n frequencies)) (PreH20 : (Permutation frequencies frequencies_sorted)) (PreH21 : (increasing frequencies_sorted)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) ,
-  (naive_C_Rules.Int64Array.full a n values_sorted)
-  ** (naive_C_Rules.IntArray.full left q lefts)
-  ** (naive_C_Rules.IntArray.full right q rights)
-  ** (naive_C_Rules.Int64Array.full diff (n + 1) (frequencies_sorted ++ tail))
-|--
-  EX values_sorted_2 : (List Int), EX frequencies_2 : (List Int), EX frequencies_sorted_2 : (List Int), EX tail_2 : (List Int),
-  “ (diff ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength Int) (values))) ” &&
-  “ (q = ((@Zlength (Int × Int)) (queries))) ” &&
-  “ (((@Zlength Int) (lefts)) = q) ” &&
-  “ (((@Zlength Int) (rights)) = q) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 200000) ” &&
-  “ (1 <= q) ” &&
-  “ (q <= 200000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n))) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= n) ” &&
-  “ (((@Zlength Int) (values_sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (frequencies_2)) = n) ” &&
-  “ (((@Zlength Int) (frequencies_sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (tail_2)) = 1) ” &&
-  “ (Permutation values values_sorted_2) ” &&
-  “ (increasing values_sorted_2) ” &&
-  “ (CoverageProfile queries n frequencies_2) ” &&
-  “ (Permutation frequencies_2 frequencies_sorted_2) ” &&
-  “ (increasing frequencies_sorted_2) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted_2 (0 : Int))) ∧ ((Znth k values_sorted_2 (0 : Int)) <= 200000))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted_2 (0 : Int))) ∧ ((Znth k frequencies_sorted_2 (0 : Int)) <= q))) ” &&
-  “ ((0 : Int) <= (0 : Int)) ” &&
-  “ ((0 : Int) <= (((0 : Int) * 200000) * q)) ” &&
-  “ (DotProductPrefix values_sorted_2 frequencies_sorted_2 (0 : Int) (0 : Int)) ”
-  &&  (naive_C_Rules.Int64Array.full a n values_sorted_2)
-  ** (naive_C_Rules.IntArray.full left q lefts)
-  ** (naive_C_Rules.IntArray.full right q rights)
-  ** (naive_C_Rules.Int64Array.full diff (n + 1) (frequencies_sorted_2 ++ tail_2))
-) ∨
-(
-forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (diff ≠ (0 : Int))) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH4 : (((@Zlength Int) (lefts)) = q)) (PreH5 : (((@Zlength Int) (rights)) = q)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (1 <= q)) (PreH9 : (q <= 200000)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH12 : (((@Zlength Int) (values_sorted)) = n)) (PreH13 : (((@Zlength Int) (frequencies)) = n)) (PreH14 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH15 : (((@Zlength Int) (tail)) = 1)) (PreH16 : (Permutation values values_sorted)) (PreH17 : (increasing values_sorted)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH19 : (CoverageProfile queries n frequencies)) (PreH20 : (Permutation frequencies frequencies_sorted)) (PreH21 : (increasing frequencies_sorted)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) ,
-  TT && emp 
-|--
-  “ (DotProductPrefix values_sorted frequencies_sorted (0 : Int) (0 : Int)) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= ((@Zlength (Int × Int)) (queries))))) ” &&
-  “ (Permutation values frequencies_sorted) ” &&
-  “ (CoverageProfile queries n values) ”
-  &&  emp
-)
-
 theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_9 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_9
   left
@@ -788,64 +699,6 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   have hp:=dot_initial values_sorted frequencies_sorted (by omega)
   Exists values_sorted frequencies frequencies_sorted tail
   entailer!
-
-private noncomputable def canonical_solver_entail_wit_10 : Prop :=
-  (
-forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
-  (naive_C_Rules.Int64Array.full diff (n + 1) (frequencies_sorted ++ tail))
-  ** (naive_C_Rules.Int64Array.full a n values_sorted)
-  ** (naive_C_Rules.IntArray.full left q lefts)
-  ** (naive_C_Rules.IntArray.full right q rights)
-|--
-  EX values_sorted_2 : (List Int), EX frequencies_2 : (List Int), EX frequencies_sorted_2 : (List Int), EX tail_2 : (List Int),
-  “ (diff ≠ (0 : Int)) ” &&
-  “ (n = ((@Zlength Int) (values))) ” &&
-  “ (q = ((@Zlength (Int × Int)) (queries))) ” &&
-  “ (((@Zlength Int) (lefts)) = q) ” &&
-  “ (((@Zlength Int) (rights)) = q) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 200000) ” &&
-  “ (1 <= q) ” &&
-  “ (q <= 200000) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n))) ” &&
-  “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) <= n) ” &&
-  “ (((@Zlength Int) (values_sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (frequencies_2)) = n) ” &&
-  “ (((@Zlength Int) (frequencies_sorted_2)) = n) ” &&
-  “ (((@Zlength Int) (tail_2)) = 1) ” &&
-  “ (Permutation values values_sorted_2) ” &&
-  “ (increasing values_sorted_2) ” &&
-  “ (CoverageProfile queries n frequencies_2) ” &&
-  “ (Permutation frequencies_2 frequencies_sorted_2) ” &&
-  “ (increasing frequencies_sorted_2) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted_2 (0 : Int))) ∧ ((Znth k values_sorted_2 (0 : Int)) <= 200000))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted_2 (0 : Int))) ∧ ((Znth k frequencies_sorted_2 (0 : Int)) <= q))) ” &&
-  “ ((0 : Int) <= (answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))) ” &&
-  “ ((answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int)))) <= (((i + 1) * 200000) * q)) ” &&
-  “ (DotProductPrefix values_sorted_2 frequencies_sorted_2 (i + 1) (answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))) ”
-  &&  (naive_C_Rules.Int64Array.full a n values_sorted_2)
-  ** (naive_C_Rules.IntArray.full left q lefts)
-  ** (naive_C_Rules.IntArray.full right q rights)
-  ** (naive_C_Rules.Int64Array.full diff (n + 1) (frequencies_sorted_2 ++ tail_2))
-) ∨
-(
-forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (n : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
-forall (__default : (Int × Int)),
-forall (PreH1 : (i < n)) (PreH2 : (diff ≠ (0 : Int))) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (q = ((@Zlength (Int × Int)) (queries)))) (PreH5 : (((@Zlength Int) (lefts)) = q)) (PreH6 : (((@Zlength Int) (rights)) = q)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (1 <= q)) (PreH10 : (q <= 200000)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 200000)))) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < q)) -> ((((0 : Int) <= ((@Prod.fst Int Int) ((Znth k queries __default)))) ∧ (((@Prod.fst Int Int) ((Znth k queries __default))) <= ((@Prod.snd Int Int) ((Znth k queries __default))))) ∧ (((@Prod.snd Int Int) ((Znth k queries __default))) < n)))) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i <= n)) (PreH15 : (((@Zlength Int) (values_sorted)) = n)) (PreH16 : (((@Zlength Int) (frequencies)) = n)) (PreH17 : (((@Zlength Int) (frequencies_sorted)) = n)) (PreH18 : (((@Zlength Int) (tail)) = 1)) (PreH19 : (Permutation values values_sorted)) (PreH20 : (increasing values_sorted)) (PreH21 : (CoverageProfile queries n frequencies)) (PreH22 : (Permutation frequencies frequencies_sorted)) (PreH23 : (increasing frequencies_sorted)) (PreH24 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values_sorted (0 : Int))) ∧ ((Znth k values_sorted (0 : Int)) <= 200000)))) (PreH25 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= q)))) (PreH26 : ((0 : Int) <= answer)) (PreH27 : (answer <= ((i * 200000) * q))) (PreH28 : (DotProductPrefix values_sorted frequencies_sorted i answer)) ,
-  TT && emp 
-|--
-  “ (DotProductPrefix values_sorted frequencies_sorted (i + 1) (answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))) ” &&
-  “ ((answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int)))) <= (((i + 1) * 200000) * q)) ” &&
-  “ ((0 : Int) <= (answer + ((Znth i values_sorted (0 : Int)) * (Znth i (frequencies_sorted ++ tail) (0 : Int))))) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (values)))) -> (((0 : Int) <= (Znth k frequencies_sorted (0 : Int))) ∧ ((Znth k frequencies_sorted (0 : Int)) <= ((@Zlength (Int × Int)) (queries))))) ” &&
-  “ (Permutation values frequencies_sorted) ” &&
-  “ (CoverageProfile queries n values) ”
-  &&  emp
-)
 
 theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_10 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_goal.solver_entail_wit_10
@@ -866,6 +719,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P043_276C_little_girl_and_maximum_sum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (queries : (List (Int × Int))) (lefts : (List Int)) (rights : (List Int)) (a : Int) (n : Int) (left : Int) (right : Int) (q : Int) (values_sorted : (List Int)) (frequencies : (List Int)) (frequencies_sorted : (List Int)) (tail : (List Int)) (diff : Int) (i : Int) (answer : Int) ,
 forall (__default : (Int × Int)),

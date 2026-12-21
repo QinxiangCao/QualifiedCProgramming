@@ -12,10 +12,10 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (FactorScan : Z -> Z -> Z -> list Z -> list Z -> Prop)
       (FactorExtract : Z -> Z -> Z -> list Z -> list Z -> Z -> Prop)
       (PrimeFactorization : Z -> list Z -> list Z -> Prop)
@@ -25,10 +25,10 @@
       (LayerSumPrefix : Z -> list Z -> list Z -> Z -> Z -> Z -> Prop)
       (FactorizationAnswer : Z -> list Z -> list Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (ExtractionScale : Z -> Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (LayerOptimalityCertificate : Z -> list Z -> list Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_lib */

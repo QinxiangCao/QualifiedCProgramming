@@ -62,7 +62,7 @@ static i64 side_size(int u, int v, int n)
     return sz[u];
 }
 /* QCP_INSERT_BEGIN:P084_1527D_mex_tree.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list (Z * Z) -> Prop)
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)

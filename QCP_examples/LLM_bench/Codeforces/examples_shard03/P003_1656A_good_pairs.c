@@ -11,7 +11,7 @@
 /* QCP_INSERT_BEGIN:shard03-P003-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P003_1656A_good_pairs_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Z -> Prop)
 */
 

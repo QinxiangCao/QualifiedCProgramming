@@ -1,6 +1,8 @@
 From SimpleC.Verification Require Import VCPrelude.
 From AUXLib Require Import MonotonicList.
 From SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework Require Import annoying_math_homework_goal.
+From SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework Require Import annoying_math_homework_c_program.
+#[local] Existing Instance annoying_math_homework_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework Require Import annoying_math_homework_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_lib.

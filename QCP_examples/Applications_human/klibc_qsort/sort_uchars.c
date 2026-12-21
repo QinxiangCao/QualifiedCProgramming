@@ -2,8 +2,8 @@
 
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.klibc_qsort.sort_uchars_lib */
 
-/*@ Extern Coq (qsort_byte_repr : list Z -> Z -> Assertion) */
-/*@ Extern Coq (Z::le : Z -> Z -> Prop) */
+/*@ Extern (qsort_byte_repr : list Z -> Z -> Assertion) */
+/*@ Extern (Z::le : Z -> Z -> Prop) */
 
 static int cmp_uchar(const void *p, const void *q)
 /*@ With (a : Z) (b : Z)

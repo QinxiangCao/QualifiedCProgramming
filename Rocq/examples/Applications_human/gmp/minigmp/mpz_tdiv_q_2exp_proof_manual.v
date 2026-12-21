@@ -3,6 +3,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_tdiv_q_2exp_go
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_tdiv_q_2exp_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_tdiv_q_2exp_c_program.
 Local Open Scope sac.
 
 Lemma proof_of_mpz_div_q_2exp_safety_wit_5_split_goal_1 : mpz_div_q_2exp_safety_wit_5_split_goal_1.
@@ -54,7 +55,7 @@ Proof.
   subst q.
   unfold store_Z.
   Intros ptr size cap.
-  prop_apply (store_int_range (&(u # "__mpz_struct" ->ₛ"_mp_alloc")) cap).
+  prop_apply (store_int_range (&(u # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap).
   Intros.
   change Int.min_signed with (-2147483648) in *.
   change Int.max_signed with 2147483647 in *.
@@ -361,10 +362,10 @@ Proof.
     cancel (mpd_store_Z_compact UINT_MOD qp
       (Zabs z ÷ 2 ^ bit_index) qn).
     cancel (UIntArray.undef_seg qp qn (Z.max qn cap)).
-    cancel ((&((u) # "__mpz_struct" ->ₛ "_mp_size")) # Int |-> qn).
-    cancel ((&((u) # "__mpz_struct" ->ₛ "_mp_alloc")) # Int
+    cancel ((&((u) # struct "__mpz_struct" ->ₛ "_mp_size")) # Int |-> qn).
+    cancel ((&((u) # struct "__mpz_struct" ->ₛ "_mp_alloc")) # Int
       |-> Z.max qn cap).
-    cancel ((&((u) # "__mpz_struct" ->ₛ "_mp_d")) # Ptr |-> qp).
+    cancel ((&((u) # struct "__mpz_struct" ->ₛ "_mp_d")) # Ptr |-> qp).
     cancel ((( &( "bit_index" ) )) # UInt64 |->_).
     cancel ((( &( "qn" ) )) # Int |->_).
     cancel ((( &( "limb_cnt" ) )) # Int |->_).

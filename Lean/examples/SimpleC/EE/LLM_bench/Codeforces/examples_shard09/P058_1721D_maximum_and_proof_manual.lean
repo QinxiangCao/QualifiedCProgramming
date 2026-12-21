@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_feasible_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (mask : Int) (ka : Int) (kb : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (n = ((@Zlength Int) (left)))) (PreH4 : (((@Zlength Int) (right)) = n)) (PreH5 : ((0 : Int) <= mask)) (PreH6 : (mask < 1073741824)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i left (0 : Int))) ∧ ((Znth i left (0 : Int)) < 1073741824)))) (PreH8 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i right (0 : Int))) ∧ ((Znth i right (0 : Int)) < 1073741824)))) ,
@@ -62,6 +65,7 @@ theorem proof_of_feasible_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨⟨rfl,rfl⟩,hh.2⟩
 
 private noncomputable def canonical_feasible_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (mask : Int) (ka : Int) (kb : Int) (ka_values : (List Int)) (kb_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (left)))) (PreH5 : (((@Zlength Int) (right)) = n)) (PreH6 : ((0 : Int) <= mask)) (PreH7 : (mask < 1073741824)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (MaskedBuffersPrefix left right mask ka_values kb_values i)) ,
@@ -108,6 +112,7 @@ theorem proof_of_feasible_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨buffers_step left right mask ka_values kb_values i ⟨H10,by omega⟩ (by omega) H12,hh.2⟩
 
 private noncomputable def canonical_feasible_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (mask : Int) (ka : Int) (kb : Int) (ka_values : (List Int)) (kb_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (left)))) (PreH5 : (((@Zlength Int) (right)) = n)) (PreH6 : ((0 : Int) <= mask)) (PreH7 : (mask < 1073741824)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (MaskedBuffersPrefix left right mask ka_values kb_values i)) ,
@@ -151,6 +156,7 @@ theorem proof_of_feasible_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨he ▸ H12,hh.2⟩
 
 private noncomputable def canonical_feasible_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (mask : Int) (ka : Int) (kb : Int) (l : (List Int)) (l_2 : (List Int)) (l1_2 : (List Int)) (l1 : (List Int)) ,
 forall (PreH1 : (Permutation l_2 l1)) (PreH2 : ( AUXLib.mono_nondec  l1)) (PreH3 : (Permutation l l1_2)) (PreH4 : ( AUXLib.mono_nondec  l1_2)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (n = ((@Zlength Int) (left)))) (PreH8 : (((@Zlength Int) (right)) = n)) (PreH9 : ((0 : Int) <= mask)) (PreH10 : (mask < 1073741824)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH13 : (MaskedBuffersPrefix left right mask l l_2 n)) ,
@@ -198,6 +204,7 @@ theorem proof_of_feasible_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨l,l_2,by rw[←H7];exact H13,H3,H1,hh.2⟩
 
 private noncomputable def canonical_feasible_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (mask : Int) (ka : Int) (kb : Int) (ka_values : (List Int)) (kb_values : (List Int)) (sorted_ka : (List Int)) (sorted_kb : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (n = ((@Zlength Int) (left)))) (PreH4 : (((@Zlength Int) (right)) = n)) (PreH5 : ((0 : Int) <= mask)) (PreH6 : (mask < 1073741824)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH9 : (MaskedBuffersPrefix left right mask ka_values kb_values n)) (PreH10 : (Permutation ka_values sorted_ka)) (PreH11 : (Permutation kb_values sorted_kb)) (PreH12 : ( AUXLib.mono_nondec  sorted_ka)) (PreH13 : ( AUXLib.mono_nondec  sorted_kb)) ,
@@ -251,6 +258,7 @@ theorem proof_of_feasible_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨ka_values,kb_values,(show (0:Int)≤0 by omega),(show (0:Int)≤Zlength left by omega),by rw[←H3];exact H9,H10,H11,rfl,hh.2⟩
 
 private noncomputable def canonical_feasible_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (mask : Int) (ka : Int) (kb : Int) (ka_values : (List Int)) (kb_values : (List Int)) (sorted_ka : (List Int)) (sorted_kb : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i sorted_ka (0 : Int)) = (Znth i sorted_kb (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (left)))) (PreH6 : (((@Zlength Int) (right)) = n)) (PreH7 : ((0 : Int) <= mask)) (PreH8 : (mask < 1073741824)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (MaskedBuffersPrefix left right mask ka_values kb_values n)) (PreH14 : (Permutation ka_values sorted_ka)) (PreH15 : (Permutation kb_values sorted_kb)) (PreH16 : ( AUXLib.mono_nondec  sorted_ka)) (PreH17 : ( AUXLib.mono_nondec  sorted_kb)) (PreH18 : (((@sublist Int) ((0 : Int)) (i) (sorted_ka)) = ((@sublist Int) ((0 : Int)) (i) (sorted_kb)))) ,
@@ -306,6 +314,7 @@ theorem proof_of_feasible_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨ka_values,kb_values,(show (0:Int)≤i+1 by omega),(show i+1≤Zlength left by omega),by rw[←H5];exact H13,H14,H15,hp,hh.2⟩
 
 private noncomputable def canonical_feasible_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (mask : Int) (ka : Int) (kb : Int) (ka_values : (List Int)) (kb_values : (List Int)) (sorted_ka : (List Int)) (sorted_kb : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (left)))) (PreH5 : (((@Zlength Int) (right)) = n)) (PreH6 : ((0 : Int) <= mask)) (PreH7 : (mask < 1073741824)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (MaskedBuffersPrefix left right mask ka_values kb_values n)) (PreH13 : (Permutation ka_values sorted_ka)) (PreH14 : (Permutation kb_values sorted_kb)) (PreH15 : ( AUXLib.mono_nondec  sorted_ka)) (PreH16 : ( AUXLib.mono_nondec  sorted_kb)) (PreH17 : (((@sublist Int) ((0 : Int)) (i) (sorted_ka)) = ((@sublist Int) ((0 : Int)) (i) (sorted_kb)))) ,
@@ -347,6 +356,7 @@ theorem proof_of_feasible_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_feasible_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (mask : Int) (ka : Int) (kb : Int) (ka_values : (List Int)) (kb_values : (List Int)) (sorted_ka : (List Int)) (sorted_kb : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i sorted_ka (0 : Int)) ≠ (Znth i sorted_kb (0 : Int)))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (left)))) (PreH6 : (((@Zlength Int) (right)) = n)) (PreH7 : ((0 : Int) <= mask)) (PreH8 : (mask < 1073741824)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (MaskedBuffersPrefix left right mask ka_values kb_values n)) (PreH14 : (Permutation ka_values sorted_ka)) (PreH15 : (Permutation kb_values sorted_kb)) (PreH16 : ( AUXLib.mono_nondec  sorted_ka)) (PreH17 : ( AUXLib.mono_nondec  sorted_kb)) (PreH18 : (((@sublist Int) ((0 : Int)) (i) (sorted_ka)) = ((@sublist Int) ((0 : Int)) (i) (sorted_kb)))) ,
@@ -386,6 +396,7 @@ theorem proof_of_feasible_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (ka : Int) (kb : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i left (0 : Int))) ∧ ((Znth i left (0 : Int)) < 1073741824)))) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i right (0 : Int))) ∧ ((Znth i right (0 : Int)) < 1073741824)))) (PreH5 : (n = ((@Zlength Int) (left)))) (PreH6 : (((@Zlength Int) (right)) = n)) ,
@@ -428,6 +439,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨greedy_initial left right (by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (ka : Int) (kb : Int) (bit : Int) (ans : Int) ,
 forall (PreH1 : (bit >= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (left)))) (PreH5 : (((@Zlength Int) (right)) = n)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH8 : ((-1) <= bit)) (PreH9 : (bit <= 29)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans < 1073741824)) (PreH12 : (GreedyMaskPrefixOptimal left right bit ans)) (PreH13 : ((0 : Int) <= bit)) ,
@@ -497,6 +509,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨by change Z.lor ans (unsigned_last_nbits (Z.shiftl 1 bit) 32)<1073741824;rw[he];exact hb.2,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (ka : Int) (kb : Int) (bit : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval = 1) -> (MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32)))))) (PreH4 : ((retval = (0 : Int)) -> ¬((MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))))))) (PreH5 : ((0 : Int) <= (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))))) (PreH6 : ((Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) < 1073741824)) (PreH7 : (ans <= UINT_MAX)) (PreH8 : (ans >= (0 : Int))) (PreH9 : (bit <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (bit >= INT_MIN)) (PreH12 : (n >= INT_MIN)) (PreH13 : (bit >= (0 : Int))) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength Int) (left)))) (PreH17 : (((@Zlength Int) (right)) = n)) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH19 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH20 : ((-1) <= bit)) (PreH21 : (bit <= 29)) (PreH22 : ((0 : Int) <= ans)) (PreH23 : (ans < 1073741824)) (PreH24 : (GreedyMaskPrefixOptimal left right bit ans)) (PreH25 : ((0 : Int) <= bit)) (PreH26 : (retval ≠ (0 : Int))) ,
   (naive_C_Rules.UIntArray.full a n left)
@@ -556,6 +569,7 @@ theorem proof_of_solver_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.example
     entailer!
 
 private noncomputable def canonical_solver_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (ka : Int) (kb : Int) (bit : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval = 1) -> (MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32)))))) (PreH4 : ((retval = (0 : Int)) -> ¬((MaskFeasible left right (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))))))) (PreH5 : ((0 : Int) <= (Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))))) (PreH6 : ((Z.lor ans (unsigned_last_nbits ((Z.shiftl 1 bit)) (32))) < 1073741824)) (PreH7 : (ans <= UINT_MAX)) (PreH8 : (ans >= (0 : Int))) (PreH9 : (bit <= INT_MAX)) (PreH10 : (n <= INT_MAX)) (PreH11 : (bit >= INT_MIN)) (PreH12 : (n >= INT_MIN)) (PreH13 : (bit >= (0 : Int))) (PreH14 : (1 <= n)) (PreH15 : (n <= 100000)) (PreH16 : (n = ((@Zlength Int) (left)))) (PreH17 : (((@Zlength Int) (right)) = n)) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH19 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH20 : ((-1) <= bit)) (PreH21 : (bit <= 29)) (PreH22 : ((0 : Int) <= ans)) (PreH23 : (ans < 1073741824)) (PreH24 : (GreedyMaskPrefixOptimal left right bit ans)) (PreH25 : ((0 : Int) <= bit)) (PreH26 : (retval = (0 : Int))) ,
   (naive_C_Rules.UIntArray.full a n left)
@@ -614,6 +628,7 @@ theorem proof_of_solver_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.example
     entailer!
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (left : (List Int)) (right : (List Int)) (a : Int) (b : Int) (n : Int) (ka : Int) (kb : Int) (bit : Int) (ans : Int) ,
 forall (PreH1 : (bit < (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (left)))) (PreH5 : (((@Zlength Int) (right)) = n)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j left (0 : Int))) ∧ ((Znth j left (0 : Int)) < 1073741824)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((0 : Int) <= (Znth j right (0 : Int))) ∧ ((Znth j right (0 : Int)) < 1073741824)))) (PreH8 : ((-1) <= bit)) (PreH9 : (bit <= 29)) (PreH10 : ((0 : Int) <= ans)) (PreH11 : (ans < 1073741824)) (PreH12 : (GreedyMaskPrefixOptimal left right bit ans)) (PreH13 : (bit = (-1))) ,

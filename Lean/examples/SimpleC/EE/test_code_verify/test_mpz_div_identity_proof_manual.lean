@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.test_code_verify.test_mpz_div_identity_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 example : SimpleC.EE.test_code_verify.test_mpz_div_identity_goal.check_mpz_div_identity_return_wit_1_split_goal_1 := by
   sorry
 

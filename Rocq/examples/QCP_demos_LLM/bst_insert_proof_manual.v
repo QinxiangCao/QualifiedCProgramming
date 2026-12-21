@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import bst_insert_c_program.
+#[local] Existing Instance bst_insert_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import bst_insert_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import bst_insert_proof_auto.
 Import naive_C_Rules.
@@ -27,10 +29,14 @@ Proof.
     split_pure_spatial.
     + cancel (store_ptb b_2 b pt0).
       cancel (b_2 # Ptr |-> b_v).
-      cancel (&(b_v # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(b_v # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(b_v # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(b_v # "tree" ->ₛ "right") # Ptr |-> pr).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *.
+      cancel ((b_v + 0)%Z # Int |-> k).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *.
+      cancel ((b_v + 4)%Z # Int |-> v).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *.
+      cancel ((b_v + 8)%Z # Ptr |-> pl).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *.
+      cancel ((b_v + 12)%Z # Ptr |-> pr).
       cancel (store_tree pl l).
       cancel (store_tree pr r).
     + split_pures; dump_pre_spatial; auto; lia.
@@ -49,10 +55,14 @@ Proof.
     repeat (split_pure_spatial || split_pures).
     + cancel (b_2 # Ptr |-> p).
       cancel (store_ptb b_2 b pt0).
-      cancel (&(p # "tree" ->ₛ "key") # Int |-> p_key).
-      cancel (&(p # "tree" ->ₛ "value") # Int |-> p_value).
-      cancel (&(p # "tree" ->ₛ "left") # Ptr |-> p_left).
-      cancel (&(p # "tree" ->ₛ "right") # Ptr |-> p_right).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *.
+      cancel ((p + 0)%Z # Int |-> p_key).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *.
+      cancel ((p + 4)%Z # Int |-> p_value).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *.
+      cancel ((p + 8)%Z # Ptr |-> p_left).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *.
+      cancel ((p + 12)%Z # Ptr |-> p_right).
       cancel.
     + dump_pre_spatial. assumption.
     + dump_pre_spatial. lia.
@@ -80,10 +90,14 @@ Proof.
     repeat (split_pure_spatial || split_pures).
     + cancel (b_2 # Ptr |-> p).
       cancel (store_ptb b_2 b pt0).
-      cancel (&(p # "tree" ->ₛ "key") # Int |-> p_key).
-      cancel (&(p # "tree" ->ₛ "value") # Int |-> p_value).
-      cancel (&(p # "tree" ->ₛ "left") # Ptr |-> p_left).
-      cancel (&(p # "tree" ->ₛ "right") # Ptr |-> p_right).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *.
+      cancel ((p + 0)%Z # Int |-> p_key).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *.
+      cancel ((p + 4)%Z # Int |-> p_value).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *.
+      cancel ((p + 8)%Z # Ptr |-> p_left).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *.
+      cancel ((p + 12)%Z # Ptr |-> p_right).
       cancel.
     + dump_pre_spatial. assumption.
     + dump_pre_spatial. lia.
@@ -106,7 +120,14 @@ Proof.
   assert (Heq : tree_insert x value (make_tree l0 x p_value r0) = make_tree l0 x value r0).
   { simpl. destruct (Key.dec x x) as [[Hlt | Hgt] | Heq]; try reflexivity; unfold Key.lt in *; lia. }
   rewrite Heq in *.
-  sep_apply_l_atomic (store_tree_make_tree b_v x value p_left p_right l0 r0).
+  pose proof (store_tree_make_tree b_v x value p_left p_right l0 r0) as Hlayout1.
+  repeat first [
+    rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_l_atomic Hlayout1.
   - dump_pre_spatial. lia.
   - dump_pre_spatial. lia.
   - sep_apply (store_ptb_store_tree b b_2 b_v pt0 (make_tree l0 x value r0)).
@@ -121,7 +142,14 @@ Proof.
   sep_apply_l_atomic (store_tree_zero b_v tr0).
   - dump_pre_spatial. lia.
   - Intros_p Hempty. subst tr0.
-    sep_apply_l_atomic (store_tree_size_1 retval x value).
+    pose proof (store_tree_size_1 retval x value) as Hlayout2.
+  repeat first [
+    rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *
+  | rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *
+  ].
+  sep_apply_l_atomic Hlayout2.
     + dump_pre_spatial. lia.
     + dump_pre_spatial. lia.
     + sep_apply (store_ptb_store_tree b b_2 retval pt0 (make_tree empty x value empty)).

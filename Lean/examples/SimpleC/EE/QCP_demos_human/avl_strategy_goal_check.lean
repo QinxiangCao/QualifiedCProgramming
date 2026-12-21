@@ -2,7 +2,16 @@ import SimpleC.EE.QCP_demos_human.avl_strategy_proof
 
 namespace SimpleC.EE.QCP_demos_human.avl_strategy_goal_check
 
-def avl_Strategy_Correctness : SimpleC.EE.QCP_demos_human.avl_strategy_goal.avl_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def avl_Strategy_Correctness [programVariables : CEnv] : SimpleC.EE.QCP_demos_human.avl_strategy_goal.avl_Strategy_Correct (programVariables := programVariables) where
   avl_strategy0_correctness := SimpleC.EE.QCP_demos_human.avl_strategy_proof.avl_strategy0_correctness
   avl_strategy9_correctness := SimpleC.EE.QCP_demos_human.avl_strategy_proof.avl_strategy9_correctness
   avl_strategy12_correctness := SimpleC.EE.QCP_demos_human.avl_strategy_proof.avl_strategy12_correctness

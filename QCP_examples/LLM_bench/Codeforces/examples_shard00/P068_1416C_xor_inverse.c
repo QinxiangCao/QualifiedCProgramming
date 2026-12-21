@@ -7,7 +7,7 @@
 static int *a, *tmp;
 static long long cost[30][2];
 /* QCP_INSERT_BEGIN:P068_1416C_xor_inverse.support */
-/*@ Extern Coq
+/*@ Extern
       (pair : {A} {B} -> A -> B -> A * B)
       (Spec : list Z -> Z * Z -> Prop)
       (SolveEffect : list Z -> list Z -> list (list Z) -> list (list Z) -> Z -> Z -> Z -> Prop)
@@ -21,7 +21,7 @@ static long long cost[30][2];
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P068_1416C_xor_inverse_lib */
 /* QCP_INSERT_END:P068_1416C_xor_inverse.support */
-/*@ Extern Coq
+/*@ Extern
       (SolveCountPrefix : list Z -> list (list Z) -> list (list Z) -> Z -> Z -> Z -> Z -> Z -> Prop)
       (StablePartitionPrefix : list Z -> list (option Z) -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (PartitionCopyBack : list Z -> list Z -> list Z -> Z -> Z -> Z -> Prop)

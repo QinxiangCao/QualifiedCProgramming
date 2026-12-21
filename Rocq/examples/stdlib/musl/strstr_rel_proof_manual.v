@@ -1,11 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.EE.stdlib.musl Require Import strstr_rel_goal.
+From SimpleC.EE.stdlib.musl Require Import strstr_rel_c_program strstr_rel_goal.
 From SimpleC.EE.stdlib.musl Require Import strstr_rel_proof_auto.
 Import naive_C_Rules64.
 Require Import SimpleC.EE.stdlib.musl.strstr_rel_lib.
 Require Import SimpleC.EE.stdlib.musl.strstr_rel_legacy_bridge.
 Require Import SimpleC.EE.stdlib.musl.two_way_list_lemmas.
-From Stdlib Require Import Classical_Prop.
+From Coq Require Import Classical_Prop.
 Require Import SimpleC.EE.stdlib.musl.monad.factorization_refinement.
 Require Import SimpleC.EE.stdlib.musl.monad.factorization_result_bridge.
 Require Import SimpleC.EE.stdlib.musl.monad.shift_table_refinement.
@@ -46,9 +46,9 @@ Proof.
   assert (Hsuflen : Zlength (sublist end_ (Zlength hs) hs) = Zlength hs-end_)
     by (rewrite Zlength_sublist; lia).
   assert (Hret' : retval = base+Zlength hs).
-  { rewrite Hret, Hz, Hsuflen, sizeof_uchar; lia. }
+  { rewrite Hret, Hz, Hsuflen; lia. }
   assert (Hoff' : unsigned_last_nbits (Z.quot (retval-h) (sizeof(UCHAR))) 64 = Zlength hs-pos).
-  { rewrite Hret', Hh, sizeof_uchar, Z.quot_1_r.
+  { rewrite Hret', Hh, Z.quot_1_r.
     unfold unsigned_last_nbits. rewrite Z.mod_small; lia. }
   eapply (search_cursor_result_none hs ns base cut p remembered pos memory); [|rewrite Hoff' in Hoff; lia|exact Hcursor].
   intro Hnil; rewrite Hnil, Zlength_nil in Hlength; lia.
@@ -91,7 +91,7 @@ Lemma strstr_array_length64__cut_probe : forall p (s : list Z),
 Proof.
   intros p s.
   sep_apply (UCharArray.full_to_align p (Zlength s + 1) (s ++ [0])).
-  rewrite sizeof_uchar, Z.mul_1_r.
+  rewrite Z.mul_1_r.
   prop_apply (store_align_n_range (Zlength s + 1)).
   Intros_p Hrange.
   unfold sizeof_front_end_type in Hrange. cbn in Hrange.
@@ -107,7 +107,7 @@ Lemma strstr_array_length64 : forall p (s : list Z),
 Proof.
   intros p s.
   sep_apply (UCharArray.full_to_align p (Zlength s + 1) (s ++ [0])).
-  rewrite sizeof_uchar, Z.mul_1_r.
+  rewrite Z.mul_1_r.
   prop_apply (store_align_n_range (Zlength s + 1)).
   Intros_p Hrange.
   unfold sizeof_front_end_type in Hrange. cbn in Hrange.
@@ -126,7 +126,6 @@ Proof.
   intros h n hs ns Hle.
   sep_apply (UCharArray.full_to_align h (Zlength hs + 1) (hs ++ [0])).
   sep_apply (UCharArray.full_to_align n (Zlength ns + 1) (ns ++ [0])).
-  rewrite !sizeof_uchar.
   rewrite !Z.mul_1_r.
   sep_apply (store_align_merge (Zlength ns + 1) (Zlength hs + 1)).
   prop_apply (store_align_n_range (Zlength ns + 1 + (Zlength hs + 1))).
@@ -142,34 +141,33 @@ Qed.
 Lemma proof_of_twobyte_strstr_safety_wit_1_split_goal_1 : twobyte_strstr_safety_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 hs 0 PreH1 ltac:(lia)) as Hb.
-  dump_pre_spatial. rewrite nth_app_zero__proof_of_threebyte_2 by lia.
-  rewrite Z.shiftl_mul_pow2 by lia. change (Znth 0 hs 0 * 256 <= 2147483647). lia.
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 0 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twobyte_strstr_safety_wit_1_split_goal_2 : twobyte_strstr_safety_wit_1_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 hs 0 PreH1 ltac:(lia)) as Hb.
-  dump_pre_spatial. rewrite nth_app_zero__proof_of_threebyte_2 by lia.
-  rewrite Z.shiftl_mul_pow2 by lia. change (-2147483648 <= Znth 0 hs 0 * 256). lia.
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 0 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twobyte_strstr_safety_wit_1_split_goal_3 : twobyte_strstr_safety_wit_1_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 hs 0 PreH1 ltac:(lia)) as Hb.
-  dump_pre_spatial. rewrite nth_app_zero__proof_of_threebyte_2 by lia. lia.
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 0 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
 Qed.
-
 
 Lemma proof_of_twobyte_strstr_safety_wit_1_split_goal_4 : twobyte_strstr_safety_wit_1_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
+Lemma proof_of_twobyte_strstr_safety_wit_1_split_goal_5 : twobyte_strstr_safety_wit_1_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_twobyte_strstr_safety_wit_1 : twobyte_strstr_safety_wit_1.
 Proof.
@@ -178,41 +176,40 @@ Proof.
   - Goal_apply proof_of_twobyte_strstr_safety_wit_1_split_goal_2.
   - Goal_apply proof_of_twobyte_strstr_safety_wit_1_split_goal_3.
   - Goal_apply proof_of_twobyte_strstr_safety_wit_1_split_goal_4.
-  - LLM_pre_process ltac:(lia || int_auto).
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_1_split_goal_5.
 Qed.
 
 
 Lemma proof_of_twobyte_strstr_safety_wit_5_split_goal_1 : twobyte_strstr_safety_wit_5_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 ns 0 PreH2 ltac:(lia)) as Hb.
-  dump_pre_spatial. rewrite nth_app_zero__proof_of_threebyte_2 by lia.
-  rewrite Z.shiftl_mul_pow2 by lia. change (Znth 0 ns 0 * 256 <= 2147483647). lia.
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 0 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twobyte_strstr_safety_wit_5_split_goal_2 : twobyte_strstr_safety_wit_5_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 ns 0 PreH2 ltac:(lia)) as Hb.
-  dump_pre_spatial. rewrite nth_app_zero__proof_of_threebyte_2 by lia.
-  rewrite Z.shiftl_mul_pow2 by lia. change (-2147483648 <= Znth 0 ns 0 * 256). lia.
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 0 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twobyte_strstr_safety_wit_5_split_goal_3 : twobyte_strstr_safety_wit_5_split_goal_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 ns 0 PreH2 ltac:(lia)) as Hb.
-  dump_pre_spatial. rewrite nth_app_zero__proof_of_threebyte_2 by lia. lia.
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 0 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
 Qed.
-
 
 Lemma proof_of_twobyte_strstr_safety_wit_5_split_goal_4 : twobyte_strstr_safety_wit_5_split_goal_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
+Lemma proof_of_twobyte_strstr_safety_wit_5_split_goal_5 : twobyte_strstr_safety_wit_5_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_twobyte_strstr_safety_wit_5 : twobyte_strstr_safety_wit_5.
 Proof.
@@ -221,27 +218,107 @@ Proof.
   - Goal_apply proof_of_twobyte_strstr_safety_wit_5_split_goal_2.
   - Goal_apply proof_of_twobyte_strstr_safety_wit_5_split_goal_3.
   - Goal_apply proof_of_twobyte_strstr_safety_wit_5_split_goal_4.
-  - LLM_pre_process ltac:(lia || int_auto).
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_5_split_goal_5.
 Qed.
 
+
+(* Witness 11 is now in proof_auto.
+Lemma proof_of_twobyte_strstr_safety_wit_11_split_goal_1 : twobyte_strstr_safety_wit_11_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (signed_Lastnbits_range (hw * 2 ^ 8) 32 ltac:(lia)).
+  dump_pre_spatial. simpl in *; lia.
+Qed.
+
+
+Lemma proof_of_twobyte_strstr_safety_wit_11_split_goal_2 : twobyte_strstr_safety_wit_11_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (signed_Lastnbits_range (hw * 2 ^ 8) 32 ltac:(lia)).
+  dump_pre_spatial. simpl in *; lia.
+Qed.
+
+
+Lemma proof_of_twobyte_strstr_safety_wit_11_split_goal_3 : twobyte_strstr_safety_wit_11_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+
+Lemma proof_of_twobyte_strstr_safety_wit_11_split_goal_4 : twobyte_strstr_safety_wit_11_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+
+Lemma proof_of_twobyte_strstr_safety_wit_11 : twobyte_strstr_safety_wit_11.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_11_split_goal_1.
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_11_split_goal_2.
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_11_split_goal_3.
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_11_split_goal_4.
+Qed.
+*)
+
+Lemma proof_of_twobyte_strstr_safety_wit_12_split_goal_1 : twobyte_strstr_safety_wit_12_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct PreH6 as [_ E].
+  change 65535 with (Z.ones 16) in E.
+  rewrite Z.land_ones in E by lia.
+  assert (0 <= hw < 2 ^ 16) by (rewrite E; apply Z.mod_pos_bound; lia).
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
+
+Lemma proof_of_twobyte_strstr_safety_wit_12_split_goal_2 : twobyte_strstr_safety_wit_12_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct PreH6 as [_ E].
+  change 65535 with (Z.ones 16) in E.
+  rewrite Z.land_ones in E by lia.
+  assert (0 <= hw < 2 ^ 16) by (rewrite E; apply Z.mod_pos_bound; lia).
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
+
+Lemma proof_of_twobyte_strstr_safety_wit_12_split_goal_3 : twobyte_strstr_safety_wit_12_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct PreH6 as [_ E].
+  change 65535 with (Z.ones 16) in E.
+  rewrite Z.land_ones in E by lia.
+  assert (0 <= hw < 2 ^ 16) by (rewrite E; apply Z.mod_pos_bound; lia).
+  dump_pre_spatial. lia.
+Qed.
+
+Lemma proof_of_twobyte_strstr_safety_wit_12_split_goal_4 : twobyte_strstr_safety_wit_12_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
+
+Lemma proof_of_twobyte_strstr_safety_wit_12_split_goal_5 : twobyte_strstr_safety_wit_12_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_twobyte_strstr_safety_wit_12 : twobyte_strstr_safety_wit_12.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  prop_apply (store_ushort_range (&("hw")) hw). Intros_p Hhw.
-  split_pures; dump_pre_spatial; rewrite ?Z.shiftl_mul_pow2 by lia;
-  change (2 ^ 8) with 256; simpl in Hhw; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_12_split_goal_1.
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_12_split_goal_2.
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_12_split_goal_3.
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_12_split_goal_4.
+  - Goal_apply proof_of_twobyte_strstr_safety_wit_12_split_goal_5.
 Qed.
+
 
 Lemma proof_of_twobyte_strstr_entail_wit_1 : twobyte_strstr_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists 1.
   split_pure_spatial.
-  - sep_apply (UCharArray.full_split_to_full h 1 (Zlength hs + 1) (hs ++ [0])); try lia.
-    cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
-    cancel (UCharArray.full h 1 (sublist 0 1 (hs ++ [0]))).
-    cancel (UCharArray.full (h + 1 * sizeof(UCHAR)) (Zlength hs + 1 - 1) (sublist 1 (Zlength hs + 1) (hs ++ [0]))).
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    apply (UCharArray.full_split_to_full h 1 (Zlength hs + 1) (hs ++ [0])). lia.
   - split_pures; dump_pre_spatial;
       try assumption;
       try (unfold no_match_before; intros; lia);
@@ -329,34 +406,22 @@ Proof.
       apply PreH1. congruence. }
   Exists (i + 1).
   split_pure_spatial.
-  - subst h_2.
-    sep_apply_l_atomic (UCharArray.full_split_to_full
-      (h + i * sizeof(UCHAR)) 1 (Zlength hs + 1 - i)
-      (sublist i (Zlength hs + 1) (hs ++ [0]))).
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns +:: 0)).
+    subst h_2.
+    sep_apply_l_atomic (UCharArray.full_merge_to_full h i (Zlength hs + 1)
+      (sublist 0 i (hs +:: 0))
+      (sublist i (Zlength hs + 1) (hs +:: 0))).
     + dump_pre_spatial. lia.
-    + rewrite !Zsublist_Zsublist by lia.
-      replace (0 + i) with i by lia.
-      replace (1 + i) with (i + 1) by lia.
-      replace (Zlength hs + 1 - i + i) with (Zlength hs + 1) by lia.
-      replace 1 with (i + 1 - i) at 1 by lia.
-      sep_apply (UCharArray.full_merge_to_full
-        h i (i + 1)
-        (sublist 0 i (hs ++ [0])) (sublist i (i + 1) (hs ++ [0]))).
-      all: try lia.
-      replace (sublist 0 i (hs ++ [0]) ++ sublist i (i + 1) (hs ++ [0]))
-          with (sublist 0 (i + 1) (hs ++ [0]))
-          by (apply sublist_split;
-              try rewrite Zlength_app; try rewrite Zlength_cons; try rewrite Zlength_nil; lia).
-        replace (Zlength hs + 1 - i - 1) with
-          (Zlength hs + 1 - (i + 1)) by lia.
-        cancel (UCharArray.full h (i + 1)
-          (sublist 0 (i + 1) (hs ++ [0]))).
-        cancel (UCharArray.full
-          (h + i * sizeof(UCHAR) + 1 * sizeof(UCHAR))
-          (Zlength hs + 1 - (i + 1))
-          (sublist (i + 1) (Zlength hs + 1) (hs ++ [0]))).
-        cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
-        Show.
+    + rewrite <- (sublist_split 0 (Zlength hs + 1) i (hs +:: 0)) by
+        (try rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
+      rewrite sublist_self by
+        (try rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
+      sep_apply_l_atomic (UCharArray.full_split_to_full h
+        (i + 1) (Zlength hs + 1) (hs +:: 0)).
+      * dump_pre_spatial. lia.
+      * replace (h + (i + 1) * sizeof ( UCHAR ))
+          with (h + i * sizeof ( UCHAR ) + 1 * sizeof ( UCHAR )) by ring.
+        cancel.
   - split_pures; dump_pre_spatial; try lia; try assumption;
       replace (i + 1 - 1) with i by lia; assumption.
 Qed.
@@ -581,99 +646,171 @@ Proof.
 Qed.
 
 
+Lemma proof_of_threebyte_strstr_safety_wit_1_split_goal_1 : threebyte_strstr_safety_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 2 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_1_split_goal_2 : threebyte_strstr_safety_wit_1_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 2 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_1_split_goal_3 : threebyte_strstr_safety_wit_1_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 2 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_1_split_goal_4 : threebyte_strstr_safety_wit_1_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
-
-
-
-
-
-
-
+Lemma proof_of_threebyte_strstr_safety_wit_1_split_goal_5 : threebyte_strstr_safety_wit_1_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_threebyte_strstr_safety_wit_1 : threebyte_strstr_safety_wit_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 ns 2 PreH2 ltac:(lia)) as Hb.
-  split_pures; dump_pre_spatial;
-    rewrite ?nth_app_zero__proof_of_threebyte_2 by lia;
-    rewrite ?Z.shiftl_mul_pow2 by lia;
-    change (2 ^ 8) with 256 in *; change (2 ^ 16) with 65536 in *;
-    change (2 ^ 31) with 2147483648 in *; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_1_split_goal_1.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_1_split_goal_2.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_1_split_goal_3.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_1_split_goal_4.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_1_split_goal_5.
 Qed.
 
 
+Lemma proof_of_threebyte_strstr_safety_wit_2_split_goal_1 : threebyte_strstr_safety_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 1 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_2_split_goal_2 : threebyte_strstr_safety_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 1 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_2_split_goal_3 : threebyte_strstr_safety_wit_2_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 1 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_2_split_goal_4 : threebyte_strstr_safety_wit_2_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
-
-
-
-
-
-
-
+Lemma proof_of_threebyte_strstr_safety_wit_2_split_goal_5 : threebyte_strstr_safety_wit_2_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_threebyte_strstr_safety_wit_2 : threebyte_strstr_safety_wit_2.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 ns 1 PreH2 ltac:(lia)) as Hb.
-  split_pures; dump_pre_spatial;
-    rewrite ?nth_app_zero__proof_of_threebyte_2 by lia;
-    rewrite ?Z.shiftl_mul_pow2 by lia;
-    change (2 ^ 8) with 256 in *; change (2 ^ 16) with 65536 in *;
-    change (2 ^ 31) with 2147483648 in *; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_2_split_goal_1.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_2_split_goal_2.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_2_split_goal_3.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_2_split_goal_4.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_2_split_goal_5.
 Qed.
 
 
+Lemma proof_of_threebyte_strstr_safety_wit_10_split_goal_1 : threebyte_strstr_safety_wit_10_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 2 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_10_split_goal_2 : threebyte_strstr_safety_wit_10_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 2 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_10_split_goal_3 : threebyte_strstr_safety_wit_10_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 2 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_10_split_goal_4 : threebyte_strstr_safety_wit_10_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
-
-
-
-
-
-
-
+Lemma proof_of_threebyte_strstr_safety_wit_10_split_goal_5 : threebyte_strstr_safety_wit_10_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_threebyte_strstr_safety_wit_10 : threebyte_strstr_safety_wit_10.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 hs 2 PreH1 ltac:(lia)) as Hb.
-  split_pures; dump_pre_spatial;
-    rewrite ?nth_app_zero__proof_of_threebyte_2 by lia;
-    rewrite ?Z.shiftl_mul_pow2 by lia;
-    change (2 ^ 8) with 256 in *; change (2 ^ 16) with 65536 in *;
-    change (2 ^ 31) with 2147483648 in *; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_10_split_goal_1.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_10_split_goal_2.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_10_split_goal_3.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_10_split_goal_4.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_10_split_goal_5.
 Qed.
 
 
+Lemma proof_of_threebyte_strstr_safety_wit_11_split_goal_1 : threebyte_strstr_safety_wit_11_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 1 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_11_split_goal_2 : threebyte_strstr_safety_wit_11_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 1 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_11_split_goal_3 : threebyte_strstr_safety_wit_11_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 1 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
+Qed.
 
+Lemma proof_of_threebyte_strstr_safety_wit_11_split_goal_4 : threebyte_strstr_safety_wit_11_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
-
-
-
-
-
-
-
+Lemma proof_of_threebyte_strstr_safety_wit_11_split_goal_5 : threebyte_strstr_safety_wit_11_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_threebyte_strstr_safety_wit_11 : threebyte_strstr_safety_wit_11.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 hs 1 PreH1 ltac:(lia)) as Hb.
-  split_pures; dump_pre_spatial;
-    rewrite ?nth_app_zero__proof_of_threebyte_2 by lia;
-    rewrite ?Z.shiftl_mul_pow2 by lia;
-    change (2 ^ 8) with 256 in *; change (2 ^ 16) with 65536 in *;
-    change (2 ^ 31) with 2147483648 in *; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_11_split_goal_1.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_11_split_goal_2.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_11_split_goal_3.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_11_split_goal_4.
+  - Goal_apply proof_of_threebyte_strstr_safety_wit_11_split_goal_5.
 Qed.
 
 
@@ -682,12 +819,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists 2.
   split_pure_spatial.
-  - sep_apply (UCharArray.full_split_to_full h 2 (Zlength hs + 1) (hs ++ [0])).
-    + cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
-      cancel (UCharArray.full h 2 (sublist 0 2 (hs ++ [0]))).
-      cancel (UCharArray.full (h + 2 * sizeof(UCHAR)) (Zlength hs + 1 - 2)
-        (sublist 2 (Zlength hs + 1) (hs ++ [0]))).
-    + lia.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    apply (UCharArray.full_split_to_full h 2 (Zlength hs + 1) (hs ++ [0])). lia.
   - split_pures; try (dump_pre_spatial; try tauto; try lia).
     + unfold rolling3. split; [lia|].
       assert (Ha : 0 <= Znth 0 (hs ++ [0]) 0 < 256).
@@ -912,99 +1045,171 @@ Proof.
 Qed.
 
 
+Lemma proof_of_fourbyte_strstr_safety_wit_1_split_goal_1 : fourbyte_strstr_safety_wit_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 2 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_1_split_goal_2 : fourbyte_strstr_safety_wit_1_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 2 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_1_split_goal_3 : fourbyte_strstr_safety_wit_1_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 2 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_1_split_goal_4 : fourbyte_strstr_safety_wit_1_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
-
-
-
-
-
-
-
+Lemma proof_of_fourbyte_strstr_safety_wit_1_split_goal_5 : fourbyte_strstr_safety_wit_1_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_fourbyte_strstr_safety_wit_1 : fourbyte_strstr_safety_wit_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 ns 2 PreH2 ltac:(lia)) as Hb.
-  split_pures; dump_pre_spatial;
-    rewrite ?nth_app_zero__proof_of_threebyte_2 by lia;
-    rewrite ?Z.shiftl_mul_pow2 by lia;
-    change (2 ^ 8) with 256 in *; change (2 ^ 16) with 65536 in *;
-    change (2 ^ 31) with 2147483648 in *; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_1_split_goal_1.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_1_split_goal_2.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_1_split_goal_3.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_1_split_goal_4.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_1_split_goal_5.
 Qed.
 
 
+Lemma proof_of_fourbyte_strstr_safety_wit_2_split_goal_1 : fourbyte_strstr_safety_wit_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 1 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_2_split_goal_2 : fourbyte_strstr_safety_wit_2_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 1 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_2_split_goal_3 : fourbyte_strstr_safety_wit_2_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 ns 1 PreH2 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_2_split_goal_4 : fourbyte_strstr_safety_wit_2_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
-
-
-
-
-
-
-
+Lemma proof_of_fourbyte_strstr_safety_wit_2_split_goal_5 : fourbyte_strstr_safety_wit_2_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_fourbyte_strstr_safety_wit_2 : fourbyte_strstr_safety_wit_2.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 ns 1 PreH2 ltac:(lia)) as Hb.
-  split_pures; dump_pre_spatial;
-    rewrite ?nth_app_zero__proof_of_threebyte_2 by lia;
-    rewrite ?Z.shiftl_mul_pow2 by lia;
-    change (2 ^ 8) with 256 in *; change (2 ^ 16) with 65536 in *;
-    change (2 ^ 31) with 2147483648 in *; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_2_split_goal_1.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_2_split_goal_2.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_2_split_goal_3.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_2_split_goal_4.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_2_split_goal_5.
 Qed.
 
 
+Lemma proof_of_fourbyte_strstr_safety_wit_11_split_goal_1 : fourbyte_strstr_safety_wit_11_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 2 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_11_split_goal_2 : fourbyte_strstr_safety_wit_11_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 2 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_11_split_goal_3 : fourbyte_strstr_safety_wit_11_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 2 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_11_split_goal_4 : fourbyte_strstr_safety_wit_11_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
-
-
-
-
-
-
-
+Lemma proof_of_fourbyte_strstr_safety_wit_11_split_goal_5 : fourbyte_strstr_safety_wit_11_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_fourbyte_strstr_safety_wit_11 : fourbyte_strstr_safety_wit_11.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 hs 2 PreH1 ltac:(lia)) as Hb.
-  split_pures; dump_pre_spatial;
-    rewrite ?nth_app_zero__proof_of_threebyte_2 by lia;
-    rewrite ?Z.shiftl_mul_pow2 by lia;
-    change (2 ^ 8) with 256 in *; change (2 ^ 16) with 65536 in *;
-    change (2 ^ 31) with 2147483648 in *; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_11_split_goal_1.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_11_split_goal_2.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_11_split_goal_3.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_11_split_goal_4.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_11_split_goal_5.
 Qed.
 
 
+Lemma proof_of_fourbyte_strstr_safety_wit_12_split_goal_1 : fourbyte_strstr_safety_wit_12_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 1 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_12_split_goal_2 : fourbyte_strstr_safety_wit_12_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 1 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. rewrite Z.shiftl_mul_pow2 by lia. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_12_split_goal_3 : fourbyte_strstr_safety_wit_12_split_goal_3.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  pose proof (byte_or_nul_range__proof_of_threebyte_2 hs 1 PreH1 ltac:(lia)) as Hbyte.
+  dump_pre_spatial. lia.
+Qed.
 
+Lemma proof_of_fourbyte_strstr_safety_wit_12_split_goal_4 : fourbyte_strstr_safety_wit_12_split_goal_4.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
-
-
-
-
-
-
-
+Lemma proof_of_fourbyte_strstr_safety_wit_12_split_goal_5 : fourbyte_strstr_safety_wit_12_split_goal_5.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+Qed.
 
 Lemma proof_of_fourbyte_strstr_safety_wit_12 : fourbyte_strstr_safety_wit_12.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  pose proof (nonzero_nth_bound__proof_of_threebyte_2 hs 1 PreH1 ltac:(lia)) as Hb.
-  split_pures; dump_pre_spatial;
-    rewrite ?nth_app_zero__proof_of_threebyte_2 by lia;
-    rewrite ?Z.shiftl_mul_pow2 by lia;
-    change (2 ^ 8) with 256 in *; change (2 ^ 16) with 65536 in *;
-    change (2 ^ 31) with 2147483648 in *; lia.
+  aggressive_pre_process.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_12_split_goal_1.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_12_split_goal_2.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_12_split_goal_3.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_12_split_goal_4.
+  - Goal_apply proof_of_fourbyte_strstr_safety_wit_12_split_goal_5.
 Qed.
 
 
@@ -1013,9 +1218,8 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists 3.
   split_pure_spatial.
-  - sep_apply (UCharArray.full_split_to_full h 3 (Zlength hs + 1) (hs ++ [0])).
-    cancel.
-    all: lia.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    apply (UCharArray.full_split_to_full h 3 (Zlength hs + 1) (hs ++ [0])). lia.
   - split_pures.
     all: dump_pre_spatial.
     all: try lia; try assumption.
@@ -1066,15 +1270,22 @@ Proof.
     simpl in PreH2.
     contradiction. }
   split_pure_spatial.
-  - replace h_2 with (h + i * sizeof (UCHAR)) by lia.
-    sep_apply (UCharArray.full_merge_to_full h i (Zlength hs + 1)).
-    rewrite <- sublist_split by (try rewrite Zlength_app_cons; lia).
-    rewrite sublist_self by (rewrite Zlength_app_cons; lia).
-    sep_apply (UCharArray.full_split_to_full h (i + 1) (Zlength hs + 1) (hs ++ [0])).
-    replace (h + i * sizeof (UCHAR) + 1 * sizeof (UCHAR)) with
-      (h + (i + 1) * sizeof (UCHAR)) by ring.
-    cancel.
-    all: lia.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns +:: 0)).
+    subst h_2.
+    sep_apply_l_atomic (UCharArray.full_merge_to_full h i (Zlength hs + 1)
+      (sublist 0 i (hs +:: 0))
+      (sublist i (Zlength hs + 1) (hs +:: 0))).
+    + dump_pre_spatial. lia.
+    + rewrite <- (sublist_split 0 (Zlength hs + 1) i (hs +:: 0)) by
+        (try rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
+      rewrite sublist_self by
+        (try rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
+      sep_apply_l_atomic (UCharArray.full_split_to_full h
+        (i + 1) (Zlength hs + 1) (hs +:: 0)).
+      * dump_pre_spatial. lia.
+      * replace (h + (i + 1) * sizeof ( UCHAR ))
+          with (h + i * sizeof ( UCHAR ) + 1 * sizeof ( UCHAR )) by ring.
+        cancel.
   - split_pures.
     all: dump_pre_spatial.
     all: try lia; try assumption.
@@ -1135,12 +1346,15 @@ Qed.
 Lemma proof_of_fourbyte_strstr_return_wit_1_split_goal_spatial : fourbyte_strstr_return_wit_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace h_2 with (h + i * sizeof (UCHAR)) by lia.
-  sep_apply (UCharArray.full_merge_to_full h i (Zlength hs + 1)).
-  rewrite <- sublist_split by (try rewrite Zlength_app_cons; lia).
-  rewrite sublist_self by (rewrite Zlength_app_cons; lia).
-  cancel.
-  all: lia.
+  subst h_2.
+  sep_apply_l_atomic (UCharArray.full_merge_to_full h i (Zlength hs + 1)
+      (sublist 0 i (hs +:: 0))
+      (sublist i (Zlength hs + 1) (hs +:: 0))).
+  - dump_pre_spatial. lia.
+  - rewrite <- (sublist_split 0 (Zlength hs + 1) i (hs +:: 0)) by
+      (try rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
+    rewrite sublist_self by (try rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
+    cancel.
 Qed.
 
 
@@ -1175,12 +1389,15 @@ Qed.
 Lemma proof_of_fourbyte_strstr_return_wit_2_split_goal_spatial : fourbyte_strstr_return_wit_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace h_2 with (h + i * sizeof (UCHAR)) by lia.
-  sep_apply (UCharArray.full_merge_to_full h i (Zlength hs + 1)).
-  rewrite <- sublist_split by (try rewrite Zlength_app_cons; lia).
-  rewrite sublist_self by (rewrite Zlength_app_cons; lia).
-  cancel.
-  all: lia.
+  subst h_2.
+  sep_apply_l_atomic (UCharArray.full_merge_to_full h i (Zlength hs + 1)
+      (sublist 0 i (hs +:: 0))
+      (sublist i (Zlength hs + 1) (hs +:: 0))).
+  - dump_pre_spatial. lia.
+  - rewrite <- (sublist_split 0 (Zlength hs + 1) i (hs +:: 0)) by
+      (try rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
+    rewrite sublist_self by (try rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
+    cancel.
 Qed.
 
 
@@ -1224,7 +1441,8 @@ Proof.
 Qed.
 
 
-Lemma proof_of_twoway_strstr_safety_wit_117_split_goal_1 : twoway_strstr_safety_wit_117_split_goal_1.
+(* Witnesses 104–107 are now in proof_auto.
+Lemma proof_of_twoway_strstr_safety_wit_104_split_goal_1 : twoway_strstr_safety_wit_104_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   replace (8 * 8) with 64 by lia.
@@ -1234,17 +1452,137 @@ Proof.
   entailer!.
 Qed.
 
+
+Lemma proof_of_twoway_strstr_safety_wit_104_split_goal_2 : twoway_strstr_safety_wit_104_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  replace (8 * 8) with 64 by lia.
+  rewrite Z.rem_mod_nonneg by lia.
+  pose proof (Z.mod_pos_bound
+    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia)).
+  entailer!.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_104 : twoway_strstr_safety_wit_104.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_twoway_strstr_safety_wit_104_split_goal_1.
+  - Goal_apply proof_of_twoway_strstr_safety_wit_104_split_goal_2.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_105_split_goal_1 : twoway_strstr_safety_wit_105_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_pos_pos
+    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
+  replace (8 * 8) with 64 by lia.
+  lia.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_105_split_goal_2 : twoway_strstr_safety_wit_105_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_pos_pos
+    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
+  replace (8 * 8) with 64 by lia.
+  lia.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_105 : twoway_strstr_safety_wit_105.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_twoway_strstr_safety_wit_105_split_goal_1.
+  - Goal_apply proof_of_twoway_strstr_safety_wit_105_split_goal_2.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_106_split_goal_1 : twoway_strstr_safety_wit_106_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_pos_pos (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) ltac:(lia)) as Hmod.
+  intro Hgt.
+  apply Z.compare_gt_iff in Hgt.
+  replace (8 * 8) with 64 in Hgt by lia.
+  lia.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_106_split_goal_2 : twoway_strstr_safety_wit_106_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_pos_pos (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) ltac:(lia)) as Hmod.
+  intro Hlt.
+  apply Z.compare_gt_iff in Hlt.
+  replace (8 * 8) with 64 in Hlt by lia.
+  lia.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_106 : twoway_strstr_safety_wit_106.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_twoway_strstr_safety_wit_106_split_goal_1.
+  - Goal_apply proof_of_twoway_strstr_safety_wit_106_split_goal_2.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_107_split_goal_1 : twoway_strstr_safety_wit_107_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_pos_pos (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) ltac:(lia)) as Hmod.
+  intro Hgt.
+  apply Z.compare_gt_iff in Hgt.
+  replace (8 * 8) with 64 in Hgt by lia.
+  lia.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_107_split_goal_2 : twoway_strstr_safety_wit_107_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_pos_pos (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) ltac:(lia)) as Hmod.
+  intro Hlt.
+  apply Z.compare_gt_iff in Hlt.
+  replace (8 * 8) with 64 in Hlt by lia.
+  lia.
+Qed.
+
+
+Lemma proof_of_twoway_strstr_safety_wit_107 : twoway_strstr_safety_wit_107.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_twoway_strstr_safety_wit_107_split_goal_1.
+  - Goal_apply proof_of_twoway_strstr_safety_wit_107_split_goal_2.
+Qed.
+*)
+
+Lemma proof_of_twoway_strstr_safety_wit_117_split_goal_1 : twoway_strstr_safety_wit_117_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_pos_pos
+    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
+  replace (8 * 8) with 64 by lia. lia.
+Qed.
 
 Lemma proof_of_twoway_strstr_safety_wit_117_split_goal_2 : twoway_strstr_safety_wit_117_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  replace (8 * 8) with 64 by lia.
-  rewrite Z.rem_mod_nonneg by lia.
-  pose proof (Z.mod_pos_bound
-    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia)).
-  entailer!.
+  dump_pre_spatial.
+  pose proof (Z.rem_bound_pos_pos
+    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
+  replace (8 * 8) with 64 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twoway_strstr_safety_wit_117 : twoway_strstr_safety_wit_117.
 Proof.
@@ -1253,17 +1591,14 @@ Proof.
   - Goal_apply proof_of_twoway_strstr_safety_wit_117_split_goal_2.
 Qed.
 
-
 Lemma proof_of_twoway_strstr_safety_wit_118_split_goal_1 : twoway_strstr_safety_wit_118_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
   pose proof (Z.rem_bound_pos_pos
     (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
-  replace (8 * 8) with 64 by lia.
-  lia.
+  replace (8 * 8) with 64 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twoway_strstr_safety_wit_118_split_goal_2 : twoway_strstr_safety_wit_118_split_goal_2.
 Proof.
@@ -1271,10 +1606,8 @@ Proof.
   dump_pre_spatial.
   pose proof (Z.rem_bound_pos_pos
     (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
-  replace (8 * 8) with 64 by lia.
-  lia.
+  replace (8 * 8) with 64 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twoway_strstr_safety_wit_118 : twoway_strstr_safety_wit_118.
 Proof.
@@ -1283,30 +1616,23 @@ Proof.
   - Goal_apply proof_of_twoway_strstr_safety_wit_118_split_goal_2.
 Qed.
 
-
 Lemma proof_of_twoway_strstr_safety_wit_119_split_goal_1 : twoway_strstr_safety_wit_119_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos_pos (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) ltac:(lia)) as Hmod.
-  intro Hgt.
-  apply Z.compare_gt_iff in Hgt.
-  replace (8 * 8) with 64 in Hgt by lia.
-  lia.
+  pose proof (Z.rem_bound_pos_pos
+    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
+  replace (8 * 8) with 64 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twoway_strstr_safety_wit_119_split_goal_2 : twoway_strstr_safety_wit_119_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos_pos (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) ltac:(lia)) as Hmod.
-  intro Hlt.
-  apply Z.compare_gt_iff in Hlt.
-  replace (8 * 8) with 64 in Hlt by lia.
-  lia.
+  pose proof (Z.rem_bound_pos_pos
+    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
+  replace (8 * 8) with 64 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twoway_strstr_safety_wit_119 : twoway_strstr_safety_wit_119.
 Proof.
@@ -1315,30 +1641,23 @@ Proof.
   - Goal_apply proof_of_twoway_strstr_safety_wit_119_split_goal_2.
 Qed.
 
-
 Lemma proof_of_twoway_strstr_safety_wit_120_split_goal_1 : twoway_strstr_safety_wit_120_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos_pos (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) ltac:(lia)) as Hmod.
-  intro Hgt.
-  apply Z.compare_gt_iff in Hgt.
-  replace (8 * 8) with 64 in Hgt by lia.
-  lia.
+  pose proof (Z.rem_bound_pos_pos
+    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
+  replace (8 * 8) with 64 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twoway_strstr_safety_wit_120_split_goal_2 : twoway_strstr_safety_wit_120_split_goal_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   dump_pre_spatial.
-  pose proof (Z.rem_bound_pos_pos (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) ltac:(lia)) as Hmod.
-  intro Hlt.
-  apply Z.compare_gt_iff in Hlt.
-  replace (8 * 8) with 64 in Hlt by lia.
-  lia.
+  pose proof (Z.rem_bound_pos_pos
+    (Znth (l - 1) (sublist pos end_ hs) 0) 64 ltac:(lia) PreH10).
+  replace (8 * 8) with 64 by lia. lia.
 Qed.
-
 
 Lemma proof_of_twoway_strstr_safety_wit_120 : twoway_strstr_safety_wit_120.
 Proof.
@@ -1590,7 +1909,7 @@ Ltac cf_step_finish :=
   | |- context [UInt64Array.full _ 4 ?bs] =>
     match goal with
     | |- context [UInt64Array.full _ 256 ?sh] =>
-      cf_spatial_choice ltac:(Exists bs sh; entailer!; try apply store_uint64_undef_store_uint64; try (rewrite Zlength_app, (Zlength_correct (0::nil)); cbn; lia))
+      cf_spatial_choice ltac:(Exists bs sh; split_pure_spatial; [cancel (UInt64Array.full (&("byteset")) 4 bs); cancel | split_pures; dump_pre_spatial; auto; try lia]; try (rewrite Zlength_app, (Zlength_correct (0::nil)); cbn; lia))
     end
   end.
 
@@ -1661,7 +1980,7 @@ Proof.
   assert (Hcmp : Z.compare (Znth (jp+k) ns 0) (Znth (0-1+k) ns 0) = Eq).
   { apply Z.compare_eq_iff. replace (0-1+k) with (k-1) by lia. symmetry; exact PreH2. }
   rewrite Hcmp in Hstep. destruct (Z.eq_dec k p); [|lia].
-  Left. Exists bs sh. entailer!.
+  Left. Exists bs sh. split_pure_spatial; [cancel (UInt64Array.full (&("byteset")) 4 bs); cancel | split_pures; dump_pre_spatial; auto; try lia].
 Qed.
 
 
@@ -1802,29 +2121,29 @@ Qed.
 Lemma proof_of_twoway_strstr_entail_wit_9_1 : twoway_strstr_entail_wit_9_1.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
- cf_prepare h n hs ns. cf_exit. cf_select.
+ sep_apply_l_atomic (store_uint64_undef_store_uint64 (&("mem0")) ms). cf_prepare h n hs ns. cf_exit. cf_select.
  all: unfold maxsuf_cut_index64.
  all: cf_step_finish.
 Qed.
 
 
 Lemma proof_of_twoway_strstr_entail_wit_9_2 : twoway_strstr_entail_wit_9_2.
-Proof. LLM_pre_process ltac:(lia || int_auto). cf_prepare h n hs ns. cf_exit. cf_select. all: unfold maxsuf_cut_index64. all: cf_step_finish.
+Proof. LLM_pre_process ltac:(lia || int_auto). sep_apply_l_atomic (store_uint64_undef_store_uint64 (&("mem0")) ms). cf_prepare h n hs ns. cf_exit. cf_select. all: unfold maxsuf_cut_index64. all: cf_step_finish.
 Qed.
 
 
 Lemma proof_of_twoway_strstr_entail_wit_9_3 : twoway_strstr_entail_wit_9_3.
-Proof. LLM_pre_process ltac:(lia || int_auto). cf_prepare h n hs ns. cf_exit. cf_select. all: unfold maxsuf_cut_index64. all: cf_step_finish.
+Proof. LLM_pre_process ltac:(lia || int_auto). sep_apply_l_atomic (store_uint64_undef_store_uint64 (&("mem0")) ms). cf_prepare h n hs ns. cf_exit. cf_select. all: unfold maxsuf_cut_index64. all: cf_step_finish.
 Qed.
 
 
 Lemma proof_of_twoway_strstr_entail_wit_9_4 : twoway_strstr_entail_wit_9_4.
-Proof. LLM_pre_process ltac:(lia || int_auto). cf_prepare h n hs ns. cf_exit. cf_select. all: unfold maxsuf_cut_index64. all: cf_step_finish.
+Proof. LLM_pre_process ltac:(lia || int_auto). sep_apply_l_atomic (store_uint64_undef_store_uint64 (&("mem0")) ms). cf_prepare h n hs ns. cf_exit. cf_select. all: unfold maxsuf_cut_index64. all: cf_step_finish.
 Qed.
 
 
 Lemma proof_of_twoway_strstr_entail_wit_9_5 : twoway_strstr_entail_wit_9_5.
-Proof. LLM_pre_process ltac:(lia || int_auto). cf_prepare h n hs ns. cf_exit. cf_select. all: unfold maxsuf_cut_index64. all: cf_step_finish.
+Proof. LLM_pre_process ltac:(lia || int_auto). sep_apply_l_atomic (store_uint64_undef_store_uint64 (&("mem0")) ms). cf_prepare h n hs ns. cf_exit. cf_select. all: unfold maxsuf_cut_index64. all: cf_step_finish.
 Qed.
 
 
@@ -1846,7 +2165,7 @@ Proof.
     - eassumption. }
   assert (Hsplitpos : 0 < unsigned_last_nbits (ms + 1) 64).
   { eapply memcmp_nonzero_count_positive; eauto. }
-  assert (Hoff : off = p) by (rewrite sizeof_uchar in PreH2; lia).
+  assert (Hoff : off = p) by (rewrite ?sizeof_uchar in PreH2; lia).
   assert (Hnonrep : sublist 0 (unsigned_last_nbits (ms+1) 64) ns <>
     sublist p (unsigned_last_nbits (ms+1) 64+p) ns).
   { rewrite Hoff in PreH5. eapply memcmp_nonzero_needle_nonrep; eauto; lia. }
@@ -1876,7 +2195,7 @@ Proof.
       repeat rewrite Zsublist_nil by lia.
       rewrite sublist_self by reflexivity.
       repeat rewrite UCharArray.full_empty.
-      entailer!.
+      cancel. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; lia].
     + split_pures; dump_pre_spatial; try lia; try assumption;
       try solve [apply Hcursor | rewrite PreH7; exact Hcursor | rewrite <- Hsplit_eq; apply Hcursor |
         rewrite unsigned_last_nbits_eq by (cbn; lia); rewrite PreH7; exact Hcursor].
@@ -1900,7 +2219,7 @@ Proof.
   { eapply factorization_done_search_split.
     - let Hnil := fresh "Hnil" in let Hpositive := fresh "Hpositive" in intro Hnil; assert (Hpositive : 0 < Zlength ns) by lia; rewrite Hnil, Zlength_nil in Hpositive; lia.
     - eassumption. }
-  assert (Hoff : off = p) by (rewrite sizeof_uchar in PreH2; lia).
+  assert (Hoff : off = p) by (rewrite ?sizeof_uchar in PreH2; lia).
   assert (Hsplitpos : 0 < unsigned_last_nbits (ms + 1) 64).
   { eapply memcmp_nonzero_count_positive; eauto. }
   assert (Hnonrep :
@@ -1954,7 +2273,7 @@ Proof.
     repeat rewrite Zsublist_nil by lia.
     rewrite sublist_self by reflexivity.
     repeat rewrite UCharArray.full_empty.
-    entailer!.
+      cancel. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; lia].
   - split_pures; dump_pre_spatial; try lia; try assumption;
       try solve [apply Hcursor | rewrite PreH7; exact Hcursor | rewrite <- Hsplit_eq; apply Hcursor |
         rewrite unsigned_last_nbits_eq by (cbn; lia); rewrite PreH7; exact Hcursor].
@@ -1983,7 +2302,7 @@ Proof.
     - eassumption. }
   assert (Hsplitpos : 0 < unsigned_last_nbits (ms + 1) 64).
   { eapply memcmp_nonzero_count_positive; eauto. }
-  assert (Hoff : off = p) by (rewrite sizeof_uchar in PreH2; lia).
+  assert (Hoff : off = p) by (rewrite ?sizeof_uchar in PreH2; lia).
   assert (Hnonrep : sublist 0 (unsigned_last_nbits (ms+1) 64) ns <>
     sublist p (unsigned_last_nbits (ms+1) 64+p) ns).
   { rewrite Hoff in PreH5. eapply memcmp_nonzero_needle_nonrep; eauto; lia. }
@@ -2013,7 +2332,7 @@ Proof.
       repeat rewrite Zsublist_nil by lia.
       rewrite sublist_self by reflexivity.
       repeat rewrite UCharArray.full_empty.
-      entailer!.
+      cancel. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; lia].
     + split_pures; dump_pre_spatial; try lia; try assumption;
       try solve [apply Hcursor | rewrite PreH7; exact Hcursor | rewrite <- Hsplit_eq; apply Hcursor |
         rewrite unsigned_last_nbits_eq by (cbn; lia); rewrite PreH7; exact Hcursor].
@@ -2037,7 +2356,7 @@ Proof.
   { eapply factorization_done_search_split.
     - let Hnil := fresh "Hnil" in let Hpositive := fresh "Hpositive" in intro Hnil; assert (Hpositive : 0 < Zlength ns) by lia; rewrite Hnil, Zlength_nil in Hpositive; lia.
     - eassumption. }
-  assert (Hoff : off = p) by (rewrite sizeof_uchar in PreH2; lia).
+  assert (Hoff : off = p) by (rewrite ?sizeof_uchar in PreH2; lia).
   assert (Hsplitpos : 0 < unsigned_last_nbits (ms + 1) 64).
   { eapply memcmp_nonzero_count_positive; eauto. }
   assert (Hnonrep :
@@ -2091,7 +2410,7 @@ Proof.
     repeat rewrite Zsublist_nil by lia.
     rewrite sublist_self by reflexivity.
     repeat rewrite UCharArray.full_empty.
-    entailer!.
+      cancel. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; lia].
   - split_pures; dump_pre_spatial; try lia; try assumption;
       try solve [apply Hcursor | rewrite PreH7; exact Hcursor | rewrite <- Hsplit_eq; apply Hcursor |
         rewrite unsigned_last_nbits_eq by (cbn; lia); rewrite PreH7; exact Hcursor].
@@ -2118,7 +2437,7 @@ Proof.
   { eapply factorization_done_search_split.
     - let Hnil := fresh "Hnil" in let Hpositive := fresh "Hpositive" in intro Hnil; assert (Hpositive : 0 < Zlength ns) by lia; rewrite Hnil, Zlength_nil in Hpositive; lia.
     - eassumption. }
-  assert (Hoff : off = p) by (rewrite sizeof_uchar in PreH1; lia).
+  assert (Hoff : off = p) by (rewrite ?sizeof_uchar in PreH1; lia).
   subst off.
   unfold memcmp_zero in PreH4.
   destruct PreH4 as [_ Hcmp].
@@ -2150,7 +2469,8 @@ Proof.
       cancel (UInt64Array.full &( "shift" ) 256 sh).
       repeat rewrite Zsublist_nil by lia.
       rewrite sublist_self by reflexivity.
-      repeat rewrite UCharArray.full_empty. entailer!.
+      repeat rewrite UCharArray.full_empty.
+      cancel. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; lia].
     + split_pures; dump_pre_spatial; try lia; try assumption;
       try solve [apply Hcursor | rewrite PreH7; exact Hcursor | rewrite <- Hsplit_eq; apply Hcursor |
         rewrite unsigned_last_nbits_eq by (cbn; lia); rewrite PreH7; exact Hcursor].
@@ -2166,7 +2486,8 @@ Proof.
       cancel (UInt64Array.full &( "shift" ) 256 sh).
       repeat rewrite Zsublist_nil by lia.
       rewrite sublist_self by reflexivity.
-      repeat rewrite UCharArray.full_empty. entailer!.
+      repeat rewrite UCharArray.full_empty.
+      cancel. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; lia].
     + split_pures; dump_pre_spatial; try lia; try assumption;
       try solve [apply Hcursor | rewrite PreH7; exact Hcursor | rewrite <- Hsplit_eq; apply Hcursor |
         rewrite unsigned_last_nbits_eq by (cbn; lia); rewrite PreH7; exact Hcursor].
@@ -2191,7 +2512,7 @@ Proof.
   { eapply factorization_done_search_split.
     - let Hnil := fresh "Hnil" in let Hpositive := fresh "Hpositive" in intro Hnil; assert (Hpositive : 0 < Zlength ns) by lia; rewrite Hnil, Zlength_nil in Hpositive; lia.
     - eassumption. }
-  assert (Hoff : off = p) by (rewrite sizeof_uchar in PreH1; lia).
+  assert (Hoff : off = p) by (rewrite ?sizeof_uchar in PreH1; lia).
   subst off.
   unfold memcmp_zero in PreH4.
   destruct PreH4 as [_ Hcmp].
@@ -2223,7 +2544,8 @@ Proof.
       cancel (UInt64Array.full &( "shift" ) 256 sh).
       repeat rewrite Zsublist_nil by lia.
       rewrite sublist_self by reflexivity.
-      repeat rewrite UCharArray.full_empty. entailer!.
+      repeat rewrite UCharArray.full_empty.
+      cancel. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; lia].
     + split_pures; dump_pre_spatial; try lia; try assumption;
       try solve [apply Hcursor | rewrite PreH7; exact Hcursor | rewrite <- Hsplit_eq; apply Hcursor |
         rewrite unsigned_last_nbits_eq by (cbn; lia); rewrite PreH7; exact Hcursor].
@@ -2239,7 +2561,8 @@ Proof.
       cancel (UInt64Array.full &( "shift" ) 256 sh).
       repeat rewrite Zsublist_nil by lia.
       rewrite sublist_self by reflexivity.
-      repeat rewrite UCharArray.full_empty. entailer!.
+      repeat rewrite UCharArray.full_empty.
+      cancel. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; lia].
     + split_pures; dump_pre_spatial; try lia; try assumption;
       try solve [apply Hcursor | rewrite PreH7; exact Hcursor | rewrite <- Hsplit_eq; apply Hcursor |
         rewrite unsigned_last_nbits_eq by (cbn; lia); rewrite PreH7; exact Hcursor].
@@ -2258,7 +2581,7 @@ Proof.
   unfold memchr_zero_result in PreH2.
   destruct PreH2 as [[Hshort [Hret Hnonnull]] | [Hcount Hzero]].
   2: contradiction.
-  rewrite sizeof_uchar in PreH1, PreH3, PreH4, PreH5.
+  rewrite ?sizeof_uchar in PreH1, PreH3, PreH4, PreH5.
   rewrite !Z.quot_1_r in PreH1, PreH3.
   assert (Hsuflen : Zlength (sublist end_ (Zlength hs) hs) =
       Zlength hs - end_).
@@ -2280,23 +2603,23 @@ Proof.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + end_ * 1) with
       (h + pos + (end_ - pos) * sizeof(UCHAR))
-      by (rewrite sizeof_uchar; lia).
+      by (rewrite ?sizeof_uchar; lia).
     replace (Zlength hs - end_ + 1) with
       (Zlength hs + 1 - pos - (end_ - pos)) by lia.
-    sep_apply (UCharArray.full_merge_to_full
+    sep_apply_l_atomic (UCharArray.full_merge_to_full
       (h + pos) (end_ - pos) (Zlength hs + 1 - pos)
       (sublist pos end_ hs)
-      (sublist end_ (Zlength hs) hs ++ [0])).
+      (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
     replace (sublist pos end_ hs ++
         (sublist end_ (Zlength hs) hs ++ [0]))
       with (sublist pos (Zlength hs) hs ++ [0]).
     2:{ rewrite app_assoc.
         rewrite <- (sublist_split pos (Zlength hs) end_ hs) by lia.
         reflexivity. }
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) (Zlength hs - pos)
       (Zlength hs + 1 - pos)
-      (sublist pos (Zlength hs) hs ++ [0])).
+      (sublist pos (Zlength hs) hs ++ [0]) ltac:(lia)).
     assert (Htaillen : Zlength (sublist pos (Zlength hs) hs) =
         Zlength hs - pos) by (rewrite Zlength_sublist; lia).
     rewrite <- Htaillen.
@@ -2312,12 +2635,10 @@ Proof.
     rewrite (Zsublist_nil [] 0 0) by lia.
     rewrite (Zsublist_nil hs (Zlength hs) (Zlength hs)) by lia.
     rewrite Zlength_sublist by lia.
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos + (Zlength hs - pos) * 1) with
       (h + Zlength hs) by lia.
-    cbn.
-    cancel.
-    all: try entailer!.
+    rewrite Zlength_nil, Z.add_0_l. cbn [app]. cancel.
     all: repeat rewrite Zlength_app, Zlength_cons, Zlength_nil, Zlength_sublist;
       try lia.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
@@ -2333,7 +2654,7 @@ Proof.
   unfold memchr_zero_result in PreH2.
   destruct PreH2 as [[Hshort [Hret Hnonnull]] | [Hcount Hzero]].
   2: contradiction.
-  rewrite sizeof_uchar in PreH1, PreH3, PreH4, PreH5.
+  rewrite ?sizeof_uchar in PreH1, PreH3, PreH4, PreH5.
   rewrite !Z.quot_1_r in PreH1, PreH3.
   assert (Hsuflen : Zlength (sublist end_ (Zlength hs) hs) =
       Zlength hs - end_).
@@ -2355,23 +2676,23 @@ Proof.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + end_ * 1) with
       (h + pos + (end_ - pos) * sizeof(UCHAR))
-      by (rewrite sizeof_uchar; lia).
+      by (rewrite ?sizeof_uchar; lia).
     replace (Zlength hs - end_ + 1) with
       (Zlength hs + 1 - pos - (end_ - pos)) by lia.
-    sep_apply (UCharArray.full_merge_to_full
+    sep_apply_l_atomic (UCharArray.full_merge_to_full
       (h + pos) (end_ - pos) (Zlength hs + 1 - pos)
       (sublist pos end_ hs)
-      (sublist end_ (Zlength hs) hs ++ [0])).
+      (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
     replace (sublist pos end_ hs ++
         (sublist end_ (Zlength hs) hs ++ [0]))
       with (sublist pos (Zlength hs) hs ++ [0]).
     2:{ rewrite app_assoc.
         rewrite <- (sublist_split pos (Zlength hs) end_ hs) by lia.
         reflexivity. }
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) (Zlength hs - pos)
       (Zlength hs + 1 - pos)
-      (sublist pos (Zlength hs) hs ++ [0])).
+      (sublist pos (Zlength hs) hs ++ [0]) ltac:(lia)).
     assert (Htaillen : Zlength (sublist pos (Zlength hs) hs) =
         Zlength hs - pos) by (rewrite Zlength_sublist; lia).
     rewrite <- Htaillen.
@@ -2387,12 +2708,10 @@ Proof.
     rewrite (Zsublist_nil [] 0 0) by lia.
     rewrite (Zsublist_nil hs (Zlength hs) (Zlength hs)) by lia.
     rewrite Zlength_sublist by lia.
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos + (Zlength hs - pos) * 1) with
       (h + Zlength hs) by lia.
-    cbn.
-    cancel.
-    all: try entailer!.
+    rewrite Zlength_nil, Z.add_0_l. cbn [app]. cancel.
     all: repeat rewrite Zlength_app, Zlength_cons, Zlength_nil, Zlength_sublist;
       try lia.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
@@ -2408,7 +2727,7 @@ Proof.
   unfold memchr_zero_result in PreH2.
   destruct PreH2 as [[Hshort [Hret Hnonnull]] | [Hcount Hzero]].
   2: contradiction.
-  rewrite sizeof_uchar in PreH1, PreH3, PreH4, PreH5.
+  rewrite ?sizeof_uchar in PreH1, PreH3, PreH4, PreH5.
   rewrite !Z.quot_1_r in PreH1, PreH3.
   assert (Hsuflen : Zlength (sublist end_ (Zlength hs) hs) =
       Zlength hs - end_).
@@ -2430,23 +2749,23 @@ Proof.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + end_ * 1) with
       (h + pos + (end_ - pos) * sizeof(UCHAR))
-      by (rewrite sizeof_uchar; lia).
+      by (rewrite ?sizeof_uchar; lia).
     replace (Zlength hs - end_ + 1) with
       (Zlength hs + 1 - pos - (end_ - pos)) by lia.
-    sep_apply (UCharArray.full_merge_to_full
+    sep_apply_l_atomic (UCharArray.full_merge_to_full
       (h + pos) (end_ - pos) (Zlength hs + 1 - pos)
       (sublist pos end_ hs)
-      (sublist end_ (Zlength hs) hs ++ [0])).
+      (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
     replace (sublist pos end_ hs ++
         (sublist end_ (Zlength hs) hs ++ [0]))
       with (sublist pos (Zlength hs) hs ++ [0]).
     2:{ rewrite app_assoc.
         rewrite <- (sublist_split pos (Zlength hs) end_ hs) by lia.
         reflexivity. }
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) (Zlength hs - pos)
       (Zlength hs + 1 - pos)
-      (sublist pos (Zlength hs) hs ++ [0])).
+      (sublist pos (Zlength hs) hs ++ [0]) ltac:(lia)).
     assert (Htaillen : Zlength (sublist pos (Zlength hs) hs) =
         Zlength hs - pos) by (rewrite Zlength_sublist; lia).
     rewrite <- Htaillen.
@@ -2462,12 +2781,10 @@ Proof.
     rewrite (Zsublist_nil [] 0 0) by lia.
     rewrite (Zsublist_nil hs (Zlength hs) (Zlength hs)) by lia.
     rewrite Zlength_sublist by lia.
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos + (Zlength hs - pos) * 1) with
       (h + Zlength hs) by lia.
-    cbn.
-    cancel.
-    all: try entailer!.
+    rewrite Zlength_nil, Z.add_0_l. cbn [app]. cancel.
     all: repeat rewrite Zlength_app, Zlength_cons, Zlength_nil, Zlength_sublist;
       try lia.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
@@ -2483,7 +2800,7 @@ Proof.
   unfold memchr_zero_result in PreH2.
   destruct PreH2 as [[Hshort [Hret Hnonnull]] | [Hcount Hzero]].
   2: contradiction.
-  rewrite sizeof_uchar in PreH1, PreH3, PreH4, PreH5.
+  rewrite ?sizeof_uchar in PreH1, PreH3, PreH4, PreH5.
   rewrite !Z.quot_1_r in PreH1, PreH3.
   assert (Hsuflen : Zlength (sublist end_ (Zlength hs) hs) =
       Zlength hs - end_).
@@ -2505,23 +2822,23 @@ Proof.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + end_ * 1) with
       (h + pos + (end_ - pos) * sizeof(UCHAR))
-      by (rewrite sizeof_uchar; lia).
+      by (rewrite ?sizeof_uchar; lia).
     replace (Zlength hs - end_ + 1) with
       (Zlength hs + 1 - pos - (end_ - pos)) by lia.
-    sep_apply (UCharArray.full_merge_to_full
+    sep_apply_l_atomic (UCharArray.full_merge_to_full
       (h + pos) (end_ - pos) (Zlength hs + 1 - pos)
       (sublist pos end_ hs)
-      (sublist end_ (Zlength hs) hs ++ [0])).
+      (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
     replace (sublist pos end_ hs ++
         (sublist end_ (Zlength hs) hs ++ [0]))
       with (sublist pos (Zlength hs) hs ++ [0]).
     2:{ rewrite app_assoc.
         rewrite <- (sublist_split pos (Zlength hs) end_ hs) by lia.
         reflexivity. }
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) (Zlength hs - pos)
       (Zlength hs + 1 - pos)
-      (sublist pos (Zlength hs) hs ++ [0])).
+      (sublist pos (Zlength hs) hs ++ [0]) ltac:(lia)).
     assert (Htaillen : Zlength (sublist pos (Zlength hs) hs) =
         Zlength hs - pos) by (rewrite Zlength_sublist; lia).
     rewrite <- Htaillen.
@@ -2537,12 +2854,10 @@ Proof.
     rewrite (Zsublist_nil [] 0 0) by lia.
     rewrite (Zsublist_nil hs (Zlength hs) (Zlength hs)) by lia.
     rewrite Zlength_sublist by lia.
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos + (Zlength hs - pos) * 1) with
       (h + Zlength hs) by lia.
-    cbn.
-    cancel.
-    all: try entailer!.
+    rewrite Zlength_nil, Z.add_0_l. cbn [app]. cancel.
     all: repeat rewrite Zlength_app, Zlength_cons, Zlength_nil, Zlength_sublist;
       try lia.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
@@ -2558,7 +2873,7 @@ Proof.
   unfold memchr_zero_result in PreH1.
   destruct PreH1 as [[Hshort [Hret Hnonnull]] | [Hcount Hret]].
   - contradiction.
-  - rewrite sizeof_uchar in PreH2, PreH3, PreH4.
+  - rewrite ?sizeof_uchar in PreH2, PreH3, PreH4.
     rewrite !Z.quot_1_r in PreH2.
     set (q := Z.lor l 63).
     assert (Hqnonneg : 0 <= q).
@@ -2593,16 +2908,16 @@ Proof.
     Exists pos (end_ + q) bs sh.
     split_pure_spatial.
     + rewrite PreH3, PreH4.
-      rewrite sizeof_uchar.
+      rewrite ?sizeof_uchar.
       rewrite Hsuflen.
       replace (h + end_ * 1) with (h + end_) by lia.
       replace (Zlength hs - end_ + 1) with
         (Zlength hs + 1 - end_) by lia.
       replace (h + end_ + q) with
-        (h + end_ + q * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-      sep_apply (UCharArray.full_split_to_full
+        (h + end_ + q * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+      sep_apply_l_atomic (UCharArray.full_split_to_full
         (h + end_) q (Zlength hs + 1 - end_)
-        (sublist end_ (Zlength hs) hs ++ [0])).
+        (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
       assert (Hprefix :
         sublist 0 q (sublist end_ (Zlength hs) hs ++ [0]) =
         sublist end_ (end_ + q) hs).
@@ -2635,22 +2950,21 @@ Proof.
       replace (h + pos * 1) with (h + pos) by lia.
       replace (h + end_) with
         (h + pos + (end_ - pos) * sizeof(UCHAR))
-        by (rewrite sizeof_uchar; lia).
+        by (rewrite ?sizeof_uchar; lia).
       replace q with
         (end_ + q - pos - (end_ - pos)) at 1 by lia.
-      sep_apply (UCharArray.full_merge_to_full
+      sep_apply_l_atomic (UCharArray.full_merge_to_full
         (h + pos) (end_ - pos) (end_ + q - pos)
         (sublist pos end_ hs)
-        (sublist end_ (end_ + q) hs)).
+        (sublist end_ (end_ + q) hs) ltac:(lia)).
       replace (sublist pos end_ hs ++ sublist end_ (end_ + q) hs)
         with (sublist pos (end_ + q) hs).
       2:{ rewrite <- sublist_split by lia. reflexivity. }
-      rewrite sizeof_uchar.
+      rewrite ?sizeof_uchar.
       rewrite Zlength_sublist by lia.
       replace (Zlength hs + 1 - end_ - q) with
         (Zlength hs - (end_ + q) + 1) by lia.
       cancel.
-      all: try entailer!.
     + split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
         try (apply Z.quot_pos; lia);
         try (apply Z.quot_lt_upper_bound; lia);
@@ -2664,7 +2978,7 @@ Proof.
   unfold memchr_zero_result in PreH1.
   destruct PreH1 as [[Hshort [Hret Hnonnull]] | [Hcount Hret]].
   - contradiction.
-  - rewrite sizeof_uchar in PreH2, PreH3, PreH4.
+  - rewrite ?sizeof_uchar in PreH2, PreH3, PreH4.
     rewrite !Z.quot_1_r in PreH2.
     set (q := Z.lor l 63).
     assert (Hqnonneg : 0 <= q).
@@ -2699,16 +3013,16 @@ Proof.
     Exists pos (end_ + q) bs sh.
     split_pure_spatial.
     + rewrite PreH3, PreH4.
-      rewrite sizeof_uchar.
+      rewrite ?sizeof_uchar.
       rewrite Hsuflen.
       replace (h + end_ * 1) with (h + end_) by lia.
       replace (Zlength hs - end_ + 1) with
         (Zlength hs + 1 - end_) by lia.
       replace (h + end_ + q) with
-        (h + end_ + q * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-      sep_apply (UCharArray.full_split_to_full
+        (h + end_ + q * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+      sep_apply_l_atomic (UCharArray.full_split_to_full
         (h + end_) q (Zlength hs + 1 - end_)
-        (sublist end_ (Zlength hs) hs ++ [0])).
+        (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
       assert (Hprefix :
         sublist 0 q (sublist end_ (Zlength hs) hs ++ [0]) =
         sublist end_ (end_ + q) hs).
@@ -2741,22 +3055,21 @@ Proof.
       replace (h + pos * 1) with (h + pos) by lia.
       replace (h + end_) with
         (h + pos + (end_ - pos) * sizeof(UCHAR))
-        by (rewrite sizeof_uchar; lia).
+        by (rewrite ?sizeof_uchar; lia).
       replace q with
         (end_ + q - pos - (end_ - pos)) at 1 by lia.
-      sep_apply (UCharArray.full_merge_to_full
+      sep_apply_l_atomic (UCharArray.full_merge_to_full
         (h + pos) (end_ - pos) (end_ + q - pos)
         (sublist pos end_ hs)
-        (sublist end_ (end_ + q) hs)).
+        (sublist end_ (end_ + q) hs) ltac:(lia)).
       replace (sublist pos end_ hs ++ sublist end_ (end_ + q) hs)
         with (sublist pos (end_ + q) hs).
       2:{ rewrite <- sublist_split by lia. reflexivity. }
-      rewrite sizeof_uchar.
+      rewrite ?sizeof_uchar.
       rewrite Zlength_sublist by lia.
       replace (Zlength hs + 1 - end_ - q) with
         (Zlength hs - (end_ + q) + 1) by lia.
       cancel.
-      all: try entailer!.
     + split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
         try (apply Z.quot_pos; lia);
         try (apply Z.quot_lt_upper_bound; lia);
@@ -2770,7 +3083,7 @@ Proof.
   unfold memchr_zero_result in PreH1.
   destruct PreH1 as [[Hshort [Hret Hnonnull]] | [Hcount Hret]].
   - contradiction.
-  - rewrite sizeof_uchar in PreH2, PreH3, PreH4.
+  - rewrite ?sizeof_uchar in PreH2, PreH3, PreH4.
     rewrite !Z.quot_1_r in PreH2.
     set (q := Z.lor l 63).
     assert (Hqnonneg : 0 <= q).
@@ -2805,16 +3118,16 @@ Proof.
     Exists pos (end_ + q) bs sh.
     split_pure_spatial.
     + rewrite PreH3, PreH4.
-      rewrite sizeof_uchar.
+      rewrite ?sizeof_uchar.
       rewrite Hsuflen.
       replace (h + end_ * 1) with (h + end_) by lia.
       replace (Zlength hs - end_ + 1) with
         (Zlength hs + 1 - end_) by lia.
       replace (h + end_ + q) with
-        (h + end_ + q * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-      sep_apply (UCharArray.full_split_to_full
+        (h + end_ + q * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+      sep_apply_l_atomic (UCharArray.full_split_to_full
         (h + end_) q (Zlength hs + 1 - end_)
-        (sublist end_ (Zlength hs) hs ++ [0])).
+        (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
       assert (Hprefix :
         sublist 0 q (sublist end_ (Zlength hs) hs ++ [0]) =
         sublist end_ (end_ + q) hs).
@@ -2847,22 +3160,21 @@ Proof.
       replace (h + pos * 1) with (h + pos) by lia.
       replace (h + end_) with
         (h + pos + (end_ - pos) * sizeof(UCHAR))
-        by (rewrite sizeof_uchar; lia).
+        by (rewrite ?sizeof_uchar; lia).
       replace q with
         (end_ + q - pos - (end_ - pos)) at 1 by lia.
-      sep_apply (UCharArray.full_merge_to_full
+      sep_apply_l_atomic (UCharArray.full_merge_to_full
         (h + pos) (end_ - pos) (end_ + q - pos)
         (sublist pos end_ hs)
-        (sublist end_ (end_ + q) hs)).
+        (sublist end_ (end_ + q) hs) ltac:(lia)).
       replace (sublist pos end_ hs ++ sublist end_ (end_ + q) hs)
         with (sublist pos (end_ + q) hs).
       2:{ rewrite <- sublist_split by lia. reflexivity. }
-      rewrite sizeof_uchar.
+      rewrite ?sizeof_uchar.
       rewrite Zlength_sublist by lia.
       replace (Zlength hs + 1 - end_ - q) with
         (Zlength hs - (end_ + q) + 1) by lia.
       cancel.
-      all: try entailer!.
     + split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
         try (apply Z.quot_pos; lia);
         try (apply Z.quot_lt_upper_bound; lia);
@@ -2876,7 +3188,7 @@ Proof.
   unfold memchr_zero_result in PreH1.
   destruct PreH1 as [[Hshort [Hret Hnonnull]] | [Hcount Hret]].
   - contradiction.
-  - rewrite sizeof_uchar in PreH2, PreH3, PreH4.
+  - rewrite ?sizeof_uchar in PreH2, PreH3, PreH4.
     rewrite !Z.quot_1_r in PreH2.
     set (q := Z.lor l 63).
     assert (Hqnonneg : 0 <= q).
@@ -2911,16 +3223,16 @@ Proof.
     Exists pos (end_ + q) bs sh.
     split_pure_spatial.
     + rewrite PreH3, PreH4.
-      rewrite sizeof_uchar.
+      rewrite ?sizeof_uchar.
       rewrite Hsuflen.
       replace (h + end_ * 1) with (h + end_) by lia.
       replace (Zlength hs - end_ + 1) with
         (Zlength hs + 1 - end_) by lia.
       replace (h + end_ + q) with
-        (h + end_ + q * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-      sep_apply (UCharArray.full_split_to_full
+        (h + end_ + q * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+      sep_apply_l_atomic (UCharArray.full_split_to_full
         (h + end_) q (Zlength hs + 1 - end_)
-        (sublist end_ (Zlength hs) hs ++ [0])).
+        (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
       assert (Hprefix :
         sublist 0 q (sublist end_ (Zlength hs) hs ++ [0]) =
         sublist end_ (end_ + q) hs).
@@ -2953,22 +3265,21 @@ Proof.
       replace (h + pos * 1) with (h + pos) by lia.
       replace (h + end_) with
         (h + pos + (end_ - pos) * sizeof(UCHAR))
-        by (rewrite sizeof_uchar; lia).
+        by (rewrite ?sizeof_uchar; lia).
       replace q with
         (end_ + q - pos - (end_ - pos)) at 1 by lia.
-      sep_apply (UCharArray.full_merge_to_full
+      sep_apply_l_atomic (UCharArray.full_merge_to_full
         (h + pos) (end_ - pos) (end_ + q - pos)
         (sublist pos end_ hs)
-        (sublist end_ (end_ + q) hs)).
+        (sublist end_ (end_ + q) hs) ltac:(lia)).
       replace (sublist pos end_ hs ++ sublist end_ (end_ + q) hs)
         with (sublist pos (end_ + q) hs).
       2:{ rewrite <- sublist_split by lia. reflexivity. }
-      rewrite sizeof_uchar.
+      rewrite ?sizeof_uchar.
       rewrite Zlength_sublist by lia.
       replace (Zlength hs + 1 - end_ - q) with
         (Zlength hs - (end_ + q) + 1) by lia.
       cancel.
-      all: try entailer!.
     + split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
         try (apply Z.quot_pos; lia);
         try (apply Z.quot_lt_upper_bound; lia);
@@ -2976,16 +3287,15 @@ Proof.
 Qed.
 
 
-Ltac establish_ready_window PreH1 PreH2 PreH3 z h end__2 pos_2 l hs :=
-  rewrite sizeof_uchar in PreH1, PreH2, PreH3;
+Ltac establish_ready_window PreH1 PreH2 PreH3 z h end_ pos l hs :=
   rewrite Z.quot_1_r in PreH1;
-  assert (Hoff : unsigned_last_nbits (z - h) 64 = end__2 - pos_2) by
+  assert (Hoff : unsigned_last_nbits (z - h) 64 = end_ - pos) by
     (rewrite PreH2, PreH3; unfold unsigned_last_nbits;
      rewrite Z.mod_small; lia);
-  assert (Hroom : l <= end__2 - pos_2) by
+  assert (Hroom : l <= end_ - pos) by
     (rewrite Hoff in PreH1; lia);
   assert (Hbyte : 0 <= Znth (l - 1)
-      (sublist pos_2 end__2 hs) 0 < 256) by
+      (sublist pos end_ hs) 0 < 256) by
     (rewrite Znth_sublist by lia;
      apply nonzero_nth_bound__proof_of_threebyte_2; try assumption; lia).
 
@@ -3037,8 +3347,9 @@ Proof.
   establish_ready_window PreH1 PreH2 PreH3 z h_2 end_ pos l hs.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption;
       try (apply Z.quot_pos; lia);
       try (apply Z.quot_lt_upper_bound; lia).
 Qed.
@@ -3092,8 +3403,9 @@ Proof.
   establish_ready_window PreH1 PreH2 PreH3 z h_2 end_ pos l hs.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption;
       try (apply Z.quot_pos; lia);
       try (apply Z.quot_lt_upper_bound; lia).
 Qed.
@@ -3147,8 +3459,9 @@ Proof.
   establish_ready_window PreH1 PreH2 PreH3 z h_2 end_ pos l hs.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption;
       try (apply Z.quot_pos; lia);
       try (apply Z.quot_lt_upper_bound; lia).
 Qed.
@@ -3202,8 +3515,9 @@ Proof.
   establish_ready_window PreH1 PreH2 PreH3 z h_2 end_ pos l hs.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption;
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption;
       try (apply Z.quot_pos; lia);
       try (apply Z.quot_lt_upper_bound; lia).
 Qed.
@@ -3260,8 +3574,9 @@ Proof.
   assert (last = l - 1) by lia. subst last.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. rewrite PreH4. eapply terminated_nonzero_lt_stage12.
       * lia.
       * exact Hnz.
@@ -3301,8 +3616,9 @@ Proof.
   assert (last = l - 1) by lia. subst last.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. destruct (Z_lt_ge_dec mem l); [lia|].
       assert (mem = l) by lia. subst mem.
       rewrite PreH4 in Hnz. rewrite app_Znth2 in Hnz by lia.
@@ -3344,8 +3660,9 @@ Proof.
   assert (last = l - 1) by lia. subst last.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. rewrite PreH4. eapply terminated_nonzero_lt_stage12.
       * lia.
       * exact Hnz.
@@ -3385,8 +3702,9 @@ Proof.
   assert (last = l - 1) by lia. subst last.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. destruct (Z_lt_ge_dec mem l); [lia|].
       assert (mem = l) by lia. subst mem.
       rewrite PreH4 in Hnz. rewrite app_Znth2 in Hnz by lia.
@@ -3428,8 +3746,9 @@ Proof.
   assert (last = l - 1) by lia. subst last.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. destruct (Z_lt_ge_dec mem l); [lia|].
       assert (mem = l) by lia. subst mem.
       rewrite PreH4 in Hnz. rewrite app_Znth2 in Hnz by lia.
@@ -3469,8 +3788,9 @@ Proof.
   assert (last = l - 1) by lia. subst last.
   Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. destruct (Z_lt_ge_dec mem l); [lia|].
       assert (mem = l) by lia. subst mem.
       rewrite PreH4 in Hnz. rewrite app_Znth2 in Hnz by lia.
@@ -3494,8 +3814,9 @@ Proof.
 
   Left. Left. Left. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. rewrite PreH5. eapply terminated_nonzero_lt_stage12; [lia|exact Hnz].
     + unfold right_half_matched in *.
       destruct PreH17 as [Hbound PreH17]. split; [lia|].
@@ -3522,8 +3843,9 @@ Proof.
 
   Left. Left. Right. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. rewrite PreH5. eapply terminated_nonzero_lt_stage12; [lia|exact Hnz].
     + unfold right_half_matched in *.
       destruct PreH17 as [Hbound PreH17]. split; [lia|].
@@ -3550,8 +3872,9 @@ Proof.
 
   Left. Right. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. rewrite PreH5. eapply terminated_nonzero_lt_stage12; [lia|exact Hnz].
     + unfold right_half_matched in *.
       destruct PreH17 as [Hbound PreH17]. split; [lia|].
@@ -3578,8 +3901,9 @@ Proof.
 
   Right. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + intros Hnz. rewrite PreH5. eapply terminated_nonzero_lt_stage12; [lia|exact Hnz].
     + unfold right_half_matched in *.
       destruct PreH17 as [Hbound PreH17]. split; [lia|].
@@ -3623,8 +3947,9 @@ Proof.
     rewrite <- PreH4 in Hb. lia. }
   Right. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + assert (Hk : k = l).
       { apply Z.le_antisymm; [exact PreH11|].
         destruct (Z_lt_ge_dec k l) as [Hlt|Hge]; [|lia].
@@ -3671,8 +3996,9 @@ Proof.
     rewrite <- PreH4 in Hb. lia. }
   Left. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + assert (Hk : k = l).
       { apply Z.le_antisymm; [exact PreH11|].
         destruct (Z_lt_ge_dec k l) as [Hlt|Hge]; [|lia].
@@ -3711,8 +4037,9 @@ Proof.
   rewrite Hsplit in *.
   Left. Left. Right. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + assert (Hk : k = l).
       { apply Z.le_antisymm; [exact PreH11|].
         destruct (Z_lt_ge_dec k l) as [Hlt|Hge]; [|lia].
@@ -3751,8 +4078,9 @@ Proof.
   rewrite Hsplit in *.
   Left. Left. Left. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     + assert (Hk : k = l).
       { apply Z.le_antisymm; [exact PreH11|].
         destruct (Z_lt_ge_dec k l) as [Hlt|Hge]; [|lia].
@@ -3783,8 +4111,9 @@ Proof.
 
   Left. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     unfold matched_range in *.
     intros q Hq. destruct (Z.eq_dec q (k - 1)) as [Heq|Hneq].
     + subst q. rewrite app_Znth1 in PreH1 by lia.
@@ -3808,8 +4137,9 @@ Proof.
 
   Right. Exists pos end_ bs sh.
   split_pure_spatial.
-  - cancel. all: try entailer!.
-  - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar; try lia; try assumption.
+  - cancel (UCharArray.full n (Zlength ns + 1) (ns ++ [0])).
+    cancel (UInt64Array.full (&("byteset")) 4 bs). cancel.
+  - split_pures; dump_pre_spatial; try lia; try assumption.
     unfold matched_range in *.
     intros q Hq. destruct (Z.eq_dec q (k - 1)) as [Heq|Hneq].
     + subst q. rewrite app_Znth1 in PreH1 by lia.
@@ -3885,39 +4215,26 @@ Lemma split_hay_length64__cut_probe :
     |-- “ Zlength hs <= UINT64_MAX ”.
 Proof.
   intros h_pre h z hs pos end_ Hh Hz Hpos Hend.
-  rewrite Hh, Hz, sizeof_uchar.
+  rewrite Hh, Hz.
   assert (Hsuflen : Zlength (sublist end_ (Zlength hs) hs) =
       Zlength hs - end_) by (rewrite Zlength_sublist; lia).
   rewrite Hsuflen.
   replace (h_pre + end_ * 1) with
     (h_pre + pos * 1 + (end_ - pos) * sizeof(UCHAR))
-    by (rewrite sizeof_uchar; lia).
+    by lia.
   replace (Zlength hs - end_ + 1) with
     (Zlength hs + 1 - pos - (end_ - pos)) by lia.
-  sep_apply (UCharArray.full_merge_to_full
+  sep_apply_l_atomic (UCharArray.full_merge_to_full
     (h_pre + pos * 1) (end_ - pos) (Zlength hs + 1 - pos)
     (sublist pos end_ hs)
-    (sublist end_ (Zlength hs) hs ++ [0])).
-  all: try lia.
+    (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
   replace (sublist pos end_ hs ++ (sublist end_ (Zlength hs) hs ++ [0]))
     with (sublist pos (Zlength hs) hs ++ [0]).
   2:{ rewrite app_assoc.
       rewrite <- (sublist_split pos (Zlength hs) end_ hs) by lia.
       reflexivity. }
-  assert (Hmerge :
-    UCharArray.full (h_pre + pos * 1)
-      (Zlength hs + 1 - pos) (sublist pos (Zlength hs) hs ++ [0]) **
-    UCharArray.full h_pre pos (sublist 0 pos hs)
-    |-- UCharArray.full h_pre (Zlength hs + 1)
-      (sublist 0 pos hs ++ (sublist pos (Zlength hs) hs ++ [0]))).
-  { apply derivable1_trans with (y :=
-      UCharArray.full h_pre pos (sublist 0 pos hs) **
-      UCharArray.full (h_pre + pos * 1)
-        (Zlength hs + 1 - pos) (sublist pos (Zlength hs) hs ++ [0])).
-    - cancel.
-    - exact (UCharArray.full_merge_to_full h_pre pos (Zlength hs + 1)
-        (sublist 0 pos hs) (sublist pos (Zlength hs) hs ++ [0]) ltac:(lia)). }
-  sep_apply Hmerge.
+  sep_apply_l_atomic (UCharArray.full_merge_to_full h_pre pos (Zlength hs + 1)
+        (sublist 0 pos hs) (sublist pos (Zlength hs) hs ++ [0]) ltac:(lia)).
   replace (sublist 0 pos hs ++ (sublist pos (Zlength hs) hs ++ [0]))
     with (hs ++ [0]).
   2:{ rewrite app_assoc.
@@ -4007,12 +4324,12 @@ Proof.
     split; [right; reflexivity | split; assumption]. }
   Exists (pos + p) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH4, sizeof_uchar.
+  - rewrite PreH4, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + p * 1) with (h + pos + p) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) p (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 p (sublist pos end_ hs) =
       sublist pos (pos + p) hs).
@@ -4023,33 +4340,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) p
-        (sublist pos (pos + p) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + p)
-        (sublist 0 pos hs ++ sublist pos (pos + p) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) p
-          (sublist pos (pos + p) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + p)
           (sublist 0 pos hs) (sublist pos (pos + p) hs)
           ltac:(lia)) as Hbase.
         replace (pos + p - pos) with p in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + p) hs)
       with (sublist 0 (pos + p) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + p * 1) with
       (h + pos * 1 + p) by lia.
     replace (end_ - pos - p) with (end_ - (pos + p)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH4, sizeof_uchar; lia).
 Qed.
@@ -4091,12 +4396,12 @@ Proof.
     split; [right; reflexivity | split; assumption]. }
   Exists (pos + p) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH4, sizeof_uchar.
+  - rewrite PreH4, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + p * 1) with (h + pos + p) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) p (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 p (sublist pos end_ hs) =
       sublist pos (pos + p) hs).
@@ -4107,33 +4412,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) p
-        (sublist pos (pos + p) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + p)
-        (sublist 0 pos hs ++ sublist pos (pos + p) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) p
-          (sublist pos (pos + p) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + p)
           (sublist 0 pos hs) (sublist pos (pos + p) hs)
           ltac:(lia)) as Hbase.
         replace (pos + p - pos) with p in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + p) hs)
       with (sublist 0 (pos + p) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + p * 1) with
       (h + pos * 1 + p) by lia.
     replace (end_ - pos - p) with (end_ - (pos + p)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH4, sizeof_uchar; lia).
 Qed.
@@ -4192,11 +4485,11 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + mem) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH2, sizeof_uchar.
+  - rewrite PreH2, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + mem * 1) with (h + pos + mem) by lia.
-    sep_apply (UCharArray.full_split_to_full
-      (h + pos) mem (end_ - pos) (sublist pos end_ hs)).
+    sep_apply_l_atomic (UCharArray.full_split_to_full
+      (h + pos) mem (end_ - pos) (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix_part :
       sublist 0 mem (sublist pos end_ hs) =
       sublist pos (pos + mem) hs).
@@ -4207,34 +4500,22 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix_part, Hsuffix_part.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) mem
-        (sublist pos (pos + mem) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + mem)
-        (sublist 0 pos hs ++ sublist pos (pos + mem) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) mem
-          (sublist pos (pos + mem) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + mem)
           (sublist 0 pos hs) (sublist pos (pos + mem) hs)
           ltac:(lia)) as Hbase.
         replace (pos + mem - pos) with mem in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + mem) hs)
       with (sublist 0 (pos + mem) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + mem * 1) with
       (h + pos * 1 + mem) by lia.
     replace (end_ - pos - mem) with
       (end_ - (pos + mem)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH2, sizeof_uchar; lia).
 Qed.
@@ -4293,11 +4574,11 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + mem) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH2, sizeof_uchar.
+  - rewrite PreH2, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + mem * 1) with (h + pos + mem) by lia.
-    sep_apply (UCharArray.full_split_to_full
-      (h + pos) mem (end_ - pos) (sublist pos end_ hs)).
+    sep_apply_l_atomic (UCharArray.full_split_to_full
+      (h + pos) mem (end_ - pos) (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix_part :
       sublist 0 mem (sublist pos end_ hs) =
       sublist pos (pos + mem) hs).
@@ -4308,34 +4589,22 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix_part, Hsuffix_part.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) mem
-        (sublist pos (pos + mem) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + mem)
-        (sublist 0 pos hs ++ sublist pos (pos + mem) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) mem
-          (sublist pos (pos + mem) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + mem)
           (sublist 0 pos hs) (sublist pos (pos + mem) hs)
           ltac:(lia)) as Hbase.
         replace (pos + mem - pos) with mem in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + mem) hs)
       with (sublist 0 (pos + mem) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + mem * 1) with
       (h + pos * 1 + mem) by lia.
     replace (end_ - pos - mem) with
       (end_ - (pos + mem)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH2, sizeof_uchar; lia).
 Qed.
@@ -4394,11 +4663,11 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + mem) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH2, sizeof_uchar.
+  - rewrite PreH2, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + mem * 1) with (h + pos + mem) by lia.
-    sep_apply (UCharArray.full_split_to_full
-      (h + pos) mem (end_ - pos) (sublist pos end_ hs)).
+    sep_apply_l_atomic (UCharArray.full_split_to_full
+      (h + pos) mem (end_ - pos) (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix_part :
       sublist 0 mem (sublist pos end_ hs) =
       sublist pos (pos + mem) hs).
@@ -4409,34 +4678,22 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix_part, Hsuffix_part.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) mem
-        (sublist pos (pos + mem) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + mem)
-        (sublist 0 pos hs ++ sublist pos (pos + mem) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) mem
-          (sublist pos (pos + mem) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + mem)
           (sublist 0 pos hs) (sublist pos (pos + mem) hs)
           ltac:(lia)) as Hbase.
         replace (pos + mem - pos) with mem in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + mem) hs)
       with (sublist 0 (pos + mem) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + mem * 1) with
       (h + pos * 1 + mem) by lia.
     replace (end_ - pos - mem) with
       (end_ - (pos + mem)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH2, sizeof_uchar; lia).
 Qed.
@@ -4495,11 +4752,11 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + mem) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH2, sizeof_uchar.
+  - rewrite PreH2, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + mem * 1) with (h + pos + mem) by lia.
-    sep_apply (UCharArray.full_split_to_full
-      (h + pos) mem (end_ - pos) (sublist pos end_ hs)).
+    sep_apply_l_atomic (UCharArray.full_split_to_full
+      (h + pos) mem (end_ - pos) (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix_part :
       sublist 0 mem (sublist pos end_ hs) =
       sublist pos (pos + mem) hs).
@@ -4510,34 +4767,22 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix_part, Hsuffix_part.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) mem
-        (sublist pos (pos + mem) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + mem)
-        (sublist 0 pos hs ++ sublist pos (pos + mem) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) mem
-          (sublist pos (pos + mem) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + mem)
           (sublist 0 pos hs) (sublist pos (pos + mem) hs)
           ltac:(lia)) as Hbase.
         replace (pos + mem - pos) with mem in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + mem) hs)
       with (sublist 0 (pos + mem) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + mem * 1) with
       (h + pos * 1 + mem) by lia.
     replace (end_ - pos - mem) with
       (end_ - (pos + mem)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH2, sizeof_uchar; lia).
 Qed.
@@ -4609,11 +4854,11 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + d) end_ bs sh.
   split_pure_spatial.
-  - rewrite Hstep, PreH2, sizeof_uchar.
+  - rewrite Hstep, PreH2, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + d * 1) with (h + pos + d) by lia.
-    sep_apply (UCharArray.full_split_to_full
-      (h + pos) d (end_ - pos) (sublist pos end_ hs)).
+    sep_apply_l_atomic (UCharArray.full_split_to_full
+      (h + pos) d (end_ - pos) (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix_part :
       sublist 0 d (sublist pos end_ hs) =
       sublist pos (pos + d) hs).
@@ -4624,34 +4869,22 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix_part, Hsuffix_part.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) d
-        (sublist pos (pos + d) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + d)
-        (sublist 0 pos hs ++ sublist pos (pos + d) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) d
-          (sublist pos (pos + d) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + d)
           (sublist 0 pos hs) (sublist pos (pos + d) hs)
           ltac:(lia)) as Hbase.
         replace (pos + d - pos) with d in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + d) hs)
       with (sublist 0 (pos + d) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + d * 1) with
       (h + pos * 1 + d) by lia.
     replace (end_ - pos - d) with
       (end_ - (pos + d)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar, ?Hstep;
       try lia; try assumption; try (rewrite PreH2, sizeof_uchar; lia).
 Qed.
@@ -4724,11 +4957,11 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + d) end_ bs sh.
   split_pure_spatial.
-  - rewrite Hstep, PreH2, sizeof_uchar.
+  - rewrite Hstep, PreH2, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + d * 1) with (h + pos + d) by lia.
-    sep_apply (UCharArray.full_split_to_full
-      (h + pos) d (end_ - pos) (sublist pos end_ hs)).
+    sep_apply_l_atomic (UCharArray.full_split_to_full
+      (h + pos) d (end_ - pos) (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix_part :
       sublist 0 d (sublist pos end_ hs) =
       sublist pos (pos + d) hs).
@@ -4739,34 +4972,22 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix_part, Hsuffix_part.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) d
-        (sublist pos (pos + d) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + d)
-        (sublist 0 pos hs ++ sublist pos (pos + d) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) d
-          (sublist pos (pos + d) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + d)
           (sublist 0 pos hs) (sublist pos (pos + d) hs)
           ltac:(lia)) as Hbase.
         replace (pos + d - pos) with d in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + d) hs)
       with (sublist 0 (pos + d) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + d * 1) with
       (h + pos * 1 + d) by lia.
     replace (end_ - pos - d) with
       (end_ - (pos + d)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar, ?Hstep;
       try lia; try assumption; try (rewrite PreH2, sizeof_uchar; lia).
 Qed.
@@ -4839,11 +5060,11 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + d) end_ bs sh.
   split_pure_spatial.
-  - rewrite Hstep, PreH2, sizeof_uchar.
+  - rewrite Hstep, PreH2, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + d * 1) with (h + pos + d) by lia.
-    sep_apply (UCharArray.full_split_to_full
-      (h + pos) d (end_ - pos) (sublist pos end_ hs)).
+    sep_apply_l_atomic (UCharArray.full_split_to_full
+      (h + pos) d (end_ - pos) (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix_part :
       sublist 0 d (sublist pos end_ hs) =
       sublist pos (pos + d) hs).
@@ -4854,34 +5075,22 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix_part, Hsuffix_part.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) d
-        (sublist pos (pos + d) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + d)
-        (sublist 0 pos hs ++ sublist pos (pos + d) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) d
-          (sublist pos (pos + d) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + d)
           (sublist 0 pos hs) (sublist pos (pos + d) hs)
           ltac:(lia)) as Hbase.
         replace (pos + d - pos) with d in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + d) hs)
       with (sublist 0 (pos + d) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + d * 1) with
       (h + pos * 1 + d) by lia.
     replace (end_ - pos - d) with
       (end_ - (pos + d)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar, ?Hstep;
       try lia; try assumption; try (rewrite PreH2, sizeof_uchar; lia).
 Qed.
@@ -4954,11 +5163,11 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + d) end_ bs sh.
   split_pure_spatial.
-  - rewrite Hstep, PreH2, sizeof_uchar.
+  - rewrite Hstep, PreH2, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + d * 1) with (h + pos + d) by lia.
-    sep_apply (UCharArray.full_split_to_full
-      (h + pos) d (end_ - pos) (sublist pos end_ hs)).
+    sep_apply_l_atomic (UCharArray.full_split_to_full
+      (h + pos) d (end_ - pos) (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix_part :
       sublist 0 d (sublist pos end_ hs) =
       sublist pos (pos + d) hs).
@@ -4969,34 +5178,22 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix_part, Hsuffix_part.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) d
-        (sublist pos (pos + d) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + d)
-        (sublist 0 pos hs ++ sublist pos (pos + d) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) d
-          (sublist pos (pos + d) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + d)
           (sublist 0 pos hs) (sublist pos (pos + d) hs)
           ltac:(lia)) as Hbase.
         replace (pos + d - pos) with d in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + d) hs)
       with (sublist 0 (pos + d) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + d * 1) with
       (h + pos * 1 + d) by lia.
     replace (end_ - pos - d) with
       (end_ - (pos + d)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar, ?Hstep;
       try lia; try assumption; try (rewrite PreH2, sizeof_uchar; lia).
 Qed.
@@ -5039,12 +5236,12 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + l) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH1, sizeof_uchar.
+  - rewrite PreH1, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + l * 1) with (h + pos + l) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) l (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 l (sublist pos end_ hs) =
       sublist pos (pos + l) hs).
@@ -5055,33 +5252,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) l
-        (sublist pos (pos + l) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + l)
-        (sublist 0 pos hs ++ sublist pos (pos + l) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) l
-          (sublist pos (pos + l) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + l)
           (sublist 0 pos hs) (sublist pos (pos + l) hs)
           ltac:(lia)) as Hbase.
         replace (pos + l - pos) with l in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + l) hs)
       with (sublist 0 (pos + l) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + l * 1) with
       (h + pos * 1 + l) by lia.
     replace (end_ - pos - l) with (end_ - (pos + l)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH1, sizeof_uchar; lia).
 Qed.
@@ -5123,12 +5308,12 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + l) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH1, sizeof_uchar.
+  - rewrite PreH1, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + l * 1) with (h + pos + l) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) l (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 l (sublist pos end_ hs) =
       sublist pos (pos + l) hs).
@@ -5139,33 +5324,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) l
-        (sublist pos (pos + l) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + l)
-        (sublist 0 pos hs ++ sublist pos (pos + l) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) l
-          (sublist pos (pos + l) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + l)
           (sublist 0 pos hs) (sublist pos (pos + l) hs)
           ltac:(lia)) as Hbase.
         replace (pos + l - pos) with l in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + l) hs)
       with (sublist 0 (pos + l) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + l * 1) with
       (h + pos * 1 + l) by lia.
     replace (end_ - pos - l) with (end_ - (pos + l)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH1, sizeof_uchar; lia).
 Qed.
@@ -5207,12 +5380,12 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + l) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH1, sizeof_uchar.
+  - rewrite PreH1, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + l * 1) with (h + pos + l) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) l (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 l (sublist pos end_ hs) =
       sublist pos (pos + l) hs).
@@ -5223,33 +5396,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) l
-        (sublist pos (pos + l) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + l)
-        (sublist 0 pos hs ++ sublist pos (pos + l) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) l
-          (sublist pos (pos + l) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + l)
           (sublist 0 pos hs) (sublist pos (pos + l) hs)
           ltac:(lia)) as Hbase.
         replace (pos + l - pos) with l in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + l) hs)
       with (sublist 0 (pos + l) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + l * 1) with
       (h + pos * 1 + l) by lia.
     replace (end_ - pos - l) with (end_ - (pos + l)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH1, sizeof_uchar; lia).
 Qed.
@@ -5291,12 +5452,12 @@ Proof.
   { unfold matched_range. intros. lia. }
   Exists (pos + l) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH1, sizeof_uchar.
+  - rewrite PreH1, ?sizeof_uchar.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + l * 1) with (h + pos + l) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) l (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 l (sublist pos end_ hs) =
       sublist pos (pos + l) hs).
@@ -5307,33 +5468,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) l
-        (sublist pos (pos + l) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + l)
-        (sublist 0 pos hs ++ sublist pos (pos + l) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) l
-          (sublist pos (pos + l) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by (rewrite ?sizeof_uchar; lia).
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + l)
           (sublist 0 pos hs) (sublist pos (pos + l) hs)
           ltac:(lia)) as Hbase.
         replace (pos + l - pos) with l in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + l) hs)
       with (sublist 0 (pos + l) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
+    rewrite ?sizeof_uchar.
     replace (h + pos * 1 + l * 1) with
       (h + pos * 1 + l) by lia.
     replace (end_ - pos - l) with (end_ - (pos + l)) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar;
       try lia; try assumption; try (rewrite PreH1, sizeof_uchar; lia).
 Qed.
@@ -5380,17 +5529,17 @@ Proof.
   assert (Hptr :
     h_2 + unsigned_last_nbits (k - ms) 64 * sizeof(UCHAR) =
     h + (pos + (k + 1)) * sizeof(UCHAR)).
-  { rewrite Hstep, PreH3, sizeof_uchar. lia. }
-  rewrite Hstep, sizeof_uchar in Hptr.
+  { rewrite Hstep, PreH3. lia. }
+  rewrite Hstep in Hptr.
   Exists (pos + (k + 1)) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH3, Hstep, sizeof_uchar.
+  - rewrite PreH3, Hstep.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + (k + 1) * 1) with
       (h + pos + (k + 1)) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) (k + 1) (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 (k + 1) (sublist pos end_ hs) =
       sublist pos (pos + (k + 1)) hs).
@@ -5401,34 +5550,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) (k + 1)
-        (sublist pos (pos + (k + 1)) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + (k + 1))
-        (sublist 0 pos hs ++ sublist pos (pos + (k + 1)) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) (k + 1)
-          (sublist pos (pos + (k + 1)) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by lia.
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + (k + 1))
           (sublist 0 pos hs) (sublist pos (pos + (k + 1)) hs)
           ltac:(lia)) as Hbase.
         replace (pos + (k + 1) - pos) with (k + 1) in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + (k + 1)) hs)
       with (sublist 0 (pos + (k + 1)) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
     replace (h + pos * 1 + (k + 1) * 1) with
       (h + pos * 1 + (k + 1)) by lia.
     replace (end_ - pos - (k + 1)) with
       (end_ - (pos + (k + 1))) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar, ?Hstep;
       try lia; try assumption; try (rewrite PreH3, Hstep, sizeof_uchar; lia).
 Qed.
@@ -5476,17 +5612,17 @@ Proof.
   assert (Hptr :
     h_2 + unsigned_last_nbits (k - ms) 64 * sizeof(UCHAR) =
     h + (pos + (k + 1)) * sizeof(UCHAR)).
-  { rewrite Hstep, PreH3, sizeof_uchar. lia. }
-  rewrite Hstep, sizeof_uchar in Hptr.
+  { rewrite Hstep, PreH3. lia. }
+  rewrite Hstep in Hptr.
   Exists (pos + (k + 1)) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH3, Hstep, sizeof_uchar.
+  - rewrite PreH3, Hstep.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + (k + 1) * 1) with
       (h + pos + (k + 1)) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) (k + 1) (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 (k + 1) (sublist pos end_ hs) =
       sublist pos (pos + (k + 1)) hs).
@@ -5497,34 +5633,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) (k + 1)
-        (sublist pos (pos + (k + 1)) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + (k + 1))
-        (sublist 0 pos hs ++ sublist pos (pos + (k + 1)) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) (k + 1)
-          (sublist pos (pos + (k + 1)) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by lia.
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + (k + 1))
           (sublist 0 pos hs) (sublist pos (pos + (k + 1)) hs)
           ltac:(lia)) as Hbase.
         replace (pos + (k + 1) - pos) with (k + 1) in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + (k + 1)) hs)
       with (sublist 0 (pos + (k + 1)) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
     replace (h + pos * 1 + (k + 1) * 1) with
       (h + pos * 1 + (k + 1)) by lia.
     replace (end_ - pos - (k + 1)) with
       (end_ - (pos + (k + 1))) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar, ?Hstep;
       try lia; try assumption; try (rewrite PreH3, Hstep, sizeof_uchar; lia).
 Qed.
@@ -5572,17 +5695,17 @@ Proof.
   assert (Hptr :
     h_2 + unsigned_last_nbits (k - ms) 64 * sizeof(UCHAR) =
     h + (pos + (k - ms)) * sizeof(UCHAR)).
-  { rewrite Hstep, PreH3, sizeof_uchar. lia. }
-  rewrite Hstep, sizeof_uchar in Hptr.
+  { rewrite Hstep, PreH3. lia. }
+  rewrite Hstep in Hptr.
   Exists (pos + (k - ms)) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH3, Hstep, sizeof_uchar.
+  - rewrite PreH3, Hstep.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + (k - ms) * 1) with
       (h + pos + (k - ms)) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) (k - ms) (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 (k - ms) (sublist pos end_ hs) =
       sublist pos (pos + (k - ms)) hs).
@@ -5593,34 +5716,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) (k - ms)
-        (sublist pos (pos + (k - ms)) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + (k - ms))
-        (sublist 0 pos hs ++ sublist pos (pos + (k - ms)) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) (k - ms)
-          (sublist pos (pos + (k - ms)) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by lia.
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + (k - ms))
           (sublist 0 pos hs) (sublist pos (pos + (k - ms)) hs)
           ltac:(lia)) as Hbase.
         replace (pos + (k - ms) - pos) with (k - ms) in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + (k - ms)) hs)
       with (sublist 0 (pos + (k - ms)) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
     replace (h + pos * 1 + (k - ms) * 1) with
       (h + pos * 1 + (k - ms)) by lia.
     replace (end_ - pos - (k - ms)) with
       (end_ - (pos + (k - ms))) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar, ?Hstep;
       try lia; try assumption; try (rewrite PreH3, Hstep, sizeof_uchar; lia).
 Qed.
@@ -5668,17 +5778,17 @@ Proof.
   assert (Hptr :
     h_2 + unsigned_last_nbits (k - ms) 64 * sizeof(UCHAR) =
     h + (pos + (k - ms)) * sizeof(UCHAR)).
-  { rewrite Hstep, PreH3, sizeof_uchar. lia. }
-  rewrite Hstep, sizeof_uchar in Hptr.
+  { rewrite Hstep, PreH3. lia. }
+  rewrite Hstep in Hptr.
   Exists (pos + (k - ms)) end_ bs sh.
   split_pure_spatial.
-  - rewrite PreH3, Hstep, sizeof_uchar.
+  - rewrite PreH3, Hstep.
     replace (h + pos * 1) with (h + pos) by lia.
     replace (h + pos + (k - ms) * 1) with
       (h + pos + (k - ms)) by lia.
-    sep_apply (UCharArray.full_split_to_full
+    sep_apply_l_atomic (UCharArray.full_split_to_full
       (h + pos) (k - ms) (end_ - pos)
-      (sublist pos end_ hs)).
+      (sublist pos end_ hs) ltac:(lia)).
     assert (Hprefix :
       sublist 0 (k - ms) (sublist pos end_ hs) =
       sublist pos (pos + (k - ms)) hs).
@@ -5689,34 +5799,21 @@ Proof.
     { rewrite Zsublist_Zsublist by lia. f_equal; lia. }
     rewrite Hprefix, Hsuffix.
     replace (h + pos) with
-      (h + pos * sizeof(UCHAR)) by (rewrite sizeof_uchar; lia).
-    assert (Hmerge :
-      UCharArray.full (h + pos * sizeof(UCHAR)) (k - ms)
-        (sublist pos (pos + (k - ms)) hs) **
-      UCharArray.full h pos (sublist 0 pos hs)
-      |-- UCharArray.full h (pos + (k - ms))
-        (sublist 0 pos hs ++ sublist pos (pos + (k - ms)) hs)).
-    { apply derivable1_trans with (y :=
-        UCharArray.full h pos (sublist 0 pos hs) **
-        UCharArray.full (h + pos * sizeof(UCHAR)) (k - ms)
-          (sublist pos (pos + (k - ms)) hs)).
-      - cancel.
-      - pose proof (UCharArray.full_merge_to_full
+      (h + pos * sizeof(UCHAR)) by lia.
+    pose proof (UCharArray.full_merge_to_full
           h pos (pos + (k - ms))
           (sublist 0 pos hs) (sublist pos (pos + (k - ms)) hs)
           ltac:(lia)) as Hbase.
         replace (pos + (k - ms) - pos) with (k - ms) in Hbase by lia.
-        exact Hbase. }
-    sep_apply Hmerge.
+        sep_apply_l_atomic Hbase.
     replace (sublist 0 pos hs ++ sublist pos (pos + (k - ms)) hs)
       with (sublist 0 (pos + (k - ms)) hs).
     2:{ rewrite <- sublist_split by lia. reflexivity. }
-    rewrite sizeof_uchar.
     replace (h + pos * 1 + (k - ms) * 1) with
       (h + pos * 1 + (k - ms)) by lia.
     replace (end_ - pos - (k - ms)) with
       (end_ - (pos + (k - ms))) by lia.
-    cancel. all: try entailer!.
+    cancel.
   - split_pures; dump_pre_spatial; rewrite ?sizeof_uchar, ?Hstep;
       try lia; try assumption; try (rewrite PreH3, Hstep, sizeof_uchar; lia).
 Qed.
@@ -5764,33 +5861,32 @@ Lemma merge_hay_stage19 :
     |-- UCharArray.full h_pre (Zlength hs + 1) (hs ++ [0]).
 Proof.
   intros h_pre h z hs pos end_ Hh Hz Hpos Hend.
-  rewrite Hh, Hz, sizeof_uchar.
+  rewrite Hh, Hz.
   assert (Hsuflen : Zlength (sublist end_ (Zlength hs) hs) =
       Zlength hs - end_) by (rewrite Zlength_sublist; lia).
   rewrite Hsuflen.
   replace (h_pre + end_ * 1) with
     (h_pre + pos * 1 + (end_ - pos) * sizeof(UCHAR))
-    by (rewrite sizeof_uchar; lia).
+    by lia.
   replace (Zlength hs - end_ + 1) with
     (Zlength hs + 1 - pos - (end_ - pos)) by lia.
-  sep_apply (UCharArray.full_merge_to_full
+  sep_apply_l_atomic (UCharArray.full_merge_to_full
     (h_pre + pos * 1) (end_ - pos) (Zlength hs + 1 - pos)
     (sublist pos end_ hs)
-    (sublist end_ (Zlength hs) hs ++ [0])).
-  all: try lia.
+    (sublist end_ (Zlength hs) hs ++ [0]) ltac:(lia)).
   replace (sublist pos end_ hs ++ (sublist end_ (Zlength hs) hs ++ [0]))
     with (sublist pos (Zlength hs) hs ++ [0]).
   2:{ rewrite app_assoc.
       rewrite <- (sublist_split pos (Zlength hs) end_ hs) by lia.
       reflexivity. }
-  sep_apply (UCharArray.full_merge_to_full h_pre pos (Zlength hs + 1)
-    (sublist 0 pos hs) (sublist pos (Zlength hs) hs ++ [0])).
+  sep_apply_l_atomic (UCharArray.full_merge_to_full h_pre pos (Zlength hs + 1)
+    (sublist 0 pos hs) (sublist pos (Zlength hs) hs ++ [0]) ltac:(lia)).
   replace (sublist 0 pos hs ++ (sublist pos (Zlength hs) hs ++ [0]))
     with (hs ++ [0]).
   2:{ rewrite app_assoc.
       rewrite <- (sublist_split 0 (Zlength hs) pos hs) by lia.
       rewrite sublist_self by lia. reflexivity. }
-  cancel. all: try entailer!.
+  cancel.
 Qed.
 
 Lemma merge_hay_reordered_stage19 :
@@ -5805,19 +5901,15 @@ Lemma merge_hay_reordered_stage19 :
     |-- UCharArray.full h_pre (Zlength hs + 1) (hs ++ [0]).
 Proof.
   intros h_pre h z hs pos end_ Hh Hz Hpos Hend.
-  apply derivable1_trans with (y :=
-    UCharArray.full h_pre pos (sublist 0 pos hs) **
-    (UCharArray.full h (end_ - pos) (sublist pos end_ hs) **
-     UCharArray.full z (Zlength (sublist end_ (Zlength hs) hs) + 1)
-       (sublist end_ (Zlength hs) hs ++ [0]))).
-  - cancel.
-  - apply merge_hay_stage19; assumption.
+  sep_apply_r_atomic (merge_hay_stage19 h_pre h z hs pos end_ Hh Hz Hpos Hend).
+  cancel (UCharArray.full h_pre pos (sublist 0 pos hs)).
+  cancel.
 Qed.
 
 Lemma proof_of_twoway_strstr_return_wit_1_split_goal_1 : twoway_strstr_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto). dump_pre_spatial.
-  assert (Hh : h_2 = h+pos) by (rewrite sizeof_uchar in *; lia).
+  assert (Hh : h_2 = h+pos) by lia.
   rewrite Hh. eapply (search_left_result hs ns h (unsigned_last_nbits (ms+1) 64) p mem0 pos mem k); [|lia|eassumption].
   intro Hnil. assert (Hpositive : 0 < Zlength ns) by lia.
   rewrite Hnil, Zlength_nil in Hpositive; lia.
@@ -5839,7 +5931,7 @@ Qed.
 Lemma proof_of_twoway_strstr_return_wit_2_split_goal_1 : twoway_strstr_return_wit_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto). dump_pre_spatial.
-  assert (Hh : h_2 = h+pos) by (rewrite sizeof_uchar in *; lia).
+  assert (Hh : h_2 = h+pos) by lia.
   rewrite Hh. eapply (search_left_result hs ns h (unsigned_last_nbits (ms+1) 64) p mem0 pos mem k); [|lia|eassumption].
   intro Hnil. assert (Hpositive : 0 < Zlength ns) by lia.
   rewrite Hnil, Zlength_nil in Hpositive; lia.
@@ -5861,7 +5953,7 @@ Qed.
 Lemma proof_of_twoway_strstr_return_wit_3_split_goal_1 : twoway_strstr_return_wit_3_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto). dump_pre_spatial.
-  assert (Hh : h_2 = h+pos) by (rewrite sizeof_uchar in *; lia).
+  assert (Hh : h_2 = h+pos) by lia.
   rewrite Hh. eapply (search_left_result hs ns h (unsigned_last_nbits (ms+1) 64) p mem0 pos mem k); [|lia|eassumption].
   intro Hnil. assert (Hpositive : 0 < Zlength ns) by lia.
   rewrite Hnil, Zlength_nil in Hpositive; lia.
@@ -5883,7 +5975,7 @@ Qed.
 Lemma proof_of_twoway_strstr_return_wit_4_split_goal_1 : twoway_strstr_return_wit_4_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto). dump_pre_spatial.
-  assert (Hh : h_2 = h+pos) by (rewrite sizeof_uchar in *; lia).
+  assert (Hh : h_2 = h+pos) by lia.
   rewrite Hh. eapply (search_left_result hs ns h (unsigned_last_nbits (ms+1) 64) p mem0 pos mem k); [|lia|eassumption].
   intro Hnil. assert (Hpositive : 0 < Zlength ns) by lia.
   rewrite Hnil, Zlength_nil in Hpositive; lia.
@@ -5992,14 +6084,16 @@ Proof.
 Qed.
 
 
-Lemma proof_of_twoway_strstr_partial_solve_wit_36 : twoway_strstr_partial_solve_wit_36.
-Proof. LLM_pre_process ltac:(lia || int_auto).
+(* No separate pure obligations are generated for these two witnesses.
+Lemma proof_of_twoway_strstr_partial_solve_wit_36_pure : twoway_strstr_partial_solve_wit_36_pure.
+Proof. pre_process. Exists p. entailer!.
 Qed.
 
 
-Lemma proof_of_twoway_strstr_partial_solve_wit_37 : twoway_strstr_partial_solve_wit_37.
-Proof. LLM_pre_process ltac:(lia || int_auto).
+Lemma proof_of_twoway_strstr_partial_solve_wit_37_pure : twoway_strstr_partial_solve_wit_37_pure.
+Proof. pre_process. Exists p. entailer!.
 Qed.
+*)
 
 
 
@@ -6070,21 +6164,21 @@ Lemma merge_prefix_suffix_stage20 : forall hs base suffix_base i,
   |-- UCharArray.full base (Zlength hs + 1) (hs ++ [0]).
 Proof.
   intros hs base suffix_base i Hbase Hi.
-  rewrite Hbase, sizeof_char.
+  rewrite Hbase.
   rewrite Zlength_sublist by lia.
   replace (base + i * 1) with (base + i * sizeof(UCHAR)) by
-    (rewrite sizeof_uchar; lia).
+    lia.
   replace (Zlength hs - i + 1) with (Zlength hs + 1 - i) by lia.
   replace (sublist 0 i (hs ++ [0])) with (sublist 0 i hs).
   2:{ rewrite sublist_split_app_l by lia. reflexivity. }
-  sep_apply (UCharArray.full_merge_to_full base i (Zlength hs + 1)
-    (sublist 0 i hs) (sublist i (Zlength hs) hs ++ [0])).
+  sep_apply_l_atomic (UCharArray.full_merge_to_full base i (Zlength hs + 1)
+    (sublist 0 i hs) (sublist i (Zlength hs) hs ++ [0]) ltac:(lia)).
   replace (sublist 0 i hs ++ (sublist i (Zlength hs) hs ++ [0]))
     with (hs ++ [0]).
   2:{ rewrite app_assoc.
       rewrite <- (sublist_split 0 (Zlength hs) i hs) by lia.
       rewrite sublist_self by lia. reflexivity. }
-  cancel. all: try entailer!.
+  cancel.
 Qed.
 
 Lemma lift_suffix_result_sep_stage20 : forall hs ns base suffix_base retval i,
@@ -6099,8 +6193,8 @@ Lemma lift_suffix_result_sep_stage20 : forall hs ns base suffix_base retval i,
 Proof.
   intros hs ns base suffix_base retval i Hbase Hi Hbefore Hresult.
   assert (Hbase' : suffix_base = base + i) by
-    (rewrite Hbase, sizeof_char; lia).
-  entailer!.
+    (rewrite Hbase; lia).
+  dump_pre_spatial.
   eapply lift_suffix_result_stage20; eauto.
 Qed.
 
@@ -6272,9 +6366,9 @@ Qed.
 
 Lemma proof_of_strstr_return_wit_3_split_goal_1 : strstr_return_wit_3_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto). entailer!.
+  LLM_pre_process ltac:(lia || int_auto). dump_pre_spatial.
   eapply lift_suffix_result_stage20 with (suffix_base := h_2) (i := i).
-  - rewrite PreH3, sizeof_char. lia.
+  - rewrite PreH3. lia.
   - rewrite Zlength_sublist in * by lia. lia.
   - exact PreH10.
   - eapply (suffix_terminated_result_stage20
@@ -6296,9 +6390,9 @@ Qed.
 
 Lemma proof_of_strstr_return_wit_5_split_goal_1 : strstr_return_wit_5_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto). entailer!.
+  LLM_pre_process ltac:(lia || int_auto). dump_pre_spatial.
   eapply lift_suffix_result_stage20 with (suffix_base := h_2) (i := i).
-  - rewrite PreH3, sizeof_char. lia.
+  - rewrite PreH3. lia.
   - rewrite Zlength_sublist in * by lia. lia.
   - exact PreH10.
   - eapply (suffix_terminated_result_stage20
@@ -6354,7 +6448,7 @@ Proof.
       (try rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
     rewrite sublist_self by
       (rewrite Zlength_app, Zlength_cons, Zlength_nil; lia).
-    entailer!.
+    cancel.
 Qed.
 
 Lemma proof_of_strstr_return_wit_7 : strstr_return_wit_7.
@@ -6563,14 +6657,13 @@ Proof.
         as [Hjrange Hjbyte].
       apply (Hbefore j Hj). exact Hjbyte. }
     Exists i. split_pure_spatial.
-    + sep_apply (UCharArray.full_split_to_full h i (Zlength hs + 1)
-        (hs ++ [0])); try lia.
+    + sep_apply_l_atomic (UCharArray.full_split_to_full h i (Zlength hs + 1)
+        (hs ++ [0]) ltac:(lia)).
       rewrite Hret.
       replace (h + i) with (h + i * sizeof(UCHAR)) by
-        (rewrite sizeof_uchar; lia).
+        lia.
       cancel.
     + split_pures; dump_pre_spatial; try assumption; try lia.
-      rewrite Hret, sizeof_char. lia.
 Qed.
 
 Lemma proof_of_strstr_entail_wit_3 : strstr_entail_wit_3.
@@ -6611,7 +6704,7 @@ Proof.
   - rewrite (suffix_with_zero_stage20 hs i) by lia.
     rewrite Zlength_sublist by lia.
     replace (Zlength hs + 1 - i) with (Zlength hs - i + 1) by lia.
-    entailer!.
+    cancel (UCharArray.full h i (sublist 0 i (hs ++ [0]))). cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
 Qed.
 
@@ -6681,5 +6774,17 @@ Proof.
   Intros_p Hnb.
   prop_apply_p (strstr_array_length64 h_2 (sublist i (Zlength hs) hs)).
   Intros_p Hhb.
-  entailer!.
+  split_pures; dump_pre_spatial; lia.
 Qed.
+
+(* Provided by the generated auto proof.
+Lemma proof_of_twoway_strstr_partial_solve_wit_36 : twoway_strstr_partial_solve_wit_36.
+Proof. LLM_pre_process ltac:(lia || int_auto).
+Qed.
+*)
+
+(* Provided by the generated auto proof.
+Lemma proof_of_twoway_strstr_partial_solve_wit_37 : twoway_strstr_partial_solve_wit_37.
+Proof. LLM_pre_process ltac:(lia || int_auto).
+Qed.
+*)

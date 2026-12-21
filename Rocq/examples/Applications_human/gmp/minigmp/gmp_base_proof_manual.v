@@ -5,6 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_base_lib.
 Local Open Scope sac.
+#[local] Existing Instance gmp_base_c_program.ProgramCEnv.
 
 Lemma proof_of_gmp_abs_return_wit_1_split_goal_1 : gmp_abs_return_wit_1_split_goal_1.
 Proof.

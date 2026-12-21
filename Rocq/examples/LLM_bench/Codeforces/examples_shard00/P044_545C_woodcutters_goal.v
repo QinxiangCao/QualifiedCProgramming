@@ -1,42 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P044_545C_woodcutters_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P044_545C_woodcutters_c_program_spec.
+Import P044_545C_woodcutters_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P044_545C_woodcutters_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i64;  * i64; i32], i32)%ctype :=
-  fun F =>
-ALL (_ : Inhabited (Z * Z)),
-ALL (trees: (@list (Z * Z))),
-ALL (positions: (@list Z)),
-ALL (heights: (@list Z)),
-HoareFun ([ * i64;  * i64; i32], i32)%ctype
-  (fun '((_ as x), ((_ as h), (_ as n))) =>
-  (“ (1 <= ((@Zlength (Z * Z)) (trees))) ”
-  &&  “ (((@Zlength (Z * Z)) (trees)) <= 100000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength (Z * Z)) (trees)))) -> (((1 <= ((@fst Z Z) ((Znth i trees inhabitant)))) /\ (((@fst Z Z) ((Znth i trees inhabitant))) <= 1000000000)) /\ ((1 <= ((@snd Z Z) ((Znth i trees inhabitant)))) /\ (((@snd Z Z) ((Znth i trees inhabitant))) <= 1000000000)))) ”
-  &&  “ (Pre trees ) ”
-  &&  “ (n = ((@Zlength (Z * Z)) (trees))) ”
-  &&  “ (((@Zlength Z) (positions)) = n) ”
-  &&  “ (((@Zlength Z) (heights)) = n) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((@fst Z Z) ((Znth i trees inhabitant))) = (Znth i positions 0)) /\ (((@snd Z Z) ((Znth i trees inhabitant))) = (Znth i heights 0)))) ”
-  &&  (Int64Array.full x n positions )
-  **  (Int64Array.full h n heights )))
-  (fun '((_ as x), ((_ as h), (_ as n))) retval =>
-  (“ (Spec trees retval ) ”
-  &&  (Int64Array.full x n positions )
-  **  (Int64Array.full h n heights )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

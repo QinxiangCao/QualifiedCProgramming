@@ -5,14 +5,14 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P016_450A_jzzhu_and_children.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P016_450A_jzzhu_and_children_lib */
 /* QCP_INSERT_END:P016_450A_jzzhu_and_children.support */
 
-/*@ Extern Coq
+/*@ Extern
       (LastMaxPrefix : Z -> list Z -> Z -> Z -> Z -> Prop)
 */
 static int solver(const int *wants, int n,

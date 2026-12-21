@@ -12,6 +12,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SumLib CF09P093 SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -25,6 +27,7 @@ theorem proof_of_solver_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_36
   left
   intro n m lA lBrow lP lQ lpow2 i A Brow P Q pow2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pow2 i lpow2)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int64 |-> (m))
@@ -51,6 +54,7 @@ theorem proof_of_solver_safety_wit_51 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_51
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "Lmax" ) )) # Int |->_)
   ** ((( &( "z0" ) )) # Int |-> ((Z.quot (((i - j) + j) + 2) 2)))
   ** ((( &( "w" ) )) # Int64 |-> ((Z.rem 1 m)))
@@ -81,6 +85,7 @@ theorem proof_of_solver_safety_wit_54 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_54
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
   ** ((( &( "Lmax" ) )) # Int |-> (((i - j) - (Z.quot (((i - j) + j) + 2) 2))))
   ** ((( &( "z0" ) )) # Int |-> ((Z.quot (((i - j) + j) + 2) 2)))
@@ -114,6 +119,7 @@ theorem proof_of_solver_safety_wit_55 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_55
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
   ** ((( &( "Lmax" ) )) # Int |-> (((i - j) - (Z.quot (((i - j) + j) + 2) 2))))
   ** ((( &( "z0" ) )) # Int |-> ((Z.quot (((i - j) + j) + 2) 2)))
@@ -147,6 +153,7 @@ theorem proof_of_solver_safety_wit_57 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_57
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
   ** ((( &( "Lmax" ) )) # Int |-> (((i - j) - (Z.quot (((i - j) + j) + 2) 2))))
   ** ((( &( "z0" ) )) # Int |-> ((Z.quot (((i - j) + j) + 2) 2)))
@@ -180,6 +187,7 @@ theorem proof_of_solver_safety_wit_68 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_68
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full Q ((2 * n) + 4) lQ)
   ** ((( &( "D" ) )) # Int |-> ((((i - j) - j) - 1)))
   ** (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
@@ -218,6 +226,7 @@ theorem proof_of_solver_safety_wit_70 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_70
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full Q ((2 * n) + 4) lQ)
   ** ((( &( "D" ) )) # Int |-> ((((i - j) - j) - 1)))
   ** ((( &( "Lmax" ) )) # Int |-> (((i - j) - (Z.quot (((i - j) + j) + 2) 2))))
@@ -252,6 +261,7 @@ theorem proof_of_solver_safety_wit_72 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_72
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
   ** (naive_C_Rules.Int64Array.full Q ((2 * n) + 4) lQ)
   ** ((( &( "D" ) )) # Int |-> ((((i - j) - j) - 1)))
@@ -295,6 +305,7 @@ theorem proof_of_solver_safety_wit_74 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_74
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
   ** (naive_C_Rules.Int64Array.full Q ((2 * n) + 4) lQ)
   ** ((( &( "D" ) )) # Int |-> ((((i - j) - j) - 1)))
@@ -334,6 +345,7 @@ theorem proof_of_solver_safety_wit_76 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_76
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
   ** ((( &( "D" ) )) # Int |-> ((((i - j) - j) - 1)))
   ** (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
@@ -373,6 +385,7 @@ theorem proof_of_solver_safety_wit_78 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_78
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
   ** ((( &( "D" ) )) # Int |-> ((((i - j) - j) - 1)))
   ** ((( &( "Lmax" ) )) # Int |-> (((i - j) - (Z.quot (((i - j) + j) + 2) 2))))
@@ -408,6 +421,7 @@ theorem proof_of_solver_safety_wit_80 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_80
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full Brow (n + 2) ((@replace_Znth Int) (j) ((Z.rem ((Znth j lA (0 : Int)) * (Z.rem ((Z.rem ((((Z.rem 1 m) + (Znth ((i - j) - (Z.quot (((i - j) + j) + 2) 2)) lpow2 (0 : Int))) - (Z.rem 1 m)) + m) m) + (Znth (((i - j) - j) - 1) lQ (0 : Int))) m)) m)) (lBrow)))
   ** (naive_C_Rules.Int64Array.full A (n + 2) lA)
   ** (naive_C_Rules.Int64Array.full Q ((2 * n) + 4) lQ)
@@ -452,6 +466,7 @@ theorem proof_of_solver_safety_wit_82 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_82
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full Brow (n + 2) ((@replace_Znth Int) (j) ((Z.rem ((Znth j lA (0 : Int)) * (Z.rem ((Z.rem 1 m) + (Znth (((i - j) - j) - 1) lQ (0 : Int))) m)) m)) (lBrow)))
   ** (naive_C_Rules.Int64Array.full A (n + 2) lA)
   ** (naive_C_Rules.Int64Array.full Q ((2 * n) + 4) lQ)
@@ -492,6 +507,7 @@ theorem proof_of_solver_safety_wit_84 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_84
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full Brow (n + 2) ((@replace_Znth Int) (j) ((Z.rem ((Znth j lA (0 : Int)) * (Z.rem ((((Z.rem 1 m) + (Znth ((i - j) - (Z.quot (((i - j) + j) + 2) 2)) lpow2 (0 : Int))) - (Z.rem 1 m)) + m) m)) m)) (lBrow)))
   ** (naive_C_Rules.Int64Array.full A (n + 2) lA)
   ** ((( &( "D" ) )) # Int |-> ((((i - j) - j) - 1)))
@@ -532,6 +548,7 @@ theorem proof_of_solver_safety_wit_86 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_86
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full Brow (n + 2) ((@replace_Znth Int) (j) ((Z.rem ((Znth j lA (0 : Int)) * (Z.rem 1 m)) m)) (lBrow)))
   ** (naive_C_Rules.Int64Array.full A (n + 2) lA)
   ** ((( &( "D" ) )) # Int |-> ((((i - j) - j) - 1)))
@@ -568,6 +585,7 @@ theorem proof_of_solver_safety_wit_96 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_96
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int64 |-> (m))
@@ -596,6 +614,7 @@ theorem proof_of_solver_safety_wit_98 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_98
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full pow2 (n + 1) lpow2)
   ** ((( &( "n" ) )) # Int |-> (n))
   ** ((( &( "m" ) )) # Int64 |-> (m))
@@ -623,6 +642,7 @@ theorem proof_of_solver_safety_wit_108 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_108
   left
   intro n m lA lpow2 lQ lBrow lP i q blocked run A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full Brow (n + 2) lBrow)
   ** ((( &( "c" ) )) # Int64 |-> ((Znth q lBrow (0 : Int))))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -653,6 +673,7 @@ theorem proof_of_solver_safety_wit_110 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_110
   left
   intro n m lA lpow2 lQ lBrow lP i q blocked run A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full A (n + 2) lA)
   ** ((( &( "c" ) )) # Int64 |-> ((Znth i lA (0 : Int))))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -683,6 +704,7 @@ theorem proof_of_solver_safety_wit_124 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_safety_wit_124
   left
   intro n m lA lpow2 lQ lBrow lP i t blocked run A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.Int64Array.full P (n + 2) lP)
   ** (naive_C_Rules.Int64Array.full Q ((2 * n) + 4) lQ)
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -843,8 +865,6 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   apply Automation.exp_right_rule (CRules := naive_C_Rules) ([])
   simp only [Zeros,Int.toNat_zero,List.replicate_zero,Zlength_nil]
   sep_apply (naive_C_Rules.Int64Array.undef_full_to_undef_seg Q (2*n+4))
-  entailer!
-  sep_apply_right ((naive_C_Rules.Int64Array.full_empty Q 0).2)
   entailer!
 
 theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_entail_wit_4 := by
@@ -1078,6 +1098,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_goal.solver_entail_wit_9
   left
   intro n m lA lpow2 lQ lBrow lP i j blocked A pow2 Q Brow P PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P093_1750F_majority_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "Lmax" ) )) # Int |-> (((i - j) - (Z.quot (((i - j) + j) + 2) 2))))
   ** ((( &( "z0" ) )) # Int |-> ((Z.quot (((i - j) + j) + 2) 2)))
   ** ((( &( "w" ) )) # Int64 |-> ((Z.rem 1 m)))

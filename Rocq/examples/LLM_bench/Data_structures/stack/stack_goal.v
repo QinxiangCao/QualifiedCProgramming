@@ -1,68 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Data_structures.stack Require Import stack_c_program.
+From SimpleC.EE.LLM_bench.Data_structures.stack Require Import stack_c_program_spec.
+Import stack_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Data_structures.stack.stack_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module build.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (input: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as stack), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= stack_capacity) ”
-  &&  (IntArray.full stack n input )))
-  (fun '((_ as stack), (_ as n)) (_ : unit) =>
-  ((store_stack stack (sll_from_array (input)) n )))
-  F.
-End build.
-Module pop.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (top: Z),
-ALL (rest: sll),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as stack), (_ as n)) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= stack_capacity) ”
-  &&  (store_stack stack (sll_cons (top) (rest)) n )))
-  (fun '((_ as stack), (_ as n)) retval =>
-  (“ (retval = top) ”
-  &&  (store_stack stack rest (n - 1 ) )
-  **  (IntArray.undef_seg stack (n - 1 ) n )))
-  F.
-End pop.
-Module push.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (before: sll),
-HoareFun ([ * i32; i32; i32], void)%ctype
-  (fun '((_ as stack), ((_ as n), (_ as x))) =>
-  (“ (0 <= n) ”
-  &&  “ (n < stack_capacity) ”
-  &&  (store_stack stack before n )
-  **  (IntArray.undef_seg stack n (n + 1 ) )))
-  (fun '((_ as stack), ((_ as n), (_ as x))) (_ : unit) =>
-  ((store_stack stack (sll_cons (x) (before)) (n + 1 ) )))
-  F.
-End push.
-End Specs.
-
-Module FnPtrSpec.
-Module build.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "build" ) ) Specs.build.default.
-End build.
-Module pop.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "pop" ) ) Specs.pop.default.
-End pop.
-Module push.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "push" ) ) Specs.push.default.
-End push.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function push -----*)
 

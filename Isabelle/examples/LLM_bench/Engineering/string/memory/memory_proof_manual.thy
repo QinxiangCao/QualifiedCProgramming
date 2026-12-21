@@ -16,6 +16,10 @@ unbundle qcp_typed_store
 
 local_setup \<open>Printer_External_Syntax.bind [("store_string", "(Stdlib_StringLib.store_string CharArray.full)"), ("valid_string", "Stdlib_StringLib.valid_string")]\<close>
 
+lemma selected_size_char:
+  "sizeof_for_arch CArch.Arch32.ptr_size memory_c_program.ProgramCEnv FET_char = 1"
+  by (simp add: scalar_sizes_for_arch CArch.Arch32.ptr_size_def)
+
 lemma proof_of_memcpy_entail_wit_1_split_goal_1: "vc.memcpy_entail_wit_1_split_goal_1"
   by (simp add: Positional.sublist_def)
 
@@ -48,7 +52,7 @@ lemma proof_of_memmove_entail_wit_1_1_split_goal_spatial: "vc.memmove_entail_wit
     show ?thesis
       using rules.char_buffer_seg_view[where base=base and offset=source and extent="Zlength memory" and contents=memory] h(3,13)
       unfolding DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def
-      by (simp only: z; blast)
+      by (simp only: z; blast 6)
   qed
   done
 
@@ -113,7 +117,7 @@ lemma proof_of_memmove_entail_wit_4_1_split_goal_spatial: "vc.memmove_entail_wit
     show ?thesis
       using rules.char_buffer_seg_view[where base=base and offset=source and extent="Zlength memory" and contents=memory] h(3,13)
       unfolding DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def
-      by (simp only: z; blast)
+      by (simp only: z; blast 6)
   qed
   done
 
@@ -140,6 +144,7 @@ lemma proof_of_memmove_entail_wit_5_1_split_goal_spatial: "vc.memmove_entail_wit
   by (intro allI impI; simp add: rules.char_buffer_seg_view[THEN assertion_eq__backward_fill] DerivedNamesSig.derivable1_def)
 
 lemma proof_of_memmove_entail_wit_5_2_split_goal_spatial: "vc.memmove_entail_wit_5_2_split_goal_spatial"
+  unfolding selected_size_char
   by (simp add: DerivedNamesSig.derivable1_def)
 
 lemma proof_of_memmove_entail_wit_6_1_split_goal_spatial: "vc.memmove_entail_wit_6_1_split_goal_spatial"
@@ -158,6 +163,7 @@ lemma proof_of_memmove_entail_wit_6_1_split_goal_spatial: "vc.memmove_entail_wit
   done
 
 lemma proof_of_memmove_entail_wit_6_2_split_goal_spatial: "vc.memmove_entail_wit_6_2_split_goal_spatial"
+  unfolding selected_size_char
   apply (intro allI impI)
   subgoal premises h for bytes mode dest0 n0 i v
   proof -
@@ -174,15 +180,15 @@ lemma proof_of_memmove_entail_wit_6_2_split_goal_spatial: "vc.memmove_entail_wit
       using CharArray.seg_0_shift[where x="dest0+i" and lo=1 and hi="n0-i" and xs="Positional.sublist (i+1) n0 bytes"]
       unfolding DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def
         ArrayLib_Operations_Internal.full_def ArrayLib_Operations_Internal.seg_def store_array_def
-      by (auto simp: StoreCharAsElement_Internal.sizeA_def CNotation.c_layout_operations_Internal.sizeof_char algebra_simps)
+      by (auto simp: StoreCharAsElement_Internal.sizeA_def mult_1_right algebra_simps)
     have whole: "CharArray.full (dest0+i) (n0-i) (Positional.sublist i n0 bytes) =
         DerivedNamesSig.sepcon FunAssertion.SL.join (store_char (dest0+i) (Znth i bytes 0))
           (CharArray.full (dest0+(i+1)) (n0-(i+1)) (Positional.sublist (i+1) n0 bytes))"
       using CharArray.full_unfold[where x="dest0+i" and n="n0-i" and a="Znth i bytes 0" and xs="Positional.sublist (i+1) n0 bytes"]
       unfolding xs tail DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def
-      by (auto simp: StoreCharAsElement_Internal.storeA_def)
+      by (auto simp: StoreCharAsElement_Internal.cell_def StoreCharAsElement_Internal.sizeA_def)
     show ?thesis
-      by (simp add: cast whole CNotation.c_layout_operations_Internal.sizeof_char DerivedNamesSig.derivable1_def)
+      by (simp add: cast whole mult_1_right DerivedNamesSig.derivable1_def)
   qed
   done
 
@@ -221,6 +227,7 @@ lemma proof_of_memmove_return_wit_3_split_goal_spatial: "vc.memmove_return_wit_3
   done
 
 lemma proof_of_memmove_return_wit_4_split_goal_spatial: "vc.memmove_return_wit_4_split_goal_spatial"
+  unfolding selected_size_char
   apply (intro allI impI)
   subgoal premises h for xs mode dest n i
   proof -
@@ -317,6 +324,7 @@ lemma proof_of_memmove_entail_wit_4_1 [memory_goal_vc_proofs]: "vc.memmove_entai
   by (rule disjI2; rule proof_of_memmove_entail_wit_4_1_split_goal_spatial)
 
 lemma proof_of_memmove_entail_wit_4_2 [memory_goal_vc_proofs]: "vc.memmove_entail_wit_4_2"
+  unfolding selected_size_char
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises h
@@ -341,13 +349,15 @@ lemma proof_of_memmove_entail_wit_5_1 [memory_goal_vc_proofs]: "vc.memmove_entai
   done
 
 lemma proof_of_memmove_entail_wit_5_2 [memory_goal_vc_proofs]: "vc.memmove_entail_wit_5_2"
-  by (rule disjI2; rule proof_of_memmove_entail_wit_5_2_split_goal_spatial)
+  unfolding selected_size_char
+  by (rule disjI2; rule proof_of_memmove_entail_wit_5_2_split_goal_spatial[unfolded selected_size_char])
 
 lemma proof_of_memmove_entail_wit_6_1 [memory_goal_vc_proofs]: "vc.memmove_entail_wit_6_1"
   by (rule disjI2; rule proof_of_memmove_entail_wit_6_1_split_goal_spatial)
 
 lemma proof_of_memmove_entail_wit_6_2 [memory_goal_vc_proofs]: "vc.memmove_entail_wit_6_2"
-  by (rule disjI2; rule proof_of_memmove_entail_wit_6_2_split_goal_spatial)
+  unfolding selected_size_char
+  by (rule disjI2; rule proof_of_memmove_entail_wit_6_2_split_goal_spatial[unfolded selected_size_char])
 
 lemma proof_of_memmove_return_wit_1 [memory_goal_vc_proofs]: "vc.memmove_return_wit_1"
   by (rule disjI2, rule proof_of_memmove_return_wit_1_split_goal_spatial)
@@ -359,7 +369,8 @@ lemma proof_of_memmove_return_wit_3 [memory_goal_vc_proofs]: "vc.memmove_return_
   by (rule disjI2; rule proof_of_memmove_return_wit_3_split_goal_spatial)
 
 lemma proof_of_memmove_return_wit_4 [memory_goal_vc_proofs]: "vc.memmove_return_wit_4"
-  by (rule disjI2; rule proof_of_memmove_return_wit_4_split_goal_spatial)
+  unfolding selected_size_char
+  by (rule disjI2; rule proof_of_memmove_return_wit_4_split_goal_spatial[unfolded selected_size_char])
 
 lemma proof_of_memset_entail_wit_1 [memory_goal_vc_proofs]: "vc.memset_entail_wit_1"
   apply (rule disjI2)

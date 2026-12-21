@@ -17,12 +17,12 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P073_1799D2_hot_start_up_l
 
 /* QCP_INSERT_BEGIN:shard09-P073-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P073_1799D2_hot_start_up_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> list Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P073-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (NormalizedScheduleState : list Z -> list Z -> list Z -> Z -> list Z -> Z -> Z -> Prop)
 */
 

@@ -6,6 +6,7 @@ Require Import SetsClass.SetsClass. Import SetsNotation.
 From FP Require Export PartialOrder_Setoid BourbakiWitt.
 Export PO_lift CPO_Prop.
 From SimpleC.SL Require Import Mem SeparationLogic IntLib.
+From SimpleC.EE.Applications_human.gmp.fme Require Import fme_gmp_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Export GmpNumber.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Export GmpAux.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Export GmpMul.
@@ -104,9 +105,9 @@ Fixpoint InequList (x: addr) (coef_len: Z) (lp: LP): Assertion :=
       “ x <> NULL ” &&
       EX c y: addr,
         “ c <> NULL ” &&
-        &(x # "InequList" ->ₛ "coef") # Ptr |-> c **
+        &(x # struct "InequList" ->ₛ "coef") # Ptr |-> c **
         mpz_coef_array c coef_len a **
-        &(x # "InequList" ->ₛ "next") # Ptr |-> y **
+        &(x # struct "InequList" ->ₛ "next") # Ptr |-> y **
         InequList y coef_len lp'
   end.
 
@@ -117,9 +118,9 @@ Fixpoint InequList_seg (x y: addr) (coef_len: Z) (lp: LP): Assertion :=
       “ x <> NULL ” &&
       EX c z: addr,
         “ c <> NULL ” &&
-        &(x # "InequList" ->ₛ "coef") # Ptr |-> c **
+        &(x # struct "InequList" ->ₛ "coef") # Ptr |-> c **
         mpz_coef_array c coef_len a **
-        &(x # "InequList" ->ₛ "next") # Ptr |-> z **
+        &(x # struct "InequList" ->ₛ "next") # Ptr |-> z **
         InequList_seg z y coef_len lp'
   end.
 
@@ -134,9 +135,9 @@ Definition InequList_nth_zero (n : Z) (lp : LP) : Prop :=
 
 Definition BoundPair (x: addr) (coef_len: Z) (bp: BP): Assertion :=
   EX u l r,
-    &(x # "BoundPair" ->ₛ "upper") # Ptr |-> u **
-    &(x # "BoundPair" ->ₛ "lower") # Ptr |-> l **
-    &(x # "BoundPair" ->ₛ "remain") # Ptr |-> r **
+    &(x # struct "BoundPair" ->ₛ "upper") # Ptr |-> u **
+    &(x # struct "BoundPair" ->ₛ "lower") # Ptr |-> l **
+    &(x # struct "BoundPair" ->ₛ "remain") # Ptr |-> r **
     InequList u coef_len bp.(upper) **
     InequList l coef_len bp.(lower) **
     InequList r coef_len bp.(remain).
@@ -454,14 +455,14 @@ Lemma InequList_seg_append:
     p2 <> NULL ->
     coef <> NULL ->
     mpz_coef_array coef n x **
-    &(p2 # "InequList" ->ₛ "coef") # Ptr |-> coef **
-    &(p2 # "InequList" ->ₛ "next") # Ptr |-> p3 **
+    &(p2 # struct "InequList" ->ₛ "coef") # Ptr |-> coef **
+    &(p2 # struct "InequList" ->ₛ "next") # Ptr |-> p3 **
     InequList_seg p1 p2 n l
     |-- InequList_seg p1 p3 n (l ++ x :: nil).
 Proof.
   intros.
   revert p1 p2 p3 H.
-  induction l; simpl; intros.
+  induction l; cbn [app InequList_seg]; intros.
   - Intros_p Hp12.
     subst p1.
     Exists coef p3.
@@ -484,14 +485,14 @@ Lemma InequList_seg_append_list:
     p2 <> NULL ->
     coef <> NULL ->
     mpz_coef_array coef n x **
-    &(p2 # "InequList" ->ₛ "coef") # Ptr |-> coef **
-    &(p2 # "InequList" ->ₛ "next") # Ptr |-> p3 **
+    &(p2 # struct "InequList" ->ₛ "coef") # Ptr |-> coef **
+    &(p2 # struct "InequList" ->ₛ "next") # Ptr |-> p3 **
     InequList_seg p1 p2 n l1 **
     InequList p3 n l2
     |-- InequList p1 n (l1 ++ x :: l2).
 Proof.
   intros.
-  sep_apply InequList_seg_append; try easy.
+  sep_apply_l_atomic (InequList_seg_append l1 x n p1 p2 p3 coef); try easy.
   revert p1 p3 l2.
   induction l1; intros; simpl.
   - Intros x0 z.

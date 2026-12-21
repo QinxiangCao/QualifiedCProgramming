@@ -329,33 +329,14 @@ Proof.
       lia.
 Qed.
 
-Lemma store_array_rec_snoc: forall (l: list Z) (v: Z) (rp lo hi: Z),
-  0 <= lo ->
-  hi = lo + Zlength l ->
-  store_array_rec (fun (x : addr) (lo a : Z) => (x + lo * sizeof ( UINT )) # UInt |-> a) rp lo hi l **
-      (rp + hi * sizeof(UINT)) # UInt |-> v
-  |-- store_array_rec (fun (x : addr) (lo a : Z) => (x + lo * sizeof ( UINT )) # UInt |-> a) rp lo (hi + 1) (l ++ v :: nil).
-Proof.
-  intros l.
-  induction l; intros.
-  - rewrite Zlength_nil in H0.
-    subst hi.
-    replace (lo + 0) with lo by lia.
-    simpl.
-    entailer!.
-  - simpl.
-    rewrite Zlength_cons in H0.
-    sep_apply (IHl v rp (lo + 1) hi); try lia.
-    cancel.
-Qed.
-
 Lemma UIntArray_full_snoc: forall (l: list Z) (v: Z) (rp: Z),
   UIntArray.full rp (Zlength l) l ** (rp + (Zlength l) * sizeof(UINT)) # UInt |-> v
   |-- UIntArray.full rp (Zlength l + 1) (l ++ v :: nil).
 Proof.
   intros.
-  unfold UIntArray.full, store_array.
-  apply store_array_rec_snoc; lia.
+  apply (UIntArray.full_snoc rp (Zlength l) l v).
+  - apply Zlength_nonneg.
+  - reflexivity.
 Qed.
 
 (* 更通用的版本，允许 n 和 Zlength l 形式上不同 *)

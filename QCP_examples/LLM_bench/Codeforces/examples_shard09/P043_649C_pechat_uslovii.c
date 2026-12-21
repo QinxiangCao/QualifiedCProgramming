@@ -17,14 +17,14 @@
 /*@ Import Lean import AUXLib.MonotonicList */
 /*@ Printing Lean Name mono_nondec := AUXLib.mono_nondec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_lib */
-/*@ Extern Coq
+/*@ Extern
       (Permutation : list Z -> list Z -> Prop)
       (Spec : list Z -> Z -> Z -> Z -> Prop)
       (mono_nondec : list Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P043-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (PrefixResourceState : list Z -> Z -> Z -> Z -> Z -> Z -> Prop)
 */
 

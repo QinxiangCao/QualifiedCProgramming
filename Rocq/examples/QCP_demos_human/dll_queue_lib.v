@@ -1,59 +1,38 @@
-From Stdlib Require Import ZArith Bool List.
-From Corelib Require Import RelationClasses Morphisms.
-From Stdlib Require Import Psatz Permutation String.
-From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
-Require Import SetsClass.SetsClass. Import SetsNotation.
-From SimpleC.SL Require Import Mem SeparationLogic.
-Require Import Logic.LogicGenerator.demo932.Interface.
-Local Open Scope Z_scope.
-Local Open Scope sets.
+From SimpleC.SL.PredModule Require Export FullPredDef.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.Strings.String.
+Require Import Coq.Lists.List.
 Import ListNotations.
-Local Open Scope list.
-From Stdlib Require Import String.
+Local Open Scope Z_scope.
 Local Open Scope string.
-
+Local Open Scope list.
 Import naive_C_Rules.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
-Fixpoint dlistrep (x prev: addr) (l: list Z): Assertion :=
-  match l with
-    | nil     => “ x = NULL ” && emp
-    | a :: l0 => “ x <> NULL ” && 
-                 EX y: addr,
-                   &(x # "list" ->ₛ "data") # Int |-> a **
-                   &(x # "list" ->ₛ "next") # Ptr |-> y **
-                   &(x # "list" ->ₛ "prev") # Ptr |-> prev **
-                   dlistrep y x l0
-  end.
+Module DllPredicates.
+Include GenericDllPredSig Arch32 BigEndian naive_C_Rules.
+Section ProgramPredicates.
+Context {programEnv : CNotation.CEnv}.
+Import CNotation.
 
-Fixpoint dllseg (x y px py: addr) (l: list Z): Assertion :=
-  match l with
-    | nil     => “ x = y ” && “ px = py ” && emp
-    | a :: l0 => “ x <> NULL ” && 
-                 EX z: addr,
-                   &(x # "list" ->ₛ "data") # Int |-> a **
-                   &(x # "list" ->ₛ "next") # Ptr |-> z **
-                   &(x # "list" ->ₛ "prev") # Ptr |-> px **
-                   dllseg z y x py l0
-  end.
+Definition dlistrep : addr -> addr -> list Z -> Assertion :=
+  generic_dlistrep (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y).
 
-Definition store_queue (x: addr) (l: list Z): Assertion :=
-  EX h t: addr,
-    &(x # "queue" ->ₛ "head") # Ptr |-> h **
-    &(x # "queue" ->ₛ "tail") # Ptr |-> t **
-    dllseg h NULL NULL t l.
+Definition dllseg : addr -> addr -> addr -> addr -> list Z -> Assertion :=
+  generic_dllseg (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y).
+
+Definition store_queue : addr -> list Z -> Assertion :=
+  generic_store_queue (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y) (fun x y => &(x # struct "queue" ->ₛ "head") # Ptr |-> y) (fun x y => &(x # struct "queue" ->ₛ "tail") # Ptr |-> y).
 
 Lemma dllseg_len1: forall (x px nx: addr) (a: Z),
   x <> NULL ->
-  &(x # "list" ->ₛ "data") # Int |-> a **
-  &(x # "list" ->ₛ "next") # Ptr |-> nx **
-  &(x # "list" ->ₛ "prev") # Ptr |-> px |--
+  (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) x a **
+  (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) x nx **
+  (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y) x px |--
   dllseg x nx px x [a].
 Proof.
   intros.
-  simpl.
-  Exists nx.
-  split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
+  apply (generic_dllseg_len1 (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)); auto.
 Qed.
 
 Lemma dllseg_dllseg: forall (x y z px py pz: addr) l1 l2,
@@ -62,14 +41,7 @@ Lemma dllseg_dllseg: forall (x y z px py pz: addr) l1 l2,
   dllseg x z px pz (l1 ++ l2).
 Proof.
   intros.
-  revert x px; induction l1; simpl; intros.
-  + Intros.
-    subst.
-    cancel.
-  + Intros u.
-    Exists u.
-    sep_apply IHl1.
-    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
+  apply (generic_dllseg_dllseg (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)).
 Qed.
 
 Lemma dllseg_head_zero: forall x y px py l,
@@ -78,11 +50,7 @@ Lemma dllseg_head_zero: forall x y px py l,
   “ y = 0 ” && “ px = py ” && “ l = nil ” && emp.
 Proof.
   intros.
-  destruct l; simpl.
-  + Intros. subst.
-    split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
-  + Intros x0.
-    tauto.
+  apply (generic_dllseg_head_zero (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)); auto.
 Qed.
 
 Lemma dllseg_head_neq: forall x y px py l,
@@ -90,17 +58,13 @@ Lemma dllseg_head_neq: forall x y px py l,
   dllseg x y px py l |--
   EX z a l0,
     “ l = a :: l0 ” &&
-    &(x # "list" ->ₛ "data") # Int |-> a **
-    &(x # "list" ->ₛ "next") # Ptr |-> z **
-    &(x # "list" ->ₛ "prev") # Ptr |-> px **
+    (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) x a **
+    (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) x z **
+    (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y) x px **
     dllseg z y x py l0.
 Proof.
   intros.
-  destruct l; simpl.
-  + Intros. tauto.
-  + Intros z0.
-    Exists z0 z l.
-    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
+  apply (generic_dllseg_head_neq (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)); auto.
 Qed.
 
 Lemma dllseg_head_neq_destruct_tail_aux: forall x y px py l,
@@ -110,30 +74,12 @@ Lemma dllseg_head_neq_destruct_tail_aux: forall x y px py l,
     “ py <> 0 ” &&
     “ l = (l0 ++ a :: nil)%list ” &&
     dllseg x py px z l0 **
-    &(py # "list" ->ₛ "data") # Int |-> a **
-    &(py # "list" ->ₛ "next") # Ptr |-> y **
-    &(py # "list" ->ₛ "prev") # Ptr |-> z.
+    (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) py a **
+    (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) py y **
+    (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y) py z.
 Proof.
   intros.
-  revert x px; induction l; simpl; intros.
-  + rewrite <- derivable1_orp_intros1.
-    Intros.
-    split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
-  + rewrite <- derivable1_orp_intros2.
-    Intros z.
-    sep_apply IHl.
-    rewrite derivable1_wand_sepcon_adjoint.
-    apply derivable1_orp_elim; rewrite <- derivable1_wand_sepcon_adjoint.
-    - Intros.
-      Exists px nil a.
-      subst.
-      simpl.
-      split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; auto].
-    - Intros z0 l0 a0.
-      Exists z0 (a :: l0) a0.
-      sep_apply (dllseg_len1 x); [ | tauto ].
-      sep_apply (dllseg_dllseg x).
-      split_pure_spatial; [repeat progress cancel; try reflexivity | split_pures; dump_pre_spatial; subst; auto].
+  apply (generic_dllseg_head_neq_destruct_tail_aux (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)).
 Qed.
 
 Lemma dllseg_head_neq_destruct_tail: forall x y px py l,
@@ -143,16 +89,12 @@ Lemma dllseg_head_neq_destruct_tail: forall x y px py l,
     “ py <> 0 ” &&
     “ l = (l0 ++ a :: nil)%list ” &&
     dllseg x py px z l0 **
-    &(py # "list" ->ₛ "data") # Int |-> a **
-    &(py # "list" ->ₛ "next") # Ptr |-> y **
-    &(py # "list" ->ₛ "prev") # Ptr |-> z.
+    (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) py a **
+    (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) py y **
+    (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y) py z.
 Proof.
   intros.
-  sep_apply dllseg_head_neq_destruct_tail_aux.
-  apply derivable1_orp_elim.
-  + Intros.
-    tauto.
-  + reflexivity.
+  apply (generic_dllseg_head_neq_destruct_tail (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)); auto.
 Qed.
 
 Lemma dllseg_head_neq_destruct_tail': forall x y px py l,
@@ -162,16 +104,12 @@ Lemma dllseg_head_neq_destruct_tail': forall x y px py l,
     “ py <> 0 ” &&
     “ l = (l0 ++ a :: nil)%list ” &&
     dllseg x py px z l0 **
-    &(py # "list" ->ₛ "data") # Int |-> a **
-    &(py # "list" ->ₛ "next") # Ptr |-> y **
-    &(py # "list" ->ₛ "prev") # Ptr |-> z.
+    (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) py a **
+    (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) py y **
+    (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y) py z.
 Proof.
   intros.
-  sep_apply dllseg_head_neq_destruct_tail_aux.
-  apply derivable1_orp_elim.
-  + Intros.
-    tauto.
-  + reflexivity.
+  apply (generic_dllseg_head_neq_destruct_tail' (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)); auto.
 Qed.
 
 Lemma dll_zero : forall (x prev : addr) (l : list Z),
@@ -179,12 +117,7 @@ Lemma dll_zero : forall (x prev : addr) (l : list Z),
   dlistrep x prev l |-- “ l = nil ” && emp.
 Proof.
   intros.
-  destruct l.
-  + simpl. Intros.
-    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
-  + simpl.
-    Intros. Intros x0.
-    tauto.
+  apply (generic_dll_zero (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)); auto.
 Qed.
 
 Lemma dll_not_zero: forall x prev l,
@@ -192,31 +125,23 @@ Lemma dll_not_zero: forall x prev l,
   dlistrep x prev l |--
     EX y a l0,
       “ l = a :: l0 ” &&
-      &(x # "list" ->ₛ "data") # Int |-> a **
-      &(x # "list" ->ₛ "next") # Ptr |-> y **
-      &(x # "list" ->ₛ "prev") # Ptr |-> prev **
+      (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) x a **
+      (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) x y **
+      (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y) x prev **
       dlistrep y x l0.
 Proof.
   intros.
-  destruct l.
-  + simpl.
-    Intros.
-    tauto.
-  + simpl. Intros.
-    Intros y.
-    Exists y z l.
-    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; reflexivity].
+  apply (generic_dll_not_zero (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)); auto.
 Qed.
 
 Lemma dllseg_dlistrep : forall x y px py l1 l2,
   dllseg x y px py l1 ** dlistrep y py l2 |-- dlistrep x px (l1 ++ l2).
 Proof.
   intros.
-  revert x y px py l2.
-  induction l1 ; simpl in * ; intros ; auto.
-  - Intros. subst. cancel.
-  - Intros z. 
-    Exists z.
-    sep_apply IHl1.
-    split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; assumption].
+  apply (generic_dllseg_dlistrep (fun x a => &(x # struct "list" ->ₛ "data") # Int |-> a) (fun x y => &(x # struct "list" ->ₛ "next") # Ptr |-> y) (fun x y => &(x # struct "list" ->ₛ "prev") # Ptr |-> y)).
 Qed.
+
+
+End ProgramPredicates.
+End DllPredicates.
+Export DllPredicates.

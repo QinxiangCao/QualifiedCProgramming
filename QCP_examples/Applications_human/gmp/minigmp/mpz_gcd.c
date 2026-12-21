@@ -1,6 +1,6 @@
 #include "gmp/minigmp/gmp_def.h"
 /*@ include strategies "mpz_tdiv_r_read0.strategies" */
-/*@ Extern Coq (mpd_read0_data : list Z -> list Z) */
+/*@ Extern (mpd_read0_data : list Z -> list Z) */
 
 mpz_ptr malloc_mpz_struct()
   /*@ Require emp

@@ -3,9 +3,9 @@
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.gmp.fme.fme_gmp_lib */
 /*@ Import Coq Local Open Scope monad */
 
-/*@ Extern Coq (program :: * => * => *) */
-/*@ Extern Coq (unit :: *) */
-/*@ Extern Coq (safeExec : {Sigma} {A} -> (Sigma -> Prop) -> program Sigma A -> (A -> Sigma -> Prop) -> Prop)
+/*@ Extern (program :: * => * => *) */
+/*@ Extern (unit :: *) */
+/*@ Extern (safeExec : {Sigma} {A} -> (Sigma -> Prop) -> program Sigma A -> (A -> Sigma -> Prop) -> Prop)
                (bind : {Sigma} {A} {B} -> program Sigma A -> (A -> program Sigma B) -> program Sigma B)
                (return : {Sigma} {A} -> A -> program Sigma A)
                (applyf : {A} {B} -> (A -> B) -> A -> B)
@@ -17,16 +17,16 @@
 /*@ Printing Strategy Name program := MonadErr.M */
 /*@ Printing Strategy No @ bind */
 
-/*@ Extern Coq (Constraint :: *) */
-/*@ Extern Coq (BP :: *) */
-/*@ Extern Coq (makepair : Z -> list Constraint -> (Z * (list Constraint)))
+/*@ Extern (Constraint :: *) */
+/*@ Extern (BP :: *) */
+/*@ Extern (makepair : Z -> list Constraint -> (Z * (list Constraint)))
                (list_Constraint : list Z -> Constraint)
                (coef_Znth : Z -> Constraint -> Z -> Z)
                (coef_Zlength : Constraint -> Z)
                (coef_replace_Znth : Z -> Z -> Constraint -> Constraint)
                (coef_pre_eq : Z -> Constraint -> Constraint -> Prop) */
 
-/*@ Extern Coq (mpz_coef_array : Z -> Z -> Constraint -> Assertion)
+/*@ Extern (mpz_coef_array : Z -> Z -> Constraint -> Assertion)
                (mpz_coef_array_missing_i_rec : Z -> Z -> Z -> Z -> Constraint -> Assertion)
                (coef_array : Z -> Z -> Constraint -> Assertion)
                (coef_array_missing_i_rec : Z -> Z -> Z -> Z -> Constraint -> Assertion)
@@ -36,7 +36,7 @@
                (InequList_nth_neg : Z -> list Constraint -> Prop)
                (InequList_nth_zero : Z -> list Constraint -> Prop) */
 
-/*@ Extern Coq (BoundPair : Z -> Z -> BP -> Assertion)
+/*@ Extern (BoundPair : Z -> Z -> BP -> Assertion)
                (empty_bp : BP)
                (add_upper : Constraint -> BP -> BP)
                (add_lower : Constraint -> BP -> BP)

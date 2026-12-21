@@ -18,11 +18,11 @@
  * minimum magnitude; returns 0 if none exists. */
 /* QCP_INSERT_BEGIN:shard09-P037-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P037_1266C_diverse_matrix_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> option (list (list Z)) -> Prop)
 */
 /* QCP_INSERT_END:shard09-P037-solver-support */
-/*@ Extern Coq
+/*@ Extern
       (ConstructionPrefix : Z -> Z -> list (list (option Z)) -> Z -> Prop)
 */
 static int solver(int r, int c, int *m)

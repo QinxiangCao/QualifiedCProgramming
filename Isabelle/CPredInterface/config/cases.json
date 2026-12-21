@@ -113,25 +113,25 @@
     "input": "QCP_examples/QCP_demos_LLM/IntPtrArray2D.c",
     "session": "Example_QCP_demos_LLM_IntPtrArray2D_Templates",
     "goal_name": "IntPtrArray2D_goal",
-    "include": []
+    "include": ["QCP_examples/verification"]
   },
   "QCP_demos_LLM/GraphField3D": {
     "input": "QCP_examples/QCP_demos_LLM/GraphField3D.c",
     "session": "Example_QCP_demos_LLM_GraphField3D_Templates",
     "goal_name": "GraphField3D_goal",
-    "include": []
+    "include": ["QCP_examples/verification"]
   },
   "QCP_demos_LLM/GraphFieldOneRead3D": {
     "input": "QCP_examples/QCP_demos_LLM/GraphFieldOneRead3D.c",
     "session": "Example_QCP_demos_LLM_GraphFieldOneRead3D_Templates",
     "goal_name": "GraphFieldOneRead3D_goal",
-    "include": []
+    "include": ["QCP_examples/verification"]
   },
   "QCP_demos_LLM/IntArray2D": {
     "input": "QCP_examples/QCP_demos_LLM/IntArray2D.c",
     "session": "Example_QCP_demos_LLM_IntArray2D_Templates",
     "goal_name": "IntArray2D_goal",
-    "include": []
+    "include": ["QCP_examples/verification"]
   },
   "QCP_demos_human/simple_arith/abs": {
     "input": "QCP_examples/QCP_demos_human/simple_arith/abs.c",

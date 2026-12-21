@@ -15,7 +15,7 @@
 /* QCP_INSERT_BEGIN:shard03-P002-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P002_1398B_substring_removal_game */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
 */
 

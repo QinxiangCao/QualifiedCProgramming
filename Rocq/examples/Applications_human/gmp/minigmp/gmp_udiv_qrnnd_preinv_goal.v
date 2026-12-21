@@ -1,67 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_udiv_qrnnd_preinv_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module gmp_udiv_qrnnd_preinv.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32; u32; u32; u32; u32], void)%ctype :=
-  fun F =>
-HoareFun ([ * u32;  * u32; u32; u32; u32; u32], void)%ctype
-  (fun '((_ as q), ((_ as r), ((_ as nh), ((_ as nl), ((_ as d), (_ as di)))))) =>
-  (“ (0 <= nh) ”
-  &&  “ (nh < d) ”
-  &&  “ (0 <= nl) ”
-  &&  “ (nl <= UINT_MAX) ”
-  &&  “ ((UINT_MOD ÷ 2 ) <= d) ”
-  &&  “ (d <= UINT_MAX) ”
-  &&  “ (0 <= di) ”
-  &&  “ (di <= UINT_MAX) ”
-  &&  “ (((di + UINT_MOD ) * (UINT_MOD * d ) ) <= ((Z.pow (UINT_MOD) (3)) - 1 )) ”
-  &&  “ (((Z.pow (UINT_MOD) (3)) - 1 ) < (((di + UINT_MOD ) + 1 ) * (UINT_MOD * d ) )) ”
-  &&  ((q) # UInt  |->_)
-  **  ((r) # UInt  |->_)))
-  (fun '((_ as q), ((_ as r), ((_ as nh), ((_ as nl), ((_ as d), (_ as di)))))) (_ : unit) =>
-  (EX (qv: Z)  (rv: Z) ,
-  “ (0 <= qv) ”
-  &&  “ (qv <= UINT_MAX) ”
-  &&  “ (0 <= rv) ”
-  &&  “ (rv < d) ”
-  &&  “ (((nh * UINT_MOD ) + nl ) = ((qv * d ) + rv )) ”
-  &&  ((q) # UInt  |-> qv)
-  **  ((r) # UInt  |-> rv)))
-  F.
-End gmp_udiv_qrnnd_preinv.
-Module gmp_umul_ppmm.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32; u32; u32], void)%ctype :=
-  fun F =>
-HoareFun ([ * u32;  * u32; u32; u32], void)%ctype
-  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) =>
-  (((w0) # UInt  |->_)
-  **  ((w1) # UInt  |->_)))
-  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) (_ : unit) =>
-  (EX (w0_value: Z)  (w1_value: Z) ,
-  “ (((w1_value * UINT_MOD ) + w0_value ) = (u * v )) ”
-  &&  ((w0) # UInt  |-> w0_value)
-  **  ((w1) # UInt  |-> w1_value)))
-  F.
-End gmp_umul_ppmm.
-End Specs.
-
-Module FnPtrSpec.
-Module gmp_udiv_qrnnd_preinv.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_udiv_qrnnd_preinv" ) ) Specs.gmp_udiv_qrnnd_preinv.default.
-End gmp_udiv_qrnnd_preinv.
-Module gmp_umul_ppmm.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_umul_ppmm" ) ) Specs.gmp_umul_ppmm.default.
-End gmp_umul_ppmm.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_udiv_qrnnd_preinv_c_program_spec.
+Import gmp_udiv_qrnnd_preinv_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function gmp_udiv_qrnnd_preinv -----*)
 

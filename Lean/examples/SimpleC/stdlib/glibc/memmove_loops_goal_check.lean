@@ -6,7 +6,9 @@ namespace SimpleC.stdlib.glibc.memmove_loops_goal_check
 open SimpleC.stdlib.glibc.memmove_loops_proof_auto
 open SimpleC.stdlib.glibc.memmove_loops_proof_manual
 
-def VC_Correctness : SimpleC.stdlib.glibc.memmove_loops_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.stdlib.glibc.memmove_loops_goal.VC_Correct (programVariables := programVariables) where
   proof_of_mm_copy_forward_safety_wit_1 := SimpleC.stdlib.glibc.memmove_loops_proof_auto.proof_of_mm_copy_forward_safety_wit_1
   proof_of_mm_copy_forward_safety_wit_2 := SimpleC.stdlib.glibc.memmove_loops_proof_auto.proof_of_mm_copy_forward_safety_wit_2
   proof_of_mm_copy_forward_safety_wit_3 := SimpleC.stdlib.glibc.memmove_loops_proof_auto.proof_of_mm_copy_forward_safety_wit_3

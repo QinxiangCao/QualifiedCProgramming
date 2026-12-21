@@ -1,35 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P021_2030C_a_true_battle_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P021_2030C_a_true_battle_c_program_spec.
+Import P021_2030C_a_true_battle_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P021_2030C_a_true_battle_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i8; i32], i32)%ctype :=
-  fun F =>
-ALL (values: (@list Z)),
-HoareFun ([ * i8; i32], i32)%ctype
-  (fun '((_ as s), (_ as n)) =>
-  (“ (n = ((@Zlength Z) (values))) ”
-  &&  “ (2 <= ((@Zlength Z) (values))) ”
-  &&  “ (((@Zlength Z) (values)) <= 200000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> (((Znth i values 0) = 48) \/ ((Znth i values 0) = 49))) ”
-  &&  (CharArray.full s (n + 1 ) ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg s (n + 1 ) 200005 )))
-  (fun '((_ as s), (_ as n)) retval =>
-  (“ (Spec values retval ) ”
-  &&  (CharArray.full s (n + 1 ) ((@app Z) (values) (((@cons Z) (0) ((@nil Z))))) )
-  **  (CharArray.undef_seg s (n + 1 ) 200005 )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

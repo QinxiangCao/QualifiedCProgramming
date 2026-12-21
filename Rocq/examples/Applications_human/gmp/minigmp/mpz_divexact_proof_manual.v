@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance mpz_divexact_c_program.ProgramCEnv.
 
 Lemma proof_of_mpz_divexact_entail_wit_1_split_goal_spatial :
   mpz_divexact_entail_wit_1_split_goal_spatial.

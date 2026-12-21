@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P019_1787B_number_factorization_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P019_1787B_number_factorization_c_program.
+#[local] Existing Instance P019_1787B_number_factorization_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P019_1787B_number_factorization_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P019_1787B_number_factorization_lib.

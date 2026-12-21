@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Data_structures.stack.stack_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -67,6 +69,7 @@ theorem proof_of_push_return_wit_1 : push_return_wit_1 := by
   exact proof_of_push_return_wit_1_split_goal_spatial
 
 private noncomputable def canonical_pop_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.stack.stack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (top : Int) (rest : sll) (stack : Int) (n : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) ,
@@ -147,6 +150,7 @@ theorem proof_of_pop_return_wit_1_split_goal_spatial : pop_return_wit_1_split_go
     exact hrest
 
 private noncomputable def canonical_pop_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.stack.stack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (top : Int) (rest : sll) (stack : Int) (n : Int) (concrete : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (stack_representation (sll_cons (top) (rest)) concrete n)) ,
@@ -176,6 +180,7 @@ theorem proof_of_pop_return_wit_1 : pop_return_wit_1 := by
   · exact proof_of_pop_return_wit_1_split_goal_1 top rest p n concrete hn hc hr
 
 private noncomputable def canonical_build_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.stack.stack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (input : (List Int)) (stack : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= stack_capacity)) ,
   (naive_C_Rules.IntArray.full stack n input)
@@ -218,6 +223,7 @@ theorem proof_of_build_entail_wit_1 : build_entail_wit_1 := by
     · split_pures <;> dump_pre_spatial <;> first | assumption | rfl | omega
 
 private noncomputable def canonical_build_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.stack.stack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= stack_capacity)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,
@@ -278,6 +284,7 @@ theorem proof_of_build_entail_wit_2 : build_entail_wit_2 := by
     congr 1 <;> omega
 
 private noncomputable def canonical_build_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.stack.stack_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (stack : Int) (n : Int) («prefix» : sll) (i : Int) (x : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= stack_capacity)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (x = (Znth i input (0 : Int)))) (PreH6 : (((@Zlength Int) (input)) = n)) (PreH7 : (BuildStackPrefix «prefix» input i)) ,

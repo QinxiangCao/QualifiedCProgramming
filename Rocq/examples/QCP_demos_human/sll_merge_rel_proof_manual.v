@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human Require Import sll_merge_rel_c_program.
+#[local] Existing Instance sll_merge_rel_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human Require Import sll_merge_rel_goal.
 From SimpleC.EE.QCP_demos_human Require Import sll_merge_rel_proof_auto.
 Import naive_C_Rules.
@@ -25,8 +27,8 @@ Proof.
   Exists l1_new (y_data :: l2_new) (l3 ++ x_data :: nil).
   split_pure_spatial.
   - sep_apply_l_atomic (sllbseg_len1 t x x_data PreH5).
-    sep_apply_l_atomic (sllbseg_sllbseg (&("ret")) t (&(x # "list" ->ₛ "next")) l3 (x_data :: nil)).
-    sep_apply_l_atomic (store_ptr_undef_store_ptr (&(x # "list" ->ₛ "next")) x_next).
+    sep_apply_l_atomic (sllbseg_sllbseg (&("ret")) t (&(x # struct "list" ->ₛ "next")) l3 (x_data :: nil)).
+    sep_apply_l_atomic (store_ptr_undef_store_ptr (&(x # struct "list" ->ₛ "next")) x_next).
     simpl sll. Exists y_next.
     split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; exact PreH4].
   - dump_pre_spatial.
@@ -48,8 +50,8 @@ Proof.
   Exists (x_data :: l1_new) l2_new (l3 ++ y_data :: nil).
   split_pure_spatial.
   - sep_apply_l_atomic (sllbseg_len1 t y y_data PreH4).
-    sep_apply_l_atomic (sllbseg_sllbseg (&("ret")) t (&(y # "list" ->ₛ "next")) l3 (y_data :: nil)).
-    sep_apply_l_atomic (store_ptr_undef_store_ptr (&(y # "list" ->ₛ "next")) y_next).
+    sep_apply_l_atomic (sllbseg_sllbseg (&("ret")) t (&(y # struct "list" ->ₛ "next")) l3 (y_data :: nil)).
+    sep_apply_l_atomic (store_ptr_undef_store_ptr (&(y # struct "list" ->ₛ "next")) y_next).
     simpl sll. Exists x_next.
     split_pure_spatial; [repeat progress cancel; try reflexivity | dump_pre_spatial; exact PreH5].
   - dump_pre_spatial.

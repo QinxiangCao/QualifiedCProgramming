@@ -20,6 +20,8 @@ open scoped SimpleC.SL.SAC
 
 local instance eval_automation_testsSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 -- Every source ID branch is selected, while the tactic still fails when the
 -- source Ltac pattern `?id = BinOpID ?op`/`UnOpID` is absent.
 example (op : binop) (h : 0 = BinOpID op) : op = T_plus := by

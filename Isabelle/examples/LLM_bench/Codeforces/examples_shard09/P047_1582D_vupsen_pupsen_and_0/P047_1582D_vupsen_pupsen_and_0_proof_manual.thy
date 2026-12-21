@@ -14,11 +14,9 @@ unbundle qcp_integer_notation
 unbundle qcp_c_notation
 unbundle qcp_typed_store
 
-(* Restore the same concrete layout operation used to parse the generated goal. *)
-abbreviation sizeof_front_end_type :: "front_end_type \<Rightarrow> int" where
-  "sizeof_front_end_type \<equiv> c_layout_operations_Internal.sizeof_front_end_type
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type CArch.Arch32.ptr_size"
+lemma selected_size_int64:
+  "sizeof_for_arch CArch.Arch32.ptr_size SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance FET_int64 = 8"
+  by (simp add: scalar_sizes_for_arch CArch.Arch32.ptr_size_def)
 
 lemma proof_of_llabs_return_wit_1_split_goal_1: "vc.llabs_return_wit_1_split_goal_1"
   by simp
@@ -29,7 +27,7 @@ lemma proof_of_llabs_return_wit_2_split_goal_1: "vc.llabs_return_wit_2_split_goa
 lemma proof_of_gcdll_entail_wit_2_split_goal_1: "vc.gcdll_entail_wit_2_split_goal_1"
   unfolding  GcdValue_def
   apply (intro allI impI)
-  subgoal premises H for bp ap a b
+  subgoal premises H for ap bp a b
   proof -
     have A: "0 \<le> a" and B: "0 < b" using H by linarith+
     have E: "gcd b (zrem a b) = gcd a b"
@@ -40,7 +38,7 @@ lemma proof_of_gcdll_entail_wit_2_split_goal_1: "vc.gcdll_entail_wit_2_split_goa
 
 lemma proof_of_gcdll_entail_wit_2_split_goal_2: "vc.gcdll_entail_wit_2_split_goal_2"
   apply (intro allI impI)
-  subgoal premises H for bp ap a b
+  subgoal premises H for ap bp a b
   proof -
     have A: "0 \<le> a" and B: "0 < b" using H by linarith+
     have "a mod b < b" using B by simp
@@ -50,7 +48,7 @@ lemma proof_of_gcdll_entail_wit_2_split_goal_2: "vc.gcdll_entail_wit_2_split_goa
 
 lemma proof_of_gcdll_entail_wit_2_split_goal_3: "vc.gcdll_entail_wit_2_split_goal_3"
   apply (intro allI impI)
-  subgoal premises H for bp ap a b
+  subgoal premises H for ap bp a b
   proof -
     have A: "0 \<le> a" and B: "0 < b" using H by linarith+
     show ?thesis by (simp add: rem_mod__scalar_contract[OF A B] B)
@@ -72,11 +70,13 @@ lemma proof_of_pair_fill_safety_wit_2_split_goal_2: "vc.pair_fill_safety_wit_2_s
   by auto
 
 lemma proof_of_pair_fill_safety_wit_4_split_goal_1: "vc.pair_fill_safety_wit_4_split_goal_1"
+  unfolding selected_size_int64
   unfolding 
     DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   by (auto; linarith)
 
 lemma proof_of_pair_fill_safety_wit_4_split_goal_2: "vc.pair_fill_safety_wit_4_split_goal_2"
+  unfolding selected_size_int64
   unfolding 
     DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def GcdValue_def
   by auto
@@ -144,26 +144,14 @@ lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_g
   qed
   done
 
-lemma legacy_solver_entail_wit_2_split_goal_1__retired:
-  "(\<forall> (values::(int list)) (n_pre::int) (b_pre::int).
-      (((Znth 1 values 0) <= INT64_MAX) \<longrightarrow>
-      ((Znth 1 values 0) >= INT64_MIN) \<longrightarrow>
-      (((Znth 0 values 0) + (Znth 2 values 0)) ~= 0) \<longrightarrow>
-      (((Znth 0 values 0) + (Znth 1 values 0)) = 0) \<longrightarrow>
-      (3 <= n_pre) \<longrightarrow>
-      (0 <= INT_MAX) \<longrightarrow>
-      (0 >= INT_MIN) \<longrightarrow>
-      (2 <= n_pre) \<longrightarrow>
-      (n_pre <= 100000) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < n_pre)) \<longrightarrow> ((((-10000) <= (Znth i values 0)) & ((Znth i values 0) <= 10000)) & ((Znth i values 0) ~= 0)))) \<longrightarrow>
-      (n_pre = (Zlength values)) \<longrightarrow>
-      ((n_pre % 2) ~= 0) \<longrightarrow>
-      ((  (Int64Array.mixed_seg b_pre (1::int) n_pre (replace_Znth ((2::int) - 1) (Some (Znth 1 values 0) :: (int option)) (repeat_Z (None :: (int option)) (n_pre - 1) :: ((int option) list)) :: ((int option) list)))
-  ** (store_int64 (b_pre + (0 * sizeof(INT64))) (Znth 1 values 0))) |-- (  \<lceil>(\<forall> j::int. (((0 <= j) & (j < n_pre)) \<longrightarrow> ((((-10000) <= (Znth j values 0)) & ((Znth j values 0) <= 10000)) & ((Znth j values 0) ~= 0))))\<rceil>\<^sub>p))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_2_split_goal_1: "vc.solver_entail_wit_2_split_goal_1"
   unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   by blast
+*)
 
 lemma proof_of_solver_entail_wit_2_split_goal_spatial: "vc.solver_entail_wit_2_split_goal_spatial"
+  unfolding selected_size_int64
   apply (intro allI impI)
   subgoal premises H for xs n b
   proof -
@@ -175,12 +163,12 @@ lemma proof_of_solver_entail_wit_2_split_goal_spatial: "vc.solver_entail_wit_2_s
     show ?thesis
       by (simp add: ArrayLibCore.repeat_Z_def count replace_Znth_def replace_nth_def
           ArrayLib_Operations_Internal.mixed_seg_def ArrayLib_Operations_Internal.seg_def
-          ArrayLib_Operations_Internal.undef_seg_def StoreInt64AsElement_Internal.storeA_def[abs_def]
-          StoreInt64AsElement_Internal.undefstoreA_def[abs_def]
+          ArrayLib_Operations_Internal.undef_seg_def StoreInt64AsElement_Internal.cell_def StoreInt64AsElement_Internal.sizeA_def
+          StoreInt64AsElement_Internal.undef_cell_def StoreInt64AsElement_Internal.sizeA_def
           none_tail__solver_arrays
-          CommonAssertion.SimpleC_Store_Operations.store_array_rec.simps
-          CommonAssertion.SimpleC_Store_Operations.store_undef_array_rec.simps
-          ArrayLib_Operations_Internal.mixedstoreA.simps DerivedNamesSig.derivable1_def
+          CommonAssertion.SimpleC_Store_Operations.indexed_seg.simps
+          CommonAssertion.SimpleC_Store_Operations.indexed_undef_seg.simps
+          ArrayLib_Operations_Internal.mixed_at.simps DerivedNamesSig.derivable1_def
           DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
           sep_assoc__solver_arrays sep_comm__solver_arrays
           sep_left_comm__solver_arrays sep_emp__solver_arrays emp_sep__solver_arrays)
@@ -190,45 +178,29 @@ lemma proof_of_solver_entail_wit_2_split_goal_spatial: "vc.solver_entail_wit_2_s
 lemma proof_of_solver_entail_wit_3_4_split_goal_1: "vc.solver_entail_wit_3_4_split_goal_1"
   by (simp add:  OutputPrefix_def sublist_def zquot_def)
 
-lemma legacy_solver_entail_wit_3_4_split_goal_2__retired:
-  "(\<forall> (values::(int list)) (n_pre::int).
-      ((2 <= n_pre) \<longrightarrow>
-      (n_pre <= 100000) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < n_pre)) \<longrightarrow> ((((-10000) <= (Znth i values 0)) & ((Znth i values 0) <= 10000)) & ((Znth i values 0) ~= 0)))) \<longrightarrow>
-      (n_pre = (Zlength values)) \<longrightarrow>
-      ((n_pre % 2) = 0) \<longrightarrow>
-      (\<forall> j::int. (((0 <= j) & (j < n_pre)) \<longrightarrow> ((((-10000) <= (Znth j values 0)) & ((Znth j values 0) <= 10000)) & ((Znth j values 0) ~= 0))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_3_4_split_goal_2: "vc.solver_entail_wit_3_4_split_goal_2"
   by (auto simp only: )
+*)
 
-(* Covered by current auto; duplicate manual and its private split retained.
+(* migrated from manual registration
 lemma proof_of_solver_entail_wit_4_1_split_goal_1: "vc.solver_entail_wit_4_1_split_goal_1"
   by auto
 *)
 
-(* Covered by current auto; duplicate manual and its private split retained.
+(* migrated from manual registration
 lemma proof_of_solver_entail_wit_4_2_split_goal_1: "vc.solver_entail_wit_4_2_split_goal_1"
   by auto
 *)
 
-lemma legacy_solver_entail_wit_5_1_split_goal_1__retired:
-  "(\<forall> (values::(int list)) (n_pre::int) (b_pre::int) (written_2::(int list)) (i::int) (start::int).
-      (((i + 1) < n_pre) \<longrightarrow>
-      (2 <= n_pre) \<longrightarrow>
-      (n_pre <= 100000) \<longrightarrow>
-      (n_pre = (Zlength values)) \<longrightarrow>
-      (\<forall> j_2::int. (((0 <= j_2) & (j_2 < n_pre)) \<longrightarrow> ((((-10000) <= (Znth j_2 values 0)) & ((Znth j_2 values 0) <= 10000)) & ((Znth j_2 values 0) ~= 0)))) \<longrightarrow>
-      (start = 0) \<longrightarrow>
-      (0 <= start) \<longrightarrow>
-      (start <= i) \<longrightarrow>
-      (i <= n_pre) \<longrightarrow>
-      ((n_pre % 2) = (start % 2)) \<longrightarrow>
-      (((i - start) % 2) = 0) \<longrightarrow>
-      (OutputPrefix (sublist (0::int) i values :: (int list)) written_2 ((10000 * start) \<div> 3)) \<longrightarrow>
-      ((  (Int64Array.undef_seg b_pre i n_pre)) |-- (  \<lceil>(\<forall> j::int. (((0 <= j) & (j < n_pre)) \<longrightarrow> ((((-10000) <= (Znth j values 0)) & ((Znth j values 0) <= 10000)) & ((Znth j values 0) ~= 0))))\<rceil>\<^sub>p))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_5_1_split_goal_1: "vc.solver_entail_wit_5_1_split_goal_1"
   unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   by blast
+*)
 
 lemma proof_of_solver_entail_wit_5_1_split_goal_spatial: "vc.solver_entail_wit_5_1_split_goal_spatial"
+  unfolding selected_size_int64
   apply (intro allI impI)
   subgoal premises h for xs n b ws s i
   proof -
@@ -237,31 +209,32 @@ lemma proof_of_solver_entail_wit_5_1_split_goal_spatial: "vc.solver_entail_wit_5
     note first = rules.Int64Array.undef_seg_to_undef_full[of b i "i+2"]
     have delta: "i + 2 - i = (2::int)" by simp
     show ?thesis
-      using split first
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def
-      by (simp only: StoreInt64AsElement_Internal.sizeA_def delta mem_Collect_eq; blast)
+      unfolding DerivedNamesSig.derivable1_def
+      apply (intro allI impI)
+      subgoal premises M for m
+      proof -
+        obtain u v where J: "FunAssertion.SL.join u v m"
+          and P: "u \<in> Int64Array.undef_seg b i (i+2)"
+          and Q: "v \<in> Int64Array.undef_seg b (i+2) n"
+          using split[unfolded DerivedNamesSig.derivable1_def, rule_format, OF M]
+          unfolding DerivedNamesSig.sepcon_def by auto
+        have U: "u \<in> Int64Array.undef_full (b+i*(8::int)) 2"
+          using first[unfolded DerivedNamesSig.derivable1_def, rule_format, OF P]
+          by (simp only: StoreInt64AsElement_Internal.sizeA_def delta)
+        show ?thesis using J U Q unfolding DerivedNamesSig.sepcon_def by auto
+      qed
+      done
   qed
   done
 
-lemma legacy_solver_entail_wit_5_2_split_goal_1__retired:
-  "(\<forall> (values::(int list)) (n_pre::int) (b_pre::int) (written_2::(int list)) (i::int) (start::int).
-      (((i + 1) < n_pre) \<longrightarrow>
-      (2 <= n_pre) \<longrightarrow>
-      (n_pre <= 100000) \<longrightarrow>
-      (n_pre = (Zlength values)) \<longrightarrow>
-      (\<forall> j_2::int. (((0 <= j_2) & (j_2 < n_pre)) \<longrightarrow> ((((-10000) <= (Znth j_2 values 0)) & ((Znth j_2 values 0) <= 10000)) & ((Znth j_2 values 0) ~= 0)))) \<longrightarrow>
-      (start = 3) \<longrightarrow>
-      (0 <= start) \<longrightarrow>
-      (start <= i) \<longrightarrow>
-      (i <= n_pre) \<longrightarrow>
-      ((n_pre % 2) = (start % 2)) \<longrightarrow>
-      (((i - start) % 2) = 0) \<longrightarrow>
-      (OutputPrefix (sublist (0::int) i values :: (int list)) written_2 ((10000 * start) \<div> 3)) \<longrightarrow>
-      ((  (Int64Array.undef_seg b_pre i n_pre)) |-- (  \<lceil>(\<forall> j::int. (((0 <= j) & (j < n_pre)) \<longrightarrow> ((((-10000) <= (Znth j values 0)) & ((Znth j values 0) <= 10000)) & ((Znth j values 0) ~= 0))))\<rceil>\<^sub>p))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_5_2_split_goal_1: "vc.solver_entail_wit_5_2_split_goal_1"
   unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   by blast
+*)
 
 lemma proof_of_solver_entail_wit_5_2_split_goal_spatial: "vc.solver_entail_wit_5_2_split_goal_spatial"
+  unfolding selected_size_int64
   apply (intro allI impI)
   subgoal premises h for xs n b ws s i
   proof -
@@ -270,9 +243,21 @@ lemma proof_of_solver_entail_wit_5_2_split_goal_spatial: "vc.solver_entail_wit_5
     note first = rules.Int64Array.undef_seg_to_undef_full[of b i "i+2"]
     have delta: "i + 2 - i = (2::int)" by simp
     show ?thesis
-      using split first
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def
-      by (simp only: StoreInt64AsElement_Internal.sizeA_def delta mem_Collect_eq; blast)
+      unfolding DerivedNamesSig.derivable1_def
+      apply (intro allI impI)
+      subgoal premises M for m
+      proof -
+        obtain u v where J: "FunAssertion.SL.join u v m"
+          and P: "u \<in> Int64Array.undef_seg b i (i+2)"
+          and Q: "v \<in> Int64Array.undef_seg b (i+2) n"
+          using split[unfolded DerivedNamesSig.derivable1_def, rule_format, OF M]
+          unfolding DerivedNamesSig.sepcon_def by auto
+        have U: "u \<in> Int64Array.undef_full (b+i*(8::int)) 2"
+          using first[unfolded DerivedNamesSig.derivable1_def, rule_format, OF P]
+          by (simp only: StoreInt64AsElement_Internal.sizeA_def delta)
+        show ?thesis using J U Q unfolding DerivedNamesSig.sepcon_def by auto
+      qed
+      done
   qed
   done
 
@@ -281,7 +266,7 @@ lemma proof_of_llabs_return_wit_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs
   subgoal premises H
     using proof_of_llabs_return_wit_1_split_goal_1[ rule_format, OF H]
     by (unfold DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-      DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def; blast)
+      DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def; blast 6)
   done
 
 lemma proof_of_llabs_return_wit_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.llabs_return_wit_2"
@@ -289,7 +274,7 @@ lemma proof_of_llabs_return_wit_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs
   subgoal premises H
     using proof_of_llabs_return_wit_2_split_goal_1[ rule_format, OF H]
     by (unfold DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-      DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def; blast)
+      DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def; blast 6)
   done
 
 lemma proof_of_gcdll_entail_wit_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.gcdll_entail_wit_2"
@@ -299,7 +284,7 @@ lemma proof_of_gcdll_entail_wit_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs
       proof_of_gcdll_entail_wit_2_split_goal_2[ rule_format, OF H]
       proof_of_gcdll_entail_wit_2_split_goal_3[ rule_format, OF H]
     by (unfold DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-      DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def; blast)
+      DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def; blast 6)
   done
 
 lemma proof_of_gcdll_return_wit_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.gcdll_return_wit_1"
@@ -307,7 +292,7 @@ lemma proof_of_gcdll_return_wit_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs
   subgoal premises H
     using proof_of_gcdll_return_wit_1_split_goal_1[ rule_format, OF H]
     by (unfold DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-      DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def; blast)
+      DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def; blast 6)
   done
 
 lemma proof_of_pair_fill_safety_wit_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.pair_fill_safety_wit_2"
@@ -321,16 +306,18 @@ lemma proof_of_pair_fill_safety_wit_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pr
   done
 
 lemma proof_of_pair_fill_safety_wit_4 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.pair_fill_safety_wit_4"
+  unfolding selected_size_int64
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises H
-    using proof_of_pair_fill_safety_wit_4_split_goal_1[ rule_format, OF H]
-    using proof_of_pair_fill_safety_wit_4_split_goal_2[ rule_format, OF H]
+    using proof_of_pair_fill_safety_wit_4_split_goal_1[unfolded selected_size_int64,  rule_format, OF H]
+    using proof_of_pair_fill_safety_wit_4_split_goal_2[unfolded selected_size_int64,  rule_format, OF H]
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
     by auto
   done
 
 lemma proof_of_pair_fill_return_wit_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.pair_fill_return_wit_1"
+  unfolding selected_size_int64
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises H for a b out r r2 r3
@@ -350,8 +337,8 @@ lemma proof_of_pair_fill_return_wit_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pr
         mem_Collect_eq pre HOL.simp_thms)
       unfolding ArrayLib_Operations_Internal.full_def
         CommonAssertion.SimpleC_Store_Operations.store_array_def
-      apply (simp add: CommonAssertion.SimpleC_Store_Operations.store_array_rec.simps
-        StoreInt64AsElement_Internal.storeA_def
+      apply (simp add: CommonAssertion.SimpleC_Store_Operations.indexed_seg.simps
+        StoreInt64AsElement_Internal.cell_def StoreInt64AsElement_Internal.sizeA_def
         DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
         Collect_mem_eq HOL.simp_thms)
       apply (rule reverse_pair_emp__scalar_contract)
@@ -402,18 +389,11 @@ lemma proof_of_solver_entail_wit_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proof
   done
 
 lemma proof_of_solver_entail_wit_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.solver_entail_wit_2"
-  apply (rule disjI2)
-  apply (intro allI impI)
-  subgoal premises H for xs n b
-  proof -
-    note s = proof_of_solver_entail_wit_2_split_goal_spatial[rule_format (no_asm), OF H]
-    show ?thesis using s
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-      by simp
-  qed
-  done
+  unfolding selected_size_int64
+  by (rule disjI2, rule proof_of_solver_entail_wit_2_split_goal_spatial[unfolded selected_size_int64])
 
 lemma proof_of_solver_entail_wit_3_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.solver_entail_wit_3_1"
+  unfolding selected_size_int64
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises H for xs a n b
@@ -441,8 +421,8 @@ lemma proof_of_solver_entail_wit_3_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
       apply (rule exI[where x="[Znth 2 xs 0,Znth 2 xs 0,-(Znth 0 xs 0+Znth 1 xs 0)]"])
       using H op rem
       by (simp add: DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-          ArrayLib_Operations_Internal.seg_def StoreInt64AsElement_Internal.storeA_def[abs_def]
-          CommonAssertion.SimpleC_Store_Operations.store_array_rec.simps
+          ArrayLib_Operations_Internal.seg_def StoreInt64AsElement_Internal.cell_def StoreInt64AsElement_Internal.sizeA_def
+          CommonAssertion.SimpleC_Store_Operations.indexed_seg.simps
           sep_assoc__solver_arrays sep_comm__solver_arrays
           sep_left_comm__solver_arrays sep_emp__solver_arrays emp_sep__solver_arrays)
   qed
@@ -476,8 +456,8 @@ lemma proof_of_solver_entail_wit_3_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
       apply (rule exI[where x="[y,-(x+z),y]"])
       using H op rem
       by (simp add: DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-          ArrayLib_Operations_Internal.seg_def StoreInt64AsElement_Internal.storeA_def[abs_def]
-          CommonAssertion.SimpleC_Store_Operations.store_array_rec.simps
+          ArrayLib_Operations_Internal.seg_def StoreInt64AsElement_Internal.cell_def StoreInt64AsElement_Internal.sizeA_def
+          CommonAssertion.SimpleC_Store_Operations.indexed_seg.simps
           sep_assoc__solver_arrays sep_comm__solver_arrays
           sep_left_comm__solver_arrays sep_emp__solver_arrays emp_sep__solver_arrays)
   qed
@@ -522,8 +502,8 @@ lemma proof_of_solver_entail_wit_3_3 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
           ArrayLib_Operations_Internal.mixed_full_def CommonAssertion.SimpleC_Store_Operations.store_array_def
           ArrayLib_Operations_Internal.seg_def ArrayLib_Operations_Internal.undef_seg_def
           none_tail__solver_arrays
-          CommonAssertion.SimpleC_Store_Operations.store_array_rec.simps
-          ArrayLib_Operations_Internal.mixedstoreA.simps
+          CommonAssertion.SimpleC_Store_Operations.indexed_seg.simps
+          ArrayLib_Operations_Internal.mixed_at.simps
           sep_assoc__solver_arrays sep_comm__solver_arrays
           sep_left_comm__solver_arrays sep_emp__solver_arrays emp_sep__solver_arrays)
   qed
@@ -532,16 +512,23 @@ lemma proof_of_solver_entail_wit_3_3 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
 lemma proof_of_solver_entail_wit_3_4 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.solver_entail_wit_3_4"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for xs n
+  subgoal premises H for arg0 arg1
   proof -
-    have P: "OutputPrefix (sublist 0 0 xs) [] (zquot (10000 * 0) 3)"
-      by (rule proof_of_solver_entail_wit_3_4_split_goal_1[ rule_format (no_asm), OF H(1) H(2) H(3) H(4) H(5)])
-    show ?thesis using P
-      by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+    note S0 = proof_of_solver_entail_wit_3_4_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
-(* Covered by current auto; duplicate manual and its private split retained.
+(* migrated from manual registration
 lemma proof_of_solver_entail_wit_4_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.solver_entail_wit_4_1"
   apply (rule disjI2)
   apply (intro allI impI)
@@ -555,7 +542,7 @@ lemma proof_of_solver_entail_wit_4_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
   done
 *)
 
-(* Covered by current auto; duplicate manual and its private split retained.
+(* migrated from manual registration
 lemma proof_of_solver_entail_wit_4_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.solver_entail_wit_4_2"
   apply (rule disjI2)
   apply (intro allI impI)
@@ -570,30 +557,15 @@ lemma proof_of_solver_entail_wit_4_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
 *)
 
 lemma proof_of_solver_entail_wit_5_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.solver_entail_wit_5_1"
-  apply (rule disjI2)
-  apply (intro allI impI)
-  subgoal premises h for xs n b ws s i
-  proof -
-    note spatial = proof_of_solver_entail_wit_5_1_split_goal_spatial[rule_format (no_asm), OF h]
-    show ?thesis using spatial
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-      by blast
-  qed
-  done
+  unfolding selected_size_int64
+  by (rule disjI2, rule proof_of_solver_entail_wit_5_1_split_goal_spatial[unfolded selected_size_int64])
 
 lemma proof_of_solver_entail_wit_5_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.solver_entail_wit_5_2"
-  apply (rule disjI2)
-  apply (intro allI impI)
-  subgoal premises h for xs n b ws s i
-  proof -
-    note spatial = proof_of_solver_entail_wit_5_2_split_goal_spatial[rule_format (no_asm), OF h]
-    show ?thesis using spatial
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-      by blast
-  qed
-  done
+  unfolding selected_size_int64
+  by (rule disjI2, rule proof_of_solver_entail_wit_5_2_split_goal_spatial[unfolded selected_size_int64])
 
 lemma proof_of_solver_entail_wit_6_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.solver_entail_wit_6_1"
+  unfolding selected_size_int64
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises H for xs a n b ws s i po
@@ -609,12 +581,12 @@ lemma proof_of_solver_entail_wit_6_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
     have diff2: "0 \<le> i+2-s" using diff by linarith
     have parity: "zrem (i+2-s) 2 = 0"
       using H(11) rm[OF diff] rm[OF diff2] by presburger
-    have shifted: "Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po
+    have shifted: "Int64Array.full (b+i*(8::int)) 2 po
        \<subseteq> Int64Array.seg b i (i+2) po"
       using Int64Array.seg_shift[of b i 0 2 po]
       unfolding DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def
       by (simp add: StoreInt64AsElement_Internal.sizeA_def ArrayLib_Operations_Internal.full_def ArrayLib_Operations_Internal.seg_def
-          CommonAssertion.SimpleC_Store_Operations.store_array_def; blast)
+          CommonAssertion.SimpleC_Store_Operations.store_array_def; blast 6)
     have merge: "DerivedNamesSig.sepcon FunAssertion.SL.join
         (Int64Array.seg b 0 i ws) (Int64Array.seg b i (i+2) po)
         \<subseteq> Int64Array.seg b 0 (i+2) (ws@po)"
@@ -628,31 +600,31 @@ lemma proof_of_solver_entail_wit_6_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
       have hm: "m \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
         (DerivedNamesSig.sepcon FunAssertion.SL.join
           (DerivedNamesSig.sepcon FunAssertion.SL.join
-            (Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po)
+            (Int64Array.full (b+i*(8::int)) 2 po)
             (IntArray.full a n xs))
           (Int64Array.seg b 0 i ws))
         (Int64Array.undef_seg b (i+2) n)" by (rule M)
       obtain hpaw ht where jtail: "FunAssertion.SL.join hpaw ht m"
         and paw: "hpaw \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
           (DerivedNamesSig.sepcon FunAssertion.SL.join
-            (Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po)
+            (Int64Array.full (b+i*(8::int)) 2 po)
             (IntArray.full a n xs)) (Int64Array.seg b 0 i ws)"
         and tail: "ht \<in> Int64Array.undef_seg b (i+2) n"
-        using hm unfolding DerivedNamesSig.sepcon_def by blast
+        using hm unfolding DerivedNamesSig.sepcon_def by (blast 6)
       obtain hpa hw where jw: "FunAssertion.SL.join hpa hw hpaw"
         and pa: "hpa \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
-          (Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po) (IntArray.full a n xs)"
+          (Int64Array.full (b+i*(8::int)) 2 po) (IntArray.full a n xs)"
         and pw: "hw \<in> Int64Array.seg b 0 i ws"
-        using paw unfolding DerivedNamesSig.sepcon_def by blast
+        using paw unfolding DerivedNamesSig.sepcon_def by (blast 6)
       obtain hp ha where ja: "FunAssertion.SL.join hp ha hpa"
-        and pp: "hp \<in> Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po"
+        and pp: "hp \<in> Int64Array.full (b+i*(8::int)) 2 po"
         and aa: "ha \<in> IntArray.full a n xs"
-        using pa unfolding DerivedNamesSig.sepcon_def by blast
+        using pa unfolding DerivedNamesSig.sepcon_def by (blast 6)
       have jac: "FunAssertion.SL.join ha hp hpa"
         by (rule FunAssertion.SL.join_comm[OF ja])
       obtain hwp where jpwh: "FunAssertion.SL.join hp hw hwp"
         and jaf: "FunAssertion.SL.join ha hwp hpaw"
-        using FunAssertion.SL.join_assoc[OF jac jw] by blast
+        using FunAssertion.SL.join_assoc[OF jac jw] by (blast 6)
       have jwp: "FunAssertion.SL.join hw hp hwp"
         by (rule FunAssertion.SL.join_comm[OF jpwh])
       have pair: "hp \<in> Int64Array.seg b i (i+2) po" using shifted pp by auto
@@ -665,13 +637,14 @@ lemma proof_of_solver_entail_wit_6_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
         apply (rule exI[where x="ws@po"])
         using H(2,3,4,5,6,7,10) bound1 bound2 out parity aa wpair tail jaf jtail
         unfolding DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.sepcon_def
-        by blast
+        by (blast 6)
       qed
       done
   qed
   done
 
 lemma proof_of_solver_entail_wit_6_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proofs]: "vc.solver_entail_wit_6_2"
+  unfolding selected_size_int64
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises H for xs a n b ws s i po
@@ -687,12 +660,12 @@ lemma proof_of_solver_entail_wit_6_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
     have diff2: "0 \<le> i+2-s" using diff by linarith
     have parity: "zrem (i+2-s) 2 = 0"
       using H(11) rm[OF diff] rm[OF diff2] by presburger
-    have shifted: "Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po
+    have shifted: "Int64Array.full (b+i*(8::int)) 2 po
        \<subseteq> Int64Array.seg b i (i+2) po"
       using Int64Array.seg_shift[of b i 0 2 po]
       unfolding DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def
       by (simp add: StoreInt64AsElement_Internal.sizeA_def ArrayLib_Operations_Internal.full_def ArrayLib_Operations_Internal.seg_def
-          CommonAssertion.SimpleC_Store_Operations.store_array_def; blast)
+          CommonAssertion.SimpleC_Store_Operations.store_array_def; blast 6)
     have merge: "DerivedNamesSig.sepcon FunAssertion.SL.join
         (Int64Array.seg b 0 i ws) (Int64Array.seg b i (i+2) po)
         \<subseteq> Int64Array.seg b 0 (i+2) (ws@po)"
@@ -706,31 +679,31 @@ lemma proof_of_solver_entail_wit_6_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
       have hm: "m \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
         (DerivedNamesSig.sepcon FunAssertion.SL.join
           (DerivedNamesSig.sepcon FunAssertion.SL.join
-            (Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po)
+            (Int64Array.full (b+i*(8::int)) 2 po)
             (IntArray.full a n xs))
           (Int64Array.seg b 0 i ws))
         (Int64Array.undef_seg b (i+2) n)" by (rule M)
       obtain hpaw ht where jtail: "FunAssertion.SL.join hpaw ht m"
         and paw: "hpaw \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
           (DerivedNamesSig.sepcon FunAssertion.SL.join
-            (Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po)
+            (Int64Array.full (b+i*(8::int)) 2 po)
             (IntArray.full a n xs)) (Int64Array.seg b 0 i ws)"
         and tail: "ht \<in> Int64Array.undef_seg b (i+2) n"
-        using hm unfolding DerivedNamesSig.sepcon_def by blast
+        using hm unfolding DerivedNamesSig.sepcon_def by (blast 6)
       obtain hpa hw where jw: "FunAssertion.SL.join hpa hw hpaw"
         and pa: "hpa \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
-          (Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po) (IntArray.full a n xs)"
+          (Int64Array.full (b+i*(8::int)) 2 po) (IntArray.full a n xs)"
         and pw: "hw \<in> Int64Array.seg b 0 i ws"
-        using paw unfolding DerivedNamesSig.sepcon_def by blast
+        using paw unfolding DerivedNamesSig.sepcon_def by (blast 6)
       obtain hp ha where ja: "FunAssertion.SL.join hp ha hpa"
-        and pp: "hp \<in> Int64Array.full (b+i*CNotation.fixed32.sizeof_front_end_type FET_int64) 2 po"
+        and pp: "hp \<in> Int64Array.full (b+i*(8::int)) 2 po"
         and aa: "ha \<in> IntArray.full a n xs"
-        using pa unfolding DerivedNamesSig.sepcon_def by blast
+        using pa unfolding DerivedNamesSig.sepcon_def by (blast 6)
       have jac: "FunAssertion.SL.join ha hp hpa"
         by (rule FunAssertion.SL.join_comm[OF ja])
       obtain hwp where jpwh: "FunAssertion.SL.join hp hw hwp"
         and jaf: "FunAssertion.SL.join ha hwp hpaw"
-        using FunAssertion.SL.join_assoc[OF jac jw] by blast
+        using FunAssertion.SL.join_assoc[OF jac jw] by (blast 6)
       have jwp: "FunAssertion.SL.join hw hp hwp"
         by (rule FunAssertion.SL.join_comm[OF jpwh])
       have pair: "hp \<in> Int64Array.seg b i (i+2) po" using shifted pp by auto
@@ -743,7 +716,7 @@ lemma proof_of_solver_entail_wit_6_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_pro
         apply (rule exI[where x="ws@po"])
         using H(2,3,4,5,6,7,10) bound1 bound2 out parity aa wpair tail jaf jtail
         unfolding DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.sepcon_def
-        by blast
+        by (blast 6)
       qed
       done
   qed
@@ -762,12 +735,12 @@ lemma proof_of_solver_return_wit_1 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proof
     show ?thesis
       unfolding eq ArrayLib_Operations_Internal.seg_def ArrayLib_Operations_Internal.full_def
         SimpleC_Store_Operations.store_array_def ArrayLib_Operations_Internal.undef_seg_def
-      apply (simp only: diff_self nat_0 SimpleC_Store_Operations.store_undef_array_rec.simps)
+      apply (simp only: diff_self nat_0 SimpleC_Store_Operations.indexed_undef_seg.simps)
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.exp_def
         DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
         DerivedNamesSig.sepcon_def DerivedNamesSig.emp_def
       using spec FunAssertion.SL.unit_spec
-      by blast
+      by (blast 6)
   qed
   done
 
@@ -784,12 +757,12 @@ lemma proof_of_solver_return_wit_2 [P047_1582D_vupsen_pupsen_and_0_goal_vc_proof
     show ?thesis
       unfolding eq ArrayLib_Operations_Internal.seg_def ArrayLib_Operations_Internal.full_def
         SimpleC_Store_Operations.store_array_def ArrayLib_Operations_Internal.undef_seg_def
-      apply (simp only: diff_self nat_0 SimpleC_Store_Operations.store_undef_array_rec.simps)
+      apply (simp only: diff_self nat_0 SimpleC_Store_Operations.indexed_undef_seg.simps)
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.exp_def
         DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
         DerivedNamesSig.sepcon_def DerivedNamesSig.emp_def
       using spec FunAssertion.SL.unit_spec
-      by blast
+      by (blast 6)
   qed
   done
 

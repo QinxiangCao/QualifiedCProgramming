@@ -4,13 +4,15 @@ begin
 
 named_theorems div_test_goal_vc_proofs "Primary VC proofs"
 
-locale div_test_goal_Operations = QCP32BE_Operations 
+locale div_test_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation div_test_safety_wit_1 :: "bool" where
   "div_test_safety_wit_1 \<equiv>
@@ -21,9 +23,9 @@ abbreviation div_test_safety_wit_1 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation div_test_safety_wit_2 :: "bool" where
@@ -36,9 +38,9 @@ abbreviation div_test_safety_wit_2 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation div_test_safety_wit_3 :: "bool" where
@@ -51,10 +53,10 @@ abbreviation div_test_safety_wit_3 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (undef_store_int64 &(''d''))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(((a * b) ~= (-9223372036854775808)) | (c ~= (-1)))\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''d''))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(((a * b) ~= (-9223372036854775808)) | (c ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(c ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation div_test_safety_wit_4 :: "bool" where
@@ -67,10 +69,10 @@ abbreviation div_test_safety_wit_4 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (undef_store_int64 &(''d''))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>((a * b) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''d''))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>((a * b) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (a * b))\<rceil>\<^sub>p))))"
 
 abbreviation div_test_safety_wit_5 :: "bool" where
@@ -83,10 +85,10 @@ abbreviation div_test_safety_wit_5 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (store_int64 &(''d'') ((a * b) \<div> c))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''d'') ((a * b) \<div> c))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation div_test_safety_wit_6 :: "bool" where
@@ -100,10 +102,10 @@ abbreviation div_test_safety_wit_6 :: "bool" where
       (b <= INT_MAX) \<longrightarrow>
       (INT_MIN < c) \<longrightarrow>
       (c <= INT_MAX) \<longrightarrow>
-      ((  (store_int64 &(''d'') ((a * b) \<div> c))
-  ** (&(''a'') # INT |-> a)
-  ** (&(''b'') # INT |-> b)
-  ** (&(''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''d'') ((a * b) \<div> c))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> b)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation div_test_return_wit_1 :: "bool" where

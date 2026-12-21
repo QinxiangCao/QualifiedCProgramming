@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P059_1468J_road_reform_c_program.
+#[local] Existing Instance P059_1468J_road_reform_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P059_1468J_road_reform_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P059_1468J_road_reform_proof_auto.
 Import naive_C_Rules.
@@ -9,12 +11,20 @@ Lemma proof_of_cmp_edge_entail_wit_1_split_goal_spatial : cmp_edge_entail_wit_1_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct left as [[lu lv] lw]; destruct right as [[ru rv] rw].
-  unfold EdgeArray.full, store_array, store_array_rec, store_road_edge, RoadU, RoadV, RoadW.
+  unfold EdgeArray.full, store_array, indexed_full.
+  rewrite !indexed_seg_unfold, !indexed_seg_empty.
+  unfold store_road_edge, RoadU, RoadV, RoadW.
   simpl fst; simpl snd.
-  repeat rewrite Z.mul_0_l.
-  repeat rewrite Z.add_0_r.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
   Intros.
-  cancel; try (split_pures; dump_pre_spatial; auto).
+  rewrite !eval_addr_expr_alias_Edge_u_461_424,
+    !eval_addr_expr_alias_Edge_v_461_423,
+    !eval_addr_expr_alias_Edge_w_461_422,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
+  simpl. rewrite ?Z.add_0_r.
+  repeat progress cancel.
 Qed.
 
 Lemma proof_of_cmp_edge_entail_wit_1 : cmp_edge_entail_wit_1.
@@ -36,13 +46,20 @@ Lemma proof_of_cmp_edge_return_wit_1_split_goal_spatial : cmp_edge_return_wit_1_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct left as [[lu lv] lw]; destruct right as [[ru rv] rw].
-  unfold EdgeArray.full, store_array, store_array_rec, store_road_edge, RoadU, RoadV, RoadW.
+  unfold EdgeArray.full, store_array, indexed_full.
+  rewrite !indexed_seg_unfold, !indexed_seg_empty.
+  unfold store_road_edge, RoadU, RoadV, RoadW.
   simpl fst; simpl snd.
-  repeat rewrite Z.mul_0_l.
-  repeat rewrite Z.add_0_r.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
   Intros.
+  rewrite !eval_addr_expr_alias_Edge_u_461_424,
+    !eval_addr_expr_alias_Edge_v_461_423,
+    !eval_addr_expr_alias_Edge_w_461_422,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
   split_pure_spatial.
-  - cancel.
+  - simpl. rewrite ?Z.add_0_r. repeat progress cancel.
   - split_pures; dump_pre_spatial; auto.
 Qed.
 
@@ -66,13 +83,20 @@ Lemma proof_of_cmp_edge_return_wit_2_split_goal_spatial : cmp_edge_return_wit_2_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct left as [[lu lv] lw]; destruct right as [[ru rv] rw].
-  unfold EdgeArray.full, store_array, store_array_rec, store_road_edge, RoadU, RoadV, RoadW.
+  unfold EdgeArray.full, store_array, indexed_full.
+  rewrite !indexed_seg_unfold, !indexed_seg_empty.
+  unfold store_road_edge, RoadU, RoadV, RoadW.
   simpl fst; simpl snd.
-  repeat rewrite Z.mul_0_l.
-  repeat rewrite Z.add_0_r.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
   Intros.
+  rewrite !eval_addr_expr_alias_Edge_u_461_424,
+    !eval_addr_expr_alias_Edge_v_461_423,
+    !eval_addr_expr_alias_Edge_w_461_422,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
   split_pure_spatial.
-  - cancel.
+  - simpl. rewrite ?Z.add_0_r. repeat progress cancel.
   - split_pures; dump_pre_spatial; auto.
 Qed.
 
@@ -96,13 +120,20 @@ Lemma proof_of_cmp_edge_return_wit_3_split_goal_spatial : cmp_edge_return_wit_3_
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   destruct left as [[lu lv] lw]; destruct right as [[ru rv] rw].
-  unfold EdgeArray.full, store_array, store_array_rec, store_road_edge, RoadU, RoadV, RoadW.
+  unfold EdgeArray.full, store_array, indexed_full.
+  rewrite !indexed_seg_unfold, !indexed_seg_empty.
+  unfold store_road_edge, RoadU, RoadV, RoadW.
   simpl fst; simpl snd.
-  repeat rewrite Z.mul_0_l.
-  repeat rewrite Z.add_0_r.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
   Intros.
+  rewrite !eval_addr_expr_alias_Edge_u_461_424,
+    !eval_addr_expr_alias_Edge_v_461_423,
+    !eval_addr_expr_alias_Edge_w_461_422,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_u,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_v,
+    !record_eval_addr_expr_struct_anonymous_P059_1468J_road_reform_struct_1_w.
   split_pure_spatial.
-  - cancel.
+  - simpl. rewrite ?Z.add_0_r. repeat progress cancel.
   - split_pures; dump_pre_spatial; auto.
 Qed.
 

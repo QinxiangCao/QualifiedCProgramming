@@ -16,7 +16,3 @@ int available(const unsigned char *h, probe_size_t *h_l,
 }
 
 /* Lean stdlib goal-model support: source-linked definitions only. */
-/*@ Import Lean import SimpleC.stdlib.glibc.two_way_dynamic_lib */
-/*@ Printing Lean Name tw_nonzero_bytes := SimpleC.stdlib.glibc.two_way_dynamic_lib.tw_nonzero_bytes */
-/*@ Printing Lean Name tw_probe_result := SimpleC.stdlib.glibc.two_way_dynamic_lib.tw_probe_result */
-/*@ Printing Lean Name tw_terminator := SimpleC.stdlib.glibc.two_way_dynamic_lib.tw_terminator */

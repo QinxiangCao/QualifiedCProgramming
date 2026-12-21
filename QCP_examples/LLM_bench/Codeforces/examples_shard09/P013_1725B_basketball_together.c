@@ -14,7 +14,7 @@
 // #include <stdio.h>
 // #include <stdlib.h>
 
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Z -> Prop)
       (Permutation : list Z -> list Z -> Prop)
       (mono_noninc : list Z -> Prop)
@@ -23,7 +23,7 @@
 /*@ Import Lean import AUXLib.MonotonicList */
 /*@ Printing Lean Name mono_noninc := AUXLib.mono_noninc */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_lib */
-/*@ Extern Coq
+/*@ Extern
       (BasketballGreedyPrefix : list Z -> Z -> Z -> Z -> Prop)
 */
 

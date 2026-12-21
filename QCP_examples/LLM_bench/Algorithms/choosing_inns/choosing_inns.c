@@ -2,7 +2,7 @@
 
 
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (eq : {A} -> A -> A -> Prop)
       (Z::le : Z -> Z -> Prop)

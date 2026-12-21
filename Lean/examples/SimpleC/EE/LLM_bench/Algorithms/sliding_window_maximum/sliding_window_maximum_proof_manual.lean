@@ -6,13 +6,15 @@ set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.sliding_window_maximum.sliding_window_maximum_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open sliding_window_maximum_goal sliding_window_maximum_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 theorem aux_maxSlidingWindow_entail_wit_2_split_goal_2 : (forall (k_pre : Int) (n_pre : Int) (l : (List Int)) (out_l_2 : (List Int)) (out_idx : Int) (tail : Int) (head : Int) (i : Int) (q_l_2 : (List Int)) (PreH1 : (i < n_pre)) (PreH2 : (1 <= k_pre)) (PreH3 : (k_pre <= n_pre)) (PreH4 : (n_pre <= 100000)) (PreH5 : ((Zlength (l)) = n_pre)) (PreH6 : ((Zlength (q_l_2)) = n_pre)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n_pre)) (PreH9 : ((0 : Int) <= head)) (PreH10 : (head <= tail)) (PreH11 : (tail <= i)) (PreH12 : ((0 : Int) <= out_idx)) (PreH13 : (out_idx <= ((n_pre - k_pre) + 1))) (PreH14 : ((i < k_pre) -> (out_idx = (0 : Int)))) (PreH15 : ((k_pre <= i) -> (out_idx = ((i - k_pre) + 1)))) (PreH16 : ((k_pre <= i) -> (head < tail))) (PreH17 : (SWMInputSafe l n_pre k_pre)) (PreH18 : (SWMOutputPrefixShape l k_pre out_idx out_l_2)) (PreH19 : (SWMOutputPrefix l k_pre out_idx out_l_2)) (PreH20 : (SWMQueueStorageSafe l q_l_2 head tail i)) (PreH21 : (SWMQueueState l q_l_2 head tail i k_pre)) (PreH22 : forall (pos_2 : Int) , (((head <= pos_2) ∧ (pos_2 < tail)) -> (((0 : Int) <= (Znth pos_2 q_l_2 (0 : Int))) ∧ ((Znth pos_2 q_l_2 (0 : Int)) < n_pre)))) ,
   (SWMQueueDropLoopState l q_l_2 head tail i k_pre)) := by
@@ -74,6 +76,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_1 : maxSlidingWindow_entail_wit_1 :
   unfold maxSlidingWindow_entail_wit_1
   right
   intro l n k hk hkn hn hl hb hu
+  letI : CEnv := sliding_window_maximum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (intArray.undef_full_split_to_undef_seg (&("q")) n 100000 (by omega))
     cancel
@@ -702,6 +705,7 @@ theorem proof_of_maxSlidingWindow_entail_wit_12 : maxSlidingWindow_entail_wit_12
     refine ⟨by omega, ?_⟩
     intro idx hidx
     exact hp idx (by omega)
+  letI : CEnv := sliding_window_maximum_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.full_to_undef_full (&("q")) n q)
   sep_apply (intArray.undef_full_to_undef_seg (&("q")) n)
   sep_apply (intArray.undef_seg_merge_to_undef_full (&("q")) 0 n 100000 ⟨by omega, hn⟩)

@@ -4,7 +4,7 @@
 /* Codeforces 1977/C - Nikita and LCM */
 // #include <stdio.h>
 // #include <stdlib.h>
-/*@ Extern Coq
+/*@ Extern
       (GcdValue : Z -> Z -> Z)
       (LcmCapValue : Z -> Z -> Z -> Z -> Prop)
       (CompareResult : Z -> Z -> Z -> Prop)
@@ -67,29 +67,29 @@ static int cmp_int(const void *x, const void *y)
     return (a > b) - (a < b);
 }
 /* QCP_INSERT_BEGIN:P063_1977C_nikita_and_lcm.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P063_1977C_nikita_and_lcm_lib */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::undef_full : Z -> Z -> Assertion)
 */
 /* QCP_INSERT_END:P063_1977C_nikita_and_lcm.support */
 
-/*@ Extern Coq
+/*@ Extern
       (GcdValue : Z -> Z -> Z)
       (LcmCapValue : Z -> Z -> Z -> Z -> Prop)
       (CompareResult : Z -> Z -> Z -> Prop)
       (Permutation : list Z -> list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (CopyMaxState : list Z -> list Z -> Z -> Z -> Prop)
       (LcmPrefixState : list Z -> Z -> Z -> Z -> Prop)
       (DivisorBestState : list Z -> Z -> Z -> Z -> Z -> Prop)
       (DivisorScanState : list Z -> Z -> Z -> Z -> Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::seg : Z -> Z -> Z -> list Z -> Assertion)
       (IntArray::undef_seg : Z -> Z -> Z -> Assertion)
 */

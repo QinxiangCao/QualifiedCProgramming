@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program_spec
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_lib
 
 set_option maxHeartbeats 2000000
@@ -9,81 +10,91 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance P039_1955D_inaccurate_subsequence_search_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def minimum_return_wit_1 : Prop :=
+noncomputable def minimum_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (a : Int) (b : Int) ,
 forall (PreH1 : (a < b)) ,
@@ -101,12 +112,14 @@ forall (PreH1 : (a < b)) ,
   &&  emp
 )
 
-noncomputable def minimum_return_wit_1_split_goal_1 : Prop :=
+noncomputable def minimum_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (a : Int) (b : Int) ,
 forall (PreH1 : (a < b)) ,
   (a = (z_min (a) (b)))
 
-noncomputable def minimum_return_wit_2 : Prop :=
+noncomputable def minimum_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (a : Int) (b : Int) ,
 forall (PreH1 : (a >= b)) ,
@@ -124,12 +137,14 @@ forall (PreH1 : (a >= b)) ,
   &&  emp
 )
 
-noncomputable def minimum_return_wit_2_split_goal_1 : Prop :=
+noncomputable def minimum_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (a : Int) (b : Int) ,
 forall (PreH1 : (a >= b)) ,
   (b = (z_min (a) (b)))
 
-noncomputable def solver_safety_wit_1 : Prop :=
+noncomputable def solver_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= ((@Zlength Int) (b_data)))) (PreH3 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 200000)) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth i b_data (0 : Int))) ∧ ((Znth i b_data (0 : Int)) <= 1000000)))) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (m = ((@Zlength Int) (b_data)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -146,7 +161,8 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= ((@Zlength Int) (b_data)))) (PreH3 : ((
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_2 : Prop :=
+noncomputable def solver_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
@@ -182,7 +198,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ ((INT_MIN) <= ((Znth (Znth i b_data (0 : Int)) need_data (0 : Int)) + 1)) ”
 )
 
-noncomputable def solver_safety_wit_2_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -198,7 +215,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
 |--
   “ (((Znth (Znth i b_data (0 : Int)) need_data (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_2_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -214,7 +232,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
 |--
   “ ((INT_MIN) <= ((Znth (Znth i b_data (0 : Int)) need_data (0 : Int)) + 1)) ”
 
-noncomputable def solver_safety_wit_3 : Prop :=
+noncomputable def solver_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -231,7 +250,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (intArray.full ( &( "need" ) ) 1000001 ((@replace_Znth Int) ((Znth i b_data (0 : Int))) (((Znth (Znth i b_data (0 : Int)) need_data (0 : Int)) + 1)) (need_data)))
@@ -248,7 +268,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (intArray.full ( &( "need" ) ) 1000001 ((@replace_Znth Int) ((Znth i b_data (0 : Int))) (((Znth (Znth i b_data (0 : Int)) need_data (0 : Int)) + 1)) (need_data)))
@@ -265,7 +286,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   ((( &( "answer" ) )) # Int |->_)
@@ -283,7 +305,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_d
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   ((( &( "matched" ) )) # Int |->_)
@@ -300,7 +323,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_d
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -319,7 +343,8 @@ forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_d
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
@@ -361,7 +386,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
   “ ((INT_MIN) <= (matched - retval)) ”
 )
 
-noncomputable def solver_safety_wit_9_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_9_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -380,7 +406,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
 |--
   “ ((matched - retval) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_9_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_9_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -399,7 +426,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
 |--
   “ ((INT_MIN) <= (matched - retval)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
@@ -441,7 +469,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
   “ ((INT_MIN) <= ((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) ”
 )
 
-noncomputable def solver_safety_wit_10_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_10_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -460,7 +489,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
 |--
   “ (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_10_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_10_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -479,7 +509,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
 |--
   “ ((INT_MIN) <= ((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -499,7 +530,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
@@ -541,7 +573,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ ((INT_MIN) <= ((matched - retval) + retval_2)) ”
 )
 
-noncomputable def solver_safety_wit_12_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_12_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -560,7 +593,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
 |--
   “ (((matched - retval) + retval_2) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_12_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_12_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -579,7 +613,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
 |--
   “ ((INT_MIN) <= ((matched - retval) + retval_2)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -598,7 +633,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -617,7 +653,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -635,7 +672,8 @@ forall (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (
   “ ((answer + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (answer + 1)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -653,7 +691,8 @@ forall (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : (m <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((i - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) (PreH19 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   ((( &( "v" ) )) # Int |->_)
@@ -673,7 +712,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ ((i - m) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - m)) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -715,7 +755,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   “ ((INT_MIN) <= (matched - retval)) ”
 )
 
-noncomputable def solver_safety_wit_18_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_18_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -734,7 +775,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
 |--
   “ ((matched - retval) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_18_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_18_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -753,7 +795,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
 |--
   “ ((INT_MIN) <= (matched - retval)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -795,7 +838,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   “ ((INT_MIN) <= ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) ”
 )
 
-noncomputable def solver_safety_wit_19_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -814,7 +858,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
 |--
   “ (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_19_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_19_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -833,7 +878,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
 |--
   “ ((INT_MIN) <= ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -853,7 +899,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= m)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= ((i - m) + 1))) (PreH18 : (FrequencyTable b_data need_data)) (PreH19 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH20 : (TableMatchScore need_data have_data matched)) (PreH21 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -895,7 +942,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@rep
   “ ((INT_MIN) <= ((matched - retval) + retval_2)) ”
 )
 
-noncomputable def solver_safety_wit_21_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_21_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= m)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= ((i - m) + 1))) (PreH18 : (FrequencyTable b_data need_data)) (PreH19 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH20 : (TableMatchScore need_data have_data matched)) (PreH21 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -914,7 +962,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@rep
 |--
   “ (((matched - retval) + retval_2) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_21_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_21_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= m)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= ((i - m) + 1))) (PreH18 : (FrequencyTable b_data need_data)) (PreH19 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH20 : (TableMatchScore need_data have_data matched)) (PreH21 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -933,7 +982,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@rep
 |--
   “ ((INT_MIN) <= ((matched - retval) + retval_2)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -975,7 +1025,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ ((INT_MIN) <= (((matched - retval) + retval_2) - retval_3)) ”
 )
 
-noncomputable def solver_safety_wit_22_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -994,7 +1045,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
 |--
   “ ((((matched - retval) + retval_2) - retval_3) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_22_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_22_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -1013,7 +1065,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
 |--
   “ ((INT_MIN) <= (((matched - retval) + retval_2) - retval_3)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -1055,7 +1108,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ ((INT_MIN) <= ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) ”
 )
 
-noncomputable def solver_safety_wit_23_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_23_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))
@@ -1074,7 +1128,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
 |--
   “ (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_23_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_23_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))
@@ -1093,7 +1148,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
 |--
   “ ((INT_MIN) <= ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))
@@ -1113,7 +1169,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= ((@Zlength Int) (b_data)))) (PreH8 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (values)) <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH12 : (n = ((@Zlength Int) (values)))) (PreH13 : (m = ((@Zlength Int) (b_data)))) (PreH14 : (m <= i)) (PreH15 : (i <= n)) (PreH16 : ((0 : Int) <= matched)) (PreH17 : (matched <= m)) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= ((i - m) + 1))) (PreH20 : (FrequencyTable b_data need_data)) (PreH21 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH22 : (TableMatchScore need_data have_data matched)) (PreH23 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -1155,7 +1212,8 @@ forall (PreH1 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   “ ((INT_MIN) <= ((((matched - retval) + retval_2) - retval_3) + retval_4)) ”
 )
 
-noncomputable def solver_safety_wit_25_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= ((@Zlength Int) (b_data)))) (PreH8 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (values)) <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH12 : (n = ((@Zlength Int) (values)))) (PreH13 : (m = ((@Zlength Int) (b_data)))) (PreH14 : (m <= i)) (PreH15 : (i <= n)) (PreH16 : ((0 : Int) <= matched)) (PreH17 : (matched <= m)) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= ((i - m) + 1))) (PreH20 : (FrequencyTable b_data need_data)) (PreH21 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH22 : (TableMatchScore need_data have_data matched)) (PreH23 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -1174,7 +1232,8 @@ forall (PreH1 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
 |--
   “ (((((matched - retval) + retval_2) - retval_3) + retval_4) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_25_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_25_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (i < n)) (PreH6 : (1 <= k)) (PreH7 : (k <= ((@Zlength Int) (b_data)))) (PreH8 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH9 : (((@Zlength Int) (values)) <= 200000)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH12 : (n = ((@Zlength Int) (values)))) (PreH13 : (m = ((@Zlength Int) (b_data)))) (PreH14 : (m <= i)) (PreH15 : (i <= n)) (PreH16 : ((0 : Int) <= matched)) (PreH17 : (matched <= m)) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= ((i - m) + 1))) (PreH20 : (FrequencyTable b_data need_data)) (PreH21 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH22 : (TableMatchScore need_data have_data matched)) (PreH23 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -1193,7 +1252,8 @@ forall (PreH1 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
 |--
   “ ((INT_MIN) <= ((((matched - retval) + retval_2) - retval_3) + retval_4)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -1213,7 +1273,8 @@ forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)
   “ ((answer + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (answer + 1)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -1233,7 +1294,8 @@ forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -1252,7 +1314,8 @@ forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -1271,7 +1334,8 @@ forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -1290,7 +1354,8 @@ forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -1309,7 +1374,8 @@ forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : (m <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((i - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) (PreH19 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -1328,7 +1394,8 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_d
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (original_have : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((n - m)) (n) (values)) original_have)) (PreH18 : (ClearedByPrefix original_have values i have_data)) (PreH19 : (TableMatchScore need_data original_have matched)) (PreH20 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full a n values)
@@ -1347,7 +1414,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (original_have : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((n - m)) (n) (values)) original_have)) (PreH18 : (ClearedByPrefix original_have values i have_data)) (PreH19 : (TableMatchScore need_data original_have matched)) (PreH20 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) ((0 : Int)) (have_data)))
@@ -1366,7 +1434,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_35 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (original_have : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((n - m)) (n) (values)) original_have)) (PreH18 : (ClearedByPrefix original_have values i have_data)) (PreH19 : (TableMatchScore need_data original_have matched)) (PreH20 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) ((0 : Int)) (have_data)))
@@ -1385,7 +1454,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_36 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (original_have : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((n - m)) (n) (values)) original_have)) (PreH18 : (ClearedByPrefix original_have values i have_data)) (PreH19 : (TableMatchScore need_data original_have matched)) (PreH20 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -1404,7 +1474,8 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_d
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_37 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (original_need : (List Int)) (need_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data original_need)) (PreH17 : (ClearedByPrefix original_need b_data i need_data)) (PreH18 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full b m b_data)
@@ -1423,7 +1494,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_38 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (original_need : (List Int)) (need_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data original_need)) (PreH17 : (ClearedByPrefix original_need b_data i need_data)) (PreH18 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 ((@replace_Znth Int) ((Znth i b_data (0 : Int))) ((0 : Int)) (need_data)))
@@ -1442,7 +1514,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_39 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (original_need : (List Int)) (need_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data original_need)) (PreH17 : (ClearedByPrefix original_need b_data i need_data)) (PreH18 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 ((@replace_Znth Int) ((Znth i b_data (0 : Int))) ((0 : Int)) (need_data)))
@@ -1461,7 +1534,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_entail_wit_1 : Prop :=
+noncomputable def solver_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= ((@Zlength Int) (b_data)))) (PreH3 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 200000)) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth i b_data (0 : Int))) ∧ ((Znth i b_data (0 : Int)) <= 1000000)))) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (m = ((@Zlength Int) (b_data)))) ,
@@ -1496,12 +1570,14 @@ forall (PreH1 : (1 <= k)) (PreH2 : (k <= ((@Zlength Int) (b_data)))) (PreH3 : ((
   &&  emp
 )
 
-noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= ((@Zlength Int) (b_data)))) (PreH3 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 200000)) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth i b_data (0 : Int))) ∧ ((Znth i b_data (0 : Int)) <= 1000000)))) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : (m = ((@Zlength Int) (b_data)))) ,
   (FrequencyTable ((@sublist Int) ((0 : Int)) ((0 : Int)) (b_data)) ((@repeat_Z Int) ((0 : Int)) (1000001)))
 
-noncomputable def solver_entail_wit_2 : Prop :=
+noncomputable def solver_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
@@ -1536,12 +1612,14 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   &&  emp
 )
 
-noncomputable def solver_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (FrequencyTable ((@sublist Int) ((0 : Int)) ((i + 1)) (b_data)) ((@replace_Znth Int) ((Znth i b_data (0 : Int))) (((Znth (Znth i b_data (0 : Int)) need_data (0 : Int)) + 1)) (need_data)))
 
-noncomputable def solver_entail_wit_3 : Prop :=
+noncomputable def solver_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
@@ -1583,22 +1661,26 @@ forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_d
   &&  emp
 )
 
-noncomputable def solver_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (TableMatchScore need_data ((@repeat_Z Int) ((0 : Int)) (1000001)) (0 : Int))
 
-noncomputable def solver_entail_wit_3_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (FrequencyTable ((@sublist Int) ((0 : Int)) ((0 : Int)) (values)) ((@repeat_Z Int) ((0 : Int)) (1000001)))
 
-noncomputable def solver_entail_wit_3_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_3_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (FrequencyTable b_data need_data)
 
-noncomputable def solver_entail_wit_4 : Prop :=
+noncomputable def solver_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
@@ -1641,27 +1723,32 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   &&  emp
 )
 
-noncomputable def solver_entail_wit_4_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
   (TableMatchScore need_data ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) ((matched - retval) + retval_2))
 
-noncomputable def solver_entail_wit_4_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
   (FrequencyTable ((@sublist Int) ((0 : Int)) ((i + 1)) (values)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)))
 
-noncomputable def solver_entail_wit_4_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
   (((matched - retval) + retval_2) <= (i + 1))
 
-noncomputable def solver_entail_wit_4_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < m)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i <= m)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= i)) (PreH16 : (answer = (0 : Int))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) ,
   ((0 : Int) <= ((matched - retval) + retval_2))
 
-noncomputable def solver_entail_wit_5_1 : Prop :=
+noncomputable def solver_entail_wit_5_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
@@ -1704,17 +1791,20 @@ forall (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (
   &&  emp
 )
 
-noncomputable def solver_entail_wit_5_1_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_5_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (CountedGoodWindows k values b_data ((m - m) + 1) ((0 : Int) + 1))
 
-noncomputable def solver_entail_wit_5_1_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_5_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (matched >= k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (FrequencyTable ((@sublist Int) ((m - m)) (m) (values)) have_data)
 
-noncomputable def solver_entail_wit_5_2 : Prop :=
+noncomputable def solver_entail_wit_5_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (matched < k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
@@ -1757,17 +1847,20 @@ forall (PreH1 : (matched < k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k
   &&  emp
 )
 
-noncomputable def solver_entail_wit_5_2_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_5_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (matched < k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (CountedGoodWindows k values b_data ((m - m) + 1) (0 : Int))
 
-noncomputable def solver_entail_wit_5_2_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_5_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (matched < k)) (PreH2 : (i >= m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (FrequencyTable ((@sublist Int) ((m - m)) (m) (values)) have_data)
 
-noncomputable def solver_entail_wit_6_1 : Prop :=
+noncomputable def solver_entail_wit_6_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -1812,27 +1905,32 @@ forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)
   &&  emp
 )
 
-noncomputable def solver_entail_wit_6_1_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_6_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (CountedGoodWindows k values b_data (((i + 1) - m) + 1) (answer + 1))
 
-noncomputable def solver_entail_wit_6_1_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_6_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (TableMatchScore need_data ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) ((((matched - retval) + retval_2) - retval_3) + retval_4))
 
-noncomputable def solver_entail_wit_6_1_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_6_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (FrequencyTable ((@sublist Int) (((i + 1) - m)) ((i + 1)) (values)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))))
 
-noncomputable def solver_entail_wit_6_1_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_6_1_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) >= k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (((((matched - retval) + retval_2) - retval_3) + retval_4) <= m)
 
-noncomputable def solver_entail_wit_6_2 : Prop :=
+noncomputable def solver_entail_wit_6_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -1877,27 +1975,32 @@ forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k))
   &&  emp
 )
 
-noncomputable def solver_entail_wit_6_2_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_6_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (CountedGoodWindows k values b_data (((i + 1) - m) + 1) answer)
 
-noncomputable def solver_entail_wit_6_2_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_6_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (TableMatchScore need_data ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) ((((matched - retval) + retval_2) - retval_3) + retval_4))
 
-noncomputable def solver_entail_wit_6_2_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_6_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (FrequencyTable ((@sublist Int) (((i + 1) - m)) ((i + 1)) (values)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))))
 
-noncomputable def solver_entail_wit_6_2_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_6_2_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (((((matched - retval) + retval_2) - retval_3) + retval_4) < k)) (PreH2 : (retval_4 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH5 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH6 : (i < n)) (PreH7 : (1 <= k)) (PreH8 : (k <= ((@Zlength Int) (b_data)))) (PreH9 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH10 : (((@Zlength Int) (values)) <= 200000)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH13 : (n = ((@Zlength Int) (values)))) (PreH14 : (m = ((@Zlength Int) (b_data)))) (PreH15 : (m <= i)) (PreH16 : (i <= n)) (PreH17 : ((0 : Int) <= matched)) (PreH18 : (matched <= m)) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= ((i - m) + 1))) (PreH21 : (FrequencyTable b_data need_data)) (PreH22 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH23 : (TableMatchScore need_data have_data matched)) (PreH24 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   ((0 : Int) <= ((((matched - retval) + retval_2) - retval_3) + retval_4))
 
-noncomputable def solver_entail_wit_7 : Prop :=
+noncomputable def solver_entail_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : (m <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((i - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) (PreH19 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
@@ -1947,7 +2050,8 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_d
   &&  emp
 )
 
-noncomputable def solver_entail_wit_8 : Prop :=
+noncomputable def solver_entail_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (original_have : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((n - m)) (n) (values)) original_have)) (PreH18 : (ClearedByPrefix original_have values i have_data)) (PreH19 : (TableMatchScore need_data original_have matched)) (PreH20 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
@@ -1995,7 +2099,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   &&  emp
 )
 
-noncomputable def solver_entail_wit_9 : Prop :=
+noncomputable def solver_entail_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (original_have : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((n - m)) (n) (values)) original_have)) (PreH18 : (ClearedByPrefix original_have values i have_data)) (PreH19 : (TableMatchScore need_data original_have matched)) (PreH20 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
@@ -2041,7 +2146,8 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_d
   &&  emp
 )
 
-noncomputable def solver_entail_wit_10 : Prop :=
+noncomputable def solver_entail_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (original_need : (List Int)) (need_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data original_need)) (PreH17 : (ClearedByPrefix original_need b_data i need_data)) (PreH18 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
@@ -2086,7 +2192,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   &&  emp
 )
 
-noncomputable def solver_return_wit_1 : Prop :=
+noncomputable def solver_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (original_need : (List Int)) (need_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data original_need)) (PreH17 : (ClearedByPrefix original_need b_data i need_data)) (PreH18 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
@@ -2111,17 +2218,20 @@ forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_d
   &&  emp
 )
 
-noncomputable def solver_return_wit_1_split_goal_1 : Prop :=
+noncomputable def solver_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (original_need : (List Int)) (need_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data original_need)) (PreH17 : (ClearedByPrefix original_need b_data i need_data)) (PreH18 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_lib.Spec  k values b_data answer)
 
-noncomputable def solver_return_wit_1_split_goal_2 : Prop :=
+noncomputable def solver_return_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (n : Int) (m : Int) (k : Int) (original_need : (List Int)) (need_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data original_need)) (PreH17 : (ClearedByPrefix original_need b_data i need_data)) (PreH18 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (need_data = ((@repeat_Z Int) ((0 : Int)) (1000001)))
 
-noncomputable def solver_partial_solve_wit_1 : Prop :=
+noncomputable def solver_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (intArray.full a n values)
@@ -2147,7 +2257,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full ( &( "need" ) ) 1000001 need_data)
   ** (intArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Int) ((0 : Int)) (1000001)))
 
-noncomputable def solver_partial_solve_wit_2 : Prop :=
+noncomputable def solver_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (intArray.full b m b_data)
@@ -2173,7 +2284,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full a n values)
   ** (intArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Int) ((0 : Int)) (1000001)))
 
-noncomputable def solver_partial_solve_wit_3 : Prop :=
+noncomputable def solver_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (b_data)) need_data)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2199,7 +2311,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full a n values)
   ** (intArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Int) ((0 : Int)) (1000001)))
 
-noncomputable def solver_partial_solve_wit_4 : Prop :=
+noncomputable def solver_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= i)) (PreH14 : (answer = (0 : Int))) (PreH15 : (FrequencyTable b_data need_data)) (PreH16 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH17 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full a n values)
@@ -2230,7 +2343,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full ( &( "need" ) ) 1000001 need_data)
   ** (intArray.full ( &( "have" ) ) 1000001 have_data)
 
-noncomputable def solver_partial_solve_wit_5 : Prop :=
+noncomputable def solver_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= i)) (PreH14 : (answer = (0 : Int))) (PreH15 : (FrequencyTable b_data need_data)) (PreH16 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH17 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full a n values)
@@ -2261,7 +2375,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full b m b_data)
   ** (intArray.full ( &( "need" ) ) 1000001 need_data)
 
-noncomputable def solver_partial_solve_wit_6 : Prop :=
+noncomputable def solver_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= i)) (PreH14 : (answer = (0 : Int))) (PreH15 : (FrequencyTable b_data need_data)) (PreH16 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH17 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -2292,7 +2407,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_7 : Prop :=
+noncomputable def solver_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= i)) (PreH14 : (answer = (0 : Int))) (PreH15 : (FrequencyTable b_data need_data)) (PreH16 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH17 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2322,7 +2438,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_8 : Prop :=
+noncomputable def solver_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2354,7 +2471,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_9 : Prop :=
+noncomputable def solver_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -2386,7 +2504,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_10 : Prop :=
+noncomputable def solver_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)))
@@ -2418,7 +2537,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_11 : Prop :=
+noncomputable def solver_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) have_data (0 : Int)) + 1)) (have_data)))
@@ -2450,7 +2570,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_12 : Prop :=
+noncomputable def solver_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < m)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= m)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= i)) (PreH15 : (answer = (0 : Int))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((0 : Int)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2481,7 +2602,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth i values (0 : Int)) have_data (0 :
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_13 : Prop :=
+noncomputable def solver_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : (m <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((i - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) (PreH19 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full a n values)
@@ -2514,7 +2636,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full ( &( "need" ) ) 1000001 need_data)
   ** (intArray.full ( &( "have" ) ) 1000001 have_data)
 
-noncomputable def solver_partial_solve_wit_14 : Prop :=
+noncomputable def solver_partial_solve_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : (m <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((i - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) (PreH19 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full a n values)
@@ -2547,7 +2670,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full b m b_data)
   ** (intArray.full ( &( "need" ) ) 1000001 need_data)
 
-noncomputable def solver_partial_solve_wit_15 : Prop :=
+noncomputable def solver_partial_solve_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : (m <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((i - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) (PreH19 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -2580,7 +2704,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_16 : Prop :=
+noncomputable def solver_partial_solve_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : (m <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((i - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH18 : (TableMatchScore need_data have_data matched)) (PreH19 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2612,7 +2737,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_17 : Prop :=
+noncomputable def solver_partial_solve_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2646,7 +2772,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_18 : Prop :=
+noncomputable def solver_partial_solve_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 have_data)
@@ -2680,7 +2807,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_19 : Prop :=
+noncomputable def solver_partial_solve_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))
@@ -2714,7 +2842,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_20 : Prop :=
+noncomputable def solver_partial_solve_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))
@@ -2748,7 +2877,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_21 : Prop :=
+noncomputable def solver_partial_solve_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) ,
 forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (i < n)) (PreH3 : (1 <= k)) (PreH4 : (k <= ((@Zlength Int) (b_data)))) (PreH5 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (values)) <= 200000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH9 : (n = ((@Zlength Int) (values)))) (PreH10 : (m = ((@Zlength Int) (b_data)))) (PreH11 : (m <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= matched)) (PreH14 : (matched <= m)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= ((i - m) + 1))) (PreH17 : (FrequencyTable b_data need_data)) (PreH18 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH19 : (TableMatchScore need_data have_data matched)) (PreH20 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2781,7 +2911,8 @@ forall (PreH1 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_dat
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_22 : Prop :=
+noncomputable def solver_partial_solve_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= m)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= ((i - m) + 1))) (PreH18 : (FrequencyTable b_data need_data)) (PreH19 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH20 : (TableMatchScore need_data have_data matched)) (PreH21 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2816,7 +2947,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@rep
   ** (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_23 : Prop :=
+noncomputable def solver_partial_solve_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= m)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= ((i - m) + 1))) (PreH18 : (FrequencyTable b_data need_data)) (PreH19 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH20 : (TableMatchScore need_data have_data matched)) (PreH21 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full a n values)
@@ -2851,7 +2983,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@rep
   ** (intArray.full ( &( "need" ) ) 1000001 need_data)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_24 : Prop :=
+noncomputable def solver_partial_solve_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= m)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= ((i - m) + 1))) (PreH18 : (FrequencyTable b_data need_data)) (PreH19 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH20 : (TableMatchScore need_data have_data matched)) (PreH21 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))
@@ -2886,7 +3019,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@rep
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_25 : Prop :=
+noncomputable def solver_partial_solve_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (i < n)) (PreH4 : (1 <= k)) (PreH5 : (k <= ((@Zlength Int) (b_data)))) (PreH6 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH7 : (((@Zlength Int) (values)) <= 200000)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH10 : (n = ((@Zlength Int) (values)))) (PreH11 : (m = ((@Zlength Int) (b_data)))) (PreH12 : (m <= i)) (PreH13 : (i <= n)) (PreH14 : ((0 : Int) <= matched)) (PreH15 : (matched <= m)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= ((i - m) + 1))) (PreH18 : (FrequencyTable b_data need_data)) (PreH19 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH20 : (TableMatchScore need_data have_data matched)) (PreH21 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2920,7 +3054,8 @@ forall (PreH1 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@rep
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_26 : Prop :=
+noncomputable def solver_partial_solve_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -2956,7 +3091,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_27 : Prop :=
+noncomputable def solver_partial_solve_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))
@@ -2992,7 +3128,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_28 : Prop :=
+noncomputable def solver_partial_solve_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))))
@@ -3028,7 +3165,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_29 : Prop :=
+noncomputable def solver_partial_solve_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "have" ) ) 1000001 ((@replace_Znth Int) ((Znth i values (0 : Int))) (((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int)) + 1)) (((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)))))
@@ -3064,7 +3202,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_30 : Prop :=
+noncomputable def solver_partial_solve_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth i values (0 : Int)) need_data (0 : Int)))))) (PreH2 : (retval_2 = (z_min ((Znth (Znth (i - m) values (0 : Int)) ((@replace_Znth Int) ((Znth (i - m) values (0 : Int))) (((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int)) - 1)) (have_data)) (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH3 : (retval = (z_min ((Znth (Znth (i - m) values (0 : Int)) have_data (0 : Int))) ((Znth (Znth (i - m) values (0 : Int)) need_data (0 : Int)))))) (PreH4 : (i < n)) (PreH5 : (1 <= k)) (PreH6 : (k <= ((@Zlength Int) (b_data)))) (PreH7 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH8 : (((@Zlength Int) (values)) <= 200000)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH11 : (n = ((@Zlength Int) (values)))) (PreH12 : (m = ((@Zlength Int) (b_data)))) (PreH13 : (m <= i)) (PreH14 : (i <= n)) (PreH15 : ((0 : Int) <= matched)) (PreH16 : (matched <= m)) (PreH17 : ((0 : Int) <= answer)) (PreH18 : (answer <= ((i - m) + 1))) (PreH19 : (FrequencyTable b_data need_data)) (PreH20 : (FrequencyTable ((@sublist Int) ((i - m)) (i) (values)) have_data)) (PreH21 : (TableMatchScore need_data have_data matched)) (PreH22 : (CountedGoodWindows k values b_data ((i - m) + 1) answer)) ,
   (intArray.full ( &( "need" ) ) 1000001 need_data)
@@ -3099,7 +3238,8 @@ forall (PreH1 : (retval_3 = (z_min ((Znth (Znth i values (0 : Int)) ((@replace_Z
   ** (intArray.full a n values)
   ** (intArray.full b m b_data)
 
-noncomputable def solver_partial_solve_wit_31 : Prop :=
+noncomputable def solver_partial_solve_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (original_have : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((n - m)) (n) (values)) original_have)) (PreH18 : (ClearedByPrefix original_have values i have_data)) (PreH19 : (TableMatchScore need_data original_have matched)) (PreH20 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full a n values)
@@ -3133,7 +3273,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full ( &( "need" ) ) 1000001 need_data)
   ** (intArray.full ( &( "have" ) ) 1000001 have_data)
 
-noncomputable def solver_partial_solve_wit_32 : Prop :=
+noncomputable def solver_partial_solve_wit_32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (need_data : (List Int)) (original_have : (List Int)) (have_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data need_data)) (PreH17 : (FrequencyTable ((@sublist Int) ((n - m)) (n) (values)) original_have)) (PreH18 : (ClearedByPrefix original_have values i have_data)) (PreH19 : (TableMatchScore need_data original_have matched)) (PreH20 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full a n values)
@@ -3167,7 +3308,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full b m b_data)
   ** (intArray.full ( &( "need" ) ) 1000001 need_data)
 
-noncomputable def solver_partial_solve_wit_33 : Prop :=
+noncomputable def solver_partial_solve_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (original_need : (List Int)) (need_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data original_need)) (PreH17 : (ClearedByPrefix original_need b_data i need_data)) (PreH18 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full a n values)
@@ -3199,7 +3341,8 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full ( &( "need" ) ) 1000001 need_data)
   ** (intArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Int) ((0 : Int)) (1000001)))
 
-noncomputable def solver_partial_solve_wit_34 : Prop :=
+noncomputable def solver_partial_solve_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (values : (List Int)) (b_data : (List Int)) (a : Int) (n : Int) (b : Int) (m : Int) (k : Int) (original_need : (List Int)) (need_data : (List Int)) (i : Int) (matched : Int) (answer : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_data)))) (PreH4 : (((@Zlength Int) (b_data)) <= ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (values)) <= 200000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (values)))) -> ((1 <= (Znth j values (0 : Int))) ∧ ((Znth j values (0 : Int)) <= 1000000)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth j b_data (0 : Int))) ∧ ((Znth j b_data (0 : Int)) <= 1000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : (m = ((@Zlength Int) (b_data)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : ((0 : Int) <= matched)) (PreH13 : (matched <= m)) (PreH14 : ((0 : Int) <= answer)) (PreH15 : (answer <= ((n - m) + 1))) (PreH16 : (FrequencyTable b_data original_need)) (PreH17 : (ClearedByPrefix original_need b_data i need_data)) (PreH18 : (CountedGoodWindows k values b_data ((n - m) + 1) answer)) ,
   (intArray.full b m b_data)
@@ -3232,94 +3375,94 @@ forall (PreH1 : (i < m)) (PreH2 : (1 <= k)) (PreH3 : (k <= ((@Zlength Int) (b_da
   ** (intArray.full ( &( "have" ) ) 1000001 ((@repeat_Z Int) ((0 : Int)) (1000001)))
 
 
-structure VC_Correct : Type where
-  proof_of_solver_safety_wit_1 : solver_safety_wit_1
-  proof_of_solver_safety_wit_3 : solver_safety_wit_3
-  proof_of_solver_safety_wit_4 : solver_safety_wit_4
-  proof_of_solver_safety_wit_5 : solver_safety_wit_5
-  proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_8 : solver_safety_wit_8
-  proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
-  proof_of_solver_safety_wit_15 : solver_safety_wit_15
-  proof_of_solver_safety_wit_16 : solver_safety_wit_16
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
-  proof_of_solver_safety_wit_20 : solver_safety_wit_20
-  proof_of_solver_safety_wit_24 : solver_safety_wit_24
-  proof_of_solver_safety_wit_26 : solver_safety_wit_26
-  proof_of_solver_safety_wit_27 : solver_safety_wit_27
-  proof_of_solver_safety_wit_28 : solver_safety_wit_28
-  proof_of_solver_safety_wit_29 : solver_safety_wit_29
-  proof_of_solver_safety_wit_30 : solver_safety_wit_30
-  proof_of_solver_safety_wit_31 : solver_safety_wit_31
-  proof_of_solver_safety_wit_32 : solver_safety_wit_32
-  proof_of_solver_safety_wit_33 : solver_safety_wit_33
-  proof_of_solver_safety_wit_34 : solver_safety_wit_34
-  proof_of_solver_safety_wit_35 : solver_safety_wit_35
-  proof_of_solver_safety_wit_36 : solver_safety_wit_36
-  proof_of_solver_safety_wit_37 : solver_safety_wit_37
-  proof_of_solver_safety_wit_38 : solver_safety_wit_38
-  proof_of_solver_safety_wit_39 : solver_safety_wit_39
-  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
-  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
-  proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
-  proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4
-  proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5
-  proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6
-  proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7
-  proof_of_solver_partial_solve_wit_8 : solver_partial_solve_wit_8
-  proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9
-  proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10
-  proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11
-  proof_of_solver_partial_solve_wit_12 : solver_partial_solve_wit_12
-  proof_of_solver_partial_solve_wit_13 : solver_partial_solve_wit_13
-  proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14
-  proof_of_solver_partial_solve_wit_15 : solver_partial_solve_wit_15
-  proof_of_solver_partial_solve_wit_16 : solver_partial_solve_wit_16
-  proof_of_solver_partial_solve_wit_17 : solver_partial_solve_wit_17
-  proof_of_solver_partial_solve_wit_18 : solver_partial_solve_wit_18
-  proof_of_solver_partial_solve_wit_19 : solver_partial_solve_wit_19
-  proof_of_solver_partial_solve_wit_20 : solver_partial_solve_wit_20
-  proof_of_solver_partial_solve_wit_21 : solver_partial_solve_wit_21
-  proof_of_solver_partial_solve_wit_22 : solver_partial_solve_wit_22
-  proof_of_solver_partial_solve_wit_23 : solver_partial_solve_wit_23
-  proof_of_solver_partial_solve_wit_24 : solver_partial_solve_wit_24
-  proof_of_solver_partial_solve_wit_25 : solver_partial_solve_wit_25
-  proof_of_solver_partial_solve_wit_26 : solver_partial_solve_wit_26
-  proof_of_solver_partial_solve_wit_27 : solver_partial_solve_wit_27
-  proof_of_solver_partial_solve_wit_28 : solver_partial_solve_wit_28
-  proof_of_solver_partial_solve_wit_29 : solver_partial_solve_wit_29
-  proof_of_solver_partial_solve_wit_30 : solver_partial_solve_wit_30
-  proof_of_solver_partial_solve_wit_31 : solver_partial_solve_wit_31
-  proof_of_solver_partial_solve_wit_32 : solver_partial_solve_wit_32
-  proof_of_solver_partial_solve_wit_33 : solver_partial_solve_wit_33
-  proof_of_solver_partial_solve_wit_34 : solver_partial_solve_wit_34
-  proof_of_minimum_return_wit_1 : minimum_return_wit_1
-  proof_of_minimum_return_wit_2 : minimum_return_wit_2
-  proof_of_solver_safety_wit_2 : solver_safety_wit_2
-  proof_of_solver_safety_wit_9 : solver_safety_wit_9
-  proof_of_solver_safety_wit_10 : solver_safety_wit_10
-  proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
-  proof_of_solver_safety_wit_21 : solver_safety_wit_21
-  proof_of_solver_safety_wit_22 : solver_safety_wit_22
-  proof_of_solver_safety_wit_23 : solver_safety_wit_23
-  proof_of_solver_safety_wit_25 : solver_safety_wit_25
-  proof_of_solver_entail_wit_1 : solver_entail_wit_1
-  proof_of_solver_entail_wit_2 : solver_entail_wit_2
-  proof_of_solver_entail_wit_3 : solver_entail_wit_3
-  proof_of_solver_entail_wit_4 : solver_entail_wit_4
-  proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1
-  proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2
-  proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1
-  proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2
-  proof_of_solver_entail_wit_7 : solver_entail_wit_7
-  proof_of_solver_entail_wit_8 : solver_entail_wit_8
-  proof_of_solver_entail_wit_9 : solver_entail_wit_9
-  proof_of_solver_entail_wit_10 : solver_entail_wit_10
-  proof_of_solver_return_wit_1 : solver_return_wit_1
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_solver_safety_wit_1 : solver_safety_wit_1 (programVariables := programVariables)
+  proof_of_solver_safety_wit_3 : solver_safety_wit_3 (programVariables := programVariables)
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4 (programVariables := programVariables)
+  proof_of_solver_safety_wit_5 : solver_safety_wit_5 (programVariables := programVariables)
+  proof_of_solver_safety_wit_6 : solver_safety_wit_6 (programVariables := programVariables)
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7 (programVariables := programVariables)
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8 (programVariables := programVariables)
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11 (programVariables := programVariables)
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13 (programVariables := programVariables)
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14 (programVariables := programVariables)
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15 (programVariables := programVariables)
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16 (programVariables := programVariables)
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17 (programVariables := programVariables)
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20 (programVariables := programVariables)
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24 (programVariables := programVariables)
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26 (programVariables := programVariables)
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27 (programVariables := programVariables)
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28 (programVariables := programVariables)
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29 (programVariables := programVariables)
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30 (programVariables := programVariables)
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31 (programVariables := programVariables)
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32 (programVariables := programVariables)
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33 (programVariables := programVariables)
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34 (programVariables := programVariables)
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35 (programVariables := programVariables)
+  proof_of_solver_safety_wit_36 : solver_safety_wit_36 (programVariables := programVariables)
+  proof_of_solver_safety_wit_37 : solver_safety_wit_37 (programVariables := programVariables)
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38 (programVariables := programVariables)
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_8 : solver_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_12 : solver_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_13 : solver_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_15 : solver_partial_solve_wit_15 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_16 : solver_partial_solve_wit_16 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_17 : solver_partial_solve_wit_17 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_18 : solver_partial_solve_wit_18 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_19 : solver_partial_solve_wit_19 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_20 : solver_partial_solve_wit_20 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_21 : solver_partial_solve_wit_21 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_22 : solver_partial_solve_wit_22 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_23 : solver_partial_solve_wit_23 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_24 : solver_partial_solve_wit_24 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_25 : solver_partial_solve_wit_25 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_26 : solver_partial_solve_wit_26 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_27 : solver_partial_solve_wit_27 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_28 : solver_partial_solve_wit_28 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_29 : solver_partial_solve_wit_29 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_30 : solver_partial_solve_wit_30 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_31 : solver_partial_solve_wit_31 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_32 : solver_partial_solve_wit_32 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_33 : solver_partial_solve_wit_33 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_34 : solver_partial_solve_wit_34 (programVariables := programVariables)
+  proof_of_minimum_return_wit_1 : minimum_return_wit_1 (programVariables := programVariables)
+  proof_of_minimum_return_wit_2 : minimum_return_wit_2 (programVariables := programVariables)
+  proof_of_solver_safety_wit_2 : solver_safety_wit_2 (programVariables := programVariables)
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9 (programVariables := programVariables)
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10 (programVariables := programVariables)
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12 (programVariables := programVariables)
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18 (programVariables := programVariables)
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19 (programVariables := programVariables)
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21 (programVariables := programVariables)
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22 (programVariables := programVariables)
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23 (programVariables := programVariables)
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25 (programVariables := programVariables)
+  proof_of_solver_entail_wit_1 : solver_entail_wit_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_2 : solver_entail_wit_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_3 : solver_entail_wit_3 (programVariables := programVariables)
+  proof_of_solver_entail_wit_4 : solver_entail_wit_4 (programVariables := programVariables)
+  proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_5_2 : solver_entail_wit_5_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_7 : solver_entail_wit_7 (programVariables := programVariables)
+  proof_of_solver_entail_wit_8 : solver_entail_wit_8 (programVariables := programVariables)
+  proof_of_solver_entail_wit_9 : solver_entail_wit_9 (programVariables := programVariables)
+  proof_of_solver_entail_wit_10 : solver_entail_wit_10 (programVariables := programVariables)
+  proof_of_solver_return_wit_1 : solver_return_wit_1 (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P039_1955D_inaccurate_subsequence_search_goal

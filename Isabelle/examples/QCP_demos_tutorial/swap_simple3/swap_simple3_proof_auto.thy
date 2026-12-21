@@ -12,6 +12,8 @@ unbundle qcp_integer_notation
 unbundle qcp_c_notation
 unbundle qcp_typed_store
 
+local_setup \<open>Printer_External_Syntax.bind [("StructPredint_pair", "(swap_simple3_h_program.StructPredint_pair swap_simple3_c_program.ProgramCEnv)"), ("UndefStructPredint_pair", "(swap_simple3_h_program.UndefStructPredint_pair swap_simple3_c_program.ProgramCEnv)"), ("StructPaddingint_pair", "swap_simple3_h_program.StructPaddingint_pair"), ("zero_record_int_pair", "swap_simple3_h_program.zero_record_int_pair"), ("make_record_int_pair", "swap_simple3_h_program.make_record_int_pair"), ("int_pair_a", "swap_simple3_h_program.int_pair_a"), ("int_pair_b", "swap_simple3_h_program.int_pair_b")]\<close>
+
 lemma proof_of_swap_int_pair_return_wit_1 [swap_simple3_goal_vc_proofs]: "vc.swap_int_pair_return_wit_1"
   sorry
 

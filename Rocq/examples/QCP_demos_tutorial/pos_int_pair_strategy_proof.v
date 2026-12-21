@@ -1,6 +1,9 @@
 From SimpleC.Verification Require Import StrategyPrelude.
+From AUXLib Require Import int_auto.
 From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_strategy_goal.
+From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_c_program.
 Import naive_C_Rules.
+#[local] Existing Instance pos_int_pair_c_program.ProgramCEnv | 0.
 Require Import SimpleC.EE.QCP_demos_tutorial.pos_int_pair_lib.
 Local Open Scope sac.
 Local Open Scope string.
@@ -101,22 +104,24 @@ Qed.
 
 Lemma pos_int_pair_strategy12_correctness : pos_int_pair_strategy12.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia).
   unfold store_pos_int_pair.
   Intros_p Hx_nonneg.
   Intros_p Hy_nonneg.
-  prop_apply (store_int_range (&(p # "int_pair" ->ₛ "a")) x).
-  entailer!.
+  prop_apply_p (store_int_range (&(p # struct "int_pair" ->ₛ "a")) x).
+  Intros_p Hrange.
+  split_pure_spatial; [cancel | split_pures; dump_pre_spatial; int_auto].
 Qed.
 
 Lemma pos_int_pair_strategy13_correctness : pos_int_pair_strategy13.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia).
   unfold store_pos_int_pair.
   Intros_p Hx_nonneg.
   Intros_p Hy_nonneg.
-  prop_apply (store_int_range (&(p # "int_pair" ->ₛ "b")) y).
-  entailer!.
+  prop_apply_p (store_int_range (&(p # struct "int_pair" ->ₛ "b")) y).
+  Intros_p Hrange.
+  split_pure_spatial; [cancel | split_pures; dump_pre_spatial; int_auto].
 Qed.
 
 Lemma pos_int_pair_strategy5_correctness : pos_int_pair_strategy5.

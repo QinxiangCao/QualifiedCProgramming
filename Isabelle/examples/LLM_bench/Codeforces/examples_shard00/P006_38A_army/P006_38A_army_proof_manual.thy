@@ -1,6 +1,5 @@
 theory P006_38A_army_proof_manual
   imports P006_38A_army_goal P006_38A_army_proof_auto
-  P006_38A_army_proof_lib
 begin
 
 context
@@ -58,6 +57,14 @@ lemma proof_of_solver_safety_wit_4_split_goal_2: "vc.solver_safety_wit_4_split_g
 
 lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_goal_1"
   by (simp add: P006_38A_army_lib.Spec_def sublist_def drop_all)
+
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
+  apply (intro allI)
+  apply (intro impI)
+  apply assumption
+  done
+*)
 
 lemma proof_of_solver_entail_wit_2_split_goal_1: "vc.solver_entail_wit_2_split_goal_1"
   apply (intro allI impI)
@@ -123,18 +130,21 @@ lemma proof_of_solver_safety_wit_4 [P006_38A_army_goal_vc_proofs]: "vc.solver_sa
 lemma proof_of_solver_entail_wit_1 [P006_38A_army_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises p for years a b
+  subgoal premises H for arg0 arg1 arg2
   proof -
-    note s1 = proof_of_solver_entail_wit_1_split_goal_1[THEN spec[where x=years], THEN spec[where x=a], THEN spec[where x=b]]
-    note s2 = legacy_solver_entail_wit_1_split_goal_2__named_migration[
-      THEN spec[where x=years], THEN spec[where x=a], THEN spec[where x=b]]
-    have hs: "P006_38A_army_lib.Spec (Zlength years + 1) years a a 0"
-      using s1 p by blast
-    have hr: "\<forall>idx::int. 0 \<le> idx \<and> idx < Zlength years \<longrightarrow> 1 \<le> Znth idx years 0 \<and> Znth idx years 0 \<le> 100"
-      using s2 p by blast
-    show ?thesis
-      using hs hr by (auto simp only: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -156,7 +166,10 @@ lemma proof_of_solver_return_wit_1 [P006_38A_army_goal_vc_proofs]: "vc.solver_re
   apply (intro allI impI)
   subgoal premises p for years a b i ans
   proof -
-    note S = proof_of_solver_return_wit_1_split_goal_1[THEN spec[where x=years], THEN spec[where x=a], THEN spec[where x=b], THEN spec[where x=i], THEN spec[where x=ans]]
+    note S = proof_of_solver_return_wit_1_split_goal_1
+      [THEN spec[where x=years], THEN spec[where x=a],
+       THEN spec[where x=b], THEN spec[where x=i],
+       THEN spec[where x=ans]]
     have result: "Spec (Zlength years + 1) years a b ans"
       using S p by blast
     show ?thesis using result
@@ -169,3 +182,4 @@ lemma proof_of_solver_return_wit_1 [P006_38A_army_goal_vc_proofs]: "vc.solver_re
 end
 
 end
+

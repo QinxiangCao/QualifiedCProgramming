@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -70,6 +72,7 @@ private theorem suffix_machine (a dec suf:List Int) (n:Int) (hn:Zlength a=n) (hl
   omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH4 : (n = ((@Zlength Int) (values)))) ,
@@ -127,6 +130,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_2_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i values (0 : Int)) > ((Znth ((i - 1) - (0 : Int)) inc_values (0 : Int)) + 1))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (inc_values)) = i)) (PreH10 : (LeftProfilePrefix values inc_values)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)))) ,
@@ -177,6 +181,7 @@ theorem proof_of_solver_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨(fun k hk=>hb k (by omega)),hp,hl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i values (0 : Int)) <= ((Znth ((i - 1) - (0 : Int)) inc_values (0 : Int)) + 1))) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (inc_values)) = i)) (PreH10 : (LeftProfilePrefix values inc_values)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)))) ,
@@ -227,6 +232,7 @@ theorem proof_of_solver_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨(fun k hk=>hb k (by omega)),hp,hl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (1 <= i)) (PreH7 : (i <= n)) (PreH8 : (((@Zlength Int) (inc_values)) = i)) (PreH9 : (LeftProfilePrefix values inc_values)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)))) ,
@@ -268,6 +274,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨(fun k hk=>H10 k (by omega)),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (inc_values)) = n)) (PreH6 : (LeftProfilePrefix values inc_values)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)))) ,
@@ -336,6 +343,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i values (0 : Int)) > ((Znth ((i + 1) - (i + 1)) dec_values (0 : Int)) + 1))) (PreH2 : (i >= (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (((@Zlength Int) (inc_values)) = n)) (PreH8 : (LeftProfilePrefix values inc_values)) (PreH9 : ((-1) <= i)) (PreH10 : (i <= (n - 2))) (PreH11 : (((@Zlength Int) (dec_values)) = ((n - i) - 1))) (PreH12 : (RightProfileSuffix values dec_values)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (dec_values)))) -> ((1 <= (Znth k dec_values (0 : Int))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)))) ,
@@ -408,6 +416,7 @@ theorem proof_of_solver_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (i : Int) ,
 forall (PreH1 : ((Znth i values (0 : Int)) <= ((Znth ((i + 1) - (i + 1)) dec_values (0 : Int)) + 1))) (PreH2 : (i >= (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : (((@Zlength Int) (inc_values)) = n)) (PreH8 : (LeftProfilePrefix values inc_values)) (PreH9 : ((-1) <= i)) (PreH10 : (i <= (n - 2))) (PreH11 : (((@Zlength Int) (dec_values)) = ((n - i) - 1))) (PreH12 : (RightProfileSuffix values dec_values)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)))) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (dec_values)))) -> ((1 <= (Znth k dec_values (0 : Int))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)))) ,
@@ -480,6 +489,7 @@ theorem proof_of_solver_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (((@Zlength Int) (inc_values)) = n)) (PreH7 : (LeftProfilePrefix values inc_values)) (PreH8 : ((-1) <= i)) (PreH9 : (i <= (n - 2))) (PreH10 : (((@Zlength Int) (dec_values)) = ((n - i) - 1))) (PreH11 : (RightProfileSuffix values dec_values)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)))) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (dec_values)))) -> ((1 <= (Znth k dec_values (0 : Int))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)))) ,
@@ -541,6 +551,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (inc_values)) = n)) (PreH6 : (LeftProfilePrefix values inc_values)) (PreH7 : (((@Zlength Int) (dec_values)) = n)) (PreH8 : (RightProfileSuffix values dec_values)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k dec_values (0 : Int))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)))) ,
@@ -610,6 +621,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (((@Zlength Int) (inc_values)) = n)) (PreH7 : (LeftProfilePrefix values inc_values)) (PreH8 : (((@Zlength Int) (dec_values)) = n)) (PreH9 : (RightProfileSuffix values dec_values)) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (((@Zlength Int) (pre_values)) = i)) (PreH13 : (PartialPrefixCosts values inc_values pre_values)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)))) ,
@@ -665,6 +677,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨(fun k hk=>hb k (by omega)),hp,hl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (((@Zlength Int) (inc_values)) = n)) (PreH7 : (LeftProfilePrefix values inc_values)) (PreH8 : (((@Zlength Int) (dec_values)) = n)) (PreH9 : (RightProfileSuffix values dec_values)) (PreH10 : (1 <= i)) (PreH11 : (i <= n)) (PreH12 : (((@Zlength Int) (pre_values)) = i)) (PreH13 : (PartialPrefixCosts values inc_values pre_values)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)))) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> (((0 : Int) <= (Znth k pre_values (0 : Int))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)))) ,
@@ -714,6 +727,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   have h1:=H14 k hk;have h2:=H15 k (by omega);omega
 
 private noncomputable def canonical_solver_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (inc_values)) = n)) (PreH6 : (LeftProfilePrefix values inc_values)) (PreH7 : (((@Zlength Int) (dec_values)) = n)) (PreH8 : (RightProfileSuffix values dec_values)) (PreH9 : (((@Zlength Int) (pre_values)) = n)) (PreH10 : (PrefixCosts values inc_values pre_values)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)))) ,
@@ -788,6 +802,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (((@Zlength Int) (inc_values)) = n)) (PreH7 : (LeftProfilePrefix values inc_values)) (PreH8 : (((@Zlength Int) (dec_values)) = n)) (PreH9 : (RightProfileSuffix values dec_values)) (PreH10 : (((@Zlength Int) (pre_values)) = n)) (PreH11 : (PrefixCosts values inc_values pre_values)) (PreH12 : ((-1) <= i)) (PreH13 : (i <= (n - 2))) (PreH14 : (((@Zlength Int) (suf_values)) = ((n - i) - 1))) (PreH15 : (PartialSuffixCosts values dec_values suf_values)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (suf_values)))) -> (((0 : Int) <= (Znth k suf_values (0 : Int))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,
@@ -866,6 +881,7 @@ theorem proof_of_solver_entail_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) (i : Int) ,
 forall (PreH1 : (i < (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (((@Zlength Int) (inc_values)) = n)) (PreH7 : (LeftProfilePrefix values inc_values)) (PreH8 : (((@Zlength Int) (dec_values)) = n)) (PreH9 : (RightProfileSuffix values dec_values)) (PreH10 : (((@Zlength Int) (pre_values)) = n)) (PreH11 : (PrefixCosts values inc_values pre_values)) (PreH12 : ((-1) <= i)) (PreH13 : (i <= (n - 2))) (PreH14 : (((@Zlength Int) (suf_values)) = ((n - i) - 1))) (PreH15 : (PartialSuffixCosts values dec_values suf_values)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)))) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (suf_values)))) -> (((0 : Int) <= (Znth k suf_values (0 : Int))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,
@@ -935,6 +951,7 @@ theorem proof_of_solver_entail_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH5 : (((@Zlength Int) (inc_values)) = n)) (PreH6 : (LeftProfilePrefix values inc_values)) (PreH7 : (((@Zlength Int) (dec_values)) = n)) (PreH8 : (RightProfileSuffix values dec_values)) (PreH9 : (((@Zlength Int) (pre_values)) = n)) (PreH10 : (PrefixCosts values inc_values pre_values)) (PreH11 : (((@Zlength Int) (suf_values)) = n)) (PreH12 : (SuffixCosts values dec_values suf_values)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)) ∧ ((0 : Int) <= (Znth k suf_values (0 : Int)))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,
@@ -986,6 +1003,7 @@ theorem proof_of_solver_entail_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨Or.inl ⟨rfl,rfl⟩,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_14_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) (i : Int) (best : Int) ,
 forall (PreH1 : (best < (0 : Int))) (PreH2 : ((Znth i inc_values (0 : Int)) <= (Znth i dec_values (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (inc_values)) = n)) (PreH9 : (LeftProfilePrefix values inc_values)) (PreH10 : (((@Zlength Int) (dec_values)) = n)) (PreH11 : (RightProfileSuffix values dec_values)) (PreH12 : (((@Zlength Int) (pre_values)) = n)) (PreH13 : (PrefixCosts values inc_values pre_values)) (PreH14 : (((@Zlength Int) (suf_values)) = n)) (PreH15 : (SuffixCosts values dec_values suf_values)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (BestPeakPrefix values inc_values dec_values pre_values suf_values i best)) (PreH19 : ((-1) <= best)) (PreH20 : (best <= 200020000000000)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)) ∧ ((0 : Int) <= (Znth k suf_values (0 : Int)))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,
@@ -1051,6 +1069,7 @@ theorem proof_of_solver_entail_wit_14_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hu,(by change (-1:Int)≤_;omega),hs,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_14_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) (i : Int) (best : Int) ,
 forall (PreH1 : (best < (0 : Int))) (PreH2 : ((Znth i inc_values (0 : Int)) > (Znth i dec_values (0 : Int)))) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (inc_values)) = n)) (PreH9 : (LeftProfilePrefix values inc_values)) (PreH10 : (((@Zlength Int) (dec_values)) = n)) (PreH11 : (RightProfileSuffix values dec_values)) (PreH12 : (((@Zlength Int) (pre_values)) = n)) (PreH13 : (PrefixCosts values inc_values pre_values)) (PreH14 : (((@Zlength Int) (suf_values)) = n)) (PreH15 : (SuffixCosts values dec_values suf_values)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i <= n)) (PreH18 : (BestPeakPrefix values inc_values dec_values pre_values suf_values i best)) (PreH19 : ((-1) <= best)) (PreH20 : (best <= 200020000000000)) (PreH21 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)) ∧ ((0 : Int) <= (Znth k suf_values (0 : Int)))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,
@@ -1116,6 +1135,7 @@ theorem proof_of_solver_entail_wit_14_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hu,(by change (-1:Int)≤_;omega),hs,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_14_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) (i : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth i pre_values (0 : Int)) + (Znth i suf_values (0 : Int))) - ((Znth i inc_values (0 : Int)) - (Znth i values (0 : Int)))) - ((Znth i dec_values (0 : Int)) - (Znth i values (0 : Int)))) + ((Znth i inc_values (0 : Int)) - (Znth i values (0 : Int)))) < best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((Znth i inc_values (0 : Int)) > (Znth i dec_values (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (((@Zlength Int) (inc_values)) = n)) (PreH10 : (LeftProfilePrefix values inc_values)) (PreH11 : (((@Zlength Int) (dec_values)) = n)) (PreH12 : (RightProfileSuffix values dec_values)) (PreH13 : (((@Zlength Int) (pre_values)) = n)) (PreH14 : (PrefixCosts values inc_values pre_values)) (PreH15 : (((@Zlength Int) (suf_values)) = n)) (PreH16 : (SuffixCosts values dec_values suf_values)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : (BestPeakPrefix values inc_values dec_values pre_values suf_values i best)) (PreH20 : ((-1) <= best)) (PreH21 : (best <= 200020000000000)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)) ∧ ((0 : Int) <= (Znth k suf_values (0 : Int)))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,
@@ -1175,6 +1195,7 @@ theorem proof_of_solver_entail_wit_14_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨(by change (-1:Int)≤_;omega),hs,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_14_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) (i : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth i pre_values (0 : Int)) + (Znth i suf_values (0 : Int))) - ((Znth i inc_values (0 : Int)) - (Znth i values (0 : Int)))) - ((Znth i dec_values (0 : Int)) - (Znth i values (0 : Int)))) + ((Znth i dec_values (0 : Int)) - (Znth i values (0 : Int)))) < best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((Znth i inc_values (0 : Int)) <= (Znth i dec_values (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (((@Zlength Int) (inc_values)) = n)) (PreH10 : (LeftProfilePrefix values inc_values)) (PreH11 : (((@Zlength Int) (dec_values)) = n)) (PreH12 : (RightProfileSuffix values dec_values)) (PreH13 : (((@Zlength Int) (pre_values)) = n)) (PreH14 : (PrefixCosts values inc_values pre_values)) (PreH15 : (((@Zlength Int) (suf_values)) = n)) (PreH16 : (SuffixCosts values dec_values suf_values)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : (BestPeakPrefix values inc_values dec_values pre_values suf_values i best)) (PreH20 : ((-1) <= best)) (PreH21 : (best <= 200020000000000)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)) ∧ ((0 : Int) <= (Znth k suf_values (0 : Int)))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,
@@ -1234,6 +1255,7 @@ theorem proof_of_solver_entail_wit_14_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨(by change (-1:Int)≤_;omega),hs,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_14_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) (i : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth i pre_values (0 : Int)) + (Znth i suf_values (0 : Int))) - ((Znth i inc_values (0 : Int)) - (Znth i values (0 : Int)))) - ((Znth i dec_values (0 : Int)) - (Znth i values (0 : Int)))) + ((Znth i inc_values (0 : Int)) - (Znth i values (0 : Int)))) >= best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((Znth i inc_values (0 : Int)) > (Znth i dec_values (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (((@Zlength Int) (inc_values)) = n)) (PreH10 : (LeftProfilePrefix values inc_values)) (PreH11 : (((@Zlength Int) (dec_values)) = n)) (PreH12 : (RightProfileSuffix values dec_values)) (PreH13 : (((@Zlength Int) (pre_values)) = n)) (PreH14 : (PrefixCosts values inc_values pre_values)) (PreH15 : (((@Zlength Int) (suf_values)) = n)) (PreH16 : (SuffixCosts values dec_values suf_values)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : (BestPeakPrefix values inc_values dec_values pre_values suf_values i best)) (PreH20 : ((-1) <= best)) (PreH21 : (best <= 200020000000000)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)) ∧ ((0 : Int) <= (Znth k suf_values (0 : Int)))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,
@@ -1290,6 +1312,7 @@ theorem proof_of_solver_entail_wit_14_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hs,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_14_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) (i : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth i pre_values (0 : Int)) + (Znth i suf_values (0 : Int))) - ((Znth i inc_values (0 : Int)) - (Znth i values (0 : Int)))) - ((Znth i dec_values (0 : Int)) - (Znth i values (0 : Int)))) + ((Znth i dec_values (0 : Int)) - (Znth i values (0 : Int)))) >= best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((Znth i inc_values (0 : Int)) <= (Znth i dec_values (0 : Int)))) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100000)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : (((@Zlength Int) (inc_values)) = n)) (PreH10 : (LeftProfilePrefix values inc_values)) (PreH11 : (((@Zlength Int) (dec_values)) = n)) (PreH12 : (RightProfileSuffix values dec_values)) (PreH13 : (((@Zlength Int) (pre_values)) = n)) (PreH14 : (PrefixCosts values inc_values pre_values)) (PreH15 : (((@Zlength Int) (suf_values)) = n)) (PreH16 : (SuffixCosts values dec_values suf_values)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= n)) (PreH19 : (BestPeakPrefix values inc_values dec_values pre_values suf_values i best)) (PreH20 : ((-1) <= best)) (PreH21 : (best <= 200020000000000)) (PreH22 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)) ∧ ((0 : Int) <= (Znth k suf_values (0 : Int)))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,
@@ -1346,6 +1369,7 @@ theorem proof_of_solver_entail_wit_14_6 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hs,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (inc : Int) (dec : Int) (pre : Int) (suf : Int) (inc_values : (List Int)) (dec_values : (List Int)) (pre_values : (List Int)) (suf_values : (List Int)) (i : Int) (best : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : (((@Zlength Int) (inc_values)) = n)) (PreH7 : (LeftProfilePrefix values inc_values)) (PreH8 : (((@Zlength Int) (dec_values)) = n)) (PreH9 : (RightProfileSuffix values dec_values)) (PreH10 : (((@Zlength Int) (pre_values)) = n)) (PreH11 : (PrefixCosts values inc_values pre_values)) (PreH12 : (((@Zlength Int) (suf_values)) = n)) (PreH13 : (SuffixCosts values dec_values suf_values)) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i <= n)) (PreH16 : (BestPeakPrefix values inc_values dec_values pre_values suf_values i best)) (PreH17 : ((-1) <= best)) (PreH18 : (best <= 200020000000000)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((((((((1 <= (Znth k inc_values (0 : Int))) ∧ ((Znth k inc_values (0 : Int)) <= 1000100000)) ∧ (1 <= (Znth k dec_values (0 : Int)))) ∧ ((Znth k dec_values (0 : Int)) <= 1000100000)) ∧ ((0 : Int) <= (Znth k pre_values (0 : Int)))) ∧ ((Znth k pre_values (0 : Int)) <= 100010000000000)) ∧ ((0 : Int) <= (Znth k suf_values (0 : Int)))) ∧ ((Znth k suf_values (0 : Int)) <= 100010000000000)))) ,

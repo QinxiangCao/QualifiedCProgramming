@@ -241,3 +241,4 @@ lemma proof_of_max_sub_array_return_wit_1 [maximum_subarray_goal_vc_proofs]: "vc
 end
 
 end
+

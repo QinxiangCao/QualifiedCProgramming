@@ -2,7 +2,7 @@
 // #include <stdlib.h>
 typedef long long i64;
 typedef unsigned long size_t;
-/*@ Extern Coq
+/*@ Extern
       (GcdResult : Z -> Z -> Z -> Prop)
       (MinValue : Z -> Z -> Z -> Prop)
 */
@@ -39,7 +39,7 @@ static int cmpi(const void *A, const void *B)
     return *(const int *)A - *(const int *)B;
 }
 /* QCP_INSERT_BEGIN:P089_1891E_brukhovich_and_exams.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Z -> Prop)
       (Int64Array::full : Z -> Z -> list Z -> Assertion)
 */
@@ -47,7 +47,7 @@ static int cmpi(const void *A, const void *B)
 /*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_lib */
 /*@ Import Lean open CF00P089 */
 /* QCP_INSERT_END:P089_1891E_brukhovich_and_exams.support */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::seg : Z -> Z -> Z -> list Z -> Assertion)
       (IntArray::undef_full : Z -> Z -> Assertion)
       (IntArray::undef_seg : Z -> Z -> Z -> Assertion)

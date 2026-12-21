@@ -1,7 +1,7 @@
 #include "qsort.h"
 
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.klibc_qsort.qsort_int_lib */
-/*@ Extern Coq
+/*@ Extern
     (Z::le : Z -> Z -> Prop)
     (Z::sgn : Z -> Z)
     (Znth : {A} -> Z -> list A -> A -> A)

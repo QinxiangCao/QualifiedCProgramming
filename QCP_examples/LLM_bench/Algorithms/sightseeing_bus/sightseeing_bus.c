@@ -1,4 +1,4 @@
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Forall2 : {A B} -> (A -> B -> Prop) -> list A -> list B -> Prop)
       (Z::le : Z -> Z -> Prop)
@@ -8,7 +8,7 @@
       (DestinationCounts : Z -> Z -> list Z -> list Z -> Prop)
       (SightseeingMinimumTotal : Z -> Z -> Z -> list Z -> list Z -> list Z -> list Z -> Z -> Prop)
  */
-/*@ Extern Coq
+/*@ Extern
       (WorkspacesZeroPrefix : list Z -> list Z -> Z -> Prop)
       (PassengerAggregationPrefix : Z -> Z -> list Z -> list Z -> list Z -> Z -> list Z -> list Z -> Prop)
       (StationSummaryState : Z -> Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Prop)

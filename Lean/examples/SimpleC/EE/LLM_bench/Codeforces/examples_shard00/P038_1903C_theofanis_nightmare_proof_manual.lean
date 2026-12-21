@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P038_1903C_theofanis_nightmare_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P038_1903C_theofanis_nightmare_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P038_1903C_theofanis_nightmare_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input : (List Int)) (a : Int) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (input)))) (PreH2 : (1 <= ((@Zlength Int) (input)))) (PreH3 : (((@Zlength Int) (input)) <= 100000)) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth i input (0 : Int))) ∧ ((Znth i input (0 : Int)) <= 100000000)))) ,
@@ -59,6 +62,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨contribution_end input,(suffix_end input).symm,(show -100000000*(n-(n-1)-1)≤0 by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P038_1903C_theofanis_nightmare_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (suffix : Int) (answer : Int) ,
 forall (PreH1 : (i = (0 : Int))) (PreH2 : (i >= (0 : Int))) (PreH3 : (n = ((@Zlength Int) (input)))) (PreH4 : (1 <= ((@Zlength Int) (input)))) (PreH5 : (((@Zlength Int) (input)) <= 100000)) (PreH6 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth j input (0 : Int))) ∧ ((Znth j input (0 : Int)) <= 100000000)))) (PreH7 : ((-1) <= i)) (PreH8 : (i < n)) (PreH9 : (((-100000000) * ((n - i) - 1)) <= suffix)) (PreH10 : (suffix <= (100000000 * ((n - i) - 1)))) (PreH11 : ((-10000000000000) <= answer)) (PreH12 : (((0 : Int) <= i) -> ((0 : Int) <= answer))) (PreH13 : (answer <= (((n - i) - 1) * 10000000000000))) (PreH14 : (suffix = (SuffixSum (input) ((i + 1))))) (PreH15 : (SuffixContributionSum input (i + 1) answer)) ,
@@ -106,6 +110,7 @@ theorem proof_of_solver_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.example
     (show -100000000*(n-(0-1)-1)≤suffix+Znth 0 input 0 by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P038_1903C_theofanis_nightmare_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (suffix : Int) (answer : Int) ,
 forall (PreH1 : ((suffix + (Znth i input (0 : Int))) > (0 : Int))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i >= (0 : Int))) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth j input (0 : Int))) ∧ ((Znth j input (0 : Int)) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i) - 1)) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i) - 1)))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : (((0 : Int) <= i) -> ((0 : Int) <= answer))) (PreH14 : (answer <= (((n - i) - 1) * 10000000000000))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1))))) (PreH16 : (SuffixContributionSum input (i + 1) answer)) ,
@@ -153,6 +158,7 @@ theorem proof_of_solver_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.example
     (show -100000000*(n-(i-1)-1)≤suffix+Znth i input 0 by omega),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P038_1903C_theofanis_nightmare_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (suffix : Int) (answer : Int) ,
 forall (PreH1 : ((suffix + (Znth i input (0 : Int))) <= (0 : Int))) (PreH2 : (i ≠ (0 : Int))) (PreH3 : (i >= (0 : Int))) (PreH4 : (n = ((@Zlength Int) (input)))) (PreH5 : (1 <= ((@Zlength Int) (input)))) (PreH6 : (((@Zlength Int) (input)) <= 100000)) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth j input (0 : Int))) ∧ ((Znth j input (0 : Int)) <= 100000000)))) (PreH8 : ((-1) <= i)) (PreH9 : (i < n)) (PreH10 : (((-100000000) * ((n - i) - 1)) <= suffix)) (PreH11 : (suffix <= (100000000 * ((n - i) - 1)))) (PreH12 : ((-10000000000000) <= answer)) (PreH13 : (((0 : Int) <= i) -> ((0 : Int) <= answer))) (PreH14 : (answer <= (((n - i) - 1) * 10000000000000))) (PreH15 : (suffix = (SuffixSum (input) ((i + 1))))) (PreH16 : (SuffixContributionSum input (i + 1) answer)) ,
@@ -199,6 +205,7 @@ theorem proof_of_solver_entail_wit_2_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hc,he,(show -100000000*(n-(i-1)-1)≤suffix+Znth i input 0 by omega),hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P038_1903C_theofanis_nightmare_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input : (List Int)) (a : Int) (n : Int) (i : Int) (suffix : Int) (answer : Int) ,
 forall (PreH1 : (i < (0 : Int))) (PreH2 : (n = ((@Zlength Int) (input)))) (PreH3 : (1 <= ((@Zlength Int) (input)))) (PreH4 : (((@Zlength Int) (input)) <= 100000)) (PreH5 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < ((@Zlength Int) (input)))) -> (((-100000000) <= (Znth j input (0 : Int))) ∧ ((Znth j input (0 : Int)) <= 100000000)))) (PreH6 : ((-1) <= i)) (PreH7 : (i < n)) (PreH8 : (((-100000000) * ((n - i) - 1)) <= suffix)) (PreH9 : (suffix <= (100000000 * ((n - i) - 1)))) (PreH10 : ((-10000000000000) <= answer)) (PreH11 : (((0 : Int) <= i) -> ((0 : Int) <= answer))) (PreH12 : (answer <= (((n - i) - 1) * 10000000000000))) (PreH13 : (suffix = (SuffixSum (input) ((i + 1))))) (PreH14 : (SuffixContributionSum input (i + 1) answer)) ,

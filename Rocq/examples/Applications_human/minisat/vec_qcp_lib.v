@@ -10,6 +10,7 @@ From Stdlib Require Import ZArith List String Psatz.
 From AUXLib Require Import ListLib.
 From SimpleC.SL Require Import SeparationLogic.
 From SimpleC.EE.Applications_human Require Export dynvec_lib.
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_h_program.
 Import naive_C_Rules.
 Local Open Scope string.
 
@@ -32,6 +33,11 @@ Module Vecp := DynVec PtrElems VecpLayout.
 Module VecpArray := VecArray Vecp.
 
 (** QCP's names for an uninitialized [veci_t] and [vecp_t]. *)
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {intVectorLayout : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst Arch32.pointer_model}.
+Context {ptrVectorLayout : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst Arch32.pointer_model}.
+
 Definition UndefStructPredveci_t (v : Z) : Assertion := Veci.shell v.
 Definition UndefStructPredvecp_t (v : Z) : Assertion := Vecp.shell v.
 
@@ -210,3 +216,5 @@ Proof.
     rewrite sublist_app_exact1.
     replace (j + 1) with (Zlength original) by lia. reflexivity.
 Qed.
+
+End WithCEnv.

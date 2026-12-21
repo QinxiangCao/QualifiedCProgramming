@@ -4,181 +4,187 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_proof_auto
 
-theorem proof_of_solver_safety_wit_1_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_1_red := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.P013_1744C_traffic_light_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_solver_safety_wit_1_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_1_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_2_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_2_yellow := by
+theorem proof_of_solver_safety_wit_2_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_2_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_3_green : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_3_green := by
+theorem proof_of_solver_safety_wit_3_green [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_3_green (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_4_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_4_red := by
+theorem proof_of_solver_safety_wit_4_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_4_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_5_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_5_yellow := by
+theorem proof_of_solver_safety_wit_5_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_5_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_6_green : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_6_green := by
+theorem proof_of_solver_safety_wit_6_green [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_6_green (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_7_green : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_7_green := by
+theorem proof_of_solver_safety_wit_7_green [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_7_green (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_8_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_8_red := by
+theorem proof_of_solver_safety_wit_8_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_8_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_9_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_9_red := by
+theorem proof_of_solver_safety_wit_9_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_9_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_10_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_10_yellow := by
+theorem proof_of_solver_safety_wit_10_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_10_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_11_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_11_yellow := by
+theorem proof_of_solver_safety_wit_11_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_11_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_12_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_12_red := by
+theorem proof_of_solver_safety_wit_12_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_12_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_13_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_13_yellow := by
+theorem proof_of_solver_safety_wit_13_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_13_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_14_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_14_red := by
+theorem proof_of_solver_safety_wit_14_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_14_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_15_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_15_red := by
+theorem proof_of_solver_safety_wit_15_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_15_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_16_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_16_red := by
+theorem proof_of_solver_safety_wit_16_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_16_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_17_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_17_red := by
+theorem proof_of_solver_safety_wit_17_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_17_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_18_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_18_yellow := by
+theorem proof_of_solver_safety_wit_18_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_18_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_19_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_19_yellow := by
+theorem proof_of_solver_safety_wit_19_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_19_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_20_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_20_yellow := by
+theorem proof_of_solver_safety_wit_20_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_20_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_21_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_21_yellow := by
+theorem proof_of_solver_safety_wit_21_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_21_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_22_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_22_red := by
+theorem proof_of_solver_safety_wit_22_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_22_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_23_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_23_yellow := by
+theorem proof_of_solver_safety_wit_23_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_23_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_24_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_24_red := by
+theorem proof_of_solver_safety_wit_24_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_24_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_25_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_25_yellow := by
+theorem proof_of_solver_safety_wit_25_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_25_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_26_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_26_red := by
+theorem proof_of_solver_safety_wit_26_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_26_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_27_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_27_yellow := by
+theorem proof_of_solver_safety_wit_27_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_27_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_28_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_28_yellow := by
+theorem proof_of_solver_safety_wit_28_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_28_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_29_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_29_red := by
+theorem proof_of_solver_safety_wit_29_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_29_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_30_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_30_red := by
+theorem proof_of_solver_safety_wit_30_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_30_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_31_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_31_yellow := by
+theorem proof_of_solver_safety_wit_31_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_31_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_32_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_32_red := by
+theorem proof_of_solver_safety_wit_32_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_32_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_33_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_33_yellow := by
+theorem proof_of_solver_safety_wit_33_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_33_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_34_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_34_red := by
+theorem proof_of_solver_safety_wit_34_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_34_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_35_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_35_red := by
+theorem proof_of_solver_safety_wit_35_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_35_red (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_36_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_36_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_36_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_36_yellow := by
+theorem proof_of_solver_safety_wit_37_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_37_yellow (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_38_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_38_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_37_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_37_yellow := by
+theorem proof_of_solver_safety_wit_39_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_39_yellow (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_40_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_40_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_38_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_38_yellow := by
+theorem proof_of_solver_safety_wit_41_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_41_red (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_42_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_42_yellow (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_43_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_43_yellow (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_39_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_39_yellow := by
+theorem proof_of_solver_safety_wit_44_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_44_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_40_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_40_red := by
+theorem proof_of_solver_safety_wit_45_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_45_red (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_46_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_46_red (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_47_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_47_red (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_48_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_48_yellow (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_49_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_49_yellow (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_50_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_50_red (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_51_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_51_red (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_52_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_52_yellow (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_53_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_53_yellow (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_54_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_54_red (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_55_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_55_red (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_56_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_56_yellow (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_safety_wit_57_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_57_yellow (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_solver_partial_solve_wit_1_red [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_partial_solve_wit_1_red (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_solver_safety_wit_41_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_41_red := by
-  sorry
-
-theorem proof_of_solver_safety_wit_42_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_42_yellow := by
-  sorry
-
-theorem proof_of_solver_safety_wit_43_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_43_yellow := by
-  sorry
-
-theorem proof_of_solver_safety_wit_44_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_44_red := by
-  sorry
-
-theorem proof_of_solver_safety_wit_45_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_45_red := by
-  sorry
-
-theorem proof_of_solver_safety_wit_46_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_46_red := by
-  sorry
-
-theorem proof_of_solver_safety_wit_47_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_47_red := by
-  sorry
-
-theorem proof_of_solver_safety_wit_48_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_48_yellow := by
-  sorry
-
-theorem proof_of_solver_safety_wit_49_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_49_yellow := by
-  sorry
-
-theorem proof_of_solver_safety_wit_50_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_50_red := by
-  sorry
-
-theorem proof_of_solver_safety_wit_51_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_51_red := by
-  sorry
-
-theorem proof_of_solver_safety_wit_52_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_52_yellow := by
-  sorry
-
-theorem proof_of_solver_safety_wit_53_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_53_yellow := by
-  sorry
-
-theorem proof_of_solver_safety_wit_54_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_54_red := by
-  sorry
-
-theorem proof_of_solver_safety_wit_55_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_55_red := by
-  sorry
-
-theorem proof_of_solver_safety_wit_56_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_56_yellow := by
-  sorry
-
-theorem proof_of_solver_safety_wit_57_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_safety_wit_57_yellow := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_1_red : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_partial_solve_wit_1_red := by
-  sorry
-
-theorem proof_of_solver_partial_solve_wit_2_yellow : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_partial_solve_wit_2_yellow := by
+theorem proof_of_solver_partial_solve_wit_2_yellow [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P013_1744C_traffic_light_goal.solver_partial_solve_wit_2_yellow (programVariables := programVariables) := by
   sorry
 
 

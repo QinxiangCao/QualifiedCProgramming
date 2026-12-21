@@ -1,7 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.stdlib.glibc Require Import strlen_word_goal.
 From SimpleC.EE.stdlib.glibc Require Import strlen_word_proof_auto.
-Import naive_C_Rules.
+Import Snaive_C_Rules64.
 Require Import SimpleC.EE.stdlib.glibc.strlen_word_lib.
 Import StrlenLittleEndian strlen_word_lib.
 Local Open Scope sac.
@@ -112,12 +112,16 @@ Lemma proof_of_sl_first_zero_entail_wit_4_split_goal_1 : sl_first_zero_entail_wi
 Proof.
   LLM_pre_process ltac:(lia).
   destruct (Z.eq_dec j i) as [->|Hne].
-  - subst v. unfold sl_byte. rewrite Z.rem_mod_nonneg in PreH1 by lia. exact PreH1.
+  - unfold sl_byte. rewrite <- PreH11.
+    rewrite Z.rem_mod_nonneg in PreH1 by lia. exact PreH1.
   - apply PreH12. lia.
 Qed.
 
 Lemma proof_of_sl_first_zero_entail_wit_4_split_goal_2 : sl_first_zero_entail_wit_4_split_goal_2.
-Proof. LLM_pre_process ltac:(lia). rewrite Z.quot_div_nonneg by lia. subst v. apply sl_suffix_step. lia. Qed.
+Proof.
+  LLM_pre_process ltac:(lia).
+  rewrite Z.quot_div_nonneg by lia. subst v. apply sl_suffix_step. lia.
+Qed.
 
 Lemma proof_of_sl_first_zero_entail_wit_4_split_goal_3 : sl_first_zero_entail_wit_4_split_goal_3.
 Proof.
@@ -267,7 +271,7 @@ Proof.
   unfold ObjectString.store_string_exact.
   Exists (Zlength m + 1) m.
   split_pure_spatial.
-  - cancel. Intros_r retval. apply derivable1_wand_sepcon_adjoint.
+  - cancel. Intros_r retval. apply_sepcon_adjoint.
     Intros_p Hr. split_pure_spatial; [cancel | dump_pre_spatial; assumption].
   - split_pures; dump_pre_spatial; assumption.
 Qed.

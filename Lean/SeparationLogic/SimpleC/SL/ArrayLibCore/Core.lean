@@ -24,7 +24,7 @@ def canonical (Arch : CArchSig) (Endian : CEndianSig)
     (SLibSig : StoreAux.StoreLibSig Arch Endian CRules DePredSig) :
     ArrayLibCoreSig Arch Endian CRules DePredSig SLibSig := {}
 
-structure ELEMENT_STORE
+structure ELEMENT_CELL
     (Arch : CArchSig)
     (Endian : CEndianSig)
     (CRules : SeparationLogicSig)
@@ -32,22 +32,14 @@ structure ELEMENT_STORE
     (_SLibSig : StoreAux.StoreLibSig Arch Endian CRules DePredSig) : Type 1 where
   A : Type
   sizeA : Int
-  storeA : addr -> Int -> A -> CRules.expr
-  undefstoreA : addr -> Int -> CRules.expr
-  store_to_undefstore : forall x lo a,
-    CRules.derivable1 (storeA x lo a) (undefstoreA x lo)
-  storeA_shift : forall x n lo a,
-    CRules.logic_equiv
-      (storeA (x + n * sizeA) lo a)
-      (storeA x (lo + n) a)
-  undefstoreA_shift : forall x n lo,
-    CRules.logic_equiv
-      (undefstoreA (x + n * sizeA) lo)
-      (undefstoreA x (lo + n))
-  store_to_align : forall x lo a,
-    CRules.derivable1 (storeA x lo a) (store_align_n Arch CRules sizeA)
-  undefstore_to_align : forall x lo,
-    CRules.derivable1 (undefstoreA x lo) (store_align_n Arch CRules sizeA)
+  cell : addr -> A -> CRules.expr
+  undef_cell : addr -> CRules.expr
+  cell_to_undef : forall p a,
+    CRules.derivable1 (cell p a) (undef_cell p)
+  cell_to_align : forall p a,
+    CRules.derivable1 (cell p a) (store_align_n Arch CRules sizeA)
+  undef_cell_to_align : forall p,
+    CRules.derivable1 (undef_cell p) (store_align_n Arch CRules sizeA)
 
 end ArrayLibCoreSig
 

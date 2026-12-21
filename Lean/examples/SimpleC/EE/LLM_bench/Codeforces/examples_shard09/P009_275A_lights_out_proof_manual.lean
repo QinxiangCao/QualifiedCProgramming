@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -23,22 +25,8 @@ private theorem offset_bounds (d : Int) (hd : 0≤d ∧ d<5) :
     (-1≤Znth d lights_di 0 ∧ Znth d lights_di 0≤1) ∧ (-1≤Znth d lights_dj 0 ∧ Znth d lights_dj 0≤1) := by
   rcases (show d=0 ∨ d=1 ∨ d=2 ∨ d=3 ∨ d=4 by omega) with rfl|rfl|rfl|rfl|rfl <;> decide
 
-private theorem undef_rows (x lo hi width : Int) (count : Nat) :
-    naive_C_Rules.derivable1
-      (naive_C_Rules.store_undef_array_rec (Array2Lib.undef_row_store naive_C_Rules.IntArray2.elementStore width) x lo hi count)
-      (naive_C_Rules.store_array_rec (Array2Lib.mixed_row_store naive_C_Rules.IntArray2.elementStore width) x lo hi
-        (List.replicate count (List.replicate width.toNat (none : Option Int)))) := by
-  induction count generalizing lo with
-  | zero =>
-    intro state hh
-    exact ⟨hh.1,rfl,hh.2⟩
-  | succ count ih =>
-    exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
-      (naive_C_Rules.IntArray.undef_full_to_mixed_full
-        (Array2Lib.row_addr naive_C_Rules.IntArray2.elementStore x width lo) width)
-      (ih (lo+1))
-
 private noncomputable def canonical_solver_safety_wit_20 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -90,6 +78,7 @@ theorem proof_of_solver_safety_wit_20 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact hp
 
 private noncomputable def canonical_solver_safety_wit_21 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -139,6 +128,7 @@ theorem proof_of_solver_safety_wit_21 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact hp
 
 private noncomputable def canonical_solver_safety_wit_26 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -191,6 +181,7 @@ theorem proof_of_solver_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact hp
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) ,
 forall (__default : (List Int)),
@@ -230,6 +221,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨fun r c h=>H3 r h.1.1 c ⟨h.1.2,h.2⟩,rfl,rfl,hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -268,6 +260,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   simpa only [Int.add_zero] using hh
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) ,
 forall (__default : (List Int)),
@@ -312,6 +305,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨Or.inl ⟨rfl,rfl⟩,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -362,6 +356,7 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hs,hb.2,hb.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -407,6 +402,7 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨toggle_skip g i j d tog (by omega) H16 hz,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -452,6 +448,7 @@ theorem proof_of_solver_entail_wit_4_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨toggle_skip g i j d tog (by omega) H14 hz,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -497,6 +494,7 @@ theorem proof_of_solver_entail_wit_4_4 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨toggle_skip g i j d tog (by omega) H15 hz,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -542,6 +540,7 @@ theorem proof_of_solver_entail_wit_4_5 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨toggle_skip g i j d tog (by omega) H17 hz,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) ,
 forall (__default : (List Int)),
@@ -580,6 +579,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact hh
 
 private noncomputable def canonical_solver_entail_wit_6_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -630,6 +630,7 @@ theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.example
   simpa only [Int.add_assoc] using hh
 
 private noncomputable def canonical_solver_entail_wit_6_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) (j : Int) (d : Int) (tog : Int) ,
 forall (__default : (List Int)),
@@ -680,6 +681,7 @@ theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.example
   simpa only [Int.add_assoc] using hh
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : (List (List Int))) (press : Int) (out : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -734,6 +736,6 @@ theorem proof_of_solver_which_implies_wit_1 : SimpleC.EE.LLM_bench.Codeforces.ex
   right
   intro g out state hh
   rw [staged_initial]
-  exact undef_rows out 0 3 3 3 state hh
+  exact naive_C_Rules.IntArray2.undef_full_to_mixed_full out 3 3 state hh
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_proof_manual

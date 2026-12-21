@@ -28,6 +28,7 @@ Lemma ptr_array_strategy1_correctness : ptr_array_strategy1.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply (PtrArray.full_split_to_missing_i p i n l 0).
   2: lia.
   cancel (PtrArray.missing_i p i 0 n l).
@@ -74,6 +75,7 @@ Lemma ptr_array_strategy7_correctness : ptr_array_strategy7.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply_l_atomic (PtrArray.seg_split_to_missing_i p x i y l 0).
   1: dump_pre_spatial; lia.
   cancel (PtrArray.missing_i p i x y l).
@@ -143,6 +145,7 @@ Lemma ptr_array_strategy2_correctness : ptr_array_strategy2.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply_l_atomic (PtrArray.missing_i_merge_to_full p i n (Znth i l 0) l).
   1: dump_pre_spatial; lia.
   rewrite replace_Znth_Znth by lia.
@@ -153,6 +156,7 @@ Lemma ptr_array_strategy11_correctness : ptr_array_strategy11.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply_l_atomic (PtrArray.missing_i_merge_to_seg p x i y (Znth (i - x) l 0) l).
   - dump_pre_spatial. lia.
   - rewrite replace_Znth_Znth by lia. cancel.
@@ -162,6 +166,7 @@ Lemma ptr_array_strategy31_correctness : ptr_array_strategy31.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply_l_atomic (PtrArray.missing_i_merge_to_full p i n (Znth i l 0) l).
   1: dump_pre_spatial; lia.
   rewrite replace_Znth_Znth by lia.
@@ -172,6 +177,7 @@ Lemma ptr_array_strategy3_correctness : ptr_array_strategy3.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply_l_atomic (PtrArray.missing_i_merge_to_full p i n v l).
   1: dump_pre_spatial; lia.
   cancel.
@@ -181,6 +187,7 @@ Lemma ptr_array_strategy12_correctness : ptr_array_strategy12.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply_l_atomic (PtrArray.missing_i_merge_to_seg p x i y v l).
   1: dump_pre_spatial; lia.
   - cancel.
@@ -190,6 +197,7 @@ Lemma ptr_array_strategy14_correctness : ptr_array_strategy14.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   subst i.
   sep_apply_l_atomic (PtrArray.seg_single p n v).
   sep_apply_l_atomic (PtrArray.seg_to_full p n (n + 1) (v :: nil)).
@@ -208,6 +216,7 @@ Lemma ptr_array_strategy15_correctness : ptr_array_strategy15.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   subst i.
   sep_apply_l_atomic (PtrArray.seg_single p y v).
   prop_apply (PtrArray.seg_valid p x y l).
@@ -221,8 +230,9 @@ Lemma ptr_array_strategy16_correctness : ptr_array_strategy16.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply_l_atomic (PtrArray.seg_single p (i - 1) v).
-  sep_apply_l_atomic (PtrArray.full_to_seg (p + i * sizeof(PTR)) n l).
+  sep_apply_l_atomic (PtrArray.full_to_seg (p + i * ptr_size_Z) n l).
   rewrite <- PtrArray.seg_shift.
   replace (i + 0) with i by lia.
   replace (i - 1 + 1) with i by lia.

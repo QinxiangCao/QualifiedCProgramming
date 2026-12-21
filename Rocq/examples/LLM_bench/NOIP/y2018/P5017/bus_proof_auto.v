@@ -1,0 +1,755 @@
+From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2018.P5017 Require Import bus_c_program.
+From SimpleC.EE.LLM_bench.NOIP.y2018.P5017 Require Import bus_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.NOIP.y2018.P5017 Require Import bus_c_program_spec.
+Import bus_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.LLM_bench.NOIP.y2018.P5017.bus_lib.
+Local Open Scope sac_scope.
+
+Lemma proof_of_swap_partial_solve_wit_1 : swap_partial_solve_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_swap_partial_solve_wit_2 : swap_partial_solve_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_swap_partial_solve_wit_3 : swap_partial_solve_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_swap_partial_solve_wit_4 : swap_partial_solve_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_1 : partition_safety_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_2 : partition_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_3 : partition_safety_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_4 : partition_safety_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_5 : partition_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_6 : partition_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_7 : partition_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_8 : partition_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_9 : partition_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_10 : partition_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_11 : partition_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_partition_safety_wit_12 : partition_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_partition_entail_wit_2_2 : partition_entail_wit_2_2.
+Proof. Admitted.
+
+Lemma proof_of_partition_partial_solve_wit_1 : partition_partial_solve_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_partition_partial_solve_wit_2 : partition_partial_solve_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_partition_partial_solve_wit_3 : partition_partial_solve_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_partition_partial_solve_wit_4 : partition_partial_solve_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_safety_wit_1 : quicksort_range_safety_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_safety_wit_2 : quicksort_range_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_safety_wit_3 : quicksort_range_safety_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_safety_wit_4 : quicksort_range_safety_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_safety_wit_5 : quicksort_range_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_safety_wit_6 : quicksort_range_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_safety_wit_7 : quicksort_range_safety_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_partial_solve_wit_1 : quicksort_range_partial_solve_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_partial_solve_wit_2 : quicksort_range_partial_solve_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_partial_solve_wit_3 : quicksort_range_partial_solve_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_range_partial_solve_wit_4 : quicksort_range_partial_solve_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_safety_wit_1 : quicksort_safety_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_safety_wit_2 : quicksort_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_safety_wit_3 : quicksort_safety_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_quicksort_partial_solve_wit_1 : quicksort_partial_solve_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_line_value_safety_wit_1 : line_value_safety_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_line_value_safety_wit_2 : line_value_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_line_value_return_wit_1 : line_value_return_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_obsolete_safety_wit_1 : obsolete_safety_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_obsolete_safety_wit_2 : obsolete_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_obsolete_safety_wit_3 : obsolete_safety_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_obsolete_safety_wit_4 : obsolete_safety_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_obsolete_safety_wit_5 : obsolete_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_obsolete_safety_wit_6 : obsolete_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_obsolete_return_wit_1 : obsolete_return_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_obsolete_return_wit_2 : obsolete_return_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_1 : minimum_waiting_with_workspace_safety_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_2 : minimum_waiting_with_workspace_safety_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_3 : minimum_waiting_with_workspace_safety_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_4 : minimum_waiting_with_workspace_safety_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_5 : minimum_waiting_with_workspace_safety_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_6 : minimum_waiting_with_workspace_safety_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_8 : minimum_waiting_with_workspace_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_10 : minimum_waiting_with_workspace_safety_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_11 : minimum_waiting_with_workspace_safety_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_12 : minimum_waiting_with_workspace_safety_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_13 : minimum_waiting_with_workspace_safety_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_14 : minimum_waiting_with_workspace_safety_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_15 : minimum_waiting_with_workspace_safety_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_16 : minimum_waiting_with_workspace_safety_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_17 : minimum_waiting_with_workspace_safety_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_18 : minimum_waiting_with_workspace_safety_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_19 : minimum_waiting_with_workspace_safety_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_20 : minimum_waiting_with_workspace_safety_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_21 : minimum_waiting_with_workspace_safety_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_22 : minimum_waiting_with_workspace_safety_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_23 : minimum_waiting_with_workspace_safety_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_24 : minimum_waiting_with_workspace_safety_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_25 : minimum_waiting_with_workspace_safety_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_26 : minimum_waiting_with_workspace_safety_wit_26.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_27 : minimum_waiting_with_workspace_safety_wit_27.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_28 : minimum_waiting_with_workspace_safety_wit_28.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_29 : minimum_waiting_with_workspace_safety_wit_29.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_30 : minimum_waiting_with_workspace_safety_wit_30.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_31 : minimum_waiting_with_workspace_safety_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_32 : minimum_waiting_with_workspace_safety_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_33 : minimum_waiting_with_workspace_safety_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_34 : minimum_waiting_with_workspace_safety_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_35 : minimum_waiting_with_workspace_safety_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_36 : minimum_waiting_with_workspace_safety_wit_36.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_37 : minimum_waiting_with_workspace_safety_wit_37.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_38 : minimum_waiting_with_workspace_safety_wit_38.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_39 : minimum_waiting_with_workspace_safety_wit_39.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_40 : minimum_waiting_with_workspace_safety_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_41 : minimum_waiting_with_workspace_safety_wit_41.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_42 : minimum_waiting_with_workspace_safety_wit_42.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_43 : minimum_waiting_with_workspace_safety_wit_43.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_45 : minimum_waiting_with_workspace_safety_wit_45.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_46 : minimum_waiting_with_workspace_safety_wit_46.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_47 : minimum_waiting_with_workspace_safety_wit_47.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_48 : minimum_waiting_with_workspace_safety_wit_48.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_49 : minimum_waiting_with_workspace_safety_wit_49.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_50 : minimum_waiting_with_workspace_safety_wit_50.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_51 : minimum_waiting_with_workspace_safety_wit_51.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_52 : minimum_waiting_with_workspace_safety_wit_52.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_53 : minimum_waiting_with_workspace_safety_wit_53.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_54 : minimum_waiting_with_workspace_safety_wit_54.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_55 : minimum_waiting_with_workspace_safety_wit_55.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_56 : minimum_waiting_with_workspace_safety_wit_56.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_57 : minimum_waiting_with_workspace_safety_wit_57.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_58 : minimum_waiting_with_workspace_safety_wit_58.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_59 : minimum_waiting_with_workspace_safety_wit_59.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_60 : minimum_waiting_with_workspace_safety_wit_60.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_61 : minimum_waiting_with_workspace_safety_wit_61.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_62 : minimum_waiting_with_workspace_safety_wit_62.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_63 : minimum_waiting_with_workspace_safety_wit_63.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_64 : minimum_waiting_with_workspace_safety_wit_64.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_65 : minimum_waiting_with_workspace_safety_wit_65.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_66 : minimum_waiting_with_workspace_safety_wit_66.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_67 : minimum_waiting_with_workspace_safety_wit_67.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_68 : minimum_waiting_with_workspace_safety_wit_68.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_69 : minimum_waiting_with_workspace_safety_wit_69.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_70 : minimum_waiting_with_workspace_safety_wit_70.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_71 : minimum_waiting_with_workspace_safety_wit_71.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_72 : minimum_waiting_with_workspace_safety_wit_72.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_73 : minimum_waiting_with_workspace_safety_wit_73.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_74 : minimum_waiting_with_workspace_safety_wit_74.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_75 : minimum_waiting_with_workspace_safety_wit_75.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_76 : minimum_waiting_with_workspace_safety_wit_76.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_77 : minimum_waiting_with_workspace_safety_wit_77.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_78 : minimum_waiting_with_workspace_safety_wit_78.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_79 : minimum_waiting_with_workspace_safety_wit_79.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_80 : minimum_waiting_with_workspace_safety_wit_80.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_81 : minimum_waiting_with_workspace_safety_wit_81.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_82 : minimum_waiting_with_workspace_safety_wit_82.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_83 : minimum_waiting_with_workspace_safety_wit_83.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_84 : minimum_waiting_with_workspace_safety_wit_84.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_85 : minimum_waiting_with_workspace_safety_wit_85.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_86 : minimum_waiting_with_workspace_safety_wit_86.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_87 : minimum_waiting_with_workspace_safety_wit_87.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_88 : minimum_waiting_with_workspace_safety_wit_88.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_89 : minimum_waiting_with_workspace_safety_wit_89.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_90 : minimum_waiting_with_workspace_safety_wit_90.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_91 : minimum_waiting_with_workspace_safety_wit_91.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_94 : minimum_waiting_with_workspace_safety_wit_94.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_97 : minimum_waiting_with_workspace_safety_wit_97.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_100 : minimum_waiting_with_workspace_safety_wit_100.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_103 : minimum_waiting_with_workspace_safety_wit_103.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_104 : minimum_waiting_with_workspace_safety_wit_104.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_105 : minimum_waiting_with_workspace_safety_wit_105.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_106 : minimum_waiting_with_workspace_safety_wit_106.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_107 : minimum_waiting_with_workspace_safety_wit_107.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_108 : minimum_waiting_with_workspace_safety_wit_108.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_109 : minimum_waiting_with_workspace_safety_wit_109.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_110 : minimum_waiting_with_workspace_safety_wit_110.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_111 : minimum_waiting_with_workspace_safety_wit_111.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_112 : minimum_waiting_with_workspace_safety_wit_112.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_113 : minimum_waiting_with_workspace_safety_wit_113.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_114 : minimum_waiting_with_workspace_safety_wit_114.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_115 : minimum_waiting_with_workspace_safety_wit_115.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_116 : minimum_waiting_with_workspace_safety_wit_116.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_117 : minimum_waiting_with_workspace_safety_wit_117.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_118 : minimum_waiting_with_workspace_safety_wit_118.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_119 : minimum_waiting_with_workspace_safety_wit_119.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_120 : minimum_waiting_with_workspace_safety_wit_120.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_121 : minimum_waiting_with_workspace_safety_wit_121.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_122 : minimum_waiting_with_workspace_safety_wit_122.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_123 : minimum_waiting_with_workspace_safety_wit_123.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_124 : minimum_waiting_with_workspace_safety_wit_124.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_125 : minimum_waiting_with_workspace_safety_wit_125.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_126 : minimum_waiting_with_workspace_safety_wit_126.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_safety_wit_127 : minimum_waiting_with_workspace_safety_wit_127.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_entail_wit_11_1 : minimum_waiting_with_workspace_entail_wit_11_1.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_entail_wit_11_2 : minimum_waiting_with_workspace_entail_wit_11_2.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_entail_wit_11_3 : minimum_waiting_with_workspace_entail_wit_11_3.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_entail_wit_12_1 : minimum_waiting_with_workspace_entail_wit_12_1.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_entail_wit_12_2 : minimum_waiting_with_workspace_entail_wit_12_2.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_1 : minimum_waiting_with_workspace_partial_solve_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_2 : minimum_waiting_with_workspace_partial_solve_wit_2.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_3 : minimum_waiting_with_workspace_partial_solve_wit_3.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_4 : minimum_waiting_with_workspace_partial_solve_wit_4.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_5 : minimum_waiting_with_workspace_partial_solve_wit_5.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_6 : minimum_waiting_with_workspace_partial_solve_wit_6.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_7 : minimum_waiting_with_workspace_partial_solve_wit_7.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_8 : minimum_waiting_with_workspace_partial_solve_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_9 : minimum_waiting_with_workspace_partial_solve_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_10 : minimum_waiting_with_workspace_partial_solve_wit_10.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_11 : minimum_waiting_with_workspace_partial_solve_wit_11.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_12 : minimum_waiting_with_workspace_partial_solve_wit_12.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_13 : minimum_waiting_with_workspace_partial_solve_wit_13.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_14 : minimum_waiting_with_workspace_partial_solve_wit_14.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_15 : minimum_waiting_with_workspace_partial_solve_wit_15.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_16 : minimum_waiting_with_workspace_partial_solve_wit_16.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_17 : minimum_waiting_with_workspace_partial_solve_wit_17.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_18 : minimum_waiting_with_workspace_partial_solve_wit_18.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_19 : minimum_waiting_with_workspace_partial_solve_wit_19.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_20 : minimum_waiting_with_workspace_partial_solve_wit_20.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_21 : minimum_waiting_with_workspace_partial_solve_wit_21.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_22 : minimum_waiting_with_workspace_partial_solve_wit_22.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_23 : minimum_waiting_with_workspace_partial_solve_wit_23.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_24 : minimum_waiting_with_workspace_partial_solve_wit_24.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_25 : minimum_waiting_with_workspace_partial_solve_wit_25.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_26 : minimum_waiting_with_workspace_partial_solve_wit_26.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_27 : minimum_waiting_with_workspace_partial_solve_wit_27.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_28 : minimum_waiting_with_workspace_partial_solve_wit_28.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_29 : minimum_waiting_with_workspace_partial_solve_wit_29.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_30 : minimum_waiting_with_workspace_partial_solve_wit_30.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_31 : minimum_waiting_with_workspace_partial_solve_wit_31.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_32 : minimum_waiting_with_workspace_partial_solve_wit_32.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_33 : minimum_waiting_with_workspace_partial_solve_wit_33.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_34 : minimum_waiting_with_workspace_partial_solve_wit_34.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_35 : minimum_waiting_with_workspace_partial_solve_wit_35.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_36 : minimum_waiting_with_workspace_partial_solve_wit_36.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_37 : minimum_waiting_with_workspace_partial_solve_wit_37.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_38 : minimum_waiting_with_workspace_partial_solve_wit_38.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_39 : minimum_waiting_with_workspace_partial_solve_wit_39.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_40 : minimum_waiting_with_workspace_partial_solve_wit_40.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_41 : minimum_waiting_with_workspace_partial_solve_wit_41.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_42 : minimum_waiting_with_workspace_partial_solve_wit_42.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_43 : minimum_waiting_with_workspace_partial_solve_wit_43.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_44 : minimum_waiting_with_workspace_partial_solve_wit_44.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_45 : minimum_waiting_with_workspace_partial_solve_wit_45.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_46 : minimum_waiting_with_workspace_partial_solve_wit_46.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_47 : minimum_waiting_with_workspace_partial_solve_wit_47.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_48 : minimum_waiting_with_workspace_partial_solve_wit_48.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_49 : minimum_waiting_with_workspace_partial_solve_wit_49.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_50 : minimum_waiting_with_workspace_partial_solve_wit_50.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_51 : minimum_waiting_with_workspace_partial_solve_wit_51.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_52 : minimum_waiting_with_workspace_partial_solve_wit_52.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_53 : minimum_waiting_with_workspace_partial_solve_wit_53.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_54 : minimum_waiting_with_workspace_partial_solve_wit_54.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_55 : minimum_waiting_with_workspace_partial_solve_wit_55.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_56 : minimum_waiting_with_workspace_partial_solve_wit_56.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_57 : minimum_waiting_with_workspace_partial_solve_wit_57.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_58 : minimum_waiting_with_workspace_partial_solve_wit_58.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_59 : minimum_waiting_with_workspace_partial_solve_wit_59.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_60 : minimum_waiting_with_workspace_partial_solve_wit_60.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_61 : minimum_waiting_with_workspace_partial_solve_wit_61.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_62 : minimum_waiting_with_workspace_partial_solve_wit_62.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_63 : minimum_waiting_with_workspace_partial_solve_wit_63.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_64 : minimum_waiting_with_workspace_partial_solve_wit_64.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_65 : minimum_waiting_with_workspace_partial_solve_wit_65.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_66 : minimum_waiting_with_workspace_partial_solve_wit_66.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_67 : minimum_waiting_with_workspace_partial_solve_wit_67.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_68 : minimum_waiting_with_workspace_partial_solve_wit_68.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_69 : minimum_waiting_with_workspace_partial_solve_wit_69.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_70 : minimum_waiting_with_workspace_partial_solve_wit_70.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_71 : minimum_waiting_with_workspace_partial_solve_wit_71.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_72 : minimum_waiting_with_workspace_partial_solve_wit_72.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_73 : minimum_waiting_with_workspace_partial_solve_wit_73.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_74 : minimum_waiting_with_workspace_partial_solve_wit_74.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_75 : minimum_waiting_with_workspace_partial_solve_wit_75.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_76 : minimum_waiting_with_workspace_partial_solve_wit_76.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_77 : minimum_waiting_with_workspace_partial_solve_wit_77.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_78 : minimum_waiting_with_workspace_partial_solve_wit_78.
+Proof. Admitted.
+
+Lemma proof_of_minimum_waiting_with_workspace_partial_solve_wit_79 : minimum_waiting_with_workspace_partial_solve_wit_79.
+Proof. Admitted.
+

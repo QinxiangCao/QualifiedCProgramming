@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_h_program solver_qcp_h_program solver_qcp_internal_h_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Field PeanoNat Wf_nat FunctionalExtensionality.
 From Stdlib Require Reals.
@@ -12,6 +13,14 @@ Local Open Scope list.
 Local Open Scope sac.
 
 From SimpleC.EE.Applications_human.minisat Require Export solver_qcp_model_tactics.
+
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
 
 Lemma binary_scratch_initialized : forall c words,
   words <> [] -> binary_scratch_rep c words = MiniSatClause.rep c false words.
@@ -44,19 +53,16 @@ Lemma binary_scratch_open_for_write : forall c words,
    (clause_lits_addr c + sizeof(INT)) # Int |->_).
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct words as [|x xs].
-  all: unfold binary_scratch_rep, activity_state, clause_hdr_word,
-    MiniSatClause.rep, IntArray.undef_seg, IntArray.full,
-    store_undef_array_rec, store_array_rec;
-    simpl; rewrite ?Z.add_0_r.
-  - entailer!.
-  - assert (Hlen : Zlength (x :: xs) = 2) by
-      (destruct H; congruence).
-    rewrite Hlen; unfold clause_hdr_word; simpl; Intros.
-    sep_apply_l_atomic
-      (IntArray.seg_to_undef_seg (clause_lits_addr c) 0 2 (x :: xs)).
-    unfold IntArray.undef_seg, store_undef_array_rec;
-      simpl; rewrite ?Z.add_0_r; entailer!.
+  sep_apply (binary_scratch_forget c words H).
+  cbn [binary_scratch_rep]. Intros.
+  rewrite (IntArray.undef_seg_unfold _ 0 2) by lia.
+  rewrite (IntArray.undef_seg_unfold _ (0 + 1) 2) by lia.
+  rewrite IntArray.undef_seg_empty.
+  rewrite Z.mul_0_l, Z.add_0_r, Z.add_0_l, Z.mul_1_l.
+  split_pure_spatial.
+  - change (clause_hdr_word false 2) with 4.
+    unfold activity_state. elim_emp. cancel.
+  - split_pures; dump_pre_spatial; auto.
 Qed.
 
 Lemma solver_binary_open_for_write : forall M,
@@ -72,6 +78,9 @@ Proof.
   unfold solver_shape in Hshape. tauto.
 Qed.
 
+
+End WithCEnv.
+
 Module MiniSatTarget.
 
 Definition two31 : Z := 2147483648.
@@ -86,6 +95,16 @@ Definition uint64_sum_to_int (left right : Z) : Z :=
   signed_low32 (lo64 (left + right)).
 
 End MiniSatTarget.
+
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
+
+
 
 Lemma minisat_signed32_cast_eq_signed_low32 : forall x,
   signed_last_nbits x 32 = MiniSatTarget.signed_low32 x.
@@ -2729,3 +2748,5 @@ Qed.
     moves exactly one focused occurrence at a time; cancellation rolls back
     only work in the current outer propagation iteration. *)
 
+
+End WithCEnv.

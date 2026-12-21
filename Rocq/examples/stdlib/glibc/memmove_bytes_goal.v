@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.stdlib.glibc Require Import memmove_bytes_c_program.
+From SimpleC.EE.stdlib.glibc Require Import memmove_bytes_c_program_spec.
+Import memmove_bytes_c_program_spec.ProgramPredicates.
 Import Snaive_C_Rules64.
 Require Import SimpleC.EE.stdlib.glibc.memmove_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function mm_load_byte -----*)
 

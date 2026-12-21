@@ -5,6 +5,7 @@ From Stdlib Require Import Psatz Permutation.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.EE.QCP_demos_LLM Require Import eval_c_program.
 Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -162,34 +163,38 @@ Definition BinOpID(op: binop) : Z :=
   | T_or => 12 
   end.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {exprLayout : @eval_c_program.RecordLayoutexpr cenv_inst Arch32.pointer_model}.
+
 Fixpoint store_expr(p: addr)(e: expr) : Assertion :=
   match e with
   | EConst v =>
-      (&((p) # "expr" ->ₛ "t") # Int  |-> 0) ** 
-      (&((p) # "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value") # Int |-> v)
+      (&((p) # struct "expr" ->ₛ "t") # Int  |-> 0) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value") # Int |-> v)
   | EVar name =>
-      (&((p) # "expr" ->ₛ "t") # Int  |-> 1) ** 
-      (&((p) # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> name)
+      (&((p) # struct "expr" ->ₛ "t") # Int  |-> 1) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> name)
   | EBinop op e1 e2 =>
       EX p1 p2,
-      (&((p) # "expr" ->ₛ "t") # Int  |-> 2) ** 
-      (&((p) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op") # Int |-> BinOpID op) **
-      (&((p) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left") # Ptr |-> p1) **
-      (&((p) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right") # Ptr |-> p2) **
+      (&((p) # struct "expr" ->ₛ "t") # Int  |-> 2) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op") # Int |-> BinOpID op) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left") # Ptr |-> p1) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right") # Ptr |-> p2) **
       store_expr p1 e1 ** store_expr p2 e2
   | EUnop op e' =>
       EX p', 
-      (&((p) # "expr" ->ₛ "t") # Int  |-> 3) ** 
-      (&((p) # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op") # Int |-> UnOpID op) **
-      (&((p) # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg") # Ptr |-> p') **
+      (&((p) # struct "expr" ->ₛ "t") # Int  |-> 3) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op") # Int |-> UnOpID op) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg") # Ptr |-> p') **
       store_expr p' e'
   end.
 
 Lemma store_expr_binop_intro: forall p op e1 e2 p1 p2,
-  (&((p) # "expr" ->ₛ "t") # Int |-> 2) **
-  (&((p) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op") # Int |-> BinOpID op) **
-  (&((p) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left") # Ptr |-> p1) **
-  (&((p) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right") # Ptr |-> p2) **
+  (&((p) # struct "expr" ->ₛ "t") # Int |-> 2) **
+  (&((p) # struct "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op") # Int |-> BinOpID op) **
+  (&((p) # struct "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left") # Ptr |-> p1) **
+  (&((p) # struct "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right") # Ptr |-> p2) **
   store_expr p1 e1 ** store_expr p2 e2
   |-- store_expr p (EBinop op e1 e2).
 Proof.
@@ -203,22 +208,22 @@ Definition store_expr_aux(p: addr)(t: Z)(e: expr) : Assertion :=
   match e with
   | EConst v =>
       “ t = 0 ” &&
-      (&((p) # "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value") # Int |-> v)
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "CONST" .ₛ "value") # Int |-> v)
   | EVar name =>
       “ t = 1 ” &&
-      (&((p) # "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> name)
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> name)
   | EBinop op e1 e2 =>
       EX p1 p2,
       “ t = 2 ” &&
-      (&((p) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op") # Int |-> BinOpID op) **
-      (&((p) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left") # Ptr |-> p1) **
-      (&((p) # "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right") # Ptr |-> p2) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "op") # Int |-> BinOpID op) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "left") # Ptr |-> p1) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "BINOP" .ₛ "right") # Ptr |-> p2) **
       store_expr p1 e1 ** store_expr p2 e2
   | EUnop op e' =>
       EX p', 
       “ t = 3 ” &&
-      (&((p) # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op") # Int |-> UnOpID op) **
-      (&((p) # "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg") # Ptr |-> p') **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "op") # Int |-> UnOpID op) **
+      (&((p) # struct "expr" ->ₛ "d" .ₛ "UNOP" .ₛ "arg") # Ptr |-> p') **
       store_expr p' e'
   end.
 
@@ -230,4 +235,6 @@ Ltac get_bin_op_from_id op :=
 Ltac get_un_op_from_id op :=
   match goal with
   | H: ?id = UnOpID ?op |- _ => destruct op; try discriminate; try tauto
-  end.  
+  end.
+
+End WithCEnv.

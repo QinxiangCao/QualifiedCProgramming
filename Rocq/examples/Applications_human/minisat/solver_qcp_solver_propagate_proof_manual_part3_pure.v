@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -754,8 +755,6 @@ Qed.
 Lemma proof_of_solver_propagate_partial_solve_wit_412_scan_same_pure : solver_propagate_partial_solve_wit_412_scan_same_pure.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  change (sizeof (INT)) with 4 in *.
-  split_pures; dump_pre_spatial; lia.
 Qed.
 
 
@@ -846,9 +845,6 @@ Qed.
 Lemma proof_of_solver_propagate_partial_solve_wit_434_scan_same_pure : solver_propagate_partial_solve_wit_434_scan_same_pure.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hs : sizeof(INT) = 4) by reflexivity.
-  assert (Hk : k = stop) by (rewrite PreH36, PreH37 in *; rewrite Hs in *; lia).
-  split_pures; dump_pre_spatial; first [exact Hk | assumption | reflexivity | (rewrite Hs in *; lia)].
 Qed.
 
 

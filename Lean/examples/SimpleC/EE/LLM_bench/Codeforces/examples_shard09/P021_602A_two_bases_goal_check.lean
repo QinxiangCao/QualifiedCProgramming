@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_g
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_goal.VC_Correct (programVariables := programVariables) where
   proof_of_numeral_value_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_proof_auto.proof_of_numeral_value_safety_wit_1
   proof_of_numeral_value_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_proof_auto.proof_of_numeral_value_safety_wit_2
   proof_of_numeral_value_safety_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P021_602A_two_bases_proof_auto.proof_of_numeral_value_safety_wit_3

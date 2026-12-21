@@ -1,27 +1,35 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import pointf_array_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.convex_hull_float_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := pointf_array_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition pointf_array_strategy20 :=
   forall (i : Z) (p : Z) (a : PointF),
     TT &&
     emp **
-    ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) a))
+    ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) a))
     |--
     (
     TT &&
     emp **
-    ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) a))
+    ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) a))
     ) ** (
     ALL (vx : fp32) (vy : fp32),
       TT &&
       emp **
-      ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) (pointf_mk vx vy))) -*
+      ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) (pointf_mk vx vy))) -*
       TT &&
       emp **
-      ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x") vx)) **
-      ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y") vy))
+      ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x"))) vx)) **
+      ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y"))) vy))
       ).
 
 Definition pointf_array_strategy25 :=
@@ -30,7 +38,7 @@ Definition pointf_array_strategy25 :=
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
-    ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) (pointf_mk (pointf_get_x (Znth i l inhabitant)) (pointf_get_y (Znth i l inhabitant))))) **
+    ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) (pointf_mk (pointf_get_x (Znth i l inhabitant)) (pointf_get_y (Znth i l inhabitant))))) **
     ((PointFArray.missing_i p i 0 n l))
     |--
     (
@@ -50,7 +58,7 @@ Definition pointf_array_strategy26 :=
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
     emp **
-    ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) (pointf_mk (pointf_get_x (Znth (i - x) l inhabitant)) (pointf_get_y (Znth (i - x) l inhabitant))))) **
+    ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) (pointf_mk (pointf_get_x (Znth (i - x) l inhabitant)) (pointf_get_y (Znth (i - x) l inhabitant))))) **
     ((PointFArray.missing_i p i x y l))
     |--
     (
@@ -68,8 +76,8 @@ Definition pointf_array_strategy34 :=
   forall (vx : fp32) (vy : fp32) (p : Z),
     TT &&
     emp **
-    ((poly_store FET_float &( ((p)) # "PointF" ->ₛ "x") vx)) **
-    ((poly_store FET_float &( ((p)) # "PointF" ->ₛ "y") vy))
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "PointF")) "x"))) vx)) **
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "PointF")) "y"))) vy))
     |--
     (
     TT &&
@@ -86,8 +94,8 @@ Definition pointf_array_strategy35 :=
   forall (vy : fp32) (vx : fp32) (p : Z),
     TT &&
     emp **
-    ((poly_store FET_float &( ((p)) # "PointF" ->ₛ "y") vy)) **
-    ((poly_store FET_float &( ((p)) # "PointF" ->ₛ "x") vx))
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "PointF")) "y"))) vy)) **
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "PointF")) "x"))) vx))
     |--
     (
     TT &&
@@ -104,13 +112,13 @@ Definition pointf_array_strategy19 :=
   forall (vx : fp32) (vy : fp32) (p : Z) (i : Z),
     TT &&
     emp **
-    ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x") vx)) **
-    ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y") vy))
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x"))) vx)) **
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y"))) vy))
     |--
     (
     TT &&
     emp **
-    ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) (pointf_mk vx vy)))
+    ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) (pointf_mk vx vy)))
     ) ** (
     TT &&
     emp -*
@@ -137,7 +145,7 @@ Definition pointf_array_strategy1 :=
       emp -*
       TT &&
       emp **
-      ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) v))
+      ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) v))
       ).
 
 Definition pointf_array_strategy4 :=
@@ -214,7 +222,7 @@ Definition pointf_array_strategy7 :=
       emp -*
       TT &&
       emp **
-      ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) v))
+      ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) v))
       ).
 
 Definition pointf_array_strategy8 :=
@@ -295,8 +303,8 @@ Definition pointf_array_strategy13 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_float &( (((p + (0 * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x"))) **
-    ((poly_undef_store FET_float &( (((p + (0 * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y")))
+    ((poly_undef_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (0 * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x"))))) **
+    ((poly_undef_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (0 * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y")))))
     ).
 
 Definition pointf_array_strategy15 :=
@@ -315,8 +323,8 @@ Definition pointf_array_strategy15 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_float &( (((p + (x * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x"))) **
-    ((poly_undef_store FET_float &( (((p + (x * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y")))
+    ((poly_undef_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (x * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x"))))) **
+    ((poly_undef_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (x * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y")))))
     ).
 
 Definition pointf_array_strategy29 :=
@@ -362,7 +370,7 @@ Definition pointf_array_strategy2 :=
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
-    ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) (Znth i l inhabitant))) **
+    ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) (Znth i l inhabitant))) **
     ((PointFArray.missing_i p i 0 n l))
     |--
     (
@@ -382,7 +390,7 @@ Definition pointf_array_strategy11 :=
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
     emp **
-    ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) (Znth (i - x) l inhabitant))) **
+    ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) (Znth (i - x) l inhabitant))) **
     ((PointFArray.missing_i p i x y l))
     |--
     (
@@ -402,7 +410,7 @@ Definition pointf_array_strategy17 :=
     (“ (y = (x + 1)) ”) &&
     (“ (x < z) ”) &&
     emp **
-    ((store_pointf (p + (x * (sizeof_front_end_type (FET_alias ("PointF"))))) a)) **
+    ((store_pointf (p + (x * (sizeof_front_end_type (FET_struct ("PointF"))))) a)) **
     ((PointFArray.undef_seg p y z))
     |--
     (
@@ -422,7 +430,7 @@ Definition pointf_array_strategy18 :=
     (“ (x <= y) ”) &&
     emp **
     ((PointFArray.seg p x y l)) **
-    ((store_pointf (p + (y * (sizeof_front_end_type (FET_alias ("PointF"))))) a))
+    ((store_pointf (p + (y * (sizeof_front_end_type (FET_struct ("PointF"))))) a))
     |--
     (
     TT &&
@@ -445,14 +453,14 @@ Definition pointf_array_strategy14 :=
     (
     TT &&
     emp **
-    ((poly_undef_store FET_float &( (((p + (0 * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y"))) **
+    ((poly_undef_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (0 * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y"))))) **
     ((PointFArray.undef_seg p 1 n))
     ) ** (
     TT &&
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_float &( (((p + (0 * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x")))
+    ((poly_undef_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (0 * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x")))))
     ).
 
 Definition pointf_array_strategy16 :=
@@ -465,14 +473,14 @@ Definition pointf_array_strategy16 :=
     (
     TT &&
     emp **
-    ((poly_undef_store FET_float &( (((p + (x * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y"))) **
+    ((poly_undef_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (x * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y"))))) **
     ((PointFArray.undef_seg p (x + 1) y))
     ) ** (
     TT &&
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_float &( (((p + (x * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x")))
+    ((poly_undef_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (x * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x")))))
     ).
 
 Definition pointf_array_strategy30 :=
@@ -484,7 +492,7 @@ Definition pointf_array_strategy30 :=
     (
     TT &&
     emp **
-    ((poly_store FET_float &( ((p)) # "PointF" ->ₛ "y") (pointf_get_y a)))
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "PointF")) "y"))) (pointf_get_y a)))
     ) ** (
     ALL (vx : fp32),
       TT &&
@@ -492,7 +500,7 @@ Definition pointf_array_strategy30 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_float &( ((p)) # "PointF" ->ₛ "x") vx))
+      ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "PointF")) "x"))) vx))
       ).
 
 Definition pointf_array_strategy31 :=
@@ -504,7 +512,7 @@ Definition pointf_array_strategy31 :=
     (
     TT &&
     emp **
-    ((poly_store FET_float &( ((p)) # "PointF" ->ₛ "x") (pointf_get_x a)))
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "PointF")) "x"))) (pointf_get_x a)))
     ) ** (
     ALL (vy : fp32),
       TT &&
@@ -512,7 +520,7 @@ Definition pointf_array_strategy31 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_float &( ((p)) # "PointF" ->ₛ "y") vy))
+      ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "PointF")) "y"))) vy))
       ).
 
 Definition pointf_array_strategy21 :=
@@ -526,7 +534,7 @@ Definition pointf_array_strategy21 :=
     (
     TT &&
     emp **
-    ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y") (pointf_get_y (Znth i l inhabitant)))) **
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y"))) (pointf_get_y (Znth i l inhabitant)))) **
     ((PointFArray.missing_i p i 0 n l))
     ) ** (
     ALL (vx : fp32),
@@ -535,7 +543,7 @@ Definition pointf_array_strategy21 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x") vx))
+      ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x"))) vx))
       ).
 
 Definition pointf_array_strategy22 :=
@@ -549,7 +557,7 @@ Definition pointf_array_strategy22 :=
     (
     TT &&
     emp **
-    ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x") (pointf_get_x (Znth i l inhabitant)))) **
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x"))) (pointf_get_x (Znth i l inhabitant)))) **
     ((PointFArray.missing_i p i 0 n l))
     ) ** (
     ALL (vy : fp32),
@@ -558,7 +566,7 @@ Definition pointf_array_strategy22 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y") vy))
+      ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y"))) vy))
       ).
 
 Definition pointf_array_strategy23 :=
@@ -572,7 +580,7 @@ Definition pointf_array_strategy23 :=
     (
     TT &&
     emp **
-    ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y") (pointf_get_y (Znth (i - x) l inhabitant)))) **
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y"))) (pointf_get_y (Znth (i - x) l inhabitant)))) **
     ((PointFArray.missing_i p i x y l))
     ) ** (
     ALL (vx : fp32),
@@ -581,7 +589,7 @@ Definition pointf_array_strategy23 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x") vx))
+      ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x"))) vx))
       ).
 
 Definition pointf_array_strategy24 :=
@@ -595,7 +603,7 @@ Definition pointf_array_strategy24 :=
     (
     TT &&
     emp **
-    ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "x") (pointf_get_x (Znth (i - x) l inhabitant)))) **
+    ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "x"))) (pointf_get_x (Znth (i - x) l inhabitant)))) **
     ((PointFArray.missing_i p i x y l))
     ) ** (
     ALL (vy : fp32),
@@ -604,7 +612,7 @@ Definition pointf_array_strategy24 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_float &( (((p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))))) # "PointF" ->ₛ "y") vy))
+      ((poly_store FET_float (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((p + (i * (sizeof_front_end_type (FET_struct ("PointF")))))) (FET_struct "PointF")) "y"))) vy))
       ).
 
 Definition pointf_array_strategy3 :=
@@ -613,7 +621,7 @@ Definition pointf_array_strategy3 :=
     (“ (0 <= i) ”) &&
     (“ (i < n) ”) &&
     emp **
-    ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) v)) **
+    ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) v)) **
     ((PointFArray.missing_i p i 0 n l))
     |--
     (
@@ -633,7 +641,7 @@ Definition pointf_array_strategy12 :=
     (“ (x <= i) ”) &&
     (“ (i < y) ”) &&
     emp **
-    ((store_pointf (p + (i * (sizeof_front_end_type (FET_alias ("PointF"))))) v)) **
+    ((store_pointf (p + (i * (sizeof_front_end_type (FET_struct ("PointF"))))) v)) **
     ((PointFArray.missing_i p i x y l))
     |--
     (

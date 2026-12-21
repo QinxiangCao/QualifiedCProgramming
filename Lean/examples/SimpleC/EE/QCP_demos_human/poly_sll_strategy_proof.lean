@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_human.poly_sll_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.EE.QCP_demos_LLM
 open SimpleC.SL.CNotation
@@ -36,6 +38,7 @@ theorem poly_sll_strategy2_correctness : SimpleC.EE.QCP_demos_human.poly_sll_str
   all_goals (try first | exact fun _ h => h | exact fun _ h => ⟨by assumption, h⟩ | assumption | omega)
 
 theorem poly_sll_strategy4_correctness : SimpleC.EE.QCP_demos_human.poly_sll_strategy_goal.poly_sll_strategy4 := by
+  letI : CEnv := poly_sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.poly_sll_strategy_goal.poly_sll_strategy4
   pre_process_default
   pureIntros
@@ -61,6 +64,7 @@ theorem poly_sll_strategy16_correctness : SimpleC.EE.QCP_demos_human.poly_sll_st
   all_goals (try first | exact fun _ h => h | exact fun _ h => ⟨by assumption, h⟩ | assumption | omega)
 
 theorem poly_sll_strategy17_correctness : SimpleC.EE.QCP_demos_human.poly_sll_strategy_goal.poly_sll_strategy17 := by
+  letI : CEnv := poly_sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.poly_sll_strategy_goal.poly_sll_strategy17
   pre_process_default
   pureIntros
@@ -118,6 +122,7 @@ theorem poly_sll_strategy11_correctness : SimpleC.EE.QCP_demos_human.poly_sll_st
   all_goals (try exact Or.elim (by assumption : _ ≠ 0 ∨ 0 ≠ _) id Ne.symm)
 
 theorem poly_sll_strategy12_correctness : SimpleC.EE.QCP_demos_human.poly_sll_strategy_goal.poly_sll_strategy12 := by
+  letI : CEnv := poly_sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.poly_sll_strategy_goal.poly_sll_strategy12
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
@@ -129,6 +134,7 @@ theorem poly_sll_strategy12_correctness : SimpleC.EE.QCP_demos_human.poly_sll_st
   exact fun _ h => h
 
 theorem poly_sll_strategy8_correctness : SimpleC.EE.QCP_demos_human.poly_sll_strategy_goal.poly_sll_strategy8 := by
+  letI : CEnv := poly_sll_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold SimpleC.EE.QCP_demos_human.poly_sll_strategy_goal.poly_sll_strategy8
   pre_process_default
   pureIntros

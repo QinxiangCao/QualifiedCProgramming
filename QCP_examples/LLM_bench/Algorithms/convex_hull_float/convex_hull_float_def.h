@@ -5,12 +5,12 @@ struct PointF {
   float y;
 };
 
-/*@ Extern Coq Record PointF {
+/*@ Extern Record PointF {
       pointf_x : fp32;
       pointf_y : fp32;
     } */
 
-/*@ Extern Coq (pointf_mk : fp32 -> fp32 -> PointF)
+/*@ Extern (pointf_mk : fp32 -> fp32 -> PointF)
                (fp32_of_bits : Z -> fp32)
                (bits_of_fp32 : fp32 -> Z)
                (pointf_get_x : PointF -> fp32)

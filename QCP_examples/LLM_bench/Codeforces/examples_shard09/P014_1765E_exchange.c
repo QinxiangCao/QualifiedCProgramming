@@ -14,7 +14,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P014_1765E_exchange_lib
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P014_1765E_exchange_lib */

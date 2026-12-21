@@ -4,13 +4,15 @@ begin
 
 named_theorems majority_element_goal_vc_proofs "Primary VC proofs"
 
-locale majority_element_goal_Operations = QCP32BE_Operations 
+locale majority_element_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation majorityElement_safety_wit_1 :: "bool" where
   "majorityElement_safety_wit_1 \<equiv>
@@ -19,9 +21,9 @@ abbreviation majorityElement_safety_wit_1 :: "bool" where
       (1 <= numsSize) \<longrightarrow>
       (numsSize <= 50000) \<longrightarrow>
       ((Zlength l) = numsSize) \<longrightarrow>
-      ((  (&(''vote'') # INT |->_)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
+      ((  ((cenv_variable_address qcp_selected_env ''vote'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
   ** (IntArray.full nums numsSize l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -32,10 +34,10 @@ abbreviation majorityElement_safety_wit_2 :: "bool" where
       (1 <= numsSize) \<longrightarrow>
       (numsSize <= 50000) \<longrightarrow>
       ((Zlength l) = numsSize) \<longrightarrow>
-      ((  (&(''candidate'') # INT |->_)
-  ** (&(''vote'') # INT |-> 0)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
+      ((  ((cenv_variable_address qcp_selected_env ''candidate'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
   ** (IntArray.full nums numsSize l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -46,11 +48,11 @@ abbreviation majorityElement_safety_wit_3 :: "bool" where
       (1 <= numsSize) \<longrightarrow>
       (numsSize <= 50000) \<longrightarrow>
       ((Zlength l) = numsSize) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''candidate'') # INT |-> 0)
-  ** (&(''vote'') # INT |-> 0)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
   ** (IntArray.full nums numsSize l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -68,11 +70,11 @@ abbreviation majorityElement_safety_wit_4 :: "bool" where
       (vote <= i) \<longrightarrow>
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
-      ((  (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> vote)
-  ** (&(''candidate'') # INT |-> candidate)
+      ((  ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> vote)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)
   ** (IntArray.full nums numsSize l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -92,11 +94,11 @@ abbreviation majorityElement_safety_wit_5 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> vote)
-  ** (&(''candidate'') # INT |-> (Znth i l 0))) |-- (  \<lceil>((vote + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> vote)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> (Znth i l 0))) |-- (  \<lceil>((vote + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (vote + 1))\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_6 :: "bool" where
@@ -115,11 +117,11 @@ abbreviation majorityElement_safety_wit_6 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> vote)
-  ** (&(''candidate'') # INT |-> (Znth i l 0))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> vote)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> (Znth i l 0))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_7 :: "bool" where
@@ -139,11 +141,11 @@ abbreviation majorityElement_safety_wit_7 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> vote)
-  ** (&(''candidate'') # INT |-> candidate)) |-- (  \<lceil>((vote + (-1)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> vote)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)) |-- (  \<lceil>((vote + (-1)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (vote + (-1)))\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_8 :: "bool" where
@@ -163,11 +165,11 @@ abbreviation majorityElement_safety_wit_8 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> vote)
-  ** (&(''candidate'') # INT |-> candidate)) |-- (  \<lceil>((vote + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> vote)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)) |-- (  \<lceil>((vote + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (vote + 1))\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_9 :: "bool" where
@@ -187,11 +189,11 @@ abbreviation majorityElement_safety_wit_9 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> vote)
-  ** (&(''candidate'') # INT |-> candidate)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> vote)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_10 :: "bool" where
@@ -211,11 +213,11 @@ abbreviation majorityElement_safety_wit_10 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> vote)
-  ** (&(''candidate'') # INT |-> candidate)) |-- (  \<lceil>((1::int) ~= (INT_MIN))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> vote)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)) |-- (  \<lceil>((1::int) ~= (INT_MIN))\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_11 :: "bool" where
   "majorityElement_safety_wit_11 \<equiv>
@@ -234,11 +236,11 @@ abbreviation majorityElement_safety_wit_11 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> vote)
-  ** (&(''candidate'') # INT |-> candidate)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> vote)
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_12 :: "bool" where
@@ -257,11 +259,11 @@ abbreviation majorityElement_safety_wit_12 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> (vote + 1))
-  ** (&(''candidate'') # INT |-> (Znth i l 0))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> (vote + 1))
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> (Znth i l 0))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_13 :: "bool" where
@@ -280,11 +282,11 @@ abbreviation majorityElement_safety_wit_13 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> (vote + 1))
-  ** (&(''candidate'') # INT |-> (Znth i l 0))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> (vote + 1))
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> (Znth i l 0))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_14 :: "bool" where
@@ -304,11 +306,11 @@ abbreviation majorityElement_safety_wit_14 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> (vote + 1))
-  ** (&(''candidate'') # INT |-> candidate)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> (vote + 1))
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_15 :: "bool" where
@@ -328,11 +330,11 @@ abbreviation majorityElement_safety_wit_15 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> (vote + 1))
-  ** (&(''candidate'') # INT |-> candidate)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> (vote + 1))
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_16 :: "bool" where
@@ -352,11 +354,11 @@ abbreviation majorityElement_safety_wit_16 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> (vote + (-1)))
-  ** (&(''candidate'') # INT |-> candidate)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> (vote + (-1)))
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_safety_wit_17 :: "bool" where
@@ -376,11 +378,11 @@ abbreviation majorityElement_safety_wit_17 :: "bool" where
       (IsMajorityElement x l) \<longrightarrow>
       (MajorityOnReduced x candidate vote l2) \<longrightarrow>
       ((  (IntArray.full nums numsSize l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''vote'') # INT |-> (vote + (-1)))
-  ** (&(''candidate'') # INT |-> candidate)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''vote'') # INT |-> (vote + (-1)))
+  ** ((cenv_variable_address qcp_selected_env ''candidate'') # INT |-> candidate)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation majorityElement_entail_wit_1 :: "bool" where
@@ -656,7 +658,7 @@ abbreviation majorityElement_partial_solve_wit_1 :: "bool" where
   \<lceil>(vote <= i)\<rceil>\<^sub>p &&
   \<lceil>(IsMajorityElement x l)\<rceil>\<^sub>p &&
   \<lceil>(MajorityOnReduced x candidate vote l2)\<rceil>\<^sub>p
-  &&  ((nums + (i * sizeof(INT))) # INT |-> (Znth i l 0))
+  &&  ((nums + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i l 0))
   ** (IntArray.missing_i nums i (0::int) numsSize l)))))"
 
 abbreviation majorityElement_partial_solve_wit_2 :: "bool" where
@@ -686,7 +688,7 @@ abbreviation majorityElement_partial_solve_wit_2 :: "bool" where
   \<lceil>(vote <= i)\<rceil>\<^sub>p &&
   \<lceil>(IsMajorityElement x l)\<rceil>\<^sub>p &&
   \<lceil>(MajorityOnReduced x candidate vote l2)\<rceil>\<^sub>p
-  &&  ((nums + (i * sizeof(INT))) # INT |-> (Znth i l 0))
+  &&  ((nums + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i l 0))
   ** (IntArray.missing_i nums i (0::int) numsSize l)))))"
 
 abbreviation majorityElement_partial_solve_wit_3 :: "bool" where
@@ -716,7 +718,7 @@ abbreviation majorityElement_partial_solve_wit_3 :: "bool" where
   \<lceil>(vote <= i)\<rceil>\<^sub>p &&
   \<lceil>(IsMajorityElement x l)\<rceil>\<^sub>p &&
   \<lceil>(MajorityOnReduced x candidate vote l2)\<rceil>\<^sub>p
-  &&  ((nums + (i * sizeof(INT))) # INT |-> (Znth i l 0))
+  &&  ((nums + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i l 0))
   ** (IntArray.missing_i nums i (0::int) numsSize l)))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["IntArray.missing_i", "MajorityOnReduced", "IntArray.full", "Zlength", "IsMajorityElement"]\<close>

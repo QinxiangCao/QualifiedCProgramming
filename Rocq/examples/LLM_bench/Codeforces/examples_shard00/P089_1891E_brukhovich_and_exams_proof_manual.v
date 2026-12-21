@@ -1,5 +1,8 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P089_1891E_brukhovich_and_exams_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P089_1891E_brukhovich_and_exams_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P089_1891E_brukhovich_and_exams_c_program_spec.
+#[local] Existing Instance P089_1891E_brukhovich_and_exams_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P089_1891E_brukhovich_and_exams_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P089_1891E_brukhovich_and_exams_lib.
@@ -1189,10 +1192,12 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_1 : solver_entail_wit_16_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  unfold FnPtrSpec.cmpi.default.
+  rewrite func_ptr_spec_nonzero.
+  LLM_pre_process ltac:(lia || int_auto).
   Exists blocks sorted.
   split_pure_spatial.
-  - eapply derivable1_trans; [apply derivable1_andp_elim2 |].
-    cancel (Int64Array.full a n values).
+  - cancel (Int64Array.full a n values).
     cancel (IntArray.seg ones 0 oc sorted).
     cancel (IntArray.undef_seg ones oc n).
   - split_pures.
@@ -1210,10 +1215,12 @@ Qed.
 Lemma proof_of_solver_entail_wit_16_2 : solver_entail_wit_16_2.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  unfold FnPtrSpec.cmpi.default.
+  rewrite func_ptr_spec_nonzero.
+  LLM_pre_process ltac:(lia || int_auto).
   Exists blocks sorted.
   split_pure_spatial.
-  - eapply derivable1_trans; [apply derivable1_andp_elim2 |].
-    cancel (Int64Array.full a n values).
+  - cancel (Int64Array.full a n values).
     cancel (IntArray.seg ones 0 oc sorted).
     cancel (IntArray.undef_seg ones oc n).
   - split_pures.

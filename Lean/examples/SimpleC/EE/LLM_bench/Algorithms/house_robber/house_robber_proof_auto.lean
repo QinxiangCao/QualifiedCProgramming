@@ -4,28 +4,34 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_proof_auto
 
-theorem proof_of_rob_safety_wit_1 : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.house_robber_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_rob_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_rob_safety_wit_2 : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_2 := by
+theorem proof_of_rob_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_rob_safety_wit_3 : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_3 := by
+theorem proof_of_rob_safety_wit_3 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_rob_safety_wit_5 : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_5 := by
+theorem proof_of_rob_safety_wit_5 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_rob_safety_wit_6 : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_6 := by
+theorem proof_of_rob_safety_wit_6 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_rob_safety_wit_7 : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_7 := by
-  sorry
+theorem proof_of_rob_safety_wit_7 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_7 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
 
-theorem proof_of_rob_safety_wit_8 : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_8 := by
-  sorry
+theorem proof_of_rob_safety_wit_8 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_safety_wit_8 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
 
-theorem proof_of_rob_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_partial_solve_wit_1 := by
+theorem proof_of_rob_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.house_robber.house_robber_goal.rob_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
 

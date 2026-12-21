@@ -17,6 +17,22 @@ function Get-FullPath([string] $Path) {
     return [IO.Path]::GetFullPath($Path)
 }
 
+# Windows PowerShell can be launched with a PSModulePath inherited from
+# PowerShell 7. Verify the same bytes even if Get-FileHash is unavailable.
+function Get-AfpSha256([string] $Path) {
+    $hash = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($Path)
+        try {
+            return [BitConverter]::ToString($hash.ComputeHash($stream)).Replace("-", "").ToLowerInvariant()
+        } finally {
+            $stream.Dispose()
+        }
+    } finally {
+        $hash.Dispose()
+    }
+}
+
 function Convert-ToIsabellePath([string] $Path) {
     $full = Get-FullPath $Path
     if ($full -match "^([A-Za-z]):\\(.*)$") {
@@ -65,7 +81,7 @@ function Assert-AfpInstallation([string] $Root) {
         if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
             throw "Required AFP file is missing: $file"
         }
-        $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+        $actual = Get-AfpSha256 $file
         if ($actual -ne ([string]$property.Value).ToLowerInvariant()) {
             throw "AFP file hash mismatch: $($property.Name)"
         }
@@ -122,7 +138,7 @@ if (-not (Test-Path -LiteralPath $targetRoot -PathType Container)) {
         if ($archiveInfo.Length -ne [int64]$lock.archive.size) {
             throw "AFP archive size mismatch: expected $($lock.archive.size), got $($archiveInfo.Length)."
         }
-        $archiveHash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
+        $archiveHash = Get-AfpSha256 $archivePath
         if ($archiveHash -ne ([string]$lock.archive.sha256).ToLowerInvariant()) {
             throw "AFP archive SHA-256 mismatch."
         }

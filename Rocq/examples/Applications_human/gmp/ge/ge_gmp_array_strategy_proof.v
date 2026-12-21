@@ -7,6 +7,7 @@ Require Import SimpleC.EE.Applications_human.gmp.ge.ge_gmp_lib.
 Local Open Scope Z_scope.
 Local Open Scope sac.
 Local Open Scope string.
+#[local] Existing Instance ge_gmp_array_c_program.ProgramCEnv.
 
 Lemma ge_gmp_array_strategy201_correctness : ge_gmp_array_strategy201.
 Proof.
@@ -21,12 +22,15 @@ Proof.
     Intros_p Hv.
     subst v.
     unfold mpz_sizeof.
-    cancel.
+    change (store_Z (p + i * sizeof("__mpz_struct")) (Znth i l 0) |--
+      store_Z (p + i * sizeof("__mpz_struct")) (Znth i l 0)).
+    cancel (store_Z (p + i * sizeof("__mpz_struct")) (Znth i l 0)).
 Qed.
 
 Lemma ge_gmp_array_strategy206_correctness : ge_gmp_array_strategy206.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "__mpz_struct")) with (sizeof("__mpz_struct")).
   change
     (store_Z (p + i * sizeof ("__mpz_struct")) (Znth i l 0))
     with (mpz_store p i (Znth i l 0)).
@@ -53,6 +57,7 @@ Qed.
 Lemma ge_gmp_array_strategy202_correctness : ge_gmp_array_strategy202.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "__mpz_struct")) with (sizeof("__mpz_struct")).
   change
     (store_Z (p + i * sizeof ("__mpz_struct")) (Znth i l 0))
     with (mpz_store p i (Znth i l 0)).
@@ -66,6 +71,7 @@ Qed.
 Lemma ge_gmp_array_strategy203_correctness : ge_gmp_array_strategy203.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "__mpz_struct")) with (sizeof("__mpz_struct")).
   change
     (store_Z (p + i * sizeof ("__mpz_struct")) v)
     with (mpz_store p i v).

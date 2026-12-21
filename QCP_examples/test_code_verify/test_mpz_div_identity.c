@@ -10,7 +10,7 @@
 #include "../Applications_human/gmp/minigmp/gmp_def.h"
 
 /*@ Import Coq Require Import SimpleC.EE.test_code_verify.di_lib */
-/*@ Extern Coq (Z::b2z : bool -> Z) (Z::eqb : Z -> Z -> bool) */
+/*@ Extern (Z::b2z : bool -> Z) (Z::eqb : Z -> Z -> bool) */
 
 enum mpz_div_round_mode { GMP_DIV_FLOOR, GMP_DIV_CEIL, GMP_DIV_TRUNC };
 

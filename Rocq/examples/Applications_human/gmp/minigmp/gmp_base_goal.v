@@ -1,243 +1,15 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_base_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_base_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
-
-Module Specs.
-Module mpz_sgn.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], i32)%ctype :=
-  fun F =>
-ALL (n: Z),
-HoareFun ([ * struct "__mpz_struct"], i32)%ctype
-  (fun u =>
-  ((store_Z u n )))
-  (fun u retval =>
-(orp
-  (“ (n < 0) ”
-  &&  “ (retval = (-1)) ”
-  &&  (store_Z u n ))
-(orp
-  (“ (n = 0) ”
-  &&  “ (retval = 0) ”
-  &&  (store_Z u n ))
-  (“ (n > 0) ”
-  &&  “ (retval = 1) ”
-  &&  (store_Z u n )))))
-  F.
-End mpz_sgn.
-Module mpz_clear.
-Definition default : naive_C_Rules.Spec ([ * struct "__mpz_struct"], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-HoareFun ([ * struct "__mpz_struct"], void)%ctype
-  (fun r =>
-  ((store_Z r n )))
-  (fun r (_ : unit) =>
-  (EX (size: Z)  (cap: Z)  (ptr: Z) ,
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)))
-  F.
-End mpz_clear.
-Module mpn_mul_1.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32; u32], u32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * u32;  * u32; i32; u32], u32)%ctype
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as vl)))) =>
-  (“ (n > 0) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (0 <= vl) ”
-  &&  “ (vl <= UINT_MAX) ”
-  &&  “ (((@Zlength Z) (l)) = n) ”
-  &&  “ (list_within_bound UINT_MOD l ) ”
-  &&  (UIntArray.full up n l )
-  **  (UIntArray.undef_full rp n )))
-  (fun '((_ as rp), ((_ as up), ((_ as n), (_ as vl)))) retval =>
-  (EX (l': (@list Z))  (val': Z) ,
-  “ (((@Zlength Z) (l')) = n) ”
-  &&  “ (list_within_bound UINT_MOD l' ) ”
-  &&  “ ((list_to_Z (UINT_MOD) (l')) = val') ”
-  &&  “ ((val' + (retval * (Z.pow (UINT_MOD) (n)) ) ) = ((list_to_Z (UINT_MOD) (l)) * vl )) ”
-  &&  (UIntArray.full up n l )
-  **  (UIntArray.full rp n l' )))
-  F.
-End mpn_mul_1.
-Module mpn_cmp4.
-Definition default : naive_C_Rules.Spec ([ * u32; i32;  * u32; i32], i32)%ctype :=
-  fun F =>
-ALL (val1: Z),
-ALL (val2: Z),
-HoareFun ([ * u32; i32;  * u32; i32], i32)%ctype
-  (fun '((_ as ap), ((_ as an), ((_ as bp), (_ as bn)))) =>
-  (“ (an >= 0) ”
-  &&  “ (bn >= 0) ”
-  &&  (mpd_store_Z_compact UINT_MOD ap val1 an )
-  **  (mpd_store_Z_compact UINT_MOD bp val2 bn )))
-  (fun '((_ as ap), ((_ as an), ((_ as bp), (_ as bn)))) retval =>
-(orp
-  (“ (val1 < val2) ”
-  &&  “ (retval = (-1)) ”
-  &&  (mpd_store_Z_compact UINT_MOD ap val1 an )
-  **  (mpd_store_Z_compact UINT_MOD bp val2 bn ))
-(orp
-  (“ (val1 = val2) ”
-  &&  “ (retval = 0) ”
-  &&  (mpd_store_Z_compact UINT_MOD ap val1 an )
-  **  (mpd_store_Z_compact UINT_MOD bp val2 bn ))
-  (“ (val1 > val2) ”
-  &&  “ (retval = 1) ”
-  &&  (mpd_store_Z_compact UINT_MOD ap val1 an )
-  **  (mpd_store_Z_compact UINT_MOD bp val2 bn )))))
-  F.
-End mpn_cmp4.
-Module mpn_cmp.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32; i32], i32)%ctype :=
-  fun F =>
-ALL (val1: Z),
-ALL (val2: Z),
-HoareFun ([ * u32;  * u32; i32], i32)%ctype
-  (fun '((_ as ap), ((_ as bp), (_ as n))) =>
-  (“ (0 <= n) ”
-  &&  (mpd_store_Z_compact UINT_MOD ap val1 n )
-  **  (mpd_store_Z_compact UINT_MOD bp val2 n )))
-  (fun '((_ as ap), ((_ as bp), (_ as n))) retval =>
-(orp
-  (“ (val1 < val2) ”
-  &&  “ (retval = (-1)) ”
-  &&  (mpd_store_Z_compact UINT_MOD ap val1 n )
-  **  (mpd_store_Z_compact UINT_MOD bp val2 n ))
-(orp
-  (“ (val1 = val2) ”
-  &&  “ (retval = 0) ”
-  &&  (mpd_store_Z_compact UINT_MOD ap val1 n )
-  **  (mpd_store_Z_compact UINT_MOD bp val2 n ))
-  (“ (val1 > val2) ”
-  &&  “ (retval = 1) ”
-  &&  (mpd_store_Z_compact UINT_MOD ap val1 n )
-  **  (mpd_store_Z_compact UINT_MOD bp val2 n )))))
-  F.
-End mpn_cmp.
-Module gmp_max.
-Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32], i32)%ctype
-  (fun '((_ as a), (_ as b)) =>
-  (TT && emp ))
-  (fun '((_ as a), (_ as b)) retval =>
-  (“ (retval = (Z.max (a) (b))) ”
-  &&  emp))
-  F.
-End gmp_max.
-Module gmp_abs.
-Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32], i32)%ctype
-  (fun x =>
-  (“ (INT_MIN < x) ”
-  &&  “ (x <= INT_MAX) ”
-  &&  emp))
-  (fun x retval =>
-  (“ (retval = (Zabs (x))) ”
-  &&  emp))
-  F.
-End gmp_abs.
-Module gmp_umul_ppmm.
-Definition default : naive_C_Rules.Spec ([ * u32;  * u32; u32; u32], void)%ctype :=
-  fun F =>
-HoareFun ([ * u32;  * u32; u32; u32], void)%ctype
-  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) =>
-  (((w0) # UInt  |->_)
-  **  ((w1) # UInt  |->_)))
-  (fun '((_ as w0), ((_ as w1), ((_ as u), (_ as v)))) (_ : unit) =>
-  (EX (w0_value: Z)  (w1_value: Z) ,
-  “ (((w1_value * UINT_MOD ) + w0_value ) = (u * v )) ”
-  &&  ((w0) # UInt  |-> w0_value)
-  **  ((w1) # UInt  |-> w1_value)))
-  F.
-End gmp_umul_ppmm.
-Module gmp_cmp.
-Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32], i32)%ctype
-  (fun '((_ as a), (_ as b)) =>
-  (TT && emp ))
-  (fun '((_ as a), (_ as b)) retval =>
-(orp
-  (“ (a < b) ”
-  &&  “ (retval = (-1)) ”
-  &&  emp)
-(orp
-  (“ (a = b) ”
-  &&  “ (retval = 0) ”
-  &&  emp)
-  (“ (a > b) ”
-  &&  “ (retval = 1) ”
-  &&  emp))))
-  F.
-End gmp_cmp.
-Module gmp_free_limbs.
-Definition default : naive_C_Rules.Spec ([ * u32; i32], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (len: Z),
-HoareFun ([ * u32; i32], void)%ctype
-  (fun '((_ as old), (_ as size)) =>
-  ((mpd_store_Z_compact UINT_MOD old n len )
-  **  (UIntArray.undef_seg old len size )))
-  (fun '((_ as old), (_ as size)) (_ : unit) =>
-  (TT && emp ))
-  F.
-End gmp_free_limbs.
-End Specs.
-
-Module FnPtrSpec.
-Module mpz_sgn.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpz_sgn" ) ) Specs.mpz_sgn.default.
-End mpz_sgn.
-Module mpz_clear.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpz_clear" ) ) Specs.mpz_clear.default.
-End mpz_clear.
-Module mpn_mul_1.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpn_mul_1" ) ) Specs.mpn_mul_1.default.
-End mpn_mul_1.
-Module mpn_cmp4.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpn_cmp4" ) ) Specs.mpn_cmp4.default.
-End mpn_cmp4.
-Module mpn_cmp.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "mpn_cmp" ) ) Specs.mpn_cmp.default.
-End mpn_cmp.
-Module gmp_max.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_max" ) ) Specs.gmp_max.default.
-End gmp_max.
-Module gmp_abs.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_abs" ) ) Specs.gmp_abs.default.
-End gmp_abs.
-Module gmp_umul_ppmm.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_umul_ppmm" ) ) Specs.gmp_umul_ppmm.default.
-End gmp_umul_ppmm.
-Module gmp_cmp.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_cmp" ) ) Specs.gmp_cmp.default.
-End gmp_cmp.
-Module gmp_free_limbs.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gmp_free_limbs" ) ) Specs.gmp_free_limbs.default.
-End gmp_free_limbs.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_base_c_program_spec.
+Import gmp_base_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_base_lib.
+Local Open Scope sac_scope.
 
 (*----- Function gmp_abs -----*)
 
@@ -2127,29 +1899,29 @@ forall (l: (@list Z)) (rp: Z) (up: Z) (n: Z) (vl: Z) (l_rp: (@list Z)) (i: Z) (c
 
 Definition mpz_clear_return_wit_1 :=
 forall (n: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign n size )) (PreH2 : ((Zabs (size)) <= cap)) (PreH3 : (cap <> 0)),
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
 |--
   EX (size_2: Z)  (cap_2: Z)  (ptr_2: Z) ,
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size_2)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size_2)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
 .
 
 Definition mpz_clear_return_wit_2 :=
 (
 forall (n: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign n size )) (PreH2 : ((Zabs (size)) <= cap)) (PreH3 : (cap = 0)),
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
 |--
   EX (size_2: Z)  (cap_2: Z)  (ptr_2: Z) ,
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size_2)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size_2)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
 ) \/
 (
 forall (n: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign n size )) (PreH2 : ((Zabs (size)) <= cap)) (PreH3 : (cap = 0)),
@@ -2174,40 +1946,40 @@ forall (n: Z) (r: Z) ,
   EX (ptr: Z)  (size: Z)  (cap: Z) ,
   “ (same_sign n size ) ”
   &&  “ ((Zabs (size)) <= cap) ”
-  &&  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  &&  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
 .
 
 Definition mpz_clear_partial_solve_wit_2 :=
 forall (n: Z) (r: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign n size )) (PreH2 : ((Zabs (size)) <= cap)) (PreH3 : (cap <> 0)),
-  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
 |--
   “ (same_sign n size ) ”
   &&  “ ((Zabs (size)) <= cap) ”
   &&  “ (cap <> 0) ”
   &&  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((r)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (r) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
 .
 
 (*----- Function mpz_sgn -----*)
 
 Definition mpz_sgn_safety_wit_1 :=
 forall (n: Z) (u: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign n size )) (PreH2 : ((Zabs (size)) <= cap)),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
   **  ((( &( "u" ) )) # Ptr  |-> u)
 |--
   “ (0 <= INT_MAX) ”
@@ -2217,11 +1989,11 @@ forall (n: Z) (u: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign n size )) 
 Definition mpz_sgn_return_wit_1 :=
 (
 forall (n: Z) (u: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (size < 0)) (PreH2 : (retval = (-1))) (PreH3 : (same_sign n size )) (PreH4 : ((Zabs (size)) <= cap)),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
 |--
   “ (n < 0) ”
   &&  “ (retval = (-1)) ”
@@ -2243,11 +2015,11 @@ forall (n: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (size < 0)) (PreH2 : (ret
 Definition mpz_sgn_return_wit_2 :=
 (
 forall (n: Z) (u: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (size = 0)) (PreH2 : (retval = 0)) (PreH3 : (same_sign n size )) (PreH4 : ((Zabs (size)) <= cap)),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
 |--
   “ (n = 0) ”
   &&  “ (retval = 0) ”
@@ -2269,11 +2041,11 @@ forall (n: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (size = 0)) (PreH2 : (ret
 Definition mpz_sgn_return_wit_3 :=
 (
 forall (n: Z) (u: Z) (ptr: Z) (size: Z) (cap: Z) (retval: Z)  (PreH1 : (size > 0)) (PreH2 : (retval = 1)) (PreH3 : (same_sign n size )) (PreH4 : ((Zabs (size)) <= cap)),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
 |--
   “ (n > 0) ”
   &&  “ (retval = 1) ”
@@ -2299,28 +2071,28 @@ forall (n: Z) (u: Z) ,
   EX (ptr: Z)  (size: Z)  (cap: Z) ,
   “ (same_sign n size ) ”
   &&  “ ((Zabs (size)) <= cap) ”
-  &&  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  &&  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
 .
 
 Definition mpz_sgn_partial_solve_wit_2 :=
 forall (n: Z) (u: Z) (ptr: Z) (size: Z) (cap: Z)  (PreH1 : (same_sign n size )) (PreH2 : ((Zabs (size)) <= cap)),
-  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
 |--
   “ (same_sign n size ) ”
   &&  “ ((Zabs (size)) <= cap) ”
-  &&  ((&((u)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
+  &&  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
   **  (UIntArray.undef_seg ptr (Zabs (size)) cap )
   **  (mpd_store_Z_compact UINT_MOD ptr (Zabs (n)) (Zabs (size)) )
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((u)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (u) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
 .
 
 Module Type VC_Correct.

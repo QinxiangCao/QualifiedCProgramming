@@ -1,16 +1,18 @@
 theory search_goal
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_string.Stdlib_StringLib" "Strategy_string.string_strategy_goal"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "Strategy_string.Stdlib_StringLib" "Strategy_string.string_strategy_goal" "search_c_program"
 begin
 
 named_theorems search_goal_vc_proofs "Primary VC proofs"
 
-locale search_goal_Operations = QCP32BE_Operations 
+locale search_goal_Operations = QCP32BE_Operations  + CEnv search_c_program.ProgramCEnv
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> search_c_program.ProgramCEnv"
 
 local_setup \<open>Printer_External_Syntax.bind [("store_string", "(Stdlib_StringLib.store_string CharArray.full)"), ("valid_string", "Stdlib_StringLib.valid_string")]\<close>
 
@@ -23,10 +25,10 @@ abbreviation memchr_safety_wit_1 :: "bool" where
       (c <= 127) \<longrightarrow>
       (0 <= n) \<longrightarrow>
       (n < INT_MAX) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (CharArray.full s n bytes)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -45,10 +47,10 @@ abbreviation memchr_safety_wit_2 :: "bool" where
       (i <= n) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k bytes (0::int) :: int) ~= c))) \<longrightarrow>
       ((  (CharArray.full s n bytes)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation memchr_safety_wit_3 :: "bool" where
@@ -66,10 +68,10 @@ abbreviation memchr_safety_wit_3 :: "bool" where
       (i <= n) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k bytes (0::int) :: int) ~= c))) \<longrightarrow>
       ((  (CharArray.full s n bytes)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation memchr_safety_wit_4 :: "bool" where
@@ -85,10 +87,10 @@ abbreviation memchr_safety_wit_4 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k bytes (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (CharArray.full s n bytes)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -120,7 +122,7 @@ abbreviation memchr_entail_wit_1 :: "bool" where
       (c <= 127) \<longrightarrow>
       (0 <= n) \<longrightarrow>
       (n < INT_MAX) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id584::int. (((0 <= k_id584) & (k_id584 < 0)) \<longrightarrow> ((Znth k_id584 bytes (0::int) :: int) ~= c)))\<rceil>\<^sub>p
+      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id644::int. (((0 <= k_id644) & (k_id644 < 0)) \<longrightarrow> ((Znth k_id644 bytes (0::int) :: int) ~= c)))\<rceil>\<^sub>p
   &&  emp)))))"
 
 abbreviation memchr_entail_wit_1_split_goal_1 :: "bool" where
@@ -156,7 +158,7 @@ abbreviation memchr_entail_wit_2 :: "bool" where
   \<lceil>(n < INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= n)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id587::int. (((0 <= k_id587) & (k_id587 < (i + 1))) \<longrightarrow> ((Znth k_id587 bytes (0::int) :: int) ~= c)))\<rceil>\<^sub>p
+  \<lceil>(\<forall> k_id647::int. (((0 <= k_id647) & (k_id647 < (i + 1))) \<longrightarrow> ((Znth k_id647 bytes (0::int) :: int) ~= c)))\<rceil>\<^sub>p
   &&  (CharArray.full s n bytes)))))"
 
 abbreviation memchr_return_wit_1 :: "bool" where
@@ -186,7 +188,7 @@ abbreviation memchr_return_wit_1 :: "bool" where
       (n < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
-      (\<forall> k_id589::int. (((0 <= k_id589) & (k_id589 < i)) \<longrightarrow> ((Znth k_id589 bytes (0::int) :: int) ~= c))) \<longrightarrow>
+      (\<forall> k_id649::int. (((0 <= k_id649) & (k_id649 < i)) \<longrightarrow> ((Znth k_id649 bytes (0::int) :: int) ~= c))) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(memchr_result bytes c n (0::int) s)\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -220,7 +222,7 @@ abbreviation memchr_return_wit_2 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k bytes (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  (CharArray.full s n bytes)) |-- (  \<lceil>(memchr_result bytes c n (s + (i * sizeof(CHAR))) s)\<rceil>\<^sub>p
+      ((  (CharArray.full s n bytes)) |-- (  \<lceil>(memchr_result bytes c n (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) s)\<rceil>\<^sub>p
   &&  (CharArray.full s n bytes)))))) \<or>
 (
 (\<forall> (bytes::(int list)) (s::int) (c::int) (n::int) (i::int).
@@ -234,8 +236,8 @@ abbreviation memchr_return_wit_2 :: "bool" where
       (n < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
-      (\<forall> k_id592::int. (((0 <= k_id592) & (k_id592 < i)) \<longrightarrow> ((Znth k_id592 bytes (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(memchr_result bytes c n (s + (i * sizeof(CHAR))) s)\<rceil>\<^sub>p
+      (\<forall> k_id652::int. (((0 <= k_id652) & (k_id652 < i)) \<longrightarrow> ((Znth k_id652 bytes (0::int) :: int) ~= c))) \<longrightarrow>
+      ((  TT && emp ) |-- (  \<lceil>(memchr_result bytes c n (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) s)\<rceil>\<^sub>p
   &&  emp)))))"
 
 abbreviation memchr_return_wit_2_split_goal_1 :: "bool" where
@@ -252,7 +254,7 @@ abbreviation memchr_return_wit_2_split_goal_1 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k bytes (0::int) :: int) ~= c))) \<longrightarrow>
-      (memchr_result bytes c n (s + (i * sizeof(CHAR))) s)))"
+      (memchr_result bytes c n (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) s)))"
 
 abbreviation memchr_partial_solve_wit_1 :: "bool" where
   "memchr_partial_solve_wit_1 \<equiv>
@@ -276,8 +278,8 @@ abbreviation memchr_partial_solve_wit_1 :: "bool" where
   \<lceil>(n < INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id595::int. (((0 <= k_id595) & (k_id595 < i)) \<longrightarrow> ((Znth k_id595 bytes (0::int) :: int) ~= c)))\<rceil>\<^sub>p
-  &&  (store_char (s + (i * sizeof(CHAR))) (Znth i bytes 0))
+  \<lceil>(\<forall> k_id655::int. (((0 <= k_id655) & (k_id655 < i)) \<longrightarrow> ((Znth k_id655 bytes (0::int) :: int) ~= c)))\<rceil>\<^sub>p
+  &&  (store_char (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) (Znth i bytes 0))
   ** (CharArray.missing_i s i (0::int) n bytes)))))"
 
 abbreviation strchr_safety_wit_1 :: "bool" where
@@ -287,9 +289,9 @@ abbreviation strchr_safety_wit_1 :: "bool" where
       (0 <= c) \<longrightarrow>
       (c <= 127) \<longrightarrow>
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
   ** (store_string s str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -303,9 +305,9 @@ abbreviation strchr_safety_wit_2 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
   ** (store_string s str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -321,9 +323,9 @@ abbreviation strchr_safety_wit_3 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
   ** (store_string s str)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -339,9 +341,9 @@ abbreviation strchr_safety_wit_4 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
   ** (store_string s str)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -356,9 +358,9 @@ abbreviation strchr_safety_wit_5 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
   ** (store_string s str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -374,9 +376,9 @@ abbreviation strchr_safety_wit_6 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''s'') # PTR |-> s)
-  ** (&(''c'') # INT |-> c)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''s'') # PTR |-> s)
+  ** ((cenv_variable_address qcp_selected_env ''c'') # INT |-> c)
   ** (store_string s str)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -402,7 +404,7 @@ abbreviation strchr_entail_wit_1 :: "bool" where
       (0 <= c) \<longrightarrow>
       (c <= 127) \<longrightarrow>
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id602::int. (((0 <= k_id602) & (k_id602 < 0)) \<longrightarrow> ((Znth k_id602 str (0::int) :: int) ~= c)))\<rceil>\<^sub>p &&
+      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id662::int. (((0 <= k_id662) & (k_id662 < 0)) \<longrightarrow> ((Znth k_id662 str (0::int) :: int) ~= c)))\<rceil>\<^sub>p &&
   \<lceil>(0 <= (string_length str :: int))\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -443,7 +445,7 @@ abbreviation strchr_entail_wit_2 :: "bool" where
   \<lceil>((string_length str :: int) < INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(0 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= (string_length str :: int))\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id605::int. (((0 <= k_id605) & (k_id605 < (i + 1))) \<longrightarrow> ((Znth k_id605 str (0::int) :: int) ~= c)))\<rceil>\<^sub>p
+  \<lceil>(\<forall> k_id665::int. (((0 <= k_id665) & (k_id665 < (i + 1))) \<longrightarrow> ((Znth k_id665 str (0::int) :: int) ~= c)))\<rceil>\<^sub>p
   &&  (store_string s str)))))) \<or>
 (
 (\<forall> (str::(int list)) (c::int) (i::int).
@@ -455,8 +457,8 @@ abbreviation strchr_entail_wit_2 :: "bool" where
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
-      (\<forall> k_id606::int. (((0 <= k_id606) & (k_id606 < i)) \<longrightarrow> ((Znth k_id606 str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id607::int. (((0 <= k_id607) & (k_id607 < (i + 1))) \<longrightarrow> ((Znth k_id607 str (0::int) :: int) ~= c)))\<rceil>\<^sub>p &&
+      (\<forall> k_id666::int. (((0 <= k_id666) & (k_id666 < i)) \<longrightarrow> ((Znth k_id666 str (0::int) :: int) ~= c))) \<longrightarrow>
+      ((  TT && emp ) |-- (  \<lceil>(\<forall> k_id667::int. (((0 <= k_id667) & (k_id667 < (i + 1))) \<longrightarrow> ((Znth k_id667 str (0::int) :: int) ~= c)))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= (string_length str :: int))\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -472,7 +474,7 @@ abbreviation strchr_entail_wit_2_split_goal_1 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      (\<forall> k_id609::int. (((0 <= k_id609) & (k_id609 < (i + 1))) \<longrightarrow> ((Znth k_id609 str (0::int) :: int) ~= c)))))"
+      (\<forall> k_id669::int. (((0 <= k_id669) & (k_id669 < (i + 1))) \<longrightarrow> ((Znth k_id669 str (0::int) :: int) ~= c)))))"
 
 abbreviation strchr_entail_wit_2_split_goal_2 :: "bool" where
   "strchr_entail_wit_2_split_goal_2 \<equiv>
@@ -513,7 +515,7 @@ abbreviation strchr_return_wit_1 :: "bool" where
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
-      (\<forall> k_id612::int. (((0 <= k_id612) & (k_id612 < i)) \<longrightarrow> ((Znth k_id612 str (0::int) :: int) ~= c))) \<longrightarrow>
+      (\<forall> k_id672::int. (((0 <= k_id672) & (k_id672 < i)) \<longrightarrow> ((Znth k_id672 str (0::int) :: int) ~= c))) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(strchr_result str c (0::int) s)\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -544,7 +546,7 @@ abbreviation strchr_return_wit_2 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  (store_string s str)) |-- (  \<lceil>(strchr_result str c (s + (i * sizeof(CHAR))) s)\<rceil>\<^sub>p
+      ((  (store_string s str)) |-- (  \<lceil>(strchr_result str c (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) s)\<rceil>\<^sub>p
   &&  (store_string s str)))))) \<or>
 (
 (\<forall> (str::(int list)) (s::int) (c::int) (i::int).
@@ -556,8 +558,8 @@ abbreviation strchr_return_wit_2 :: "bool" where
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
-      (\<forall> k_id615::int. (((0 <= k_id615) & (k_id615 < i)) \<longrightarrow> ((Znth k_id615 str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(strchr_result str (0::int) (s + (i * sizeof(CHAR))) s)\<rceil>\<^sub>p
+      (\<forall> k_id675::int. (((0 <= k_id675) & (k_id675 < i)) \<longrightarrow> ((Znth k_id675 str (0::int) :: int) ~= c))) \<longrightarrow>
+      ((  TT && emp ) |-- (  \<lceil>(strchr_result str (0::int) (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) s)\<rceil>\<^sub>p
   &&  emp)))))"
 
 abbreviation strchr_return_wit_2_split_goal_1 :: "bool" where
@@ -572,7 +574,7 @@ abbreviation strchr_return_wit_2_split_goal_1 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      (strchr_result str (0::int) (s + (i * sizeof(CHAR))) s)))"
+      (strchr_result str (0::int) (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) s)))"
 
 abbreviation strchr_return_wit_3 :: "bool" where
   "strchr_return_wit_3 \<equiv>
@@ -587,7 +589,7 @@ abbreviation strchr_return_wit_3 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  (store_string s str)) |-- (  \<lceil>(strchr_result str c (s + (i * sizeof(CHAR))) s)\<rceil>\<^sub>p
+      ((  (store_string s str)) |-- (  \<lceil>(strchr_result str c (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) s)\<rceil>\<^sub>p
   &&  (store_string s str)))))) \<or>
 (
 (\<forall> (str::(int list)) (s::int) (c::int) (i::int).
@@ -599,8 +601,8 @@ abbreviation strchr_return_wit_3 :: "bool" where
       ((string_length str :: int) < INT_MAX) \<longrightarrow>
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
-      (\<forall> k_id618::int. (((0 <= k_id618) & (k_id618 < i)) \<longrightarrow> ((Znth k_id618 str (0::int) :: int) ~= c))) \<longrightarrow>
-      ((  TT && emp ) |-- (  \<lceil>(strchr_result str c (s + (i * sizeof(CHAR))) s)\<rceil>\<^sub>p
+      (\<forall> k_id678::int. (((0 <= k_id678) & (k_id678 < i)) \<longrightarrow> ((Znth k_id678 str (0::int) :: int) ~= c))) \<longrightarrow>
+      ((  TT && emp ) |-- (  \<lceil>(strchr_result str c (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) s)\<rceil>\<^sub>p
   &&  emp)))))"
 
 abbreviation strchr_return_wit_3_split_goal_1 :: "bool" where
@@ -615,13 +617,13 @@ abbreviation strchr_return_wit_3_split_goal_1 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= (string_length str :: int)) \<longrightarrow>
       (\<forall> k::int. (((0 <= k) & (k < i)) \<longrightarrow> ((Znth k str (0::int) :: int) ~= c))) \<longrightarrow>
-      (strchr_result str c (s + (i * sizeof(CHAR))) s)))"
+      (strchr_result str c (s + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_char)))) s)))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["strchr_result", "Stdlib_StringLib.valid_string", "CharArray.missing_i", "memchr_result", "Znth", "INT_MAX", "Zlength", "all_ascii", "c_string", "string_length", "CharArray.full", "(Stdlib_StringLib.store_string CharArray.full)"]\<close>
 
 end
 
-locale VC_Correct = QCP32BE_Rules  + search_goal_Operations  + string_strategy_goal.string_Strategy_Correct 
+locale VC_Correct = QCP32BE_Rules  + search_goal_Operations  + qcp_strategy_1: string_strategy_goal.string_Strategy_Correct 
 +
   assumes proof_of_memchr_safety_wit_1: "memchr_safety_wit_1"
   and proof_of_memchr_safety_wit_2: "memchr_safety_wit_2"

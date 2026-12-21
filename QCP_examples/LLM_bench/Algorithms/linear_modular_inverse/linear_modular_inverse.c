@@ -13,7 +13,7 @@
  * 32-bit range.
  */
 
-/*@ Extern Coq
+/*@ Extern
       (PrimeForLinearInverse : Z -> Prop)
       (ModularInversePrefix : Z -> Z -> list Z -> Prop)
  */

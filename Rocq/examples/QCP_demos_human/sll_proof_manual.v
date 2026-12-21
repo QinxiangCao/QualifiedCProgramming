@@ -1,6 +1,8 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.QCP_demos_human Require Import sll_goal.
 From SimpleC.EE.QCP_demos_human Require Import sll_proof_auto.
+From SimpleC.EE.QCP_demos_human Require Import sll_c_program.
+#[local] Existing Instance sll_c_program.ProgramCEnv | 0.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_human.sll_lib.
 Local Open Scope sac.
@@ -461,7 +463,7 @@ Proof.
   Exists (l1a ++ a :: nil) xs q.
   split_pure_spatial.
   - sep_apply (sllbseg_len1 pt pt_v a PreH2).
-    sep_apply (sllbseg_sllbseg (&("x")) pt (&(pt_v # "list" ->ₛ "next")) l1a (a :: nil)).
+    sep_apply (sllbseg_sllbseg (&("x")) pt (&(pt_v # struct "list" ->ₛ "next")) l1a (a :: nil)).
     cancel.
   - dump_pre_spatial.
     rewrite <- app_assoc. simpl. rewrite <- Htail. exact PreH1.

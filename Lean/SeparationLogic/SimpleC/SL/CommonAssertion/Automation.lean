@@ -17,14 +17,8 @@ universe u
 class SacContext where
   CRules : SeparationLogicSig
 
-class SacArchContext where
-  Arch : SimpleC.SL.CArch.CArchSig
-
 class SacEndianContext where
   Endian : SimpleC.SL.CArch.CEndianSig
-
-instance (priority := low) defaultSacArchContext : SacArchContext :=
-  ⟨SimpleC.SL.CArch.Arch32⟩
 
 instance (priority := low) defaultSacEndianContext : SacEndianContext :=
   ⟨SimpleC.SL.CArch.BigEndian⟩
@@ -43,10 +37,6 @@ abbrev allp [SacContext] {A : Type u} (P : A -> Assertion) : Assertion :=
   Unifysl.LogicGenerator.demo932.DerivedNamesSig.allp rules.DerivedNames A P
 
 end SacContext
-
-instance (priority := high) sacCNotationContext [ctx : SacArchContext] :
-    SimpleC.SL.CNotation.CNotationContext :=
-  ⟨ctx.Arch⟩
 
 namespace DerivedPredSig
 
@@ -834,11 +824,6 @@ scoped notation:60 x:61 " # " type:61 " |-> " value:60 =>
 scoped notation:60 x:61 " # " type:61 " |->_" =>
   poly_undef_store SacContext.arch SacContext.rules type x
 
-scoped notation:25 "Padding(" x ", " name ")" =>
-  struct_padding SacContext.rules x name
-scoped notation:25 "Padding(" x ", " unionName ", " fieldName ")" =>
-  union_padding SacContext.rules x unionName fieldName
-
 scoped infixr:19 " +:: " => fun xs x => xs ++ [x]
 
 end SimpleC.SL.SAC
@@ -963,7 +948,8 @@ private def storeFacadeBaseName? (expression : Expr) : Option String :=
       if #["storeA", "undefstoreA",
        "store_integer", "store_uinteger", "undef_store_integer",
        "store_char", "undef_store_char",
-       "store_uchar", "undef_store_uchar", "store_bool", "undef_store_bool",
+       "store_uchar", "undef_store_uchar",
+       "store_bool", "undef_store_bool",
        "store_short", "undef_store_short",
        "store_ushort", "undef_store_ushort",
        "store_int", "undef_store_int",
@@ -992,7 +978,8 @@ private def isDynamicStoreWrapper (expression : Expr) : Bool :=
   | .const name _ =>
       [``store_integer, ``store_uinteger, ``undef_store_integer,
        ``store_char, ``undef_store_char,
-       ``store_uchar, ``undef_store_uchar, ``store_bool, ``undef_store_bool,
+       ``store_uchar, ``undef_store_uchar,
+       ``store_bool, ``undef_store_bool,
        ``store_short, ``undef_store_short,
        ``store_ushort, ``undef_store_ushort,
        ``store_int, ``undef_store_int,
@@ -1234,7 +1221,8 @@ private def isCanonicalStoreWrapper (expression : Expr) : Bool :=
   | .const name _ =>
       [``store_integer, ``store_uinteger, ``undef_store_integer,
        ``store_char, ``undef_store_char,
-       ``store_uchar, ``undef_store_uchar, ``store_bool, ``undef_store_bool,
+       ``store_uchar, ``undef_store_uchar,
+       ``store_bool, ``undef_store_bool,
        ``store_short, ``undef_store_short,
        ``store_ushort, ``undef_store_ushort,
        ``store_int, ``undef_store_int,
@@ -3435,6 +3423,7 @@ macro_rules
            AutomationHelpers.poly_store_unfold_short,
            AutomationHelpers.poly_store_unfold_uint,
            AutomationHelpers.poly_store_unfold_uchar,
+           AutomationHelpers.poly_store_unfold_bool,
            AutomationHelpers.poly_store_unfold_uint64,
            AutomationHelpers.poly_store_unfold_int128,
            AutomationHelpers.poly_store_unfold_uint128,
@@ -3450,6 +3439,7 @@ macro_rules
            AutomationHelpers.typed_poly_store_unfold_short,
            AutomationHelpers.typed_poly_store_unfold_uint,
            AutomationHelpers.typed_poly_store_unfold_uchar,
+           AutomationHelpers.typed_poly_store_unfold_bool,
            AutomationHelpers.typed_poly_store_unfold_uint64,
            AutomationHelpers.typed_poly_store_unfold_int128,
            AutomationHelpers.typed_poly_store_unfold_uint128,
@@ -3465,6 +3455,7 @@ macro_rules
            AutomationHelpers.poly_undef_store_unfold_short,
            AutomationHelpers.poly_undef_store_unfold_uint,
            AutomationHelpers.poly_undef_store_unfold_uchar,
+           AutomationHelpers.poly_undef_store_unfold_bool,
            AutomationHelpers.poly_undef_store_unfold_uint64,
            AutomationHelpers.poly_undef_store_unfold_int128,
            AutomationHelpers.poly_undef_store_unfold_uint128,

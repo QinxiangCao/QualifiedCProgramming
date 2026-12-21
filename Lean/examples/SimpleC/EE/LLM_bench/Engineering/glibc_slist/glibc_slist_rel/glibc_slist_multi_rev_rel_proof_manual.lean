@@ -2,6 +2,8 @@ import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -22,6 +24,7 @@ theorem proof_of_rev_append_local_entail_wit_1 : SimpleC.EE.LLM_bench.Engineerin
 theorem proof_of_rev_append_local_entail_wit_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_goal.rev_append_local_entail_wit_2 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l1
   have hg : rev_append_local_guardP (x::l0,l2) := List.cons_ne_nil _ _
   have hs : safeExec ATrue (MonadErr.bind (rev_append_local_M_loop l0 (x::l2)) rev_append_local_M_loop_end) X := by
@@ -42,6 +45,7 @@ theorem proof_of_rev_append_local_entail_wit_2 : SimpleC.EE.LLM_bench.Engineerin
 theorem proof_of_rev_append_local_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_goal.rev_append_local_return_wit_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero src l1 PreH1)
   Intros_p he
   subst l1

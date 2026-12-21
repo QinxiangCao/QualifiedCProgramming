@@ -5,7 +5,7 @@
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_LLM.sll_insert_sort_lib */
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.sll_insert_sort_lib */
 
-/*@ Extern Coq (Permutation: list Z -> list Z -> Prop)
+/*@ Extern (Permutation: list Z -> list Z -> Prop)
                (increasing: list Z -> Prop)
                (insert: Z -> list Z -> list Z)
                (strict_upperbound: Z -> list Z -> Prop)

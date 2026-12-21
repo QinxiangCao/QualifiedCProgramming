@@ -20,7 +20,7 @@
 #define MOD 998244353LL
 #define MAXV 100001
 
-/*@ Extern Coq
+/*@ Extern
       (pow_mod : Z -> Z -> Z)
       (pool_closed_form : Z -> Z -> Z -> Z)
       (PowmodState : Z -> Z -> Z -> Z -> Z -> Prop)
@@ -90,7 +90,7 @@ static long long pool_sum(long long k, long long S, long long S2)
 /* solver: the required sum over all valid (A, B) with gcd(A) = 1. */
 /* QCP_INSERT_BEGIN:shard09-P096-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P096_1436F_sum_over_subsets_lib */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> list Z -> Prop)
       (Spec : list Z -> list Z -> Z -> Prop)
       (maximum_value : list Z -> Z)

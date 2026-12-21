@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Algorithms.rod_cutting.rod_cutting_c_program.
+#[local] Existing Instance rod_cutting_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.rod_cutting Require Import rod_cutting_goal.
 From SimpleC.EE.LLM_bench.Algorithms.rod_cutting Require Import rod_cutting_proof_auto.

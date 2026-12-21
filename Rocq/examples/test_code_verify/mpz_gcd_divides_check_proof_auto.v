@@ -1,9 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.test_code_verify Require Import mpz_gcd_divides_check_c_program.
 From SimpleC.EE.test_code_verify Require Import mpz_gcd_divides_check_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.test_code_verify Require Import mpz_gcd_divides_check_c_program_spec.
+Import mpz_gcd_divides_check_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.test_code_verify.mpz_gcd_divides_check_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_mpz_gcd_divides_check_safety_wit_1 : mpz_gcd_divides_check_safety_wit_1.
 Proof. Admitted.

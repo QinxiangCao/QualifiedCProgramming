@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_h_program solver_qcp_h_program solver_qcp_internal_h_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.minisat Require Export solver_qcp_shared_semantics.
 Import naive_C_Rules.
@@ -7,6 +8,29 @@ Local Open Scope list.
 Local Open Scope sac.
 
 (** ===== group: clause_is_lit ===== *)
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
+
+(* The generated solver layout identifies the embedded field as stats_t.
+   The member's offset is irrelevant: both sides use the same lookup. *)
+Lemma msat_dot_field_addr_arrow (s : Z) (f : string) :
+  &(s # struct "solver_t" ->ₛ "stats" .ₛ f) =
+  &(((&(s # struct "solver_t" ->ₛ "stats"))) # struct "stats_t" ->ₛ f).
+Proof.
+  change (field_address (&(s # struct "solver_t" ->ₛ "stats"))
+            (field_type (COT_base (FET_struct "solver_t")) "stats") f =
+          field_address (&(s # struct "solver_t" ->ₛ "stats"))
+            (COT_base (FET_struct "stats_t")) f).
+  unfold field_type.
+  rewrite RecordLayoutsolver_t_type_stats.
+  reflexivity.
+Qed.
+
 Lemma clause_read_lit_value__clause_is_lit : forall c,
   0 <= c ->
   tagged_word c ->
@@ -980,42 +1004,56 @@ Proof.
   apply Hnotin. simpl. left. symmetry. exact Heq.
 Qed.
 
+Local Lemma msat_first_two_cells : forall p l,
+  2 <= Zlength l ->
+  IntArray.seg p 0 (Zlength l) l --||--
+  p # Int |-> Znth 0 l 0 **
+  (p + sizeof(INT)) # Int |-> Znth 1 l 0 **
+  IntArray.seg p 2 (Zlength l) (sublist 2 (Zlength l) l).
+Proof.
+  intros p [|a [|b rest]] Hlen; try (rewrite ?Zlength_cons, Zlength_nil in Hlen; lia).
+  rewrite sublist_cons2 by lia.
+  change (sublist (2 - 1) (Zlength (a :: b :: rest) - 1) (b :: rest))
+    with (sublist 1 (Zlength (a :: b :: rest) - 1) (b :: rest)).
+  rewrite (sublist_cons2 1 (Zlength (a :: b :: rest) - 1) b rest)
+    by (rewrite !Zlength_cons in Hlen |- *; lia).
+  replace (Zlength (a :: b :: rest) - 1 - 1) with (Zlength rest)
+    by (rewrite !Zlength_cons; lia).
+  rewrite sublist_self by reflexivity.
+  rewrite IntArray.seg_unfold, IntArray.seg_unfold.
+  rewrite Z.mul_0_l, Z.add_0_r.
+  rewrite Znth0_cons, Znth_cons by lia.
+  rewrite Znth0_cons.
+  rewrite Z.add_0_l, Z.mul_1_l.
+  change (1 + 1) with 2.
+  split; cancel; reflexivity.
+Qed.
+
 Lemma intarray_expose_first_two__clause_new : forall p l,
   2 <= Zlength l ->
   IntArray.seg p 0 (Zlength l) l |--
   p # Int |-> Znth 0 l 0 **
   (p + sizeof(INT)) # Int |-> Znth 1 l 0 **
   IntArray.seg p 2 (Zlength l) (sublist 2 (Zlength l) l).
-Proof. msat_intarray_first_two a b rest. Qed.
-
-Lemma msat_dot_field_addr_arrow :
-  forall (L : lvalue_expr) (t : front_end_type) (f : string),
-    eval_addr_expr (RE_addr_of (LE_dot_field L f)) =
-    eval_addr_expr (RE_addr_of
-      (LE_arrow_field (RE_const (eval_addr_expr (RE_addr_of L)) t) f)).
 Proof.
-  intros L t f. apply eval_addr_expr_congr.
-  eapply rvalue_expr_equiv_trans.
-  - apply addr_of_arrow_field.
-  - apply RE_addr_of_congr. apply LE_arrow_field_congr.
-    + apply rvalue_expr_equiv_sym. apply eval_addr.
-    + reflexivity.
+  intros p l Hlen. apply (proj1 (msat_first_two_cells p l Hlen)).
 Qed.
+
 
 Lemma stats_rep_from_solver_cells__clause_new :
   forall s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10,
-  (&(s # "solver_t" ->ₛ "stats" .ₛ "starts") # UInt64 |-> x0 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "decisions") # UInt64 |-> x1 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "propagations") # UInt64 |-> x2 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "inspects") # UInt64 |-> x3 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "conflicts") # UInt64 |-> x4 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "clauses") # UInt64 |-> x5 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "clauses_literals") # UInt64 |-> x6 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "learnts") # UInt64 |-> x7 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "learnts_literals") # UInt64 |-> x8 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "max_literals") # UInt64 |-> x9 **
-   &(s # "solver_t" ->ₛ "stats" .ₛ "tot_literals") # UInt64 |-> x10)
-  |-- stats_rep &(s # "solver_t" ->ₛ "stats")
+  (&(s # struct "solver_t" ->ₛ "stats" .ₛ "starts") # UInt64 |-> x0 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "decisions") # UInt64 |-> x1 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "propagations") # UInt64 |-> x2 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "inspects") # UInt64 |-> x3 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "conflicts") # UInt64 |-> x4 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "clauses") # UInt64 |-> x5 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "clauses_literals") # UInt64 |-> x6 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "learnts") # UInt64 |-> x7 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "learnts_literals") # UInt64 |-> x8 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "max_literals") # UInt64 |-> x9 **
+   &(s # struct "solver_t" ->ₛ "stats" .ₛ "tot_literals") # UInt64 |-> x10)
+  |-- stats_rep &(s # struct "solver_t" ->ₛ "stats")
         (x0 :: x1 :: x2 :: x3 :: x4 :: x5 :: x6 :: x7 :: x8 :: x9 :: x10 :: nil).
 Proof.
   intros s x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10.
@@ -1035,7 +1073,9 @@ Lemma intarray_refold_first_two__clause_remove : forall p l,
   (p + sizeof(INT)) # Int |-> Znth 1 l 0 **
   IntArray.seg p 2 (Zlength l) (sublist 2 (Zlength l) l)
   |-- IntArray.seg p 0 (Zlength l) l.
-Proof. msat_intarray_first_two a b rest. Qed.
+Proof.
+  intros p l Hlen. apply (proj2 (msat_first_two_cells p l Hlen)).
+Qed.
 
 (** ===== group: assume ===== *)
 Lemma replace_nth_zero_comm__assume :
@@ -1952,13 +1992,13 @@ Qed.
 
 Lemma solver_record_finish_refold__record :
   forall s M lvl words cla_inc wl,
-    Vecp.rep &(s # "solver_t" ->ₛ "learnts")
+    Vecp.rep &(s # struct "solver_t" ->ₛ "learnts")
       (db_words (ms_learnt M)) **
     clause_db_rep (ms_learnt M) **
-    &(s # "solver_t" ->ₛ "cla_inc") # Float |-> cla_inc **
-    &(s # "solver_t" ->ₛ "stats" .ₛ "learnts") # UInt64
+    &(s # struct "solver_t" ->ₛ "cla_inc") # Float |-> cla_inc **
+    &(s # struct "solver_t" ->ₛ "stats" .ₛ "learnts") # UInt64
       |-> MiniSatTarget.lo64 (stats_learnts (ms_stats M) + 1) **
-    &(s # "solver_t" ->ₛ "stats" .ₛ "learnts_literals") # UInt64
+    &(s # struct "solver_t" ->ₛ "stats" .ₛ "learnts_literals") # UInt64
       |-> MiniSatTarget.lo64 (stats_learnts_literals (ms_stats M) + Zlength words) **
     solver_record_finish_frame_at s M lvl wl
     |-- solver_rep_levels_wl_at s
@@ -2003,8 +2043,8 @@ Proof.
   unfold db_words.
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
   all: try exact Hshape'.
-  csimpl.
-  msat_entailer_with lia.
+  rewrite <- !msat_dot_field_addr_arrow, !addr_of_arrow_field.
+  cancel.
 Qed.
 
 Lemma clause_new_success_installs_word__record :
@@ -3335,3 +3375,5 @@ Proof.
               ** exact Hminl.
 Qed.
 
+
+End WithCEnv.

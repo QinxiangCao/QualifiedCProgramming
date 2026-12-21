@@ -11,7 +11,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P058_132C_logo_turtle_lib
 #define AT(a, c, d, p) (a)[((c) * 2 + (d)) * W + (p)]
 
 /* QCP_INSERT_BEGIN:P058_132C_logo_turtle.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Z -> Prop)
       (TurtleLayerMeaning : list Z -> Z -> Z -> list Z -> Prop)
       (TurtleNextPrefix : list Z -> Z -> Z -> Z -> list Z -> Prop)

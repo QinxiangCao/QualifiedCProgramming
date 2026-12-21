@@ -12,7 +12,8 @@ lemma pure_notation_without_spatial_instance:
   by (rule refl)+
 end
 
-context QCP32BE_Operations
+locale InterfaceProgram = QCP32BE_Operations + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
+context InterfaceProgram
 begin
 context includes qcp_c_notation and qcp_sac and qcp_typed_store
 begin
@@ -22,14 +23,14 @@ lemma printer_variable_address_expansion:
 
 definition printer_long_assertion :: "int \<Rightarrow> bool" where
   "printer_long_assertion x \<longleftrightarrow>
-    ((&(''i'') # INT |-> x) |-- (EX y::int.
+    (((variable_address ''i'') # INT |-> x) |-- (EX y::int.
       \<lceil>0\<le>y\<rceil>\<^sub>p && \<lceil>1\<le>y\<rceil>\<^sub>p && \<lceil>2\<le>y\<rceil>\<^sub>p &&
       \<lceil>3\<le>y\<rceil>\<^sub>p && \<lceil>4\<le>y\<rceil>\<^sub>p && \<lceil>5\<le>y\<rceil>\<^sub>p &&
       \<lceil>6\<le>y\<rceil>\<^sub>p && \<lceil>7\<le>y\<rceil>\<^sub>p && \<lceil>8\<le>y\<rceil>\<^sub>p &&
       \<lceil>9\<le>y\<rceil>\<^sub>p && \<lceil>10\<le>y\<rceil>\<^sub>p && \<lceil>11\<le>y\<rceil>\<^sub>p &&
       \<lceil>12\<le>y\<rceil>\<^sub>p && \<lceil>13\<le>y\<rceil>\<^sub>p &&
-      (&(''a'') # INT |-> y) ** (&(''b'') # INT |-> y) ** (&(''c'') # INT |-> y) **
-      (&(''d'') # INT |-> y) ** (&(''e'') # INT |-> y) ** (&(''i'') # INT |-> x)))"
+      ((variable_address ''a'') # INT |-> y) ** ((variable_address ''b'') # INT |-> y) ** ((variable_address ''c'') # INT |-> y) **
+      ((variable_address ''d'') # INT |-> y) ** ((variable_address ''e'') # INT |-> y) ** ((variable_address ''i'') # INT |-> x)))"
 end
 context includes simplec_c_notation
 begin

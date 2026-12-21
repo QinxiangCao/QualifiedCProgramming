@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.stdlib.glibc.memmove_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 example : SimpleC.stdlib.glibc.memmove_goal.memmove_return_wit_3_split_goal_1 := by
   sorry
 
@@ -49,9 +51,6 @@ theorem proof_of_memmove_byte_memory_spec_entail_left_overlap : SimpleC.stdlib.g
   sorry
 
 theorem proof_of_memmove_byte_memory_spec_entail_separated : SimpleC.stdlib.glibc.memmove_goal.memmove_byte_memory_spec_entail_separated := by
-  sorry
-
-theorem proof_of_mm_copy_forward_default_entail_direction_spec : SimpleC.stdlib.glibc.memmove_goal.mm_copy_forward_default_entail_direction_spec := by
   sorry
 
 

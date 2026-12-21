@@ -1929,42 +1929,8 @@ Qed.
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hshape_rec :
-    forall (storeA : addr -> Z -> Z -> Assertion) k x lo hi,
-      store_undef_array_rec (fun x lo => EX a : Z, storeA x lo a)
-        x lo hi k
-      |-- EX l : list Z, store_array_rec storeA x lo hi l).
-  {
-    intros storeA k.
-    induction k as [|k IH]; intros x lo hi; simpl.
-    - Exists (@nil Z).
-      simpl.
-      split_pure_spatial.
-      + Intros_p Hlohi.
-        cancel.
-      + Intros_p Hlohi2.
-        split_pures; dump_pre_spatial; auto.
-    - Intros a.
-      sep_apply_l_atomic (IH x (lo + 1) hi).
-      Intros l.
-      Exists (a :: l).
-      simpl.
-      cancel.
-  }
-  assert (Hshape_full :
-    forall x n,
-      CharArray.full_shape x n
-      |-- EX l : list Z, CharArray.full x n l).
-  {
-    intros x arr_size.
-    unfold CharArray.full_shape, CharArray.full,
-      store_undef_array, store_array.
-    apply Hshape_rec.
-  }
-  sep_apply_l_atomic (Hshape_full g (n * m)).
+  sep_apply_l_atomic (CharArray.full_shape_to_full g (n * m)).
   Intros flat.
-  prop_apply_p (CharArray.full_Zlength g (n * m) flat).
-  Intros_p Hflat_length.
   Exists flat.
   split_pure_spatial.
   - cancel.

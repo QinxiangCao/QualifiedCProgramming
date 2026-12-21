@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.Verification.int_ptr_array2_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -43,7 +45,6 @@ theorem int_ptr_array2_strategy1_correctness : SimpleC.Verification.int_ptr_arra
 
 theorem int_ptr_array2_strategy4_correctness : SimpleC.Verification.int_ptr_array2_strategy_goal.int_ptr_array2_strategy4 := by
   unfold SimpleC.Verification.int_ptr_array2_strategy_goal.int_ptr_array2_strategy4
-  simp only [array_context_eq, ptr_array_context_eq]
   pre_process
   entailer!
   subst_vars

@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (text)))) (PreH2 : (((@Zlength Int) (text)) <= 200000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (text)))) -> (((Znth i text (0 : Int)) = 48) ∨ ((Znth i text (0 : Int)) = 49)))) (PreH4 : (n = ((@Zlength Int) (text)))) ,
@@ -54,6 +57,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨prefix_initial text,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) > mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
@@ -103,6 +107,7 @@ theorem proof_of_solver_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hnew,hp.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) > mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
@@ -152,6 +157,7 @@ theorem proof_of_solver_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hnew,hp.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
@@ -201,6 +207,7 @@ theorem proof_of_solver_entail_wit_2_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hnew,hp.2,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) < mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
@@ -250,6 +257,7 @@ theorem proof_of_solver_entail_wit_2_4 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hnew,hp.2,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) <= mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
@@ -299,6 +307,7 @@ theorem proof_of_solver_entail_wit_2_5 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hnew,hp.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur + 1) <= mx)) (PreH2 : ((cur + 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
@@ -348,6 +357,7 @@ theorem proof_of_solver_entail_wit_2_6 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hnew,hp.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 49)) (PreH4 : ((Z.land cur 1) ≠ (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
@@ -397,6 +407,7 @@ theorem proof_of_solver_entail_wit_2_7 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hnew,hp.2,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : ((cur - 1) <= mx)) (PreH2 : ((cur - 1) >= mn)) (PreH3 : ((Znth i (text ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 49)) (PreH4 : ((Z.land cur 1) = (0 : Int))) (PreH5 : (i < n)) (PreH6 : (1 <= ((@Zlength Int) (text)))) (PreH7 : (((@Zlength Int) (text)) <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((-i) <= mn)) (PreH13 : (mn <= cur)) (PreH14 : (cur <= mx)) (PreH15 : (mx <= i)) (PreH16 : ((Z.land cur 1) = (Z.land i 1))) (PreH17 : (FoldPrefixAlternatingState text i cur mn mx)) ,
@@ -446,6 +457,7 @@ theorem proof_of_solver_entail_wit_2_8 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hnew,hp.2,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P081_1965C_folding_strip_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (n : Int) (s : Int) (i : Int) (mn : Int) (cur : Int) (mx : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= ((@Zlength Int) (text)))) (PreH3 : (((@Zlength Int) (text)) <= 200000)) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (text)))) -> (((Znth k text (0 : Int)) = 48) ∨ ((Znth k text (0 : Int)) = 49)))) (PreH5 : (n = ((@Zlength Int) (text)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : ((-i) <= mn)) (PreH9 : (mn <= cur)) (PreH10 : (cur <= mx)) (PreH11 : (mx <= i)) (PreH12 : ((Z.land cur 1) = (Z.land i 1))) (PreH13 : (FoldPrefixAlternatingState text i cur mn mx)) ,

@@ -2,8 +2,12 @@
 #define GLIBC_AVAILABLE_H
 #include "verification_stdlib.h"
 #include "verification_list.h"
+/*@ Import Lean import SimpleC.stdlib.glibc.two_way_dynamic_lib */
+/*@ Printing Lean Name tw_nonzero_bytes := SimpleC.stdlib.glibc.two_way_dynamic_lib.tw_nonzero_bytes */
+/*@ Printing Lean Name tw_probe_result := SimpleC.stdlib.glibc.two_way_dynamic_lib.tw_probe_result */
+/*@ Printing Lean Name tw_terminator := SimpleC.stdlib.glibc.two_way_dynamic_lib.tw_terminator */
 typedef unsigned long long probe_size_t;
-/*@ Extern Coq (UCharArray::full : Z -> Z -> list Z -> Assertion)
+/*@ Extern (UCharArray::full : Z -> Z -> list Z -> Assertion)
                (tw_nonzero_bytes : list Z -> Prop)
                (tw_terminator : Z -> Z -> Assertion)
                (tw_probe_result : Z -> Z -> Z -> Z -> Prop) */

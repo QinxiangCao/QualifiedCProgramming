@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.stdlib.glibc Require Import strstr_c_program.
+From SimpleC.EE.stdlib.glibc Require Import strstr_c_program_spec.
+Import strstr_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.stdlib.glibc.strstr_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function gs_read -----*)
 

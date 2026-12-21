@@ -11,11 +11,11 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P026_2000D_right_left_wrong_lib */
-/*@ Extern Coq
+/*@ Extern
       (PrefixSumsPrefix : list Z -> list Z -> Prop)
       (PrefixSums : list Z -> list Z -> Prop)
       (GreedyProgress : list Z -> list Z -> Z -> Z -> Z -> Prop)

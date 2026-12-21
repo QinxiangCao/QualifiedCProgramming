@@ -14,8 +14,14 @@ import coq_tooling_makefile as makefile
 
 
 @pytest.mark.parametrize("module", ["sat_shared_lib", "cdcl_shared_lib"])
-def test_nested_shared_library_keeps_its_own_logical_root(module):
-    shared = Path(f"Rocq/examples/Applications_human/cdcllib/{module}.v")
+def test_shared_library_keeps_its_own_logical_root(module):
+    shared = Path(f"Rocq/cdcllib/{module}.v")
+    # A second recursive mapping would remap this directory on every coqc run.
+    roots = [
+        logical for _, physical, logical in common.FIXED_LOAD_PATH_MAPPINGS
+        if shared.is_relative_to(physical)
+    ]
+    assert roots == ["CDCLLib"]
     assert common.relative_to_logical_module(shared) == f"CDCLLib.{module}"
     assert common.logical_module_to_relative(f"CDCLLib.{module}") == shared
     client = Path("Rocq/examples/Applications_human/CDCL/CDCL_qcp_lib.v")
@@ -118,3 +124,18 @@ def test_native_strategy_rebuild_with_library_overlay_and_cross_directory_import
     denied = common.run_coqc_check(backend, **kwargs, overlays={bridge: replacement})
     assert denied["status"] == "failed" and "Overlay destinations" in str(denied), denied
     assert all((root / source).read_text(encoding="utf-8") == text for source, text in texts.items())
+
+
+@pytest.mark.parametrize("module", ["Stdlib.ZArith", "Corelib.Classes.Morphisms", "Coq.ZArith.ZArith", "Ltac2.Ltac2"])
+def test_installed_rocq_libraries_are_not_workspace_dependencies(module):
+    source = Path("Rocq/examples/demo/case_lib.v")
+    plan = {"dependencies": {source.as_posix(): []}}
+    assert common.current_graph(plan, {source: f"Require Import {module}.\n"}) == {source: ()}
+
+
+@pytest.mark.parametrize("module", ["StdlibExtra.ZArith", "CorelibExtra.Morphisms", "SimpleC.EE.other.missing_lib"])
+def test_standard_library_recognition_keeps_workspace_graph_boundary(module):
+    source = Path("Rocq/examples/demo/case_lib.v")
+    plan = {"dependencies": {source.as_posix(): []}}
+    with pytest.raises(ValueError, match="outside the prepared dependency graph"):
+        common.current_graph(plan, {source: f"Require Import {module}.\n"})

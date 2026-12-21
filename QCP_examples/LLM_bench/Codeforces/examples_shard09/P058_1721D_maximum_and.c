@@ -18,7 +18,7 @@
 /*@ Import Lean import AUXLib.MonotonicList */
 /*@ Printing Lean Name mono_nondec := AUXLib.mono_nondec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P058_1721D_maximum_and_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> Z -> Prop)
       (MaskFeasible : list Z -> list Z -> Z -> Prop)
       (MaskedBuffersPrefix : list Z -> list Z -> Z -> list Z -> list Z -> Z -> Prop)

@@ -12,13 +12,12 @@ local instance : SacContext := ⟨naive_C_Rules⟩
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 set_option maxHeartbeats 500000
-
+local instance : CEnv :=
+  let vars : CEnv := inferInstance
+  gmp_def_h_program.ProgramCEnv vars.variable_address vars.variable_type
 
 noncomputable def mpz_sizeof:Int:=sizeof(struct "__mpz_struct")
-/-- The same 32-bit mini-gmp ABI assumption as Rocq's `GeGmpArray.sizeof_mpz_struct`:
-    two 4-byte ints and one 4-byte pointer. The current printer names the struct
-    directly. This is a layout assumption, not a proved program obligation. -/
-axiom sizeof_mpz_struct : sizeof(struct "__mpz_struct") = 12
+theorem sizeof_mpz_struct : sizeof(struct "__mpz_struct") = 12 := rfl
 
 theorem mpz_sizeof_eq_12 : mpz_sizeof = 12 := sizeof_mpz_struct
 
@@ -60,16 +59,15 @@ theorem raw_snoc (base i:Int) (hi:0≤i):mpz_raw_range base 0 i ** mpz_raw_heade
   exact raw_snoc_rec i.toNat base 0 i (by omega)
 theorem raw_empty (base:Int):emp |-- mpz_raw_range base 0 0:=fun _ h=>⟨rfl,h⟩
 theorem array_empty (base:Int) (xs:List Int):mpz_array base 0 xs |-- emp:=by
-  unfold mpz_array SimpleC.SL.SeparationLogic.AggregateRules.store_array SimpleC.SL.CommonAssertion.DerivedPredSig.store_array
-  sep_apply (naive_C_Rules.store_array_rec_nil Int mpz_store base 0 xs)
+  sep_apply (naive_C_Rules.store_array_rec_nil Int (mpz_store base) 0 xs)
   entailer!
 theorem rec_empty (base lo:Int) (xs:List Int):store_array_rec mpz_store base lo lo xs |-- emp:=by
-  sep_apply (naive_C_Rules.store_array_rec_nil Int mpz_store base lo xs)
+  sep_apply (naive_C_Rules.store_array_rec_nil Int (mpz_store base) lo xs)
   entailer!
 theorem rec_head (base lo hi:Int) (xs:List Int) (hb:lo<hi):
     store_array_rec mpz_store base lo hi xs |--
       mpz_store base lo (Znth 0 xs 0) ** store_array_rec mpz_store base (lo+1) hi (sublist 1 (hi-lo) xs):=by
-  have hlen:=naive_C_Rules.store_array_rec_Zlength Int mpz_store base lo hi xs
+  have hlen:=naive_C_Rules.store_array_rec_Zlength Int (mpz_store base) lo hi xs
   intro st hh
   have hl:Zlength xs=hi-lo:=hlen st hh
   cases xs with
@@ -98,20 +96,7 @@ theorem raw_done (base i : Int) : mpz_raw_range base i i |-- emp := by
 theorem initialized_snoc (base lo hi : Int) (xs : List Int) (v : Int) :
     store_array_rec mpz_store base lo hi xs ** mpz_store base hi v |--
       store_array_rec mpz_store base lo (hi+1) (xs ++ [v]) := by
-  induction xs generalizing lo with
-  | nil =>
-    change ((“lo = hi” && (“([] : List Int) = []” && emp)) ** mpz_store base hi v) |--
-      mpz_store base lo v ** (“lo+1=hi+1” && (“([] : List Int) = []” && emp))
-    pureIntros
-    subst_vars
-    entailer!
-  | cons x xs ih =>
-    change (mpz_store base lo x ** store_array_rec mpz_store base (lo+1) hi xs) ** mpz_store base hi v |--
-      mpz_store base lo x ** store_array_rec mpz_store base (lo+1) (hi+1) (xs++[v])
-    have ha : (mpz_store base lo x ** store_array_rec mpz_store base (lo+1) hi xs) ** mpz_store base hi v |--
-        mpz_store base lo x ** (store_array_rec mpz_store base (lo+1) hi xs ** mpz_store base hi v) := by cancel
-    exact naive_C_Rules.toContext.derivable1_trans _ _ _ ha
-      (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (fun _ h=>h) (ih (lo+1)))
+  exact naive_C_Rules.indexed_seg_append (mpz_store base) lo hi xs v
 
 theorem array_snoc (base i : Int) (xs : List Int) (v : Int) :
     mpz_array base i xs ** store_Z (base+i*sizeof(struct "__mpz_struct")) v |--

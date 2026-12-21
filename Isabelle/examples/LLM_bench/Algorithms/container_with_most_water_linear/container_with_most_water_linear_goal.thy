@@ -4,13 +4,15 @@ begin
 
 named_theorems container_with_most_water_linear_goal_vc_proofs "Primary VC proofs"
 
-locale container_with_most_water_linear_goal_Operations = QCP32BE_Operations 
+locale container_with_most_water_linear_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all")]\<close>
 
@@ -23,11 +25,11 @@ abbreviation maxAreaLinear_safety_wit_1 :: "bool" where
       ((Zlength l) = heightSize) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''maximumArea'') # INT |->_)
-  ** (&(''right'') # INT |->_)
-  ** (&(''left'') # INT |->_)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
+      ((  ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
   ** (IntArray.full height heightSize l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -41,11 +43,11 @@ abbreviation maxAreaLinear_safety_wit_2 :: "bool" where
       ((Zlength l) = heightSize) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''maximumArea'') # INT |->_)
-  ** (&(''right'') # INT |->_)
-  ** (&(''left'') # INT |->_)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
+      ((  ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
   ** (IntArray.full height heightSize l)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_safety_wit_3 :: "bool" where
@@ -58,11 +60,11 @@ abbreviation maxAreaLinear_safety_wit_3 :: "bool" where
       ((Zlength l) = heightSize) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''maximumArea'') # INT |->_)
-  ** (&(''right'') # INT |->_)
-  ** (&(''left'') # INT |->_)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
+      ((  ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
   ** (IntArray.full height heightSize l)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
@@ -77,11 +79,11 @@ abbreviation maxAreaLinear_safety_wit_4 :: "bool" where
       ((Zlength l) = heightSize) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''maximumArea'') # INT |->_)
-  ** (&(''right'') # INT |->_)
-  ** (&(''left'') # INT |->_)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
+      ((  ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
   ** (IntArray.full height heightSize l)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_safety_wit_5 :: "bool" where
@@ -95,11 +97,11 @@ abbreviation maxAreaLinear_safety_wit_5 :: "bool" where
       ((Zlength l) = heightSize) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''maximumArea'') # INT |->_)
-  ** (&(''right'') # INT |->_)
-  ** (&(''left'') # INT |->_)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
+      ((  ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
   ** (IntArray.full height heightSize l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -114,11 +116,11 @@ abbreviation maxAreaLinear_safety_wit_6 :: "bool" where
       ((Zlength l) = heightSize) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''maximumArea'') # INT |->_)
-  ** (&(''right'') # INT |->_)
-  ** (&(''left'') # INT |-> 0)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
+      ((  ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
   ** (IntArray.full height heightSize l)) |-- (  \<lceil>((heightSize - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (heightSize - 1))\<rceil>\<^sub>p))))"
 
@@ -133,11 +135,11 @@ abbreviation maxAreaLinear_safety_wit_7 :: "bool" where
       ((Zlength l) = heightSize) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''maximumArea'') # INT |->_)
-  ** (&(''right'') # INT |->_)
-  ** (&(''left'') # INT |-> 0)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
+      ((  ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
   ** (IntArray.full height heightSize l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -152,11 +154,11 @@ abbreviation maxAreaLinear_safety_wit_8 :: "bool" where
       ((Zlength l) = heightSize) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''maximumArea'') # INT |->_)
-  ** (&(''right'') # INT |-> (heightSize - 1))
-  ** (&(''left'') # INT |-> 0)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
+      ((  ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> (heightSize - 1))
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
   ** (IntArray.full height heightSize l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -175,12 +177,12 @@ abbreviation maxAreaLinear_safety_wit_9 :: "bool" where
       (LinearContainerTwoPointerInvariant l left right maximumArea) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''width'') # INT |->_)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''maximumArea'') # INT |-> maximumArea)
+      ((  ((cenv_variable_address qcp_selected_env ''width'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)
   ** (IntArray.full height heightSize l)) |-- (  \<lceil>((right - left) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (right - left))\<rceil>\<^sub>p))))"
 
@@ -202,14 +204,14 @@ abbreviation maxAreaLinear_safety_wit_10 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''area'') # INT |->_)
-  ** (&(''shorterHeight'') # INT |-> (Znth left l 0))
-  ** (&(''width'') # INT |-> (right - left))
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth left l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> (Znth left l 0))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> (right - left))
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth left l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((right - left) * (Znth left l 0)))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (l::(int list)) (height::int) (heightSize::int) (left::int) (right::int) (maximumArea::int).
@@ -227,14 +229,14 @@ abbreviation maxAreaLinear_safety_wit_10 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''area'') # INT |->_)
-  ** (&(''shorterHeight'') # INT |-> (Znth left l 0))
-  ** (&(''width'') # INT |-> (right - left))
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth left l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> (Znth left l 0))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> (right - left))
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth left l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((right - left) * (Znth left l 0)))\<rceil>\<^sub>p)))))"
 
 abbreviation maxAreaLinear_safety_wit_10_split_goal_1 :: "bool" where
@@ -254,14 +256,14 @@ abbreviation maxAreaLinear_safety_wit_10_split_goal_1 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''area'') # INT |->_)
-  ** (&(''shorterHeight'') # INT |-> (Znth left l 0))
-  ** (&(''width'') # INT |-> (right - left))
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth left l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> (Znth left l 0))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> (right - left))
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth left l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_safety_wit_10_split_goal_2 :: "bool" where
   "maxAreaLinear_safety_wit_10_split_goal_2 \<equiv>
@@ -280,14 +282,14 @@ abbreviation maxAreaLinear_safety_wit_10_split_goal_2 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''area'') # INT |->_)
-  ** (&(''shorterHeight'') # INT |-> (Znth left l 0))
-  ** (&(''width'') # INT |-> (right - left))
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>((INT_MIN) <= ((right - left) * (Znth left l 0)))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> (Znth left l 0))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> (right - left))
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>((INT_MIN) <= ((right - left) * (Znth left l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_safety_wit_11 :: "bool" where
   "maxAreaLinear_safety_wit_11 \<equiv>
@@ -307,14 +309,14 @@ abbreviation maxAreaLinear_safety_wit_11 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''area'') # INT |->_)
-  ** (&(''shorterHeight'') # INT |-> (Znth right l 0))
-  ** (&(''width'') # INT |-> (right - left))
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth right l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> (Znth right l 0))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> (right - left))
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth right l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((right - left) * (Znth right l 0)))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (l::(int list)) (height::int) (heightSize::int) (left::int) (right::int) (maximumArea::int).
@@ -332,14 +334,14 @@ abbreviation maxAreaLinear_safety_wit_11 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''area'') # INT |->_)
-  ** (&(''shorterHeight'') # INT |-> (Znth right l 0))
-  ** (&(''width'') # INT |-> (right - left))
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth right l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> (Znth right l 0))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> (right - left))
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth right l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((right - left) * (Znth right l 0)))\<rceil>\<^sub>p)))))"
 
 abbreviation maxAreaLinear_safety_wit_11_split_goal_1 :: "bool" where
@@ -359,14 +361,14 @@ abbreviation maxAreaLinear_safety_wit_11_split_goal_1 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''area'') # INT |->_)
-  ** (&(''shorterHeight'') # INT |-> (Znth right l 0))
-  ** (&(''width'') # INT |-> (right - left))
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth right l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> (Znth right l 0))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> (right - left))
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(((right - left) * (Znth right l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_safety_wit_11_split_goal_2 :: "bool" where
   "maxAreaLinear_safety_wit_11_split_goal_2 \<equiv>
@@ -385,14 +387,14 @@ abbreviation maxAreaLinear_safety_wit_11_split_goal_2 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''area'') # INT |->_)
-  ** (&(''shorterHeight'') # INT |-> (Znth right l 0))
-  ** (&(''width'') # INT |-> (right - left))
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>((INT_MIN) <= ((right - left) * (Znth right l 0)))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> (Znth right l 0))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> (right - left))
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>((INT_MIN) <= ((right - left) * (Znth right l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_safety_wit_12 :: "bool" where
   "maxAreaLinear_safety_wit_12 \<equiv>
@@ -419,14 +421,14 @@ abbreviation maxAreaLinear_safety_wit_12 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''shorterHeight'') # INT |-> shorterHeight)
-  ** (&(''area'') # INT |-> area)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> shorterHeight)
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |-> area)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>((left + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left + 1))\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_safety_wit_13 :: "bool" where
@@ -454,14 +456,14 @@ abbreviation maxAreaLinear_safety_wit_13 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''shorterHeight'') # INT |-> shorterHeight)
-  ** (&(''area'') # INT |-> area)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> shorterHeight)
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |-> area)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_safety_wit_14 :: "bool" where
@@ -489,14 +491,14 @@ abbreviation maxAreaLinear_safety_wit_14 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''shorterHeight'') # INT |-> shorterHeight)
-  ** (&(''area'') # INT |-> area)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>((right - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> shorterHeight)
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |-> area)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>((right - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (right - 1))\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_safety_wit_15 :: "bool" where
@@ -524,14 +526,14 @@ abbreviation maxAreaLinear_safety_wit_15 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full height heightSize l)
-  ** (&(''height'') # PTR |-> height)
-  ** (&(''heightSize'') # INT |-> heightSize)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''shorterHeight'') # INT |-> shorterHeight)
-  ** (&(''area'') # INT |-> area)
-  ** (&(''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''height'') # PTR |-> height)
+  ** ((cenv_variable_address qcp_selected_env ''heightSize'') # INT |-> heightSize)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''shorterHeight'') # INT |-> shorterHeight)
+  ** ((cenv_variable_address qcp_selected_env ''area'') # INT |-> area)
+  ** ((cenv_variable_address qcp_selected_env ''maximumArea'') # INT |-> maximumArea)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation maxAreaLinear_entail_wit_1 :: "bool" where
@@ -1509,7 +1511,7 @@ abbreviation maxAreaLinear_partial_solve_wit_1 :: "bool" where
   \<lceil>(LinearContainerTwoPointerInvariant l left right maximumArea)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((height + (left * sizeof(INT))) # INT |-> (Znth left l 0))
+  &&  ((height + (left * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth left l 0))
   ** (IntArray.missing_i height left (0::int) heightSize l)))))"
 
 abbreviation maxAreaLinear_partial_solve_wit_2 :: "bool" where
@@ -1539,7 +1541,7 @@ abbreviation maxAreaLinear_partial_solve_wit_2 :: "bool" where
   \<lceil>(LinearContainerTwoPointerInvariant l left right maximumArea)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((height + (right * sizeof(INT))) # INT |-> (Znth right l 0))
+  &&  ((height + (right * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth right l 0))
   ** (IntArray.missing_i height right (0::int) heightSize l)))))"
 
 abbreviation maxAreaLinear_partial_solve_wit_3 :: "bool" where
@@ -1571,7 +1573,7 @@ abbreviation maxAreaLinear_partial_solve_wit_3 :: "bool" where
   \<lceil>(LinearContainerTwoPointerInvariant l left right maximumArea)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((height + (left * sizeof(INT))) # INT |-> (Znth left l 0))
+  &&  ((height + (left * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth left l 0))
   ** (IntArray.missing_i height left (0::int) heightSize l)))))"
 
 abbreviation maxAreaLinear_partial_solve_wit_4 :: "bool" where
@@ -1603,7 +1605,7 @@ abbreviation maxAreaLinear_partial_solve_wit_4 :: "bool" where
   \<lceil>(LinearContainerTwoPointerInvariant l left right maximumArea)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((height + (right * sizeof(INT))) # INT |-> (Znth right l 0))
+  &&  ((height + (right * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth right l 0))
   ** (IntArray.missing_i height right (0::int) heightSize l)))))"
 
 abbreviation maxAreaLinear_partial_solve_wit_5 :: "bool" where
@@ -1649,7 +1651,7 @@ abbreviation maxAreaLinear_partial_solve_wit_5 :: "bool" where
   \<lceil>(LinearContainerTwoPointerInvariant l left right maximumArea)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((height + (left * sizeof(INT))) # INT |-> (Znth left l 0))
+  &&  ((height + (left * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth left l 0))
   ** (IntArray.missing_i height left (0::int) heightSize l)))))"
 
 abbreviation maxAreaLinear_partial_solve_wit_6 :: "bool" where
@@ -1695,7 +1697,7 @@ abbreviation maxAreaLinear_partial_solve_wit_6 :: "bool" where
   \<lceil>(LinearContainerTwoPointerInvariant l left right maximumArea)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((height + (right * sizeof(INT))) # INT |-> (Znth right l 0))
+  &&  ((height + (right * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth right l 0))
   ** (IntArray.missing_i height right (0::int) heightSize l)))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["IntArray.missing_i", "MaximumContainerArea", "LinearContainerArea", "LinearContainerHeight", "LinearContainerTwoPointerInvariant", "IntArray.full", "(>=)", "(<=)", "List.list_all", "Zlength"]\<close>

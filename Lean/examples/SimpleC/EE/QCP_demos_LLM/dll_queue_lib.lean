@@ -1,3 +1,4 @@
+import SimpleC.SL.CNotation
 import SimpleC.SL.SeparationLogic
 
 set_option maxHeartbeats 2000000
@@ -13,28 +14,30 @@ open scoped SimpleC.SL.SAC
 
 local instance dll_queue_libSacContext : SacContext := ⟨naive_C_Rules⟩
 
-def dlistrep (x prev : addr) : List Int -> Assertion
+variable [CEnv]
+
+noncomputable def dlistrep (x prev : addr) : List Int -> Assertion
   | [] => “ x = NULL ” && emp
   | a :: l0 =>
       “ x ≠ NULL ” &&
         (EX y : addr,
-          ((&((x # "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # "list") ->ₛ "next")) # PTR |-> (y)) ** ((&((x # "list") ->ₛ "prev")) # PTR |-> (prev)) ** dlistrep y x l0)
+          ((&((x # struct "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # struct "list") ->ₛ "next")) # PTR |-> (y)) ** ((&((x # struct "list") ->ₛ "prev")) # PTR |-> (prev)) ** dlistrep y x l0)
 
-def dllseg (x y px py : addr) : List Int -> Assertion
+noncomputable def dllseg (x y px py : addr) : List Int -> Assertion
   | [] => “ x = y ” && “ px = py ” && emp
   | a :: l0 =>
       “ x ≠ NULL ” &&
         (EX z : addr,
-          ((&((x # "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # "list") ->ₛ "next")) # PTR |-> (z)) ** ((&((x # "list") ->ₛ "prev")) # PTR |-> (px)) ** dllseg z y x py l0)
+          ((&((x # struct "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # struct "list") ->ₛ "next")) # PTR |-> (z)) ** ((&((x # struct "list") ->ₛ "prev")) # PTR |-> (px)) ** dllseg z y x py l0)
 
-def store_queue (x : addr) (l : List Int) : Assertion :=
+noncomputable def store_queue (x : addr) (l : List Int) : Assertion :=
   EX h : addr, EX t : addr,
-    ((&((x # "queue") ->ₛ "head")) # PTR |-> (h)) ** ((&((x # "queue") ->ₛ "tail")) # PTR |-> (t)) ** dllseg h NULL NULL t l
+    ((&((x # struct "queue") ->ₛ "head")) # PTR |-> (h)) ** ((&((x # struct "queue") ->ₛ "tail")) # PTR |-> (t)) ** dllseg h NULL NULL t l
 
 attribute [irreducible] dlistrep dllseg
 
 theorem dllseg_len1 (x px nx : addr) (a : Int) (hx : x ≠ NULL) :
-    ((&((x # "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # "list") ->ₛ "next")) # PTR |-> (nx)) ** ((&((x # "list") ->ₛ "prev")) # PTR |-> (px)) |--
+    ((&((x # struct "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # struct "list") ->ₛ "next")) # PTR |-> (nx)) ** ((&((x # struct "list") ->ₛ "prev")) # PTR |-> (px)) |--
       dllseg x nx px x [a] := by
   rw [dllseg.eq_2]
   Exists nx
@@ -81,8 +84,8 @@ theorem dllseg_head_zero (x y px py : addr) (l : List Int) (hx : x = 0) :
 theorem dllseg_head_neq (x y px py : addr) (l : List Int) (hxy : x ≠ y) :
     dllseg x y px py l |--
       EX z : addr, EX a : Int, EX l0 : List Int,
-        “ l = a :: l0 ” && ((&((x # "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # "list") ->ₛ "next")) # PTR |-> (z)) **
-        ((&((x # "list") ->ₛ "prev")) # PTR |-> (px)) ** dllseg z y x py l0 := by
+        “ l = a :: l0 ” && ((&((x # struct "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # struct "list") ->ₛ "next")) # PTR |-> (z)) **
+        ((&((x # struct "list") ->ₛ "prev")) # PTR |-> (px)) ** dllseg z y x py l0 := by
   cases l with
   | nil =>
       rw [dllseg.eq_1]
@@ -99,8 +102,8 @@ theorem dllseg_head_neq_destruct_tail_aux
       (“ x = y ” && “ px = py ” && “ l = [] ” && emp) ||
       (EX z : addr, EX l0 : List Int, EX a : Int,
         “ py ≠ 0 ” && “ l = l0 ++ [a] ” &&
-        dllseg x py px z l0 ** ((&((py # "list") ->ₛ "data")) # INT |-> (a)) ** ((&((py # "list") ->ₛ "next")) # PTR |-> (y)) **
-        ((&((py # "list") ->ₛ "prev")) # PTR |-> (z))) := by
+        dllseg x py px z l0 ** ((&((py # struct "list") ->ₛ "data")) # INT |-> (a)) ** ((&((py # struct "list") ->ₛ "next")) # PTR |-> (y)) **
+        ((&((py # struct "list") ->ₛ "prev")) # PTR |-> (z))) := by
   induction l generalizing x px with
   | nil =>
       rw [dllseg.eq_1]
@@ -130,8 +133,8 @@ theorem dllseg_head_neq_destruct_tail
     dllseg x y px py l |--
       EX z : addr, EX l0 : List Int, EX a : Int,
         “ py ≠ 0 ” && “ l = l0 ++ [a] ” &&
-        dllseg x py px z l0 ** ((&((py # "list") ->ₛ "data")) # INT |-> (a)) ** ((&((py # "list") ->ₛ "next")) # PTR |-> (y)) **
-        ((&((py # "list") ->ₛ "prev")) # PTR |-> (z)) := by
+        dllseg x py px z l0 ** ((&((py # struct "list") ->ₛ "data")) # INT |-> (a)) ** ((&((py # struct "list") ->ₛ "next")) # PTR |-> (y)) **
+        ((&((py # struct "list") ->ₛ "prev")) # PTR |-> (z)) := by
   sep_apply (dllseg_head_neq_destruct_tail_aux x y px py l)
   Split
   · Intros
@@ -143,8 +146,8 @@ theorem dllseg_head_neq_destruct_tail'
     dllseg x y px py l |--
       EX z : addr, EX l0 : List Int, EX a : Int,
         “ py ≠ 0 ” && “ l = l0 ++ [a] ” &&
-        dllseg x py px z l0 ** ((&((py # "list") ->ₛ "data")) # INT |-> (a)) ** ((&((py # "list") ->ₛ "next")) # PTR |-> (y)) **
-        ((&((py # "list") ->ₛ "prev")) # PTR |-> (z)) := by
+        dllseg x py px z l0 ** ((&((py # struct "list") ->ₛ "data")) # INT |-> (a)) ** ((&((py # struct "list") ->ₛ "next")) # PTR |-> (y)) **
+        ((&((py # struct "list") ->ₛ "prev")) # PTR |-> (z)) := by
   sep_apply (dllseg_head_neq_destruct_tail_aux x y px py l)
   Split
   · Intros
@@ -166,8 +169,8 @@ theorem dll_zero (x prev : addr) (l : List Int) (hx : x = NULL) :
 theorem dll_not_zero (x prev : addr) (l : List Int) (hx : x ≠ NULL) :
     dlistrep x prev l |--
       EX y : addr, EX a : Int, EX l0 : List Int,
-        “ l = a :: l0 ” && ((&((x # "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # "list") ->ₛ "next")) # PTR |-> (y)) **
-        ((&((x # "list") ->ₛ "prev")) # PTR |-> (prev)) ** dlistrep y x l0 := by
+        “ l = a :: l0 ” && ((&((x # struct "list") ->ₛ "data")) # INT |-> (a)) ** ((&((x # struct "list") ->ₛ "next")) # PTR |-> (y)) **
+        ((&((x # struct "list") ->ₛ "prev")) # PTR |-> (prev)) ** dlistrep y x l0 := by
   cases l with
   | nil =>
       rw [dlistrep.eq_1]

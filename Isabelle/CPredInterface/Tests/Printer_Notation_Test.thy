@@ -5,7 +5,8 @@ begin
 definition example_predicate :: "(rvalue_expr \<Rightarrow> addr) \<Rightarrow> addr \<Rightarrow> bool" where
   "example_predicate evaluate p \<longleftrightarrow> evaluate (RE_addr_of (LE_var ''p'')) = p"
 
-context QCP32BE_Operations
+locale NotationProgram = QCP32BE_Operations + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
+context NotationProgram
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -25,18 +26,19 @@ lemma variable_field_address:
   "&(&(''p'') ->ₛ ''a'') = eval_addr_expr (RE_addr_of
     (LE_arrow_field (RE_addr_of (LE_var ''p'')) ''a''))" by (rule refl)
 lemma offset_field_address:
-  "&((p + i * sizeof(INT)) # ''pair'' ->ₛ ''a'') = eval_addr_expr (RE_addr_of
-    (LE_arrow_field (RE_const (p + i * sizeof_front_end_type FET_int) (FET_alias ''pair'')) ''a''))"
+  assumes "sizeof(INT) = n"
+  shows "&((p + i * n) # ''pair'' ->ₛ ''a'') = eval_addr_expr (RE_addr_of
+    (LE_arrow_field (RE_const (p + i * n) (FET_alias ''pair'')) ''a''))"
   by (rule refl)
 lemma calculated_field_address:
-  "&(&(p # ''outer'' ->ₛ ''a'') # ''inner'' ->ₛ ''b'') = eval_addr_expr (RE_addr_of
-    (LE_arrow_field (RE_const (eval_addr_expr (RE_addr_of
-      (LE_arrow_field (RE_const p (FET_alias ''outer'')) ''a''))) (FET_alias ''inner'')) ''b''))"
+  assumes "&(p # ''outer'' ->ₛ ''a'') = q"
+  shows "&(q # ''inner'' ->ₛ ''b'') = eval_addr_expr (RE_addr_of
+    (LE_arrow_field (RE_const q (FET_alias ''inner'')) ''b''))"
   by (rule refl)
 lemma field_store:
-  "(&(p # ''pair'' ->ₛ ''a'') # INT |-> v) = store_int
-    (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const p (FET_alias ''pair'')) ''a''))) v"
-  by (rule refl)
+  "(&(p # ''pair'' ->ₛ ''a'') # INT |-> v) =
+    store_int (field_address p (COT_base (FET_alias ''pair'')) ''a'') v"
+  by simp
 lemma type_size: "sizeof(INT) = sizeof_front_end_type FET_int" by (rule refl)
 lemma alias_size: "sizeof(''alias'') = sizeof_front_end_type (FET_alias ''alias'')" by (rule refl)
 lemma truncating_division: "(a \<div> b) = zquot a b" by (rule refl)

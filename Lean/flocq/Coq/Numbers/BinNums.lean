@@ -15,6 +15,9 @@ inductive positive : Type where
 
 export positive (xI xO xH)
 
+-- The source Defaults interface chooses the constructive positive value 1.
+instance positive_inhabited : Inhabited positive := ⟨positive.xH⟩
+
 namespace positive
 
 def toNat : positive → Nat

@@ -2,7 +2,7 @@
  * No private memory or Monad predicates occur in these contracts. */
 #include "verification_stdlib.h"
 #include "verification_list.h"
-/*@ Extern Coq
+/*@ Extern
  (UCharArray::full : Z -> Z -> list Z -> Assertion)
  (UCharArray::undef_full : Z -> Z -> Assertion)
 */

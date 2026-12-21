@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.hashtable.hashtbl_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_c_program.
 
 Lemma proof_of_hashtbl_findref_entail_wit_1 : hashtbl_findref_entail_wit_1.
 Proof.
@@ -36,7 +37,7 @@ Proof.
   simpl app.
   simpl sllbseg.
   split_pure_spatial.
-  - normalize; sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+  - normalize; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: try assumption.
@@ -85,7 +86,7 @@ Proof.
     reflexivity. }
   Exists m_node l l0 (l_prev ++ i_v :: nil) l_resres lh top b0 h_bucks i_v_next.
   split_pure_spatial.
-  - normalize; sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+  - normalize; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: assumption.
@@ -124,9 +125,13 @@ Proof.
     (sllbseg_slot_null__findref_results
       (h_bucks + ind * sizeof(PTR)) i l_prev).
   Intros bucket_head.
-  sep_apply_l_atomic
-    (PtrArray.missing_i_merge_to_full
-      h_bucks ind 211 bucket_head lh ltac:(lia)).
+  pose proof (PtrArray.missing_i_merge_to_full
+    h_bucks ind 211 bucket_head lh ltac:(lia)) as Hmerge_bucket.
+  change ((h_bucks + ind * sizeof(PTR)) # Ptr |-> bucket_head **
+    PtrArray.missing_i h_bucks ind 0 211 lh |--
+    PtrArray.full h_bucks 211 (replace_Znth ind bucket_head lh))
+    in Hmerge_bucket.
+  sep_apply_l_atomic Hmerge_bucket.
   set (b1 := fun j => if Z.eq_dec j ind
                       then Some (bucket_head, l_prev) else b0 j).
   assert (Hbounds_lh : 0 <= ind < Zlength lh) by lia.
@@ -162,7 +167,7 @@ Proof.
     + unfold NBUCK.
       change NULL with 0.
       normalize.
-      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+      sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         exact PreH3.
@@ -189,7 +194,7 @@ Proof.
   subst l_res.
   subst l0.
   assert (Hnode_value : m_node k = Some i_v) by exact PreH10.
-  assert (Hvalue : m k = Some &(i_v # "blist" ->ₛ "val")).
+  assert (Hvalue : m k = Some &(i_v # struct "blist" ->ₛ "val")).
   { eapply node_value_map_lookup__findref_returns; eauto. }
   prop_apply_p
     (PtrArray.full_Zlength h_bucks 211
@@ -220,7 +225,7 @@ Proof.
   rewrite replace_Znth_overwrite__clear_transition.
   sep_apply_l_atomic
     (sllbseg_slot_sll__findref_results
-      (&(head # "blist" ->ₛ "next")) i i_v_next
+      (&(head # struct "blist" ->ₛ "next")) i i_v_next
       l_prevres l_resres).
   Intros suffix_head.
   rename H into Hhead_next.
@@ -282,7 +287,15 @@ Proof.
     + unfold NBUCK.
       change NULL with 0.
       normalize.
-      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+      repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+      cancel (&(h # struct "hashtbl" ->ₛ "top") # Ptr |-> top).
+      cancel (dll top 0 l).
+      cancel (&(h # struct "hashtbl" ->ₛ "bucks") # Ptr |-> h_bucks).
+      cancel (PtrArray.full h_bucks 211 (replace_Znth ind i_v lh)).
+      change (store_map store_name m_node ** store_map store_sll b1 |--
+        store_map store_sll b1 ** store_map store_name m_node).
+      cancel (store_map store_name m_node).
+      cancel (store_map store_sll b1).
     + split_pures.
       * dump_pre_spatial.
         exact PreH15.
@@ -309,7 +322,7 @@ Proof.
   subst l_res.
   subst l0.
   assert (Hnode_value : m_node k = Some i_v) by exact PreH11.
-  assert (Hvalue : m k = Some &(i_v # "blist" ->ₛ "val")).
+  assert (Hvalue : m k = Some &(i_v # struct "blist" ->ₛ "val")).
   { eapply node_value_map_lookup__findref_returns; eauto. }
   prop_apply_p
     (PtrArray.full_Zlength h_bucks 211
@@ -369,7 +382,11 @@ Proof.
     + unfold NBUCK.
       change NULL with 0.
       normalize.
-      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+      sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+      change (store_map store_name m_node ** store_map store_sll b1 |--
+        store_map store_sll b1 ** store_map store_name m_node).
+      cancel (store_map store_name m_node).
+      cancel (store_map store_sll b1).
     + split_pures.
       * dump_pre_spatial.
         exact PreH16.
@@ -427,7 +444,7 @@ Proof.
   split_pure_spatial.
   - sepcon_right_assoc; cancel.
     normalize.
-    sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+    sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
   - split_pures.
     all: dump_pre_spatial.
     all: assumption.
@@ -481,7 +498,7 @@ Proof.
     subst i_v.
     split_pure_spatial.
     + normalize.
-      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+      sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         reflexivity.
@@ -498,7 +515,7 @@ Proof.
     Exists head l_prevres.
     split_pure_spatial.
     + normalize.
-      sepcon_right_assoc; cbv delta [addr]; sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
+      sepcon_right_assoc; repeat cancel; LLM_pre_process ltac:(lia || int_auto).
     + split_pures.
       * dump_pre_spatial.
         exact PreH1.

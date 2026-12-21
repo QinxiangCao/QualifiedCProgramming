@@ -9,7 +9,8 @@ Local Open Scope string.
 
 Lemma array2_char_strategy1_correctness : array2_char_strategy1.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || nia).
+  cbn [poly_store poly_undef_store].
   prop_apply (CharArray2.full_Zlength p n m rows).
   Intros.
   sep_apply_l_atomic (CharArray2.full_split_to_missing_i p i n m rows).
@@ -18,18 +19,13 @@ Proof.
   - rewrite (Znth_indep rows i nil inhabitant) by lia.
     sep_apply_l_atomic
       (CharArray.full_split_to_missing_i
-        (p + i * m * sizeof_front_end_type FET_char)
+        (p + i * m * sizeof(CHAR))
         j m (Znth i rows inhabitant) 0).
     + dump_pre_spatial.
       lia.
     + cancel (CharArray2.missing_i p i 0 n m rows).
-      replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-        by (rewrite sizeof_char; lia).
-      replace (p + i * m * sizeof (CHAR) + j * 1)
-        with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
-        by (rewrite sizeof_char; lia).
       cancel (CharArray.missing_i
-        (p + i * m * sizeof_front_end_type FET_char)
+        (p + i * m * sizeof(CHAR))
         j 0 m (Znth i rows inhabitant)).
       Intros_r v.
       apply_sepcon_adjoint.
@@ -53,7 +49,7 @@ Qed.
 
 Lemma array2_char_strategy2_correctness : array2_char_strategy2.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || nia).
   prop_apply (CharArray2.missing_i_Zlength p i 0 n m rows).
   Intros.
   pose proof (CharArray2.missing_i_merge_to_full
@@ -61,8 +57,7 @@ Proof.
   change (CharArray2.ElemArray.full (CharArray2.row_addr p m i)
 m (Znth i rows inhabitant)) with (CharArray.full (p + i * m * sizeof ( CHAR )) m
 (Znth i rows inhabitant)) in Hmerge.
-  replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; lia).
+  cbn [sizeof_front_end_type].
   sep_apply Hmerge ; try lia.
   rewrite replace_Znth_Znth by lia.
   cancel.
@@ -71,7 +66,8 @@ Qed.
 
 Lemma array2_char_strategy6_correctness : array2_char_strategy6.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || nia).
+  cbn [poly_store poly_undef_store].
   prop_apply (CharArray2.full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.full_split_to_missing_i p i n m rows) ; try lia.
   cancel (CharArray2.missing_i p i 0 n m rows).
@@ -79,15 +75,11 @@ Proof.
   change (CharArray2.ElemArray.full (CharArray2.row_addr p m i) m (Znth i rows inhabitant)) with
     (CharArray.full (p + i * m * sizeof ( CHAR )) m (Znth i rows inhabitant)).
   sep_apply (CharArray.full_split_to_missing_i (p + i * m * sizeof ( CHAR )) j m (Znth i rows inhabitant ) 0) ; try lia.
-  replace (p + i * m * 1) with (p + i * m * sizeof (CHAR))
-    by (rewrite sizeof_char; lia).
-  replace (p + (i * m + j) * 1) with (p + (i * m + j) * sizeof (CHAR))
-    by (rewrite sizeof_char; lia).
+  cbn [sizeof_front_end_type].
   cancel (CharArray.missing_i (p + i * m * sizeof (CHAR)) j 0 m (Znth i rows inhabitant)).
-  apply derivable1s_allp_r.
-  intro v.
-  pre_process_default.
-  Intros. subst.
+  Intros_r v.
+  apply_sepcon_adjoint.
+  Intros_p Hval. subst v.
   replace ((i * m + j) * sizeof ( CHAR )) with (i * m * sizeof ( CHAR ) + j * sizeof ( CHAR )) by lia.
   rewrite Z.add_assoc.
   cancel.
@@ -96,7 +88,8 @@ Qed.
 
 Lemma array2_char_strategy7_correctness : array2_char_strategy7.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || nia).
+  cbn [poly_store poly_undef_store].
   subst w.
   prop_apply (CharArray2.full_Zlength p n m rows). Intros.
   sep_apply (CharArray2.full_split_to_missing_i p i n m rows) ; try lia.
@@ -108,13 +101,10 @@ Proof.
   replace (p + i * (m * sizeof (CHAR)))
     with (p + i * m * sizeof (CHAR)) by lia.
   cancel (CharArray.missing_i (p + i * m * sizeof (CHAR)) j 0 m (Znth i rows inhabitant)).
-  apply derivable1s_allp_r.
-  intro v.
-  pre_process_default.
-  Intros. subst.
-  replace (p + i * m * sizeof (CHAR) + j * 1)
-    with (p + i * m * sizeof (CHAR) + j * sizeof (CHAR))
-    by (rewrite sizeof_char; lia).
+  Intros_r v.
+  apply_sepcon_adjoint.
+  Intros_p Hval. subst v.
+  cbn [sizeof_front_end_type].
   cancel.
   apply Znth_indep ; try lia.
 Qed.

@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence.longest_increasing_subsequence_c_program.
+#[local] Existing Instance longest_increasing_subsequence_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence Require Import longest_increasing_subsequence_goal.
 From SimpleC.EE.LLM_bench.Algorithms.longest_increasing_subsequence Require Import longest_increasing_subsequence_proof_auto.

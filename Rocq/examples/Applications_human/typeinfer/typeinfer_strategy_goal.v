@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.typeinfer Require Import typeinfer_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.typeinfer.typeinfer_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := typeinfer_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition typeinfer_strategy0 :=
   forall (t : front_end_type) (x : (front_end_type_value t)) (y : (front_end_type_value t)) (p : Z),

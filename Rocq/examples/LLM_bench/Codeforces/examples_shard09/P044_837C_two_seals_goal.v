@@ -1,83 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P044_837C_two_seals_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P044_837C_two_seals_c_program_spec.
+Import P044_837C_two_seals_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (_ : Inhabited (Z * Z)),
-ALL (paper: (Z * Z)),
-ALL (seals: (@list (Z * Z))),
-HoareFun ([ * i32;  * i32; i32; i32; i32], i32)%ctype
-  (fun '((_ as x), ((_ as y), ((_ as n), ((_ as a), (_ as b))))) =>
-  (EX (xs_spec: (@list Z))  (ys_spec: (@list Z)) ,
-  “ (1 <= ((@fst Z Z) (paper))) ”
-  &&  “ (((@fst Z Z) (paper)) <= 100) ”
-  &&  “ (1 <= ((@snd Z Z) (paper))) ”
-  &&  “ (((@snd Z Z) (paper)) <= 100) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= 100) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((((1 <= ((@fst Z Z) ((Znth i seals inhabitant)))) /\ (((@fst Z Z) ((Znth i seals inhabitant))) <= 100)) /\ (1 <= ((@snd Z Z) ((Znth i seals inhabitant))))) /\ (((@snd Z Z) ((Znth i seals inhabitant))) <= 100))) ”
-  &&  “ (((@fst Z Z) (paper)) = a) ”
-  &&  “ (((@snd Z Z) (paper)) = b) ”
-  &&  “ (n = ((@Zlength (Z * Z)) (seals))) ”
-  &&  “ (((@Zlength Z) (xs_spec)) = n) ”
-  &&  “ (((@Zlength Z) (ys_spec)) = n) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i xs_spec 0) = ((@fst Z Z) ((Znth i seals inhabitant)))) /\ ((Znth i ys_spec 0) = ((@snd Z Z) ((Znth i seals inhabitant)))))) ”
-  &&  (IntArray.full x n xs_spec )
-  **  (IntArray.full y n ys_spec )))
-  (fun '((_ as x), ((_ as y), ((_ as n), ((_ as a), (_ as b))))) retval =>
-  (EX (xs_spec_2: (@list Z))  (ys_spec_2: (@list Z)) ,
-  “ (Spec paper seals retval ) ”
-  &&  “ (((@Zlength Z) (xs_spec_2)) = n) ”
-  &&  “ (((@Zlength Z) (ys_spec_2)) = n) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> (((Znth i xs_spec_2 0) = ((@fst Z Z) ((Znth i seals inhabitant)))) /\ ((Znth i ys_spec_2 0) = ((@snd Z Z) ((Znth i seals inhabitant)))))) ”
-  &&  (IntArray.full x n xs_spec_2 )
-  **  (IntArray.full y n ys_spec_2 )))
-  F.
-End solver.
-Module fits.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32; i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32; i32; i32; i32], i32)%ctype
-  (fun '((_ as w1), ((_ as h1), ((_ as w2), ((_ as h2), ((_ as a), (_ as b)))))) =>
-  (“ (1 <= w1) ”
-  &&  “ (w1 <= 100) ”
-  &&  “ (1 <= h1) ”
-  &&  “ (h1 <= 100) ”
-  &&  “ (1 <= w2) ”
-  &&  “ (w2 <= 100) ”
-  &&  “ (1 <= h2) ”
-  &&  “ (h2 <= 100) ”
-  &&  “ (1 <= a) ”
-  &&  “ (a <= 100) ”
-  &&  “ (1 <= b) ”
-  &&  “ (b <= 100) ”
-  &&  emp))
-  (fun '((_ as w1), ((_ as h1), ((_ as w2), ((_ as h2), ((_ as a), (_ as b)))))) retval =>
-(orp
-  (“ (retval = 0) ”
-  &&  “ ~((FitsDims w1 h1 w2 h2 a b )) ”
-  &&  emp)
-  (“ (retval = 1) ”
-  &&  “ (FitsDims w1 h1 w2 h2 a b ) ”
-  &&  emp)))
-  F.
-End fits.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module fits.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "fits" ) ) Specs.fits.default.
-End fits.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function fits -----*)
 
@@ -2743,11 +2670,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
 Definition solver_entail_wit_5_1 :=
 forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b: Z) (xs_spec: (@list Z)) (ys_spec: (@list Z)) (i: Z) (j: Z) (ri: Z) (rj: Z) (best: Z) (retval: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval = 0)) (PreH2 : ~((FitsDims (Znth i ys_spec 0) (Znth i xs_spec 0) (Znth j ys_spec 0) (Znth j xs_spec 0) a b ))) (PreH3 : (rj <> 0)) (PreH4 : (rj <> 0)) (PreH5 : (ri <> 0)) (PreH6 : (ri <> 0)) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@fst Z Z) (paper)))) (PreH9 : (((@fst Z Z) (paper)) <= 100)) (PreH10 : (1 <= ((@snd Z Z) (paper)))) (PreH11 : (((@snd Z Z) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@fst Z Z) (paper)) = a)) (PreH15 : (((@snd Z Z) (paper)) = b)) (PreH16 : (n = ((@Zlength (Z * Z)) (seals)))) (PreH17 : (((@Zlength Z) (xs_spec)) = n)) (PreH18 : (((@Zlength Z) (ys_spec)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) ((Znth k seals inhabitant)))) /\ (((@fst Z Z) ((Znth k seals inhabitant))) <= 100)) /\ (1 <= ((@snd Z Z) ((Znth k seals inhabitant))))) /\ (((@snd Z Z) ((Znth k seals inhabitant))) <= 100)) /\ ((Znth k xs_spec 0) = ((@fst Z Z) ((Znth k seals inhabitant))))) /\ ((Znth k ys_spec 0) = ((@snd Z Z) ((Znth k seals inhabitant))))))) (PreH20 : (0 <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : (0 <= ri)) (PreH24 : (ri < 2)) (PreH25 : (0 <= rj)) (PreH26 : (rj <= 2)) (PreH27 : (0 <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best )) (PreH30 : (retval = 0)),
   (IntArray.full x n xs_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j xs_spec 0))
   **  (IntArray.full y n ys_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j ys_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i xs_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i ys_spec 0))
 |--
   “ (retval = 0) ”
   &&  “ ~((FitsDims (Znth i ys_spec 0) (Znth i xs_spec 0) (Znth j ys_spec 0) (Znth j xs_spec 0) a b )) ”
@@ -2780,11 +2703,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
   &&  “ (BestBefore paper seals i j ri rj best ) ”
   &&  “ (retval = 0) ”
   &&  (IntArray.full x n xs_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j xs_spec 0))
   **  (IntArray.full y n ys_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j ys_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i xs_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i ys_spec 0))
 .
 
 Definition solver_entail_wit_5_2 :=
@@ -2951,11 +2870,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
 Definition solver_entail_wit_5_3 :=
 forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b: Z) (xs_spec: (@list Z)) (ys_spec: (@list Z)) (i: Z) (j: Z) (ri: Z) (rj: Z) (best: Z) (retval: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval = 0)) (PreH2 : ~((FitsDims (Znth i ys_spec 0) (Znth i xs_spec 0) (Znth j xs_spec 0) (Znth j ys_spec 0) a b ))) (PreH3 : (rj = 0)) (PreH4 : (rj = 0)) (PreH5 : (ri <> 0)) (PreH6 : (ri <> 0)) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@fst Z Z) (paper)))) (PreH9 : (((@fst Z Z) (paper)) <= 100)) (PreH10 : (1 <= ((@snd Z Z) (paper)))) (PreH11 : (((@snd Z Z) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@fst Z Z) (paper)) = a)) (PreH15 : (((@snd Z Z) (paper)) = b)) (PreH16 : (n = ((@Zlength (Z * Z)) (seals)))) (PreH17 : (((@Zlength Z) (xs_spec)) = n)) (PreH18 : (((@Zlength Z) (ys_spec)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) ((Znth k seals inhabitant)))) /\ (((@fst Z Z) ((Znth k seals inhabitant))) <= 100)) /\ (1 <= ((@snd Z Z) ((Znth k seals inhabitant))))) /\ (((@snd Z Z) ((Znth k seals inhabitant))) <= 100)) /\ ((Znth k xs_spec 0) = ((@fst Z Z) ((Znth k seals inhabitant))))) /\ ((Znth k ys_spec 0) = ((@snd Z Z) ((Znth k seals inhabitant))))))) (PreH20 : (0 <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : (0 <= ri)) (PreH24 : (ri < 2)) (PreH25 : (0 <= rj)) (PreH26 : (rj <= 2)) (PreH27 : (0 <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best )) (PreH30 : (retval = 0)),
   (IntArray.full y n ys_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j ys_spec 0))
   **  (IntArray.full x n xs_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j xs_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i xs_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i ys_spec 0))
 |--
   “ (retval = 0) ”
   &&  “ ~((FitsDims (Znth i ys_spec 0) (Znth i xs_spec 0) (Znth j xs_spec 0) (Znth j ys_spec 0) a b )) ”
@@ -2988,11 +2903,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
   &&  “ (BestBefore paper seals i j ri rj best ) ”
   &&  “ (retval = 0) ”
   &&  (IntArray.full y n ys_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j ys_spec 0))
   **  (IntArray.full x n xs_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j xs_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i xs_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i ys_spec 0))
 .
 
 Definition solver_entail_wit_5_4 :=
@@ -3159,11 +3070,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
 Definition solver_entail_wit_5_5 :=
 forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b: Z) (xs_spec: (@list Z)) (ys_spec: (@list Z)) (i: Z) (j: Z) (ri: Z) (rj: Z) (best: Z) (retval: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval = 0)) (PreH2 : ~((FitsDims (Znth i xs_spec 0) (Znth i ys_spec 0) (Znth j ys_spec 0) (Znth j xs_spec 0) a b ))) (PreH3 : (rj <> 0)) (PreH4 : (rj <> 0)) (PreH5 : (ri = 0)) (PreH6 : (ri = 0)) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@fst Z Z) (paper)))) (PreH9 : (((@fst Z Z) (paper)) <= 100)) (PreH10 : (1 <= ((@snd Z Z) (paper)))) (PreH11 : (((@snd Z Z) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@fst Z Z) (paper)) = a)) (PreH15 : (((@snd Z Z) (paper)) = b)) (PreH16 : (n = ((@Zlength (Z * Z)) (seals)))) (PreH17 : (((@Zlength Z) (xs_spec)) = n)) (PreH18 : (((@Zlength Z) (ys_spec)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) ((Znth k seals inhabitant)))) /\ (((@fst Z Z) ((Znth k seals inhabitant))) <= 100)) /\ (1 <= ((@snd Z Z) ((Znth k seals inhabitant))))) /\ (((@snd Z Z) ((Znth k seals inhabitant))) <= 100)) /\ ((Znth k xs_spec 0) = ((@fst Z Z) ((Znth k seals inhabitant))))) /\ ((Znth k ys_spec 0) = ((@snd Z Z) ((Znth k seals inhabitant))))))) (PreH20 : (0 <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : (0 <= ri)) (PreH24 : (ri < 2)) (PreH25 : (0 <= rj)) (PreH26 : (rj <= 2)) (PreH27 : (0 <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best )) (PreH30 : (retval = 0)),
   (IntArray.full x n xs_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j xs_spec 0))
   **  (IntArray.full y n ys_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j ys_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i ys_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i xs_spec 0))
 |--
   “ (retval = 0) ”
   &&  “ ~((FitsDims (Znth i xs_spec 0) (Znth i ys_spec 0) (Znth j ys_spec 0) (Znth j xs_spec 0) a b )) ”
@@ -3196,11 +3103,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
   &&  “ (BestBefore paper seals i j ri rj best ) ”
   &&  “ (retval = 0) ”
   &&  (IntArray.full x n xs_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j xs_spec 0))
   **  (IntArray.full y n ys_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j ys_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i ys_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i xs_spec 0))
 .
 
 Definition solver_entail_wit_5_6 :=
@@ -3367,11 +3270,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
 Definition solver_entail_wit_5_7 :=
 forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b: Z) (xs_spec: (@list Z)) (ys_spec: (@list Z)) (i: Z) (j: Z) (ri: Z) (rj: Z) (best: Z) (retval: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval = 0)) (PreH2 : ~((FitsDims (Znth i xs_spec 0) (Znth i ys_spec 0) (Znth j xs_spec 0) (Znth j ys_spec 0) a b ))) (PreH3 : (rj = 0)) (PreH4 : (rj = 0)) (PreH5 : (ri = 0)) (PreH6 : (ri = 0)) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@fst Z Z) (paper)))) (PreH9 : (((@fst Z Z) (paper)) <= 100)) (PreH10 : (1 <= ((@snd Z Z) (paper)))) (PreH11 : (((@snd Z Z) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@fst Z Z) (paper)) = a)) (PreH15 : (((@snd Z Z) (paper)) = b)) (PreH16 : (n = ((@Zlength (Z * Z)) (seals)))) (PreH17 : (((@Zlength Z) (xs_spec)) = n)) (PreH18 : (((@Zlength Z) (ys_spec)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) ((Znth k seals inhabitant)))) /\ (((@fst Z Z) ((Znth k seals inhabitant))) <= 100)) /\ (1 <= ((@snd Z Z) ((Znth k seals inhabitant))))) /\ (((@snd Z Z) ((Znth k seals inhabitant))) <= 100)) /\ ((Znth k xs_spec 0) = ((@fst Z Z) ((Znth k seals inhabitant))))) /\ ((Znth k ys_spec 0) = ((@snd Z Z) ((Znth k seals inhabitant))))))) (PreH20 : (0 <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : (0 <= ri)) (PreH24 : (ri < 2)) (PreH25 : (0 <= rj)) (PreH26 : (rj <= 2)) (PreH27 : (0 <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best )) (PreH30 : (retval = 0)),
   (IntArray.full y n ys_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j ys_spec 0))
   **  (IntArray.full x n xs_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j xs_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i ys_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i xs_spec 0))
 |--
   “ (retval = 0) ”
   &&  “ ~((FitsDims (Znth i xs_spec 0) (Znth i ys_spec 0) (Znth j xs_spec 0) (Znth j ys_spec 0) a b )) ”
@@ -3404,11 +3303,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
   &&  “ (BestBefore paper seals i j ri rj best ) ”
   &&  “ (retval = 0) ”
   &&  (IntArray.full y n ys_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j ys_spec 0))
   **  (IntArray.full x n xs_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j xs_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i ys_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i xs_spec 0))
 .
 
 Definition solver_entail_wit_5_8 :=
@@ -3736,11 +3631,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
 Definition solver_entail_wit_6_2 :=
 forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b: Z) (xs_spec: (@list Z)) (ys_spec: (@list Z)) (i: Z) (j: Z) (ri: Z) (rj: Z) (best: Z) (retval: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval = 1)) (PreH2 : (FitsDims (Znth i ys_spec 0) (Znth i xs_spec 0) (Znth j ys_spec 0) (Znth j xs_spec 0) a b )) (PreH3 : (rj <> 0)) (PreH4 : (rj <> 0)) (PreH5 : (ri <> 0)) (PreH6 : (ri <> 0)) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@fst Z Z) (paper)))) (PreH9 : (((@fst Z Z) (paper)) <= 100)) (PreH10 : (1 <= ((@snd Z Z) (paper)))) (PreH11 : (((@snd Z Z) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@fst Z Z) (paper)) = a)) (PreH15 : (((@snd Z Z) (paper)) = b)) (PreH16 : (n = ((@Zlength (Z * Z)) (seals)))) (PreH17 : (((@Zlength Z) (xs_spec)) = n)) (PreH18 : (((@Zlength Z) (ys_spec)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) ((Znth k seals inhabitant)))) /\ (((@fst Z Z) ((Znth k seals inhabitant))) <= 100)) /\ (1 <= ((@snd Z Z) ((Znth k seals inhabitant))))) /\ (((@snd Z Z) ((Znth k seals inhabitant))) <= 100)) /\ ((Znth k xs_spec 0) = ((@fst Z Z) ((Znth k seals inhabitant))))) /\ ((Znth k ys_spec 0) = ((@snd Z Z) ((Znth k seals inhabitant))))))) (PreH20 : (0 <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : (0 <= ri)) (PreH24 : (ri < 2)) (PreH25 : (0 <= rj)) (PreH26 : (rj <= 2)) (PreH27 : (0 <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best )) (PreH30 : (retval <> 0)),
   (IntArray.full x n xs_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j xs_spec 0))
   **  (IntArray.full y n ys_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j ys_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i xs_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i ys_spec 0))
 |--
   “ (retval = 1) ”
   &&  “ (FitsDims (Znth i ys_spec 0) (Znth i xs_spec 0) (Znth j ys_spec 0) (Znth j xs_spec 0) a b ) ”
@@ -3773,11 +3664,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
   &&  “ (BestBefore paper seals i j ri rj best ) ”
   &&  “ (retval <> 0) ”
   &&  (IntArray.full x n xs_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j xs_spec 0))
   **  (IntArray.full y n ys_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j ys_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i xs_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i ys_spec 0))
 .
 
 Definition solver_entail_wit_6_3 :=
@@ -3944,11 +3831,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
 Definition solver_entail_wit_6_4 :=
 forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b: Z) (xs_spec: (@list Z)) (ys_spec: (@list Z)) (i: Z) (j: Z) (ri: Z) (rj: Z) (best: Z) (retval: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval = 1)) (PreH2 : (FitsDims (Znth i ys_spec 0) (Znth i xs_spec 0) (Znth j xs_spec 0) (Znth j ys_spec 0) a b )) (PreH3 : (rj = 0)) (PreH4 : (rj = 0)) (PreH5 : (ri <> 0)) (PreH6 : (ri <> 0)) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@fst Z Z) (paper)))) (PreH9 : (((@fst Z Z) (paper)) <= 100)) (PreH10 : (1 <= ((@snd Z Z) (paper)))) (PreH11 : (((@snd Z Z) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@fst Z Z) (paper)) = a)) (PreH15 : (((@snd Z Z) (paper)) = b)) (PreH16 : (n = ((@Zlength (Z * Z)) (seals)))) (PreH17 : (((@Zlength Z) (xs_spec)) = n)) (PreH18 : (((@Zlength Z) (ys_spec)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) ((Znth k seals inhabitant)))) /\ (((@fst Z Z) ((Znth k seals inhabitant))) <= 100)) /\ (1 <= ((@snd Z Z) ((Znth k seals inhabitant))))) /\ (((@snd Z Z) ((Znth k seals inhabitant))) <= 100)) /\ ((Znth k xs_spec 0) = ((@fst Z Z) ((Znth k seals inhabitant))))) /\ ((Znth k ys_spec 0) = ((@snd Z Z) ((Znth k seals inhabitant))))))) (PreH20 : (0 <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : (0 <= ri)) (PreH24 : (ri < 2)) (PreH25 : (0 <= rj)) (PreH26 : (rj <= 2)) (PreH27 : (0 <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best )) (PreH30 : (retval <> 0)),
   (IntArray.full y n ys_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j ys_spec 0))
   **  (IntArray.full x n xs_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j xs_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i xs_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i ys_spec 0))
 |--
   “ (retval = 1) ”
   &&  “ (FitsDims (Znth i ys_spec 0) (Znth i xs_spec 0) (Znth j xs_spec 0) (Znth j ys_spec 0) a b ) ”
@@ -3981,11 +3864,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
   &&  “ (BestBefore paper seals i j ri rj best ) ”
   &&  “ (retval <> 0) ”
   &&  (IntArray.full y n ys_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j ys_spec 0))
   **  (IntArray.full x n xs_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j xs_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i xs_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i ys_spec 0))
 .
 
 Definition solver_entail_wit_6_5 :=
@@ -4152,11 +4031,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
 Definition solver_entail_wit_6_6 :=
 forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b: Z) (xs_spec: (@list Z)) (ys_spec: (@list Z)) (i: Z) (j: Z) (ri: Z) (rj: Z) (best: Z) (retval: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval = 1)) (PreH2 : (FitsDims (Znth i xs_spec 0) (Znth i ys_spec 0) (Znth j ys_spec 0) (Znth j xs_spec 0) a b )) (PreH3 : (rj <> 0)) (PreH4 : (rj <> 0)) (PreH5 : (ri = 0)) (PreH6 : (ri = 0)) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@fst Z Z) (paper)))) (PreH9 : (((@fst Z Z) (paper)) <= 100)) (PreH10 : (1 <= ((@snd Z Z) (paper)))) (PreH11 : (((@snd Z Z) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@fst Z Z) (paper)) = a)) (PreH15 : (((@snd Z Z) (paper)) = b)) (PreH16 : (n = ((@Zlength (Z * Z)) (seals)))) (PreH17 : (((@Zlength Z) (xs_spec)) = n)) (PreH18 : (((@Zlength Z) (ys_spec)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) ((Znth k seals inhabitant)))) /\ (((@fst Z Z) ((Znth k seals inhabitant))) <= 100)) /\ (1 <= ((@snd Z Z) ((Znth k seals inhabitant))))) /\ (((@snd Z Z) ((Znth k seals inhabitant))) <= 100)) /\ ((Znth k xs_spec 0) = ((@fst Z Z) ((Znth k seals inhabitant))))) /\ ((Znth k ys_spec 0) = ((@snd Z Z) ((Znth k seals inhabitant))))))) (PreH20 : (0 <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : (0 <= ri)) (PreH24 : (ri < 2)) (PreH25 : (0 <= rj)) (PreH26 : (rj <= 2)) (PreH27 : (0 <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best )) (PreH30 : (retval <> 0)),
   (IntArray.full x n xs_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j xs_spec 0))
   **  (IntArray.full y n ys_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j ys_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i ys_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i xs_spec 0))
 |--
   “ (retval = 1) ”
   &&  “ (FitsDims (Znth i xs_spec 0) (Znth i ys_spec 0) (Znth j ys_spec 0) (Znth j xs_spec 0) a b ) ”
@@ -4189,11 +4064,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
   &&  “ (BestBefore paper seals i j ri rj best ) ”
   &&  “ (retval <> 0) ”
   &&  (IntArray.full x n xs_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j xs_spec 0))
   **  (IntArray.full y n ys_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j ys_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i ys_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i xs_spec 0))
 .
 
 Definition solver_entail_wit_6_7 :=
@@ -4360,11 +4231,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
 Definition solver_entail_wit_6_8 :=
 forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b: Z) (xs_spec: (@list Z)) (ys_spec: (@list Z)) (i: Z) (j: Z) (ri: Z) (rj: Z) (best: Z) (retval: Z)  `(Inhabited (Z * Z)) (PreH1 : (retval = 1)) (PreH2 : (FitsDims (Znth i xs_spec 0) (Znth i ys_spec 0) (Znth j xs_spec 0) (Znth j ys_spec 0) a b )) (PreH3 : (rj = 0)) (PreH4 : (rj = 0)) (PreH5 : (ri = 0)) (PreH6 : (ri = 0)) (PreH7 : (rj < 2)) (PreH8 : (1 <= ((@fst Z Z) (paper)))) (PreH9 : (((@fst Z Z) (paper)) <= 100)) (PreH10 : (1 <= ((@snd Z Z) (paper)))) (PreH11 : (((@snd Z Z) (paper)) <= 100)) (PreH12 : (1 <= n)) (PreH13 : (n <= 100)) (PreH14 : (((@fst Z Z) (paper)) = a)) (PreH15 : (((@snd Z Z) (paper)) = b)) (PreH16 : (n = ((@Zlength (Z * Z)) (seals)))) (PreH17 : (((@Zlength Z) (xs_spec)) = n)) (PreH18 : (((@Zlength Z) (ys_spec)) = n)) (PreH19 : forall (k : Z), (((0 <= k) /\ (k < n)) -> ((((((1 <= ((@fst Z Z) ((Znth k seals inhabitant)))) /\ (((@fst Z Z) ((Znth k seals inhabitant))) <= 100)) /\ (1 <= ((@snd Z Z) ((Znth k seals inhabitant))))) /\ (((@snd Z Z) ((Znth k seals inhabitant))) <= 100)) /\ ((Znth k xs_spec 0) = ((@fst Z Z) ((Znth k seals inhabitant))))) /\ ((Znth k ys_spec 0) = ((@snd Z Z) ((Znth k seals inhabitant))))))) (PreH20 : (0 <= i)) (PreH21 : (i < j)) (PreH22 : (j < n)) (PreH23 : (0 <= ri)) (PreH24 : (ri < 2)) (PreH25 : (0 <= rj)) (PreH26 : (rj <= 2)) (PreH27 : (0 <= best)) (PreH28 : (best <= 20000)) (PreH29 : (BestBefore paper seals i j ri rj best )) (PreH30 : (retval <> 0)),
   (IntArray.full y n ys_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j ys_spec 0))
   **  (IntArray.full x n xs_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j xs_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i ys_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i xs_spec 0))
 |--
   “ (retval = 1) ”
   &&  “ (FitsDims (Znth i xs_spec 0) (Znth i ys_spec 0) (Znth j xs_spec 0) (Znth j ys_spec 0) a b ) ”
@@ -4397,11 +4264,7 @@ forall (paper: (Z * Z)) (seals: (@list (Z * Z))) (x: Z) (y: Z) (n: Z) (a: Z) (b:
   &&  “ (BestBefore paper seals i j ri rj best ) ”
   &&  “ (retval <> 0) ”
   &&  (IntArray.full y n ys_spec )
-  **  ((( &( "h2" ) )) # Int  |-> (Znth j ys_spec 0))
   **  (IntArray.full x n xs_spec )
-  **  ((( &( "w2" ) )) # Int  |-> (Znth j xs_spec 0))
-  **  ((( &( "h1" ) )) # Int  |-> (Znth i ys_spec 0))
-  **  ((( &( "w1" ) )) # Int  |-> (Znth i xs_spec 0))
 .
 
 Definition solver_entail_wit_7 :=

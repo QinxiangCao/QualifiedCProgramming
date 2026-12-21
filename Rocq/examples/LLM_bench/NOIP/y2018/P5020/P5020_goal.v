@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2018.P5020 Require Import P5020_c_program.
+From SimpleC.EE.LLM_bench.NOIP.y2018.P5020 Require Import P5020_c_program_spec.
+Import P5020_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function sort_coins -----*)
 

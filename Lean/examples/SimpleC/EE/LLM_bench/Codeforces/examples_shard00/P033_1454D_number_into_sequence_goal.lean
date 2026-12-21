@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program_spec
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_lib
 
 set_option maxHeartbeats 2000000
@@ -9,81 +10,91 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance P033_1454D_number_into_sequence_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def solver_safety_wit_1 : Prop :=
+noncomputable def solver_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) ,
   ((( &( "best_exp" ) )) # Int |->_)
@@ -96,7 +107,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) ,
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_2 : Prop :=
+noncomputable def solver_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) ,
   ((( &( "p" ) )) # Int64 |->_)
@@ -110,7 +122,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) ,
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_3 : Prop :=
+noncomputable def solver_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (2 <= p)) (PreH6 : (p <= 100001)) (PreH7 : ((p * p) <= 1000000000000000000)) (PreH8 : (1 <= best_exp)) (PreH9 : (best_exp <= 64)) (PreH10 : (2 <= best_prime)) (PreH11 : (best_prime <= n)) (PreH12 : (FactorSearchState n value p best_prime best_exp)) (PreH13 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -124,7 +137,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   “ ((p * p) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (p * p)) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((p * p) <= value)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((p * p) <= 1000000000000000000)) (PreH9 : (1 <= best_exp)) (PreH10 : (best_exp <= 64)) (PreH11 : (2 <= best_prime)) (PreH12 : (best_prime <= n)) (PreH13 : (FactorSearchState n value p best_prime best_exp)) (PreH14 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -138,7 +152,8 @@ forall (PreH1 : ((p * p) <= value)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000
   “ ((value ≠ (-9223372036854775808)) ∨ (p ≠ (-1))) ” &&
   “ (p ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((p * p) <= value)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((p * p) <= 1000000000000000000)) (PreH9 : (1 <= best_exp)) (PreH10 : (best_exp <= 64)) (PreH11 : (2 <= best_prime)) (PreH12 : (best_prime <= n)) (PreH13 : (FactorSearchState n value p best_prime best_exp)) (PreH14 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -152,7 +167,8 @@ forall (PreH1 : ((p * p) <= value)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000000
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : ((p * p) <= value)) (PreH3 : (2 <= n)) (PreH4 : (n <= 10000000000)) (PreH5 : (1 <= value)) (PreH6 : (value <= n)) (PreH7 : (2 <= p)) (PreH8 : (p <= 100001)) (PreH9 : ((p * p) <= 1000000000000000000)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : (FactorSearchState n value p best_prime best_exp)) (PreH15 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
   ((( &( "e" ) )) # Int |->_)
@@ -167,7 +183,8 @@ forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : ((p * p) <= value)) (Pre
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (2 <= p)) (PreH6 : (p <= 100001)) (PreH7 : ((0 : Int) <= e)) (PreH8 : (e <= 64)) (PreH9 : (1 <= best_exp)) (PreH10 : (best_exp <= 64)) (PreH11 : (2 <= best_prime)) (PreH12 : (best_prime <= n)) (PreH13 : ((e = (0 : Int)) -> ((Z.rem value p) = (0 : Int)))) (PreH14 : (FactorExtractGuard value p e)) (PreH15 : (FactorExtractState n value p e best_prime best_exp)) (PreH16 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -182,7 +199,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   “ ((value ≠ (-9223372036854775808)) ∨ (p ≠ (-1))) ” &&
   “ (p ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (2 <= p)) (PreH6 : (p <= 100001)) (PreH7 : ((0 : Int) <= e)) (PreH8 : (e <= 64)) (PreH9 : (1 <= best_exp)) (PreH10 : (best_exp <= 64)) (PreH11 : (2 <= best_prime)) (PreH12 : (best_prime <= n)) (PreH13 : ((e = (0 : Int)) -> ((Z.rem value p) = (0 : Int)))) (PreH14 : (FactorExtractGuard value p e)) (PreH15 : (FactorExtractState n value p e best_prime best_exp)) (PreH16 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -197,7 +215,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((0 : Int) <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((e = (0 : Int)) -> ((Z.rem value p) = (0 : Int)))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -212,7 +231,8 @@ forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <=
   “ ((value ≠ (-9223372036854775808)) ∨ (p ≠ (-1))) ” &&
   “ (p ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((0 : Int) <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((e = (0 : Int)) -> ((Z.rem value p) = (0 : Int)))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -227,7 +247,8 @@ forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <=
   “ ((e + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (e + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((0 : Int) <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((e = (0 : Int)) -> ((Z.rem value p) = (0 : Int)))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -242,7 +263,8 @@ forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (e > best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((Z.rem value p) ≠ (0 : Int))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -256,7 +278,8 @@ forall (PreH1 : (e > best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) 
   “ ((p + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (e > best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((Z.rem value p) ≠ (0 : Int))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -270,7 +293,8 @@ forall (PreH1 : (e > best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (e <= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((Z.rem value p) ≠ (0 : Int))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -284,7 +308,8 @@ forall (PreH1 : (e <= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000))
   “ ((p + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (e <= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((Z.rem value p) ≠ (0 : Int))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -298,7 +323,8 @@ forall (PreH1 : (e <= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : ((p * p) <= value)) (PreH3 : (2 <= n)) (PreH4 : (n <= 10000000000)) (PreH5 : (1 <= value)) (PreH6 : (value <= n)) (PreH7 : (2 <= p)) (PreH8 : (p <= 100001)) (PreH9 : ((p * p) <= 1000000000000000000)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : (FactorSearchState n value p best_prime best_exp)) (PreH15 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -312,7 +338,8 @@ forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : ((p * p) <= value)) (P
   “ ((p + 1) <= 9223372036854775807) ” &&
   “ ((-9223372036854775808) <= (p + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : ((p * p) <= value)) (PreH3 : (2 <= n)) (PreH4 : (n <= 10000000000)) (PreH5 : (1 <= value)) (PreH6 : (value <= n)) (PreH7 : (2 <= p)) (PreH8 : (p <= 100001)) (PreH9 : ((p * p) <= 1000000000000000000)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : (FactorSearchState n value p best_prime best_exp)) (PreH15 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -326,7 +353,8 @@ forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : ((p * p) <= value)) (P
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (value : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (BestPowerChoice n best_prime best_exp)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -341,7 +369,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < best_exp)) (PreH11 : (1 <= rest)) (PreH12 : (rest <= n)) (PreH13 : (BestPowerChoice n best_prime best_exp)) (PreH14 : (OutputPrefixState n best_prime best_exp i rest written)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -357,7 +386,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < best_exp)) (PreH11 : (1 <= rest)) (PreH12 : (rest <= n)) (PreH13 : (BestPowerChoice n best_prime best_exp)) (PreH14 : (OutputPrefixState n best_prime best_exp i rest written)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -373,7 +403,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
   (int64Array.seg out (0 : Int) (i + 1) (written ++ (best_prime :: (@List.nil Int))))
@@ -389,7 +420,8 @@ forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000
   “ ((rest ≠ (-9223372036854775808)) ∨ (best_prime ≠ (-1))) ” &&
   “ (best_prime ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
   (int64Array.seg out (0 : Int) (i + 1) (written ++ (best_prime :: (@List.nil Int))))
@@ -405,7 +437,8 @@ forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
   (int64Array.seg out (0 : Int) (i + 1) (written ++ (best_prime :: (@List.nil Int))))
@@ -421,7 +454,8 @@ forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (rest : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (1 <= rest)) (PreH10 : (rest <= n)) (PreH11 : (BestPowerChoice n best_prime best_exp)) (PreH12 : (OutputPrefixState n best_prime best_exp (best_exp - 1) rest written)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -436,7 +470,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   “ ((best_exp - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (best_exp - 1)) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (rest : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (1 <= rest)) (PreH10 : (rest <= n)) (PreH11 : (BestPowerChoice n best_prime best_exp)) (PreH12 : (OutputPrefixState n best_prime best_exp (best_exp - 1) rest written)) ,
   ((( &( "n" ) )) # Int64 |-> (n))
@@ -451,7 +486,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_entail_wit_1 : Prop :=
+noncomputable def solver_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) ,
@@ -492,7 +528,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) ,
   &&  emp
 )
 
-noncomputable def solver_entail_wit_2 : Prop :=
+noncomputable def solver_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : ((p * p) <= value)) (PreH3 : (2 <= n)) (PreH4 : (n <= 10000000000)) (PreH5 : (1 <= value)) (PreH6 : (value <= n)) (PreH7 : (2 <= p)) (PreH8 : (p <= 100001)) (PreH9 : ((p * p) <= 1000000000000000000)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : (FactorSearchState n value p best_prime best_exp)) (PreH15 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
@@ -532,7 +569,8 @@ forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : ((p * p) <= value)) (Pre
   &&  emp
 )
 
-noncomputable def solver_entail_wit_3 : Prop :=
+noncomputable def solver_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((0 : Int) <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((e = (0 : Int)) -> ((Z.rem value p) = (0 : Int)))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) ,
@@ -574,7 +612,8 @@ forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <=
   &&  emp
 )
 
-noncomputable def solver_entail_wit_4 : Prop :=
+noncomputable def solver_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((0 : Int) <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((e = (0 : Int)) -> ((Z.rem value p) = (0 : Int)))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) ,
@@ -612,7 +651,8 @@ forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_5 : Prop :=
+noncomputable def solver_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((p * p) > value)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((p * p) <= 1000000000000000000)) (PreH9 : (1 <= best_exp)) (PreH10 : (best_exp <= 64)) (PreH11 : (2 <= best_prime)) (PreH12 : (best_prime <= n)) (PreH13 : (FactorSearchState n value p best_prime best_exp)) (PreH14 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
@@ -638,12 +678,14 @@ forall (PreH1 : ((p * p) > value)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000
   &&  emp
 )
 
-noncomputable def solver_entail_wit_5_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_5_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((p * p) > value)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((p * p) <= 1000000000000000000)) (PreH9 : (1 <= best_exp)) (PreH10 : (best_exp <= 64)) (PreH11 : (2 <= best_prime)) (PreH12 : (best_prime <= n)) (PreH13 : (FactorSearchState n value p best_prime best_exp)) (PreH14 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
   (BestPowerChoice n best_prime best_exp)
 
-noncomputable def solver_entail_wit_6_1 : Prop :=
+noncomputable def solver_entail_wit_6_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (e > best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((Z.rem value p) ≠ (0 : Int))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es)) ,
@@ -680,7 +722,8 @@ forall (PreH1 : (e > best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_6_2 : Prop :=
+noncomputable def solver_entail_wit_6_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (e <= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((Z.rem value p) ≠ (0 : Int))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es)) ,
@@ -716,7 +759,8 @@ forall (PreH1 : (e <= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000))
   &&  emp
 )
 
-noncomputable def solver_entail_wit_6_3 : Prop :=
+noncomputable def solver_entail_wit_6_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : ((p * p) <= value)) (PreH3 : (2 <= n)) (PreH4 : (n <= 10000000000)) (PreH5 : (1 <= value)) (PreH6 : (value <= n)) (PreH7 : (2 <= p)) (PreH8 : (p <= 100001)) (PreH9 : ((p * p) <= 1000000000000000000)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : (FactorSearchState n value p best_prime best_exp)) (PreH15 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
@@ -752,7 +796,8 @@ forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : ((p * p) <= value)) (P
   &&  emp
 )
 
-noncomputable def solver_entail_wit_7 : Prop :=
+noncomputable def solver_entail_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (value : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (BestPowerChoice n best_prime best_exp)) ,
@@ -785,12 +830,14 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   &&  emp
 )
 
-noncomputable def solver_entail_wit_7_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_7_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (value : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (BestPowerChoice n best_prime best_exp)) ,
   (OutputPrefixState n best_prime best_exp (0 : Int) n (@List.nil Int))
 
-noncomputable def solver_entail_wit_8 : Prop :=
+noncomputable def solver_entail_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
@@ -826,22 +873,26 @@ forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000
   &&  emp
 )
 
-noncomputable def solver_entail_wit_8_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
   (OutputPrefixState n best_prime best_exp (i + 1) (Z.quot rest best_prime) (written ++ (best_prime :: (@List.nil Int))))
 
-noncomputable def solver_entail_wit_8_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
   ((Z.quot rest best_prime) <= n)
 
-noncomputable def solver_entail_wit_8_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
   (1 <= (Z.quot rest best_prime))
 
-noncomputable def solver_entail_wit_9 : Prop :=
+noncomputable def solver_entail_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) >= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
@@ -885,7 +936,8 @@ forall (PreH1 : ((i + 1) >= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 1000000
   &&  (int64Array.seg out (0 : Int) (best_exp - 1) written_2)
 )
 
-noncomputable def solver_entail_wit_10 : Prop :=
+noncomputable def solver_entail_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (rest : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (1 <= rest)) (PreH10 : (rest <= n)) (PreH11 : (BestPowerChoice n best_prime best_exp)) (PreH12 : (OutputPrefixState n best_prime best_exp (best_exp - 1) rest written)) ,
@@ -914,17 +966,20 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   &&  emp
 )
 
-noncomputable def solver_entail_wit_10_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_10_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (rest : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (1 <= rest)) (PreH10 : (rest <= n)) (PreH11 : (BestPowerChoice n best_prime best_exp)) (PreH12 : (OutputPrefixState n best_prime best_exp (best_exp - 1) rest written)) ,
   ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_lib.Spec  n (written ++ (rest :: (@List.nil Int))))
 
-noncomputable def solver_entail_wit_10_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_10_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (rest : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (1 <= rest)) (PreH10 : (rest <= n)) (PreH11 : (BestPowerChoice n best_prime best_exp)) (PreH12 : (OutputPrefixState n best_prime best_exp (best_exp - 1) rest written)) ,
   (FinalOutputSequence n best_prime best_exp rest (written ++ (rest :: (@List.nil Int))))
 
-noncomputable def solver_return_wit_1 : Prop :=
+noncomputable def solver_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (out : Int) (result : (List Int)) (value : Int) (best_exp : Int) (rest : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (FinalOutputSequence n best_prime best_exp rest result)) (PreH8 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_lib.Spec  n result)) ,
@@ -946,12 +1001,14 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   &&  emp
 )
 
-noncomputable def solver_return_wit_1_split_goal_1 : Prop :=
+noncomputable def solver_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (result : (List Int)) (value : Int) (best_exp : Int) (rest : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (FinalOutputSequence n best_prime best_exp rest result)) (PreH8 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_lib.Spec  n result)) ,
   (best_exp = ((@Zlength Int) (result)))
 
-noncomputable def solver_partial_solve_wit_1 : Prop :=
+noncomputable def solver_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
   (int64Array.seg out (0 : Int) i written)
@@ -976,7 +1033,8 @@ forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000
   ** (int64Array.undef_seg out (i + 1) 64)
   ** (int64Array.seg out (0 : Int) i written)
 
-noncomputable def solver_partial_solve_wit_2 : Prop :=
+noncomputable def solver_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (rest : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (1 <= rest)) (PreH10 : (rest <= n)) (PreH11 : (BestPowerChoice n best_prime best_exp)) (PreH12 : (OutputPrefixState n best_prime best_exp (best_exp - 1) rest written)) ,
   (int64Array.seg out (0 : Int) (best_exp - 1) written)
@@ -999,46 +1057,46 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (P
   ** (int64Array.seg out (0 : Int) (best_exp - 1) written)
 
 
-structure VC_Correct : Type where
-  proof_of_solver_safety_wit_1 : solver_safety_wit_1
-  proof_of_solver_safety_wit_2 : solver_safety_wit_2
-  proof_of_solver_safety_wit_3 : solver_safety_wit_3
-  proof_of_solver_safety_wit_4 : solver_safety_wit_4
-  proof_of_solver_safety_wit_5 : solver_safety_wit_5
-  proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_8 : solver_safety_wit_8
-  proof_of_solver_safety_wit_9 : solver_safety_wit_9
-  proof_of_solver_safety_wit_10 : solver_safety_wit_10
-  proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
-  proof_of_solver_safety_wit_15 : solver_safety_wit_15
-  proof_of_solver_safety_wit_16 : solver_safety_wit_16
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
-  proof_of_solver_safety_wit_20 : solver_safety_wit_20
-  proof_of_solver_safety_wit_21 : solver_safety_wit_21
-  proof_of_solver_safety_wit_22 : solver_safety_wit_22
-  proof_of_solver_safety_wit_23 : solver_safety_wit_23
-  proof_of_solver_safety_wit_24 : solver_safety_wit_24
-  proof_of_solver_safety_wit_25 : solver_safety_wit_25
-  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
-  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
-  proof_of_solver_entail_wit_1 : solver_entail_wit_1
-  proof_of_solver_entail_wit_2 : solver_entail_wit_2
-  proof_of_solver_entail_wit_3 : solver_entail_wit_3
-  proof_of_solver_entail_wit_4 : solver_entail_wit_4
-  proof_of_solver_entail_wit_5 : solver_entail_wit_5
-  proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1
-  proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2
-  proof_of_solver_entail_wit_6_3 : solver_entail_wit_6_3
-  proof_of_solver_entail_wit_7 : solver_entail_wit_7
-  proof_of_solver_entail_wit_8 : solver_entail_wit_8
-  proof_of_solver_entail_wit_9 : solver_entail_wit_9
-  proof_of_solver_entail_wit_10 : solver_entail_wit_10
-  proof_of_solver_return_wit_1 : solver_return_wit_1
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_solver_safety_wit_1 : solver_safety_wit_1 (programVariables := programVariables)
+  proof_of_solver_safety_wit_2 : solver_safety_wit_2 (programVariables := programVariables)
+  proof_of_solver_safety_wit_3 : solver_safety_wit_3 (programVariables := programVariables)
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4 (programVariables := programVariables)
+  proof_of_solver_safety_wit_5 : solver_safety_wit_5 (programVariables := programVariables)
+  proof_of_solver_safety_wit_6 : solver_safety_wit_6 (programVariables := programVariables)
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7 (programVariables := programVariables)
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8 (programVariables := programVariables)
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9 (programVariables := programVariables)
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10 (programVariables := programVariables)
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11 (programVariables := programVariables)
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12 (programVariables := programVariables)
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13 (programVariables := programVariables)
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14 (programVariables := programVariables)
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15 (programVariables := programVariables)
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16 (programVariables := programVariables)
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17 (programVariables := programVariables)
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18 (programVariables := programVariables)
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19 (programVariables := programVariables)
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20 (programVariables := programVariables)
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21 (programVariables := programVariables)
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22 (programVariables := programVariables)
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23 (programVariables := programVariables)
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24 (programVariables := programVariables)
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_1 : solver_entail_wit_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_2 : solver_entail_wit_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_3 : solver_entail_wit_3 (programVariables := programVariables)
+  proof_of_solver_entail_wit_4 : solver_entail_wit_4 (programVariables := programVariables)
+  proof_of_solver_entail_wit_5 : solver_entail_wit_5 (programVariables := programVariables)
+  proof_of_solver_entail_wit_6_1 : solver_entail_wit_6_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_6_2 : solver_entail_wit_6_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_6_3 : solver_entail_wit_6_3 (programVariables := programVariables)
+  proof_of_solver_entail_wit_7 : solver_entail_wit_7 (programVariables := programVariables)
+  proof_of_solver_entail_wit_8 : solver_entail_wit_8 (programVariables := programVariables)
+  proof_of_solver_entail_wit_9 : solver_entail_wit_9 (programVariables := programVariables)
+  proof_of_solver_entail_wit_10 : solver_entail_wit_10 (programVariables := programVariables)
+  proof_of_solver_return_wit_1 : solver_return_wit_1 (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_goal

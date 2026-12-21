@@ -9,7 +9,7 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> list Z -> Prop)
       (Spec : list Z -> list Z -> list Z -> Prop)
       (PrefixSumsPrefix : list Z -> list Z -> Prop)

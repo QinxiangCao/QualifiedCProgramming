@@ -2,7 +2,16 @@ import SimpleC.Verification.BuiltIn.uint_array_shape_strategy_proof
 
 namespace SimpleC.Verification.BuiltIn.uint_array_shape_strategy_goal_check
 
-def uint_array_shape_Strategy_Correctness : SimpleC.Verification.BuiltIn.uint_array_shape_strategy_goal.uint_array_shape_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def uint_array_shape_Strategy_Correctness [programVariables : CEnv] : SimpleC.Verification.BuiltIn.uint_array_shape_strategy_goal.uint_array_shape_Strategy_Correct (programVariables := programVariables) where
   uint_array_shape_strategy1_correctness := SimpleC.Verification.BuiltIn.uint_array_shape_strategy_proof.uint_array_shape_strategy1_correctness
   uint_array_shape_strategy3_correctness := SimpleC.Verification.BuiltIn.uint_array_shape_strategy_proof.uint_array_shape_strategy3_correctness
   uint_array_shape_strategy6_correctness := SimpleC.Verification.BuiltIn.uint_array_shape_strategy_proof.uint_array_shape_strategy6_correctness

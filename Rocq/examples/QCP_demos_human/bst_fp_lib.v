@@ -4,14 +4,17 @@ From Stdlib Require Import Psatz Permutation.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
 Require Import SetsClass.SetsClass. Import SetsNotation.
 From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.EE.QCP_demos_human Require Import bst_fp_def_h_program.
 Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
 Local Open Scope string.
 Local Open Scope list.
 Import naive_C_Rules.
-Local Open Scope sac.
-From Stdlib Require Import Orders OrdersFacts.
+#[local] Existing Instance bst_fp_def_h_program.ProgramCEnv | 0.
+Local Open Scope sac_scope.
+Require Import Coq.Structures.Orders.
+Require Import Coq.Structures.OrdersFacts.
 From AUXLib Require Import BinaryTree OrdersDecFact.
 
 Definition key := Z.
@@ -312,11 +315,11 @@ Fixpoint store_tree (p p_fa: addr) (tr: tree): Assertion :=
       “ p <> NULL ” &&
       “ INT_MIN <= k <= INT_MAX ” &&
       EX pl pr: addr,
-        &(p # "tree" ->ₛ "key") # Int |-> k **
-        &(p # "tree" ->ₛ "value") # Int |-> v **
-        &(p # "tree" ->ₛ "left") # Ptr |-> pl **
-        &(p # "tree" ->ₛ "right") # Ptr |-> pr **
-        &(p # "tree" ->ₛ "father") # Ptr |-> p_fa **
+        &(p # struct "tree" ->ₛ "key") # Int |-> k **
+        &(p # struct "tree" ->ₛ "value") # Int |-> v **
+        &(p # struct "tree" ->ₛ "left") # Ptr |-> pl **
+        &(p # struct "tree" ->ₛ "right") # Ptr |-> pr **
+        &(p # struct "tree" ->ₛ "father") # Ptr |-> p_fa **
         store_tree pl p tr_l **
         store_tree pr p tr_r
   end.
@@ -331,24 +334,24 @@ Fixpoint store_ptb
       EX p2_fa p_bro p_gfa,
         “ p_fa <> NULL ” &&
         “ INT_MIN <= k <= INT_MAX ” &&
-        “ &(p_fa # "tree" ->ₛ "left") = p2 ” &&
+        “ &(p_fa # struct "tree" ->ₛ "left") = p2 ” &&
         p2_fa # Ptr |-> p_fa **
-        &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-        &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-        &(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro **
-        &(p_fa # "tree" ->ₛ "father") # Ptr |-> p_gfa **
+        &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+        &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+        &(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro **
+        &(p_fa # struct "tree" ->ₛ "father") # Ptr |-> p_gfa **
         store_tree p_bro p_fa tr **
         store_ptb p2_fa p2_root p_gfa p_root_fa pt'
   | RH k v tr :: pt' =>
       EX p2_fa p_bro p_gfa,
         “ p_fa <> NULL ” &&
         “ INT_MIN <= k <= INT_MAX ” &&
-        “ &(p_fa # "tree" ->ₛ "right") = p2 ” &&
+        “ &(p_fa # struct "tree" ->ₛ "right") = p2 ” &&
         p2_fa # Ptr |-> p_fa **
-        &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-        &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-        &(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro **
-        &(p_fa # "tree" ->ₛ "father") # Ptr |-> p_gfa **
+        &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+        &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+        &(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro **
+        &(p_fa # struct "tree" ->ₛ "father") # Ptr |-> p_gfa **
         store_tree p_bro p_fa tr **
         store_ptb p2_fa p2_root p_gfa p_root_fa pt'
   end.
@@ -390,18 +393,18 @@ Theorem store_ptb_LH:
     p_fa <> NULL ->
     INT_MIN <= k <= INT_MAX ->
     p2_fa # Ptr |-> p_fa **
-    &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-    &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-    &(p_fa # "tree" ->ₛ "right") # Ptr |-> p_bro **
-    &(p_fa # "tree" ->ₛ "father") # Ptr |-> p_gfa **
+    &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p_fa # struct "tree" ->ₛ "right") # Ptr |-> p_bro **
+    &(p_fa # struct "tree" ->ₛ "father") # Ptr |-> p_gfa **
     store_tree p_bro p_fa tr |--
-    store_ptb (&(p_fa # "tree" ->ₛ "left")) p2_fa p_fa p_gfa
+    store_ptb (&(p_fa # struct "tree" ->ₛ "left")) p2_fa p_fa p_gfa
       (LH k v tr :: nil).
 Proof.
   intros.
   simpl.
   Exists p2_fa p_bro p_gfa.
-  entailer!.
+  split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
 Qed.
 
 Theorem store_ptb_RH:
@@ -409,18 +412,18 @@ Theorem store_ptb_RH:
     p_fa <> NULL ->
     INT_MIN <= k <= INT_MAX ->
     p2_fa # Ptr |-> p_fa **
-    &(p_fa # "tree" ->ₛ "key") # Int |-> k **
-    &(p_fa # "tree" ->ₛ "value") # Int |-> v **
-    &(p_fa # "tree" ->ₛ "left") # Ptr |-> p_bro **
-    &(p_fa # "tree" ->ₛ "father") # Ptr |-> p_gfa **
+    &(p_fa # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p_fa # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p_fa # struct "tree" ->ₛ "left") # Ptr |-> p_bro **
+    &(p_fa # struct "tree" ->ₛ "father") # Ptr |-> p_gfa **
     store_tree p_bro p_fa tr |--
-    store_ptb (&(p_fa # "tree" ->ₛ "right")) p2_fa p_fa p_gfa
+    store_ptb (&(p_fa # struct "tree" ->ₛ "right")) p2_fa p_fa p_gfa
       (RH k v tr :: nil).
 Proof.
   intros.
   simpl.
   Exists p2_fa p_bro p_gfa.
-  entailer!.
+  split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
 Qed.
 
 Theorem store_ptb_app:
@@ -433,14 +436,16 @@ Proof.
   revert p2 p_fa; induction pt1; simpl; intros.
   + Intros.
     subst.
-    entailer!.
+    cancel.
   + destruct a.
     - Intros p2_fa p_bro p_gfa.
       Exists p2_fa p_bro p_gfa.
-      entailer!.
+      sep_apply IHpt1.
+      split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
     - Intros p2_fa p_bro p_gfa.
       Exists p2_fa p_bro p_gfa.
-      entailer!.
+      sep_apply IHpt1.
+      split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
 Qed.
 
 Theorem store_tree_zero:
@@ -450,10 +455,10 @@ Proof.
   intros.
   subst p.
   destruct tr.
-  + simpl; entailer!.
+  + simpl. Intros. split_pure_spatial; [cancel | dump_pre_spatial; reflexivity].
   + simpl.
     Intros pl pr.
-    entailer!.
+    tauto.
 Qed.
 
 Theorem store_tree_not_zero:
@@ -465,50 +470,54 @@ Theorem store_tree_not_zero:
       “ INT_MIN <= k <= INT_MAX ” &&
       “ p <> NULL ” &&
       “ INT_MIN <= k <= INT_MAX ” &&
-      &(p # "tree" ->ₛ "key") # Int |-> k **
-      &(p # "tree" ->ₛ "value") # Int |-> v **
-      &(p # "tree" ->ₛ "left") # Ptr |-> pl **
-      &(p # "tree" ->ₛ "right") # Ptr |-> pr **
-      &(p # "tree" ->ₛ "father") # Ptr |-> p_fa **
+      &(p # struct "tree" ->ₛ "key") # Int |-> k **
+      &(p # struct "tree" ->ₛ "value") # Int |-> v **
+      &(p # struct "tree" ->ₛ "left") # Ptr |-> pl **
+      &(p # struct "tree" ->ₛ "right") # Ptr |-> pr **
+      &(p # struct "tree" ->ₛ "father") # Ptr |-> p_fa **
       store_tree pl p l0 **
       store_tree pr p r0.
 Proof.
   intros.
   destruct tr.
-  + simpl; entailer!.
+  + simpl. Intros. tauto.
   + simpl.
     Intros pl pr.
     Exists tr1 k v tr2.
     Exists pl pr.
-    entailer!.
+    split_pure_spatial.
+    - cancel (store_tree pl p tr1).
+      cancel (store_tree pr p tr2).
+      cancel.
+    - split_pures; dump_pre_spatial; tauto.
 Qed.
 
 Theorem store_tree_size_1:
   forall p p_fa k v,
     p <> 0 ->
     INT_MIN <= k <= INT_MAX ->
-    &(p # "tree" ->ₛ "key") # Int |-> k **
-    &(p # "tree" ->ₛ "value") # Int |-> v **
-    &(p # "tree" ->ₛ "left") # Ptr |-> 0 **
-    &(p # "tree" ->ₛ "right") # Ptr |-> 0 **
-    &(p # "tree" ->ₛ "father") # Ptr |-> p_fa
+    &(p # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p # struct "tree" ->ₛ "left") # Ptr |-> 0 **
+    &(p # struct "tree" ->ₛ "right") # Ptr |-> 0 **
+    &(p # struct "tree" ->ₛ "father") # Ptr |-> p_fa
     |-- store_tree p p_fa (make_tree empty k v empty).
 Proof.
   intros.
   simpl.
   Exists 0 0.
-  entailer!.
+  split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
 Qed.
 
 Theorem store_tree_make_tree:
   forall p k v pl pr p_fa l0 r0,
     p <> 0 ->
     INT_MIN <= k <= INT_MAX ->
-    &(p # "tree" ->ₛ "key") # Int |-> k **
-    &(p # "tree" ->ₛ "value") # Int |-> v **
-    &(p # "tree" ->ₛ "left") # Ptr |-> pl **
-    &(p # "tree" ->ₛ "right") # Ptr |-> pr **
-    &(p # "tree" ->ₛ "father") # Ptr |-> p_fa **
+    &(p # struct "tree" ->ₛ "key") # Int |-> k **
+    &(p # struct "tree" ->ₛ "value") # Int |-> v **
+    &(p # struct "tree" ->ₛ "left") # Ptr |-> pl **
+    &(p # struct "tree" ->ₛ "right") # Ptr |-> pr **
+    &(p # struct "tree" ->ₛ "father") # Ptr |-> p_fa **
     store_tree pl p l0 **
     store_tree pr p r0
     |-- store_tree p p_fa (make_tree l0 k v r0).
@@ -516,7 +525,7 @@ Proof.
   intros.
   simpl.
   Exists pl pr.
-  entailer!.
+  split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
 Qed.
 
 Theorem store_ptb_store_tree:
@@ -533,20 +542,22 @@ Proof.
   + Intros.
     Exists p.
     subst.
-    entailer!.
-  + destruct a.
+    cancel.
+  + pose proof (store_tree_make_tree p_fa) as Htree.
+    simpl eval_addr_expr in Htree.
+    destruct a.
     - Intros p2_fa p_bro p_gfa.
       subst.
-      sep_apply (store_tree_make_tree p_fa); [ | tauto ..].
+      sep_apply Htree; [ | tauto ..].
       sep_apply IHpt.
       Intros p_root.
       Exists p_root.
-      entailer!.
+      cancel.
     - Intros p2_fa p_bro p_gfa.
       subst.
-      sep_apply (store_tree_make_tree p_fa); [ | tauto ..].
+      sep_apply Htree; [ | tauto ..].
       sep_apply IHpt.
       Intros p_root.
       Exists p_root.
-      entailer!.
+      cancel.
 Qed.

@@ -15,7 +15,7 @@
 /* QCP_INSERT_BEGIN:shard03-P009-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P009_2042B_game_with_colored_marbles_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
 */
 

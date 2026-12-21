@@ -55,15 +55,57 @@ def register(directory, factory):
     _factories[str(Path(directory).resolve())] = factory
 
 
+def _definition_replay_args(source, ownership, extra_args):
+    """Retain the published current-module name, including explicit overrides."""
+    arguments = list(extra_args)
+    if not ownership:
+        return arguments
+    source = Path(source).resolve()
+    header_names = {row['theory'].rsplit('.', 1)[1]
+                    for row in ownership['headers']
+                    if row['kind'] == 'header_definition'
+                    and Path(row['source']).resolve() == source}
+    if header_names:
+        names = header_names
+    else:
+        names = {Path(name).stem for name in ownership['generated_definitions']
+                 if name not in ownership['owned_files']}
+    if len(names) > 1:
+        raise ValueError('ambiguous published current definition module')
+    if not names:
+        return arguments
+    name = next(iter(names))
+    supplied = []
+    for index, argument in enumerate(arguments):
+        if argument.startswith('--def-file-name='):
+            supplied.append(argument.split('=', 1)[1])
+        elif argument == '--def-file-name':
+            if index + 1 == len(arguments):
+                raise ValueError('missing replay definition module name')
+            supplied.append(arguments[index + 1])
+    if any(value != name for value in supplied):
+        raise ValueError('replay definition module differs from published identity')
+    if not supplied:
+        arguments.append('--def-file-name=' + name)
+    return arguments
+
+
 def materialize(directory, *, source=None, includes=(), extra_args=(), binary_dir=None,
                 explicit_types=False, no_strategy_gen=False):
     directory = Path(directory).absolute()
     snapshot(directory)
     directory = directory.resolve()
+    from package_paths import HEADER_OWNERSHIP_RECEIPT, validate_header_owner_dependencies
+    header_ownership = (validate_header_owner_dependencies(directory)
+                        if (directory / HEADER_OWNERSHIP_RECEIPT).is_file() else None)
     if all((directory / name).is_file() for name in METADATA[:2]):
         return directory
     key = str(directory)
     before = snapshot(directory)
+    # Source-only publications may omit the ownership receipt. Default program
+    # theories still belong to the generator, not to the user support library.
+    programs = (set(header_ownership['generated_definitions']) if header_ownership else
+                {n for n in before if n.endswith(('_c_program.thy', '_h_program.thy'))})
     if key in _views:
         view, original = _views[key]
         if original != before:
@@ -78,7 +120,7 @@ def materialize(directory, *, source=None, includes=(), extra_args=(), binary_di
         if parent.is_symlink() or getattr(parent, 'is_junction', lambda: False)():
             raise ValueError('linked package replay directory')
     replay_base.mkdir(parents=True, exist_ok=True)
-    temporary = tempfile.TemporaryDirectory(prefix='qcp-package-replay-', dir=replay_base)
+    temporary = tempfile.TemporaryDirectory(prefix='qcp-package-replay-', dir=replay_base if directory.is_relative_to(ROOT.resolve()) else None)
     _temporary.append(temporary)
     replay = Path(temporary.name) / 'fresh'
     replay.mkdir()
@@ -106,7 +148,9 @@ def materialize(directory, *, source=None, includes=(), extra_args=(), binary_di
             raise ValueError('ambiguous source-only profile or session')
         bits, endian, string = next(iter(profiles))
         for path in directory.glob('*.thy'):
-            if not path.stem.endswith(('_goal', '_goal_check', '_proof_auto', '_proof_manual', '_proof_lib', '_strategy_proof')):
+            if path.name in programs:
+                continue
+            if not path.stem.endswith(('_goal', '_goal_check', '_proof_auto', '_proof_manual', '_proof_lib', '_strategy_proof', '_h_program_spec_proof')):
                 shutil.copy2(path, replay / path.name)
         command = [sys.executable, '-B', str(ROOT / 'scripts/generate-isabelle.py'),
                    '--input', str(source), '--output', str(replay),
@@ -116,8 +160,11 @@ def materialize(directory, *, source=None, includes=(), extra_args=(), binary_di
             command += ['--goal-name', goals[0].stem]
         for include in dict.fromkeys([source.parent, *includes]):
             command += ['--include', str(include)]
-        for argument in extra_args:
+        for argument in _definition_replay_args(source, header_ownership, extra_args):
             command += ['--extra-arg=' + argument]
+        if header_ownership:
+            for dependency in header_ownership.get('dependencies', []):
+                command += ['--header-owner-package', dependency['directory']]
         if binary_dir:
             command += ['--binary-dir', str(binary_dir)]
         if explicit_types:
@@ -135,10 +182,18 @@ def materialize(directory, *, source=None, includes=(), extra_args=(), binary_di
         if inputs != source_snapshot():
             raise ValueError('source inputs changed during metadata replay')
     files = dict(line.split('\t') for line in (replay / 'ISABELLE_FILES.tsv').read_text(encoding='utf-8').splitlines())
+    if not programs <= files.keys():
+        raise ValueError('current source no longer generates program: ' + ', '.join(sorted(programs - files.keys())))
     for name in files:
-        if name.endswith(('_goal.thy', '_goal_check.thy')) or name == 'ROOT':
+        if name.endswith(('_goal.thy', '_goal_check.thy', '_c_program.thy', '_h_program.thy')) or name == 'ROOT' or name in programs:
             if not (directory / name).is_file() or (directory / name).read_bytes() != (replay / name).read_bytes():
                 raise ValueError('current source does not regenerate published file: ' + name)
+    if header_ownership:
+        replay_receipt = replay / HEADER_OWNERSHIP_RECEIPT
+        if (not replay_receipt.is_file() or json.loads(replay_receipt.read_text(encoding='utf-8')) !=
+                json.loads((directory / HEADER_OWNERSHIP_RECEIPT).read_text(encoding='utf-8'))):
+            raise ValueError('current source does not regenerate published header ownership')
+        validate_header_owner_dependencies(directory)
     view = Path(temporary.name) / 'checked'
     view.mkdir()
     for name in before:

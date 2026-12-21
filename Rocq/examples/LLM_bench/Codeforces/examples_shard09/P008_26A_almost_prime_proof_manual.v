@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P008_26A_almost_prime_c_program.
+#[local] Existing Instance P008_26A_almost_prime_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P008_26A_almost_prime_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P008_26A_almost_prime_proof_auto.

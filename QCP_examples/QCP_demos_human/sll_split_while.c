@@ -4,7 +4,7 @@
 #include "safeexec_def.h"
 
 
-/*@ Extern Coq (maketuple: list Z -> list Z ->  ((list Z) * (list Z)))
+/*@ Extern (maketuple: list Z -> list Z ->  ((list Z) * (list Z)))
                (split_rec_rel: list Z -> list Z -> list Z -> program unit ((list Z) * (list Z)))
                (split_rel: list Z -> program unit ((list Z) * (list Z)))
                (reversepair: ((list Z) * (list Z)) -> program unit ((list Z) * (list Z)))

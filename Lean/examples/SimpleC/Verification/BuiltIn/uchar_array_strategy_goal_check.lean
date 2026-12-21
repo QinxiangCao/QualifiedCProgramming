@@ -2,7 +2,16 @@ import SimpleC.Verification.BuiltIn.uchar_array_strategy_proof
 
 namespace SimpleC.Verification.BuiltIn.uchar_array_strategy_goal_check
 
-def uchar_array_Strategy_Correctness : SimpleC.Verification.BuiltIn.uchar_array_strategy_goal.uchar_array_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def uchar_array_Strategy_Correctness [programVariables : CEnv] : SimpleC.Verification.BuiltIn.uchar_array_strategy_goal.uchar_array_Strategy_Correct (programVariables := programVariables) where
   uchar_array_strategy101_correctness := SimpleC.Verification.BuiltIn.uchar_array_strategy_proof.uchar_array_strategy101_correctness
   uchar_array_strategy102_correctness := SimpleC.Verification.BuiltIn.uchar_array_strategy_proof.uchar_array_strategy102_correctness
   uchar_array_strategy103_correctness := SimpleC.Verification.BuiltIn.uchar_array_strategy_proof.uchar_array_strategy103_correctness

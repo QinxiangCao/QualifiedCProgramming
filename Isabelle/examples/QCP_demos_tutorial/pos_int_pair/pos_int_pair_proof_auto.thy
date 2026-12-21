@@ -12,6 +12,8 @@ unbundle qcp_integer_notation
 unbundle qcp_c_notation
 unbundle qcp_typed_store
 
+local_setup \<open>Printer_External_Syntax.bind [("StructPredint_pair", "(pos_int_pair_h_program.StructPredint_pair pos_int_pair_c_program.ProgramCEnv)"), ("UndefStructPredint_pair", "(pos_int_pair_h_program.UndefStructPredint_pair pos_int_pair_c_program.ProgramCEnv)"), ("StructPaddingint_pair", "pos_int_pair_h_program.StructPaddingint_pair"), ("zero_record_int_pair", "pos_int_pair_h_program.zero_record_int_pair"), ("make_record_int_pair", "pos_int_pair_h_program.make_record_int_pair"), ("int_pair_a", "pos_int_pair_h_program.int_pair_a"), ("int_pair_b", "pos_int_pair_h_program.int_pair_b")]\<close>
+
 lemma proof_of_diffx1_safety_wit_1 [pos_int_pair_goal_vc_proofs]: "vc.diffx1_safety_wit_1"
   sorry
 

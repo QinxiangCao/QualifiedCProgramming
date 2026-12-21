@@ -1,52 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P002_1747A_two_groups_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P002_1747A_two_groups_c_program_spec.
+Import P002_1747A_two_groups_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P002_1747A_two_groups_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i64; i32], i64)%ctype :=
-  fun F =>
-ALL (input: (@list Z)),
-HoareFun ([ * i64; i32], i64)%ctype
-  (fun '((_ as a), (_ as n)) =>
-  (“ (n = ((@Zlength Z) (input))) ”
-  &&  “ (1 <= ((@Zlength Z) (input))) ”
-  &&  “ (((@Zlength Z) (input)) <= 100000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> (((-1000000000) <= (Znth i input 0)) /\ ((Znth i input 0) <= 1000000000))) ”
-  &&  (Int64Array.full a n input )
-  **  (Int64Array.undef_seg a n 100005 )))
-  (fun '((_ as a), (_ as n)) retval =>
-  (“ (Spec input retval ) ”
-  &&  (Int64Array.full a n input )
-  **  (Int64Array.undef_seg a n 100005 )))
-  F.
-End solver.
-Module llabs.
-Definition default : naive_C_Rules.Spec ([i64], i64)%ctype :=
-  fun F =>
-HoareFun ([i64], i64)%ctype
-  (fun x =>
-  (“ ((-100000000000000) <= x) ”
-  &&  “ (x <= 100000000000000) ”
-  &&  emp))
-  (fun x retval =>
-  (“ (retval = (Z.abs (x))) ”
-  &&  emp))
-  F.
-End llabs.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module llabs.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "llabs" ) ) Specs.llabs.default.
-End llabs.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function llabs -----*)
 

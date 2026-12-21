@@ -1,46 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.QCP_demos_human.sll_lib.
-From SimpleC.Verification Require Import SafeExecPrelude.
-Require Import SimpleC.EE.QCP_demos_human.sll_merge_rel_lib.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_human Require Import sll_split_while_c_program.
 From SimpleC.EE.QCP_demos_human Require Import sll_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import sll_strategy_proof.
 From SimpleC.Verification Require Import safeexec_strategy_goal.
 From SimpleC.Verification Require Import safeexec_strategy_proof.
-
-Module Specs.
-Module split_while.
-Definition low_level_spec : naive_C_Rules.Spec ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (X: (((@list Z) * (@list Z)) -> (unit -> Prop))),
-HoareFun ([ * struct "list";  *  * struct "list";  *  * struct "list"], void)%ctype
-  (fun '((_ as x), ((_ as p), (_ as q))) =>
-  (EX (p_v: Z)  (q_v: Z) ,
-  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (split_rec_rel (l) ((@nil Z)) ((@nil Z))) X ) ”
-  &&  (sll x l )
-  **  ((p) # Ptr  |-> p_v)
-  **  (sll p_v (@nil Z) )
-  **  ((q) # Ptr  |-> q_v)
-  **  (sll q_v (@nil Z) )))
-  (fun '((_ as x), ((_ as p), (_ as q))) (_ : unit) =>
-  (EX (s1: (@list Z))  (s2: (@list Z))  (p_v_2: Z)  (q_v_2: Z) ,
-  “ ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.ret ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z))) ((maketuple (s1) (s2)))) X ) ”
-  &&  ((p) # Ptr  |-> p_v_2)
-  **  (sll p_v_2 s1 )
-  **  ((q) # Ptr  |-> q_v_2)
-  **  (sll q_v_2 s2 )))
-  F.
-End split_while.
-End Specs.
-
-Module FnPtrSpec.
-Module split_while.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "split_while" ) ) Specs.split_while.low_level_spec.
-End split_while.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_human Require Import sll_split_while_c_program_spec.
+Import sll_split_while_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_human.sll_lib.
+From SimpleC.Verification Require Import SafeExecPrelude.
+Require Import SimpleC.EE.QCP_demos_human.sll_merge_rel_lib.
+Local Open Scope sac_scope.
 
 (*----- Function split_while -----*)
 
@@ -219,8 +189,8 @@ forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (p: Z) (q: Z) (p_v: Z) (
 
 Definition split_while_partial_solve_wit_2 :=
 forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (p: Z) (q: Z) (p_v: Z) (q_v: Z) (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (x: Z) (p_v_2: Z) (q_v_2: Z) (l1_new: (@list Z)) (x_data: Z) (x_next: Z)  (PreH1 : (l = ((@cons Z) (x_data) (l1_new)))) (PreH2 : (x <> 0)) (PreH3 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (split_rec_rel (l) (l1) (l2)) X )) (PreH4 : (q_v = 0)) (PreH5 : (p_v = 0)),
-  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_data)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> p_v_2)
+  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_v_2)
   **  (sll x_next l1_new )
   **  ((p) # Ptr  |-> x)
   **  (sll p_v_2 l1 )
@@ -236,8 +206,8 @@ forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (p: Z) (q: Z) (p_v: Z) (
   &&  “ (q_v = 0) ”
   &&  “ (p_v = 0) ”
   &&  ((p) # Ptr  |-> x)
-  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_data)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> p_v_2)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_v_2)
   **  (sll p_v_2 l1 )
   **  (sll x_next l1_new )
   **  ((q) # Ptr  |-> q_v_2)
@@ -262,8 +232,8 @@ forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (p: Z) (q: Z) (p_v: Z) (
   &&  “ (p_v = 0) ”
   &&  (sll x_next l1_new )
   **  (sll y l1 )
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_data)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data)
   **  ((p) # Ptr  |-> x)
   **  ((q) # Ptr  |-> q_v_2)
   **  (sll q_v_2 l2 )
@@ -271,12 +241,12 @@ forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (p: Z) (q: Z) (p_v: Z) (
 
 Definition split_while_partial_solve_wit_4 :=
 forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (p: Z) (q: Z) (p_v: Z) (q_v: Z) (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (x: Z) (q_v_2: Z) (l1_new: (@list Z)) (x_data: Z) (x_next: Z) (y: Z) (l1_new_2: (@list Z)) (x_data_2: Z) (x_next_2: Z)  (PreH1 : (l1_new = ((@cons Z) (x_data_2) (l1_new_2)))) (PreH2 : (x_next <> 0)) (PreH3 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((split_rec_rel (l1_new) (l2) (((@cons Z) (x_data) (l1))))) (reversepair)) X )) (PreH4 : (l = ((@cons Z) (x_data) (l1_new)))) (PreH5 : (x <> 0)) (PreH6 : (q_v = 0)) (PreH7 : (p_v = 0)),
-  ((&((x_next)  # "list" ->ₛ "data")) # Int  |-> x_data_2)
-  **  ((&((x_next)  # "list" ->ₛ "next")) # Ptr  |-> q_v_2)
+  ((&(((RE_const (x_next) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data_2)
+  **  ((&(((RE_const (x_next) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> q_v_2)
   **  (sll x_next_2 l1_new_2 )
   **  (sll y l1 )
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_data)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data)
   **  ((p) # Ptr  |-> x)
   **  ((q) # Ptr  |-> x_next)
   **  (sll q_v_2 l2 )
@@ -292,8 +262,8 @@ forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (p: Z) (q: Z) (p_v: Z) (
   &&  “ (q_v = 0) ”
   &&  “ (p_v = 0) ”
   &&  ((q) # Ptr  |-> x_next)
-  **  ((&((x_next)  # "list" ->ₛ "data")) # Int  |-> x_data_2)
-  **  ((&((x_next)  # "list" ->ₛ "next")) # Ptr  |-> q_v_2)
+  **  ((&(((RE_const (x_next) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data_2)
+  **  ((&(((RE_const (x_next) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> q_v_2)
   **  (sll q_v_2 l2 )
   **  (sll x_next_2 l1_new_2 )
   **  ((p) # Ptr  |-> x)
@@ -306,8 +276,8 @@ forall (l1: (@list Z)) (x: Z)  (PreH1 : (x <> 0)),
 |--
   EX (l1_new: (@list Z))  (x_data: Z)  (x_next: Z) ,
   “ (l1 = ((@cons Z) (x_data) (l1_new))) ”
-  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_data)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> x_next)
+  &&  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> x_next)
   **  (sll x_next l1_new )
 .
 
@@ -315,8 +285,8 @@ Definition split_while_which_implies_wit_2 :=
 (
 forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (l_new: (@list Z)) (x_data: Z) (p: Z) (p_v: Z) (x: Z) (q: Z) (q_v: Z) (p_v_next: Z)  (PreH1 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) (split_rec_rel (l) (l1) (l2)) X )) (PreH2 : (l = ((@cons Z) (x_data) (l_new)))) (PreH3 : (p_v <> 0)),
   ((p) # Ptr  |-> p_v)
-  **  ((&((p_v)  # "list" ->ₛ "data")) # Int  |-> x_data)
-  **  ((&((p_v)  # "list" ->ₛ "next")) # Ptr  |-> p_v_next)
+  **  ((&(((RE_const (p_v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data)
+  **  ((&(((RE_const (p_v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p_v_next)
   **  (sll p_v_next l1 )
   **  (sll x l_new )
   **  ((q) # Ptr  |-> q_v)
@@ -348,8 +318,8 @@ forall (l1: (@list Z)) (x: Z)  (PreH1 : (x <> 0)),
 |--
   EX (l1_new: (@list Z))  (x_data: Z)  (x_next: Z) ,
   “ (l1 = ((@cons Z) (x_data) (l1_new))) ”
-  &&  ((&((x)  # "list" ->ₛ "data")) # Int  |-> x_data)
-  **  ((&((x)  # "list" ->ₛ "next")) # Ptr  |-> x_next)
+  &&  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data)
+  **  ((&(((RE_const (x) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> x_next)
   **  (sll x_next l1_new )
 .
 
@@ -357,8 +327,8 @@ Definition split_while_which_implies_wit_4 :=
 (
 forall (X: (((@list Z) * (@list Z)) -> (unit -> Prop))) (l: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (l_new: (@list Z)) (x_data: Z) (x_data2: Z) (q: Z) (q_v: Z) (x: Z) (p: Z) (p_v: Z) (q_v_next: Z)  (PreH1 : ((@safeExec unit ((@list Z) * (@list Z))) (@ATrue unit) ((@Monad.bind ( StateRelMonad.M  unit) _ ((@list Z) * (@list Z)) ((@list Z) * (@list Z))) ((split_rec_rel (l) (l2) (((@cons Z) (x_data) (l1))))) (reversepair)) X )) (PreH2 : (l = ((@cons Z) (x_data2) (l_new)))) (PreH3 : (q_v <> 0)),
   ((q) # Ptr  |-> q_v)
-  **  ((&((q_v)  # "list" ->ₛ "data")) # Int  |-> x_data2)
-  **  ((&((q_v)  # "list" ->ₛ "next")) # Ptr  |-> q_v_next)
+  **  ((&(((RE_const (q_v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_data2)
+  **  ((&(((RE_const (q_v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> q_v_next)
   **  (sll q_v_next l2 )
   **  (sll x l_new )
   **  ((p) # Ptr  |-> p_v)

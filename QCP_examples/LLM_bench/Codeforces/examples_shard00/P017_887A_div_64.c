@@ -5,13 +5,13 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P017_887A_div_64.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P017_887A_div_64_lib */
 /*@ Import Isabelle imports P017_887A_div_64_lib */
-/*@ Extern Coq
+/*@ Extern
       (PrefixScan : list Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:P017_887A_div_64.support */

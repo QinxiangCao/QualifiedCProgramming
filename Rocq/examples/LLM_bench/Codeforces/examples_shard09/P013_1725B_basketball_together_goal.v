@@ -1,58 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P013_1725B_basketball_together_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P013_1725B_basketball_together_c_program_spec.
+Import P013_1725B_basketball_together_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import AUXLib.MonotonicList.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P013_1725B_basketball_together_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (powers: (@list Z)),
-HoareFun ([ * i32; i32; i32], i32)%ctype
-  (fun '((_ as p), ((_ as n), (_ as d))) =>
-  (“ (1 <= d) ”
-  &&  “ (d <= 1000000000) ”
-  &&  “ (1 <= n) ”
-  &&  “ (n <= 100000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i powers 0)) /\ ((Znth i powers 0) <= 1000000000))) ”
-  &&  “ (n = ((@Zlength Z) (powers))) ”
-  &&  (IntArray.full p n powers )))
-  (fun '((_ as p), ((_ as n), (_ as d))) retval =>
-  (EX (p_after: (@list Z)) ,
-  “ (Spec d powers retval ) ”
-  &&  “ (Permutation powers p_after ) ”
-  &&  (IntArray.full p n p_after )))
-  F.
-End solver.
-Module quicksort_desc.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 100000) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (mono_noninc l1 ) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End quicksort_desc.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module quicksort_desc.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quicksort_desc" ) ) Specs.quicksort_desc.default.
-End quicksort_desc.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

@@ -13,10 +13,10 @@
 // #include <stdio.h>
 #include "array2_ext_def.h"
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list(list Z) -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (InitialRowProgress : Z -> Z -> list(list(option Z)) -> Prop)
       (ProducedRows : list Z -> Z -> list(list(option Z)) -> Prop)
       (CopyProgress : list Z -> Z -> Z -> list(list(option Z)) -> Prop)

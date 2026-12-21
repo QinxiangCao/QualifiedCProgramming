@@ -17,12 +17,12 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_
 // #include <stdio.h>
 /* QCP_INSERT_BEGIN:shard09-P090-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_campus_lib */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> Z -> Prop)
       (Spec : Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P090-solver-support */
-/*@ Extern Coq
+/*@ Extern
       (EulerPhi : Z -> Z)
       (Zgcd : Z -> Z -> Z)
       (Ord : Z -> Z -> Z)
@@ -53,7 +53,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P090_1027G_x_mouse_in_the_
       (CycleAnswer : Z -> Z -> Z -> Prop)
       (DivisorCycleSum : Z -> Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (OrderTrialStateEx : Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (OrderFactorStateEx : Z -> Z -> Z -> Z -> Z -> Z -> Prop)
       (OrderStripStateEx : Z -> Z -> Z -> Z -> Z -> Z -> Prop)

@@ -94,29 +94,38 @@ Definition getminExpireTime {A: Type}  (l1 : list  (DL_Node(sortedLinkNode A)))(
     else
     (getFirstNodeExpireTime l2 startTime tickPrecision).
 
+Import CNotation.
+Module SortLinkPredicates.
+(* SortLinkList is a typedef in both LiteOS and the standalone strategy
+   header. Only the former also provides the struct tag. *)
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
+
 Definition task_store (sg: StableGlobVars)(x: addr)(a: TaskID): Assertion :=
-    “ x = &((sg.(g_taskCBArray) # "LosTaskCB" + a) ->ₛ "sortList") ” 
+    “ x = task_sort_link sg a ”
     && emp.
     
 Definition storesortedLinkTaskNode (task_storeA: StableGlobVars -> addr -> TaskID -> Assertion) (sg: StableGlobVars) (x: addr) (a: sortedLinkNode TaskID): Assertion :=
-    EX y, “ x = &(y # "SortLinkList" ->ₛ "sortLinkNode") ” && task_storeA sg x a.(sl_data) ** 
+    EX y, “ x = &(y # "SortLinkList" ->ₛ "sortLinkNode") ” && task_storeA sg x a.(sl_data) **
     &(y # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> a.(responseTime).
-    
-(* Field-address equality gives semantic base equivalence, not syntax equality. *)
-Lemma sortlink_arrow_field_inv_equiv : forall x y F,
+
+(* The concrete layout must justify recovering base addresses. This does not
+   assert equivalence of expression types: a struct and its typedef alias can
+   have the same address calculation without being identical types. *)
+Lemma sortlink_arrow_field_base_eq (x y : rvalue_expr) F :
   eval_addr_expr (RE_addr_of (LE_arrow_field x F)) =
   eval_addr_expr (RE_addr_of (LE_arrow_field y F)) ->
-  rvalue_expr_equiv x y.
+  (forall p q, field_address p (rvalue_expr_type x) F =
+               field_address q (rvalue_expr_type y) F -> p = q) ->
+  eval_addr_expr x = eval_addr_expr y.
 Proof.
-  intros x y F H.
-  apply addr_of_arrow_field_inv in H.
-  transitivity (RE_const (eval_addr_expr x) FET_ptr).
-  - symmetry. apply eval_addr.
-  - rewrite H. apply eval_addr.
+  intros Haddr Hinjective.
+  apply Hinjective.
+  exact Haddr.
 Qed.
 
 Definition storesortedLinkNode {A: Type} (storeA: addr -> A -> Assertion) (x: addr) (a: sortedLinkNode A): Assertion :=
-    EX y, “ x = &(y # "SortLinkList" ->ₛ "sortLinkNode") ” && storeA x a.(sl_data) ** 
+    EX y, “ x = &(y # "SortLinkList" ->ₛ "sortLinkNode") ” && storeA x a.(sl_data) **
     &(y # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> a.(responseTime).
 
 Definition sortedLinkNodeMapping{A: Type} (x : DL_Node(sortedLinkNode A)) : DL_Node(sortedLinkNode A) :=
@@ -130,17 +139,17 @@ Definition store_task_sorted_dll (sg: StableGlobVars)(l: list (DL_Node(sortedLin
     EX y, “ y = (&("g_taskSortLink")) ” &&
     store_sorted_dll 
       (fun p (taskID: TaskID) =>
-         “ p = &((sg.(g_taskCBArray) # "LosTaskCB" + taskID) ->ₛ "sortList") ” 
+         “ p = task_sort_link sg taskID ”
          && emp)
-    (&(y # "SortLinkAttribute" ->ₛ "sortLink")) l. 
+    (&(y # struct "SortLinkAttribute" ->ₛ "sortLink")) l.
   
 Definition store_swtmr_sorted_dll (sg: StableGlobVars)(l: list (DL_Node(sortedLinkNode SwtmrID))): Assertion :=
     EX y, “ y = (&("g_swtmrSortLink")) ” &&
     store_sorted_dll 
      (fun p (swmtrID: SwtmrID) =>
-        “ p = &((sg.(g_swtmrCBArray) # "SWTMR_CTRL_S" + swmtrID % 5) ->ₛ "stSortList") ” 
+        “ p = timer_sort_link sg swmtrID ”
         && emp)
-     (&(y # "SortLinkAttribute" ->ₛ "sortLink")) l. 
+     (&(y # struct "SortLinkAttribute" ->ₛ "sortLink")) l.
 
 Definition obtian_first_pointer {A: Type} (x: addr)(l: list (DL_Node(sortedLinkNode A))): addr :=
     match l with
@@ -148,7 +157,18 @@ Definition obtian_first_pointer {A: Type} (x: addr)(l: list (DL_Node(sortedLinkN
         | a :: l0 => a.(ptr)
     end.
 
+End WithCEnv.
+End SortLinkPredicates.
+Export SortLinkPredicates.
+
+(* The public polymorphic notation leaves CEnv to typeclass resolution. *)
+Notation storesortedLinkNode := (@SortLinkPredicates.storesortedLinkNode _) (only parsing).
+Notation sortedLinkNodeMapping := (@SortLinkPredicates.sortedLinkNodeMapping _) (only parsing).
+Notation store_sorted_dll := (@SortLinkPredicates.store_sorted_dll _) (only parsing).
+
 Module ListSortDelSpec_ForStoreDLL.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre 
 			{A: Type} (storeA: addr -> A -> Assertion)
              (x u: addr)
@@ -160,20 +180,23 @@ Definition Post
              (x u: addr) 
              (l1: list (DL_Node(sortedLinkNode A))) (a: DL_Node(sortedLinkNode A))(l2: list (DL_Node(sortedLinkNode A))): Assertion :=
   storeA u a.(dll_data).(sl_data) **
-  &(u # "LOS_DL_LIST" ->ₛ  "pstPrev") # Ptr |-> 0 **
-  &(u # "LOS_DL_LIST" ->ₛ  "pstNext") # Ptr |-> 0 **
-  &(u # "SortLinkList" ->ₛ  "responseTime") # Int |-> InvalidTime **
+  &(u # struct "LOS_DL_LIST" ->ₛ  "pstPrev") # Ptr |-> 0 **
+  &(u # struct "LOS_DL_LIST" ->ₛ  "pstNext") # Ptr |-> 0 **
+  &(u # "SortLinkList" ->ₛ "responseTime") # Int |-> InvalidTime **
   store_sorted_dll storeA x (l1++l2).
+End WithCEnv.
 End ListSortDelSpec_ForStoreDLL.
 
 
 
 Module ListSortAddSpec_ForStoreDLL.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre
              {A: Type} (storeA: addr -> A -> Assertion)
              (x u: addr) (l: list (DL_Node(sortedLinkNode A))) (a: DL_Node(sortedLinkNode A)) : Assertion :=
-  (EX __, &(u # "LOS_DL_LIST" ->ₛ  "pstPrev") # Ptr |-> __) ** 
-  (EX __, &(u # "LOS_DL_LIST" ->ₛ  "pstNext") # Ptr |-> __) **
+  (EX __, &(u # struct "LOS_DL_LIST" ->ₛ  "pstPrev") # Ptr |-> __) ** 
+  (EX __, &(u # struct "LOS_DL_LIST" ->ₛ  "pstNext") # Ptr |-> __) **
   storesortedLinkNode storeA u a.(dll_data) **
   store_sorted_dll storeA x l.
 
@@ -185,10 +208,13 @@ Definition Post
     “ l=l1++l2 ” **
     store_sorted_dll storeA x (l1++a::l2).
 
+End WithCEnv.
 End ListSortAddSpec_ForStoreDLL.
 
 
 Module GetNodeRemainTimeSpec.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre 
 			{A: Type} (storeA: addr -> A -> Assertion)
             (x: addr)(currTime: Z)(__return: Z): Assertion :=
@@ -202,10 +228,13 @@ Definition Post
     “ (currTime >= a.(dll_data).(responseTime) /\ __return = 0) \/ (currTime < a.(dll_data).(responseTime) /\ __return = a.(dll_data).(responseTime) - currTime) ” **
     storesortedLinkNode storeA x a.(dll_data).
 
+End WithCEnv.
 End GetNodeRemainTimeSpec.
 
         
 Module GetLinkExpireTimeSpec.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre 
 			{A: Type} (storeA: addr -> A -> Assertion)
             (head: addr)(startTime tickPrecision: Z)(l: list (DL_Node(sortedLinkNode A)))(__return: Z): Assertion :=
@@ -217,10 +246,13 @@ Definition Post
         “ __return = getFirstNodeExpireTime l startTime tickPrecision ” **
         store_sorted_dll storeA head l.
 
+End WithCEnv.
 End GetLinkExpireTimeSpec.
 
 
 Module OsGetNextExpireTimeSpec.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre 
             (sg: StableGlobVars)(startTime tickPrecision: Z)(l1: list (DL_Node(sortedLinkNode TaskID)))(l2: list (DL_Node(sortedLinkNode SwtmrID)))(__return: Z): Assertion :=
         store_task_sorted_dll sg l1 **
@@ -233,10 +265,13 @@ Definition Post
         store_task_sorted_dll sg l1 **
         store_swtmr_sorted_dll sg l2.
 
+End WithCEnv.
 End OsGetNextExpireTimeSpec.
 
 
 Module UpdateTimeSpec.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre 
 			{A: Type} (storeA: addr -> A -> Assertion)
             (head: addr)(oldFreq: Z)(l: list (DL_Node(sortedLinkNode A)))(__return: Z): Assertion :=
@@ -248,10 +283,13 @@ Definition Post
             (head: addr)(oldFreq: Z)(l: list (DL_Node(sortedLinkNode A)))(__return: Z): Assertion :=
         store_sorted_dll storeA head (updateNodeTime l oldFreq g_sysClock).
 
+End WithCEnv.
 End UpdateTimeSpec.
 
 
 Module OsTimeConvertSpec.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre 
             (sg: StableGlobVars)(oldFreq: Z)(l1: list (DL_Node(sortedLinkNode TaskID)))(l2: list (DL_Node(sortedLinkNode SwtmrID))): Assertion :=
         store_task_sorted_dll sg l1 **
@@ -264,10 +302,13 @@ Definition Post
          then store_task_sorted_dll sg (updateNodeTime l2 oldFreq g_sysClock)
          else store_swtmr_sorted_dll sg l2). 
 
-End OsTimeConvertSpec. 
+End WithCEnv.
+End OsTimeConvertSpec.
 
 
 Module GetAttributeSpec.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre 
         (sg: StableGlobVars)(type: link_type)(l1: list (DL_Node(sortedLinkNode TaskID)))(l2: list (DL_Node(sortedLinkNode SwtmrID)))(__return: addr): Assertion :=
         store_task_sorted_dll sg l1 **
@@ -280,10 +321,13 @@ Definition Post
     store_task_sorted_dll sg l1 **
     store_swtmr_sorted_dll sg l2.
 
+End WithCEnv.
 End GetAttributeSpec.
 
 
 Module GetNodeExpireTimeSpec.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre 
 			{A: Type} (storeA: addr -> A -> Assertion)
             (x: addr)(currTime: Z): Assertion :=
@@ -297,10 +341,13 @@ Definition Post
     “ (currTime >= a.(dll_data).(responseTime) /\ __return = 0) \/ (currTime < a.(dll_data).(responseTime) /\ __return = a.(dll_data).(responseTime) - currTime) ” **
     storesortedLinkNode storeA x a.(dll_data).
 
+End WithCEnv.
 End GetNodeExpireTimeSpec.
 
 
 Module GetNextExpireTimeSpec.
+Section WithCEnv.
+Context {CEnv : CNotation.CEnv}.
 Definition Pre 
 			{A: Type} (storeA: addr -> A -> Assertion)
             (head: addr)(l: list (DL_Node(sortedLinkNode A))): Assertion :=
@@ -319,17 +366,21 @@ Definition Post
         store_sorted_dll storeA head l 
         end
     end.
+End WithCEnv.
 End GetNextExpireTimeSpec.
 
 
+Section WithCEnvLemmas.
+Context {CEnv : CNotation.CEnv}.
+
 Lemma dllseg_sortedLinkNode_head_insert:
-  forall (A: Type) (storeA: Z -> A -> Assertion) 
+  forall (A: Type) (storeA: Z -> A -> Assertion)
          (py y z x pt sortList: Z) (a: A) (t: Z) (l: list (DL_Node(sortedLinkNode A))),
-    y = &( sortList # "SortLinkList" ->ₛ "sortLinkNode") ->
+    y = &(sortList # "SortLinkList" ->ₛ "sortLinkNode") ->
     dllseg (storesortedLinkNode storeA) z y x pt (map sortedLinkNodeMapping l) **
     storesortedLinkNode storeA y ({| sl_data := a; responseTime := t |}) **
-    &(y # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
-     &(y # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z |--
+    &(y # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
+     &(y # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z |--
     dllseg (storesortedLinkNode storeA) y py x pt 
            (map sortedLinkNodeMapping ((Build_DL_Node (mksortedLinkNode a t) sortList) :: l)).
 Proof.
@@ -342,9 +393,9 @@ Qed.
 
 Lemma storesortedLinkNode_split : 
     forall (A : Type) (storeA : Z -> A -> Assertion) (y y0 : Z) (a : A) (t : Z),
-    y = &( y0 # "SortLinkList" ->ₛ "sortLinkNode") ->
+    y = &(y0 # "SortLinkList" ->ₛ "sortLinkNode") ->
     storeA y (sl_data {| sl_data := a; responseTime := t |}) **
-    &( y0 # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> responseTime {| sl_data := a; responseTime := t |}|--
+    &(y0 # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> responseTime {| sl_data := a; responseTime := t |}|--
     storesortedLinkNode storeA y {| sl_data := a; responseTime := t |}.
 Proof.
     intros.
@@ -361,12 +412,12 @@ Lemma store_sorted_dll_split:
     EX h pt y y0 py z,
     “ increasing (l1 ++ {| data := {| sl_data := a; responseTime := t |}; ptr := sortList |} :: l2) ” &&
     storeA y (sl_data {| sl_data := a; responseTime := t |}) **
-    (&( y0 # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> responseTime {| sl_data := a; responseTime := t |} **
-    (&( y # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
-    (&( y # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z **
+    (&(y0 # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> responseTime {| sl_data := a; responseTime := t |} **
+    (&( y # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
+    (&( y # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z **
     (dllseg (storesortedLinkNode storeA) z y x pt (map sortedLinkNodeMapping l2) **
-        (&( x # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt **
-        (&( x # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h **
+        (&( x # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt **
+        (&( x # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h **
         dllseg (storesortedLinkNode storeA) h x y py (map sortedLinkNodeMapping l1))))))).
 Proof.
     unfold store_sorted_dll.
@@ -391,15 +442,15 @@ Qed.
 Lemma store_sorted_dll_concat:
 forall(A: Type) (x : Z) (h pt y py z: Z)(t: Z) (storeA: Z -> A -> Assertion) (a: A) 
       (l1 l2: list (DL_Node(sortedLinkNode A))) (sortList: Z),
-    y = &( sortList # "SortLinkList" ->ₛ "sortLinkNode") ->
+    y = &(sortList # "SortLinkList" ->ₛ "sortLinkNode") ->
     increasing(l1 ++ {| data := {| sl_data := a; responseTime := t |}; ptr := sortList |} :: l2) ->
     storeA y (sl_data {| sl_data := a; responseTime := t |}) **
-    (&( sortList # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> responseTime {| sl_data := a; responseTime := t |} **
-    (&( y # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
-    (&( y # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z **
+    (&(sortList # "SortLinkList" ->ₛ "responseTime") # UInt64 |-> responseTime {| sl_data := a; responseTime := t |} **
+    (&( y # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
+    (&( y # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z **
     (dllseg (storesortedLinkNode storeA) z y x pt (map sortedLinkNodeMapping l2) **
-        (&( x # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt **
-        (&( x # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h **
+        (&( x # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> pt **
+        (&( x # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> h **
         dllseg (storesortedLinkNode storeA) h x y py (map sortedLinkNodeMapping l1))))))) |-- 
     store_sorted_dll storeA x (l1 ++ (Build_DL_Node (mksortedLinkNode a t) sortList) :: l2).
 Proof.
@@ -423,3 +474,5 @@ Proof.
     -
     apply(H).
 Qed.
+
+End WithCEnvLemmas.

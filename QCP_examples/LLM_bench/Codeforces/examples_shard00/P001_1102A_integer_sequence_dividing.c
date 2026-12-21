@@ -5,7 +5,7 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P001_1102A_integer_sequence_dividing.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P001_1102A_integer_sequence_dividing_lib */

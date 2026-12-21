@@ -1,16 +1,26 @@
 import SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_goal
-import SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_proof_auto
 
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.chinese_remainder_theorem.chinese_remainder_theorem_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open chinese_remainder_theorem_goal chinese_remainder_theorem_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+
+theorem proof_of_chinese_remainder_theorem_safety_wit_21 : chinese_remainder_theorem_safety_wit_21 := by
+  LLM_pre_process (omega)
+  rename_i hn _ _ _ _ _
+  have hnMax : n ≤ INT_MAX := by
+    have h : n < 2147483648 := hn.2.2
+    simp only [INT_MAX]
+    omega
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] at * <;> omega
 
 private theorem normalize_negative_term (a r p result : Int) (hp : 0 < p) (hr : 0 ≤ result) :
     Z.rem (result+(Z.rem (Z.rem a p*r) p+p)) p =

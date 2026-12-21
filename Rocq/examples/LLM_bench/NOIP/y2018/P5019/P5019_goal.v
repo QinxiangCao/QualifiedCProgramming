@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2018.P5019 Require Import P5019_c_program.
+From SimpleC.EE.LLM_bench.NOIP.y2018.P5019 Require Import P5019_c_program_spec.
+Import P5019_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.NOIP.y2018.P5019.P5019_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function P5019 -----*)
 

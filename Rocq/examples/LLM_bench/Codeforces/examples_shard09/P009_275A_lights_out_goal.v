@@ -1,43 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
-Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_lib.
-Local Open Scope sac.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P009_275A_lights_out_c_program.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_char_strategy_proof.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_goal.
 From SimpleC.EE.LLM_bench.Codeforces Require Import array2_ext_strategy_proof.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32.[3];  * i32.[3]], void)%ctype :=
-  fun F =>
-ALL (_ : Inhabited (@list Z)),
-ALL (g: (@list (@list Z))),
-HoareFun ([ * i32.[3];  * i32.[3]], void)%ctype
-  (fun '((_ as press), (_ as out)) =>
-  (“ (((@Zlength (@list Z)) (g)) = 3) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < 3)) -> (((@Zlength Z) ((Znth i g inhabitant))) = 3)) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < 3)) -> forall (k : Z), (((0 <= k) /\ (k < 3)) -> ((0 <= (Znth k (Znth i g inhabitant) 0)) /\ ((Znth k (Znth i g inhabitant) 0) <= 100)))) ”
-  &&  (IntArray2.full press 3 3 g )
-  **  (IntArray2.undef_full out 3 3 )))
-  (fun '((_ as press), (_ as out)) (_ : unit) =>
-  (EX (out_spec: (@list (@list Z))) ,
-  “ (Spec g out_spec ) ”
-  &&  (IntArray2.full press 3 3 g )
-  **  (IntArray2.full out 3 3 out_spec )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P009_275A_lights_out_c_program_spec.
+Import P009_275A_lights_out_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
+Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P009_275A_lights_out_lib.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

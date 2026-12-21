@@ -10,7 +10,7 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Z -> Prop)
       (BestBeforeMaskByBits : Z -> Z -> Z -> Z -> Z -> Prop)
       (FamilyPrefixByBits : Z -> Z -> Z -> Z -> Z -> Z -> Prop)

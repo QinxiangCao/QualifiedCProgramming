@@ -36,6 +36,7 @@ Lemma undef_ptr_array_strategy3_correctness : undef_ptr_array_strategy3.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   rewrite (PtrArray.undef_seg_unfold p x y) by lia.
   entailer!.
   apply_sepcon_adjoint.
@@ -47,6 +48,7 @@ Lemma undef_ptr_array_strategy4_correctness : undef_ptr_array_strategy4.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply (PtrArray.undef_seg_split_to_undef_missing_i p x i y).
   2: lia.
   cancel (PtrArray.undef_missing_i p i x y).
@@ -112,6 +114,7 @@ Lemma undef_ptr_array_strategy15_correctness : undef_ptr_array_strategy15.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply PtrArray.undef_full_to_undef_seg.
   rewrite (PtrArray.undef_seg_unfold p 0 n) by lia.
   replace (0 + 1) with 1 by lia.
@@ -126,6 +129,7 @@ Lemma undef_ptr_array_strategy2_correctness : undef_ptr_array_strategy2.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply (PtrArray.undef_missing_i_merge_to_undef_full p i n).
   2: lia.
   cancel.
@@ -135,6 +139,7 @@ Lemma undef_ptr_array_strategy5_correctness : undef_ptr_array_strategy5.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply (PtrArray.undef_missing_i_merge_to_undef_seg p x i y).
   2: lia.
   cancel.
@@ -144,6 +149,7 @@ Lemma undef_ptr_array_strategy1_correctness : undef_ptr_array_strategy1.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
+  change (sizeof(PTR)) with ptr_size_Z.
   sep_apply (PtrArray.undef_full_split_to_undef_missing_i p i n).
   2: lia.
   cancel (PtrArray.undef_missing_i p i 0 n).

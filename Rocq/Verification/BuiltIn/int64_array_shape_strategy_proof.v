@@ -11,7 +11,9 @@ Proof.
   2: lia.
   Intros v0.
   Exists v0.
-  entailer!.
+  normalize.
+  cancel (Int64Array.missing_i_shape p i 0 n).
+  cancel ((p + i * sizeof(INT64)) # Int64 |-> v0).
   Intros_r v.
   apply_sepcon_adjoint.
   Intros.
@@ -25,7 +27,9 @@ Proof.
   rewrite (Int64Array.seg_shape_unfold p x y) by lia.
   Intros v0.
   Exists v0.
-  entailer!.
+  normalize.
+  cancel (Int64Array.seg_shape p (x + 1) y).
+  cancel ((p + x * sizeof(INT64)) # Int64 |-> v0).
   Intros_r v.
   apply_sepcon_adjoint.
   Intros.

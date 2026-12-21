@@ -60,7 +60,7 @@ Lemma mm_heap_split : forall b n k m, 0<=k<=n ->
  UCharArray.mixed_full (b+k) (n-k) (mm_cells (b+k) (n-k) m).
 Proof.
  intros. sep_apply (UCharArray.mixed_full_split_to_mixed_full b k n (mm_cells b n m) H).
- rewrite !mm_cells_slice by lia. rewrite sizeof_uchar, Z.mul_1_r, Z.add_0_r, Z.sub_0_r.
+ rewrite !mm_cells_slice by lia. rewrite Z.mul_1_r, Z.add_0_r, Z.sub_0_r.
  reflexivity.
 Qed.
 
@@ -69,7 +69,7 @@ Lemma mm_heap_merge : forall b n k m, 0<=k<=n ->
  UCharArray.mixed_full (b+k) (n-k) (mm_cells (b+k) (n-k) m) |--
  UCharArray.mixed_full b n (mm_cells b n m).
 Proof.
- intros. replace (b+k) with (b+k*sizeof(UCHAR)) at 1 by (rewrite sizeof_uchar; ring).
+ intros. replace (b+k) with (b+k*sizeof(UCHAR)) at 1 by ring.
  sep_apply (UCharArray.mixed_full_merge_to_mixed_full b k n (mm_cells b k m) (mm_cells (b+k) (n-k) m) H).
  rewrite <- (mm_cells_slice b n m k n) by lia.
  replace (mm_cells b k m) with (sublist 0 k (mm_cells b n m))
@@ -128,7 +128,7 @@ Proof.
  assert (Hp : 0<=Z.max s d-s<n /\ 0<=Z.max s d-d<n) by (split; split; lia).
  sep_apply (UCharArray.undef_full_split_to_undef_missing_i s (Z.max s d-s) n ltac:(lia)).
  sep_apply (UCharArray.undef_full_split_to_undef_missing_i d (Z.max s d-d) n ltac:(lia)).
- cbn [StoreUCharAsElement.undefstoreA]. rewrite !sizeof_uchar, !Z.mul_1_r.
+ rewrite !Z.mul_1_r.
  replace (s+(Z.max s d-s)) with (Z.max s d) by ring.
  replace (d+(Z.max s d-d)) with (Z.max s d) by ring.
  unfold undef_store_uchar. sep_apply (undef_store_int_exclusive 1%nat 1 (Z.max s d) ltac:(lia)).

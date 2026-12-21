@@ -11,6 +11,7 @@ Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.fme.fme_gmp_lib.
 Local Open Scope monad.
 Local Open Scope sac.
+#[local] Existing Instance fme_gmp_c_program.ProgramCEnv.
 Set Default Goal Selector "!".
 
 From SimpleC.EE.Applications_human.gmp.fme Require Import fme_gmp_proof_manual_core.
@@ -52,9 +53,9 @@ Proof.
   Exists BP0_upper BP0_lower BP0_remain.
   split_pure_spatial.
   - cancel (&( "BP0") # Ptr |-> BP0).
-    cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper).
-    cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower).
-    cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain).
     cancel (pr # Ptr |-> p1_low_level_spec_aux).
     cancel (InequList p1_low_level_spec_aux (n + 1) l1_low_level_spec_aux).
     Intros_r retval.
@@ -68,9 +69,9 @@ Proof.
       split_pure_spatial.
       * cancel (&( "BP0") # Ptr |-> BP0).
         cancel (pr # Ptr |-> p2_3).
-        cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-        cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-        cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+        cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+        cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+        cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
       * split_pures.
         -- dump_pre_spatial; auto.
         -- dump_pre_spatial.
@@ -99,9 +100,9 @@ Proof.
       * cancel (&( "BP0") # Ptr |-> BP0).
         cancel (pr # Ptr |-> p2_4).
         cancel (InequList p2_4 (n + 1) l2_4).
-        cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-        cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-        cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+        cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+        cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+        cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
       * split_pures.
         -- dump_pre_spatial; auto.
         -- dump_pre_spatial.
@@ -155,9 +156,9 @@ Proof.
   Exists BP0_upper BP0_lower BP0_remain.
   split_pure_spatial.
   - cancel (&( "BP0") # Ptr |-> BP0).
-    cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper).
-    cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower).
-    cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain).
     cancel (pr # Ptr |-> p1).
     cancel (InequList p1 (n + 1) l1).
     Intros_r retval.
@@ -222,9 +223,9 @@ Proof.
   Exists BP0 BP0_upper BP0_lower BP0_remain.
   split_pure_spatial.
   - cancel (&( "BP0") # Ptr |-> BP0).
-    cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper).
-    cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower).
-    cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain).
     cancel (pr # Ptr |-> p1_low_level_spec_aux).
     cancel (InequList p1_low_level_spec_aux (n + 1) l1_low_level_spec_aux).
     apply_sepcon_adjoint.
@@ -235,9 +236,9 @@ Proof.
     + cancel (&( "BP0") # Ptr |-> BP0).
       cancel (pr # Ptr |-> p2_2).
       cancel (InequList p2_2 (n + 1) l2_2).
-      cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-      cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-      cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
     + dump_pre_spatial.
       unfold applyf.
       match goal with
@@ -267,9 +268,9 @@ Proof.
   Exists local_BP0 BP0_upper BP0_lower BP0_remain.
   split_pure_spatial.
   - cancel (&( "BP0") # Ptr |-> local_BP0).
-    cancel (&( local_BP0 # "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper).
-    cancel (&( local_BP0 # "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower).
-    cancel (&( local_BP0 # "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain).
+    cancel (&( local_BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper).
+    cancel (&( local_BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower).
+    cancel (&( local_BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain).
     cancel (pr # Ptr |-> p1).
     cancel (InequList p1 (n + 1) l1).
     apply_sepcon_adjoint.
@@ -280,9 +281,9 @@ Proof.
     + cancel (&( "BP0") # Ptr |-> local_BP0).
       cancel (pr # Ptr |-> p2_2).
       cancel (InequList p2_2 (n + 1) l2_2).
-      cancel (&( local_BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-      cancel (&( local_BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-      cancel (&( local_BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+      cancel (&( local_BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+      cancel (&( local_BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+      cancel (&( local_BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
     + match goal with
       | Hret : safeExec ATrue (return l2_2) _ |- _ =>
           unfold safeExec, safe in Hret;
@@ -583,9 +584,9 @@ Proof.
   Exists BP0.
   split_pure_spatial.
   - cancel (&( "BP0") # Ptr |-> BP0).
-    cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-    cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-    cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
     cancel (InequList r n_low_level_spec_aux_with_rel l_low_level_spec_aux_with_rel).
     apply_sepcon_adjoint.
     Intros b_2 up_2 lo_2 re_2 BP0_upper_2 BP0_lower_2 BP0_remain_2.
@@ -601,11 +602,11 @@ Proof.
     Exists b_2 up_2 lo_2 re_2 BP0_upper_2 BP0_lower_2 BP0_remain_2.
     split_pure_spatial.
     + cancel (&( "BP0") # Ptr |-> BP0).
-      cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper_2).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper_2).
       cancel (InequList BP0_upper_2 n_low_level_spec_aux_with_rel up_2).
-      cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower_2).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower_2).
       cancel (InequList BP0_lower_2 n_low_level_spec_aux_with_rel lo_2).
-      cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain_2).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain_2).
       cancel (InequList BP0_remain_2 n_low_level_spec_aux_with_rel re_2).
     + split_pures.
       * dump_pre_spatial.
@@ -654,9 +655,9 @@ Proof.
   Exists BP0.
   split_pure_spatial.
   - cancel (&( "BP0") # Ptr |-> BP0).
-    cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-    cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-    cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
     cancel (InequList r n_low_level_spec_aux l_low_level_spec_aux).
     apply_sepcon_adjoint.
     Intros b_2 up_2 lo_2 re_2 BP0_upper_2 BP0_lower_2 BP0_remain_2.
@@ -669,11 +670,11 @@ Proof.
     Exists b_2 up_2 lo_2 re_2 BP0_upper_2 BP0_lower_2 BP0_remain_2.
     split_pure_spatial.
     + cancel (&( "BP0") # Ptr |-> BP0).
-      cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper_2).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper_2).
       cancel (InequList BP0_upper_2 n_low_level_spec_aux up_2).
-      cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower_2).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower_2).
       cancel (InequList BP0_lower_2 n_low_level_spec_aux lo_2).
-      cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain_2).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain_2).
       cancel (InequList BP0_remain_2 n_low_level_spec_aux re_2).
     + split_pures.
       * dump_pre_spatial.
@@ -718,9 +719,9 @@ Proof.
   Exists local_BP0.
   split_pure_spatial.
   - cancel (&( "BP0") # Ptr |-> local_BP0).
-    cancel (&( local_BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-    cancel (&( local_BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-    cancel (&( local_BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+    cancel (&( local_BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+    cancel (&( local_BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+    cancel (&( local_BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
     cancel (InequList r n l).
     apply_sepcon_adjoint.
     Intros b_2 up_2 lo_2 re_2 BP0_upper_2 BP0_lower_2 BP0_remain_2.
@@ -736,11 +737,11 @@ Proof.
     Exists b_2 up_2 lo_2 re_2 BP0_upper_2 BP0_lower_2 BP0_remain_2.
     split_pure_spatial.
     + cancel (&( "BP0") # Ptr |-> local_BP0).
-      cancel (&( local_BP0 # "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper_2).
+      cancel (&( local_BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |-> BP0_upper_2).
       cancel (InequList BP0_upper_2 n up_2).
-      cancel (&( local_BP0 # "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower_2).
+      cancel (&( local_BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |-> BP0_lower_2).
       cancel (InequList BP0_lower_2 n lo_2).
-      cancel (&( local_BP0 # "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain_2).
+      cancel (&( local_BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |-> BP0_remain_2).
       cancel (InequList BP0_remain_2 n re_2).
     + split_pures.
       * dump_pre_spatial.

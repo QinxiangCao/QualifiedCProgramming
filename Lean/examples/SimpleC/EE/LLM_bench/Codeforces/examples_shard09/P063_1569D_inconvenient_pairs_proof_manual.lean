@@ -13,6 +13,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SumLib CF09P063 SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -29,6 +31,7 @@ theorem proof_of_strip_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.strip_safety_wit_4
   left
   intro streets s n v lo hi PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "mid" ) )) # Int |->_)
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -46,6 +49,7 @@ theorem proof_of_strip_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.strip_safety_wit_10
   left
   intro streets s n v lo hi PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "mid" ) )) # Int |->_)
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -63,6 +67,7 @@ theorem proof_of_strip_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.strip_safety_wit_16
   left
   intro streets s n v lo hi PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "mid" ) )) # Int |->_)
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -79,6 +84,7 @@ theorem proof_of_strip_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples_
 theorem proof_of_strip_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.strip_entail_wit_2_1 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.strip_entail_wit_2_1
   intro streets s n v lo hi PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "mid" ) )) # Int |-> ((lo + (Z.quot ((hi - lo) + 1) 2))))
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -185,6 +191,7 @@ theorem proof_of_strip_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_strip_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.strip_entail_wit_2_2 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.strip_entail_wit_2_2
   intro streets s n v lo hi PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "mid" ) )) # Int |-> ((lo + (Z.quot ((hi - lo) + 1) 2))))
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -292,6 +299,7 @@ theorem proof_of_strip_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.examples
 theorem proof_of_strip_entail_wit_2_3 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.strip_entail_wit_2_3 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.strip_entail_wit_2_3
   intro streets s n v lo hi PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "mid" ) )) # Int |-> ((lo + (Z.quot ((hi - lo) + 1) 2))))
   ** ((( &( "s" ) )) # Ptr |-> (s))
   ** ((( &( "n" ) )) # Int |-> (n))
@@ -952,6 +960,7 @@ theorem proof_of_sift_items_entail_wit_5_1 : SimpleC.EE.LLM_bench.Codeforces.exa
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.sift_items_entail_wit_5_1
   left
   intro groups keys n cap grp key root upper groups_now keys_now root_2 child retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full key n ((@replace_Znth Int) (child) ((Znth root_2 keys_now (0 : Int))) (((@replace_Znth Int) (root_2) ((Znth child keys_now (0 : Int))) (keys_now)))))
   ** (naive_C_Rules.IntArray.full grp n ((@replace_Znth Int) (child) ((Znth root_2 groups_now (0 : Int))) (((@replace_Znth Int) (root_2) ((Znth child groups_now (0 : Int))) (groups_now)))))
   ** ((( &( "t" ) )) # Int |-> ((Znth root_2 keys_now (0 : Int))))
@@ -1003,6 +1012,7 @@ theorem proof_of_sift_items_entail_wit_5_2 : SimpleC.EE.LLM_bench.Codeforces.exa
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.sift_items_entail_wit_5_2
   left
   intro groups keys n cap grp key root upper groups_now keys_now root_2 child retval PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full key n ((@replace_Znth Int) (child) ((Znth root_2 keys_now (0 : Int))) (((@replace_Znth Int) (root_2) ((Znth child keys_now (0 : Int))) (keys_now)))))
   ** (naive_C_Rules.IntArray.full grp n ((@replace_Znth Int) (child) ((Znth root_2 groups_now (0 : Int))) (((@replace_Znth Int) (root_2) ((Znth child groups_now (0 : Int))) (groups_now)))))
   ** ((( &( "t" ) )) # Int |-> ((Znth root_2 keys_now (0 : Int))))
@@ -1101,6 +1111,7 @@ theorem proof_of_sort_items_safety_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examp
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.sort_items_safety_wit_1
   left
   intro groups keys cap grp key cnt PreH1 PreH2 PreH3 PreH4 PreH5
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "root" ) )) # Int |->_)
   ** ((( &( "grp" ) )) # Ptr |-> (grp))
   ** ((( &( "key" ) )) # Ptr |-> (key))
@@ -1204,6 +1215,7 @@ theorem proof_of_sort_items_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examp
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.sort_items_entail_wit_4
   left
   intro groups keys cap grp key cnt groups_now keys_now upper PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full key cnt ((@replace_Znth Int) (upper) ((Znth (0 : Int) keys_now (0 : Int))) (((@replace_Znth Int) ((0 : Int)) ((Znth upper keys_now (0 : Int))) (keys_now)))))
   ** (naive_C_Rules.IntArray.full grp cnt ((@replace_Znth Int) (upper) ((Znth (0 : Int) groups_now (0 : Int))) (((@replace_Znth Int) ((0 : Int)) ((Znth upper groups_now (0 : Int))) (groups_now)))))
   ** ((( &( "t" ) )) # Int |-> ((Znth (0 : Int) keys_now (0 : Int))))
@@ -1295,6 +1307,7 @@ theorem proof_of_sort_items_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Code
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.sort_items_partial_solve_wit_1_pure
   left
   intro groups keys cap grp key cnt groups_now keys_now root PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "grp" ) )) # Ptr |-> (grp))
   ** ((( &( "key" ) )) # Ptr |-> (key))
   ** ((( &( "cnt" ) )) # Int |-> (cnt))
@@ -1319,6 +1332,7 @@ theorem proof_of_sort_items_partial_solve_wit_10_pure : SimpleC.EE.LLM_bench.Cod
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.sort_items_partial_solve_wit_10_pure
   left
   intro groups keys cap grp key cnt groups_now keys_now upper PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "grp" ) )) # Ptr |-> (grp))
   ** ((( &( "key" ) )) # Ptr |-> (key))
   ** ((( &( "cnt" ) )) # Int |-> (cnt))
@@ -1336,6 +1350,7 @@ theorem proof_of_count_pairs_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.exam
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_7
   left
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "g" ) )) # Int64 |-> ((j - i)))
   ** ((( &( "grp" ) )) # Ptr |-> (grp))
   ** ((( &( "key" ) )) # Ptr |-> (key))
@@ -1360,6 +1375,7 @@ theorem proof_of_count_pairs_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.exa
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_13
   left
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "g" ) )) # Int64 |-> ((j - i)))
   ** (naive_C_Rules.IntArray.full grp cnt groups_sorted)
   ** ((( &( "grp" ) )) # Ptr |-> (grp))
@@ -1384,6 +1400,7 @@ theorem proof_of_count_pairs_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.exa
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_25
   left
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j p q g total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "same" ) )) # Int64 |-> ((q - p)))
   ** ((( &( "grp" ) )) # Ptr |-> (grp))
   ** ((( &( "key" ) )) # Ptr |-> (key))
@@ -1411,6 +1428,7 @@ theorem proof_of_count_pairs_safety_wit_31 : SimpleC.EE.LLM_bench.Codeforces.exa
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_safety_wit_31
   left
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j p q g total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "same" ) )) # Int64 |-> ((q - p)))
   ** (naive_C_Rules.IntArray.full key cnt keys_sorted)
   ** ((( &( "grp" ) )) # Ptr |-> (grp))
@@ -1623,6 +1641,7 @@ theorem proof_of_count_pairs_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.ex
 theorem proof_of_count_pairs_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_entail_wit_5 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_entail_wit_5
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j p g total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "q" ) )) # Int |-> (p))
   ** ((( &( "grp" ) )) # Ptr |-> (grp))
   ** ((( &( "key" ) )) # Ptr |-> (key))
@@ -1732,6 +1751,7 @@ theorem proof_of_count_pairs_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.exam
 theorem proof_of_count_pairs_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_entail_wit_6 := by
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.count_pairs_entail_wit_6
   intro groups keys cap grp key cnt groups_sorted keys_sorted i j p q g total PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full key cnt keys_sorted)
   ** ((( &( "grp" ) )) # Ptr |-> (grp))
   ** ((( &( "key" ) )) # Ptr |-> (key))
@@ -1998,6 +2018,7 @@ theorem proof_of_solver_safety_wit_16 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.solver_safety_wit_16
   left
   intro x_lines y_lines people person_x person_y xs n ys m px py k va_grp va_key ha_grp ha_key vg vk hg hk vg_tail vk_tail hg_tail hk_tail nv nh retval groups_after keys_after retval_2 groups_after_2 keys_after_2 __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full ha_grp nh groups_after_2)
   ** (naive_C_Rules.IntArray.full ha_key nh keys_after_2)
   ** (naive_C_Rules.IntArray.full va_grp nv groups_after)
@@ -2550,6 +2571,7 @@ theorem proof_of_solver_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Codeforc
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.solver_partial_solve_wit_2_pure
   left
   intro x_lines y_lines people person_x person_y xs n ys m px py k va_grp va_key ha_grp ha_key vg vk hg hk vg_tail vk_tail hg_tail hk_tail p nv nh __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full py k person_y)
   ** ((( &( "sy" ) )) # Int |->_)
   ** ((( &( "xs" ) )) # Ptr |-> (xs))
@@ -2596,6 +2618,7 @@ theorem proof_of_solver_partial_solve_wit_4_pure : SimpleC.EE.LLM_bench.Codeforc
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.solver_partial_solve_wit_4_pure
   left
   intro x_lines y_lines people person_x person_y xs n ys m px py k va_grp va_key ha_grp ha_key vg vk hg hk vg_tail vk_tail hg_tail hk_tail p nv nh retval __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full px k person_x)
   ** ((( &( "sx" ) )) # Int |->_)
   ** (naive_C_Rules.IntArray.full ys m y_lines)
@@ -2643,6 +2666,7 @@ theorem proof_of_solver_partial_solve_wit_11_pure : SimpleC.EE.LLM_bench.Codefor
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.solver_partial_solve_wit_11_pure
   left
   intro x_lines y_lines people person_x person_y xs n ys m px py k va_grp va_key ha_grp ha_key vg vk hg hk vg_tail vk_tail hg_tail hk_tail nv nh __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change ((( &( "xs" ) )) # Ptr |-> (xs))
   ** ((( &( "ys" ) )) # Ptr |-> (ys))
   ** ((( &( "px" ) )) # Ptr |-> (px))
@@ -2679,6 +2703,7 @@ theorem proof_of_solver_partial_solve_wit_12_pure : SimpleC.EE.LLM_bench.Codefor
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_goal.solver_partial_solve_wit_12_pure
   left
   intro x_lines y_lines people person_x person_y xs n ys m px py k va_grp va_key ha_grp ha_key vg vk hg hk vg_tail vk_tail hg_tail hk_tail nv nh retval groups_after keys_after __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change (naive_C_Rules.IntArray.full va_grp nv groups_after)
   ** (naive_C_Rules.IntArray.full va_key nv keys_after)
   ** ((( &( "xs" ) )) # Ptr |-> (xs))

@@ -2,11 +2,11 @@
 import SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_lib
 open SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_lib
 */
-/*@ Extern Coq
+/*@ Extern
   (PianoNodes : list Z -> list Z -> list Z -> list Z -> list Z -> list (Z * Z * Z * Z * Z))
  */
 #define PIANO_LEVELS 17
-/*@ Extern Coq
+/*@ Extern
       (PianoSwap : list (Z * Z * Z * Z * Z) -> Z -> Z -> list (Z * Z * Z * Z * Z))
       (PianoHeapPush : list (Z * Z * Z * Z * Z) -> list (Z * Z * Z * Z * Z) -> Z -> Z -> Z * Z * Z * Z * Z -> Prop)
       (PianoHeapPop : list (Z * Z * Z * Z * Z) -> list (Z * Z * Z * Z * Z) -> Z -> Z -> Prop)
@@ -17,12 +17,12 @@ open SimpleC.EE.LLM_bench.Algorithms.super_piano.super_piano_lib
 
 
 
-/*@ Extern Coq
+/*@ Extern
       (Power2 : Z -> Z)
       (PianoSparseTable : list Z -> list Z -> Z -> Prop)
       (PianoSparseProgress : list Z -> list Z -> Z -> Z -> Z -> Prop)
  */
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Z::le : Z -> Z -> Prop)
       (Z::ge : Z -> Z -> Prop)

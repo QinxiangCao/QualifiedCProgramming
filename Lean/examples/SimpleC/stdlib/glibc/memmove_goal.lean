@@ -1,8 +1,11 @@
 import SimpleC.SL.LeanPrinterPrelude
-
-import SimpleC.stdlib.glibc.memmove_contract_lib
+import SimpleC.stdlib.glibc.memmove_c_program
+import SimpleC.stdlib.glibc.memmove_c_program_spec
+import SimpleC.stdlib.glibc.memmove_bytes_h_program
+import SimpleC.stdlib.glibc.memmove_loops_h_program
 import SimpleC.stdlib.glibc.memmove_lib
 import SimpleC.stdlib.glibc.memmove_model
+import SimpleC.stdlib.glibc.memmove_contract_lib
 
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
@@ -11,80 +14,92 @@ set_option linter.unusedVariables false
 namespace SimpleC.stdlib.glibc.memmove_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+open SimpleC.stdlib.glibc.memmove_c_program
+open SimpleC.stdlib.glibc.memmove_bytes_h_program
+open SimpleC.stdlib.glibc.memmove_loops_h_program
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv va vt).cenv_ptr_size = 8 := rfl
 
-local instance : SacContext := ⟨Snaive_C_Rules64⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance memmove_goalSacContext : SacContext := ⟨Snaive_C_Rules64⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch64⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.LittleEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := Snaive_C_Rules64.CharArray
+private noncomputable abbrev charArray2 := Snaive_C_Rules64.CharArray2
+private noncomputable abbrev charArray3 := Snaive_C_Rules64.CharArray3
+private noncomputable abbrev charPtrArray2 := Snaive_C_Rules64.CharPtrArray2
+private noncomputable abbrev ucharArray := Snaive_C_Rules64.UCharArray
+private noncomputable abbrev ucharArray2 := Snaive_C_Rules64.UCharArray2
+private noncomputable abbrev ucharArray3 := Snaive_C_Rules64.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := Snaive_C_Rules64.UCharPtrArray2
+private noncomputable abbrev shortArray := Snaive_C_Rules64.ShortArray
+private noncomputable abbrev shortArray2 := Snaive_C_Rules64.ShortArray2
+private noncomputable abbrev shortArray3 := Snaive_C_Rules64.ShortArray3
+private noncomputable abbrev shortPtrArray2 := Snaive_C_Rules64.ShortPtrArray2
+private noncomputable abbrev ushortArray := Snaive_C_Rules64.UShortArray
+private noncomputable abbrev ushortArray2 := Snaive_C_Rules64.UShortArray2
+private noncomputable abbrev ushortArray3 := Snaive_C_Rules64.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := Snaive_C_Rules64.UShortPtrArray2
+private noncomputable abbrev intArray := Snaive_C_Rules64.IntArray
+private noncomputable abbrev intArray2 := Snaive_C_Rules64.IntArray2
+private noncomputable abbrev intArray3 := Snaive_C_Rules64.IntArray3
+private noncomputable abbrev intPtrArray2 := Snaive_C_Rules64.IntPtrArray2
+private noncomputable abbrev uintArray := Snaive_C_Rules64.UIntArray
+private noncomputable abbrev uintArray2 := Snaive_C_Rules64.UIntArray2
+private noncomputable abbrev uintArray3 := Snaive_C_Rules64.UIntArray3
+private noncomputable abbrev uintPtrArray2 := Snaive_C_Rules64.UIntPtrArray2
+private noncomputable abbrev int64Array := Snaive_C_Rules64.Int64Array
+private noncomputable abbrev int64Array2 := Snaive_C_Rules64.Int64Array2
+private noncomputable abbrev int64Array3 := Snaive_C_Rules64.Int64Array3
+private noncomputable abbrev int64PtrArray2 := Snaive_C_Rules64.Int64PtrArray2
+private noncomputable abbrev uint64Array := Snaive_C_Rules64.UInt64Array
+private noncomputable abbrev uint64Array2 := Snaive_C_Rules64.UInt64Array2
+private noncomputable abbrev uint64Array3 := Snaive_C_Rules64.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := Snaive_C_Rules64.UInt64PtrArray2
+private noncomputable abbrev boolArray := Snaive_C_Rules64.BoolArray
+private noncomputable abbrev boolArray2 := Snaive_C_Rules64.BoolArray2
+private noncomputable abbrev boolArray3 := Snaive_C_Rules64.BoolArray3
+private noncomputable abbrev int128Array := Snaive_C_Rules64.Int128Array
+private noncomputable abbrev int128Array2 := Snaive_C_Rules64.Int128Array2
+private noncomputable abbrev int128Array3 := Snaive_C_Rules64.Int128Array3
+private noncomputable abbrev uint128Array := Snaive_C_Rules64.UInt128Array
+private noncomputable abbrev uint128Array2 := Snaive_C_Rules64.UInt128Array2
+private noncomputable abbrev uint128Array3 := Snaive_C_Rules64.UInt128Array3
+private noncomputable abbrev floatArray := Snaive_C_Rules64.FloatArray
+private noncomputable abbrev floatArray2 := Snaive_C_Rules64.FloatArray2
+private noncomputable abbrev floatArray3 := Snaive_C_Rules64.FloatArray3
+private noncomputable abbrev doubleArray := Snaive_C_Rules64.DoubleArray
+private noncomputable abbrev doubleArray2 := Snaive_C_Rules64.DoubleArray2
+private noncomputable abbrev doubleArray3 := Snaive_C_Rules64.DoubleArray3
+private noncomputable abbrev longDoubleArray := Snaive_C_Rules64.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := Snaive_C_Rules64.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := Snaive_C_Rules64.LongDoubleArray3
+private noncomputable abbrev ptrArray := Snaive_C_Rules64.PtrArray
+private noncomputable abbrev ptrArray2 := Snaive_C_Rules64.PtrArray2
+private noncomputable abbrev ptrArray3 := Snaive_C_Rules64.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := Snaive_C_Rules64.PtrPtrArray2
+private noncomputable abbrev store_string := Snaive_C_Rules64.store_string
 
-private noncomputable abbrev store_stringLit := ({ Snaive_C_Rules64 with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := Snaive_C_Rules64.store_stringLit
 
-noncomputable def memmove_safety_wit_1 : Prop :=
+noncomputable def memmove_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ((0 : Int) <= n1)) (PreH3 : ((0 : Int) <= n2)) (PreH4 : (n = (0 : Int))) (PreH5 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH6 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   ((( &( "dest" ) )) # Ptr |-> (dest))
@@ -96,7 +111,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ((0 : Int) <= n1)) (PreH3 : ((0 : Int
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def memmove_safety_wit_2 : Prop :=
+noncomputable def memmove_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ((0 : Int) <= n1)) (PreH3 : ((0 : Int) <= n2)) (PreH4 : ((0 : Int) <= src)) (PreH5 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH6 : ((0 : Int) <= dest)) (PreH7 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH8 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH9 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   ((( &( "dest" ) )) # Ptr |-> (dest))
@@ -108,7 +124,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : ((0 : Int) <= n1)) (PreH3 : ((0 : Int
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def memmove_safety_wit_3 : Prop :=
+noncomputable def memmove_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= n1)) (PreH4 : ((0 : Int) <= n2)) (PreH5 : (n = (0 : Int))) (PreH6 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH7 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   ((( &( "dest" ) )) # Ptr |-> (dest))
@@ -119,7 +136,8 @@ forall (PreH1 : (n ≠ (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int
 |--
   “ False ”
 
-noncomputable def memmove_return_wit_1 : Prop :=
+noncomputable def memmove_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) >= n)) (PreH2 : (n ≠ (0 : Int))) (PreH3 : ((0 : Int) <= n)) (PreH4 : ((0 : Int) <= n1)) (PreH5 : ((0 : Int) <= n2)) (PreH6 : ((0 : Int) <= src)) (PreH7 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH8 : ((0 : Int) <= dest)) (PreH9 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH10 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH11 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   (ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) (n)))))
@@ -129,7 +147,8 @@ forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) >= n)) (PreH2 : (n �
   &&  (ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) (n)))))
   ** (ucharArray.mixed_full b2 n2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) (n)))))
 
-noncomputable def memmove_return_wit_2 : Prop :=
+noncomputable def memmove_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) < n)) (PreH2 : (n ≠ (0 : Int))) (PreH3 : ((0 : Int) <= n)) (PreH4 : ((0 : Int) <= n1)) (PreH5 : ((0 : Int) <= n2)) (PreH6 : ((0 : Int) <= src)) (PreH7 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH8 : ((0 : Int) <= dest)) (PreH9 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH10 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH11 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   (ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) (n)))))
@@ -139,7 +158,8 @@ forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) < n)) (PreH2 : (n ≠
   &&  (ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) (n)))))
   ** (ucharArray.mixed_full b2 n2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) (n)))))
 
-noncomputable def memmove_return_wit_3 : Prop :=
+noncomputable def memmove_return_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : (n = (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= n1)) (PreH4 : ((0 : Int) <= n2)) (PreH5 : (n = (0 : Int))) (PreH6 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH7 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
@@ -160,17 +180,20 @@ forall (PreH1 : (n = (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) 
   &&  emp
 )
 
-noncomputable def memmove_return_wit_3_split_goal_1 : Prop :=
+noncomputable def memmove_return_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : (n = (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= n1)) (PreH4 : ((0 : Int) <= n2)) (PreH5 : (n = (0 : Int))) (PreH6 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH7 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   (( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (m)) = ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) ((0 : Int))))))
 
-noncomputable def memmove_return_wit_3_split_goal_2 : Prop :=
+noncomputable def memmove_return_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : (n = (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= n1)) (PreH4 : ((0 : Int) <= n2)) (PreH5 : (n = (0 : Int))) (PreH6 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH7 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   (( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (m)) = ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) ((0 : Int))))))
 
-noncomputable def memmove_return_wit_4 : Prop :=
+noncomputable def memmove_return_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : (n = (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= n1)) (PreH4 : ((0 : Int) <= n2)) (PreH5 : ((0 : Int) <= src)) (PreH6 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH7 : ((0 : Int) <= dest)) (PreH8 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH9 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH10 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
@@ -191,17 +214,20 @@ forall (PreH1 : (n = (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) 
   &&  emp
 )
 
-noncomputable def memmove_return_wit_4_split_goal_1 : Prop :=
+noncomputable def memmove_return_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : (n = (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= n1)) (PreH4 : ((0 : Int) <= n2)) (PreH5 : ((0 : Int) <= src)) (PreH6 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH7 : ((0 : Int) <= dest)) (PreH8 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH9 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH10 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   (( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (m)) = ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) ((0 : Int))))))
 
-noncomputable def memmove_return_wit_4_split_goal_2 : Prop :=
+noncomputable def memmove_return_wit_4_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : (n = (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : ((0 : Int) <= n1)) (PreH4 : ((0 : Int) <= n2)) (PreH5 : ((0 : Int) <= src)) (PreH6 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH7 : ((0 : Int) <= dest)) (PreH8 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH9 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH10 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   (( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (m)) = ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) ((0 : Int))))))
 
-noncomputable def memmove_partial_solve_wit_1_pure : Prop :=
+noncomputable def memmove_partial_solve_wit_1_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) >= n)) (PreH2 : (n ≠ (0 : Int))) (PreH3 : ((0 : Int) <= n)) (PreH4 : ((0 : Int) <= n1)) (PreH5 : ((0 : Int) <= n2)) (PreH6 : ((0 : Int) <= src)) (PreH7 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH8 : ((0 : Int) <= dest)) (PreH9 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH10 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH11 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
@@ -229,7 +255,8 @@ forall (PreH1 : (n <= 18446744073709551615)) (PreH2 : (dest <= 18446744073709551
   “ ( SimpleC.stdlib.glibc.memmove_contract_lib.mm_forward_ok  src dest n) ”
 )
 
-noncomputable def memmove_partial_solve_wit_1_pure_split_goal_1 : Prop :=
+noncomputable def memmove_partial_solve_wit_1_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : (n <= 18446744073709551615)) (PreH2 : (dest <= 18446744073709551615)) (PreH3 : (src <= 18446744073709551615)) (PreH4 : (n >= (0 : Int))) (PreH5 : (dest >= (0 : Int))) (PreH6 : (src >= (0 : Int))) (PreH7 : ((unsigned_last_nbits ((dest - src)) (64)) >= n)) (PreH8 : (n ≠ (0 : Int))) (PreH9 : ((0 : Int) <= n)) (PreH10 : ((0 : Int) <= n1)) (PreH11 : ((0 : Int) <= n2)) (PreH12 : ((0 : Int) <= src)) (PreH13 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH14 : ((0 : Int) <= dest)) (PreH15 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH16 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH17 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   ((( &( "srcp" ) )) # UInt64 |-> (src))
@@ -242,7 +269,8 @@ forall (PreH1 : (n <= 18446744073709551615)) (PreH2 : (dest <= 18446744073709551
 |--
   “ ( SimpleC.stdlib.glibc.memmove_contract_lib.mm_forward_ok  src dest n) ”
 
-noncomputable def memmove_partial_solve_wit_1_aux : Prop :=
+noncomputable def memmove_partial_solve_wit_1_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) >= n)) (PreH2 : (n ≠ (0 : Int))) (PreH3 : ((0 : Int) <= n)) (PreH4 : ((0 : Int) <= n1)) (PreH5 : ((0 : Int) <= n2)) (PreH6 : ((0 : Int) <= src)) (PreH7 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH8 : ((0 : Int) <= dest)) (PreH9 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH10 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH11 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   (ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (m)))
@@ -272,9 +300,11 @@ forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) >= n)) (PreH2 : (n �
   &&  (ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (m)))
   ** (ucharArray.mixed_full b2 n2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (m)))
 
-noncomputable def memmove_partial_solve_wit_1 : Prop := memmove_partial_solve_wit_1_pure -> memmove_partial_solve_wit_1_aux
+noncomputable def memmove_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  memmove_partial_solve_wit_1_pure (programVariables := programVariables) -> memmove_partial_solve_wit_1_aux (programVariables := programVariables)
 
-noncomputable def memmove_partial_solve_wit_2_pure : Prop :=
+noncomputable def memmove_partial_solve_wit_2_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) < n)) (PreH2 : (n ≠ (0 : Int))) (PreH3 : ((0 : Int) <= n)) (PreH4 : ((0 : Int) <= n1)) (PreH5 : ((0 : Int) <= n2)) (PreH6 : ((0 : Int) <= src)) (PreH7 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH8 : ((0 : Int) <= dest)) (PreH9 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH10 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH11 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
@@ -302,7 +332,8 @@ forall (PreH1 : (n <= 18446744073709551615)) (PreH2 : (dest <= 18446744073709551
   “ (src <= dest) ”
 )
 
-noncomputable def memmove_partial_solve_wit_2_pure_split_goal_1 : Prop :=
+noncomputable def memmove_partial_solve_wit_2_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : (n <= 18446744073709551615)) (PreH2 : (dest <= 18446744073709551615)) (PreH3 : (src <= 18446744073709551615)) (PreH4 : (n >= (0 : Int))) (PreH5 : (dest >= (0 : Int))) (PreH6 : (src >= (0 : Int))) (PreH7 : ((unsigned_last_nbits ((dest - src)) (64)) < n)) (PreH8 : (n ≠ (0 : Int))) (PreH9 : ((0 : Int) <= n)) (PreH10 : ((0 : Int) <= n1)) (PreH11 : ((0 : Int) <= n2)) (PreH12 : ((0 : Int) <= src)) (PreH13 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH14 : ((0 : Int) <= dest)) (PreH15 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH16 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH17 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   ((( &( "srcp" ) )) # UInt64 |-> (src))
@@ -315,7 +346,8 @@ forall (PreH1 : (n <= 18446744073709551615)) (PreH2 : (dest <= 18446744073709551
 |--
   “ (src <= dest) ”
 
-noncomputable def memmove_partial_solve_wit_2_aux : Prop :=
+noncomputable def memmove_partial_solve_wit_2_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
 forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) < n)) (PreH2 : (n ≠ (0 : Int))) (PreH3 : ((0 : Int) <= n)) (PreH4 : ((0 : Int) <= n1)) (PreH5 : ((0 : Int) <= n2)) (PreH6 : ((0 : Int) <= src)) (PreH7 : ((src + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH8 : ((0 : Int) <= dest)) (PreH9 : ((dest + (n * sizeof(PTR))) <= 18446744073709551615)) (PreH10 : ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2)) (PreH11 : ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2)) ,
   (ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (m)))
@@ -345,9 +377,11 @@ forall (PreH1 : ((unsigned_last_nbits ((dest - src)) (64)) < n)) (PreH2 : (n ≠
   &&  (ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (m)))
   ** (ucharArray.mixed_full b2 n2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (m)))
 
-noncomputable def memmove_partial_solve_wit_2 : Prop := memmove_partial_solve_wit_2_pure -> memmove_partial_solve_wit_2_aux
+noncomputable def memmove_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  memmove_partial_solve_wit_2_pure (programVariables := programVariables) -> memmove_partial_solve_wit_2_aux (programVariables := programVariables)
 
-noncomputable def memmove_byte_memory_spec_entail_empty_copy : Prop :=
+noncomputable def memmove_byte_memory_spec_entail_empty_copy [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (dest : Int) (src : Int) (n : Int) ,
   (“ (n = (0 : Int)) ”
   &&  emp)
@@ -386,7 +420,8 @@ noncomputable def memmove_byte_memory_spec_entail_empty_copy : Prop :=
   (“ (retval = dest) ”
   &&  emp))
 
-noncomputable def memmove_byte_memory_spec_entail_same_range : Prop :=
+noncomputable def memmove_byte_memory_spec_entail_same_range [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (xs : (List Int)) (dest : Int) (src : Int) (n : Int) ,
   (“ ((0 : Int) <= n) ” &&
   “ (((@Zlength Int) (xs)) = n) ” &&
@@ -429,7 +464,8 @@ noncomputable def memmove_byte_memory_spec_entail_same_range : Prop :=
   (“ (retval = dest) ”
   &&  (ucharArray.full src n xs)))
 
-noncomputable def memmove_byte_memory_spec_entail_right_overlap : Prop :=
+noncomputable def memmove_byte_memory_spec_entail_right_overlap [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (xs : (List Int)) (h : Int) (dest : Int) (src : Int) (n : Int) ,
   (“ (((@Zlength Int) (xs)) = n) ” &&
   “ ((0 : Int) < h) ” &&
@@ -475,7 +511,8 @@ noncomputable def memmove_byte_memory_spec_entail_right_overlap : Prop :=
   &&  (ucharArray.full src h ((@sublist Int) ((0 : Int)) (h) (xs)))
   ** (ucharArray.full dest n xs)))
 
-noncomputable def memmove_byte_memory_spec_entail_left_overlap : Prop :=
+noncomputable def memmove_byte_memory_spec_entail_left_overlap [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (xs : (List Int)) (h : Int) (dest : Int) (src : Int) (n : Int) ,
   (“ (((@Zlength Int) (xs)) = n) ” &&
   “ ((0 : Int) < h) ” &&
@@ -521,7 +558,8 @@ noncomputable def memmove_byte_memory_spec_entail_left_overlap : Prop :=
   &&  (ucharArray.full dest n xs)
   ** (ucharArray.full (dest + (n * sizeof(UCHAR))) h ((@sublist Int) ((n - h)) (n) (xs)))))
 
-noncomputable def memmove_byte_memory_spec_entail_separated : Prop :=
+noncomputable def memmove_byte_memory_spec_entail_separated [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.stdlib.glibc.memmove_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (xs : (List Int)) (dest : Int) (src : Int) (n : Int) ,
   (“ ((0 : Int) <= n) ” &&
   “ (((@Zlength Int) (xs)) = n) ” &&
@@ -567,76 +605,27 @@ noncomputable def memmove_byte_memory_spec_entail_separated : Prop :=
   &&  (ucharArray.full src n xs)
   ** (ucharArray.full dest n xs)))
 
-noncomputable def mm_copy_forward_default_entail_direction_spec : Prop :=
-  forall (b1 : Int) (n1 : Int) (b2 : Int) (n2 : Int) (m :  SimpleC.stdlib.glibc.memmove_model.mm_memory ) (dest : Int) (src : Int) (n : Int) ,
-  (“ ((0 : Int) <= n) ” &&
-  “ ((0 : Int) <= n1) ” &&
-  “ ((0 : Int) <= n2) ” &&
-  “ ((0 : Int) <= src) ” &&
-  “ ((src + (n * sizeof(UCHAR))) <= 18446744073709551615) ” &&
-  “ ((0 : Int) <= dest) ” &&
-  “ ((dest + (n * sizeof(UCHAR))) <= 18446744073709551615) ” &&
-  “ ( SimpleC.stdlib.glibc.memmove_contract_lib.mm_forward_ok  src dest n) ” &&
-  “ ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1 n1 b2 n2) ” &&
-  “ ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m src dest n b1 n1 b2 n2) ”
-  &&  (ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (m)))
-  ** (ucharArray.mixed_full b2 n2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (m))))
-|--
-  EX b1_2 : Int,
-  EX n1_2 : Int,
-  EX b2_2 : Int,
-  EX n2_2 : Int,
-  EX m_2 :  SimpleC.stdlib.glibc.memmove_model.mm_memory ,
-  ((“ ((0 : Int) <= n) ” &&
-  “ ((0 : Int) <= n1_2) ” &&
-  “ ((0 : Int) <= n2_2) ” &&
-  “ ((0 : Int) <= src) ” &&
-  “ ((src + (n * sizeof(UCHAR))) <= 18446744073709551615) ” &&
-  “ ((0 : Int) <= dest) ” &&
-  “ ((dest + (n * sizeof(UCHAR))) <= 18446744073709551615) ” &&
-  “ (dest <= src) ” &&
-  “ ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1_2 n1_2 b2_2 n2_2) ” &&
-  “ ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m_2 src dest n b1_2 n1_2 b2_2 n2_2) ”
-  &&  (ucharArray.mixed_full b1_2 n1_2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1_2) (n1_2) (m_2)))
-  ** (ucharArray.mixed_full b2_2 n2_2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2_2) (n2_2) (m_2))))
-  ||
-  (“ ((0 : Int) <= n) ” &&
-  “ ((0 : Int) <= n1_2) ” &&
-  “ ((0 : Int) <= n2_2) ” &&
-  “ ((0 : Int) <= src) ” &&
-  “ ((src + (n * sizeof(UCHAR))) <= 18446744073709551615) ” &&
-  “ ((0 : Int) <= dest) ” &&
-  “ ((dest + (n * sizeof(UCHAR))) <= 18446744073709551615) ” &&
-  “ ((src + (n * sizeof(UCHAR))) <= dest) ” &&
-  “ ( SimpleC.stdlib.glibc.memmove_lib.mm_separated  b1_2 n1_2 b2_2 n2_2) ” &&
-  “ ( SimpleC.stdlib.glibc.memmove_lib.mm_access  m_2 src dest n b1_2 n1_2 b2_2 n2_2) ”
-  &&  (ucharArray.mixed_full b1_2 n1_2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1_2) (n1_2) (m_2)))
-  ** (ucharArray.mixed_full b2_2 n2_2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2_2) (n2_2) (m_2)))))
-  **
-  (  ((ucharArray.mixed_full b1_2 n1_2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1_2) (n1_2) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m_2) (src) (dest) (n)))))
-  ** (ucharArray.mixed_full b2_2 n2_2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2_2) (n2_2) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m_2) (src) (dest) (n))))))
-  -*
-  ((ucharArray.mixed_full b1 n1 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b1) (n1) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) (n)))))
-  ** (ucharArray.mixed_full b2 n2 ( SimpleC.stdlib.glibc.memmove_lib.mm_cells  (b2) (n2) (( SimpleC.stdlib.glibc.memmove_model.mm_snapshot  (m) (src) (dest) (n)))))))
+noncomputable def mm_copy_forward_default_entail_direction_spec [programVariables : CEnv] : Prop :=
+SimpleC.stdlib.glibc.memmove_loops_h_program_spec.Specs.mm_copy_forward_default_entail_direction_spec (programVariables := programVariables)
 
 
-structure VC_Correct : Type where
-  proof_of_memmove_safety_wit_1 : memmove_safety_wit_1
-  proof_of_memmove_safety_wit_2 : memmove_safety_wit_2
-  proof_of_memmove_safety_wit_3 : memmove_safety_wit_3
-  proof_of_memmove_return_wit_1 : memmove_return_wit_1
-  proof_of_memmove_return_wit_2 : memmove_return_wit_2
-  proof_of_memmove_partial_solve_wit_1 : memmove_partial_solve_wit_1
-  proof_of_memmove_partial_solve_wit_2 : memmove_partial_solve_wit_2
-  proof_of_memmove_return_wit_3 : memmove_return_wit_3
-  proof_of_memmove_return_wit_4 : memmove_return_wit_4
-  proof_of_memmove_partial_solve_wit_1_pure : memmove_partial_solve_wit_1_pure
-  proof_of_memmove_partial_solve_wit_2_pure : memmove_partial_solve_wit_2_pure
-  proof_of_memmove_byte_memory_spec_entail_empty_copy : memmove_byte_memory_spec_entail_empty_copy
-  proof_of_memmove_byte_memory_spec_entail_same_range : memmove_byte_memory_spec_entail_same_range
-  proof_of_memmove_byte_memory_spec_entail_right_overlap : memmove_byte_memory_spec_entail_right_overlap
-  proof_of_memmove_byte_memory_spec_entail_left_overlap : memmove_byte_memory_spec_entail_left_overlap
-  proof_of_memmove_byte_memory_spec_entail_separated : memmove_byte_memory_spec_entail_separated
-  proof_of_mm_copy_forward_default_entail_direction_spec : mm_copy_forward_default_entail_direction_spec
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_memmove_safety_wit_1 : memmove_safety_wit_1 (programVariables := programVariables)
+  proof_of_memmove_safety_wit_2 : memmove_safety_wit_2 (programVariables := programVariables)
+  proof_of_memmove_safety_wit_3 : memmove_safety_wit_3 (programVariables := programVariables)
+  proof_of_memmove_return_wit_1 : memmove_return_wit_1 (programVariables := programVariables)
+  proof_of_memmove_return_wit_2 : memmove_return_wit_2 (programVariables := programVariables)
+  proof_of_memmove_partial_solve_wit_1 : memmove_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_memmove_partial_solve_wit_2 : memmove_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_memmove_return_wit_3 : memmove_return_wit_3 (programVariables := programVariables)
+  proof_of_memmove_return_wit_4 : memmove_return_wit_4 (programVariables := programVariables)
+  proof_of_memmove_partial_solve_wit_1_pure : memmove_partial_solve_wit_1_pure (programVariables := programVariables)
+  proof_of_memmove_partial_solve_wit_2_pure : memmove_partial_solve_wit_2_pure (programVariables := programVariables)
+  proof_of_memmove_byte_memory_spec_entail_empty_copy : memmove_byte_memory_spec_entail_empty_copy (programVariables := programVariables)
+  proof_of_memmove_byte_memory_spec_entail_same_range : memmove_byte_memory_spec_entail_same_range (programVariables := programVariables)
+  proof_of_memmove_byte_memory_spec_entail_right_overlap : memmove_byte_memory_spec_entail_right_overlap (programVariables := programVariables)
+  proof_of_memmove_byte_memory_spec_entail_left_overlap : memmove_byte_memory_spec_entail_left_overlap (programVariables := programVariables)
+  proof_of_memmove_byte_memory_spec_entail_separated : memmove_byte_memory_spec_entail_separated (programVariables := programVariables)
+  proof_of_mm_copy_forward_default_entail_direction_spec : mm_copy_forward_default_entail_direction_spec (programVariables := programVariables)
 
 end SimpleC.stdlib.glibc.memmove_goal

@@ -1,8 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
+From SimpleC.EE.stdlib.glibc Require Import strlen_word_c_program.
+From SimpleC.EE.stdlib.glibc Require Import strlen_word_c_program_spec.
+Import strlen_word_c_program_spec.ProgramPredicates.
+Import Snaive_C_Rules64.
 Require Import SimpleC.EE.stdlib.glibc.strlen_word_lib.
 Import StrlenLittleEndian strlen_word_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function sl_load_word -----*)
 
@@ -691,40 +694,6 @@ forall (capacity: Z) (m: (@list Z)) (s: Z) (tail: (@list Z)) (address: Z) (start
   &&  “ (StrlenLittleEndian.valid_string m ) ”
   &&  (UCharArray.full s capacity ((@app Z) (m) (((@cons Z) (0) (tail)))) )
 .
-
-(* Shallow FunAssertion specs for strlen_word. *)
-Definition strlen_word_sig : FuncSig := ([ * u8], u64)%ctype.
-
-Definition strlen_word_capacity_spec : Spec strlen_word_sig :=
-  fun F =>
-ALL (capacity: Z),
-ALL (m: (@list Z)),
-HoareFun ([ * u8], u64)%ctype
-  (fun s =>
-  (“ (0 <= s) ”
-  &&  “ ((s % ( 8 ) ) = 0) ”
-  &&  “ ((s + (capacity * sizeof(UCHAR))) <= UINT64_MAX) ”
-  &&  “ ((8 * ((((@Zlength Z) (m)) ÷ 8 ) + 1 ) ) <= capacity) ”
-  &&  (ObjectString.store_string s capacity m )))
-  (fun s retval =>
-  (“ (retval = ((@Zlength Z) (m))) ”
-  &&  (ObjectString.store_string s capacity m )))
-  F.
-
-Definition strlen_word_exact_spec : Spec strlen_word_sig :=
-  fun F =>
-ALL (m: (@list Z)),
-HoareFun ([ * u8], u64)%ctype
-  (fun s =>
-  (“ (0 <= s) ”
-  &&  “ ((s % ( 8 ) ) = 0) ”
-  &&  “ ((s + ((((@Zlength Z) (m)) + 1 ) * sizeof(UCHAR))) <= UINT64_MAX) ”
-  &&  “ ((8 * ((((@Zlength Z) (m)) ÷ 8 ) + 1 ) ) <= (((@Zlength Z) (m)) + 1 )) ”
-  &&  (ObjectString.store_string_exact s m )))
-  (fun s retval =>
-  (“ (retval = ((@Zlength Z) (m))) ”
-  &&  (ObjectString.store_string_exact s m )))
-  F.
 
 Definition strlen_word_capacity_spec_entail_exact_spec :=
 forall (m: (@list Z)) (s: Z) ,

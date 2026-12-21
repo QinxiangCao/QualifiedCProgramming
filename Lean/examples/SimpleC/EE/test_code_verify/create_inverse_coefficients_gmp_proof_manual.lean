@@ -1,6 +1,8 @@
 import SimpleC.EE.test_code_verify.create_inverse_coefficients_gmp_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.test_code_verify.create_inverse_coefficients_gmp_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic

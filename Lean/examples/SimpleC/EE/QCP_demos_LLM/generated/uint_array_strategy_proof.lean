@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -17,13 +19,13 @@ open scoped SimpleC.SL.SAC
 
 local instance uint_arrayStrategyProofSacContext : SacContext := { CRules := naive_C_Rules }
 
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
+private noncomputable abbrev proofRules : AggregateRules := naive_C_Rules
 
 
 theorem uint_array_strategy1_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy1 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy1
   pre_process_default
+  simp only [sizeof_uint]
   pureIntros
   subst_vars
   sep_apply (proofRules.UIntArray.full_split_to_missing_i p i n l 0 (by omega))
@@ -47,6 +49,7 @@ theorem uint_array_strategy6_correctness : SimpleC.EE.QCP_demos_LLM.generated.ui
 theorem uint_array_strategy7_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy7 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy7
   pre_process_default
+  simp only [sizeof_uint]
   pureIntros
   subst_vars
   sep_apply (proofRules.UIntArray.seg_split_to_missing_i p x i y l 0 (by omega))
@@ -82,17 +85,16 @@ theorem uint_array_strategy10_correctness : SimpleC.EE.QCP_demos_LLM.generated.u
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy10
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
-  exact fun h hs => (proofRules.UIntArray.seg_empty _ _ _).2 h ⟨rfl, hs⟩
 
 theorem uint_array_strategy13_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy13 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy13
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
-  exact fun h hs => (proofRules.UIntArray.full_empty _ 0).2 h ⟨rfl, hs⟩
 
 theorem uint_array_strategy14_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy14 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy14
   pre_process_default
+  simp only [sizeof_uint]
   pureIntros
   subst_vars
   prop_apply (proofRules.UIntArray.full_Zlength p n l)
@@ -107,6 +109,7 @@ theorem uint_array_strategy14_correctness : SimpleC.EE.QCP_demos_LLM.generated.u
 theorem uint_array_strategy15_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy15 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy15
   pre_process_default
+  simp only [sizeof_uint]
   pureIntros
   subst_vars
   prop_apply (proofRules.UIntArray.seg_valid p x y l)
@@ -118,6 +121,7 @@ theorem uint_array_strategy15_correctness : SimpleC.EE.QCP_demos_LLM.generated.u
 theorem uint_array_strategy2_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy2 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy2
   pre_process_default
+  simp only [sizeof_uint]
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
   sep_apply (proofRules.UIntArray.missing_i_merge_to_full p i n (Znth i l 0) l (by omega))
   simp only [replace_Znth_Znth]
@@ -126,6 +130,7 @@ theorem uint_array_strategy2_correctness : SimpleC.EE.QCP_demos_LLM.generated.ui
 theorem uint_array_strategy11_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy11 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy11
   pre_process_default
+  simp only [sizeof_uint]
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
   sep_apply (proofRules.UIntArray.missing_i_merge_to_seg p x i y (Znth (i-x) l 0) l (by omega))
   simp only [replace_Znth_Znth]
@@ -134,6 +139,7 @@ theorem uint_array_strategy11_correctness : SimpleC.EE.QCP_demos_LLM.generated.u
 theorem uint_array_strategy16_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy16 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy16
   pre_process_default
+  simp only [sizeof_uint]
   pureIntros
   subst_vars
   prop_apply (proofRules.UIntArray.full_Zlength (p + i * sizeof(UINT)) n l)
@@ -144,10 +150,9 @@ theorem uint_array_strategy16_correctness : SimpleC.EE.QCP_demos_LLM.generated.u
   simp only [show i - 1 + 1 - (i - 1) = 1 by omega]
   have hmerge := proofRules.UIntArray.full_merge_to_full
     (p + (i - 1) * sizeof(UINT)) 1 (n + 1) [v] l (by omega)
-  have haddr : (p + (i - 1) * sizeof(UINT)) + proofRules.UIntArray.elementStore.sizeA =
-      p + i * sizeof(UINT) := by
-    change (p + (i - 1) * sizeof(UINT)) + sizeof(UINT) = p + i * sizeof(UINT)
-    ring
+  change proofRules.UIntArray.full (p + (i - 1) * sizeof(UINT)) 1 [v] **
+      proofRules.UIntArray.full (p + (i - 1) * sizeof(UINT) + 1 * sizeof(UINT)) (n + 1 - 1) l |-- _ at hmerge
+  have haddr : p + (i - 1) * sizeof(UINT) + sizeof(UINT) = p + i * sizeof(UINT) := by ring
   simp only [Int.one_mul, Int.add_sub_cancel, haddr] at hmerge
   sep_apply hmerge
   exact fun _ h => h
@@ -160,6 +165,7 @@ theorem uint_array_strategy17_correctness : SimpleC.EE.QCP_demos_LLM.generated.u
 theorem uint_array_strategy31_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy31 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy31
   pre_process_default
+  simp only [sizeof_uint]
   all_goals (pureIntros; subst_vars; try cancel; try entailer!)
   sep_apply (proofRules.UIntArray.missing_i_merge_to_full p i n (Znth i l 0) l (by omega))
   simp only [replace_Znth_Znth]
@@ -168,6 +174,7 @@ theorem uint_array_strategy31_correctness : SimpleC.EE.QCP_demos_LLM.generated.u
 theorem uint_array_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy3 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy3
   pre_process_default
+  simp only [sizeof_uint]
   pureIntros
   subst_vars
   sep_apply (proofRules.UIntArray.missing_i_merge_to_full p i n v l (by omega))
@@ -176,6 +183,7 @@ theorem uint_array_strategy3_correctness : SimpleC.EE.QCP_demos_LLM.generated.ui
 theorem uint_array_strategy12_correctness : SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy12 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.uint_array_strategy_goal.uint_array_strategy12
   pre_process_default
+  simp only [sizeof_uint]
   pureIntros
   subst_vars
   sep_apply (proofRules.UIntArray.missing_i_merge_to_seg p x i y v l (by omega))

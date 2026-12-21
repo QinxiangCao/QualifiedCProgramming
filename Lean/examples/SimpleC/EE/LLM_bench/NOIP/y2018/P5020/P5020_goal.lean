@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program
+import SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program_spec
 import SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_lib
 
 set_option maxHeartbeats 2000000
@@ -9,82 +10,92 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program
 open SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_lib
 open SimpleC.EE.LLM_bench.Algorithms.coin_change.coin_change_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance P5020_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def sort_coins_safety_wit_1 : Prop :=
+noncomputable def sort_coins_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -95,7 +106,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : ((@Forall Int) ((LE.le (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_coins_safety_wit_2 : Prop :=
+noncomputable def sort_coins_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j <= i)) (PreH7 : (1 <= x)) (PreH8 : (x <= 25000)) (PreH9 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH10 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH11 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH12 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH13 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH14 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -108,7 +120,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= i)) (PreH4 : (i < 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def sort_coins_safety_wit_3 : Prop :=
+noncomputable def sort_coins_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -121,7 +134,8 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def sort_coins_safety_wit_4 : Prop :=
+noncomputable def sort_coins_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -134,7 +148,8 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_coins_safety_wit_5 : Prop :=
+noncomputable def sort_coins_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n current)
@@ -147,7 +162,8 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def sort_coins_safety_wit_6 : Prop :=
+noncomputable def sort_coins_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n current)
@@ -160,7 +176,8 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_coins_safety_wit_7 : Prop :=
+noncomputable def sort_coins_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n ((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)))
@@ -173,7 +190,8 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def sort_coins_safety_wit_8 : Prop :=
+noncomputable def sort_coins_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n ((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)))
@@ -186,7 +204,8 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_coins_safety_wit_9 : Prop :=
+noncomputable def sort_coins_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n ((@replace_Znth Int) (j) (x) (current)))
@@ -197,7 +216,8 @@ forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def sort_coins_safety_wit_10 : Prop :=
+noncomputable def sort_coins_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n ((@replace_Znth Int) (j) (x) (current)))
@@ -208,7 +228,8 @@ forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_coins_safety_wit_11 : Prop :=
+noncomputable def sort_coins_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n ((@replace_Znth Int) (j) (x) (current)))
@@ -219,7 +240,8 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int)
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def sort_coins_safety_wit_12 : Prop :=
+noncomputable def sort_coins_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n ((@replace_Znth Int) (j) (x) (current)))
@@ -230,7 +252,8 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def sort_coins_entail_wit_1 : Prop :=
+noncomputable def sort_coins_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
@@ -257,17 +280,20 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : ((@Forall Int) ((LE.le (
   &&  emp
 )
 
-noncomputable def sort_coins_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def sort_coins_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
   (increasing ((@sublist Int) ((0 : Int)) (1) (input)))
 
-noncomputable def sort_coins_entail_wit_1_split_goal_2 : Prop :=
+noncomputable def sort_coins_entail_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
   (Permutation input input)
 
-noncomputable def sort_coins_entail_wit_2 : Prop :=
+noncomputable def sort_coins_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
@@ -305,37 +331,44 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   &&  emp
 )
 
-noncomputable def sort_coins_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def sort_coins_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < i)) ∧ (i < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))
 
-noncomputable def sort_coins_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def sort_coins_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   forall (p : Int), (((i < p) ∧ (p <= i)) -> ((Znth i current (0 : Int)) < (Znth p current (0 : Int))))
 
-noncomputable def sort_coins_entail_wit_2_split_goal_3 : Prop :=
+noncomputable def sort_coins_entail_wit_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (increasing ((@sublist Int) ((i + 1)) ((i + 1)) (current)))
 
-noncomputable def sort_coins_entail_wit_2_split_goal_4 : Prop :=
+noncomputable def sort_coins_entail_wit_2_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (Permutation input ((@replace_Znth Int) (i) ((Znth i current (0 : Int))) (current)))
 
-noncomputable def sort_coins_entail_wit_2_split_goal_5 : Prop :=
+noncomputable def sort_coins_entail_wit_2_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((Znth i current (0 : Int)) <= 25000)
 
-noncomputable def sort_coins_entail_wit_2_split_goal_6 : Prop :=
+noncomputable def sort_coins_entail_wit_2_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (1 <= (Znth i current (0 : Int)))
 
-noncomputable def sort_coins_entail_wit_3 : Prop :=
+noncomputable def sort_coins_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
@@ -374,42 +407,50 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))
   &&  emp
 )
 
-noncomputable def sort_coins_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def sort_coins_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((@Forall Int) ((GE.ge (α := Int)) (25000)) ((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)))
 
-noncomputable def sort_coins_entail_wit_3_split_goal_2 : Prop :=
+noncomputable def sort_coins_entail_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((@Forall Int) ((LE.le (α := Int)) (1)) ((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)))
 
-noncomputable def sort_coins_entail_wit_3_split_goal_3 : Prop :=
+noncomputable def sort_coins_entail_wit_3_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < (j - 1))) ∧ ((j - 1) < q)) ∧ (q <= i)) -> ((Znth p ((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)) (0 : Int)) <= (Znth q ((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)) (0 : Int))))
 
-noncomputable def sort_coins_entail_wit_3_split_goal_4 : Prop :=
+noncomputable def sort_coins_entail_wit_3_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   forall (p : Int), ((((j - 1) < p) ∧ (p <= i)) -> (x < (Znth p ((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)) (0 : Int))))
 
-noncomputable def sort_coins_entail_wit_3_split_goal_5 : Prop :=
+noncomputable def sort_coins_entail_wit_3_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (increasing ((@sublist Int) (((j - 1) + 1)) ((i + 1)) (((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)))))
 
-noncomputable def sort_coins_entail_wit_3_split_goal_6 : Prop :=
+noncomputable def sort_coins_entail_wit_3_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (increasing ((@sublist Int) ((0 : Int)) ((j - 1)) (((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)))))
 
-noncomputable def sort_coins_entail_wit_3_split_goal_7 : Prop :=
+noncomputable def sort_coins_entail_wit_3_split_goal_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (Permutation input ((@replace_Znth Int) ((j - 1)) (x) (((@replace_Znth Int) (j) ((Znth (j - 1) current (0 : Int))) (current)))))
 
-noncomputable def sort_coins_entail_wit_4_1 : Prop :=
+noncomputable def sort_coins_entail_wit_4_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
@@ -437,22 +478,26 @@ forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4
   &&  emp
 )
 
-noncomputable def sort_coins_entail_wit_4_1_split_goal_1 : Prop :=
+noncomputable def sort_coins_entail_wit_4_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((@Forall Int) ((GE.ge (α := Int)) (25000)) ((@replace_Znth Int) (j) (x) (current)))
 
-noncomputable def sort_coins_entail_wit_4_1_split_goal_2 : Prop :=
+noncomputable def sort_coins_entail_wit_4_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((@Forall Int) ((LE.le (α := Int)) (1)) ((@replace_Znth Int) (j) (x) (current)))
 
-noncomputable def sort_coins_entail_wit_4_1_split_goal_3 : Prop :=
+noncomputable def sort_coins_entail_wit_4_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (increasing ((@sublist Int) ((0 : Int)) ((i + 1)) (((@replace_Znth Int) (j) (x) (current)))))
 
-noncomputable def sort_coins_entail_wit_4_2 : Prop :=
+noncomputable def sort_coins_entail_wit_4_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
@@ -480,22 +525,26 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int)
   &&  emp
 )
 
-noncomputable def sort_coins_entail_wit_4_2_split_goal_1 : Prop :=
+noncomputable def sort_coins_entail_wit_4_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((@Forall Int) ((GE.ge (α := Int)) (25000)) ((@replace_Znth Int) (j) (x) (current)))
 
-noncomputable def sort_coins_entail_wit_4_2_split_goal_2 : Prop :=
+noncomputable def sort_coins_entail_wit_4_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   ((@Forall Int) ((LE.le (α := Int)) (1)) ((@replace_Znth Int) (j) (x) (current)))
 
-noncomputable def sort_coins_entail_wit_4_2_split_goal_3 : Prop :=
+noncomputable def sort_coins_entail_wit_4_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (increasing ((@sublist Int) ((0 : Int)) ((i + 1)) (((@replace_Znth Int) (j) (x) (current)))))
 
-noncomputable def sort_coins_return_wit_1 : Prop :=
+noncomputable def sort_coins_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
@@ -517,12 +566,14 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <=
   &&  emp
 )
 
-noncomputable def sort_coins_return_wit_1_split_goal_1 : Prop :=
+noncomputable def sort_coins_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (increasing current)
 
-noncomputable def sort_coins_partial_solve_wit_1 : Prop :=
+noncomputable def sort_coins_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i <= n)) (PreH6 : (Permutation input current)) (PreH7 : (increasing ((@sublist Int) ((0 : Int)) (i) (current)))) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n current)
@@ -539,7 +590,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   &&  (((a + (i * sizeof(INT)))) # Int |-> ((Znth i current (0 : Int))))
   ** (intArray.missing_i a i (0 : Int) n current)
 
-noncomputable def sort_coins_partial_solve_wit_2 : Prop :=
+noncomputable def sort_coins_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n current)
@@ -563,7 +615,8 @@ forall (PreH1 : (j > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 
   &&  (((a + ((j - 1) * sizeof(INT)))) # Int |-> ((Znth (j - 1) current (0 : Int))))
   ** (intArray.missing_i a (j - 1) (0 : Int) n current)
 
-noncomputable def sort_coins_partial_solve_wit_3 : Prop :=
+noncomputable def sort_coins_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n current)
@@ -588,7 +641,8 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))
   &&  (((a + ((j - 1) * sizeof(INT)))) # Int |-> ((Znth (j - 1) current (0 : Int))))
   ** (intArray.missing_i a (j - 1) (0 : Int) n current)
 
-noncomputable def sort_coins_partial_solve_wit_4 : Prop :=
+noncomputable def sort_coins_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n current)
@@ -613,7 +667,8 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) > x)) (PreH2 : (j > (0 : Int))
   &&  (((a + (j * sizeof(INT)))) # Int |->_)
   ** (intArray.missing_i a j (0 : Int) n current)
 
-noncomputable def sort_coins_partial_solve_wit_5 : Prop :=
+noncomputable def sort_coins_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= i)) (PreH5 : (i < n)) (PreH6 : ((0 : Int) <= j)) (PreH7 : (j <= i)) (PreH8 : (1 <= x)) (PreH9 : (x <= 25000)) (PreH10 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH11 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH12 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH13 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH14 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n current)
@@ -637,7 +692,8 @@ forall (PreH1 : (j <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4
   &&  (((a + (j * sizeof(INT)))) # Int |->_)
   ** (intArray.missing_i a j (0 : Int) n current)
 
-noncomputable def sort_coins_partial_solve_wit_6 : Prop :=
+noncomputable def sort_coins_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (current : (List Int)) (i : Int) (j : Int) (x : Int) ,
 forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= i)) (PreH6 : (i < n)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j <= i)) (PreH9 : (1 <= x)) (PreH10 : (x <= 25000)) (PreH11 : (Permutation input ((@replace_Znth Int) (j) (x) (current)))) (PreH12 : (increasing ((@sublist Int) ((0 : Int)) (j) (current)))) (PreH13 : (increasing ((@sublist Int) ((j + 1)) ((i + 1)) (current)))) (PreH14 : forall (p : Int), (((j < p) ∧ (p <= i)) -> (x < (Znth p current (0 : Int))))) (PreH15 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < j)) ∧ (j < q)) ∧ (q <= i)) -> ((Znth p current (0 : Int)) <= (Znth q current (0 : Int))))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (1)) current)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) current)) ,
   (intArray.full a n current)
@@ -662,7 +718,8 @@ forall (PreH1 : ((Znth (j - 1) current (0 : Int)) <= x)) (PreH2 : (j > (0 : Int)
   &&  (((a + (j * sizeof(INT)))) # Int |->_)
   ** (intArray.missing_i a j (0 : Int) n current)
 
-noncomputable def P5020_safety_wit_1 : Prop :=
+noncomputable def P5020_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (sorted : (List Int)) ,
 forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) (1)) sorted)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) sorted)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((@NoDup Int) input)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
   ((( &( "limit" ) )) # Int |->_)
@@ -675,7 +732,8 @@ forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def P5020_safety_wit_2 : Prop :=
+noncomputable def P5020_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (sorted : (List Int)) ,
 forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) (1)) sorted)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) sorted)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((@NoDup Int) input)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
   ((( &( "limit" ) )) # Int |->_)
@@ -688,7 +746,8 @@ forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def P5020_safety_wit_3 : Prop :=
+noncomputable def P5020_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (sorted : (List Int)) ,
 forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) (1)) sorted)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) sorted)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((@NoDup Int) input)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
   ((( &( "s" ) )) # Int |->_)
@@ -702,7 +761,8 @@ forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def P5020_safety_wit_4 : Prop :=
+noncomputable def P5020_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   (intArray.full work 25001 ((@replace_Znth Int) (s) ((0 : Int)) (table)))
@@ -716,7 +776,8 @@ forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
 
-noncomputable def P5020_safety_wit_5 : Prop :=
+noncomputable def P5020_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   (intArray.full work 25001 ((@replace_Znth Int) (s) ((0 : Int)) (table)))
@@ -730,7 +791,8 @@ forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def P5020_safety_wit_6 : Prop :=
+noncomputable def P5020_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -744,7 +806,8 @@ forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def P5020_safety_wit_7 : Prop :=
+noncomputable def P5020_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -757,7 +820,8 @@ forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def P5020_safety_wit_8 : Prop :=
+noncomputable def P5020_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -770,7 +834,8 @@ forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def P5020_safety_wit_9 : Prop :=
+noncomputable def P5020_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   ((( &( "answer" ) )) # Int |->_)
@@ -784,7 +849,8 @@ forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def P5020_safety_wit_10 : Prop :=
+noncomputable def P5020_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -799,7 +865,8 @@ forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def P5020_safety_wit_11 : Prop :=
+noncomputable def P5020_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= limit)) (PreH4 : (limit <= 25000)) (PreH5 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH6 : (Permutation input coins)) (PreH7 : (increasing coins)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (coin = (Znth i coins (0 : Int)))) (PreH13 : (1 <= coin)) (PreH14 : (coin <= limit)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= i)) (PreH17 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH18 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (intArray.full work (limit + 1) table)
@@ -816,7 +883,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= limit)) (PreH4 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def P5020_safety_wit_12 : Prop :=
+noncomputable def P5020_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : ((Znth coin table (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= i)) (PreH18 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH19 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (intArray.full work (limit + 1) table)
@@ -833,7 +901,8 @@ forall (PreH1 : ((Znth coin table (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (P
   “ ((answer + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (answer + 1)) ”
 
-noncomputable def P5020_safety_wit_13 : Prop :=
+noncomputable def P5020_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : ((Znth coin table (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= i)) (PreH18 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH19 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (intArray.full work (limit + 1) table)
@@ -850,7 +919,8 @@ forall (PreH1 : ((Znth coin table (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (P
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def P5020_safety_wit_14 : Prop :=
+noncomputable def P5020_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : (coin <= s)) (PreH17 : (s <= (limit + 1))) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= (i + 1))) (PreH20 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH21 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -868,7 +938,8 @@ forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (
   “ ((s - coin) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s - coin)) ”
 
-noncomputable def P5020_safety_wit_15 : Prop :=
+noncomputable def P5020_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : (coin <= s)) (PreH17 : (s <= (limit + 1))) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= (i + 1))) (PreH20 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH21 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (intArray.full work (limit + 1) table)
@@ -886,7 +957,8 @@ forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def P5020_safety_wit_16 : Prop :=
+noncomputable def P5020_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (intArray.full work (limit + 1) table)
@@ -904,7 +976,8 @@ forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def P5020_safety_wit_17 : Prop :=
+noncomputable def P5020_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (intArray.full work (limit + 1) ((@replace_Znth Int) (s) (1) (table)))
@@ -922,7 +995,8 @@ forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
 
-noncomputable def P5020_safety_wit_18 : Prop :=
+noncomputable def P5020_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (intArray.full work (limit + 1) ((@replace_Znth Int) (s) (1) (table)))
@@ -940,7 +1014,8 @@ forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def P5020_safety_wit_19 : Prop :=
+noncomputable def P5020_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) = (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (intArray.full work (limit + 1) table)
@@ -958,7 +1033,8 @@ forall (PreH1 : ((Znth (s - coin) table (0 : Int)) = (0 : Int))) (PreH2 : (s <= 
   “ ((s + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (s + 1)) ”
 
-noncomputable def P5020_safety_wit_20 : Prop :=
+noncomputable def P5020_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) = (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (intArray.full work (limit + 1) table)
@@ -976,7 +1052,8 @@ forall (PreH1 : ((Znth (s - coin) table (0 : Int)) = (0 : Int))) (PreH2 : (s <= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def P5020_safety_wit_21 : Prop :=
+noncomputable def P5020_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : (coin <= s)) (PreH17 : (s <= (limit + 1))) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= (i + 1))) (PreH20 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH21 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -992,7 +1069,8 @@ forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def P5020_safety_wit_22 : Prop :=
+noncomputable def P5020_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : (coin <= s)) (PreH17 : (s <= (limit + 1))) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= (i + 1))) (PreH20 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH21 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   ((( &( "a" ) )) # Ptr |-> (a))
@@ -1008,7 +1086,8 @@ forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def P5020_entail_wit_1 : Prop :=
+noncomputable def P5020_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (sorted : (List Int)) ,
 forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) (1)) sorted)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) sorted)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((@NoDup Int) input)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
@@ -1051,7 +1130,8 @@ forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3
   &&  (intArray.full work 25001 table)
 )
 
-noncomputable def P5020_entail_wit_2 : Prop :=
+noncomputable def P5020_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
@@ -1083,12 +1163,14 @@ forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (
   &&  emp
 )
 
-noncomputable def P5020_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def P5020_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) ((s + 1)) (((@replace_Znth Int) (s) ((0 : Int)) (table)))))
 
-noncomputable def P5020_entail_wit_3 : Prop :=
+noncomputable def P5020_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
@@ -1140,7 +1222,8 @@ forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1
   ** (intArray.seg_shape work (limit + 1) 25001)
 )
 
-noncomputable def P5020_entail_wit_4 : Prop :=
+noncomputable def P5020_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= i)) (PreH15 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH16 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
@@ -1181,17 +1264,20 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   &&  emp
 )
 
-noncomputable def P5020_entail_wit_4_split_goal_1 : Prop :=
+noncomputable def P5020_entail_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= i)) (PreH15 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH16 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   ((Znth i coins (0 : Int)) <= limit)
 
-noncomputable def P5020_entail_wit_4_split_goal_2 : Prop :=
+noncomputable def P5020_entail_wit_4_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= i)) (PreH15 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH16 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (1 <= (Znth i coins (0 : Int)))
 
-noncomputable def P5020_entail_wit_5_1 : Prop :=
+noncomputable def P5020_entail_wit_5_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : ((Znth coin table (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= i)) (PreH18 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH19 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
@@ -1234,17 +1320,20 @@ forall (PreH1 : ((Znth coin table (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (P
   &&  emp
 )
 
-noncomputable def P5020_entail_wit_5_1_split_goal_1 : Prop :=
+noncomputable def P5020_entail_wit_5_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : ((Znth coin table (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= i)) (PreH18 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH19 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table coin limit)
 
-noncomputable def P5020_entail_wit_5_1_split_goal_2 : Prop :=
+noncomputable def P5020_entail_wit_5_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : ((Znth coin table (0 : Int)) = (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= i)) (PreH18 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH19 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) (answer + 1))
 
-noncomputable def P5020_entail_wit_5_2 : Prop :=
+noncomputable def P5020_entail_wit_5_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : ((Znth coin table (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= i)) (PreH18 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH19 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
@@ -1287,17 +1376,20 @@ forall (PreH1 : ((Znth coin table (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) 
   &&  emp
 )
 
-noncomputable def P5020_entail_wit_5_2_split_goal_1 : Prop :=
+noncomputable def P5020_entail_wit_5_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : ((Znth coin table (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= i)) (PreH18 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH19 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table coin limit)
 
-noncomputable def P5020_entail_wit_5_2_split_goal_2 : Prop :=
+noncomputable def P5020_entail_wit_5_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : ((Znth coin table (0 : Int)) ≠ (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : ((0 : Int) <= answer)) (PreH17 : (answer <= i)) (PreH18 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH19 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)
 
-noncomputable def P5020_entail_wit_6_1 : Prop :=
+noncomputable def P5020_entail_wit_6_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
@@ -1339,12 +1431,14 @@ forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <
   &&  emp
 )
 
-noncomputable def P5020_entail_wit_6_1_split_goal_1 : Prop :=
+noncomputable def P5020_entail_wit_6_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin ((@replace_Znth Int) (s) (1) (table)) (s + 1) limit)
 
-noncomputable def P5020_entail_wit_6_2 : Prop :=
+noncomputable def P5020_entail_wit_6_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) = (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
@@ -1386,12 +1480,14 @@ forall (PreH1 : ((Znth (s - coin) table (0 : Int)) = (0 : Int))) (PreH2 : (s <= 
   &&  emp
 )
 
-noncomputable def P5020_entail_wit_6_2_split_goal_1 : Prop :=
+noncomputable def P5020_entail_wit_6_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) = (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table (s + 1) limit)
 
-noncomputable def P5020_entail_wit_7 : Prop :=
+noncomputable def P5020_entail_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : (coin <= s)) (PreH17 : (s <= (limit + 1))) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= (i + 1))) (PreH20 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH21 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
@@ -1428,12 +1524,14 @@ forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1
   &&  emp
 )
 
-noncomputable def P5020_entail_wit_7_split_goal_1 : Prop :=
+noncomputable def P5020_entail_wit_7_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (n : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : (coin <= s)) (PreH17 : (s <= (limit + 1))) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= (i + 1))) (PreH20 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH21 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (DpReachableTable ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) table (limit + 1))
 
-noncomputable def P5020_return_wit_1 : Prop :=
+noncomputable def P5020_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (answer : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= i)) (PreH15 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH16 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
@@ -1457,7 +1555,8 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <=
   ** (intArray.full_shape work 25001)
 )
 
-noncomputable def P5020_return_wit_1_split_goal_1 : Prop :=
+noncomputable def P5020_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (answer : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= i)) (PreH15 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH16 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (intArray.full a n coins)
@@ -1466,7 +1565,8 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <=
 |--
   “ (MinimumMoneyTypes input answer) ”
 
-noncomputable def P5020_return_wit_1_split_goal_spatial : Prop :=
+noncomputable def P5020_return_wit_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (answer : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= i)) (PreH15 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH16 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (intArray.full a n coins)
@@ -1476,7 +1576,8 @@ forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <=
   (intArray.full_shape a n)
   ** (intArray.full_shape work 25001)
 
-noncomputable def P5020_partial_solve_wit_1 : Prop :=
+noncomputable def P5020_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : ((@NoDup Int) input)) (PreH4 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH5 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
   (intArray.full a n input)
@@ -1494,7 +1595,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : ((@NoDup Int) input)) (P
   &&  (intArray.full a n input)
   ** (intArray.full_shape work 25001)
 
-noncomputable def P5020_partial_solve_wit_2 : Prop :=
+noncomputable def P5020_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (sorted : (List Int)) ,
 forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3 : ((@Forall Int) ((LE.le (α := Int)) (1)) sorted)) (PreH4 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) sorted)) (PreH5 : (1 <= n)) (PreH6 : (n <= 100)) (PreH7 : ((@NoDup Int) input)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) input)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) input)) ,
   (intArray.full a n sorted)
@@ -1513,7 +1615,8 @@ forall (PreH1 : (Permutation input sorted)) (PreH2 : (increasing sorted)) (PreH3
   ** (intArray.missing_i a (n - 1) (0 : Int) n sorted)
   ** (intArray.full_shape work 25001)
 
-noncomputable def P5020_partial_solve_wit_3 : Prop :=
+noncomputable def P5020_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   (intArray.full a n coins)
@@ -1536,7 +1639,8 @@ forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (
   ** (intArray.missing_i work s (0 : Int) 25001 table)
   ** (intArray.full a n coins)
 
-noncomputable def P5020_partial_solve_wit_4 : Prop :=
+noncomputable def P5020_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (s : Int) ,
 forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= s)) (PreH12 : (s <= (limit + 1))) (PreH13 : ((@Forall Int) ( Eq  ((0 : Int))) ((@sublist Int) ((0 : Int)) (s) (table)))) ,
   (intArray.full a n coins)
@@ -1559,7 +1663,8 @@ forall (PreH1 : (s > limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1
   ** (intArray.missing_i work (0 : Int) (0 : Int) 25001 table)
   ** (intArray.full a n coins)
 
-noncomputable def P5020_partial_solve_wit_5 : Prop :=
+noncomputable def P5020_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (answer : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((0 : Int) <= answer)) (PreH14 : (answer <= i)) (PreH15 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH16 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (intArray.full a n coins)
@@ -1587,7 +1692,8 @@ forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= 
   ** (intArray.full work (limit + 1) table)
   ** (intArray.seg_shape work (limit + 1) 25001)
 
-noncomputable def P5020_partial_solve_wit_6 : Prop :=
+noncomputable def P5020_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (answer : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= limit)) (PreH4 : (limit <= 25000)) (PreH5 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH6 : (Permutation input coins)) (PreH7 : (increasing coins)) (PreH8 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH9 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : (coin = (Znth i coins (0 : Int)))) (PreH13 : (1 <= coin)) (PreH14 : (coin <= limit)) (PreH15 : ((0 : Int) <= answer)) (PreH16 : (answer <= i)) (PreH17 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) (i) (coins)) answer)) (PreH18 : (DpReachableTable ((@sublist Int) ((0 : Int)) (i) (coins)) table (limit + 1))) ,
   (intArray.full a n coins)
@@ -1617,7 +1723,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : (1 <= limit)) (PreH4 : (
   ** (intArray.full a n coins)
   ** (intArray.seg_shape work (limit + 1) 25001)
 
-noncomputable def P5020_partial_solve_wit_7 : Prop :=
+noncomputable def P5020_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (1 <= limit)) (PreH5 : (limit <= 25000)) (PreH6 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH7 : (Permutation input coins)) (PreH8 : (increasing coins)) (PreH9 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH10 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (coin = (Znth i coins (0 : Int)))) (PreH14 : (1 <= coin)) (PreH15 : (coin <= limit)) (PreH16 : (coin <= s)) (PreH17 : (s <= (limit + 1))) (PreH18 : ((0 : Int) <= answer)) (PreH19 : (answer <= (i + 1))) (PreH20 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH21 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (intArray.full a n coins)
@@ -1650,7 +1757,8 @@ forall (PreH1 : (s <= limit)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (
   ** (intArray.full a n coins)
   ** (intArray.seg_shape work (limit + 1) 25001)
 
-noncomputable def P5020_partial_solve_wit_8 : Prop :=
+noncomputable def P5020_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (input : (List Int)) (a : Int) (n : Int) (work : Int) (coins : (List Int)) (table : (List Int)) (limit : Int) (i : Int) (coin : Int) (s : Int) (answer : Int) ,
 forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <= limit)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100)) (PreH5 : (1 <= limit)) (PreH6 : (limit <= 25000)) (PreH7 : (limit = (Znth (n - 1) coins (0 : Int)))) (PreH8 : (Permutation input coins)) (PreH9 : (increasing coins)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) coins)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (25000)) coins)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < n)) (PreH14 : (coin = (Znth i coins (0 : Int)))) (PreH15 : (1 <= coin)) (PreH16 : (coin <= limit)) (PreH17 : (coin <= s)) (PreH18 : (s <= (limit + 1))) (PreH19 : ((0 : Int) <= answer)) (PreH20 : (answer <= (i + 1))) (PreH21 : (MinimumMoneyTypes ((@sublist Int) ((0 : Int)) ((i + 1)) (coins)) answer)) (PreH22 : (DpCoinInnerProgress ((@sublist Int) ((0 : Int)) (i) (coins)) coin table s limit)) ,
   (intArray.full work (limit + 1) table)
@@ -1685,70 +1793,70 @@ forall (PreH1 : ((Znth (s - coin) table (0 : Int)) ≠ (0 : Int))) (PreH2 : (s <
   ** (intArray.seg_shape work (limit + 1) 25001)
 
 
-structure VC_Correct : Type where
-  proof_of_sort_coins_safety_wit_1 : sort_coins_safety_wit_1
-  proof_of_sort_coins_safety_wit_2 : sort_coins_safety_wit_2
-  proof_of_sort_coins_safety_wit_3 : sort_coins_safety_wit_3
-  proof_of_sort_coins_safety_wit_4 : sort_coins_safety_wit_4
-  proof_of_sort_coins_safety_wit_5 : sort_coins_safety_wit_5
-  proof_of_sort_coins_safety_wit_6 : sort_coins_safety_wit_6
-  proof_of_sort_coins_safety_wit_7 : sort_coins_safety_wit_7
-  proof_of_sort_coins_safety_wit_8 : sort_coins_safety_wit_8
-  proof_of_sort_coins_safety_wit_9 : sort_coins_safety_wit_9
-  proof_of_sort_coins_safety_wit_10 : sort_coins_safety_wit_10
-  proof_of_sort_coins_safety_wit_11 : sort_coins_safety_wit_11
-  proof_of_sort_coins_safety_wit_12 : sort_coins_safety_wit_12
-  proof_of_sort_coins_partial_solve_wit_1 : sort_coins_partial_solve_wit_1
-  proof_of_sort_coins_partial_solve_wit_2 : sort_coins_partial_solve_wit_2
-  proof_of_sort_coins_partial_solve_wit_3 : sort_coins_partial_solve_wit_3
-  proof_of_sort_coins_partial_solve_wit_4 : sort_coins_partial_solve_wit_4
-  proof_of_sort_coins_partial_solve_wit_5 : sort_coins_partial_solve_wit_5
-  proof_of_sort_coins_partial_solve_wit_6 : sort_coins_partial_solve_wit_6
-  proof_of_P5020_safety_wit_1 : P5020_safety_wit_1
-  proof_of_P5020_safety_wit_2 : P5020_safety_wit_2
-  proof_of_P5020_safety_wit_3 : P5020_safety_wit_3
-  proof_of_P5020_safety_wit_4 : P5020_safety_wit_4
-  proof_of_P5020_safety_wit_5 : P5020_safety_wit_5
-  proof_of_P5020_safety_wit_6 : P5020_safety_wit_6
-  proof_of_P5020_safety_wit_7 : P5020_safety_wit_7
-  proof_of_P5020_safety_wit_8 : P5020_safety_wit_8
-  proof_of_P5020_safety_wit_9 : P5020_safety_wit_9
-  proof_of_P5020_safety_wit_10 : P5020_safety_wit_10
-  proof_of_P5020_safety_wit_11 : P5020_safety_wit_11
-  proof_of_P5020_safety_wit_12 : P5020_safety_wit_12
-  proof_of_P5020_safety_wit_13 : P5020_safety_wit_13
-  proof_of_P5020_safety_wit_14 : P5020_safety_wit_14
-  proof_of_P5020_safety_wit_15 : P5020_safety_wit_15
-  proof_of_P5020_safety_wit_16 : P5020_safety_wit_16
-  proof_of_P5020_safety_wit_17 : P5020_safety_wit_17
-  proof_of_P5020_safety_wit_18 : P5020_safety_wit_18
-  proof_of_P5020_safety_wit_19 : P5020_safety_wit_19
-  proof_of_P5020_safety_wit_20 : P5020_safety_wit_20
-  proof_of_P5020_safety_wit_21 : P5020_safety_wit_21
-  proof_of_P5020_safety_wit_22 : P5020_safety_wit_22
-  proof_of_P5020_partial_solve_wit_1 : P5020_partial_solve_wit_1
-  proof_of_P5020_partial_solve_wit_2 : P5020_partial_solve_wit_2
-  proof_of_P5020_partial_solve_wit_3 : P5020_partial_solve_wit_3
-  proof_of_P5020_partial_solve_wit_4 : P5020_partial_solve_wit_4
-  proof_of_P5020_partial_solve_wit_5 : P5020_partial_solve_wit_5
-  proof_of_P5020_partial_solve_wit_6 : P5020_partial_solve_wit_6
-  proof_of_P5020_partial_solve_wit_7 : P5020_partial_solve_wit_7
-  proof_of_P5020_partial_solve_wit_8 : P5020_partial_solve_wit_8
-  proof_of_sort_coins_entail_wit_1 : sort_coins_entail_wit_1
-  proof_of_sort_coins_entail_wit_2 : sort_coins_entail_wit_2
-  proof_of_sort_coins_entail_wit_3 : sort_coins_entail_wit_3
-  proof_of_sort_coins_entail_wit_4_1 : sort_coins_entail_wit_4_1
-  proof_of_sort_coins_entail_wit_4_2 : sort_coins_entail_wit_4_2
-  proof_of_sort_coins_return_wit_1 : sort_coins_return_wit_1
-  proof_of_P5020_entail_wit_1 : P5020_entail_wit_1
-  proof_of_P5020_entail_wit_2 : P5020_entail_wit_2
-  proof_of_P5020_entail_wit_3 : P5020_entail_wit_3
-  proof_of_P5020_entail_wit_4 : P5020_entail_wit_4
-  proof_of_P5020_entail_wit_5_1 : P5020_entail_wit_5_1
-  proof_of_P5020_entail_wit_5_2 : P5020_entail_wit_5_2
-  proof_of_P5020_entail_wit_6_1 : P5020_entail_wit_6_1
-  proof_of_P5020_entail_wit_6_2 : P5020_entail_wit_6_2
-  proof_of_P5020_entail_wit_7 : P5020_entail_wit_7
-  proof_of_P5020_return_wit_1 : P5020_return_wit_1
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_sort_coins_safety_wit_1 : sort_coins_safety_wit_1 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_2 : sort_coins_safety_wit_2 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_3 : sort_coins_safety_wit_3 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_4 : sort_coins_safety_wit_4 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_5 : sort_coins_safety_wit_5 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_6 : sort_coins_safety_wit_6 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_7 : sort_coins_safety_wit_7 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_8 : sort_coins_safety_wit_8 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_9 : sort_coins_safety_wit_9 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_10 : sort_coins_safety_wit_10 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_11 : sort_coins_safety_wit_11 (programVariables := programVariables)
+  proof_of_sort_coins_safety_wit_12 : sort_coins_safety_wit_12 (programVariables := programVariables)
+  proof_of_sort_coins_partial_solve_wit_1 : sort_coins_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_sort_coins_partial_solve_wit_2 : sort_coins_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_sort_coins_partial_solve_wit_3 : sort_coins_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_sort_coins_partial_solve_wit_4 : sort_coins_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_sort_coins_partial_solve_wit_5 : sort_coins_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_sort_coins_partial_solve_wit_6 : sort_coins_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_1 : P5020_safety_wit_1 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_2 : P5020_safety_wit_2 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_3 : P5020_safety_wit_3 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_4 : P5020_safety_wit_4 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_5 : P5020_safety_wit_5 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_6 : P5020_safety_wit_6 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_7 : P5020_safety_wit_7 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_8 : P5020_safety_wit_8 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_9 : P5020_safety_wit_9 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_10 : P5020_safety_wit_10 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_11 : P5020_safety_wit_11 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_12 : P5020_safety_wit_12 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_13 : P5020_safety_wit_13 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_14 : P5020_safety_wit_14 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_15 : P5020_safety_wit_15 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_16 : P5020_safety_wit_16 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_17 : P5020_safety_wit_17 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_18 : P5020_safety_wit_18 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_19 : P5020_safety_wit_19 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_20 : P5020_safety_wit_20 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_21 : P5020_safety_wit_21 (programVariables := programVariables)
+  proof_of_P5020_safety_wit_22 : P5020_safety_wit_22 (programVariables := programVariables)
+  proof_of_P5020_partial_solve_wit_1 : P5020_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_P5020_partial_solve_wit_2 : P5020_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_P5020_partial_solve_wit_3 : P5020_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_P5020_partial_solve_wit_4 : P5020_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_P5020_partial_solve_wit_5 : P5020_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_P5020_partial_solve_wit_6 : P5020_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_P5020_partial_solve_wit_7 : P5020_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_P5020_partial_solve_wit_8 : P5020_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_sort_coins_entail_wit_1 : sort_coins_entail_wit_1 (programVariables := programVariables)
+  proof_of_sort_coins_entail_wit_2 : sort_coins_entail_wit_2 (programVariables := programVariables)
+  proof_of_sort_coins_entail_wit_3 : sort_coins_entail_wit_3 (programVariables := programVariables)
+  proof_of_sort_coins_entail_wit_4_1 : sort_coins_entail_wit_4_1 (programVariables := programVariables)
+  proof_of_sort_coins_entail_wit_4_2 : sort_coins_entail_wit_4_2 (programVariables := programVariables)
+  proof_of_sort_coins_return_wit_1 : sort_coins_return_wit_1 (programVariables := programVariables)
+  proof_of_P5020_entail_wit_1 : P5020_entail_wit_1 (programVariables := programVariables)
+  proof_of_P5020_entail_wit_2 : P5020_entail_wit_2 (programVariables := programVariables)
+  proof_of_P5020_entail_wit_3 : P5020_entail_wit_3 (programVariables := programVariables)
+  proof_of_P5020_entail_wit_4 : P5020_entail_wit_4 (programVariables := programVariables)
+  proof_of_P5020_entail_wit_5_1 : P5020_entail_wit_5_1 (programVariables := programVariables)
+  proof_of_P5020_entail_wit_5_2 : P5020_entail_wit_5_2 (programVariables := programVariables)
+  proof_of_P5020_entail_wit_6_1 : P5020_entail_wit_6_1 (programVariables := programVariables)
+  proof_of_P5020_entail_wit_6_2 : P5020_entail_wit_6_2 (programVariables := programVariables)
+  proof_of_P5020_entail_wit_7 : P5020_entail_wit_7 (programVariables := programVariables)
+  proof_of_P5020_return_wit_1 : P5020_return_wit_1 (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_goal

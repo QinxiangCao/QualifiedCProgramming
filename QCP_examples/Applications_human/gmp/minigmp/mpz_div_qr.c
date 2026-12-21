@@ -2,7 +2,7 @@
 /*@ include strategies "mpz_div_qr.strategies" */
 /*@ include strategies "mpz_tdiv_r_read0.strategies" */
 
-/*@ Extern Coq (optional_q_undef : Z -> Z -> Assertion)
+/*@ Extern (optional_q_undef : Z -> Z -> Assertion)
                (optional_q_full : Z -> Z -> list Z -> Assertion) */
 
 enum mpz_div_round_mode { GMP_DIV_FLOOR, GMP_DIV_CEIL, GMP_DIV_TRUNC };

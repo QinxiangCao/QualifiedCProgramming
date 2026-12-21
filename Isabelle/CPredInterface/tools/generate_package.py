@@ -4,7 +4,7 @@ import argparse
 import re
 import subprocess
 from check_generated import inspect
-from package_paths import finalize_generated_imports
+from package_paths import finalize_generated_imports, collect_header_owners, finish_header_ownership
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
@@ -16,6 +16,8 @@ def main(argv=None):
     p.add_argument('--arch',choices=['32','64'],default='32')
     p.add_argument('--endian',choices=['big','little'],default='big')
     p.add_argument('--include',type=Path,action='append',default=[])
+    p.add_argument('--header-owner-package',type=Path,action='append',default=[],
+                   help='package containing the canonical generated header theory (repeatable)')
     p.add_argument('--extra-arg',action='append',default=[])
     p.add_argument('--backup-overwrite',action='store_true')
     p.add_argument('--explicit-types',action='store_true',help='fully annotated reference output')
@@ -33,9 +35,18 @@ def main(argv=None):
     goal=args.goal_name or args.input.stem+'_goal'
     if not strategy and not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*_goal',goal):p.error('goal name must be an Isabelle identifier ending in _goal')
     stem=goal[:-5];out=args.output.resolve()
+    if any(value.startswith('--isabelle-header-owner') for value in args.extra_arg):
+        p.error('use --header-owner-package so ownership sources and theory hashes are checked')
+    try:
+        header_owners = collect_header_owners(args.input, args.include, args.header_owner_package,
+            arch=args.arch, endian=args.endian, output=out)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        p.error(str(error))
     cmd=executable+['--input-file='+str(args.input.resolve()),
         '--isabelle-output-dir='+str(out),'--isabelle-session='+args.session,
         '--arch='+args.arch,'--endian='+args.endian]
+    cmd += ['--isabelle-header-owner=' + source + '=' + owner['theory'] + '@' + owner['fingerprint']
+            for source, owner in sorted(header_owners.items())]
     if not strategy:cmd += [
         '--goal-file='+str(out/(goal+'.thy')),
         '--proof-auto-file='+str(out/(stem+'_proof_auto.thy')),
@@ -55,6 +66,10 @@ def main(argv=None):
         print('Strategy correctness generation disabled; no package was generated or checked')
         return 0
     finalize_generated_imports(out)
+    try:
+        finish_header_ownership(out, header_owners)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        p.error(str(error))
     _,_,_,entries,_,profile=inspect(out)
     if strategy:
         print(f'{profile}: {len(entries)} strategy conditions; proofs pending')

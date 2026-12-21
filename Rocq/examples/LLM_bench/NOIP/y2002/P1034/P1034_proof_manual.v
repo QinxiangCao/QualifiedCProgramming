@@ -191,7 +191,104 @@ Qed.
 
 Lemma proof_of_p1034_evaluate_entail_wit_2 : p1034_evaluate_entail_wit_2.
 Proof.
-  aggressive_pre_process. - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_1. - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_2. - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_3. - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_4. - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_5. - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_6. - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_7.
+  aggressive_pre_process.
+  - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_1.
+  - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_2.
+  - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_3.
+  - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_4.
+  - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_5.
+  - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_6.
+  - Goal_apply proof_of_p1034_evaluate_entail_wit_2_split_goal_7.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_1_split_goal_1 : p1034_evaluate_entail_wit_3_1_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z_lt_dec v h).
+  - apply PreH24; lia.
+  - assert (Hv : v = h) by lia. subst v.
+    unfold GroupSeparated.
+    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
+    do 8 (split; [assumption|]).
+    right. right. unfold ClosedSeparated. cbn. lia.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_1 : p1034_evaluate_entail_wit_3_1.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_p1034_evaluate_entail_wit_3_1_split_goal_1.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_2_split_goal_1 : p1034_evaluate_entail_wit_3_2_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z_lt_dec v h).
+  - apply PreH22; lia.
+  - assert (Hv : v = h) by lia. subst v.
+    unfold GroupSeparated.
+    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
+    do 8 (split; [assumption|]).
+    right. right. unfold ClosedSeparated. cbn. lia.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_2 : p1034_evaluate_entail_wit_3_2.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_p1034_evaluate_entail_wit_3_2_split_goal_1.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_3_split_goal_1 : p1034_evaluate_entail_wit_3_3_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z_lt_dec v h).
+  - apply PreH21; lia.
+  - assert (Hv : v = h) by lia. subst v.
+    unfold GroupSeparated.
+    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
+    do 8 (split; [assumption|]).
+    right. left. exact PreH1.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_3 : p1034_evaluate_entail_wit_3_3.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_p1034_evaluate_entail_wit_3_3_split_goal_1.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_4_split_goal_1 : p1034_evaluate_entail_wit_3_4_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z_lt_dec v h).
+  - apply PreH23; lia.
+  - assert (Hv : v = h) by lia. subst v.
+    unfold GroupSeparated.
+    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
+    do 8 (split; [assumption|]).
+    right. right. unfold ClosedSeparated. cbn. lia.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_4 : p1034_evaluate_entail_wit_3_4.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_p1034_evaluate_entail_wit_3_4_split_goal_1.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_5_split_goal_1 : p1034_evaluate_entail_wit_3_5_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  destruct (Z_lt_dec v h).
+  - apply PreH25; lia.
+  - assert (Hv : v = h) by lia. subst v.
+    unfold GroupSeparated.
+    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
+    do 8 (split; [assumption|]).
+    right. right. unfold ClosedSeparated. cbn. lia.
+Qed.
+
+Lemma proof_of_p1034_evaluate_entail_wit_3_5 : p1034_evaluate_entail_wit_3_5.
+Proof.
+  aggressive_pre_process.
+  Goal_apply proof_of_p1034_evaluate_entail_wit_3_5_split_goal_1.
 Qed.
 
 Lemma proof_of_p1034_evaluate_entail_wit_4_1_split_goal_1 : p1034_evaluate_entail_wit_4_1_split_goal_1.
@@ -239,15 +336,14 @@ Qed.
 Lemma proof_of_p1034_evaluate_entail_wit_4_2_split_goal_1 : p1034_evaluate_entail_wit_4_2_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z_lt_dec u g) as [Hug | Hug].
+  destruct (Z_lt_dec u g).
   - apply PreH18; lia.
   - assert (Hu : u = g) by lia. subst u.
-    destruct (bound_exists__search_steps xs tags len v 1 PreH9) as [lx Hlx].
-    destruct (bound_exists__search_steps xs tags len v 0 PreH9) as [rx Hrx].
-    destruct (bound_exists__search_steps ys tags len v 1 PreH9) as [ly Hly].
-    destruct (bound_exists__search_steps ys tags len v 0 PreH9) as [ty Hty].
-    unfold GroupSeparated.
-    exists retval, retval_2, retval_3, retval_4, lx, rx, ly, ty.
+    destruct (bound_exists__search_steps xs tags len v 1 ltac:(lia)) as [hlx Hhlx].
+    destruct (bound_exists__search_steps xs tags len v 0 ltac:(lia)) as [hrx Hhrx].
+    destruct (bound_exists__search_steps ys tags len v 1 ltac:(lia)) as [hly Hhly].
+    destruct (bound_exists__search_steps ys tags len v 0 ltac:(lia)) as [hty Hhty].
+    exists retval, retval_2, retval_3, retval_4, hlx, hrx, hly, hty.
     repeat split; try assumption.
     left. exact PreH1.
 Qed.
@@ -454,108 +550,3 @@ Proof.
   - Goal_apply proof_of_P1034_partial_solve_wit_1_pure_split_goal_2.
 Qed.
 
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_1_split_goal_1 : p1034_evaluate_entail_wit_3_1_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z_lt_dec v h) as [Hvh | Hvh].
-  - match goal with
-    | Hprefix : forall v, _ -> GroupSeparated xs ys tags len g v |- _ =>
-        apply Hprefix; lia
-    end.
-  - assert (Hv : v = h) by lia. subst v.
-    unfold GroupSeparated.
-    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
-    repeat split; try assumption.
-    unfold ClosedSeparated. simpl. lia.
-Qed.
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_1 : p1034_evaluate_entail_wit_3_1.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_p1034_evaluate_entail_wit_3_1_split_goal_1.
-Qed.
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_2_split_goal_1 : p1034_evaluate_entail_wit_3_2_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z_lt_dec v h) as [Hvh | Hvh].
-  - match goal with
-    | Hprefix : forall v, _ -> GroupSeparated xs ys tags len g v |- _ =>
-        apply Hprefix; lia
-    end.
-  - assert (Hv : v = h) by lia. subst v.
-    unfold GroupSeparated.
-    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
-    repeat split; try assumption.
-    unfold ClosedSeparated. simpl. lia.
-Qed.
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_2 : p1034_evaluate_entail_wit_3_2.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_p1034_evaluate_entail_wit_3_2_split_goal_1.
-Qed.
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_3_split_goal_1 : p1034_evaluate_entail_wit_3_3_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z_lt_dec v h) as [Hvh | Hvh].
-  - match goal with
-    | Hprefix : forall v, _ -> GroupSeparated xs ys tags len g v |- _ =>
-        apply Hprefix; lia
-    end.
-  - assert (Hv : v = h) by lia. subst v.
-    unfold GroupSeparated.
-    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
-    repeat split; try assumption.
-    unfold ClosedSeparated. simpl. lia.
-Qed.
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_3 : p1034_evaluate_entail_wit_3_3.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_p1034_evaluate_entail_wit_3_3_split_goal_1.
-Qed.
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_4_split_goal_1 : p1034_evaluate_entail_wit_3_4_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z_lt_dec v h) as [Hvh | Hvh].
-  - match goal with
-    | Hprefix : forall v, _ -> GroupSeparated xs ys tags len g v |- _ =>
-        apply Hprefix; lia
-    end.
-  - assert (Hv : v = h) by lia. subst v.
-    unfold GroupSeparated.
-    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
-    repeat split; try assumption.
-    unfold ClosedSeparated. simpl. lia.
-Qed.
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_4 : p1034_evaluate_entail_wit_3_4.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_p1034_evaluate_entail_wit_3_4_split_goal_1.
-Qed.
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_5_split_goal_1 : p1034_evaluate_entail_wit_3_5_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  destruct (Z_lt_dec v h) as [Hvh | Hvh].
-  - match goal with
-    | Hprefix : forall v, _ -> GroupSeparated xs ys tags len g v |- _ =>
-        apply Hprefix; lia
-    end.
-  - assert (Hv : v = h) by lia. subst v.
-    unfold GroupSeparated.
-    exists lx, rx, ly, ty, retval, retval_2, retval_3, retval_4.
-    repeat split; try assumption.
-    unfold ClosedSeparated. simpl. lia.
-Qed.
-
-Lemma proof_of_p1034_evaluate_entail_wit_3_5 : p1034_evaluate_entail_wit_3_5.
-Proof.
-  aggressive_pre_process.
-  Goal_apply proof_of_p1034_evaluate_entail_wit_3_5_split_goal_1.
-Qed.

@@ -1,7 +1,7 @@
 #include "vec_qcp_def.h"
 /*@ Import Coq Require Import SimpleC.EE.Applications_human.minisat.solver_qcp_lib */
 
-/*@ Extern Coq
+/*@ Extern
       (literal :: *)
       (clause :: *)
       (clause_obj :: *)
@@ -15,7 +15,7 @@
       (dbmap :: *)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (map : {A} {B} -> (A -> B) -> list A -> list B)
       (incl : {A} -> list A -> list A -> Prop)
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
@@ -33,7 +33,7 @@
       (MiniSatClause::rep : Z -> bool -> list Z -> Assertion)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (solver_clauses_rep : Z -> list Z -> Assertion)
       (DoubleArray::seg : Z -> Z -> Z -> list fp64 -> Assertion)
       (DoubleArray::missing_i : Z -> Z -> Z -> Z -> list fp64 -> Assertion)
@@ -55,7 +55,7 @@
       (cnf_wf : Z -> cnf -> Prop)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (solver_int_tail : Z -> Z -> Z -> Assertion)
       (solver_ptr_tail : Z -> Z -> Z -> Assertion)
       (solver_char_tail : Z -> Z -> Z -> Assertion)
@@ -63,7 +63,7 @@
       (solver_wlists_tail : Z -> Z -> Z -> Assertion)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (model_saved : Z -> cnf -> list literal -> msolver -> Prop)
       (solver_normal_root : Z -> cnf -> msolver -> Prop)
       (solver_sat_cancel_ready : Z -> cnf -> list literal -> msolver -> Prop)
@@ -132,7 +132,7 @@
       (analyze_backjump_cert : Z -> msolver -> list Z -> Z -> Prop)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (clause_allocator_fresh : msolver -> Z -> Prop)
       (record_allocated : Z -> cnf -> list literal -> list literal -> msolver -> list Z -> Z -> msolver -> Prop)
       (record_enqueue_success : Z -> cnf -> list literal -> list literal -> msolver -> msolver -> list Z -> Z -> msolver -> Prop)
@@ -154,11 +154,11 @@
       (AnalyzeSelected : analyze_resolution_phase)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (propagation_real_migrated_physical_alias : Z -> Z -> Z -> Z -> Z -> list (list Z) -> list Z -> Prop)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (ms_size : msolver -> Z)
       (ms_cap : msolver -> Z)
       (ms_qtail : msolver -> Z)
@@ -212,7 +212,7 @@
       (level_of : cdcl_view -> Z -> option Z)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (solver_shape : msolver -> Prop)
       (msolver_inv : Z -> cnf -> list literal -> list literal -> msolver -> Prop)
       (msolver_inv_weak : Z -> cnf -> list literal -> list literal -> msolver -> Prop)
@@ -284,7 +284,7 @@
       (clause_remove_open_at : Z -> Z -> Z -> Z -> Z -> list (list Z) -> list Z -> list Z -> Assertion)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (db_lookup : dbmap -> Z -> clause_obj -> Prop)
       (clause_db_rep : dbmap -> Assertion)
       (clause_db_pair_remainder : dbmap -> dbmap -> Z -> bool -> list Z -> Assertion)
@@ -342,7 +342,7 @@
       (sortrnd_split : dbmap -> list Z -> list Z -> list Z -> list Z -> Z -> Z -> Prop)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (order_heap_wf : Z -> list Z -> list Z -> Prop)
       (order_update_pre : Z -> Z -> list Z -> list Z -> Prop)
       (order_update_loop_inv : Z -> Z -> list Z -> Z -> Z -> list Z -> list Z -> Prop)
@@ -355,7 +355,7 @@
       (order_select_post : Z -> Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Z -> Prop)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (msolver_propagation_scan_begin : msolver -> Z -> Z -> msolver)
       (propagation_scan_keep_step : list Z -> list Z -> list Z -> list Z -> list Z -> Z -> Z -> Z -> list Z -> list Z -> list Z -> list Z -> Prop)
       (propagation_scan_conflict_step : list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Prop)
@@ -379,7 +379,7 @@
       (solver_propagation_scan_arrays_noqh_at : Z -> msolver -> Z -> Z -> Z -> Z -> Z -> Z -> Assertion)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (clause_new_frame_at_gen : Z -> msolver -> Z -> Z -> Assertion)
       (clause_new_transaction_rest_at_gen : Z -> Z -> Z -> Z -> msolver -> Z -> Z -> Assertion)
 
@@ -402,13 +402,13 @@
       (all_ge : Z -> list Z -> Prop)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (minisat_propagation_reuse_loop : Z -> msolver -> msolver -> Z -> Prop)
       (minisat_propagation_reuse_scan : msolver -> msolver -> Z -> Z -> list Z -> Prop)
       (minisat_propagation_reuse_live : msolver -> msolver -> Prop)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (solver_record_rep_at : Z -> msolver -> Z -> Z -> list Z -> Assertion)
       (solver_record_enqueue_frame_at : Z -> msolver -> Z -> list Z -> Assertion)
       (record_finish_with_capacity : Z -> cnf -> list literal -> list literal -> msolver -> msolver -> list Z -> Z -> fp32 -> msolver -> Prop)

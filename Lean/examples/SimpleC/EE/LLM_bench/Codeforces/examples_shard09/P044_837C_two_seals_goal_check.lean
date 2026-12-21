@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_g
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_goal.VC_Correct (programVariables := programVariables) where
   proof_of_fits_safety_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_fits_safety_wit_1
   proof_of_fits_safety_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_fits_safety_wit_2
   proof_of_fits_safety_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_fits_safety_wit_3
@@ -74,9 +76,9 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_
   proof_of_solver_safety_wit_62 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_solver_safety_wit_62
   proof_of_solver_safety_wit_63 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_solver_safety_wit_63
   proof_of_solver_safety_wit_64 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_solver_safety_wit_64
-  proof_of_solver_entail_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_manual.proof_of_solver_entail_wit_2
-  proof_of_solver_entail_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_manual.proof_of_solver_entail_wit_3
-  proof_of_solver_entail_wit_4 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_manual.proof_of_solver_entail_wit_4
+  proof_of_solver_entail_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_solver_entail_wit_2
+  proof_of_solver_entail_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_solver_entail_wit_3
+  proof_of_solver_entail_wit_4 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_solver_entail_wit_4
   proof_of_solver_entail_wit_5_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_solver_entail_wit_5_1
   proof_of_solver_entail_wit_5_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_solver_entail_wit_5_2
   proof_of_solver_entail_wit_5_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P044_837C_two_seals_proof_auto.proof_of_solver_entail_wit_5_3

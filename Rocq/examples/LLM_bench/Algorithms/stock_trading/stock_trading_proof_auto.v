@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.stock_trading Require Import stock_trading_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.stock_trading Require Import stock_trading_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.stock_trading Require Import stock_trading_c_program_spec.
+Import stock_trading_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.stock_trading.stock_trading_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_stock_init_storage_safety_wit_1 : stock_init_storage_safety_wit_1.
 Proof. Admitted.

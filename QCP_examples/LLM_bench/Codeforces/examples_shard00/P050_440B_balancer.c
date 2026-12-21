@@ -5,13 +5,13 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P050_440B_balancer.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> Prop)
       (Spec : list Z -> Z -> Prop)
       (Int64Array::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_lib */
-/*@ Extern Coq
+/*@ Extern
       (ListLib::sum : list Z -> Z)
       (PrefixImbalance : list Z -> Z -> Z)
       (PrefixTransportCost : list Z -> Z -> Z)

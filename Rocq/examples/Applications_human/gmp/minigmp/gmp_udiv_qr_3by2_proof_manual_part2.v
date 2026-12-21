@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance gmp_udiv_qr_3by2_c_program.ProgramCEnv.
 Lemma proof_of_gmp_udiv_qr_3by2_entail_wit_5_5 : gmp_udiv_qr_3by2_entail_wit_5_5.
 Proof.
   LLM_pre_process ltac:(int_auto); intros.

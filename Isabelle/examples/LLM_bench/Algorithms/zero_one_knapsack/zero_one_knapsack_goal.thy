@@ -4,13 +4,15 @@ begin
 
 named_theorems zero_one_knapsack_goal_vc_proofs "Primary VC proofs"
 
-locale zero_one_knapsack_goal_Operations = QCP32BE_Operations 
+locale zero_one_knapsack_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all")]\<close>
 
@@ -27,12 +29,12 @@ abbreviation zeroOneKnapsack_safety_wit_1 :: "bool" where
       (Forall ((>=) (capacity + 1) :: (int => bool)) weights_l) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) values_l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) values_l) \<longrightarrow>
-      ((  (&(''width'') # INT |->_)
-  ** (IntArray.undef_full &(''dp'') (90601::int))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
+      ((  ((cenv_variable_address qcp_selected_env ''width'') # INT |->_)
+  ** (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (90601::int))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)) |-- (  \<lceil>((capacity + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (capacity + 1))\<rceil>\<^sub>p))))"
@@ -50,12 +52,12 @@ abbreviation zeroOneKnapsack_safety_wit_2 :: "bool" where
       (Forall ((>=) (capacity + 1) :: (int => bool)) weights_l) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) values_l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) values_l) \<longrightarrow>
-      ((  (&(''width'') # INT |->_)
-  ** (IntArray.undef_full &(''dp'') (90601::int))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
+      ((  ((cenv_variable_address qcp_selected_env ''width'') # INT |->_)
+  ** (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (90601::int))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -73,13 +75,13 @@ abbreviation zeroOneKnapsack_safety_wit_3 :: "bool" where
       (Forall ((>=) (capacity + 1) :: (int => bool)) weights_l) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) values_l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) values_l) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''width'') # INT |-> (capacity + 1))
-  ** (IntArray.undef_full &(''dp'') (90601::int))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> (capacity + 1))
+  ** (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (90601::int))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -101,18 +103,18 @@ abbreviation zeroOneKnapsack_safety_wit_4 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowsDone weights_l values_l capacity dp_l i) \<longrightarrow>
-      ((  (&(''j'') # INT |->_)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''j'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) (i * width) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (i * width) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (i * width) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (i * width) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_5 :: "bool" where
@@ -134,19 +136,19 @@ abbreviation zeroOneKnapsack_safety_wit_5 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''idx'') # INT |->_)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''idx'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((i * width) + j) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((i * width) + j) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((i * width) + j))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_6 :: "bool" where
@@ -168,19 +170,19 @@ abbreviation zeroOneKnapsack_safety_wit_6 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''idx'') # INT |->_)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''idx'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i * width) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i * width) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i * width))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_7 :: "bool" where
@@ -214,19 +216,19 @@ abbreviation zeroOneKnapsack_safety_wit_7 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_8 :: "bool" where
@@ -261,19 +263,19 @@ abbreviation zeroOneKnapsack_safety_wit_8 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_9 :: "bool" where
@@ -308,19 +310,19 @@ abbreviation zeroOneKnapsack_safety_wit_9 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_10 :: "bool" where
@@ -356,19 +358,19 @@ abbreviation zeroOneKnapsack_safety_wit_10 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_11 :: "bool" where
@@ -404,20 +406,20 @@ abbreviation zeroOneKnapsack_safety_wit_11 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''item'') # INT |->_)
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''item'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i - 1))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_12 :: "bool" where
@@ -453,20 +455,20 @@ abbreviation zeroOneKnapsack_safety_wit_12 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''item'') # INT |->_)
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''item'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_13 :: "bool" where
@@ -512,23 +514,23 @@ abbreviation zeroOneKnapsack_safety_wit_13 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''without'') # INT |->_)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''without'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((((i - 1) * width) + j) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((((i - 1) * width) + j) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((i - 1) * width) + j))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_14 :: "bool" where
@@ -574,23 +576,23 @@ abbreviation zeroOneKnapsack_safety_wit_14 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''without'') # INT |->_)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''without'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((i - 1) * width) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((i - 1) * width) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((i - 1) * width))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_15 :: "bool" where
@@ -636,23 +638,23 @@ abbreviation zeroOneKnapsack_safety_wit_15 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''without'') # INT |->_)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''without'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i - 1))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_16 :: "bool" where
@@ -698,23 +700,23 @@ abbreviation zeroOneKnapsack_safety_wit_16 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''without'') # INT |->_)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''without'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_17 :: "bool" where
@@ -765,24 +767,24 @@ abbreviation zeroOneKnapsack_safety_wit_17 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''prev'') # INT |->_)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+      ((  ((cenv_variable_address qcp_selected_env ''prev'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_18 :: "bool" where
@@ -833,24 +835,24 @@ abbreviation zeroOneKnapsack_safety_wit_18 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''prev'') # INT |->_)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+      ((  ((cenv_variable_address qcp_selected_env ''prev'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j - (Znth (i - 1) weights_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j - (Znth (i - 1) weights_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j - (Znth (i - 1) weights_l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_19 :: "bool" where
@@ -901,24 +903,24 @@ abbreviation zeroOneKnapsack_safety_wit_19 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''prev'') # INT |->_)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+      ((  ((cenv_variable_address qcp_selected_env ''prev'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((i - 1) * width) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((i - 1) * width) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((i - 1) * width))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_20 :: "bool" where
@@ -969,24 +971,24 @@ abbreviation zeroOneKnapsack_safety_wit_20 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''prev'') # INT |->_)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+      ((  ((cenv_variable_address qcp_selected_env ''prev'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i - 1))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_21 :: "bool" where
@@ -1037,24 +1039,24 @@ abbreviation zeroOneKnapsack_safety_wit_21 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''prev'') # INT |->_)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+      ((  ((cenv_variable_address qcp_selected_env ''prev'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_22 :: "bool" where
@@ -1106,25 +1108,25 @@ abbreviation zeroOneKnapsack_safety_wit_22 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''with_val'') # INT |->_)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''prev'') # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+      ((  ((cenv_variable_address qcp_selected_env ''with_val'') # INT |->_)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (weights::int) (values::int) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
@@ -1173,25 +1175,25 @@ abbreviation zeroOneKnapsack_safety_wit_22 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''with_val'') # INT |->_)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''prev'') # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+      ((  ((cenv_variable_address qcp_selected_env ''with_val'') # INT |->_)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)))\<rceil>\<^sub>p)))))"
 
 abbreviation zeroOneKnapsack_safety_wit_22_split_goal_1 :: "bool" where
@@ -1242,25 +1244,25 @@ abbreviation zeroOneKnapsack_safety_wit_22_split_goal_1 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''with_val'') # INT |->_)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''prev'') # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+      ((  ((cenv_variable_address qcp_selected_env ''with_val'') # INT |->_)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_22_split_goal_2 :: "bool" where
   "zeroOneKnapsack_safety_wit_22_split_goal_2 \<equiv>
@@ -1310,25 +1312,25 @@ abbreviation zeroOneKnapsack_safety_wit_22_split_goal_2 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''with_val'') # INT |->_)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''prev'') # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+      ((  ((cenv_variable_address qcp_selected_env ''with_val'') # INT |->_)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((INT_MIN) <= ((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((INT_MIN) <= ((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_23 :: "bool" where
   "zeroOneKnapsack_safety_wit_23 \<equiv>
@@ -1362,18 +1364,18 @@ abbreviation zeroOneKnapsack_safety_wit_23 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_24 :: "bool" where
@@ -1408,18 +1410,18 @@ abbreviation zeroOneKnapsack_safety_wit_24 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_25 :: "bool" where
@@ -1455,18 +1457,18 @@ abbreviation zeroOneKnapsack_safety_wit_25 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_26 :: "bool" where
@@ -1502,18 +1504,18 @@ abbreviation zeroOneKnapsack_safety_wit_26 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_27 :: "bool" where
@@ -1565,18 +1567,18 @@ abbreviation zeroOneKnapsack_safety_wit_27 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_28 :: "bool" where
@@ -1628,18 +1630,18 @@ abbreviation zeroOneKnapsack_safety_wit_28 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_29 :: "bool" where
@@ -1691,18 +1693,18 @@ abbreviation zeroOneKnapsack_safety_wit_29 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_30 :: "bool" where
@@ -1754,18 +1756,18 @@ abbreviation zeroOneKnapsack_safety_wit_30 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_31 :: "bool" where
@@ -1812,18 +1814,18 @@ abbreviation zeroOneKnapsack_safety_wit_31 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_32 :: "bool" where
@@ -1870,18 +1872,18 @@ abbreviation zeroOneKnapsack_safety_wit_32 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_33 :: "bool" where
@@ -1903,17 +1905,17 @@ abbreviation zeroOneKnapsack_safety_wit_33 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_34 :: "bool" where
@@ -1935,17 +1937,17 @@ abbreviation zeroOneKnapsack_safety_wit_34 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_35 :: "bool" where
@@ -1959,16 +1961,16 @@ abbreviation zeroOneKnapsack_safety_wit_35 :: "bool" where
       (KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l 0)) \<longrightarrow>
       (0 <= ((n * width) + capacity)) \<longrightarrow>
       (((n * width) + capacity) < ((n + 1) * (capacity + 1))) \<longrightarrow>
-      ((  (&(''result'') # INT |->_)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
+      ((  ((cenv_variable_address qcp_selected_env ''result'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.full &(''dp'') ((n + 1) * (capacity + 1)) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((n * width) + capacity) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((n * width) + capacity) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((n * width) + capacity))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_safety_wit_36 :: "bool" where
@@ -1982,16 +1984,16 @@ abbreviation zeroOneKnapsack_safety_wit_36 :: "bool" where
       (KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l 0)) \<longrightarrow>
       (0 <= ((n * width) + capacity)) \<longrightarrow>
       (((n * width) + capacity) < ((n + 1) * (capacity + 1))) \<longrightarrow>
-      ((  (&(''result'') # INT |->_)
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
+      ((  ((cenv_variable_address qcp_selected_env ''result'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.full &(''dp'') ((n + 1) * (capacity + 1)) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((n * width) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((n * width) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (n * width))\<rceil>\<^sub>p))))"
 
 abbreviation zeroOneKnapsack_entail_wit_1 :: "bool" where
@@ -2008,7 +2010,7 @@ abbreviation zeroOneKnapsack_entail_wit_1 :: "bool" where
       (Forall ((>=) (capacity + 1) :: (int => bool)) weights_l) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) values_l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) values_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''dp'') (90601::int))
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (90601::int))
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)) |-- (  EX dp_l::(int list).
   \<lceil>((capacity + 1) = (capacity + 1))\<rceil>\<^sub>p &&
@@ -2026,9 +2028,9 @@ abbreviation zeroOneKnapsack_entail_wit_1 :: "bool" where
   \<lceil>(KnapsackRowsDone weights_l values_l capacity dp_l (0::int))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) (0 * (capacity + 1)) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (0 * (capacity + 1)) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (0 * (capacity + 1)) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (0 * (capacity + 1)) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int).
       ((0 <= n) \<longrightarrow>
@@ -2041,7 +2043,7 @@ abbreviation zeroOneKnapsack_entail_wit_1 :: "bool" where
       (Forall ((>=) (capacity + 1) :: (int => bool)) weights_l) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) values_l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) values_l) \<longrightarrow>
-      ((  (IntArray.undef_full &(''dp'') (90601::int))) |-- (  EX dp_l::(int list).
+      ((  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (90601::int))) |-- (  EX dp_l::(int list).
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
   \<lceil>(0 <= capacity)\<rceil>\<^sub>p &&
@@ -2054,9 +2056,9 @@ abbreviation zeroOneKnapsack_entail_wit_1 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowsDone weights_l values_l capacity dp_l (0::int))\<rceil>\<^sub>p
-  &&  (IntArray.seg &(''dp'') (0::int) (0 * (capacity + 1)) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (0 * (capacity + 1)) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int)))))))"
+  &&  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (0 * (capacity + 1)) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (0 * (capacity + 1)) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int)))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_2 :: "bool" where
   "zeroOneKnapsack_entail_wit_2 \<equiv>
@@ -2078,9 +2080,9 @@ abbreviation zeroOneKnapsack_entail_wit_2 :: "bool" where
       (KnapsackRowsDone weights_l values_l capacity dp_l i) \<longrightarrow>
       ((  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) (i * width) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (i * width) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (i * width) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (i * width) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -2098,9 +2100,9 @@ abbreviation zeroOneKnapsack_entail_wit_2 :: "bool" where
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (0::int))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + 0) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + 0) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + 0) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + 0) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int).
       ((i <= n) \<longrightarrow>
@@ -2117,7 +2119,7 @@ abbreviation zeroOneKnapsack_entail_wit_2 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowsDone weights_l values_l capacity dp_l i) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (i * width) dp_l)) |-- (  EX dp_l_2::(int list).
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (i * width) dp_l)) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -2133,7 +2135,7 @@ abbreviation zeroOneKnapsack_entail_wit_2 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (0::int))\<rceil>\<^sub>p
-  &&  (IntArray.seg &(''dp'') (0::int) ((i * width) + 0) dp_l_2))))))"
+  &&  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + 0) dp_l_2))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_3 :: "bool" where
   "zeroOneKnapsack_entail_wit_3 \<equiv>
@@ -2155,19 +2157,19 @@ abbreviation zeroOneKnapsack_entail_wit_3 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= ((i * width) + j))\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>(((i * width) + j) < ((n + 1) * (capacity + 1)))\<rceil>\<^sub>p &&
   \<lceil>(j <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(i <= INT_MAX)\<rceil>\<^sub>p &&
@@ -2195,19 +2197,19 @@ abbreviation zeroOneKnapsack_entail_wit_3 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+  &&  ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
       ((j <= INT_MAX) \<longrightarrow>
@@ -2309,21 +2311,21 @@ abbreviation zeroOneKnapsack_entail_wit_4 :: "bool" where
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
       ((  (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= (((i - 1) * width) + j))\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= (((i - 1) * width) + j))\<rceil>\<^sub>p &&
   \<lceil>((((i - 1) * width) + j) < ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>(((i * width) + j) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
@@ -2363,22 +2365,22 @@ abbreviation zeroOneKnapsack_entail_wit_4 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+  &&  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
       ((((i * width) + j) <= INT_MAX) \<longrightarrow>
@@ -2510,23 +2512,23 @@ abbreviation zeroOneKnapsack_entail_wit_5 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
-  ** (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))))\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))))\<rceil>\<^sub>p &&
   \<lceil>((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) < ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>((Znth ((((i - 1) * width) + j) - 0) dp_l 0) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((Znth ((((i - 1) * width) + j) - 0) dp_l 0) >= INT_MIN)\<rceil>\<^sub>p &&
@@ -2571,23 +2573,23 @@ abbreviation zeroOneKnapsack_entail_wit_5 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  (&(''i'') # INT |-> i)
-  ** (&(''width'') # INT |-> width)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''w'') # INT |-> (Znth (i - 1) weights_l 0))
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (&(''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+  &&  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''w'') # INT |-> (Znth (i - 1) weights_l 0))
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''without'') # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
   ** (IntArray.full values n values_l)
-  ** (&(''v'') # INT |-> (Znth (i - 1) values_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''v'') # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.full weights n weights_l)
-  ** (&(''item'') # INT |-> (i - 1))
-  ** (&(''idx'') # INT |-> ((i * width) + j))
-  ** (&(''weights'') # PTR |-> weights)
-  ** (&(''values'') # PTR |-> values)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''capacity'') # INT |-> capacity)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** ((cenv_variable_address qcp_selected_env ''item'') # INT |-> (i - 1))
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> ((i * width) + j))
+  ** ((cenv_variable_address qcp_selected_env ''weights'') # PTR |-> weights)
+  ** ((cenv_variable_address qcp_selected_env ''values'') # PTR |-> values)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''capacity'') # INT |-> capacity)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
       (((Znth ((((i - 1) * width) + j) - 0) dp_l 0) <= INT_MAX) \<longrightarrow>
@@ -2717,11 +2719,11 @@ abbreviation zeroOneKnapsack_entail_wit_6_1 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -2739,9 +2741,9 @@ abbreviation zeroOneKnapsack_entail_wit_6_1 :: "bool" where
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
       ((i = 0) \<longrightarrow>
@@ -2773,7 +2775,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_1 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -2789,7 +2791,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_1 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
-  &&  (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
+  &&  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_6_2 :: "bool" where
   "zeroOneKnapsack_entail_wit_6_2 \<equiv>
@@ -2825,11 +2827,11 @@ abbreviation zeroOneKnapsack_entail_wit_6_2 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -2847,9 +2849,9 @@ abbreviation zeroOneKnapsack_entail_wit_6_2 :: "bool" where
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
       ((j = 0) \<longrightarrow>
@@ -2882,7 +2884,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_2 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((0::int) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -2898,7 +2900,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_2 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
-  &&  (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
+  &&  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_6_3 :: "bool" where
   "zeroOneKnapsack_entail_wit_6_3 \<equiv>
@@ -2950,11 +2952,11 @@ abbreviation zeroOneKnapsack_entail_wit_6_3 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -2972,9 +2974,9 @@ abbreviation zeroOneKnapsack_entail_wit_6_3 :: "bool" where
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
       ((((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) > (Znth ((((i - 1) * width) + j) - 0) dp_l 0)) \<longrightarrow>
@@ -3023,7 +3025,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_3 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ (((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -3039,7 +3041,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_3 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
-  &&  (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
+  &&  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_6_4 :: "bool" where
   "zeroOneKnapsack_entail_wit_6_4 \<equiv>
@@ -3091,11 +3093,11 @@ abbreviation zeroOneKnapsack_entail_wit_6_4 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -3113,9 +3115,9 @@ abbreviation zeroOneKnapsack_entail_wit_6_4 :: "bool" where
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
       ((((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) <= (Znth ((((i - 1) * width) + j) - 0) dp_l 0)) \<longrightarrow>
@@ -3164,7 +3166,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_4 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -3180,7 +3182,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_4 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
-  &&  (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
+  &&  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_6_5 :: "bool" where
   "zeroOneKnapsack_entail_wit_6_5 \<equiv>
@@ -3227,11 +3229,11 @@ abbreviation zeroOneKnapsack_entail_wit_6_5 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -3249,9 +3251,9 @@ abbreviation zeroOneKnapsack_entail_wit_6_5 :: "bool" where
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + (j + 1)) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
       (((Znth (i - 1) weights_l 0) > j) \<longrightarrow>
@@ -3295,7 +3297,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_5 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (((i * width) + j) + 1) (dp_l @ ((Znth ((((i - 1) * width) + j) - 0) dp_l 0) # ([] :: int list))))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -3311,7 +3313,7 @@ abbreviation zeroOneKnapsack_entail_wit_6_5 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l_2 i (j + 1))\<rceil>\<^sub>p
-  &&  (IntArray.seg &(''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
+  &&  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + (j + 1)) dp_l_2))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_7 :: "bool" where
   "zeroOneKnapsack_entail_wit_7 \<equiv>
@@ -3335,9 +3337,9 @@ abbreviation zeroOneKnapsack_entail_wit_7 :: "bool" where
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
       ((  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -3353,9 +3355,9 @@ abbreviation zeroOneKnapsack_entail_wit_7 :: "bool" where
   \<lceil>(KnapsackRowsDone weights_l values_l capacity dp_l_2 (i + 1))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i + 1) * width) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') ((i + 1) * width) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i + 1) * width) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i + 1) * width) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int) (j::int).
       ((j > capacity) \<longrightarrow>
@@ -3374,8 +3376,8 @@ abbreviation zeroOneKnapsack_entail_wit_7 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))) |-- (  EX dp_l_2::(int list).
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -3389,8 +3391,8 @@ abbreviation zeroOneKnapsack_entail_wit_7 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l_2)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowsDone weights_l values_l capacity dp_l_2 (i + 1))\<rceil>\<^sub>p
-  &&  (IntArray.seg &(''dp'') (0::int) ((i + 1) * width) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') ((i + 1) * width) ((n + 1) * (capacity + 1))))))))"
+  &&  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i + 1) * width) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i + 1) * width) ((n + 1) * (capacity + 1))))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_8 :: "bool" where
   "zeroOneKnapsack_entail_wit_8 \<equiv>
@@ -3412,9 +3414,9 @@ abbreviation zeroOneKnapsack_entail_wit_8 :: "bool" where
       (KnapsackRowsDone weights_l values_l capacity dp_l i) \<longrightarrow>
       ((  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) (i * width) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (i * width) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (i * width) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (i * width) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -3425,8 +3427,8 @@ abbreviation zeroOneKnapsack_entail_wit_8 :: "bool" where
   \<lceil>(((n * width) + capacity) < ((n + 1) * (capacity + 1)))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.full &(''dp'') ((n + 1) * (capacity + 1)) dp_l_2)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) dp_l_2)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int) (i::int).
       ((i > n) \<longrightarrow>
@@ -3443,8 +3445,8 @@ abbreviation zeroOneKnapsack_entail_wit_8 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowsDone weights_l values_l capacity dp_l i) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) (i * width) dp_l)
-  ** (IntArray.undef_seg &(''dp'') (i * width) ((n + 1) * (capacity + 1)))) |-- (  EX dp_l_2::(int list).
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) (i * width) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (i * width) ((n + 1) * (capacity + 1)))) |-- (  EX dp_l_2::(int list).
   \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
@@ -3453,7 +3455,7 @@ abbreviation zeroOneKnapsack_entail_wit_8 :: "bool" where
   \<lceil>(KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l_2 0))\<rceil>\<^sub>p &&
   \<lceil>(0 <= ((n * width) + capacity))\<rceil>\<^sub>p &&
   \<lceil>(((n * width) + capacity) < ((n + 1) * (capacity + 1)))\<rceil>\<^sub>p
-  &&  (IntArray.full &(''dp'') ((n + 1) * (capacity + 1)) dp_l_2))))))"
+  &&  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) dp_l_2))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_9 :: "bool" where
   "zeroOneKnapsack_entail_wit_9 \<equiv>
@@ -3467,15 +3469,15 @@ abbreviation zeroOneKnapsack_entail_wit_9 :: "bool" where
       (KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l 0)) \<longrightarrow>
       (0 <= ((n * width) + capacity)) \<longrightarrow>
       (((n * width) + capacity) < ((n + 1) * (capacity + 1))) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') ((n + 1) * (capacity + 1)) dp_l)
-  ** (&(''width'') # INT |-> width)
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) dp_l)
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |-> width)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l 0))\<rceil>\<^sub>p
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l 0))\<rceil>\<^sub>p
   &&  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.undef_full &(''dp'') (90601::int))
-  ** (&(''width'') # INT |->_)))))) \<or>
+  ** (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (90601::int))
+  ** ((cenv_variable_address qcp_selected_env ''width'') # INT |->_)))))) \<or>
 (
 (\<forall> (weights_l::(int list)) (values_l::(int list)) (n::int) (capacity::int) (dp_l::(int list)) (width::int).
       ((width = (capacity + 1)) \<longrightarrow>
@@ -3486,8 +3488,8 @@ abbreviation zeroOneKnapsack_entail_wit_9 :: "bool" where
       (KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l 0)) \<longrightarrow>
       (0 <= ((n * width) + capacity)) \<longrightarrow>
       (((n * width) + capacity) < ((n + 1) * (capacity + 1))) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') ((n + 1) * (capacity + 1)) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  (IntArray.undef_full &(''dp'') (90601::int)))))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (90601::int)))))))"
 
 abbreviation zeroOneKnapsack_entail_wit_9_split_goal_spatial :: "bool" where
   "zeroOneKnapsack_entail_wit_9_split_goal_spatial \<equiv>
@@ -3500,8 +3502,8 @@ abbreviation zeroOneKnapsack_entail_wit_9_split_goal_spatial :: "bool" where
       (KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l 0)) \<longrightarrow>
       (0 <= ((n * width) + capacity)) \<longrightarrow>
       (((n * width) + capacity) < ((n + 1) * (capacity + 1))) \<longrightarrow>
-      ((  (IntArray.full &(''dp'') ((n + 1) * (capacity + 1)) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  (IntArray.undef_full &(''dp'') (90601::int))))))"
+      ((  (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  (IntArray.undef_full (cenv_variable_address qcp_selected_env ''dp'') (90601::int))))))"
 
 abbreviation zeroOneKnapsack_return_wit_1 :: "bool" where
   "zeroOneKnapsack_return_wit_1 \<equiv>
@@ -3546,9 +3548,9 @@ abbreviation zeroOneKnapsack_partial_solve_wit_1 :: "bool" where
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
       ((  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(i = 0)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(i = 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>(((i * width) + j) < ((n + 1) * (capacity + 1)))\<rceil>\<^sub>p &&
   \<lceil>(j <= INT_MAX)\<rceil>\<^sub>p &&
@@ -3577,12 +3579,12 @@ abbreviation zeroOneKnapsack_partial_solve_wit_1 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (((i * width) + j) * sizeof(INT))) # INT |->_)
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (((i * width) + j) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 abbreviation zeroOneKnapsack_partial_solve_wit_2 :: "bool" where
   "zeroOneKnapsack_partial_solve_wit_2 \<equiv>
@@ -3619,9 +3621,9 @@ abbreviation zeroOneKnapsack_partial_solve_wit_2 :: "bool" where
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
       ((  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(j = 0)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(j = 0)\<rceil>\<^sub>p &&
   \<lceil>(i ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>(((i * width) + j) < ((n + 1) * (capacity + 1)))\<rceil>\<^sub>p &&
@@ -3651,12 +3653,12 @@ abbreviation zeroOneKnapsack_partial_solve_wit_2 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (((i * width) + j) * sizeof(INT))) # INT |->_)
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (((i * width) + j) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 abbreviation zeroOneKnapsack_partial_solve_wit_3 :: "bool" where
   "zeroOneKnapsack_partial_solve_wit_3 \<equiv>
@@ -3693,9 +3695,9 @@ abbreviation zeroOneKnapsack_partial_solve_wit_3 :: "bool" where
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
       ((  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(j ~= 0)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(j ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(i ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>(((i * width) + j) < ((n + 1) * (capacity + 1)))\<rceil>\<^sub>p &&
@@ -3725,12 +3727,12 @@ abbreviation zeroOneKnapsack_partial_solve_wit_3 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  ((weights + ((i - 1) * sizeof(INT))) # INT |-> (Znth (i - 1) weights_l 0))
+  &&  ((weights + ((i - 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (i - 1) weights_l 0))
   ** (IntArray.missing_i weights (i - 1) (0::int) n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 abbreviation zeroOneKnapsack_partial_solve_wit_4 :: "bool" where
   "zeroOneKnapsack_partial_solve_wit_4 \<equiv>
@@ -3767,9 +3769,9 @@ abbreviation zeroOneKnapsack_partial_solve_wit_4 :: "bool" where
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
       ((  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(j ~= 0)\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(j ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(i ~= 0)\<rceil>\<^sub>p &&
   \<lceil>(0 <= ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>(((i * width) + j) < ((n + 1) * (capacity + 1)))\<rceil>\<^sub>p &&
@@ -3799,12 +3801,12 @@ abbreviation zeroOneKnapsack_partial_solve_wit_4 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  ((values + ((i - 1) * sizeof(INT))) # INT |-> (Znth (i - 1) values_l 0))
+  &&  ((values + ((i - 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (i - 1) values_l 0))
   ** (IntArray.missing_i values (i - 1) (0::int) n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 abbreviation zeroOneKnapsack_partial_solve_wit_5 :: "bool" where
   "zeroOneKnapsack_partial_solve_wit_5 \<equiv>
@@ -3851,9 +3853,9 @@ abbreviation zeroOneKnapsack_partial_solve_wit_5 :: "bool" where
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
       ((  (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= (((i - 1) * width) + j))\<rceil>\<^sub>p &&
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= (((i - 1) * width) + j))\<rceil>\<^sub>p &&
   \<lceil>((((i - 1) * width) + j) < ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>(((i * width) + j) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
@@ -3893,12 +3895,12 @@ abbreviation zeroOneKnapsack_partial_solve_wit_5 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + ((((i - 1) * width) + j) * sizeof(INT))) # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
-  ** (IntArray.missing_i &(''dp'') (((i - 1) * width) + j) (0::int) ((i * width) + j) dp_l)
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + ((((i - 1) * width) + j) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth ((((i - 1) * width) + j) - 0) dp_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''dp'') (((i - 1) * width) + j) (0::int) ((i * width) + j) dp_l)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 abbreviation zeroOneKnapsack_partial_solve_wit_6 :: "bool" where
   "zeroOneKnapsack_partial_solve_wit_6 \<equiv>
@@ -3948,11 +3950,11 @@ abbreviation zeroOneKnapsack_partial_solve_wit_6 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))))\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(0 <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))))\<rceil>\<^sub>p &&
   \<lceil>((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) < ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>((Znth ((((i - 1) * width) + j) - 0) dp_l 0) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((Znth ((((i - 1) * width) + j) - 0) dp_l 0) >= INT_MIN)\<rceil>\<^sub>p &&
@@ -3997,12 +3999,12 @@ abbreviation zeroOneKnapsack_partial_solve_wit_6 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) * sizeof(INT))) # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
-  ** (IntArray.missing_i &(''dp'') (((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) (0::int) ((i * width) + j) dp_l)
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''dp'') (((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) (0::int) ((i * width) + j) dp_l)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 abbreviation zeroOneKnapsack_partial_solve_wit_7 :: "bool" where
   "zeroOneKnapsack_partial_solve_wit_7 \<equiv>
@@ -4053,11 +4055,11 @@ abbreviation zeroOneKnapsack_partial_solve_wit_7 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) > (Znth ((((i - 1) * width) + j) - 0) dp_l 0))\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) > (Znth ((((i - 1) * width) + j) - 0) dp_l 0))\<rceil>\<^sub>p &&
   \<lceil>(0 <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))))\<rceil>\<^sub>p &&
   \<lceil>((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) < ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>((Znth ((((i - 1) * width) + j) - 0) dp_l 0) <= INT_MAX)\<rceil>\<^sub>p &&
@@ -4103,12 +4105,12 @@ abbreviation zeroOneKnapsack_partial_solve_wit_7 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (((i * width) + j) * sizeof(INT))) # INT |->_)
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (((i * width) + j) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 abbreviation zeroOneKnapsack_partial_solve_wit_8 :: "bool" where
   "zeroOneKnapsack_partial_solve_wit_8 \<equiv>
@@ -4159,11 +4161,11 @@ abbreviation zeroOneKnapsack_partial_solve_wit_8 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) <= (Znth ((((i - 1) * width) + j) - 0) dp_l 0))\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(((Znth ((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) - 0) dp_l 0) + (Znth (i - 1) values_l 0)) <= (Znth ((((i - 1) * width) + j) - 0) dp_l 0))\<rceil>\<^sub>p &&
   \<lceil>(0 <= (((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))))\<rceil>\<^sub>p &&
   \<lceil>((((i - 1) * width) + (j - (Znth (i - 1) weights_l 0))) < ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>((Znth ((((i - 1) * width) + j) - 0) dp_l 0) <= INT_MAX)\<rceil>\<^sub>p &&
@@ -4209,12 +4211,12 @@ abbreviation zeroOneKnapsack_partial_solve_wit_8 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (((i * width) + j) * sizeof(INT))) # INT |->_)
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (((i * width) + j) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 abbreviation zeroOneKnapsack_partial_solve_wit_9 :: "bool" where
   "zeroOneKnapsack_partial_solve_wit_9 \<equiv>
@@ -4260,11 +4262,11 @@ abbreviation zeroOneKnapsack_partial_solve_wit_9 :: "bool" where
       (Forall ((<=) (0::int) :: (int => bool)) dp_l) \<longrightarrow>
       (Forall ((>=) (4000000::int) :: (int => bool)) dp_l) \<longrightarrow>
       (KnapsackRowProgress weights_l values_l capacity dp_l i j) \<longrightarrow>
-      ((  (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
+      ((  (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((Znth (i - 1) weights_l 0) > j)\<rceil>\<^sub>p &&
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((i * width) + j) ((n + 1) * (capacity + 1)))
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>((Znth (i - 1) weights_l 0) > j)\<rceil>\<^sub>p &&
   \<lceil>(0 <= (((i - 1) * width) + j))\<rceil>\<^sub>p &&
   \<lceil>((((i - 1) * width) + j) < ((i * width) + j))\<rceil>\<^sub>p &&
   \<lceil>(((i * width) + j) <= INT_MAX)\<rceil>\<^sub>p &&
@@ -4305,12 +4307,12 @@ abbreviation zeroOneKnapsack_partial_solve_wit_9 :: "bool" where
   \<lceil>(Forall ((<=) (0::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (4000000::int) :: (int => bool)) dp_l)\<rceil>\<^sub>p &&
   \<lceil>(KnapsackRowProgress weights_l values_l capacity dp_l i j)\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (((i * width) + j) * sizeof(INT))) # INT |->_)
-  ** (IntArray.undef_seg &(''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
-  ** (IntArray.seg &(''dp'') (0::int) ((i * width) + j) dp_l)
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (((i * width) + j) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') (((i * width) + j) + 1) ((n + 1) * (capacity + 1)))
+  ** (IntArray.seg (cenv_variable_address qcp_selected_env ''dp'') (0::int) ((i * width) + j) dp_l)
   ** (IntArray.full values n values_l)
   ** (IntArray.full weights n weights_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 abbreviation zeroOneKnapsack_partial_solve_wit_10 :: "bool" where
   "zeroOneKnapsack_partial_solve_wit_10 \<equiv>
@@ -4325,8 +4327,8 @@ abbreviation zeroOneKnapsack_partial_solve_wit_10 :: "bool" where
       (((n * width) + capacity) < ((n + 1) * (capacity + 1))) \<longrightarrow>
       ((  (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.full &(''dp'') ((n + 1) * (capacity + 1)) dp_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
+  ** (IntArray.full (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) dp_l)
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))) |-- (  \<lceil>(width = (capacity + 1))\<rceil>\<^sub>p &&
   \<lceil>(0 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 300)\<rceil>\<^sub>p &&
   \<lceil>(0 <= capacity)\<rceil>\<^sub>p &&
@@ -4334,11 +4336,11 @@ abbreviation zeroOneKnapsack_partial_solve_wit_10 :: "bool" where
   \<lceil>(KnapsackMaxValue weights_l values_l n capacity (Znth ((n * width) + capacity) dp_l 0))\<rceil>\<^sub>p &&
   \<lceil>(0 <= ((n * width) + capacity))\<rceil>\<^sub>p &&
   \<lceil>(((n * width) + capacity) < ((n + 1) * (capacity + 1)))\<rceil>\<^sub>p
-  &&  ((&(''dp'') + (((n * width) + capacity) * sizeof(INT))) # INT |-> (Znth ((n * width) + capacity) dp_l 0))
-  ** (IntArray.missing_i &(''dp'') ((n * width) + capacity) (0::int) ((n + 1) * (capacity + 1)) dp_l)
+  &&  (((cenv_variable_address qcp_selected_env ''dp'') + (((n * width) + capacity) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth ((n * width) + capacity) dp_l 0))
+  ** (IntArray.missing_i (cenv_variable_address qcp_selected_env ''dp'') ((n * width) + capacity) (0::int) ((n + 1) * (capacity + 1)) dp_l)
   ** (IntArray.full weights n weights_l)
   ** (IntArray.full values n values_l)
-  ** (IntArray.undef_seg &(''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
+  ** (IntArray.undef_seg (cenv_variable_address qcp_selected_env ''dp'') ((n + 1) * (capacity + 1)) (90601::int))))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["IntArray.missing_i", "KnapsackMaxValue", "INT_MIN", "INT_MAX", "KnapsackRowProgress", "IntArray.undef_seg", "IntArray.seg", "KnapsackRowsDone", "IntArray.full", "IntArray.undef_full", "(>=)", "(<=)", "List.list_all", "Zlength"]\<close>
 

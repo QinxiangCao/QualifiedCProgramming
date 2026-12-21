@@ -5,6 +5,9 @@ set_option linter.style.nameCheck false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 2000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib MaxMinLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -152,16 +155,20 @@ theorem proof_of_solver_entail_wit_14_2 : solver_entail_wit_14_2 := by
 
 theorem proof_of_solver_entail_wit_14_3 : solver_entail_wit_14_3 := by
   unfold solver_entail_wit_14_3
-  intro comments comment_sources comment_targets comment_kinds n m comment_u comment_v comment_diff head nxt to_ wt color stack_ hs ns ts ws cs ks s total __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
-  have hcoloured : ∀ v, 1 ≤ v ∧ v < s + 1 → Znth v cs 0 ≠ -1 := by
+  intro comments comment_sources comment_targets comment_kinds n m comment_u comment_v comment_diff head nxt «to» wt color stack_ hs ns ts ws cs ks s total __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  Exists hs
+  Exists ns
+  Exists ts
+  Exists ws
+  Exists cs
+  Exists ks
+  split_pure_spatial
+  · cancel
+  · split_pures <;> dump_pre_spatial <;> first | assumption | exact True.intro | rfl | omega | skip
     intro v hv
     by_cases he : v = s
     · subst v
       omega
     · exact H22 v ⟨hv.1, by omega⟩
-  Exists hs ns ts ws cs ks
-  split_pure_spatial
-  · cancel
-  · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P053_1594D_the_number_of_imposters_proof_manual

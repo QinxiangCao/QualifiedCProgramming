@@ -3,7 +3,10 @@ From Stdlib Require Import Relation_Operators List Permutation String ZArith Lia
 Require Import AUXLib.ListLib.
 From compcert.lib Require Import Integers.
 From Flocq.IEEE754 Require Import Bits.
-From SimpleC.SL Require Import Mem SeparationLogic ArrayLib FloatLib.
+From SimpleC.SL Require Import Mem SeparationLogic FloatLib.
+From SimpleC.SL.PredModule Require Import ArrayLib.
+From SimpleC.EE.LLM_bench.Algorithms.convex_hull_float Require Import pointf_array_c_program.
+#[local] Existing Instance pointf_array_c_program.ProgramCEnv | 0.
 
 Import ListNotations.
 Import naive_C_Rules.
@@ -22,8 +25,9 @@ Definition pointf_get_y (p : PointF) : fp32 := pointf_y p.
 Definition default_pointf : PointF :=
   pointf_mk fp32_zero fp32_zero.
 
-Axiom sizeof_PointF :
+Lemma sizeof_PointF :
   sizeof_front_end_type (FET_alias "PointF") = 8.
+Proof. apply sizeof_alias_struct_tag_PointF_421. Qed.
 
 Inductive FlatPointFs : list fp32 -> list PointF -> Prop :=
 | FlatPointFs_nil : FlatPointFs nil nil
@@ -38,6 +42,36 @@ Definition store_pointf (p : addr) (pt : PointF) : Assertion :=
 Definition undef_pointf (p : addr) : Assertion :=
   (&((p) # "PointF" ->ₛ "x") # Float |->_) **
   (&((p) # "PointF" ->ₛ "y") # Float |->_).
+
+Lemma store_pointf_to_undef_pointf : forall p a,
+  store_pointf p a |-- undef_pointf p.
+Proof.
+  intros.
+  unfold store_pointf, undef_pointf.
+  sep_apply store_float_undef_store_float.
+  sep_apply store_float_undef_store_float.
+  cancel.
+Qed.
+
+Lemma undef_pointf_unfold : forall p,
+  undef_pointf p |--
+  (&((p) # "PointF" ->ₛ "x") # Float |->_) **
+  (&((p) # "PointF" ->ₛ "y") # Float |->_).
+Proof.
+  intros.
+  unfold undef_pointf.
+  cancel.
+Qed.
+
+Lemma undef_pointf_unfold_y_first : forall p,
+  undef_pointf p |--
+  (&((p) # "PointF" ->ₛ "y") # Float |->_) **
+  (&((p) # "PointF" ->ₛ "x") # Float |->_).
+Proof.
+  intros.
+  unfold undef_pointf.
+  cancel.
+Qed.
 
 (* Bit-level companions used by the float field projection strategies. *)
 Definition store_pointf_x_bits (p : addr) (bits : Z) : Assertion :=
@@ -55,45 +89,27 @@ Proof.
     23 8 (refl_equal _) (refl_equal _) (refl_equal _) v).
 Qed.
 
-Module StorePointFAsElement <: ELEMENT_STORE.
+Module StorePointFAsElement.
   Definition A := PointF.
   Definition sizeA : Z := sizeof_front_end_type (FET_alias "PointF").
-  Definition storeA (base : addr) (lo : Z) (a : PointF) : Assertion :=
-    store_pointf (base + lo * sizeA) a.
-  Definition undefstoreA (base : addr) (lo : Z) : Assertion :=
-    undef_pointf (base + lo * sizeA).
+  Definition cell (p : addr) (a : PointF) : Assertion :=
+    store_pointf p a.
+  Definition undef_cell (p : addr) : Assertion :=
+    undef_pointf p.
 
-  Lemma store_to_undefstore : forall base lo a,
-    storeA base lo a |-- undefstoreA base lo.
+  Lemma cell_to_undef : forall p a,
+    cell p a |-- undef_cell p.
   Proof.
-    intros. unfold storeA, undefstoreA, store_pointf, undef_pointf.
+    intros. unfold cell, undef_cell, store_pointf, undef_pointf.
     sep_apply store_float_undef_store_float.
     sep_apply store_float_undef_store_float.
     cancel.
   Qed.
 
-  Lemma storeA_shift : forall base n lo a,
-    storeA (base + n * sizeA) lo a --||-- storeA base (lo + n) a.
+  Lemma cell_to_align : forall p a,
+    cell p a |-- store_align_n sizeA.
   Proof.
-    intros. unfold storeA.
-    replace (base + n * sizeA + lo * sizeA)
-      with (base + (lo + n) * sizeA) by lia.
-    split; reflexivity.
-  Qed.
-
-  Lemma undefstoreA_shift : forall base n lo,
-    undefstoreA (base + n * sizeA) lo --||-- undefstoreA base (lo + n).
-  Proof.
-    intros. unfold undefstoreA.
-    replace (base + n * sizeA + lo * sizeA)
-      with (base + (lo + n) * sizeA) by lia.
-    split; reflexivity.
-  Qed.
-
-  Lemma store_to_align : forall base lo a,
-    storeA base lo a |-- store_align_n sizeA.
-  Proof.
-    intros. unfold storeA, store_pointf, sizeA.
+    intros. unfold cell, store_pointf, sizeA.
     rewrite sizeof_PointF.
     sep_apply store_float_align4.
     sep_apply store_float_align4.
@@ -104,10 +120,10 @@ Module StorePointFAsElement <: ELEMENT_STORE.
     reflexivity.
   Qed.
 
-  Lemma undefstore_to_align : forall base lo,
-    undefstoreA base lo |-- store_align_n sizeA.
+  Lemma undef_cell_to_align : forall p,
+    undef_cell p |-- store_align_n sizeA.
   Proof.
-    intros. unfold undefstoreA, undef_pointf, sizeA.
+    intros. unfold undef_cell, undef_pointf, sizeA.
     rewrite sizeof_PointF.
     sep_apply undef_store_float_align4.
     sep_apply undef_store_float_align4.
@@ -171,8 +187,6 @@ Lemma pointf_array_seg_snoc_store : forall base lo hi l a,
 Proof.
   intros.
   rewrite <- sizeof_PointF.
-  change (sizeof_front_end_type (FET_alias "PointF")) with StorePointFAsElement.sizeA.
-  fold (StorePointFAsElement.storeA base hi a).
   sep_apply PointFArray.seg_single.
   transitivity (PointFArray.seg base lo hi l **
                 PointFArray.seg base hi (hi + 1) (a :: nil)).
@@ -188,12 +202,9 @@ Lemma pointf_array_store_undef_tail_to_undef_seg : forall base lo hi a,
 Proof.
   intros.
   rewrite <- sizeof_PointF.
-  change (sizeof_front_end_type (FET_alias "PointF")) with StorePointFAsElement.sizeA.
-  fold (StorePointFAsElement.storeA base lo a).
-  sep_apply (StorePointFAsElement.store_to_undefstore base lo a).
-  unfold StorePointFAsElement.undefstoreA.
-  sep_apply PointFArray.undef_seg_single.
-  apply (PointFArray.undef_seg_merge_to_undef_seg base lo (lo + 1) hi); lia.
+  sep_apply store_pointf_to_undef_pointf.
+  rewrite <- (PointFArray.undef_seg_unfold base lo hi H).
+  cancel.
 Qed.
 
 Definition pointf_finite (p : PointF) : Prop :=

@@ -1,97 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_lib.
-Local Open Scope sac.
+From SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp Require Import concatenating_numbers_dp_c_program.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
-
-Module Specs.
-Module concatenating_numbers_dp.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i32;  * i32;  * i32],  * i32)%ctype :=
-  fun F =>
-ALL (rows: (@list (@list Z))),
-ALL (lens: (@list Z)),
-ALL (flat: (@list Z)),
-HoareFun ([ * i32; i32; i32;  * i32;  * i32],  * i32)%ctype
-  (fun '((_ as numbers), ((_ as count), ((_ as number_width), ((_ as lengths), (_ as result))))) =>
-  (“ (1 <= count) ”
-  &&  “ (count <= 20) ”
-  &&  “ (1 <= number_width) ”
-  &&  “ (number_width <= 10) ”
-  &&  “ (2 <= (Z.shiftl (1) (count))) ”
-  &&  “ ((Z.shiftl (1) (count)) <= 1048576) ”
-  &&  “ (1 <= (sum (lens))) ”
-  &&  “ ((sum (lens)) <= 200) ”
-  &&  “ (((@Zlength (@list Z)) (rows)) = count) ”
-  &&  “ (((@Zlength Z) (lens)) = count) ”
-  &&  “ ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) ) ”
-  &&  “ ((@Forall Z) (Z.le (1)) lens ) ”
-  &&  “ ((@Forall Z) (Z.ge (number_width)) lens ) ”
-  &&  “ ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
-  &&  “ ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
-  &&  “ ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) ) ”
-  &&  “ ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) ) ”
-  &&  “ (flat = ((@concat Z) (rows))) ”
-  &&  “ ((@Forall Z) (Z.ge (1000000000)) (DecimalRowValues (rows) (lens)) ) ”
-  &&  (IntArray2.full numbers count number_width rows )
-  **  (IntArray.full lengths count lens )
-  **  (IntArray.undef_full result (sum (lens)) )))
-  (fun '((_ as numbers), ((_ as count), ((_ as number_width), ((_ as lengths), (_ as result))))) retval =>
-  (EX (output: (@list Z)) ,
-  “ (retval = result) ”
-  &&  “ (LargestConcatenation rows lens output ) ”
-  &&  (IntArray2.full numbers count number_width rows )
-  **  (IntArray.full lengths count lens )
-  **  (IntArray.full result (sum (lens)) output )))
-  F.
-End concatenating_numbers_dp.
-Module compare_concatenated_order.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (rows: (@list (@list Z))),
-ALL (lens: (@list Z)),
-ALL (flat: (@list Z)),
-ALL (count: Z),
-HoareFun ([ * i32;  * i32; i32; i32; i32], i32)%ctype
-  (fun '((_ as numbers), ((_ as lengths), ((_ as number_width), ((_ as left), (_ as right))))) =>
-  (“ (1 <= count) ”
-  &&  “ (count <= 20) ”
-  &&  “ (1 <= number_width) ”
-  &&  “ (number_width <= 10) ”
-  &&  “ (0 <= left) ”
-  &&  “ (left < count) ”
-  &&  “ (0 <= right) ”
-  &&  “ (right < count) ”
-  &&  “ (((@Zlength (@list Z)) (rows)) = count) ”
-  &&  “ (((@Zlength Z) (lens)) = count) ”
-  &&  “ ((@Forall Z) ((@eq Z) (number_width)) ((@map (@list Z) Z) ((@Zlength Z)) (rows)) ) ”
-  &&  “ ((@Forall Z) (Z.le (1)) lens ) ”
-  &&  “ ((@Forall Z) (Z.ge (number_width)) lens ) ”
-  &&  “ ((@Forall Z) (Z.le (1)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
-  &&  “ ((@Forall Z) (Z.ge (9)) ((@map (@list Z) Z) (((@hd Z) (0))) (rows)) ) ”
-  &&  “ ((@Forall Z) (Z.le (0)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) ) ”
-  &&  “ ((@Forall Z) (Z.ge (9)) (concatenate_indices (rows) (lens) ((all_indices (((@Zlength (@list Z)) (rows)))))) ) ”
-  &&  “ (FlatRows flat rows count number_width ) ”
-  &&  (IntArray.full numbers (count * number_width ) flat )
-  **  (IntArray.full lengths count lens )))
-  (fun '((_ as numbers), ((_ as lengths), ((_ as number_width), ((_ as left), (_ as right))))) retval =>
-  (“ (ConcatCompareSignOutcome rows lens left right retval ) ”
-  &&  (IntArray.full numbers (count * number_width ) flat )
-  **  (IntArray.full lengths count lens )))
-  F.
-End compare_concatenated_order.
-End Specs.
-
-Module FnPtrSpec.
-Module concatenating_numbers_dp.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "concatenating_numbers_dp" ) ) Specs.concatenating_numbers_dp.default.
-End concatenating_numbers_dp.
-Module compare_concatenated_order.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "compare_concatenated_order" ) ) Specs.compare_concatenated_order.default.
-End compare_concatenated_order.
-End FnPtrSpec.
+From SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp Require Import concatenating_numbers_dp_c_program_spec.
+Import concatenating_numbers_dp_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.LLM_bench.Algorithms.concatenating_numbers_dp.concatenating_numbers_dp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function compare_concatenated_order -----*)
 

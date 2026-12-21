@@ -18,14 +18,14 @@
 /* QCP_INSERT_BEGIN:shard09-P085-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P085_498D_traffic_jams_in_the_land_lib */
-/*@ Extern Coq
+/*@ Extern
       (pair : {A} {B} -> A -> B -> A * B)
       (Spec : list Z -> list (Z * Z * Z) -> list Z -> Prop)
 */
 
 /* QCP_INSERT_END:shard09-P085-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (cross : list Z -> Z -> Z)
       (delta : list Z -> Z -> Z)
       (PeriodsOK : list Z -> Prop)

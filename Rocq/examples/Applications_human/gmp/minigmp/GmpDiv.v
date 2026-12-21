@@ -15,6 +15,10 @@ Local Open Scope list.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Definition GMP_DIV_FLOOR : Z := 0.
 Definition GMP_DIV_CEIL : Z := 1.
 Definition GMP_DIV_TRUNC : Z := 2.
@@ -213,9 +217,9 @@ Lemma mpz_div_qr_pack_remainder_store :
     UIntArray.undef_seg ptr used mid **
     UIntArray.seg ptr mid high l_tail **
     UIntArray.undef_seg ptr high cap **
-    &(tr # "__mpz_struct" ->ₛ "_mp_size") # Int |-> signed_size **
-    &(tr # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
-    &(tr # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr
+    &(tr # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> signed_size **
+    &(tr # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
+    &(tr # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr
     |-- store_Z tr r.
 Proof.
   intros tr ptr n signed_size used mid high cap l_tail r
@@ -543,25 +547,25 @@ Definition gmp_div_inverse_valid
 
 Definition div_inverse_fields
   (inv: addr) (shift d1 d0 di: Z): Assertion :=
-  &(inv # "gmp_div_inverse" ->ₛ "shift") # UInt |-> shift **
-  &(inv # "gmp_div_inverse" ->ₛ "d1") # UInt |-> d1 **
-  &(inv # "gmp_div_inverse" ->ₛ "d0") # UInt |-> d0 **
-  &(inv # "gmp_div_inverse" ->ₛ "di") # UInt |-> di.
+  &(inv # struct "gmp_div_inverse" ->ₛ "shift") # UInt |-> shift **
+  &(inv # struct "gmp_div_inverse" ->ₛ "d1") # UInt |-> d1 **
+  &(inv # struct "gmp_div_inverse" ->ₛ "d0") # UInt |-> d0 **
+  &(inv # struct "gmp_div_inverse" ->ₛ "di") # UInt |-> di.
 
 Definition div_inverse_store
   (inv: addr) (dn shift d1 d0 di: Z): Assertion :=
-  &(inv # "gmp_div_inverse" ->ₛ "shift") # UInt |-> shift **
-  &(inv # "gmp_div_inverse" ->ₛ "d1") # UInt |-> d1 **
+  &(inv # struct "gmp_div_inverse" ->ₛ "shift") # UInt |-> shift **
+  &(inv # struct "gmp_div_inverse" ->ₛ "d1") # UInt |-> d1 **
   (if Z.eq_dec dn 1
-   then &(inv # "gmp_div_inverse" ->ₛ "d0") # UInt |->_
-   else &(inv # "gmp_div_inverse" ->ₛ "d0") # UInt |-> d0) **
-  &(inv # "gmp_div_inverse" ->ₛ "di") # UInt |-> di.
+   then &(inv # struct "gmp_div_inverse" ->ₛ "d0") # UInt |->_
+   else &(inv # struct "gmp_div_inverse" ->ₛ "d0") # UInt |-> d0) **
+  &(inv # struct "gmp_div_inverse" ->ₛ "di") # UInt |-> di.
 
 Definition div_inverse_slot (inv: addr): Assertion :=
-  &(inv # "gmp_div_inverse" ->ₛ "shift") # UInt |->_ **
-  &(inv # "gmp_div_inverse" ->ₛ "d1") # UInt |->_ **
-  &(inv # "gmp_div_inverse" ->ₛ "d0") # UInt |->_ **
-  &(inv # "gmp_div_inverse" ->ₛ "di") # UInt |->_.
+  &(inv # struct "gmp_div_inverse" ->ₛ "shift") # UInt |->_ **
+  &(inv # struct "gmp_div_inverse" ->ₛ "d1") # UInt |->_ **
+  &(inv # struct "gmp_div_inverse" ->ₛ "d0") # UInt |->_ **
+  &(inv # struct "gmp_div_inverse" ->ₛ "di") # UInt |->_.
 
 Definition store_div_inverse (inv: addr) (dn d: Z): Assertion :=
   EX shift d1 d0 di,
@@ -574,13 +578,13 @@ Proof.
   intros inv dn d.
   unfold store_div_inverse, div_inverse_slot, div_inverse_store.
   Intros shift d1 d0 di.
-  sep_apply (store_uint_undef_store_uint (&(inv # "gmp_div_inverse" ->ₛ "shift")) shift).
-  sep_apply (store_uint_undef_store_uint (&(inv # "gmp_div_inverse" ->ₛ "d1")) d1).
+  sep_apply (store_uint_undef_store_uint (&(inv # struct "gmp_div_inverse" ->ₛ "shift")) shift).
+  sep_apply (store_uint_undef_store_uint (&(inv # struct "gmp_div_inverse" ->ₛ "d1")) d1).
   destruct (Z.eq_dec dn 1).
-  - sep_apply (store_uint_undef_store_uint (&(inv # "gmp_div_inverse" ->ₛ "di")) di).
+  - sep_apply (store_uint_undef_store_uint (&(inv # struct "gmp_div_inverse" ->ₛ "di")) di).
     normalize; try cancel; try dump_pre_spatial; try lia.
-  - sep_apply (store_uint_undef_store_uint (&(inv # "gmp_div_inverse" ->ₛ "d0")) d0).
-    sep_apply (store_uint_undef_store_uint (&(inv # "gmp_div_inverse" ->ₛ "di")) di).
+  - sep_apply (store_uint_undef_store_uint (&(inv # struct "gmp_div_inverse" ->ₛ "d0")) d0).
+    sep_apply (store_uint_undef_store_uint (&(inv # struct "gmp_div_inverse" ->ₛ "di")) di).
     normalize; try cancel; try dump_pre_spatial; try lia.
 Qed.
 
@@ -2010,8 +2014,8 @@ Proof.
     rewrite (UIntArray.full_unfold q n tl a).
     destruct (Z.eq_dec p q) as [Heq | Hne].
     + subst q.
-      sep_apply_l_atomic (store_uint_undef_store_uint (p + 0 * sizeof(UINT)) a).
-      sep_apply_l_atomic (dup_undef_store_uint (p + 0 * sizeof(UINT))).
+      sep_apply_l_atomic (store_uint_undef_store_uint p a).
+      sep_apply_l_atomic (dup_undef_store_uint p).
       Intros_p Hfalse.
       contradiction.
     + dump_pre_spatial.
@@ -6580,6 +6584,8 @@ Proof.
   }
   split; [symmetry; exact Hquot_eq | exact Hcompact].
 Qed.
+
+End WithCEnv.
 
 Lemma mpz_tdiv_q_2exp_rshift_nonzero :
   forall l l_out z bit_pre limb bit qn retval,

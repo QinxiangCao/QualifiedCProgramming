@@ -4,6 +4,7 @@ import SimpleC.SL.MapLib
 import SimpleC.SL.StringLib
 import SimpleC.SL.CriticalSTS
 import SimpleC.SL.NestedCriticalSTS
+import SimpleC.SL.GraphLib
 
 namespace ArrayArchitectureTests
 
@@ -22,6 +23,26 @@ open SimpleC.SL.MapLib.MapLibSig
 open SimpleC.SL.NestedCriticalSTS
 open SimpleC.SL.StoreAux.StoreLibSig
 open SimpleC.SL.StringLib.StringLibSig
+open SimpleC.SL.GraphLibCore.GraphLibCoreSig
+
+section MatrixCellInterface
+variable {Arch : CArchSig} {Endian : CEndianSig} {R : SeparationLogicSig}
+variable {D : DerivedPredSig Arch Endian R}
+variable {S : SimpleC.SL.StoreAux.StoreLibSig Arch Endian R D}
+variable (EC : ELEMENT_CELL Arch Endian R D S)
+
+example (p n : Int) (rows : List (List EC.A)) :
+    (MatrixLayoutStore EC).layout_rep p ⟨n, rows⟩ =
+      (SimpleC.SL.Array2LibCore.Array2LibCoreSig.Array2Lib.full EC) p n n rows := rfl
+
+example (p n : Int) (rows : List (List EC.A)) :
+    (MatrixRowsRepLib EC).matrix_rep n p rows =
+      (SimpleC.SL.Array2LibCore.Array2LibCoreSig.Array2Lib.full EC) p n n rows := rfl
+
+example (p n : Int) (rows : List (List EC.A)) :
+    (MatrixPtrRowsRepLib EC).matrix_rep n p rows =
+      (SimpleC.SL.PtrArray2LibCore.PtrArray2LibCoreSig.PtrArray2Lib.full EC) p n rows := rfl
+end MatrixCellInterface
 
 noncomputable section
 
@@ -45,23 +66,23 @@ example : (StorePtrAsElement Arch64 BigEndian SL D64B S64B).sizeA = 8 := rfl
 example : (StorePtrAsElement Arch64 LittleEndian SL D64L S64L).sizeA = 8 := rfl
 
 example (x lo value : Int) :
-    (StorePtrAsElement Arch32 BigEndian SL D32B S32B).storeA x lo value =
+    (ArrayLib.at_ (StorePtrAsElement Arch32 BigEndian SL D32B S32B)) x lo value =
       store_ptr Arch32 BigEndian SL (x + lo * 4) value := rfl
 
 example (x lo value : Int) :
-    (StorePtrAsElement Arch32 LittleEndian SL D32L S32L).storeA x lo value =
+    (ArrayLib.at_ (StorePtrAsElement Arch32 LittleEndian SL D32L S32L)) x lo value =
       store_ptr Arch32 LittleEndian SL (x + lo * 4) value := rfl
 
 example (x lo value : Int) :
-    (StorePtrAsElement Arch64 BigEndian SL D64B S64B).storeA x lo value =
+    (ArrayLib.at_ (StorePtrAsElement Arch64 BigEndian SL D64B S64B)) x lo value =
       store_ptr Arch64 BigEndian SL (x + lo * 8) value := rfl
 
 example (x lo value : Int) :
-    (StorePtrAsElement Arch64 LittleEndian SL D64L S64L).storeA x lo value =
+    (ArrayLib.at_ (StorePtrAsElement Arch64 LittleEndian SL D64L S64L)) x lo value =
       store_ptr Arch64 LittleEndian SL (x + lo * 8) value := rfl
 
 example (x lo value : Int) :
-    (StoreIntAsElement Arch64 LittleEndian SL D64L S64L).storeA x lo value =
+    (ArrayLib.at_ (StoreIntAsElement Arch64 LittleEndian SL D64L S64L)) x lo value =
       store_int Arch64 LittleEndian SL (x + lo * 4) value := rfl
 
 example (x n : Int) (values : List Int) :

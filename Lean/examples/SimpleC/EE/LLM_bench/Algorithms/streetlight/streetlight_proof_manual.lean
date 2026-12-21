@@ -1,6 +1,9 @@
+import SimpleC.EE.LLM_bench.Algorithms.MatrixRows
 import SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -23,47 +26,15 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 
-private noncomputable abbrev Rows (x lo hi width : Int) (rows : List (List Int)) :=
-  naive_C_Rules.store_array_rec (naive_C_Rules.IntArray2.row_store width) x lo hi rows
-
-private theorem flat_rows (k : Nat) (x lo width : Int) (values : List Int) (hw:0≤width) :
-    naive_C_Rules.IntArray.seg x (lo*width) ((lo+(k:Int))*width) values |--
-      EX rows : List (List Int), Rows x lo (lo+(k:Int)) width rows := by
-  induction k generalizing lo values with
-  | zero =>
-    simp only[Int.natCast_zero,Int.add_zero]
-    sep_apply (naive_C_Rules.IntArray.seg_nil x (lo*width) values)
-    Intros
-    Exists ([] : List (List Int))
-    change _ |-- “ lo=lo ” && “ ([]:List (List Int))=[] ” && emp
-    entailer!
-  | succ k ih =>
-    have he:(lo+(k+1:Nat))*width=(lo+1+(k:Int))*width:=by push_cast;ring
-    have hmid:lo*width≤(lo+1)*width ∧ (lo+1)*width≤(lo+(k+1:Nat))*width:=by
-      have hk:0≤(k:Int):=Int.natCast_nonneg k
-      constructor <;> push_cast <;> nlinarith only[hw,hk]
-    sep_apply (naive_C_Rules.IntArray.seg_split_to_seg x (lo*width) ((lo+1)*width) ((lo+(k+1:Nat))*width) values hmid)
-    rw[he]
-    sep_apply (ih (lo+1) (sublist ((lo+1)*width-lo*width) ((lo+1+(k:Int))*width-lo*width) values))
-    Intros rows
-    have hfull:=naive_C_Rules.IntArray.seg_to_full x (lo*width) ((lo+1)*width) (sublist 0 ((lo+1)*width-lo*width) values)
-    have hlen:(lo+1)*width-lo*width=width:=by ring
-    rw[hlen] at hfull
-    rw[hlen]
-    sep_apply hfull
-    Exists (sublist 0 width values::rows)
-    change _ |-- naive_C_Rules.IntArray.full (x+lo*width*4) width (sublist 0 width values) ** Rows x (lo+1) (lo+((k+1:Nat):Int)) width rows
-    have hend:lo+((k+1:Nat):Int)=lo+1+(k:Int):=by omega
-    rw[hend]
-    cancel
-    exact naive_C_Rules.toContext.derivable1_refl _
-
 theorem flat_to_matrix (x n : Int) (values : List Int) (hn:0≤n) :
     naive_C_Rules.IntArray.seg x 0 (n*n) values |--
       EX rows : List (List Int), naive_C_Rules.IntArray2.full x n n rows := by
-  have h:=flat_rows n.toNat x 0 n values hn
-  have he:(n.toNat:Int)=n:=by omega
-  simpa only[Int.zero_mul,Int.zero_add,he] using h
+  prop_apply (naive_C_Rules.IntArray.seg_Zlength x 0 (n*n) values)
+  Intros_p hlen
+  obtain ⟨rows, hr, hw, he⟩ := matrix_rows n n values hn hn (by simpa only [Int.sub_zero] using hlen)
+  subst values
+  Exists rows
+  exact naive_C_Rules.IntArray2.full_unflatten x n n rows hr hw hn
 
 theorem merge_cell (addr n row col value : Int) (table : List (List Int)) (d : List Int)
     (hr : 0 ≤ row ∧ row  <  n) (hc : 0 ≤ col ∧ col  <  n) :
@@ -111,50 +82,9 @@ theorem segment_snoc (x n value : Int) (values : List Int) (hn:0≤n) :
   sep_apply hs
   sep_apply (naive_C_Rules.IntArray.seg_merge_to_seg x 0 n (n+1) values [value] ⟨hn,by omega⟩)
   cancel
-private theorem streetlight_row_to_seg (x lo width : Int) (row : List Int) :
-    naive_C_Rules.IntArray2.row_store width x lo row |-- naive_C_Rules.IntArray.seg x (lo*width) ((lo+1)*width) row := by
-  change naive_C_Rules.IntArray.full (x+lo*width*sizeof(INT)) width row |-- _
-  sep_apply (naive_C_Rules.IntArray.full_to_seg (x+lo*width*sizeof(INT)) width row)
-  have hs := ((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (naive_C_Rules.IntArray.seg_shift x (lo*width) 0 width row)).2
-  have he : lo*width+width = (lo+1)*width := by ring
-  simpa only [Int.zero_mul, Int.add_zero, he] using hs
-
-private theorem streetlight_rows_rec_flatten (rows : List (List Int)) (x lo hi width : Int)
-    (hw : 0 ≤ width) :
-    store_array_rec naive_C_Rules.toSeparationLogicSig (naive_C_Rules.IntArray2.row_store width) x lo hi rows |--
-      naive_C_Rules.IntArray.seg x (lo*width) (hi*width) rows.flatten := by
-  induction rows generalizing lo with
-  | nil =>
-    simp only [store_array_rec, List.flatten_nil]
-    Intros_p he
-    subst hi
-    sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-      (naive_C_Rules.IntArray.seg_empty x (lo*width) (lo*width))).2)
-    split_pure_spatial
-    · Intros_p htrue
-      exact naive_C_Rules.toContext.derivable1_refl _
-    · dump_pre_spatial
-      rfl
-  | cons row rows ih =>
-    simp only [store_array_rec, List.flatten_cons]
-    prop_apply (SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.store_array_rec_valid naive_C_Rules.toSeparationLogicSig
-      (List Int) (naive_C_Rules.IntArray2.row_store width) x (lo+1) hi rows)
-    Intros_p hb
-    sep_apply (ih (lo+1))
-    sep_apply (streetlight_row_to_seg x lo width row)
-    sep_apply (naive_C_Rules.IntArray.seg_merge_to_seg x (lo*width) ((lo+1)*width) (hi*width) row rows.flatten
-      (by constructor <;> nlinarith))
-    exact naive_C_Rules.toContext.derivable1_refl _
-
 theorem streetlight_rows_flatten (rows : List (List Int)) (x count width : Int) (hw : 0 ≤ width) :
     naive_C_Rules.IntArray2.full x count width rows |-- naive_C_Rules.IntArray.full x (count*width) rows.flatten := by
-  change store_array_rec naive_C_Rules.toSeparationLogicSig (naive_C_Rules.IntArray2.row_store width) x 0 count rows |-- _
-  sep_apply (streetlight_rows_rec_flatten rows x 0 count width hw)
-  simp only [Int.zero_mul]
-  sep_apply (naive_C_Rules.IntArray.seg_to_full x 0 (count*width) rows.flatten)
-  simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
-  exact naive_C_Rules.toContext.derivable1_refl _
+  exact naive_C_Rules.IntArray2.full_flatten x count width rows hw
 
 
 private theorem discard_array_tail (x count capacity : Int) (xs : List Int) (hc:0≤count ∧ count≤capacity) :
@@ -197,6 +127,7 @@ private theorem interval_finite (p w : List Int) (s l r a b : Int) (hwidth:r-l�
     · rcases ha with ⟨he,_,_⟩;rcases hb with ⟨hlt,_,_⟩;omega
 
 private noncomputable def canonical_solve_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (dp_l_flat : (List Int)) (dp_r_flat : (List Int)) (k : Int) ,
 forall (PreH1 : (k >= (n * n))) (PreH2 : ((0 : Int) <= k)) (PreH3 : (k <= (n * n))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (1 <= c)) (PreH7 : (c <= n)) (PreH8 : (((@Zlength Int) (pos_l)) = n)) (PreH9 : (((@Zlength Int) (power_l)) = n)) (PreH10 : ((@Forall Int) ((LE.le (α := Int)) (1)) pos_l)) (PreH11 : ((@Forall Int) ((GE.ge (α := Int)) (100)) pos_l)) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ ((i + 1)  <  n)) -> ((Znth i pos_l (0 : Int))  <  (Znth (i + 1) pos_l (0 : Int))))) (PreH13 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) ,
@@ -275,6 +206,7 @@ forall (PreH1 : ((0 : Int) <= INT_MAX)) (PreH2 : ((0 : Int) >= INT_MIN)) (PreH3 
 theorem proof_of_solve_entail_wit_3 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_3 := by
   change canonical_solve_entail_wit_3
   unfold canonical_solve_entail_wit_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c dp_l_flat dp_r_flat k H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
   have hi:=prefix_init power_l
@@ -294,6 +226,7 @@ theorem proof_of_solve_entail_wit_3 : SimpleC.EE.LLM_bench.Algorithms.streetligh
   exact hi.2
 
 private noncomputable def canonical_solve_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (dp_l_init : (List (List Int))) (dp_r_init : (List (List Int))) (inf : Int) (start : Int) (i : Int) ,
 forall (PreH1 : (i  <  n)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c - 1))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (1 <= c)) (PreH7 : (c <= n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pos_l)) = n)) (PreH11 : (((@Zlength Int) (power_l)) = n)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH19 : (StreetlightPrefixProgress power_l prefix_l i)) (PreH20 : (((@Zlength Int) (prefix_l)) = (i + 1))) ,
@@ -372,6 +305,7 @@ theorem proof_of_solve_entail_wit_4 : SimpleC.EE.LLM_bench.Algorithms.streetligh
   exact ⟨hp0,hp1,hp2,hp3,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (dp_l_init : (List (List Int))) (dp_r_init : (List (List Int))) (inf : Int) (start : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c - 1))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (1 <= c)) (PreH7 : (c <= n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pos_l)) = n)) (PreH11 : (((@Zlength Int) (power_l)) = n)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH19 : (StreetlightPrefixProgress power_l prefix_l i)) (PreH20 : (((@Zlength Int) (prefix_l)) = (i + 1))) ,
@@ -443,6 +377,7 @@ forall (PreH1 : (i >= n)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c - 1))) 
 theorem proof_of_solve_entail_wit_5 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_5 := by
   change canonical_solve_entail_wit_5
   unfold canonical_solve_entail_wit_5
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   intro pos_l power_l pos power n c prefix_l dp_l_init dp_r_init inf start i H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
   have hres_dp_l_init:
@@ -563,6 +498,7 @@ theorem proof_of_solve_entail_wit_5 : SimpleC.EE.LLM_bench.Algorithms.streetligh
   exact ⟨prefix_l,dp_l_init,dp_r_init,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (row : Int) ,
 forall (PreH1 : (row  <  n)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c - 1))) (PreH4 : (total = (Znth n prefix_l (0 : Int)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (1 <= c)) (PreH8 : (c <= n)) (PreH9 : ((0 : Int) <= row)) (PreH10 : (row <= n)) (PreH11 : (1 <= total)) (PreH12 : (total <= 5000)) (PreH13 : (((@Zlength Int) (pos_l)) = n)) (PreH14 : (((@Zlength Int) (power_l)) = n)) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH19 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH22 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH23 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH24 : (StreetlightInfRows left_table n row)) (PreH25 : (((@Zlength (List Int)) (left_table)) = n)) (PreH26 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH27 : (StreetlightInfRows right_table n row)) (PreH28 : (((@Zlength (List Int)) (right_table)) = n)) (PreH29 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -646,6 +582,7 @@ theorem proof_of_solve_entail_wit_6 : SimpleC.EE.LLM_bench.Algorithms.streetligh
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (row : Int) (col : Int) ,
 forall (__default : (List Int)),
@@ -752,6 +689,7 @@ forall (PreH1 : (inf <= INT_MAX)) (PreH2 : (inf >= INT_MIN)) (PreH3 : (col  <  n
 theorem proof_of_solve_entail_wit_7 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_7 := by
   change canonical_solve_entail_wit_7
   unfold canonical_solve_entail_wit_7
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total row col __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33
   have hs_left_table:=(shape_forall left_table n).mpr ⟨H29,H30⟩
@@ -844,6 +782,7 @@ theorem proof_of_solve_entail_wit_7 : SimpleC.EE.LLM_bench.Algorithms.streetligh
   exact ⟨(replace_Znth row (replace_Znth col inf (Znth row left_table __default)) left_table),(replace_Znth row (replace_Znth col inf (Znth row right_table __default)) right_table),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (row : Int) (col : Int) ,
 forall (PreH1 : (col >= n)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c - 1))) (PreH4 : (total = (Znth n prefix_l (0 : Int)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (1 <= c)) (PreH8 : (c <= n)) (PreH9 : ((0 : Int) <= row)) (PreH10 : (row  <  n)) (PreH11 : ((0 : Int) <= col)) (PreH12 : (col <= n)) (PreH13 : (1 <= total)) (PreH14 : (total <= 5000)) (PreH15 : (((@Zlength Int) (pos_l)) = n)) (PreH16 : (((@Zlength Int) (power_l)) = n)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH24 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH25 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH26 : (StreetlightInfProgress left_table n row col)) (PreH27 : (((@Zlength (List Int)) (left_table)) = n)) (PreH28 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH29 : (StreetlightInfProgress right_table n row col)) (PreH30 : (((@Zlength (List Int)) (right_table)) = n)) (PreH31 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -929,6 +868,7 @@ theorem proof_of_solve_entail_wit_8 : SimpleC.EE.LLM_bench.Algorithms.streetligh
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (row : Int) ,
 forall (__default : (List Int)),
@@ -1037,6 +977,7 @@ forall (PreH1 : ((0 : Int) <= INT_MAX)) (PreH2 : ((0 : Int) >= INT_MIN)) (PreH3 
 theorem proof_of_solve_entail_wit_9 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_9 := by
   change canonical_solve_entail_wit_9
   unfold canonical_solve_entail_wit_9
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total row __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31
   have he:row=n:=by omega
@@ -1133,6 +1074,7 @@ theorem proof_of_solve_entail_wit_9 : SimpleC.EE.LLM_bench.Algorithms.streetligh
   exact ⟨(replace_Znth start (replace_Znth start 0 (Znth start left_table __default)) left_table),(replace_Znth start (replace_Znth start 0 (Znth start right_table __default)) right_table),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_10_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) ,
 forall (__default : (List Int)),
@@ -1228,6 +1170,7 @@ theorem proof_of_solve_entail_wit_10_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_10_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) ,
 forall (__default : (List Int)),
@@ -1323,6 +1266,7 @@ theorem proof_of_solve_entail_wit_10_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_10_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) ,
 forall (__default : (List Int)),
@@ -1418,6 +1362,7 @@ theorem proof_of_solve_entail_wit_10_3 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_10_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) ,
 forall (__default : (List Int)),
@@ -1513,6 +1458,7 @@ theorem proof_of_solve_entail_wit_10_4 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -1647,6 +1593,7 @@ theorem proof_of_solve_entail_wit_11 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -1776,6 +1723,7 @@ theorem proof_of_solve_entail_wit_12 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -1909,116 +1857,8 @@ theorem proof_of_solve_entail_wit_13 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   intro heap hh
   exact ⟨hp0,hp1,hsp heap hh⟩
 
-private noncomputable def canonical_solve_entail_wit_14_1 : Prop :=
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf)) (PreH2 : ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))  <  inf)) (PreH7 : (left  <  start)) (PreH8 : ((0 : Int) <= left)) (PreH9 : (left <= start)) (PreH10 : (start <= ((left + len) - 1))) (PreH11 : (((left + len) - 1)  <  n)) (PreH12 : (last_left <= INT_MAX)) (PreH13 : (first_left <= INT_MAX)) (PreH14 : (total <= INT_MAX)) (PreH15 : (inf <= INT_MAX)) (PreH16 : (c <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (last_left >= INT_MIN)) (PreH19 : (first_left >= INT_MIN)) (PreH20 : (total >= INT_MIN)) (PreH21 : (inf >= INT_MIN)) (PreH22 : (c >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (left <= last_left)) (PreH25 : (inf = INT_MAX)) (PreH26 : (start = (c - 1))) (PreH27 : (total = (Znth n prefix_l (0 : Int)))) (PreH28 : (1 <= n)) (PreH29 : (n <= 50)) (PreH30 : (1 <= c)) (PreH31 : (c <= n)) (PreH32 : ((0 : Int) <= start)) (PreH33 : (start  <  n)) (PreH34 : (2 <= len)) (PreH35 : (len <= n)) (PreH36 : (1 <= total)) (PreH37 : (total <= 5000)) (PreH38 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH39 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH40 : ((0 : Int) <= first_left)) (PreH41 : (first_left <= last_left)) (PreH42 : (first_left <= left)) (PreH43 : (left <= (last_left + 1))) (PreH44 : (((@Zlength Int) (pos_l)) = n)) (PreH45 : (((@Zlength Int) (power_l)) = n)) (PreH46 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH47 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH48 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH53 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH54 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH55 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH56 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH57 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH58 : (((@Zlength (List Int)) (left_table)) = n)) (PreH59 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH60 : (((@Zlength (List Int)) (right_table)) = n)) (PreH61 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  (((( &( "dp_r" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) (left + 1) (0 : Int) n n right_table)
-  ** (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (((( &( "dp_l" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) (left + 1) (0 : Int) n n left_table)
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** ((( &( "inf" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-|--
-  “ ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf) ” &&
-  “ ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int))))))) ” &&
-  “ ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000)) ” &&
-  “ ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))  <  inf) ” &&
-  “ (left  <  start) ” &&
-  “ ((0 : Int) <= left) ” &&
-  “ (left <= start) ” &&
-  “ (start <= ((left + len) - 1)) ” &&
-  “ (((left + len) - 1)  <  n) ” &&
-  “ (last_left <= INT_MAX) ” &&
-  “ (first_left <= INT_MAX) ” &&
-  “ (total <= INT_MAX) ” &&
-  “ (inf <= INT_MAX) ” &&
-  “ (c <= INT_MAX) ” &&
-  “ (n <= INT_MAX) ” &&
-  “ (last_left >= INT_MIN) ” &&
-  “ (first_left >= INT_MIN) ” &&
-  “ (total >= INT_MIN) ” &&
-  “ (inf >= INT_MIN) ” &&
-  “ (c >= INT_MIN) ” &&
-  “ (n >= INT_MIN) ” &&
-  “ (left <= last_left) ” &&
-  “ (inf = INT_MAX) ” &&
-  “ (start = (c - 1)) ” &&
-  “ (total = (Znth n prefix_l (0 : Int))) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 50) ” &&
-  “ (1 <= c) ” &&
-  “ (c <= n) ” &&
-  “ ((0 : Int) <= start) ” &&
-  “ (start  <  n) ” &&
-  “ (2 <= len) ” &&
-  “ (len <= n) ” &&
-  “ (1 <= total) ” &&
-  “ (total <= 5000) ” &&
-  “ (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1)))) ” &&
-  “ (last_left = ((min (α := Int)) ((n - len)) (start))) ” &&
-  “ ((0 : Int) <= first_left) ” &&
-  “ (first_left <= last_left) ” &&
-  “ (first_left <= left) ” &&
-  “ (left <= (last_left + 1)) ” &&
-  “ (((@Zlength Int) (pos_l)) = n) ” &&
-  “ (((@Zlength Int) (power_l)) = n) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int)))) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) (1)) power_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l) ” &&
-  “ forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf)) ” &&
-  “ forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf)) ” &&
-  “ (StreetlightPrefixProgress power_l prefix_l n) ” &&
-  “ (((@Zlength Int) (prefix_l)) = (n + 1)) ” &&
-  “ (StreetlightLeftProgress pos_l power_l left_table right_table n start len left) ” &&
-  “ (((@Zlength (List Int)) (left_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table))) ” &&
-  “ (((@Zlength (List Int)) (right_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table))) ”
-  &&  (((( &( "dp_r" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) (left + 1) (0 : Int) n n right_table)
-  ** (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (((( &( "dp_l" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) (left + 1) (0 : Int) n n left_table)
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** ((( &( "inf" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-) ∨
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf)) (PreH2 : ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))  <  inf)) (PreH7 : (left  <  start)) (PreH8 : ((0 : Int) <= left)) (PreH9 : (left <= start)) (PreH10 : (start <= ((left + len) - 1))) (PreH11 : (((left + len) - 1)  <  n)) (PreH12 : (last_left <= INT_MAX)) (PreH13 : (first_left <= INT_MAX)) (PreH14 : (total <= INT_MAX)) (PreH15 : (inf <= INT_MAX)) (PreH16 : (c <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (last_left >= INT_MIN)) (PreH19 : (first_left >= INT_MIN)) (PreH20 : (total >= INT_MIN)) (PreH21 : (inf >= INT_MIN)) (PreH22 : (c >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (left <= last_left)) (PreH25 : (inf = INT_MAX)) (PreH26 : (start = (c - 1))) (PreH27 : (total = (Znth n prefix_l (0 : Int)))) (PreH28 : (1 <= n)) (PreH29 : (n <= 50)) (PreH30 : (1 <= c)) (PreH31 : (c <= n)) (PreH32 : ((0 : Int) <= start)) (PreH33 : (start  <  n)) (PreH34 : (2 <= len)) (PreH35 : (len <= n)) (PreH36 : (1 <= total)) (PreH37 : (total <= 5000)) (PreH38 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH39 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH40 : ((0 : Int) <= first_left)) (PreH41 : (first_left <= last_left)) (PreH42 : (first_left <= left)) (PreH43 : (left <= (last_left + 1))) (PreH44 : (((@Zlength Int) (pos_l)) = n)) (PreH45 : (((@Zlength Int) (power_l)) = n)) (PreH46 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH47 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH48 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH53 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH54 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH55 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH56 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH57 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH58 : (((@Zlength (List Int)) (left_table)) = n)) (PreH59 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH60 : (((@Zlength (List Int)) (right_table)) = n)) (PreH61 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  TT && emp 
-|--
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))) ”
-  &&  emp
-)
-
 theorem proof_of_solve_entail_wit_14_1 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_14_1 := by
-  change canonical_solve_entail_wit_14_1
-  unfold canonical_solve_entail_wit_14_1
+  unfold SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_14_1
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len first_left last_left left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57 H58 H59 H60 H61
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -2049,112 +1889,8 @@ theorem proof_of_solve_entail_wit_14_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   intro heap hh
   exact ⟨hp0,hp1,hsp heap hh⟩
 
-private noncomputable def canonical_solve_entail_wit_14_2 : Prop :=
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf)) (PreH2 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) >= inf)) (PreH3 : (left  <  start)) (PreH4 : ((0 : Int) <= left)) (PreH5 : (left <= start)) (PreH6 : (start <= ((left + len) - 1))) (PreH7 : (((left + len) - 1)  <  n)) (PreH8 : (last_left <= INT_MAX)) (PreH9 : (first_left <= INT_MAX)) (PreH10 : (total <= INT_MAX)) (PreH11 : (inf <= INT_MAX)) (PreH12 : (c <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (last_left >= INT_MIN)) (PreH15 : (first_left >= INT_MIN)) (PreH16 : (total >= INT_MIN)) (PreH17 : (inf >= INT_MIN)) (PreH18 : (c >= INT_MIN)) (PreH19 : (n >= INT_MIN)) (PreH20 : (left <= last_left)) (PreH21 : (inf = INT_MAX)) (PreH22 : (start = (c - 1))) (PreH23 : (total = (Znth n prefix_l (0 : Int)))) (PreH24 : (1 <= n)) (PreH25 : (n <= 50)) (PreH26 : (1 <= c)) (PreH27 : (c <= n)) (PreH28 : ((0 : Int) <= start)) (PreH29 : (start  <  n)) (PreH30 : (2 <= len)) (PreH31 : (len <= n)) (PreH32 : (1 <= total)) (PreH33 : (total <= 5000)) (PreH34 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH35 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH36 : ((0 : Int) <= first_left)) (PreH37 : (first_left <= last_left)) (PreH38 : (first_left <= left)) (PreH39 : (left <= (last_left + 1))) (PreH40 : (((@Zlength Int) (pos_l)) = n)) (PreH41 : (((@Zlength Int) (power_l)) = n)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH44 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH45 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH46 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH49 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH50 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH51 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH52 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH53 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH54 : (((@Zlength (List Int)) (left_table)) = n)) (PreH55 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH56 : (((@Zlength (List Int)) (right_table)) = n)) (PreH57 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  (((( &( "dp_r" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) (left + 1) (0 : Int) n n right_table)
-  ** (((( &( "dp_l" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) (left + 1) (0 : Int) n n left_table)
-  ** ((( &( "best" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-|--
-  “ ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) >= inf) ” &&
-  “ (left  <  start) ” &&
-  “ ((0 : Int) <= left) ” &&
-  “ (left <= start) ” &&
-  “ (start <= ((left + len) - 1)) ” &&
-  “ (((left + len) - 1)  <  n) ” &&
-  “ (last_left <= INT_MAX) ” &&
-  “ (first_left <= INT_MAX) ” &&
-  “ (total <= INT_MAX) ” &&
-  “ (inf <= INT_MAX) ” &&
-  “ (c <= INT_MAX) ” &&
-  “ (n <= INT_MAX) ” &&
-  “ (last_left >= INT_MIN) ” &&
-  “ (first_left >= INT_MIN) ” &&
-  “ (total >= INT_MIN) ” &&
-  “ (inf >= INT_MIN) ” &&
-  “ (c >= INT_MIN) ” &&
-  “ (n >= INT_MIN) ” &&
-  “ (left <= last_left) ” &&
-  “ (inf = INT_MAX) ” &&
-  “ (start = (c - 1)) ” &&
-  “ (total = (Znth n prefix_l (0 : Int))) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 50) ” &&
-  “ (1 <= c) ” &&
-  “ (c <= n) ” &&
-  “ ((0 : Int) <= start) ” &&
-  “ (start  <  n) ” &&
-  “ (2 <= len) ” &&
-  “ (len <= n) ” &&
-  “ (1 <= total) ” &&
-  “ (total <= 5000) ” &&
-  “ (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1)))) ” &&
-  “ (last_left = ((min (α := Int)) ((n - len)) (start))) ” &&
-  “ ((0 : Int) <= first_left) ” &&
-  “ (first_left <= last_left) ” &&
-  “ (first_left <= left) ” &&
-  “ (left <= (last_left + 1)) ” &&
-  “ (((@Zlength Int) (pos_l)) = n) ” &&
-  “ (((@Zlength Int) (power_l)) = n) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int)))) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) (1)) power_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l) ” &&
-  “ forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf)) ” &&
-  “ forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf)) ” &&
-  “ (StreetlightPrefixProgress power_l prefix_l n) ” &&
-  “ (((@Zlength Int) (prefix_l)) = (n + 1)) ” &&
-  “ (StreetlightLeftProgress pos_l power_l left_table right_table n start len left) ” &&
-  “ (((@Zlength (List Int)) (left_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table))) ” &&
-  “ (((@Zlength (List Int)) (right_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table))) ”
-  &&  (((( &( "dp_r" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) (left + 1) (0 : Int) n n right_table)
-  ** (((( &( "dp_l" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) (left + 1) (0 : Int) n n left_table)
-  ** ((( &( "best" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-) ∨
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf)) (PreH2 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) >= inf)) (PreH3 : (left  <  start)) (PreH4 : ((0 : Int) <= left)) (PreH5 : (left <= start)) (PreH6 : (start <= ((left + len) - 1))) (PreH7 : (((left + len) - 1)  <  n)) (PreH8 : (last_left <= INT_MAX)) (PreH9 : (first_left <= INT_MAX)) (PreH10 : (total <= INT_MAX)) (PreH11 : (inf <= INT_MAX)) (PreH12 : (c <= INT_MAX)) (PreH13 : (n <= INT_MAX)) (PreH14 : (last_left >= INT_MIN)) (PreH15 : (first_left >= INT_MIN)) (PreH16 : (total >= INT_MIN)) (PreH17 : (inf >= INT_MIN)) (PreH18 : (c >= INT_MIN)) (PreH19 : (n >= INT_MIN)) (PreH20 : (left <= last_left)) (PreH21 : (inf = INT_MAX)) (PreH22 : (start = (c - 1))) (PreH23 : (total = (Znth n prefix_l (0 : Int)))) (PreH24 : (1 <= n)) (PreH25 : (n <= 50)) (PreH26 : (1 <= c)) (PreH27 : (c <= n)) (PreH28 : ((0 : Int) <= start)) (PreH29 : (start  <  n)) (PreH30 : (2 <= len)) (PreH31 : (len <= n)) (PreH32 : (1 <= total)) (PreH33 : (total <= 5000)) (PreH34 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH35 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH36 : ((0 : Int) <= first_left)) (PreH37 : (first_left <= last_left)) (PreH38 : (first_left <= left)) (PreH39 : (left <= (last_left + 1))) (PreH40 : (((@Zlength Int) (pos_l)) = n)) (PreH41 : (((@Zlength Int) (power_l)) = n)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH44 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH45 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH46 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH49 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH50 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH51 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH52 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH53 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH54 : (((@Zlength (List Int)) (left_table)) = n)) (PreH55 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH56 : (((@Zlength (List Int)) (right_table)) = n)) (PreH57 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  TT && emp 
-|--
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))) ”
-  &&  emp
-)
-
 theorem proof_of_solve_entail_wit_14_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_14_2 := by
-  change canonical_solve_entail_wit_14_2
-  unfold canonical_solve_entail_wit_14_2
+  unfold SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_14_2
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len first_left last_left left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -2186,6 +1922,7 @@ theorem proof_of_solve_entail_wit_14_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_15_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -2328,114 +2065,8 @@ theorem proof_of_solve_entail_wit_15_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   intro heap hh
   exact ⟨hp0,hp1,hsp heap hh⟩
 
-private noncomputable def canonical_solve_entail_wit_15_2 : Prop :=
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))))) (PreH2 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH3 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf)) (PreH4 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) >= inf)) (PreH5 : (left  <  start)) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= start)) (PreH8 : (start <= ((left + len) - 1))) (PreH9 : (((left + len) - 1)  <  n)) (PreH10 : (last_left <= INT_MAX)) (PreH11 : (first_left <= INT_MAX)) (PreH12 : (total <= INT_MAX)) (PreH13 : (inf <= INT_MAX)) (PreH14 : (c <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (last_left >= INT_MIN)) (PreH17 : (first_left >= INT_MIN)) (PreH18 : (total >= INT_MIN)) (PreH19 : (inf >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (n >= INT_MIN)) (PreH22 : (left <= last_left)) (PreH23 : (inf = INT_MAX)) (PreH24 : (start = (c - 1))) (PreH25 : (total = (Znth n prefix_l (0 : Int)))) (PreH26 : (1 <= n)) (PreH27 : (n <= 50)) (PreH28 : (1 <= c)) (PreH29 : (c <= n)) (PreH30 : ((0 : Int) <= start)) (PreH31 : (start  <  n)) (PreH32 : (2 <= len)) (PreH33 : (len <= n)) (PreH34 : (1 <= total)) (PreH35 : (total <= 5000)) (PreH36 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH37 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH38 : ((0 : Int) <= first_left)) (PreH39 : (first_left <= last_left)) (PreH40 : (first_left <= left)) (PreH41 : (left <= (last_left + 1))) (PreH42 : (((@Zlength Int) (pos_l)) = n)) (PreH43 : (((@Zlength Int) (power_l)) = n)) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH46 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH51 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH52 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH53 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH54 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH55 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH56 : (((@Zlength (List Int)) (left_table)) = n)) (PreH57 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH58 : (((@Zlength (List Int)) (right_table)) = n)) (PreH59 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (((( &( "dp_r" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) (left + 1) (0 : Int) n n right_table)
-  ** (((( &( "dp_l" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) (left + 1) (0 : Int) n n left_table)
-  ** ((( &( "best" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-|--
-  “ ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int))))))) ” &&
-  “ ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000)) ” &&
-  “ ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf) ” &&
-  “ (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) >= inf) ” &&
-  “ (left  <  start) ” &&
-  “ ((0 : Int) <= left) ” &&
-  “ (left <= start) ” &&
-  “ (start <= ((left + len) - 1)) ” &&
-  “ (((left + len) - 1)  <  n) ” &&
-  “ (last_left <= INT_MAX) ” &&
-  “ (first_left <= INT_MAX) ” &&
-  “ (total <= INT_MAX) ” &&
-  “ (inf <= INT_MAX) ” &&
-  “ (c <= INT_MAX) ” &&
-  “ (n <= INT_MAX) ” &&
-  “ (last_left >= INT_MIN) ” &&
-  “ (first_left >= INT_MIN) ” &&
-  “ (total >= INT_MIN) ” &&
-  “ (inf >= INT_MIN) ” &&
-  “ (c >= INT_MIN) ” &&
-  “ (n >= INT_MIN) ” &&
-  “ (left <= last_left) ” &&
-  “ (inf = INT_MAX) ” &&
-  “ (start = (c - 1)) ” &&
-  “ (total = (Znth n prefix_l (0 : Int))) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 50) ” &&
-  “ (1 <= c) ” &&
-  “ (c <= n) ” &&
-  “ ((0 : Int) <= start) ” &&
-  “ (start  <  n) ” &&
-  “ (2 <= len) ” &&
-  “ (len <= n) ” &&
-  “ (1 <= total) ” &&
-  “ (total <= 5000) ” &&
-  “ (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1)))) ” &&
-  “ (last_left = ((min (α := Int)) ((n - len)) (start))) ” &&
-  “ ((0 : Int) <= first_left) ” &&
-  “ (first_left <= last_left) ” &&
-  “ (first_left <= left) ” &&
-  “ (left <= (last_left + 1)) ” &&
-  “ (((@Zlength Int) (pos_l)) = n) ” &&
-  “ (((@Zlength Int) (power_l)) = n) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int)))) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) (1)) power_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l) ” &&
-  “ forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf)) ” &&
-  “ forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf)) ” &&
-  “ (StreetlightPrefixProgress power_l prefix_l n) ” &&
-  “ (((@Zlength Int) (prefix_l)) = (n + 1)) ” &&
-  “ (StreetlightLeftProgress pos_l power_l left_table right_table n start len left) ” &&
-  “ (((@Zlength (List Int)) (left_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table))) ” &&
-  “ (((@Zlength (List Int)) (right_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table))) ”
-  &&  (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (((( &( "dp_r" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) (left + 1) (0 : Int) n n right_table)
-  ** (((( &( "dp_l" ) ) + ((((left + 1) * n) + ((left + len) - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1) * n) * sizeof(INT))) ((left + len) - 1) (0 : Int) n (Znth (left + 1) left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) (left + 1) (0 : Int) n n left_table)
-  ** ((( &( "best" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-) ∨
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))))) (PreH2 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH3 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf)) (PreH4 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) >= inf)) (PreH5 : (left  <  start)) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= start)) (PreH8 : (start <= ((left + len) - 1))) (PreH9 : (((left + len) - 1)  <  n)) (PreH10 : (last_left <= INT_MAX)) (PreH11 : (first_left <= INT_MAX)) (PreH12 : (total <= INT_MAX)) (PreH13 : (inf <= INT_MAX)) (PreH14 : (c <= INT_MAX)) (PreH15 : (n <= INT_MAX)) (PreH16 : (last_left >= INT_MIN)) (PreH17 : (first_left >= INT_MIN)) (PreH18 : (total >= INT_MIN)) (PreH19 : (inf >= INT_MIN)) (PreH20 : (c >= INT_MIN)) (PreH21 : (n >= INT_MIN)) (PreH22 : (left <= last_left)) (PreH23 : (inf = INT_MAX)) (PreH24 : (start = (c - 1))) (PreH25 : (total = (Znth n prefix_l (0 : Int)))) (PreH26 : (1 <= n)) (PreH27 : (n <= 50)) (PreH28 : (1 <= c)) (PreH29 : (c <= n)) (PreH30 : ((0 : Int) <= start)) (PreH31 : (start  <  n)) (PreH32 : (2 <= len)) (PreH33 : (len <= n)) (PreH34 : (1 <= total)) (PreH35 : (total <= 5000)) (PreH36 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH37 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH38 : ((0 : Int) <= first_left)) (PreH39 : (first_left <= last_left)) (PreH40 : (first_left <= left)) (PreH41 : (left <= (last_left + 1))) (PreH42 : (((@Zlength Int) (pos_l)) = n)) (PreH43 : (((@Zlength Int) (power_l)) = n)) (PreH44 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH45 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH46 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH51 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH52 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH53 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH54 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH55 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH56 : (((@Zlength (List Int)) (left_table)) = n)) (PreH57 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH58 : (((@Zlength (List Int)) (right_table)) = n)) (PreH59 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  TT && emp 
-|--
-  “ ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000)) ” &&
-  “ ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int))))))) ”
-  &&  emp
-)
-
 theorem proof_of_solve_entail_wit_15_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_15_2 := by
-  change canonical_solve_entail_wit_15_2
-  unfold canonical_solve_entail_wit_15_2
+  unfold SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_15_2
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len first_left last_left left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57 H58 H59
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -2470,6 +2101,7 @@ theorem proof_of_solve_entail_wit_15_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_16_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int))))))  <  (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH2 : ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf)) (PreH7 : ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH8 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH9 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))))) (PreH10 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH11 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))  <  inf)) (PreH12 : (left  <  start)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= start)) (PreH15 : (start <= ((left + len) - 1))) (PreH16 : (((left + len) - 1)  <  n)) (PreH17 : (last_left <= INT_MAX)) (PreH18 : (first_left <= INT_MAX)) (PreH19 : (total <= INT_MAX)) (PreH20 : (inf <= INT_MAX)) (PreH21 : (c <= INT_MAX)) (PreH22 : (n <= INT_MAX)) (PreH23 : (last_left >= INT_MIN)) (PreH24 : (first_left >= INT_MIN)) (PreH25 : (total >= INT_MIN)) (PreH26 : (inf >= INT_MIN)) (PreH27 : (c >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (left <= last_left)) (PreH30 : (inf = INT_MAX)) (PreH31 : (start = (c - 1))) (PreH32 : (total = (Znth n prefix_l (0 : Int)))) (PreH33 : (1 <= n)) (PreH34 : (n <= 50)) (PreH35 : (1 <= c)) (PreH36 : (c <= n)) (PreH37 : ((0 : Int) <= start)) (PreH38 : (start  <  n)) (PreH39 : (2 <= len)) (PreH40 : (len <= n)) (PreH41 : (1 <= total)) (PreH42 : (total <= 5000)) (PreH43 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH44 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH45 : ((0 : Int) <= first_left)) (PreH46 : (first_left <= last_left)) (PreH47 : (first_left <= left)) (PreH48 : (left <= (last_left + 1))) (PreH49 : (((@Zlength Int) (pos_l)) = n)) (PreH50 : (((@Zlength Int) (power_l)) = n)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH53 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH56 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH57 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH58 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH59 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH60 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH61 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH62 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH63 : (((@Zlength (List Int)) (left_table)) = n)) (PreH64 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH65 : (((@Zlength (List Int)) (right_table)) = n)) (PreH66 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -2672,6 +2304,7 @@ forall (PreH1 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_tabl
 theorem proof_of_solve_entail_wit_16_1 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_16_1 := by
   change canonical_solve_entail_wit_16_1
   unfold canonical_solve_entail_wit_16_1
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len first_left last_left left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57 H58 H59 H60 H61 H62 H63 H64 H65 H66
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
     intro k hk;exact ⟨(Forall_Znth _ 0 pos_l).mp H51 k hk,(Forall_Znth _ 0 pos_l).mp H52 k hk⟩
@@ -2818,6 +2451,7 @@ theorem proof_of_solve_entail_wit_16_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact Or.inr (Or.inr (⟨prefix_l,left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hp46,hp47,hp48,hp49,hp50,hsp heap hh⟩))
 
 private noncomputable def canonical_solve_entail_wit_16_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int))))))  <  inf)) (PreH2 : ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf)) (PreH7 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) >= inf)) (PreH8 : (left  <  start)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= start)) (PreH11 : (start <= ((left + len) - 1))) (PreH12 : (((left + len) - 1)  <  n)) (PreH13 : (last_left <= INT_MAX)) (PreH14 : (first_left <= INT_MAX)) (PreH15 : (total <= INT_MAX)) (PreH16 : (inf <= INT_MAX)) (PreH17 : (c <= INT_MAX)) (PreH18 : (n <= INT_MAX)) (PreH19 : (last_left >= INT_MIN)) (PreH20 : (first_left >= INT_MIN)) (PreH21 : (total >= INT_MIN)) (PreH22 : (inf >= INT_MIN)) (PreH23 : (c >= INT_MIN)) (PreH24 : (n >= INT_MIN)) (PreH25 : (left <= last_left)) (PreH26 : (inf = INT_MAX)) (PreH27 : (start = (c - 1))) (PreH28 : (total = (Znth n prefix_l (0 : Int)))) (PreH29 : (1 <= n)) (PreH30 : (n <= 50)) (PreH31 : (1 <= c)) (PreH32 : (c <= n)) (PreH33 : ((0 : Int) <= start)) (PreH34 : (start  <  n)) (PreH35 : (2 <= len)) (PreH36 : (len <= n)) (PreH37 : (1 <= total)) (PreH38 : (total <= 5000)) (PreH39 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH40 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH41 : ((0 : Int) <= first_left)) (PreH42 : (first_left <= last_left)) (PreH43 : (first_left <= left)) (PreH44 : (left <= (last_left + 1))) (PreH45 : (((@Zlength Int) (pos_l)) = n)) (PreH46 : (((@Zlength Int) (power_l)) = n)) (PreH47 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH48 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH49 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH50 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH51 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH52 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH53 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH54 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH55 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH56 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH57 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH58 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH59 : (((@Zlength (List Int)) (left_table)) = n)) (PreH60 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH61 : (((@Zlength (List Int)) (right_table)) = n)) (PreH62 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -3020,6 +2654,7 @@ forall (PreH1 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_tabl
 theorem proof_of_solve_entail_wit_16_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_16_2 := by
   change canonical_solve_entail_wit_16_2
   unfold canonical_solve_entail_wit_16_2
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len first_left last_left left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57 H58 H59 H60 H61 H62
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
     intro k hk;exact ⟨(Forall_Znth _ 0 pos_l).mp H47 k hk,(Forall_Znth _ 0 pos_l).mp H48 k hk⟩
@@ -3166,6 +2801,7 @@ theorem proof_of_solve_entail_wit_16_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact Or.inr (Or.inl (⟨prefix_l,left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hp46,hp47,hp48,hp49,hp50,hsp heap hh⟩))
 
 private noncomputable def canonical_solve_entail_wit_16_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) >= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH2 : ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int)))  <  inf)) (PreH7 : ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH8 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH9 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))))) (PreH10 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH11 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))  <  inf)) (PreH12 : (left  <  start)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= start)) (PreH15 : (start <= ((left + len) - 1))) (PreH16 : (((left + len) - 1)  <  n)) (PreH17 : (last_left <= INT_MAX)) (PreH18 : (first_left <= INT_MAX)) (PreH19 : (total <= INT_MAX)) (PreH20 : (inf <= INT_MAX)) (PreH21 : (c <= INT_MAX)) (PreH22 : (n <= INT_MAX)) (PreH23 : (last_left >= INT_MIN)) (PreH24 : (first_left >= INT_MIN)) (PreH25 : (total >= INT_MIN)) (PreH26 : (inf >= INT_MIN)) (PreH27 : (c >= INT_MIN)) (PreH28 : (n >= INT_MIN)) (PreH29 : (left <= last_left)) (PreH30 : (inf = INT_MAX)) (PreH31 : (start = (c - 1))) (PreH32 : (total = (Znth n prefix_l (0 : Int)))) (PreH33 : (1 <= n)) (PreH34 : (n <= 50)) (PreH35 : (1 <= c)) (PreH36 : (c <= n)) (PreH37 : ((0 : Int) <= start)) (PreH38 : (start  <  n)) (PreH39 : (2 <= len)) (PreH40 : (len <= n)) (PreH41 : (1 <= total)) (PreH42 : (total <= 5000)) (PreH43 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH44 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH45 : ((0 : Int) <= first_left)) (PreH46 : (first_left <= last_left)) (PreH47 : (first_left <= left)) (PreH48 : (left <= (last_left + 1))) (PreH49 : (((@Zlength Int) (pos_l)) = n)) (PreH50 : (((@Zlength Int) (power_l)) = n)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH53 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH54 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH55 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH56 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH57 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH58 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH59 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH60 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH61 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH62 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH63 : (((@Zlength (List Int)) (left_table)) = n)) (PreH64 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH65 : (((@Zlength (List Int)) (right_table)) = n)) (PreH66 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -3368,6 +3004,7 @@ forall (PreH1 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_tabl
 theorem proof_of_solve_entail_wit_16_3 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_16_3 := by
   change canonical_solve_entail_wit_16_3
   unfold canonical_solve_entail_wit_16_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len first_left last_left left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57 H58 H59 H60 H61 H62 H63 H64 H65 H66
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
     intro k hk;exact ⟨(Forall_Znth _ 0 pos_l).mp H51 k hk,(Forall_Znth _ 0 pos_l).mp H52 k hk⟩
@@ -3514,6 +3151,7 @@ theorem proof_of_solve_entail_wit_16_3 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact Or.inl (⟨prefix_l,left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hp46,hp47,hp48,hp49,hp50,hsp heap hh⟩)
 
 private noncomputable def canonical_solve_entail_wit_16_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table __default)) ((0 : Int))) >= inf)) (PreH2 : ((0 : Int) <= (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) + (((Znth (left + 1) pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth (((left + len) - 1) + 1) prefix_l (0 : Int)) - (Znth (left + 1) prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table __default)) ((0 : Int)))  <  inf)) (PreH7 : (left  <  start)) (PreH8 : ((0 : Int) <= left)) (PreH9 : (left <= start)) (PreH10 : (start <= ((left + len) - 1))) (PreH11 : (((left + len) - 1)  <  n)) (PreH12 : (last_left <= INT_MAX)) (PreH13 : (first_left <= INT_MAX)) (PreH14 : (total <= INT_MAX)) (PreH15 : (inf <= INT_MAX)) (PreH16 : (c <= INT_MAX)) (PreH17 : (n <= INT_MAX)) (PreH18 : (last_left >= INT_MIN)) (PreH19 : (first_left >= INT_MIN)) (PreH20 : (total >= INT_MIN)) (PreH21 : (inf >= INT_MIN)) (PreH22 : (c >= INT_MIN)) (PreH23 : (n >= INT_MIN)) (PreH24 : (left <= last_left)) (PreH25 : (inf = INT_MAX)) (PreH26 : (start = (c - 1))) (PreH27 : (total = (Znth n prefix_l (0 : Int)))) (PreH28 : (1 <= n)) (PreH29 : (n <= 50)) (PreH30 : (1 <= c)) (PreH31 : (c <= n)) (PreH32 : ((0 : Int) <= start)) (PreH33 : (start  <  n)) (PreH34 : (2 <= len)) (PreH35 : (len <= n)) (PreH36 : (1 <= total)) (PreH37 : (total <= 5000)) (PreH38 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH39 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH40 : ((0 : Int) <= first_left)) (PreH41 : (first_left <= last_left)) (PreH42 : (first_left <= left)) (PreH43 : (left <= (last_left + 1))) (PreH44 : (((@Zlength Int) (pos_l)) = n)) (PreH45 : (((@Zlength Int) (power_l)) = n)) (PreH46 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH47 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH48 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH49 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH50 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH51 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH52 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH53 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH54 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH55 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH56 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH57 : (StreetlightLeftProgress pos_l power_l left_table right_table n start len left)) (PreH58 : (((@Zlength (List Int)) (left_table)) = n)) (PreH59 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH60 : (((@Zlength (List Int)) (right_table)) = n)) (PreH61 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -3655,6 +3293,7 @@ forall (PreH1 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) right_table
 theorem proof_of_solve_entail_wit_16_4 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_16_4 := by
   change canonical_solve_entail_wit_16_4
   unfold canonical_solve_entail_wit_16_4
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len first_left last_left left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57 H58 H59 H60 H61
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
     intro k hk;exact ⟨(Forall_Znth _ 0 pos_l).mp H46 k hk,(Forall_Znth _ 0 pos_l).mp H47 k hk⟩
@@ -3803,6 +3442,7 @@ theorem proof_of_solve_entail_wit_16_4 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact Or.inl (⟨prefix_l,left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hp46,hp47,hp48,hp49,hp50,hsp heap hh⟩)
 
 private noncomputable def canonical_solve_entail_wit_16_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -3944,6 +3584,7 @@ forall (PreH1 : (((@Znth Int) (((left + len) - 1)) ((Znth (left + 1) left_table 
 theorem proof_of_solve_entail_wit_16_5 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_16_5 := by
   change canonical_solve_entail_wit_16_5
   unfold canonical_solve_entail_wit_16_5
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len first_left last_left left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54 H55 H56 H57 H58 H59 H60 H61
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -4069,6 +3710,7 @@ theorem proof_of_solve_entail_wit_16_5 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_17_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (remain : Int) (prev : Int) (best : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -4217,6 +3859,7 @@ theorem proof_of_solve_entail_wit_17_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   omega
 
 private noncomputable def canonical_solve_entail_wit_17_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (remain : Int) (prev : Int) (best : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -4341,6 +3984,7 @@ forall (PreH1 : (best <= INT_MAX)) (PreH2 : (best >= INT_MIN)) (PreH3 : (inf = I
 theorem proof_of_solve_entail_wit_17_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_17_2 := by
   change canonical_solve_entail_wit_17_2
   unfold canonical_solve_entail_wit_17_2
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right remain prev best first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -4474,6 +4118,7 @@ theorem proof_of_solve_entail_wit_17_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨(replace_Znth left (replace_Znth right best (Znth left left_table __default)) left_table),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_17_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (remain : Int) (prev : Int) (best : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -4598,6 +4243,7 @@ forall (PreH1 : (best <= INT_MAX)) (PreH2 : (best >= INT_MIN)) (PreH3 : (inf = I
 theorem proof_of_solve_entail_wit_17_3 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_17_3 := by
   change canonical_solve_entail_wit_17_3
   unfold canonical_solve_entail_wit_17_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right remain prev best first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -4731,6 +4377,7 @@ theorem proof_of_solve_entail_wit_17_3 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨(replace_Znth left (replace_Znth right best (Znth left left_table __default)) left_table),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_17_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (remain : Int) (prev : Int) (best : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -4855,6 +4502,7 @@ forall (PreH1 : (best <= INT_MAX)) (PreH2 : (best >= INT_MIN)) (PreH3 : (inf = I
 theorem proof_of_solve_entail_wit_17_4 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_17_4 := by
   change canonical_solve_entail_wit_17_4
   unfold canonical_solve_entail_wit_17_4
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right remain prev best first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -4988,6 +4636,7 @@ theorem proof_of_solve_entail_wit_17_4 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨(replace_Znth left (replace_Znth right best (Znth left left_table __default)) left_table),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_17_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (remain : Int) (prev : Int) (best : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -5112,6 +4761,7 @@ forall (PreH1 : (best <= INT_MAX)) (PreH2 : (best >= INT_MIN)) (PreH3 : (inf = I
 theorem proof_of_solve_entail_wit_17_5 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_17_5 := by
   change canonical_solve_entail_wit_17_5
   unfold canonical_solve_entail_wit_17_5
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right remain prev best first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -5245,6 +4895,7 @@ theorem proof_of_solve_entail_wit_17_5 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨(replace_Znth left (replace_Znth right best (Znth left left_table __default)) left_table),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_17_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -5363,6 +5014,7 @@ theorem proof_of_solve_entail_wit_17_6 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_18 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -5481,6 +5133,7 @@ theorem proof_of_solve_entail_wit_18 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_19 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -5603,104 +5256,8 @@ theorem proof_of_solve_entail_wit_19 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   intro heap hh
   exact ⟨hp0,hp1,hsp heap hh⟩
 
-private noncomputable def canonical_solve_entail_wit_20_1 : Prop :=
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf)) (PreH2 : ((0 : Int) <= (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))  <  inf)) (PreH7 : (right > start)) (PreH8 : (inf = INT_MAX)) (PreH9 : (start = (c - 1))) (PreH10 : (total = (Znth n prefix_l (0 : Int)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 50)) (PreH13 : (1 <= c)) (PreH14 : (c <= n)) (PreH15 : ((0 : Int) <= start)) (PreH16 : (start  <  n)) (PreH17 : (2 <= len)) (PreH18 : (len <= n)) (PreH19 : ((0 : Int) <= left)) (PreH20 : (left <= start)) (PreH21 : (right = ((left + len) - 1))) (PreH22 : (start <= right)) (PreH23 : (right  <  n)) (PreH24 : (1 <= total)) (PreH25 : (total <= 5000)) (PreH26 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH27 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH28 : (first_left <= left)) (PreH29 : (left <= last_left)) (PreH30 : (((@Zlength Int) (pos_l)) = n)) (PreH31 : (((@Zlength Int) (power_l)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH34 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH39 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH40 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH41 : ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf))) (PreH42 : ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf))) (PreH43 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH44 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH45 : (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left)) (PreH46 : (((@Zlength (List Int)) (left_table)) = n)) (PreH47 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH48 : (((@Zlength (List Int)) (right_table)) = n)) (PreH49 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  (((( &( "dp_r" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) left (0 : Int) n n right_table)
-  ** (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (((( &( "dp_l" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) left (0 : Int) n n left_table)
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** ((( &( "inf" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-|--
-  “ ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf) ” &&
-  “ ((0 : Int) <= (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int))))))) ” &&
-  “ ((((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000)) ” &&
-  “ ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))  <  inf) ” &&
-  “ (right > start) ” &&
-  “ (inf = INT_MAX) ” &&
-  “ (start = (c - 1)) ” &&
-  “ (total = (Znth n prefix_l (0 : Int))) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 50) ” &&
-  “ (1 <= c) ” &&
-  “ (c <= n) ” &&
-  “ ((0 : Int) <= start) ” &&
-  “ (start  <  n) ” &&
-  “ (2 <= len) ” &&
-  “ (len <= n) ” &&
-  “ ((0 : Int) <= left) ” &&
-  “ (left <= start) ” &&
-  “ (right = ((left + len) - 1)) ” &&
-  “ (start <= right) ” &&
-  “ (right  <  n) ” &&
-  “ (1 <= total) ” &&
-  “ (total <= 5000) ” &&
-  “ (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1)))) ” &&
-  “ (last_left = ((min (α := Int)) ((n - len)) (start))) ” &&
-  “ (first_left <= left) ” &&
-  “ (left <= last_left) ” &&
-  “ (((@Zlength Int) (pos_l)) = n) ” &&
-  “ (((@Zlength Int) (power_l)) = n) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int)))) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) (1)) power_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l) ” &&
-  “ forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf)) ” &&
-  “ forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf)) ” &&
-  “ ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf)) ” &&
-  “ ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf)) ” &&
-  “ (StreetlightPrefixProgress power_l prefix_l n) ” &&
-  “ (((@Zlength Int) (prefix_l)) = (n + 1)) ” &&
-  “ (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left) ” &&
-  “ (((@Zlength (List Int)) (left_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table))) ” &&
-  “ (((@Zlength (List Int)) (right_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table))) ”
-  &&  (((( &( "dp_r" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) left (0 : Int) n n right_table)
-  ** (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (((( &( "dp_l" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) left (0 : Int) n n left_table)
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** ((( &( "inf" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-) ∨
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf)) (PreH2 : ((0 : Int) <= (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))  <  inf)) (PreH7 : (right > start)) (PreH8 : (inf = INT_MAX)) (PreH9 : (start = (c - 1))) (PreH10 : (total = (Znth n prefix_l (0 : Int)))) (PreH11 : (1 <= n)) (PreH12 : (n <= 50)) (PreH13 : (1 <= c)) (PreH14 : (c <= n)) (PreH15 : ((0 : Int) <= start)) (PreH16 : (start  <  n)) (PreH17 : (2 <= len)) (PreH18 : (len <= n)) (PreH19 : ((0 : Int) <= left)) (PreH20 : (left <= start)) (PreH21 : (right = ((left + len) - 1))) (PreH22 : (start <= right)) (PreH23 : (right  <  n)) (PreH24 : (1 <= total)) (PreH25 : (total <= 5000)) (PreH26 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH27 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH28 : (first_left <= left)) (PreH29 : (left <= last_left)) (PreH30 : (((@Zlength Int) (pos_l)) = n)) (PreH31 : (((@Zlength Int) (power_l)) = n)) (PreH32 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH33 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH34 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH39 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH40 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH41 : ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf))) (PreH42 : ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf))) (PreH43 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH44 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH45 : (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left)) (PreH46 : (((@Zlength (List Int)) (left_table)) = n)) (PreH47 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH48 : (((@Zlength (List Int)) (right_table)) = n)) (PreH49 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  TT && emp 
-|--
-  “ (((@Znth Int) ((((left + len) - 1) - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ ((0 : Int) <= ((@Znth Int) ((((left + len) - 1) - 1)) ((Znth left right_table __default)) ((0 : Int)))) ”
-  &&  emp
-)
-
 theorem proof_of_solve_entail_wit_20_1 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_20_1 := by
-  change canonical_solve_entail_wit_20_1
-  unfold canonical_solve_entail_wit_20_1
+  unfold SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_20_1
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -5732,100 +5289,8 @@ theorem proof_of_solve_entail_wit_20_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   intro heap hh
   exact ⟨hp0,hp1,hsp heap hh⟩
 
-private noncomputable def canonical_solve_entail_wit_20_2 : Prop :=
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf)) (PreH2 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) >= inf)) (PreH3 : (right > start)) (PreH4 : (inf = INT_MAX)) (PreH5 : (start = (c - 1))) (PreH6 : (total = (Znth n prefix_l (0 : Int)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 50)) (PreH9 : (1 <= c)) (PreH10 : (c <= n)) (PreH11 : ((0 : Int) <= start)) (PreH12 : (start  <  n)) (PreH13 : (2 <= len)) (PreH14 : (len <= n)) (PreH15 : ((0 : Int) <= left)) (PreH16 : (left <= start)) (PreH17 : (right = ((left + len) - 1))) (PreH18 : (start <= right)) (PreH19 : (right  <  n)) (PreH20 : (1 <= total)) (PreH21 : (total <= 5000)) (PreH22 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH23 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH24 : (first_left <= left)) (PreH25 : (left <= last_left)) (PreH26 : (((@Zlength Int) (pos_l)) = n)) (PreH27 : (((@Zlength Int) (power_l)) = n)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH35 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH36 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH37 : ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf))) (PreH38 : ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf))) (PreH39 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH40 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH41 : (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left)) (PreH42 : (((@Zlength (List Int)) (left_table)) = n)) (PreH43 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH44 : (((@Zlength (List Int)) (right_table)) = n)) (PreH45 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  (((( &( "dp_r" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) left (0 : Int) n n right_table)
-  ** (((( &( "dp_l" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) left (0 : Int) n n left_table)
-  ** ((( &( "best" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-|--
-  “ ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) >= inf) ” &&
-  “ (right > start) ” &&
-  “ (inf = INT_MAX) ” &&
-  “ (start = (c - 1)) ” &&
-  “ (total = (Znth n prefix_l (0 : Int))) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 50) ” &&
-  “ (1 <= c) ” &&
-  “ (c <= n) ” &&
-  “ ((0 : Int) <= start) ” &&
-  “ (start  <  n) ” &&
-  “ (2 <= len) ” &&
-  “ (len <= n) ” &&
-  “ ((0 : Int) <= left) ” &&
-  “ (left <= start) ” &&
-  “ (right = ((left + len) - 1)) ” &&
-  “ (start <= right) ” &&
-  “ (right  <  n) ” &&
-  “ (1 <= total) ” &&
-  “ (total <= 5000) ” &&
-  “ (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1)))) ” &&
-  “ (last_left = ((min (α := Int)) ((n - len)) (start))) ” &&
-  “ (first_left <= left) ” &&
-  “ (left <= last_left) ” &&
-  “ (((@Zlength Int) (pos_l)) = n) ” &&
-  “ (((@Zlength Int) (power_l)) = n) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int)))) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) (1)) power_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l) ” &&
-  “ forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf)) ” &&
-  “ forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf)) ” &&
-  “ ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf)) ” &&
-  “ ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf)) ” &&
-  “ (StreetlightPrefixProgress power_l prefix_l n) ” &&
-  “ (((@Zlength Int) (prefix_l)) = (n + 1)) ” &&
-  “ (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left) ” &&
-  “ (((@Zlength (List Int)) (left_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table))) ” &&
-  “ (((@Zlength (List Int)) (right_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table))) ”
-  &&  (((( &( "dp_r" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) left (0 : Int) n n right_table)
-  ** (((( &( "dp_l" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) left (0 : Int) n n left_table)
-  ** ((( &( "best" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-) ∨
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf)) (PreH2 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) >= inf)) (PreH3 : (right > start)) (PreH4 : (inf = INT_MAX)) (PreH5 : (start = (c - 1))) (PreH6 : (total = (Znth n prefix_l (0 : Int)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 50)) (PreH9 : (1 <= c)) (PreH10 : (c <= n)) (PreH11 : ((0 : Int) <= start)) (PreH12 : (start  <  n)) (PreH13 : (2 <= len)) (PreH14 : (len <= n)) (PreH15 : ((0 : Int) <= left)) (PreH16 : (left <= start)) (PreH17 : (right = ((left + len) - 1))) (PreH18 : (start <= right)) (PreH19 : (right  <  n)) (PreH20 : (1 <= total)) (PreH21 : (total <= 5000)) (PreH22 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH23 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH24 : (first_left <= left)) (PreH25 : (left <= last_left)) (PreH26 : (((@Zlength Int) (pos_l)) = n)) (PreH27 : (((@Zlength Int) (power_l)) = n)) (PreH28 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH29 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH30 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH31 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH32 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH35 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH36 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH37 : ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf))) (PreH38 : ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf))) (PreH39 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH40 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH41 : (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left)) (PreH42 : (((@Zlength (List Int)) (left_table)) = n)) (PreH43 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH44 : (((@Zlength (List Int)) (right_table)) = n)) (PreH45 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  TT && emp 
-|--
-  “ (((@Znth Int) ((((left + len) - 1) - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ ((0 : Int) <= ((@Znth Int) ((((left + len) - 1) - 1)) ((Znth left right_table __default)) ((0 : Int)))) ”
-  &&  emp
-)
-
 theorem proof_of_solve_entail_wit_20_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_20_2 := by
-  change canonical_solve_entail_wit_20_2
-  unfold canonical_solve_entail_wit_20_2
+  unfold SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_20_2
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -5858,6 +5323,7 @@ theorem proof_of_solve_entail_wit_20_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_21_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -5989,102 +5455,8 @@ theorem proof_of_solve_entail_wit_21_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   intro heap hh
   exact ⟨hp0,hp1,hsp heap hh⟩
 
-private noncomputable def canonical_solve_entail_wit_21_2 : Prop :=
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))))) (PreH2 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH3 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf)) (PreH4 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) >= inf)) (PreH5 : (right > start)) (PreH6 : (inf = INT_MAX)) (PreH7 : (start = (c - 1))) (PreH8 : (total = (Znth n prefix_l (0 : Int)))) (PreH9 : (1 <= n)) (PreH10 : (n <= 50)) (PreH11 : (1 <= c)) (PreH12 : (c <= n)) (PreH13 : ((0 : Int) <= start)) (PreH14 : (start  <  n)) (PreH15 : (2 <= len)) (PreH16 : (len <= n)) (PreH17 : ((0 : Int) <= left)) (PreH18 : (left <= start)) (PreH19 : (right = ((left + len) - 1))) (PreH20 : (start <= right)) (PreH21 : (right  <  n)) (PreH22 : (1 <= total)) (PreH23 : (total <= 5000)) (PreH24 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH25 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH26 : (first_left <= left)) (PreH27 : (left <= last_left)) (PreH28 : (((@Zlength Int) (pos_l)) = n)) (PreH29 : (((@Zlength Int) (power_l)) = n)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH32 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH37 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH38 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH39 : ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf))) (PreH40 : ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf))) (PreH41 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH42 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH43 : (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left)) (PreH44 : (((@Zlength (List Int)) (left_table)) = n)) (PreH45 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH46 : (((@Zlength (List Int)) (right_table)) = n)) (PreH47 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (((( &( "dp_r" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) left (0 : Int) n n right_table)
-  ** (((( &( "dp_l" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) left (0 : Int) n n left_table)
-  ** ((( &( "best" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-|--
-  “ ((0 : Int) <= (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int))))))) ” &&
-  “ ((((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000)) ” &&
-  “ ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000)) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf) ” &&
-  “ (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) >= inf) ” &&
-  “ (right > start) ” &&
-  “ (inf = INT_MAX) ” &&
-  “ (start = (c - 1)) ” &&
-  “ (total = (Znth n prefix_l (0 : Int))) ” &&
-  “ (1 <= n) ” &&
-  “ (n <= 50) ” &&
-  “ (1 <= c) ” &&
-  “ (c <= n) ” &&
-  “ ((0 : Int) <= start) ” &&
-  “ (start  <  n) ” &&
-  “ (2 <= len) ” &&
-  “ (len <= n) ” &&
-  “ ((0 : Int) <= left) ” &&
-  “ (left <= start) ” &&
-  “ (right = ((left + len) - 1)) ” &&
-  “ (start <= right) ” &&
-  “ (right  <  n) ” &&
-  “ (1 <= total) ” &&
-  “ (total <= 5000) ” &&
-  “ (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1)))) ” &&
-  “ (last_left = ((min (α := Int)) ((n - len)) (start))) ” &&
-  “ (first_left <= left) ” &&
-  “ (left <= last_left) ” &&
-  “ (((@Zlength Int) (pos_l)) = n) ” &&
-  “ (((@Zlength Int) (power_l)) = n) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int)))) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) (1)) power_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l) ” &&
-  “ ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l) ” &&
-  “ ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l) ” &&
-  “ forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf)) ” &&
-  “ forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf)) ” &&
-  “ ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf)) ” &&
-  “ ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf)) ” &&
-  “ (StreetlightPrefixProgress power_l prefix_l n) ” &&
-  “ (((@Zlength Int) (prefix_l)) = (n + 1)) ” &&
-  “ (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left) ” &&
-  “ (((@Zlength (List Int)) (left_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table))) ” &&
-  “ (((@Zlength (List Int)) (right_table)) = n) ” &&
-  “ ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table))) ”
-  &&  (naive_C_Rules.IntArray.full pos n pos_l)
-  ** (((( &( "dp_r" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_r" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left right_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_r" ) ) left (0 : Int) n n right_table)
-  ** (((( &( "dp_l" ) ) + (((left * n) + (right - 1)) * sizeof(INT)))) # Int |-> (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))))
-  ** (naive_C_Rules.IntArray.missing_i (( &( "dp_l" ) ) + ((left * n) * sizeof(INT))) (right - 1) (0 : Int) n (Znth left left_table __default))
-  ** (naive_C_Rules.IntArray2.missing_i ( &( "dp_l" ) ) left (0 : Int) n n left_table)
-  ** ((( &( "best" ) )) # Int |-> (inf))
-  ** (naive_C_Rules.IntArray.full ( &( "pre" ) ) (n + 1) prefix_l)
-  ** (naive_C_Rules.IntArray.full power n power_l)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "pre" ) ) (n + 1) 51)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_l" ) ) (n * n) 2500)
-  ** (naive_C_Rules.IntArray.undef_seg ( &( "dp_r" ) ) (n * n) 2500)
-) ∨
-(
-forall (pos_l : (List Int)) (power_l : (List Int)) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
-forall (__default : (List Int)),
-forall (PreH1 : ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))))) (PreH2 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH3 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf)) (PreH4 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) >= inf)) (PreH5 : (right > start)) (PreH6 : (inf = INT_MAX)) (PreH7 : (start = (c - 1))) (PreH8 : (total = (Znth n prefix_l (0 : Int)))) (PreH9 : (1 <= n)) (PreH10 : (n <= 50)) (PreH11 : (1 <= c)) (PreH12 : (c <= n)) (PreH13 : ((0 : Int) <= start)) (PreH14 : (start  <  n)) (PreH15 : (2 <= len)) (PreH16 : (len <= n)) (PreH17 : ((0 : Int) <= left)) (PreH18 : (left <= start)) (PreH19 : (right = ((left + len) - 1))) (PreH20 : (start <= right)) (PreH21 : (right  <  n)) (PreH22 : (1 <= total)) (PreH23 : (total <= 5000)) (PreH24 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH25 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH26 : (first_left <= left)) (PreH27 : (left <= last_left)) (PreH28 : (((@Zlength Int) (pos_l)) = n)) (PreH29 : (((@Zlength Int) (power_l)) = n)) (PreH30 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH31 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH32 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH35 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH36 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH37 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH38 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH39 : ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf))) (PreH40 : ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf))) (PreH41 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH42 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH43 : (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left)) (PreH44 : (((@Zlength (List Int)) (left_table)) = n)) (PreH45 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH46 : (((@Zlength (List Int)) (right_table)) = n)) (PreH47 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
-  TT && emp 
-|--
-  “ ((((@Znth Int) ((((left + len) - 1) - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth (((left + len) - 1) - 1) pos_l (0 : Int))) * (total - ((Znth ((left + len) - 1) prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000)) ” &&
-  “ ((0 : Int) <= (((@Znth Int) ((((left + len) - 1) - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth ((left + len) - 1) pos_l (0 : Int)) - (Znth (((left + len) - 1) - 1) pos_l (0 : Int))) * (total - ((Znth ((left + len) - 1) prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int))))))) ”
-  &&  emp
-)
-
 theorem proof_of_solve_entail_wit_21_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_21_2 := by
-  change canonical_solve_entail_wit_21_2
-  unfold canonical_solve_entail_wit_21_2
+  unfold SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_21_2
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -6120,6 +5492,7 @@ theorem proof_of_solve_entail_wit_21_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_22_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int))))))  <  (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))))) (PreH2 : ((0 : Int) <= (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf)) (PreH7 : ((0 : Int) <= (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))))) (PreH8 : ((((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH9 : ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))))) (PreH10 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH11 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))  <  inf)) (PreH12 : (right > start)) (PreH13 : (inf = INT_MAX)) (PreH14 : (start = (c - 1))) (PreH15 : (total = (Znth n prefix_l (0 : Int)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 50)) (PreH18 : (1 <= c)) (PreH19 : (c <= n)) (PreH20 : ((0 : Int) <= start)) (PreH21 : (start  <  n)) (PreH22 : (2 <= len)) (PreH23 : (len <= n)) (PreH24 : ((0 : Int) <= left)) (PreH25 : (left <= start)) (PreH26 : (right = ((left + len) - 1))) (PreH27 : (start <= right)) (PreH28 : (right  <  n)) (PreH29 : (1 <= total)) (PreH30 : (total <= 5000)) (PreH31 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH32 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH33 : (first_left <= left)) (PreH34 : (left <= last_left)) (PreH35 : (((@Zlength Int) (pos_l)) = n)) (PreH36 : (((@Zlength Int) (power_l)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH40 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH41 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH44 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH45 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH46 : ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf))) (PreH47 : ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf))) (PreH48 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH49 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH50 : (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left)) (PreH51 : (((@Zlength (List Int)) (left_table)) = n)) (PreH52 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH53 : (((@Zlength (List Int)) (right_table)) = n)) (PreH54 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -6259,6 +5632,7 @@ forall (PreH1 : ((((@Znth Int) ((right - 1)) ((Znth left right_table __default))
 theorem proof_of_solve_entail_wit_22_1 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_22_1 := by
   change canonical_solve_entail_wit_22_1
   unfold canonical_solve_entail_wit_22_1
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len left right first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
     intro k hk;exact ⟨(Forall_Znth _ 0 pos_l).mp H37 k hk,(Forall_Znth _ 0 pos_l).mp H38 k hk⟩
@@ -6403,6 +5777,7 @@ theorem proof_of_solve_entail_wit_22_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact Or.inr (⟨prefix_l,left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hp46,hp47,hp48,hp49,hsp heap hh⟩)
 
 private noncomputable def canonical_solve_entail_wit_22_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int))))))  <  inf)) (PreH2 : ((0 : Int) <= (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf)) (PreH7 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) >= inf)) (PreH8 : (right > start)) (PreH9 : (inf = INT_MAX)) (PreH10 : (start = (c - 1))) (PreH11 : (total = (Znth n prefix_l (0 : Int)))) (PreH12 : (1 <= n)) (PreH13 : (n <= 50)) (PreH14 : (1 <= c)) (PreH15 : (c <= n)) (PreH16 : ((0 : Int) <= start)) (PreH17 : (start  <  n)) (PreH18 : (2 <= len)) (PreH19 : (len <= n)) (PreH20 : ((0 : Int) <= left)) (PreH21 : (left <= start)) (PreH22 : (right = ((left + len) - 1))) (PreH23 : (start <= right)) (PreH24 : (right  <  n)) (PreH25 : (1 <= total)) (PreH26 : (total <= 5000)) (PreH27 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH28 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH29 : (first_left <= left)) (PreH30 : (left <= last_left)) (PreH31 : (((@Zlength Int) (pos_l)) = n)) (PreH32 : (((@Zlength Int) (power_l)) = n)) (PreH33 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH34 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH35 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH36 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH37 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH38 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH39 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH40 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH41 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH42 : ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf))) (PreH43 : ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf))) (PreH44 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH45 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH46 : (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left)) (PreH47 : (((@Zlength (List Int)) (left_table)) = n)) (PreH48 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH49 : (((@Zlength (List Int)) (right_table)) = n)) (PreH50 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -6542,6 +5917,7 @@ forall (PreH1 : ((((@Znth Int) ((right - 1)) ((Znth left right_table __default))
 theorem proof_of_solve_entail_wit_22_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_22_2 := by
   change canonical_solve_entail_wit_22_2
   unfold canonical_solve_entail_wit_22_2
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len left right first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
     intro k hk;exact ⟨(Forall_Znth _ 0 pos_l).mp H33 k hk,(Forall_Znth _ 0 pos_l).mp H34 k hk⟩
@@ -6686,6 +6062,7 @@ theorem proof_of_solve_entail_wit_22_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact Or.inr (⟨prefix_l,left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hp46,hp47,hp48,hp49,hsp heap hh⟩)
 
 private noncomputable def canonical_solve_entail_wit_22_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : ((((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) >= (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))))) (PreH2 : ((0 : Int) <= (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))))) (PreH3 : ((((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth (right - 1) pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH4 : ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))))) (PreH5 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH6 : (((@Znth Int) ((right - 1)) ((Znth left right_table __default)) ((0 : Int)))  <  inf)) (PreH7 : ((0 : Int) <= (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))))) (PreH8 : ((((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) + (((Znth right pos_l (0 : Int)) - (Znth left pos_l (0 : Int))) * (total - ((Znth right prefix_l (0 : Int)) - (Znth left prefix_l (0 : Int)))))) <= ((len - 1) * 40000000))) (PreH9 : ((0 : Int) <= ((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))))) (PreH10 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int))) <= ((len - 2) * 40000000))) (PreH11 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) ((0 : Int)))  <  inf)) (PreH12 : (right > start)) (PreH13 : (inf = INT_MAX)) (PreH14 : (start = (c - 1))) (PreH15 : (total = (Znth n prefix_l (0 : Int)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 50)) (PreH18 : (1 <= c)) (PreH19 : (c <= n)) (PreH20 : ((0 : Int) <= start)) (PreH21 : (start  <  n)) (PreH22 : (2 <= len)) (PreH23 : (len <= n)) (PreH24 : ((0 : Int) <= left)) (PreH25 : (left <= start)) (PreH26 : (right = ((left + len) - 1))) (PreH27 : (start <= right)) (PreH28 : (right  <  n)) (PreH29 : (1 <= total)) (PreH30 : (total <= 5000)) (PreH31 : (first_left = ((max (α := Int)) ((0 : Int)) (((start - len) + 1))))) (PreH32 : (last_left = ((min (α := Int)) ((n - len)) (start)))) (PreH33 : (first_left <= left)) (PreH34 : (left <= last_left)) (PreH35 : (((@Zlength Int) (pos_l)) = n)) (PreH36 : (((@Zlength Int) (power_l)) = n)) (PreH37 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH38 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH39 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH40 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH41 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH42 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH43 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH44 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH45 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH46 : ((left = start) -> ((Znth right (Znth left left_table __default) (0 : Int)) = inf))) (PreH47 : ((right = start) -> ((Znth right (Znth left right_table __default) (0 : Int)) = inf))) (PreH48 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH49 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH50 : (StreetlightLeftEndpointReady pos_l power_l left_table right_table n start len left)) (PreH51 : (((@Zlength (List Int)) (left_table)) = n)) (PreH52 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH53 : (((@Zlength (List Int)) (right_table)) = n)) (PreH54 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -6825,6 +6202,7 @@ forall (PreH1 : ((((@Znth Int) ((right - 1)) ((Znth left right_table __default))
 theorem proof_of_solve_entail_wit_22_3 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_22_3 := by
   change canonical_solve_entail_wit_22_3
   unfold canonical_solve_entail_wit_22_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len left right first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53 H54
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
     intro k hk;exact ⟨(Forall_Znth _ 0 pos_l).mp H37 k hk,(Forall_Znth _ 0 pos_l).mp H38 k hk⟩
@@ -6969,6 +6347,7 @@ theorem proof_of_solve_entail_wit_22_3 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact Or.inl (⟨prefix_l,left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hp46,hp47,hp48,hp49,hsp heap hh⟩)
 
 private noncomputable def canonical_solve_entail_wit_22_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -7114,6 +6493,7 @@ forall (PreH1 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) (
 theorem proof_of_solve_entail_wit_22_4 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_22_4 := by
   change canonical_solve_entail_wit_22_4
   unfold canonical_solve_entail_wit_22_4
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52 H53
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -7245,6 +6625,7 @@ theorem proof_of_solve_entail_wit_22_4 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hp46,hp47,hp48,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_22_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -7387,6 +6768,7 @@ forall (PreH1 : (((@Znth Int) ((right - 1)) ((Znth left left_table __default)) (
 theorem proof_of_solve_entail_wit_22_5 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_22_5 := by
   change canonical_solve_entail_wit_22_5
   unfold canonical_solve_entail_wit_22_5
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -7514,6 +6896,7 @@ theorem proof_of_solve_entail_wit_22_5 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨left_table,right_table,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hp37,hp38,hp39,hp40,hp41,hp42,hp43,hp44,hp45,hp46,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_23_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (remain : Int) (prev : Int) (best : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -7661,6 +7044,7 @@ theorem proof_of_solve_entail_wit_23_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   omega
 
 private noncomputable def canonical_solve_entail_wit_23_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (remain : Int) (prev : Int) (best : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -7775,6 +7159,7 @@ forall (PreH1 : (best <= INT_MAX)) (PreH2 : (best >= INT_MIN)) (PreH3 : (inf = I
 theorem proof_of_solve_entail_wit_23_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_23_2 := by
   change canonical_solve_entail_wit_23_2
   unfold canonical_solve_entail_wit_23_2
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right remain prev best first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -7895,6 +7280,7 @@ theorem proof_of_solve_entail_wit_23_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨(replace_Znth left (replace_Znth right best (Znth left right_table __default)) right_table),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_23_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (remain : Int) (prev : Int) (best : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -8009,6 +7395,7 @@ forall (PreH1 : (best <= INT_MAX)) (PreH2 : (best >= INT_MIN)) (PreH3 : (inf = I
 theorem proof_of_solve_entail_wit_23_3 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_23_3 := by
   change canonical_solve_entail_wit_23_3
   unfold canonical_solve_entail_wit_23_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total len left right remain prev best first_left last_left __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32 H33 H34 H35 H36 H37 H38 H39 H40 H41 H42 H43 H44 H45 H46 H47 H48 H49 H50 H51 H52
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
@@ -8129,6 +7516,7 @@ theorem proof_of_solve_entail_wit_23_3 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨(replace_Znth left (replace_Znth right best (Znth left right_table __default)) right_table),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hp26,hp27,hp28,hp29,hp30,hp31,hp32,hp33,hp34,hp35,hp36,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_23_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -8240,6 +7628,7 @@ theorem proof_of_solve_entail_wit_23_4 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hp1,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_24 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -8330,6 +7719,7 @@ theorem proof_of_solve_entail_wit_24 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1,hp2,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_25 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) ,
 forall (__default : (List Int)),
 forall (PreH1 : (len > n)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c - 1))) (PreH4 : (total = (Znth n prefix_l (0 : Int)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50)) (PreH7 : (1 <= c)) (PreH8 : (c <= n)) (PreH9 : ((0 : Int) <= start)) (PreH10 : (start  <  n)) (PreH11 : (2 <= len)) (PreH12 : (len <= (n + 1))) (PreH13 : (1 <= total)) (PreH14 : (total <= 5000)) (PreH15 : (((@Zlength Int) (pos_l)) = n)) (PreH16 : (((@Zlength Int) (power_l)) = n)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH20 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH21 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH22 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH23 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH24 : forall (pending_right : Int), (((((start + len) - 1) <= pending_right) ∧ (pending_right  <  n)) -> ((Znth pending_right (Znth start left_table __default) (0 : Int)) = inf))) (PreH25 : forall (pending_left : Int), ((((0 : Int) <= pending_left) ∧ (pending_left <= ((start - len) + 1))) -> ((Znth start (Znth pending_left right_table __default) (0 : Int)) = inf))) (PreH26 : (StreetlightPrefixProgress power_l prefix_l n)) (PreH27 : (((@Zlength Int) (prefix_l)) = (n + 1))) (PreH28 : (StreetlightLengthsDone pos_l power_l left_table right_table n start len)) (PreH29 : (((@Zlength (List Int)) (left_table)) = n)) (PreH30 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (left_table)))) (PreH31 : (((@Zlength (List Int)) (right_table)) = n)) (PreH32 : ((@Forall Int) ((@Eq Int) (n)) ((@List.map (List Int) Int) (StreetlightRowLength) (right_table)))) ,
@@ -8483,6 +7873,7 @@ forall (PreH1 : (len > n)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c - 1)))
 theorem proof_of_solve_entail_wit_25 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_25 := by
   change canonical_solve_entail_wit_25
   unfold canonical_solve_entail_wit_25
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30 H31 H32
   have hpos:∀ k,0≤k ∧ k < Zlength pos_l → 0≤Znth k pos_l 0 ∧ Znth k pos_l 0≤8000:=by
     intro k hk;exact ⟨(Forall_Znth _ 0 pos_l).mp H17 k hk,(Forall_Znth _ 0 pos_l).mp H18 k hk⟩
@@ -8614,6 +8005,7 @@ theorem proof_of_solve_entail_wit_25 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   · omega
 
 private noncomputable def canonical_solve_entail_wit_26_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (ans_l : Int) (ans_r : Int) ,
 forall (__default : (List Int)),
@@ -8660,6 +8052,7 @@ forall (PreH1 : (ans_l  <  ans_r)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (
 theorem proof_of_solve_entail_wit_26_1 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_26_1 := by
   change canonical_solve_entail_wit_26_1
   unfold canonical_solve_entail_wit_26_1
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total ans_l ans_r __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   have hw:Zlength power_l=Zlength pos_l:=by omega
@@ -8690,6 +8083,7 @@ theorem proof_of_solve_entail_wit_26_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_26_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (ans_l : Int) (ans_r : Int) ,
 forall (__default : (List Int)),
@@ -8736,6 +8130,7 @@ forall (PreH1 : (ans_l  <  ans_r)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (
 theorem proof_of_solve_entail_wit_26_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_26_2 := by
   change canonical_solve_entail_wit_26_2
   unfold canonical_solve_entail_wit_26_2
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total ans_l ans_r __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   have hw:Zlength power_l=Zlength pos_l:=by omega
@@ -8766,6 +8161,7 @@ theorem proof_of_solve_entail_wit_26_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_26_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (ans_l : Int) (ans_r : Int) ,
 forall (__default : (List Int)),
@@ -8812,6 +8208,7 @@ forall (PreH1 : (ans_l  <  ans_r)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (
 theorem proof_of_solve_entail_wit_26_3 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_26_3 := by
   change canonical_solve_entail_wit_26_3
   unfold canonical_solve_entail_wit_26_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total ans_l ans_r __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
   have hw:Zlength power_l=Zlength pos_l:=by omega
@@ -8842,6 +8239,7 @@ theorem proof_of_solve_entail_wit_26_3 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_27_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (ans_l : Int) (ans_r : Int) ,
 forall (__default : (List Int)),
@@ -8888,6 +8286,7 @@ forall (PreH1 : (ans_l >= ans_r)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c
 theorem proof_of_solve_entail_wit_27_1 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_27_1 := by
   change canonical_solve_entail_wit_27_1
   unfold canonical_solve_entail_wit_27_1
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total ans_l ans_r __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
   have hw:Zlength power_l=Zlength pos_l:=by omega
@@ -8918,6 +8317,7 @@ theorem proof_of_solve_entail_wit_27_1 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_27_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (ans_l : Int) (ans_r : Int) ,
 forall (__default : (List Int)),
@@ -8964,6 +8364,7 @@ forall (PreH1 : (ans_l >= ans_r)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c
 theorem proof_of_solve_entail_wit_27_2 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_27_2 := by
   change canonical_solve_entail_wit_27_2
   unfold canonical_solve_entail_wit_27_2
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total ans_l ans_r __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   have hw:Zlength power_l=Zlength pos_l:=by omega
@@ -8994,6 +8395,7 @@ theorem proof_of_solve_entail_wit_27_2 : SimpleC.EE.LLM_bench.Algorithms.streetl
   exact ⟨hp0,hsp heap hh⟩
 
 private noncomputable def canonical_solve_entail_wit_27_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (ans_l : Int) (ans_r : Int) ,
 forall (__default : (List Int)),
@@ -9040,6 +8442,7 @@ forall (PreH1 : (ans_l >= ans_r)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c
 theorem proof_of_solve_entail_wit_27_3 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_entail_wit_27_3 := by
   change canonical_solve_entail_wit_27_3
   unfold canonical_solve_entail_wit_27_3
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   right
   intro pos_l power_l n c prefix_l left_table right_table inf start total ans_l ans_r __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
   have hw:Zlength power_l=Zlength pos_l:=by omega
@@ -9078,6 +8481,7 @@ private theorem bounded_product (a b : Int) (ha:-8000≤a ∧ a≤8000) (hb:-100
   exact hm
 
 private noncomputable def canonical_solve_safety_wit_15 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (dp_l_init : (List (List Int))) (dp_r_init : (List (List Int))) (inf : Int) (start : Int) (i : Int) ,
 forall (PreH1 : (i  <  n)) (PreH2 : (inf = INT_MAX)) (PreH3 : (start = (c - 1))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50)) (PreH6 : (1 <= c)) (PreH7 : (c <= n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (((@Zlength Int) (pos_l)) = n)) (PreH11 : (((@Zlength Int) (power_l)) = n)) (PreH12 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) pos_l)) (PreH13 : ((@Forall Int) ((GE.ge (α := Int)) (8000)) pos_l)) (PreH14 : forall (k : Int), ((((0 : Int) <= k) ∧ ((k + 1)  <  n)) -> ((Znth k pos_l (0 : Int))  <  (Znth (k + 1) pos_l (0 : Int))))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (1)) power_l)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (100)) power_l)) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) ((0 : Int))) prefix_l)) (PreH18 : ((@Forall Int) ((GE.ge (α := Int)) (5000)) prefix_l)) (PreH19 : (StreetlightPrefixProgress power_l prefix_l i)) (PreH20 : (((@Zlength Int) (prefix_l)) = (i + 1))) ,
@@ -9147,6 +8551,7 @@ theorem proof_of_solve_safety_wit_15 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_44 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -9222,6 +8627,7 @@ theorem proof_of_solve_safety_wit_44 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_45 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -9297,6 +8703,7 @@ theorem proof_of_solve_safety_wit_45 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_47 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -9378,6 +8785,7 @@ theorem proof_of_solve_safety_wit_47 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_48 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -9459,6 +8867,7 @@ theorem proof_of_solve_safety_wit_48 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_57 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -9553,6 +8962,7 @@ theorem proof_of_solve_safety_wit_57 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_58 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -9647,6 +9057,7 @@ theorem proof_of_solve_safety_wit_58 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_59 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -9740,6 +9151,7 @@ theorem proof_of_solve_safety_wit_59 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_70 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -9840,6 +9252,7 @@ theorem proof_of_solve_safety_wit_70 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_71 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -9940,6 +9353,7 @@ theorem proof_of_solve_safety_wit_71 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_72 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -10039,6 +9453,7 @@ theorem proof_of_solve_safety_wit_72 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_73 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -10139,6 +9554,7 @@ theorem proof_of_solve_safety_wit_73 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_74 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -10239,6 +9655,7 @@ theorem proof_of_solve_safety_wit_74 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_75 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (first_left : Int) (last_left : Int) (left : Int) ,
 forall (__default : (List Int)),
@@ -10338,6 +9755,7 @@ theorem proof_of_solve_safety_wit_75 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_87 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -10419,6 +9837,7 @@ theorem proof_of_solve_safety_wit_87 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_88 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -10500,6 +9919,7 @@ theorem proof_of_solve_safety_wit_88 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_93 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -10594,6 +10014,7 @@ theorem proof_of_solve_safety_wit_93 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_94 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -10688,6 +10109,7 @@ theorem proof_of_solve_safety_wit_94 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_95 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -10781,6 +10203,7 @@ theorem proof_of_solve_safety_wit_95 : SimpleC.EE.LLM_bench.Algorithms.streetlig
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_104 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -10881,6 +10304,7 @@ theorem proof_of_solve_safety_wit_104 : SimpleC.EE.LLM_bench.Algorithms.streetli
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_105 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -10981,6 +10405,7 @@ theorem proof_of_solve_safety_wit_105 : SimpleC.EE.LLM_bench.Algorithms.streetli
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_106 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -11080,6 +10505,7 @@ theorem proof_of_solve_safety_wit_106 : SimpleC.EE.LLM_bench.Algorithms.streetli
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_109 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -11180,6 +10606,7 @@ theorem proof_of_solve_safety_wit_109 : SimpleC.EE.LLM_bench.Algorithms.streetli
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_110 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -11280,6 +10707,7 @@ theorem proof_of_solve_safety_wit_110 : SimpleC.EE.LLM_bench.Algorithms.streetli
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solve_safety_wit_111 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (pos_l : (List Int)) (power_l : (List Int)) (pos : Int) (power : Int) (n : Int) (c : Int) (prefix_l : (List Int)) (left_table : (List (List Int))) (right_table : (List (List Int))) (inf : Int) (start : Int) (total : Int) (len : Int) (left : Int) (right : Int) (first_left : Int) (last_left : Int) ,
 forall (__default : (List Int)),
@@ -11377,5 +10805,29 @@ theorem proof_of_solve_safety_wit_111 : SimpleC.EE.LLM_bench.Algorithms.streetli
     omega
   intro heap hh
   exact ⟨hp0,hp1⟩
+
+theorem proof_of_solve_safety_wit_53 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_53 := by
+  intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len first_left last_left left __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55
+  have hlo : 0 ≤ (left + 1) * n := mul_nonneg (by omega) (by omega)
+  have hhi : (left + 1) * n ≤ 50 * 50 := mul_le_mul (by omega) (by omega) (by omega) (by decide)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+theorem proof_of_solve_safety_wit_66 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_66 := by
+  intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len first_left last_left left __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44 PreH45 PreH46 PreH47 PreH48 PreH49 PreH50 PreH51 PreH52 PreH53 PreH54 PreH55 PreH56
+  have hlo : 0 ≤ (left + 1) * n := mul_nonneg (by omega) (by omega)
+  have hhi : (left + 1) * n ≤ 50 * 50 := mul_le_mul (by omega) (by omega) (by omega) (by decide)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+theorem proof_of_solve_safety_wit_90 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_90 := by
+  intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len left right first_left last_left __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43
+  have hlo : 0 ≤ left * n := mul_nonneg (by omega) (by omega)
+  have hhi : left * n ≤ 50 * 50 := mul_le_mul (by omega) (by omega) (by omega) (by decide)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
+theorem proof_of_solve_safety_wit_101 : SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_goal.solve_safety_wit_101 := by
+  intro pos_l power_l pos power n c prefix_l left_table right_table inf start total len left right first_left last_left __default PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28 PreH29 PreH30 PreH31 PreH32 PreH33 PreH34 PreH35 PreH36 PreH37 PreH38 PreH39 PreH40 PreH41 PreH42 PreH43 PreH44
+  have hlo : 0 ≤ left * n := mul_nonneg (by omega) (by omega)
+  have hhi : left * n ≤ 50 * 50 := mul_le_mul (by omega) (by omega) (by omega) (by decide)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
 
 end SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_proof_manual

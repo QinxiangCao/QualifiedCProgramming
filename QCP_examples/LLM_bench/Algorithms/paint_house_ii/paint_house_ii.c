@@ -4,7 +4,7 @@
 
 #include "int_ptr_array2_def.h"
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (map : {A B} -> (A -> B) -> list A -> list B)
       (eq : {A} -> A -> A -> Prop)

@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P031_1194C_from_s_to_t_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P031_1194C_from_s_to_t_c_program.
+#[local] Existing Instance P031_1194C_from_s_to_t_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P031_1194C_from_s_to_t_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.StdLib.string_lib.

@@ -1,39 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.magic_items Require Import magic_items_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.magic_items Require Import magic_items_c_program_spec.
+Import magic_items_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.magic_items.magic_items_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module magic_items.
-Definition default : naive_C_Rules.Spec ([i32; i32;  * i32;  * i32], i32)%ctype :=
-  fun F =>
-ALL (al: (@list Z)),
-ALL (bl: (@list Z)),
-HoareFun ([i32; i32;  * i32;  * i32], i32)%ctype
-  (fun '((_ as n), ((_ as c), ((_ as a), (_ as b)))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 1000) ”
-  &&  “ (1 <= c) ”
-  &&  “ (c <= 5000) ”
-  &&  “ ((@Forall Z) (Z.le (1)) al ) ”
-  &&  “ ((@Forall2 Z Z) Z.le al bl ) ”
-  &&  “ ((@Forall Z) (Z.ge (10000)) bl ) ”
-  &&  (IntArray.full a n al )
-  **  (IntArray.full b n bl )))
-  (fun '((_ as n), ((_ as c), ((_ as a), (_ as b)))) retval =>
-  (“ (MaximumMagicRevenue c al bl retval ) ”
-  &&  (IntArray.full a n al )
-  **  (IntArray.full b n bl )))
-  F.
-End magic_items.
-End Specs.
-
-Module FnPtrSpec.
-Module magic_items.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "magic_items" ) ) Specs.magic_items.default.
-End magic_items.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function magic_items -----*)
 

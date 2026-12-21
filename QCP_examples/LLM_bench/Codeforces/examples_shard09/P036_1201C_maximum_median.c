@@ -17,7 +17,7 @@
 /*@ Import Lean import AUXLib.MonotonicList */
 /*@ Printing Lean Name mono_nondec := AUXLib.mono_nondec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P036_1201C_maximum_median_lib */
-/*@ Extern Coq
+/*@ Extern
       (Permutation : list Z -> list Z -> Prop)
       (Pre : Z -> list Z -> Prop)
       (Spec : Z -> list Z -> Z -> Prop)

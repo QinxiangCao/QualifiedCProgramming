@@ -4,7 +4,13 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_app_rel_proof_auto
 
-theorem proof_of_glibc_slist_clean_app_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_app_rel_goal.glibc_slist_clean_app_partial_solve_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_app_rel_goal.glibc_slist_app_rel_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_glibc_slist_clean_app_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_app_rel_goal.glibc_slist_clean_app_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
 

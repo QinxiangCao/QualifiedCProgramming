@@ -16,12 +16,16 @@ unbundle qcp_typed_store
 
 local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all")]\<close>
 
+lemma selected_size_int:
+  "sizeof_for_arch CArch.Arch32.ptr_size SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance FET_int = 4"
+  by (simp add: scalar_sizes_for_arch CArch.Arch32.ptr_size_def)
+
 lemma proof_of_rod_cutting_safety_wit_6_split_goal_1: "vc.rod_cutting_safety_wit_6_split_goal_1"
   apply (intro allI impI)
   subgoal premises H for price p n revenue j i best
   proof -
     have B: "Znth i price 0 + Znth (j-i) revenue 0 \<le> j*1000000"
-      using candidate_bounds__rod_cutting_all[OF H(3,4,7,1,13)] by blast
+      using candidate_bounds__rod_cutting_all[OF H(3,4,7,1,13)] by (blast 6)
     have J: "j \<le> 1000" using H(2,6) by linarith
     have C: "Znth i price 0 + Znth (j-i) revenue 0 \<le> (2147483647::int)"
       using B J by linarith
@@ -35,23 +39,16 @@ lemma proof_of_rod_cutting_safety_wit_6_split_goal_2: "vc.rod_cutting_safety_wit
   subgoal premises H for price p n revenue j i best
   proof -
     have B: "0 \<le> Znth i price 0 + Znth (j-i) revenue 0"
-      using candidate_bounds__rod_cutting_all[OF H(3,4,7,1,13)] by blast
+      using candidate_bounds__rod_cutting_all[OF H(3,4,7,1,13)] by (blast 6)
     show ?thesis using B
       by (simp add: DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def)
   qed
   done
 
-lemma proof_of_rod_cutting_entail_wit_2_preserved_bounds: "(\<forall> (price_l::(int list)) (n_pre::int) (revenue_l_2::(int list)) (j::int).
-      ((j <= n_pre) \<longrightarrow>
-      (n_pre <= 1000) \<longrightarrow>
-      (Forall ((<=) (0::int) :: (int => bool)) price_l) \<longrightarrow>
-      (Forall ((>=) (1000000::int) :: (int => bool)) price_l) \<longrightarrow>
-      (1 <= j) \<longrightarrow>
-      (j <= (n_pre + 1)) \<longrightarrow>
-      (RodCutRevenueTable price_l revenue_l_2 j) \<longrightarrow>
-      (\<forall> k_2::int. (((0 <= k_2) & (k_2 < j)) \<longrightarrow> ((0 <= (Znth k_2 revenue_l_2 0)) & ((Znth k_2 revenue_l_2 0) <= (k_2 * 1000000))))) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < j)) \<longrightarrow> ((0 <= (Znth k revenue_l_2 0)) & ((Znth k revenue_l_2 0) <= (k * 1000000)))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_rod_cutting_entail_wit_2_split_goal_1: "vc.rod_cutting_entail_wit_2_split_goal_1"
   by blast
+*)
 
 lemma proof_of_rod_cutting_entail_wit_2_split_goal_1: "vc.rod_cutting_entail_wit_2_split_goal_1"
   unfolding RodCutScanBest_def MaxMin.max_value_of_subset_def MaxMin.max_object_of_subset_def
@@ -103,7 +100,7 @@ lemma proof_of_rod_cutting_entail_wit_5_split_goal_1: "vc.rod_cutting_entail_wit
   proof -
     have B: "0 \<le> n \<and> n < j" using H(1,5,6) by linarith
     have R: "RodCutOptimalRevenue price n (Znth n revenue 0)"
-      using H(7) B unfolding RodCutRevenueTable_def by blast
+      using H(7) B unfolding RodCutRevenueTable_def by (blast 6)
     show ?thesis using R
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by simp
   qed
@@ -117,7 +114,7 @@ lemma proof_of_rod_cutting_entail_wit_5_split_goal_spatial: "vc.rod_cutting_enta
     note W = IntArray.seg_to_undef_seg[of _ 0 j revenue]
     note M = IntArray.undef_seg_merge_to_undef_full[of 0 j 1001, OF B]
     show ?thesis using W M
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by (auto; blast)
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by (auto; blast 6)
   qed
   done
 
@@ -167,11 +164,12 @@ lemma proof_of_rod_cutting_safety_wit_6 [rod_cutting_goal_vc_proofs]: "vc.rod_cu
       THEN mp[OF _ H(12)],
       THEN mp[OF _ H(13)]]
     show ?thesis using A B
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by (blast 6)
   qed
   done
 
 lemma proof_of_rod_cutting_entail_wit_1 [rod_cutting_goal_vc_proofs]: "vc.rod_cutting_entail_wit_1"
+  unfolding selected_size_int
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises H for price_l price n
@@ -185,27 +183,39 @@ lemma proof_of_rod_cutting_entail_wit_1 [rod_cutting_goal_vc_proofs]: "vc.rod_cu
     qed
     have BOUND: "\<forall>k::int. 0 \<le> k \<and> k < 1 \<longrightarrow> 0 \<le> Znth k [0::int] 0 \<and> Znth k [0::int] 0 \<le> k*1000000"
       by (auto simp: Positional.Znth_def; linarith)
-    note CELL = IntArray.seg_single[of _ 0 "0::int", unfolded StoreIntAsElement_Internal.storeA_def, simplified]
+    let ?rev = "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''revenue''"
+    note CELL = IntArray.seg_single[of ?rev 0 "0::int", unfolded StoreIntAsElement_Internal.cell_def StoreIntAsElement_Internal.sizeA_def, simplified]
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.exp_def
         DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def DerivedNamesSig.sepcon_def
-        StoreIntAsElement_Internal.storeA_def
+        StoreIntAsElement_Internal.cell_def StoreIntAsElement_Internal.sizeA_def
       apply (simp only: mem_Collect_eq)
       apply (intro allI impI)
       apply (elim exE conjE)
       subgoal premises Q for m ab c a b
       proof -
-        have J1: "FunAssertion.SL.join a b ab" using Q by blast
-        have J2: "FunAssertion.SL.join ab c m" using Q by blast
+        have J1: "FunAssertion.SL.join a b ab" using Q by (blast 6)
+        have J2: "FunAssertion.SL.join ab c m" using Q by (blast 6)
         have JB: "FunAssertion.SL.join b a ab" by (rule SimpleCSeparationLogic.source_function_memory.join_comm[OF J1])
         obtain ac where AC: "FunAssertion.SL.join a c ac"
-          "FunAssertion.SL.join b ac m" using SimpleCSeparationLogic.source_function_memory.join_assoc[OF JB J2] by blast
+          "FunAssertion.SL.join b ac m" using SimpleCSeparationLogic.source_function_memory.join_assoc[OF JB J2] by (blast 6)
         have CA: "FunAssertion.SL.join c a ac" by (rule SimpleCSeparationLogic.source_function_memory.join_comm[OF AC(1)])
         have OUT: "FunAssertion.SL.join ac b m" by (rule SimpleCSeparationLogic.source_function_memory.join_comm[OF AC(2)])
+        have ZERO: "a \<in> IntArray.seg ?rev 0 1 [0]"
+          using Q CELL[unfolded DerivedNamesSig.derivable1_def] by auto
         show ?thesis
           apply (rule exI[where x="[0]"])
-          using H TABLE BOUND Q CA OUT CELL[unfolded DerivedNamesSig.derivable1_def]
-          by (auto; blast)
+          apply (rule conjI)
+          subgoal using H TABLE BOUND by auto
+          apply (rule exI[where x=ac])
+          apply (rule exI[where x=b])
+          apply (rule conjI[OF OUT])
+          apply (rule conjI)
+          subgoal
+            apply (rule exI[where x=c])
+            apply (rule exI[where x=a])
+            by (rule conjI[OF CA conjI[OF Q(2) ZERO]])
+          by (rule Q(5))
       qed
       done
   qed
@@ -214,15 +224,24 @@ lemma proof_of_rod_cutting_entail_wit_1 [rod_cutting_goal_vc_proofs]: "vc.rod_cu
 lemma proof_of_rod_cutting_entail_wit_2 [rod_cutting_goal_vc_proofs]: "vc.rod_cutting_entail_wit_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for price n revenue j
+  subgoal premises H for arg0 arg1 arg2 arg3
   proof -
-    note A = proof_of_rod_cutting_entail_wit_2_preserved_bounds[THEN spec, where x=price, THEN spec, where x=n, THEN spec, where x=revenue, THEN spec, where x=j]
-    note B = proof_of_rod_cutting_entail_wit_2_split_goal_1[THEN spec, where x=price, THEN spec, where x=n, THEN spec, where x=revenue, THEN spec, where x=j]
-    have A': "\<forall>k. 0 \<le> k \<and> k < j \<longrightarrow> 0 \<le> Znth k revenue 0 \<and> Znth k revenue 0 \<le> k*1000000"
-      using A H by blast
-    have B': "RodCutScanBest price revenue j 1 0" using B H by blast
-    show ?thesis using A' B' unfolding DerivedNamesSig.derivable1_def
-      DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def by simp
+    note S0 = proof_of_rod_cutting_entail_wit_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -324,16 +343,16 @@ lemma proof_of_rod_cutting_entail_wit_4 [rod_cutting_goal_vc_proofs]: "vc.rod_cu
     proof -
     obtain su p s u where SPATIAL:
       "FunAssertion.SL.join su p m" "FunAssertion.SL.join s u su"
-      "s \<in> IntArray.seg &(''revenue'') 0 (j+1) (revenue_l_2@[best])"
-      "u \<in> IntArray.undef_seg &(''revenue'') (j+1) 1001"
+      "s \<in> IntArray.seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''revenue'') 0 (j+1) (revenue_l_2@[best])"
+      "u \<in> IntArray.undef_seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''revenue'') (j+1) 1001"
       "p \<in> IntArray.full price_pre (n_pre+1) price_l"
-      using M unfolding DerivedNamesSig.sepcon_def by blast
+      using M unfolding DerivedNamesSig.sepcon_def by (blast 6)
     have LEN_FACT: "DerivedNamesSig.derivable1
-      (IntArray.seg &(''revenue'') 0 (j+1) (revenue_l_2@[best]))
+      (IntArray.seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''revenue'') 0 (j+1) (revenue_l_2@[best]))
       (DerivedNamesSig.coq_prop (Zlength (revenue_l_2@[best]) = j+1-0))"
       by (rule rules.IntArray.seg_Zlength)
     have PURE_SIZE: "s \<in> DerivedNamesSig.coq_prop (Zlength (revenue_l_2@[best]) = j+1-0)"
-      using LEN_FACT SPATIAL(3) unfolding DerivedNamesSig.derivable1_def by blast
+      using LEN_FACT SPATIAL(3) unfolding DerivedNamesSig.derivable1_def by (blast 6)
     have SIZE: "Zlength revenue_l_2 = j"
       using PURE_SIZE unfolding DerivedNamesSig.coq_prop_def by (auto split: if_splits)
     have TABLE: "RodCutRevenueTable price_l (revenue_l_2@[best]) (j+1)"
@@ -344,16 +363,16 @@ lemma proof_of_rod_cutting_entail_wit_4 [rod_cutting_goal_vc_proofs]: "vc.rod_cu
       by (rule rod_cut_prefix_bounds_snoc__rod_cutting_all[OF H(5) SIZE H(9,10,13)])
     have JUS: "FunAssertion.SL.join u s su" by (rule PrimitiveRuleSig.join_comm[OF PR SPATIAL(2)])
     obtain sp where SP: "FunAssertion.SL.join s p sp" "FunAssertion.SL.join u sp m"
-      using PrimitiveRuleSig.join_assoc[OF PR JUS SPATIAL(1)] by blast
+      using PrimitiveRuleSig.join_assoc[OF PR JUS SPATIAL(1)] by (blast 6)
     have JPS: "FunAssertion.SL.join p s sp" by (rule PrimitiveRuleSig.join_comm[OF PR SP(1)])
     have JSPU: "FunAssertion.SL.join sp u m" by (rule PrimitiveRuleSig.join_comm[OF PR SP(2)])
     have REORDER: "m \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
       (DerivedNamesSig.sepcon FunAssertion.SL.join
         (IntArray.full price_pre (n_pre+1) price_l)
-        (IntArray.seg &(''revenue'') 0 (j+1) (revenue_l_2@[best])))
-      (IntArray.undef_seg &(''revenue'') (j+1) 1001)"
+        (IntArray.seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''revenue'') 0 (j+1) (revenue_l_2@[best])))
+      (IntArray.undef_seg (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''revenue'') (j+1) 1001)"
       unfolding DerivedNamesSig.sepcon_def
-      using JPS JSPU SPATIAL(3-5) by blast
+      using JPS JSPU SPATIAL(3-5) by (blast 6)
     show ?thesis
       unfolding DerivedNamesSig.exp_def
       apply (simp only: mem_Collect_eq)
@@ -374,7 +393,7 @@ lemma proof_of_rod_cutting_entail_wit_5 [rod_cutting_goal_vc_proofs]: "vc.rod_cu
     note B = proof_of_rod_cutting_entail_wit_5_split_goal_spatial[THEN spec, where x=price, THEN spec, where x=n, THEN spec, where x=revenue, THEN spec, where x=j]
     note A' = A[THEN mp, OF H(1), THEN mp, OF H(2), THEN mp, OF H(3), THEN mp, OF H(4), THEN mp, OF H(5), THEN mp, OF H(6), THEN mp, OF H(7), THEN mp, OF H(8)]
     note B' = B[THEN mp, OF H(1), THEN mp, OF H(2), THEN mp, OF H(3), THEN mp, OF H(4), THEN mp, OF H(5), THEN mp, OF H(6), THEN mp, OF H(7), THEN mp, OF H(8)]
-    show ?thesis using A' B' unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+    show ?thesis using A' B' unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by (blast 6)
   qed
   done
 

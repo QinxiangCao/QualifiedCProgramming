@@ -17,7 +17,7 @@
 /*@ Import Lean import AUXLib.MonotonicList */
 /*@ Printing Lean Name mono_nondec := AUXLib.mono_nondec */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P023_985A_chess_placing_lib */
-/*@ Extern Coq
+/*@ Extern
       (Permutation : list Z -> list Z -> Prop)
       (Pre : Z -> list Z -> Prop)
       (Spec : Z -> list Z -> Z -> Prop)
@@ -25,8 +25,8 @@
 */
 /* QCP_INSERT_END:shard09-P023-solver-support */
 
-/*@ Extern Coq (Z::abs : Z -> Z) */
-/*@ Extern Coq (ChessCostPrefix : list Z -> Z -> Z -> Z -> Prop) */
+/*@ Extern (Z::abs : Z -> Z) */
+/*@ Extern (ChessCostPrefix : list Z -> Z -> Z -> Z -> Prop) */
 
 void quicksort(int *arr, int n)
 /*@ With (l : list Z)

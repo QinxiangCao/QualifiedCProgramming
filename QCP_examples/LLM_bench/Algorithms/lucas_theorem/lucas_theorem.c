@@ -13,7 +13,7 @@
  * lucas_theorem is the algorithmic entry point for one test case.
  */
 
-/*@ Extern Coq
+/*@ Extern
       (Z::min : Z -> Z -> Z)
       (Z::modulo : Z -> Z -> Z)
       (ModularPower : Z -> Z -> Z -> Z -> Prop)

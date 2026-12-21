@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -194,6 +196,7 @@ theorem proof_of_power_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨power_final b e r b_2 ⟨H7,H8⟩ H11,hh.2⟩
 
 private noncomputable def canonical_solver_safety_wit_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (d : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2) retval)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Int) (coefficients)) = d)) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < d)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients)) ,
@@ -244,6 +247,7 @@ theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_15 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (d : Int) ,
 forall (PreH1 : (1 <= k)) (PreH2 : (k <= 1000000000)) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH7 : (1 <= d)) (PreH8 : (d < n)) (PreH9 : (((@Zlength Int) (coefficients)) = d)) (PreH10 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < d)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH11 : (CoefficientPrefix k coefficients)) ,
@@ -293,6 +297,7 @@ theorem proof_of_solver_safety_wit_15 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_36 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (written : (List Int)) (i : Int) (j : Int) (s : Int) ,
 forall (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (coefficients)) = n)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= (i + 1))) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s)) ,
@@ -345,6 +350,7 @@ theorem proof_of_solver_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_37 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (written : (List Int)) (i : Int) (j : Int) (s : Int) ,
 forall (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (coefficients)) = n)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= (i + 1))) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s)) ,
@@ -397,6 +403,7 @@ theorem proof_of_solver_safety_wit_37 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _ ≤ _ <;> omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) ,
 forall (PreH1 : (k = (0 : Int))) (PreH2 : ((0 : Int) <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH7 : (n = ((@Zlength Int) (values)))) ,
@@ -438,6 +445,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨identity_empty values,rfl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (written : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (k = (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (written)) = i)) (PreH10 : (IdentityPrefix values written)) ,
@@ -482,6 +490,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨identity_step values written i H9 H7 H10,by change Zlength (written++[Znth i values 0])=i+1;rw[Zlength_app,Zlength_cons,Zlength_nil,H9];omega,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) ,
 forall (PreH1 : (k ≠ (0 : Int))) (PreH2 : ((0 : Int) <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH7 : (n = ((@Zlength Int) (values)))) ,
@@ -542,6 +551,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   omega
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (d : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < 1000000007)) (PreH3 : (ModPower d (1000000007 - 2) retval)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (1 <= n)) (PreH7 : (n <= 2000)) (PreH8 : (n = ((@Zlength Int) (values)))) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH10 : (1 <= d)) (PreH11 : (d < n)) (PreH12 : (((@Zlength Int) (coefficients)) = d)) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < d)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH14 : (CoefficientPrefix k coefficients)) ,
@@ -597,6 +607,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hs,fun q hq=>hb q (by rw[Zlength_app,Zlength_cons,Zlength_nil,H12];omega),by change Zlength (coefficients++[value])=d+1;rw[Zlength_app,Zlength_cons,Zlength_nil,H12];omega,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (d : Int) ,
 forall (PreH1 : (d >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH8 : (1 <= d)) (PreH9 : (d <= n)) (PreH10 : (((@Zlength Int) (coefficients)) = d)) (PreH11 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < d)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH12 : (CoefficientPrefix k coefficients)) ,
@@ -646,6 +657,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨convolution_empty values coefficients,rfl,(fun q hq=>H11 q (by omega)),hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (written : (List Int)) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (coefficients)) = n)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written)) ,
@@ -696,6 +708,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨accumulator_initial values coefficients i,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (written : (List Int)) (i : Int) (j : Int) (s : Int) ,
 forall (PreH1 : (j <= i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (coefficients)) = n)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= (i + 1))) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s)) ,
@@ -753,6 +766,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨accumulator_step values coefficients i j s H15 H19,hb.2,hb.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (written : (List Int)) (i : Int) (j : Int) (s : Int) ,
 forall (PreH1 : (j > i)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (coefficients)) = n)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : (((@Zlength Int) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written)) (PreH15 : ((0 : Int) <= j)) (PreH16 : (j <= (i + 1))) (PreH17 : ((0 : Int) <= s)) (PreH18 : (s < 1000000007)) (PreH19 : (ConvolutionAccumulator values coefficients i j s)) ,
@@ -801,6 +815,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨convolution_append values coefficients written i s H13 H11 H14 H19,by change Zlength (written++[s])=i+1;rw[Zlength_app,Zlength_cons,Zlength_nil,H13];omega,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (written : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (k = (0 : Int))) (PreH3 : (1 <= n)) (PreH4 : (n <= 2000)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (((@Zlength Int) (written)) = i)) (PreH10 : (IdentityPrefix values written)) ,
@@ -834,6 +849,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨identity_final values written (by omega) H10,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (out : Int) (coef : Int) (coefficients : (List Int)) (written : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= k)) (PreH3 : (k <= 1000000000)) (PreH4 : (1 <= n)) (PreH5 : (n <= 2000)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q values (0 : Int))) ∧ ((Znth q values (0 : Int)) <= 1000000000)))) (PreH8 : (((@Zlength Int) (coefficients)) = n)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < n)) -> (((0 : Int) <= (Znth q coefficients (0 : Int))) ∧ ((Znth q coefficients (0 : Int)) < 1000000007)))) (PreH10 : (CoefficientPrefix k coefficients)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : (((@Zlength Int) (written)) = i)) (PreH14 : (ConvolutionPrefix values coefficients written)) ,

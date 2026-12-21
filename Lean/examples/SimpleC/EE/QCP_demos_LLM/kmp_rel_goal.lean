@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program
+import SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program_spec
 import MonadLib.MonadErr.monadesafe_lib
 import SimpleC.EE.QCP_demos_LLM.kmp_rel_lib
 
@@ -10,82 +11,92 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.QCP_demos_LLM.kmp_rel_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program
 open MonadLib
 open SimpleC.EE.QCP_demos_LLM.kmp_rel_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance kmp_rel_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def inner_safety_wit_1 : Prop :=
+noncomputable def inner_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH2 : (m <= n)) (PreH3 : (n < INT_MAX)) ,
   ((( &( "j" ) )) # Int |-> (j))
@@ -98,7 +109,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_l
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def inner_safety_wit_2 : Prop :=
+noncomputable def inner_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = ch)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j < m)) (PreH4 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH5 : (m <= n)) (PreH6 : (n < INT_MAX)) ,
   (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -111,7 +123,8 @@ forall (PreH1 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def inner_safety_wit_3 : Prop :=
+noncomputable def inner_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = ch)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j < m)) (PreH4 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH5 : (m <= n)) (PreH6 : (n < INT_MAX)) ,
   (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -124,7 +137,8 @@ forall (PreH1 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def inner_safety_wit_4 : Prop :=
+noncomputable def inner_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ ch)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j < m)) (PreH4 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH5 : (m <= n)) (PreH6 : (n < INT_MAX)) ,
   (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -137,7 +151,8 @@ forall (PreH1 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def inner_safety_wit_5 : Prop :=
+noncomputable def inner_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ ch)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < m)) (PreH5 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH6 : (m <= n)) (PreH7 : (n < INT_MAX)) ,
   (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -150,7 +165,8 @@ forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def inner_safety_wit_6 : Prop :=
+noncomputable def inner_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ ch)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < m)) (PreH5 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH6 : (m <= n)) (PreH7 : (n < INT_MAX)) ,
   (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -163,7 +179,8 @@ forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@Li
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def inner_safety_wit_7 : Prop :=
+noncomputable def inner_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ ch)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < m)) (PreH5 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH6 : (m <= n)) (PreH7 : (n < INT_MAX)) ,
   (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -176,7 +193,8 @@ forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@Li
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def inner_entail_wit_1 : Prop :=
+noncomputable def inner_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (ch : Int) (j : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH2 : (m <= n)) (PreH3 : (n < INT_MAX)) ,
   (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -188,7 +206,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_l
   &&  (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (intArray.full vnext m vnext0)
 
-noncomputable def inner_entail_wit_2 : Prop :=
+noncomputable def inner_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH2 : (m <= n)) (PreH3 : (n < INT_MAX)) ,
@@ -213,17 +232,20 @@ forall (PreH1 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_l
   &&  emp
 )
 
-noncomputable def inner_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def inner_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (j : Int) (ch : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH2 : (m <= n)) (PreH3 : (n < INT_MAX)) ,
   (j < m)
 
-noncomputable def inner_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def inner_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (j : Int) (ch : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH2 : (m <= n)) (PreH3 : (n < INT_MAX)) ,
   ((0 : Int) <= j)
 
-noncomputable def inner_entail_wit_3 : Prop :=
+noncomputable def inner_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ ch)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < m)) (PreH5 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH6 : (m <= n)) (PreH7 : (n < INT_MAX)) ,
@@ -245,12 +267,14 @@ forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@Li
   &&  emp
 )
 
-noncomputable def inner_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def inner_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (j : Int) (ch : Int) ,
 forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ ch)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < m)) (PreH5 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH6 : (m <= n)) (PreH7 : (n < INT_MAX)) ,
   ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) ((Znth (j - 1) vnext0 (0 : Int)))) X)
 
-noncomputable def inner_return_wit_1 : Prop :=
+noncomputable def inner_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ ch)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < m)) (PreH5 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH6 : (m <= n)) (PreH7 : (n < INT_MAX)) ,
@@ -272,12 +296,14 @@ forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List
   &&  emp
 )
 
-noncomputable def inner_return_wit_1_split_goal_1 : Prop :=
+noncomputable def inner_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (j : Int) (ch : Int) ,
 forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ ch)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < m)) (PreH5 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH6 : (m <= n)) (PreH7 : (n < INT_MAX)) ,
   ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@MonadLib.ret ( MonadLib.MonadErr.M  Unit) _ Int) ((0 : Int))) X)
 
-noncomputable def inner_return_wit_2 : Prop :=
+noncomputable def inner_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = ch)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j < m)) (PreH4 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH5 : (m <= n)) (PreH6 : (n < INT_MAX)) ,
@@ -299,12 +325,14 @@ forall (PreH1 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = c
   &&  emp
 )
 
-noncomputable def inner_return_wit_2_split_goal_1 : Prop :=
+noncomputable def inner_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (j : Int) (ch : Int) ,
 forall (PreH1 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = ch)) (PreH2 : ((0 : Int) <= j)) (PreH3 : (j < m)) (PreH4 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH5 : (m <= n)) (PreH6 : (n < INT_MAX)) ,
   ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@MonadLib.ret ( MonadLib.MonadErr.M  Unit) _ Int) ((j + 1))) X)
 
-noncomputable def inner_partial_solve_wit_1 : Prop :=
+noncomputable def inner_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < m)) (PreH3 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH4 : (m <= n)) (PreH5 : (n < INT_MAX)) ,
   (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -319,7 +347,8 @@ forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < m)) (PreH3 : ((@MonadLib.safeExe
   ** (charArray.missing_i str j (0 : Int) (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (intArray.full vnext m vnext0)
 
-noncomputable def inner_partial_solve_wit_2 : Prop :=
+noncomputable def inner_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : (Int -> (Unit -> Prop))) (str : Int) (vnext : Int) (j : Int) (ch : Int) ,
 forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ ch)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < m)) (PreH5 : ((@MonadLib.safeExec Unit Int) (@MonadLib.ATrue Unit) ((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j)) X)) (PreH6 : (m <= n)) (PreH7 : (n < INT_MAX)) ,
   (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -336,7 +365,8 @@ forall (PreH1 : (j ≠ (0 : Int))) (PreH2 : ((Znth j (str0 ++ ((0 : Int) :: (@Li
   ** (intArray.missing_i vnext (j - 1) (0 : Int) m vnext0)
   ** (charArray.full str (n + 1) (str0 ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def constr_safety_wit_1 : Prop :=
+noncomputable def constr_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (retval : Int) (l : (List Int)) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop Int) ((0 : Int)) (str)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) ,
   (intArray.full retval n l)
@@ -348,7 +378,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def constr_safety_wit_2 : Prop :=
+noncomputable def constr_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (retval : Int) (l : (List Int)) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop Int) ((0 : Int)) (str)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) ,
   (intArray.full retval n l)
@@ -360,7 +391,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def constr_safety_wit_3 : Prop :=
+noncomputable def constr_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (retval : Int) (l : (List Int)) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop Int) ((0 : Int)) (str)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -373,7 +405,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def constr_safety_wit_4 : Prop :=
+noncomputable def constr_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (retval : Int) (l : (List Int)) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop Int) ((0 : Int)) (str)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -387,7 +420,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def constr_safety_wit_5 : Prop :=
+noncomputable def constr_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (l : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (l = (vnext0 ++ l0))) (PreH6 : (((@Zlength Int) (vnext0)) = i)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < (i + 1))) ,
   (intArray.full vnext n ((@replace_Znth Int) (i) (j) (l)))
@@ -401,7 +435,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def constr_safety_wit_6 : Prop :=
+noncomputable def constr_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (l : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (l = (vnext0 ++ l0))) (PreH6 : (((@Zlength Int) (vnext0)) = i)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < (i + 1))) ,
   (intArray.full vnext n ((@replace_Znth Int) (i) (j) (l)))
@@ -415,7 +450,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def constr_entail_wit_1 : Prop :=
+noncomputable def constr_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (retval : Int) (l : (List Int)) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop Int) ((0 : Int)) (str)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) ,
@@ -443,7 +479,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   ** (intArray.full (retval + (1 * sizeof(INT))) (n - 1) l0)
 )
 
-noncomputable def constr_entail_wit_2 : Prop :=
+noncomputable def constr_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (i : Int) (vnext : Int) (retval : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (List Int))) (((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0))) (retval)) X)) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval < (i + 1))) (PreH4 : (i < n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= i)) ,
@@ -474,7 +511,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   &&  (intArray.full vnext n (vnext0 ++ l0))
 )
 
-noncomputable def constr_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def constr_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (vnext0 : (List Int)) (l0 : (List Int)) (i : Int) (vnext : Int) (retval : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (List Int))) (((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0))) (retval)) X)) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval < (i + 1))) (PreH4 : (i < n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= i)) ,
   (intArray.full vnext i vnext0)
@@ -482,7 +520,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
 |--
   “ (((@Zlength Int) (vnext0)) = i) ”
 
-noncomputable def constr_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def constr_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (vnext0 : (List Int)) (l0 : (List Int)) (i : Int) (vnext : Int) (retval : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (List Int))) (((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0))) (retval)) X)) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval < (i + 1))) (PreH4 : (i < n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= i)) ,
   (intArray.full vnext i vnext0)
@@ -490,7 +529,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
 |--
   “ ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0) (retval)) X) ”
 
-noncomputable def constr_entail_wit_2_split_goal_spatial : Prop :=
+noncomputable def constr_entail_wit_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (vnext0 : (List Int)) (l0 : (List Int)) (i : Int) (vnext : Int) (retval : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (List Int))) (((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0))) (retval)) X)) (PreH2 : ((0 : Int) <= retval)) (PreH3 : (retval < (i + 1))) (PreH4 : (i < n)) (PreH5 : (n < INT_MAX)) (PreH6 : (1 <= i)) ,
   (intArray.full vnext i vnext0)
@@ -498,7 +538,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
 |--
   (intArray.full vnext n (vnext0 ++ l0))
 
-noncomputable def constr_entail_wit_3 : Prop :=
+noncomputable def constr_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (l : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (l = (vnext0 ++ l0))) (PreH6 : (((@Zlength Int) (vnext0)) = i)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < (i + 1))) ,
@@ -526,7 +567,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   ** (intArray.full (vnext + ((i + 1) * sizeof(INT))) (n - (i + 1)) l0_2)
 )
 
-noncomputable def constr_return_wit_1 : Prop :=
+noncomputable def constr_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= i)) ,
@@ -550,7 +592,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@MonadLib.safeExec Unit (List Int)) (@Monad
   &&  (intArray.full vnext n vnext_2)
 )
 
-noncomputable def constr_partial_solve_wit_1 : Prop :=
+noncomputable def constr_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop Int) ((0 : Int)) (str)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) ,
   (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
@@ -560,7 +603,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   “ (n < INT_MAX) ”
   &&  (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def constr_partial_solve_wit_2 : Prop :=
+noncomputable def constr_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop Int) ((0 : Int)) (str)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) ,
   (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
@@ -571,7 +615,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   “ (n < INT_MAX) ”
   &&  (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def constr_partial_solve_wit_3 : Prop :=
+noncomputable def constr_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (retval : Int) (l : (List Int)) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop Int) ((0 : Int)) (str)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) ,
   (intArray.full retval n l)
@@ -584,7 +629,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   ** (intArray.missing_i retval (0 : Int) (0 : Int) n l)
   ** (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def constr_partial_solve_wit_4 : Prop :=
+noncomputable def constr_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= i)) ,
   (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
@@ -600,7 +646,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@MonadLib.safeExec Unit (List Int)) (@MonadL
   ** (intArray.full vnext i vnext0)
   ** (intArray.full (vnext + (i * sizeof(INT))) (n - i) l0)
 
-noncomputable def constr_partial_solve_wit_5_pure : Prop :=
+noncomputable def constr_partial_solve_wit_5_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= i)) ,
@@ -630,7 +677,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j <= INT_MAX)
   “ ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@MonadLib.bind ( MonadLib.MonadErr.M  Unit) _ Int (List Int)) (((@inner_loop Int) ((0 : Int)) (str) (vnext0) ((Znth i (str ++ ((0 : Int) :: (@List.nil Int))) (0 : Int))) (j))) (((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0)))) X) ”
 )
 
-noncomputable def constr_partial_solve_wit_5_pure_split_goal_1 : Prop :=
+noncomputable def constr_partial_solve_wit_5_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
 forall (PreH1 : (n <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j <= INT_MAX)) (PreH4 : (n >= INT_MIN)) (PreH5 : (i >= INT_MIN)) (PreH6 : (j >= INT_MIN)) (PreH7 : (i < n)) (PreH8 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH9 : (n < INT_MAX)) (PreH10 : (1 <= i)) ,
   (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
@@ -644,7 +692,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j <= INT_MAX)
 |--
   “ ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@MonadLib.bind ( MonadLib.MonadErr.M  Unit) _ Int (List Int)) (((@inner_loop Int) ((0 : Int)) (str) (vnext0) ((Znth i (str ++ ((0 : Int) :: (@List.nil Int))) (0 : Int))) (j))) (((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0)))) X) ”
 
-noncomputable def constr_partial_solve_wit_5_aux : Prop :=
+noncomputable def constr_partial_solve_wit_5_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (1 <= i)) ,
   (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
@@ -662,9 +711,11 @@ forall (PreH1 : (i < n)) (PreH2 : ((@MonadLib.safeExec Unit (List Int)) (@MonadL
   ** (intArray.full vnext i vnext0)
   ** (intArray.full (vnext + (i * sizeof(INT))) (n - i) l0)
 
-noncomputable def constr_partial_solve_wit_5 : Prop := constr_partial_solve_wit_5_pure -> constr_partial_solve_wit_5_aux
+noncomputable def constr_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  constr_partial_solve_wit_5_pure (programVariables := programVariables) -> constr_partial_solve_wit_5_aux (programVariables := programVariables)
 
-noncomputable def constr_partial_solve_wit_6 : Prop :=
+noncomputable def constr_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (X : ((List Int) -> (Unit -> Prop))) (patn : Int) (vnext0 : (List Int)) (l0 : (List Int)) (l : (List Int)) (j : Int) (i : Int) (vnext : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@constr_loop_from_after Int) ((0 : Int)) (str) (i) (vnext0) (j)) X)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= i)) (PreH4 : (i < n)) (PreH5 : (l = (vnext0 ++ l0))) (PreH6 : (((@Zlength Int) (vnext0)) = i)) (PreH7 : ((0 : Int) <= j)) (PreH8 : (j < (i + 1))) ,
   (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
@@ -682,7 +733,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (List Int)) (@MonadLib.ATrue Unit) ((@
   ** (intArray.missing_i vnext i (0 : Int) n l)
   ** (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def match_safety_wit_1 : Prop :=
+noncomputable def match_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop Int) ((0 : Int)) (patn0) (text0) (vnext0)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -696,7 +748,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def match_safety_wit_2 : Prop :=
+noncomputable def match_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop Int) ((0 : Int)) (patn0) (text0) (vnext0)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -713,7 +766,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def match_safety_wit_3 : Prop :=
+noncomputable def match_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval = n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (Option Int))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i))) (retval)) X)) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < (n + 1))) (PreH5 : (i < m)) (PreH6 : (n < INT_MAX)) (PreH7 : (m < INT_MAX)) (PreH8 : (i >= (0 : Int))) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -730,7 +784,8 @@ forall (PreH1 : (retval = n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (
   “ (((i - n) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((i - n) + 1)) ”
 
-noncomputable def match_safety_wit_4 : Prop :=
+noncomputable def match_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval = n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (Option Int))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i))) (retval)) X)) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < (n + 1))) (PreH5 : (i < m)) (PreH6 : (n < INT_MAX)) (PreH7 : (m < INT_MAX)) (PreH8 : (i >= (0 : Int))) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -747,7 +802,8 @@ forall (PreH1 : (retval = n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (
   “ ((i - n) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - n)) ”
 
-noncomputable def match_safety_wit_5 : Prop :=
+noncomputable def match_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval = n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (Option Int))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i))) (retval)) X)) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < (n + 1))) (PreH5 : (i < m)) (PreH6 : (n < INT_MAX)) (PreH7 : (m < INT_MAX)) (PreH8 : (i >= (0 : Int))) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -764,7 +820,8 @@ forall (PreH1 : (retval = n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def match_safety_wit_6 : Prop :=
+noncomputable def match_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (Option Int))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i))) (retval)) X)) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < (n + 1))) (PreH5 : (i < m)) (PreH6 : (n < INT_MAX)) (PreH7 : (m < INT_MAX)) (PreH8 : (i >= (0 : Int))) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -781,7 +838,8 @@ forall (PreH1 : (retval ≠ n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def match_safety_wit_7 : Prop :=
+noncomputable def match_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (Option Int))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i))) (retval)) X)) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < (n + 1))) (PreH5 : (i < m)) (PreH6 : (n < INT_MAX)) (PreH7 : (m < INT_MAX)) (PreH8 : (i >= (0 : Int))) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -798,7 +856,8 @@ forall (PreH1 : (retval ≠ n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def match_safety_wit_8 : Prop :=
+noncomputable def match_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) (i) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) (PreH5 : (i >= (0 : Int))) ,
   ((( &( "j" ) )) # Int |-> (j))
@@ -814,7 +873,8 @@ forall (PreH1 : (i >= m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@Mon
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def match_safety_wit_9 : Prop :=
+noncomputable def match_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) (i) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) (PreH5 : (i >= (0 : Int))) ,
   ((( &( "j" ) )) # Int |-> (j))
@@ -831,7 +891,8 @@ forall (PreH1 : (i >= m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@Mon
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def match_entail_wit_1 : Prop :=
+noncomputable def match_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop Int) ((0 : Int)) (patn0) (text0) (vnext0)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) ,
@@ -856,12 +917,14 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) (
   &&  emp
 )
 
-noncomputable def match_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def match_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop Int) ((0 : Int)) (patn0) (text0) (vnext0)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) ,
   ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) ((0 : Int)) ((0 : Int))) X)
 
-noncomputable def match_entail_wit_2 : Prop :=
+noncomputable def match_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (Option Int))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i))) (retval)) X)) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < (n + 1))) (PreH5 : (i < m)) (PreH6 : (n < INT_MAX)) (PreH7 : (m < INT_MAX)) (PreH8 : (i >= (0 : Int))) ,
@@ -886,12 +949,14 @@ forall (PreH1 : (retval ≠ n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int))
   &&  emp
 )
 
-noncomputable def match_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def match_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (Option Int))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i))) (retval)) X)) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < (n + 1))) (PreH5 : (i < m)) (PreH6 : (n < INT_MAX)) (PreH7 : (m < INT_MAX)) (PreH8 : (i >= (0 : Int))) ,
   ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) ((i + 1)) (retval)) X)
 
-noncomputable def match_return_wit_1 : Prop :=
+noncomputable def match_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) (i) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) (PreH5 : (i >= (0 : Int))) ,
@@ -917,7 +982,8 @@ forall (PreH1 : (i >= m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@Mon
   &&  emp
 )
 
-noncomputable def match_return_wit_2 : Prop :=
+noncomputable def match_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval = n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@applyf Int ( MonadLib.MonadErr.M  Unit (Option Int))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i))) (retval)) X)) (PreH3 : ((0 : Int) <= retval)) (PreH4 : (retval < (n + 1))) (PreH5 : (i < m)) (PreH6 : (n < INT_MAX)) (PreH7 : (m < INT_MAX)) (PreH8 : (i >= (0 : Int))) ,
@@ -943,7 +1009,8 @@ forall (PreH1 : (retval = n)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (
   &&  emp
 )
 
-noncomputable def match_partial_solve_wit_1 : Prop :=
+noncomputable def match_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop Int) ((0 : Int)) (patn0) (text0) (vnext0)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -958,7 +1025,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) (
   ** (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (intArray.full vnext n vnext0)
 
-noncomputable def match_partial_solve_wit_2 : Prop :=
+noncomputable def match_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) ,
 forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop Int) ((0 : Int)) (patn0) (text0) (vnext0)) X)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) ,
   (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -973,7 +1041,8 @@ forall (PreH1 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) (
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (intArray.full vnext n vnext0)
 
-noncomputable def match_partial_solve_wit_3 : Prop :=
+noncomputable def match_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) (i) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) (PreH5 : (i >= (0 : Int))) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -990,7 +1059,8 @@ forall (PreH1 : (i < m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@Mona
   ** (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (intArray.full vnext n vnext0)
 
-noncomputable def match_partial_solve_wit_4_pure : Prop :=
+noncomputable def match_partial_solve_wit_4_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) (i) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) (PreH5 : (i >= (0 : Int))) ,
@@ -1024,7 +1094,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (m <= INT_MAX)) (PreH3 : (i <= INT_MAX)
   “ ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@MonadLib.bind ( MonadLib.MonadErr.M  Unit) _ Int (Option Int)) (((@inner_loop Int) ((0 : Int)) (patn0) (vnext0) ((Znth i (text0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int))) (j))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i)))) X) ”
 )
 
-noncomputable def match_partial_solve_wit_4_pure_split_goal_1 : Prop :=
+noncomputable def match_partial_solve_wit_4_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (n <= INT_MAX)) (PreH2 : (m <= INT_MAX)) (PreH3 : (i <= INT_MAX)) (PreH4 : (j <= INT_MAX)) (PreH5 : (n >= INT_MIN)) (PreH6 : (m >= INT_MIN)) (PreH7 : (i >= INT_MIN)) (PreH8 : (j >= INT_MIN)) (PreH9 : (i < m)) (PreH10 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) (i) (j)) X)) (PreH11 : (n < INT_MAX)) (PreH12 : (m < INT_MAX)) (PreH13 : (i >= (0 : Int))) ,
   (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -1040,7 +1111,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (m <= INT_MAX)) (PreH3 : (i <= INT_MAX)
 |--
   “ ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@MonadLib.bind ( MonadLib.MonadErr.M  Unit) _ Int (Option Int)) (((@inner_loop Int) ((0 : Int)) (patn0) (vnext0) ((Znth i (text0 ++ ((0 : Int) :: (@List.nil Int))) (0 : Int))) (j))) (((@match_loop_from_after Int) ((0 : Int)) (patn0) (text0) (vnext0) (i)))) X) ”
 
-noncomputable def match_partial_solve_wit_4_aux : Prop :=
+noncomputable def match_partial_solve_wit_4_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((Option Int) -> (Unit -> Prop))) (patn : Int) (text : Int) (vnext : Int) (j : Int) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@MonadLib.ATrue Unit) ((@match_loop_from Int) ((0 : Int)) (patn0) (text0) (vnext0) (i) (j)) X)) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) (PreH5 : (i >= (0 : Int))) ,
   (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -1059,9 +1131,11 @@ forall (PreH1 : (i < m)) (PreH2 : ((@MonadLib.safeExec Unit (Option Int)) (@Mona
   ** (intArray.full vnext n vnext0)
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def match_partial_solve_wit_4 : Prop := match_partial_solve_wit_4_pure -> match_partial_solve_wit_4_aux
+noncomputable def match_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  match_partial_solve_wit_4_pure (programVariables := programVariables) -> match_partial_solve_wit_4_aux (programVariables := programVariables)
 
-noncomputable def main_entail_wit_1 : Prop :=
+noncomputable def main_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (n : Int) (m : Int) (patn : Int) (text : Int) (retval : Int) (vnext : (List Int)) ,
 forall (PreH1 : ((@is_prefix_func Int) vnext patn0)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) ,
   (intArray.full retval n vnext)
@@ -1077,7 +1151,8 @@ forall (PreH1 : ((@is_prefix_func Int) vnext patn0)) (PreH2 : (n > (0 : Int))) (
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (intArray.full retval n vnext0)
 
-noncomputable def main_return_wit_1 : Prop :=
+noncomputable def main_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (n : Int) (m : Int) (patn : Int) (text : Int) (vnext0 : (List Int)) (retval : Int) ,
 forall (PreH1 : (retval = (-1))) (PreH2 : ((@no_occurance Int) patn0 text0)) (PreH3 : ((@is_prefix_func Int) vnext0 patn0)) (PreH4 : (n > (0 : Int))) (PreH5 : (n < INT_MAX)) (PreH6 : (m < INT_MAX)) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -1088,7 +1163,8 @@ forall (PreH1 : (retval = (-1))) (PreH2 : ((@no_occurance Int) patn0 text0)) (Pr
   &&  (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def main_return_wit_2 : Prop :=
+noncomputable def main_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (n : Int) (m : Int) (patn : Int) (text : Int) (vnext0 : (List Int)) (retval : Int) ,
 forall (PreH1 : (retval >= (0 : Int))) (PreH2 : ((@first_occur Int) patn0 text0 retval)) (PreH3 : ((@is_prefix_func Int) vnext0 patn0)) (PreH4 : (n > (0 : Int))) (PreH5 : (n < INT_MAX)) (PreH6 : (m < INT_MAX)) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -1099,7 +1175,8 @@ forall (PreH1 : (retval >= (0 : Int))) (PreH2 : ((@first_occur Int) patn0 text0 
   &&  (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def main_partial_solve_wit_1 : Prop :=
+noncomputable def main_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (n : Int) (m : Int) (patn : Int) (text : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : (n < INT_MAX)) (PreH3 : (m < INT_MAX)) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -1113,7 +1190,8 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : (n < INT_MAX)) (PreH3 : (m < INT_MAX))
   &&  (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def main_partial_solve_wit_2 : Prop :=
+noncomputable def main_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (n : Int) (m : Int) (patn : Int) (text : Int) (vnext0 : (List Int)) (vnext : Int) ,
 forall (PreH1 : ((@is_prefix_func Int) vnext0 patn0)) (PreH2 : (n > (0 : Int))) (PreH3 : (n < INT_MAX)) (PreH4 : (m < INT_MAX)) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -1132,7 +1210,8 @@ forall (PreH1 : ((@is_prefix_func Int) vnext0 patn0)) (PreH2 : (n > (0 : Int))) 
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (intArray.full vnext n vnext0)
 
-noncomputable def main_partial_solve_wit_3 : Prop :=
+noncomputable def main_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (n : Int) (m : Int) (patn : Int) (text : Int) (vnext0 : (List Int)) (vnext : Int) (retval : Int) ,
 forall (PreH1 : (retval = (-1))) (PreH2 : ((@no_occurance Int) patn0 text0)) (PreH3 : ((@is_prefix_func Int) vnext0 patn0)) (PreH4 : (n > (0 : Int))) (PreH5 : (n < INT_MAX)) (PreH6 : (m < INT_MAX)) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -1149,7 +1228,8 @@ forall (PreH1 : (retval = (-1))) (PreH2 : ((@no_occurance Int) patn0 text0)) (Pr
   ** (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def main_partial_solve_wit_4 : Prop :=
+noncomputable def main_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (n : Int) (m : Int) (patn : Int) (text : Int) (vnext0 : (List Int)) (vnext : Int) (retval : Int) ,
 forall (PreH1 : (retval >= (0 : Int))) (PreH2 : ((@first_occur Int) patn0 text0 retval)) (PreH3 : ((@is_prefix_func Int) vnext0 patn0)) (PreH4 : (n > (0 : Int))) (PreH5 : (n < INT_MAX)) (PreH6 : (m < INT_MAX)) ,
   (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
@@ -1166,7 +1246,8 @@ forall (PreH1 : (retval >= (0 : Int))) (PreH2 : ((@first_occur Int) patn0 text0 
   ** (charArray.full patn (n + 1) (patn0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
 
-noncomputable def match_low_level_spec_entail_high_level_spec : Prop :=
+noncomputable def match_low_level_spec_entail_high_level_spec [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (patn0 : (List Int)) (text0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (patn : Int) (text : Int) (vnext : Int) ,
   (“ ((@is_prefix_func Int) vnext0 patn0) ” &&
   “ (n > (0 : Int)) ” &&
@@ -1210,7 +1291,8 @@ noncomputable def match_low_level_spec_entail_high_level_spec : Prop :=
   ** (charArray.full text (m + 1) (text0 ++ ((0 : Int) :: (@List.nil Int))))
   ** (intArray.full vnext n vnext0))))
 
-noncomputable def constr_low_level_spec_entail_high_level_spec : Prop :=
+noncomputable def constr_low_level_spec_entail_high_level_spec [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (patn : Int) ,
   (“ (n > (0 : Int)) ” &&
   “ (n < INT_MAX) ”
@@ -1235,7 +1317,8 @@ noncomputable def constr_low_level_spec_entail_high_level_spec : Prop :=
   &&  (intArray.full retval n vnext)
   ** (charArray.full patn (n + 1) (str ++ ((0 : Int) :: (@List.nil Int))))))
 
-noncomputable def inner_low_level_spec_entail_bind_spec : Prop :=
+noncomputable def inner_low_level_spec_entail_bind_spec [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.kmp_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (B : Type) (str0 : (List Int)) (vnext0 : (List Int)) (n : Int) (m : Int) (X : ((B) -> (Unit -> Prop))) (f : (Int -> ( MonadLib.MonadErr.M  Unit (B)))) (str : Int) (vnext : Int) (ch : Int) (j : Int) ,
   (“ ((@MonadLib.safeExec Unit (B)) (@MonadLib.ATrue Unit) ((@MonadLib.bind ( MonadLib.MonadErr.M  Unit) _ Int (B)) (((@inner_loop Int) ((0 : Int)) (str0) (vnext0) (ch) (j))) (f)) X) ” &&
   “ (m <= n) ” &&
@@ -1268,65 +1351,65 @@ noncomputable def inner_low_level_spec_entail_bind_spec : Prop :=
   ** (intArray.full vnext m vnext0)))
 
 
-structure VC_Correct : Type where
-  proof_of_inner_safety_wit_1 : inner_safety_wit_1
-  proof_of_inner_safety_wit_2 : inner_safety_wit_2
-  proof_of_inner_safety_wit_3 : inner_safety_wit_3
-  proof_of_inner_safety_wit_4 : inner_safety_wit_4
-  proof_of_inner_safety_wit_5 : inner_safety_wit_5
-  proof_of_inner_safety_wit_6 : inner_safety_wit_6
-  proof_of_inner_safety_wit_7 : inner_safety_wit_7
-  proof_of_inner_entail_wit_1 : inner_entail_wit_1
-  proof_of_inner_partial_solve_wit_1 : inner_partial_solve_wit_1
-  proof_of_inner_partial_solve_wit_2 : inner_partial_solve_wit_2
-  proof_of_constr_safety_wit_1 : constr_safety_wit_1
-  proof_of_constr_safety_wit_2 : constr_safety_wit_2
-  proof_of_constr_safety_wit_3 : constr_safety_wit_3
-  proof_of_constr_safety_wit_4 : constr_safety_wit_4
-  proof_of_constr_safety_wit_5 : constr_safety_wit_5
-  proof_of_constr_safety_wit_6 : constr_safety_wit_6
-  proof_of_constr_partial_solve_wit_1 : constr_partial_solve_wit_1
-  proof_of_constr_partial_solve_wit_2 : constr_partial_solve_wit_2
-  proof_of_constr_partial_solve_wit_3 : constr_partial_solve_wit_3
-  proof_of_constr_partial_solve_wit_4 : constr_partial_solve_wit_4
-  proof_of_constr_partial_solve_wit_5 : constr_partial_solve_wit_5
-  proof_of_constr_partial_solve_wit_6 : constr_partial_solve_wit_6
-  proof_of_match_safety_wit_1 : match_safety_wit_1
-  proof_of_match_safety_wit_2 : match_safety_wit_2
-  proof_of_match_safety_wit_3 : match_safety_wit_3
-  proof_of_match_safety_wit_4 : match_safety_wit_4
-  proof_of_match_safety_wit_5 : match_safety_wit_5
-  proof_of_match_safety_wit_6 : match_safety_wit_6
-  proof_of_match_safety_wit_7 : match_safety_wit_7
-  proof_of_match_safety_wit_8 : match_safety_wit_8
-  proof_of_match_safety_wit_9 : match_safety_wit_9
-  proof_of_match_partial_solve_wit_1 : match_partial_solve_wit_1
-  proof_of_match_partial_solve_wit_2 : match_partial_solve_wit_2
-  proof_of_match_partial_solve_wit_3 : match_partial_solve_wit_3
-  proof_of_match_partial_solve_wit_4 : match_partial_solve_wit_4
-  proof_of_main_entail_wit_1 : main_entail_wit_1
-  proof_of_main_return_wit_1 : main_return_wit_1
-  proof_of_main_return_wit_2 : main_return_wit_2
-  proof_of_main_partial_solve_wit_1 : main_partial_solve_wit_1
-  proof_of_main_partial_solve_wit_2 : main_partial_solve_wit_2
-  proof_of_main_partial_solve_wit_3 : main_partial_solve_wit_3
-  proof_of_main_partial_solve_wit_4 : main_partial_solve_wit_4
-  proof_of_inner_entail_wit_2 : inner_entail_wit_2
-  proof_of_inner_entail_wit_3 : inner_entail_wit_3
-  proof_of_inner_return_wit_1 : inner_return_wit_1
-  proof_of_inner_return_wit_2 : inner_return_wit_2
-  proof_of_constr_entail_wit_1 : constr_entail_wit_1
-  proof_of_constr_entail_wit_2 : constr_entail_wit_2
-  proof_of_constr_entail_wit_3 : constr_entail_wit_3
-  proof_of_constr_return_wit_1 : constr_return_wit_1
-  proof_of_constr_partial_solve_wit_5_pure : constr_partial_solve_wit_5_pure
-  proof_of_match_entail_wit_1 : match_entail_wit_1
-  proof_of_match_entail_wit_2 : match_entail_wit_2
-  proof_of_match_return_wit_1 : match_return_wit_1
-  proof_of_match_return_wit_2 : match_return_wit_2
-  proof_of_match_partial_solve_wit_4_pure : match_partial_solve_wit_4_pure
-  proof_of_match_low_level_spec_entail_high_level_spec : match_low_level_spec_entail_high_level_spec
-  proof_of_constr_low_level_spec_entail_high_level_spec : constr_low_level_spec_entail_high_level_spec
-  proof_of_inner_low_level_spec_entail_bind_spec : inner_low_level_spec_entail_bind_spec
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_inner_safety_wit_1 : inner_safety_wit_1 (programVariables := programVariables)
+  proof_of_inner_safety_wit_2 : inner_safety_wit_2 (programVariables := programVariables)
+  proof_of_inner_safety_wit_3 : inner_safety_wit_3 (programVariables := programVariables)
+  proof_of_inner_safety_wit_4 : inner_safety_wit_4 (programVariables := programVariables)
+  proof_of_inner_safety_wit_5 : inner_safety_wit_5 (programVariables := programVariables)
+  proof_of_inner_safety_wit_6 : inner_safety_wit_6 (programVariables := programVariables)
+  proof_of_inner_safety_wit_7 : inner_safety_wit_7 (programVariables := programVariables)
+  proof_of_inner_entail_wit_1 : inner_entail_wit_1 (programVariables := programVariables)
+  proof_of_inner_partial_solve_wit_1 : inner_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_inner_partial_solve_wit_2 : inner_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_constr_safety_wit_1 : constr_safety_wit_1 (programVariables := programVariables)
+  proof_of_constr_safety_wit_2 : constr_safety_wit_2 (programVariables := programVariables)
+  proof_of_constr_safety_wit_3 : constr_safety_wit_3 (programVariables := programVariables)
+  proof_of_constr_safety_wit_4 : constr_safety_wit_4 (programVariables := programVariables)
+  proof_of_constr_safety_wit_5 : constr_safety_wit_5 (programVariables := programVariables)
+  proof_of_constr_safety_wit_6 : constr_safety_wit_6 (programVariables := programVariables)
+  proof_of_constr_partial_solve_wit_1 : constr_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_constr_partial_solve_wit_2 : constr_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_constr_partial_solve_wit_3 : constr_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_constr_partial_solve_wit_4 : constr_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_constr_partial_solve_wit_5 : constr_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_constr_partial_solve_wit_6 : constr_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_match_safety_wit_1 : match_safety_wit_1 (programVariables := programVariables)
+  proof_of_match_safety_wit_2 : match_safety_wit_2 (programVariables := programVariables)
+  proof_of_match_safety_wit_3 : match_safety_wit_3 (programVariables := programVariables)
+  proof_of_match_safety_wit_4 : match_safety_wit_4 (programVariables := programVariables)
+  proof_of_match_safety_wit_5 : match_safety_wit_5 (programVariables := programVariables)
+  proof_of_match_safety_wit_6 : match_safety_wit_6 (programVariables := programVariables)
+  proof_of_match_safety_wit_7 : match_safety_wit_7 (programVariables := programVariables)
+  proof_of_match_safety_wit_8 : match_safety_wit_8 (programVariables := programVariables)
+  proof_of_match_safety_wit_9 : match_safety_wit_9 (programVariables := programVariables)
+  proof_of_match_partial_solve_wit_1 : match_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_match_partial_solve_wit_2 : match_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_match_partial_solve_wit_3 : match_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_match_partial_solve_wit_4 : match_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_main_entail_wit_1 : main_entail_wit_1 (programVariables := programVariables)
+  proof_of_main_return_wit_1 : main_return_wit_1 (programVariables := programVariables)
+  proof_of_main_return_wit_2 : main_return_wit_2 (programVariables := programVariables)
+  proof_of_main_partial_solve_wit_1 : main_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_main_partial_solve_wit_2 : main_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_main_partial_solve_wit_3 : main_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_main_partial_solve_wit_4 : main_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_inner_entail_wit_2 : inner_entail_wit_2 (programVariables := programVariables)
+  proof_of_inner_entail_wit_3 : inner_entail_wit_3 (programVariables := programVariables)
+  proof_of_inner_return_wit_1 : inner_return_wit_1 (programVariables := programVariables)
+  proof_of_inner_return_wit_2 : inner_return_wit_2 (programVariables := programVariables)
+  proof_of_constr_entail_wit_1 : constr_entail_wit_1 (programVariables := programVariables)
+  proof_of_constr_entail_wit_2 : constr_entail_wit_2 (programVariables := programVariables)
+  proof_of_constr_entail_wit_3 : constr_entail_wit_3 (programVariables := programVariables)
+  proof_of_constr_return_wit_1 : constr_return_wit_1 (programVariables := programVariables)
+  proof_of_constr_partial_solve_wit_5_pure : constr_partial_solve_wit_5_pure (programVariables := programVariables)
+  proof_of_match_entail_wit_1 : match_entail_wit_1 (programVariables := programVariables)
+  proof_of_match_entail_wit_2 : match_entail_wit_2 (programVariables := programVariables)
+  proof_of_match_return_wit_1 : match_return_wit_1 (programVariables := programVariables)
+  proof_of_match_return_wit_2 : match_return_wit_2 (programVariables := programVariables)
+  proof_of_match_partial_solve_wit_4_pure : match_partial_solve_wit_4_pure (programVariables := programVariables)
+  proof_of_match_low_level_spec_entail_high_level_spec : match_low_level_spec_entail_high_level_spec (programVariables := programVariables)
+  proof_of_constr_low_level_spec_entail_high_level_spec : constr_low_level_spec_entail_high_level_spec (programVariables := programVariables)
+  proof_of_inner_low_level_spec_entail_bind_spec : inner_low_level_spec_entail_bind_spec (programVariables := programVariables)
 
 end SimpleC.EE.QCP_demos_LLM.kmp_rel_goal

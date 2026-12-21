@@ -5,7 +5,7 @@
 | `CDCLLib.sat_shared_lib` | Literals, clauses, CNF, assignments, satisfaction, counts, and unit clauses |
 | `CDCLLib.cdcl_shared_lib` | CDCL states, decision levels, reasons, learned clauses, and watched-literal invariants |
 
-The corresponding source files are in `Rocq/examples/Applications_human/cdcllib/`. `literal` retains
+The corresponding source files are in `Rocq/cdcllib/`. `literal` retains
 `Pos/Neg` with integer variables; clauses and CNFs are lists. Decision interfaces
 retain Boolean results and correctness properties, not proof payloads.
 

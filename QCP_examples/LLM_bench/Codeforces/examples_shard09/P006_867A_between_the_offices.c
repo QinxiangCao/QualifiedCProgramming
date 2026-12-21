@@ -11,8 +11,8 @@
 
 // #include <stdio.h>
 // #include <string.h>
-/*@ Extern Coq (bool :: *) */
-/*@ Extern Coq
+/*@ Extern (bool :: *) */
+/*@ Extern
       (Spec : list Z -> bool -> Prop)
       (VerdictCode : bool -> Z -> Prop)
 */

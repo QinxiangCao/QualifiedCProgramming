@@ -1,8 +1,8 @@
-/*@ Extern Coq (Permutation : list Z -> list Z -> Prop) */
-/*@ Extern Coq (increasing : list Z -> Prop) */
-/*@ Extern Coq (upperbound : Z -> list Z -> Prop) */
-/*@ Extern Coq (lowerbound : Z -> list Z -> Prop) */
-/*@ Extern Coq (prefix_suffix_sorted : list Z -> list Z -> Prop) */
+/*@ Extern (Permutation : list Z -> list Z -> Prop) */
+/*@ Extern (increasing : list Z -> Prop) */
+/*@ Extern (upperbound : Z -> list Z -> Prop) */
+/*@ Extern (lowerbound : Z -> list Z -> Prop) */
+/*@ Extern (prefix_suffix_sorted : list Z -> list Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_LLM.bubble_sort_lib */
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.bubble_sort_lib */
 

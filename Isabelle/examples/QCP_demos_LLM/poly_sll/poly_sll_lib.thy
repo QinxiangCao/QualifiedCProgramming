@@ -1,6 +1,12 @@
 theory poly_sll_lib
-  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude"
+  imports "SimpleC_Printer_Interface.IsabellePrinterPrelude" "poly_sll_c_program"
 begin
+
+abbreviation poly_sll_list_data where
+  "poly_sll_list_data p \<equiv> field_address_for_arch CArch.Arch32.ptr_size poly_sll_c_program.ProgramCEnv p (COT_base (FET_struct ''list'')) ''data''"
+
+abbreviation poly_sll_list_next where
+  "poly_sll_list_next p \<equiv> field_address_for_arch CArch.Arch32.ptr_size poly_sll_c_program.ProgramCEnv p (COT_base (FET_struct ''list'')) ''next''"
 
 context QCP32BE_Operations
 begin
@@ -11,15 +17,15 @@ notation derivable1 (infix "|--" 40)
 fun sll :: "(addr \<Rightarrow> 'a \<Rightarrow> FunAssertion.SL.model Model_L) \<Rightarrow> addr \<Rightarrow> 'a list \<Rightarrow> FunAssertion.SL.model Model_L" where
   "sll storeA x [] = (\<lceil>x = NULL\<rceil>\<^sub>p && emp)"
 | "sll storeA x (a # l) = (\<lceil>x \<noteq> NULL\<rceil>\<^sub>p && exp (\<lambda>h. exp (\<lambda>y.
-    ((store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''data''))) h
-      \<star>\<^sub>p store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''next''))) y)
+    ((store_ptr (poly_sll_list_data x) h
+      \<star>\<^sub>p store_ptr (poly_sll_list_next x) y)
       \<star>\<^sub>p storeA h a) \<star>\<^sub>p sll storeA y l)))"
 
 fun sllseg :: "(addr \<Rightarrow> 'a \<Rightarrow> FunAssertion.SL.model Model_L) \<Rightarrow> addr \<Rightarrow> addr \<Rightarrow> 'a list \<Rightarrow> FunAssertion.SL.model Model_L" where
   "sllseg storeA x y [] = (\<lceil>x = y\<rceil>\<^sub>p && emp)"
 | "sllseg storeA x y (a # l) = (\<lceil>x \<noteq> NULL\<rceil>\<^sub>p && exp (\<lambda>h. exp (\<lambda>q.
-    ((store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''data''))) h
-      \<star>\<^sub>p store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''next''))) q)
+    ((store_ptr (poly_sll_list_data x) h
+      \<star>\<^sub>p store_ptr (poly_sll_list_next x) q)
       \<star>\<^sub>p storeA h a) \<star>\<^sub>p sllseg storeA q y l)))"
 
 definition append :: "'a list \<Rightarrow> 'a list \<Rightarrow> 'a list" where
@@ -32,8 +38,8 @@ lemma sll_zero:
 lemma sll_not_zero:
   "x \<noteq> NULL \<Longrightarrow> sll storeA x l |-- exp (\<lambda>h. exp (\<lambda>y. exp (\<lambda>a. exp (\<lambda>l0.
     \<lceil>l = a # l0\<rceil>\<^sub>p &&
-    (((store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''data''))) h
-      \<star>\<^sub>p store_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const x (FET_alias ''list'')) ''next''))) y)
+    (((store_ptr (poly_sll_list_data x) h
+      \<star>\<^sub>p store_ptr (poly_sll_list_next x) y)
       \<star>\<^sub>p storeA h a) \<star>\<^sub>p sll storeA y l0)))))"
   by (cases l; auto simp: derivable1_def andp_def coq_prop_def exp_def)
 

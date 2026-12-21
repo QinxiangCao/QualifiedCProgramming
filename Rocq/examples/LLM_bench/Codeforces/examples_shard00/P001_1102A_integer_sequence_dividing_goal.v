@@ -1,30 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P001_1102A_integer_sequence_dividing_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P001_1102A_integer_sequence_dividing_c_program_spec.
+Import P001_1102A_integer_sequence_dividing_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P001_1102A_integer_sequence_dividing_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i64], i64)%ctype :=
-  fun F =>
-HoareFun ([i64], i64)%ctype
-  (fun n =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 2000000000) ”
-  &&  emp))
-  (fun n retval =>
-  (“ (Spec n retval ) ”
-  &&  emp))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

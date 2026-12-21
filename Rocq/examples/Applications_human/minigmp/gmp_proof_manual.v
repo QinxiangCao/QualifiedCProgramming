@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.minigmp Require Import gmp_c_program.
 From SimpleC.EE.Applications_human.minigmp Require Import gmp_goal.
 From SimpleC.EE.Applications_human.minigmp Require Import gmp_proof_auto.
 Import naive_C_Rules.
@@ -2600,7 +2601,7 @@ Proof.
     ltac:(lia) ltac:(lia)) as Hadd_ret.
   prop_apply_p Hadd_ret.
   Intros_p Habs_return_1.
-  prop_apply_p (store_int_range (&( r # "__mpz_struct" ->ₛ "_mp_alloc")) r__mp_alloc).
+  prop_apply_p (store_int_range (&( r # struct "__mpz_struct" ->ₛ "_mp_alloc")) r__mp_alloc).
   Intros_p Habs_return_2.
   match goal with
   | Halloc : Int.min_signed <= r__mp_alloc <= Int.max_signed,
@@ -3322,7 +3323,7 @@ Proof.
   unfold store_Z_remain_size.
   Intros rp oldsz rcap.
 
-  prop_apply (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(r # struct "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros_p Hcap.
   dump_pre_spatial.
 
@@ -3346,7 +3347,7 @@ Proof.
   unfold store_Z_remain_size.
   Intros rp oldsz rcap.
 
-  prop_apply (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(r # struct "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros_p Hcap.
   dump_pre_spatial.
 
@@ -3565,7 +3566,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_Z_remain_size.
   Intros rp old_size rcap.
-  prop_apply_p (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply_p (store_int_range (&(r # struct "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros_p Hcap.
   dump_pre_spatial.
   change (-2147483648 <= rcap <= 2147483647) in Hcap.
@@ -3585,7 +3586,7 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   unfold store_Z_remain_size.
   Intros rp old_size rcap.
-  prop_apply_p (store_int_range (&(r # "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
+  prop_apply_p (store_int_range (&(r # struct "__mpz_struct" ->ₛ "_mp_alloc")) rcap).
   Intros_p Hcap.
   dump_pre_spatial.
   change (-2147483648 <= rcap <= 2147483647) in Hcap.

@@ -5,6 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc_lib.
 Local Open Scope sac.
+#[local] Existing Instance typeinfer_rc_c_program.ProgramCEnv.
 
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc_proof_manual1.
 

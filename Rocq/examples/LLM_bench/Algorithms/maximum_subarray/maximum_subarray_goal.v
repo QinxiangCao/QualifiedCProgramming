@@ -1,49 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.maximum_subarray Require Import maximum_subarray_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.maximum_subarray Require Import maximum_subarray_c_program_spec.
+Import maximum_subarray_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.maximum_subarray.maximum_subarray_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module max_sub_array.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 100000) ”
-  &&  “ (((@Zlength Z) (l)) = n) ”
-  &&  “ ((@Forall Z) (Z.le ((-10000))) l ) ”
-  &&  “ ((@Forall Z) (Z.ge (10000)) l ) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) retval =>
-  (“ (MaxSubarraySumPrefix l n retval ) ”
-  &&  (IntArray.full arr n l )))
-  F.
-End max_sub_array.
-Module max.
-Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32], i32)%ctype
-  (fun '((_ as a), (_ as b)) =>
-  (TT && emp ))
-  (fun '((_ as a), (_ as b)) retval =>
-  (“ (retval = (max_Z (a) (b))) ”
-  &&  emp))
-  F.
-End max.
-End Specs.
-
-Module FnPtrSpec.
-Module max_sub_array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "max_sub_array" ) ) Specs.max_sub_array.default.
-End max_sub_array.
-Module max.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "max" ) ) Specs.max.default.
-End max.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function max -----*)
 

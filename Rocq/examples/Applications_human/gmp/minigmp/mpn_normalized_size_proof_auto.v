@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_normalized_size_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_normalized_size_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_normalized_size_c_program_spec.
+Import mpn_normalized_size_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_mpn_normalized_size_safety_wit_1_read0 : mpn_normalized_size_safety_wit_1_read0.
 Proof. Admitted.

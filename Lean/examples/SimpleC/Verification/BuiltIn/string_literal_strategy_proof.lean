@@ -5,6 +5,8 @@ set_option maxHeartbeats 1000000
 
 namespace SimpleC.Verification.BuiltIn.string_literal_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion

@@ -16,7 +16,7 @@
 /* QCP_INSERT_BEGIN:shard03-P006-solver-support */
 
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard03.P006_1935A_entertainment_in_mac_lib */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list Z -> Prop)
       (Spec : Z -> list Z -> list Z -> Prop)
 */

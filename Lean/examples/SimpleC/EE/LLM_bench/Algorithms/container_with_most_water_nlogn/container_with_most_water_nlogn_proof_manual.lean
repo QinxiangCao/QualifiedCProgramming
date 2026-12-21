@@ -1,17 +1,43 @@
 import SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_goal
-import SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_proof_auto
 
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open container_with_most_water_nlogn_goal container_with_most_water_nlogn_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_10 : mergeHeightIndexRunsNLogN_safety_wit_10 := by
+  LLM_pre_process (omega)
+  rename_i hvar _ _ _ _ _ _
+  have hbound : count < 2147483648 := hvar.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_12 : mergeHeightIndexRunsNLogN_safety_wit_12 := by
+  LLM_pre_process (omega)
+  rename_i hvar _ _ _ _ _ _
+  have hbound : count < 2147483648 := hvar.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_14 : mergeHeightIndexRunsNLogN_safety_wit_14 := by
+  LLM_pre_process (omega)
+  rename_i hvar _ _ _ _ _ _
+  have hbound : count < 2147483648 := hvar.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_mergeHeightIndexRunsNLogN_safety_wit_16 : mergeHeightIndexRunsNLogN_safety_wit_16 := by
+  LLM_pre_process (omega)
+  rename_i hvar _ _ _ _ _ _
+  have hbound : count < 2147483648 := hvar.2.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 
 theorem container_aux_mergeHeightIndexRunsNLogN_entail_wit_1_split_goal_1 : (forall (right_pre : Int) (middle_pre : Int) (left_pre : Int) (count_pre : Int) (dest0_i : (List Int)) (dest0_h : (List Int)) (source_i : (List Int)) (source_h : (List Int)) (PreH1 : ((Zlength (source_h)) = count_pre)) (PreH2 : ((Zlength (source_i)) = count_pre)) (PreH3 : ((Zlength (dest0_h)) = count_pre)) (PreH4 : ((Zlength (dest0_i)) = count_pre)) (PreH5 : ((0 : Int) <= left_pre)) (PreH6 : (left_pre <= middle_pre)) (PreH7 : (middle_pre <= right_pre)) (PreH8 : (right_pre <= count_pre)) (PreH9 : (HeightIndexRangeDescendingNLogN source_h left_pre middle_pre)) (PreH10 : (HeightIndexRangeDescendingNLogN source_h middle_pre right_pre)) ,
@@ -432,6 +458,7 @@ theorem container_aux_mergeHeightIndexRunsNLogN_return_wit_1 : mergeHeightIndexR
 theorem container_aux_sortHeightIndexRangeNLogN_safety_wit_3 : sortHeightIndexRangeNLogN_safety_wit_3 := by
   right
   intro work0_h work0_i buffer0_h buffer0_i workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9
+  letI : CEnv := container_with_most_water_nlogn_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pures
   all_goals first
     | exact (container_aux_sortHeightIndexRangeNLogN_safety_wit_3_split_goal_1 right_pre left_pre count_pre bufferIndex_pre bufferHeight_pre workIndex_pre workHeight_pre buffer0_i buffer0_h work0_i work0_h PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9)
@@ -461,6 +488,7 @@ theorem container_aux_sortHeightIndexRangeNLogN_return_wit_2 : sortHeightIndexRa
 theorem container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_1_pure : sortHeightIndexRangeNLogN_partial_solve_wit_1_pure := by
   right
   intro work0_h work0_i buffer0_h buffer0_i workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17
+  letI : CEnv := container_with_most_water_nlogn_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pures
   all_goals first
     | exact (container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_1_pure_split_goal_1 right_pre left_pre count_pre bufferIndex_pre bufferHeight_pre workIndex_pre workHeight_pre buffer0_i buffer0_h work0_i work0_h PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17)
@@ -470,6 +498,7 @@ theorem container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_1_pure : sortH
 theorem container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_2_pure : sortHeightIndexRangeNLogN_partial_solve_wit_2_pure := by
   right
   intro work0_h work0_i buffer0_h buffer0_i workHeight_pre workIndex_pre bufferHeight_pre bufferIndex_pre count_pre left_pre right_pre work_h work_i buffer_h buffer_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18
+  letI : CEnv := container_with_most_water_nlogn_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pures
   all_goals first
     | exact (container_aux_sortHeightIndexRangeNLogN_partial_solve_wit_2_pure_split_goal_1 right_pre left_pre count_pre bufferIndex_pre bufferHeight_pre workIndex_pre workHeight_pre buffer0_i buffer0_h work0_i work0_h buffer_i buffer_h work_h work_i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18)
@@ -1669,6 +1698,8 @@ theorem proof_of_maxAreaNLogN_entail_wit_8_4 : maxAreaNLogN_entail_wit_8_4 := by
 attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.full
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.seg
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_full
+  SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_seg
 
 private theorem scratch_cleanup (a len total : Int) (l : List Int) (hc : 0 ≤ len ∧ len ≤ total) :
     intArray.full a len l ** intArray.undef_seg a len total |-- intArray.undef_full a total := by
@@ -1682,6 +1713,7 @@ theorem proof_of_maxAreaNLogN_entail_wit_1 : maxAreaNLogN_entail_wit_1 := by
   right
   intro l heightSize_pre PreH1 PreH2 PreH3 PreH4 PreH5
   have hp : WorkspacePrefixNLogN l [] [] 0 := by constructor <;> intro p hp <;> omega
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (intArray.undef_full_split_to_undef_seg (&("workHeight")) heightSize_pre 100000 (by omega))
     sep_apply (intArray.undef_full_split_to_undef_seg (&("workIndex")) heightSize_pre 100000 (by omega))
@@ -1752,6 +1784,7 @@ theorem proof_of_maxAreaNLogN_entail_wit_10 : maxAreaNLogN_entail_wit_10 := by
   have hk : k=Zlength l := by omega
   rw [hk] at PreH14
   have hm := processed_full_prefix_maximum__max_final_result l sorted_h sorted_i maximumArea (by omega) PreH12.1 PreH14 (fun i hi => nth_property l (fun x => 0 ≤ x) PreH15 i hi)
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.container_with_most_water_nlogn.container_with_most_water_nlogn_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   split_pure_spatial
   · sep_apply (scratch_cleanup (&("workHeight")) heightSize_pre 100000 sorted_h (by omega))
     sep_apply (scratch_cleanup (&("workIndex")) heightSize_pre 100000 sorted_i (by omega))

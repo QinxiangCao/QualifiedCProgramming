@@ -1,8 +1,11 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.stdlib.glibc Require Import memmove_loops_c_program.
+From SimpleC.EE.stdlib.glibc Require Import memmove_loops_c_program_spec.
+Import memmove_loops_c_program_spec.ProgramPredicates.
 Import Snaive_C_Rules64.
 Require Import SimpleC.EE.stdlib.glibc.memmove_lib.
 Require Import SimpleC.EE.stdlib.glibc.memmove_contract_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function mm_copy_forward -----*)
 
@@ -1127,74 +1130,6 @@ forall (b1: Z) (n1: Z) (b2: Z) (n2: Z) (m: mm_memory) (dest: Z) (src: Z) (n: Z) 
 .
 
 Definition mm_copy_backward_partial_solve_wit_2 := mm_copy_backward_partial_solve_wit_2_pure -> mm_copy_backward_partial_solve_wit_2_aux.
-
-(* Shallow FunAssertion specs for mm_copy_forward. *)
-Definition mm_copy_forward_sig : FuncSig := ([ * u8;  * u8; u64], void)%ctype.
-
-Definition mm_copy_forward_default : Spec mm_copy_forward_sig :=
-  fun F =>
-ALL (b1: Z),
-ALL (n1: Z),
-ALL (b2: Z),
-ALL (n2: Z),
-ALL (m: mm_memory),
-HoareFun ([ * u8;  * u8; u64], void)%ctype
-  (fun '(dest, (src, n)) =>
-(orp
-  (“ (0 <= n) ”
-  &&  “ (0 <= n1) ”
-  &&  “ (0 <= n2) ”
-  &&  “ (0 <= src) ”
-  &&  “ ((src + (n * sizeof(UCHAR))) <= UINT64_MAX) ”
-  &&  “ (0 <= dest) ”
-  &&  “ ((dest + (n * sizeof(UCHAR))) <= UINT64_MAX) ”
-  &&  “ (dest <= src) ”
-  &&  “ (mm_separated b1 n1 b2 n2 ) ”
-  &&  “ (mm_access m src dest n b1 n1 b2 n2 ) ”
-  &&  (UCharArray.mixed_full b1 n1 (mm_cells (b1) (n1) (m)) )
-  **  (UCharArray.mixed_full b2 n2 (mm_cells (b2) (n2) (m)) ))
-  (“ (0 <= n) ”
-  &&  “ (0 <= n1) ”
-  &&  “ (0 <= n2) ”
-  &&  “ (0 <= src) ”
-  &&  “ ((src + (n * sizeof(UCHAR))) <= UINT64_MAX) ”
-  &&  “ (0 <= dest) ”
-  &&  “ ((dest + (n * sizeof(UCHAR))) <= UINT64_MAX) ”
-  &&  “ ((src + (n * sizeof(UCHAR))) <= dest) ”
-  &&  “ (mm_separated b1 n1 b2 n2 ) ”
-  &&  “ (mm_access m src dest n b1 n1 b2 n2 ) ”
-  &&  (UCharArray.mixed_full b1 n1 (mm_cells (b1) (n1) (m)) )
-  **  (UCharArray.mixed_full b2 n2 (mm_cells (b2) (n2) (m)) ))))
-  (fun '(dest, (src, n)) (_ : unit) =>
-  ((UCharArray.mixed_full b1 n1 (mm_cells (b1) (n1) ((mm_snapshot (m) (src) (dest) (n)))) )
-  **  (UCharArray.mixed_full b2 n2 (mm_cells (b2) (n2) ((mm_snapshot (m) (src) (dest) (n)))) )))
-  F.
-
-Definition mm_copy_forward_direction_spec : Spec mm_copy_forward_sig :=
-  fun F =>
-ALL (b1: Z),
-ALL (n1: Z),
-ALL (b2: Z),
-ALL (n2: Z),
-ALL (m: mm_memory),
-HoareFun ([ * u8;  * u8; u64], void)%ctype
-  (fun '(dest, (src, n)) =>
-  (“ (0 <= n) ”
-  &&  “ (0 <= n1) ”
-  &&  “ (0 <= n2) ”
-  &&  “ (0 <= src) ”
-  &&  “ ((src + (n * sizeof(UCHAR))) <= UINT64_MAX) ”
-  &&  “ (0 <= dest) ”
-  &&  “ ((dest + (n * sizeof(UCHAR))) <= UINT64_MAX) ”
-  &&  “ (mm_forward_ok src dest n ) ”
-  &&  “ (mm_separated b1 n1 b2 n2 ) ”
-  &&  “ (mm_access m src dest n b1 n1 b2 n2 ) ”
-  &&  (UCharArray.mixed_full b1 n1 (mm_cells (b1) (n1) (m)) )
-  **  (UCharArray.mixed_full b2 n2 (mm_cells (b2) (n2) (m)) )))
-  (fun '(dest, (src, n)) (_ : unit) =>
-  ((UCharArray.mixed_full b1 n1 (mm_cells (b1) (n1) ((mm_snapshot (m) (src) (dest) (n)))) )
-  **  (UCharArray.mixed_full b2 n2 (mm_cells (b2) (n2) ((mm_snapshot (m) (src) (dest) (n)))) )))
-  F.
 
 Definition mm_copy_forward_default_entail_direction_spec :=
 forall (b1: Z) (n1: Z) (b2: Z) (n2: Z) (m: mm_memory) (dest: Z) (src: Z) (n: Z) ,

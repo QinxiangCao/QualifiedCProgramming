@@ -75,12 +75,10 @@ Proof.
   assert (length = 1) by lia. subst length.
   unfold PoloCandidate.
   destruct (Z.eq_dec 1 1) as [_ | Hneq]; [|contradiction].
-  unfold CharArray.full, store_array.
-  simpl.
-  cancel.
-  split_pure_spatial.
-  - cancel.
-  - split_pures; dump_pre_spatial; reflexivity.
+  cbn [List.app].
+  rewrite CharArray.full_unfold, CharArray.seg_unfold, CharArray.seg_empty.
+  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.

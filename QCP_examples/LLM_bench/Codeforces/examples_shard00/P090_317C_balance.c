@@ -16,7 +16,7 @@ typedef struct
     i64 d;
 } Op;
 /* QCP_INSERT_BEGIN:P090_317C_balance.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (ztriple_1 : Z * Z * Z -> Z)

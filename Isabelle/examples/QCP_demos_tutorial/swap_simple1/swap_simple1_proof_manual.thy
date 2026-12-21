@@ -21,10 +21,10 @@ lemma proof_of_swap_int_pair_return_wit_1_split_goal_spatial: "vc.swap_int_pair_
     DerivedNamesSig.derivable1_def)
 
 lemma proof_of_swap_int_pair_entail_wit_1 [swap_simple1_goal_vc_proofs]: "vc.swap_int_pair_entail_wit_1"
-  by (rule disjI2, rule proof_of_swap_int_pair_entail_wit_1_split_goal_spatial)
+  using proof_of_swap_int_pair_entail_wit_1_split_goal_spatial by blast
 
 lemma proof_of_swap_int_pair_return_wit_1 [swap_simple1_goal_vc_proofs]: "vc.swap_int_pair_return_wit_1"
-  by (rule disjI2, rule proof_of_swap_int_pair_return_wit_1_split_goal_spatial)
+  using proof_of_swap_int_pair_return_wit_1_split_goal_spatial by blast
 
 end
 

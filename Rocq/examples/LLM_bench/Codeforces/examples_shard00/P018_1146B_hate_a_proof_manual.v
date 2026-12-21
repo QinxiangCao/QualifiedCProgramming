@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P018_1146B_hate_a_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P018_1146B_hate_a_c_program.
+#[local] Existing Instance P018_1146B_hate_a_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P018_1146B_hate_a_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.StdLib.string_lib.

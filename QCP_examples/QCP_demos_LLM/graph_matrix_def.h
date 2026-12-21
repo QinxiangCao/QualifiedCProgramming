@@ -2,7 +2,7 @@
 #include "array2_def.h"
 #include "int_ptr_array2_def.h"
 
-/*@ Extern Coq
+/*@ Extern
       (GraphMatrixFlat::store_graph :
         Z -> (list (list Z) -> Prop) -> Z -> list (list Z) -> Assertion)
       (GraphMatrixPtr::store_graph :

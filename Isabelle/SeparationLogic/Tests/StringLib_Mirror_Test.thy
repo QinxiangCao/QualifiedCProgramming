@@ -1,4 +1,4 @@
-theory StringLib_Mirror_Test imports StringLib begin
+theory StringLib_Mirror_Test imports "SimpleC_SL.StringLib" begin
 lemma byte_255_roundtrip:
   "StringLibSig.AsciiToZ (StringLibSig.ZToAscii 255) = 255"
   by (simp add: StringLibSig.AsciiToZ_def StringLibSig.ZToAscii_def)
@@ -40,12 +40,10 @@ interpretation empty_globals: StringLibSig_Internal
   arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit
   endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes
   endian_merge_short endian_merge_int endian_merge_int64
-  sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type
-  eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
   "\<lambda>L. {}" "\<lambda>L l. {}"
   by (unfold_locales; auto simp: derivable1_def sepcon_def)
 end
 
-ML_file "Dependent_Source_Requests.ML"
+ML_file "Generated/String/Selected_String_Dependent_Source_Requests.ML"
 
 end

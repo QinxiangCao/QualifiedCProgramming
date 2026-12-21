@@ -125,9 +125,7 @@ destruct l as [|g l]; [rewrite !Zlength_cons, Zlength_nil in Hlen; lia|].
 destruct l as [|h l]; [rewrite !Zlength_cons, Zlength_nil in Hlen; lia|].
 assert (l = []) by (apply Zlength_nil_inv; rewrite !Zlength_cons in Hlen; lia).
 subst l.
-unfold UCharArray.seg.
-cbn [store_array_rec StoreUCharAsElement.storeA].
-rewrite !sizeof_uchar, !Z.mul_1_r.
+rewrite !UCharArray.seg_unfold, UCharArray.seg_empty, !Z.mul_1_r.
 replace (s + (o + 1)) with (s+o+1) by lia.
 replace (s + (o + 1 + 1)) with (s+o+2) by lia.
 replace (s + (o + 1 + 1 + 1)) with (s+o+3) by lia.
@@ -212,9 +210,7 @@ rewrite Hlen in Hj.
 rewrite <- (Hmatch j Hj), Ew.
 apply Hdigits; exact Hj.
 } rewrite El.
-unfold UCharArray.seg.
-cbn [store_array_rec StoreUCharAsElement.storeA].
-rewrite !sizeof_uchar, !Z.mul_1_r.
+rewrite !UCharArray.seg_unfold, UCharArray.seg_empty, !Z.mul_1_r.
 replace (s + (o + 1)) with (s+o+1) by lia.
 replace (s + (o + 1 + 1)) with (s+o+2) by lia.
 replace (s + (o + 1 + 1 + 1)) with (s+o+3) by lia.

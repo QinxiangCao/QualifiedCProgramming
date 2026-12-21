@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -27,6 +29,7 @@ private theorem states_bound (text : List Int) (ops : List (Int×Int)) (states :
   nlinarith
 
 private noncomputable def canonical_solver_safety_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (i : Int) (length : Int) ,
 forall (__default : (Int × Int)),
@@ -99,6 +102,7 @@ theorem proof_of_solver_safety_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
     omega
 
 private noncomputable def canonical_solver_safety_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (i : Int) (length : Int) ,
 forall (__default : (Int × Int)),
@@ -171,6 +175,7 @@ theorem proof_of_solver_safety_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
     omega
 
 private noncomputable def canonical_solver_safety_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (i : Int) (length : Int) ,
 forall (__default : (Int × Int)),
@@ -243,6 +248,7 @@ theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
     omega
 
 private noncomputable def canonical_solver_safety_wit_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
 forall (__default : (Int × Int)),
@@ -322,6 +328,7 @@ theorem proof_of_solver_safety_wit_12 : SimpleC.EE.LLM_bench.Codeforces.examples
     omega
 
 private noncomputable def canonical_solver_safety_wit_13 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
 forall (__default : (Int × Int)),
@@ -401,6 +408,7 @@ theorem proof_of_solver_safety_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
     omega
 
 private noncomputable def canonical_solver_safety_wit_14 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
 forall (__default : (Int × Int)),
@@ -480,6 +488,7 @@ theorem proof_of_solver_safety_wit_14 : SimpleC.EE.LLM_bench.Codeforces.examples
     omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
@@ -557,6 +566,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   · change Zlength text≤219902325555200000;omega
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (i : Int) (length : Int) ,
 forall (__default : (Int × Int)),
@@ -644,6 +654,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   · change 1≤Zlength (Znth i states __default_2)+(Znth i rights 0-Znth i lefts 0+1);omega
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (i : Int) (length : Int) ,
 forall (__default : (Int × Int)),
@@ -727,6 +738,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨states,before_data,PreH2,PreH3,PreH4,PreH5,PreH6,PreH7,PreH8,PreH9,PreH10,PreH11,PreH12,PreH13,PreH14,PreH15,PreH21,PreH18,Int.le_refl 0,by change 0≤q;omega,hz,hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) ,
 forall (__default : (Int × Int)),
@@ -805,6 +817,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨states,PreH10,hp,he,by change -1≤Zlength ops-1;omega,by change Zlength ops-1<Zlength ops;omega,hb.1,hb.2.1,hb.2.2,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
 forall (__default : (Int × Int)),
@@ -878,6 +891,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨states,PreH10,hp,he,hb.1.2,hb.2,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
 forall (__default : (Int × Int)),
@@ -970,6 +984,7 @@ theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.example
   · change Znth i lefts 0+k-Znth (i-0) before_data 0-1≤219902325555200000;simp only [Int.sub_zero];omega
 
 private noncomputable def canonical_solver_entail_wit_6_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (i : Int) (k : Int) ,
 forall (__default : (Int × Int)),
@@ -1049,6 +1064,7 @@ theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨states,PreH11,hp,he,by change -1≤i-1;omega,by change i-1<Zlength ops;omega,hb,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) (k : Int) ,
 forall (__default : (Int × Int)),
@@ -1122,6 +1138,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨states,PreH9,hp,he,by change 0≤z+1;omega,by change z+1≤Zlength queries_data;omega,hb,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) (states : (List (List Int))) (before_data : (List Int)) (out : (List Int)) (length : Int) (z : Int) ,
 forall (__default : (Int × Int)),
@@ -1167,6 +1184,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_8
   right
   intro text ops queries_data lefts rights c q states before_data out length z __default __default_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 state hh
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hz : z=Zlength queries_data := by omega
   rw [hz] at PreH20
   have hs := answers_prefix_complete text ops queries_data out PreH20
@@ -1178,6 +1196,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨states,PreH10,PreH17,hs,hsp state hh⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_1_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P036_1705C_mark_and_his_unfinished_essay_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (ops : (List (Int × Int))) (queries_data : (List Int)) (lefts : (List Int)) (rights : (List Int)) (s : Int) (c : Int) (l : Int) (r : Int) (q : Int) (queries : Int) (answers : Int) ,
 forall (__default : (Int × Int)),

@@ -13,23 +13,23 @@ static int cmp_desc(const void *x, const void *y)
 }
 
 /* QCP_INSERT_BEGIN:P042_1551C_interesting_story.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list (list Z) -> Z -> Prop)
       (CharPtrArray2::full : Z -> Z -> list (list Z) -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P042_1551C_interesting_story_lib */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::mixed_full : Z -> Z -> list (option Z) -> Assertion)
       (IntArray::mixed_missing_i : Z -> Z -> Z -> Z -> list (option Z) -> Assertion)
       (IntArray::seg : Z -> Z -> Z -> list Z -> Assertion)
       (CharPtrArray2::missing_i : Z -> Z -> Z -> Z -> list (list Z) -> Assertion)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
 */
-/*@ Extern Coq
+/*@ Extern
       (Permutation : list Z -> list Z -> Prop)
       (decreasing : list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (ScoreBuildState : list (list Z) -> Z -> list (option Z) -> Prop)
       (TotalLength : list (list Z) -> Z)
       (ScoreRowState : list (list Z) -> Z -> Z -> list (option Z) -> Prop)

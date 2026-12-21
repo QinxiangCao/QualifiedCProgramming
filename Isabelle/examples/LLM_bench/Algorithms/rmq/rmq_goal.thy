@@ -4,13 +4,15 @@ begin
 
 named_theorems rmq_goal_vc_proofs "Primary VC proofs"
 
-locale rmq_goal_Operations = QCP32BE_Operations 
+locale rmq_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all"), ("greater_eq", "Orderings.greater_eq")]\<close>
 
@@ -25,11 +27,11 @@ abbreviation build_safety_wit_1 :: "bool" where
       (n < (Power2 K :: int)) \<longrightarrow>
       (Forall ((<=) (INT_MIN) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) INT_MAX :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''idx'') # INT |->_)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
+      ((  ((cenv_variable_address qcp_selected_env ''idx'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st0)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -44,11 +46,11 @@ abbreviation build_safety_wit_2 :: "bool" where
       ((n * K) <= 1000000) \<longrightarrow>
       (0 <= idx) \<longrightarrow>
       (idx <= (n * K)) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''idx'') # INT |-> idx)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> idx)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((n * K) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (n * K))\<rceil>\<^sub>p))))"
@@ -64,11 +66,11 @@ abbreviation build_safety_wit_3 :: "bool" where
       ((n * K) <= 1000000) \<longrightarrow>
       (0 <= idx) \<longrightarrow>
       (idx <= (n * K)) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''idx'') # INT |-> idx)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> idx)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -85,11 +87,11 @@ abbreviation build_safety_wit_4 :: "bool" where
       (0 <= idx) \<longrightarrow>
       (idx <= (n * K)) \<longrightarrow>
       ((  (IntArray.full st (n * K) (replace_Znth idx (0::int) st_l :: (int list)))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''idx'') # INT |-> idx)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> idx)
   ** (IntArray.full arr n l)) |-- (  \<lceil>((idx + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (idx + 1))\<rceil>\<^sub>p))))"
 
@@ -105,11 +107,11 @@ abbreviation build_safety_wit_5 :: "bool" where
       (0 <= idx) \<longrightarrow>
       (idx <= (n * K)) \<longrightarrow>
       ((  (IntArray.full st (n * K) (replace_Znth idx (0::int) st_l :: (int list)))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''idx'') # INT |-> idx)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''idx'') # INT |-> idx)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -124,11 +126,11 @@ abbreviation build_safety_wit_6 :: "bool" where
       ((n * K) <= 1000000) \<longrightarrow>
       (0 <= idx) \<longrightarrow>
       (idx <= (n * K)) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -146,11 +148,11 @@ abbreviation build_safety_wit_7 :: "bool" where
       (0 <= (i * K)) \<longrightarrow>
       ((i * K) < (n * K)) \<longrightarrow>
       (STBasePrefix l st_l K n i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((i * K) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i * K))\<rceil>\<^sub>p))))"
@@ -170,11 +172,11 @@ abbreviation build_safety_wit_8 :: "bool" where
       (STBasePrefix l st_l K n i) \<longrightarrow>
       ((  (IntArray.full st (n * K) (replace_Znth (i * K) (Znth i l 0) st_l :: (int list)))
   ** (IntArray.full arr n l)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation build_safety_wit_9 :: "bool" where
@@ -192,11 +194,11 @@ abbreviation build_safety_wit_9 :: "bool" where
       (STBasePrefix l st_l K n i) \<longrightarrow>
       ((  (IntArray.full st (n * K) (replace_Znth (i * K) (Znth i l 0) st_l :: (int list)))
   ** (IntArray.full arr n l)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation build_safety_wit_10 :: "bool" where
@@ -211,11 +213,11 @@ abbreviation build_safety_wit_10 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (STBasePrefix l st_l K n i) \<longrightarrow>
-      ((  (&(''half'') # INT |->_)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
+      ((  ((cenv_variable_address qcp_selected_env ''half'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -232,12 +234,12 @@ abbreviation build_safety_wit_11 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (STBasePrefix l st_l K n i) \<longrightarrow>
-      ((  (&(''len'') # INT |->_)
-  ** (&(''half'') # INT |-> 1)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
+      ((  ((cenv_variable_address qcp_selected_env ''len'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
@@ -254,13 +256,13 @@ abbreviation build_safety_wit_12 :: "bool" where
       (0 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (STBasePrefix l st_l K n i) \<longrightarrow>
-      ((  (&(''j'') # INT |->_)
-  ** (&(''len'') # INT |-> 2)
-  ** (&(''half'') # INT |-> 1)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
+      ((  ((cenv_variable_address qcp_selected_env ''j'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> 2)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -279,14 +281,14 @@ abbreviation build_safety_wit_13 :: "bool" where
       (half = (Power2 (j - 1) :: int)) \<longrightarrow>
       (len = (Power2 j :: int)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -308,14 +310,14 @@ abbreviation build_safety_wit_14 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((i + len) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + len))\<rceil>\<^sub>p))))) \<or>
@@ -334,14 +336,14 @@ abbreviation build_safety_wit_14 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((i + len) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + len))\<rceil>\<^sub>p)))))"
@@ -362,14 +364,14 @@ abbreviation build_safety_wit_14_split_goal_1 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((i + len) <= INT_MAX)\<rceil>\<^sub>p))))"
 
@@ -389,14 +391,14 @@ abbreviation build_safety_wit_14_split_goal_2 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((INT_MIN) <= (i + len))\<rceil>\<^sub>p))))"
 
@@ -422,15 +424,15 @@ abbreviation build_safety_wit_15 :: "bool" where
       (((i * K) + j) < (n * K)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''a'') # INT |->_)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((((i * K) + j) - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((i * K) + j) - 1))\<rceil>\<^sub>p))))"
@@ -457,15 +459,15 @@ abbreviation build_safety_wit_16 :: "bool" where
       (((i * K) + j) < (n * K)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''a'') # INT |->_)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(((i * K) + j) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((i * K) + j))\<rceil>\<^sub>p))))"
@@ -492,15 +494,15 @@ abbreviation build_safety_wit_17 :: "bool" where
       (((i * K) + j) < (n * K)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''a'') # INT |->_)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((i * K) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i * K))\<rceil>\<^sub>p))))"
@@ -527,15 +529,15 @@ abbreviation build_safety_wit_18 :: "bool" where
       (((i * K) + j) < (n * K)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''a'') # INT |->_)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -562,17 +564,17 @@ abbreviation build_safety_wit_19 :: "bool" where
       (((i * K) + j) < (n * K)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(((((i + half) * K) + j) - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((((i + half) * K) + j) - 1))\<rceil>\<^sub>p))))"
 
@@ -598,17 +600,17 @@ abbreviation build_safety_wit_20 :: "bool" where
       (((i * K) + j) < (n * K)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>((((i + half) * K) + j) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((i + half) * K) + j))\<rceil>\<^sub>p))))"
 
@@ -634,17 +636,17 @@ abbreviation build_safety_wit_21 :: "bool" where
       (((i * K) + j) < (n * K)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(((i + half) * K) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((i + half) * K))\<rceil>\<^sub>p))))"
 
@@ -670,17 +672,17 @@ abbreviation build_safety_wit_22 :: "bool" where
       (((i * K) + j) < (n * K)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>((i + half) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + half))\<rceil>\<^sub>p))))"
 
@@ -706,17 +708,17 @@ abbreviation build_safety_wit_23 :: "bool" where
       (((i * K) + j) < (n * K)) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -744,16 +746,16 @@ abbreviation build_safety_wit_24 :: "bool" where
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
       ((  (IntArray.full st (n * K) st_l)
-  ** (&(''b'') # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
-  ** (&(''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(((i * K) + j) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((i * K) + j))\<rceil>\<^sub>p))))"
 
@@ -781,16 +783,16 @@ abbreviation build_safety_wit_25 :: "bool" where
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
       ((  (IntArray.full st (n * K) st_l)
-  ** (&(''b'') # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
-  ** (&(''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>((i * K) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i * K))\<rceil>\<^sub>p))))"
 
@@ -818,16 +820,16 @@ abbreviation build_safety_wit_26 :: "bool" where
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
       ((  (IntArray.full st (n * K) st_l)
-  ** (&(''b'') # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
-  ** (&(''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(((i * K) + j) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((i * K) + j))\<rceil>\<^sub>p))))"
 
@@ -855,16 +857,16 @@ abbreviation build_safety_wit_27 :: "bool" where
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
       ((  (IntArray.full st (n * K) st_l)
-  ** (&(''b'') # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
-  ** (&(''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''b'') # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>((i * K) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i * K))\<rceil>\<^sub>p))))"
 
@@ -892,14 +894,14 @@ abbreviation build_safety_wit_28 :: "bool" where
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
       ((  (IntArray.full st (n * K) (replace_Znth ((i * K) + j) (Znth (((i * K) + j) - 1) st_l 0) st_l :: (int list)))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -927,14 +929,14 @@ abbreviation build_safety_wit_29 :: "bool" where
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
       ((  (IntArray.full st (n * K) (replace_Znth ((i * K) + j) (Znth (((i * K) + j) - 1) st_l 0) st_l :: (int list)))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -962,14 +964,14 @@ abbreviation build_safety_wit_30 :: "bool" where
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
       ((  (IntArray.full st (n * K) (replace_Znth ((i * K) + j) (Znth ((((i + half) * K) + j) - 1) st_l 0) st_l :: (int list)))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -997,14 +999,14 @@ abbreviation build_safety_wit_31 :: "bool" where
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
       ((  (IntArray.full st (n * K) (replace_Znth ((i * K) + j) (Znth ((((i + half) * K) + j) - 1) st_l 0) st_l :: (int list)))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> half)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> half)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -1026,13 +1028,13 @@ abbreviation build_safety_wit_32 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> len)
-  ** (&(''len'') # INT |-> len)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((len * 2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (len * 2))\<rceil>\<^sub>p))))) \<or>
@@ -1052,13 +1054,13 @@ abbreviation build_safety_wit_32 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> len)
-  ** (&(''len'') # INT |-> len)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((len * 2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (len * 2))\<rceil>\<^sub>p)))))"
@@ -1080,13 +1082,13 @@ abbreviation build_safety_wit_32_split_goal_1 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> len)
-  ** (&(''len'') # INT |-> len)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((len * 2) <= INT_MAX)\<rceil>\<^sub>p))))"
 
@@ -1107,13 +1109,13 @@ abbreviation build_safety_wit_32_split_goal_2 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> len)
-  ** (&(''len'') # INT |-> len)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((INT_MIN) <= (len * 2))\<rceil>\<^sub>p))))"
 
@@ -1134,13 +1136,13 @@ abbreviation build_safety_wit_33 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> len)
-  ** (&(''len'') # INT |-> len)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
@@ -1162,13 +1164,13 @@ abbreviation build_safety_wit_34 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> len)
-  ** (&(''len'') # INT |-> (len * 2))
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> (len * 2))
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
@@ -1190,13 +1192,13 @@ abbreviation build_safety_wit_35 :: "bool" where
       (i <= n) \<longrightarrow>
       (STBuiltBeforeLevel l st_l K n j) \<longrightarrow>
       (STLevelPrefix l st_l K n j i) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''j'') # INT |-> j)
-  ** (&(''half'') # INT |-> len)
-  ** (&(''len'') # INT |-> (len * 2))
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''half'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> (len * 2))
   ** (IntArray.full arr n l)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -2164,7 +2166,7 @@ abbreviation build_partial_solve_wit_1 :: "bool" where
   \<lceil>((n * K) <= 1000000)\<rceil>\<^sub>p &&
   \<lceil>(0 <= idx)\<rceil>\<^sub>p &&
   \<lceil>(idx <= (n * K))\<rceil>\<^sub>p
-  &&  ((st + (idx * sizeof(INT))) # INT |->_)
+  &&  ((st + (idx * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i st idx (0::int) (n * K) st_l)
   ** (IntArray.full arr n l)))))"
 
@@ -2192,7 +2194,7 @@ abbreviation build_partial_solve_wit_2 :: "bool" where
   \<lceil>(0 <= (i * K))\<rceil>\<^sub>p &&
   \<lceil>((i * K) < (n * K))\<rceil>\<^sub>p &&
   \<lceil>(STBasePrefix l st_l K n i)\<rceil>\<^sub>p
-  &&  ((arr + (i * sizeof(INT))) # INT |-> (Znth i l 0))
+  &&  ((arr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i l 0))
   ** (IntArray.missing_i arr i (0::int) n l)
   ** (IntArray.full st (n * K) st_l)))))"
 
@@ -2220,7 +2222,7 @@ abbreviation build_partial_solve_wit_3 :: "bool" where
   \<lceil>(0 <= (i * K))\<rceil>\<^sub>p &&
   \<lceil>((i * K) < (n * K))\<rceil>\<^sub>p &&
   \<lceil>(STBasePrefix l st_l K n i)\<rceil>\<^sub>p
-  &&  ((st + ((i * K) * sizeof(INT))) # INT |->_)
+  &&  ((st + ((i * K) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i st (i * K) (0::int) (n * K) st_l)
   ** (IntArray.full arr n l)))))"
 
@@ -2266,7 +2268,7 @@ abbreviation build_partial_solve_wit_4 :: "bool" where
   \<lceil>(((i * K) + j) < (n * K))\<rceil>\<^sub>p &&
   \<lceil>(STBuiltBeforeLevel l st_l K n j)\<rceil>\<^sub>p &&
   \<lceil>(STLevelPrefix l st_l K n j i)\<rceil>\<^sub>p
-  &&  ((st + ((((i * K) + j) - 1) * sizeof(INT))) # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
+  &&  ((st + ((((i * K) + j) - 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (((i * K) + j) - 1) st_l 0))
   ** (IntArray.missing_i st (((i * K) + j) - 1) (0::int) (n * K) st_l)
   ** (IntArray.full arr n l)))))"
 
@@ -2312,7 +2314,7 @@ abbreviation build_partial_solve_wit_5 :: "bool" where
   \<lceil>(((i * K) + j) < (n * K))\<rceil>\<^sub>p &&
   \<lceil>(STBuiltBeforeLevel l st_l K n j)\<rceil>\<^sub>p &&
   \<lceil>(STLevelPrefix l st_l K n j i)\<rceil>\<^sub>p
-  &&  ((st + (((((i + half) * K) + j) - 1) * sizeof(INT))) # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
+  &&  ((st + (((((i + half) * K) + j) - 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth ((((i + half) * K) + j) - 1) st_l 0))
   ** (IntArray.missing_i st ((((i + half) * K) + j) - 1) (0::int) (n * K) st_l)
   ** (IntArray.full arr n l)))))"
 
@@ -2360,7 +2362,7 @@ abbreviation build_partial_solve_wit_6 :: "bool" where
   \<lceil>(((i * K) + j) < (n * K))\<rceil>\<^sub>p &&
   \<lceil>(STBuiltBeforeLevel l st_l K n j)\<rceil>\<^sub>p &&
   \<lceil>(STLevelPrefix l st_l K n j i)\<rceil>\<^sub>p
-  &&  ((st + (((i * K) + j) * sizeof(INT))) # INT |->_)
+  &&  ((st + (((i * K) + j) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i st ((i * K) + j) (0::int) (n * K) st_l)
   ** (IntArray.full arr n l)))))"
 
@@ -2408,7 +2410,7 @@ abbreviation build_partial_solve_wit_7 :: "bool" where
   \<lceil>(((i * K) + j) < (n * K))\<rceil>\<^sub>p &&
   \<lceil>(STBuiltBeforeLevel l st_l K n j)\<rceil>\<^sub>p &&
   \<lceil>(STLevelPrefix l st_l K n j i)\<rceil>\<^sub>p
-  &&  ((st + (((i * K) + j) * sizeof(INT))) # INT |->_)
+  &&  ((st + (((i * K) + j) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i st ((i * K) + j) (0::int) (n * K) st_l)
   ** (IntArray.full arr n l)))))"
 
@@ -2426,12 +2428,12 @@ abbreviation query_safety_wit_1 :: "bool" where
       (right < n) \<longrightarrow>
       ((Zlength l) = n) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''len'') # INT |->_)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  ((cenv_variable_address qcp_selected_env ''len'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(((right - left) + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((right - left) + 1))\<rceil>\<^sub>p))))"
 
@@ -2449,12 +2451,12 @@ abbreviation query_safety_wit_2 :: "bool" where
       (right < n) \<longrightarrow>
       ((Zlength l) = n) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''len'') # INT |->_)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  ((cenv_variable_address qcp_selected_env ''len'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((right - left) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (right - left))\<rceil>\<^sub>p))))"
 
@@ -2472,12 +2474,12 @@ abbreviation query_safety_wit_3 :: "bool" where
       (right < n) \<longrightarrow>
       ((Zlength l) = n) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''len'') # INT |->_)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  ((cenv_variable_address qcp_selected_env ''len'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -2495,13 +2497,13 @@ abbreviation query_safety_wit_4 :: "bool" where
       (right < n) \<longrightarrow>
       ((Zlength l) = n) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''k'') # INT |->_)
-  ** (&(''len'') # INT |-> ((right - left) + 1))
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  ((cenv_variable_address qcp_selected_env ''k'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> ((right - left) + 1))
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -2519,14 +2521,14 @@ abbreviation query_safety_wit_5 :: "bool" where
       (right < n) \<longrightarrow>
       ((Zlength l) = n) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''pow'') # INT |->_)
-  ** (&(''k'') # INT |-> 0)
-  ** (&(''len'') # INT |-> ((right - left) + 1))
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
+      ((  ((cenv_variable_address qcp_selected_env ''pow'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> ((right - left) + 1))
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -2548,14 +2550,14 @@ abbreviation query_safety_wit_6 :: "bool" where
       (1 <= pow) \<longrightarrow>
       (pow <= len) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)
+      ((  ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((pow * 2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (pow * 2))\<rceil>\<^sub>p))))"
 
@@ -2577,14 +2579,14 @@ abbreviation query_safety_wit_7 :: "bool" where
       (1 <= pow) \<longrightarrow>
       (pow <= len) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)
+      ((  ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
@@ -2607,14 +2609,14 @@ abbreviation query_safety_wit_8 :: "bool" where
       (1 <= pow) \<longrightarrow>
       (pow <= len) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)
+      ((  ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((pow * 2) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (pow * 2))\<rceil>\<^sub>p))))"
 
@@ -2637,14 +2639,14 @@ abbreviation query_safety_wit_9 :: "bool" where
       (1 <= pow) \<longrightarrow>
       (pow <= len) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)
+      ((  ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
@@ -2667,14 +2669,14 @@ abbreviation query_safety_wit_10 :: "bool" where
       (1 <= pow) \<longrightarrow>
       (pow <= len) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> (pow * 2))
+      ((  ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> (pow * 2))
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((k + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (k + 1))\<rceil>\<^sub>p))))"
 
@@ -2697,14 +2699,14 @@ abbreviation query_safety_wit_11 :: "bool" where
       (1 <= pow) \<longrightarrow>
       (pow <= len) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> (pow * 2))
+      ((  ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> (pow * 2))
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -2731,15 +2733,15 @@ abbreviation query_safety_wit_12 :: "bool" where
       (0 <= ((((right - pow) + 1) * K) + k)) \<longrightarrow>
       (((((right - pow) + 1) * K) + k) < (n * K)) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''a'') # INT |->_)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>(((left * K) + k) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((left * K) + k))\<rceil>\<^sub>p))))"
 
@@ -2766,15 +2768,15 @@ abbreviation query_safety_wit_13 :: "bool" where
       (0 <= ((((right - pow) + 1) * K) + k)) \<longrightarrow>
       (((((right - pow) + 1) * K) + k) < (n * K)) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''a'') # INT |->_)
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)
   ** (IntArray.full st (n * K) st_l)) |-- (  \<lceil>((left * K) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (left * K))\<rceil>\<^sub>p))))"
 
@@ -2801,17 +2803,17 @@ abbreviation query_safety_wit_14 :: "bool" where
       (0 <= ((((right - pow) + 1) * K) + k)) \<longrightarrow>
       (((((right - pow) + 1) * K) + k) < (n * K)) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)) |-- (  \<lceil>(((((right - pow) + 1) * K) + k) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)) |-- (  \<lceil>(((((right - pow) + 1) * K) + k) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((((right - pow) + 1) * K) + k))\<rceil>\<^sub>p))))"
 
 abbreviation query_safety_wit_15 :: "bool" where
@@ -2837,17 +2839,17 @@ abbreviation query_safety_wit_15 :: "bool" where
       (0 <= ((((right - pow) + 1) * K) + k)) \<longrightarrow>
       (((((right - pow) + 1) * K) + k) < (n * K)) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)) |-- (  \<lceil>((((right - pow) + 1) * K) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)) |-- (  \<lceil>((((right - pow) + 1) * K) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (((right - pow) + 1) * K))\<rceil>\<^sub>p))))"
 
 abbreviation query_safety_wit_16 :: "bool" where
@@ -2873,17 +2875,17 @@ abbreviation query_safety_wit_16 :: "bool" where
       (0 <= ((((right - pow) + 1) * K) + k)) \<longrightarrow>
       (((((right - pow) + 1) * K) + k) < (n * K)) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)) |-- (  \<lceil>(((right - pow) + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)) |-- (  \<lceil>(((right - pow) + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= ((right - pow) + 1))\<rceil>\<^sub>p))))"
 
 abbreviation query_safety_wit_17 :: "bool" where
@@ -2909,17 +2911,17 @@ abbreviation query_safety_wit_17 :: "bool" where
       (0 <= ((((right - pow) + 1) * K) + k)) \<longrightarrow>
       (((((right - pow) + 1) * K) + k) < (n * K)) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)) |-- (  \<lceil>((right - pow) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)) |-- (  \<lceil>((right - pow) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (right - pow))\<rceil>\<^sub>p))))"
 
 abbreviation query_safety_wit_18 :: "bool" where
@@ -2945,17 +2947,17 @@ abbreviation query_safety_wit_18 :: "bool" where
       (0 <= ((((right - pow) + 1) * K) + k)) \<longrightarrow>
       (((((right - pow) + 1) * K) + k) < (n * K)) \<longrightarrow>
       (STBuilt l st_l K n) \<longrightarrow>
-      ((  (&(''b'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''b'') # INT |->_)
   ** (IntArray.full st (n * K) st_l)
-  ** (&(''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
-  ** (&(''st'') # PTR |-> st)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''K'') # INT |-> K)
-  ** (&(''left'') # INT |-> left)
-  ** (&(''right'') # INT |-> right)
-  ** (&(''len'') # INT |-> len)
-  ** (&(''k'') # INT |-> k)
-  ** (&(''pow'') # INT |-> pow)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''a'') # INT |-> (Znth ((left * K) + k) st_l 0))
+  ** ((cenv_variable_address qcp_selected_env ''st'') # PTR |-> st)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''K'') # INT |-> K)
+  ** ((cenv_variable_address qcp_selected_env ''left'') # INT |-> left)
+  ** ((cenv_variable_address qcp_selected_env ''right'') # INT |-> right)
+  ** ((cenv_variable_address qcp_selected_env ''len'') # INT |-> len)
+  ** ((cenv_variable_address qcp_selected_env ''k'') # INT |-> k)
+  ** ((cenv_variable_address qcp_selected_env ''pow'') # INT |-> pow)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation query_entail_wit_1 :: "bool" where
@@ -3449,7 +3451,7 @@ abbreviation query_partial_solve_wit_1 :: "bool" where
   \<lceil>(0 <= ((((right - pow) + 1) * K) + k))\<rceil>\<^sub>p &&
   \<lceil>(((((right - pow) + 1) * K) + k) < (n * K))\<rceil>\<^sub>p &&
   \<lceil>(STBuilt l st_l K n)\<rceil>\<^sub>p
-  &&  ((st + (((left * K) + k) * sizeof(INT))) # INT |-> (Znth ((left * K) + k) st_l 0))
+  &&  ((st + (((left * K) + k) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth ((left * K) + k) st_l 0))
   ** (IntArray.missing_i st ((left * K) + k) (0::int) (n * K) st_l)))))"
 
 abbreviation query_partial_solve_wit_2 :: "bool" where
@@ -3495,7 +3497,7 @@ abbreviation query_partial_solve_wit_2 :: "bool" where
   \<lceil>(0 <= ((((right - pow) + 1) * K) + k))\<rceil>\<^sub>p &&
   \<lceil>(((((right - pow) + 1) * K) + k) < (n * K))\<rceil>\<^sub>p &&
   \<lceil>(STBuilt l st_l K n)\<rceil>\<^sub>p
-  &&  ((st + (((((right - pow) + 1) * K) + k) * sizeof(INT))) # INT |-> (Znth ((((right - pow) + 1) * K) + k) st_l 0))
+  &&  ((st + (((((right - pow) + 1) * K) + k) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth ((((right - pow) + 1) * K) + k) st_l 0))
   ** (IntArray.missing_i st ((((right - pow) + 1) * K) + k) (0::int) (n * K) st_l)))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["RangeMaxValue", "Zlength", "IntArray.missing_i", "STBuilt", "STLevelPrefix", "STBuiltBeforeLevel", "STBasePrefix", "replace_Znth", "IntArray.full", "(>=)", "(<=)", "List.list_all", "Power2"]\<close>

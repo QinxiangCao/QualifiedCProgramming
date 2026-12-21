@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P045_569A_music_goal
 set_option maxHeartbeats 200000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P045_569A_music_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P045_569A_music_lib
 
 theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P045_569A_music_goal.solver_entail_wit_1 := by

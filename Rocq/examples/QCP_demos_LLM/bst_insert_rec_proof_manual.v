@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import bst_insert_rec_c_program.
+#[local] Existing Instance bst_insert_rec_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_LLM Require Import bst_insert_rec_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import bst_insert_rec_proof_auto.
 Import naive_C_Rules.
@@ -15,10 +17,14 @@ Proof.
     Exists (make_tree l k v r) l r k v pl pr.
     split_pure_spatial.
     + cancel (store_tree pl l). cancel (store_tree pr r).
-      cancel (&(b # "tree" ->ₛ "key") # Int |-> k).
-      cancel (&(b # "tree" ->ₛ "value") # Int |-> v).
-      cancel (&(b # "tree" ->ₛ "left") # Ptr |-> pl).
-      cancel (&(b # "tree" ->ₛ "right") # Ptr |-> pr).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *.
+      cancel ((b + 0)%Z # Int |-> k).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *.
+      cancel ((b + 4)%Z # Int |-> v).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *.
+      cancel ((b + 8)%Z # Ptr |-> pl).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *.
+      cancel ((b + 12)%Z # Ptr |-> pr).
     + split_pures; dump_pre_spatial; try reflexivity; lia.
 Qed.
 
@@ -33,10 +39,14 @@ Proof.
   Exists b_left b_right.
   split_pure_spatial.
   - cancel (store_tree b_left l0). cancel (store_tree b_right r0).
-    cancel (&(b # "tree" ->ₛ "key") # Int |-> b_key).
-    cancel (&(b # "tree" ->ₛ "value") # Int |-> value).
-    cancel (&(b # "tree" ->ₛ "left") # Ptr |-> b_left).
-    cancel (&(b # "tree" ->ₛ "right") # Ptr |-> b_right).
+    repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *.
+      cancel ((b + 0)%Z # Int |-> b_key).
+    repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *.
+      cancel ((b + 4)%Z # Int |-> value).
+    repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *.
+      cancel ((b + 8)%Z # Ptr |-> b_left).
+    repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *.
+      cancel ((b + 12)%Z # Ptr |-> b_right).
   - split_pures; dump_pre_spatial; unfold NULL; lia.
 Qed.
 
@@ -54,8 +64,14 @@ Proof.
   destruct (Key.dec x b_key) as [[Hlt | Hgt] | Heq];
     unfold Key.lt, Key.eq in *; try lia.
   sep_apply_r_atomic (store_tree_make_tree b b_key b_value b_left retval l0 (tree_insert x value r0) ltac:(lia) ltac:(lia)).
-  cancel (&(b # "tree" ->ₛ "key") # Int |-> b_key).
-  cancel (&(b # "tree" ->ₛ "value") # Int |-> b_value).
+  repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *.
+      cancel ((b + 0)%Z # Int |-> b_key).
+  repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *.
+  cancel ((b + 4)%Z # Int |-> b_value).
+  repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *.
+  repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *.
+  cancel ((b + 8)%Z # Ptr |-> b_left).
+  cancel ((b + 12)%Z # Ptr |-> retval).
   cancel.
 Qed.
 
@@ -73,8 +89,14 @@ Proof.
   destruct (Key.dec x b_key) as [[Hlt | Hgt] | Heq];
     unfold Key.lt, Key.eq in *; try lia.
   sep_apply_r_atomic (store_tree_make_tree b b_key b_value retval b_right (tree_insert x value l0) r0 ltac:(lia) ltac:(lia)).
-  cancel (&(b # "tree" ->ₛ "key") # Int |-> b_key).
-  cancel (&(b # "tree" ->ₛ "value") # Int |-> b_value).
+  repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *.
+      cancel ((b + 0)%Z # Int |-> b_key).
+  repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *.
+  cancel ((b + 4)%Z # Int |-> b_value).
+  repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *.
+  repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *.
+  cancel ((b + 8)%Z # Ptr |-> retval).
+  cancel ((b + 12)%Z # Ptr |-> b_right).
   cancel.
 Qed.
 
@@ -92,10 +114,14 @@ Proof.
     Intros_p Hnull. Exists 0 0.
     simpl store_tree.
     split_pure_spatial.
-    + cancel (&(retval # "tree" ->ₛ "key") # Int |-> x).
-      cancel (&(retval # "tree" ->ₛ "value") # Int |-> value).
-      cancel (&(retval # "tree" ->ₛ "left") # Ptr |-> 0).
-      cancel (&(retval # "tree" ->ₛ "right") # Ptr |-> 0).
+    + repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_key in *.
+      cancel ((retval + 0)%Z # Int |-> x).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_value in *.
+      cancel ((retval + 4)%Z # Int |-> value).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_left in *.
+      cancel ((retval + 8)%Z # Ptr |-> 0).
+      repeat rewrite bst_def_h_program.record_eval_addr_expr_struct_tree_right in *.
+      cancel ((retval + 12)%Z # Ptr |-> 0).
     + split_pures; dump_pre_spatial; unfold NULL; lia.
   - simpl store_tree at 1.
     Intros pl pr. unfold NULL in *. contradiction.

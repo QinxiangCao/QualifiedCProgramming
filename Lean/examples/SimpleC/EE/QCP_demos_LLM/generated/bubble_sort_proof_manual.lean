@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -200,6 +202,7 @@ theorem proof_of_bubble_sort_entail_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.b
     · exact PreH9 p q (by omega)
   Exists a
   entailer!
+  letI : CEnv := bubble_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   exact SimpleC.SL.StoreAux.StoreLibSig.store_bytes_Z_undef_store_bytes SacContext.endian SacContext.rules &("j") 4 j
 
 theorem proof_of_bubble_sort_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_return_wit_1 := by
@@ -302,6 +305,7 @@ theorem proof_of_bubble_sort_alter_entail_wit_5_normal : SimpleC.EE.QCP_demos_LL
     · exact PreH9 p q (by omega)
   Exists a_2
   entailer!
+  letI : CEnv := bubble_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   exact SimpleC.SL.StoreAux.StoreLibSig.store_bytes_Z_undef_store_bytes SacContext.endian SacContext.rules &("j") 4 j
 
 theorem proof_of_bubble_sort_alter_return_wit_1_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_return_wit_1_zero := by
@@ -404,6 +408,7 @@ theorem proof_of_bubble_sort_alter1_entail_wit_5_normal : SimpleC.EE.QCP_demos_L
     · exact PreH9 p q (by omega)
   Exists a_2
   entailer!
+  letI : CEnv := bubble_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   exact SimpleC.SL.StoreAux.StoreLibSig.store_bytes_Z_undef_store_bytes SacContext.endian SacContext.rules &("j") 4 j
 
 theorem proof_of_bubble_sort_alter1_return_wit_1_zero : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_return_wit_1_zero := by
@@ -432,8 +437,6 @@ theorem proof_of_bubble_sort_alter1_return_wit_2_normal : SimpleC.EE.QCP_demos_L
   entailer!
 
 theorem proof_of_bubble_sort_entail_wit_3_2 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_entail_wit_3_2 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_entail_wit_3_2
-  simp only [array_context_eq]
   left
   pre_process
   have hm : ∀ p, 0 <= p ∧ p < j+1 → Znth p a 0 <= Znth (j+1) a 0 := by
@@ -446,8 +449,6 @@ theorem proof_of_bubble_sort_entail_wit_3_2 : SimpleC.EE.QCP_demos_LLM.generated
   entailer!
 
 theorem proof_of_bubble_sort_alter_entail_wit_4_2_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_entail_wit_4_2_normal := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter_entail_wit_4_2_normal
-  simp only [array_context_eq]
   left
   pre_process
   have hm : ∀ p, 0 <= p ∧ p < j+1 → Znth p a_2 0 <= Znth (j+1) a_2 0 := by
@@ -460,8 +461,6 @@ theorem proof_of_bubble_sort_alter_entail_wit_4_2_normal : SimpleC.EE.QCP_demos_
   entailer!
 
 theorem proof_of_bubble_sort_alter1_entail_wit_4_2_normal : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_entail_wit_4_2_normal := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_alter1_entail_wit_4_2_normal
-  simp only [array_context_eq]
   left
   pre_process
   have hm : ∀ p, 0 <= p ∧ p < j+1 → Znth p a_2 0 <= Znth (j+1) a_2 0 := by
@@ -472,5 +471,13 @@ theorem proof_of_bubble_sort_alter1_entail_wit_4_2_normal : SimpleC.EE.QCP_demos
       omega
   Exists a_2
   entailer!
+
+theorem proof_of_bubble_sort_safety_wit_21 : SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_goal.bubble_sort_safety_wit_21 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
+  intro l arr n a i j PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10
+  prop_apply (naive_C_Rules.store_int_range (&("n")) n)
+  Intros_p hn
+  have hnmax : n ≤ INT_MAX := hn.2
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] at hnmax ⊢ <;> omega
 
 end SimpleC.EE.QCP_demos_LLM.generated.bubble_sort_proof_manual

@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_proof_auto.
@@ -311,7 +312,7 @@ Proof.
   unfold installed_rows_capacity_rep.
   pose proof (installed_row_focus_merge row_table live wi
     conflict_row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
-  unfold installed_row_focus_rep, StorePtrAsElement.storeA in Hmerge.
+  unfold installed_row_focus_rep in Hmerge.
   sep_apply_l_atomic Hmerge.
   cdcl_entailer.
 Qed.
@@ -453,7 +454,7 @@ Proof.
   unfold installed_rows_capacity_rep.
   pose proof (installed_row_focus_merge row_table live wj
     reason_row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
-  unfold installed_row_focus_rep, StorePtrAsElement.storeA in Hmerge.
+  unfold installed_row_focus_rep in Hmerge.
   match goal with Hlen : Zlength (Znth wj (snap_rows snap) nil) = n |- _ =>
     rewrite Hlen in Hmerge
   end.

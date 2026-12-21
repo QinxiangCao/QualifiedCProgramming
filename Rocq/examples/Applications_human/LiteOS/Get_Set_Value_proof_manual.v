@@ -6,6 +6,8 @@ Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.tick_backup.
 Local Open Scope sac.
 
+#[local] Existing Instance Get_Set_Value_c_program.ProgramCEnv.
+
 Lemma proof_of_GET_SORTLIST_VALUE_return_wit_1_split_goal_spatial :
     GET_SORTLIST_VALUE_return_wit_1_split_goal_spatial.
 Proof.
@@ -15,8 +17,8 @@ Proof.
     Exists sortList.
     split_pure_spatial.
     - cancel.
-      simpl.
-      cancel.
+      repeat rewrite eval_addr_expr_spec.
+      cbn. cancel.
     - dump_pre_spatial.
       reflexivity.
 Qed.
@@ -34,11 +36,12 @@ Proof.
     intros.
     unfold storesortedLinkNode.
     Intros y.
-    apply sortlink_arrow_field_inv_equiv in H.
-    setoid_rewrite H.
-    cancel.
-    simpl.
-    cancel.
+    rewrite !eval_addr_expr_spec in H.
+    cbn in H.
+    assert (sortList = y) by lia.
+    subst y.
+    repeat rewrite eval_addr_expr_spec.
+    cbn. cancel.
 Qed.
 
 Lemma proof_of_GET_SORTLIST_VALUE_which_implies_wit_1 : GET_SORTLIST_VALUE_which_implies_wit_1.
@@ -56,8 +59,8 @@ Proof.
     Exists sortList.
     split_pure_spatial.
     - cancel.
-      simpl.
-      cancel.
+      repeat rewrite eval_addr_expr_spec.
+      cbn. cancel.
     - dump_pre_spatial.
       reflexivity.
 Qed.
@@ -75,11 +78,12 @@ Proof.
     intros.
     unfold storesortedLinkNode.
     Intros y.
-    apply sortlink_arrow_field_inv_equiv in H.
-    setoid_rewrite H.
-    cancel.
-    simpl.
-    cancel.
+    rewrite !eval_addr_expr_spec in H.
+    cbn in H.
+    assert (sortList = y) by lia.
+    subst y.
+    repeat rewrite eval_addr_expr_spec.
+    cbn. cancel.
 Qed.
 
 Lemma proof_of_SET_SORTLIST_VALUE_which_implies_wit_1 : SET_SORTLIST_VALUE_which_implies_wit_1.

@@ -4,13 +4,15 @@ begin
 
 named_theorems P029_817A_treasure_hunt_goal_vc_proofs "Primary VC proofs"
 
-locale P029_817A_treasure_hunt_goal_Operations = QCP32BE_Operations 
+locale P029_817A_treasure_hunt_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation solver_safety_wit_1 :: "bool" where
   "solver_safety_wit_1 \<equiv>
@@ -28,14 +30,14 @@ abbreviation solver_safety_wit_1 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (undef_store_int64 &(''dy''))
-  ** (undef_store_int64 &(''dx''))
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>((x1 - x2) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''dy''))
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''dx''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>((x1 - x2) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (x1 - x2))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_2 :: "bool" where
@@ -54,14 +56,14 @@ abbreviation solver_safety_wit_2 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (undef_store_int64 &(''dy''))
-  ** (undef_store_int64 &(''dx''))
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>((x2 - x1) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (undef_store_int64 (cenv_variable_address qcp_selected_env ''dy''))
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''dx''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>((x2 - x1) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (x2 - x1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_3 :: "bool" where
@@ -81,14 +83,14 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (undef_store_int64 &(''dy''))
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>((y1 - y2) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''dy''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>((y1 - y2) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (y1 - y2))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_4 :: "bool" where
@@ -108,14 +110,14 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (undef_store_int64 &(''dy''))
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>((y2 - y1) <= 9223372036854775807)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (undef_store_int64 (cenv_variable_address qcp_selected_env ''dy''))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>((y2 - y1) <= 9223372036854775807)\<rceil>\<^sub>p &&
   \<lceil>((-9223372036854775808) <= (y2 - y1))\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_5 :: "bool" where
@@ -134,14 +136,14 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(((AbsDiff x1 x2 :: int) ~= (-9223372036854775808)) | (x ~= (-1)))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(((AbsDiff x1 x2 :: int) ~= (-9223372036854775808)) | (x ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_6 :: "bool" where
@@ -160,14 +162,14 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_7 :: "bool" where
@@ -187,14 +189,14 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(((AbsDiff y1 y2 :: int) ~= (-9223372036854775808)) | (y ~= (-1)))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(((AbsDiff y1 y2 :: int) ~= (-9223372036854775808)) | (y ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(y ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_8 :: "bool" where
@@ -214,14 +216,14 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_9 :: "bool" where
@@ -241,14 +243,14 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_10 :: "bool" where
@@ -269,14 +271,14 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_11 :: "bool" where
@@ -297,14 +299,14 @@ abbreviation solver_safety_wit_11 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>((((AbsDiff y1 y2 :: int) \<div> y) ~= (-9223372036854775808)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>((((AbsDiff y1 y2 :: int) \<div> y) ~= (-9223372036854775808)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_12 :: "bool" where
@@ -325,14 +327,14 @@ abbreviation solver_safety_wit_12 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(((AbsDiff y1 y2 :: int) ~= (-9223372036854775808)) | (y ~= (-1)))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(((AbsDiff y1 y2 :: int) ~= (-9223372036854775808)) | (y ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(y ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_13 :: "bool" where
@@ -353,14 +355,14 @@ abbreviation solver_safety_wit_13 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>((((AbsDiff x1 x2 :: int) \<div> x) ~= (-9223372036854775808)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>((((AbsDiff x1 x2 :: int) \<div> x) ~= (-9223372036854775808)) | ((2::int) ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>((2::int) ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_14 :: "bool" where
@@ -381,14 +383,14 @@ abbreviation solver_safety_wit_14 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(((AbsDiff x1 x2 :: int) ~= (-9223372036854775808)) | (x ~= (-1)))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(((AbsDiff x1 x2 :: int) ~= (-9223372036854775808)) | (x ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(x ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_15 :: "bool" where
@@ -409,14 +411,14 @@ abbreviation solver_safety_wit_15 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_16 :: "bool" where
@@ -437,14 +439,14 @@ abbreviation solver_safety_wit_16 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))
-  ** (store_int64 &(''y2'') y2)
-  ** (store_int64 &(''y1'') y1)
-  ** (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))
-  ** (store_int64 &(''x2'') x2)
-  ** (store_int64 &(''x1'') x1)
-  ** (store_int64 &(''x'') x)
-  ** (store_int64 &(''y'') y)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y2'') y2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y1'') y1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x2'') x2)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x1'') x1)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''x'') x)
+  ** (store_int64 (cenv_variable_address qcp_selected_env ''y'') y)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation solver_entail_wit_1_1 :: "bool" where
@@ -464,7 +466,7 @@ abbreviation solver_entail_wit_1_1 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dx'') (x1 - x2))) |-- (  \<lceil>((AbsDiff x1 x2 :: int) = (AbsDiff x1 x2 :: int))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (x1 - x2))) |-- (  \<lceil>((AbsDiff x1 x2 :: int) = (AbsDiff x1 x2 :: int))\<rceil>\<^sub>p &&
   \<lceil>((-100000) <= x1)\<rceil>\<^sub>p &&
   \<lceil>(x1 <= 100000)\<rceil>\<^sub>p &&
   \<lceil>((-100000) <= y1)\<rceil>\<^sub>p &&
@@ -477,7 +479,7 @@ abbreviation solver_entail_wit_1_1 :: "bool" where
   \<lceil>(x <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(1 <= y)\<rceil>\<^sub>p &&
   \<lceil>(y <= 100000)\<rceil>\<^sub>p
-  &&  (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))))))) \<or>
+  &&  (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))))))) \<or>
 (
 (\<forall> (x1::int) (y1::int) (x2::int) (y2::int) (x::int) (y::int).
       ((x1 >= x2) \<longrightarrow>
@@ -531,7 +533,7 @@ abbreviation solver_entail_wit_1_2 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dx'') (x2 - x1))) |-- (  \<lceil>((AbsDiff x1 x2 :: int) = (AbsDiff x1 x2 :: int))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (x2 - x1))) |-- (  \<lceil>((AbsDiff x1 x2 :: int) = (AbsDiff x1 x2 :: int))\<rceil>\<^sub>p &&
   \<lceil>((-100000) <= x1)\<rceil>\<^sub>p &&
   \<lceil>(x1 <= 100000)\<rceil>\<^sub>p &&
   \<lceil>((-100000) <= y1)\<rceil>\<^sub>p &&
@@ -544,7 +546,7 @@ abbreviation solver_entail_wit_1_2 :: "bool" where
   \<lceil>(x <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(1 <= y)\<rceil>\<^sub>p &&
   \<lceil>(y <= 100000)\<rceil>\<^sub>p
-  &&  (store_int64 &(''dx'') (AbsDiff x1 x2 :: int))))))) \<or>
+  &&  (store_int64 (cenv_variable_address qcp_selected_env ''dx'') (AbsDiff x1 x2 :: int))))))) \<or>
 (
 (\<forall> (x1::int) (y1::int) (x2::int) (y2::int) (x::int) (y::int).
       ((x1 < x2) \<longrightarrow>
@@ -599,7 +601,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (y1 - y2))) |-- (  \<lceil>((AbsDiff y1 y2 :: int) = (AbsDiff y1 y2 :: int))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (y1 - y2))) |-- (  \<lceil>((AbsDiff y1 y2 :: int) = (AbsDiff y1 y2 :: int))\<rceil>\<^sub>p &&
   \<lceil>((-100000) <= x1)\<rceil>\<^sub>p &&
   \<lceil>(x1 <= 100000)\<rceil>\<^sub>p &&
   \<lceil>((-100000) <= y1)\<rceil>\<^sub>p &&
@@ -612,7 +614,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
   \<lceil>(x <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(1 <= y)\<rceil>\<^sub>p &&
   \<lceil>(y <= 100000)\<rceil>\<^sub>p
-  &&  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))))))) \<or>
+  &&  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))))))) \<or>
 (
 (\<forall> (x1::int) (y1::int) (x2::int) (y2::int) (x::int) (y::int).
       ((y1 >= y2) \<longrightarrow>
@@ -667,7 +669,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
       (x <= 100000) \<longrightarrow>
       (1 <= y) \<longrightarrow>
       (y <= 100000) \<longrightarrow>
-      ((  (store_int64 &(''dy'') (y2 - y1))) |-- (  \<lceil>((AbsDiff y1 y2 :: int) = (AbsDiff y1 y2 :: int))\<rceil>\<^sub>p &&
+      ((  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (y2 - y1))) |-- (  \<lceil>((AbsDiff y1 y2 :: int) = (AbsDiff y1 y2 :: int))\<rceil>\<^sub>p &&
   \<lceil>((-100000) <= x1)\<rceil>\<^sub>p &&
   \<lceil>(x1 <= 100000)\<rceil>\<^sub>p &&
   \<lceil>((-100000) <= y1)\<rceil>\<^sub>p &&
@@ -680,7 +682,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
   \<lceil>(x <= 100000)\<rceil>\<^sub>p &&
   \<lceil>(1 <= y)\<rceil>\<^sub>p &&
   \<lceil>(y <= 100000)\<rceil>\<^sub>p
-  &&  (store_int64 &(''dy'') (AbsDiff y1 y2 :: int))))))) \<or>
+  &&  (store_int64 (cenv_variable_address qcp_selected_env ''dy'') (AbsDiff y1 y2 :: int))))))) \<or>
 (
 (\<forall> (x1::int) (y1::int) (x2::int) (y2::int) (x::int) (y::int).
       ((y1 < y2) \<longrightarrow>

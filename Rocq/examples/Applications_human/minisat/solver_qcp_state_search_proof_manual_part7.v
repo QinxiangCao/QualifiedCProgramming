@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_state_search_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
@@ -326,7 +327,7 @@ Proof.
   bind_fact ( i = begin + k * sizeof ( INT ) ) as H_i.
   bind_fact ( endvar = begin + Zlength raw * sizeof ( INT ) ) as H_endvar.
   assert (Hk : k = Zlength raw).
-  { rewrite sizeof_int in H_i, H_endvar. lia. }
+  { change (sizeof(INT)) with 4 in H_i, H_endvar. lia. }
   subst k.
   sep_apply (store_ptr_undef_store_ptr &("i") i).
   msat_manual_entailer_with ltac:(lia).
@@ -398,7 +399,7 @@ Proof.
   split_pure_spatial.
   - cancel (solver_cancel_frame s M0 wl).
     cancel.
-    sep_apply (Veci.rep_intro &(s # "solver_t" ->ₛ "trail_lim") p (mt_lim (ms_core M0)) cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
+    sep_apply (Veci.rep_intro &(s # struct "solver_t" ->ₛ "trail_lim") p (mt_lim (ms_core M0)) cap _ _ _ eq_refl eq_refl eq_refl ltac:(lia) ltac:(lia) ltac:(vec_buf_solve)).
     cancel.
   - split_pures; dump_pre_spatial; try assumption.
     replace (level - 0) with level by lia; reflexivity.
@@ -480,10 +481,10 @@ Proof.
   sep_apply (peel_vecs_model s M0).
   unfold stats_rep, stats_without_starts_rep.
   Intros.
-  set (stats_ptr := &(s # "solver_t" ->ₛ "stats")).
+  set (stats_ptr := &(s # struct "solver_t" ->ₛ "stats")).
   assert (Hstarts_addr :
-      &(s # "solver_t" ->ₛ "stats" .ₛ "starts") =
-      &(stats_ptr # "stats_t" ->ₛ "starts"))
+      &(s # struct "solver_t" ->ₛ "stats" .ₛ "starts") =
+      &(stats_ptr # struct "stats_t" ->ₛ "starts"))
     by (unfold stats_ptr; csimpl; reflexivity).
   rewrite Hstarts_addr.
   msat_manual_entailer_with ltac:(lia).
@@ -606,13 +607,13 @@ Proof.
   assert (Hstats_base_len : Zlength (ms_stats Mconf) = 11).
   { pose proof (msw_shape Hweak) as Hshape.
     unfold solver_shape in Hshape; tauto. }
-  set (stats_ptr := &(s # "solver_t" ->ₛ "stats")).
+  set (stats_ptr := &(s # struct "solver_t" ->ₛ "stats")).
   assert (Hconflicts_addr :
-      &(s # "solver_t" ->ₛ "stats" .ₛ "conflicts") =
-      &(stats_ptr # "stats_t" ->ₛ "conflicts"))
+      &(s # struct "solver_t" ->ₛ "stats" .ₛ "conflicts") =
+      &(stats_ptr # struct "stats_t" ->ₛ "conflicts"))
     by (unfold stats_ptr; csimpl; reflexivity).
   assert (Hstats_refold :
-      (&(stats_ptr # "stats_t" ->ₛ "conflicts") # UInt64
+      (&(stats_ptr # struct "stats_t" ->ₛ "conflicts") # UInt64
           |-> conflicts_now) **
       stats_without_conflicts_rep stats_ptr (ms_stats Mconf)
       |-- stats_rep stats_ptr
@@ -634,13 +635,13 @@ Proof.
   unfold Manalyze.
   rewrite scalars_rep_cla_inc_stats_eq, vecs_rep_cla_inc_stats_eq, fp_rep_cla_inc_stats_eq.
   unfold msolver_with_cla_inc_stats.
-  cbn.
+  cbn -[eval_addr_expr].
   Exists act asg opos rsn trl tgs.
   rewrite Hconflicts_addr.
   fold stats_ptr.
   cancel.
   sep_apply Hstats_refold.
-  sep_apply join_scalars_root.
+  sep_apply_l_atomic (join_scalars_root s Mconf).
   sep_apply join_vecs_trail_lim.
   msat_manual_entailer_with ltac:(int_auto).
 Qed.

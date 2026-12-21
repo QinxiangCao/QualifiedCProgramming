@@ -100,89 +100,32 @@ Module Array2Convert.
 Definition undef_rows (n m : Z) : list (list (option Z)) :=
   repeat (repeat None (Z.to_nat m)) (Z.to_nat n).
 
-Lemma int_undef_rec_to_mixed_rec : forall (k : nat) (x : addr) (lo hi m : Z),
-  store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k
-  |-- store_array_rec (IntArray2.mixed_row_store m) x lo hi
-        (repeat (repeat None (Z.to_nat m)) k).
-Proof.
-  induction k; intros; simpl.
-  - Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
-  - unfold IntArray2.undef_row_store, IntArray2.mixed_row_store.
-    sep_apply IntArray.undef_full_to_mixed_full.
-    sep_apply IHk.
-    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
-Qed.
 
 Lemma int_undef_full_to_mixed_full : forall x n m,
   IntArray2.undef_full x n m |-- IntArray2.mixed_full x n m (undef_rows n m).
 Proof.
-  intros.
-  unfold IntArray2.undef_full, IntArray2.mixed_full, undef_rows,
-         store_undef_array, store_array.
-  apply int_undef_rec_to_mixed_rec.
+  intros. apply IntArray2.undef_full_to_mixed_full.
 Qed.
 
-Lemma int_mixed_rec_to_rec : forall (l : list (list Z)) (x : addr) (lo hi m : Z),
-  store_array_rec (IntArray2.mixed_row_store m) x lo hi (map (map (@Some Z)) l)
-  |-- store_array_rec (IntArray2.row_store m) x lo hi l.
-Proof.
-  induction l; intros; simpl.
-  - Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
-  - unfold IntArray2.mixed_row_store, IntArray2.row_store.
-    sep_apply IntArray.mixed_full_to_full.
-    sep_apply IHl.
-    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
-Qed.
 
 Lemma int_mixed_full_to_full : forall x n m l,
   IntArray2.mixed_full x n m (Array2.some_rows l) |-- IntArray2.full x n m l.
 Proof.
-  intros.
-  unfold IntArray2.mixed_full, IntArray2.full, Array2.some_rows, store_array.
-  apply int_mixed_rec_to_rec.
+  intros. apply IntArray2.mixed_full_to_full.
 Qed.
 
-Lemma char_mixed_rec_to_rec :
-  forall (l : list (list Z)) (x : addr) (lo hi m : Z),
-  store_array_rec (CharArray2.mixed_row_store m) x lo hi (map (map (@Some Z)) l)
-  |-- store_array_rec (CharArray2.row_store m) x lo hi l.
-Proof.
-  induction l; intros; simpl.
-  - Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
-  - unfold CharArray2.mixed_row_store, CharArray2.row_store.
-    sep_apply CharArray.mixed_full_to_full.
-    sep_apply IHl.
-    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
-Qed.
 
 Lemma char_mixed_full_to_full : forall x n m l,
   CharArray2.mixed_full x n m (Array2.some_rows l) |-- CharArray2.full x n m l.
 Proof.
-  intros.
-  unfold CharArray2.mixed_full, CharArray2.full, Array2.some_rows, store_array.
-  apply char_mixed_rec_to_rec.
+  intros. apply CharArray2.mixed_full_to_full.
 Qed.
 
-Lemma char_undef_rec_to_mixed_rec : forall (k : nat) (x : addr) (lo hi m : Z),
-  store_undef_array_rec (CharArray2.undef_row_store m) x lo hi k
-  |-- store_array_rec (CharArray2.mixed_row_store m) x lo hi
-        (repeat (repeat None (Z.to_nat m)) k).
-Proof.
-  induction k; intros; simpl.
-  - Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
-  - unfold CharArray2.undef_row_store, CharArray2.mixed_row_store.
-    sep_apply CharArray.undef_full_to_mixed_full.
-    sep_apply IHk.
-    Intros; try split_pure_spatial; try (repeat progress cancel; reflexivity); split_pures; dump_pre_spatial; auto; try lia.
-Qed.
 
 Lemma char_undef_full_to_mixed_full : forall x n m,
   CharArray2.undef_full x n m |-- CharArray2.mixed_full x n m (undef_rows n m).
 Proof.
-  intros.
-  unfold CharArray2.undef_full, CharArray2.mixed_full, undef_rows,
-         store_undef_array, store_array.
-  apply char_undef_rec_to_mixed_rec.
+  intros. apply CharArray2.undef_full_to_mixed_full.
 Qed.
 
 End Array2Convert.

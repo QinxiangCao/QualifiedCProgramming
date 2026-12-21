@@ -4,7 +4,7 @@ begin
 
 named_theorems climbing_stairs_goal_vc_proofs "Primary VC proofs"
 
-locale climbing_stairs_goal_Operations = QCP32BE_Operations 
+locale climbing_stairs_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,13 +12,15 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation climbStairs_safety_wit_1 :: "bool" where
   "climbStairs_safety_wit_1 \<equiv>
     (\<forall> (n::int).
       ((1 <= n) \<longrightarrow>
       (n <= 45) \<longrightarrow>
-      ((  (&(''prev'') # INT |->_)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''prev'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation climbStairs_safety_wit_2 :: "bool" where
@@ -26,9 +28,9 @@ abbreviation climbStairs_safety_wit_2 :: "bool" where
     (\<forall> (n::int).
       ((1 <= n) \<longrightarrow>
       (n <= 45) \<longrightarrow>
-      ((  (&(''curr'') # INT |->_)
-  ** (&(''prev'') # INT |-> 1)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''curr'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation climbStairs_safety_wit_3 :: "bool" where
@@ -36,10 +38,10 @@ abbreviation climbStairs_safety_wit_3 :: "bool" where
     (\<forall> (n::int).
       ((1 <= n) \<longrightarrow>
       (n <= 45) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''curr'') # INT |-> 1)
-  ** (&(''prev'') # INT |-> 1)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''curr'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> 1)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
 abbreviation climbStairs_safety_wit_4 :: "bool" where
@@ -55,11 +57,11 @@ abbreviation climbStairs_safety_wit_4 :: "bool" where
       (0 <= curr) \<longrightarrow>
       (ClimbingStairsCount (i - 2) prev) \<longrightarrow>
       (ClimbingStairsCount (i - 1) curr) \<longrightarrow>
-      ((  (&(''next'') # INT |->_)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev'') # INT |-> prev)
-  ** (&(''curr'') # INT |-> curr)) |-- (  \<lceil>((prev + curr) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''next'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> prev)
+  ** ((cenv_variable_address qcp_selected_env ''curr'') # INT |-> curr)) |-- (  \<lceil>((prev + curr) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (prev + curr))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (n::int) (i::int) (prev::int) (curr::int).
@@ -72,11 +74,11 @@ abbreviation climbStairs_safety_wit_4 :: "bool" where
       (0 <= curr) \<longrightarrow>
       (ClimbingStairsCount (i - 2) prev) \<longrightarrow>
       (ClimbingStairsCount (i - 1) curr) \<longrightarrow>
-      ((  (&(''next'') # INT |->_)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev'') # INT |-> prev)
-  ** (&(''curr'') # INT |-> curr)) |-- (  \<lceil>((prev + curr) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''next'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> prev)
+  ** ((cenv_variable_address qcp_selected_env ''curr'') # INT |-> curr)) |-- (  \<lceil>((prev + curr) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (prev + curr))\<rceil>\<^sub>p)))))"
 
 abbreviation climbStairs_safety_wit_4_split_goal_1 :: "bool" where
@@ -91,11 +93,11 @@ abbreviation climbStairs_safety_wit_4_split_goal_1 :: "bool" where
       (0 <= curr) \<longrightarrow>
       (ClimbingStairsCount (i - 2) prev) \<longrightarrow>
       (ClimbingStairsCount (i - 1) curr) \<longrightarrow>
-      ((  (&(''next'') # INT |->_)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev'') # INT |-> prev)
-  ** (&(''curr'') # INT |-> curr)) |-- (  \<lceil>((prev + curr) <= INT_MAX)\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''next'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> prev)
+  ** ((cenv_variable_address qcp_selected_env ''curr'') # INT |-> curr)) |-- (  \<lceil>((prev + curr) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation climbStairs_safety_wit_4_split_goal_2 :: "bool" where
   "climbStairs_safety_wit_4_split_goal_2 \<equiv>
@@ -109,11 +111,11 @@ abbreviation climbStairs_safety_wit_4_split_goal_2 :: "bool" where
       (0 <= curr) \<longrightarrow>
       (ClimbingStairsCount (i - 2) prev) \<longrightarrow>
       (ClimbingStairsCount (i - 1) curr) \<longrightarrow>
-      ((  (&(''next'') # INT |->_)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev'') # INT |-> prev)
-  ** (&(''curr'') # INT |-> curr)) |-- (  \<lceil>((INT_MIN) <= (prev + curr))\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''next'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> prev)
+  ** ((cenv_variable_address qcp_selected_env ''curr'') # INT |-> curr)) |-- (  \<lceil>((INT_MIN) <= (prev + curr))\<rceil>\<^sub>p))))"
 
 abbreviation climbStairs_safety_wit_5 :: "bool" where
   "climbStairs_safety_wit_5 \<equiv>
@@ -127,11 +129,11 @@ abbreviation climbStairs_safety_wit_5 :: "bool" where
       (0 <= curr) \<longrightarrow>
       (ClimbingStairsCount (i - 2) prev) \<longrightarrow>
       (ClimbingStairsCount (i - 1) curr) \<longrightarrow>
-      ((  (&(''next'') # INT |-> (prev + curr))
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev'') # INT |-> curr)
-  ** (&(''curr'') # INT |-> (prev + curr))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''next'') # INT |-> (prev + curr))
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> curr)
+  ** ((cenv_variable_address qcp_selected_env ''curr'') # INT |-> (prev + curr))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation climbStairs_safety_wit_6 :: "bool" where
@@ -146,11 +148,11 @@ abbreviation climbStairs_safety_wit_6 :: "bool" where
       (0 <= curr) \<longrightarrow>
       (ClimbingStairsCount (i - 2) prev) \<longrightarrow>
       (ClimbingStairsCount (i - 1) curr) \<longrightarrow>
-      ((  (&(''next'') # INT |-> (prev + curr))
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev'') # INT |-> curr)
-  ** (&(''curr'') # INT |-> (prev + curr))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''next'') # INT |-> (prev + curr))
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev'') # INT |-> curr)
+  ** ((cenv_variable_address qcp_selected_env ''curr'') # INT |-> (prev + curr))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation climbStairs_entail_wit_1 :: "bool" where

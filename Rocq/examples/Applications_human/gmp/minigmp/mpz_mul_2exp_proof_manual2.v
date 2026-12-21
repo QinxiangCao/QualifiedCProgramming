@@ -11,6 +11,7 @@ Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
 
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_2exp_proof_manual1.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_2exp_c_program.
 
 Lemma proof_of_mpz_mul_2exp_return_wit_1 : mpz_mul_2exp_return_wit_1.
 Proof.

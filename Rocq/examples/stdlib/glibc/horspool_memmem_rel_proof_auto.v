@@ -1,9 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.stdlib.glibc Require Import horspool_memmem_rel_c_program.
 From SimpleC.EE.stdlib.glibc Require Import horspool_memmem_rel_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.stdlib.glibc Require Import horspool_memmem_rel_c_program_spec.
+Import horspool_memmem_rel_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.stdlib.glibc.horspool_memmem_rel_lib.
 Local Open Scope monad.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_hp_hash2_safety_wit_1 : hp_hash2_safety_wit_1.
 Proof. Admitted.

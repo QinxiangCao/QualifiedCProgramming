@@ -1,3 +1,4 @@
+From AUXLib Require Import int_auto.
 From SimpleC.Verification Require Import StrategyPrelude.
 From SimpleC.EE.Applications_human.fme Require Import fme_lib.
 From SimpleC.EE.Applications_human.fme Require Import fme_strategy_goal.
@@ -5,6 +6,7 @@ Import naive_C_Rules.
 From SimpleC.EE.Applications_human.fme Require Import fme_lib.
 Local Open Scope sac.
 Local Open Scope string.
+#[local] Existing Instance fme_c_program.ProgramCEnv.
 
 Lemma fme_strategy5_correctness : fme_strategy5.
   pre_process_default.
@@ -84,13 +86,13 @@ Lemma fme_strategy8_correctness : fme_strategy8.
   destruct H; subst.
   - Intros_r l1.
     entailer!.
-    rewrite <- derivable1_wand_sepcon_adjoint.
+    apply_sepcon_adjoint.
     Intros.
     subst.
     reflexivity.
   - Intros_r l1.
     entailer!.
-    rewrite <- derivable1_wand_sepcon_adjoint.
+    apply_sepcon_adjoint.
     Intros.
     subst.
     reflexivity.
@@ -103,28 +105,33 @@ Lemma fme_strategy14_correctness : fme_strategy14.
   destruct H; subst.
   - Intros_r l2.
     entailer!.
-    rewrite <- derivable1_wand_sepcon_adjoint.
+    apply_sepcon_adjoint.
     Intros.
     subst.
     reflexivity.
   - Intros_r l2.
     entailer!.
-    rewrite <- derivable1_wand_sepcon_adjoint.
+    apply_sepcon_adjoint.
     Intros.
     subst.
     reflexivity.
 Qed.
 
 Lemma fme_strategy11_correctness : fme_strategy11.
-  pre_process_default.
-  simpl.
-  entailer!.
+  LLM_pre_process ltac:(lia || int_auto).
+  cbn [InequList poly_store].
+  Intros.
   Intros x0.
   Intros y.
   Exists y x0.
-  entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
-  entailer!.
+  Intros.
+  repeat rewrite eval_addr_expr_spec. cbn.
+  split_pure_spatial.
+  - cancel (coef_array x0 n x).
+    cancel (InequList y n l).
+    cancel.
+    apply_sepcon_adjoint. Intros. cancel.
+  - dump_pre_spatial. assumption.
 Qed.
 
 Lemma fme_strategy12_correctness : fme_strategy12.
@@ -136,7 +143,7 @@ Lemma fme_strategy12_correctness : fme_strategy12.
   clear H.
   do 5 Intros_r_any.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   Exists x x1.
   entailer!.
 Qed.
@@ -147,7 +154,7 @@ Lemma fme_strategy17_correctness : fme_strategy17.
   unfold coef_array_missing_i_rec.
   simpl.
   replace (p + i * 4) with (p + i * sizeof (INT))
-    by (rewrite sizeof_int; lia).
+    by (change (sizeof (INT)) with 4; lia).
   sep_apply IntArray.missing_i_merge_to_full; try lia.
   destruct i; try lia.
   unfold coef_replace_Znth.
@@ -176,7 +183,7 @@ Lemma fme_strategy9_correctness : fme_strategy9.
   rewrite <- (logic_equiv_coq_prop_or).
   entailer!.
   Intros_r q.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
 Qed.
 
@@ -188,7 +195,7 @@ Lemma fme_strategy10_correctness : fme_strategy10.
   assert(H0: p <> 0) by lia.
   do 4 Intros_r_any.
   entailer!.
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   entailer!.
   Intros x3 y.
   rewrite H1.

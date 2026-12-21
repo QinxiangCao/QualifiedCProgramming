@@ -3,8 +3,8 @@
 /*@ Import Coq Require Import glibc_slist_multi_rev_rel_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_rev_rel_lib */
-/*@ Extern Coq (MretTy :: *) */
-/*@ Extern Coq 
+/*@ Extern (MretTy :: *) */
+/*@ Extern
                (rev_append_local_M: list Z -> list Z -> program unit (list Z))
                (rev_append_local_M_loop: list Z -> list Z -> program unit MretTy)
                (rev_append_local_M_loop_end: MretTy -> program unit (list Z))

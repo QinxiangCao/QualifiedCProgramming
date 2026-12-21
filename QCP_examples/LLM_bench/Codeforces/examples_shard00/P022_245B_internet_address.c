@@ -6,14 +6,14 @@
 #include "string.h"
 
 /* QCP_INSERT_BEGIN:P022_245B_internet_address.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> Prop)
       (Spec : list Z -> list Z -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
       (CharArray::undef_full : Z -> Z -> Assertion)
       (CharArray::undef_seg : Z -> Z -> Z -> Assertion)
 */
-/*@ Extern Coq (CharArray::seg : Z -> Z -> Z -> list Z -> Assertion) */
+/*@ Extern (CharArray::seg : Z -> Z -> Z -> list Z -> Assertion) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P022_245B_internet_address_lib */
 /*@ Import Isabelle imports P022_245B_internet_address_lib */
 /* QCP_INSERT_END:P022_245B_internet_address.support */

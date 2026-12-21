@@ -16,6 +16,7 @@ unbundle qcp_typed_store
 
 lemma proof_of_array3_strategy1 [array3_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array3_strategy1"
   unfolding DerivedNamesSig.derivable1_def
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI impI)
   subgoal premises H for sak sk si sn sm sam sp scubes d h
 proof -
@@ -34,7 +35,7 @@ proof -
   have E: "Znth si scubes d = Znth si scubes []"
     using B L by (intro Znth_indep; argo)
   have A: "rules.IntArray3.plane_addr sp sm sk si = sp+si*((4*sak)*sam)"
-    using B by (simp add: Array3Lib_Operations_Internal.plane_addr_def StoreIntAsElement_Internal.sizeA_def c_layout_operations_Internal.sizeof_front_end_type_def algebra_simps)
+    using B by (simp add: Array3Lib_Operations_Internal.plane_addr_def StoreIntAsElement_Internal.sizeA_def algebra_simps)
   have SP: "h \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
       (rules.IntArray2.full (sp+si*((4*sak)*sam)) sm sk (Znth si scubes d))
       (rules.IntArray3.missing_i sp si 0 sn sm sk scubes)"
@@ -45,12 +46,13 @@ proof -
     and v="Znth si scubes d",
     OF SR SP]
   show ?thesis using R
-    by (simp add: DerivedNamesSig.andp_def DerivedNamesSig.truep_def emp_left__plane_rules[OF SR] c_layout_operations_Internal.sizeof_front_end_type_def)
+    by (simp add: DerivedNamesSig.andp_def DerivedNamesSig.truep_def emp_left__plane_rules[OF SR])
 qed
   done
 
 lemma proof_of_array3_strategy2 [array3_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array3_strategy2"
   unfolding DerivedNamesSig.derivable1_def
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI impI)
   subgoal premises H for sak2 sk sam sm sn si sj sl sak sp scubes d h
 proof -
@@ -69,20 +71,21 @@ proof -
   have E: "Znth si scubes d = Znth si scubes []"
     using B L by (intro Znth_indep; argo)
   have A: "rules.IntArray3.plane_addr sp sm sk si = sp+si*((4*sak)*sam)"
-    using B by (simp add: Array3Lib_Operations_Internal.plane_addr_def StoreIntAsElement_Internal.sizeA_def c_layout_operations_Internal.sizeof_front_end_type_def algebra_simps)
+    using B by (simp add: Array3Lib_Operations_Internal.plane_addr_def StoreIntAsElement_Internal.sizeA_def algebra_simps)
   have SP: "h \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
       (rules.IntArray2.full (sp+si*((4*sak)*sam)) sm sk (Znth si scubes d))
       (rules.IntArray3.missing_i sp si 0 sn sm sk scubes)"
     using rules.IntArray3.full_split_to_missing_i[where x=sp and m=sm and k=sk and planes=scubes, OF B(1,2)] P
     unfolding DerivedNamesSig.derivable1_def A E by blast
   show ?thesis
-    apply (simp add: emp_left__plane_rules[OF SR] DerivedNamesSig.andp_def DerivedNamesSig.truep_def c_layout_operations_Internal.sizeof_front_end_type_def)
+    apply (simp add: emp_left__plane_rules[OF SR] DerivedNamesSig.andp_def DerivedNamesSig.truep_def)
     by (rule split_identity__plane_rules[OF SR SP])
 qed
   done
 
 lemma proof_of_array3_strategy6 [array3_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array3_strategy6"
   unfolding DerivedNamesSig.derivable1_def
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI impI)
   subgoal premises H for sak2 sk sam sm sn si sak sp scubes d h
 proof -
@@ -101,7 +104,7 @@ proof -
   have E: "Znth si scubes d = Znth si scubes []"
     using B L by (intro Znth_indep; argo)
   have A: "rules.IntArray3.plane_addr sp sm sk si = sp+si*((4*sak)*sam)"
-    using B by (simp add: Array3Lib_Operations_Internal.plane_addr_def StoreIntAsElement_Internal.sizeA_def c_layout_operations_Internal.sizeof_front_end_type_def algebra_simps)
+    using B by (simp add: Array3Lib_Operations_Internal.plane_addr_def StoreIntAsElement_Internal.sizeA_def algebra_simps)
   have SP: "h \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
       (rules.IntArray2.full (sp+si*((4*sak)*sam)) sm sk (Znth si scubes d))
       (rules.IntArray3.missing_i sp si 0 sn sm sk scubes)"
@@ -112,7 +115,7 @@ proof -
     and v="Znth si scubes d",
     OF SR SP]
   show ?thesis using R
-    by (simp add: DerivedNamesSig.andp_def DerivedNamesSig.truep_def emp_left__plane_rules[OF SR] c_layout_operations_Internal.sizeof_front_end_type_def)
+    by (simp add: DerivedNamesSig.andp_def DerivedNamesSig.truep_def emp_left__plane_rules[OF SR])
 qed
   done
 
@@ -145,6 +148,7 @@ lemma proof_of_array3_strategy5 [array3_strategy_goal_vc_proofs, qcp_strategy_pr
 qed
 
 lemma proof_of_array3_strategy3 [array3_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array3_strategy3"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   subgoal for sak sk si sn sm sam sp scubes d
   proof -
@@ -160,13 +164,14 @@ lemma proof_of_array3_strategy3 [array3_strategy_goal_vc_proofs, qcp_strategy_pr
       DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
     apply (auto simp: emp_left__plane_rules[OF SR] swap_resources__plane_rules
         Array3Lib_Operations_Internal.plane_addr_def StoreIntAsElement_Internal.sizeA_def
-        c_layout_operations_Internal.sizeof_front_end_type_def replace_Znth_Znth algebra_simps)
+        replace_Znth_Znth algebra_simps)
     apply (rule subsetD[OF frame_emp_wand__plane_rules])
     by blast
   qed
   done
 
 lemma proof_of_array3_strategy7 [array3_strategy_goal_vc_proofs, qcp_strategy_proofs]: "vc.array3_strategy7"
+  unfolding scalar_sizes_for_arch Arch32.ptr_size_def
   apply (intro allI)
   subgoal for sak2 sk sam sm sn si sak sp scubes d
   proof -
@@ -182,7 +187,7 @@ lemma proof_of_array3_strategy7 [array3_strategy_goal_vc_proofs, qcp_strategy_pr
       DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
     apply (auto simp: emp_left__plane_rules[OF SR] swap_resources__plane_rules
         Array3Lib_Operations_Internal.plane_addr_def StoreIntAsElement_Internal.sizeA_def
-        c_layout_operations_Internal.sizeof_front_end_type_def replace_Znth_Znth algebra_simps)
+        replace_Znth_Znth algebra_simps)
     apply (rule subsetD[OF frame_emp_wand__plane_rules])
     by blast
   qed

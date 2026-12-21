@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P007_1313A_fast_food_restaurant_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P007_1313A_fast_food_restaurant_c_program.
+#[local] Existing Instance P007_1313A_fast_food_restaurant_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P007_1313A_fast_food_restaurant_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P007_1313A_fast_food_restaurant_lib.
@@ -7,27 +9,28 @@ Local Open Scope sac.
 
 Lemma proof_of_solver_safety_wit_10_split_goal_1 : solver_safety_wit_10_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
+  LLM_pre_process ltac:(int_auto).
+  split_pures; dump_pre_spatial.
   rewrite Z.shiftl_mul_pow2 by lia.
   rewrite Z.mul_1_l.
-  pose proof (Z.pow_nonneg 2 (s - 1) ltac:(lia)) as Hnonneg.
-  pose proof (Z.pow_le_mono_r 2 (s - 1) 6 ltac:(lia) ltac:(lia)) as Hupper.
-  change (2 ^ (s - 1) <= 64) in Hupper.
-  lia.
+  pose proof (Z.pow_nonneg 2 (s - 1) ltac:(lia)) as Hlow.
+  assert (Hhigh : 2 ^ (s - 1) <= 2 ^ 6) by (apply Z.pow_le_mono_r; lia).
+  cbn in Hhigh |- *. lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_10_split_goal_2 : solver_safety_wit_10_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
+  LLM_pre_process ltac:(int_auto).
+  split_pures; dump_pre_spatial.
   rewrite Z.shiftl_mul_pow2 by lia.
   rewrite Z.mul_1_l.
-  pose proof (Z.pow_nonneg 2 (s - 1) ltac:(lia)) as Hnonneg.
-  pose proof (Z.pow_le_mono_r 2 (s - 1) 6 ltac:(lia) ltac:(lia)) as Hupper.
-  change (2 ^ (s - 1) <= 64) in Hupper.
-  lia.
+  pose proof (Z.pow_nonneg 2 (s - 1) ltac:(lia)) as Hlow.
+  assert (Hhigh : 2 ^ (s - 1) <= 2 ^ 6) by (apply Z.pow_le_mono_r; lia).
+  cbn in Hhigh |- *. lia.
 Qed.
+
+Lemma proof_of_solver_safety_wit_10_split_goal_3 : solver_safety_wit_10_split_goal_3.
+Proof. LLM_pre_process ltac:(int_auto). Qed.
 
 Lemma proof_of_solver_safety_wit_10_split_goal_4 : solver_safety_wit_10_split_goal_4.
 Proof.
@@ -38,9 +41,6 @@ Lemma proof_of_solver_safety_wit_10_split_goal_5 : solver_safety_wit_10_split_go
 Proof.
   LLM_pre_process ltac:(int_auto).
 Qed.
-
-Lemma proof_of_solver_safety_wit_10_split_goal_3 : solver_safety_wit_10_split_goal_3.
-Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
 
 Lemma proof_of_solver_safety_wit_10 : solver_safety_wit_10.
 Proof.
@@ -54,27 +54,28 @@ Qed.
 
 Lemma proof_of_solver_safety_wit_18_split_goal_1 : solver_safety_wit_18_split_goal_1.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
+  LLM_pre_process ltac:(int_auto).
+  split_pures; dump_pre_spatial.
   rewrite Z.shiftl_mul_pow2 by lia.
   rewrite Z.mul_1_l.
-  pose proof (Z.pow_nonneg 2 d ltac:(lia)) as Hnonneg.
-  pose proof (Z.pow_le_mono_r 2 d 2 ltac:(lia) ltac:(lia)) as Hupper.
-  change (2 ^ d <= 4) in Hupper.
-  lia.
+  pose proof (Z.pow_nonneg 2 (d) ltac:(lia)) as Hlow.
+  assert (Hhigh : 2 ^ (d) <= 2 ^ 2) by (apply Z.pow_le_mono_r; lia).
+  cbn in Hhigh |- *. lia.
 Qed.
 
 Lemma proof_of_solver_safety_wit_18_split_goal_2 : solver_safety_wit_18_split_goal_2.
 Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  dump_pre_spatial.
+  LLM_pre_process ltac:(int_auto).
+  split_pures; dump_pre_spatial.
   rewrite Z.shiftl_mul_pow2 by lia.
   rewrite Z.mul_1_l.
-  pose proof (Z.pow_nonneg 2 d ltac:(lia)) as Hnonneg.
-  pose proof (Z.pow_le_mono_r 2 d 2 ltac:(lia) ltac:(lia)) as Hupper.
-  change (2 ^ d <= 4) in Hupper.
-  lia.
+  pose proof (Z.pow_nonneg 2 (d) ltac:(lia)) as Hlow.
+  assert (Hhigh : 2 ^ (d) <= 2 ^ 2) by (apply Z.pow_le_mono_r; lia).
+  cbn in Hhigh |- *. lia.
 Qed.
+
+Lemma proof_of_solver_safety_wit_18_split_goal_3 : solver_safety_wit_18_split_goal_3.
+Proof. LLM_pre_process ltac:(int_auto). Qed.
 
 Lemma proof_of_solver_safety_wit_18_split_goal_4 : solver_safety_wit_18_split_goal_4.
 Proof.
@@ -85,9 +86,6 @@ Lemma proof_of_solver_safety_wit_18_split_goal_5 : solver_safety_wit_18_split_go
 Proof.
   LLM_pre_process ltac:(int_auto).
 Qed.
-
-Lemma proof_of_solver_safety_wit_18_split_goal_3 : solver_safety_wit_18_split_goal_3.
-Proof. LLM_pre_process ltac:(lia || int_auto). Qed.
 
 Lemma proof_of_solver_safety_wit_18 : solver_safety_wit_18.
 Proof.
@@ -188,7 +186,6 @@ Proof.
   assert (Hbit : Z.testbit s d = true).
   {
     apply machine_mask_bit_selected__dish_prefix_transitions; try lia.
-
   }
   set (new := replace_Znth d
     (Znth d (need_a :: need_b :: need_c :: nil) 0 + 1)
@@ -225,7 +222,6 @@ Proof.
     apply selected_dish_step_false_by_bits__dish_prefix_transitions;
       try assumption; try lia.
     apply machine_mask_bit_unselected__dish_prefix_transitions; try lia.
-
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_1 : solver_entail_wit_5_1.
@@ -256,7 +252,6 @@ Proof.
     assert (Hbit : Z.testbit fam (s - 1) = false).
     {
       apply machine_mask_bit_unselected__dish_prefix_transitions; try lia.
-
     }
     congruence.
 Qed.

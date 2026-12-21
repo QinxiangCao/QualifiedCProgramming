@@ -5,13 +5,15 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.choosing_inns.choosing_inns_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open choosing_inns_goal choosing_inns_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 
 -- Previously proved auxiliary statements retained for proof audits.
 private theorem forall_indexed (P : Int → Prop) (l : List Int) :
@@ -181,10 +183,8 @@ theorem proof_of_initCounts_return_wit_1 : initCounts_return_wit_1 := by
     sep_apply (intArray.seg_to_full good_ptr 0 k good)
     simp only [Int.sub_zero, Int.zero_mul, Int.add_zero]
     cancel
-    refine naive_C_Rules.toContext.derivable1_trans _ _ _
-      (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
-        (intArray.undef_seg_empty seen_ptr k).1
-        (intArray.undef_seg_empty good_ptr k).1) ?_
+    sep_apply (intArray.undef_seg_empty seen_ptr k).1
+    sep_apply (intArray.undef_seg_empty good_ptr k).1
     cancel
   · split_pures <;> dump_pre_spatial
     all_goals first | assumption | omega
@@ -366,6 +366,7 @@ theorem proof_of_countChoosingInns_entail_wit_1 : countChoosingInns_entail_wit_1
   unfold countChoosingInns_entail_wit_1
   right
   intro colors_l costs_l n_pre k_pre p_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
+  letI : CEnv := choosing_inns_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.undef_full_split_to_undef_seg (&("seen")) k_pre 50 (by omega))
   sep_apply (intArray.undef_full_split_to_undef_seg (&("good")) k_pre 50 (by omega))
   sep_apply (intArray.undef_seg_to_undef_full (&("seen")) 0 k_pre)
@@ -735,6 +736,7 @@ theorem proof_of_countChoosingInns_entail_wit_8 : countChoosingInns_entail_wit_8
   have PreH8 : (ChoosingPrefixState colors_l costs_l i k_pre p_pre answer seen_l good_l) := by inns_math
   have he : i = n_pre := by omega
   have hp : InnsPairAnswer colors_l costs_l n_pre p_pre answer := by simpa only [he] using PreH8.1
+  letI : CEnv := choosing_inns_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.full_to_undef_full (&("seen")) k_pre seen_l)
   sep_apply (intArray.full_to_undef_full (&("good")) k_pre good_l)
   sep_apply (intArray.undef_full_to_undef_seg (&("seen")) k_pre)

@@ -4,13 +4,15 @@ begin
 
 named_theorems house_robber_goal_vc_proofs "Primary VC proofs"
 
-locale house_robber_goal_Operations = QCP32BE_Operations 
+locale house_robber_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all")]\<close>
 
@@ -22,9 +24,9 @@ abbreviation rob_safety_wit_1 :: "bool" where
       ((Zlength l) = n) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''prev2'') # INT |->_)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''prev2'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.full nums n l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -36,10 +38,10 @@ abbreviation rob_safety_wit_2 :: "bool" where
       ((Zlength l) = n) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''prev1'') # INT |->_)
-  ** (&(''prev2'') # INT |-> 0)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''prev1'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.full nums n l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -51,11 +53,11 @@ abbreviation rob_safety_wit_3 :: "bool" where
       ((Zlength l) = n) \<longrightarrow>
       (Forall ((<=) (0::int) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''prev1'') # INT |-> 0)
-  ** (&(''prev2'') # INT |-> 0)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''prev1'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.full nums n l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -72,12 +74,12 @@ abbreviation rob_safety_wit_4 :: "bool" where
       (i <= n) \<longrightarrow>
       (HouseRobberDPState l i prev2 prev1) \<longrightarrow>
       ((  (IntArray.full nums n l)
-  ** (&(''take'') # INT |->_)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev1'') # INT |-> prev1)
-  ** (&(''prev2'') # INT |-> prev2)) |-- (  \<lceil>((prev2 + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''take'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev1'') # INT |-> prev1)
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> prev2)) |-- (  \<lceil>((prev2 + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (prev2 + (Znth i l 0)))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (l::(int list)) (nums::int) (n::int) (i::int) (prev1::int) (prev2::int).
@@ -90,12 +92,12 @@ abbreviation rob_safety_wit_4 :: "bool" where
       (i <= n) \<longrightarrow>
       (HouseRobberDPState l i prev2 prev1) \<longrightarrow>
       ((  (IntArray.full nums n l)
-  ** (&(''take'') # INT |->_)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev1'') # INT |-> prev1)
-  ** (&(''prev2'') # INT |-> prev2)) |-- (  \<lceil>((prev2 + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''take'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev1'') # INT |-> prev1)
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> prev2)) |-- (  \<lceil>((prev2 + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (prev2 + (Znth i l 0)))\<rceil>\<^sub>p)))))"
 
 abbreviation rob_safety_wit_4_split_goal_1 :: "bool" where
@@ -110,12 +112,12 @@ abbreviation rob_safety_wit_4_split_goal_1 :: "bool" where
       (i <= n) \<longrightarrow>
       (HouseRobberDPState l i prev2 prev1) \<longrightarrow>
       ((  (IntArray.full nums n l)
-  ** (&(''take'') # INT |->_)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev1'') # INT |-> prev1)
-  ** (&(''prev2'') # INT |-> prev2)) |-- (  \<lceil>((prev2 + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''take'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev1'') # INT |-> prev1)
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> prev2)) |-- (  \<lceil>((prev2 + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation rob_safety_wit_4_split_goal_2 :: "bool" where
   "rob_safety_wit_4_split_goal_2 \<equiv>
@@ -129,12 +131,12 @@ abbreviation rob_safety_wit_4_split_goal_2 :: "bool" where
       (i <= n) \<longrightarrow>
       (HouseRobberDPState l i prev2 prev1) \<longrightarrow>
       ((  (IntArray.full nums n l)
-  ** (&(''take'') # INT |->_)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev1'') # INT |-> prev1)
-  ** (&(''prev2'') # INT |-> prev2)) |-- (  \<lceil>((INT_MIN) <= (prev2 + (Znth i l 0)))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''take'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev1'') # INT |-> prev1)
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> prev2)) |-- (  \<lceil>((INT_MIN) <= (prev2 + (Znth i l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation rob_safety_wit_5 :: "bool" where
   "rob_safety_wit_5 \<equiv>
@@ -149,11 +151,11 @@ abbreviation rob_safety_wit_5 :: "bool" where
       (i <= n) \<longrightarrow>
       (HouseRobberDPState l i prev2 prev1) \<longrightarrow>
       ((  (IntArray.full nums n l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev1'') # INT |-> (prev2 + (Znth i l 0)))
-  ** (&(''prev2'') # INT |-> prev1)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev1'') # INT |-> (prev2 + (Znth i l 0)))
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> prev1)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation rob_safety_wit_6 :: "bool" where
@@ -169,11 +171,11 @@ abbreviation rob_safety_wit_6 :: "bool" where
       (i <= n) \<longrightarrow>
       (HouseRobberDPState l i prev2 prev1) \<longrightarrow>
       ((  (IntArray.full nums n l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev1'') # INT |-> (prev2 + (Znth i l 0)))
-  ** (&(''prev2'') # INT |-> prev1)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev1'') # INT |-> (prev2 + (Znth i l 0)))
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> prev1)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation rob_safety_wit_7 :: "bool" where
@@ -189,11 +191,11 @@ abbreviation rob_safety_wit_7 :: "bool" where
       (i <= n) \<longrightarrow>
       (HouseRobberDPState l i prev2 prev1) \<longrightarrow>
       ((  (IntArray.full nums n l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev1'') # INT |-> prev1)
-  ** (&(''prev2'') # INT |-> prev1)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev1'') # INT |-> prev1)
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> prev1)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation rob_safety_wit_8 :: "bool" where
@@ -209,11 +211,11 @@ abbreviation rob_safety_wit_8 :: "bool" where
       (i <= n) \<longrightarrow>
       (HouseRobberDPState l i prev2 prev1) \<longrightarrow>
       ((  (IntArray.full nums n l)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''prev1'') # INT |-> prev1)
-  ** (&(''prev2'') # INT |-> prev1)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''prev1'') # INT |-> prev1)
+  ** ((cenv_variable_address qcp_selected_env ''prev2'') # INT |-> prev1)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation rob_entail_wit_1 :: "bool" where
@@ -410,7 +412,7 @@ abbreviation rob_partial_solve_wit_1 :: "bool" where
   \<lceil>(0 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
   \<lceil>(HouseRobberDPState l i prev2 prev1)\<rceil>\<^sub>p
-  &&  ((nums + (i * sizeof(INT))) # INT |-> (Znth i l 0))
+  &&  ((nums + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i l 0))
   ** (IntArray.missing_i nums i (0::int) n l)))))"
 
 ML_val \<open>Printer_External_Syntax.check @{context} ["IntArray.missing_i", "HouseRobberAnswer", "HouseRobberDPState", "IntArray.full", "(>=)", "(<=)", "List.list_all", "Zlength"]\<close>

@@ -7,7 +7,7 @@
 #include "string.h"
 
 /* QCP_INSERT_BEGIN:P064_1992F_valuable_cards.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list Z -> Prop)
       (Spec : Z -> list Z -> Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
@@ -17,7 +17,7 @@
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P064_1992F_valuable_cards_lib */
 /* QCP_INSERT_END:P064_1992F_valuable_cards.support */
 
-/*@ Extern Coq
+/*@ Extern
       (ValuableOuterState : Z -> list Z -> Z -> Z -> list Z -> Prop)
       (ValuableClosureState : Z -> list Z -> Z -> list Z -> Z -> list Z -> Z -> Prop)
       (ValuableBitmap : Z -> list Z -> list Z -> Prop)
@@ -26,15 +26,15 @@
       (IntArray::seg_shape : Z -> Z -> Z -> Assertion)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (IntArray::undef_seg : Z -> Z -> Z -> Assertion)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (ValuableForcedHistory : Z -> list Z -> Z -> Z -> list Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (ValuableAlignedHistory : Z -> list Z -> Z -> Z -> list Z -> Prop)
 */
 

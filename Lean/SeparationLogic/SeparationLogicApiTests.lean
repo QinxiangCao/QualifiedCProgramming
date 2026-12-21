@@ -65,18 +65,6 @@ elab_rules : command
         ``propext,
         ``Classical.choice,
         ``Quot.sound,
-        ``SimpleC.SL.CNotation.sizeof_struct_type,
-        ``SimpleC.SL.CNotation.sizeof_union_type,
-        ``SimpleC.SL.CNotation.sizeof_enum_type,
-        ``SimpleC.SL.CNotation.sizeof_alias_type,
-        ``SimpleC.SL.CNotation.eval_addr_expr,
-        ``SimpleC.SL.CNotation.rvalue_expr_equiv,
-        ``SimpleC.SL.CNotation.CNotationSig.eval_addr,
-        ``SimpleC.SL.CNotation.CNotationSig.addr_of_array_subst,
-        ``SimpleC.SL.CNotation.CNotationSig.addr_of_array_subst',
-        ``SimpleC.SL.CNotation.CNotationSig.const_array_pi,
-        ``SimpleC.SL.CNotation.CNotationSig.const_array_pi',
-        ``SimpleC.SL.CNotation.CNotationSig.addr_of_arrow_field,
         ``SimpleC.SL.SeparationLogic.CRules.GlobalStrings,
         ``SimpleC.SL.SeparationLogic.CRules.GlobalStrings_missing,
         ``SimpleC.SL.SeparationLogic.CRules.GlobalStrings_split,
@@ -104,8 +92,7 @@ elab_rules : command
         ``SimpleC.SL.SeparationLogic.naive_C_Rules32.GlobalStrings_merge,
         ``SimpleC.SL.SeparationLogic.naive_C_Rules32.GlobalStrings_missing_split,
         ``SimpleC.SL.SeparationLogic.naive_C_Rules32.GlobalStrings_missing_merge,
-        ``SimpleC.SL.SeparationLogic.naive_C_Rules32.GlobalStrings_split_existing,
-        ``SimpleC.SL.SeparationLogic.field_address
+        ``SimpleC.SL.SeparationLogic.naive_C_Rules32.GlobalStrings_split_existing
       ]
       for name in names do
         for axiomName in (← collectAxioms name) do
@@ -262,6 +249,7 @@ elab_rules : command
   DerivedPredSig,
   DerivedPredSig.canonical,
   DerivedPredSig.sizeof_front_end_type,
+  DerivedPredSig.sizeof_bool,
   DerivedPredSig.sizeof_int,
   DerivedPredSig.sizeof_char,
   DerivedPredSig.sizeof_bool,
@@ -300,13 +288,9 @@ elab_rules : command
   DerivedPredSig.vec2,
   DerivedPredSig.vec4,
   DerivedPredSig.vec8,
-  DerivedPredSig.ptr_align_power_two,
   DerivedPredSig.ptr_size_pos,
   DerivedPredSig.ptr_align_pos,
-  DerivedPredSig.aligned_weaken,
-  DerivedPredSig.addr_max_unsigned_nonneg,
-  DerivedPredSig.addr_max_unsigned_fits_ptr,
-  DerivedPredSig.valid_ptr_value_range,
+  DerivedPredSig.ptr_aligned_aligned_4,
   DerivedPredSig.eqm_bytes_to_Z_eq,
   DerivedPredSig.Z_to_n_bytes_to_Z,
   DerivedPredSig.merge_n_bytes_self,
@@ -384,6 +368,12 @@ elab_rules : command
   DerivedPredSig.Invalid_undef_store,
   DerivedPredSig.dup_data_at_error,
   DerivedPredSig.dup_data_at_error_prop,
+  DerivedPredSig.indexed_seg,
+  DerivedPredSig.indexed_missing_i,
+  DerivedPredSig.indexed_full,
+  DerivedPredSig.indexed_undef_seg,
+  DerivedPredSig.indexed_undef_missing_i,
+  DerivedPredSig.indexed_undef_full,
   DerivedPredSig.store_array_rec,
   DerivedPredSig.store_array_missing_i_rec,
   DerivedPredSig.store_array,
@@ -398,8 +388,6 @@ elab_rules : command
   DerivedPredSig.typed_poly_store,
   DerivedPredSig.poly_store,
   DerivedPredSig.poly_undef_store,
-  DerivedPredSig.struct_padding,
-  DerivedPredSig.union_padding,
   DerivedPredSig.coq_prop_andp_left,
   DerivedPredSig.coq_prop_andp_right,
   DerivedPredSig.coq_prop_imply,
@@ -437,7 +425,7 @@ elab_rules : command
   DerivedPredSig._derivable1_andp_intros,
   DerivedPredSig.add_pure_split,
   DerivedPredSig.sepcon_cancel_lhs_emp
-] => 10017377910172988351
+] => 15317102541445114482
 
 #check_separation_logic_surface [
   CRules,
@@ -504,6 +492,12 @@ elab_rules : command
   CRules.Invalid_store,
   CRules.Invalid_undef_store,
   CRules.dup_data_at_error,
+  CRules.indexed_seg,
+  CRules.indexed_missing_i,
+  CRules.indexed_full,
+  CRules.indexed_undef_seg,
+  CRules.indexed_undef_missing_i,
+  CRules.indexed_undef_full,
   CRules.store_array_rec,
   CRules.store_array_missing_i_rec,
   CRules.store_array,
@@ -518,8 +512,6 @@ elab_rules : command
   CRules.typed_poly_store,
   CRules.poly_store,
   CRules.poly_undef_store,
-  CRules.struct_padding,
-  CRules.union_padding,
   CRules.coq_prop_andp_left,
   CRules.coq_prop_andp_right,
   CRules.coq_prop_imply,
@@ -626,6 +618,7 @@ elab_rules : command
   CRules.store_uint_store_char,
   CRules.undef_store_uint_undef_store_char,
   CRules.undef_store_int_undef_store_char,
+  CRules.valid_store_bool,
   CRules.valid_store_char,
   CRules.valid_store_uchar,
   CRules.valid_undef_store_char,
@@ -654,7 +647,9 @@ elab_rules : command
   CRules.valid_store_finite_long_double,
   CRules.valid_store_ptr,
   CRules.valid_undef_store_ptr,
+  CRules.undef_store_bool_align,
   CRules.undef_store_char_align,
+  CRules.store_bool_align,
   CRules.store_char_align,
   CRules.store_byte_align1,
   CRules.undef_store_uchar_align,
@@ -740,6 +735,49 @@ elab_rules : command
   CRules.merge_int_equiv_merge_n_bytes,
   CRules.merge_int64_equiv_merge_n_bytes,
   CRules.dup_data_at_error_prop,
+  CRules.StoreBoolAsElement,
+  CRules.union_uchar_chunks,
+  CRules.union_uchar_chunks_size,
+  CRules.union_uchar_chunks_size_nonnegative,
+  CRules.union_uchar_chunks_to_full,
+  CRules.union_uchar_full_to_chunks,
+  CRules.union_aligned_weaken,
+  CRules.union_aligned_add_stride,
+  CRules.union_undef_char_to_uchar_full,
+  CRules.union_uchar_full_to_undef_char,
+  CRules.union_undef_uchar_to_uchar_full,
+  CRules.union_uchar_full_to_undef_uchar,
+  CRules.union_undef_bool_to_uchar_full,
+  CRules.union_uchar_full_to_undef_bool,
+  CRules.union_undef_short_to_uchar_full,
+  CRules.union_uchar_full_to_undef_short,
+  CRules.union_undef_ushort_to_uchar_full,
+  CRules.union_uchar_full_to_undef_ushort,
+  CRules.union_undef_int_to_uchar_full,
+  CRules.union_uchar_full_to_undef_int,
+  CRules.union_undef_uint_to_uchar_full,
+  CRules.union_uchar_full_to_undef_uint,
+  CRules.union_undef_int64_to_uchar_full,
+  CRules.union_uchar_full_to_undef_int64,
+  CRules.union_undef_uint64_to_uchar_full,
+  CRules.union_uchar_full_to_undef_uint64,
+  CRules.union_undef_int128_to_uchar_full,
+  CRules.union_uchar_full_to_undef_int128,
+  CRules.union_undef_uint128_to_uchar_full,
+  CRules.union_uchar_full_to_undef_uint128,
+  CRules.union_undef_ptr_to_uchar_full,
+  CRules.union_uchar_full_to_undef_ptr,
+  CRules.union_undef_float_to_uchar_full,
+  CRules.union_uchar_full_to_undef_float,
+  CRules.union_undef_double_to_uchar_full,
+  CRules.union_uchar_full_to_undef_double,
+  CRules.union_undef_long_double_to_uchar_full,
+  CRules.union_uchar_full_to_undef_long_double,
+  CRules.IntArray.undef_full_one,
+  CRules.IntArray.undef_full_nat_to_uchar_full,
+  CRules.IntArray.uchar_full_to_undef_full_nat,
+  CRules.IntArray.undef_full_to_uchar_full,
+  CRules.IntArray.uchar_full_to_undef_full,
   CRules.StoreCharAsElement,
   CRules.StoreUCharAsElement,
   CRules.StoreShortAsElement,
@@ -757,6 +795,7 @@ elab_rules : command
   CRules.StoreFiniteDoubleAsElement,
   CRules.StoreFiniteLongDoubleAsElement,
   CRules.StorePtrAsElement,
+  CRules.BoolArray,
   CRules.CharArray,
   CRules.UCharArray,
   CRules.ShortArray,
@@ -774,6 +813,7 @@ elab_rules : command
   CRules.FiniteDoubleArray,
   CRules.FiniteLongDoubleArray,
   CRules.PtrArray,
+  CRules.BoolArray2,
   CRules.CharArray2,
   CRules.UCharArray2,
   CRules.ShortArray2,
@@ -791,6 +831,7 @@ elab_rules : command
   CRules.FiniteDoubleArray2,
   CRules.FiniteLongDoubleArray2,
   CRules.PtrArray2,
+  CRules.BoolArray3,
   CRules.CharArray3,
   CRules.UCharArray3,
   CRules.ShortArray3,
@@ -808,6 +849,7 @@ elab_rules : command
   CRules.FiniteDoubleArray3,
   CRules.FiniteLongDoubleArray3,
   CRules.PtrArray3,
+  CRules.BoolPtrArray2,
   CRules.CharPtrArray2,
   CRules.UCharPtrArray2,
   CRules.ShortPtrArray2,
@@ -989,9 +1031,10 @@ elab_rules : command
   DBL_MIN,
   LDBL_MAX,
   LDBL_MIN,
-  field_address,
+  (fun [env : SimpleC.SL.CNotation.CEnv] [arch : SacArchContext] p ty f =>
+    @field_address env arch p ty f),
   should_be_equal
-] => 15634758324961238765
+] => 4962881157281563446
 
 /--
 error: aggregate facade left an architecture/endian parameter unresolved
@@ -1023,10 +1066,21 @@ error: aggregate facade left an architecture/endian parameter unresolved
   naive_C_Rules.stringLibSig,
   field_address,
   should_be_equal
-] => 7426618560417580207
+] => 241304940397706924
 
 example : CRules = CRules32 := rfl
 example : naive_C_Rules = naive_C_Rules32 := rfl
+
+example [SimpleC.SL.CNotation.CEnv] [SacArchContext] (p : Int)
+    (ty : SimpleC.SL.CNotation.c_object_type) (field : String) :
+    field_address p ty field = SimpleC.SL.CNotation.field_address p ty field := rfl
+
+example (x v : Int) : CRules.store_bool x v =
+    DerivedPredSig.store_bool CRules.Arch CRules x v := rfl
+
+example (x v : Int) :
+    CRules.derivable1 (CRules.store_bool x v) (CRules.undef_store_bool x) :=
+  CRules.store_bool_undef_store_bool x v
 
 example (p v : Int) :
     CRules.store_ptr p v =
@@ -1047,22 +1101,22 @@ example (v : Int) (n : Nat) :
       SimpleC.SL.StoreAux.StoreLibSig.Z_to_n_bytes
         SimpleC.SL.CArch.BigEndian v n := rfl
 
-example : CRules.IntArray.elementStore =
+example : CRules.IntArray.elementCell =
     SimpleC.SL.ArrayLib.StoreIntAsElement
       SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian
         CRules CRules.derivedPredSig CRules.storeLibSig := rfl
 
-example : CRules.IntArray2.elementStore =
+example : CRules.IntArray2.elementCell =
     SimpleC.SL.ArrayLib.StoreIntAsElement
       SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian
         CRules CRules.derivedPredSig CRules.storeLibSig := rfl
 
-example : CRules.IntArray3.elementStore =
+example : CRules.IntArray3.elementCell =
     SimpleC.SL.ArrayLib.StoreIntAsElement
       SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian
         CRules CRules.derivedPredSig CRules.storeLibSig := rfl
 
-example : CRules.IntPtrArray2.elementStore =
+example : CRules.IntPtrArray2.elementCell =
     SimpleC.SL.ArrayLib.StoreIntAsElement
       SimpleC.SL.CArch.Arch32 SimpleC.SL.CArch.BigEndian
         CRules CRules.derivedPredSig CRules.storeLibSig := rfl

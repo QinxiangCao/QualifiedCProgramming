@@ -48,19 +48,18 @@ def test_make_function_pointer_group(tmp_path):
     extra.write_text(
         f"$(file >{inventory.as_posix()},$(examples-function-pointers_FILES))\n"
         f"$(file >{tutorial.as_posix()},$(examples-qcp-demo-feature-cases_FILES))\n"
-        "depend-examples: ;\n"
     )
     result = subprocess.run(
-        [make_command(), "-f", "Makefile", "-f", str(extra), "-n", "depend-examples"],
+        [make_command(), "-f", "Makefile", "-f", str(extra), "-s", "list-sources"],
         cwd=ROOT / "Rocq", capture_output=True, text=True, timeout=30,
     )
     assert result.returncode == 0, result.stderr
     expected = {
         f"examples/QCP_demos_tutorial/func_ptr_{suffix}.v"
-        for suffix in ("goal", "proof_auto", "proof_manual", "goal_check")
+        for suffix in ("c_program", "c_program_spec", "goal", "proof_auto", "proof_manual", "goal_check")
     } | {
         f"examples/LLM_bench/Algorithms/quicksort_func_ptr/quicksort_{suffix}.v"
-        for suffix in ("lib", "goal", "proof_auto", "proof_manual", "goal_check")
+        for suffix in ("lib", "c_program", "c_program_spec", "goal", "proof_auto", "proof_manual", "goal_check")
     }
     assert set(inventory.read_text().split()) == expected
     assert all((ROOT / "Rocq" / path).is_file() for path in expected)
@@ -89,16 +88,49 @@ def make_command():
     return command
 
 
-def test_make_source_inventory_includes_shards(tmp_path):
-    # An explicit dependency target avoids triggering compilation during inventory.
-    extra = tmp_path / "inventory.mk"
-    inventory = tmp_path / "sources.txt"
-    extra.write_text(f"$(file >{inventory.as_posix()},$(ALL_FILES))\ndepend-examples: ;\n")
-    result = subprocess.run([make_command(), "-f", "Makefile", "-f", str(extra),
-                             "-n", "depend-examples"], cwd=ROOT / "Rocq",
+def test_make_directory_targets(tmp_path):
+    shutil.copyfile(ROOT / "Rocq/Makefile", tmp_path / "Makefile")
+    # Existing directories must still run their build rules. Keep unrelated
+    # sources in the fixture so a target selecting all examples fails the test.
+    groups = {
+        "examples/Applications_human": "examples-applications",
+        "examples/QCP_demos_human": "examples-qcp-democases",
+        "examples/QCP_demos_LLM": "examples-llm-friendly-cases",
+        "examples/QCP_demos_tutorial": "examples-qcp-demo-tutorial",
+        "examples/LLM_bench": "examples-llm-bench",
+        "examples/stdlib": None,
+        "examples/test_code_verify": None,
+        "cdcllib": None,
+        "Verification": None,
+    }
+    for directory in groups:
+        (tmp_path / directory).mkdir(parents=True)
+        (tmp_path / directory / "Probe.v").touch()
+    (tmp_path / ".depend").write_text("SAVED_DEPEND_INPUTS := $(DEPEND_INPUTS)\n")
+
+    def dry_run(target):
+        result = subprocess.run(
+            [make_command(), "-n", "FLOCQ_FILES=", target],
+            cwd=tmp_path, capture_output=True, text=True, timeout=30,
+        )
+        assert result.returncode == 0, result.stderr
+        return result.stdout
+
+    for directory, legacy in groups.items():
+        expected = {f"./{directory}/Probe.v"}
+        assert set(re.findall(r"\./\S+/Probe\.v", dry_run(directory))) == expected
+        assert directory in dry_run(f"clean-{directory}")
+        if legacy:
+            if legacy == "examples-applications":
+                expected.add("./cdcllib/Probe.v")
+            assert set(re.findall(r"\./\S+/Probe\.v", dry_run(legacy))) == expected
+
+
+def test_make_source_inventory_includes_shards():
+    result = subprocess.run([make_command(), "-s", "list-sources"], cwd=ROOT / "Rocq",
                             capture_output=True, text=True, timeout=30)
     assert result.returncode == 0, result.stderr
-    sources = set(inventory.read_text().split())
+    sources = set(result.stdout.splitlines())
     assert all((ROOT / "Rocq" / source).is_file() for source in sources)
     codeforces = {p.relative_to(ROOT / "Rocq").as_posix()
                   for p in (ROOT / "Rocq/examples/LLM_bench/Codeforces").rglob("*.v")}
@@ -108,11 +140,12 @@ def test_make_source_inventory_includes_shards(tmp_path):
     assert application_parts and application_parts <= sources
     qcp_strategy_checks = {p.relative_to(ROOT / "Rocq").as_posix()
                            for p in (ROOT / "Rocq/examples/QCP_demos_LLM").glob("*_strategy_goal_check.v")}
-    # These two strategy families are explicitly excluded by the Dune theory.
-    excluded = {f"examples/QCP_demos_LLM/{stem}_strategy_{suffix}.v"
-                for stem in ("dll_data", "sll_data")
-                for suffix in ("goal", "proof", "goal_check")}
-    assert qcp_strategy_checks and qcp_strategy_checks - excluded <= sources
+    assert qcp_strategy_checks and qcp_strategy_checks <= sources
+    assert {
+        "examples/stdlib/glibc/strlen_word_goal_check.v",
+        "examples/stdlib/musl/strstr_rel_goal_check.v",
+        "examples/stdlib/musl/strstr_rel_cleanup_strategy_goal_check.v",
+    } <= sources
     assert {
         "examples/LLM_bench/Algorithms/decimal_digits/decimal_digits_lib.v",
         "examples/LLM_bench/Algorithms/kosaraju/TwoSAT.v",
@@ -229,4 +262,13 @@ def test_lean_generation_manifest_covers_tracked_goals():
     assert len(generated) == len(set(generated)), "Duplicate generation destinations"
     # The inventory also contains new inputs whose generation may fail or whose
     # outputs have not yet been committed. Existing tracked goals stay covered.
-    assert goals <= set(generated)
+    # Like direct EE modules, historical snapshots still build with Lake.
+    # Check the exact difference so a restored source or a new unlisted
+    # output cannot silently drift out of the generation inventory.
+    snapshots = {f"Lean/examples/{line}" for line in
+                 (ROOT / "scripts/lean-verification-snapshots.txt").read_text().splitlines()
+                 if line and not line.startswith("#")}
+    assert goals - set(generated) == snapshots
+    for goal in snapshots:
+        assert (ROOT / goal).is_file()
+        assert (ROOT / goal.replace("_goal.lean", "_goal_check.lean")).is_file()

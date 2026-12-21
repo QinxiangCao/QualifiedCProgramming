@@ -1,103 +1,18 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_list_c_program.
+From SimpleC.Verification Require Import safeexec_strategy_goal.
+From SimpleC.Verification Require Import safeexec_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
+From SimpleC.EE.LLM_bench.Algorithms.DFS Require Import DFS_adjacency_list_c_program_spec.
+Import DFS_adjacency_list_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 From SimpleC.Verification Require Import SafeExecPrelude.
 Require Import SimpleC.EE.QCP_demos_LLM.sll_lib.
 Require Import Algorithms.DFS.DFS.
 Require Import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_list_lib.
 Import ZSimpleGraph.
-Local Open Scope sac.
-From SimpleC.Verification Require Import safeexec_strategy_goal.
-From SimpleC.Verification Require Import safeexec_strategy_proof.
-From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_goal.
-From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
-
-Module Specs.
-Module dfs_adjacency_list.
-Definition low_level_spec : naive_C_Rules.Spec ([ *  * struct "list"; i32;  * i32; i32], void)%ctype :=
-  fun F =>
-ALL (g: G),
-ALL (row_ptrs: (@list Z)),
-ALL (node_addrs: (@list (@list Z))),
-ALL (rows: (@list (@list Z))),
-ALL (visited_set: (Z -> Prop)),
-ALL (X: (unit -> ((Z -> Prop) -> Prop))),
-HoareFun ([ *  * struct "list"; i32;  * i32; i32], void)%ctype
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
-  (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
-  &&  “ (0 < vertex_count_2) ”
-  &&  “ (vertex_count_2 < INT_MAX) ”
-  &&  “ (ZSimpleGraph.vertex_valid g vertex ) ”
-  &&  “ ((@safeExec (Z -> Prop) unit) ((@eq (Z -> Prop)) (visited_set)) (DFSAdjacencyList.dfs_program (g) (vertex)) X ) ”
-  &&  (DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows )
-  **  (DFSAdjacencyList.visited visited_2 g visited_set )))
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
-  (EX (low_visited_set: (Z -> Prop)) ,
-  “ (DFSAdjacencyList.visited_extension visited_set low_visited_set ) ”
-  &&  “ (low_visited_set vertex ) ”
-  &&  “ ((@safeExec (Z -> Prop) unit) ((@eq (Z -> Prop)) (low_visited_set)) ((@Monad.ret ( StateRelMonad.M  (Z -> Prop)) _ unit) (tt)) X ) ”
-  &&  (DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows )
-  **  (DFSAdjacencyList.visited visited_2 g low_visited_set )))
-  F.
-Definition bind_spec : naive_C_Rules.Spec ([ *  * struct "list"; i32;  * i32; i32], void)%ctype :=
-  fun F =>
-ALL B : Type,
-ALL (g: G),
-ALL (row_ptrs: (@list Z)),
-ALL (node_addrs: (@list (@list Z))),
-ALL (rows: (@list (@list Z))),
-ALL (visited_set: (Z -> Prop)),
-ALL (c: (unit -> (@ StateRelMonad.M  (Z -> Prop) B))),
-ALL (X: (B -> ((Z -> Prop) -> Prop))),
-HoareFun ([ *  * struct "list"; i32;  * i32; i32], void)%ctype
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
-  (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
-  &&  “ (0 < vertex_count_2) ”
-  &&  “ (vertex_count_2 < INT_MAX) ”
-  &&  “ (ZSimpleGraph.vertex_valid g vertex ) ”
-  &&  “ ((@safeExec (Z -> Prop) B) ((@eq (Z -> Prop)) (visited_set)) ((@Monad.bind ( StateRelMonad.M  (Z -> Prop)) _ unit B) ((DFSAdjacencyList.dfs_program (g) (vertex))) (c)) X ) ”
-  &&  (DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows )
-  **  (DFSAdjacencyList.visited visited_2 g visited_set )))
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
-  (EX (bind_visited_set: (Z -> Prop)) ,
-  “ (DFSAdjacencyList.visited_extension visited_set bind_visited_set ) ”
-  &&  “ (bind_visited_set vertex ) ”
-  &&  “ ((@safeExec (Z -> Prop) B) ((@eq (Z -> Prop)) (bind_visited_set)) ((@applyf unit (@ StateRelMonad.M  (Z -> Prop) B)) (c) (tt)) X ) ”
-  &&  (DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows )
-  **  (DFSAdjacencyList.visited visited_2 g bind_visited_set )))
-  F.
-Definition high_level_spec : naive_C_Rules.Spec ([ *  * struct "list"; i32;  * i32; i32], void)%ctype :=
-  fun F =>
-ALL (g: G),
-ALL (initial_visited_set: (Z -> Prop)),
-HoareFun ([ *  * struct "list"; i32;  * i32; i32], void)%ctype
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
-  (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
-  &&  “ (0 < vertex_count_2) ”
-  &&  “ (vertex_count_2 < INT_MAX) ”
-  &&  “ (ZSimpleGraph.vertex_valid g vertex ) ”
-  &&  “ (DFSAdjacencyList.empty_visited initial_visited_set ) ”
-  &&  (DFSAdjacencyList.graph adjacency g )
-  **  (DFSAdjacencyList.visited visited_2 g initial_visited_set )))
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
-  (EX (high_visited_set: (Z -> Prop)) ,
-  “ forall (v : Z), ((high_visited_set v ) -> (DFSAdjacencyList.is_reachable g vertex v )) ”
-  &&  “ forall (v : Z), ((DFSAdjacencyList.is_reachable g vertex v ) -> (high_visited_set v )) ”
-  &&  (DFSAdjacencyList.graph adjacency g )
-  **  (DFSAdjacencyList.visited visited_2 g high_visited_set )))
-  F.
-End dfs_adjacency_list.
-End Specs.
-
-Module FnPtrSpec.
-Module dfs_adjacency_list.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "dfs_adjacency_list" ) ) Specs.dfs_adjacency_list.low_level_spec.
-Definition bind_spec : Assertion :=
-  func_ptr_spec ( &( "dfs_adjacency_list" ) ) Specs.dfs_adjacency_list.bind_spec.
-Definition high_level_spec : Assertion :=
-  func_ptr_spec ( &( "dfs_adjacency_list" ) ) Specs.dfs_adjacency_list.high_level_spec.
-End dfs_adjacency_list.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function dfs_adjacency_list -----*)
 
@@ -142,8 +57,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   **  (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head edge_value done_addrs done )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
   **  (((visited_2 + (neighbor * sizeof(INT)))) # Int  |-> ((@Znth Z) (neighbor) (read_values) (0)))
   **  (IntArray.missing_i visited_2 neighbor 0 vertex_count_2 read_values )
@@ -326,8 +241,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   &&  (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head_2)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head_2 edge_value done_addrs_2 done_2 )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> datum)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> datum)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
   **  (IntArray.full visited_2 vertex_count_2 cursor_values )
 ) \/
@@ -360,8 +275,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   &&  “ (ZSimpleGraph.visited_values g loop_values cursor_set ) ”
   &&  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg ((@Znth Z) (vertex) (row_ptrs) (0)) edge_value done_addrs_2 done_2 )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> datum)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> datum)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
 ).
 
@@ -371,8 +286,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head edge_value done_addrs done )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> datum)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> datum)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
   **  (IntArray.full visited_2 vertex_count_2 cursor_values )
 |--
@@ -401,8 +316,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   &&  (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head_2)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head_2 edge_value done_addrs_2 done_2 )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> datum)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next_2)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> datum)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next_2)
   **  (DFSAdjacencyList.addressed_sll next_2 rest_addrs_2 rest_2 )
   **  (((visited_2 + (datum * sizeof(INT)))) # Int  |-> ((@Znth Z) (datum) (read_values) (0)))
   **  (IntArray.missing_i visited_2 datum 0 vertex_count_2 read_values )
@@ -448,8 +363,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head edge_value done_addrs done )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
   **  (((visited_2 + (neighbor * sizeof(INT)))) # Int  |-> ((@Znth Z) (neighbor) (read_values) (0)))
   **  (IntArray.missing_i visited_2 neighbor 0 vertex_count_2 read_values )
@@ -483,8 +398,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head edge_value done_addrs done )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
   **  (((visited_2 + (neighbor * sizeof(INT)))) # Int  |-> ((@Znth Z) (neighbor) (read_values) (0)))
   **  (IntArray.missing_i visited_2 neighbor 0 vertex_count_2 read_values )
@@ -542,8 +457,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   &&  (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head_2)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head_2 edge_value done_addrs_2 done_2 )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs_2 rest_2 )
   **  (IntArray.full visited_2 vertex_count_2 after_values )
 ) \/
@@ -574,8 +489,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   &&  (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> ((@Znth Z) (vertex) (row_ptrs) (0)))
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg ((@Znth Z) (vertex) (row_ptrs) (0)) edge_value done_addrs_2 done_2 )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs_2 rest_2 )
   **  (IntArray.full visited_2 vertex_count_2 after_values )
 ).
@@ -586,8 +501,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head edge_value done_addrs done )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
   **  (IntArray.full visited_2 vertex_count_2 after_values )
 |--
@@ -616,8 +531,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   &&  (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head_2)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head_2 edge_value done_addrs_2 done_2 )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next_2)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next_2)
   **  (DFSAdjacencyList.addressed_sll next_2 rest_addrs_2 rest_2 )
   **  (IntArray.full visited_2 vertex_count_2 next_values )
 ) \/
@@ -659,8 +574,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head edge_value done_addrs done )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
   **  (((visited_2 + (neighbor * sizeof(INT)))) # Int  |-> ((@Znth Z) (neighbor) (read_values) (0)))
   **  (IntArray.missing_i visited_2 neighbor 0 vertex_count_2 read_values )
@@ -690,8 +605,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   &&  (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head_2)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head_2 edge_value done_addrs_2 done_2 )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next_2)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next_2)
   **  (DFSAdjacencyList.addressed_sll next_2 rest_addrs_2 rest_2 )
   **  (IntArray.full visited_2 vertex_count_2 next_values )
 ) \/
@@ -736,8 +651,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   (((adjacency + (vertex * sizeof(PTR)))) # Ptr  |-> row_head)
   **  (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head edge_value done_addrs done )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
   **  (IntArray.full visited_2 vertex_count_2 next_values )
 |--
@@ -769,8 +684,8 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
 forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@list (@list Z))) (visited_set: (Z -> Prop)) (X: (unit -> ((Z -> Prop) -> Prop))) (adjacency: Z) (vertex_count_2: Z) (vertex: Z) (next_set: (Z -> Prop)) (next_values: (@list Z)) (edge_value: Z) (row_head: Z) (next: Z) (row: (@list Z)) (row_node_addrs: (@list Z)) (done_addrs: (@list Z)) (rest_addrs: (@list Z)) (done: (@list Z)) (rest: (@list Z)) (neighbor: Z)  (PreH1 : (neighbor <= INT_MAX)) (PreH2 : (neighbor >= INT_MIN)) (PreH3 : (vertex_count_2 = (ZSimpleGraph.vertex_count (g)))) (PreH4 : (0 < vertex_count_2)) (PreH5 : (vertex_count_2 < INT_MAX)) (PreH6 : (ZSimpleGraph.vertex_valid g vertex )) (PreH7 : (ZSimpleGraph.vertex_valid g neighbor )) (PreH8 : (0 <= vertex)) (PreH9 : (vertex < vertex_count_2)) (PreH10 : (0 <= neighbor)) (PreH11 : (neighbor < vertex_count_2)) (PreH12 : (edge_value <> 0)) (PreH13 : (row_head = ((@Znth Z) (vertex) (row_ptrs) (0)))) (PreH14 : (row_node_addrs = ((@Znth (@list Z)) (vertex) (node_addrs) ((@nil Z))))) (PreH15 : (row = ((@Znth (@list Z)) (vertex) (rows) ((@nil Z))))) (PreH16 : (row_node_addrs = ((@app Z) (done_addrs) (((@cons Z) (edge_value) (rest_addrs)))))) (PreH17 : (row = ((@app Z) (done) (((@cons Z) (neighbor) (rest)))))) (PreH18 : (((@Zlength Z) (done_addrs)) = ((@Zlength Z) (done)))) (PreH19 : (DFSAdjacencyList.visited_extension visited_set next_set )) (PreH20 : (next_set vertex )) (PreH21 : (DFSAdjacencyList.all_visited ((@app Z) (done) (((@cons Z) (neighbor) ((@nil Z))))) next_set )) (PreH22 : ((@safeExec (Z -> Prop) unit) ((@eq (Z -> Prop)) (next_set)) (DFSAdjacencyList.dfs_loop (g) (vertex)) X )) (PreH23 : (ZSimpleGraph.visited_values g next_values next_set )),
   (DFSAdjacencyList.graph_except adjacency g row_ptrs node_addrs rows vertex )
   **  (DFSAdjacencyList.addressed_sllseg row_head edge_value done_addrs done )
-  **  ((&((edge_value)  # "list" ->ₛ "data")) # Int  |-> neighbor)
-  **  ((&((edge_value)  # "list" ->ₛ "next")) # Ptr  |-> next)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "data")) # Int  |-> neighbor)
+  **  ((&(((RE_const (edge_value) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> next)
   **  (DFSAdjacencyList.addressed_sll next rest_addrs rest )
 |--
   EX (loop_set: (Z -> Prop))  (done_addrs_2: (@list Z))  (todo_addrs: (@list Z))  (done_2: (@list Z))  (todo: (@list Z)) ,
@@ -878,84 +793,6 @@ forall (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@lis
   &&  (DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows )
   **  (DFSAdjacencyList.visited visited_2 g call_set )
 .
-
-(* Shallow FunAssertion specs for dfs_adjacency_list. *)
-Definition dfs_adjacency_list_sig : FuncSig := ([ *  * struct "list"; i32;  * i32; i32], void)%ctype.
-
-Definition dfs_adjacency_list_low_level_spec : naive_C_Rules.Spec dfs_adjacency_list_sig :=
-  fun F =>
-ALL (g: G),
-ALL (row_ptrs: (@list Z)),
-ALL (node_addrs: (@list (@list Z))),
-ALL (rows: (@list (@list Z))),
-ALL (visited_set: (Z -> Prop)),
-ALL (X: (unit -> ((Z -> Prop) -> Prop))),
-HoareFun ([ *  * struct "list"; i32;  * i32; i32], void)%ctype
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
-  (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
-  &&  “ (0 < vertex_count_2) ”
-  &&  “ (vertex_count_2 < INT_MAX) ”
-  &&  “ (ZSimpleGraph.vertex_valid g vertex ) ”
-  &&  “ ((@safeExec (Z -> Prop) unit) ((@eq (Z -> Prop)) (visited_set)) (DFSAdjacencyList.dfs_program (g) (vertex)) X ) ”
-  &&  (DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows )
-  **  (DFSAdjacencyList.visited visited_2 g visited_set )))
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
-  (EX (low_visited_set: (Z -> Prop)) ,
-  “ (DFSAdjacencyList.visited_extension visited_set low_visited_set ) ”
-  &&  “ (low_visited_set vertex ) ”
-  &&  “ ((@safeExec (Z -> Prop) unit) ((@eq (Z -> Prop)) (low_visited_set)) ((@Monad.ret ( StateRelMonad.M  (Z -> Prop)) _ unit) (tt)) X ) ”
-  &&  (DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows )
-  **  (DFSAdjacencyList.visited visited_2 g low_visited_set )))
-  F.
-
-Definition dfs_adjacency_list_bind_spec : naive_C_Rules.Spec dfs_adjacency_list_sig :=
-  fun F =>
-ALL B : Type,
-ALL (g: G),
-ALL (row_ptrs: (@list Z)),
-ALL (node_addrs: (@list (@list Z))),
-ALL (rows: (@list (@list Z))),
-ALL (visited_set: (Z -> Prop)),
-ALL (c: (unit -> (@ StateRelMonad.M  (Z -> Prop) B))),
-ALL (X: (B -> ((Z -> Prop) -> Prop))),
-HoareFun ([ *  * struct "list"; i32;  * i32; i32], void)%ctype
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
-  (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
-  &&  “ (0 < vertex_count_2) ”
-  &&  “ (vertex_count_2 < INT_MAX) ”
-  &&  “ (ZSimpleGraph.vertex_valid g vertex ) ”
-  &&  “ ((@safeExec (Z -> Prop) B) ((@eq (Z -> Prop)) (visited_set)) ((@Monad.bind ( StateRelMonad.M  (Z -> Prop)) _ unit B) ((DFSAdjacencyList.dfs_program (g) (vertex))) (c)) X ) ”
-  &&  (DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows )
-  **  (DFSAdjacencyList.visited visited_2 g visited_set )))
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
-  (EX (bind_visited_set: (Z -> Prop)) ,
-  “ (DFSAdjacencyList.visited_extension visited_set bind_visited_set ) ”
-  &&  “ (bind_visited_set vertex ) ”
-  &&  “ ((@safeExec (Z -> Prop) B) ((@eq (Z -> Prop)) (bind_visited_set)) ((@applyf unit (@ StateRelMonad.M  (Z -> Prop) B)) (c) (tt)) X ) ”
-  &&  (DFSAdjacencyList.store_graph adjacency g row_ptrs node_addrs rows )
-  **  (DFSAdjacencyList.visited visited_2 g bind_visited_set )))
-  F.
-
-Definition dfs_adjacency_list_high_level_spec : naive_C_Rules.Spec dfs_adjacency_list_sig :=
-  fun F =>
-ALL (g: G),
-ALL (initial_visited_set: (Z -> Prop)),
-HoareFun ([ *  * struct "list"; i32;  * i32; i32], void)%ctype
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) =>
-  (“ (vertex_count_2 = (ZSimpleGraph.vertex_count (g))) ”
-  &&  “ (0 < vertex_count_2) ”
-  &&  “ (vertex_count_2 < INT_MAX) ”
-  &&  “ (ZSimpleGraph.vertex_valid g vertex ) ”
-  &&  “ (DFSAdjacencyList.empty_visited initial_visited_set ) ”
-  &&  (DFSAdjacencyList.graph adjacency g )
-  **  (DFSAdjacencyList.visited visited_2 g initial_visited_set )))
-  (fun '((_ as adjacency), ((_ as vertex_count_2), ((_ as visited_2), (_ as vertex)))) (_ : unit) =>
-  (EX (high_visited_set: (Z -> Prop)) ,
-  “ forall (v : Z), ((high_visited_set v ) -> (DFSAdjacencyList.is_reachable g vertex v )) ”
-  &&  “ forall (v : Z), ((DFSAdjacencyList.is_reachable g vertex v ) -> (high_visited_set v )) ”
-  &&  (DFSAdjacencyList.graph adjacency g )
-  **  (DFSAdjacencyList.visited visited_2 g high_visited_set )))
-  F.
 
 Definition dfs_adjacency_list_low_level_spec_entail_bind_spec :=
 forall (B: Type) (g: G) (row_ptrs: (@list Z)) (node_addrs: (@list (@list Z))) (rows: (@list (@list Z))) (visited_set: (Z -> Prop)) (c: (unit -> (@ StateRelMonad.M  (Z -> Prop) B))) (X: (B -> ((Z -> Prop) -> Prop))) (adjacency: Z) (vertex_count_2: Z) (visited_2: Z) (vertex: Z) ,

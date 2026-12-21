@@ -1,4 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.klibc_qsort Require Import sort_uchars_c_program_spec.
 From SimpleC.EE.Applications_human.klibc_qsort Require Import
   qsort_lib sort_uchars_lib sort_uchars_goal.
 Import naive_C_Rules.
@@ -49,11 +50,4 @@ Proof.
   rewrite uchar_array_rows. Exists sorted_rows. entailer_with ltac:(lia || int_auto).
 Qed.
 
-From SimpleC.EE.Applications_human.klibc_qsort Require qsort_proof_manual.
 
-Lemma proof_of_qsort_default_entail_pure_bytes : qsort_default_entail_pure_bytes.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  etransitivity; [|apply qsort_proof_manual.proof_of_qsort_default_entail_pure_bytes].
-  entailer_with ltac:(lia || int_auto).
-Qed.

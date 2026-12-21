@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.stdlib.string_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion

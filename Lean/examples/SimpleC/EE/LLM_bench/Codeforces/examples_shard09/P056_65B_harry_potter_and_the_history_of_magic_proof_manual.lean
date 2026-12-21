@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_next_year_safety_wit_22 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : (v = (DigitLower (pos)))) (PreH15 : (digits = (YearDigits (y)))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -66,6 +69,7 @@ theorem proof_of_next_year_safety_wit_22 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_23 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : (v = (DigitLower (pos)))) (PreH15 : (digits = (YearDigits (y)))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -114,6 +118,7 @@ theorem proof_of_next_year_safety_wit_23 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_24 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : (v = (DigitLower (pos)))) (PreH15 : (digits = (YearDigits (y)))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -162,6 +167,7 @@ theorem proof_of_next_year_safety_wit_24 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_25 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : (v = (DigitLower (pos)))) (PreH15 : (digits = (YearDigits (y)))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -210,6 +216,7 @@ theorem proof_of_next_year_safety_wit_25 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_26 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : (v = (DigitLower (pos)))) (PreH15 : (digits = (YearDigits (y)))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -258,6 +265,7 @@ theorem proof_of_next_year_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_27 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : (v = (DigitLower (pos)))) (PreH15 : (digits = (YearDigits (y)))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -306,6 +314,7 @@ theorem proof_of_next_year_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_35 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : ((DigitLower (pos)) < v)) (PreH15 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -354,6 +363,7 @@ theorem proof_of_next_year_safety_wit_35 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_36 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : ((DigitLower (pos)) < v)) (PreH15 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -402,6 +412,7 @@ theorem proof_of_next_year_safety_wit_36 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_37 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : ((DigitLower (pos)) < v)) (PreH15 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -450,6 +461,7 @@ theorem proof_of_next_year_safety_wit_37 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_38 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : ((DigitLower (pos)) < v)) (PreH15 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -498,6 +510,7 @@ theorem proof_of_next_year_safety_wit_38 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_39 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : ((DigitLower (pos)) < v)) (PreH15 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -546,6 +559,7 @@ theorem proof_of_next_year_safety_wit_39 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_safety_wit_40 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v <= 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : ((DigitLower (pos)) < v)) (PreH15 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -594,6 +608,7 @@ theorem proof_of_next_year_safety_wit_40 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact h
 
 private noncomputable def canonical_next_year_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) ,
 forall (PreH1 : (1000 <= y)) (PreH2 : (y <= 9999)) (PreH3 : (1000 <= prev)) (PreH4 : (prev <= 2011)) ,
@@ -649,6 +664,7 @@ theorem proof_of_next_year_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,scan_init y prev,quotient_digits y (by omega),hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_2_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (y : Int) (prev : Int) (pos : Int) (best : Int) ,
 forall (PreH1 : (pos = (0 : Int))) (PreH2 : (pos < 4)) (PreH3 : (1000 <= y)) (PreH4 : (y <= 9999)) (PreH5 : (1000 <= prev)) (PreH6 : (prev <= 2011)) (PreH7 : ((0 : Int) <= pos)) (PreH8 : (pos <= 4)) (PreH9 : ((-1) <= best)) (PreH10 : (best <= 2011)) (PreH11 : (BestScanned y prev pos (DigitLower (pos)) best)) (PreH12 : ((0 : Int) <= (Znth (0 : Int) (YearDigits (y)) (0 : Int)))) (PreH13 : ((Znth (0 : Int) (YearDigits (y)) (0 : Int)) <= 9)) (PreH14 : ((0 : Int) <= (Znth 1 (YearDigits (y)) (0 : Int)))) (PreH15 : ((Znth 1 (YearDigits (y)) (0 : Int)) <= 9)) (PreH16 : ((0 : Int) <= (Znth 2 (YearDigits (y)) (0 : Int)))) (PreH17 : ((Znth 2 (YearDigits (y)) (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 3 (YearDigits (y)) (0 : Int)))) (PreH19 : ((Znth 3 (YearDigits (y)) (0 : Int)) <= 9)) ,
   (naive_C_Rules.IntArray.full ( &( "d" ) ) 4 (YearDigits (y)))
@@ -712,6 +728,7 @@ theorem proof_of_next_year_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact Or.inl ⟨YearDigits y,H3,H4,H5,H6,H7,H2,rfl,(show DigitLower pos≤1 by omega),(show (1:Nat)≤10 by omega),H9,H10,H11,he.symm,rfl,H12,H13,H14,H15,H16,H17,H18,H19,hh⟩
 
 private noncomputable def canonical_next_year_entail_wit_2_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (y : Int) (prev : Int) (pos : Int) (best : Int) ,
 forall (PreH1 : (pos ≠ (0 : Int))) (PreH2 : (pos < 4)) (PreH3 : (1000 <= y)) (PreH4 : (y <= 9999)) (PreH5 : (1000 <= prev)) (PreH6 : (prev <= 2011)) (PreH7 : ((0 : Int) <= pos)) (PreH8 : (pos <= 4)) (PreH9 : ((-1) <= best)) (PreH10 : (best <= 2011)) (PreH11 : (BestScanned y prev pos (DigitLower (pos)) best)) (PreH12 : ((0 : Int) <= (Znth (0 : Int) (YearDigits (y)) (0 : Int)))) (PreH13 : ((Znth (0 : Int) (YearDigits (y)) (0 : Int)) <= 9)) (PreH14 : ((0 : Int) <= (Znth 1 (YearDigits (y)) (0 : Int)))) (PreH15 : ((Znth 1 (YearDigits (y)) (0 : Int)) <= 9)) (PreH16 : ((0 : Int) <= (Znth 2 (YearDigits (y)) (0 : Int)))) (PreH17 : ((Znth 2 (YearDigits (y)) (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 3 (YearDigits (y)) (0 : Int)))) (PreH19 : ((Znth 3 (YearDigits (y)) (0 : Int)) <= 9)) ,
   (naive_C_Rules.IntArray.full ( &( "d" ) ) 4 (YearDigits (y)))
@@ -775,6 +792,7 @@ theorem proof_of_next_year_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact Or.inl ⟨YearDigits y,H3,H4,H5,H6,H7,H2,rfl,(show DigitLower pos≤0 by omega),(show (0:Int)≤10 by omega),H9,H10,H11,he.symm,rfl,H12,H13,H14,H15,H16,H17,H18,H19,hh⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : (v = (DigitLower (pos)))) (PreH20 : (digits = (YearDigits (y)))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -846,6 +864,7 @@ theorem proof_of_next_year_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : ((DigitLower (pos)) < v)) (PreH20 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -917,6 +936,7 @@ theorem proof_of_next_year_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (best < (0 : Int))) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH5 : (v <= 9)) (PreH6 : (1000 <= y)) (PreH7 : (y <= 9999)) (PreH8 : (1000 <= prev)) (PreH9 : (prev <= 2011)) (PreH10 : ((0 : Int) <= pos)) (PreH11 : (pos < 4)) (PreH12 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH13 : ((DigitLower (pos)) <= v)) (PreH14 : (v <= 10)) (PreH15 : ((-1) <= best)) (PreH16 : (best <= 2011)) (PreH17 : (BestScanned y prev pos v best)) (PreH18 : ((DigitLower (pos)) < v)) (PreH19 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH20 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH21 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH23 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH25 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH26 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH27 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -988,6 +1008,7 @@ theorem proof_of_next_year_entail_wit_3_3 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (best < (0 : Int))) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH5 : (v <= 9)) (PreH6 : (1000 <= y)) (PreH7 : (y <= 9999)) (PreH8 : (1000 <= prev)) (PreH9 : (prev <= 2011)) (PreH10 : ((0 : Int) <= pos)) (PreH11 : (pos < 4)) (PreH12 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH13 : ((DigitLower (pos)) <= v)) (PreH14 : (v <= 10)) (PreH15 : ((-1) <= best)) (PreH16 : (best <= 2011)) (PreH17 : (BestScanned y prev pos v best)) (PreH18 : (v = (DigitLower (pos)))) (PreH19 : (digits = (YearDigits (y)))) (PreH20 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH21 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH23 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH25 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH26 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH27 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1059,6 +1080,7 @@ theorem proof_of_next_year_entail_wit_3_4 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < prev)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH4 : (v <= 9)) (PreH5 : (1000 <= y)) (PreH6 : (y <= 9999)) (PreH7 : (1000 <= prev)) (PreH8 : (prev <= 2011)) (PreH9 : ((0 : Int) <= pos)) (PreH10 : (pos < 4)) (PreH11 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH12 : ((DigitLower (pos)) <= v)) (PreH13 : (v <= 10)) (PreH14 : ((-1) <= best)) (PreH15 : (best <= 2011)) (PreH16 : (BestScanned y prev pos v best)) (PreH17 : ((DigitLower (pos)) < v)) (PreH18 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH19 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH20 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH22 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH24 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH26 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1130,6 +1152,7 @@ theorem proof_of_next_year_entail_wit_3_5 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < prev)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH4 : (v <= 9)) (PreH5 : (1000 <= y)) (PreH6 : (y <= 9999)) (PreH7 : (1000 <= prev)) (PreH8 : (prev <= 2011)) (PreH9 : ((0 : Int) <= pos)) (PreH10 : (pos < 4)) (PreH11 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH12 : ((DigitLower (pos)) <= v)) (PreH13 : (v <= 10)) (PreH14 : ((-1) <= best)) (PreH15 : (best <= 2011)) (PreH16 : (BestScanned y prev pos v best)) (PreH17 : (v = (DigitLower (pos)))) (PreH18 : (digits = (YearDigits (y)))) (PreH19 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH20 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH22 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH24 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH26 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1201,6 +1224,7 @@ theorem proof_of_next_year_entail_wit_3_6 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < 1000)) (PreH2 : (v <= 9)) (PreH3 : (1000 <= y)) (PreH4 : (y <= 9999)) (PreH5 : (1000 <= prev)) (PreH6 : (prev <= 2011)) (PreH7 : ((0 : Int) <= pos)) (PreH8 : (pos < 4)) (PreH9 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH10 : ((DigitLower (pos)) <= v)) (PreH11 : (v <= 10)) (PreH12 : ((-1) <= best)) (PreH13 : (best <= 2011)) (PreH14 : (BestScanned y prev pos v best)) (PreH15 : ((DigitLower (pos)) < v)) (PreH16 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH17 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH18 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH19 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH20 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH22 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH24 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1272,6 +1296,7 @@ theorem proof_of_next_year_entail_wit_3_7 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) < 1000)) (PreH2 : (v <= 9)) (PreH3 : (1000 <= y)) (PreH4 : (y <= 9999)) (PreH5 : (1000 <= prev)) (PreH6 : (prev <= 2011)) (PreH7 : ((0 : Int) <= pos)) (PreH8 : (pos < 4)) (PreH9 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH10 : ((DigitLower (pos)) <= v)) (PreH11 : (v <= 10)) (PreH12 : ((-1) <= best)) (PreH13 : (best <= 2011)) (PreH14 : (BestScanned y prev pos v best)) (PreH15 : (v = (DigitLower (pos)))) (PreH16 : (digits = (YearDigits (y)))) (PreH17 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH18 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH19 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH20 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH21 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH22 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH24 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1343,6 +1368,7 @@ theorem proof_of_next_year_entail_wit_3_8 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) > 2011)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH3 : (v <= 9)) (PreH4 : (1000 <= y)) (PreH5 : (y <= 9999)) (PreH6 : (1000 <= prev)) (PreH7 : (prev <= 2011)) (PreH8 : ((0 : Int) <= pos)) (PreH9 : (pos < 4)) (PreH10 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH11 : ((DigitLower (pos)) <= v)) (PreH12 : (v <= 10)) (PreH13 : ((-1) <= best)) (PreH14 : (best <= 2011)) (PreH15 : (BestScanned y prev pos v best)) (PreH16 : (v = (DigitLower (pos)))) (PreH17 : (digits = (YearDigits (y)))) (PreH18 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH19 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH21 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH23 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH25 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1414,6 +1440,7 @@ theorem proof_of_next_year_entail_wit_3_9 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) > 2011)) (PreH2 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH3 : (v <= 9)) (PreH4 : (1000 <= y)) (PreH5 : (y <= 9999)) (PreH6 : (1000 <= prev)) (PreH7 : (prev <= 2011)) (PreH8 : ((0 : Int) <= pos)) (PreH9 : (pos < 4)) (PreH10 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH11 : ((DigitLower (pos)) <= v)) (PreH12 : (v <= 10)) (PreH13 : ((-1) <= best)) (PreH14 : (best <= 2011)) (PreH15 : (BestScanned y prev pos v best)) (PreH16 : ((DigitLower (pos)) < v)) (PreH17 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH18 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH19 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH21 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH23 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH24 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH25 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1485,6 +1512,7 @@ theorem proof_of_next_year_entail_wit_3_10 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : (v = (DigitLower (pos)))) (PreH20 : (digits = (YearDigits (y)))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1556,6 +1584,7 @@ theorem proof_of_next_year_entail_wit_3_11 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_3_12 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= best)) (PreH2 : (best >= (0 : Int))) (PreH3 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= prev)) (PreH4 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) <= 2011)) (PreH5 : ((((((Znth (0 : Int) ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 1000) + ((Znth 1 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 100)) + ((Znth 2 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int)) * 10)) + (Znth 3 ((@replace_Znth Int) (pos) (v) (digits)) (0 : Int))) >= 1000)) (PreH6 : (v <= 9)) (PreH7 : (1000 <= y)) (PreH8 : (y <= 9999)) (PreH9 : (1000 <= prev)) (PreH10 : (prev <= 2011)) (PreH11 : ((0 : Int) <= pos)) (PreH12 : (pos < 4)) (PreH13 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH14 : ((DigitLower (pos)) <= v)) (PreH15 : (v <= 10)) (PreH16 : ((-1) <= best)) (PreH17 : (best <= 2011)) (PreH18 : (BestScanned y prev pos v best)) (PreH19 : ((DigitLower (pos)) < v)) (PreH20 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH21 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH22 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH23 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH24 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH25 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH26 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH27 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH28 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1627,6 +1656,7 @@ theorem proof_of_next_year_entail_wit_3_12 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨hb3.2,hb3.1,hb2.2,hb2.1,hb1.2,hb1.1,hb0.2,hb0.1,hscan,True.intro,hh.2⟩
 
 private noncomputable def canonical_next_year_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v > 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : (v = (DigitLower (pos)))) (PreH15 : (digits = (YearDigits (y)))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1670,6 +1700,7 @@ theorem proof_of_next_year_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.exam
   exact False.elim (by omega)
 
 private noncomputable def canonical_next_year_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (y : Int) (prev : Int) (digits : (List Int)) (pos : Int) (old : Int) (v : Int) (best : Int) ,
 forall (PreH1 : (v > 9)) (PreH2 : (1000 <= y)) (PreH3 : (y <= 9999)) (PreH4 : (1000 <= prev)) (PreH5 : (prev <= 2011)) (PreH6 : ((0 : Int) <= pos)) (PreH7 : (pos < 4)) (PreH8 : (old = (Znth pos (YearDigits (y)) (0 : Int)))) (PreH9 : ((DigitLower (pos)) <= v)) (PreH10 : (v <= 10)) (PreH11 : ((-1) <= best)) (PreH12 : (best <= 2011)) (PreH13 : (BestScanned y prev pos v best)) (PreH14 : ((DigitLower (pos)) < v)) (PreH15 : (digits = ((@replace_Znth Int) (pos) ((v - 1)) ((YearDigits (y)))))) (PreH16 : ((0 : Int) <= (Znth (0 : Int) digits (0 : Int)))) (PreH17 : ((Znth (0 : Int) digits (0 : Int)) <= 9)) (PreH18 : ((0 : Int) <= (Znth 1 digits (0 : Int)))) (PreH19 : ((Znth 1 digits (0 : Int)) <= 9)) (PreH20 : ((0 : Int) <= (Znth 2 digits (0 : Int)))) (PreH21 : ((Znth 2 digits (0 : Int)) <= 9)) (PreH22 : ((0 : Int) <= (Znth 3 digits (0 : Int)))) (PreH23 : ((Znth 3 digits (0 : Int)) <= 9)) ,
@@ -1756,6 +1787,7 @@ theorem proof_of_next_year_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨scan_complete y prev best H10,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_years : (List Int)) (years : Int) (n : Int) (out : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1000 <= (Znth i input_years (0 : Int))) ∧ ((Znth i input_years (0 : Int)) <= 9999)))) (PreH4 : (n = ((@Zlength Int) (input_years)))) ,
@@ -1795,6 +1827,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨greedy_empty input_years,rfl,rfl,naive_C_Rules.IntArray.full_shape_to_seg_shape out n state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_years : (List Int)) (years : Int) (n : Int) (out : Int) (done : (List Int)) (i : Int) (prev : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (input_years)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1000 <= (Znth k input_years (0 : Int))) ∧ ((Znth k input_years (0 : Int)) <= 9999)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (i = ((@Zlength Int) (done)))) (PreH9 : (prev = (PreviousYear (done)))) (PreH10 : (GreedyPrefix input_years done)) ,
@@ -1835,6 +1868,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_years : (List Int)) (years : Int) (n : Int) (out : Int) (done : (List Int)) (old_out : Int) (i : Int) (prev : Int) (retval : Int) ,
 forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (retval) ((done ++ (old_out :: (@List.nil Int))))) (0 : Int)) >= (0 : Int))) (PreH2 : (NextYearResult (Znth i input_years (0 : Int)) prev retval)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (n = ((@Zlength Int) (input_years)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1000 <= (Znth k input_years (0 : Int))) ∧ ((Znth k input_years (0 : Int)) <= 9999)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : (i = ((@Zlength Int) (done)))) (PreH10 : (prev = (PreviousYear (done)))) (PreH11 : (GreedyPrefix input_years done)) ,
@@ -1897,6 +1931,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_years : (List Int)) (years : Int) (n : Int) (out : Int) (done : (List Int)) (i : Int) (prev : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (n = ((@Zlength Int) (input_years)))) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1000 <= (Znth k input_years (0 : Int))) ∧ ((Znth k input_years (0 : Int)) <= 9999)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (i = ((@Zlength Int) (done)))) (PreH9 : (prev = (PreviousYear (done)))) (PreH10 : (GreedyPrefix input_years done)) ,
@@ -1928,6 +1963,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hs,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (input_years : (List Int)) (years : Int) (n : Int) (out : Int) (done : (List Int)) (old_out : Int) (i : Int) (prev : Int) (retval : Int) ,
 forall (PreH1 : ((Znth i ((@replace_Znth Int) (i) (retval) ((done ++ (old_out :: (@List.nil Int))))) (0 : Int)) < (0 : Int))) (PreH2 : (NextYearResult (Znth i input_years (0 : Int)) prev retval)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (n = ((@Zlength Int) (input_years)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1000 <= (Znth k input_years (0 : Int))) ∧ ((Znth k input_years (0 : Int)) <= 9999)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : (i = ((@Zlength Int) (done)))) (PreH10 : (prev = (PreviousYear (done)))) (PreH11 : (GreedyPrefix input_years done)) ,
@@ -1971,6 +2007,7 @@ theorem proof_of_solver_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_partial_solve_wit_2_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (input_years : (List Int)) (years : Int) (n : Int) (out : Int) (done : (List Int)) (old_out : Int) (i : Int) (prev : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (n = ((@Zlength Int) (input_years)))) (PreH4 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1000 <= (Znth k input_years (0 : Int))) ∧ ((Znth k input_years (0 : Int)) <= 9999)))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < n)) (PreH7 : (i = ((@Zlength Int) (done)))) (PreH8 : (prev = (PreviousYear (done)))) (PreH9 : (GreedyPrefix input_years done)) ,
@@ -2010,5 +2047,45 @@ theorem proof_of_solver_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Codeforc
   have hb:=previous_bounds input_years done H15
   rw[←H14] at hb
   exact hb
+
+theorem proof_of_next_year_safety_wit_68 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_68 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_68
+  intro y prev digits pos old v best _ hv _ _ _ _ _ _ _ hl
+  intros
+  intro state hh
+  have hp := (lower_bounds pos).1
+  exact ⟨(show v + 1 ≤ 2147483647 by omega), (show -2147483648 ≤ v + 1 by omega)⟩
+
+theorem proof_of_next_year_safety_wit_70 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_70 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_70
+  intro y prev digits pos old v best _ _ hv _ _ _ _ _ _ _ hl
+  intros
+  intro state hh
+  have hp := (lower_bounds pos).1
+  exact ⟨(show v + 1 ≤ 2147483647 by omega), (show -2147483648 ≤ v + 1 by omega)⟩
+
+theorem proof_of_next_year_safety_wit_72 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_72 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_72
+  intro y prev digits pos old v best _ _ hv _ _ _ _ _ _ _ hl
+  intros
+  intro state hh
+  have hp := (lower_bounds pos).1
+  exact ⟨(show v + 1 ≤ 2147483647 by omega), (show -2147483648 ≤ v + 1 by omega)⟩
+
+theorem proof_of_next_year_safety_wit_74 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_74 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_74
+  intro y prev digits pos old v best _ _ _ _ _ hv _ _ _ _ _ _ _ hl
+  intros
+  intro state hh
+  have hp := (lower_bounds pos).1
+  exact ⟨(show v + 1 ≤ 2147483647 by omega), (show -2147483648 ≤ v + 1 by omega)⟩
+
+theorem proof_of_next_year_safety_wit_76 : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_76 := by
+  unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_goal.next_year_safety_wit_76
+  intro y prev digits pos old v best _ _ _ _ _ hv _ _ _ _ _ _ _ hl
+  intros
+  intro state hh
+  have hp := (lower_bounds pos).1
+  exact ⟨(show v + 1 ≤ 2147483647 by omega), (show -2147483648 ≤ v + 1 by omega)⟩
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_proof_manual

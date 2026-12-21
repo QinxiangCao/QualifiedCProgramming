@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.QCP_demos_tutorial Require Import pos_int_pair_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_tutorial.pos_int_pair_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := pos_int_pair_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition pos_int_pair_strategy0 :=
   forall (p : Z) (y : Z) (x : Z),
@@ -20,7 +28,7 @@ Definition pos_int_pair_strategy0 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "a") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a"))) v))
       ).
 
 Definition pos_int_pair_strategy1 :=
@@ -40,7 +48,7 @@ Definition pos_int_pair_strategy1 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "b") v))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b"))) v))
       ).
 
 Definition pos_int_pair_strategy2 :=
@@ -58,7 +66,7 @@ Definition pos_int_pair_strategy2 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "int_pair" ->ₛ "a")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a")))))
     ).
 
 Definition pos_int_pair_strategy3 :=
@@ -76,14 +84,14 @@ Definition pos_int_pair_strategy3 :=
     emp -*
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((p)) # "int_pair" ->ₛ "b")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b")))))
     ).
 
 Definition pos_int_pair_strategy4 :=
   forall (p : Z) (y : Z) (x : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "a") x)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a"))) x)) **
     ((store_pos_int_pair_y_only p x y))
     |--
     (
@@ -101,7 +109,7 @@ Definition pos_int_pair_strategy6 :=
   forall (p : Z) (y : Z) (x : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "b") y)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b"))) y)) **
     ((store_pos_int_pair_x_only p x y))
     |--
     (
@@ -126,8 +134,8 @@ Definition pos_int_pair_strategy8 :=
     (“ (x >= 0) ”) &&
     (“ (y >= 0) ”) &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "a") x)) **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "b") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a"))) x)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b"))) y))
     ) ** (
     TT &&
     emp -*
@@ -141,8 +149,8 @@ Definition pos_int_pair_strategy9 :=
     (“ (x >= 0) ”) &&
     (“ (y >= 0) ”) &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "a") x)) **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "b") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a"))) x)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b"))) y))
     |--
     (
     TT &&
@@ -232,7 +240,7 @@ Definition pos_int_pair_strategy5 :=
     TT &&
     (“ (x >= 0) ”) &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "a") x)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "a"))) x)) **
     ((store_pos_int_pair_y_only p x0 y))
     |--
     (
@@ -251,7 +259,7 @@ Definition pos_int_pair_strategy7 :=
     TT &&
     (“ (y >= 0) ”) &&
     emp **
-    ((poly_store FET_int &( ((p)) # "int_pair" ->ₛ "b") y)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "int_pair")) "b"))) y)) **
     ((store_pos_int_pair_x_only p x y0))
     |--
     (

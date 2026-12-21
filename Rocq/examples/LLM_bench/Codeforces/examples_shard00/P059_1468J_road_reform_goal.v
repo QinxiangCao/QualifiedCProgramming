@@ -1,174 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P059_1468J_road_reform_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P059_1468J_road_reform_c_program_spec.
+Import P059_1468J_road_reform_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P059_1468J_road_reform_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i32; i32; i64;  * (CT_struct (CTN_unnamed 0) 0)], i64)%ctype :=
-  fun F =>
-ALL (_ : Inhabited ((Z * Z) * Z)),
-ALL (roads: (@list ((Z * Z) * Z))),
-HoareFun ([i32; i32; i64;  * (CT_struct (CTN_unnamed 0) 0)], i64)%ctype
-  (fun '((_ as n), ((_ as m), ((_ as k), (_ as input)))) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 200000) ”
-  &&  “ (EdgeAllocationFits m ) ”
-  &&  “ (1 <= k) ”
-  &&  “ (k <= 1000000000) ”
-  &&  “ ((n - 1 ) <= ((@Zlength ((Z * Z) * Z)) (roads))) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength ((Z * Z) * Z)) (roads)))) -> ((((((1 <= (ztriple_1 ((Znth i roads inhabitant)))) /\ ((ztriple_1 ((Znth i roads inhabitant))) <= n)) /\ (1 <= (ztriple_2 ((Znth i roads inhabitant))))) /\ ((ztriple_2 ((Znth i roads inhabitant))) <= n)) /\ (1 <= (ztriple_3 ((Znth i roads inhabitant))))) /\ ((ztriple_3 ((Znth i roads inhabitant))) <= 1000000000))) ”
-  &&  “ (Pre n k roads ) ”
-  &&  “ (m = ((@Zlength ((Z * Z) * Z)) (roads))) ”
-  &&  (EdgeArray.full input m roads )))
-  (fun '((_ as n), ((_ as m), ((_ as k), (_ as input)))) retval =>
-  (“ (Spec n k roads retval ) ”
-  &&  (EdgeArray.full input m roads )))
-  F.
-End solver.
-Module free.
-Definition free_int : naive_C_Rules.Spec ([ * void], void)%ctype :=
-  fun F =>
-ALL (len: Z),
-ALL (cap: Z),
-HoareFun ([ * void], void)%ctype
-  (fun ptr =>
-  (EX (values: (@list Z)) ,
-  “ (0 <= len) ”
-  &&  “ (len <= cap) ”
-  &&  “ (((@Zlength Z) (values)) = len) ”
-  &&  (IntArray.full ptr len values )
-  **  (IntArray.undef_seg ptr len cap )))
-  (fun ptr (_ : unit) =>
-  (TT && emp ))
-  F.
-Definition free_edge : naive_C_Rules.Spec ([ * void], void)%ctype :=
-  fun F =>
-ALL (cap: Z),
-ALL (roads: (@list ((Z * Z) * Z))),
-HoareFun ([ * void], void)%ctype
-  (fun ptr =>
-  (“ (0 <= cap) ”
-  &&  “ (((@Zlength ((Z * Z) * Z)) (roads)) = cap) ”
-  &&  (EdgeArray.full ptr cap roads )))
-  (fun ptr (_ : unit) =>
-  (TT && emp ))
-  F.
-End free.
-Module qsort.
-Definition default : naive_C_Rules.Spec ([ * (CT_struct (CTN_unnamed 0) 0); u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype :=
-  fun F =>
-ALL (roads: (@list ((Z * Z) * Z))),
-HoareFun ([ * (CT_struct (CTN_unnamed 0) 0); u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
-  (“ (nmemb = ((@Zlength ((Z * Z) * Z)) (roads))) ”
-  &&  “ (EdgeAllocationSize size 1 ) ”
-  &&  (EdgeArray.full base nmemb roads )))
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
-  (EX (sorted: (@list ((Z * Z) * Z)))  (sorted_raw: (@list Z))  (order: (@list Z)) ,
-  “ (RoadSortResult roads sorted sorted_raw order ) ”
-  &&  (EdgeArray.full base nmemb sorted )))
-  F.
-End qsort.
-Module malloc.
-Definition malloc_int : naive_C_Rules.Spec ([u32],  * void)%ctype :=
-  fun F =>
-ALL (cap: Z),
-HoareFun ([u32],  * void)%ctype
-  (fun size =>
-  (“ (0 <= cap) ”
-  &&  “ (size = (cap * sizeof(INT) )) ”
-  &&  emp))
-  (fun size retval =>
-  (“ (retval <> 0) ”
-  &&  (IntArray.undef_full retval cap )))
-  F.
-Definition malloc_edge : naive_C_Rules.Spec ([u32],  * void)%ctype :=
-  fun F =>
-ALL (cap: Z),
-HoareFun ([u32],  * void)%ctype
-  (fun size =>
-  (“ (0 <= cap) ”
-  &&  “ (EdgeAllocationSize size cap ) ”
-  &&  emp))
-  (fun size retval =>
-  (“ (retval <> 0) ”
-  &&  (EdgeArray.undef_full retval cap )))
-  F.
-End malloc.
-Module find.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i32)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (roads: (@list ((Z * Z) * Z))),
-ALL (chosen: (@list Z)),
-ALL (parents: (@list Z)),
-HoareFun ([ * i32; i32], i32)%ctype
-  (fun '((_ as p), (_ as x)) =>
-  (“ (0 <= x) ”
-  &&  “ (x < n) ”
-  &&  “ (((@Zlength Z) (parents)) = n) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i parents 0)) /\ ((Znth i parents 0) < n))) ”
-  &&  “ (DSUState n roads chosen parents ) ”
-  &&  (IntArray.full p n parents )))
-  (fun '((_ as p), (_ as x)) retval =>
-  (EX (parents_after: (@list Z)) ,
-  “ (0 <= retval) ”
-  &&  “ (retval < n) ”
-  &&  “ (((@Zlength Z) (parents_after)) = n) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((0 <= (Znth i parents_after 0)) /\ ((Znth i parents_after 0) < n))) ”
-  &&  “ (DSURootsPreserved parents parents_after ) ”
-  &&  “ (DSUFindResult n roads chosen parents parents_after x retval ) ”
-  &&  (IntArray.full p n parents_after )))
-  F.
-End find.
-Module cmp_edge.
-Definition default : naive_C_Rules.Spec ([ * void;  * void], i32)%ctype :=
-  fun F =>
-ALL (left: ((Z * Z) * Z)),
-ALL (right: ((Z * Z) * Z)),
-HoareFun ([ * void;  * void], i32)%ctype
-  (fun '((_ as x), (_ as y)) =>
-  ((EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
-  **  (EdgeArray.full y 1 ((@cons ((Z * Z) * Z)) (right) ((@nil ((Z * Z) * Z)))) )))
-  (fun '((_ as x), (_ as y)) retval =>
-  (“ (RoadCompareResult left right retval ) ”
-  &&  (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
-  **  (EdgeArray.full y 1 ((@cons ((Z * Z) * Z)) (right) ((@nil ((Z * Z) * Z)))) )))
-  F.
-End cmp_edge.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module free.
-Definition free_int : Assertion :=
-  func_ptr_spec ( &( "free" ) ) Specs.free.free_int.
-Definition free_edge : Assertion :=
-  func_ptr_spec ( &( "free" ) ) Specs.free.free_edge.
-End free.
-Module qsort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.default.
-End qsort.
-Module malloc.
-Definition malloc_int : Assertion :=
-  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_int.
-Definition malloc_edge : Assertion :=
-  func_ptr_spec ( &( "malloc" ) ) Specs.malloc.malloc_edge.
-End malloc.
-Module find.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "find" ) ) Specs.find.default.
-End find.
-Module cmp_edge.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "cmp_edge" ) ) Specs.cmp_edge.default.
-End cmp_edge.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function cmp_edge -----*)
 
@@ -178,12 +14,12 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
   **  ((( &( "a" ) )) # Int64  |-> (ztriple_3 (left)))
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "y" ) )) # Ptr  |-> y)
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ ((1 - 0 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (1 - 0 )) ”
@@ -195,12 +31,12 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
   **  ((( &( "a" ) )) # Int64  |-> (ztriple_3 (left)))
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "y" ) )) # Ptr  |-> y)
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ ((0 - 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (0 - 1 )) ”
@@ -212,12 +48,12 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
   **  ((( &( "a" ) )) # Int64  |-> (ztriple_3 (left)))
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "y" ) )) # Ptr  |-> y)
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ ((0 - 0 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (0 - 0 )) ”
@@ -229,12 +65,12 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
   **  ((( &( "a" ) )) # Int64  |-> (ztriple_3 (left)))
   **  ((( &( "x" ) )) # Ptr  |-> x)
   **  ((( &( "y" ) )) # Ptr  |-> y)
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ False ”
 .
@@ -245,24 +81,24 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z) ,
   (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
   **  (EdgeArray.full y 1 ((@cons ((Z * Z) * Z)) (right) ((@nil ((Z * Z) * Z)))) )
 |--
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 ) \/
 (
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z) ,
   (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
   **  (EdgeArray.full y 1 ((@cons ((Z * Z) * Z)) (right) ((@nil ((Z * Z) * Z)))) )
 |--
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 ).
 
 Definition cmp_edge_entail_wit_1_split_goal_spatial :=
@@ -270,23 +106,23 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z) ,
   (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
   **  (EdgeArray.full y 1 ((@cons ((Z * Z) * Z)) (right) ((@nil ((Z * Z) * Z)))) )
 |--
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 .
 
 Definition cmp_edge_return_wit_1 :=
 (
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (left)) >= (ztriple_3 (right)))) (PreH2 : ((ztriple_3 (left)) <= (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ (RoadCompareResult left right (0 - 0 ) ) ”
   &&  (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
@@ -294,12 +130,12 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
 ) \/
 (
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (right)) <= INT64_MAX)) (PreH2 : ((ztriple_3 (left)) <= INT64_MAX)) (PreH3 : ((ztriple_3 (right)) >= INT64_MIN)) (PreH4 : ((ztriple_3 (left)) >= INT64_MIN)) (PreH5 : (((ztriple_2 (right)) - 1 ) <= INT_MAX)) (PreH6 : (((ztriple_1 (right)) - 1 ) <= INT_MAX)) (PreH7 : (((ztriple_2 (left)) - 1 ) <= INT_MAX)) (PreH8 : (((ztriple_1 (left)) - 1 ) <= INT_MAX)) (PreH9 : (((ztriple_2 (right)) - 1 ) >= INT_MIN)) (PreH10 : (((ztriple_1 (right)) - 1 ) >= INT_MIN)) (PreH11 : (((ztriple_2 (left)) - 1 ) >= INT_MIN)) (PreH12 : (((ztriple_1 (left)) - 1 ) >= INT_MIN)) (PreH13 : ((ztriple_3 (left)) >= (ztriple_3 (right)))) (PreH14 : ((ztriple_3 (left)) <= (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ (RoadCompareResult left right (0 - 0 ) ) ”
   &&  (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
@@ -308,24 +144,24 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
 
 Definition cmp_edge_return_wit_1_split_goal_1 :=
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (right)) <= INT64_MAX)) (PreH2 : ((ztriple_3 (left)) <= INT64_MAX)) (PreH3 : ((ztriple_3 (right)) >= INT64_MIN)) (PreH4 : ((ztriple_3 (left)) >= INT64_MIN)) (PreH5 : (((ztriple_2 (right)) - 1 ) <= INT_MAX)) (PreH6 : (((ztriple_1 (right)) - 1 ) <= INT_MAX)) (PreH7 : (((ztriple_2 (left)) - 1 ) <= INT_MAX)) (PreH8 : (((ztriple_1 (left)) - 1 ) <= INT_MAX)) (PreH9 : (((ztriple_2 (right)) - 1 ) >= INT_MIN)) (PreH10 : (((ztriple_1 (right)) - 1 ) >= INT_MIN)) (PreH11 : (((ztriple_2 (left)) - 1 ) >= INT_MIN)) (PreH12 : (((ztriple_1 (left)) - 1 ) >= INT_MIN)) (PreH13 : ((ztriple_3 (left)) >= (ztriple_3 (right)))) (PreH14 : ((ztriple_3 (left)) <= (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ (RoadCompareResult left right (0 - 0 ) ) ”
 .
 
 Definition cmp_edge_return_wit_1_split_goal_spatial :=
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (right)) <= INT64_MAX)) (PreH2 : ((ztriple_3 (left)) <= INT64_MAX)) (PreH3 : ((ztriple_3 (right)) >= INT64_MIN)) (PreH4 : ((ztriple_3 (left)) >= INT64_MIN)) (PreH5 : (((ztriple_2 (right)) - 1 ) <= INT_MAX)) (PreH6 : (((ztriple_1 (right)) - 1 ) <= INT_MAX)) (PreH7 : (((ztriple_2 (left)) - 1 ) <= INT_MAX)) (PreH8 : (((ztriple_1 (left)) - 1 ) <= INT_MAX)) (PreH9 : (((ztriple_2 (right)) - 1 ) >= INT_MIN)) (PreH10 : (((ztriple_1 (right)) - 1 ) >= INT_MIN)) (PreH11 : (((ztriple_2 (left)) - 1 ) >= INT_MIN)) (PreH12 : (((ztriple_1 (left)) - 1 ) >= INT_MIN)) (PreH13 : ((ztriple_3 (left)) >= (ztriple_3 (right)))) (PreH14 : ((ztriple_3 (left)) <= (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
   **  (EdgeArray.full y 1 ((@cons ((Z * Z) * Z)) (right) ((@nil ((Z * Z) * Z)))) )
@@ -334,12 +170,12 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
 Definition cmp_edge_return_wit_2 :=
 (
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (left)) < (ztriple_3 (right)))) (PreH2 : ((ztriple_3 (left)) <= (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ (RoadCompareResult left right (0 - 1 ) ) ”
   &&  (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
@@ -347,12 +183,12 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
 ) \/
 (
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (right)) <= INT64_MAX)) (PreH2 : ((ztriple_3 (left)) <= INT64_MAX)) (PreH3 : ((ztriple_3 (right)) >= INT64_MIN)) (PreH4 : ((ztriple_3 (left)) >= INT64_MIN)) (PreH5 : (((ztriple_2 (right)) - 1 ) <= INT_MAX)) (PreH6 : (((ztriple_1 (right)) - 1 ) <= INT_MAX)) (PreH7 : (((ztriple_2 (left)) - 1 ) <= INT_MAX)) (PreH8 : (((ztriple_1 (left)) - 1 ) <= INT_MAX)) (PreH9 : (((ztriple_2 (right)) - 1 ) >= INT_MIN)) (PreH10 : (((ztriple_1 (right)) - 1 ) >= INT_MIN)) (PreH11 : (((ztriple_2 (left)) - 1 ) >= INT_MIN)) (PreH12 : (((ztriple_1 (left)) - 1 ) >= INT_MIN)) (PreH13 : ((ztriple_3 (left)) < (ztriple_3 (right)))) (PreH14 : ((ztriple_3 (left)) <= (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ (RoadCompareResult left right (0 - 1 ) ) ”
   &&  (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
@@ -361,24 +197,24 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
 
 Definition cmp_edge_return_wit_2_split_goal_1 :=
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (right)) <= INT64_MAX)) (PreH2 : ((ztriple_3 (left)) <= INT64_MAX)) (PreH3 : ((ztriple_3 (right)) >= INT64_MIN)) (PreH4 : ((ztriple_3 (left)) >= INT64_MIN)) (PreH5 : (((ztriple_2 (right)) - 1 ) <= INT_MAX)) (PreH6 : (((ztriple_1 (right)) - 1 ) <= INT_MAX)) (PreH7 : (((ztriple_2 (left)) - 1 ) <= INT_MAX)) (PreH8 : (((ztriple_1 (left)) - 1 ) <= INT_MAX)) (PreH9 : (((ztriple_2 (right)) - 1 ) >= INT_MIN)) (PreH10 : (((ztriple_1 (right)) - 1 ) >= INT_MIN)) (PreH11 : (((ztriple_2 (left)) - 1 ) >= INT_MIN)) (PreH12 : (((ztriple_1 (left)) - 1 ) >= INT_MIN)) (PreH13 : ((ztriple_3 (left)) < (ztriple_3 (right)))) (PreH14 : ((ztriple_3 (left)) <= (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ (RoadCompareResult left right (0 - 1 ) ) ”
 .
 
 Definition cmp_edge_return_wit_2_split_goal_spatial :=
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (right)) <= INT64_MAX)) (PreH2 : ((ztriple_3 (left)) <= INT64_MAX)) (PreH3 : ((ztriple_3 (right)) >= INT64_MIN)) (PreH4 : ((ztriple_3 (left)) >= INT64_MIN)) (PreH5 : (((ztriple_2 (right)) - 1 ) <= INT_MAX)) (PreH6 : (((ztriple_1 (right)) - 1 ) <= INT_MAX)) (PreH7 : (((ztriple_2 (left)) - 1 ) <= INT_MAX)) (PreH8 : (((ztriple_1 (left)) - 1 ) <= INT_MAX)) (PreH9 : (((ztriple_2 (right)) - 1 ) >= INT_MIN)) (PreH10 : (((ztriple_1 (right)) - 1 ) >= INT_MIN)) (PreH11 : (((ztriple_2 (left)) - 1 ) >= INT_MIN)) (PreH12 : (((ztriple_1 (left)) - 1 ) >= INT_MIN)) (PreH13 : ((ztriple_3 (left)) < (ztriple_3 (right)))) (PreH14 : ((ztriple_3 (left)) <= (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
   **  (EdgeArray.full y 1 ((@cons ((Z * Z) * Z)) (right) ((@nil ((Z * Z) * Z)))) )
@@ -387,12 +223,12 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
 Definition cmp_edge_return_wit_3 :=
 (
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (left)) >= (ztriple_3 (right)))) (PreH2 : ((ztriple_3 (left)) > (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ (RoadCompareResult left right (1 - 0 ) ) ”
   &&  (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
@@ -400,12 +236,12 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
 ) \/
 (
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (right)) <= INT64_MAX)) (PreH2 : ((ztriple_3 (left)) <= INT64_MAX)) (PreH3 : ((ztriple_3 (right)) >= INT64_MIN)) (PreH4 : ((ztriple_3 (left)) >= INT64_MIN)) (PreH5 : (((ztriple_2 (right)) - 1 ) <= INT_MAX)) (PreH6 : (((ztriple_1 (right)) - 1 ) <= INT_MAX)) (PreH7 : (((ztriple_2 (left)) - 1 ) <= INT_MAX)) (PreH8 : (((ztriple_1 (left)) - 1 ) <= INT_MAX)) (PreH9 : (((ztriple_2 (right)) - 1 ) >= INT_MIN)) (PreH10 : (((ztriple_1 (right)) - 1 ) >= INT_MIN)) (PreH11 : (((ztriple_2 (left)) - 1 ) >= INT_MIN)) (PreH12 : (((ztriple_1 (left)) - 1 ) >= INT_MIN)) (PreH13 : ((ztriple_3 (left)) >= (ztriple_3 (right)))) (PreH14 : ((ztriple_3 (left)) > (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ (RoadCompareResult left right (1 - 0 ) ) ”
   &&  (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
@@ -414,24 +250,24 @@ forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((zt
 
 Definition cmp_edge_return_wit_3_split_goal_1 :=
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (right)) <= INT64_MAX)) (PreH2 : ((ztriple_3 (left)) <= INT64_MAX)) (PreH3 : ((ztriple_3 (right)) >= INT64_MIN)) (PreH4 : ((ztriple_3 (left)) >= INT64_MIN)) (PreH5 : (((ztriple_2 (right)) - 1 ) <= INT_MAX)) (PreH6 : (((ztriple_1 (right)) - 1 ) <= INT_MAX)) (PreH7 : (((ztriple_2 (left)) - 1 ) <= INT_MAX)) (PreH8 : (((ztriple_1 (left)) - 1 ) <= INT_MAX)) (PreH9 : (((ztriple_2 (right)) - 1 ) >= INT_MIN)) (PreH10 : (((ztriple_1 (right)) - 1 ) >= INT_MIN)) (PreH11 : (((ztriple_2 (left)) - 1 ) >= INT_MIN)) (PreH12 : (((ztriple_1 (left)) - 1 ) >= INT_MIN)) (PreH13 : ((ztriple_3 (left)) >= (ztriple_3 (right)))) (PreH14 : ((ztriple_3 (left)) > (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   “ (RoadCompareResult left right (1 - 0 ) ) ”
 .
 
 Definition cmp_edge_return_wit_3_split_goal_spatial :=
 forall (left: ((Z * Z) * Z)) (right: ((Z * Z) * Z)) (x: Z) (y: Z)  (PreH1 : ((ztriple_3 (right)) <= INT64_MAX)) (PreH2 : ((ztriple_3 (left)) <= INT64_MAX)) (PreH3 : ((ztriple_3 (right)) >= INT64_MIN)) (PreH4 : ((ztriple_3 (left)) >= INT64_MIN)) (PreH5 : (((ztriple_2 (right)) - 1 ) <= INT_MAX)) (PreH6 : (((ztriple_1 (right)) - 1 ) <= INT_MAX)) (PreH7 : (((ztriple_2 (left)) - 1 ) <= INT_MAX)) (PreH8 : (((ztriple_1 (left)) - 1 ) <= INT_MAX)) (PreH9 : (((ztriple_2 (right)) - 1 ) >= INT_MIN)) (PreH10 : (((ztriple_1 (right)) - 1 ) >= INT_MIN)) (PreH11 : (((ztriple_2 (left)) - 1 ) >= INT_MIN)) (PreH12 : (((ztriple_1 (left)) - 1 ) >= INT_MIN)) (PreH13 : ((ztriple_3 (left)) >= (ztriple_3 (right)))) (PreH14 : ((ztriple_3 (left)) > (ztriple_3 (right)))),
-  ((&((x)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
-  **  ((&((x)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
-  **  ((&((y)  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
+  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (left)) - 1 ))
+  **  ((&(((RE_const (x) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (left)))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 (right)) - 1 ))
+  **  ((&(((RE_const (y) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 (right)))
 |--
   (EdgeArray.full x 1 ((@cons ((Z * Z) * Z)) (left) ((@nil ((Z * Z) * Z)))) )
   **  (EdgeArray.full y 1 ((@cons ((Z * Z) * Z)) (right) ((@nil ((Z * Z) * Z)))) )
@@ -728,15 +564,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (((ztriple_3 ((Znth i roads inhabitant))) - k ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((ztriple_3 ((Znth i roads inhabitant))) - k )) ”
@@ -751,15 +587,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (((ztriple_3 ((Znth i roads inhabitant))) - k ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= ((ztriple_3 ((Znth i roads inhabitant))) - k )) ”
@@ -775,15 +611,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (((ztriple_3 ((Znth i roads inhabitant))) - k ) <= INT64_MAX) ”
 .
@@ -798,15 +634,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((INT64_MIN) <= ((ztriple_3 ((Znth i roads inhabitant))) - k )) ”
 .
@@ -822,15 +658,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((k - (ztriple_3 ((Znth i roads inhabitant))) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (k - (ztriple_3 ((Znth i roads inhabitant))) )) ”
@@ -845,15 +681,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((k - (ztriple_3 ((Znth i roads inhabitant))) ) <= INT64_MAX) ”
   &&  “ ((INT64_MIN) <= (k - (ztriple_3 ((Znth i roads inhabitant))) )) ”
@@ -869,15 +705,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((k - (ztriple_3 ((Znth i roads inhabitant))) ) <= INT64_MAX) ”
 .
@@ -892,15 +728,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((INT64_MIN) <= (k - (ztriple_3 ((Znth i roads inhabitant))) )) ”
 .
@@ -914,15 +750,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> ((ztriple_3 ((Znth i roads inhabitant))) - k ))
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -937,15 +773,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> ((ztriple_3 ((Znth i roads inhabitant))) - k ))
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -960,15 +796,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> (k - (ztriple_3 ((Znth i roads inhabitant))) ))
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -983,15 +819,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> (k - (ztriple_3 ((Znth i roads inhabitant))) ))
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1006,15 +842,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -1029,15 +865,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1052,15 +888,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((i + 1 ) <= INT_MAX) ”
   &&  “ ((INT_MIN) <= (i + 1 )) ”
@@ -1075,15 +911,15 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "closest" ) )) # Int64  |-> closest)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (1 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 1) ”
@@ -1260,9 +1096,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ ((used + 1 ) <= INT_MAX) ”
@@ -1285,9 +1121,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (1 <= INT_MAX) ”
@@ -1311,9 +1147,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ ((sum + ((ztriple_3 ((Znth i sorted_roads inhabitant))) - k ) ) <= INT64_MAX) ”
@@ -1335,9 +1171,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ ((sum + ((ztriple_3 ((Znth i sorted_roads inhabitant))) - k ) ) <= INT64_MAX) ”
@@ -1360,9 +1196,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ ((sum + ((ztriple_3 ((Znth i sorted_roads inhabitant))) - k ) ) <= INT64_MAX) ”
@@ -1384,9 +1220,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ ((INT64_MIN) <= (sum + ((ztriple_3 ((Znth i sorted_roads inhabitant))) - k ) )) ”
@@ -1408,9 +1244,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (((ztriple_3 ((Znth i sorted_roads inhabitant))) - k ) <= INT64_MAX) ”
@@ -1431,9 +1267,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
@@ -1454,9 +1290,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (1 <= INT_MAX) ”
@@ -1477,9 +1313,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
@@ -1500,9 +1336,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (1 <= INT_MAX) ”
@@ -1523,9 +1359,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ ((i + 1 ) <= INT_MAX) ”
@@ -1546,9 +1382,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (1 <= INT_MAX) ”
@@ -1606,7 +1442,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (retval: Z
   &&  “ (ClosestRoadPrefix k roads 0 (Z.shiftl 1 62) ) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full retval 0 ((@sublist ((Z * Z) * Z)) (0) (0) (roads)) )
-  **  (EdgeArray.undef_full (retval + (0 * sizeof( "anonymous struct 1" ))) (m - 0 ) )
+  **  (EdgeArray.undef_full (retval + (0 * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - 0 ) )
 ) \/
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (retval: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (retval <> 0)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (EdgeAllocationFits m )) (PreH5 : (1 <= k)) (PreH6 : (k <= 1000000000)) (PreH7 : ((n - 1 ) <= ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH8 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength ((Z * Z) * Z)) (roads)))) -> ((((((1 <= (ztriple_1 ((Znth i roads inhabitant)))) /\ ((ztriple_1 ((Znth i roads inhabitant))) <= n)) /\ (1 <= (ztriple_2 ((Znth i roads inhabitant))))) /\ ((ztriple_2 ((Znth i roads inhabitant))) <= n)) /\ (1 <= (ztriple_3 ((Znth i roads inhabitant))))) /\ ((ztriple_3 ((Znth i roads inhabitant))) <= 1000000000)))) (PreH9 : (Pre n k roads )) (PreH10 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))),
@@ -1616,7 +1452,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (retval: Z
   “ (ClosestRoadPrefix k roads 0 (Z.shiftl 1 62) ) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full retval 0 ((@sublist ((Z * Z) * Z)) (0) (0) (roads)) )
-  **  (EdgeArray.undef_full (retval + (0 * sizeof( "anonymous struct 1" ))) (m - 0 ) )
+  **  (EdgeArray.undef_full (retval + (0 * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - 0 ) )
 ).
 
 Definition solver_entail_wit_1_split_goal_1 :=
@@ -1634,7 +1470,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (retval: Z
 |--
   (EdgeArray.full input m roads )
   **  (EdgeArray.full retval 0 ((@sublist ((Z * Z) * Z)) (0) (0) (roads)) )
-  **  (EdgeArray.undef_full (retval + (0 * sizeof( "anonymous struct 1" ))) (m - 0 ) )
+  **  (EdgeArray.undef_full (retval + (0 * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - 0 ) )
 .
 
 Definition solver_entail_wit_2 :=
@@ -1642,7 +1478,7 @@ Definition solver_entail_wit_2 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads )) (PreH7 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH8 : ((n - 1 ) <= m)) (PreH9 : (0 <= i)) (PreH10 : (i <= m)) (PreH11 : (0 <= closest)) (PreH12 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  (EdgeArray.undef_full (e + (i * sizeof( "anonymous struct 1" ))) (m - i ) )
+  **  (EdgeArray.undef_full (e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - i ) )
 |--
   “ (m = ((@Zlength ((Z * Z) * Z)) (roads))) ”
   &&  “ (Pre n k roads ) ”
@@ -1650,20 +1486,20 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (i < m) ”
   &&  “ (ClosestRoadPrefix k roads i closest ) ”
   &&  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |->_)
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |->_)
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |->_)
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |->_)
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |->_)
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |->_)
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 ) \/
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads )) (PreH7 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH8 : ((n - 1 ) <= m)) (PreH9 : (0 <= i)) (PreH10 : (i <= m)) (PreH11 : (0 <= closest)) (PreH12 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  (EdgeArray.undef_full (e + (i * sizeof( "anonymous struct 1" ))) (m - i ) )
+  **  (EdgeArray.undef_full (e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - i ) )
 |--
   EX (x: Z)  (x_2: Z)  (x_3: Z) ,
   “ (m = ((@Zlength ((Z * Z) * Z)) (roads))) ”
@@ -1671,29 +1507,29 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (0 <= i) ”
   &&  “ (i < m) ”
   &&  “ (ClosestRoadPrefix k roads i closest ) ”
-  &&  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> x_3)
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> x_2)
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> x)
+  &&  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> x_3)
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> x_2)
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> x)
   **  (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 ).
 
 Definition solver_entail_wit_3_1 :=
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) < closest)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH3 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH4 : (Pre n k roads )) (PreH5 : (0 <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (2 <= n) ”
   &&  “ (n <= 200000) ”
@@ -1708,19 +1544,19 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (ClosestRoadPrefix k roads (i + 1 ) ((ztriple_3 ((Znth i roads inhabitant))) - k ) ) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 ) \/
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (ClosestRoadPrefix k roads (i + 1 ) ((ztriple_3 ((Znth i roads inhabitant))) - k ) ) ”
   &&  “ ((n - 1 ) <= m) ”
@@ -1730,20 +1566,20 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (2 <= n) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 ).
 
 Definition solver_entail_wit_3_1_split_goal_1 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (ClosestRoadPrefix k roads (i + 1 ) ((ztriple_3 ((Znth i roads inhabitant))) - k ) ) ”
 .
@@ -1751,14 +1587,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_1_split_goal_2 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((n - 1 ) <= m) ”
 .
@@ -1766,14 +1602,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_1_split_goal_3 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (k <= 1000000000) ”
 .
@@ -1781,14 +1617,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_1_split_goal_4 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (1 <= k) ”
 .
@@ -1796,14 +1632,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_1_split_goal_5 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (n <= 200000) ”
 .
@@ -1811,14 +1647,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_1_split_goal_6 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (2 <= n) ”
 .
@@ -1826,32 +1662,32 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_1_split_goal_spatial :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 .
 
 Definition solver_entail_wit_3_2 :=
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) < closest)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH3 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH4 : (Pre n k roads )) (PreH5 : (0 <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (2 <= n) ”
   &&  “ (n <= 200000) ”
@@ -1866,19 +1702,19 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (ClosestRoadPrefix k roads (i + 1 ) (k - (ztriple_3 ((Znth i roads inhabitant))) ) ) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 ) \/
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (ClosestRoadPrefix k roads (i + 1 ) (k - (ztriple_3 ((Znth i roads inhabitant))) ) ) ”
   &&  “ ((n - 1 ) <= m) ”
@@ -1888,20 +1724,20 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (2 <= n) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 ).
 
 Definition solver_entail_wit_3_2_split_goal_1 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (ClosestRoadPrefix k roads (i + 1 ) (k - (ztriple_3 ((Znth i roads inhabitant))) ) ) ”
 .
@@ -1909,14 +1745,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_2_split_goal_2 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((n - 1 ) <= m) ”
 .
@@ -1924,14 +1760,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_2_split_goal_3 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (k <= 1000000000) ”
 .
@@ -1939,14 +1775,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_2_split_goal_4 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (1 <= k) ”
 .
@@ -1954,14 +1790,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_2_split_goal_5 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (n <= 200000) ”
 .
@@ -1969,14 +1805,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_2_split_goal_6 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (2 <= n) ”
 .
@@ -1984,32 +1820,32 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_2_split_goal_spatial :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) < closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 .
 
 Definition solver_entail_wit_3_3 :=
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH3 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH4 : (Pre n k roads )) (PreH5 : (0 <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (2 <= n) ”
   &&  “ (n <= 200000) ”
@@ -2024,19 +1860,19 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (ClosestRoadPrefix k roads (i + 1 ) closest ) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 ) \/
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (ClosestRoadPrefix k roads (i + 1 ) closest ) ”
   &&  “ (0 <= closest) ”
@@ -2047,20 +1883,20 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (2 <= n) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 ).
 
 Definition solver_entail_wit_3_3_split_goal_1 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (ClosestRoadPrefix k roads (i + 1 ) closest ) ”
 .
@@ -2068,14 +1904,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_3_split_goal_2 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (0 <= closest) ”
 .
@@ -2083,14 +1919,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_3_split_goal_3 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((n - 1 ) <= m) ”
 .
@@ -2098,14 +1934,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_3_split_goal_4 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (k <= 1000000000) ”
 .
@@ -2113,14 +1949,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_3_split_goal_5 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (1 <= k) ”
 .
@@ -2128,14 +1964,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_3_split_goal_6 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (n <= 200000) ”
 .
@@ -2143,14 +1979,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_3_split_goal_7 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (2 <= n) ”
 .
@@ -2158,32 +1994,32 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_3_split_goal_spatial :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (((ztriple_3 ((Znth i roads inhabitant))) - k ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) > k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 .
 
 Definition solver_entail_wit_3_4 :=
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH3 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH4 : (Pre n k roads )) (PreH5 : (0 <= i)) (PreH6 : (i < m)) (PreH7 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (2 <= n) ”
   &&  “ (n <= 200000) ”
@@ -2198,19 +2034,19 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (ClosestRoadPrefix k roads (i + 1 ) closest ) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 ) \/
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (ClosestRoadPrefix k roads (i + 1 ) closest ) ”
   &&  “ (0 <= closest) ”
@@ -2221,20 +2057,20 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
   &&  “ (2 <= n) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 ).
 
 Definition solver_entail_wit_3_4_split_goal_1 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (ClosestRoadPrefix k roads (i + 1 ) closest ) ”
 .
@@ -2242,14 +2078,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_4_split_goal_2 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (0 <= closest) ”
 .
@@ -2257,14 +2093,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_4_split_goal_3 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ ((n - 1 ) <= m) ”
 .
@@ -2272,14 +2108,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_4_split_goal_4 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (k <= 1000000000) ”
 .
@@ -2287,14 +2123,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_4_split_goal_5 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (1 <= k) ”
 .
@@ -2302,14 +2138,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_4_split_goal_6 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (n <= 200000) ”
 .
@@ -2317,14 +2153,14 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_4_split_goal_7 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   “ (2 <= n) ”
 .
@@ -2332,18 +2168,18 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 Definition solver_entail_wit_3_4_split_goal_spatial :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((k - (ztriple_3 ((Znth i roads inhabitant))) ) >= closest)) (PreH8 : ((ztriple_3 ((Znth i roads inhabitant))) <= k)) (PreH9 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH10 : (Pre n k roads )) (PreH11 : (0 <= i)) (PreH12 : (i < m)) (PreH13 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.missing_i input i 0 m roads )
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((input + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((input + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) ((m - i ) - 1 ) )
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i roads inhabitant))))
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) ((m - i ) - 1 ) )
 |--
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e (i + 1 ) ((@sublist ((Z * Z) * Z)) (0) ((i + 1 )) (roads)) )
-  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( "anonymous struct 1" ))) (m - (i + 1 ) ) )
+  **  (EdgeArray.undef_full (e + ((i + 1 ) * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - (i + 1 ) ) )
 .
 
 Definition solver_entail_wit_4 :=
@@ -2351,7 +2187,7 @@ Definition solver_entail_wit_4 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads )) (PreH7 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH8 : ((n - 1 ) <= m)) (PreH9 : (0 <= i)) (PreH10 : (i <= m)) (PreH11 : (0 <= closest)) (PreH12 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  (EdgeArray.undef_full (e + (i * sizeof( "anonymous struct 1" ))) (m - i ) )
+  **  (EdgeArray.undef_full (e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - i ) )
 |--
   “ (2 <= n) ”
   &&  “ (n <= 200000) ”
@@ -2370,7 +2206,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (cl
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads )) (PreH7 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH8 : ((n - 1 ) <= m)) (PreH9 : (0 <= i)) (PreH10 : (i <= m)) (PreH11 : (0 <= closest)) (PreH12 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  (EdgeArray.undef_full (e + (i * sizeof( "anonymous struct 1" ))) (m - i ) )
+  **  (EdgeArray.undef_full (e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - i ) )
 |--
   “ (ClosestRoadPrefix k roads m closest ) ”
   &&  “ (closest <= 1000000000) ”
@@ -2382,7 +2218,7 @@ Definition solver_entail_wit_4_split_goal_1 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads )) (PreH7 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH8 : ((n - 1 ) <= m)) (PreH9 : (0 <= i)) (PreH10 : (i <= m)) (PreH11 : (0 <= closest)) (PreH12 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  (EdgeArray.undef_full (e + (i * sizeof( "anonymous struct 1" ))) (m - i ) )
+  **  (EdgeArray.undef_full (e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - i ) )
 |--
   “ (ClosestRoadPrefix k roads m closest ) ”
 .
@@ -2391,7 +2227,7 @@ Definition solver_entail_wit_4_split_goal_2 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads )) (PreH7 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH8 : ((n - 1 ) <= m)) (PreH9 : (0 <= i)) (PreH10 : (i <= m)) (PreH11 : (0 <= closest)) (PreH12 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  (EdgeArray.undef_full (e + (i * sizeof( "anonymous struct 1" ))) (m - i ) )
+  **  (EdgeArray.undef_full (e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - i ) )
 |--
   “ (closest <= 1000000000) ”
 .
@@ -2400,7 +2236,7 @@ Definition solver_entail_wit_4_split_goal_spatial :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (i: Z) (closest: Z) (e: Z)  (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= k)) (PreH5 : (k <= 1000000000)) (PreH6 : (Pre n k roads )) (PreH7 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH8 : ((n - 1 ) <= m)) (PreH9 : (0 <= i)) (PreH10 : (i <= m)) (PreH11 : (0 <= closest)) (PreH12 : (ClosestRoadPrefix k roads i closest )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e i ((@sublist ((Z * Z) * Z)) (0) (i) (roads)) )
-  **  (EdgeArray.undef_full (e + (i * sizeof( "anonymous struct 1" ))) (m - i ) )
+  **  (EdgeArray.undef_full (e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ))) (m - i ) )
 |--
   (EdgeArray.full input m roads )
   **  (EdgeArray.full e m roads )
@@ -2642,9 +2478,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   &&  “ (KruskalPrefixState n k roads sorted_roads order i selected used sum ) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  (IntArray.full p n parent )
 ) \/
 (
@@ -2658,9 +2494,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   &&  “ (1 <= (ztriple_1 ((Znth i sorted_roads inhabitant)))) ”
   &&  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 ).
 
 Definition solver_entail_wit_9_split_goal_1 :=
@@ -2702,9 +2538,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
 |--
   (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 .
 
 Definition solver_entail_wit_10_1 :=
@@ -2713,9 +2549,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   (IntArray.full p n ((@replace_Znth Z) (retval) (retval_2) (parents_after_2)) )
   **  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 |--
   EX (sorted_roads_2: (@list ((Z * Z) * Z)))  (sorted_raw_2: (@list Z))  (order_2: (@list Z))  (parent_2: (@list Z))  (selected_2: (@list Z)) ,
   “ (2 <= n) ”
@@ -2747,9 +2583,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_roads: (@list ((Z * Z) * Z))) (sorted_raw: (@list Z)) (order: (@list Z)) (parent: (@list Z)) (selected: (@list Z)) (i: Z) (used: Z) (sum: Z) (closest: Z) (e: Z) (retval: Z) (parents_after: (@list Z)) (retval_2: Z) (parents_after_2: (@list Z))  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i sorted_roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i sorted_roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((ztriple_3 ((Znth i sorted_roads inhabitant))) > k)) (PreH8 : (retval <> retval_2)) (PreH9 : (0 <= retval_2)) (PreH10 : (retval_2 < n)) (PreH11 : (((@Zlength Z) (parents_after_2)) = n)) (PreH12 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 parents_after_2 0)) /\ ((Znth i_2 parents_after_2 0) < n)))) (PreH13 : (DSURootsPreserved parents_after parents_after_2 )) (PreH14 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) retval_2 )) (PreH15 : (0 <= retval)) (PreH16 : (retval < n)) (PreH17 : (((@Zlength Z) (parents_after)) = n)) (PreH18 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 parents_after 0)) /\ ((Znth i_2 parents_after 0) < n)))) (PreH19 : (DSURootsPreserved parent parents_after )) (PreH20 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ) retval )) (PreH21 : (2 <= n)) (PreH22 : (n <= 200000)) (PreH23 : (1 <= k)) (PreH24 : (k <= 1000000000)) (PreH25 : (Pre n k roads )) (PreH26 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH27 : ((n - 1 ) <= m)) (PreH28 : (0 <= i)) (PreH29 : (i < m)) (PreH30 : (0 <= used)) (PreH31 : (used < (n - 1 ))) (PreH32 : (0 <= sum)) (PreH33 : (sum <= (200000 * 1000000000 ))) (PreH34 : (0 <= closest)) (PreH35 : (closest <= 1000000000)) (PreH36 : (((@Zlength Z) (parent)) = n)) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j parent 0)) /\ ((Znth j parent 0) < n)))) (PreH38 : (RoadSortResult roads sorted_roads sorted_raw order )) (PreH39 : (1 <= (ztriple_1 ((Znth i sorted_roads inhabitant))))) (PreH40 : ((ztriple_1 ((Znth i sorted_roads inhabitant))) <= n)) (PreH41 : (1 <= (ztriple_2 ((Znth i sorted_roads inhabitant))))) (PreH42 : ((ztriple_2 ((Znth i sorted_roads inhabitant))) <= n)) (PreH43 : (ClosestRoadPrefix k roads m closest )) (PreH44 : (DSUState n roads selected parent )) (PreH45 : (KruskalPrefixState n k roads sorted_roads order i selected used sum )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 |--
   EX (sorted_roads_2: (@list ((Z * Z) * Z)))  (sorted_raw_2: (@list Z))  (order_2: (@list Z))  (selected_2: (@list Z)) ,
   “ (2 <= n) ”
@@ -2783,9 +2619,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   (IntArray.full p n ((@replace_Znth Z) (retval) (retval_2) (parents_after_2)) )
   **  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 |--
   EX (sorted_roads_2: (@list ((Z * Z) * Z)))  (sorted_raw_2: (@list Z))  (order_2: (@list Z))  (parent_2: (@list Z))  (selected_2: (@list Z)) ,
   “ (2 <= n) ”
@@ -2817,9 +2653,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_roads: (@list ((Z * Z) * Z))) (sorted_raw: (@list Z)) (order: (@list Z)) (parent: (@list Z)) (selected: (@list Z)) (i: Z) (used: Z) (sum: Z) (closest: Z) (e: Z) (retval: Z) (parents_after: (@list Z)) (retval_2: Z) (parents_after_2: (@list Z))  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i sorted_roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i sorted_roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : ((ztriple_3 ((Znth i sorted_roads inhabitant))) <= k)) (PreH8 : (retval <> retval_2)) (PreH9 : (0 <= retval_2)) (PreH10 : (retval_2 < n)) (PreH11 : (((@Zlength Z) (parents_after_2)) = n)) (PreH12 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 parents_after_2 0)) /\ ((Znth i_2 parents_after_2 0) < n)))) (PreH13 : (DSURootsPreserved parents_after parents_after_2 )) (PreH14 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) retval_2 )) (PreH15 : (0 <= retval)) (PreH16 : (retval < n)) (PreH17 : (((@Zlength Z) (parents_after)) = n)) (PreH18 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 parents_after 0)) /\ ((Znth i_2 parents_after 0) < n)))) (PreH19 : (DSURootsPreserved parent parents_after )) (PreH20 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ) retval )) (PreH21 : (2 <= n)) (PreH22 : (n <= 200000)) (PreH23 : (1 <= k)) (PreH24 : (k <= 1000000000)) (PreH25 : (Pre n k roads )) (PreH26 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH27 : ((n - 1 ) <= m)) (PreH28 : (0 <= i)) (PreH29 : (i < m)) (PreH30 : (0 <= used)) (PreH31 : (used < (n - 1 ))) (PreH32 : (0 <= sum)) (PreH33 : (sum <= (200000 * 1000000000 ))) (PreH34 : (0 <= closest)) (PreH35 : (closest <= 1000000000)) (PreH36 : (((@Zlength Z) (parent)) = n)) (PreH37 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j parent 0)) /\ ((Znth j parent 0) < n)))) (PreH38 : (RoadSortResult roads sorted_roads sorted_raw order )) (PreH39 : (1 <= (ztriple_1 ((Znth i sorted_roads inhabitant))))) (PreH40 : ((ztriple_1 ((Znth i sorted_roads inhabitant))) <= n)) (PreH41 : (1 <= (ztriple_2 ((Znth i sorted_roads inhabitant))))) (PreH42 : ((ztriple_2 ((Znth i sorted_roads inhabitant))) <= n)) (PreH43 : (ClosestRoadPrefix k roads m closest )) (PreH44 : (DSUState n roads selected parent )) (PreH45 : (KruskalPrefixState n k roads sorted_roads order i selected used sum )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 |--
   EX (sorted_roads_2: (@list ((Z * Z) * Z)))  (sorted_raw_2: (@list Z))  (order_2: (@list Z))  (selected_2: (@list Z)) ,
   “ (2 <= n) ”
@@ -2853,9 +2689,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   (IntArray.full p n parents_after_2 )
   **  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 |--
   EX (sorted_roads_2: (@list ((Z * Z) * Z)))  (sorted_raw_2: (@list Z))  (order_2: (@list Z))  (parent_2: (@list Z))  (selected_2: (@list Z)) ,
   “ (2 <= n) ”
@@ -2887,9 +2723,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_roads: (@list ((Z * Z) * Z))) (sorted_raw: (@list Z)) (order: (@list Z)) (parent: (@list Z)) (selected: (@list Z)) (i: Z) (used: Z) (sum: Z) (closest: Z) (e: Z) (retval: Z) (parents_after: (@list Z)) (retval_2: Z) (parents_after_2: (@list Z))  `(Inhabited ((Z * Z) * Z)) (PreH1 : ((ztriple_3 ((Znth i sorted_roads inhabitant))) <= INT64_MAX)) (PreH2 : ((ztriple_3 ((Znth i sorted_roads inhabitant))) >= INT64_MIN)) (PreH3 : (((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) <= INT_MAX)) (PreH4 : (((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ) <= INT_MAX)) (PreH5 : (((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) >= INT_MIN)) (PreH6 : (((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ) >= INT_MIN)) (PreH7 : (retval = retval_2)) (PreH8 : (0 <= retval_2)) (PreH9 : (retval_2 < n)) (PreH10 : (((@Zlength Z) (parents_after_2)) = n)) (PreH11 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 parents_after_2 0)) /\ ((Znth i_2 parents_after_2 0) < n)))) (PreH12 : (DSURootsPreserved parents_after parents_after_2 )) (PreH13 : (DSUFindResult n roads selected parents_after parents_after_2 ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) retval_2 )) (PreH14 : (0 <= retval)) (PreH15 : (retval < n)) (PreH16 : (((@Zlength Z) (parents_after)) = n)) (PreH17 : forall (i_2 : Z), (((0 <= i_2) /\ (i_2 < n)) -> ((0 <= (Znth i_2 parents_after 0)) /\ ((Znth i_2 parents_after 0) < n)))) (PreH18 : (DSURootsPreserved parent parents_after )) (PreH19 : (DSUFindResult n roads selected parent parents_after ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ) retval )) (PreH20 : (2 <= n)) (PreH21 : (n <= 200000)) (PreH22 : (1 <= k)) (PreH23 : (k <= 1000000000)) (PreH24 : (Pre n k roads )) (PreH25 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH26 : ((n - 1 ) <= m)) (PreH27 : (0 <= i)) (PreH28 : (i < m)) (PreH29 : (0 <= used)) (PreH30 : (used < (n - 1 ))) (PreH31 : (0 <= sum)) (PreH32 : (sum <= (200000 * 1000000000 ))) (PreH33 : (0 <= closest)) (PreH34 : (closest <= 1000000000)) (PreH35 : (((@Zlength Z) (parent)) = n)) (PreH36 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j parent 0)) /\ ((Znth j parent 0) < n)))) (PreH37 : (RoadSortResult roads sorted_roads sorted_raw order )) (PreH38 : (1 <= (ztriple_1 ((Znth i sorted_roads inhabitant))))) (PreH39 : ((ztriple_1 ((Znth i sorted_roads inhabitant))) <= n)) (PreH40 : (1 <= (ztriple_2 ((Znth i sorted_roads inhabitant))))) (PreH41 : ((ztriple_2 ((Znth i sorted_roads inhabitant))) <= n)) (PreH42 : (ClosestRoadPrefix k roads m closest )) (PreH43 : (DSUState n roads selected parent )) (PreH44 : (KruskalPrefixState n k roads sorted_roads order i selected used sum )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 |--
   EX (sorted_roads_2: (@list ((Z * Z) * Z)))  (sorted_raw_2: (@list Z))  (order_2: (@list Z))  (selected_2: (@list Z)) ,
   “ (2 <= n) ”
@@ -3049,7 +2885,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z)  `(Inhabit
   **  ((( &( "input" ) )) # Ptr  |-> input)
   **  (EdgeArray.full input m roads )
 |--
-  “ (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof( "anonymous struct 1" ) )) (32)) m ) ”
+  “ (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ) )) (32)) m ) ”
 ) \/
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (k <= INT64_MAX)) (PreH2 : (k >= INT64_MIN)) (PreH3 : (m <= INT_MAX)) (PreH4 : (n <= INT_MAX)) (PreH5 : (m >= INT_MIN)) (PreH6 : (n >= INT_MIN)) (PreH7 : (2 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (EdgeAllocationFits m )) (PreH10 : (1 <= k)) (PreH11 : (k <= 1000000000)) (PreH12 : ((n - 1 ) <= ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH13 : forall (i : Z), (((0 <= i) /\ (i < ((@Zlength ((Z * Z) * Z)) (roads)))) -> ((((((1 <= (ztriple_1 ((Znth i roads inhabitant)))) /\ ((ztriple_1 ((Znth i roads inhabitant))) <= n)) /\ (1 <= (ztriple_2 ((Znth i roads inhabitant))))) /\ ((ztriple_2 ((Znth i roads inhabitant))) <= n)) /\ (1 <= (ztriple_3 ((Znth i roads inhabitant))))) /\ ((ztriple_3 ((Znth i roads inhabitant))) <= 1000000000)))) (PreH14 : (Pre n k roads )) (PreH15 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))),
@@ -3060,7 +2896,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z)  `(Inhabit
   **  ((( &( "input" ) )) # Ptr  |-> input)
   **  (EdgeArray.full input m roads )
 |--
-  “ (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof( "anonymous struct 1" ) )) (32)) m ) ”
+  “ (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ) )) (32)) m ) ”
 ).
 
 Definition solver_partial_solve_wit_1_pure_split_goal_1 :=
@@ -3072,7 +2908,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z)  `(Inhabit
   **  ((( &( "input" ) )) # Ptr  |-> input)
   **  (EdgeArray.full input m roads )
 |--
-  “ (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof( "anonymous struct 1" ) )) (32)) m ) ”
+  “ (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ) )) (32)) m ) ”
 .
 
 Definition solver_partial_solve_wit_1_aux :=
@@ -3080,7 +2916,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z)  `(Inhabit
   (EdgeArray.full input m roads )
 |--
   “ (0 <= m) ”
-  &&  “ (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof( "anonymous struct 1" ) )) (32)) m ) ”
+  &&  “ (EdgeAllocationSize (unsigned_last_nbits ((m * sizeof( struct "anonymous P059_1468J_road_reform struct 1" ) )) (32)) m ) ”
   &&  “ (2 <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (EdgeAllocationFits m ) ”
@@ -3109,7 +2945,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (closest: 
 &&
 (FnPtrSpec.cmp_edge.default))
 |--
-  “ (EdgeAllocationSize sizeof( "anonymous struct 1" ) 1 ) ”
+  “ (EdgeAllocationSize sizeof( struct "anonymous P059_1468J_road_reform struct 1" ) 1 ) ”
 ) \/
 (
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (closest: Z) (e: Z)  (PreH1 : (closest <= INT64_MAX)) (PreH2 : (k <= INT64_MAX)) (PreH3 : (closest >= INT64_MIN)) (PreH4 : (k >= INT64_MIN)) (PreH5 : (m <= INT_MAX)) (PreH6 : (n <= INT_MAX)) (PreH7 : (m >= INT_MIN)) (PreH8 : (n >= INT_MIN)) (PreH9 : (2 <= n)) (PreH10 : (n <= 200000)) (PreH11 : (1 <= k)) (PreH12 : (k <= 1000000000)) (PreH13 : (Pre n k roads )) (PreH14 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH15 : ((n - 1 ) <= m)) (PreH16 : (0 <= closest)) (PreH17 : (closest <= 1000000000)) (PreH18 : (ClosestRoadPrefix k roads m closest )),
@@ -3124,7 +2960,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (closest: 
 &&
 (FnPtrSpec.cmp_edge.default))
 |--
-  “ (EdgeAllocationSize sizeof( "anonymous struct 1" ) 1 ) ”
+  “ (EdgeAllocationSize sizeof( struct "anonymous P059_1468J_road_reform struct 1" ) 1 ) ”
 ).
 
 Definition solver_partial_solve_wit_2_pure_split_goal_1 :=
@@ -3140,7 +2976,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (closest: 
 &&
 (FnPtrSpec.cmp_edge.default))
 |--
-  “ (EdgeAllocationSize sizeof( "anonymous struct 1" ) 1 ) ”
+  “ (EdgeAllocationSize sizeof( struct "anonymous P059_1468J_road_reform struct 1" ) 1 ) ”
 .
 
 Definition solver_partial_solve_wit_2_aux :=
@@ -3151,7 +2987,7 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (closest: 
 (FnPtrSpec.cmp_edge.default))
 |--
 (  “ (m = ((@Zlength ((Z * Z) * Z)) (roads))) ”
-  &&  “ (EdgeAllocationSize sizeof( "anonymous struct 1" ) 1 ) ”
+  &&  “ (EdgeAllocationSize sizeof( struct "anonymous P059_1468J_road_reform struct 1" ) 1 ) ”
   &&  “ (2 <= n) ”
   &&  “ (n <= 200000) ”
   &&  “ (1 <= k) ”
@@ -3230,9 +3066,9 @@ Definition solver_partial_solve_wit_5 :=
 forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_roads: (@list ((Z * Z) * Z))) (sorted_raw: (@list Z)) (order: (@list Z)) (parent: (@list Z)) (selected: (@list Z)) (i: Z) (used: Z) (sum: Z) (closest: Z) (e: Z) (p: Z)  `(Inhabited ((Z * Z) * Z)) (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= k)) (PreH4 : (k <= 1000000000)) (PreH5 : (Pre n k roads )) (PreH6 : (m = ((@Zlength ((Z * Z) * Z)) (roads)))) (PreH7 : ((n - 1 ) <= m)) (PreH8 : (0 <= i)) (PreH9 : (i < m)) (PreH10 : (0 <= used)) (PreH11 : (used < (n - 1 ))) (PreH12 : (0 <= sum)) (PreH13 : (sum <= (200000 * 1000000000 ))) (PreH14 : (0 <= closest)) (PreH15 : (closest <= 1000000000)) (PreH16 : (((@Zlength Z) (parent)) = n)) (PreH17 : forall (j : Z), (((0 <= j) /\ (j < n)) -> ((0 <= (Znth j parent 0)) /\ ((Znth j parent 0) < n)))) (PreH18 : (RoadSortResult roads sorted_roads sorted_raw order )) (PreH19 : (1 <= (ztriple_1 ((Znth i sorted_roads inhabitant))))) (PreH20 : ((ztriple_1 ((Znth i sorted_roads inhabitant))) <= n)) (PreH21 : (1 <= (ztriple_2 ((Znth i sorted_roads inhabitant))))) (PreH22 : ((ztriple_2 ((Znth i sorted_roads inhabitant))) <= n)) (PreH23 : (ClosestRoadPrefix k roads m closest )) (PreH24 : (DSUState n roads selected parent )) (PreH25 : (KruskalPrefixState n k roads sorted_roads order i selected used sum )),
   (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  (IntArray.full p n parent )
 |--
   “ (0 <= ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 )) ”
@@ -3268,9 +3104,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   &&  (IntArray.full p n parent )
   **  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 .
 
 Definition solver_partial_solve_wit_6_pure :=
@@ -3290,9 +3126,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (DSUState n roads selected parents_after ) ”
@@ -3313,9 +3149,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (DSUState n roads selected parents_after ) ”
@@ -3337,9 +3173,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (EdgeArray.full input m roads )
   **  ((( &( "e" ) )) # Ptr  |-> e)
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
   **  ((( &( "p" ) )) # Ptr  |-> p)
 |--
   “ (DSUState n roads selected parents_after ) ”
@@ -3350,9 +3186,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   (IntArray.full p n parents_after )
   **  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 |--
   “ (0 <= ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 )) ”
   &&  “ (((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ) < n) ”
@@ -3393,9 +3229,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   &&  (IntArray.full p n parents_after )
   **  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 .
 
 Definition solver_partial_solve_wit_6 := solver_partial_solve_wit_6_pure -> solver_partial_solve_wit_6_aux.
@@ -3405,9 +3241,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   (IntArray.full p n parents_after_2 )
   **  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 |--
   “ (retval <> retval_2) ”
   &&  “ (0 <= retval_2) ”
@@ -3451,9 +3287,9 @@ forall (roads: (@list ((Z * Z) * Z))) (n: Z) (m: Z) (k: Z) (input: Z) (sorted_ro
   **  (IntArray.missing_i p retval 0 n parents_after_2 )
   **  (EdgeArray.full input m roads )
   **  (EdgeArray.missing_i e i 0 m sorted_roads )
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
-  **  ((&(((e + (i * sizeof( "anonymous struct 1" ))))  # "anonymous struct 1" ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "u")) # Int  |-> ((ztriple_1 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "v")) # Int  |-> ((ztriple_2 ((Znth i sorted_roads inhabitant))) - 1 ))
+  **  ((&(((RE_const ((e + (i * sizeof( struct "anonymous P059_1468J_road_reform struct 1" )))) (FET_struct "anonymous P059_1468J_road_reform struct 1"))) ->ₛ "w")) # Int64  |-> (ztriple_3 ((Znth i sorted_roads inhabitant))))
 .
 
 Definition solver_partial_solve_wit_8_pure :=

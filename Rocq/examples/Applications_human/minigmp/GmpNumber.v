@@ -901,21 +901,25 @@ Record bigint_ent: Type := {
     sign: Prop;
 }.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Definition store_Z (x: addr) (n: Z): Assertion :=
   EX (ptr: addr) (size cap: Z),
     “ Zabs size <= cap ” && 
     “ same_sign n size ” && mpd_store_Z_compact UINT_MOD ptr (Z.abs n) (Z.abs size) ** UIntArray.undef_seg ptr (Z.abs size) cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
-    &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
+    &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> size **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
 
 Definition store_Z_remain_size (x: addr) (n: Z) (real_size: Z): Assertion :=
   EX (ptr: addr) (old_size cap: Z),
     “ Zabs real_size <= cap ” && 
     “ same_sign n real_size ” && mpd_store_Z_compact UINT_MOD ptr (Z.abs n) (Z.abs real_size) ** UIntArray.undef_seg ptr (Z.abs real_size) cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> old_size **
-    &(x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
-    &(x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
+    &(x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> old_size **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap **
+    &(x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr.
 
 Lemma mpd_store_Z_bound: forall ptr n size,
   mpd_store_Z UINT_MOD ptr n size |-- 
@@ -1496,3 +1500,5 @@ Proof.
   rewrite UIntArray.full_empty.
   entailer!.
 Qed.
+
+End WithCEnv.

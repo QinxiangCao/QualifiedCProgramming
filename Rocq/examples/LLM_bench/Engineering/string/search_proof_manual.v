@@ -17,18 +17,6 @@ Proof.
 Qed.
 
 
-Lemma verified_memchr_entail_wit_2 : memchr_entail_wit_2.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  split_pure_spatial.
-  - cancel.
-  - split_pures; dump_pre_spatial; try assumption; try lia.
-    intros k Hk.
-    destruct (Z.eq_dec k i) as [Heq | Hneq].
-    + subst k. exact PreH1.
-    + apply PreH11. lia.
-Qed.
-
 Lemma proof_of_memchr_return_wit_1_split_goal_1 : memchr_return_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
@@ -52,7 +40,7 @@ Proof.
   split; [lia |].
   split; [exact PreH1 |].
   split; [exact PreH11 |].
-  rewrite sizeof_char. lia.
+  change (s + i * 1 = s + i). lia.
 Qed.
 
 Lemma proof_of_memchr_return_wit_2 : memchr_return_wit_2.
@@ -127,7 +115,7 @@ Proof.
   unfold strchr_result.
   right. split.
   - rewrite PreH1 in PreH9. rewrite <- Hi. exact PreH9.
-  - left. split; [reflexivity | rewrite sizeof_char; lia].
+  - left. split; [reflexivity | lia].
 Qed.
 
 Lemma proof_of_strchr_return_wit_2 : strchr_return_wit_2.
@@ -145,7 +133,7 @@ Proof.
   left. exists i.
   split; [lia |].
   split; [exact PreH1 |].
-  split; [exact PreH9 | rewrite sizeof_char; lia].
+  split; [exact PreH9 | lia].
 Qed.
 
 Lemma proof_of_strchr_return_wit_3 : strchr_return_wit_3.
@@ -154,3 +142,14 @@ Proof.
   Goal_apply proof_of_strchr_return_wit_3_split_goal_1.
 Qed.
 
+Lemma verified_memchr_entail_wit_2 : memchr_entail_wit_2.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  split_pure_spatial.
+  - cancel.
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    intros k Hk.
+    destruct (Z.eq_dec k i) as [Heq | Hneq].
+    + subst k. exact PreH1.
+    + apply PreH11. lia.
+Qed.

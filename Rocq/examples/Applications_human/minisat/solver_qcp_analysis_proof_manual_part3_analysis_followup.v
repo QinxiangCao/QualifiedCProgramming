@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -292,7 +293,7 @@ Proof.
       H_analyze_clear_loop_inv.
   pose proof (analyze_clear_done__analyze anz_n i (ms_tagged Mstats) (ms_tags Mstats) tags_now
     H_analyze_clear_loop_inv ltac:(lia)) as Hdone.
-  sep_apply (Veci.rep_ptr_rep (&( s # "solver_t" ->ₛ "tagged")) tagged
+  sep_apply (Veci.rep_ptr_rep (&( s # struct "solver_t" ->ₛ "tagged")) tagged
     (sublist 0 0 (ms_tagged Mstats))).
   Exists tags_now (sublist 0 0 (ms_tagged Mstats)).
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
@@ -414,23 +415,25 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_41_learnt : solver_analyze_safety_wit_41_learnt.
+Lemma proof_of_solver_analyze_safety_wit_37_learnt : solver_analyze_safety_wit_37_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  msat_analyze_scan_count_bound.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_69_learnt : solver_analyze_safety_wit_69_learnt.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_analyze_safety_wit_51_learnt : solver_analyze_safety_wit_51_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures.
  - dump_pre_spatial. msat_analyze_bound_scan_index_by_nodup anz_n Ccur j Hinv clause_words2.
  - dump_pre_spatial. lia.
 Qed.
+*)
 
 
-Lemma proof_of_solver_analyze_safety_wit_73_learnt : solver_analyze_safety_wit_73_learnt.
+Lemma proof_of_solver_analyze_safety_wit_53_learnt : solver_analyze_safety_wit_53_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures; dump_pre_spatial.
@@ -533,7 +536,7 @@ Proof.
     levels_ptr retval_6 lrm_n (mt_levels (ms_core M0)).
   msat_restore_array_read CharArray.missing_i_merge_to_seg
     tags_ptr retval_6 lrm_n tags_now.
-  sep_apply (Veci.rep_ptr_rep (&( s # "solver_t" ->ₛ "stack")) p
+  sep_apply (Veci.rep_ptr_rep (&( s # struct "solver_t" ->ₛ "stack")) p
     (sublist 0 (Zlength stack_now - 1) stack_now)).
   destruct (Z_lt_ge_dec top (Zlength tagged_now)) as [Hlt | Hge].
   - assert (Htagvar : 0 <= Znth top tagged_now 0 < lrm_n).

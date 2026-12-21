@@ -45,11 +45,17 @@ Completed program and strategy runs archive `ISABELLE_GOALS.tsv`,
 `LIBRARY_SUPPORT_INPUTS.json`, plus strategy `STRATEGY_TASK.json`, under their run reports and remove
 them from the formal package. The `.thy` files and `ROOT` remain ordinary build
 inputs. Pending and failed packages keep their metadata.
+`HEADER_OWNERSHIP.json` is deliberately retained: it records shared header owners,
+source dependencies and generated-definition identities needed for safe replay.
 
 Shared theories supplied by named sessions are imported from those sessions.
 Case-owned local helper theories stay with their case. Isolated checks may stage
 temporary copies; publication copies only the local inputs needed by the package.
 Shared source files remain part of input validation even when no copy is published.
+Use repeatable `--header-owner-package <directory>` to select an existing header
+owner outside the registered package set. Reuse validates the parsed definition
+fingerprint as well as source bytes, ABI and owner theory hashes. Different macro
+contexts cannot silently reuse incompatible header datatypes or layouts.
 
 Recheck a source-only package with `--input-source path/to/case.c`; pass the same
 `--include` and `--extra-arg` options used for generation when needed. Metadata is

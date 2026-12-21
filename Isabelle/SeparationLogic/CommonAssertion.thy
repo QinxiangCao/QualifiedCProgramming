@@ -12,6 +12,32 @@ theory CommonAssertion
     "HOL-Eisbach.Eisbach"
 begin
 
+text \<open>Architecture-only fallback notation is separate from the generic
+  storage rules. Each concrete Rules profile supplies its own four opaque
+  operations; this locale imposes no layout or field-address assumptions.\<close>
+
+locale ArchDefaultCEnv =
+  fixes arch_ptr_size :: nat
+    and default_variable_address :: "string \<Rightarrow> addr"
+    and default_variable_type :: "string \<Rightarrow> c_object_type"
+    and default_field_type :: "c_object_type \<Rightarrow> string \<Rightarrow> c_object_type option"
+    and default_field_address :: "addr \<Rightarrow> c_object_type \<Rightarrow> string \<Rightarrow> addr option"
+begin
+
+definition CEnvInstance :: c_env where
+  "CEnvInstance = \<lparr>
+    cenv_ptr_size = int arch_ptr_size,
+    cenv_sizeof_struct_type = (\<lambda>_. None),
+    cenv_sizeof_union_type = (\<lambda>_. None),
+    cenv_sizeof_enum_type = (\<lambda>_. None),
+    cenv_sizeof_alias_type = (\<lambda>_. None),
+    cenv_variable_address = default_variable_address,
+    cenv_variable_type = default_variable_type,
+    cenv_field_type = default_field_type,
+    cenv_field_address = default_field_address \<rparr>"
+
+end
+
 
 locale BasePred_Operations = DerivedNamesSig join is_unit
   for join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
@@ -109,9 +135,7 @@ locale DerivedPredSig_Internal =
   laws?: simple_c_arch_separation_logic arch_ptr_size arch_ptr_align arch_addr_max_unsigned
     join is_unit mstore mstore_noninit +
   endian?: CEndianSig_Internal endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes
-    endian_merge_short endian_merge_int endian_merge_int64 +
-  cnote?: CNotationSig_Internal sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type
-    eval_addr_expr arch_ptr_size arch_ptr_align arch_addr_max_unsigned rvalue_expr_equiv lvalue_expr_equiv
+    endian_merge_short endian_merge_int endian_merge_int64
   for arch_ptr_size :: nat
     and arch_ptr_align :: int
     and arch_addr_max_unsigned :: int
@@ -129,15 +153,8 @@ locale DerivedPredSig_Internal =
     and endian_merge_int64 ::
       "int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow>
        int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> bool"
-    and sizeof_struct_type :: "string \<Rightarrow> int"
-    and sizeof_union_type :: "string \<Rightarrow> int"
-    and sizeof_enum_type :: "string \<Rightarrow> int"
-    and sizeof_alias_type :: "string \<Rightarrow> int"
-    and eval_addr_expr :: "rvalue_expr \<Rightarrow> addr"
-    and rvalue_expr_equiv :: "rvalue_expr \<Rightarrow> rvalue_expr \<Rightarrow> bool"
-    and lvalue_expr_equiv :: "lvalue_expr \<Rightarrow> lvalue_expr \<Rightarrow> bool"
 
-locale simple_c_context = c_layout_Internal + simple_c_separation_logic
+locale simple_c_context = simple_c_separation_logic
 
 context DerivedPred_Operations_Internal
 begin
@@ -670,6 +687,36 @@ definition store_ptr :: "addr \<Rightarrow> int \<Rightarrow> 'm Model_L" where
 
 end
 
+text \<open>Generic integer stores mirror the Rocq/Lean source operations.
+  Coqlib.zpow retains the source zero result for negative exponents, including
+  the signed zero-byte boundary. Existing scalar definitions are unchanged.\<close>
+
+definition valid_signed_value :: "nat \<Rightarrow> int \<Rightarrow> bool" where
+  "valid_signed_value n v \<longleftrightarrow>
+    - Coqlib.zpow 2 (8 * int n - 1) \<le> v \<and> v < Coqlib.zpow 2 (8 * int n - 1)"
+
+definition valid_unsigned_value :: "nat \<Rightarrow> int \<Rightarrow> bool" where
+  "valid_unsigned_value n v \<longleftrightarrow> 0 \<le> v \<and> v < Coqlib.zpow 2 (8 * int n)"
+
+context DerivedPred_Operations_Internal
+begin
+
+definition store_integer :: "nat \<Rightarrow> int \<Rightarrow> addr \<Rightarrow> int \<Rightarrow> 'm Model_L" where
+  "store_integer n alignment p v =
+    \<lceil>valid_object p (int n) alignment \<and> valid_signed_value n v\<rceil>\<^sub>p &&
+      store_bytes_Z p n v"
+
+definition store_uinteger :: "nat \<Rightarrow> int \<Rightarrow> addr \<Rightarrow> int \<Rightarrow> 'm Model_L" where
+  "store_uinteger n alignment p v =
+    \<lceil>valid_object p (int n) alignment \<and> valid_unsigned_value n v\<rceil>\<^sub>p &&
+      store_bytes_Z p n v"
+
+definition undef_store_integer :: "nat \<Rightarrow> int \<Rightarrow> addr \<Rightarrow> 'm Model_L" where
+  "undef_store_integer n alignment p =
+    \<lceil>valid_object p (int n) alignment\<rceil>\<^sub>p && store_bytes_noninit p n"
+
+end
+
 context SimpleC_Arch_Operations
 begin
 
@@ -693,40 +740,97 @@ definition dup_data_at_error :: "addr \<Rightarrow> 'm Model_L" where
 definition dup_data_at_error_prop :: bool where
   "dup_data_at_error_prop \<longleftrightarrow> True"
 
-fun store_array_rec ::
+fun indexed_seg ::
+  "(int \<Rightarrow> 'a \<Rightarrow> 'm Model_L) \<Rightarrow>
+    int \<Rightarrow> int \<Rightarrow> 'a list \<Rightarrow> 'm Model_L" where
+  "indexed_seg P lo hi [] =(\<lceil>(lo=hi)\<rceil>\<^sub>p) && emp"
+| "indexed_seg P lo hi (a#l) =(P lo a) \<star>\<^sub>p (indexed_seg P (lo+1) hi l)"
+
+abbreviation store_array_rec ::
   "(addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L) \<Rightarrow>
     addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'a list \<Rightarrow> 'm Model_L" where
-  "store_array_rec storeA x lo hi [] =(\<lceil>(lo=hi)\<rceil>\<^sub>p) && ((\<lceil>(([]::'a list)=[])\<rceil>\<^sub>p) && emp)"
-| "store_array_rec storeA x lo hi (a#l) =(storeA x lo a) \<star>\<^sub>p (store_array_rec storeA x (lo+1) hi l)"
+  "store_array_rec storeA x lo hi l \<equiv> indexed_seg (storeA x) lo hi l"
 
-fun store_array_missing_i_rec ::
+lemma store_array_rec_simps [simp]:
+  "indexed_seg P lo hi [] =(\<lceil>(lo=hi)\<rceil>\<^sub>p) && emp"
+  "indexed_seg P lo hi (a#l) =(P lo a) \<star>\<^sub>p (indexed_seg P (lo+1) hi l)"
+  by (simp_all add: andp_def coq_prop_def)
+
+
+fun indexed_missing_i ::
+  "(int \<Rightarrow> 'a \<Rightarrow> 'm Model_L) \<Rightarrow>
+    int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'a list \<Rightarrow> 'm Model_L" where
+  "indexed_missing_i P i lo hi [] =\<lceil>False\<rceil>\<^sub>p"
+| "indexed_missing_i P i lo hi (a#l) =((\<lceil>(i=lo)\<rceil>\<^sub>p) && (indexed_seg P (lo+1) hi l)) || ((\<lceil>(i>lo)\<rceil>\<^sub>p) && ((P lo a) \<star>\<^sub>p (indexed_missing_i P i (lo+1) hi l)))"
+
+abbreviation store_array_missing_i_rec ::
   "(addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L) \<Rightarrow>
     addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> 'a list \<Rightarrow> 'm Model_L" where
-  "store_array_missing_i_rec storeA x i lo hi [] =\<lceil>False\<rceil>\<^sub>p"
-| "store_array_missing_i_rec storeA x i lo hi (a#l) =((\<lceil>(i=lo)\<rceil>\<^sub>p) && (store_array_rec storeA x (lo+1) hi l)) || ((\<lceil>(i>lo)\<rceil>\<^sub>p) && ((storeA x lo a) \<star>\<^sub>p (store_array_missing_i_rec storeA x i (lo+1) hi l)))"
+  "store_array_missing_i_rec storeA x i lo hi l \<equiv> indexed_missing_i (storeA x) i lo hi l"
 
-definition store_array ::
+lemma store_array_missing_i_rec_simps [simp]:
+  "indexed_missing_i P i lo hi [] =\<lceil>False\<rceil>\<^sub>p"
+  "indexed_missing_i P i lo hi (a#l) =((\<lceil>(i=lo)\<rceil>\<^sub>p) && (indexed_seg P (lo+1) hi l)) || ((\<lceil>(i>lo)\<rceil>\<^sub>p) && ((P lo a) \<star>\<^sub>p (indexed_missing_i P i (lo+1) hi l)))"
+  by simp_all
+
+
+definition indexed_full :: "(int \<Rightarrow> 'a \<Rightarrow> 'm Model_L) \<Rightarrow> int \<Rightarrow> 'a list \<Rightarrow> 'm Model_L" where
+  "indexed_full P n xs = indexed_seg P 0 n xs"
+
+abbreviation store_array ::
   "(addr \<Rightarrow> int \<Rightarrow> 'a \<Rightarrow> 'm Model_L) \<Rightarrow>
     addr \<Rightarrow> int \<Rightarrow> 'a list \<Rightarrow> 'm Model_L" where
-  "store_array storeA x n l = store_array_rec storeA x 0 n l"
+  "store_array storeA x n l \<equiv> indexed_full (storeA x) n l"
 
-fun store_undef_array_rec ::
+lemma store_array_def: "indexed_full P n l = indexed_seg P 0 n l"
+  by (simp only: indexed_full_def)
+
+fun indexed_undef_seg ::
+  "(int \<Rightarrow> 'm Model_L) \<Rightarrow>
+    int \<Rightarrow> int \<Rightarrow> nat \<Rightarrow> 'm Model_L" where
+  "indexed_undef_seg P lo hi 0 =(\<lceil>(lo=hi)\<rceil>\<^sub>p) && emp"
+| "indexed_undef_seg P lo hi (Suc n) =(P lo) \<star>\<^sub>p (indexed_undef_seg P (lo+1) hi n)"
+
+abbreviation store_undef_array_rec ::
   "(addr \<Rightarrow> int \<Rightarrow> 'm Model_L) \<Rightarrow>
     addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> nat \<Rightarrow> 'm Model_L" where
-  "store_undef_array_rec storeA x lo hi 0 =(\<lceil>(lo=hi)\<rceil>\<^sub>p) && emp"
-| "store_undef_array_rec storeA x lo hi (Suc n) =(storeA x lo) \<star>\<^sub>p (store_undef_array_rec storeA x (lo+1) hi n)"
+  "store_undef_array_rec storeA x lo hi n \<equiv> indexed_undef_seg (storeA x) lo hi n"
 
-fun store_undef_array_missing_i_rec ::
+lemma store_undef_array_rec_simps [simp]:
+  "indexed_undef_seg P lo hi 0 =(\<lceil>(lo=hi)\<rceil>\<^sub>p) && emp"
+  "indexed_undef_seg P lo hi (Suc n) =(P lo) \<star>\<^sub>p (indexed_undef_seg P (lo+1) hi n)"
+  by simp_all
+
+
+fun indexed_undef_missing_i ::
+  "(int \<Rightarrow> 'm Model_L) \<Rightarrow>
+    int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> nat \<Rightarrow> 'm Model_L" where
+  "indexed_undef_missing_i P i lo hi 0 =\<lceil>False\<rceil>\<^sub>p"
+| "indexed_undef_missing_i P i lo hi (Suc n) =((\<lceil>(i=lo)\<rceil>\<^sub>p) && (indexed_undef_seg P (lo+1) hi n)) || ((\<lceil>(i>lo)\<rceil>\<^sub>p) && ((P lo) \<star>\<^sub>p (indexed_undef_missing_i P i (lo+1) hi n)))"
+
+abbreviation store_undef_array_missing_i_rec ::
   "(addr \<Rightarrow> int \<Rightarrow> 'm Model_L) \<Rightarrow>
     addr \<Rightarrow> int \<Rightarrow> int \<Rightarrow> int \<Rightarrow> nat \<Rightarrow> 'm Model_L" where
-  "store_undef_array_missing_i_rec storeA x i lo hi 0 =\<lceil>False\<rceil>\<^sub>p"
-| "store_undef_array_missing_i_rec storeA x i lo hi (Suc n) =((\<lceil>(i=lo)\<rceil>\<^sub>p) && (store_undef_array_rec storeA x (lo+1) hi n)) || ((\<lceil>(i>lo)\<rceil>\<^sub>p) && ((storeA x lo) \<star>\<^sub>p (store_undef_array_missing_i_rec storeA x i (lo+1) hi n)))"
+  "store_undef_array_missing_i_rec storeA x i lo hi n \<equiv> indexed_undef_missing_i (storeA x) i lo hi n"
 
-definition store_undef_array ::
+lemma store_undef_array_missing_i_rec_simps [simp]:
+  "indexed_undef_missing_i P i lo hi 0 =\<lceil>False\<rceil>\<^sub>p"
+  "indexed_undef_missing_i P i lo hi (Suc n) =((\<lceil>(i=lo)\<rceil>\<^sub>p) && (indexed_undef_seg P (lo+1) hi n)) || ((\<lceil>(i>lo)\<rceil>\<^sub>p) && ((P lo) \<star>\<^sub>p (indexed_undef_missing_i P i (lo+1) hi n)))"
+  by simp_all
+
+
+definition indexed_undef_full :: "(int \<Rightarrow> 'm Model_L) \<Rightarrow> int \<Rightarrow> 'm Model_L" where
+  "indexed_undef_full P n = indexed_undef_seg P 0 n (nat n)"
+
+abbreviation store_undef_array ::
   "(addr \<Rightarrow> int \<Rightarrow> 'm Model_L) \<Rightarrow>
     addr \<Rightarrow> int \<Rightarrow> 'm Model_L" where
-  "store_undef_array storeA x n =
-    store_undef_array_rec storeA x 0 n (nat n)"
+  "store_undef_array storeA x n \<equiv> indexed_undef_full (storeA x) n"
+
+lemma store_undef_array_def:
+  "indexed_undef_full P n = indexed_undef_seg P 0 n (nat n)"
+  by (simp only: indexed_undef_full_def)
+
 
 fun store_align4_list :: "addr list \<Rightarrow> 'm Model_L" where
   "store_align4_list [] = emp"
@@ -820,17 +924,6 @@ definition poly_undef_store :: "front_end_type \<Rightarrow> addr \<Rightarrow> 
     | FET_long_double \<Rightarrow> undef_store_long_double x
     | FET_ptr \<Rightarrow> undef_store_ptr x
     | _ \<Rightarrow> Invalid_undef_store x)"
-
-end
-
-context SimpleC_Store_Operations
-begin
-
-definition struct_padding :: "lvalue_expr \<Rightarrow> string \<Rightarrow> 'm Model_L" where
-  "struct_padding _ _ = emp"
-
-definition union_padding :: "lvalue_expr \<Rightarrow> string \<Rightarrow> string \<Rightarrow> 'm Model_L" where
-  "union_padding _ _ _ = emp"
 
 end
 
@@ -1488,8 +1581,8 @@ method Goal_apply uses rule =
    | (prop_apply rule: rule; entailer_bang)\<close>)
 
 
-text \<open>The public storage interfaces select the fixed CNotation operations.
-  Only architecture, memory and the two source endian operations remain parameters.\<close>
+text \<open>The public storage interfaces depend only on architecture, memory and
+  the two source endian operations. Program layouts belong to a separate CEnv.\<close>
 
 locale DerivedPred_Operations = DerivedPred_Operations_Internal
     arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit
@@ -1509,8 +1602,7 @@ locale DerivedPred_Operations = DerivedPred_Operations_Internal
 locale DerivedPredSig = DerivedPred_Operations arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit endian_n_bytes_to_Z endian_Z_to_n_bytes +
   laws?: simple_c_arch_separation_logic arch_ptr_size arch_ptr_align arch_addr_max_unsigned
     join is_unit mstore mstore_noninit +
-  source_endian: CEndianSig endian_n_bytes_to_Z endian_Z_to_n_bytes +
-  source_notation: CNotationSig arch_ptr_size arch_ptr_align arch_addr_max_unsigned
+  source_endian: CEndianSig endian_n_bytes_to_Z endian_Z_to_n_bytes
   for arch_ptr_size :: nat and arch_ptr_align :: int and arch_addr_max_unsigned :: int
     and join :: "'m \<Rightarrow> 'm \<Rightarrow> 'm \<Rightarrow> bool"
     and is_unit :: "'m \<Rightarrow> bool"
@@ -1527,9 +1619,6 @@ sublocale retained?: DerivedPredSig_Internal
     "CEndian_Operations.merge_short endian_n_bytes_to_Z"
     "CEndian_Operations.merge_int endian_n_bytes_to_Z"
     "CEndian_Operations.merge_int64 endian_n_bytes_to_Z"
-    CNotation.sizeof_struct_type CNotation.sizeof_union_type
-    CNotation.sizeof_enum_type CNotation.sizeof_alias_type CNotation.eval_addr_expr
-    CNotation.rvalue_expr_equiv CNotation.lvalue_expr_equiv
   by unfold_locales
 
 end

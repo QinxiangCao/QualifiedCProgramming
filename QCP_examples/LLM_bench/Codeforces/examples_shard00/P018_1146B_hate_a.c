@@ -6,7 +6,7 @@
 #include "string.h"
 
 /* QCP_INSERT_BEGIN:P018_1146B_hate_a.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> option (list Z) -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
       (CharArray::undef_full : Z -> Z -> Assertion)
@@ -15,7 +15,7 @@
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P018_1146B_hate_a_lib */
 /*@ Import Isabelle imports P018_1146B_hate_a_lib */
 /* QCP_INSERT_END:P018_1146B_hate_a.support */
-/*@ Extern Coq
+/*@ Extern
       (FilteredPrefix : list Z -> Z -> list Z -> Prop)
       (NoAInterval : list Z -> Z -> Z -> Prop)
       (MatchedSuffixPrefix : list Z -> list Z -> Z -> Z -> Prop)

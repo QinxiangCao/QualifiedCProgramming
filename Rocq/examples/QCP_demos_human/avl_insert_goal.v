@@ -1,228 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.QCP_demos_human.avl_shape.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_human Require Import avl_insert_c_program.
 From SimpleC.EE.QCP_demos_human Require Import avl_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import avl_strategy_proof.
-
-Module Specs.
-Module insert.
-Definition default : naive_C_Rules.Spec ([ *  * struct "tree"; i32; i32], void)%ctype :=
-  fun F =>
-HoareFun ([ *  * struct "tree"; i32; i32], void)%ctype
-  (fun '((_ as p), ((_ as key), (_ as value))) =>
-  (EX (p_v: Z) ,
-  ((p) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )))
-  (fun '((_ as p), ((_ as key), (_ as value))) (_ : unit) =>
-  (EX (p_v_2: Z) ,
-  ((p) # Ptr  |-> p_v_2)
-  **  (store_tree_shape p_v_2 )))
-  F.
-End insert.
-Module balance.
-Definition default : naive_C_Rules.Spec ([ *  * struct "tree"], void)%ctype :=
-  fun F =>
-HoareFun ([ *  * struct "tree"], void)%ctype
-  (fun p =>
-  (EX (p_v: Z) ,
-  ((p) # Ptr  |-> p_v)
-  **  (store_tree_shape p_v )))
-  (fun p (_ : unit) =>
-  (EX (p_v_2: Z) ,
-  ((p) # Ptr  |-> p_v_2)
-  **  (store_tree_shape p_v_2 )))
-  F.
-End balance.
-Module balance_factor.
-Definition default : naive_C_Rules.Spec ([ * struct "tree"], i32)%ctype :=
-  fun F =>
-HoareFun ([ * struct "tree"], i32)%ctype
-  (fun root =>
-  ((store_tree_shape root )))
-  (fun root retval =>
-(orp
-  (“ (retval = 0) ”
-  &&  (store_tree_shape root ))
-(orp
-  (EX (k: Z)  (v: Z)  (h: Z)  (l: Z)  (r: Z) ,
-  “ (retval >= 0) ”
-  &&  “ (root <> 0) ”
-  &&  (single_tree_node root k v h l r )
-  **  (store_non_empty_tree l )
-  **  (store_tree_shape r ))
-(orp
-  (EX (k_2: Z)  (v_2: Z)  (h_2: Z)  (l_2: Z)  (r_2: Z) ,
-  “ (retval <= 0) ”
-  &&  “ (root <> 0) ”
-  &&  (single_tree_node root k_2 v_2 h_2 l_2 r_2 )
-  **  (store_tree_shape l_2 )
-  **  (store_non_empty_tree r_2 ))
-  (EX (k_3: Z)  (v_3: Z)  (h_3: Z)  (l_3: Z)  (r_3: Z)  (x: Z) ,
-  “ (retval = x) ”
-  &&  “ (root <> 0) ”
-  &&  (single_tree_node root k_3 v_3 h_3 l_3 r_3 )
-  **  (store_non_empty_tree l_3 )
-  **  (store_non_empty_tree r_3 ))))))
-  F.
-End balance_factor.
-Module rotateLR.
-Definition default : naive_C_Rules.Spec ([ * struct "tree"],  * struct "tree")%ctype :=
-  fun F =>
-ALL (k: Z),
-ALL (v: Z),
-ALL (h: Z),
-ALL (l: Z),
-ALL (r: Z),
-ALL (k1: Z),
-ALL (v1: Z),
-ALL (h1: Z),
-ALL (l1: Z),
-ALL (r1: Z),
-HoareFun ([ * struct "tree"],  * struct "tree")%ctype
-  (fun root =>
-  (“ (root <> 0) ”
-  &&  “ (l <> 0) ”
-  &&  (single_tree_node root k v h l r )
-  **  (single_tree_node l k1 v1 h1 l1 r1 )
-  **  (store_tree_shape r )
-  **  (store_tree_shape l1 )
-  **  (store_non_empty_tree r1 )))
-  (fun root retval =>
-  (“ (retval = r1) ”
-  &&  (store_non_empty_tree r1 )))
-  F.
-End rotateLR.
-Module rotateRL.
-Definition default : naive_C_Rules.Spec ([ * struct "tree"],  * struct "tree")%ctype :=
-  fun F =>
-ALL (k: Z),
-ALL (v: Z),
-ALL (h: Z),
-ALL (l: Z),
-ALL (r: Z),
-ALL (k1: Z),
-ALL (v1: Z),
-ALL (h1: Z),
-ALL (l1: Z),
-ALL (r1: Z),
-HoareFun ([ * struct "tree"],  * struct "tree")%ctype
-  (fun root =>
-  (“ (root <> 0) ”
-  &&  “ (r <> 0) ”
-  &&  (single_tree_node root k v h l r )
-  **  (single_tree_node r k1 v1 h1 l1 r1 )
-  **  (store_tree_shape l )
-  **  (store_non_empty_tree l1 )
-  **  (store_tree_shape r1 )))
-  (fun root retval =>
-  (“ (retval = l1) ”
-  &&  (store_non_empty_tree l1 )))
-  F.
-End rotateRL.
-Module rotateL.
-Definition default : naive_C_Rules.Spec ([ * struct "tree"],  * struct "tree")%ctype :=
-  fun F =>
-ALL (l: Z),
-ALL (r: Z),
-ALL (k: Z),
-ALL (v: Z),
-ALL (h: Z),
-HoareFun ([ * struct "tree"],  * struct "tree")%ctype
-  (fun root =>
-  (“ (root <> 0) ”
-  &&  (single_tree_node root k v h l r )
-  **  (store_tree_shape l )
-  **  (store_non_empty_tree r )))
-  (fun root retval =>
-  (“ (retval = r) ”
-  &&  (store_non_empty_tree r )))
-  F.
-End rotateL.
-Module rotateR.
-Definition default : naive_C_Rules.Spec ([ * struct "tree"],  * struct "tree")%ctype :=
-  fun F =>
-ALL (l: Z),
-ALL (r: Z),
-ALL (k: Z),
-ALL (v: Z),
-ALL (h: Z),
-HoareFun ([ * struct "tree"],  * struct "tree")%ctype
-  (fun root =>
-  (“ (root <> 0) ”
-  &&  (single_tree_node root k v h l r )
-  **  (store_non_empty_tree l )
-  **  (store_tree_shape r )))
-  (fun root retval =>
-  (“ (retval = l) ”
-  &&  (store_non_empty_tree l )))
-  F.
-End rotateR.
-Module update_height.
-Definition default : naive_C_Rules.Spec ([ * struct "tree"], void)%ctype :=
-  fun F =>
-HoareFun ([ * struct "tree"], void)%ctype
-  (fun root =>
-  ((store_non_empty_tree root )))
-  (fun root (_ : unit) =>
-  ((store_non_empty_tree root )))
-  F.
-End update_height.
-Module malloc_tree_node.
-Definition default : naive_C_Rules.Spec ([],  * struct "tree")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "tree")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "tree" ->ₛ "key")) # Int  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |->_)))
-  F.
-End malloc_tree_node.
-End Specs.
-
-Module FnPtrSpec.
-Module insert.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "insert" ) ) Specs.insert.default.
-End insert.
-Module balance.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "balance" ) ) Specs.balance.default.
-End balance.
-Module balance_factor.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "balance_factor" ) ) Specs.balance_factor.default.
-End balance_factor.
-Module rotateLR.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "rotateLR" ) ) Specs.rotateLR.default.
-End rotateLR.
-Module rotateRL.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "rotateRL" ) ) Specs.rotateRL.default.
-End rotateRL.
-Module rotateL.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "rotateL" ) ) Specs.rotateL.default.
-End rotateL.
-Module rotateR.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "rotateR" ) ) Specs.rotateR.default.
-End rotateR.
-Module update_height.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "update_height" ) ) Specs.update_height.default.
-End update_height.
-Module malloc_tree_node.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_tree_node" ) ) Specs.malloc_tree_node.default.
-End malloc_tree_node.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_human Require Import avl_insert_c_program_spec.
+Import avl_insert_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_human.avl_shape.
+Local Open Scope sac_scope.
 
 (*----- Function update_height -----*)
 
@@ -554,11 +338,11 @@ forall (root: Z) ,
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
 .
@@ -580,16 +364,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -613,16 +397,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -646,16 +430,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -675,11 +459,11 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
 .
 
@@ -706,21 +490,21 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_3)
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -751,21 +535,21 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  &&  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_3)
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -790,16 +574,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 .
@@ -823,16 +607,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 .
@@ -862,21 +646,21 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_3)
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -904,16 +688,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 .
@@ -943,21 +727,21 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_3)
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -984,16 +768,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 .
@@ -1019,16 +803,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 .
@@ -1048,11 +832,11 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (root <> 0) ”
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
 .
 
 (*----- Function rotateR -----*)
@@ -1079,16 +863,16 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z)  (PreH1 : (root <> 0)),
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
@@ -1109,16 +893,16 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
@@ -1139,16 +923,16 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
@@ -1169,16 +953,16 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (l <> 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> r_2)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
@@ -1200,11 +984,11 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2
   &&  “ (l <> 0) ”
   &&  “ (root <> 0) ”
   &&  (store_non_empty_tree root )
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> root)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> root)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree l_2 tr1 )
 .
 
@@ -1253,16 +1037,16 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z)  (PreH1 : (root <> 0)),
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
@@ -1283,16 +1067,16 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
@@ -1313,16 +1097,16 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
@@ -1343,16 +1127,16 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2
   &&  “ (tr_2 = (make_tree (tr1) (tr2))) ”
   &&  “ (r <> 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> l_2)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
@@ -1374,11 +1158,11 @@ forall (l: Z) (r: Z) (k: Z) (v: Z) (h: Z) (root: Z) (tr: tree) (tr_2: tree) (k_2
   &&  “ (r <> 0) ”
   &&  “ (root <> 0) ”
   &&  (store_non_empty_tree root )
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> root)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> root)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
 .
 
@@ -1432,21 +1216,21 @@ forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (k1: Z) (v1: Z) (h1: Z) (l1: Z) (r1: Z
   &&  “ (l1 <> 0) ”
   &&  “ (root <> 0) ”
   &&  “ (r <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r1)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l1)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h1)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v1)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k1)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l1)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l1)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l1)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l1)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l1)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r1)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l1)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h1)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v1)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k1)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r1 tr_2 )
@@ -1477,11 +1261,11 @@ forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (k1: Z) (v1: Z) (h1: Z) (l1: Z) (r1: Z
   &&  (single_tree_node r k1 v1 h1 l1 r1 )
   **  (store_non_empty_tree l1 )
   **  (store_tree_shape r1 )
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree l tr )
 .
 
@@ -1506,16 +1290,16 @@ forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (h1: Z) (l1: Z) (root: Z) (tr: tree) (
   &&  “ (l1 <> 0) ”
   &&  “ (root <> 0) ”
   &&  “ (r <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l1)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l1)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l1)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((l1)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l1)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l1) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree l tr )
@@ -1578,21 +1362,21 @@ forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (k1: Z) (v1: Z) (h1: Z) (l1: Z) (r1: Z
   &&  “ (r1 <> 0) ”
   &&  “ (root <> 0) ”
   &&  “ (l <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r1)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l1)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h1)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v1)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k1)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r1)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r1)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r1)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r1)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r1)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r1)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l1)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h1)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v1)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k1)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l1 tr_2 )
@@ -1623,11 +1407,11 @@ forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (k1: Z) (v1: Z) (h1: Z) (l1: Z) (r1: Z
   &&  (single_tree_node l k1 v1 h1 l1 r1 )
   **  (store_tree_shape l1 )
   **  (store_non_empty_tree r1 )
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr )
 .
 
@@ -1652,16 +1436,16 @@ forall (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (h1: Z) (r1: Z) (root: Z) (tr: tree) (
   &&  “ (r1 <> 0) ”
   &&  “ (root <> 0) ”
   &&  “ (l <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r1)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r1)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r1)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((r1)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r1)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |->_)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r1) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr )
@@ -1987,11 +1771,11 @@ forall (root: Z)  (PreH1 : (root <> 0)),
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
 .
@@ -2013,16 +1797,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -2046,16 +1830,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -2079,16 +1863,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
   **  (store_tree r tr2 )
@@ -2108,11 +1892,11 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
 .
 
@@ -2139,21 +1923,21 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_3)
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -2184,21 +1968,21 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  &&  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_3)
   **  (store_tree r_3 tr2_3 )
   **  (store_tree l_3 tr1_3 )
   **  (store_tree r_2 tr2_2 )
@@ -2223,16 +2007,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 .
@@ -2256,16 +2040,16 @@ forall (root: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr1: tree) (tr2:
   &&  “ (0 <= 255) ”
   &&  “ (0 >= 0) ”
   &&  “ (root <> 0) ”
-  &&  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((root)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((root)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((root)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((root)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((root)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (root) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2_2 )
   **  (store_tree l_2 tr1_2 )
 .
@@ -3911,16 +3695,16 @@ forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : 
   &&  “ (retval > 1) ”
   &&  “ (retval >= 0) ”
   &&  “ (p_v <> 0) ”
-  &&  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree r tr )
@@ -3946,11 +3730,11 @@ forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree)
   &&  “ (retval >= 0) ”
   &&  “ (p_v <> 0) ”
   &&  (store_tree_shape l )
-  **  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr )
   **  ((p) # Ptr  |-> p_v)
 .
@@ -3976,21 +3760,21 @@ forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z)  (P
   &&  “ (retval > 1) ”
   &&  “ (retval = x) ”
   &&  “ (p_v <> 0) ”
-  &&  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  &&  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_3)
   **  (store_tree r_3 tr2_2 )
   **  (store_tree l_3 tr1_2 )
   **  (store_tree r_2 tr2 )
@@ -4023,16 +3807,16 @@ forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr
   &&  “ (retval = x) ”
   &&  “ (p_v <> 0) ”
   &&  (store_tree_shape l )
-  **  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_3)
   **  (store_tree r_3 tr2_2 )
   **  (store_tree l_3 tr1_2 )
   **  ((p) # Ptr  |-> p_v)
@@ -4376,16 +4160,16 @@ forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z)  (PreH1 : 
   &&  “ (retval <= 1) ”
   &&  “ (retval <= 0) ”
   &&  “ (p_v <> 0) ”
-  &&  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  &&  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  (store_tree l tr )
@@ -4412,11 +4196,11 @@ forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (tr: tree)
   &&  “ (retval <= 0) ”
   &&  “ (p_v <> 0) ”
   &&  (store_tree_shape r )
-  **  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree l tr )
   **  ((p) # Ptr  |-> p_v)
 .
@@ -4443,21 +4227,21 @@ forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z)  (P
   &&  “ (retval <= 1) ”
   &&  “ (retval = x) ”
   &&  “ (p_v <> 0) ”
-  &&  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
-  **  ((&((r)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_3)
-  **  ((&((r)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_3)
-  **  ((&((r)  # "tree" ->ₛ "height")) # UChar  |-> h_3)
-  **  ((&((r)  # "tree" ->ₛ "value")) # Int  |-> v_3)
-  **  ((&((r)  # "tree" ->ₛ "key")) # Int  |-> k_3)
+  &&  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_3)
+  **  ((&(((RE_const (r) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_3)
   **  (store_tree r_3 tr2_2 )
   **  (store_tree l_3 tr1_2 )
   **  (store_tree r_2 tr2 )
@@ -4491,16 +4275,16 @@ forall (p: Z) (p_v: Z) (retval: Z) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (x: Z) (tr
   &&  “ (retval = x) ”
   &&  “ (p_v <> 0) ”
   &&  (store_tree_shape r )
-  **  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((l)  # "tree" ->ₛ "rchild")) # Ptr  |-> r_2)
-  **  ((&((l)  # "tree" ->ₛ "lchild")) # Ptr  |-> l_2)
-  **  ((&((l)  # "tree" ->ₛ "height")) # UChar  |-> h_2)
-  **  ((&((l)  # "tree" ->ₛ "value")) # Int  |-> v_2)
-  **  ((&((l)  # "tree" ->ₛ "key")) # Int  |-> k_2)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v_2)
+  **  ((&(((RE_const (l) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k_2)
   **  (store_tree r_2 tr2 )
   **  (store_tree l_2 tr1 )
   **  ((p) # Ptr  |-> p_v)
@@ -4851,11 +4635,11 @@ forall (p: Z) (key: Z) (value: Z) (p_v: Z) ,
 
 Definition insert_safety_wit_2 :=
 forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key)
-  **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
+  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> key)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "height")) # UChar  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |->_)
   **  ((( &( "root" ) )) # Ptr  |-> retval)
   **  ((( &( "p" ) )) # Ptr  |-> p)
   **  ((( &( "key" ) )) # Int  |-> key)
@@ -4868,11 +4652,11 @@ forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (ret
 
 Definition insert_safety_wit_3 :=
 forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key)
-  **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |-> 0)
-  **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |->_)
+  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> key)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "height")) # UChar  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |->_)
   **  ((( &( "root" ) )) # Ptr  |-> retval)
   **  ((( &( "p" ) )) # Ptr  |-> p)
   **  ((( &( "key" ) )) # Int  |-> key)
@@ -4885,11 +4669,11 @@ forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (ret
 
 Definition insert_safety_wit_4 :=
 forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key)
-  **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |->_)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |-> 0)
-  **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |-> 0)
+  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> key)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "height")) # UChar  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> 0)
   **  ((( &( "root" ) )) # Ptr  |-> retval)
   **  ((( &( "p" ) )) # Ptr  |-> p)
   **  ((( &( "key" ) )) # Int  |-> key)
@@ -4914,11 +4698,11 @@ forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (t
 
 Definition insert_return_wit_2 :=
 forall (p: Z) (key: Z) (value: Z) (p_v: Z) (tr: tree) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (tr = empty)) (PreH3 : (p_v = 0)),
-  ((&((retval)  # "tree" ->ₛ "key")) # Int  |-> key)
-  **  ((&((retval)  # "tree" ->ₛ "height")) # UChar  |-> 1)
-  **  ((&((retval)  # "tree" ->ₛ "value")) # Int  |-> value)
-  **  ((&((retval)  # "tree" ->ₛ "lchild")) # Ptr  |-> 0)
-  **  ((&((retval)  # "tree" ->ₛ "rchild")) # Ptr  |-> 0)
+  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> key)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> 1)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> value)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> 0)
+  **  ((&(((RE_const (retval) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> 0)
   **  ((p) # Ptr  |-> retval)
 |--
   EX (p_v_2: Z) ,
@@ -4967,11 +4751,11 @@ forall (p: Z) (p_v: Z)  (PreH1 : (p_v <> 0)),
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (p_v <> 0) ”
-  &&  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
+  &&  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
   **  ((p) # Ptr  |-> p_v)
@@ -4989,12 +4773,12 @@ forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (t
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (p_v <> 0) ”
-  &&  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
+  &&  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
   **  (store_tree_shape l )
-  **  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree r tr2 )
   **  ((p) # Ptr  |-> p_v)
 .
@@ -5011,11 +4795,11 @@ forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (t
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (p_v <> 0) ”
-  &&  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
-  **  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
-  **  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
+  &&  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
   **  (store_tree r tr2 )
   **  (store_tree l tr1 )
   **  ((p) # Ptr  |-> p_v)
@@ -5034,12 +4818,12 @@ forall (p: Z) (key: Z) (p_v: Z) (tr: tree) (k: Z) (v: Z) (h: Z) (l: Z) (r: Z) (t
   &&  “ (h >= 0) ”
   &&  “ (tr = (make_tree (tr1) (tr2))) ”
   &&  “ (p_v <> 0) ”
-  &&  ((&((p_v)  # "tree" ->ₛ "rchild")) # Ptr  |-> r)
+  &&  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "rchild")) # Ptr  |-> r)
   **  (store_tree_shape r )
-  **  ((&((p_v)  # "tree" ->ₛ "lchild")) # Ptr  |-> l)
-  **  ((&((p_v)  # "tree" ->ₛ "height")) # UChar  |-> h)
-  **  ((&((p_v)  # "tree" ->ₛ "value")) # Int  |-> v)
-  **  ((&((p_v)  # "tree" ->ₛ "key")) # Int  |-> k)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "lchild")) # Ptr  |-> l)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "height")) # UChar  |-> h)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "value")) # Int  |-> v)
+  **  ((&(((RE_const (p_v) (FET_struct "tree"))) ->ₛ "key")) # Int  |-> k)
   **  (store_tree l tr1 )
   **  ((p) # Ptr  |-> p_v)
 .

@@ -11,7 +11,9 @@ Proof.
   2: lia.
   Intros v0.
   Exists v0.
-  entailer!.
+  normalize.
+  cancel (IntArray.missing_i_shape p i 0 n).
+  cancel ((p + i * sizeof(INT)) # Int |-> v0).
   Intros_r v.
   apply_sepcon_adjoint.
   Intros.
@@ -25,7 +27,9 @@ Proof.
   rewrite (IntArray.seg_shape_unfold p x y) by lia.
   Intros v0.
   Exists v0.
-  entailer!.
+  normalize.
+  cancel (IntArray.seg_shape p (x + 1) y).
+  cancel ((p + x * sizeof(INT)) # Int |-> v0).
   Intros_r v.
   apply_sepcon_adjoint.
   Intros.

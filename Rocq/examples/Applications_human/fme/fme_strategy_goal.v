@@ -1,7 +1,13 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.fme.fme_lib.
-Local Open Scope sac.
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition fme_strategy5 :=
   TT &&
@@ -217,9 +223,9 @@ Definition fme_strategy11 :=
       TT &&
       (“ (h <> 0) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "coef") h)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "coef"))) h)) **
       ((coef_array h n x)) **
-      ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "next") y)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "next"))) y)) **
       ((InequList y n l))
       ) ** (
       TT &&
@@ -243,9 +249,9 @@ Definition fme_strategy12 :=
       TT &&
       (“ (h <> 0) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "coef") h)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "coef"))) h)) **
       ((coef_array h n x)) **
-      ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "next") y)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "next"))) y)) **
       ((InequList y n l)) -*
       TT &&
       emp **
@@ -291,10 +297,10 @@ Definition fme_strategy9 :=
       ALL (q : Z),
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "coef") q) || (poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "next") q)) -*
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "coef"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "next"))) q)) -*
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "coef") q) || (poly_store FET_ptr &( ((p)) # "InequList" ->ₛ "next") q))
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "coef"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_alias "InequList")) "next"))) q))
         ).
 
 Definition fme_strategy10 :=

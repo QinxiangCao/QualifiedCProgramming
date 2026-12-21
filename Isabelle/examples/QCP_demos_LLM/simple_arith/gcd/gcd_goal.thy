@@ -4,13 +4,15 @@ begin
 
 named_theorems gcd_goal_vc_proofs "Primary VC proofs"
 
-locale gcd_goal_Operations = QCP32BE_Operations 
+locale gcd_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation gcd_safety_wit_1 :: "bool" where
   "gcd_safety_wit_1 \<equiv>
@@ -20,8 +22,8 @@ abbreviation gcd_safety_wit_1 :: "bool" where
       (y >= INT_MIN) \<longrightarrow>
       (INT_MIN < x) \<longrightarrow>
       (INT_MIN < y) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation gcd_safety_wit_2 :: "bool" where
@@ -33,8 +35,8 @@ abbreviation gcd_safety_wit_2 :: "bool" where
       (y >= INT_MIN) \<longrightarrow>
       (INT_MIN < x) \<longrightarrow>
       (INT_MIN < y) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>((x ~= (INT_MIN)) | (y ~= (-1)))\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>((x ~= (INT_MIN)) | (y ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(y ~= 0)\<rceil>\<^sub>p))))"
 
 abbreviation gcd_entail_wit_1 :: "bool" where
@@ -42,14 +44,14 @@ abbreviation gcd_entail_wit_1 :: "bool" where
     (\<forall> (x::int) (y::int).
       ((INT_MIN < x) \<longrightarrow>
       (INT_MIN < y) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(x <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(x <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(y <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>(y >= INT_MIN)\<rceil>\<^sub>p &&
   \<lceil>(INT_MIN < x)\<rceil>\<^sub>p &&
   \<lceil>(INT_MIN < y)\<rceil>\<^sub>p
-  &&  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)))))"
+  &&  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)))))"
 
 abbreviation gcd_return_wit_1 :: "bool" where
   "gcd_return_wit_1 \<equiv>
@@ -154,8 +156,8 @@ abbreviation gcd_partial_solve_wit_2_pure :: "bool" where
       (y >= INT_MIN) \<longrightarrow>
       (INT_MIN < x) \<longrightarrow>
       (INT_MIN < y) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(INT_MIN < (x % y))\<rceil>\<^sub>p))))) \<or>
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(INT_MIN < (x % y))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (x::int) (y::int).
       ((x >= INT_MIN) \<longrightarrow>
@@ -165,8 +167,8 @@ abbreviation gcd_partial_solve_wit_2_pure :: "bool" where
       (y >= INT_MIN) \<longrightarrow>
       (INT_MIN < x) \<longrightarrow>
       (INT_MIN < y) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(INT_MIN < (x % y))\<rceil>\<^sub>p)))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(INT_MIN < (x % y))\<rceil>\<^sub>p)))))"
 
 abbreviation gcd_partial_solve_wit_2_pure_split_goal_1 :: "bool" where
   "gcd_partial_solve_wit_2_pure_split_goal_1 \<equiv>
@@ -178,8 +180,8 @@ abbreviation gcd_partial_solve_wit_2_pure_split_goal_1 :: "bool" where
       (y >= INT_MIN) \<longrightarrow>
       (INT_MIN < x) \<longrightarrow>
       (INT_MIN < y) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(INT_MIN < (x % y))\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(INT_MIN < (x % y))\<rceil>\<^sub>p))))"
 
 abbreviation gcd_partial_solve_wit_2_aux :: "bool" where
   "gcd_partial_solve_wit_2_aux \<equiv>

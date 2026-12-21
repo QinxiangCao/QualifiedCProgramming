@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.merging_stones Require Import merging_stones_goal.
+From SimpleC.EE.LLM_bench.Algorithms.merging_stones Require Import merging_stones_c_program.
+#[local] Existing Instance merging_stones_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.merging_stones Require Import merging_stones_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_lib.
@@ -144,59 +146,30 @@ Qed.
 Lemma proof_of_mergingStones_entail_wit_3 : mergingStones_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia).
-  assert (Hrows__prefix_initialization : forall (count : nat) x lo m l,
-    0 <= m ->
-    IntArray.seg x (lo * m) ((lo + Z.of_nat count) * m) l |--
-    EX rows, “ Zlength rows = Z.of_nat count /\ Forall (fun row => Zlength row = m) rows ” &&
-      store_array_rec (IntArray2.row_store m) x lo (lo + Z.of_nat count) rows).
-  { induction count as [|count IH]; intros x lo m l Hm.
-    - simpl. replace (lo + 0) with lo by lia.
-      prop_apply (IntArray.seg_Zlength x (lo*m) (lo*m) l). Intros_p Hlen.
-      assert (l = nil) by (apply Zlength_nil_inv; lia). subst l.
-      rewrite IntArray.seg_empty. Intros_p Hempty.
-      Exists (@nil (list Z)). simpl.
-      split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
-    - rewrite Nat2Z.inj_succ.
-      replace (lo + Z.succ (Z.of_nat count)) with ((lo + 1) + Z.of_nat count) by lia.
-      sep_apply (IntArray.seg_split_to_seg x (lo*m) ((lo+1)*m)
-        (((lo+1)+Z.of_nat count)*m) l); [|nia].
-      sep_apply (IH x (lo+1) m (sublist ((lo+1)*m-lo*m)
-        (((lo+1)+Z.of_nat count)*m-lo*m) l) Hm).
-      Intros rows.
-      sep_apply (IntArray.seg_to_full x (lo*m) ((lo+1)*m)
-        (sublist 0 ((lo+1)*m-lo*m) l)).
-      replace ((lo+1)*m-lo*m) with m by ring.
-      prop_apply (IntArray.full_Zlength (x + lo*m*sizeof(INT)) m (sublist 0 m l)). Intros_p Hhead.
-      Exists ((sublist 0 m l) :: rows).
-      rewrite Zlength_cons. simpl store_array_rec.
-      unfold IntArray2.row_store, IntArray2.row_addr.
-      split_pure_spatial.
-      + cancel.
-        change (IntArray.full (x + lo*m*sizeof(INT)) m (sublist 0 m l) |--
-                IntArray.full (x + lo*m*sizeof(INT)) m (sublist 0 m l)).
-        cancel.
-      + split_pures; dump_pre_spatial; intuition (try constructor; auto; lia).
-  }
   assert (k = n*n) by lia. subst k.
-  pose proof (Hrows__prefix_initialization (Z.to_nat n) (&("dp")) 0 n dp_flat ltac:(lia)) as Hconvert.
-  rewrite Z2Nat.id in Hconvert by lia.
-  replace (0*n) with 0 in Hconvert by ring.
-  replace (0+n) with n in Hconvert by ring.
-  sep_apply Hconvert.
-  Intros rows.
+  prop_apply_p (IntArray.seg_Zlength (&("dp")) 0 (n*n) dp_flat).
+  Intros_p Hflatlen.
+  destruct (stone_flat_rows__storage_layout (Z.to_nat n) n dp_flat
+    ltac:(lia) ltac:(rewrite Z2Nat.id by lia; lia))
+    as [rows [Hlen [Hrows Hconcat]]].
+  rewrite Z2Nat.id in Hlen by lia.
+  sep_apply_l_atomic (IntArray.seg_to_full (&("dp")) 0 (n*n) dp_flat).
+  rewrite Z.mul_0_l, Z.add_0_r, Z.sub_0_r.
+  pose proof (IntArray2.full_unflatten (&("dp")) n n rows Hlen Hrows ltac:(lia)) as Hconvert.
+  rewrite Hconcat in Hconvert.
+  sep_apply_l_atomic Hconvert.
   Exists (0 :: nil) rows.
   sep_apply (IntArray.undef_seg_split_to_undef_seg (&("prefix")) 1 (n+1) 9 ltac:(lia)).
   split_pure_spatial.
   - change (0 + 1) with 1.
     sep_apply_l_atomic (IntArray.seg_single (&("prefix")) 0 0).
     change (0 + 1) with 1.
-    unfold IntArray2.full, store_array.
     repeat cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     + apply Forall_map.
       eapply Forall_impl with (P := fun row : list Z => Zlength row = n).
       * intros row Hrow. simpl. lia.
-      * tauto.
+      * exact Hrows.
     + intros j Hj. assert (j = 0) by lia. subst j. reflexivity.
 Qed.
 
@@ -547,28 +520,11 @@ Proof.
     replace (64-0) with 64 in Hmerge by lia.
     sep_apply_r_atomic Hmerge.
     cancel (IntArray.undef_seg (&("dp")) (n*n) 64).
-    unfold IntArray2.full, store_array.
-    change (store_array_rec (IntArray2.row_store n) (&("dp")) 0 n dp_l |--
-      IntArray.undef_seg (&("dp")) (0*n) (n*n)).
-    clear - PreH2.
-    generalize 0 as lo.
-    induction dp_l as [|row rows IH]; intros lo.
-    + simpl. Intros. subst n.
-      rewrite IntArray.undef_seg_empty. cancel.
-    + simpl store_array_rec.
-      prop_apply (store_array_rec_valid (list Z) (IntArray2.row_store n) (&("dp")) (lo+1) n rows).
-      Intros_p Hvalid.
-      sep_apply (IH (lo+1)).
-      unfold IntArray2.row_store, IntArray2.row_addr.
-      change (IntArray2.ElemArray.full ((&("dp"))+lo*n*sizeof(INT)) n row) with
-        (IntArray.full ((&("dp"))+lo*n*sizeof(INT)) n row).
-      sep_apply (IntArray.full_to_undef_full ((&("dp"))+lo*n*sizeof(INT)) n row).
-      sep_apply (IntArray.undef_full_to_undef_seg ((&("dp"))+lo*n*sizeof(INT)) n).
-      rewrite <- IntArray.undef_seg_shift.
-      replace (lo*n+0) with (lo*n) by ring.
-      replace (lo*n+n) with ((lo+1)*n) by ring.
-      sep_apply (IntArray.undef_seg_merge_to_undef_seg (&("dp")) (lo*n) ((lo+1)*n) (n*n)); try nia.
-      cancel.
+    sep_apply_l_atomic (IntArray2.full_flatten (&("dp")) n n dp_l ltac:(lia)).
+    change IntArray2.ElemArray.full with IntArray.full.
+    sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp")) (n*n) (concat dp_l)).
+    sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp")) (n*n)).
+    cancel.
   - split_pures; dump_pre_spatial; assumption.
 Qed.
 

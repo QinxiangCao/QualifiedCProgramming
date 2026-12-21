@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_strategy_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.CDCL.CDCL_qcp_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := CDCL_qcp_strategy_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition CDCL_qcp_strategy7 :=
   forall (j : Z) (live : Z) (n : Z) (original_count : Z) (snap : dense_snapshot) (F : cnf) (old : cdcl_view) (after_clear : cdcl_view) (target : Z) (cap : Z) (st : (@list Z)) (un : (@list Z)) (tc : (@list Z)) (dl : Z) (ranks : (Z -> (@option nat))) (n2 : Z) (variable : Z) (current : cdcl_view) (un_ptr : Z),
@@ -252,9 +260,9 @@ Definition CDCL_qcp_strategy15 :=
   ALL (reasons : Z) (values : Z) (levels : Z) (v_data : Z),
     TT &&
     emp **
-    ((poly_store FET_ptr &( ((v_data)) # "var_data" ->ₛ "value") values)) **
-    ((poly_store FET_ptr &( ((v_data)) # "var_data" ->ₛ "ancient") reasons)) **
-    ((poly_store FET_ptr &( ((v_data)) # "var_data" ->ₛ "dl") levels)) -*
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v_data) (FET_struct "var_data")) "value"))) values)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v_data) (FET_struct "var_data")) "ancient"))) reasons)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v_data) (FET_struct "var_data")) "dl"))) levels)) -*
     TT &&
     emp **
     ((var_header_rep v_data values reasons levels))
@@ -269,9 +277,9 @@ Definition CDCL_qcp_strategy16 :=
     (
     TT &&
     emp **
-    ((poly_store FET_ptr &( ((v_data)) # "var_data" ->ₛ "value") values)) **
-    ((poly_store FET_ptr &( ((v_data)) # "var_data" ->ₛ "ancient") reasons)) **
-    ((poly_store FET_ptr &( ((v_data)) # "var_data" ->ₛ "dl") levels))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v_data) (FET_struct "var_data")) "value"))) values)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v_data) (FET_struct "var_data")) "ancient"))) reasons)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v_data) (FET_struct "var_data")) "dl"))) levels))
     ) ** (
     TT &&
     emp -*
@@ -290,10 +298,10 @@ Definition CDCL_qcp_strategy17 :=
   ALL (unassigned : Z) (states : Z) (true_counts : Z) (rows : Z) (cl_data : Z),
     TT &&
     emp **
-    ((poly_store FET_ptr &( ((cl_data)) # "clause_data" ->ₛ "state") states)) **
-    ((poly_store FET_ptr &( ((cl_data)) # "clause_data" ->ₛ "lit_state") true_counts)) **
-    ((poly_store FET_ptr &( ((cl_data)) # "clause_data" ->ₛ "unassign_num") unassigned)) **
-    ((poly_store FET_ptr &( ((cl_data)) # "clause_data" ->ₛ "value") rows)) -*
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (cl_data) (FET_struct "clause_data")) "state"))) states)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (cl_data) (FET_struct "clause_data")) "lit_state"))) true_counts)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (cl_data) (FET_struct "clause_data")) "unassign_num"))) unassigned)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (cl_data) (FET_struct "clause_data")) "value"))) rows)) -*
     TT &&
     emp **
     ((clause_header_rep cl_data states true_counts unassigned rows))
@@ -308,10 +316,10 @@ Definition CDCL_qcp_strategy18 :=
     (
     TT &&
     emp **
-    ((poly_store FET_ptr &( ((cl_data)) # "clause_data" ->ₛ "state") states)) **
-    ((poly_store FET_ptr &( ((cl_data)) # "clause_data" ->ₛ "lit_state") true_counts)) **
-    ((poly_store FET_ptr &( ((cl_data)) # "clause_data" ->ₛ "unassign_num") unassigned)) **
-    ((poly_store FET_ptr &( ((cl_data)) # "clause_data" ->ₛ "value") rows))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (cl_data) (FET_struct "clause_data")) "state"))) states)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (cl_data) (FET_struct "clause_data")) "lit_state"))) true_counts)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (cl_data) (FET_struct "clause_data")) "unassign_num"))) unassigned)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (cl_data) (FET_struct "clause_data")) "value"))) rows))
     ) ** (
     TT &&
     emp -*
@@ -330,12 +338,12 @@ Definition CDCL_qcp_strategy19 :=
   ALL (v_data : Z) (cap : Z) (n : Z) (live : Z) (logical_dl : Z) (cl_data : Z) (s : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "v_size") n)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cl_size") live)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cl_maxsize") cap)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cur_dl") logical_dl)) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "v_data") v_data)) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "cl_data") cl_data)) -*
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_size"))) n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_size"))) live)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_maxsize"))) cap)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cur_dl"))) logical_dl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_data"))) v_data)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_data"))) cl_data)) -*
     TT &&
     emp **
     ((sat_header_rep s n live cap logical_dl v_data cl_data))
@@ -350,12 +358,12 @@ Definition CDCL_qcp_strategy20 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "v_size") n)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cl_size") live)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cl_maxsize") cap)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cur_dl") logical_dl)) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "v_data") v_data)) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "cl_data") cl_data))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_size"))) n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_size"))) live)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_maxsize"))) cap)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cur_dl"))) logical_dl)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_data"))) v_data)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_data"))) cl_data))
     ) ** (
     TT &&
     emp -*
@@ -374,12 +382,12 @@ Definition CDCL_qcp_strategy21 :=
   ALL (v_data : Z) (cap : Z) (n : Z) (live : Z) (cl_data : Z) (s : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "v_size") n)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cl_size") live)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cl_maxsize") cap)) **
-    ((poly_undef_store FET_int &( ((s)) # "sat_data" ->ₛ "cur_dl"))) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "v_data") v_data)) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "cl_data") cl_data)) -*
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_size"))) n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_size"))) live)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_maxsize"))) cap)) **
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cur_dl"))))) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_data"))) v_data)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_data"))) cl_data)) -*
     TT &&
     emp **
     ((sat_entry_header_rep s n live cap v_data cl_data))
@@ -394,12 +402,12 @@ Definition CDCL_qcp_strategy22 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "v_size") n)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cl_size") live)) **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "cl_maxsize") cap)) **
-    ((poly_undef_store FET_int &( ((s)) # "sat_data" ->ₛ "cur_dl"))) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "v_data") v_data)) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "cl_data") cl_data))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_size"))) n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_size"))) live)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_maxsize"))) cap)) **
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cur_dl"))))) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_data"))) v_data)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "cl_data"))) cl_data))
     ) ** (
     TT &&
     emp -*
@@ -492,9 +500,9 @@ Definition CDCL_qcp_strategy27 :=
   ALL (row : (@list Z)) (clause : Z) (s : Z) (v_data : Z) (levels : Z) (snap : dense_snapshot) (n : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "v_size") n)) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "v_data") v_data)) **
-    ((poly_store FET_ptr &( ((v_data)) # "var_data" ->ₛ "dl") levels)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_size"))) n)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_data"))) v_data)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v_data) (FET_struct "var_data")) "dl"))) levels)) **
     ((IntArray.full clause n row)) **
     ((IntArray.full levels n (snap_levels snap))) -*
     TT &&
@@ -511,9 +519,9 @@ Definition CDCL_qcp_strategy28 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((s)) # "sat_data" ->ₛ "v_size") n)) **
-    ((poly_store FET_ptr &( ((s)) # "sat_data" ->ₛ "v_data") v_data)) **
-    ((poly_store FET_ptr &( ((v_data)) # "var_data" ->ₛ "dl") levels)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_size"))) n)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "sat_data")) "v_data"))) v_data)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v_data) (FET_struct "var_data")) "dl"))) levels)) **
     ((IntArray.full clause n row)) **
     ((IntArray.full levels n (snap_levels snap)))
     ) ** (

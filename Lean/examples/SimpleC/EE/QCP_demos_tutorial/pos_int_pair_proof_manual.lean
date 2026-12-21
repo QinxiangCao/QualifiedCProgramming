@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_tutorial.pos_int_pair_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
@@ -16,6 +18,7 @@ set_option maxRecDepth 4000
 
 example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_2_split_goal_1 := by
   unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_2_split_goal_1
+  letI : CEnv := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only [store_pos_int_pair]
   LLM_pre_process (omega)
   all_goals (entailer_with (omega))
@@ -27,6 +30,7 @@ example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_2_
 
 example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_2_split_goal_2 := by
   unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_2_split_goal_2
+  letI : CEnv := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only [store_pos_int_pair]
   LLM_pre_process (omega)
   all_goals (entailer_with (omega))
@@ -38,6 +42,7 @@ example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_2_
 
 example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4_split_goal_1 := by
   unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4_split_goal_1
+  letI : CEnv := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only [store_pos_int_pair]
   LLM_pre_process (omega)
   all_goals (entailer_with (omega))
@@ -49,6 +54,7 @@ example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4_
 
 example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4_split_goal_2 := by
   unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4_split_goal_2
+  letI : CEnv := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only [store_pos_int_pair]
   LLM_pre_process (omega)
   all_goals (entailer_with (omega))
@@ -70,6 +76,7 @@ example : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_return_wit_1_
 
 theorem proof_of_slow_sub_safety_wit_2 : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_2 := by
   unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_2
+  letI : CEnv := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only [store_pos_int_pair]
   LLM_pre_process (omega)
   all_goals (entailer_with (omega))
@@ -81,6 +88,7 @@ theorem proof_of_slow_sub_safety_wit_2 : SimpleC.EE.QCP_demos_tutorial.pos_int_p
 
 theorem proof_of_slow_sub_safety_wit_4 : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4 := by
   unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_goal.slow_sub_safety_wit_4
+  letI : CEnv := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only [store_pos_int_pair]
   LLM_pre_process (omega)
   all_goals (entailer_with (omega))

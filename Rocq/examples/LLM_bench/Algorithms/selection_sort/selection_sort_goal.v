@@ -1,33 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.selection_sort Require Import selection_sort_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.selection_sort Require Import selection_sort_c_program_spec.
+Import selection_sort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.optimized_selection_sort.optimized_selection_sort_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module sortArray.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as nums), (_ as numsSize)) =>
-  (“ (1 <= numsSize) ”
-  &&  “ (numsSize <= 50000) ”
-  &&  (IntArray.full nums numsSize l )))
-  (fun '((_ as nums), (_ as numsSize)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (increasing l1 ) ”
-  &&  (IntArray.full nums numsSize l1 )))
-  F.
-End sortArray.
-End Specs.
-
-Module FnPtrSpec.
-Module sortArray.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "sortArray" ) ) Specs.sortArray.default.
-End sortArray.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function sortArray -----*)
 

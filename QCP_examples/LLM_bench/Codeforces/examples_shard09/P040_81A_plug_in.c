@@ -17,7 +17,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P040_81A_plug_in_lib
 
 /* QCP_INSERT_BEGIN:shard09-P040-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P040_81A_plug_in_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P040-solver-support */

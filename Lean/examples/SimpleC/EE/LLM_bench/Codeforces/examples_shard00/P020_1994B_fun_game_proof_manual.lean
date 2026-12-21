@@ -3,6 +3,8 @@ set_option maxHeartbeats 200000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -49,6 +51,7 @@ private theorem compare_zero_equal (s t : List Int) (n : Int)
   exact he
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (source)))) (PreH2 : (n = ((@Zlength Int) (target)))) (PreH3 : (1 <= ((@Zlength Int) (source)))) (PreH4 : (((@Zlength Int) (source)) <= 200000)) (PreH5 : (((@Zlength Int) (target)) = ((@Zlength Int) (source)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (source)))) -> (((Znth i source (0 : Int)) = 48) ∨ ((Znth i source (0 : Int)) = 49)))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (target)))) -> (((Znth i target (0 : Int)) = 48) ∨ ((Znth i target (0 : Int)) = 49)))) ,
@@ -89,6 +92,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨by intro k hk;omega,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (i : Int) ,
 forall (PreH1 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 48)) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (source)))) (PreH4 : (n = ((@Zlength Int) (target)))) (PreH5 : (1 <= ((@Zlength Int) (source)))) (PreH6 : (((@Zlength Int) (source)) <= 200000)) (PreH7 : (((@Zlength Int) (target)) = ((@Zlength Int) (source)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> (((Znth k source (0 : Int)) = 48) ∨ ((Znth k source (0 : Int)) = 49)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> (((Znth k target (0 : Int)) = 48) ∨ ((Znth k target (0 : Int)) = 49)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth k source (0 : Int)) = 48))) ,
@@ -135,6 +139,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   · exact PreH12 k (by omega)
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (i : Int) ,
 forall (PreH1 : (i = n)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Int) (source)))) (PreH4 : (n = ((@Zlength Int) (target)))) (PreH5 : (1 <= ((@Zlength Int) (source)))) (PreH6 : (((@Zlength Int) (source)) <= 200000)) (PreH7 : (((@Zlength Int) (target)) = ((@Zlength Int) (source)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> (((Znth k source (0 : Int)) = 48) ∨ ((Znth k source (0 : Int)) = 49)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> (((Znth k target (0 : Int)) = 48) ∨ ((Znth k target (0 : Int)) = 49)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth k source (0 : Int)) = 48))) ,
@@ -170,8 +175,7 @@ forall (PreH1 : (i = n)) (PreH2 : (i >= n)) (PreH3 : (n = ((@Zlength Int) (sourc
   “ (( SimpleC.stdlib.string_lib.string_length  (target)) = n) ” &&
   “ (( SimpleC.stdlib.string_lib.string_length  (source)) = n) ” &&
   “ ( SimpleC.stdlib.string_lib.valid_string  target) ” &&
-  “ ( SimpleC.stdlib.string_lib.valid_string  source) ” &&
-  “ forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth k source (0 : Int)) = 48)) ”
+  “ ( SimpleC.stdlib.string_lib.valid_string  source) ”
   &&  (naive_C_Rules.CharArray.full t (( SimpleC.stdlib.string_lib.string_length  (target)) + 1) ( SimpleC.stdlib.string_lib.c_string  (target)))
   ** (naive_C_Rules.CharArray.full s (( SimpleC.stdlib.string_lib.string_length  (source)) + 1) ( SimpleC.stdlib.string_lib.c_string  (source)))
 )
@@ -182,12 +186,12 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   pre_process
   have hvs := bits_valid source PreH8
   have hvt := bits_valid target PreH9
-  have hzero : ∀ k, 0≤k ∧ k<n → Znth k source 0=48 := by intro k hk;exact PreH12 k (by omega)
   unfold SimpleC.stdlib.string_lib.string_length SimpleC.stdlib.string_lib.c_string
   rw [←PreH3,←PreH4]
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (i : Int) ,
 forall (PreH1 : (i ≠ n)) (PreH2 : ((Znth i (source ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 48)) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (source)))) (PreH5 : (n = ((@Zlength Int) (target)))) (PreH6 : (1 <= ((@Zlength Int) (source)))) (PreH7 : (((@Zlength Int) (source)) <= 200000)) (PreH8 : (((@Zlength Int) (target)) = ((@Zlength Int) (source)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> (((Znth k source (0 : Int)) = 48) ∨ ((Znth k source (0 : Int)) = 49)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> (((Znth k target (0 : Int)) = 48) ∨ ((Znth k target (0 : Int)) = 49)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth k source (0 : Int)) = 48))) ,
@@ -236,6 +240,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨by intro k hk;omega,hb.resolve_left PreH2,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) = 48)) (PreH2 : (j < i)) (PreH3 : (n = ((@Zlength Int) (source)))) (PreH4 : (n = ((@Zlength Int) (target)))) (PreH5 : (1 <= ((@Zlength Int) (source)))) (PreH6 : (((@Zlength Int) (source)) <= 200000)) (PreH7 : (((@Zlength Int) (target)) = ((@Zlength Int) (source)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> (((Znth k source (0 : Int)) = 48) ∨ ((Znth k source (0 : Int)) = 49)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> (((Znth k target (0 : Int)) = 48) ∨ ((Znth k target (0 : Int)) = 49)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((Znth i source (0 : Int)) = 49)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth k source (0 : Int)) = 48))) (PreH14 : ((0 : Int) <= j)) (PreH15 : (j <= i)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> ((Znth k target (0 : Int)) = 48))) ,
@@ -286,6 +291,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   · exact PreH16 k (by omega)
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= i)) (PreH2 : (n = ((@Zlength Int) (source)))) (PreH3 : (n = ((@Zlength Int) (target)))) (PreH4 : (1 <= ((@Zlength Int) (source)))) (PreH5 : (((@Zlength Int) (source)) <= 200000)) (PreH6 : (((@Zlength Int) (target)) = ((@Zlength Int) (source)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> (((Znth k source (0 : Int)) = 48) ∨ ((Znth k source (0 : Int)) = 49)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> (((Znth k target (0 : Int)) = 48) ∨ ((Znth k target (0 : Int)) = 49)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < n)) (PreH11 : ((Znth i source (0 : Int)) = 49)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth k source (0 : Int)) = 48))) (PreH13 : ((0 : Int) <= j)) (PreH14 : (j <= i)) (PreH15 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> ((Znth k target (0 : Int)) = 48))) ,
@@ -318,6 +324,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨⟨Or.inr rfl,fun _ => hr,fun _ => rfl⟩,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j (target ++ ((0 : Int) :: (@List.nil Int))) (0 : Int)) ≠ 48)) (PreH2 : (j < i)) (PreH3 : (n = ((@Zlength Int) (source)))) (PreH4 : (n = ((@Zlength Int) (target)))) (PreH5 : (1 <= ((@Zlength Int) (source)))) (PreH6 : (((@Zlength Int) (source)) <= 200000)) (PreH7 : (((@Zlength Int) (target)) = ((@Zlength Int) (source)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> (((Znth k source (0 : Int)) = 48) ∨ ((Znth k source (0 : Int)) = 49)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> (((Znth k target (0 : Int)) = 48) ∨ ((Znth k target (0 : Int)) = 49)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < n)) (PreH12 : ((Znth i source (0 : Int)) = 49)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < i)) -> ((Znth k source (0 : Int)) = 48))) (PreH14 : ((0 : Int) <= j)) (PreH15 : (j <= i)) (PreH16 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < j)) -> ((Znth k target (0 : Int)) = 48))) ,
@@ -353,6 +360,7 @@ theorem proof_of_solver_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact False.elim (PreH1 (he.trans hz))
 
 private noncomputable def canonical_solver_return_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : ( SimpleC.stdlib.string_lib.strncmp_result  source target n retval)) (PreH3 : (n = ((@Zlength Int) (source)))) (PreH4 : (n = ((@Zlength Int) (target)))) (PreH5 : (1 <= ((@Zlength Int) (source)))) (PreH6 : (((@Zlength Int) (source)) <= 200000)) (PreH7 : (((@Zlength Int) (target)) = ((@Zlength Int) (source)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> (((Znth k source (0 : Int)) = 48) ∨ ((Znth k source (0 : Int)) = 49)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> (((Znth k target (0 : Int)) = 48) ∨ ((Znth k target (0 : Int)) = 49)))) (PreH10 : (i = n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth k source (0 : Int)) = 48))) (PreH12 : ( SimpleC.stdlib.string_lib.valid_string  source)) (PreH13 : ( SimpleC.stdlib.string_lib.valid_string  target)) (PreH14 : (( SimpleC.stdlib.string_lib.string_length  (source)) = n)) (PreH15 : (( SimpleC.stdlib.string_lib.string_length  (target)) = n)) ,
@@ -403,6 +411,7 @@ theorem proof_of_solver_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_return_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P020_1994B_fun_game_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (source : (List Int)) (target : (List Int)) (s : Int) (t : Int) (n : Int) (i : Int) (retval : Int) ,
 forall (PreH1 : (retval = (0 : Int))) (PreH2 : ( SimpleC.stdlib.string_lib.strncmp_result  source target n retval)) (PreH3 : (n = ((@Zlength Int) (source)))) (PreH4 : (n = ((@Zlength Int) (target)))) (PreH5 : (1 <= ((@Zlength Int) (source)))) (PreH6 : (((@Zlength Int) (source)) <= 200000)) (PreH7 : (((@Zlength Int) (target)) = ((@Zlength Int) (source)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (source)))) -> (((Znth k source (0 : Int)) = 48) ∨ ((Znth k source (0 : Int)) = 49)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < ((@Zlength Int) (target)))) -> (((Znth k target (0 : Int)) = 48) ∨ ((Znth k target (0 : Int)) = 49)))) (PreH10 : (i = n)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((Znth k source (0 : Int)) = 48))) (PreH12 : ( SimpleC.stdlib.string_lib.valid_string  source)) (PreH13 : ( SimpleC.stdlib.string_lib.valid_string  target)) (PreH14 : (( SimpleC.stdlib.string_lib.string_length  (source)) = n)) (PreH15 : (( SimpleC.stdlib.string_lib.string_length  (target)) = n)) ,

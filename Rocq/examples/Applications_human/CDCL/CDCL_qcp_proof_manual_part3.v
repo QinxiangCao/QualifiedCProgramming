@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_solver_proof_auto.
@@ -6,73 +7,48 @@ Require Import SimpleC.EE.Applications_human.CDCL.CDCL_qcp_lib.
 Local Open Scope sac.
 Set Default Goal Selector "!".
 
-Lemma proof_of_cdcl_solver_safety_wit_15_split_goal_1 : cdcl_solver_safety_wit_15_split_goal_1.
-Proof.
-  LLM_pre_process ltac:(int_auto).
-  sep_apply (store_int_range (&((s) # "sat_data" ->ₛ "cl_size")) slot).
-  Intros. dump_pre_spatial.
-  change Int.max_signed with INT_MAX in *.
-  lia.
-Qed.
-
-Lemma proof_of_cdcl_solver_safety_wit_15_split_goal_2 : cdcl_solver_safety_wit_15_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(unfold slot_at in *; lia);
-    dump_pre_spatial; unfold slot_at in *; lia.
-Qed.
-
 Lemma proof_of_cdcl_solver_safety_wit_15 : cdcl_solver_safety_wit_15.
 Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_cdcl_solver_safety_wit_15_split_goal_1.
-  - Goal_apply proof_of_cdcl_solver_safety_wit_15_split_goal_2.
-Qed.
-
-Lemma proof_of_cdcl_solver_safety_wit_17_split_goal_1 : cdcl_solver_safety_wit_17_split_goal_1.
-Proof.
   LLM_pre_process ltac:(int_auto).
-  sep_apply (store_int_range (&((s) # "sat_data" ->ₛ "cl_size")) slot).
-  Intros. dump_pre_spatial.
-  change Int.max_signed with INT_MAX in *.
-  lia.
-Qed.
-
-Lemma proof_of_cdcl_solver_safety_wit_17_split_goal_2 : cdcl_solver_safety_wit_17_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(unfold slot_at in *; lia);
-    dump_pre_spatial; unfold slot_at in *; lia.
+  prop_apply_p (store_int_range (&(s # struct "sat_data" ->ₛ "cl_size")) slot).
+  Intros_p Hslot.
+  change Int.max_signed with INT_MAX in Hslot.
+  unfold slot_at in PreH14.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_cdcl_solver_safety_wit_17 : cdcl_solver_safety_wit_17.
 Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_cdcl_solver_safety_wit_17_split_goal_1.
-  - Goal_apply proof_of_cdcl_solver_safety_wit_17_split_goal_2.
-Qed.
-
-Lemma proof_of_cdcl_solver_safety_wit_20_split_goal_1 : cdcl_solver_safety_wit_20_split_goal_1.
-Proof.
   LLM_pre_process ltac:(int_auto).
-  sep_apply (store_int_range (&((s) # "sat_data" ->ₛ "cl_size")) slot).
-  Intros. dump_pre_spatial.
-  change Int.max_signed with INT_MAX in *.
-  lia.
-Qed.
-
-Lemma proof_of_cdcl_solver_safety_wit_20_split_goal_2 : cdcl_solver_safety_wit_20_split_goal_2.
-Proof.
-  LLM_pre_process ltac:(unfold slot_at in *; lia);
-    dump_pre_spatial; unfold slot_at in *; lia.
+  prop_apply_p (store_int_range (&(s # struct "sat_data" ->ₛ "cl_size")) slot).
+  Intros_p Hslot.
+  change Int.max_signed with INT_MAX in Hslot.
+  unfold slot_at in PreH14.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
 Lemma proof_of_cdcl_solver_safety_wit_20 : cdcl_solver_safety_wit_20.
 Proof.
-  aggressive_pre_process.
-  - Goal_apply proof_of_cdcl_solver_safety_wit_20_split_goal_1.
-  - Goal_apply proof_of_cdcl_solver_safety_wit_20_split_goal_2.
+  LLM_pre_process ltac:(int_auto).
+  prop_apply_p (store_int_range (&(s # struct "sat_data" ->ₛ "cl_size")) slot).
+  Intros_p Hslot.
+  change Int.max_signed with INT_MAX in Hslot.
+  unfold slot_at in PreH14.
+  split_pures; dump_pre_spatial; lia.
 Qed.
 
-Lemma proof_of_cdcl_solver_safety_wit_23_split_goal_1 : cdcl_solver_safety_wit_23_split_goal_1.
+Lemma proof_of_cdcl_solver_safety_wit_23 : cdcl_solver_safety_wit_23.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  prop_apply_p (store_int_range (&(s # struct "sat_data" ->ₛ "cl_size")) slot).
+  Intros_p Hslot.
+  change Int.max_signed with INT_MAX in Hslot.
+  unfold slot_at in PreH14.
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+(* Already exported by the generated auto proof.
+Lemma proof_of_cdcl_solver_safety_wit_14_split_goal_1 : cdcl_solver_safety_wit_14_split_goal_1.
 Proof.
   LLM_pre_process ltac:(int_auto).
   sep_apply (store_int_range (&((s) # "sat_data" ->ₛ "cl_size")) slot).
@@ -81,18 +57,86 @@ Proof.
   lia.
 Qed.
 
-Lemma proof_of_cdcl_solver_safety_wit_23_split_goal_2 : cdcl_solver_safety_wit_23_split_goal_2.
+Lemma proof_of_cdcl_solver_safety_wit_14_split_goal_2 : cdcl_solver_safety_wit_14_split_goal_2.
 Proof.
   LLM_pre_process ltac:(unfold slot_at in *; lia);
     dump_pre_spatial; unfold slot_at in *; lia.
 Qed.
 
-Lemma proof_of_cdcl_solver_safety_wit_23 : cdcl_solver_safety_wit_23.
+Lemma proof_of_cdcl_solver_safety_wit_14 : cdcl_solver_safety_wit_14.
 Proof.
   aggressive_pre_process.
-  - Goal_apply proof_of_cdcl_solver_safety_wit_23_split_goal_1.
-  - Goal_apply proof_of_cdcl_solver_safety_wit_23_split_goal_2.
+  - Goal_apply proof_of_cdcl_solver_safety_wit_14_split_goal_1.
+  - Goal_apply proof_of_cdcl_solver_safety_wit_14_split_goal_2.
 Qed.
+
+Lemma proof_of_cdcl_solver_safety_wit_16_split_goal_1 : cdcl_solver_safety_wit_16_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  sep_apply (store_int_range (&((s) # "sat_data" ->ₛ "cl_size")) slot).
+  Intros. dump_pre_spatial.
+  change Int.max_signed with INT_MAX in *.
+  lia.
+Qed.
+
+Lemma proof_of_cdcl_solver_safety_wit_16_split_goal_2 : cdcl_solver_safety_wit_16_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(unfold slot_at in *; lia);
+    dump_pre_spatial; unfold slot_at in *; lia.
+Qed.
+
+Lemma proof_of_cdcl_solver_safety_wit_16 : cdcl_solver_safety_wit_16.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_cdcl_solver_safety_wit_16_split_goal_1.
+  - Goal_apply proof_of_cdcl_solver_safety_wit_16_split_goal_2.
+Qed.
+
+Lemma proof_of_cdcl_solver_safety_wit_19_split_goal_1 : cdcl_solver_safety_wit_19_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  sep_apply (store_int_range (&((s) # "sat_data" ->ₛ "cl_size")) slot).
+  Intros. dump_pre_spatial.
+  change Int.max_signed with INT_MAX in *.
+  lia.
+Qed.
+
+Lemma proof_of_cdcl_solver_safety_wit_19_split_goal_2 : cdcl_solver_safety_wit_19_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(unfold slot_at in *; lia);
+    dump_pre_spatial; unfold slot_at in *; lia.
+Qed.
+
+Lemma proof_of_cdcl_solver_safety_wit_19 : cdcl_solver_safety_wit_19.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_cdcl_solver_safety_wit_19_split_goal_1.
+  - Goal_apply proof_of_cdcl_solver_safety_wit_19_split_goal_2.
+Qed.
+
+Lemma proof_of_cdcl_solver_safety_wit_22_split_goal_1 : cdcl_solver_safety_wit_22_split_goal_1.
+Proof.
+  LLM_pre_process ltac:(int_auto).
+  sep_apply (store_int_range (&((s) # "sat_data" ->ₛ "cl_size")) slot).
+  Intros. dump_pre_spatial.
+  change Int.max_signed with INT_MAX in *.
+  lia.
+Qed.
+
+Lemma proof_of_cdcl_solver_safety_wit_22_split_goal_2 : cdcl_solver_safety_wit_22_split_goal_2.
+Proof.
+  LLM_pre_process ltac:(unfold slot_at in *; lia);
+    dump_pre_spatial; unfold slot_at in *; lia.
+Qed.
+
+Lemma proof_of_cdcl_solver_safety_wit_22 : cdcl_solver_safety_wit_22.
+Proof.
+  aggressive_pre_process.
+  - Goal_apply proof_of_cdcl_solver_safety_wit_22_split_goal_1.
+  - Goal_apply proof_of_cdcl_solver_safety_wit_22_split_goal_2.
+Qed.
+*)
+
 
 Lemma proof_of_cdcl_solver_entail_wit_1 : cdcl_solver_entail_wit_1.
 Proof.

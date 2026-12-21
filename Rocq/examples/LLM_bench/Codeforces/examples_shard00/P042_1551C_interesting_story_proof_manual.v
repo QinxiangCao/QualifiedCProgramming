@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P042_1551C_interesting_story_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P042_1551C_interesting_story_c_program.
+#[local] Existing Instance P042_1551C_interesting_story_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P042_1551C_interesting_story_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.StdLib.string_lib.
@@ -370,11 +372,13 @@ assert (Hrowlen : Zlength (Znth i rows nil) = len + 1).
 { rewrite Hrow. unfold c_string. rewrite Zlength_app, Zlength_cons, Zlength_nil. lia. }
 rewrite <- Hrow, <- Hrowlen.
 pose proof (CharPtrArray2.missing_i_merge_to_full words i n row_ptr rows (Znth i rows nil) ltac:(lia)) as Hmerge.
-unfold StorePtrAsElement.storeA in Hmerge.
 rewrite replace_Znth_Znth in Hmerge by lia.
+change CharPtrArray2.ElemArray.full with CharArray.full in Hmerge.
 sep_apply_r_atomic Hmerge.
-cancel.
-unfold CharArray.full, CharPtrArray2.ElemArray.full.
+cancel (CharPtrArray2.missing_i words n i row_ptr rows).
+cancel (CharArray.full row_ptr (Zlength (Znth i rows nil)) (Znth i rows nil)).
+replace (words + i * ptr_size_Z) with (words + i * 4)
+  by (rewrite ptr_size_Z_eq_4; lia).
 cancel.
 Qed.
 

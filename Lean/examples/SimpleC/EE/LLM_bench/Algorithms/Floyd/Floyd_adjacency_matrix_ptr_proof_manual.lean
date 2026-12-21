@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -22,6 +24,7 @@ set_option linter.unreachableTactic false
 
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_safety_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (row_k_ptr : Int) (row_i_ptr : Int) (k : Int) (i : Int) (j : Int) (dkj : Int) (dik : Int) (dij : Int) ,
 forall (__default : (List Int)),
@@ -76,6 +79,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_safety_wit_6 : SimpleC.EE.LLM_bench.
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_safety_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (row_k_ptr : Int) (k : Int) (i : Int) (j : Int) (dkj : Int) (dik : Int) (dij : Int) (retval : Int) (row_ptr : Int) ,
 forall (__default : (List Int)),
@@ -130,6 +134,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_safety_wit_7 : SimpleC.EE.LLM_bench.
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (dist0 : (List (List Int))) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) ,
 forall (__default : (List Int)),
@@ -205,6 +210,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_1 : SimpleC.EE.LLM_bench.
   exact ⟨dist0,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_k : (List (List Int))) (k : Int) ,
 forall (__default : (List Int)),
@@ -275,6 +281,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_2 : SimpleC.EE.LLM_bench.
   exact ⟨dist_k,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_i : (List (List Int))) (k : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -351,6 +358,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_3 : SimpleC.EE.LLM_bench.
   exact ⟨dist_i,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (k : Int) (i : Int) (j : Int) (retval : Int) (row_ptr : Int) ,
 forall (__default : (List Int)),
@@ -400,6 +408,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_4 : SimpleC.EE.LLM_bench.
   unfold canonical_floyd_adjacency_matrix_ptr_entail_wit_4
   left
   intro g X n dist dist_j k i j retval row_ptr __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hshape:matrix_shape dist_j:=by assumption
   have hrows:matrix_rows_model dist_j:=⟨hshape,by assumption⟩
@@ -463,6 +472,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_4 : SimpleC.EE.LLM_bench.
   exact ⟨dist_j,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (row_k_ptr : Int) (k : Int) (i : Int) (j : Int) ,
 forall (__default : (List Int)),
@@ -616,6 +626,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_5 : SimpleC.EE.LLM_bench.
   exact ⟨dist_j,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hp25,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (k : Int) (i : Int) (j : Int) (dkj : Int) (retval : Int) (row_ptr : Int) ,
 forall (__default : (List Int)),
@@ -696,6 +707,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_6 : SimpleC.EE.LLM_bench.
   unfold canonical_floyd_adjacency_matrix_ptr_entail_wit_6
   left
   intro g X n dist dist_j k i j dkj retval row_ptr __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hshape:matrix_shape dist_j:=by assumption
   have hrows:matrix_rows_model dist_j:=by assumption
@@ -775,6 +787,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_6 : SimpleC.EE.LLM_bench.
   exact ⟨dist_j,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hp24,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (k : Int) (i : Int) (j : Int) (dkj : Int) (dik : Int) (retval : Int) (row_ptr : Int) ,
 forall (__default : (List Int)),
@@ -853,6 +866,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_7 : SimpleC.EE.LLM_bench.
   unfold canonical_floyd_adjacency_matrix_ptr_entail_wit_7
   left
   intro g X n dist dist_j k i j dkj dik retval row_ptr __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hshape:matrix_shape dist_j:=by assumption
   have hrows:matrix_rows_model dist_j:=by assumption
@@ -930,6 +944,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_7 : SimpleC.EE.LLM_bench.
   exact ⟨dist_j,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hp23,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_8_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (k : Int) (i : Int) (j : Int) (dkj : Int) (dik : Int) (dij : Int) (retval : Int) (row_ptr : Int) ,
 forall (__default : (List Int)),
@@ -986,6 +1001,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_8_1 : SimpleC.EE.LLM_benc
   unfold canonical_floyd_adjacency_matrix_ptr_entail_wit_8_1
   left
   intro g X n dist dist_j k i j dkj dik dij retval row_ptr __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hshape:matrix_shape dist_j:=by assumption
   have hvalues:matrix_values_safe dist_j:=by assumption
@@ -1050,6 +1066,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_8_1 : SimpleC.EE.LLM_benc
   exact ⟨updated_matrix dist_j i j (physical_cell dist_j i k+physical_cell dist_j k j),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_8_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (k : Int) (i : Int) (j : Int) (dkj : Int) (dik : Int) (dij : Int) ,
 forall (__default : (List Int)),
@@ -1133,6 +1150,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_8_2 : SimpleC.EE.LLM_benc
   exact ⟨dist_j,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_8_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (k : Int) (i : Int) (j : Int) (dkj : Int) (dik : Int) (dij : Int) ,
 forall (__default : (List Int)),
@@ -1216,6 +1234,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_8_3 : SimpleC.EE.LLM_benc
   exact ⟨dist_j,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_8_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (k : Int) (i : Int) (j : Int) (dkj : Int) (dik : Int) (dij : Int) ,
 forall (__default : (List Int)),
@@ -1299,6 +1318,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_8_4 : SimpleC.EE.LLM_benc
   exact ⟨dist_j,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_j : (List (List Int))) (k : Int) (i : Int) (j : Int) ,
 forall (__default : (List Int)),
@@ -1336,6 +1356,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_9 : SimpleC.EE.LLM_bench.
   unfold canonical_floyd_adjacency_matrix_ptr_entail_wit_9
   left
   intro g X n dist dist_j k i j __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsafe:=safe_done_j dist_j g n k i j X H1 (by assumption)
   have hshape:matrix_shape dist_j:=by assumption
@@ -1374,6 +1395,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_9 : SimpleC.EE.LLM_bench.
   exact ⟨dist_j,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_i : (List (List Int))) (k : Int) (i : Int) ,
 forall (__default : (List Int)),
@@ -1409,6 +1431,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_10 : SimpleC.EE.LLM_bench
   unfold canonical_floyd_adjacency_matrix_ptr_entail_wit_10
   left
   intro g X n dist dist_i k i __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hsafe:=safe_done_i dist_i g n k i X H1 (by assumption)
   have hshape:matrix_shape dist_i:=by assumption
@@ -1443,6 +1466,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_entail_wit_10 : SimpleC.EE.LLM_bench
   exact ⟨dist_i,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (g : G) (X : (Unit -> (state -> Prop))) (n : Int) (dist : Int) (dist_k : (List (List Int))) (k : Int) ,
 forall (__default : (List Int)),
@@ -1483,6 +1507,7 @@ theorem proof_of_floyd_adjacency_matrix_ptr_return_wit_1 : SimpleC.EE.LLM_bench.
   exact ⟨dist_k,hp0,hsp heap hh⟩
 
 private noncomputable def canonical_floyd_adjacency_matrix_ptr_low_level_spec_entail_high_level_spec : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Floyd.Floyd_adjacency_matrix_ptr_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (g : G) (dist0 : (List (List Int))) (n : Int) (dist : Int) ,
   (“ (FloydAdjacencyMatrix2Darray.graph_has_size g n) ” &&
   “ (FloydAdjacencyMatrix2Darray.floyd_init_matrix g dist0) ”

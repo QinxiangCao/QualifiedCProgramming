@@ -44,7 +44,15 @@ git submodule sync --recursive
 git submodule update --init --recursive
 ```
 
-仅编译已有证明时可跳过此步。使用 QIDE 或生成 VC 前，请按[下载说明](../README.md)安装 Windows 工具。
+仅编译已有证明时可跳过此步。使用 QIDE 或生成 VC 前，需要安装 Windows x64 版 QCP 工具。
+如果 QIDE 账号已有下载权限，请在仓库根目录运行以下命令（Python 3.8 及以上），按提示输入账号和密码。
+
+```powershell
+py -3 scripts/qcp-download.py -o .tmp/qcp-downloads
+```
+
+脚本默认下载 QCP 2.2.2 并自动校验 SHA-256。校验通过后，请按[安装步骤](../README.md#install-into-the-repository)将工具解压到 `bin/windows/`。
+没有下载权限时，可[申请权限或安装包](../README.md#request-and-verify-a-package-manually)。
 
 ## 二、证明后端
 

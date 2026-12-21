@@ -1,459 +1,443 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
-Require Import SimpleC.EE.test_code_verify.di_lib.
-Local Open Scope sac.
+From SimpleC.EE.test_code_verify Require Import di_c_program.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_strategy_proof.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import gmp_optional_strategy_proof.
+From SimpleC.EE.test_code_verify Require Import di_c_program_spec.
+Import di_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+Require Import SimpleC.EE.test_code_verify.di_lib.
+Local Open Scope sac_scope.
 
 (*----- Function check_mpz_div_identity -----*)
 
 Definition check_mpz_div_identity_safety_wit_1 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (((B * Q ) + R ) < A)) (PreH2 : (retval_2 = (-1))) (PreH3 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (((B * Q ) + R_2 ) < A)) (PreH2 : (retval_2 = (-1))) (PreH3 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
   **  ((( &( "ok" ) )) # Int  |->_)
   **  ((( &( "reconstructed" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_mpz_div_identity_safety_wit_2 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (((B * Q ) + R ) = A)) (PreH2 : (retval_2 = 0)) (PreH3 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (((B * Q ) + R_2 ) = A)) (PreH2 : (retval_2 = 0)) (PreH3 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
   **  ((( &( "ok" ) )) # Int  |->_)
   **  ((( &( "reconstructed" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_mpz_div_identity_safety_wit_3 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (((B * Q ) + R ) > A)) (PreH2 : (retval_2 = 1)) (PreH3 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (((B * Q ) + R_2 ) > A)) (PreH2 : (retval_2 = 1)) (PreH3 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
   **  ((( &( "ok" ) )) # Int  |->_)
   **  ((( &( "reconstructed" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition check_mpz_div_identity_safety_wit_4 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R_2 ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
   **  ((( &( "ok" ) )) # Int  |->_)
   **  ((( &( "reconstructed" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
 |--
   “ False ”
 .
 
 Definition check_mpz_div_identity_safety_wit_5 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
   **  ((( &( "ok" ) )) # Int  |->_)
   **  ((( &( "reconstructed" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
 |--
   “ False ”
 .
 
 Definition check_mpz_div_identity_safety_wit_6 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R_2 ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
   **  ((( &( "ok" ) )) # Int  |->_)
   **  ((( &( "reconstructed" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  ((( &( "q" ) )) # Ptr  |-> q)
+  **  ((( &( "r" ) )) # Ptr  |-> r)
 |--
   “ False ”
 .
 
 Definition check_mpz_div_identity_return_wit_1 :=
 (
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
-  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
+  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 |--
-  “ (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R )))))) ”
-  &&  (store_Z a_pre A )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z r_pre R )
+  “ (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R_2 )))))) ”
+  &&  (store_Z a A )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z r R_2 )
 ) \/
 (
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
   TT && emp 
 |--
-  “ (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R )))))) ”
+  “ (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R_2 )))))) ”
   &&  emp
 ).
 
 Definition check_mpz_div_identity_return_wit_1_split_goal_1 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
-  (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R ))))))
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
+  (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R_2 ))))))
 .
 
 Definition check_mpz_div_identity_return_wit_2 :=
 (
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
-  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R_2 ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
+  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 |--
-  “ (1 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R )))))) ”
-  &&  (store_Z a_pre A )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z r_pre R )
+  “ (1 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R_2 )))))) ”
+  &&  (store_Z a A )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z r R_2 )
 ) \/
 (
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R_2 ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
   TT && emp 
 |--
-  “ (1 = (Z.b2z ((Z.eqb (((B * Q ) + R )) (((B * Q ) + R )))))) ”
+  “ (1 = (Z.b2z ((Z.eqb (((B * Q ) + R_2 )) (((B * Q ) + R_2 )))))) ”
   &&  emp
 ).
 
 Definition check_mpz_div_identity_return_wit_2_split_goal_1 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
-  (1 = (Z.b2z ((Z.eqb (((B * Q ) + R )) (((B * Q ) + R ))))))
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R_2 ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
+  (1 = (Z.b2z ((Z.eqb (((B * Q ) + R_2 )) (((B * Q ) + R_2 ))))))
 .
 
 Definition check_mpz_div_identity_return_wit_3 :=
 (
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
-  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
+  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 |--
-  “ (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R )))))) ”
-  &&  (store_Z a_pre A )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z r_pre R )
+  “ (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R_2 )))))) ”
+  &&  (store_Z a A )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z r R_2 )
 ) \/
 (
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
   TT && emp 
 |--
-  “ (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R )))))) ”
+  “ (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R_2 )))))) ”
   &&  emp
 ).
 
 Definition check_mpz_div_identity_return_wit_3_split_goal_1 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
-  (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R ))))))
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
+  (0 = (Z.b2z ((Z.eqb (A) (((B * Q ) + R_2 ))))))
 .
 
 Definition check_mpz_div_identity_partial_solve_wit_1 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z),
-  (store_Z a_pre A )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z r_pre R )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) ,
+  (store_Z a A )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z r R_2 )
 |--
-  (store_Z a_pre A )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z r_pre R )
+  (store_Z a A )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z r R_2 )
 .
 
 Definition check_mpz_div_identity_partial_solve_wit_2 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z r_pre R )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z)  (PreH1 : (retval <> 0)),
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z a A )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z r R_2 )
 |--
   “ (retval <> 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z r_pre R )
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z a A )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z r R_2 )
 .
 
 Definition check_mpz_div_identity_partial_solve_wit_3 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z)  (PreH1 : (retval <> 0)),
   (store_Z retval 0 )
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z r_pre R )
+  **  (store_Z a A )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z r R_2 )
 |--
   “ (retval <> 0) ”
   &&  (store_Z retval 0 )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
 .
 
-Definition check_mpz_div_identity_partial_solve_wit_4_pure :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
+Definition check_mpz_div_identity_partial_solve_wit_4 :=
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z)  (PreH1 : (retval <> 0)),
   (store_Z retval (B * Q ) )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  ((( &( "ok" ) )) # Int  |->_)
-  **  ((( &( "reconstructed" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  ((( &( "q" ) )) # Ptr  |-> q_pre)
-  **  ((( &( "r" ) )) # Ptr  |-> r_pre)
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-|--
-  “ (retval = retval) ”
-.
-
-Definition check_mpz_div_identity_partial_solve_wit_4_aux :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
-  (store_Z retval (B * Q ) )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
 |--
   “ (retval = retval) ”
   &&  “ (retval <> 0) ”
   &&  (store_Z retval (B * Q ) )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z a_pre A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z a A )
 .
 
-Definition check_mpz_div_identity_partial_solve_wit_4 := check_mpz_div_identity_partial_solve_wit_4_pure -> check_mpz_div_identity_partial_solve_wit_4_aux.
-
 Definition check_mpz_div_identity_partial_solve_wit_5 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (PreH1 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
-  **  (store_Z a_pre A )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z)  (PreH1 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
+  **  (store_Z a A )
 |--
   “ (retval <> 0) ”
-  &&  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+  &&  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 .
 
 Definition check_mpz_div_identity_partial_solve_wit_6 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 |--
   “ (retval_2 <> 0) ”
-  &&  “ (((B * Q ) + R ) < A) ”
+  &&  “ (((B * Q ) + R_2 ) < A) ”
   &&  “ (retval_2 = (-1)) ”
   &&  “ (retval <> 0) ”
-  &&  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+  &&  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 .
 
 Definition check_mpz_div_identity_partial_solve_wit_7 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R_2 ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 |--
   “ (retval_2 = 0) ”
-  &&  “ (((B * Q ) + R ) = A) ”
+  &&  “ (((B * Q ) + R_2 ) = A) ”
   &&  “ (retval_2 = 0) ”
   &&  “ (retval <> 0) ”
-  &&  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+  &&  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 .
 
 Definition check_mpz_div_identity_partial_solve_wit_8 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
-  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
+  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 |--
   “ (retval_2 <> 0) ”
-  &&  “ (((B * Q ) + R ) > A) ”
+  &&  “ (((B * Q ) + R_2 ) > A) ”
   &&  “ (retval_2 = 1) ”
   &&  “ (retval <> 0) ”
-  &&  (store_Z retval ((B * Q ) + R ) )
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+  &&  (store_Z retval ((B * Q ) + R_2 ) )
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 .
 
 Definition check_mpz_div_identity_partial_solve_wit_9 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) < A)) (PreH3 : (retval_2 = (-1))) (PreH4 : (retval <> 0)),
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 |--
   “ (retval_2 <> 0) ”
-  &&  “ (((B * Q ) + R ) < A) ”
+  &&  “ (((B * Q ) + R_2 ) < A) ”
   &&  “ (retval_2 = (-1)) ”
   &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 .
 
 Definition check_mpz_div_identity_partial_solve_wit_10 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (retval_2 = 0)) (PreH2 : (((B * Q ) + R_2 ) = A)) (PreH3 : (retval_2 = 0)) (PreH4 : (retval <> 0)),
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 |--
   “ (retval_2 = 0) ”
-  &&  “ (((B * Q ) + R ) = A) ”
+  &&  “ (((B * Q ) + R_2 ) = A) ”
   &&  “ (retval_2 = 0) ”
   &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 .
 
 Definition check_mpz_div_identity_partial_solve_wit_11 :=
-forall (R: Z) (Q: Z) (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (q_pre: Z) (r_pre: Z) (retval: Z) (retval_2: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+forall (A: Z) (B: Z) (Q: Z) (R_2: Z) (a: Z) (b: Z) (q: Z) (r: Z) (retval: Z) (retval_2: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (((B * Q ) + R_2 ) > A)) (PreH3 : (retval_2 = 1)) (PreH4 : (retval <> 0)),
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 |--
   “ (retval_2 <> 0) ”
-  &&  “ (((B * Q ) + R ) > A) ”
+  &&  “ (((B * Q ) + R_2 ) > A) ”
   &&  “ (retval_2 = 1) ”
   &&  “ (retval <> 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre A )
-  **  (store_Z r_pre R )
-  **  (store_Z b_pre B )
-  **  (store_Z q_pre Q )
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a A )
+  **  (store_Z r R_2 )
+  **  (store_Z b B )
+  **  (store_Z q Q )
 .
 
 (*----- Function test_mpz_div_identity -----*)
 
 Definition test_mpz_div_identity_safety_wit_1 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
   (optional_store_Z 0 0 )
   **  (store_Z retval_2 0 )
   **  (store_Z retval 0 )
   **  ((( &( "ok" ) )) # Int  |->_)
   **  ((( &( "r" ) )) # Ptr  |-> retval_2)
   **  ((( &( "q" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  (store_Z a A )
+  **  (store_Z b B )
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
 .
 
 Definition test_mpz_div_identity_safety_wit_2 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
   (optional_store_Z 0 0 )
   **  (store_Z retval_2 0 )
   **  (store_Z retval 0 )
   **  ((( &( "ok" ) )) # Int  |->_)
   **  ((( &( "r" ) )) # Ptr  |-> retval_2)
   **  ((( &( "q" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  **  ((( &( "a" ) )) # Ptr  |-> a)
+  **  ((( &( "b" ) )) # Ptr  |-> b)
+  **  (store_Z a A )
+  **  (store_Z b B )
 |--
   “ (2 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 2) ”
@@ -461,41 +445,41 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (r
 
 Definition test_mpz_div_identity_return_wit_1 :=
 (
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
-  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 |--
-  “ (retval = 1) ”
+  “ (retval_4 = 1) ”
   &&  “ (A = ((B * (A ÷ B ) ) + (A % ( B ) ) )) ”
-  &&  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  &&  (store_Z a A )
+  **  (store_Z b B )
 ) \/
 (
-forall (B: Z) (A: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (optional_store_Z 0 rv )
 |--
   “ (((qv_2 * B ) + 0 ) = ((B * (((qv_2 * B ) + 0 ) ÷ B ) ) + (((qv_2 * B ) + 0 ) % ( B ) ) )) ”
-  &&  “ (retval = 1) ”
+  &&  “ (retval_4 = 1) ”
   &&  emp
 ).
 
 Definition test_mpz_div_identity_return_wit_1_split_goal_1 :=
-forall (B: Z) (A: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (optional_store_Z 0 rv )
 |--
   “ (((qv_2 * B ) + 0 ) = ((B * (((qv_2 * B ) + 0 ) ÷ B ) ) + (((qv_2 * B ) + 0 ) % ( B ) ) )) ”
 .
 
 Definition test_mpz_div_identity_return_wit_1_split_goal_2 :=
-forall (B: Z) (A: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (optional_store_Z 0 rv )
 |--
-  “ (retval = 1) ”
+  “ (retval_4 = 1) ”
 .
 
 Definition test_mpz_div_identity_return_wit_1_split_goal_spatial :=
-forall (B: Z) (A: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (optional_store_Z 0 rv )
 |--
   TT && emp 
@@ -503,186 +487,162 @@ forall (B: Z) (A: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (
 
 Definition test_mpz_div_identity_return_wit_2 :=
 (
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
-  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 |--
-  “ (retval = 1) ”
+  “ (retval_4 = 1) ”
   &&  “ (A = ((B * (A ÷ B ) ) + (A % ( B ) ) )) ”
-  &&  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  &&  (store_Z a A )
+  **  (store_Z b B )
 ) \/
 (
-forall (B: Z) (A: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (optional_store_Z 0 rv )
 |--
   “ (((qv_2 * B ) + rv_2 ) = ((B * (((qv_2 * B ) + rv_2 ) ÷ B ) ) + (((qv_2 * B ) + rv_2 ) % ( B ) ) )) ”
-  &&  “ (retval = 1) ”
+  &&  “ (retval_4 = 1) ”
   &&  emp
 ).
 
 Definition test_mpz_div_identity_return_wit_2_split_goal_1 :=
-forall (B: Z) (A: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (optional_store_Z 0 rv )
 |--
   “ (((qv_2 * B ) + rv_2 ) = ((B * (((qv_2 * B ) + rv_2 ) ÷ B ) ) + (((qv_2 * B ) + rv_2 ) % ( B ) ) )) ”
 .
 
 Definition test_mpz_div_identity_return_wit_2_split_goal_2 :=
-forall (B: Z) (A: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (optional_store_Z 0 rv )
 |--
-  “ (retval = 1) ”
+  “ (retval_4 = 1) ”
 .
 
 Definition test_mpz_div_identity_return_wit_2_split_goal_spatial :=
-forall (B: Z) (A: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (retval_4: Z) (rv_2: Z) (qv_2: Z) (retval: Z) (PreH1 : (retval = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_4)) (PreH8 : (retval_4 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_4 rv )) (PreH10 : (retval_3 <> 0)) (PreH11 : (retval_2 <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (optional_store_Z 0 rv )
 |--
   TT && emp 
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_1 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (PreH1 : (B <> 0)),
-  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z)  (PreH1 : (B <> 0)),
+  (store_Z a A )
+  **  (store_Z b B )
 |--
   “ (B <> 0) ”
-  &&  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  &&  (store_Z a A )
+  **  (store_Z b B )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_2 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (PreH1 : (retval <> 0)) (PreH2 : (B <> 0)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (B <> 0)),
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z a A )
+  **  (store_Z b B )
 |--
   “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z a A )
+  **  (store_Z b B )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_3 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
-  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
+  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z a A )
+  **  (store_Z b B )
 |--
   “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z a A )
+  **  (store_Z b B )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_4 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
   (store_Z retval 0 )
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
+  **  (store_Z a A )
+  **  (store_Z b B )
 |--
   “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |->_)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |->_)
+  &&  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |->_)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |->_)
   **  (store_Z retval 0 )
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  **  (store_Z a A )
+  **  (store_Z b B )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_5 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
   (store_Z retval_2 0 )
   **  (store_Z retval 0 )
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  **  (store_Z a A )
+  **  (store_Z b B )
 |--
   “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
   &&  (store_Z retval_2 0 )
   **  (store_Z retval 0 )
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  **  (store_Z a A )
+  **  (store_Z b B )
 .
 
-Definition test_mpz_div_identity_partial_solve_wit_6_pure :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
+Definition test_mpz_div_identity_partial_solve_wit_6 :=
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
   (optional_store_Z 0 0 )
   **  (store_Z retval_2 0 )
   **  (store_Z retval 0 )
-  **  ((( &( "ok" ) )) # Int  |->_)
-  **  ((( &( "r" ) )) # Ptr  |-> retval_2)
-  **  ((( &( "q" ) )) # Ptr  |-> retval)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  **  (store_Z a A )
+  **  (store_Z b B )
 |--
   “ (retval = retval) ”
   &&  “ (0 = 0) ”
-  &&  “ (a_pre = a_pre) ”
-  &&  “ (b_pre = b_pre) ”
-  &&  “ (2 = 2) ”
-  &&  “ (B <> 0) ”
-  &&  “ (2 = 2) ”
-.
-
-Definition test_mpz_div_identity_partial_solve_wit_6_aux :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (PreH1 : (retval_2 <> 0)) (PreH2 : (retval <> 0)) (PreH3 : (B <> 0)),
-  (optional_store_Z 0 0 )
-  **  (store_Z retval_2 0 )
-  **  (store_Z retval 0 )
-  **  (store_Z a_pre A )
-  **  (store_Z b_pre B )
-|--
-  “ (retval = retval) ”
-  &&  “ (0 = 0) ”
-  &&  “ (a_pre = a_pre) ”
-  &&  “ (b_pre = b_pre) ”
+  &&  “ (a = a) ”
+  &&  “ (b = b) ”
   &&  “ (2 = 2) ”
   &&  “ (B <> 0) ”
   &&  “ (2 = 2) ”
   &&  “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+  &&  (store_Z a A )
+  **  (store_Z b B )
   **  (optional_store_Z retval 0 )
   **  (optional_store_Z 0 0 )
   **  (store_Z retval_2 0 )
 .
 
-Definition test_mpz_div_identity_partial_solve_wit_6 := test_mpz_div_identity_partial_solve_wit_6_pure -> test_mpz_div_identity_partial_solve_wit_6_aux.
-
 Definition test_mpz_div_identity_partial_solve_wit_7 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (PreH1 : (mpz_div_qr_math 2 A B qv rv )) (PreH2 : (0 <= retval_3)) (PreH3 : (retval_3 <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH5 : (retval_2 <> 0)) (PreH6 : (retval <> 0)) (PreH7 : (B <> 0)),
-  (store_Z a_pre A )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z)  (PreH1 : (mpz_div_qr_math 2 A B qv rv )) (PreH2 : (0 <= retval_3)) (PreH3 : (retval_3 <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH5 : (retval_2 <> 0)) (PreH6 : (retval <> 0)) (PreH7 : (B <> 0)),
+  (store_Z a A )
+  **  (store_Z b B )
   **  (optional_store_Z retval qv )
   **  (optional_store_Z 0 rv )
   **  (store_Z retval_2 0 )
@@ -695,62 +655,42 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
   &&  (store_Z retval_2 0 )
-  **  (store_Z a_pre A )
+  **  (store_Z a A )
   **  (store_Z retval qv )
-  **  (store_Z b_pre B )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 .
 
-Definition test_mpz_div_identity_partial_solve_wit_8_pure :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval_2: Z) (retval: Z) (qv: Z) (rv: Z) (retval_3: Z) (PreH1 : (mpz_div_qr_math 2 A B qv rv )) (PreH2 : (0 <= retval_3)) (PreH3 : (retval_3 <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH5 : (retval <> 0)) (PreH6 : (retval_2 <> 0)) (PreH7 : (B <> 0)),
-  (store_Z retval A )
-  **  (store_Z a_pre A )
-  **  (store_Z retval_2 qv )
-  **  (store_Z b_pre B )
-  **  (optional_store_Z 0 rv )
-  **  ((( &( "ok" ) )) # Int  |->_)
-  **  ((( &( "r" ) )) # Ptr  |-> retval)
-  **  ((( &( "q" ) )) # Ptr  |-> retval_2)
-  **  ((( &( "a" ) )) # Ptr  |-> a_pre)
-  **  ((( &( "b" ) )) # Ptr  |-> b_pre)
-|--
-  “ (retval = retval) ”
-  &&  “ (retval <> 0) ”
-  &&  “ (B <> 0) ”
-.
-
-Definition test_mpz_div_identity_partial_solve_wit_8_aux :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval_2: Z) (retval: Z) (qv: Z) (rv: Z) (retval_3: Z) (PreH1 : (mpz_div_qr_math 2 A B qv rv )) (PreH2 : (0 <= retval_3)) (PreH3 : (retval_3 <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH5 : (retval <> 0)) (PreH6 : (retval_2 <> 0)) (PreH7 : (B <> 0)),
-  (store_Z retval A )
-  **  (store_Z a_pre A )
-  **  (store_Z retval_2 qv )
-  **  (store_Z b_pre B )
+Definition test_mpz_div_identity_partial_solve_wit_8 :=
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z)  (PreH1 : (mpz_div_qr_math 2 A B qv rv )) (PreH2 : (0 <= retval_3)) (PreH3 : (retval_3 <= 1)) (PreH4 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH5 : (retval_2 <> 0)) (PreH6 : (retval <> 0)) (PreH7 : (B <> 0)),
+  (store_Z retval_2 A )
+  **  (store_Z a A )
+  **  (store_Z retval qv )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 |--
-  “ (retval = retval) ”
-  &&  “ (retval <> 0) ”
+  “ (retval_2 = retval_2) ”
+  &&  “ (retval_2 <> 0) ”
   &&  “ (B <> 0) ”
   &&  “ (mpz_div_qr_math 2 A B qv rv ) ”
   &&  “ (0 <= retval_3) ”
   &&  “ (retval_3 <= 1) ”
   &&  “ (mpz_div_qr_ret_ok retval_3 rv ) ”
-  &&  “ (retval <> 0) ”
   &&  “ (retval_2 <> 0) ”
+  &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  (store_Z retval A )
-  **  (store_Z b_pre B )
-  **  (store_Z a_pre A )
-  **  (store_Z retval_2 qv )
+  &&  (store_Z retval_2 A )
+  **  (store_Z b B )
+  **  (store_Z a A )
+  **  (store_Z retval qv )
   **  (optional_store_Z 0 rv )
 .
 
-Definition test_mpz_div_identity_partial_solve_wit_8 := test_mpz_div_identity_partial_solve_wit_8_pure -> test_mpz_div_identity_partial_solve_wit_8_aux.
-
 Definition test_mpz_div_identity_partial_solve_wit_9 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (PreH1 : (retval_2 = retval_2)) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z)  (PreH1 : (retval_2 = retval_2)) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (store_Z retval_2 rv_2 )
-  **  (store_Z b_pre B )
-  **  (store_Z a_pre A )
+  **  (store_Z b B )
+  **  (store_Z a A )
   **  (store_Z retval qv )
   **  (optional_store_Z 0 rv )
 |--
@@ -765,18 +705,18 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+  &&  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (store_Z retval qv )
   **  (store_Z retval_2 0 )
   **  (optional_store_Z 0 rv )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_10 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (PreH1 : (retval_2 = retval_2)) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z)  (PreH1 : (retval_2 = retval_2)) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
   (store_Z retval_2 rv_2 )
-  **  (store_Z b_pre B )
-  **  (store_Z a_pre A )
+  **  (store_Z b B )
+  **  (store_Z a A )
   **  (store_Z retval qv )
   **  (optional_store_Z 0 rv )
 |--
@@ -791,17 +731,17 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+  &&  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (store_Z retval qv )
   **  (store_Z retval_2 rv_2 )
   **  (optional_store_Z 0 rv )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_11 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (retval_4: Z) (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
-  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (store_Z retval qv )
   **  (store_Z retval_2 0 )
   **  (optional_store_Z 0 rv )
@@ -819,16 +759,16 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
   &&  (store_Z retval_2 0 )
-  **  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+  **  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (store_Z retval qv )
   **  (optional_store_Z 0 rv )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_12 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (retval_4: Z) (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
-  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (store_Z retval qv )
   **  (store_Z retval_2 rv_2 )
   **  (optional_store_Z 0 rv )
@@ -846,19 +786,19 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
   &&  (store_Z retval_2 rv_2 )
-  **  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+  **  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (store_Z retval qv )
   **  (optional_store_Z 0 rv )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_13 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (retval_4: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
-  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (store_Z retval qv )
   **  (optional_store_Z 0 rv )
 |--
@@ -875,21 +815,21 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
   &&  (store_Z retval qv )
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_14 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (retval_4: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
-  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (store_Z retval qv )
   **  (optional_store_Z 0 rv )
 |--
@@ -906,24 +846,24 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
   &&  (store_Z retval qv )
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_15 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (retval_4: Z) (ptr: Z) (cap: Z) (size: Z) (ptr_2: Z) (cap_2: Z) (size_2: Z) (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size_2)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z) (size: Z) (cap: Z) (ptr: Z) (size_2: Z) (cap_2: Z) (ptr_2: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size_2)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 |--
   “ (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 )))))) ”
@@ -938,27 +878,27 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size_2)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
-  **  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+  &&  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size_2)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  **  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_16 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (retval_4: Z) (ptr: Z) (cap: Z) (size: Z) (ptr_2: Z) (cap_2: Z) (size_2: Z) (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size_2)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z) (size: Z) (cap: Z) (ptr: Z) (size_2: Z) (cap_2: Z) (ptr_2: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size_2)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 |--
   “ (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 )))))) ”
@@ -973,24 +913,24 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval_2)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size_2)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap_2)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
-  **  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+  &&  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval_2) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size_2)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap_2)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr_2)
+  **  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_17 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (retval_4: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (rv_2 = 0)) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 |--
   “ (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + 0 )) (((B * qv ) + 0 )))))) ”
@@ -1005,21 +945,21 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + 0 ) )
-  **  (store_Z b_pre B )
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + 0 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 .
 
 Definition test_mpz_div_identity_partial_solve_wit_18 :=
-forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv: Z) (retval_3: Z) (rv_2: Z) (qv_2: Z) (retval_4: Z) (ptr: Z) (cap: Z) (size: Z) (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
-  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+forall (A: Z) (B: Z) (a: Z) (b: Z) (retval: Z) (retval_2: Z) (retval_3: Z) (qv: Z) (rv: Z) (qv_2: Z) (rv_2: Z) (retval_4: Z) (size: Z) (cap: Z) (ptr: Z)  (PreH1 : (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 ))))))) (PreH2 : (B <> 0)) (PreH3 : (A = ((qv_2 * B ) + rv_2 ))) (PreH4 : ((Zabs (rv_2)) < (Zabs (B)))) (PreH5 : (same_sign rv_2 A )) (PreH6 : (mpz_div_qr_math 2 A B qv rv )) (PreH7 : (0 <= retval_3)) (PreH8 : (retval_3 <= 1)) (PreH9 : (mpz_div_qr_ret_ok retval_3 rv )) (PreH10 : (retval_2 <> 0)) (PreH11 : (retval <> 0)) (PreH12 : (B <> 0)),
+  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 |--
   “ (retval_4 = (Z.b2z ((Z.eqb (((qv_2 * B ) + rv_2 )) (((B * qv ) + rv_2 )))))) ”
@@ -1034,11 +974,11 @@ forall (B: Z) (A: Z) (a_pre: Z) (b_pre: Z) (retval: Z) (retval_2: Z) (qv: Z) (rv
   &&  “ (retval_2 <> 0) ”
   &&  “ (retval <> 0) ”
   &&  “ (B <> 0) ”
-  &&  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_size")) # Int  |-> size)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_alloc")) # Int  |-> cap)
-  **  ((&((retval)  # "__mpz_struct" ->ₛ "_mp_d")) # Ptr  |-> ptr)
-  **  (store_Z a_pre ((qv_2 * B ) + rv_2 ) )
-  **  (store_Z b_pre B )
+  &&  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_size")) # Int  |-> size)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_alloc")) # Int  |-> cap)
+  **  ((&(((RE_const (retval) (FET_struct "__mpz_struct"))) ->ₛ "_mp_d")) # Ptr  |-> ptr)
+  **  (store_Z a ((qv_2 * B ) + rv_2 ) )
+  **  (store_Z b B )
   **  (optional_store_Z 0 rv )
 .
 
@@ -1077,7 +1017,6 @@ Axiom proof_of_check_mpz_div_identity_return_wit_3 : check_mpz_div_identity_retu
 Axiom proof_of_check_mpz_div_identity_partial_solve_wit_1 : check_mpz_div_identity_partial_solve_wit_1.
 Axiom proof_of_check_mpz_div_identity_partial_solve_wit_2 : check_mpz_div_identity_partial_solve_wit_2.
 Axiom proof_of_check_mpz_div_identity_partial_solve_wit_3 : check_mpz_div_identity_partial_solve_wit_3.
-Axiom proof_of_check_mpz_div_identity_partial_solve_wit_4_pure : check_mpz_div_identity_partial_solve_wit_4_pure.
 Axiom proof_of_check_mpz_div_identity_partial_solve_wit_4 : check_mpz_div_identity_partial_solve_wit_4.
 Axiom proof_of_check_mpz_div_identity_partial_solve_wit_5 : check_mpz_div_identity_partial_solve_wit_5.
 Axiom proof_of_check_mpz_div_identity_partial_solve_wit_6 : check_mpz_div_identity_partial_solve_wit_6.
@@ -1095,10 +1034,8 @@ Axiom proof_of_test_mpz_div_identity_partial_solve_wit_2 : test_mpz_div_identity
 Axiom proof_of_test_mpz_div_identity_partial_solve_wit_3 : test_mpz_div_identity_partial_solve_wit_3.
 Axiom proof_of_test_mpz_div_identity_partial_solve_wit_4 : test_mpz_div_identity_partial_solve_wit_4.
 Axiom proof_of_test_mpz_div_identity_partial_solve_wit_5 : test_mpz_div_identity_partial_solve_wit_5.
-Axiom proof_of_test_mpz_div_identity_partial_solve_wit_6_pure : test_mpz_div_identity_partial_solve_wit_6_pure.
 Axiom proof_of_test_mpz_div_identity_partial_solve_wit_6 : test_mpz_div_identity_partial_solve_wit_6.
 Axiom proof_of_test_mpz_div_identity_partial_solve_wit_7 : test_mpz_div_identity_partial_solve_wit_7.
-Axiom proof_of_test_mpz_div_identity_partial_solve_wit_8_pure : test_mpz_div_identity_partial_solve_wit_8_pure.
 Axiom proof_of_test_mpz_div_identity_partial_solve_wit_8 : test_mpz_div_identity_partial_solve_wit_8.
 Axiom proof_of_test_mpz_div_identity_partial_solve_wit_9 : test_mpz_div_identity_partial_solve_wit_9.
 Axiom proof_of_test_mpz_div_identity_partial_solve_wit_10 : test_mpz_div_identity_partial_solve_wit_10.

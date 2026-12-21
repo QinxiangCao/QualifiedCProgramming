@@ -7,13 +7,15 @@ Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.tick_backup.
 Local Open Scope sac.
 
+From SimpleC.EE.Applications_human.LiteOS Require Import GetSortLinkNextExpireTime_c_program.
+
 Lemma dllseg_head_insert:
   forall (A: Type) (storeA: Z -> A -> Assertion) 
          (py y z x pt: Z) (a: A) (l: list (DL_Node A)),
     dllseg storeA z y x pt l **
     storeA y a **
-    &(y # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
-    &(y # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z |--
+    &(y # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
+    &(y # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z |--
     dllseg storeA y py x pt ((Build_DL_Node a y) :: l).
 Proof.
     intros.
@@ -21,8 +23,8 @@ Proof.
     Exists z.
     split_pure_spatial.
     - cancel (storeA y a).
-      cancel (&(y # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py).
-      cancel (&(y # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z).
+      cancel (&(y # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py).
+      cancel (&(y # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z).
       cancel (dllseg storeA z y x pt l).
     - dump_pre_spatial.
       reflexivity.
@@ -36,8 +38,8 @@ Lemma dllseg_head_split:
     EX z,
     dllseg storeA z y x pt l **
     storeA y a **
-    &(y # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
-    &(y # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z.
+    &(y # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py **
+    &(y # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z.
 Proof.
     intros.
     simpl.
@@ -45,8 +47,8 @@ Proof.
     Exists z.
     cancel (dllseg storeA z y x pt l).
     cancel (storeA y a).
-    cancel (&(y # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py).
-    cancel (&(y # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z).
+    cancel (&(y # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> py).
+    cancel (&(y # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> z).
 Qed.
 
 Lemma head_trans:
@@ -87,8 +89,8 @@ Lemma store_dll_shift_rev_unfold:
 forall {A: Type} (storeA: addr -> A -> Assertion)(x: addr) (l: list (DL_Node A)),
   store_dll storeA x l |--
   EX xn: addr ,
-  &(x # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> xn **
-  &(xn # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> x **
+  &(x # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> xn **
+  &(xn # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> x **
   dllseg_shift_rev storeA xn x l.
 Proof.
   intros.
@@ -221,7 +223,9 @@ Proof.
           adata atime as HsplitNode.
         sep_apply HsplitNode; try auto.
         csimpl.
-        cancel.
+        repeat rewrite eval_addr_expr_spec.
+        cbn.
+        repeat progress cancel.
       + dump_pre_spatial.
         exact PreH4.
     - dump_pre_spatial.
@@ -290,6 +294,8 @@ Proof.
           adata atime as HsplitNode.
         sep_apply HsplitNode; try auto.
         csimpl.
+        repeat rewrite eval_addr_expr_spec.
+        cbn.
         cancel.
       + dump_pre_spatial.
         exact PreH4.
@@ -348,6 +354,8 @@ Proof.
     Intros h pt.
     Exists pt h.
     csimpl.
+    repeat rewrite eval_addr_expr_spec.
+    cbn.
     split_pure_spatial.
     - cancel (&( &( sortHead # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstNext") # Ptr |-> h).
       cancel (&( &( sortHead # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstPrev") # Ptr |-> pt).
@@ -369,6 +377,8 @@ Proof.
     unfold store_dll.
     Exists h pt.
     csimpl.
+    repeat rewrite eval_addr_expr_spec.
+    cbn.
     cancel (&( &( sortHead # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstPrev") # Ptr |-> pt).
     cancel (&( &( sortHead # "SortLinkAttribute" ->ₛ "sortLink") ->ₛ "pstNext") # Ptr |-> h).
     cancel (dllseg (storesortedLinkNode storeA) h
@@ -397,6 +407,8 @@ Proof.
     Exists pl pt.
     simpl.
     csimpl.
+    repeat rewrite eval_addr_expr_spec.
+    cbn.
     cancel (&( &( listSorted # "SortLinkList" ->ₛ "sortLinkNode") ->ₛ "pstNext") # Ptr |-> pl).
     cancel (&( &( listSorted # "SortLinkList" ->ₛ "sortLinkNode") ->ₛ "pstPrev")
       # Ptr |-> &( sortHead # "SortLinkAttribute" ->ₛ "sortLink")).
@@ -418,10 +430,12 @@ Proof.
     unfold storesortedLinkNode.
     csimpl.
     Intros y.
-    apply sortlink_arrow_field_inv_equiv in H.
-    setoid_rewrite H.
-    simpl.
-    cancel.
+    rewrite !eval_addr_expr_spec in H.
+    cbn in H.
+    assert (listSorted = y) by lia.
+    subst y.
+    repeat rewrite eval_addr_expr_spec.
+    cbn. cancel.
 Qed.
 
 Lemma proof_of_GetSortLinkNextExpireTime_which_implies_wit_4 :

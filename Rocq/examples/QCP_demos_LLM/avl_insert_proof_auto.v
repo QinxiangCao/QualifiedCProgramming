@@ -1,8 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import avl_insert_c_program.
 From SimpleC.EE.QCP_demos_LLM Require Import avl_insert_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.QCP_demos_LLM Require Import avl_insert_c_program_spec.
+Import avl_insert_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.avl_shape.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_update_height_safety_wit_1 : update_height_safety_wit_1.
 Proof. Admitted.

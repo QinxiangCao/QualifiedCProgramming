@@ -4,13 +4,15 @@ begin
 
 named_theorems maximum_subarray_goal_vc_proofs "Primary VC proofs"
 
-locale maximum_subarray_goal_Operations = QCP32BE_Operations 
+locale maximum_subarray_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all")]\<close>
 
@@ -60,8 +62,8 @@ abbreviation max_sub_array_safety_wit_1 :: "bool" where
       ((Zlength l) = n) \<longrightarrow>
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -74,8 +76,8 @@ abbreviation max_sub_array_safety_wit_2 :: "bool" where
       ((Zlength l) = n) \<longrightarrow>
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.full arr n l)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation max_sub_array_safety_wit_3 :: "bool" where
@@ -87,9 +89,9 @@ abbreviation max_sub_array_safety_wit_3 :: "bool" where
       ((Zlength l) = n) \<longrightarrow>
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''cur'') # INT |->_)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''cur'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.full arr n l)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -102,11 +104,11 @@ abbreviation max_sub_array_safety_wit_4 :: "bool" where
       ((Zlength l) = n) \<longrightarrow>
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''res'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''res'') # INT |->_)
   ** (IntArray.full arr n l)
-  ** (&(''cur'') # INT |-> (Znth 0 l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''cur'') # INT |-> (Znth 0 l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation max_sub_array_safety_wit_5 :: "bool" where
@@ -118,12 +120,12 @@ abbreviation max_sub_array_safety_wit_5 :: "bool" where
       ((Zlength l) = n) \<longrightarrow>
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
   ** (IntArray.full arr n l)
-  ** (&(''res'') # INT |-> (Znth 0 l 0))
-  ** (&(''cur'') # INT |-> (Znth 0 l 0))
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> (Znth 0 l 0))
+  ** ((cenv_variable_address qcp_selected_env ''cur'') # INT |-> (Znth 0 l 0))
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation max_sub_array_safety_wit_6 :: "bool" where
@@ -145,11 +147,11 @@ abbreviation max_sub_array_safety_wit_6 :: "bool" where
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full arr n l)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cur'') # INT |-> cur)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((cur + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cur'') # INT |-> cur)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((cur + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (cur + (Znth i l 0)))\<rceil>\<^sub>p))))) \<or>
 (
 (\<forall> (l::(int list)) (arr::int) (n::int) (i::int) (cur::int) (res::int).
@@ -168,11 +170,11 @@ abbreviation max_sub_array_safety_wit_6 :: "bool" where
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full arr n l)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cur'') # INT |-> cur)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((cur + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cur'') # INT |-> cur)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((cur + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (cur + (Znth i l 0)))\<rceil>\<^sub>p)))))"
 
 abbreviation max_sub_array_safety_wit_6_split_goal_1 :: "bool" where
@@ -193,11 +195,11 @@ abbreviation max_sub_array_safety_wit_6_split_goal_1 :: "bool" where
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full arr n l)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cur'') # INT |-> cur)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((cur + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cur'') # INT |-> cur)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((cur + (Znth i l 0)) <= INT_MAX)\<rceil>\<^sub>p))))"
 
 abbreviation max_sub_array_safety_wit_6_split_goal_2 :: "bool" where
   "max_sub_array_safety_wit_6_split_goal_2 \<equiv>
@@ -217,11 +219,11 @@ abbreviation max_sub_array_safety_wit_6_split_goal_2 :: "bool" where
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full arr n l)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cur'') # INT |-> cur)
-  ** (&(''res'') # INT |-> res)) |-- (  \<lceil>((INT_MIN) <= (cur + (Znth i l 0)))\<rceil>\<^sub>p))))"
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cur'') # INT |-> cur)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> res)) |-- (  \<lceil>((INT_MIN) <= (cur + (Znth i l 0)))\<rceil>\<^sub>p))))"
 
 abbreviation max_sub_array_safety_wit_7 :: "bool" where
   "max_sub_array_safety_wit_7 \<equiv>
@@ -243,11 +245,11 @@ abbreviation max_sub_array_safety_wit_7 :: "bool" where
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full arr n l)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cur'') # INT |-> retval)
-  ** (&(''res'') # INT |-> retval_2)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cur'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> retval_2)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
 abbreviation max_sub_array_safety_wit_8 :: "bool" where
@@ -270,11 +272,11 @@ abbreviation max_sub_array_safety_wit_8 :: "bool" where
       (Forall ((<=) (-(10000::int)) :: (int => bool)) l) \<longrightarrow>
       (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
       ((  (IntArray.full arr n l)
-  ** (&(''arr'') # PTR |-> arr)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cur'') # INT |-> retval)
-  ** (&(''res'') # INT |-> retval_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+  ** ((cenv_variable_address qcp_selected_env ''arr'') # PTR |-> arr)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cur'') # INT |-> retval)
+  ** ((cenv_variable_address qcp_selected_env ''res'') # INT |-> retval_2)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation max_sub_array_entail_wit_1 :: "bool" where
@@ -642,7 +644,7 @@ abbreviation max_sub_array_partial_solve_wit_1 :: "bool" where
   \<lceil>((Zlength l) = n)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (-(10000::int)) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((arr + (0 * sizeof(INT))) # INT |-> (Znth 0 l 0))
+  &&  ((arr + (0 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth 0 l 0))
   ** (IntArray.missing_i arr (0::int) (0::int) n l)))))"
 
 abbreviation max_sub_array_partial_solve_wit_2 :: "bool" where
@@ -660,7 +662,7 @@ abbreviation max_sub_array_partial_solve_wit_2 :: "bool" where
   \<lceil>((Zlength l) = n)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (-(10000::int)) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((arr + (0 * sizeof(INT))) # INT |-> (Znth 0 l 0))
+  &&  ((arr + (0 * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth 0 l 0))
   ** (IntArray.missing_i arr (0::int) (0::int) n l)))))"
 
 abbreviation max_sub_array_partial_solve_wit_3 :: "bool" where
@@ -694,7 +696,7 @@ abbreviation max_sub_array_partial_solve_wit_3 :: "bool" where
   \<lceil>(MaxSubarraySumPrefix l i res)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (-(10000::int)) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((arr + (i * sizeof(INT))) # INT |-> (Znth i l 0))
+  &&  ((arr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i l 0))
   ** (IntArray.missing_i arr i (0::int) n l)))))"
 
 abbreviation max_sub_array_partial_solve_wit_4 :: "bool" where
@@ -728,7 +730,7 @@ abbreviation max_sub_array_partial_solve_wit_4 :: "bool" where
   \<lceil>(MaxSubarraySumPrefix l i res)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((<=) (-(10000::int)) :: (int => bool)) l)\<rceil>\<^sub>p &&
   \<lceil>(Forall ((>=) (10000::int) :: (int => bool)) l)\<rceil>\<^sub>p
-  &&  ((arr + (i * sizeof(INT))) # INT |-> (Znth i l 0))
+  &&  ((arr + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i l 0))
   ** (IntArray.missing_i arr i (0::int) n l)))))"
 
 abbreviation max_sub_array_partial_solve_wit_5 :: "bool" where

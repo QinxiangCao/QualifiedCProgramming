@@ -9,8 +9,8 @@ struct Point {
 
 static struct Point gp;
 
-/*@ Extern Coq (point :: *) */
-/*@ Extern Coq
+/*@ Extern (point :: *) */
+/*@ Extern
       (mk_point : Z -> Z -> point)
       (point_x : point -> Z)
       (point_y : point -> Z)

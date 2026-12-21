@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_strategy_program.
 From SimpleC.Verification Require Import StrategyPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_strategy_goal.
 Import naive_C_Rules.
@@ -49,8 +50,6 @@ Proof.
   rewrite replace_Znth_Znth in Hmerge.
   sep_apply_r_atomic Hmerge.
   cdcl_entailer.
-  sep_apply (derivable1_sepcon_comm (IntArray.full row_ptr (Zlength (Znth i rows inhabitant)) (Znth i rows inhabitant)) ((p + i * sizeof(PTR)) # Ptr |-> row_ptr)).
-  reflexivity.
 Qed.
 
 Lemma CDCL_qcp_strategy6_correctness : CDCL_qcp_strategy6.
@@ -62,7 +61,6 @@ Proof.
 Qed.
 
 (* Rules 31/32 expose the focused row through the public storage interface. *)
-
 Lemma CDCL_qcp_strategy31_correctness : CDCL_qcp_strategy31.
 Proof.
   pre_process_default.
@@ -657,8 +655,7 @@ Lemma CDCL_qcp_strategy64_correctness : CDCL_qcp_strategy64.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
-  unfold solver_install_slot_state, StoreIntAsElement.storeA,
-         StorePtrAsElement.undefstoreA.
+  unfold solver_install_slot_state.
   Intros pre_snap pre_ranks last.
   Intros old_state old_true_count old_unassigned v_data cl_data.
   Exists pre_snap pre_ranks last.
@@ -681,7 +678,7 @@ Lemma CDCL_qcp_strategy66_correctness : CDCL_qcp_strategy66.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
-  unfold solver_installed_row_state, StorePtrAsElement.storeA.
+  unfold solver_installed_row_state.
   Intros pre_snap installed_snap pre_ranks last.
   Intros v_data cl_data.
   Exists pre_snap installed_snap pre_ranks last.
@@ -803,7 +800,7 @@ Lemma CDCL_qcp_strategy80_correctness : CDCL_qcp_strategy80.
 Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
-  unfold bcp_clause_update_state, StoreIntAsElement.storeA.
+  unfold bcp_clause_update_state.
   Intros v_data cl_data.
   Exists v_data cl_data.
   cdcl_entailer.

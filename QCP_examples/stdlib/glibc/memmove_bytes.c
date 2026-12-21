@@ -3,8 +3,8 @@
 #include "verification_stdlib.h"
 #include "verification_list.h"
 /*@ Import Coq Require Import SimpleC.EE.stdlib.glibc.memmove_lib */
-/*@ Extern Coq (mm_memory :: *) */
-/*@ Extern Coq
+/*@ Extern (mm_memory :: *) */
+/*@ Extern
  (mm_cells : Z -> Z -> mm_memory -> list (option Z))
  (mm_lookup : mm_memory -> Z -> option Z)
  (mm_write : mm_memory -> Z -> option Z -> mm_memory)

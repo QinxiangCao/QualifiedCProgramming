@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.QCP_demos_LLM Require Import bst_fp_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.bst_fp_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := bst_fp_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition bst_fp_strategy0 :=
   forall (p : Z) (tr0 : tree) (fa : Z),
@@ -45,12 +53,12 @@ Definition bst_fp_strategy2 :=
   forall (fa : Z) (p : Z),
     TT &&
     emp **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "father") fa))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "father"))) fa))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "father") fa))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "father"))) fa))
     ) ** (
     ALL (tr0 : tree) (tr1 : tree) (v : Z) (tr2 : tree) (k : Z) (l : Z) (r : Z),
       TT &&
@@ -59,12 +67,12 @@ Definition bst_fp_strategy2 :=
       (“ (k <= 2147483647) ”) &&
       (“ (tr0 = (make_tree tr1 k v tr2)) ”) &&
       emp **
-      ((poly_store FET_int &( ((p)) # "tree" ->ₛ "key") k)) **
-      ((poly_store FET_int &( ((p)) # "tree" ->ₛ "value") v)) **
-      ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "father") fa)) **
-      ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "left") l)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "key"))) k)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "value"))) v)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "father"))) fa)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "left"))) l)) **
       ((store_tree l p tr1)) **
-      ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "right") r)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "right"))) r)) **
       ((store_tree r p tr2)) -*
       TT &&
       emp **

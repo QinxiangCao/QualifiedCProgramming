@@ -5,13 +5,16 @@ set_option linter.style.nameCheck false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 2000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P048_1771C_hossam_and_trainees_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib MaxMinLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P048_1771C_hossam_and_trainees_goal SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P048_1771C_hossam_and_trainees_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
 
 theorem proof_of_solver_entail_wit_11_split_goal_1 : solver_entail_wit_11_split_goal_1 := by
@@ -82,6 +85,7 @@ theorem proof_of_solver_entail_wit_13_2 : solver_entail_wit_13_2 := by
 
 theorem proof_of_solver_entail_wit_14_split_goal_spatial : solver_entail_wit_14_split_goal_spatial := by
   intro a n_pre prime_data composite_data sorted count pc ok PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14
+  letI : CEnv := P048_1771C_hossam_and_trainees_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.full_to_undef_full (&("primes")) pc prime_data)
   sep_apply (intArray.undef_full_to_undef_seg (&("primes")) pc)
   sep_apply (intArray.undef_seg_merge_to_undef_full (&("primes")) 0 pc 4000 ⟨by omega,by omega⟩)

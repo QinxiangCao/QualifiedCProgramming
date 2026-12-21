@@ -4,151 +4,157 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.test_code_verify.check_solution_mod_gmp_proof_auto
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_1 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_check_solution_mod_gmp_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_2 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_2 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_2 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_3 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_3 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_3 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_4 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_4 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_4 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_5 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_5 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_5 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_6 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_6 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_6 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_7 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_7 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_7 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_8 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_8 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_8 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_9 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_9 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_9 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_9 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_10 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_10 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_10 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_10 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_11 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_11 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_11 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_11 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_12 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_12 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_12 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_12 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_13 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_13 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_13 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_13 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_14 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_14 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_14 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_14 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_15 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_15 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_15 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_15 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_16 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_16 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_16 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_16 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_17 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_17 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_17 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_17 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_18 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_18 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_18 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_18 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_19 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_19 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_19 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_19 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_20 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_20 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_20 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_20 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_21 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_21 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_21 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_21 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_22 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_22 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_22 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_22 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_23 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_23 := by
+theorem proof_of_check_solution_mod_gmp_safety_wit_23 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_23 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_check_solution_mod_gmp_safety_wit_24 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_24 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_check_solution_mod_gmp_safety_wit_25 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_25 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_check_solution_mod_gmp_safety_wit_26 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_26 (programVariables := programVariables) := by
+  LLM_pre_process (first | omega | decide)
+
+theorem proof_of_check_solution_mod_gmp_entail_wit_2_1 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_2_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_24 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_24 := by
+theorem proof_of_check_solution_mod_gmp_entail_wit_2_2 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_2_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_25 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_25 := by
+theorem proof_of_check_solution_mod_gmp_entail_wit_2_3 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_2_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_safety_wit_26 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_safety_wit_26 := by
+theorem proof_of_check_solution_mod_gmp_entail_wit_2_4 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_2_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_entail_wit_2_1 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_2_1 := by
+theorem proof_of_check_solution_mod_gmp_entail_wit_3_1 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_3_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_entail_wit_2_2 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_2_2 := by
+theorem proof_of_check_solution_mod_gmp_entail_wit_3_2 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_3_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_entail_wit_2_3 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_2_3 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_entail_wit_2_4 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_2_4 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_2 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_2 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_entail_wit_3_1 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_3_1 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_3 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_3 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_entail_wit_3_2 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_entail_wit_3_2 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_4 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_4 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_1 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_1 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_5 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_5 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_2 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_2 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_6 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_6 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_3 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_3 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_7 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_7 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_4 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_4 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_8 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_8 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_5 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_5 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_9 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_9 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_6 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_6 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_10 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_10 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_7 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_7 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_11 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_11 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_8 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_8 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_12 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_12 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_9 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_9 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_13 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_13 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_10 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_10 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_14 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_14 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_11 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_11 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_15 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_15 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_12 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_12 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_16 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_16 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_13 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_13 := by
-  sorry
-
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_14 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_14 := by
-  sorry
-
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_15 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_15 := by
-  sorry
-
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_16 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_16 := by
-  sorry
-
-theorem proof_of_check_solution_mod_gmp_partial_solve_wit_17 : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_17 := by
+theorem proof_of_check_solution_mod_gmp_partial_solve_wit_17 [programVariables : CEnv] : SimpleC.EE.test_code_verify.check_solution_mod_gmp_goal.check_solution_mod_gmp_partial_solve_wit_17 (programVariables := programVariables) := by
   sorry
 
 

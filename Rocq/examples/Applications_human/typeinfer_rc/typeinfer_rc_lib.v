@@ -1,4 +1,5 @@
-From Stdlib Require Import ZArith List String Lia.
+From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_h_program.
+From Coq Require Import ZArith List String Lia.
 From AUXLib Require Import ListLib.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 From SimpleC.SL Require Import Mem SeparationLogic.
@@ -33,11 +34,15 @@ From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_stra
    若下一步引入 expression 节点或多个容器，需重新规定 owning 出边和容器
    引用预算，不能仅复用纯 store_type 就推断已有独立的可释放权限。
 *)
-From Stdlib Require Import FunctionalExtensionality.
+From Coq Require Import Logic.FunctionalExtensionality.
 (* Transitional node-level proof views, scoped to VC helper implementation.
    C and instance clients use only store_world_missing; these views are not
    another public storage API and carry no new assumptions. *)
 Module TypeinferRCFrameCompat.
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_atype : @typeinfer_rc_h_program.RecordLayoutatype cenv_inst typeinfer_rc_h_program.ProgramArch.pointer_model}.
+
 Definition store_world_without_count (M : RcState) (p : addr) : Assertion :=
   EX n : TypeNode, “ TypeRCMap.nodes M p = Some n ” &&
     store_node_payload p n ** store_world_except M p.
@@ -45,31 +50,31 @@ Definition store_world_without_count (M : RcState) (p : addr) : Assertion :=
 
 Definition store_world_without_tag (M : RcState) (p : addr) (n : TypeNode)
     : Assertion :=
-  (&(p # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
+  (&(p # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
   store_payload_aux p n ** store_world_except M p.
 
 
 Definition store_world_without_payload (M : RcState) (p : addr) (n : TypeNode)
     : Assertion :=
-  (&(p # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
-  (&(p # "atype" ->ₛ "t") # Int |-> node_tag n) **
+  (&(p # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
+  (&(p # struct "atype" ->ₛ "t") # Int |-> node_tag n) **
   store_world_except M p.
 
 
 Definition store_world_without_tags2 (M : RcState)
     (p : addr) (np : TypeNode) (q : addr) (nq : TypeNode) : Assertion :=
-  (&(p # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
+  (&(p # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
   store_payload_aux p np **
-  (&(q # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M q) **
+  (&(q # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M q) **
   store_payload_aux q nq ** store_world_except2 M p q.
 
 
 Definition store_world_without_payloads2 (M : RcState)
     (p : addr) (np : TypeNode) (q : addr) (nq : TypeNode) : Assertion :=
-  (&(p # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
-  (&(p # "atype" ->ₛ "t") # Int |-> node_tag np) **
-  (&(q # "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M q) **
-  (&(q # "atype" ->ₛ "t") # Int |-> node_tag nq) **
+  (&(p # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M p) **
+  (&(p # struct "atype" ->ₛ "t") # Int |-> node_tag np) **
+  (&(q # struct "atype" ->ₛ "refcnt") # Int |-> TypeRCMap.counts M q) **
+  (&(q # struct "atype" ->ₛ "t") # Int |-> node_tag nq) **
   store_world_except2 M p q.
 
 
@@ -160,8 +165,13 @@ Proof.
     sepcon_assoc_change; reflexivity.
 Qed.
 
+End WithCEnv.
 End TypeinferRCFrameCompat.
 Import TypeinferRCFrameCompat.
+
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_atype : @typeinfer_rc_h_program.RecordLayoutatype cenv_inst typeinfer_rc_h_program.ProgramArch.pointer_model}.
 
 Lemma decode_node__right_variable : forall M p tr,
   decode_type M p tr -> exists n, node_at M p n.
@@ -1270,7 +1280,7 @@ Proof.
 Qed.
 Lemma retain_world_count__copy_update : forall M p,
   p <> 0 ->
-  (&(p # "atype" ->ₛ "refcnt") # Int |-> (RCMap.counts M p + 1)) **
+  (&(p # struct "atype" ->ₛ "refcnt") # Int |-> (RCMap.counts M p + 1)) **
   store_world_without_count M p |-- store_world (RCMap.retain M p).
 Proof.
   intros M p Hp. unfold store_world_without_count. Intros n.
@@ -1288,7 +1298,7 @@ Proof.
 Qed.
 Lemma var_world_close__copy_update : forall M p v,
   node_at M p (Node 3 v 0) ->
-  (&(p # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
   store_world_without_payload M p (Node 3 v 0) |-- store_world M.
 Proof.
   intros M p v Hn. unfold store_world, store_world_without_payload, store_world_except.
@@ -1299,7 +1309,7 @@ Qed.
 Lemma var_world_open__copy_update : forall M p v,
   node_at M p (Node 3 v 0) ->
   store_world M |--
-  (&(p # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
   store_world_without_payload M p (Node 3 v 0).
 Proof.
   intros M p v Hn. sep_apply (store_world_open M p (Node 3 v 0) Hn).
@@ -1372,7 +1382,7 @@ Proof.
 Qed.
 Lemma decrement_world__release_decrement_open : forall M p n,
   node_at M p n ->
-  (&(p # "atype" ->ₛ "refcnt") # Int |-> (rc_count M p - 1)) **
+  (&(p # struct "atype" ->ₛ "refcnt") # Int |-> (rc_count M p - 1)) **
   store_node_payload p n ** store_world_except M p |--
   store_world (rc_decrement M p).
 Proof.
@@ -1543,7 +1553,7 @@ Proof.
 Qed.
 Lemma close_variable_payload__variable_failure : forall M p v,
   node_at M p (Node 3 v 0) ->
-  (&(p # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
   store_world_without_payload M p (Node 3 v 0) |-- store_world M.
 Proof.
   intros M p v H.
@@ -1799,7 +1809,7 @@ Proof.
 Qed.
 Lemma tag_close__stage0_world : forall M p n,
   node_at M p n ->
-  (&(p # "atype" ->ₛ "t") # Int |-> node_tag n) **
+  (&(p # struct "atype" ->ₛ "t") # Int |-> node_tag n) **
     store_world_without_tag M p n |-- store_world M.
 Proof.
   intros M p n H.
@@ -1807,36 +1817,36 @@ Proof.
   unfold store_world_without_tag, store_node, store_node_payload.
   type_rcmap_reduce.
   fold (store_payload_aux p n).
-  cancel (&(p # "atype" ->ₛ "t") # Int |-> node_tag n).
-  cancel (&(p # "atype" ->ₛ "refcnt") # Int |-> RCMap.counts M p).
+  cancel (&(p # struct "atype" ->ₛ "t") # Int |-> node_tag n).
+  cancel (&(p # struct "atype" ->ₛ "refcnt") # Int |-> RCMap.counts M p).
   cancel (store_world_except M p).
   change (store_payload_aux p n |-- store_payload_aux p n).
   cancel; reflexivity.
 Qed.
 Lemma var_close__stage0_world : forall M p v,
   node_at M p (Node 3 v 0) ->
-  (&(p # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
     store_world_without_payload M p (Node 3 v 0) |-- store_world M.
 Proof.
   intros M p v H.
   sep_apply_r_atomic (world_close__stage0_world M p (Node 3 v 0) H).
   unfold store_world_without_payload, store_node, store_node_payload; cbn.
   type_rcmap_reduce.
-  cancel (&(p # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v).
-  cancel (&(p # "atype" ->ₛ "t") # Int |-> 3).
-  cancel (&(p # "atype" ->ₛ "refcnt") # Int |-> RCMap.counts M p).
+  cancel (&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v).
+  cancel (&(p # struct "atype" ->ₛ "t") # Int |-> 3).
+  cancel (&(p # struct "atype" ->ₛ "refcnt") # Int |-> RCMap.counts M p).
   cancel; reflexivity.
 Qed.
 Lemma tag_open__stage0_world : forall M p n,
   node_at M p n -> store_world M |--
-  (&(p # "atype" ->ₛ "t") # Int |-> node_tag n) **
+  (&(p # struct "atype" ->ₛ "t") # Int |-> node_tag n) **
     store_world_without_tag M p n.
 Proof.
   intros M p n H; sep_apply (store_world_open M p n H).
   unfold store_node, store_node_payload, store_world_without_tag.
   type_rcmap_reduce.
-  cancel (&(p # "atype" ->ₛ "t") # Int |-> node_tag n).
-  cancel (&(p # "atype" ->ₛ "refcnt") # Int |-> RCMap.counts M p).
+  cancel (&(p # struct "atype" ->ₛ "t") # Int |-> node_tag n).
+  cancel (&(p # struct "atype" ->ₛ "refcnt") # Int |-> RCMap.counts M p).
   cancel (store_world_except M p).
   change (store_payload_aux p n |-- store_payload_aux p n).
   cancel; reflexivity.
@@ -1869,7 +1879,7 @@ Proof.
 Qed.
 Lemma world_tag_close__stage1_world : forall M p n,
   node_at M p n ->
-  (&(p # "atype" ->ₛ "t") # Int |-> node_tag n) **
+  (&(p # struct "atype" ->ₛ "t") # Int |-> node_tag n) **
   store_world_without_tag M p n |-- store_world M.
 Proof.
   intros M p n H.
@@ -1882,7 +1892,7 @@ Proof.
 Qed.
 Lemma world_var_close__stage1_world : forall M p v,
   node_at M p (Node 3 v 0) ->
-  (&(p # "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "VAR" .ₛ "name") # Int |-> v) **
   store_world_without_payload M p (Node 3 v 0) |-- store_world M.
 Proof.
   intros M p v H.
@@ -1962,8 +1972,8 @@ Proof.
 Qed.
 Lemma payload_close_one__arrow_payload_close : forall M p n,
   node_at M p n -> node_tag n = 1 ->
-  (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a n) **
-  (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b n) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a n) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b n) **
   store_world_without_payload M p n |-- store_world M.
 Proof.
   intros M p n Hnode Htag.
@@ -1976,10 +1986,10 @@ Qed.
 Lemma payload_close_two__arrow_payload_close : forall M p np q nq,
   p <> q -> node_at M p np -> node_at M q nq ->
   node_tag np = 1 -> node_tag nq = 1 ->
-  (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a np) **
-  (&(p # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b np) **
-  (&(q # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a nq) **
-  (&(q # "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b nq) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a np) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b np) **
+  (&(q # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "from") # Ptr |-> node_a nq) **
+  (&(q # struct "atype" ->ₛ "d" .ₛ "ARROW" .ₛ "to") # Ptr |-> node_b nq) **
   store_world_without_payloads2 M p np q nq |-- store_world M.
 Proof.
   intros M p np q nq Hneq Hp Hq Htp Htq.
@@ -2015,8 +2025,8 @@ Proof.
 Qed.
 Lemma payload_close_one__app_payload_close : forall M p n,
   node_at M p n -> node_tag n = 2 ->
-  (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a n) **
-  (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b n) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a n) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b n) **
   store_world_without_payload M p n |-- store_world M.
 Proof.
   intros M p n Hp Htag.
@@ -2029,10 +2039,10 @@ Qed.
 Lemma payload_close_two__app_payload_close : forall M p np q nq,
   p <> q -> node_at M p np -> node_at M q nq ->
   node_tag np = 2 -> node_tag nq = 2 ->
-  (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a np) **
-  (&(p # "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b np) **
-  (&(q # "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a nq) **
-  (&(q # "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b nq) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a np) **
+  (&(p # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b np) **
+  (&(q # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "tfn") # Ptr |-> node_a nq) **
+  (&(q # struct "atype" ->ₛ "d" .ₛ "APP" .ₛ "rand") # Ptr |-> node_b nq) **
   store_world_without_payloads2 M p np q nq |-- store_world M.
 Proof.
   intros M p np q nq Hneq Hp Hq Hpt Hqt.
@@ -2126,7 +2136,7 @@ Proof.
 Qed.
 Lemma payload_aux_eq__atom_and_mismatch : forall p n,
   store_node_payload p n =
-  ((&(p # "atype" ->ₛ "t") # Int |-> node_tag n) ** store_payload_aux p n).
+  ((&(p # struct "atype" ->ₛ "t") # Int |-> node_tag n) ** store_payload_aux p n).
 Proof. intros; reflexivity. Qed.
 
 
@@ -2143,3 +2153,4 @@ Proof.
     match goal with H : TypeRCMap.nodes M p = Some _ |- _ =>
       rewrite Hn in H; inversion H; subst end; cbn in *; congruence.
 Qed.
+End WithCEnv.

@@ -5,13 +5,13 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P015_435A_queue_on_bus_stop.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Z -> Prop)
       (IntArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P015_435A_queue_on_bus_stop_lib */
 /*@ Import Isabelle imports P015_435A_queue_on_bus_stop_lib */
-/*@ Extern Coq
+/*@ Extern
       (GreedyPrefixState : list Z -> Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:P015_435A_queue_on_bus_stop.support */

@@ -4,7 +4,7 @@ begin
 
 named_theorems P005_1891A_sorting_with_twos_goal_vc_proofs "Primary VC proofs"
 
-locale P005_1891A_sorting_with_twos_goal_Operations = QCP32BE_Operations 
+locale P005_1891A_sorting_with_twos_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,12 +12,14 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation is_power_of_two_safety_wit_1 :: "bool" where
   "is_power_of_two_safety_wit_1 \<equiv>
     (\<forall> (x::int).
       ((1 <= x) \<longrightarrow>
       (x <= 20) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation is_power_of_two_safety_wit_2 :: "bool" where
@@ -26,7 +28,7 @@ abbreviation is_power_of_two_safety_wit_2 :: "bool" where
       ((x <= 0) \<longrightarrow>
       (1 <= x) \<longrightarrow>
       (x <= 20) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation is_power_of_two_safety_wit_3 :: "bool" where
   "is_power_of_two_safety_wit_3 \<equiv>
@@ -34,7 +36,7 @@ abbreviation is_power_of_two_safety_wit_3 :: "bool" where
       ((x > 0) \<longrightarrow>
       (1 <= x) \<longrightarrow>
       (x <= 20) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)) |-- (  \<lceil>((x - 1) <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)) |-- (  \<lceil>((x - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (x - 1))\<rceil>\<^sub>p))))"
 
 abbreviation is_power_of_two_safety_wit_4 :: "bool" where
@@ -43,7 +45,7 @@ abbreviation is_power_of_two_safety_wit_4 :: "bool" where
       ((x > 0) \<longrightarrow>
       (1 <= x) \<longrightarrow>
       (x <= 20) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
 abbreviation is_power_of_two_safety_wit_5 :: "bool" where
@@ -52,7 +54,7 @@ abbreviation is_power_of_two_safety_wit_5 :: "bool" where
       ((x > 0) \<longrightarrow>
       (1 <= x) \<longrightarrow>
       (x <= 20) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
 abbreviation is_power_of_two_return_wit_1 :: "bool" where
@@ -120,9 +122,9 @@ abbreviation solver_safety_wit_1 :: "bool" where
       (1 <= (Zlength input)) \<longrightarrow>
       ((Zlength input) <= 20) \<longrightarrow>
       (\<forall> i::int. (((0 <= i) & (i < (Zlength input))) \<longrightarrow> ((0 <= (Znth i input 0)) & ((Znth i input 0) <= 1000)))) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.full a n input)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -138,9 +140,9 @@ abbreviation solver_safety_wit_2 :: "bool" where
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
-      ((  (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full a n input)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i - 1))\<rceil>\<^sub>p))))"
@@ -156,9 +158,9 @@ abbreviation solver_safety_wit_3 :: "bool" where
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
-      ((  (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.full a n input)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -179,9 +181,9 @@ abbreviation solver_safety_wit_4 :: "bool" where
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
       ((  (IntArray.full a n input)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_5 :: "bool" where
@@ -200,9 +202,9 @@ abbreviation solver_safety_wit_5 :: "bool" where
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
       ((  (IntArray.full a n input)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation solver_safety_wit_6 :: "bool" where
@@ -221,9 +223,9 @@ abbreviation solver_safety_wit_6 :: "bool" where
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
       ((  (IntArray.full a n input)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -238,8 +240,8 @@ abbreviation solver_safety_wit_7 :: "bool" where
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
-      ((  (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
+      ((  ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
   ** (IntArray.full a n input)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -257,9 +259,9 @@ abbreviation solver_safety_wit_8 :: "bool" where
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
       ((  (IntArray.full a n input)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -276,9 +278,9 @@ abbreviation solver_safety_wit_9 :: "bool" where
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
       ((  (IntArray.full a n input)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -298,9 +300,9 @@ abbreviation solver_safety_wit_10 :: "bool" where
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
       ((  (IntArray.full a n input)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -320,9 +322,9 @@ abbreviation solver_safety_wit_11 :: "bool" where
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
       ((  (IntArray.full a n input)
-  ** (&(''a'') # PTR |-> a)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''a'') # PTR |-> a)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -349,7 +351,7 @@ abbreviation solver_entail_wit_1 :: "bool" where
       ((n = (Zlength input)) \<longrightarrow>
       (1 <= (Zlength input)) \<longrightarrow>
       ((Zlength input) <= 20) \<longrightarrow>
-      (\<forall> i_id425::int. (((0 <= i_id425) & (i_id425 < (Zlength input))) \<longrightarrow> ((0 <= (Znth i_id425 input 0)) & ((Znth i_id425 input 0) <= 1000)))) \<longrightarrow>
+      (\<forall> i_id475::int. (((0 <= i_id475) & (i_id475 < (Zlength input))) \<longrightarrow> ((0 <= (Znth i_id475 input 0)) & ((Znth i_id475 input 0) <= 1000)))) \<longrightarrow>
       ((  TT && emp ) |-- (  \<lceil>(SortingWithTwosPrefix input (1::int))\<rceil>\<^sub>p
   &&  emp)))))"
 
@@ -379,7 +381,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>(n = (Zlength input))\<rceil>\<^sub>p &&
   \<lceil>(1 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 20)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id428::int. (((0 <= k_id428) & (k_id428 < n)) \<longrightarrow> ((0 <= (Znth k_id428 input 0)) & ((Znth k_id428 input 0) <= 1000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id478::int. (((0 <= k_id478) & (k_id478 < n)) \<longrightarrow> ((0 <= (Znth k_id478 input 0)) & ((Znth k_id478 input 0) <= 1000))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= n)\<rceil>\<^sub>p &&
   \<lceil>(SortingWithTwosPrefix input (i + 1))\<rceil>\<^sub>p
@@ -392,7 +394,7 @@ abbreviation solver_entail_wit_2_1 :: "bool" where
       (n = (Zlength input)) \<longrightarrow>
       (1 <= n) \<longrightarrow>
       (n <= 20) \<longrightarrow>
-      (\<forall> k_id429::int. (((0 <= k_id429) & (k_id429 < n)) \<longrightarrow> ((0 <= (Znth k_id429 input 0)) & ((Znth k_id429 input 0) <= 1000)))) \<longrightarrow>
+      (\<forall> k_id479::int. (((0 <= k_id479) & (k_id479 < n)) \<longrightarrow> ((0 <= (Znth k_id479 input 0)) & ((Znth k_id479 input 0) <= 1000)))) \<longrightarrow>
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
@@ -433,7 +435,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
   ** (IntArray.undef_seg a n (20::int))) |-- (  \<lceil>(n = (Zlength input))\<rceil>\<^sub>p &&
   \<lceil>(1 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 20)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id432::int. (((0 <= k_id432) & (k_id432 < n)) \<longrightarrow> ((0 <= (Znth k_id432 input 0)) & ((Znth k_id432 input 0) <= 1000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id482::int. (((0 <= k_id482) & (k_id482 < n)) \<longrightarrow> ((0 <= (Znth k_id482 input 0)) & ((Znth k_id482 input 0) <= 1000))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= (i + 1))\<rceil>\<^sub>p &&
   \<lceil>((i + 1) <= n)\<rceil>\<^sub>p &&
   \<lceil>(SortingWithTwosPrefix input (i + 1))\<rceil>\<^sub>p
@@ -449,7 +451,7 @@ abbreviation solver_entail_wit_2_2 :: "bool" where
       (n = (Zlength input)) \<longrightarrow>
       (1 <= n) \<longrightarrow>
       (n <= 20) \<longrightarrow>
-      (\<forall> k_id433::int. (((0 <= k_id433) & (k_id433 < n)) \<longrightarrow> ((0 <= (Znth k_id433 input 0)) & ((Znth k_id433 input 0) <= 1000)))) \<longrightarrow>
+      (\<forall> k_id483::int. (((0 <= k_id483) & (k_id483 < n)) \<longrightarrow> ((0 <= (Znth k_id483 input 0)) & ((Znth k_id483 input 0) <= 1000)))) \<longrightarrow>
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
@@ -495,7 +497,7 @@ abbreviation solver_return_wit_1 :: "bool" where
       (n = (Zlength input)) \<longrightarrow>
       (1 <= n) \<longrightarrow>
       (n <= 20) \<longrightarrow>
-      (\<forall> k_id436::int. (((0 <= k_id436) & (k_id436 < n)) \<longrightarrow> ((0 <= (Znth k_id436 input 0)) & ((Znth k_id436 input 0) <= 1000)))) \<longrightarrow>
+      (\<forall> k_id486::int. (((0 <= k_id486) & (k_id486 < n)) \<longrightarrow> ((0 <= (Znth k_id486 input 0)) & ((Znth k_id486 input 0) <= 1000)))) \<longrightarrow>
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
@@ -545,7 +547,7 @@ abbreviation solver_return_wit_2 :: "bool" where
       (n = (Zlength input)) \<longrightarrow>
       (1 <= n) \<longrightarrow>
       (n <= 20) \<longrightarrow>
-      (\<forall> k_id439::int. (((0 <= k_id439) & (k_id439 < n)) \<longrightarrow> ((0 <= (Znth k_id439 input 0)) & ((Znth k_id439 input 0) <= 1000)))) \<longrightarrow>
+      (\<forall> k_id489::int. (((0 <= k_id489) & (k_id489 < n)) \<longrightarrow> ((0 <= (Znth k_id489 input 0)) & ((Znth k_id489 input 0) <= 1000)))) \<longrightarrow>
       (1 <= i) \<longrightarrow>
       (i <= n) \<longrightarrow>
       (SortingWithTwosPrefix input i) \<longrightarrow>
@@ -585,11 +587,11 @@ abbreviation solver_partial_solve_wit_1 :: "bool" where
   \<lceil>(n = (Zlength input))\<rceil>\<^sub>p &&
   \<lceil>(1 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 20)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id442::int. (((0 <= k_id442) & (k_id442 < n)) \<longrightarrow> ((0 <= (Znth k_id442 input 0)) & ((Znth k_id442 input 0) <= 1000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id492::int. (((0 <= k_id492) & (k_id492 < n)) \<longrightarrow> ((0 <= (Znth k_id492 input 0)) & ((Znth k_id492 input 0) <= 1000))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
   \<lceil>(SortingWithTwosPrefix input i)\<rceil>\<^sub>p
-  &&  ((a + ((i - 1) * sizeof(INT))) # INT |-> (Znth (i - 1) input 0))
+  &&  ((a + ((i - 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth (i - 1) input 0))
   ** (IntArray.missing_i a (i - 1) (0::int) n input)
   ** (IntArray.undef_seg a n (20::int))))))"
 
@@ -609,11 +611,11 @@ abbreviation solver_partial_solve_wit_2 :: "bool" where
   \<lceil>(n = (Zlength input))\<rceil>\<^sub>p &&
   \<lceil>(1 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 20)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id444::int. (((0 <= k_id444) & (k_id444 < n)) \<longrightarrow> ((0 <= (Znth k_id444 input 0)) & ((Znth k_id444 input 0) <= 1000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id494::int. (((0 <= k_id494) & (k_id494 < n)) \<longrightarrow> ((0 <= (Znth k_id494 input 0)) & ((Znth k_id494 input 0) <= 1000))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
   \<lceil>(SortingWithTwosPrefix input i)\<rceil>\<^sub>p
-  &&  ((a + (i * sizeof(INT))) # INT |-> (Znth i input 0))
+  &&  ((a + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i input 0))
   ** (IntArray.missing_i a i (0::int) n input)
   ** (IntArray.undef_seg a n (20::int))))))"
 
@@ -637,7 +639,7 @@ abbreviation solver_partial_solve_wit_3 :: "bool" where
   \<lceil>(n = (Zlength input))\<rceil>\<^sub>p &&
   \<lceil>(1 <= n)\<rceil>\<^sub>p &&
   \<lceil>(n <= 20)\<rceil>\<^sub>p &&
-  \<lceil>(\<forall> k_id446::int. (((0 <= k_id446) & (k_id446 < n)) \<longrightarrow> ((0 <= (Znth k_id446 input 0)) & ((Znth k_id446 input 0) <= 1000))))\<rceil>\<^sub>p &&
+  \<lceil>(\<forall> k_id496::int. (((0 <= k_id496) & (k_id496 < n)) \<longrightarrow> ((0 <= (Znth k_id496 input 0)) & ((Znth k_id496 input 0) <= 1000))))\<rceil>\<^sub>p &&
   \<lceil>(1 <= i)\<rceil>\<^sub>p &&
   \<lceil>(i <= n)\<rceil>\<^sub>p &&
   \<lceil>(SortingWithTwosPrefix input i)\<rceil>\<^sub>p

@@ -22,14 +22,18 @@ class InterfaceGenerationTests(unittest.TestCase):
 
     def test_imported_source_contracts_cover_each_source_module(self):
         contracts = imported_source_contracts()
-        expected = {'CNotation.fixed_source_contract'} | {
+        expected = {
             'SimpleCSeparationLogic.' + module + str(bits) + '.literal_pool_contract'
             for module in ('CRules', 'naiver_C_Rules', 'naive_C_Rules', 'Snaive_C_Rules')
             for bits in (32, 64)}
         self.assertEqual({row['declaration'] for row in contracts}, expected)
         self.assertEqual(len(contracts), len(expected))
         self.assertTrue(all(row['scope'] == 'imported-source-contract' for row in contracts))
-        self.assertEqual(contracts[0]['excluded'], ['addr_of_arrow_field_inv'])
+        # Exclusions belonged to the removed CNotation.fixed_source_contract.
+        # No literal-pool declaration may hide an address or layout dependency.
+        for row in contracts:
+            self.assertEqual(set(row), {'declaration', 'scope', 'condition'})
+            self.assertIn('five StringLibSig laws', row['condition'])
 
     def test_literal_pool_binding_is_shared_only_within_architecture(self):
         profiles = json.loads((self.library / 'config/PROFILES.json').read_text(encoding='utf-8'))['profiles']
@@ -188,6 +192,75 @@ class WorkflowTests(unittest.TestCase):
         goal.write_text('theory case_goal imports "Rules.case_lib" begin end', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
             shared_source_imports([lib, goal], [])
+    def test_shared_global_program_reuses_exact_source_only(self):
+        from strategy_heap_cache import audit_source_imports
+        import check_generated
+        local = self.write('pair_c_program.thy', 'theory pair_c_program imports Main begin end')
+        dep = self.root / 'dependency'; dep.mkdir()
+        root = dep / 'ROOT'
+        root.write_text('session Pair = HOL +\n theories pair_c_program (global)\n', encoding='utf-8')
+        remote = dep / local.name
+        remote.write_bytes(local.read_bytes())
+        aliases, inputs = shared_source_imports([local], [dep])
+        self.assertEqual(aliases, {'pair_c_program': 'pair_c_program'})
+        self.assertEqual(inputs, {str(remote): digest(local), str(root): digest(root)})
+        self.assertEqual(audit_source_imports('Pair', [remote], [dep], check_generated),
+                         (aliases, inputs))
+    def test_shared_global_program_rejects_different_source(self):
+        local = self.write('pair_h_program.thy', 'theory pair_h_program imports Main begin end')
+        dep = self.root / 'dependency'; dep.mkdir()
+        root = dep / 'ROOT'
+        (dep / local.name).write_bytes(local.read_bytes() + b'\n(* different layout *)')
+        root.write_text('session Pair = HOL +\n theories pair_h_program\n', encoding='utf-8')
+        self.assertEqual(shared_source_imports([local], [dep]), ({}, {}))
+        root.write_text('session Pair = HOL +\n theories pair_h_program (global)\n', encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'differs from global owner'):
+            shared_source_imports([local], [dep])
+    def test_only_registered_strategy_owns_program_and_root_is_replayable(self):
+        from package_paths import finalize_generated_imports
+        root = self.write('ROOT', 'session Strategy_sll = HOL +\n  theories sll_strategy_goal\n')
+        manifest = self.write('ISABELLE_FILES.tsv',
+                              'sll_strategy_goal.thy\tg\nsll_def_h_program.thy\th\n'
+                              'sll_c_program.thy\tc\nprivate_c_program.thy\tp\nROOT\tr\n')
+        finalize_generated_imports(self.root)
+        expected = root.read_bytes()
+        self.assertIn(b'sll_def_h_program (global) sll_c_program (global)', expected)
+        self.assertNotIn(b'private_c_program', expected)
+        self.assertIn('ROOT\t' + digest(root), manifest.read_text(encoding='utf-8'))
+        finalize_generated_imports(self.root)
+        self.assertEqual(root.read_bytes(), expected)
+        unrelated = 'session Strategy_other = HOL +\n  theories sll_strategy_goal\n'
+        root.write_text(unrelated, encoding='utf-8')
+        finalize_generated_imports(self.root)
+        self.assertEqual(root.read_text(encoding='utf-8'), unrelated)
+    def test_source_only_replay_keeps_explicit_library_in_repository(self):
+        import package_replay
+        from package_paths import imported_library_files
+        repository = self.root.resolve()
+        package = repository / 'case'
+        package.mkdir()
+        def regenerate(directory):
+            theory = directory / 'LocalLib.thy'
+            theory.write_text('theory LocalLib imports Main begin end', encoding='utf-8')
+            self.assertEqual(imported_library_files(repository, ['LocalLib'], [directory]), [theory])
+            (directory / 'ISABELLE_FILES.tsv').write_text('', encoding='utf-8')
+            (directory / 'ISABELLE_GOALS.tsv').write_text('', encoding='utf-8')
+            (directory / 'GENERATION_TOOL.json').write_text('{}', encoding='utf-8')
+        with patch.object(package_replay, 'ROOT', repository), \
+             patch.dict(package_replay._factories, {str(package): regenerate}):
+            self.addCleanup(package_replay.reset)
+            self.assertTrue(package_replay.materialize(package).is_dir())
+    def test_source_only_replay_rejects_changed_program_without_receipt(self):
+        import package_replay
+        local = self.write('pair_h_program.thy', 'theory pair_h_program imports Main begin end')
+        def regenerate(directory):
+            actual = directory / local.name
+            actual.write_bytes(local.read_bytes() + b'\n(* changed layout *)')
+            (directory / 'ISABELLE_FILES.tsv').write_text(
+                actual.name + '\t' + digest(actual) + '\n', encoding='utf-8')
+        with patch.dict(package_replay._factories, {str(self.root.resolve()): regenerate}):
+            with self.assertRaisesRegex(ValueError, 'does not regenerate published file: pair_h_program'):
+                package_replay.materialize(self.root)
     def pair(self, body='by simp', suffix='end'):
         a=self.write('a.thy','theory T imports Main begin\nlemma x [proofs]: "True" sorry\nend\n')
         b=self.write('b.thy','theory T imports Main begin\nlemma x [proofs]: "True" '+body+'\n'+suffix+'\n')

@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -244,7 +245,8 @@ Proof.
   unfold enqueue_state_at, solver_propagation_scan_core_at, stats_propagate_scan.
   Exists rsn trl.
   repeat progress (split_pure_spatial || split_pures).
-  - msat_cancel_sound.
+  - rewrite !msat_dot_field_addr_arrow.
+    msat_cancel_sound.
     csimpl.
     cancel.
   - dump_pre_spatial. exact PreH1.

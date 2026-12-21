@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,21 +20,6 @@ set_option linter.unusedVariables false
 open SimpleC.EE.LLM_bench.Codeforces.Array2
 
 open SimpleC.SL.Array2LibCore.Array2LibCoreSig
-private theorem undef_rows (x lo hi width : Int) (count : Nat) :
-    naive_C_Rules.derivable1
-      (naive_C_Rules.store_undef_array_rec (Array2Lib.undef_row_store naive_C_Rules.CharArray2.elementStore width) x lo hi count)
-      (naive_C_Rules.store_array_rec (Array2Lib.mixed_row_store naive_C_Rules.CharArray2.elementStore width) x lo hi
-        (List.replicate count (List.replicate width.toNat (none : Option Int)))) := by
-  induction count generalizing lo with
-  | zero =>
-    intro state hh
-    exact ⟨hh.1,rfl,hh.2⟩
-  | succ count ih =>
-    exact naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _
-      (naive_C_Rules.CharArray.undef_full_to_mixed_full
-        (Array2Lib.row_addr naive_C_Rules.CharArray2.elementStore x width lo) width)
-      (ih (lo+1))
-
 
 private theorem read_value (row : List (Option Int)) (j : Int) (h : mixed_def row j) :
     Znth j row none=some (mixed_val row j) := by
@@ -47,6 +34,7 @@ private theorem restore_read (rows : List (List (Option Int))) (i j : Int) (d : 
   rw[←read_value (Znth i rows d) j h,replace_Znth_Znth,replace_Znth_Znth]
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100)) (PreH3 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((0 : Int) <= (Znth i prefix_lengths (0 : Int))) ∧ ((Znth i prefix_lengths (0 : Int)) <= 50)))) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) ,
@@ -86,9 +74,10 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   right
   intro prefix_lengths n out H1 H2 H3 H4 state hh
   refine ⟨List.replicate (n+1).toNat UnwrittenRow,H1,H2,H4,H3,(show (0:Int)≤0 by omega),(show (0:Int)≤200 by omega),initial_zero n (by omega),?_⟩
-  exact undef_rows out 0 (n+1) 201 (n+1).toNat state hh
+  exact naive_C_Rules.CharArray2.undef_full_to_mixed_full out (n+1) 201 state hh
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
@@ -125,6 +114,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨initial_step n j rows __default H1 H8,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (j : Int) ,
 forall (__default : (List (Option Int))),
@@ -163,6 +153,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨initial_finish prefix_lengths n rows __default H4 H8,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (ProducedRows prefix_lengths (i + 1) rows)) ,
@@ -199,6 +190,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨copy_start prefix_lengths i rows (by omega) H8,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (__default : (List (Option Int))),
@@ -241,6 +233,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨copy_step prefix_lengths i j _ rows __default (by omega) H10 hv,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (PreH1 : (j > 200)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100)) (PreH4 : (n = ((@Zlength Int) (prefix_lengths)))) (PreH5 : forall (r : Int), ((((0 : Int) <= r) ∧ (r < n)) -> (((0 : Int) <= (Znth r prefix_lengths (0 : Int))) ∧ ((Znth r prefix_lengths (0 : Int)) <= 50)))) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i < n)) (PreH8 : ((0 : Int) <= j)) (PreH9 : (j <= 201)) (PreH10 : (CopyProgress prefix_lengths i j rows)) ,
@@ -280,6 +273,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨H10,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
 forall (__default : (List (Option Int))),
@@ -327,6 +321,7 @@ theorem proof_of_solver_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨copy_flip prefix_lengths i k 98 rows __default H11 H8 (by omega) (by omega) hne,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
 forall (__default : (List (Option Int))),
@@ -374,6 +369,7 @@ theorem proof_of_solver_entail_wit_7_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨copy_flip prefix_lengths i k 97 rows __default H11 H8 (by omega) (by omega) hne,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) ,
 forall (__default : (List Int)),
@@ -428,6 +424,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
     exact nth_map (fun row=>row++[0]) out_spec q __default __default (by rw[hs.1];exact hq)
 
 private noncomputable def canonical_solver_partial_solve_wit_3_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (j : Int) ,
 forall (__default : (List (Option Int))),
@@ -465,6 +462,7 @@ theorem proof_of_solver_partial_solve_wit_3_pure : SimpleC.EE.LLM_bench.Codeforc
   exact copy_defined prefix_lengths i j rows __default H16 (by omega)
 
 private noncomputable def canonical_solver_partial_solve_wit_6_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P025_1384A_common_prefixes_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (prefix_lengths : (List Int)) (a : Int) (n : Int) (out : Int) (rows : (List (List (Option Int)))) (i : Int) (k : Int) ,
 forall (__default : (List (Option Int))),

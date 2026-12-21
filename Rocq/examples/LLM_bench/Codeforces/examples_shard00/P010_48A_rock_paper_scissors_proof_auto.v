@@ -1,10 +1,18 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P010_48A_rock_paper_scissors_c_program.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P010_48A_rock_paper_scissors_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P010_48A_rock_paper_scissors_c_program_spec.
+Import P010_48A_rock_paper_scissors_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.StdLib.string_lib.
 Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P010_48A_rock_paper_scissors_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_beats_safety_wit_1 : beats_safety_wit_1.
 Proof. Admitted.

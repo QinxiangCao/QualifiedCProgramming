@@ -1,10 +1,36 @@
-From Stdlib Require Import List ZArith Lia.
+Require Import Coq.Lists.List.
+Require Import Coq.ZArith.ZArith.
+Require Import Coq.micromega.Lia.
+Require Import Coq.micromega.Psatz.
 Require Import AUXLib.ListLib AUXLib.MonotonicList.
 From MaxMinLib Require Import MaxMin Interface.
 
 Import ListNotations.
 Local Open Scope Z_scope.
 Local Open Scope list_scope.
+
+Lemma stone_flat_rows__storage_layout (k : nat) m (l : list Z) :
+  0 <= m -> Zlength l = Z.of_nat k * m ->
+  exists rows, Zlength rows = Z.of_nat k /\
+    Forall (fun row => Zlength row = m) rows /\ concat rows = l.
+Proof.
+  revert l. induction k as [|k IH]; intros l Hm Hlen.
+  - assert (Hl : l = nil) by (apply Zlength_nil_inv; simpl in Hlen; lia).
+    subst l. exists nil. split; [reflexivity|]. split; [constructor|reflexivity].
+  - rewrite Nat2Z.inj_succ in Hlen.
+    assert (Hbounds : 0 <= m <= Zlength l) by nia.
+    assert (Htail : Zlength (sublist m (Zlength l) l) = Z.of_nat k * m).
+    { rewrite Zlength_sublist by lia. nia. }
+    destruct (IH (sublist m (Zlength l) l) Hm Htail)
+      as [rows [Hrows [Hshape Hconcat]]].
+    exists (sublist 0 m l :: rows).
+    split.
+    + rewrite Zlength_cons, Hrows, Nat2Z.inj_succ. lia.
+    + split.
+      * constructor; [rewrite Zlength_sublist by lia; lia | exact Hshape].
+      * cbn [concat]. rewrite Hconcat, <- sublist_split by lia.
+        apply sublist_self. reflexivity.
+Qed.
 
 Inductive StoneMergePlan (stones : list Z) : Z -> Z -> Z -> Prop :=
   | StoneMergePlan_single :

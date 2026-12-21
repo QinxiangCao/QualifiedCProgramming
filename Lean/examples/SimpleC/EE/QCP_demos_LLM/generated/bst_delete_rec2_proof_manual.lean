@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -30,6 +32,7 @@ theorem proof_of_get_pre_return_wit_1_split_goal_3 : SimpleC.EE.QCP_demos_LLM.ge
 
 theorem proof_of_get_pre_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   rw [PreH18]
   change _ |-- store_ptb retval t ((find_pre l0 t_k t_v_2 r0).pt ++ [RH t_key t_value t_left])
   rw [PreH9]
@@ -39,6 +42,7 @@ theorem proof_of_get_pre_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_
 
 theorem proof_of_get_pre_return_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_return_wit_2_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_tree_zero t_v_right t_right PreH1)
   pureIntros
   subst t_right
@@ -46,6 +50,7 @@ theorem proof_of_get_pre_return_wit_2_split_goal_1 : SimpleC.EE.QCP_demos_LLM.ge
 
 theorem proof_of_get_pre_return_wit_2_split_goal_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_return_wit_2_split_goal_2 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_tree_zero t_v_right t_right PreH1)
   pureIntros
   subst t_right
@@ -53,6 +58,7 @@ theorem proof_of_get_pre_return_wit_2_split_goal_2 : SimpleC.EE.QCP_demos_LLM.ge
 
 theorem proof_of_get_pre_return_wit_2_split_goal_3 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_return_wit_2_split_goal_3 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_tree_zero t_v_right t_right PreH1)
   pureIntros
   subst t_right
@@ -60,6 +66,7 @@ theorem proof_of_get_pre_return_wit_2_split_goal_3 : SimpleC.EE.QCP_demos_LLM.ge
 
 theorem proof_of_get_pre_return_wit_2_split_goal_4 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_return_wit_2_split_goal_4 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_tree_zero t_v_right t_right PreH1)
   pureIntros
   subst t_right
@@ -67,11 +74,13 @@ theorem proof_of_get_pre_return_wit_2_split_goal_4 : SimpleC.EE.QCP_demos_LLM.ge
 
 theorem proof_of_get_pre_return_wit_2_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_return_wit_2_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (store_tree_zero t_v_right t_right PreH1)
   entailer!
 
 theorem proof_of_delete_return_wit_5_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_return_wit_5_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   rw [PreH18, PreH22]
   have heq : x = p_key := by omega
   rw [heq]
@@ -84,6 +93,7 @@ theorem proof_of_delete_return_wit_5_split_goal_spatial : SimpleC.EE.QCP_demos_L
   entailer!
 
 theorem proof_of_get_pre_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.get_pre_entail_wit_1 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (store_tree_not_zero t_v_right t_right PreH1)
@@ -109,6 +119,7 @@ theorem proof_of_get_pre_return_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_d
     | Goal_apply proof_of_get_pre_return_wit_2_split_goal_4
 
 theorem proof_of_delete_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_entail_wit_1 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (store_tree_not_zero b_v tr PreH1)
@@ -117,6 +128,7 @@ theorem proof_of_delete_entail_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_de
   entailer!
 
 theorem proof_of_delete_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_entail_wit_2 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (store_tree_not_zero p_left l0 PreH1)
@@ -125,6 +137,7 @@ theorem proof_of_delete_entail_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_de
   entailer!
 
 theorem proof_of_delete_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_return_wit_1 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (store_tree_zero b_v tr PreH1)
@@ -136,6 +149,7 @@ theorem proof_of_delete_return_wit_1 : SimpleC.EE.QCP_demos_LLM.generated.bst_de
   entailer!
 
 theorem proof_of_delete_return_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_return_wit_2 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   subst tr b_v
@@ -145,6 +159,7 @@ theorem proof_of_delete_return_wit_2 : SimpleC.EE.QCP_demos_LLM.generated.bst_de
   entailer!
 
 theorem proof_of_delete_return_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_return_wit_3 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   subst tr b_v
@@ -156,6 +171,7 @@ theorem proof_of_delete_return_wit_3 : SimpleC.EE.QCP_demos_LLM.generated.bst_de
   entailer!
 
 theorem proof_of_delete_return_wit_4 : SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_goal.delete_return_wit_4 := by
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.bst_delete_rec2_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   left
   pre_process
   sep_apply (store_tree_zero p_left l0 PreH1)

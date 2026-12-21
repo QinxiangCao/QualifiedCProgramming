@@ -1,34 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P050_440B_balancer_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P050_440B_balancer_c_program_spec.
+Import P050_440B_balancer_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P050_440B_balancer_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i64; i32], i64)%ctype :=
-  fun F =>
-ALL (values: (@list Z)),
-HoareFun ([ * i64; i32], i64)%ctype
-  (fun '((_ as a), (_ as n)) =>
-  (“ (1 <= ((@Zlength Z) (values))) ”
-  &&  “ (((@Zlength Z) (values)) <= 50000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (values)))) -> ((0 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
-  &&  “ (Pre values ) ”
-  &&  “ (n = ((@Zlength Z) (values))) ”
-  &&  (Int64Array.full a n values )))
-  (fun '((_ as a), (_ as n)) retval =>
-  (“ (Spec values retval ) ”
-  &&  (Int64Array.full a n values )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

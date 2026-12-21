@@ -1,85 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2 Require Import quicksort_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_fill_index2 Require Import quicksort_c_program_spec.
+Import quicksort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module quicksort.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as arr), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), (_ as n)) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (increasing l1 ) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End quicksort.
-Module quicksort_range.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (n: Z),
-HoareFun ([ * i32; i32; i32], void)%ctype
-  (fun '((_ as arr), ((_ as left), (_ as right))) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (0 <= left) ”
-  &&  “ (left <= right) ”
-  &&  “ (right < n) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), ((_ as left), (_ as right))) (_ : unit) =>
-  (EX (l1: (@list Z)) ,
-  “ (Permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 left right ) ”
-  &&  “ (range_nondecreasing l1 left right ) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End quicksort_range.
-Module partition.
-Definition default : naive_C_Rules.Spec ([ * i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (n: Z),
-HoareFun ([ * i32; i32; i32], i32)%ctype
-  (fun '((_ as arr), ((_ as low), (_ as high))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (0 <= low) ”
-  &&  “ (low <= high) ”
-  &&  “ (high < n) ”
-  &&  (IntArray.full arr n l )))
-  (fun '((_ as arr), ((_ as low), (_ as high))) retval =>
-  (EX (l1: (@list Z)) ,
-  “ (low <= retval) ”
-  &&  “ (retval <= high) ”
-  &&  “ (Permutation l l1 ) ”
-  &&  “ (same_outside_range l l1 low high ) ”
-  &&  “ (partitioned_at l1 low high retval ) ”
-  &&  (IntArray.full arr n l1 )))
-  F.
-End partition.
-End Specs.
-
-Module FnPtrSpec.
-Module quicksort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quicksort" ) ) Specs.quicksort.default.
-End quicksort.
-Module quicksort_range.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quicksort_range" ) ) Specs.quicksort_range.default.
-End quicksort_range.
-Module partition.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "partition" ) ) Specs.partition.default.
-End partition.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function partition -----*)
 

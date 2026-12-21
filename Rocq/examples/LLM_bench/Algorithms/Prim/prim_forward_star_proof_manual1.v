@@ -292,9 +292,7 @@ Proof.
         (IntArray.undef_full_to_undef_seg retval n).
       sep_apply_l_atomic
         (IntArray.undef_full_to_undef_seg retval_3 n).
-      rewrite (IntArray.seg_empty retval_2 0 0).
-      rewrite (IntArray.seg_empty retval 0 0).
-      rewrite (IntArray.seg_empty retval_3 0 0).
+      rewrite !IntArray.seg_empty.
       LLM_pre_process ltac:(lia || nia || int_auto).
     + LLM_pre_process ltac:(lia || nia || int_auto); auto; lia.
 Qed.

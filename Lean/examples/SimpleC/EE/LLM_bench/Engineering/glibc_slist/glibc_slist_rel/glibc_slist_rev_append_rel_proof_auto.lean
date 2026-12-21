@@ -4,10 +4,16 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_rel_proof_auto
 
-theorem proof_of_glibc_slist_clean_rev_append_safety_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_rel_goal.glibc_slist_clean_rev_append_safety_wit_1 := by
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+local instance : SacContext := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_rel_goal.glibc_slist_rev_append_rel_goalSacContext
+local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
+local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+
+theorem proof_of_glibc_slist_clean_rev_append_safety_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_rel_goal.glibc_slist_clean_rev_append_safety_wit_1 (programVariables := programVariables) := by
   sorry
 
-theorem proof_of_glibc_slist_clean_rev_append_partial_solve_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_rel_goal.glibc_slist_clean_rev_append_partial_solve_wit_1 := by
+theorem proof_of_glibc_slist_clean_rev_append_partial_solve_wit_1 [programVariables : CEnv] : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_rel_goal.glibc_slist_clean_rev_append_partial_solve_wit_1 (programVariables := programVariables) := by
   sorry
 
 

@@ -1,55 +1,13 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_insert_sort_c_program.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_goal.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_insert_sort_c_program_spec.
+Import sll_insert_sort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.sll_lib.
 Require Import SimpleC.EE.QCP_demos_LLM.sll_insert_sort_lib.
-Local Open Scope sac.
-From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_goal.
-From SimpleC.EE.QCP_demos_LLM Require Import sll_strategy_proof.
-
-Module Specs.
-Module insertion_sort.
-Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "list"],  * struct "list")%ctype
-  (fun x =>
-  ((sll x l )))
-  (fun x retval =>
-  (EX (l0: (@list Z)) ,
-  “ (Permutation l l0 ) ”
-  &&  “ (increasing l0 ) ”
-  &&  (sll retval l0 )))
-  F.
-End insertion_sort.
-Module insertion.
-Definition default : naive_C_Rules.Spec ([ * struct "list";  * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (a: Z),
-HoareFun ([ * struct "list";  * struct "list"],  * struct "list")%ctype
-  (fun '((_ as p), (_ as node)) =>
-  (“ (node <> 0) ”
-  &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  (sll p l )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)))
-  (fun '((_ as p), (_ as node)) retval =>
-  (EX (l0: (@list Z)) ,
-  “ (l0 = (insert (a) (l))) ”
-  &&  (sll retval l0 )))
-  F.
-End insertion.
-End Specs.
-
-Module FnPtrSpec.
-Module insertion_sort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "insertion_sort" ) ) Specs.insertion_sort.default.
-End insertion_sort.
-Module insertion.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "insertion" ) ) Specs.insertion.default.
-End insertion.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function insertion -----*)
 
@@ -57,12 +15,12 @@ Definition insertion_safety_wit_1 :=
 forall (l: (@list Z)) (a: Z) (p: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (p2_v: Z)  (PreH1 : (node <> 0)) (PreH2 : (l = ((@app Z) (l1) (l2)))) (PreH3 : (strict_upperbound a l1 )),
   ((( &( "node" ) )) # Ptr  |-> node)
   **  ((( &( "p" ) )) # Ptr  |-> p)
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  ((( &( "p2" ) )) # Ptr  |-> p2)
   **  (sllbseg ( &( "res" ) ) p2 l1 )
   **  ((p2) # Ptr  |-> p2_v)
   **  (sll p2_v l2 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
 |--
   “ (0 <= INT_MAX) ”
   &&  “ ((INT_MIN) <= 0) ”
@@ -71,18 +29,18 @@ forall (l: (@list Z)) (a: Z) (p: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p
 Definition insertion_entail_wit_1 :=
 (
 forall (l: (@list Z)) (a: Z) (p: Z) (node: Z)  (PreH1 : (node <> 0)),
-  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sll p l )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
 |--
   EX (l1: (@list Z))  (l2: (@list Z)) ,
   “ (node <> 0) ”
   &&  “ (l = ((@app Z) (l1) (l2))) ”
   &&  “ (strict_upperbound a l1 ) ”
-  &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  &&  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) ( &( "res" ) ) l1 )
   **  (sll p l2 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
 ) \/
 (
 forall (l: (@list Z)) (a: Z) (node: Z)  (PreH1 : (node <> 0)),
@@ -98,27 +56,27 @@ forall (l: (@list Z)) (a: Z) (node: Z)  (PreH1 : (node <> 0)),
 Definition insertion_entail_wit_2 :=
 (
 forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (p2_v: Z) (x: Z) (l0: (@list Z)) (y: Z)  (PreH1 : (x < a)) (PreH2 : (l2 = ((@cons Z) (x) (l0)))) (PreH3 : (p2_v <> 0)) (PreH4 : (node <> 0)) (PreH5 : (l = ((@app Z) (l1) (l2)))) (PreH6 : (strict_upperbound a l1 )),
-  ((&((p2_v)  # "list" ->ₛ "data")) # Int  |-> x)
+  ((&(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
   **  (sll y l0 )
-  **  ((&((p2_v)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1 )
   **  ((p2) # Ptr  |-> p2_v)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
 |--
   EX (l1_2: (@list Z))  (l2_2: (@list Z))  (p2_v_2: Z) ,
   “ (node <> 0) ”
   &&  “ (l = ((@app Z) (l1_2) (l2_2))) ”
   &&  “ (strict_upperbound a l1_2 ) ”
-  &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  (sllbseg ( &( "res" ) ) &((p2_v)  # "list" ->ₛ "next") l1_2 )
-  **  ((&((p2_v)  # "list" ->ₛ "next")) # Ptr  |-> p2_v_2)
+  &&  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  (sllbseg ( &( "res" ) ) &(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "next") l1_2 )
+  **  ((&(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> p2_v_2)
   **  (sll p2_v_2 l2_2 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
 ) \/
 (
 forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (p2_v: Z) (x: Z) (l0: (@list Z))  (PreH1 : (x <= INT_MAX)) (PreH2 : (x >= INT_MIN)) (PreH3 : (x < a)) (PreH4 : (l2 = ((@cons Z) (x) (l0)))) (PreH5 : (p2_v <> 0)) (PreH6 : (node <> 0)) (PreH7 : (l = ((@app Z) (l1) (l2)))) (PreH8 : (strict_upperbound a l1 )),
-  ((&((p2_v)  # "list" ->ₛ "data")) # Int  |-> x)
+  ((&(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
   **  (sllbseg ( &( "res" ) ) p2 l1 )
   **  ((p2) # Ptr  |-> p2_v)
 |--
@@ -126,25 +84,25 @@ forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (
   “ (node <> 0) ”
   &&  “ (l = ((@app Z) (l1_2) (l0))) ”
   &&  “ (strict_upperbound a l1_2 ) ”
-  &&  (sllbseg ( &( "res" ) ) &((p2_v)  # "list" ->ₛ "next") l1_2 )
+  &&  (sllbseg ( &( "res" ) ) &(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "next") l1_2 )
 ).
 
 Definition insertion_entail_wit_3_1 :=
 forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (p2_v: Z)  (PreH1 : (p2_v = 0)) (PreH2 : (node <> 0)) (PreH3 : (l = ((@app Z) (l1) (l2)))) (PreH4 : (strict_upperbound a l1 )),
-  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1 )
   **  ((p2) # Ptr  |-> p2_v)
   **  (sll p2_v l2 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
 |--
   (EX (l1_2: (@list Z)) ,
   “ (node <> 0) ”
   &&  “ (l = ((@app Z) (l1_2) ((@nil Z)))) ”
   &&  “ (strict_upperbound a l1_2 ) ”
-  &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  &&  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1_2 )
   **  ((p2) # Ptr  |-> 0)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_))
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_))
   ||
   (EX (l1_3: (@list Z))  (x: Z)  (l0: (@list Z))  (u: Z)  (unext: Z) ,
   “ (node <> 0) ”
@@ -152,33 +110,33 @@ forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (
   &&  “ (x >= a) ”
   &&  “ (l = ((@app Z) (l1_3) (((@cons Z) (x) (l0))))) ”
   &&  “ (strict_upperbound a l1_3 ) ”
-  &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  &&  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1_3 )
   **  ((p2) # Ptr  |-> u)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> unext)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> unext)
   **  (sll unext l0 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_))
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_))
 .
 
 Definition insertion_entail_wit_3_2 :=
 forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (p2_v: Z) (x: Z) (l0: (@list Z)) (y: Z)  (PreH1 : (x >= a)) (PreH2 : (l2 = ((@cons Z) (x) (l0)))) (PreH3 : (p2_v <> 0)) (PreH4 : (node <> 0)) (PreH5 : (l = ((@app Z) (l1) (l2)))) (PreH6 : (strict_upperbound a l1 )),
-  ((&((p2_v)  # "list" ->ₛ "data")) # Int  |-> x)
+  ((&(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
   **  (sll y l0 )
-  **  ((&((p2_v)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1 )
   **  ((p2) # Ptr  |-> p2_v)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
 |--
   (EX (l1_2: (@list Z)) ,
   “ (node <> 0) ”
   &&  “ (l = ((@app Z) (l1_2) ((@nil Z)))) ”
   &&  “ (strict_upperbound a l1_2 ) ”
-  &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  &&  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1_2 )
   **  ((p2) # Ptr  |-> 0)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_))
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_))
   ||
   (EX (l1_3: (@list Z))  (x_2: Z)  (l0_2: (@list Z))  (u: Z)  (unext: Z) ,
   “ (node <> 0) ”
@@ -186,21 +144,21 @@ forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (
   &&  “ (x_2 >= a) ”
   &&  “ (l = ((@app Z) (l1_3) (((@cons Z) (x_2) (l0_2))))) ”
   &&  “ (strict_upperbound a l1_3 ) ”
-  &&  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  &&  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1_3 )
   **  ((p2) # Ptr  |-> u)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x_2)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> unext)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_2)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> unext)
   **  (sll unext l0_2 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_))
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_))
 .
 
 Definition insertion_entail_wit_4_1 :=
 forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (p2: Z)  (PreH1 : (node <> 0)) (PreH2 : (l = ((@app Z) (l1) ((@nil Z))))) (PreH3 : (strict_upperbound a l1 )),
-  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1 )
   **  ((p2) # Ptr  |-> node)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
 |--
   (EX (resv: Z)  (l1_2: (@list Z)) ,
   “ (node <> 0) ”
@@ -208,8 +166,8 @@ forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (p2: Z)  (PreH1 : (node <
   &&  “ (strict_upperbound a l1_2 ) ”
   &&  ((( &( "res" ) )) # Ptr  |-> resv)
   **  (sllseg resv node l1_2 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> 0))
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0))
   ||
   (EX (resv_2: Z)  (l1_3: (@list Z))  (x: Z)  (l0: (@list Z))  (u: Z)  (unext: Z) ,
   “ (node <> 0) ”
@@ -219,22 +177,22 @@ forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (p2: Z)  (PreH1 : (node <
   &&  “ (strict_upperbound a l1_3 ) ”
   &&  ((( &( "res" ) )) # Ptr  |-> resv_2)
   **  (sllseg resv_2 node l1_3 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> u)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> unext)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> u)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> unext)
   **  (sll unext l0 ))
 .
 
 Definition insertion_entail_wit_4_2 :=
 forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (x: Z) (l0: (@list Z)) (u: Z) (unext: Z) (p2: Z)  (PreH1 : (node <> 0)) (PreH2 : (u <> 0)) (PreH3 : (x >= a)) (PreH4 : (l = ((@app Z) (l1) (((@cons Z) (x) (l0)))))) (PreH5 : (strict_upperbound a l1 )),
-  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1 )
   **  ((p2) # Ptr  |-> node)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> unext)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> unext)
   **  (sll unext l0 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> u)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> u)
 |--
   (EX (resv: Z)  (l1_2: (@list Z)) ,
   “ (node <> 0) ”
@@ -242,8 +200,8 @@ forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (x: Z) (l0: (@list Z)) (u
   &&  “ (strict_upperbound a l1_2 ) ”
   &&  ((( &( "res" ) )) # Ptr  |-> resv)
   **  (sllseg resv node l1_2 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> 0))
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0))
   ||
   (EX (resv_2: Z)  (l1_3: (@list Z))  (x_2: Z)  (l0_2: (@list Z))  (u_2: Z)  (unext_2: Z) ,
   “ (node <> 0) ”
@@ -253,10 +211,10 @@ forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (x: Z) (l0: (@list Z)) (u
   &&  “ (strict_upperbound a l1_3 ) ”
   &&  ((( &( "res" ) )) # Ptr  |-> resv_2)
   **  (sllseg resv_2 node l1_3 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> u_2)
-  **  ((&((u_2)  # "list" ->ₛ "data")) # Int  |-> x_2)
-  **  ((&((u_2)  # "list" ->ₛ "next")) # Ptr  |-> unext_2)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> u_2)
+  **  ((&(((RE_const (u_2) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x_2)
+  **  ((&(((RE_const (u_2) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> unext_2)
   **  (sll unext_2 l0_2 ))
 .
 
@@ -264,8 +222,8 @@ Definition insertion_return_wit_1 :=
 (
 forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z))  (PreH1 : (node <> 0)) (PreH2 : (l = ((@app Z) (l1) ((@nil Z))))) (PreH3 : (strict_upperbound a l1 )),
   (sllseg resv node l1 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
 |--
   EX (l0: (@list Z)) ,
   “ (l0 = (insert (a) (l))) ”
@@ -274,8 +232,8 @@ forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z))  (PreH1 : (node
 (
 forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z))  (PreH1 : (a <= INT_MAX)) (PreH2 : (a >= INT_MIN)) (PreH3 : (node <> 0)) (PreH4 : (l = ((@app Z) (l1) ((@nil Z))))) (PreH5 : (strict_upperbound a l1 )),
   (sllseg resv node l1 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
 |--
   (sll resv (insert (a) (l)) )
 ).
@@ -283,8 +241,8 @@ forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z))  (PreH1 : (a <=
 Definition insertion_return_wit_1_split_goal_spatial :=
 forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z))  (PreH1 : (a <= INT_MAX)) (PreH2 : (a >= INT_MIN)) (PreH3 : (node <> 0)) (PreH4 : (l = ((@app Z) (l1) ((@nil Z))))) (PreH5 : (strict_upperbound a l1 )),
   (sllseg resv node l1 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> 0)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> 0)
 |--
   (sll resv (insert (a) (l)) )
 .
@@ -293,10 +251,10 @@ Definition insertion_return_wit_2 :=
 (
 forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z)) (x: Z) (l0: (@list Z)) (u: Z) (unext: Z)  (PreH1 : (node <> 0)) (PreH2 : (u <> 0)) (PreH3 : (x >= a)) (PreH4 : (l = ((@app Z) (l1) (((@cons Z) (x) (l0)))))) (PreH5 : (strict_upperbound a l1 )),
   (sllseg resv node l1 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> u)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> unext)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> u)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> unext)
   **  (sll unext l0 )
 |--
   EX (l0_2: (@list Z)) ,
@@ -306,10 +264,10 @@ forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z)) (x: Z) (l0: (@l
 (
 forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z)) (x: Z) (l0: (@list Z)) (u: Z) (unext: Z)  (PreH1 : (x <= INT_MAX)) (PreH2 : (a <= INT_MAX)) (PreH3 : (x >= INT_MIN)) (PreH4 : (a >= INT_MIN)) (PreH5 : (node <> 0)) (PreH6 : (u <> 0)) (PreH7 : (x >= a)) (PreH8 : (l = ((@app Z) (l1) (((@cons Z) (x) (l0)))))) (PreH9 : (strict_upperbound a l1 )),
   (sllseg resv node l1 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> u)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> unext)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> u)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> unext)
   **  (sll unext l0 )
 |--
   (sll resv (insert (a) (l)) )
@@ -318,10 +276,10 @@ forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z)) (x: Z) (l0: (@l
 Definition insertion_return_wit_2_split_goal_spatial :=
 forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z)) (x: Z) (l0: (@list Z)) (u: Z) (unext: Z)  (PreH1 : (x <= INT_MAX)) (PreH2 : (a <= INT_MAX)) (PreH3 : (x >= INT_MIN)) (PreH4 : (a >= INT_MIN)) (PreH5 : (node <> 0)) (PreH6 : (u <> 0)) (PreH7 : (x >= a)) (PreH8 : (l = ((@app Z) (l1) (((@cons Z) (x) (l0)))))) (PreH9 : (strict_upperbound a l1 )),
   (sllseg resv node l1 )
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |-> u)
-  **  ((&((u)  # "list" ->ₛ "data")) # Int  |-> x)
-  **  ((&((u)  # "list" ->ₛ "next")) # Ptr  |-> unext)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> u)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (u) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> unext)
   **  (sll unext l0 )
 |--
   (sll resv (insert (a) (l)) )
@@ -329,11 +287,11 @@ forall (l: (@list Z)) (a: Z) (node: Z) (resv: Z) (l1: (@list Z)) (x: Z) (l0: (@l
 
 Definition insertion_partial_solve_wit_1 :=
 forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (p2_v: Z)  (PreH1 : (p2_v <> 0)) (PreH2 : (node <> 0)) (PreH3 : (l = ((@app Z) (l1) (l2)))) (PreH4 : (strict_upperbound a l1 )),
-  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1 )
   **  ((p2) # Ptr  |-> p2_v)
   **  (sll p2_v l2 )
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
 |--
   EX (x: Z)  (l0: (@list Z))  (y: Z) ,
   “ (l2 = ((@cons Z) (x) (l0))) ”
@@ -341,13 +299,13 @@ forall (l: (@list Z)) (a: Z) (node: Z) (l1: (@list Z)) (l2: (@list Z)) (p2: Z) (
   &&  “ (node <> 0) ”
   &&  “ (l = ((@app Z) (l1) (l2))) ”
   &&  “ (strict_upperbound a l1 ) ”
-  &&  ((&((p2_v)  # "list" ->ₛ "data")) # Int  |-> x)
+  &&  ((&(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
   **  (sll y l0 )
-  **  ((&((p2_v)  # "list" ->ₛ "next")) # Ptr  |-> y)
-  **  ((&((node)  # "list" ->ₛ "data")) # Int  |-> a)
+  **  ((&(((RE_const (p2_v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "data")) # Int  |-> a)
   **  (sllbseg ( &( "res" ) ) p2 l1 )
   **  ((p2) # Ptr  |-> p2_v)
-  **  ((&((node)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (node) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
 .
 
 (*----- Function insertion_sort -----*)
@@ -468,17 +426,17 @@ forall (l: (@list Z)) (l0: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (res: Z) (
   &&  “ (l = ((@app Z) (l1) (l2))) ”
   &&  “ (Permutation l1 l0 ) ”
   &&  “ (increasing l0 ) ”
-  &&  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  &&  ((&(((RE_const (p) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
   **  (sll y l0_2 )
-  **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (p) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
   **  (sll res l0 )
 .
 
 Definition insertion_sort_partial_solve_wit_2 :=
 forall (l: (@list Z)) (l0: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (res: Z) (p: Z) (x: Z) (l0_2: (@list Z)) (y: Z)  (PreH1 : (l2 = ((@cons Z) (x) (l0_2)))) (PreH2 : (p <> 0)) (PreH3 : (l = ((@app Z) (l1) (l2)))) (PreH4 : (Permutation l1 l0 )) (PreH5 : (increasing l0 )),
-  ((&((p)  # "list" ->ₛ "next")) # Ptr  |-> y)
+  ((&(((RE_const (p) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> y)
   **  (sll y l0_2 )
-  **  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
+  **  ((&(((RE_const (p) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
   **  (sll res l0 )
 |--
   “ (p <> 0) ”
@@ -487,9 +445,9 @@ forall (l: (@list Z)) (l0: (@list Z)) (l1: (@list Z)) (l2: (@list Z)) (res: Z) (
   &&  “ (l = ((@app Z) (l1) (l2))) ”
   &&  “ (Permutation l1 l0 ) ”
   &&  “ (increasing l0 ) ”
-  &&  ((&((p)  # "list" ->ₛ "data")) # Int  |-> x)
+  &&  ((&(((RE_const (p) (FET_struct "list"))) ->ₛ "data")) # Int  |-> x)
   **  (sll res l0 )
-  **  ((&((p)  # "list" ->ₛ "next")) # Ptr  |->_)
+  **  ((&(((RE_const (p) (FET_struct "list"))) ->ₛ "next")) # Ptr  |->_)
   **  (sll y l0_2 )
 .
 

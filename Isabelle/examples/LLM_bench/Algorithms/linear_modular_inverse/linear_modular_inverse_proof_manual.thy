@@ -14,6 +14,10 @@ unbundle qcp_integer_notation
 unbundle qcp_c_notation
 unbundle qcp_typed_store
 
+lemma selected_size_int:
+  "sizeof_for_arch CArch.Arch32.ptr_size SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance FET_int = 4"
+  by (simp add: scalar_sizes_for_arch CArch.Arch32.ptr_size_def)
+
 lemma proof_of_linear_modular_inverse_entail_wit_2_split_goal_1: "vc.linear_modular_inverse_entail_wit_2_split_goal_1"
   apply (intro allI impI)
   subgoal premises P for p_pre vs i
@@ -90,6 +94,7 @@ lemma proof_of_linear_modular_inverse_entail_wit_3_split_goal_2: "vc.linear_modu
   done
 
 lemma proof_of_linear_modular_inverse_entail_wit_1 [linear_modular_inverse_goal_vc_proofs]: "vc.linear_modular_inverse_entail_wit_1"
+  unfolding selected_size_int
   apply (rule disjI2)
   apply (intro allI impI)
   subgoal premises h for p a
@@ -117,13 +122,13 @@ lemma proof_of_linear_modular_inverse_entail_wit_1 [linear_modular_inverse_goal_
     qed
     note single = rules.IntArray.seg_single[of a 1 1,
       unfolded ArrayLib_Operations_Internal.seg_def
-        StoreIntAsElement_Internal.storeA_def
+        StoreIntAsElement_Internal.cell_def StoreIntAsElement_Internal.sizeA_def
         DerivedNamesSig.derivable1_def]
     show ?thesis
       using h prefix single
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.exp_def
         DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
-        ArrayLib_Operations_Internal.seg_def StoreIntAsElement_Internal.storeA_def
+        ArrayLib_Operations_Internal.seg_def StoreIntAsElement_Internal.cell_def StoreIntAsElement_Internal.sizeA_def
         Positional.Zlength_def
         CommonAssertion.DerivedPred_Operations_Internal.poly_store_def
       by (auto intro!: exI[where x="[1]"])

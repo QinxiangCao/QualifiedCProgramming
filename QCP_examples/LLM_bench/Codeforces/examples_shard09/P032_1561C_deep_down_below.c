@@ -11,7 +11,7 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : list (list Z) -> Prop)
       (Spec : list (list Z) -> Z -> Prop)
       (concat : list (list Z) -> list Z)

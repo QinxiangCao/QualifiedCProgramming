@@ -3,7 +3,7 @@
 #include "string.h"
 
 /* QCP_INSERT_BEGIN:P028_1941D_rudolf_and_the_ball_game.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Spec : Z -> Z -> list (Z * Z) -> list Z -> Prop)

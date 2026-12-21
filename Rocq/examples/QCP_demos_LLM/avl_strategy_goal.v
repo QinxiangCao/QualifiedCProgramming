@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.QCP_demos_LLM Require Import avl_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.avl_shape.
-Local Open Scope sac.
+Module Export StrategyPredicates := avl_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition avl_strategy0 :=
   forall (p : Z) (tr0 : tree),
@@ -96,11 +104,11 @@ Definition avl_strategy7 :=
   forall (l : Z) (v : Z) (k : Z) (h : Z) (r : Z) (p : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "tree" ->ₛ "key") k)) **
-    ((poly_store FET_int &( ((p)) # "tree" ->ₛ "value") v)) **
-    ((poly_store FET_uchar &( ((p)) # "tree" ->ₛ "height") h)) **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "lchild") l)) **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "rchild") r))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "key"))) k)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "value"))) v)) **
+    ((poly_store FET_uchar (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "height"))) h)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "lchild"))) l)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "rchild"))) r))
     |--
     (
     TT &&
@@ -127,11 +135,11 @@ Definition avl_strategy8 :=
     ((single_tree_node p k v h l r)) -*
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "tree" ->ₛ "key") k)) **
-    ((poly_store FET_int &( ((p)) # "tree" ->ₛ "value") v)) **
-    ((poly_store FET_uchar &( ((p)) # "tree" ->ₛ "height") h)) **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "lchild") l)) **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "rchild") r))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "key"))) k)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "value"))) v)) **
+    ((poly_store FET_uchar (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "height"))) h)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "lchild"))) l)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "rchild"))) r))
     ).
 
 Definition avl_strategy1 :=
@@ -340,11 +348,11 @@ Definition avl_strategy5 :=
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "tree" ->ₛ "key") k)) **
-    ((poly_store FET_int &( ((p)) # "tree" ->ₛ "value") v)) **
-    ((poly_store FET_uchar &( ((p)) # "tree" ->ₛ "height") h)) **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "lchild") l)) **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "rchild") r))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "key"))) k)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "value"))) v)) **
+    ((poly_store FET_uchar (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "height"))) h)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "lchild"))) l)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "rchild"))) r))
     ) ** (
     TT &&
     emp -*
@@ -363,11 +371,11 @@ Definition avl_strategy6 :=
   ALL (l : Z) (v : Z) (k : Z) (h : Z) (r : Z) (p : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((p)) # "tree" ->ₛ "key") k)) **
-    ((poly_store FET_int &( ((p)) # "tree" ->ₛ "value") v)) **
-    ((poly_store FET_uchar &( ((p)) # "tree" ->ₛ "height") h)) **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "lchild") l)) **
-    ((poly_store FET_ptr &( ((p)) # "tree" ->ₛ "rchild") r)) -*
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "key"))) k)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "value"))) v)) **
+    ((poly_store FET_uchar (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "height"))) h)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "lchild"))) l)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "tree")) "rchild"))) r)) -*
     TT &&
     emp **
     ((single_tree_node p k v h l r))

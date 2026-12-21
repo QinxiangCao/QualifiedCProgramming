@@ -1,7 +1,18 @@
-From SimpleC.Verification Require Import VCPrelude.
-From AUXLib Require Import Idents.
+Require Import Stdlib.ZArith.ZArith.
+Require Import Stdlib.Bool.Bool.
+Require Import Stdlib.Strings.String.
+Require Import Stdlib.Strings.Ascii.
+Require Import Stdlib.Lists.List.
+Require Import Corelib.Classes.RelationClasses.
+Require Import Corelib.Classes.Morphisms.
+Require Import Stdlib.micromega.Psatz.
+Require Import Stdlib.Sorting.Permutation.
+From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap.
+Require Import SetsClass.SetsClass. Import SetsNotation.
+From SimpleC.SL Require Import Mem SeparationLogic.
 From SimpleC.EE.LLM_bench.NOIP.y2018.P5020 Require Import P5020_goal.
 From SimpleC.EE.LLM_bench.NOIP.y2018.P5020 Require Import P5020_proof_auto.
+Require Import Logic.LogicGenerator.demo932.Interface.
 Local Open Scope Z_scope.
 Local Open Scope sets.
 Local Open Scope string_scope.
@@ -195,30 +206,7 @@ Proof.
   { apply (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH3); lia. }
   assert (Hhi : Znth (n-1) sorted 0 <= 25000).
   { pose proof (proj1 (AUXLib.MonotonicList.Forall_Znth _ 0 _) PreH4 (n-1) ltac:(lia)) as H; lia. }
-  assert (Hshape : forall (k:nat) x lo,
-    IntArray.seg_shape x lo (lo+Z.of_nat k) |-- EX l, IntArray.seg x lo (lo+Z.of_nat k) l).
-  { induction k as [|k IH]; intros x lo.
-    - simpl. rewrite Z.add_0_r, IntArray.seg_shape_empty.
-      Exists (@nil Z). rewrite IntArray.seg_empty.
-      apply _derivable1_andp_intros; [dump_pre_spatial; reflexivity | cancel].
-    - rewrite IntArray.seg_shape_unfold by lia. Intros v.
-      replace (lo+Z.of_nat(S k)) with ((lo+1)+Z.of_nat k) by lia.
-      sep_apply_l_atomic (IH x (lo+1)). Intros tail.
-      Exists (v::tail). rewrite IntArray.seg_unfold.
-      cancel.
-  }
-  assert (Hfull : forall x count, 0 <= count ->
-    IntArray.full_shape x count |-- EX l, IntArray.full x count l).
-  { intros x count Hn.
-    sep_apply_l_atomic (IntArray.full_shape_to_seg_shape x count).
-    replace count with (0+Z.of_nat (Z.to_nat count)) at 1 by lia.
-    sep_apply_l_atomic (Hshape (Z.to_nat count) x 0).
-    rewrite Z2Nat.id by lia. rewrite Z.add_0_l.
-    Intros l. sep_apply_l_atomic (IntArray.seg_to_full x 0 count l).
-    Exists l. rewrite Z.mul_0_l, Z.add_0_r. replace (count-0) with count by lia. cancel.
-
-  }
-  sep_apply_l_atomic (Hfull work 25001 ltac:(lia)). Intros table.
+  sep_apply_l_atomic (IntArray.full_shape_to_full work 25001). Intros table.
   Exists sorted table.
   repeat apply _derivable1_andp_intros.
   all: try (dump_pre_spatial; (assumption || lia)).
@@ -251,7 +239,7 @@ Proof.
     replace (limit+1-0) with (limit+1) by lia.
     sep_apply_l_atomic (IntArray.seg_to_seg_shape work (limit+1) 25001 (sublist (limit+1) 25001 (replace_Znth 0 1 table))).
     cancel.
-Qed. 
+Qed.
 
 Lemma proof_of_P5020_entail_wit_4_split_goal_1 : P5020_entail_wit_4_split_goal_1.
 Proof.
@@ -360,7 +348,7 @@ Proof.
     cancel (IntArray.full a n coins).
   - split_pures; dump_pre_spatial; try assumption; try lia.
     eapply DpCoinInnerProgress_replace_current; eauto; lia.
-Qed. 
+Qed.
 
 Lemma proof_of_P5020_entail_wit_6_2_split_goal_1 : P5020_entail_wit_6_2_split_goal_1.
 Proof.

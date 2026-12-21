@@ -16,16 +16,16 @@ static int cmp_int(const void *x, const void *y)
 }
 
 /* QCP_INSERT_BEGIN:P014_1784A_monsters_easy_version.support */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (Spec : list Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (Permutation : list Z -> list Z -> Prop)
       (increasing : list Z -> Prop)
       (PrefixGreedyState : list Z -> list Z -> Z -> Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (FullPreparationSpecBridge : list Z -> list Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P014_1784A_monsters_easy_version_lib */

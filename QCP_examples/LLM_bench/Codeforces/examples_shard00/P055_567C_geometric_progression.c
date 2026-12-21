@@ -8,7 +8,7 @@
 typedef unsigned long size_t;
 
 /* QCP_INSERT_BEGIN:P055_567C_geometric_progression.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> Z -> Prop)
       (Permutation : list Z -> list Z -> Prop)
       (increasing : list Z -> Prop)

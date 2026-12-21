@@ -65,10 +65,9 @@ Lemma mm_mixed_view : forall b n m p,
  UCharArray.mixed_full b n (mm_cells b n m).
 Proof.
  intros. rewrite UCharArray.mixed_seg_0_shift.
- unfold StoreUCharAsElement.sizeA. rewrite sizeof_uchar.
  replace (p+(b-p)*1) with b by ring.
  replace (b+n-p-(b-p)) with n by ring.
- unfold UCharArray.mixed_seg, UCharArray.mixed_full, store_array. reflexivity.
+ reflexivity.
 Qed.
 
 Lemma mm_extract_byte : forall b n m p v,
@@ -81,8 +80,9 @@ Proof.
  sep_apply (UCharArray.mixed_seg_split_to_mixed_missing_i p (b-p) 0 (b+n-p) (mm_cells b n m) None); [|lia].
  replace (0-(b-p)) with (p-b) by ring.
  rewrite mm_cells_nth by lia. replace (b+(p-b)) with p by ring.
- rewrite Hv. cbn [UCharArray.mixedstoreA StoreUCharAsElement.storeA].
- rewrite Z.mul_0_l, Z.add_0_r. entailer!.
+ rewrite Hv.
+ replace (p # UChar |-> v) with ((p + 0) # UChar |-> v) by now rewrite Z.add_0_r.
+ reflexivity.
 Qed.
 
 Lemma mm_extract_writable : forall b n m p,
@@ -93,9 +93,9 @@ Lemma mm_extract_writable : forall b n m p,
 Proof.
  intros. rewrite <- (mm_mixed_view b n m p).
  sep_apply (UCharArray.mixed_seg_split_to_mixed_missing_i p (b-p) 0 (b+n-p) (mm_cells b n m) None); [|lia].
- sep_apply UCharArray.mixedstoreA_to_undefstoreA.
- cbn [StoreUCharAsElement.undefstoreA].
- rewrite Z.mul_0_l, Z.add_0_r. entailer!.
+ sep_apply_l_atomic (UCharArray.mixed_at_to_undef_at p 0
+   (Znth (0 - (b - p)) (mm_cells b n m) None)).
+ rewrite Z.mul_0_l, Z.add_0_r. cancel.
 Qed.
 
 Lemma mm_restore_written : forall b n m p v,
@@ -104,15 +104,13 @@ Lemma mm_restore_written : forall b n m p v,
  UCharArray.mixed_missing_i p 0 (b-p) (b+n-p) (mm_cells b n m) |--
  UCharArray.mixed_full b n (mm_cells b n (mm_write m p (Some v))).
 Proof.
- intros. rewrite mm_cells_write_inside by lia.
+ intros.
+ rewrite <- (mm_mixed_view b n (mm_write m p (Some v)) p).
+ rewrite mm_cells_write_inside by lia.
+ replace (p-b) with (0-(b-p)) by ring.
  rewrite <- (Z.add_0_r p) at 1.
- change (p+0) with (p+0*sizeof(UCHAR)).
- change ((p+0*sizeof(UCHAR)) # UChar |-> v)
-   with (UCharArray.mixedstoreA p 0 (Some v)).
- sep_apply (UCharArray.mixed_missing_i_merge_to_mixed_seg p (b-p) 0 (b+n-p) (Some v) (mm_cells b n m)); [|lia].
- replace (0-(b-p)) with (p-b) by ring.
- rewrite <- mm_cells_write_inside by lia.
- rewrite mm_mixed_view. reflexivity.
+ apply (UCharArray.mixed_missing_i_merge_to_mixed_seg p (b-p) 0 (b+n-p) (Some v) (mm_cells b n m)).
+ lia.
 Qed.
 
 Lemma mm_write_same : forall m p v, m p = v -> mm_write m p v = m.

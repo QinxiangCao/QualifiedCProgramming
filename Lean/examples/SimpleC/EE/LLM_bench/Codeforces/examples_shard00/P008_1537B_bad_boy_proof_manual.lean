@@ -6,6 +6,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P008_1537B_bad_boy_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -13,7 +15,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P008_1537B_bad_boy_goal
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P008_1537B_bad_boy_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
 
 theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
   right
@@ -32,7 +34,13 @@ theorem proof_of_solver_return_wit_1 : solver_return_wit_1 := by
     simp only [Int.reduceAdd]
     rel_rw [
       int64Array.seg_empty out 4]
-    entailer!
+    LLM_pre_process (omega)
+    simp only [Int.zero_mul, Int.add_zero] at *
+    split_pure_spatial
+    · simp only [show SacContext.endian = naive_C_Rules.Endian from rfl,
+        show SacContext.rules = naive_C_Rules.toSeparationLogicSig from rfl]
+      cancel
+    · split_pures <;> dump_pre_spatial <;> first | assumption | trivial
   · dump_pre_spatial
     exact hspec
 

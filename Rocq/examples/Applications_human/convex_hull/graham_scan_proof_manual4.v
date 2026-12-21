@@ -8,6 +8,7 @@ Local Open Scope monad.
 From AUXLib Require Import Idents relations.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 Local Open Scope sac.
+#[local] Existing Instance PointCEnv.
 
 Require Import SimpleC.EE.Applications_human.convex_hull.graham_scan_proof_manual3.
 
@@ -132,15 +133,13 @@ Proof.
       sep_apply_l_atomic (PointArray.missing_i_to_seg_head pts 0 n pivot0 tail_sorted).
       sep_apply_l_atomic (PointArray.seg_to_full pts 1 n tail_sorted).
       replace ((n - 1) + 1) with n by lia.
-      unfold StorePointAsElement.storeA, store_point.
-      replace (pts + 0 * sizeof("Point")) with pts by lia.
-      replace (pts + 1 * sizeof("Point")) with (pts + sizeof("Point")) by lia.
-      subst pivot0.
-      simpl.
-      replace (pts + 0) with pts by lia.
-      rewrite sizeof_point.
-      simpl.
-      cancel.
+      cancel (PointArray.undef_full hull n).
+      rewrite Z.add_0_r, Z.mul_1_l.
+      change (PointArray.full (pts + sizeof("Point")) (n - 1) tail_sorted **
+        store_point pts pivot0 |-- store_point pts pivot0 **
+        PointArray.full (pts + sizeof("Point")) (n - 1) tail_sorted).
+      cancel (store_point pts pivot0).
+      cancel (PointArray.full (pts + sizeof("Point")) (n - 1) tail_sorted).
   - repeat split_pures; dump_pre_spatial;
       try assumption; try reflexivity; try lia.
     + subst tail_sorted. rewrite Zlength_sublist; lia.
@@ -234,15 +233,13 @@ Proof.
       sep_apply_l_atomic (PointArray.missing_i_to_seg_head pts 0 n pivot0 tail_sorted).
       sep_apply_l_atomic (PointArray.seg_to_full pts 1 n tail_sorted).
       replace ((n - 1) + 1) with n by lia.
-      unfold StorePointAsElement.storeA, store_point.
-      replace (pts + 0 * sizeof("Point")) with pts by lia.
-      replace (pts + 1 * sizeof("Point")) with (pts + sizeof("Point")) by lia.
-      subst pivot0.
-      simpl.
-      replace (pts + 0) with pts by lia.
-      rewrite sizeof_point.
-      simpl.
-      cancel.
+      cancel (PointArray.undef_full hull n).
+      rewrite Z.add_0_r, Z.mul_1_l.
+      change (PointArray.full (pts + sizeof("Point")) (n - 1) tail_sorted **
+        store_point pts pivot0 |-- store_point pts pivot0 **
+        PointArray.full (pts + sizeof("Point")) (n - 1) tail_sorted).
+      cancel (store_point pts pivot0).
+      cancel (PointArray.full (pts + sizeof("Point")) (n - 1) tail_sorted).
   - repeat split_pures; dump_pre_spatial;
       try assumption; try reflexivity; try lia.
     + subst tail_sorted. rewrite Zlength_sublist; lia.
@@ -327,7 +324,7 @@ Proof.
   split_pure_spatial.
   - rewrite Hpts_sorted_cons.
     assert (Htail : tail = pts + sizeof("Point")) by
-      (rewrite PreH5; ring).
+      (rewrite PreH5; change (sizeof(struct "Point")) with (sizeof("Point")); ring).
     rewrite Htail.
     sep_apply_l_atomic (point_array_cons_full pts n pivot0 tail_sorted).
     + dump_pre_spatial. lia.

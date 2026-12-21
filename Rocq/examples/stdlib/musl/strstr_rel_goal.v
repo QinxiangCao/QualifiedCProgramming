@@ -1,4 +1,9 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.stdlib.musl Require Import strstr_rel_c_program.
+From SimpleC.EE.stdlib.musl Require Import strstr_rel_cleanup_strategy_goal.
+From SimpleC.EE.stdlib.musl Require Import strstr_rel_cleanup_strategy_proof.
+From SimpleC.EE.stdlib.musl Require Import strstr_rel_c_program_spec.
+Import strstr_rel_c_program_spec.ProgramPredicates.
 Import naive_C_Rules64.
 From SimpleC.EE.stdlib.musl.monad Require Import two_way_rel_lib.
 From MonadLib Require Import MonadLib.
@@ -7,9 +12,7 @@ Local Open Scope monad.
 Require Import SimpleC.EE.stdlib.musl.strstr_rel_lib.
 Require Import SimpleC.EE.stdlib.musl.monad.factorization_refinement.
 Require Import SimpleC.EE.stdlib.musl.monad.search_cursor_refinement.
-Local Open Scope sac.
-From SimpleC.EE.stdlib.musl Require Import strstr_rel_cleanup_strategy_goal.
-From SimpleC.EE.stdlib.musl Require Import strstr_rel_cleanup_strategy_proof.
+Local Open Scope sac_scope.
 
 (*----- Function twobyte_strstr -----*)
 

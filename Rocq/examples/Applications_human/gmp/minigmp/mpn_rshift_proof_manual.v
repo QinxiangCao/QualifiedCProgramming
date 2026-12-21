@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_rshift_proof_a
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance mpn_rshift_c_program.ProgramCEnv.
 
 Lemma proof_of_mpn_rshift_entail_wit_1_split_goal_1 : mpn_rshift_entail_wit_1_split_goal_1.
 Proof.

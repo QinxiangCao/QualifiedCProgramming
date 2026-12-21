@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_human.sum_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -61,11 +63,6 @@ private theorem sum_add_safe_nonzero (l : List Int) (n ret i : Int)
 private theorem initial_sum (l : List Int) : (0 : Int) = sum (sublist 0 0 l) := by
   simp [sublist, sum]
 
-
-private noncomputable abbrev proofRules : AggregateRules :=
-  { naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian }
-private theorem array_context_eq : proofRules.IntArray = naive_C_Rules.IntArray := rfl
-
 private theorem sum_add_safe (l : List Int) (n ret i : Int)
     (hi : i < n) (hi0 : 0 <= i) (hn : n < 100) (hlen : Zlength l = n)
     (hret : ret = sum (sublist 0 i l))
@@ -81,8 +78,6 @@ private theorem sum_add_safe (l : List Int) (n ret i : Int)
 
 
 theorem proof_of_arr_sum_safety_wit_3 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_safety_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_safety_wit_3
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -91,15 +86,11 @@ theorem proof_of_arr_sum_safety_wit_3 : SimpleC.EE.QCP_demos_human.sum_goal.arr_
   entailer!
 
 theorem proof_of_arr_sum_entail_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_entail_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   entailer!
 
 theorem proof_of_arr_sum_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_entail_wit_2
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -108,8 +99,6 @@ theorem proof_of_arr_sum_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_goal.arr_
   entailer!
 
 theorem proof_of_arr_sum_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_return_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -118,8 +107,6 @@ theorem proof_of_arr_sum_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_
   entailer!
 
 theorem proof_of_arr_sum_do_while_safety_wit_8 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_do_while_safety_wit_8 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_do_while_safety_wit_8
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -128,8 +115,6 @@ theorem proof_of_arr_sum_do_while_safety_wit_8 : SimpleC.EE.QCP_demos_human.sum_
   entailer!
 
 theorem proof_of_arr_sum_do_while_entail_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_do_while_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_do_while_entail_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -138,8 +123,6 @@ theorem proof_of_arr_sum_do_while_entail_wit_1 : SimpleC.EE.QCP_demos_human.sum_
   entailer!
 
 theorem proof_of_arr_sum_do_while_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_do_while_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_do_while_entail_wit_2
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -148,8 +131,6 @@ theorem proof_of_arr_sum_do_while_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_
   entailer!
 
 theorem proof_of_arr_sum_do_while_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_do_while_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_do_while_return_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -158,8 +139,6 @@ theorem proof_of_arr_sum_do_while_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_
   entailer!
 
 theorem proof_of_arr_sum_for_safety_wit_3 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_for_safety_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_for_safety_wit_3
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -168,15 +147,11 @@ theorem proof_of_arr_sum_for_safety_wit_3 : SimpleC.EE.QCP_demos_human.sum_goal.
   entailer!
 
 theorem proof_of_arr_sum_for_entail_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_for_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_for_entail_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   entailer!
 
 theorem proof_of_arr_sum_for_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_for_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_for_entail_wit_2
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -185,8 +160,6 @@ theorem proof_of_arr_sum_for_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_goal.
   entailer!
 
 theorem proof_of_arr_sum_for_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_for_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_for_return_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -195,8 +168,6 @@ theorem proof_of_arr_sum_for_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.
   entailer!
 
 theorem proof_of_arr_sum_which_implies_safety_wit_3 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_safety_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_safety_wit_3
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -205,15 +176,11 @@ theorem proof_of_arr_sum_which_implies_safety_wit_3 : SimpleC.EE.QCP_demos_human
   entailer!
 
 theorem proof_of_arr_sum_which_implies_entail_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_entail_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   entailer!
 
 theorem proof_of_arr_sum_which_implies_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_entail_wit_2
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -222,8 +189,6 @@ theorem proof_of_arr_sum_which_implies_entail_wit_2 : SimpleC.EE.QCP_demos_human
   entailer!
 
 theorem proof_of_arr_sum_which_implies_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_return_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -232,8 +197,6 @@ theorem proof_of_arr_sum_which_implies_return_wit_1 : SimpleC.EE.QCP_demos_human
   entailer!
 
 theorem proof_of_arr_sum_update_safety_wit_3 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_safety_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_safety_wit_3
-  simp only [array_context_eq]
   left
   pre_process
   have hbaseLen : Zlength (zeros i ++ sublist i n l) = n := by
@@ -262,8 +225,6 @@ theorem proof_of_arr_sum_update_safety_wit_3 : SimpleC.EE.QCP_demos_human.sum_go
     entailer!
 
 theorem proof_of_arr_sum_update_entail_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_entail_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply naive_C_Rules.IntArray.full_length
@@ -277,8 +238,6 @@ theorem proof_of_arr_sum_update_entail_wit_1 : SimpleC.EE.QCP_demos_human.sum_go
   entailer!
 
 theorem proof_of_arr_sum_update_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_entail_wit_2
-  simp only [array_context_eq]
   left
   pre_process
   have hbaseLen : Zlength (zeros i ++ sublist i n l) = n := by
@@ -341,8 +300,6 @@ theorem proof_of_arr_sum_update_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_go
   exact sum_step_eq l n ret i PreH1 PreH2 PreH4.symm PreH5
 
 theorem proof_of_arr_sum_update_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_return_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   have hi : i = n := by omega
@@ -354,8 +311,6 @@ theorem proof_of_arr_sum_update_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_go
   exact sum_at_end l n ret i PreH1 PreH3 PreH4.symm PreH5
 
 theorem proof_of_arr_sum_pointer_safety_wit_4 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_safety_wit_4 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_safety_wit_4
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -364,15 +319,11 @@ theorem proof_of_arr_sum_pointer_safety_wit_4 : SimpleC.EE.QCP_demos_human.sum_g
   entailer!
 
 theorem proof_of_arr_sum_pointer_entail_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_entail_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_entail_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   all_goals (prop_apply (naive_C_Rules.IntArray.full_Zlength a n l); entailer!)
 
 theorem proof_of_arr_sum_pointer_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_entail_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_entail_wit_2
-  simp only [array_context_eq]
   left
   pre_process
   have hlt : i < n := by
@@ -384,8 +335,6 @@ theorem proof_of_arr_sum_pointer_entail_wit_2 : SimpleC.EE.QCP_demos_human.sum_g
   entailer!
 
 theorem proof_of_arr_sum_pointer_entail_wit_3 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_entail_wit_3 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_entail_wit_3
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -394,8 +343,6 @@ theorem proof_of_arr_sum_pointer_entail_wit_3 : SimpleC.EE.QCP_demos_human.sum_g
   entailer!
 
 theorem proof_of_arr_sum_pointer_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_return_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_pointer_return_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   prop_apply (naive_C_Rules.IntArray.full_Zlength a n l)
@@ -411,8 +358,6 @@ theorem proof_of_arr_sum_pointer_return_wit_1 : SimpleC.EE.QCP_demos_human.sum_g
   entailer!
 
 theorem proof_of_arr_sum_which_implies_which_implies_wit_2 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_which_implies_wit_2 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_which_implies_which_implies_wit_2
-  simp only [array_context_eq]
   left
   pre_process
   sep_apply (naive_C_Rules.IntArray.missing_i_merge_to_full
@@ -421,8 +366,6 @@ theorem proof_of_arr_sum_which_implies_which_implies_wit_2 : SimpleC.EE.QCP_demo
   entailer!
 
 theorem proof_of_arr_sum_update_which_implies_wit_1 : SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_which_implies_wit_1 := by
-  unfold SimpleC.EE.QCP_demos_human.sum_goal.arr_sum_update_which_implies_wit_1
-  simp only [array_context_eq]
   left
   pre_process
   sep_apply (naive_C_Rules.IntArray.full_split_to_missing_i

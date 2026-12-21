@@ -14,11 +14,11 @@ static int cmp_int(const void *x, const void *y)
 }
 
 /* QCP_INSERT_BEGIN:P019_1807G2_subsequence_addition_hard.support */
-/*@ Extern Coq
+/*@ Extern
       (IntArray::full : Z -> Z -> list Z -> Assertion)
       (Spec : list Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (Permutation : list Z -> list Z -> Prop)
       (increasing : list Z -> Prop)
       (PrefixAdditionState : list Z -> Z -> Z -> Prop)

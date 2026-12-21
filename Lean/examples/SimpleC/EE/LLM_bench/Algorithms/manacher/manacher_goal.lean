@@ -1,5 +1,8 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program
+import SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program_spec
+import SimpleC.EE.LLM_bench.Algorithms.manacher.string_h_program
+import SimpleC.EE.LLM_bench.Algorithms.manacher.stddef_h_program
 import SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_lib
 import SimpleC.stdlib.string_lib
 
@@ -10,81 +13,93 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program
+open SimpleC.EE.LLM_bench.Algorithms.manacher.string_h_program
+open SimpleC.EE.LLM_bench.Algorithms.manacher.stddef_h_program
 open SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance manacher_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def longestPalindrom_safety_wit_1 : Prop :=
+noncomputable def longestPalindrom_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -97,7 +112,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_2 : Prop :=
+noncomputable def longestPalindrom_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "j" ) )) # Int |->_)
@@ -111,7 +127,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_3 : Prop :=
+noncomputable def longestPalindrom_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "len" ) )) # Int |->_)
@@ -126,7 +143,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_4 : Prop :=
+noncomputable def longestPalindrom_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "id" ) )) # Int |->_)
@@ -142,7 +160,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_5 : Prop :=
+noncomputable def longestPalindrom_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "limit" ) )) # Int |->_)
@@ -159,7 +178,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_6 : Prop :=
+noncomputable def longestPalindrom_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "maxLen" ) )) # Int |->_)
@@ -177,7 +197,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_7 : Prop :=
+noncomputable def longestPalindrom_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "maxId" ) )) # Int |->_)
@@ -196,7 +217,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_8 : Prop :=
+noncomputable def longestPalindrom_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "r" ) )) # Int |->_)
@@ -216,7 +238,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_9 : Prop :=
+noncomputable def longestPalindrom_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "mirror" ) )) # Int |->_)
@@ -237,7 +260,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_10 : Prop :=
+noncomputable def longestPalindrom_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   ((( &( "ret" ) )) # Int |->_)
@@ -259,7 +283,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_11 : Prop :=
+noncomputable def longestPalindrom_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   (intArray.undef_full ( &( "p" ) ) 2003)
@@ -283,7 +308,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_12 : Prop :=
+noncomputable def longestPalindrom_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   (intArray.undef_full ( &( "p" ) ) 2003)
@@ -307,7 +333,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_13 : Prop :=
+noncomputable def longestPalindrom_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   (((( &( "p" ) ) + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
@@ -332,7 +359,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_14 : Prop :=
+noncomputable def longestPalindrom_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   (((( &( "p" ) ) + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
@@ -357,7 +385,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   “ (36 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 36) ”
 
-noncomputable def longestPalindrom_safety_wit_15 : Prop :=
+noncomputable def longestPalindrom_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -383,7 +412,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ (((2 * i) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * i) + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_16 : Prop :=
+noncomputable def longestPalindrom_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -409,7 +439,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ ((2 * i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * i)) ”
 
-noncomputable def longestPalindrom_safety_wit_17 : Prop :=
+noncomputable def longestPalindrom_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -435,7 +466,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def longestPalindrom_safety_wit_18 : Prop :=
+noncomputable def longestPalindrom_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -461,7 +493,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_19 : Prop :=
+noncomputable def longestPalindrom_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -487,7 +520,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ (35 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 35) ”
 
-noncomputable def longestPalindrom_safety_wit_20 : Prop :=
+noncomputable def longestPalindrom_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -513,7 +547,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ (((2 * i) + 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * i) + 2)) ”
 
-noncomputable def longestPalindrom_safety_wit_21 : Prop :=
+noncomputable def longestPalindrom_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -539,7 +574,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ ((2 * i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * i)) ”
 
-noncomputable def longestPalindrom_safety_wit_22 : Prop :=
+noncomputable def longestPalindrom_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -565,7 +601,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def longestPalindrom_safety_wit_23 : Prop :=
+noncomputable def longestPalindrom_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -591,7 +628,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def longestPalindrom_safety_wit_24 : Prop :=
+noncomputable def longestPalindrom_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) ((((2 * i) + 1) + 1) + 1) ((s2_pre ++ (35 :: (@List.nil Int))) ++ ((Znth i ( SimpleC.stdlib.string_lib.c_string  (str)) (0 : Int)) :: (@List.nil Int))))
@@ -617,7 +655,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_25 : Prop :=
+noncomputable def longestPalindrom_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) ((((2 * i) + 1) + 1) + 1) ((s2_pre ++ (35 :: (@List.nil Int))) ++ ((Znth i ( SimpleC.stdlib.string_lib.c_string  (str)) (0 : Int)) :: (@List.nil Int))))
@@ -643,7 +682,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_26 : Prop :=
+noncomputable def longestPalindrom_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -669,7 +709,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ (((2 * i) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * i) + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_27 : Prop :=
+noncomputable def longestPalindrom_safety_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -695,7 +736,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ ((2 * i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * i)) ”
 
-noncomputable def longestPalindrom_safety_wit_28 : Prop :=
+noncomputable def longestPalindrom_safety_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -721,7 +763,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def longestPalindrom_safety_wit_29 : Prop :=
+noncomputable def longestPalindrom_safety_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -747,7 +790,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_30 : Prop :=
+noncomputable def longestPalindrom_safety_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -773,7 +817,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ (35 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 35) ”
 
-noncomputable def longestPalindrom_safety_wit_31 : Prop :=
+noncomputable def longestPalindrom_safety_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -799,7 +844,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ (((2 * i) + 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * i) + 2)) ”
 
-noncomputable def longestPalindrom_safety_wit_32 : Prop :=
+noncomputable def longestPalindrom_safety_wit_32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -825,7 +871,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ ((2 * i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * i)) ”
 
-noncomputable def longestPalindrom_safety_wit_33 : Prop :=
+noncomputable def longestPalindrom_safety_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -851,7 +898,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def longestPalindrom_safety_wit_34 : Prop :=
+noncomputable def longestPalindrom_safety_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -877,7 +925,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def longestPalindrom_safety_wit_35 : Prop :=
+noncomputable def longestPalindrom_safety_wit_35 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -903,7 +952,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_36 : Prop :=
+noncomputable def longestPalindrom_safety_wit_36 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) ((((2 * i) + 1) + 1) + 1) ((s2_pre ++ (35 :: (@List.nil Int))) ++ ((0 : Int) :: (@List.nil Int))))
@@ -929,7 +979,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_37 : Prop :=
+noncomputable def longestPalindrom_safety_wit_37 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) ((((2 * i) + 1) + 1) + 1) ((s2_pre ++ (35 :: (@List.nil Int))) ++ ((0 : Int) :: (@List.nil Int))))
@@ -955,7 +1006,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_38 : Prop :=
+noncomputable def longestPalindrom_safety_wit_38 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) ((((2 * i) + 1) + 1) + 1) ((s2_pre ++ (35 :: (@List.nil Int))) ++ ((0 : Int) :: (@List.nil Int))))
@@ -981,7 +1033,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_39 : Prop :=
+noncomputable def longestPalindrom_safety_wit_39 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) ((((2 * i) + 1) + 1) + 1) ((s2_pre ++ (35 :: (@List.nil Int))) ++ ((0 : Int) :: (@List.nil Int))))
@@ -1007,7 +1060,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_40 : Prop :=
+noncomputable def longestPalindrom_safety_wit_40 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) ((((2 * i) + 1) + 1) + 1) ((s2_pre ++ (35 :: (@List.nil Int))) ++ ((0 : Int) :: (@List.nil Int))))
@@ -1033,7 +1087,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_41 : Prop :=
+noncomputable def longestPalindrom_safety_wit_41 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ((( &( "len" ) )) # Int |-> (len))
@@ -1059,7 +1114,8 @@ forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCo
   “ (((2 * id) - i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * id) - i)) ”
 
-noncomputable def longestPalindrom_safety_wit_42 : Prop :=
+noncomputable def longestPalindrom_safety_wit_42 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ((( &( "len" ) )) # Int |-> (len))
@@ -1085,7 +1141,8 @@ forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCo
   “ ((2 * id) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * id)) ”
 
-noncomputable def longestPalindrom_safety_wit_43 : Prop :=
+noncomputable def longestPalindrom_safety_wit_43 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ((( &( "len" ) )) # Int |-> (len))
@@ -1111,7 +1168,8 @@ forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCo
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def longestPalindrom_safety_wit_44 : Prop :=
+noncomputable def longestPalindrom_safety_wit_44 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= i)) (PreH7 : (i < len)) (PreH8 : ((0 : Int) <= id)) (PreH9 : (id < i)) (PreH10 : ((0 : Int) <= mirror)) (PreH11 : (mirror < i)) (PreH12 : (mirror = ((2 * id) - i))) (PreH13 : (i < limit)) (PreH14 : (limit <= len)) (PreH15 : ((0 : Int) <= maxLen)) (PreH16 : (maxLen <= n)) (PreH17 : ((0 : Int) <= maxId)) (PreH18 : (maxId < len)) (PreH19 : (j = (0 : Int))) (PreH20 : (r = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   (intArray.seg ( &( "p" ) ) (0 : Int) i p_cur)
@@ -1137,7 +1195,8 @@ forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string
   “ ((limit - i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (limit - i)) ”
 
-noncomputable def longestPalindrom_safety_wit_45 : Prop :=
+noncomputable def longestPalindrom_safety_wit_45 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) >= (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   (intArray.seg ( &( "p" ) ) (0 : Int) i p_cur)
@@ -1163,7 +1222,8 @@ forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) >= (limit - i))) (P
   “ ((limit - i) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (limit - i)) ”
 
-noncomputable def longestPalindrom_safety_wit_46 : Prop :=
+noncomputable def longestPalindrom_safety_wit_46 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ((( &( "len" ) )) # Int |-> (len))
@@ -1189,7 +1249,8 @@ forall (PreH1 : (i >= limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumC
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_47 : Prop :=
+noncomputable def longestPalindrom_safety_wit_47 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= i)) (PreH7 : (i < len)) (PreH8 : (1 <= r)) (PreH9 : ((0 : Int) <= (i - r))) (PreH10 : ((i + r) <= len)) (PreH11 : ((0 : Int) <= id)) (PreH12 : (id < i)) (PreH13 : ((0 : Int) <= limit)) (PreH14 : (limit <= len)) (PreH15 : ((0 : Int) <= maxLen)) (PreH16 : (maxLen <= n)) (PreH17 : ((0 : Int) <= maxId)) (PreH18 : (maxId < len)) (PreH19 : (j = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : ((0 : Int) <= mirror)) (PreH22 : (mirror < len)) (PreH23 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1215,7 +1276,8 @@ forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string
   “ ((i - r) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i - r)) ”
 
-noncomputable def longestPalindrom_safety_wit_48 : Prop :=
+noncomputable def longestPalindrom_safety_wit_48 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= i)) (PreH7 : (i < len)) (PreH8 : (1 <= r)) (PreH9 : ((0 : Int) <= (i - r))) (PreH10 : ((i + r) <= len)) (PreH11 : ((0 : Int) <= id)) (PreH12 : (id < i)) (PreH13 : ((0 : Int) <= limit)) (PreH14 : (limit <= len)) (PreH15 : ((0 : Int) <= maxLen)) (PreH16 : (maxLen <= n)) (PreH17 : ((0 : Int) <= maxId)) (PreH18 : (maxId < len)) (PreH19 : (j = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : ((0 : Int) <= mirror)) (PreH22 : (mirror < len)) (PreH23 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   ((( &( "len" ) )) # Int |-> (len))
@@ -1241,7 +1303,8 @@ forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string
   “ ((i + r) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + r)) ”
 
-noncomputable def longestPalindrom_safety_wit_49 : Prop :=
+noncomputable def longestPalindrom_safety_wit_49 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) = (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : (1 <= r)) (PreH10 : ((0 : Int) <= (i - r))) (PreH11 : ((i + r) <= len)) (PreH12 : ((0 : Int) <= id)) (PreH13 : (id < i)) (PreH14 : ((0 : Int) <= limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : ((0 : Int) <= mirror)) (PreH23 : (mirror < len)) (PreH24 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1267,7 +1330,8 @@ forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) = (Znth ((i - r)
   “ ((r + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_50 : Prop :=
+noncomputable def longestPalindrom_safety_wit_50 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) = (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : (1 <= r)) (PreH10 : ((0 : Int) <= (i - r))) (PreH11 : ((i + r) <= len)) (PreH12 : ((0 : Int) <= id)) (PreH13 : (id < i)) (PreH14 : ((0 : Int) <= limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : ((0 : Int) <= mirror)) (PreH23 : (mirror < len)) (PreH24 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1293,7 +1357,8 @@ forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) = (Znth ((i - r)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_51 : Prop :=
+noncomputable def longestPalindrom_safety_wit_51 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : (1 <= r)) (PreH10 : ((0 : Int) <= (i - r))) (PreH11 : ((i + r) <= len)) (PreH12 : ((0 : Int) <= id)) (PreH13 : (id < i)) (PreH14 : ((0 : Int) <= limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : ((0 : Int) <= mirror)) (PreH23 : (mirror < len)) (PreH24 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1319,7 +1384,8 @@ forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - 
   “ ((i + r) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + r)) ”
 
-noncomputable def longestPalindrom_safety_wit_52 : Prop :=
+noncomputable def longestPalindrom_safety_wit_52 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((i + r) > limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i < len)) (PreH10 : (1 <= r)) (PreH11 : ((0 : Int) <= (i - r))) (PreH12 : ((i + r) <= len)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < i)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : ((0 : Int) <= maxLen)) (PreH18 : (maxLen <= n)) (PreH19 : ((0 : Int) <= maxId)) (PreH20 : (maxId < len)) (PreH21 : (j = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : ((0 : Int) <= mirror)) (PreH24 : (mirror < len)) (PreH25 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1345,7 +1411,8 @@ forall (PreH1 : ((i + r) > limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_full
   “ ((i + r) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + r)) ”
 
-noncomputable def longestPalindrom_safety_wit_53 : Prop :=
+noncomputable def longestPalindrom_safety_wit_53 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((i + r) > limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i < len)) (PreH10 : (1 <= r)) (PreH11 : ((0 : Int) <= (i - r))) (PreH12 : ((i + r) <= len)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < i)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : ((0 : Int) <= maxLen)) (PreH18 : (maxLen <= n)) (PreH19 : ((0 : Int) <= maxId)) (PreH20 : (maxId < len)) (PreH21 : (j = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : ((0 : Int) <= mirror)) (PreH24 : (mirror < len)) (PreH25 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1371,7 +1438,8 @@ forall (PreH1 : ((i + r) > limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_full
   “ ((r - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r - 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_54 : Prop :=
+noncomputable def longestPalindrom_safety_wit_54 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((i + r) > limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i < len)) (PreH10 : (1 <= r)) (PreH11 : ((0 : Int) <= (i - r))) (PreH12 : ((i + r) <= len)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < i)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : ((0 : Int) <= maxLen)) (PreH18 : (maxLen <= n)) (PreH19 : ((0 : Int) <= maxId)) (PreH20 : (maxId < len)) (PreH21 : (j = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : ((0 : Int) <= mirror)) (PreH24 : (mirror < len)) (PreH25 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1397,7 +1465,8 @@ forall (PreH1 : ((i + r) > limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_full
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_55 : Prop :=
+noncomputable def longestPalindrom_safety_wit_55 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((i + r) <= limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i < len)) (PreH10 : (1 <= r)) (PreH11 : ((0 : Int) <= (i - r))) (PreH12 : ((i + r) <= len)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < i)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : ((0 : Int) <= maxLen)) (PreH18 : (maxLen <= n)) (PreH19 : ((0 : Int) <= maxId)) (PreH20 : (maxId < len)) (PreH21 : (j = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : ((0 : Int) <= mirror)) (PreH24 : (mirror < len)) (PreH25 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1423,7 +1492,8 @@ forall (PreH1 : ((i + r) <= limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_ful
   “ ((r - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (r - 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_56 : Prop :=
+noncomputable def longestPalindrom_safety_wit_56 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((i + r) <= limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i < len)) (PreH10 : (1 <= r)) (PreH11 : ((0 : Int) <= (i - r))) (PreH12 : ((i + r) <= len)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < i)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : ((0 : Int) <= maxLen)) (PreH18 : (maxLen <= n)) (PreH19 : ((0 : Int) <= maxId)) (PreH20 : (maxId < len)) (PreH21 : (j = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : ((0 : Int) <= mirror)) (PreH24 : (mirror < len)) (PreH25 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1449,7 +1519,8 @@ forall (PreH1 : ((i + r) <= limit)) (PreH2 : ((Znth ((i + r) - (0 : Int)) s2_ful
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_57 : Prop :=
+noncomputable def longestPalindrom_safety_wit_57 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1475,7 +1546,8 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_58 : Prop :=
+noncomputable def longestPalindrom_safety_wit_58 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1501,7 +1573,8 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_59 : Prop :=
+noncomputable def longestPalindrom_safety_wit_59 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1527,7 +1600,8 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_60 : Prop :=
+noncomputable def longestPalindrom_safety_wit_60 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1553,7 +1627,8 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znt
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_61 : Prop :=
+noncomputable def longestPalindrom_safety_wit_61 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1579,7 +1654,8 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_62 : Prop :=
+noncomputable def longestPalindrom_safety_wit_62 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1605,7 +1681,8 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_63 : Prop :=
+noncomputable def longestPalindrom_safety_wit_63 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1631,7 +1708,8 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_64 : Prop :=
+noncomputable def longestPalindrom_safety_wit_64 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1657,7 +1735,8 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znt
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_65 : Prop :=
+noncomputable def longestPalindrom_safety_wit_65 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1683,7 +1762,8 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_66 : Prop :=
+noncomputable def longestPalindrom_safety_wit_66 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1709,7 +1789,8 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_67 : Prop :=
+noncomputable def longestPalindrom_safety_wit_67 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1735,7 +1816,8 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_68 : Prop :=
+noncomputable def longestPalindrom_safety_wit_68 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1761,7 +1843,8 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_69 : Prop :=
+noncomputable def longestPalindrom_safety_wit_69 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1787,7 +1870,8 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_70 : Prop :=
+noncomputable def longestPalindrom_safety_wit_70 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1813,7 +1897,8 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_71 : Prop :=
+noncomputable def longestPalindrom_safety_wit_71 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1839,7 +1924,8 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znt
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_72 : Prop :=
+noncomputable def longestPalindrom_safety_wit_72 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1865,7 +1951,8 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znt
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_73 : Prop :=
+noncomputable def longestPalindrom_safety_wit_73 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= len)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i <= len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= limit)) (PreH12 : (limit <= len)) (PreH13 : ((0 : Int) <= maxLen)) (PreH14 : (maxLen <= n)) (PreH15 : ((0 : Int) <= maxId)) (PreH16 : (maxId < len)) (PreH17 : (j = (0 : Int))) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ((( &( "len" ) )) # Int |-> (len))
@@ -1891,7 +1978,8 @@ forall (PreH1 : (i >= len)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_safety_wit_74 : Prop :=
+noncomputable def longestPalindrom_safety_wit_74 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= len)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i <= len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= limit)) (PreH12 : (limit <= len)) (PreH13 : ((0 : Int) <= maxLen)) (PreH14 : (maxLen <= n)) (PreH15 : ((0 : Int) <= maxId)) (PreH16 : (maxId < len)) (PreH17 : (j = (0 : Int))) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ((( &( "len" ) )) # Int |-> (len))
@@ -1917,7 +2005,8 @@ forall (PreH1 : (i >= len)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( 
   “ ((maxId - maxLen) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (maxId - maxLen)) ”
 
-noncomputable def longestPalindrom_safety_wit_75 : Prop :=
+noncomputable def longestPalindrom_safety_wit_75 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (len = ((2 * n) + 2))) (PreH4 : (1 <= maxLen)) (PreH5 : (maxLen <= n)) (PreH6 : ((0 : Int) <= (maxId - maxLen))) (PreH7 : ((maxId + maxLen) < len)) (PreH8 : ((maxId - maxLen) <= i)) (PreH9 : (i <= ((maxId + maxLen) + 1))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= maxLen)) (PreH12 : ((0 : Int) <= id)) (PreH13 : (id < len)) (PreH14 : ((0 : Int) <= limit)) (PreH15 : (limit <= len)) (PreH16 : (r = (0 : Int))) (PreH17 : (mirror = (0 : Int))) (PreH18 : (ret = (0 : Int))) (PreH19 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH20 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   ((( &( "len" ) )) # Int |-> (len))
@@ -1944,7 +2033,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 1000)) (PreH3 : (len = ((2 * n) + 2))) 
   “ ((maxId + maxLen) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (maxId + maxLen)) ”
 
-noncomputable def longestPalindrom_safety_wit_76 : Prop :=
+noncomputable def longestPalindrom_safety_wit_76 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i <= (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (len = ((2 * n) + 2))) (PreH5 : (1 <= maxLen)) (PreH6 : (maxLen <= n)) (PreH7 : ((0 : Int) <= (maxId - maxLen))) (PreH8 : ((maxId + maxLen) < len)) (PreH9 : ((maxId - maxLen) <= i)) (PreH10 : (i <= ((maxId + maxLen) + 1))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= maxLen)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < len)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : (r = (0 : Int))) (PreH18 : (mirror = (0 : Int))) (PreH19 : (ret = (0 : Int))) (PreH20 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH21 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -1971,7 +2061,8 @@ forall (PreH1 : (i <= (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)
   “ (35 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 35) ”
 
-noncomputable def longestPalindrom_safety_wit_77 : Prop :=
+noncomputable def longestPalindrom_safety_wit_77 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.full output (j + 1) (out_prefix ++ ((Znth (i - (0 : Int)) s2_full (0 : Int)) :: (@List.nil Int))))
@@ -1998,7 +2089,8 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_78 : Prop :=
+noncomputable def longestPalindrom_safety_wit_78 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.full output (j + 1) (out_prefix ++ ((Znth (i - (0 : Int)) s2_full (0 : Int)) :: (@List.nil Int))))
@@ -2025,7 +2117,8 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_79 : Prop :=
+noncomputable def longestPalindrom_safety_wit_79 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.full output (j + 1) (out_prefix ++ ((Znth (i - (0 : Int)) s2_full (0 : Int)) :: (@List.nil Int))))
@@ -2052,7 +2145,8 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_80 : Prop :=
+noncomputable def longestPalindrom_safety_wit_80 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.full output (j + 1) (out_prefix ++ ((Znth (i - (0 : Int)) s2_full (0 : Int)) :: (@List.nil Int))))
@@ -2079,7 +2173,8 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_81 : Prop :=
+noncomputable def longestPalindrom_safety_wit_81 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) = 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -2106,7 +2201,8 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) = 35)) (PreH2 : (i <= 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def longestPalindrom_safety_wit_82 : Prop :=
+noncomputable def longestPalindrom_safety_wit_82 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) = 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -2133,7 +2229,8 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) = 35)) (PreH2 : (i <= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def longestPalindrom_safety_wit_83 : Prop :=
+noncomputable def longestPalindrom_safety_wit_83 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (out_prefix : (List Int)) (j : Int) (maxLen : Int) (i : Int) (maxId : Int) (len : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (j = maxLen)) (PreH2 : (1 <= maxLen)) (PreH3 : (maxLen <= n)) (PreH4 : (n <= 1000)) (PreH5 : (i = ((maxId + maxLen) + 1))) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : ((0 : Int) <= id)) (PreH8 : (id < len)) (PreH9 : ((0 : Int) <= limit)) (PreH10 : (limit <= len)) (PreH11 : (r = (0 : Int))) (PreH12 : (mirror = (0 : Int))) (PreH13 : (ret = (0 : Int))) (PreH14 : (LongestPalindromeResult str out_prefix maxLen)) ,
   ((( &( "j" ) )) # Int |-> (j))
@@ -2158,7 +2255,8 @@ forall (PreH1 : (j = maxLen)) (PreH2 : (1 <= maxLen)) (PreH3 : (maxLen <= n)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def longestPalindrom_entail_wit_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
@@ -2211,7 +2309,8 @@ forall (PreH1 : ((0 : Int) <= INT_MAX)) (PreH2 : ((0 : Int) >= INT_MIN)) (PreH3 
   ** (intArray.seg ( &( "p" ) ) (0 : Int) 1 p_pre)
 )
 
-noncomputable def longestPalindrom_entail_wit_2 : Prop :=
+noncomputable def longestPalindrom_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
@@ -2271,7 +2370,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   &&  (charArray.seg ( &( "s2" ) ) (0 : Int) ((2 * (i + 1)) + 1) s2_pre_2)
 )
 
-noncomputable def longestPalindrom_entail_wit_3 : Prop :=
+noncomputable def longestPalindrom_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
@@ -2339,7 +2439,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   &&  (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 2) + 1) s2_full)
 )
 
-noncomputable def longestPalindrom_entail_wit_4 : Prop :=
+noncomputable def longestPalindrom_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -2389,12 +2490,14 @@ forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCo
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_4_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ((0 : Int) <= ((2 * id) - i))
 
-noncomputable def longestPalindrom_entail_wit_5_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_5_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -2447,22 +2550,26 @@ forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (Pr
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_5_1_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_5_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   (ExpansionLoopState str s2_full ((2 * n) + 2) (p_cur ++ ((Znth (((2 * id) - i) - (0 : Int)) p_cur (0 : Int)) :: (@List.nil Int))) i (Znth (((2 * id) - i) - (0 : Int)) p_cur (0 : Int)) id limit maxId maxLen)
 
-noncomputable def longestPalindrom_entail_wit_5_1_split_goal_2 : Prop :=
+noncomputable def longestPalindrom_entail_wit_5_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ((0 : Int) <= (i - (Znth (((2 * id) - i) - (0 : Int)) p_cur (0 : Int))))
 
-noncomputable def longestPalindrom_entail_wit_5_1_split_goal_3 : Prop :=
+noncomputable def longestPalindrom_entail_wit_5_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   (1 <= (Znth (((2 * id) - i) - (0 : Int)) p_cur (0 : Int)))
 
-noncomputable def longestPalindrom_entail_wit_5_2 : Prop :=
+noncomputable def longestPalindrom_entail_wit_5_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) >= (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -2514,17 +2621,20 @@ forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) >= (limit - i))) (P
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_5_2_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_5_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) >= (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   (ExpansionLoopState str s2_full ((2 * n) + 2) (p_cur ++ ((limit - i) :: (@List.nil Int))) i (limit - i) id limit maxId maxLen)
 
-noncomputable def longestPalindrom_entail_wit_5_2_split_goal_2 : Prop :=
+noncomputable def longestPalindrom_entail_wit_5_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) >= (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ((0 : Int) <= (i - (limit - i)))
 
-noncomputable def longestPalindrom_entail_wit_5_3 : Prop :=
+noncomputable def longestPalindrom_entail_wit_5_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -2575,12 +2685,14 @@ forall (PreH1 : (i >= limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumC
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_5_3_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_5_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   (ExpansionLoopState str s2_full ((2 * n) + 2) (p_cur ++ (1 :: (@List.nil Int))) i 1 id limit maxId maxLen)
 
-noncomputable def longestPalindrom_entail_wit_6 : Prop :=
+noncomputable def longestPalindrom_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) = (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : (1 <= r)) (PreH10 : ((0 : Int) <= (i - r))) (PreH11 : ((i + r) <= len)) (PreH12 : ((0 : Int) <= id)) (PreH13 : (id < i)) (PreH14 : ((0 : Int) <= limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : ((0 : Int) <= mirror)) (PreH23 : (mirror < len)) (PreH24 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -2654,7 +2766,8 @@ forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) = (Znth ((i - r)
   &&  (intArray.seg ( &( "p" ) ) (0 : Int) (i + 1) p_written_2)
 )
 
-noncomputable def longestPalindrom_entail_wit_7_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_7_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -2702,12 +2815,14 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth 
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_7_1_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_7_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (ManacherLoopState str s2_full ((2 * n) + 2) p_written (i + 1) i (i + r) i (r - 1))
 
-noncomputable def longestPalindrom_entail_wit_7_2 : Prop :=
+noncomputable def longestPalindrom_entail_wit_7_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -2755,12 +2870,14 @@ forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_7_2_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_7_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (ManacherLoopState str s2_full ((2 * n) + 2) p_written (i + 1) id limit i (r - 1))
 
-noncomputable def longestPalindrom_entail_wit_7_3 : Prop :=
+noncomputable def longestPalindrom_entail_wit_7_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -2808,12 +2925,14 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_7_3_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_7_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (ManacherLoopState str s2_full ((2 * n) + 2) p_written (i + 1) i (i + r) maxId maxLen)
 
-noncomputable def longestPalindrom_entail_wit_7_4 : Prop :=
+noncomputable def longestPalindrom_entail_wit_7_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -2861,12 +2980,14 @@ forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znt
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_7_4_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_7_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (ManacherLoopState str s2_full ((2 * n) + 2) p_written (i + 1) id limit maxId maxLen)
 
-noncomputable def longestPalindrom_entail_wit_8 : Prop :=
+noncomputable def longestPalindrom_entail_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= len)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i <= len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= limit)) (PreH12 : (limit <= len)) (PreH13 : ((0 : Int) <= maxLen)) (PreH14 : (maxLen <= n)) (PreH15 : ((0 : Int) <= maxId)) (PreH16 : (maxId < len)) (PreH17 : (j = (0 : Int))) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -2935,7 +3056,8 @@ forall (PreH1 : (i >= len)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( 
   &&  (intArray.seg ( &( "p" ) ) (0 : Int) len p_done)
 )
 
-noncomputable def longestPalindrom_entail_wit_9_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_9_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
@@ -2986,17 +3108,20 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_9_1_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_9_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (OutputCopyPrefix s2_full (out_prefix ++ ((Znth (i - (0 : Int)) s2_full (0 : Int)) :: (@List.nil Int))) (maxId - maxLen) (i + 1) (j + 1))
 
-noncomputable def longestPalindrom_entail_wit_9_1_split_goal_2 : Prop :=
+noncomputable def longestPalindrom_entail_wit_9_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   ((j + 1) <= maxLen)
 
-noncomputable def longestPalindrom_entail_wit_9_2 : Prop :=
+noncomputable def longestPalindrom_entail_wit_9_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) = 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
@@ -3046,12 +3171,14 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) = 35)) (PreH2 : (i <= 
   &&  emp
 )
 
-noncomputable def longestPalindrom_entail_wit_9_2_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_9_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) = 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) (i + 1) j)
 
-noncomputable def longestPalindrom_entail_wit_10 : Prop :=
+noncomputable def longestPalindrom_entail_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i > (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (len = ((2 * n) + 2))) (PreH5 : (1 <= maxLen)) (PreH6 : (maxLen <= n)) (PreH7 : ((0 : Int) <= (maxId - maxLen))) (PreH8 : ((maxId + maxLen) < len)) (PreH9 : ((maxId - maxLen) <= i)) (PreH10 : (i <= ((maxId + maxLen) + 1))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= maxLen)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < len)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : (r = (0 : Int))) (PreH18 : (mirror = (0 : Int))) (PreH19 : (ret = (0 : Int))) (PreH20 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH21 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
@@ -3098,7 +3225,8 @@ forall (PreH1 : (i > (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000))
   ** (intArray.undef_full ( &( "p" ) ) 2003)
 )
 
-noncomputable def longestPalindrom_entail_wit_10_split_goal_1 : Prop :=
+noncomputable def longestPalindrom_entail_wit_10_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i > (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (len = ((2 * n) + 2))) (PreH5 : (1 <= maxLen)) (PreH6 : (maxLen <= n)) (PreH7 : ((0 : Int) <= (maxId - maxLen))) (PreH8 : ((maxId + maxLen) < len)) (PreH9 : ((maxId - maxLen) <= i)) (PreH10 : (i <= ((maxId + maxLen) + 1))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= maxLen)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < len)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : (r = (0 : Int))) (PreH18 : (mirror = (0 : Int))) (PreH19 : (ret = (0 : Int))) (PreH20 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH21 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -3108,7 +3236,8 @@ forall (PreH1 : (i > (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000))
 |--
   “ (LongestPalindromeResult str out_prefix maxLen) ”
 
-noncomputable def longestPalindrom_entail_wit_10_split_goal_2 : Prop :=
+noncomputable def longestPalindrom_entail_wit_10_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i > (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (len = ((2 * n) + 2))) (PreH5 : (1 <= maxLen)) (PreH6 : (maxLen <= n)) (PreH7 : ((0 : Int) <= (maxId - maxLen))) (PreH8 : ((maxId + maxLen) < len)) (PreH9 : ((maxId - maxLen) <= i)) (PreH10 : (i <= ((maxId + maxLen) + 1))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= maxLen)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < len)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : (r = (0 : Int))) (PreH18 : (mirror = (0 : Int))) (PreH19 : (ret = (0 : Int))) (PreH20 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH21 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -3118,7 +3247,8 @@ forall (PreH1 : (i > (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000))
 |--
   “ (j = maxLen) ”
 
-noncomputable def longestPalindrom_entail_wit_10_split_goal_spatial : Prop :=
+noncomputable def longestPalindrom_entail_wit_10_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (n : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i > (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (len = ((2 * n) + 2))) (PreH5 : (1 <= maxLen)) (PreH6 : (maxLen <= n)) (PreH7 : ((0 : Int) <= (maxId - maxLen))) (PreH8 : ((maxId + maxLen) < len)) (PreH9 : ((maxId - maxLen) <= i)) (PreH10 : (i <= ((maxId + maxLen) + 1))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= maxLen)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < len)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : (r = (0 : Int))) (PreH18 : (mirror = (0 : Int))) (PreH19 : (ret = (0 : Int))) (PreH20 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH21 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -3129,7 +3259,8 @@ forall (PreH1 : (i > (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000))
   (charArray.undef_full ( &( "s2" ) ) 2003)
   ** (intArray.undef_full ( &( "p" ) ) 2003)
 
-noncomputable def longestPalindrom_return_wit_1 : Prop :=
+noncomputable def longestPalindrom_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (out_prefix : (List Int)) (j : Int) (maxLen : Int) (i : Int) (maxId : Int) (len : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (j = maxLen)) (PreH2 : (1 <= maxLen)) (PreH3 : (maxLen <= n)) (PreH4 : (n <= 1000)) (PreH5 : (i = ((maxId + maxLen) + 1))) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : ((0 : Int) <= id)) (PreH8 : (id < len)) (PreH9 : ((0 : Int) <= limit)) (PreH10 : (limit <= len)) (PreH11 : (r = (0 : Int))) (PreH12 : (mirror = (0 : Int))) (PreH13 : (ret = (0 : Int))) (PreH14 : (LongestPalindromeResult str out_prefix maxLen)) ,
@@ -3153,7 +3284,8 @@ forall (PreH1 : (j = maxLen)) (PreH2 : (1 <= maxLen)) (PreH3 : (maxLen <= n)) (P
   &&  (charArray.full output (maxLen + 1) (out ++ ((0 : Int) :: (@List.nil Int))))
 )
 
-noncomputable def longestPalindrom_partial_solve_wit_1 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   (intArray.undef_full ( &( "p" ) ) 2003)
@@ -3172,7 +3304,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   ** (charArray.undef_full ( &( "s2" ) ) 2003)
   ** (charArray.undef_full output (n + 1))
 
-noncomputable def longestPalindrom_partial_solve_wit_2 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
   (((( &( "p" ) ) + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
@@ -3193,7 +3326,8 @@ forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Fora
   ** (charArray.full s (( SimpleC.stdlib.string_lib.string_length  (str)) + 1) ( SimpleC.stdlib.string_lib.c_string  (str)))
   ** (charArray.undef_full output (n + 1))
 
-noncomputable def longestPalindrom_partial_solve_wit_3 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ( SimpleC.stdlib.string_lib.store_string  s str)
@@ -3228,7 +3362,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   ** (intArray.seg ( &( "p" ) ) (0 : Int) 1 p_pre)
   ** (intArray.undef_seg ( &( "p" ) ) 1 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_4 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -3263,7 +3398,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   ** (intArray.seg ( &( "p" ) ) (0 : Int) 1 p_pre)
   ** (intArray.undef_seg ( &( "p" ) ) 1 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_5 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.full s (( SimpleC.stdlib.string_lib.string_length  (str)) + 1) ( SimpleC.stdlib.string_lib.c_string  (str)))
@@ -3298,7 +3434,8 @@ forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Sim
   ** (intArray.seg ( &( "p" ) ) (0 : Int) 1 p_pre)
   ** (intArray.undef_seg ( &( "p" ) ) 1 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_6 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   ( SimpleC.stdlib.string_lib.store_string  s str)
@@ -3333,7 +3470,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   ** (intArray.seg ( &( "p" ) ) (0 : Int) 1 p_pre)
   ** (intArray.undef_seg ( &( "p" ) ) 1 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_7 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (((2 * i) + 1) + 1) (s2_pre ++ (35 :: (@List.nil Int))))
@@ -3368,7 +3506,8 @@ forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( Si
   ** (intArray.seg ( &( "p" ) ) (0 : Int) 1 p_pre)
   ** (intArray.undef_seg ( &( "p" ) ) 1 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_8 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= i)) (PreH7 : (i < len)) (PreH8 : ((0 : Int) <= id)) (PreH9 : (id < i)) (PreH10 : ((0 : Int) <= mirror)) (PreH11 : (mirror < i)) (PreH12 : (mirror = ((2 * id) - i))) (PreH13 : (i < limit)) (PreH14 : (limit <= len)) (PreH15 : ((0 : Int) <= maxLen)) (PreH16 : (maxLen <= n)) (PreH17 : ((0 : Int) <= maxId)) (PreH18 : (maxId < len)) (PreH19 : (j = (0 : Int))) (PreH20 : (r = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ( SimpleC.stdlib.string_lib.store_string  s str)
@@ -3408,7 +3547,8 @@ forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string
   ** (charArray.undef_seg ( &( "s2" ) ) (len + 1) 2003)
   ** (intArray.undef_seg ( &( "p" ) ) i 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_9 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   (intArray.seg ( &( "p" ) ) (0 : Int) i p_cur)
@@ -3449,7 +3589,8 @@ forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (Pr
   ** (charArray.undef_seg ( &( "s2" ) ) (len + 1) 2003)
   ** (intArray.undef_seg ( &( "p" ) ) i 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_10 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   (intArray.seg ( &( "p" ) ) (0 : Int) i p_cur)
@@ -3490,7 +3631,8 @@ forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (Pr
   ** (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
   ** (charArray.undef_seg ( &( "s2" ) ) (len + 1) 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_11 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) >= (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   (intArray.seg ( &( "p" ) ) (0 : Int) i p_cur)
@@ -3531,7 +3673,8 @@ forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) >= (limit - i))) (P
   ** (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
   ** (charArray.undef_seg ( &( "s2" ) ) (len + 1) 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_12 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
   ( SimpleC.stdlib.string_lib.store_string  s str)
@@ -3571,7 +3714,8 @@ forall (PreH1 : (i >= limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumC
   ** (charArray.undef_seg ( &( "s2" ) ) (len + 1) 2003)
   ** (intArray.seg ( &( "p" ) ) (0 : Int) i p_cur)
 
-noncomputable def longestPalindrom_partial_solve_wit_13 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= i)) (PreH7 : (i < len)) (PreH8 : (1 <= r)) (PreH9 : ((0 : Int) <= (i - r))) (PreH10 : ((i + r) <= len)) (PreH11 : ((0 : Int) <= id)) (PreH12 : (id < i)) (PreH13 : ((0 : Int) <= limit)) (PreH14 : (limit <= len)) (PreH15 : ((0 : Int) <= maxLen)) (PreH16 : (maxLen <= n)) (PreH17 : ((0 : Int) <= maxId)) (PreH18 : (maxId < len)) (PreH19 : (j = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : ((0 : Int) <= mirror)) (PreH22 : (mirror < len)) (PreH23 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   ( SimpleC.stdlib.string_lib.store_string  s str)
@@ -3612,7 +3756,8 @@ forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string
   ** (intArray.seg ( &( "p" ) ) (0 : Int) (i + 1) p_written)
   ** (intArray.undef_seg ( &( "p" ) ) (i + 1) 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_14 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= i)) (PreH7 : (i < len)) (PreH8 : (1 <= r)) (PreH9 : ((0 : Int) <= (i - r))) (PreH10 : ((i + r) <= len)) (PreH11 : ((0 : Int) <= id)) (PreH12 : (id < i)) (PreH13 : ((0 : Int) <= limit)) (PreH14 : (limit <= len)) (PreH15 : ((0 : Int) <= maxLen)) (PreH16 : (maxLen <= n)) (PreH17 : ((0 : Int) <= maxId)) (PreH18 : (maxId < len)) (PreH19 : (j = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : ((0 : Int) <= mirror)) (PreH22 : (mirror < len)) (PreH23 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -3653,7 +3798,8 @@ forall (PreH1 : ((@Forall Int) AlnumCode str)) (PreH2 : (( SimpleC.stdlib.string
   ** (intArray.seg ( &( "p" ) ) (0 : Int) (i + 1) p_written)
   ** (intArray.undef_seg ( &( "p" ) ) (i + 1) 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_15 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) = (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : (1 <= r)) (PreH10 : ((0 : Int) <= (i - r))) (PreH11 : ((i + r) <= len)) (PreH12 : ((0 : Int) <= id)) (PreH13 : (id < i)) (PreH14 : ((0 : Int) <= limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : ((0 : Int) <= mirror)) (PreH23 : (mirror < len)) (PreH24 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -3695,7 +3841,8 @@ forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) = (Znth ((i - r)
   ** (charArray.undef_seg ( &( "s2" ) ) (len + 1) 2003)
   ** (intArray.undef_seg ( &( "p" ) ) (i + 1) 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_16 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i <= (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (len = ((2 * n) + 2))) (PreH5 : (1 <= maxLen)) (PreH6 : (maxLen <= n)) (PreH7 : ((0 : Int) <= (maxId - maxLen))) (PreH8 : ((maxId + maxLen) < len)) (PreH9 : ((maxId - maxLen) <= i)) (PreH10 : (i <= ((maxId + maxLen) + 1))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= maxLen)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < len)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : (r = (0 : Int))) (PreH18 : (mirror = (0 : Int))) (PreH19 : (ret = (0 : Int))) (PreH20 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH21 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   ( SimpleC.stdlib.string_lib.store_string  s str)
@@ -3736,7 +3883,8 @@ forall (PreH1 : (i <= (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)
   ** (intArray.seg ( &( "p" ) ) (0 : Int) len p_done)
   ** (intArray.undef_seg ( &( "p" ) ) len 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_17 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -3778,7 +3926,8 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <
   ** (intArray.seg ( &( "p" ) ) (0 : Int) len p_done)
   ** (intArray.undef_seg ( &( "p" ) ) len 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_18 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
   (charArray.seg ( &( "s2" ) ) (0 : Int) (len + 1) s2_full)
@@ -3820,7 +3969,8 @@ forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <
   ** (intArray.seg ( &( "p" ) ) (0 : Int) len p_done)
   ** (intArray.undef_seg ( &( "p" ) ) len 2003)
 
-noncomputable def longestPalindrom_partial_solve_wit_19 : Prop :=
+noncomputable def longestPalindrom_partial_solve_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (out_prefix : (List Int)) (j : Int) (maxLen : Int) (i : Int) (maxId : Int) (len : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (j = maxLen)) (PreH2 : (1 <= maxLen)) (PreH3 : (maxLen <= n)) (PreH4 : (n <= 1000)) (PreH5 : (i = ((maxId + maxLen) + 1))) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : ((0 : Int) <= id)) (PreH8 : (id < len)) (PreH9 : ((0 : Int) <= limit)) (PreH10 : (limit <= len)) (PreH11 : (r = (0 : Int))) (PreH12 : (mirror = (0 : Int))) (PreH13 : (ret = (0 : Int))) (PreH14 : (LongestPalindromeResult str out_prefix maxLen)) ,
   ( SimpleC.stdlib.string_lib.store_string  s str)
@@ -3851,125 +4001,125 @@ forall (PreH1 : (j = maxLen)) (PreH2 : (1 <= maxLen)) (PreH3 : (maxLen <= n)) (P
   ** (intArray.undef_full ( &( "p" ) ) 2003)
 
 
-structure VC_Correct : Type where
-  proof_of_longestPalindrom_safety_wit_1 : longestPalindrom_safety_wit_1
-  proof_of_longestPalindrom_safety_wit_2 : longestPalindrom_safety_wit_2
-  proof_of_longestPalindrom_safety_wit_3 : longestPalindrom_safety_wit_3
-  proof_of_longestPalindrom_safety_wit_4 : longestPalindrom_safety_wit_4
-  proof_of_longestPalindrom_safety_wit_5 : longestPalindrom_safety_wit_5
-  proof_of_longestPalindrom_safety_wit_6 : longestPalindrom_safety_wit_6
-  proof_of_longestPalindrom_safety_wit_7 : longestPalindrom_safety_wit_7
-  proof_of_longestPalindrom_safety_wit_8 : longestPalindrom_safety_wit_8
-  proof_of_longestPalindrom_safety_wit_9 : longestPalindrom_safety_wit_9
-  proof_of_longestPalindrom_safety_wit_10 : longestPalindrom_safety_wit_10
-  proof_of_longestPalindrom_safety_wit_11 : longestPalindrom_safety_wit_11
-  proof_of_longestPalindrom_safety_wit_12 : longestPalindrom_safety_wit_12
-  proof_of_longestPalindrom_safety_wit_13 : longestPalindrom_safety_wit_13
-  proof_of_longestPalindrom_safety_wit_14 : longestPalindrom_safety_wit_14
-  proof_of_longestPalindrom_safety_wit_15 : longestPalindrom_safety_wit_15
-  proof_of_longestPalindrom_safety_wit_16 : longestPalindrom_safety_wit_16
-  proof_of_longestPalindrom_safety_wit_17 : longestPalindrom_safety_wit_17
-  proof_of_longestPalindrom_safety_wit_18 : longestPalindrom_safety_wit_18
-  proof_of_longestPalindrom_safety_wit_19 : longestPalindrom_safety_wit_19
-  proof_of_longestPalindrom_safety_wit_20 : longestPalindrom_safety_wit_20
-  proof_of_longestPalindrom_safety_wit_21 : longestPalindrom_safety_wit_21
-  proof_of_longestPalindrom_safety_wit_22 : longestPalindrom_safety_wit_22
-  proof_of_longestPalindrom_safety_wit_23 : longestPalindrom_safety_wit_23
-  proof_of_longestPalindrom_safety_wit_24 : longestPalindrom_safety_wit_24
-  proof_of_longestPalindrom_safety_wit_25 : longestPalindrom_safety_wit_25
-  proof_of_longestPalindrom_safety_wit_26 : longestPalindrom_safety_wit_26
-  proof_of_longestPalindrom_safety_wit_27 : longestPalindrom_safety_wit_27
-  proof_of_longestPalindrom_safety_wit_28 : longestPalindrom_safety_wit_28
-  proof_of_longestPalindrom_safety_wit_29 : longestPalindrom_safety_wit_29
-  proof_of_longestPalindrom_safety_wit_30 : longestPalindrom_safety_wit_30
-  proof_of_longestPalindrom_safety_wit_31 : longestPalindrom_safety_wit_31
-  proof_of_longestPalindrom_safety_wit_32 : longestPalindrom_safety_wit_32
-  proof_of_longestPalindrom_safety_wit_33 : longestPalindrom_safety_wit_33
-  proof_of_longestPalindrom_safety_wit_34 : longestPalindrom_safety_wit_34
-  proof_of_longestPalindrom_safety_wit_35 : longestPalindrom_safety_wit_35
-  proof_of_longestPalindrom_safety_wit_36 : longestPalindrom_safety_wit_36
-  proof_of_longestPalindrom_safety_wit_37 : longestPalindrom_safety_wit_37
-  proof_of_longestPalindrom_safety_wit_38 : longestPalindrom_safety_wit_38
-  proof_of_longestPalindrom_safety_wit_39 : longestPalindrom_safety_wit_39
-  proof_of_longestPalindrom_safety_wit_40 : longestPalindrom_safety_wit_40
-  proof_of_longestPalindrom_safety_wit_41 : longestPalindrom_safety_wit_41
-  proof_of_longestPalindrom_safety_wit_42 : longestPalindrom_safety_wit_42
-  proof_of_longestPalindrom_safety_wit_43 : longestPalindrom_safety_wit_43
-  proof_of_longestPalindrom_safety_wit_44 : longestPalindrom_safety_wit_44
-  proof_of_longestPalindrom_safety_wit_45 : longestPalindrom_safety_wit_45
-  proof_of_longestPalindrom_safety_wit_46 : longestPalindrom_safety_wit_46
-  proof_of_longestPalindrom_safety_wit_47 : longestPalindrom_safety_wit_47
-  proof_of_longestPalindrom_safety_wit_48 : longestPalindrom_safety_wit_48
-  proof_of_longestPalindrom_safety_wit_49 : longestPalindrom_safety_wit_49
-  proof_of_longestPalindrom_safety_wit_50 : longestPalindrom_safety_wit_50
-  proof_of_longestPalindrom_safety_wit_51 : longestPalindrom_safety_wit_51
-  proof_of_longestPalindrom_safety_wit_52 : longestPalindrom_safety_wit_52
-  proof_of_longestPalindrom_safety_wit_53 : longestPalindrom_safety_wit_53
-  proof_of_longestPalindrom_safety_wit_54 : longestPalindrom_safety_wit_54
-  proof_of_longestPalindrom_safety_wit_55 : longestPalindrom_safety_wit_55
-  proof_of_longestPalindrom_safety_wit_56 : longestPalindrom_safety_wit_56
-  proof_of_longestPalindrom_safety_wit_57 : longestPalindrom_safety_wit_57
-  proof_of_longestPalindrom_safety_wit_58 : longestPalindrom_safety_wit_58
-  proof_of_longestPalindrom_safety_wit_59 : longestPalindrom_safety_wit_59
-  proof_of_longestPalindrom_safety_wit_60 : longestPalindrom_safety_wit_60
-  proof_of_longestPalindrom_safety_wit_61 : longestPalindrom_safety_wit_61
-  proof_of_longestPalindrom_safety_wit_62 : longestPalindrom_safety_wit_62
-  proof_of_longestPalindrom_safety_wit_63 : longestPalindrom_safety_wit_63
-  proof_of_longestPalindrom_safety_wit_64 : longestPalindrom_safety_wit_64
-  proof_of_longestPalindrom_safety_wit_65 : longestPalindrom_safety_wit_65
-  proof_of_longestPalindrom_safety_wit_66 : longestPalindrom_safety_wit_66
-  proof_of_longestPalindrom_safety_wit_67 : longestPalindrom_safety_wit_67
-  proof_of_longestPalindrom_safety_wit_68 : longestPalindrom_safety_wit_68
-  proof_of_longestPalindrom_safety_wit_69 : longestPalindrom_safety_wit_69
-  proof_of_longestPalindrom_safety_wit_70 : longestPalindrom_safety_wit_70
-  proof_of_longestPalindrom_safety_wit_71 : longestPalindrom_safety_wit_71
-  proof_of_longestPalindrom_safety_wit_72 : longestPalindrom_safety_wit_72
-  proof_of_longestPalindrom_safety_wit_73 : longestPalindrom_safety_wit_73
-  proof_of_longestPalindrom_safety_wit_74 : longestPalindrom_safety_wit_74
-  proof_of_longestPalindrom_safety_wit_75 : longestPalindrom_safety_wit_75
-  proof_of_longestPalindrom_safety_wit_76 : longestPalindrom_safety_wit_76
-  proof_of_longestPalindrom_safety_wit_77 : longestPalindrom_safety_wit_77
-  proof_of_longestPalindrom_safety_wit_78 : longestPalindrom_safety_wit_78
-  proof_of_longestPalindrom_safety_wit_79 : longestPalindrom_safety_wit_79
-  proof_of_longestPalindrom_safety_wit_80 : longestPalindrom_safety_wit_80
-  proof_of_longestPalindrom_safety_wit_81 : longestPalindrom_safety_wit_81
-  proof_of_longestPalindrom_safety_wit_82 : longestPalindrom_safety_wit_82
-  proof_of_longestPalindrom_safety_wit_83 : longestPalindrom_safety_wit_83
-  proof_of_longestPalindrom_partial_solve_wit_1 : longestPalindrom_partial_solve_wit_1
-  proof_of_longestPalindrom_partial_solve_wit_2 : longestPalindrom_partial_solve_wit_2
-  proof_of_longestPalindrom_partial_solve_wit_3 : longestPalindrom_partial_solve_wit_3
-  proof_of_longestPalindrom_partial_solve_wit_4 : longestPalindrom_partial_solve_wit_4
-  proof_of_longestPalindrom_partial_solve_wit_5 : longestPalindrom_partial_solve_wit_5
-  proof_of_longestPalindrom_partial_solve_wit_6 : longestPalindrom_partial_solve_wit_6
-  proof_of_longestPalindrom_partial_solve_wit_7 : longestPalindrom_partial_solve_wit_7
-  proof_of_longestPalindrom_partial_solve_wit_8 : longestPalindrom_partial_solve_wit_8
-  proof_of_longestPalindrom_partial_solve_wit_9 : longestPalindrom_partial_solve_wit_9
-  proof_of_longestPalindrom_partial_solve_wit_10 : longestPalindrom_partial_solve_wit_10
-  proof_of_longestPalindrom_partial_solve_wit_11 : longestPalindrom_partial_solve_wit_11
-  proof_of_longestPalindrom_partial_solve_wit_12 : longestPalindrom_partial_solve_wit_12
-  proof_of_longestPalindrom_partial_solve_wit_13 : longestPalindrom_partial_solve_wit_13
-  proof_of_longestPalindrom_partial_solve_wit_14 : longestPalindrom_partial_solve_wit_14
-  proof_of_longestPalindrom_partial_solve_wit_15 : longestPalindrom_partial_solve_wit_15
-  proof_of_longestPalindrom_partial_solve_wit_16 : longestPalindrom_partial_solve_wit_16
-  proof_of_longestPalindrom_partial_solve_wit_17 : longestPalindrom_partial_solve_wit_17
-  proof_of_longestPalindrom_partial_solve_wit_18 : longestPalindrom_partial_solve_wit_18
-  proof_of_longestPalindrom_partial_solve_wit_19 : longestPalindrom_partial_solve_wit_19
-  proof_of_longestPalindrom_entail_wit_1 : longestPalindrom_entail_wit_1
-  proof_of_longestPalindrom_entail_wit_2 : longestPalindrom_entail_wit_2
-  proof_of_longestPalindrom_entail_wit_3 : longestPalindrom_entail_wit_3
-  proof_of_longestPalindrom_entail_wit_4 : longestPalindrom_entail_wit_4
-  proof_of_longestPalindrom_entail_wit_5_1 : longestPalindrom_entail_wit_5_1
-  proof_of_longestPalindrom_entail_wit_5_2 : longestPalindrom_entail_wit_5_2
-  proof_of_longestPalindrom_entail_wit_5_3 : longestPalindrom_entail_wit_5_3
-  proof_of_longestPalindrom_entail_wit_6 : longestPalindrom_entail_wit_6
-  proof_of_longestPalindrom_entail_wit_7_1 : longestPalindrom_entail_wit_7_1
-  proof_of_longestPalindrom_entail_wit_7_2 : longestPalindrom_entail_wit_7_2
-  proof_of_longestPalindrom_entail_wit_7_3 : longestPalindrom_entail_wit_7_3
-  proof_of_longestPalindrom_entail_wit_7_4 : longestPalindrom_entail_wit_7_4
-  proof_of_longestPalindrom_entail_wit_8 : longestPalindrom_entail_wit_8
-  proof_of_longestPalindrom_entail_wit_9_1 : longestPalindrom_entail_wit_9_1
-  proof_of_longestPalindrom_entail_wit_9_2 : longestPalindrom_entail_wit_9_2
-  proof_of_longestPalindrom_entail_wit_10 : longestPalindrom_entail_wit_10
-  proof_of_longestPalindrom_return_wit_1 : longestPalindrom_return_wit_1
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_longestPalindrom_safety_wit_1 : longestPalindrom_safety_wit_1 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_2 : longestPalindrom_safety_wit_2 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_3 : longestPalindrom_safety_wit_3 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_4 : longestPalindrom_safety_wit_4 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_5 : longestPalindrom_safety_wit_5 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_6 : longestPalindrom_safety_wit_6 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_7 : longestPalindrom_safety_wit_7 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_8 : longestPalindrom_safety_wit_8 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_9 : longestPalindrom_safety_wit_9 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_10 : longestPalindrom_safety_wit_10 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_11 : longestPalindrom_safety_wit_11 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_12 : longestPalindrom_safety_wit_12 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_13 : longestPalindrom_safety_wit_13 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_14 : longestPalindrom_safety_wit_14 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_15 : longestPalindrom_safety_wit_15 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_16 : longestPalindrom_safety_wit_16 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_17 : longestPalindrom_safety_wit_17 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_18 : longestPalindrom_safety_wit_18 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_19 : longestPalindrom_safety_wit_19 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_20 : longestPalindrom_safety_wit_20 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_21 : longestPalindrom_safety_wit_21 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_22 : longestPalindrom_safety_wit_22 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_23 : longestPalindrom_safety_wit_23 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_24 : longestPalindrom_safety_wit_24 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_25 : longestPalindrom_safety_wit_25 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_26 : longestPalindrom_safety_wit_26 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_27 : longestPalindrom_safety_wit_27 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_28 : longestPalindrom_safety_wit_28 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_29 : longestPalindrom_safety_wit_29 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_30 : longestPalindrom_safety_wit_30 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_31 : longestPalindrom_safety_wit_31 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_32 : longestPalindrom_safety_wit_32 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_33 : longestPalindrom_safety_wit_33 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_34 : longestPalindrom_safety_wit_34 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_35 : longestPalindrom_safety_wit_35 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_36 : longestPalindrom_safety_wit_36 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_37 : longestPalindrom_safety_wit_37 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_38 : longestPalindrom_safety_wit_38 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_39 : longestPalindrom_safety_wit_39 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_40 : longestPalindrom_safety_wit_40 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_41 : longestPalindrom_safety_wit_41 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_42 : longestPalindrom_safety_wit_42 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_43 : longestPalindrom_safety_wit_43 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_44 : longestPalindrom_safety_wit_44 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_45 : longestPalindrom_safety_wit_45 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_46 : longestPalindrom_safety_wit_46 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_47 : longestPalindrom_safety_wit_47 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_48 : longestPalindrom_safety_wit_48 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_49 : longestPalindrom_safety_wit_49 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_50 : longestPalindrom_safety_wit_50 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_51 : longestPalindrom_safety_wit_51 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_52 : longestPalindrom_safety_wit_52 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_53 : longestPalindrom_safety_wit_53 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_54 : longestPalindrom_safety_wit_54 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_55 : longestPalindrom_safety_wit_55 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_56 : longestPalindrom_safety_wit_56 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_57 : longestPalindrom_safety_wit_57 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_58 : longestPalindrom_safety_wit_58 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_59 : longestPalindrom_safety_wit_59 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_60 : longestPalindrom_safety_wit_60 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_61 : longestPalindrom_safety_wit_61 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_62 : longestPalindrom_safety_wit_62 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_63 : longestPalindrom_safety_wit_63 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_64 : longestPalindrom_safety_wit_64 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_65 : longestPalindrom_safety_wit_65 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_66 : longestPalindrom_safety_wit_66 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_67 : longestPalindrom_safety_wit_67 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_68 : longestPalindrom_safety_wit_68 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_69 : longestPalindrom_safety_wit_69 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_70 : longestPalindrom_safety_wit_70 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_71 : longestPalindrom_safety_wit_71 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_72 : longestPalindrom_safety_wit_72 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_73 : longestPalindrom_safety_wit_73 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_74 : longestPalindrom_safety_wit_74 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_75 : longestPalindrom_safety_wit_75 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_76 : longestPalindrom_safety_wit_76 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_77 : longestPalindrom_safety_wit_77 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_78 : longestPalindrom_safety_wit_78 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_79 : longestPalindrom_safety_wit_79 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_80 : longestPalindrom_safety_wit_80 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_81 : longestPalindrom_safety_wit_81 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_82 : longestPalindrom_safety_wit_82 (programVariables := programVariables)
+  proof_of_longestPalindrom_safety_wit_83 : longestPalindrom_safety_wit_83 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_1 : longestPalindrom_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_2 : longestPalindrom_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_3 : longestPalindrom_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_4 : longestPalindrom_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_5 : longestPalindrom_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_6 : longestPalindrom_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_7 : longestPalindrom_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_8 : longestPalindrom_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_9 : longestPalindrom_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_10 : longestPalindrom_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_11 : longestPalindrom_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_12 : longestPalindrom_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_13 : longestPalindrom_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_14 : longestPalindrom_partial_solve_wit_14 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_15 : longestPalindrom_partial_solve_wit_15 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_16 : longestPalindrom_partial_solve_wit_16 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_17 : longestPalindrom_partial_solve_wit_17 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_18 : longestPalindrom_partial_solve_wit_18 (programVariables := programVariables)
+  proof_of_longestPalindrom_partial_solve_wit_19 : longestPalindrom_partial_solve_wit_19 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_1 : longestPalindrom_entail_wit_1 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_2 : longestPalindrom_entail_wit_2 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_3 : longestPalindrom_entail_wit_3 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_4 : longestPalindrom_entail_wit_4 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_5_1 : longestPalindrom_entail_wit_5_1 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_5_2 : longestPalindrom_entail_wit_5_2 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_5_3 : longestPalindrom_entail_wit_5_3 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_6 : longestPalindrom_entail_wit_6 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_7_1 : longestPalindrom_entail_wit_7_1 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_7_2 : longestPalindrom_entail_wit_7_2 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_7_3 : longestPalindrom_entail_wit_7_3 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_7_4 : longestPalindrom_entail_wit_7_4 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_8 : longestPalindrom_entail_wit_8 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_9_1 : longestPalindrom_entail_wit_9_1 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_9_2 : longestPalindrom_entail_wit_9_2 (programVariables := programVariables)
+  proof_of_longestPalindrom_entail_wit_10 : longestPalindrom_entail_wit_10 (programVariables := programVariables)
+  proof_of_longestPalindrom_return_wit_1 : longestPalindrom_return_wit_1 (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal

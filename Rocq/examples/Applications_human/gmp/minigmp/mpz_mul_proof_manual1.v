@@ -3,6 +3,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_goal.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_mul_c_program.
 Local Open Scope sac.
 
 Lemma proof_of_mpz_mul_safety_wit_46_r_eq_op2_split_goal_1 : mpz_mul_safety_wit_46_r_eq_op2_split_goal_1.
@@ -328,7 +329,7 @@ Proof.
   Intros.
   unfold store_Z.
   Intros rptr rsize rcap.
-  prop_apply (store_int_range (&(rop # "__mpz_struct" ->ₛ"_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(rop # struct "__mpz_struct" ->ₛ"_mp_alloc")) rcap).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros rdata data_1 data_2.
@@ -373,7 +374,7 @@ Proof.
   Intros.
   unfold store_Z.
   Intros rptr rsize rcap.
-  prop_apply (store_int_range (&(rop # "__mpz_struct" ->ₛ"_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(rop # struct "__mpz_struct" ->ₛ"_mp_alloc")) rcap).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros rdata data_1 data_2.
@@ -418,7 +419,7 @@ Proof.
   Intros.
   unfold store_Z.
   Intros rptr rsize rcap.
-  prop_apply (store_int_range (&(rop # "__mpz_struct" ->ₛ"_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(rop # struct "__mpz_struct" ->ₛ"_mp_alloc")) rcap).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros rdata data_1 data_2.
@@ -464,7 +465,7 @@ Proof.
   Intros.
   unfold store_Z.
   Intros rptr rsize rcap.
-  prop_apply (store_int_range (&(rop # "__mpz_struct" ->ₛ"_mp_alloc")) rcap).
+  prop_apply (store_int_range (&(rop # struct "__mpz_struct" ->ₛ"_mp_alloc")) rcap).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros rdata data_1 data_2.
@@ -510,9 +511,9 @@ Proof.
   Intros.
   prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z1) (Zabs size)).
   Intros.
-  prop_apply (store_int_range (&(op1 # "__mpz_struct" ->ₛ"_mp_alloc")) cap).
+  prop_apply (store_int_range (&(op1 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap).
   Intros.
-  prop_apply (store_int_range (&(op2 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
+  prop_apply (store_int_range (&(op2 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros data_op1 data_op2.
@@ -556,9 +557,9 @@ Proof.
   Intros.
   prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z1) (Zabs size)).
   Intros.
-  prop_apply (store_int_range (&(op1 # "__mpz_struct" ->ₛ"_mp_alloc")) cap).
+  prop_apply (store_int_range (&(op1 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap).
   Intros.
-  prop_apply (store_int_range (&(op2 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
+  prop_apply (store_int_range (&(op2 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros data_op1 data_op2.
@@ -602,9 +603,9 @@ Proof.
   Intros.
   prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z1) (Zabs size)).
   Intros.
-  prop_apply (store_int_range (&(op1 # "__mpz_struct" ->ₛ"_mp_alloc")) cap).
+  prop_apply (store_int_range (&(op1 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap).
   Intros.
-  prop_apply (store_int_range (&(op2 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
+  prop_apply (store_int_range (&(op2 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros data_op1 data_op2.
@@ -648,9 +649,9 @@ Proof.
   Intros.
   prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z1) (Zabs size)).
   Intros.
-  prop_apply (store_int_range (&(op1 # "__mpz_struct" ->ₛ"_mp_alloc")) cap).
+  prop_apply (store_int_range (&(op1 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap).
   Intros.
-  prop_apply (store_int_range (&(op2 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
+  prop_apply (store_int_range (&(op2 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros data_op1 data_op2.
@@ -694,9 +695,9 @@ Proof.
   Intros.
   prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z1) (Zabs size)).
   Intros.
-  prop_apply (store_int_range (&(op2 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
+  prop_apply (store_int_range (&(op2 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
   Intros.
-  prop_apply (store_int_range (&(op1 # "__mpz_struct" ->ₛ"_mp_alloc")) cap).
+  prop_apply (store_int_range (&(op1 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros data_op1 data_op2.
@@ -740,9 +741,9 @@ Proof.
   Intros.
   prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z1) (Zabs size)).
   Intros.
-  prop_apply (store_int_range (&(op2 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
+  prop_apply (store_int_range (&(op2 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
   Intros.
-  prop_apply (store_int_range (&(op1 # "__mpz_struct" ->ₛ"_mp_alloc")) cap).
+  prop_apply (store_int_range (&(op1 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros data_op1 data_op2.
@@ -786,9 +787,9 @@ Proof.
   Intros.
   prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z1) (Zabs size)).
   Intros.
-  prop_apply (store_int_range (&(op2 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
+  prop_apply (store_int_range (&(op2 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
   Intros.
-  prop_apply (store_int_range (&(op1 # "__mpz_struct" ->ₛ"_mp_alloc")) cap).
+  prop_apply (store_int_range (&(op1 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros data_op1 data_op2.
@@ -832,9 +833,9 @@ Proof.
   Intros.
   prop_apply (mpd_store_Z_to_is_compact_Z ptr (Zabs z1) (Zabs size)).
   Intros.
-  prop_apply (store_int_range (&(op2 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
+  prop_apply (store_int_range (&(op2 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_2).
   Intros.
-  prop_apply (store_int_range (&(op1 # "__mpz_struct" ->ₛ"_mp_alloc")) cap).
+  prop_apply (store_int_range (&(op1 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap).
   Intros.
   unfold mpd_store_Z_compact, mpd_store_list.
   Intros data_op1 data_op2.

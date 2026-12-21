@@ -1,52 +1,9 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_tutorial Require Import multiinv_examples_c_program.
+From SimpleC.EE.QCP_demos_tutorial Require Import multiinv_examples_c_program_spec.
+Import multiinv_examples_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
-Local Open Scope sac.
-
-Module Specs.
-Module unmatched.
-Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32], i32)%ctype
-  (fun x =>
-(orp
-  (“ (x = 0) ”
-  &&  emp)
-  (“ (x = 1) ”
-  &&  emp)))
-  (fun x retval =>
-(orp
-  (“ (retval = 1) ”
-  &&  “ (x = 0) ”
-  &&  emp)
-  (“ (retval = 0) ”
-  &&  “ (x = 1) ”
-  &&  emp)))
-  F.
-End unmatched.
-Module example.
-Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32], i32)%ctype
-  (fun '((_ as x), (_ as y)) =>
-  (“ (x < 50) ”
-  &&  emp))
-  (fun '((_ as x), (_ as y)) retval =>
-  (“ (retval = 1) ”
-  &&  emp))
-  F.
-End example.
-End Specs.
-
-Module FnPtrSpec.
-Module unmatched.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "unmatched" ) ) Specs.unmatched.default.
-End unmatched.
-Module example.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "example" ) ) Specs.example.default.
-End example.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function example -----*)
 

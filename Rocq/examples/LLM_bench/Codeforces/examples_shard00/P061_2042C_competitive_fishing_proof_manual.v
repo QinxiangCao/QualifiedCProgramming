@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P061_2042C_competitive_fishing_c_program.
+#[local] Existing Instance P061_2042C_competitive_fishing_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P061_2042C_competitive_fishing_goal.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P061_2042C_competitive_fishing_proof_auto.
 Import naive_C_Rules.
@@ -189,12 +191,28 @@ Qed.
 
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
-  aggressive_pre_process.
-  - apply derivable1_andp_elim1.
-  - apply dump_spatial_left.
-    eapply proof_of_solver_entail_wit_4_split_goal_1; eassumption.
-  - apply dump_spatial_left.
-    eapply proof_of_solver_entail_wit_4_split_goal_2; eassumption.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold P061_2042C_competitive_fishing_c_program_spec.FnPtrSpec.cmp_desc.default.
+  rewrite (func_ptr_spec_nonzero (&( "cmp_desc" ))
+    P061_2042C_competitive_fishing_c_program_spec.Specs.cmp_desc.default).
+  Intros.
+  Exists sorted.
+  split_pure_spatial.
+  - cancel (IntArray.full gain (n - 1) sorted).
+    cancel (CharArray.full s (n + 1) (f ++ (0 :: nil))).
+  - split_pures; dump_pre_spatial; try assumption; try lia.
+    + intros pos_idx Hpos.
+      apply (permutation_preserves_Znth_bounds__gain_construction
+        canonical_gains sorted (-n) n PreH1).
+      * intros source_idx Hsource. apply PreH11. lia.
+      * rewrite PreH3. lia.
+    + unfold PreparedGains.
+      split.
+      * assert (Hcanonical : canonical_gains = FishingGains f).
+        { apply (gain_build_state_zero__gain_construction f canonical_gains sum);
+            [lia | exact PreH14]. }
+        rewrite <- Hcanonical. exact PreH1.
+      * exact PreH2.
 Qed.
 
 Lemma proof_of_solver_entail_wit_5_split_goal_1 : solver_entail_wit_5_split_goal_1.

@@ -16,6 +16,18 @@ unbundle qcp_typed_store
 
 
 
+lemma functional_queue_list_next_layout:
+  "field_address_for_arch CArch.Arch32.ptr_size functional_queue_c_program.ProgramCEnv p
+    (COT_base (FET_struct ''list'')) ''next'' = sll_list_next p"
+  by (simp add: field_address_for_arch_def check_layout_def layout_matches_def CArch.Arch32.ptr_size_def
+    sll_c_program.program_layout_simps functional_queue_c_program.program_layout_simps)
+
+lemma functional_queue_list_data_layout:
+  "field_address_for_arch CArch.Arch32.ptr_size functional_queue_c_program.ProgramCEnv p
+    (COT_base (FET_struct ''list'')) ''data'' = sll_list_data p"
+  by (simp add: field_address_for_arch_def check_layout_def layout_matches_def CArch.Arch32.ptr_size_def
+    sll_c_program.program_layout_simps functional_queue_c_program.program_layout_simps)
+
 lemma proof_of_dequeue_entail_wit_2_split_goal_1: "vc.dequeue_entail_wit_2_split_goal_1"
   apply (intro allI impI)
   subgoal for x l ql l1 l2
@@ -55,6 +67,7 @@ lemma proof_of_enqueue_entail_wit_1 [functional_queue_goal_vc_proofs]: "vc.enque
   by blast
 
 lemma proof_of_enqueue_return_wit_1 [functional_queue_goal_vc_proofs]: "vc.enqueue_return_wit_1"
+  unfolding functional_queue_list_next_layout functional_queue_list_data_layout
   apply (rule disjI1)
   unfolding functional_queue_lib.QCP32BE_Operations.store_queue_def
     DerivedNamesSig.derivable1_def DerivedNamesSig.exp_def
@@ -116,8 +129,7 @@ lemma proof_of_dequeue_entail_wit_4_1 [functional_queue_goal_vc_proofs]: "vc.deq
   by auto
 
 lemma proof_of_dequeue_return_wit_1 [functional_queue_goal_vc_proofs]: "vc.dequeue_return_wit_1"
-  apply (rule disjI2)
-  using proof_of_dequeue_return_wit_1_split_goal_spatial by assumption
+  using proof_of_dequeue_return_wit_1_split_goal_spatial by blast
 
 end
 

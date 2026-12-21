@@ -1,239 +1,18 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.convex_hull Require Import andrew_monotone_chain_c_program.
+From SimpleC.EE.Applications_human.convex_hull Require Import point_array_strategy_goal.
+From SimpleC.EE.Applications_human.convex_hull Require Import point_array_strategy_proof.
+From SimpleC.EE.Applications_human.convex_hull Require Import safeexec_strategy_goal.
+From SimpleC.EE.Applications_human.convex_hull Require Import safeexec_strategy_proof.
+From SimpleC.EE.Applications_human.convex_hull Require Import andrew_monotone_chain_c_program_spec.
+Import andrew_monotone_chain_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.convex_hull.convex_hull_lib.
 Require Import SimpleC.EE.QCP_demos_LLM.sll_merge_rel_lib.
 Local Open Scope monad.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap relations.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
-Local Open Scope sac.
-From SimpleC.EE.Applications_human.convex_hull Require Import point_array_strategy_goal.
-From SimpleC.EE.Applications_human.convex_hull Require Import point_array_strategy_proof.
-From SimpleC.EE.Applications_human.convex_hull Require Import safeexec_strategy_goal.
-From SimpleC.EE.Applications_human.convex_hull Require Import safeexec_strategy_proof.
-
-Module Specs.
-Module andrew_monotone_chain.
-Definition default : naive_C_Rules.Spec ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype :=
-  fun F =>
-ALL (pts_l: (@list Point)),
-HoareFun ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype
-  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  “ (points_in_bound pts_l ) ”
-  &&  “ (points_not_all_same pts_l ) ”
-  &&  (PointArray.full pts n pts_l )
-  **  (PointArray.undef_full hull (2 * n ) )))
-  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
-  (EX (pts_out: (@list Point))  (hull_out: (@list Point)) ,
-  “ (((@Zlength Point) (pts_out)) = n) ”
-  &&  “ (2 <= retval) ”
-  &&  “ (retval <= (2 * n )) ”
-  &&  “ (((@Zlength Point) (hull_out)) = retval) ”
-  &&  “ (points_in_bound pts_out ) ”
-  &&  “ (point_permutation pts_l pts_out ) ”
-  &&  “ (point_xy_sorted pts_out ) ”
-  &&  “ (is_convex_hull pts_l hull_out ) ”
-  &&  (PointArray.full pts n pts_out )
-  **  (PointArray.seg hull 0 retval hull_out )
-  **  (PointArray.undef_seg hull retval (2 * n ) )))
-  F.
-End andrew_monotone_chain.
-Module andrew_build_from_sorted.
-Definition low_level_spec : naive_C_Rules.Spec ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype :=
-  fun F =>
-ALL (pts_l: (@list Point)),
-ALL (X: (unit -> ((@list Point) -> Prop))),
-HoareFun ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype
-  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  “ (points_in_bound pts_l ) ”
-  &&  “ (points_not_all_same pts_l ) ”
-  &&  “ (point_xy_sorted pts_l ) ”
-  &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (empty_point_stack)) (andrew_monotone_chain_m (pts_l)) X ) ”
-  &&  (PointArray.full pts n pts_l )
-  **  (PointArray.undef_full hull (2 * n ) )))
-  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
-  (EX (pts_out: (@list Point))  (hull_out: (@list Point)) ,
-  “ (((@Zlength Point) (pts_out)) = n) ”
-  &&  “ (2 <= retval) ”
-  &&  “ (retval <= (2 * n )) ”
-  &&  “ (((@Zlength Point) (hull_out)) = retval) ”
-  &&  “ (points_in_bound pts_out ) ”
-  &&  “ (point_permutation pts_l pts_out ) ”
-  &&  “ (point_xy_sorted pts_out ) ”
-  &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (hull_out)))) ((@Monad.ret ( StateRelMonad.M  (@list Point)) _ unit) (tt)) X ) ”
-  &&  (PointArray.full pts n pts_out )
-  **  (PointArray.seg hull 0 retval hull_out )
-  **  (PointArray.undef_seg hull retval (2 * n ) )))
-  F.
-Definition high_level_spec : naive_C_Rules.Spec ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype :=
-  fun F =>
-ALL (pts_l: (@list Point)),
-HoareFun ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype
-  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  “ (points_in_bound pts_l ) ”
-  &&  “ (points_not_all_same pts_l ) ”
-  &&  “ (point_xy_sorted pts_l ) ”
-  &&  (PointArray.full pts n pts_l )
-  **  (PointArray.undef_full hull (2 * n ) )))
-  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
-  (EX (pts_out: (@list Point))  (hull_out: (@list Point)) ,
-  “ (((@Zlength Point) (pts_out)) = n) ”
-  &&  “ (2 <= retval) ”
-  &&  “ (retval <= (2 * n )) ”
-  &&  “ (((@Zlength Point) (hull_out)) = retval) ”
-  &&  “ (points_in_bound pts_out ) ”
-  &&  “ (point_permutation pts_l pts_out ) ”
-  &&  “ (point_xy_sorted pts_out ) ”
-  &&  “ (is_convex_hull pts_l hull_out ) ”
-  &&  (PointArray.full pts n pts_out )
-  **  (PointArray.seg hull 0 retval hull_out )
-  **  (PointArray.undef_seg hull retval (2 * n ) )))
-  F.
-End andrew_build_from_sorted.
-Module quicksort_xy_points.
-Definition default : naive_C_Rules.Spec ([ * struct "Point"; i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (pts_l: (@list Point)),
-HoareFun ([ * struct "Point"; i32; i32; i32], void)%ctype
-  (fun '((_ as pts), ((_ as n), ((_ as left), (_ as right)))) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (0 <= left) ”
-  &&  “ ((-1) <= right) ”
-  &&  “ (right < n) ”
-  &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  “ (points_in_bound pts_l ) ”
-  &&  (PointArray.full pts n pts_l )))
-  (fun '((_ as pts), ((_ as n), ((_ as left), (_ as right)))) (_ : unit) =>
-  (EX (pts_out: (@list Point)) ,
-  “ (((@Zlength Point) (pts_out)) = n) ”
-  &&  “ (points_in_bound pts_out ) ”
-  &&  “ (point_permutation pts_l pts_out ) ”
-  &&  “ (point_same_outside_range pts_l pts_out left right ) ”
-  &&  “ (point_xy_sorted_range pts_out left right ) ”
-  &&  (PointArray.full pts n pts_out )))
-  F.
-End quicksort_xy_points.
-Module partition_xy_points.
-Definition default : naive_C_Rules.Spec ([ * struct "Point"; i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (pts_l: (@list Point)),
-HoareFun ([ * struct "Point"; i32; i32; i32], i32)%ctype
-  (fun '((_ as pts), ((_ as n), ((_ as low), (_ as high)))) =>
-  (“ (0 <= low) ”
-  &&  “ (low <= high) ”
-  &&  “ (high < n) ”
-  &&  “ (0 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  “ (points_in_bound pts_l ) ”
-  &&  (PointArray.full pts n pts_l )))
-  (fun '((_ as pts), ((_ as n), ((_ as low), (_ as high)))) retval =>
-  (EX (pts_out: (@list Point)) ,
-  “ (low <= retval) ”
-  &&  “ (retval <= high) ”
-  &&  “ (((@Zlength Point) (pts_out)) = n) ”
-  &&  “ (points_in_bound pts_out ) ”
-  &&  “ (point_permutation pts_l pts_out ) ”
-  &&  “ (point_same_outside_range pts_l pts_out low high ) ”
-  &&  “ (point_xy_partitioned_at pts_out low high retval ) ”
-  &&  (PointArray.full pts n pts_out )))
-  F.
-End partition_xy_points.
-Module swap_points.
-Definition default : naive_C_Rules.Spec ([ * struct "Point"; i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (pts_l: (@list Point)),
-HoareFun ([ * struct "Point"; i32; i32; i32], void)%ctype
-  (fun '((_ as pts), ((_ as n), ((_ as i), (_ as j)))) =>
-  (“ (0 <= i) ”
-  &&  “ (i < n) ”
-  &&  “ (0 <= j) ”
-  &&  “ (j < n) ”
-  &&  “ (i <> j) ”
-  &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  (PointArray.full pts n pts_l )))
-  (fun '((_ as pts), ((_ as n), ((_ as i), (_ as j)))) (_ : unit) =>
-  (“ (((@Zlength Point) (pts_l)) = n) ”
-  &&  (PointArray.full pts n (point_swap (pts_l) (i) (j)) )))
-  F.
-End swap_points.
-Module cross_prod.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32; i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32; i32; i32; i32], i32)%ctype
-  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), ((_ as b_y), ((_ as c_x), (_ as c_y)))))) =>
-  (“ ((-point_bound) <= a_x) ”
-  &&  “ (a_x <= point_bound) ”
-  &&  “ ((-point_bound) <= a_y) ”
-  &&  “ (a_y <= point_bound) ”
-  &&  “ ((-point_bound) <= b_x) ”
-  &&  “ (b_x <= point_bound) ”
-  &&  “ ((-point_bound) <= b_y) ”
-  &&  “ (b_y <= point_bound) ”
-  &&  “ ((-point_bound) <= c_x) ”
-  &&  “ (c_x <= point_bound) ”
-  &&  “ ((-point_bound) <= c_y) ”
-  &&  “ (c_y <= point_bound) ”
-  &&  emp))
-  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), ((_ as b_y), ((_ as c_x), (_ as c_y)))))) retval =>
-  (“ (retval = (point_cross_by_value (a_x) (a_y) (b_x) (b_y) (c_x) (c_y))) ”
-  &&  emp))
-  F.
-End cross_prod.
-Module cmp_xy.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32; i32], i32)%ctype
-  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), (_ as b_y)))) =>
-  (TT && emp ))
-  (fun '((_ as a_x), ((_ as a_y), ((_ as b_x), (_ as b_y)))) retval =>
-  (“ (retval = (point_cmp_leftdown ((point_mk (a_x) (a_y))) ((point_mk (b_x) (b_y))))) ”
-  &&  emp))
-  F.
-End cmp_xy.
-End Specs.
-
-Module FnPtrSpec.
-Module andrew_monotone_chain.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "andrew_monotone_chain" ) ) Specs.andrew_monotone_chain.default.
-End andrew_monotone_chain.
-Module andrew_build_from_sorted.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "andrew_build_from_sorted" ) ) Specs.andrew_build_from_sorted.low_level_spec.
-Definition high_level_spec : Assertion :=
-  func_ptr_spec ( &( "andrew_build_from_sorted" ) ) Specs.andrew_build_from_sorted.high_level_spec.
-End andrew_build_from_sorted.
-Module quicksort_xy_points.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quicksort_xy_points" ) ) Specs.quicksort_xy_points.default.
-End quicksort_xy_points.
-Module partition_xy_points.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "partition_xy_points" ) ) Specs.partition_xy_points.default.
-End partition_xy_points.
-Module swap_points.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "swap_points" ) ) Specs.swap_points.default.
-End swap_points.
-Module cross_prod.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "cross_prod" ) ) Specs.cross_prod.default.
-End cross_prod.
-Module cmp_xy.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "cmp_xy" ) ) Specs.cmp_xy.default.
-End cmp_xy.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function cmp_xy -----*)
 
@@ -848,9 +627,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited Point) 
   &&  “ (j < n) ”
   &&  “ (i <> j) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_l inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_l inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_l )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_l inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_l inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_2 :=
@@ -863,9 +642,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited Point) 
   &&  “ (j < n) ”
   &&  “ (i <> j) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_l inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_l inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_l )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_l inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_l inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_3 :=
@@ -878,9 +657,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited Point) 
   &&  “ (j < n) ”
   &&  “ (i <> j) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth j pts_l inhabitant))))
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth j pts_l inhabitant))))
   **  (PointArray.missing_i pts j 0 n pts_l )
-  **  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth j pts_l inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth j pts_l inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_4 :=
@@ -893,9 +672,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited Point) 
   &&  “ (j < n) ”
   &&  “ (i <> j) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |->_)
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |->_)
   **  (PointArray.missing_i pts i 0 n pts_l )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_l inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_l inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_5 :=
@@ -908,9 +687,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited Point) 
   &&  “ (j < n) ”
   &&  “ (i <> j) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant))))
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant))))
   **  (PointArray.missing_i pts j 0 n ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) )
-  **  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_6 :=
@@ -923,9 +702,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited Point) 
   &&  “ (j < n) ”
   &&  “ (i <> j) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.missing_i pts i 0 n ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_7 :=
@@ -938,9 +717,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited Point) 
   &&  “ (j < n) ”
   &&  “ (i <> j) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |->_)
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |->_)
   **  (PointArray.missing_i pts j 0 n ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)))) )
-  **  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)))) inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)))) inhabitant))))
 .
 
 Definition swap_points_partial_solve_wit_8 :=
@@ -953,9 +732,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (i: Z) (j: Z)  `(Inhabited Point) 
   &&  “ (j < n) ”
   &&  “ (i <> j) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.missing_i pts j 0 n ((@replace_Znth Point) (j) ((point_mk ((point_x ((Znth i pts_l inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)))) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)))))) )
-  **  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth j ((@replace_Znth Point) (j) ((point_mk ((point_x ((Znth i pts_l inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)))) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)))))) inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth j ((@replace_Znth Point) (j) ((point_mk ((point_x ((Znth i pts_l inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)))) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth i ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))) ((point_y ((Znth j ((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)) inhabitant)))))) (((@replace_Znth Point) (i) ((point_mk ((point_x ((Znth j pts_l inhabitant)))) ((point_y ((Znth i pts_l inhabitant)))))) (pts_l)))))) inhabitant))))
 .
 
 (*----- Function partition_xy_points -----*)
@@ -1458,9 +1237,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z)  `(Inhabited Po
   &&  “ (n <= 50000) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
   &&  “ (points_in_bound pts_l ) ”
-  &&  ((&(((pts + (high * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth high pts_l inhabitant))))
+  &&  ((&(((RE_const ((pts + (high * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth high pts_l inhabitant))))
   **  (PointArray.missing_i pts high 0 n pts_l )
-  **  ((&(((pts + (high * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth high pts_l inhabitant))))
+  **  ((&(((RE_const ((pts + (high * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth high pts_l inhabitant))))
 .
 
 Definition partition_xy_points_partial_solve_wit_2 :=
@@ -1474,9 +1253,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z)  `(Inhabited Po
   &&  “ (n <= 50000) ”
   &&  “ (((@Zlength Point) (pts_l)) = n) ”
   &&  “ (points_in_bound pts_l ) ”
-  &&  ((&(((pts + (high * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth high pts_l inhabitant))))
+  &&  ((&(((RE_const ((pts + (high * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth high pts_l inhabitant))))
   **  (PointArray.missing_i pts high 0 n pts_l )
-  **  ((&(((pts + (high * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth high pts_l inhabitant))))
+  **  ((&(((RE_const ((pts + (high * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth high pts_l inhabitant))))
 .
 
 Definition partition_xy_points_partial_solve_wit_3 :=
@@ -1498,9 +1277,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (pts_cur: (@lis
   &&  “ (points_in_bound pts_cur ) ”
   &&  “ (point_in_bound (point_mk (pivot_x) (pivot_y)) ) ”
   &&  “ (point_xy_partition_scan_inv pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j ) ”
-  &&  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth j pts_cur inhabitant))))
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth j pts_cur inhabitant))))
   **  (PointArray.missing_i pts j 0 n pts_cur )
-  **  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth j pts_cur inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth j pts_cur inhabitant))))
 .
 
 Definition partition_xy_points_partial_solve_wit_4 :=
@@ -1522,9 +1301,9 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (low: Z) (high: Z) (pts_cur: (@lis
   &&  “ (points_in_bound pts_cur ) ”
   &&  “ (point_in_bound (point_mk (pivot_x) (pivot_y)) ) ”
   &&  “ (point_xy_partition_scan_inv pts_l pts_cur low high (point_mk (pivot_x) (pivot_y)) i j ) ”
-  &&  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth j pts_cur inhabitant))))
+  &&  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth j pts_cur inhabitant))))
   **  (PointArray.missing_i pts j 0 n pts_cur )
-  **  ((&(((pts + (j * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth j pts_cur inhabitant))))
+  **  ((&(((RE_const ((pts + (j * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth j pts_cur inhabitant))))
 .
 
 Definition partition_xy_points_partial_solve_wit_5 :=
@@ -2184,9 +1963,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_15 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k < 2)) (PreH2 : (0 <= i)) (PreH3 : (i < n)) (PreH4 : (0 <= k)) (PreH5 : (k <= i)) (PreH6 : ((0 < i) -> (1 <= k))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH17 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -2201,9 +1980,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_16 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k < 2)) (PreH2 : (0 <= i)) (PreH3 : (i < n)) (PreH4 : (0 <= k)) (PreH5 : (k <= i)) (PreH6 : ((0 < i) -> (1 <= k))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH17 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> k)
@@ -2218,9 +1997,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_17 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k >= 2)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : ((0 < i) -> (1 <= k))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH19 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2235,9 +2014,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_18 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k >= 2)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : ((0 < i) -> (1 <= k))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH19 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2252,9 +2031,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_19 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k < 2)) (PreH2 : (0 <= i)) (PreH3 : (i < n)) (PreH4 : (0 <= k)) (PreH5 : (k <= i)) (PreH6 : ((0 < i) -> (1 <= k))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH17 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
@@ -2269,9 +2048,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_20 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k < 2)) (PreH2 : (0 <= i)) (PreH3 : (i < n)) (PreH4 : (0 <= k)) (PreH5 : (k <= i)) (PreH6 : ((0 < i) -> (1 <= k))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH17 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "k" ) )) # Int  |-> (k + 1 ))
@@ -2286,9 +2065,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_21 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k >= 2)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : ((0 < i) -> (1 <= k))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH19 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2303,9 +2082,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_22 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k >= 2)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : ((0 < i) -> (1 <= k))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH19 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2544,9 +2323,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_37 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k <= lower_n)) (PreH2 : (0 <= i)) (PreH3 : (i <= (n - 2 ))) (PreH4 : (2 <= lower_n)) (PreH5 : (lower_n <= k)) (PreH6 : (k < (2 * n ))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
@@ -2562,9 +2341,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_38 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k <= lower_n)) (PreH2 : (0 <= i)) (PreH3 : (i <= (n - 2 ))) (PreH4 : (2 <= lower_n)) (PreH5 : (lower_n <= k)) (PreH6 : (k < (2 * n ))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
@@ -2580,9 +2359,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_39 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k > lower_n)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2598,9 +2377,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_40 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k > lower_n)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2616,9 +2395,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_41 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k <= lower_n)) (PreH2 : (0 <= i)) (PreH3 : (i <= (n - 2 ))) (PreH4 : (2 <= lower_n)) (PreH5 : (lower_n <= k)) (PreH6 : (k < (2 * n ))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
@@ -2634,9 +2413,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_42 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k <= lower_n)) (PreH2 : (0 <= i)) (PreH3 : (i <= (n - 2 ))) (PreH4 : (2 <= lower_n)) (PreH5 : (lower_n <= k)) (PreH6 : (k < (2 * n ))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
   **  ((( &( "lower_n" ) )) # Int  |-> lower_n)
@@ -2652,9 +2431,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_43 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k > lower_n)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2670,9 +2449,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 Definition andrew_build_from_sorted_safety_wit_44 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k > lower_n)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
   **  ((( &( "i" ) )) # Int  |-> i)
   **  ((( &( "n" ) )) # Int  |-> n)
@@ -2878,9 +2657,9 @@ Definition andrew_build_from_sorted_entail_wit_4_1 :=
 (
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k < 2)) (PreH2 : (0 <= i)) (PreH3 : (i < n)) (PreH4 : (0 <= k)) (PreH5 : (k <= i)) (PreH6 : ((0 < i) -> (1 <= k))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH17 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
 |--
   EX (pts_sorted_2: (@list Point))  (lower_2: (@list Point)) ,
@@ -2905,9 +2684,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 ) \/
 (
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z)  `(Inhabited Point) (PreH1 : ((point_y ((Znth i pts_sorted inhabitant))) <= INT_MAX)) (PreH2 : ((point_x ((Znth i pts_sorted inhabitant))) <= INT_MAX)) (PreH3 : ((point_y ((Znth i pts_sorted inhabitant))) >= INT_MIN)) (PreH4 : ((point_x ((Znth i pts_sorted inhabitant))) >= INT_MIN)) (PreH5 : (k < 2)) (PreH6 : (0 <= i)) (PreH7 : (i < n)) (PreH8 : (0 <= k)) (PreH9 : (k <= i)) (PreH10 : ((0 < i) -> (1 <= k))) (PreH11 : (2 <= n)) (PreH12 : (n <= 50000)) (PreH13 : (((@Zlength Point) (pts_l)) = n)) (PreH14 : (((@Zlength Point) (pts_sorted)) = n)) (PreH15 : (points_in_bound pts_sorted )) (PreH16 : (point_permutation pts_l pts_sorted )) (PreH17 : (point_xy_sorted pts_sorted )) (PreH18 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH19 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH20 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH21 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
-  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
 |--
   EX (lower_2: (@list Point)) ,
@@ -2934,9 +2713,9 @@ Definition andrew_build_from_sorted_entail_wit_4_2 :=
 (
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k >= 2)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : ((0 < i) -> (1 <= k))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH19 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
 |--
   EX (pts_sorted_2: (@list Point))  (lower_2: (@list Point)) ,
@@ -2961,9 +2740,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 ) \/
 (
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : ((point_y ((Znth i pts_sorted inhabitant))) <= INT_MAX)) (PreH2 : ((point_x ((Znth i pts_sorted inhabitant))) <= INT_MAX)) (PreH3 : ((point_y ((Znth i pts_sorted inhabitant))) >= INT_MIN)) (PreH4 : ((point_x ((Znth i pts_sorted inhabitant))) >= INT_MIN)) (PreH5 : (retval > 0)) (PreH6 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH7 : (k >= 2)) (PreH8 : (0 <= i)) (PreH9 : (i < n)) (PreH10 : (0 <= k)) (PreH11 : (k <= i)) (PreH12 : ((0 < i) -> (1 <= k))) (PreH13 : (2 <= n)) (PreH14 : (n <= 50000)) (PreH15 : (((@Zlength Point) (pts_l)) = n)) (PreH16 : (((@Zlength Point) (pts_sorted)) = n)) (PreH17 : (points_in_bound pts_sorted )) (PreH18 : (point_permutation pts_l pts_sorted )) (PreH19 : (point_xy_sorted pts_sorted )) (PreH20 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH21 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH22 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH23 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
-  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
 |--
   EX (lower_2: (@list Point)) ,
@@ -3139,9 +2918,9 @@ Definition andrew_build_from_sorted_entail_wit_8_1 :=
 (
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k <= lower_n)) (PreH2 : (0 <= i)) (PreH3 : (i <= (n - 2 ))) (PreH4 : (2 <= lower_n)) (PreH5 : (lower_n <= k)) (PreH6 : (k < (2 * n ))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
 |--
   EX (pts_sorted_2: (@list Point))  (hull_cur_2: (@list Point)) ,
@@ -3165,9 +2944,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 ) \/
 (
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited Point) (PreH1 : ((point_y ((Znth i pts_sorted inhabitant))) <= INT_MAX)) (PreH2 : ((point_x ((Znth i pts_sorted inhabitant))) <= INT_MAX)) (PreH3 : ((point_y ((Znth i pts_sorted inhabitant))) >= INT_MIN)) (PreH4 : ((point_x ((Znth i pts_sorted inhabitant))) >= INT_MIN)) (PreH5 : (k <= lower_n)) (PreH6 : (0 <= i)) (PreH7 : (i <= (n - 2 ))) (PreH8 : (2 <= lower_n)) (PreH9 : (lower_n <= k)) (PreH10 : (k < (2 * n ))) (PreH11 : (2 <= n)) (PreH12 : (n <= 50000)) (PreH13 : (((@Zlength Point) (pts_l)) = n)) (PreH14 : (((@Zlength Point) (pts_sorted)) = n)) (PreH15 : (points_in_bound pts_sorted )) (PreH16 : (point_permutation pts_l pts_sorted )) (PreH17 : (point_xy_sorted pts_sorted )) (PreH18 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH19 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH20 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
-  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
 |--
   EX (hull_cur_2: (@list Point)) ,
@@ -3193,9 +2972,9 @@ Definition andrew_build_from_sorted_entail_wit_8_2 :=
 (
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k > lower_n)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
   (PointArray.full pts n pts_sorted )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
 |--
   EX (pts_sorted_2: (@list Point))  (hull_cur_2: (@list Point)) ,
@@ -3219,9 +2998,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
 ) \/
 (
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : ((point_y ((Znth i pts_sorted inhabitant))) <= INT_MAX)) (PreH2 : ((point_x ((Znth i pts_sorted inhabitant))) <= INT_MAX)) (PreH3 : ((point_y ((Znth i pts_sorted inhabitant))) >= INT_MIN)) (PreH4 : ((point_x ((Znth i pts_sorted inhabitant))) >= INT_MIN)) (PreH5 : (retval > 0)) (PreH6 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH7 : (k > lower_n)) (PreH8 : (0 <= i)) (PreH9 : (i <= (n - 2 ))) (PreH10 : (2 <= lower_n)) (PreH11 : (lower_n <= k)) (PreH12 : (k < (2 * n ))) (PreH13 : (2 <= n)) (PreH14 : (n <= 50000)) (PreH15 : (((@Zlength Point) (pts_l)) = n)) (PreH16 : (((@Zlength Point) (pts_sorted)) = n)) (PreH17 : (points_in_bound pts_sorted )) (PreH18 : (point_permutation pts_l pts_sorted )) (PreH19 : (point_xy_sorted pts_sorted )) (PreH20 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH21 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH22 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
-  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
 |--
   EX (hull_cur_2: (@list Point)) ,
@@ -3326,9 +3105,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant))))
   **  (PointArray.missing_i hull (k - 2 ) 0 k lower )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant))))
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -3356,9 +3135,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant))))
   **  (PointArray.missing_i hull (k - 2 ) 0 k lower )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant))))
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -3386,9 +3165,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((hull + ((k - 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant))))
   **  (PointArray.missing_i hull (k - 1 ) 0 k lower )
-  **  ((&(((hull + ((k - 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant))))
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -3416,9 +3195,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((hull + ((k - 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant))))
   **  (PointArray.missing_i hull (k - 1 ) 0 k lower )
-  **  ((&(((hull + ((k - 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant))))
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -3446,9 +3225,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -3476,9 +3255,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -3766,9 +3545,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -3796,9 +3575,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |->_)
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.seg hull 0 k lower )
 .
@@ -3828,9 +3607,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k lower )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -3860,18 +3639,18 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |->_)
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.seg hull 0 k lower )
 .
 
 Definition andrew_build_from_sorted_partial_solve_wit_12 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k < 2)) (PreH2 : (0 <= i)) (PreH3 : (i < n)) (PreH4 : (0 <= k)) (PreH5 : (k <= i)) (PreH6 : ((0 < i) -> (1 <= k))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH17 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
-  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.seg hull 0 k lower )
 |--
@@ -3892,20 +3671,20 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.seg hull 0 k lower )
 .
 
 Definition andrew_build_from_sorted_partial_solve_wit_13 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (lower: (@list Point)) (i: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) lower inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) lower inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k >= 2)) (PreH4 : (0 <= i)) (PreH5 : (i < n)) (PreH6 : (0 <= k)) (PreH7 : (k <= i)) (PreH8 : ((0 < i) -> (1 <= k))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_lower_scan_inv pts_sorted lower i k )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X )) (PreH19 : ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X ))),
-  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.seg hull 0 k lower )
 |--
@@ -3928,12 +3707,12 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (andrew_lower_scan_inv pts_sorted lower i k ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (lower)))) (andrew_lower_cont (pts_sorted) (i)) X ) ”
   &&  “ ((((@Zlength Point) (pts_sorted)) <= i) -> ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((k - 1 )) (((@Zlength Point) (lower))) (lower)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (k) (lower))) ((((@Zlength Point) (pts_sorted)) - 1 ))) X )) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.seg hull 0 k lower )
 .
 
@@ -3959,9 +3738,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant))))
   **  (PointArray.missing_i hull (k - 2 ) 0 k hull_cur )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant))))
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -3988,9 +3767,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((hull + ((k - 2 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant))))
   **  (PointArray.missing_i hull (k - 2 ) 0 k hull_cur )
-  **  ((&(((hull + ((k - 2 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 2 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant))))
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -4017,9 +3796,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((hull + ((k - 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant))))
   **  (PointArray.missing_i hull (k - 1 ) 0 k hull_cur )
-  **  ((&(((hull + ((k - 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant))))
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -4046,9 +3825,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((hull + ((k - 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant))))
+  &&  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant))))
   **  (PointArray.missing_i hull (k - 1 ) 0 k hull_cur )
-  **  ((&(((hull + ((k - 1 ) * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant))))
+  **  ((&(((RE_const ((hull + ((k - 1 ) * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant))))
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -4075,9 +3854,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -4104,9 +3883,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -4406,9 +4185,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -4435,9 +4214,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |->_)
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.seg hull 0 k hull_cur )
 .
@@ -4466,9 +4245,9 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.seg hull 0 k hull_cur )
   **  (PointArray.undef_seg hull k (2 * n ) )
 .
@@ -4497,18 +4276,18 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |->_)
+  &&  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |->_)
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.seg hull 0 k hull_cur )
 .
 
 Definition andrew_build_from_sorted_partial_solve_wit_25 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z)  `(Inhabited Point) (PreH1 : (k <= lower_n)) (PreH2 : (0 <= i)) (PreH3 : (i <= (n - 2 ))) (PreH4 : (2 <= lower_n)) (PreH5 : (lower_n <= k)) (PreH6 : (k < (2 * n ))) (PreH7 : (2 <= n)) (PreH8 : (n <= 50000)) (PreH9 : (((@Zlength Point) (pts_l)) = n)) (PreH10 : (((@Zlength Point) (pts_sorted)) = n)) (PreH11 : (points_in_bound pts_sorted )) (PreH12 : (point_permutation pts_l pts_sorted )) (PreH13 : (point_xy_sorted pts_sorted )) (PreH14 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH15 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH16 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
-  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.seg hull 0 k hull_cur )
 |--
@@ -4528,20 +4307,20 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.seg hull 0 k hull_cur )
 .
 
 Definition andrew_build_from_sorted_partial_solve_wit_26 :=
 forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Point)) (hull_cur: (@list Point)) (i: Z) (lower_n: Z) (k: Z) (retval: Z)  `(Inhabited Point) (PreH1 : (retval > 0)) (PreH2 : (retval = (point_cross_by_value ((point_x ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 2 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_y ((Znth ((k - 1 ) - 0 ) hull_cur inhabitant)))) ((point_x ((Znth i pts_sorted inhabitant)))) ((point_y ((Znth i pts_sorted inhabitant))))))) (PreH3 : (k > lower_n)) (PreH4 : (0 <= i)) (PreH5 : (i <= (n - 2 ))) (PreH6 : (2 <= lower_n)) (PreH7 : (lower_n <= k)) (PreH8 : (k < (2 * n ))) (PreH9 : (2 <= n)) (PreH10 : (n <= 50000)) (PreH11 : (((@Zlength Point) (pts_l)) = n)) (PreH12 : (((@Zlength Point) (pts_sorted)) = n)) (PreH13 : (points_in_bound pts_sorted )) (PreH14 : (point_permutation pts_l pts_sorted )) (PreH15 : (point_xy_sorted pts_sorted )) (PreH16 : (point_in_bound (Znth i pts_sorted inhabitant) )) (PreH17 : (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n )) (PreH18 : ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X )),
-  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.full pts n pts_sorted )
   **  (PointArray.seg hull 0 k hull_cur )
 |--
@@ -4563,12 +4342,12 @@ forall (pts_l: (@list Point)) (X: (unit -> ((@list Point) -> Prop))) (pts: Z) (n
   &&  “ (point_in_bound (Znth i pts_sorted inhabitant) ) ”
   &&  “ (andrew_upper_scan_inv pts_sorted hull_cur (i + 1 ) k lower_n ) ”
   &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (((@sublist Point) ((lower_n - 1 )) (((@Zlength Point) (hull_cur))) (hull_cur)))))) (andrew_upper_cont (pts_sorted) (((@sublist Point) (0) (lower_n) (hull_cur))) ((i + 1 ))) X ) ”
-  &&  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
+  &&  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |-> (point_y ((Znth i pts_sorted inhabitant))))
   **  (PointArray.missing_i pts i 0 n pts_sorted )
-  **  ((&(((pts + (i * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((pts + (i * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "x")) # Int  |-> (point_x ((Znth i pts_sorted inhabitant))))
   **  (PointArray.undef_seg hull (k + 1 ) (2 * n ) )
-  **  ((&(((hull + (k * sizeof( "Point" ))))  # "Point" ->ₛ "y")) # Int  |->_)
+  **  ((&(((RE_const ((hull + (k * sizeof( struct "Point" )))) (FET_struct "Point"))) ->ₛ "y")) # Int  |->_)
   **  (PointArray.seg hull 0 k hull_cur )
 .
 
@@ -4729,67 +4508,6 @@ forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) (pts_sorted: (@list Poin
   &&  (PointArray.full pts n pts_sorted )
   **  (PointArray.undef_full hull (2 * n ) )
 .
-
-(* Shallow FunAssertion specs for andrew_build_from_sorted. *)
-Definition andrew_build_from_sorted_sig : FuncSig := ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype.
-
-Definition andrew_build_from_sorted_low_level_spec : naive_C_Rules.Spec andrew_build_from_sorted_sig :=
-  fun F =>
-ALL (pts_l: (@list Point)),
-ALL (X: (unit -> ((@list Point) -> Prop))),
-HoareFun ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype
-  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  “ (points_in_bound pts_l ) ”
-  &&  “ (points_not_all_same pts_l ) ”
-  &&  “ (point_xy_sorted pts_l ) ”
-  &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (empty_point_stack)) (andrew_monotone_chain_m (pts_l)) X ) ”
-  &&  (PointArray.full pts n pts_l )
-  **  (PointArray.undef_full hull (2 * n ) )))
-  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
-  (EX (pts_out: (@list Point))  (hull_out: (@list Point)) ,
-  “ (((@Zlength Point) (pts_out)) = n) ”
-  &&  “ (2 <= retval) ”
-  &&  “ (retval <= (2 * n )) ”
-  &&  “ (((@Zlength Point) (hull_out)) = retval) ”
-  &&  “ (points_in_bound pts_out ) ”
-  &&  “ (point_permutation pts_l pts_out ) ”
-  &&  “ (point_xy_sorted pts_out ) ”
-  &&  “ ((@safeExec (@list Point) unit) ((@equiv (@list Point) _) (((@rev Point) (hull_out)))) ((@Monad.ret ( StateRelMonad.M  (@list Point)) _ unit) (tt)) X ) ”
-  &&  (PointArray.full pts n pts_out )
-  **  (PointArray.seg hull 0 retval hull_out )
-  **  (PointArray.undef_seg hull retval (2 * n ) )))
-  F.
-
-Definition andrew_build_from_sorted_high_level_spec : naive_C_Rules.Spec andrew_build_from_sorted_sig :=
-  fun F =>
-ALL (pts_l: (@list Point)),
-HoareFun ([ * struct "Point"; i32;  * struct "Point"], i32)%ctype
-  (fun '((_ as pts), ((_ as n), (_ as hull))) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 50000) ”
-  &&  “ (((@Zlength Point) (pts_l)) = n) ”
-  &&  “ (points_in_bound pts_l ) ”
-  &&  “ (points_not_all_same pts_l ) ”
-  &&  “ (point_xy_sorted pts_l ) ”
-  &&  (PointArray.full pts n pts_l )
-  **  (PointArray.undef_full hull (2 * n ) )))
-  (fun '((_ as pts), ((_ as n), (_ as hull))) retval =>
-  (EX (pts_out: (@list Point))  (hull_out: (@list Point)) ,
-  “ (((@Zlength Point) (pts_out)) = n) ”
-  &&  “ (2 <= retval) ”
-  &&  “ (retval <= (2 * n )) ”
-  &&  “ (((@Zlength Point) (hull_out)) = retval) ”
-  &&  “ (points_in_bound pts_out ) ”
-  &&  “ (point_permutation pts_l pts_out ) ”
-  &&  “ (point_xy_sorted pts_out ) ”
-  &&  “ (is_convex_hull pts_l hull_out ) ”
-  &&  (PointArray.full pts n pts_out )
-  **  (PointArray.seg hull 0 retval hull_out )
-  **  (PointArray.undef_seg hull retval (2 * n ) )))
-  F.
 
 Definition andrew_build_from_sorted_low_level_spec_entail_high_level_spec :=
 forall (pts_l: (@list Point)) (pts: Z) (n: Z) (hull: Z) ,

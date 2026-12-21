@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_human.sll_split_while_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -16,6 +18,7 @@ open MonadLib MonadLib.StateRelMonad MonadLib.Examples.mergesort
 
 theorem proof_of_split_while_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_human.sll_split_while_goal.split_while_return_wit_1_split_goal_1 := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_split_while_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l PreH1)
   pureIntros
   subst l
@@ -26,6 +29,7 @@ theorem proof_of_split_while_return_wit_1_split_goal_1 : SimpleC.EE.QCP_demos_hu
 
 theorem proof_of_split_while_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_human.sll_split_while_goal.split_while_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := sll_split_while_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l PreH1)
   entailer!
 
@@ -46,6 +50,7 @@ theorem proof_of_split_while_return_wit_1 : SimpleC.EE.QCP_demos_human.sll_split
 theorem proof_of_split_while_entail_wit_2_2 : SimpleC.EE.QCP_demos_human.sll_split_while_goal.split_while_entail_wit_2_2 := by
   right
   pre_process
+  letI : CEnv := sll_split_while_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x_next l1_new PreH1)
   pureIntros
   subst l1_new
@@ -61,6 +66,7 @@ theorem proof_of_split_while_entail_wit_2_2 : SimpleC.EE.QCP_demos_human.sll_spl
 
 theorem proof_of_split_while_which_implies_wit_2 : SimpleC.EE.QCP_demos_human.sll_split_while_goal.split_while_which_implies_wit_2 := by
   pre_process
+  letI : CEnv := sll_split_while_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   entailer!
   · sep_apply (sllseg_len1 p_v x_data p_v_next PreH3)
     sep_apply sllseg_sll
@@ -72,6 +78,7 @@ theorem proof_of_split_while_which_implies_wit_2 : SimpleC.EE.QCP_demos_human.sl
 
 theorem proof_of_split_while_which_implies_wit_4 : SimpleC.EE.QCP_demos_human.sll_split_while_goal.split_while_which_implies_wit_4 := by
   pre_process
+  letI : CEnv := sll_split_while_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   entailer!
   · sep_apply (sllseg_len1 q_v x_data2 q_v_next PreH3)
     sep_apply sllseg_sll

@@ -3,8 +3,8 @@
 /*@ Import Coq Require Import list_tail_rel_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_tail_rel_lib */
-/*@ Extern Coq (early_result :: * => * => *) */
-/*@ Extern Coq 
+/*@ Extern (early_result :: * => * => *) */
+/*@ Extern
                (maketuple: {A} {B} -> A -> B -> (A * B))
                (list_tail_M: list Z -> program unit (list Z * Z))
                (list_tail_M_loop: list Z -> list Z -> program unit (list Z * Z))

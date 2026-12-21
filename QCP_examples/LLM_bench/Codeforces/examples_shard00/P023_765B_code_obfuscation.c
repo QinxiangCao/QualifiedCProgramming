@@ -8,12 +8,12 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P023_765B_code_obfuscation.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (CharArray::full : Z -> Z -> list Z -> Assertion)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P023_765B_code_obfuscation_lib */
-/*@ Extern Coq
+/*@ Extern
       (ObfuscationPrefixState : list Z -> Z -> Z -> Prop)
 */
 /* QCP_INSERT_END:P023_765B_code_obfuscation.support */

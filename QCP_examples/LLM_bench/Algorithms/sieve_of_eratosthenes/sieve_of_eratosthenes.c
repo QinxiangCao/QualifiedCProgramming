@@ -1,6 +1,6 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.sieve_of_eratosthenes.sieve_of_eratosthenes_lib */
 /*@ Import Isabelle imports sieve_of_eratosthenes_lib */
-/*@ Extern Coq
+/*@ Extern
       (StrictPrime : Z -> Prop)
       (PrimeIndicatorList : Z -> list Z -> Prop)
       (SieveInitPrefix : Z -> Z -> list Z -> Prop)

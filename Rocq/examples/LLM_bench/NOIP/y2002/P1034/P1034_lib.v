@@ -23,7 +23,7 @@ Definition RectangleCover (xs ys : list Z) (k : Z)
   (forall i, 0 <= i < Zlength xs -> exists r,
     In r rects /\ fst (fst r) <= Znth i xs 0 <= snd (fst r) /\
     fst (snd r) <= Znth i ys 0 <= snd (snd r)).
-Definition Spec (xs ys : list Z) (k out : Z) : Prop :=
+Definition MinimumRectangleCoverArea (xs ys : list Z) (k out : Z) : Prop :=
   min_value_of_subset Z.le (RectangleCover xs ys k)
     (fun rects => AUXLib.ListLib.sum (map RectangleArea rects)) out.
 
@@ -560,7 +560,7 @@ Qed.
 Lemma root_capped_minimum__geometry : forall xs ys tags k out,
   1<=k<=4 -> Forall (Z.le 0) xs -> Forall (Z.ge 500) xs ->
   Forall (Z.le 0) ys -> Forall (Z.ge 500) ys ->
-  AssignmentMinimum xs ys tags 0 k k 250001 out -> Spec xs ys k out.
+  AssignmentMinimum xs ys tags 0 k k 250001 out -> MinimumRectangleCoverArea xs ys k out.
 Proof.
   intros xs ys tags k out Hk Hxl Hxu Hyl Hyu HM.
   assert (HC:RectangleCover xs ys k [((0,500),(0,500))]).
@@ -580,7 +580,7 @@ Proof.
   destruct Hatt as [Hcap|(labels&HL'&HT'&HP'&HN'&HE'&HB')]; [lia|].
   destruct (assignment_to_cover__geometry xs ys labels k out ltac:(lia) HL' HT'
     Hxl Hxu Hyl Hyu HE' Hout) as [rects [HR HA]].
-  unfold Spec,min_value_of_subset,min_object_of_subset.
+  unfold MinimumRectangleCoverArea,min_value_of_subset,min_object_of_subset.
   exists rects. split; [split; [exact HR|]|exact HA].
   intros other Hother. destruct (Z_le_dec out (sum (map RectangleArea other))); [rewrite HA; assumption|].
   destruct (cover_to_assignment__geometry xs ys k other ltac:(lia) Hxl Hxu Hyl Hyu Hother)

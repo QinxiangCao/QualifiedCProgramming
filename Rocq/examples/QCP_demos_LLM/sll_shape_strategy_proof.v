@@ -1,3 +1,6 @@
+From AUXLib Require Import int_auto.
+From SimpleC.EE.QCP_demos_LLM Require Import sll_shape_c_program.
+#[local] Existing Instance sll_shape_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import StrategyPrelude.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_shape_strategy_goal.
 From SimpleC.EE.QCP_demos_LLM Require Import sll_shape_lib.
@@ -7,296 +10,159 @@ Local Open Scope string.
 
 Lemma sll_shape_strategy3_correctness : sll_shape_strategy3.
 Proof.
-  pre_process_default.
-  sep_apply_l_atomic (listrep_zero 0 eq_refl).
-  cancel.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply listrep_zero; auto.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy4_correctness : sll_shape_strategy4.
 Proof.
-  pre_process_default.
-  unfold listrep.
-  Exists (@nil Z).
-  normalize.
-  simpl.
-  split_pure_spatial.
-  - cancel.
-  - dump_pre_spatial.
-    reflexivity.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold listrep. Exists nil.
+  simpl sll. Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy5_correctness : sll_shape_strategy5.
 Proof.
-  pre_process_default.
-  rewrite <- logic_equiv_coq_prop_or.
-  Intros_p H.
-  split_pure_spatial.
-  - apply_sepcon_adjoint.
-    cancel.
-    destruct H as [H | H].
-    + subst p.
-      unfold listrep.
-      Exists (@nil Z).
-      normalize.
-      simpl.
-      split_pure_spatial.
-      * cancel.
-      * dump_pre_spatial.
-        reflexivity.
-    + subst p.
-      unfold listrep.
-      Exists (@nil Z).
-      normalize.
-      simpl.
-      split_pure_spatial.
-      * cancel.
-      * dump_pre_spatial.
-        reflexivity.
-  - dump_pre_spatial.
-    exact H.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite <- (logic_equiv_coq_prop_or (p = 0) (0 = p)).
+  Intros.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  apply_sepcon_adjoint.
+  destruct H ; subst ; unfold listrep ; Exists nil ; simpl sll ;Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy6_correctness : sll_shape_strategy6.
 Proof.
-  pre_process_default.
-  rewrite <- logic_equiv_coq_prop_or.
-  Intros_p H0.
-  split_pure_spatial.
-  - destruct H0 as [H0 | H0];
-    subst p;
-    sep_apply_l_atomic (listrep_zero 0 eq_refl);
-    cancel.
-  - dump_pre_spatial.
-    exact H0.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite <- (logic_equiv_coq_prop_or (p = 0) (0 = p)).
+  Intros.
+  sep_apply listrep_zero.
+  - Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  - destruct H ; auto.
 Qed.
 
 Lemma sll_shape_strategy14_correctness : sll_shape_strategy14.
 Proof.
-  pre_process_default.
-  unfold lseg.
-  Exists (@nil Z).
-  normalize.
-  cancel (listrep p).
-  simpl.
-  split_pure_spatial.
-  - cancel.
-  - dump_pre_spatial.
-    reflexivity.
+  LLM_pre_process ltac:(lia || int_auto).
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  unfold lseg. Exists nil. simpl sllseg. Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy15_correctness : sll_shape_strategy15.
 Proof.
-  pre_process_default.
-  unfold lseg.
-  Exists (@nil Z).
-  normalize.
-  cancel ((poly_store FET_int &(p # "list" ->ₛ "data") q) || (poly_store FET_ptr &(p # "list" ->ₛ "next") q)).
-  simpl.
+  LLM_pre_process ltac:(lia || int_auto).
+  unfold lseg. Exists nil. simpl sllseg.
   split_pure_spatial.
   - cancel.
-  - dump_pre_spatial.
-    reflexivity.
+  - dump_pre_spatial. reflexivity.
 Qed.
 
 Lemma sll_shape_strategy7_correctness : sll_shape_strategy7.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
 Lemma sll_shape_strategy10_correctness : sll_shape_strategy10.
 Proof.
-  pre_process_default.
-  sep_apply_l_atomic (lseg_listrep p q).
-  cancel.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply lseg_listrep. Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy16_correctness : sll_shape_strategy16.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   cbn [poly_store poly_undef_store].
-  rewrite <- logic_equiv_coq_prop_or.
-  Intros_p Hnz.
-  split_pure_spatial.
-  - cancel (&(q # "list" ->ₛ "next") # Ptr |-> z).
-    Intros_r h.
-    apply_sepcon_adjoint.
-    sep_apply_l_atomic (lseg_len1 q h z).
-    + dump_pre_spatial.
-      destruct Hnz as [Hnz | Hnz].
-      * exact Hnz.
-      * intro Hq0.
-        apply Hnz.
-        symmetry.
-        exact Hq0.
-    + sep_apply_l_atomic (lseg_lseg p q z).
-      cancel.
-  - dump_pre_spatial.
-    exact Hnz.
+  rewrite <- (logic_equiv_coq_prop_or (q <> 0) (0 <> q)).
+  Intros. Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (lseg_len1 q h z).
+  - sep_apply (lseg_lseg p q z). Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  - destruct H ; auto.
 Qed.
 
 Lemma sll_shape_strategy8_correctness : sll_shape_strategy8.
 Proof.
-  pre_process_default.
-  cbn [poly_store].
-  rewrite <- logic_equiv_coq_prop_or.
-  Intros_p Hnz.
-  assert (Hp : p <> 0).
-  {
-    destruct Hnz as [Hnz | Hnz].
-    - exact Hnz.
-    - intro Hp0.
-      apply Hnz.
-      symmetry.
-      exact Hp0.
-  }
-  sep_apply_l_atomic (listrep_nonzero p Hp).
-  Intros y.
-  Intros x.
-  Exists x.
-  Exists y.
-  normalize.
-  rewrite <- logic_equiv_coq_prop_or.
-  split_pure_spatial.
-  - cancel (listrep y).
-    cancel (&(p # "list" ->ₛ "next") # Ptr |-> y).
-    cancel (&(p # "list" ->ₛ "data") # Int |-> x).
-    Intros_r q.
-    rewrite <- derivable1_wand_sepcon_adjoint.
-    rewrite sepcon_emp_logic_equiv'.
-    reflexivity.
-  - entailer!.
-
+  LLM_pre_process ltac:(lia || int_auto).
+  cbn [poly_store poly_undef_store].
+  rewrite <- (logic_equiv_coq_prop_or (p <> 0) (0 <> p)).
+  Intros.
+  assert (p <> 0) by (destruct H; auto).
+  sep_apply (listrep_nonzero p) ; auto.
+  Intros y a.
+  Exists a y.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  rewrite <- (logic_equiv_coq_prop_or (p <> 0) (0 <> p)).
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  Intros_r q.
+  rewrite <- derivable1_wand_sepcon_adjoint.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy9_correctness : sll_shape_strategy9.
 Proof.
-  pre_process_default.
-  rewrite <- logic_equiv_coq_prop_or.
-  Intros_p Hnz.
-  split_pure_spatial.
-  - Intros_r x.
-    Intros_r y.
-    apply_sepcon_adjoint.
-    cancel.
-    unfold listrep.
-    Intros l.
-    Exists (x :: l).
-    simpl.
-    Exists y.
-    split_pure_spatial.
-    + cancel (&(p # "list" ->ₛ "data") # Int |-> x).
-      cancel (&(p # "list" ->ₛ "next") # Ptr |-> y).
-      cancel (sll y l).
-    + dump_pre_spatial.
-      destruct Hnz as [Hnz | Hnz].
-      * exact Hnz.
-      * intro Hp0.
-        apply Hnz.
-        symmetry.
-        exact Hp0.
-  - dump_pre_spatial.
-    exact Hnz.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite <- (logic_equiv_coq_prop_or (p <> 0) (0 <> p)).
+  Intros.
+  assert (p <> 0) by (destruct H; auto).
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (lseg_len1 p) ; auto.
+  sep_apply lseg_listrep. Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy11_correctness : sll_shape_strategy11.
 Proof.
-  pre_process_default.
-  rewrite <- logic_equiv_coq_prop_or.
-  Intros_p Hnz.
-  split_pure_spatial.
-  - cancel ((poly_store FET_int &(p # "list" ->ₛ "data") q) || (poly_store FET_ptr &(p # "list" ->ₛ "next") q)).
-    Intros_r x.
-    Intros_r y.
-    apply_sepcon_adjoint.
-    cancel.
-    unfold listrep.
-    Intros l.
-    Exists (x :: l).
-    simpl.
-    Exists y.
-    split_pure_spatial.
-    + cancel (&(p # "list" ->ₛ "data") # Int |-> x).
-      cancel (&(p # "list" ->ₛ "next") # Ptr |-> y).
-      cancel (sll y l).
-    + dump_pre_spatial.
-      destruct Hnz as [Hnz | Hnz].
-      * exact Hnz.
-      * intro Hp0.
-        apply Hnz.
-        symmetry.
-        exact Hp0.
-  - dump_pre_spatial.
-    exact Hnz.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite <- (logic_equiv_coq_prop_or (p <> 0) (0 <> p)).
+  Intros.
+  assert (p <> 0) by (destruct H; auto).
+  Split ; [Left | Right] ; Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  all: LLM_pre_process ltac:(lia || int_auto).
+  all: sep_apply_l_atomic (lseg_len1 p x y H0).
+  all: sep_apply_l_atomic (lseg_listrep p y).
+  all: cancel.
 Qed.
 
 Lemma sll_shape_strategy17_correctness : sll_shape_strategy17.
 Proof.
-  pre_process_default.
-  rewrite <- logic_equiv_coq_prop_or.
-  Intros_p Hnz.
-  split_pure_spatial.
-  - cancel (&(p # "list" ->ₛ "next") # Ptr |-> q).
-    Intros_r x.
-    Intros_r y.
-    Intros_r z.
-    apply_sepcon_adjoint.
-    cancel.
-    sep_apply_l_atomic (lseg_len1 p x y).
-    + dump_pre_spatial.
-      destruct Hnz as [Hnz | Hnz].
-      * exact Hnz.
-      * intro Hp0.
-        apply Hnz.
-        symmetry.
-        exact Hp0.
-    + sep_apply_l_atomic (lseg_lseg p y z).
-      cancel.
-  - dump_pre_spatial.
-    exact Hnz.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite <- (logic_equiv_coq_prop_or (p <> 0) (0 <> p)).
+  Intros.
+  assert (p <> 0) by (destruct H; auto).
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply (lseg_len1 p); auto.
+  sep_apply lseg_lseg. Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy18_correctness : sll_shape_strategy18.
 Proof.
-  pre_process_default.
-  sep_apply_l_atomic (lseg_lseg p q z).
-  cancel.
+  LLM_pre_process ltac:(lia || int_auto).
+  sep_apply lseg_lseg.
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy19_correctness : sll_shape_strategy19.
 Proof.
-  pre_process_default.
-  rewrite <- logic_equiv_coq_prop_or.
-  Intros_p Hnz.
-  unfold lseg.
-  Exists (@nil Z).
-  normalize.
-  split_pure_spatial.
-  - simpl.
-    split_pure_spatial.
-    + cancel.
-    + dump_pre_spatial.
-      reflexivity.
-  - dump_pre_spatial.
-    exact Hnz.
+  LLM_pre_process ltac:(lia || int_auto).
+  rewrite <- (logic_equiv_coq_prop_or (p <> 0) (0 <> p)).
+  Intros.
+  assert (p <> 0) by (destruct H; auto).
+  Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
+  unfold lseg. Exists nil. simpl sllseg. Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy20_correctness : sll_shape_strategy20.
 Proof.
-  pre_process_default.
-  subst p q.
-  unfold lseg.
-  Exists (@nil Z).
-  normalize.
-  simpl.
-  split_pure_spatial.
-  - cancel.
-  - dump_pre_spatial.
-    reflexivity.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst.
+  unfold lseg. Exists nil. simpl. Intros; try cancel; try (split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto]).
 Qed.
 
 Lemma sll_shape_strategy21_correctness : sll_shape_strategy21.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   subst q.
   unfold listrep, lseg.
   Intros l.
@@ -309,15 +175,15 @@ Proof.
     + dump_pre_spatial. unfold NULL. reflexivity.
   - simpl. Intros y. Exists y. sep_apply IHl.
     split_pure_spatial.
-    + cancel (&(p # "list" ->ₛ "data") # Int |-> a).
-      cancel (&(p # "list" ->ₛ "next") # Ptr |-> y).
+    + cancel (&(p # struct "list" ->ₛ "data") # Int |-> a).
+      cancel (&(p # struct "list" ->ₛ "next") # Ptr |-> y).
       cancel (sllseg y 0 l).
     + dump_pre_spatial. exact H.
 Qed.
 
 Lemma sll_shape_strategy23_correctness : sll_shape_strategy23.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   unfold lseg.
   Exists (@nil Z).
   normalize.
@@ -330,7 +196,7 @@ Qed.
 
 Lemma sll_shape_strategy24_correctness : sll_shape_strategy24.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   subst p.
   unfold lseg.
   Intros l.
@@ -344,7 +210,7 @@ Qed.
 
 Lemma sll_shape_strategy25_correctness : sll_shape_strategy25.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   subst p.
   unfold lseg, listrep.
   Intros l.
@@ -356,7 +222,7 @@ Qed.
 
 Lemma sll_shape_strategy22_correctness : sll_shape_strategy22.
 Proof.
-  pre_process_default.
+  LLM_pre_process ltac:(lia || int_auto).
   cbn [poly_store].
   rewrite <- logic_equiv_coq_prop_or.
   rewrite <- logic_equiv_coq_prop_or.
@@ -374,14 +240,14 @@ Proof.
   rewrite <- logic_equiv_coq_prop_or.
   normalize.
   split_pure_spatial.
-  - cancel (&(p # "list" ->ₛ "data") # Int |-> a).
-    cancel (&(p # "list" ->ₛ "next") # Ptr |-> z).
+  - cancel (&(p # struct "list" ->ₛ "data") # Int |-> a).
+    cancel (&(p # struct "list" ->ₛ "next") # Ptr |-> z).
     cancel (sllseg z q l').
     Intros_r v.
     Intros_r n.
     apply_sepcon_adjoint.
     normalize.
-    cancel ((poly_store FET_int &(p # "list" ->ₛ "data") v) || (poly_store FET_ptr &(p # "list" ->ₛ "next") n)).
+    cancel ((poly_store FET_int &(p # struct "list" ->ₛ "data") v) || (poly_store FET_ptr &(p # struct "list" ->ₛ "next") n)).
   - split_pures.
     + dump_pre_spatial. left; exact Hpne.
     + dump_pre_spatial. exact Hp.

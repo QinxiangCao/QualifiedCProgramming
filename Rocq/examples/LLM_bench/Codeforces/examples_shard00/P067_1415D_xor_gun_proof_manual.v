@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P067_1415D_xor_gun_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P067_1415D_xor_gun_c_program.
+#[local] Existing Instance P067_1415D_xor_gun_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P067_1415D_xor_gun_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P067_1415D_xor_gun_lib.
@@ -11,13 +13,10 @@ Proof.
   exact (no_equal_prefix_one__scan_setup values).
 Qed.
 
-
-
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
   - Goal_apply proof_of_solver_entail_wit_1_split_goal_1.
-
 Qed.
 
 Lemma proof_of_solver_entail_wit_2_split_goal_1 : solver_entail_wit_2_split_goal_1.

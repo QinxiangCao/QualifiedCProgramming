@@ -101,14 +101,14 @@ lemma proof_of_solver_entail_wit_5_1_split_goal_spatial: "vc.solver_entail_wit_5
       assume M: "m \<in> CharArray.undef_full out 72"
       have S: "m \<in> CharArray.undef_seg out 0 72"
         using CharArray.undef_full_to_undef_seg[of out 72] M
-        unfolding DerivedNamesSig.derivable1_def by blast
+        unfolding DerivedNamesSig.derivable1_def by (blast 6)
       obtain u where U: "FunAssertion.SL.is_unit u" "FunAssertion.SL.join m u m"
-        using source_function_memory.unit_join by blast
+        using source_function_memory.unit_join by (blast 6)
       have J: "FunAssertion.SL.join u m m"
         by (rule source_function_memory.join_comm[OF U(2)])
       show "\<exists>a b. FunAssertion.SL.join a b m \<and> FunAssertion.SL.is_unit a \<and>
           b \<in> CharArray.undef_seg out 0 72"
-        using U(1) J S by blast
+        using U(1) J S by (blast 6)
     qed
     show ?thesis
       using insert_unit
@@ -134,14 +134,14 @@ lemma proof_of_solver_entail_wit_5_2_split_goal_spatial: "vc.solver_entail_wit_5
       assume M: "m \<in> CharArray.undef_full out 72"
       have S: "m \<in> CharArray.undef_seg out 0 72"
         using CharArray.undef_full_to_undef_seg[of out 72] M
-        unfolding DerivedNamesSig.derivable1_def by blast
+        unfolding DerivedNamesSig.derivable1_def by (blast 6)
       obtain u where U: "FunAssertion.SL.is_unit u" "FunAssertion.SL.join m u m"
-        using source_function_memory.unit_join by blast
+        using source_function_memory.unit_join by (blast 6)
       have J: "FunAssertion.SL.join u m m"
         by (rule source_function_memory.join_comm[OF U(2)])
       show "\<exists>a b. FunAssertion.SL.join a b m \<and> FunAssertion.SL.is_unit a \<and>
           b \<in> CharArray.undef_seg out 0 72"
-        using U(1) J S by blast
+        using U(1) J S by (blast 6)
     qed
     show ?thesis
       using insert_unit
@@ -325,12 +325,11 @@ lemma proof_of_solver_entail_wit_1 [P022_245B_internet_address_goal_vc_proofs]: 
   apply (intro allI impI)
   subgoal premises h for plain s_pre
   proof -
-    note a = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), OF h]
-    note b = proof_of_solver_entail_wit_1_split_goal_2[rule_format (no_asm), OF h]
-    note c = proof_of_solver_entail_wit_1_split_goal_3[rule_format (no_asm), OF h]
-    note d = proof_of_solver_entail_wit_1_split_goal_spatial[rule_format (no_asm), OF h]
-    show ?thesis using a b c d
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+    note a = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), where s=s_pre, OF h]
+    note b = proof_of_solver_entail_wit_1_split_goal_2[rule_format (no_asm), where s=s_pre, OF h]
+    note c = proof_of_solver_entail_wit_1_split_goal_3[rule_format (no_asm), where s=s_pre, OF h]
+    note d = proof_of_solver_entail_wit_1_split_goal_spatial[rule_format (no_asm), where s=s_pre, OF h]
+    show ?thesis by (rule qcp_and_split[OF qcp_and_split[OF qcp_and_split[OF a b] c] d])
   qed
   done
 
@@ -654,9 +653,9 @@ lemma proof_of_solver_entail_wit_13_1 [P022_245B_internet_address_goal_vc_proofs
       THEN spec, of i,
       THEN spec, of k]
     have lf: "i + 5 = Zlength (Positional.sublist 0 (3::int) plain @ [58,47,47] @ Positional.sublist (3::int) ru plain @ [46,114,117] @ [47] @ Positional.sublist (ru+2) i plain)"
-      using l h by blast
+      using l h by (blast 6)
     have sf: "Spec plain (Positional.sublist 0 (3::int) plain @ [58,47,47] @ Positional.sublist (3::int) ru plain @ [46,114,117] @ [47] @ Positional.sublist (ru+2) i plain)"
-      using s h by blast
+      using s h by (blast 6)
     show ?thesis
       using lf sf by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
   qed
@@ -680,9 +679,9 @@ lemma proof_of_solver_entail_wit_13_2 [P022_245B_internet_address_goal_vc_proofs
       THEN spec, of i,
       THEN spec, of k]
     have lf: "i + 5 = Zlength (Positional.sublist 0 (4::int) plain @ [58,47,47] @ Positional.sublist (4::int) ru plain @ [46,114,117] @ [47] @ Positional.sublist (ru+2) i plain)"
-      using l h by blast
+      using l h by (blast 6)
     have sf: "Spec plain (Positional.sublist 0 (4::int) plain @ [58,47,47] @ Positional.sublist (4::int) ru plain @ [46,114,117] @ [47] @ Positional.sublist (ru+2) i plain)"
-      using s h by blast
+      using s h by (blast 6)
     show ?thesis
       using lf sf by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
   qed
@@ -704,9 +703,9 @@ lemma proof_of_solver_entail_wit_13_3 [P022_245B_internet_address_goal_vc_proofs
       THEN spec, of ru,
       THEN spec, of k]
     have lf: "ru + 6 = Zlength (Positional.sublist 0 (3::int) plain @ [58,47,47] @ Positional.sublist (3::int) ru plain @ [46,114,117])"
-      using l h by blast
+      using l h by (blast 6)
     have sf: "Spec plain (Positional.sublist 0 (3::int) plain @ [58,47,47] @ Positional.sublist (3::int) ru plain @ [46,114,117])"
-      using s h by blast
+      using s h by (blast 6)
     show ?thesis
       using lf sf by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
   qed
@@ -728,9 +727,9 @@ lemma proof_of_solver_entail_wit_13_4 [P022_245B_internet_address_goal_vc_proofs
       THEN spec, of ru,
       THEN spec, of k]
     have lf: "ru + 6 = Zlength (Positional.sublist 0 (4::int) plain @ [58,47,47] @ Positional.sublist (4::int) ru plain @ [46,114,117])"
-      using l h by blast
+      using l h by (blast 6)
     have sf: "Spec plain (Positional.sublist 0 (4::int) plain @ [58,47,47] @ Positional.sublist (4::int) ru plain @ [46,114,117])"
-      using s h by blast
+      using s h by (blast 6)
     show ?thesis
       using lf sf by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def)
   qed
@@ -785,3 +784,4 @@ lemma proof_of_solver_return_wit_2 [P022_245B_internet_address_goal_vc_proofs]: 
 end
 
 end
+

@@ -17,14 +17,14 @@
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P089_946G_almost_increasing_array_lib */
 /*@ Import Lean open CF09P089 */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (Permutation : list Z -> list Z -> Prop)
       (mono_nondec : list Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P089-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (MemberPrefix : list Z -> Z -> Z -> Prop)
       (StrictIncPrefix : list Z -> Z -> Prop)
       (RankResult : list Z -> Z -> Z -> Z -> Prop)
@@ -33,7 +33,7 @@
       (MaxBitInsert : list Z -> Z -> Z -> list Z)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (KeyPrefix : list Z -> list Z -> Z -> Prop)
       (ValsRawPrefix : list Z -> list Z -> Z -> Prop)
       (DedupState : list Z -> list Z -> Z -> Z -> Prop)

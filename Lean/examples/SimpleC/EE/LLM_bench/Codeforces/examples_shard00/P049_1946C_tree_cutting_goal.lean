@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program
+import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program_spec
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib
 
 set_option maxHeartbeats 2000000
@@ -9,81 +10,91 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance P049_1946C_tree_cutting_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def feasible_safety_wit_1 : Prop :=
+noncomputable def feasible_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) ,
 forall (PreH1 : (1 <= minimum)) (PreH2 : (minimum <= nv)) (PreH3 : (1 <= kv)) (PreH4 : (kv < nv)) (PreH5 : (nv <= 100000)) (PreH6 : (Pre nv kv edges)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH8 : (RootedOrderModel nv edges parent_data order_data)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -106,7 +117,8 @@ forall (PreH1 : (1 <= minimum)) (PreH2 : (minimum <= nv)) (PreH3 : (1 <= kv)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_2 : Prop :=
+noncomputable def feasible_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   (intArray.seg size_p (0 : Int) (i + 1) (initialized ++ (1 :: (@List.nil Int))))
@@ -130,7 +142,8 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (Pr
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def feasible_safety_wit_3 : Prop :=
+noncomputable def feasible_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   (intArray.seg size_p (0 : Int) (i + 1) (initialized ++ (1 :: (@List.nil Int))))
@@ -154,7 +167,8 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_4 : Prop :=
+noncomputable def feasible_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   ((( &( "minimum" ) )) # Int |-> (minimum))
@@ -178,7 +192,8 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (Pr
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_5 : Prop :=
+noncomputable def feasible_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   ((( &( "components" ) )) # Int |->_)
@@ -202,7 +217,8 @@ forall (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_6 : Prop :=
+noncomputable def feasible_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   ((( &( "oi" ) )) # Int |->_)
@@ -227,7 +243,8 @@ forall (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (P
   “ ((nv - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (nv - 1)) ”
 
-noncomputable def feasible_safety_wit_7 : Prop :=
+noncomputable def feasible_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   ((( &( "oi" ) )) # Int |->_)
@@ -252,7 +269,8 @@ forall (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (P
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_8 : Prop :=
+noncomputable def feasible_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (1 <= minimum)) (PreH2 : (minimum <= nv)) (PreH3 : ((-1) <= oi)) (PreH4 : (oi < nv)) (PreH5 : ((0 : Int) <= components)) (PreH6 : (components <= ((nv - 1) - oi))) (PreH7 : (((@Zlength Int) (sizes)) = nv)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH9 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (RootedOrderModel nv edges parent_data order_data)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH14 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((( &( "minimum" ) )) # Int |-> (minimum))
@@ -276,7 +294,8 @@ forall (PreH1 : (1 <= minimum)) (PreH2 : (minimum <= nv)) (PreH3 : ((-1) <= oi))
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_9 : Prop :=
+noncomputable def feasible_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH2 : (oi >= (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv sizes)
@@ -301,7 +320,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimu
   “ ((components + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (components + 1)) ”
 
-noncomputable def feasible_safety_wit_10 : Prop :=
+noncomputable def feasible_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH2 : (oi >= (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv sizes)
@@ -326,7 +346,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimu
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_11 : Prop :=
+noncomputable def feasible_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH2 : (oi >= (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv sizes)
@@ -351,7 +372,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimu
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_12 : Prop :=
+noncomputable def feasible_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH2 : (oi >= (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -376,7 +398,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimu
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_13 : Prop :=
+noncomputable def feasible_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH2 : (oi >= (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -401,7 +424,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def feasible_safety_wit_14 : Prop :=
+noncomputable def feasible_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
@@ -453,7 +477,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   “ ((INT_MIN) <= ((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) ”
 )
 
-noncomputable def feasible_safety_wit_14_split_goal_1 : Prop :=
+noncomputable def feasible_safety_wit_14_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))
@@ -477,7 +502,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
 |--
   “ (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int))) <= INT_MAX) ”
 
-noncomputable def feasible_safety_wit_14_split_goal_2 : Prop :=
+noncomputable def feasible_safety_wit_14_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))
@@ -501,7 +527,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
 |--
   “ ((INT_MIN) <= ((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) ”
 
-noncomputable def feasible_safety_wit_15 : Prop :=
+noncomputable def feasible_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv sizes)
@@ -526,7 +553,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   “ (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)))) ”
 
-noncomputable def feasible_safety_wit_16 : Prop :=
+noncomputable def feasible_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) (((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))))
@@ -550,7 +578,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   “ ((oi - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (oi - 1)) ”
 
-noncomputable def feasible_safety_wit_17 : Prop :=
+noncomputable def feasible_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) (((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))))
@@ -574,7 +603,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_18 : Prop :=
+noncomputable def feasible_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)))) (sizes)))
@@ -598,7 +628,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   “ ((oi - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (oi - 1)) ”
 
-noncomputable def feasible_safety_wit_19 : Prop :=
+noncomputable def feasible_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)))) (sizes)))
@@ -622,7 +653,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_20 : Prop :=
+noncomputable def feasible_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -646,7 +678,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (
   “ ((oi - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (oi - 1)) ”
 
-noncomputable def feasible_safety_wit_21 : Prop :=
+noncomputable def feasible_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -670,7 +703,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_22 : Prop :=
+noncomputable def feasible_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -694,7 +728,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (
   “ ((oi - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (oi - 1)) ”
 
-noncomputable def feasible_safety_wit_23 : Prop :=
+noncomputable def feasible_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -718,7 +753,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_safety_wit_24 : Prop :=
+noncomputable def feasible_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (oi < (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : ((0 : Int) <= components)) (PreH7 : (components <= ((nv - 1) - oi))) (PreH8 : (((@Zlength Int) (sizes)) = nv)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH10 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
@@ -766,7 +802,8 @@ forall (PreH1 : (oi < (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= 
   “ ((INT_MIN) <= (kv + 1)) ”
 )
 
-noncomputable def feasible_safety_wit_24_split_goal_1 : Prop :=
+noncomputable def feasible_safety_wit_24_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (oi < (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : ((0 : Int) <= components)) (PreH7 : (components <= ((nv - 1) - oi))) (PreH8 : (((@Zlength Int) (sizes)) = nv)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH10 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((( &( "minimum" ) )) # Int |-> (minimum))
@@ -788,7 +825,8 @@ forall (PreH1 : (oi < (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= 
 |--
   “ ((kv + 1) <= INT_MAX) ”
 
-noncomputable def feasible_safety_wit_24_split_goal_2 : Prop :=
+noncomputable def feasible_safety_wit_24_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (oi < (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : ((0 : Int) <= components)) (PreH7 : (components <= ((nv - 1) - oi))) (PreH8 : (((@Zlength Int) (sizes)) = nv)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH10 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((( &( "minimum" ) )) # Int |-> (minimum))
@@ -810,7 +848,8 @@ forall (PreH1 : (oi < (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= 
 |--
   “ ((INT_MIN) <= (kv + 1)) ”
 
-noncomputable def feasible_safety_wit_25 : Prop :=
+noncomputable def feasible_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (oi < (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : ((0 : Int) <= components)) (PreH7 : (components <= ((nv - 1) - oi))) (PreH8 : (((@Zlength Int) (sizes)) = nv)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH10 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((( &( "minimum" ) )) # Int |-> (minimum))
@@ -833,7 +872,8 @@ forall (PreH1 : (oi < (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def feasible_entail_wit_1 : Prop :=
+noncomputable def feasible_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) ,
 forall (PreH1 : (1 <= minimum)) (PreH2 : (minimum <= nv)) (PreH3 : (1 <= kv)) (PreH4 : (kv < nv)) (PreH5 : (nv <= 100000)) (PreH6 : (Pre nv kv edges)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH8 : (RootedOrderModel nv edges parent_data order_data)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
@@ -885,12 +925,14 @@ forall (PreH1 : (1 <= minimum)) (PreH2 : (minimum <= nv)) (PreH3 : (1 <= kv)) (P
   &&  emp
 )
 
-noncomputable def feasible_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def feasible_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) ,
 forall (PreH1 : (1 <= minimum)) (PreH2 : (minimum <= nv)) (PreH3 : (1 <= kv)) (PreH4 : (kv < nv)) (PreH5 : (nv <= 100000)) (PreH6 : (Pre nv kv edges)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH8 : (RootedOrderModel nv edges parent_data order_data)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   (SizeInitializationState nv (0 : Int) (@List.nil Int))
 
-noncomputable def feasible_entail_wit_2 : Prop :=
+noncomputable def feasible_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
@@ -943,12 +985,14 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (Pr
   &&  emp
 )
 
-noncomputable def feasible_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def feasible_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   (SizeInitializationState nv (i + 1) (initialized ++ (1 :: (@List.nil Int))))
 
-noncomputable def feasible_entail_wit_3 : Prop :=
+noncomputable def feasible_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
@@ -1022,7 +1066,8 @@ forall (PreH1 : (i >= nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (P
   &&  (intArray.full size_p nv sizes)
 )
 
-noncomputable def feasible_entail_wit_4_1 : Prop :=
+noncomputable def feasible_entail_wit_4_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
@@ -1083,27 +1128,32 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   &&  emp
 )
 
-noncomputable def feasible_entail_wit_4_1_split_goal_1 : Prop :=
+noncomputable def feasible_entail_wit_4_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (CutScanState nv kv edges minimum (oi - 1) (components + 1) parent_data order_data ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) (((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))))
 
-noncomputable def feasible_entail_wit_4_1_split_goal_2 : Prop :=
+noncomputable def feasible_entail_wit_4_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((((oi - 1) >= (0 : Int)) ∧ ((Znth (Znth (oi - 1) order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth (oi - 1) order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) (((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))) (0 : Int)) + (Znth (Znth (oi - 1) order_data (0 : Int)) ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) (((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))) (0 : Int))) <= nv))
 
-noncomputable def feasible_entail_wit_4_1_split_goal_3 : Prop :=
+noncomputable def feasible_entail_wit_4_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) (((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))) (0 : Int))) ∧ ((Znth j ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) (((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))) (0 : Int)) <= nv)))
 
-noncomputable def feasible_entail_wit_4_1_split_goal_4 : Prop :=
+noncomputable def feasible_entail_wit_4_1_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (((@Zlength Int) (((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)))) (((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))))) = nv)
 
-noncomputable def feasible_entail_wit_4_2 : Prop :=
+noncomputable def feasible_entail_wit_4_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
@@ -1164,27 +1214,32 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   &&  emp
 )
 
-noncomputable def feasible_entail_wit_4_2_split_goal_1 : Prop :=
+noncomputable def feasible_entail_wit_4_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (CutScanState nv kv edges minimum (oi - 1) components parent_data order_data ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)))) (sizes)))
 
-noncomputable def feasible_entail_wit_4_2_split_goal_2 : Prop :=
+noncomputable def feasible_entail_wit_4_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((((oi - 1) >= (0 : Int)) ∧ ((Znth (Znth (oi - 1) order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth (oi - 1) order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)))) (sizes)) (0 : Int)) + (Znth (Znth (oi - 1) order_data (0 : Int)) ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)))) (sizes)) (0 : Int))) <= nv))
 
-noncomputable def feasible_entail_wit_4_2_split_goal_3 : Prop :=
+noncomputable def feasible_entail_wit_4_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)))) (sizes)) (0 : Int))) ∧ ((Znth j ((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)))) (sizes)) (0 : Int)) <= nv)))
 
-noncomputable def feasible_entail_wit_4_2_split_goal_4 : Prop :=
+noncomputable def feasible_entail_wit_4_2_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (((@Zlength Int) (((@replace_Znth Int) ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int))) (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)))) (sizes)))) = nv)
 
-noncomputable def feasible_entail_wit_4_3 : Prop :=
+noncomputable def feasible_entail_wit_4_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
@@ -1245,27 +1300,32 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (
   &&  emp
 )
 
-noncomputable def feasible_entail_wit_4_3_split_goal_1 : Prop :=
+noncomputable def feasible_entail_wit_4_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (CutScanState nv kv edges minimum (oi - 1) (components + 1) parent_data order_data ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))
 
-noncomputable def feasible_entail_wit_4_3_split_goal_2 : Prop :=
+noncomputable def feasible_entail_wit_4_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((((oi - 1) >= (0 : Int)) ∧ ((Znth (Znth (oi - 1) order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth (oi - 1) order_data (0 : Int)) parent_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) + (Znth (Znth (oi - 1) order_data (0 : Int)) ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int))) <= nv))
 
-noncomputable def feasible_entail_wit_4_3_split_goal_3 : Prop :=
+noncomputable def feasible_entail_wit_4_3_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int))) ∧ ((Znth j ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)) (0 : Int)) <= nv)))
 
-noncomputable def feasible_entail_wit_4_3_split_goal_4 : Prop :=
+noncomputable def feasible_entail_wit_4_3_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (((@Zlength Int) (((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))) = nv)
 
-noncomputable def feasible_entail_wit_4_4 : Prop :=
+noncomputable def feasible_entail_wit_4_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
@@ -1324,17 +1384,20 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (
   &&  emp
 )
 
-noncomputable def feasible_entail_wit_4_4_split_goal_1 : Prop :=
+noncomputable def feasible_entail_wit_4_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (CutScanState nv kv edges minimum (oi - 1) components parent_data order_data sizes)
 
-noncomputable def feasible_entail_wit_4_4_split_goal_2 : Prop :=
+noncomputable def feasible_entail_wit_4_4_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) < (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((((oi - 1) >= (0 : Int)) ∧ ((Znth (Znth (oi - 1) order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth (oi - 1) order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth (oi - 1) order_data (0 : Int)) sizes (0 : Int))) <= nv))
 
-noncomputable def feasible_return_wit_1 : Prop :=
+noncomputable def feasible_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (components < (kv + 1))) (PreH2 : (oi < (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
@@ -1381,12 +1444,14 @@ forall (PreH1 : (components < (kv + 1))) (PreH2 : (oi < (0 : Int))) (PreH3 : (1 
   &&  emp
 )
 
-noncomputable def feasible_return_wit_1_split_goal_1 : Prop :=
+noncomputable def feasible_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (components < (kv + 1))) (PreH2 : (oi < (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (((0 : Int) ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges minimum))
 
-noncomputable def feasible_return_wit_2 : Prop :=
+noncomputable def feasible_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (components >= (kv + 1))) (PreH2 : (oi < (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
@@ -1433,12 +1498,14 @@ forall (PreH1 : (components >= (kv + 1))) (PreH2 : (oi < (0 : Int))) (PreH3 : (1
   &&  emp
 )
 
-noncomputable def feasible_return_wit_2_split_goal_1 : Prop :=
+noncomputable def feasible_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (components >= (kv + 1))) (PreH2 : (oi < (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((1 ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges minimum))
 
-noncomputable def feasible_partial_solve_wit_1 : Prop :=
+noncomputable def feasible_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (initialized : (List Int)) (i : Int) ,
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : (SizeInitializationState nv i initialized)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (RootedOrderModel nv edges parent_data order_data)) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) ,
   ((( &( "n" ) )) # Int |-> (nv))
@@ -1482,7 +1549,8 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (Pr
   ** (intArray.full order_p nv order_data)
   ** (intArray.seg size_p (0 : Int) i initialized)
 
-noncomputable def feasible_partial_solve_wit_2 : Prop :=
+noncomputable def feasible_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (oi >= (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : ((0 : Int) <= components)) (PreH7 : (components <= ((nv - 1) - oi))) (PreH8 : (((@Zlength Int) (sizes)) = nv)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH10 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   ((( &( "n" ) )) # Int |-> (nv))
@@ -1531,7 +1599,8 @@ forall (PreH1 : (oi >= (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <=
   ** (intArray.full parent_p nv parent_data)
   ** (intArray.full size_p nv sizes)
 
-noncomputable def feasible_partial_solve_wit_3 : Prop :=
+noncomputable def feasible_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : (oi >= (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <= nv)) (PreH4 : ((-1) <= oi)) (PreH5 : (oi < nv)) (PreH6 : ((0 : Int) <= components)) (PreH7 : (components <= ((nv - 1) - oi))) (PreH8 : (((@Zlength Int) (sizes)) = nv)) (PreH9 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH10 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full order_p nv order_data)
@@ -1580,7 +1649,8 @@ forall (PreH1 : (oi >= (0 : Int))) (PreH2 : (1 <= minimum)) (PreH3 : (minimum <=
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
   ** (intArray.full parent_p nv parent_data)
 
-noncomputable def feasible_partial_solve_wit_4 : Prop :=
+noncomputable def feasible_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH2 : (oi >= (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv sizes)
@@ -1630,7 +1700,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimu
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
   ** (intArray.full parent_p nv parent_data)
 
-noncomputable def feasible_partial_solve_wit_5 : Prop :=
+noncomputable def feasible_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH2 : (oi >= (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))
@@ -1680,7 +1751,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimu
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def feasible_partial_solve_wit_6 : Prop :=
+noncomputable def feasible_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH2 : (oi >= (0 : Int))) (PreH3 : (1 <= minimum)) (PreH4 : (minimum <= nv)) (PreH5 : ((-1) <= oi)) (PreH6 : (oi < nv)) (PreH7 : ((0 : Int) <= components)) (PreH8 : (components <= ((nv - 1) - oi))) (PreH9 : (((@Zlength Int) (sizes)) = nv)) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH11 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH12 : (Pre nv kv edges)) (PreH13 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH14 : (RootedOrderModel nv edges parent_data order_data)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH16 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv sizes)
@@ -1730,7 +1802,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def feasible_partial_solve_wit_7 : Prop :=
+noncomputable def feasible_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -1781,7 +1854,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def feasible_partial_solve_wit_8 : Prop :=
+noncomputable def feasible_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -1832,7 +1906,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def feasible_partial_solve_wit_9 : Prop :=
+noncomputable def feasible_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -1883,7 +1958,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def feasible_partial_solve_wit_10 : Prop :=
+noncomputable def feasible_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))
@@ -1934,7 +2010,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def feasible_partial_solve_wit_11 : Prop :=
+noncomputable def feasible_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) >= minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv ((@replace_Znth Int) ((Znth oi order_data (0 : Int))) ((0 : Int)) (sizes)))
@@ -1985,7 +2062,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def feasible_partial_solve_wit_12 : Prop :=
+noncomputable def feasible_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full parent_p nv parent_data)
@@ -2036,7 +2114,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def feasible_partial_solve_wit_13 : Prop :=
+noncomputable def feasible_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv sizes)
@@ -2087,7 +2166,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def feasible_partial_solve_wit_14 : Prop :=
+noncomputable def feasible_partial_solve_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (minimum : Int) (sizes : (List Int)) (oi : Int) (components : Int) ,
 forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) (PreH2 : ((Znth (Znth oi order_data (0 : Int)) sizes (0 : Int)) < minimum)) (PreH3 : (oi >= (0 : Int))) (PreH4 : (1 <= minimum)) (PreH5 : (minimum <= nv)) (PreH6 : ((-1) <= oi)) (PreH7 : (oi < nv)) (PreH8 : ((0 : Int) <= components)) (PreH9 : (components <= ((nv - 1) - oi))) (PreH10 : (((@Zlength Int) (sizes)) = nv)) (PreH11 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((0 : Int) <= (Znth j sizes (0 : Int))) ∧ ((Znth j sizes (0 : Int)) <= nv)))) (PreH12 : (((oi >= (0 : Int)) ∧ ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= (0 : Int))) -> (((Znth (Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) sizes (0 : Int)) + (Znth (Znth oi order_data (0 : Int)) sizes (0 : Int))) <= nv))) (PreH13 : (Pre nv kv edges)) (PreH14 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH15 : (RootedOrderModel nv edges parent_data order_data)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH17 : (CutScanState nv kv edges minimum oi components parent_data order_data sizes)) ,
   (intArray.full size_p nv sizes)
@@ -2138,7 +2218,8 @@ forall (PreH1 : ((Znth (Znth oi order_data (0 : Int)) parent_data (0 : Int)) >= 
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def solver_safety_wit_1 : Prop :=
+noncomputable def solver_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (to_before : Int) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH7 : (Pre nv kv edges)) (PreH8 : (nn = nv)) (PreH9 : (kk = kv)) (PreH10 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -2161,7 +2242,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) 
   “ (((2 * nn) - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * nn) - 2)) ”
 
-noncomputable def solver_safety_wit_2 : Prop :=
+noncomputable def solver_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (to_before : Int) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH7 : (Pre nv kv edges)) (PreH8 : (nn = nv)) (PreH9 : (kk = kv)) (PreH10 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -2184,7 +2266,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) 
   “ ((2 * nn) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * nn)) ”
 
-noncomputable def solver_safety_wit_3 : Prop :=
+noncomputable def solver_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (to_before : Int) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH7 : (Pre nv kv edges)) (PreH8 : (nn = nv)) (PreH9 : (kk = kv)) (PreH10 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -2207,7 +2290,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_4 : Prop :=
+noncomputable def solver_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (to_before : Int) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH7 : (Pre nv kv edges)) (PreH8 : (nn = nv)) (PreH9 : (kk = kv)) (PreH10 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -2230,7 +2314,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_5 : Prop :=
+noncomputable def solver_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= kv)) (PreH4 : (kv < nv)) (PreH5 : (nv <= 100000)) (PreH6 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH8 : (Pre nv kv edges)) (PreH9 : (nn = nv)) (PreH10 : (kk = kv)) (PreH11 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -2254,7 +2339,8 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   “ (((2 * nn) - 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((2 * nn) - 2)) ”
 
-noncomputable def solver_safety_wit_6 : Prop :=
+noncomputable def solver_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= kv)) (PreH4 : (kv < nv)) (PreH5 : (nv <= 100000)) (PreH6 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH8 : (Pre nv kv edges)) (PreH9 : (nn = nv)) (PreH10 : (kk = kv)) (PreH11 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -2278,7 +2364,8 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   “ ((2 * nn) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (2 * nn)) ”
 
-noncomputable def solver_safety_wit_7 : Prop :=
+noncomputable def solver_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= kv)) (PreH4 : (kv < nv)) (PreH5 : (nv <= 100000)) (PreH6 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH8 : (Pre nv kv edges)) (PreH9 : (nn = nv)) (PreH10 : (kk = kv)) (PreH11 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -2302,7 +2389,8 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_8 : Prop :=
+noncomputable def solver_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= kv)) (PreH4 : (kv < nv)) (PreH5 : (nv <= 100000)) (PreH6 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH8 : (Pre nv kv edges)) (PreH9 : (nn = nv)) (PreH10 : (kk = kv)) (PreH11 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -2326,7 +2414,8 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_9 : Prop :=
+noncomputable def solver_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (1 <= kv)) (PreH5 : (kv < nv)) (PreH6 : (nv <= 100000)) (PreH7 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH8 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH9 : (Pre nv kv edges)) (PreH10 : (nn = nv)) (PreH11 : (kk = kv)) (PreH12 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH14 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -2352,7 +2441,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (Pr
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_10 : Prop :=
+noncomputable def solver_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2379,7 +2469,8 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_11 : Prop :=
+noncomputable def solver_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2406,7 +2497,8 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_12 : Prop :=
+noncomputable def solver_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2432,7 +2524,8 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_13 : Prop :=
+noncomputable def solver_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2459,7 +2552,8 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_14 : Prop :=
+noncomputable def solver_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2486,7 +2580,8 @@ forall (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_15 : Prop :=
+noncomputable def solver_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2514,7 +2609,8 @@ forall (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_16 : Prop :=
+noncomputable def solver_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (1 <= kv)) (PreH2 : (kv < nv)) (PreH3 : (nv <= 100000)) (PreH4 : (Pre nv kv edges)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= (nv - 1))) (PreH7 : (ec = (2 * i))) (PreH8 : (((@Zlength Int) (head_data)) = nv)) (PreH9 : (((@Zlength Int) (to_done)) = ec)) (PreH10 : (((@Zlength Int) (next_done)) = ec)) (PreH11 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH12 : (CurrentEdgeFresh edges i)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2543,7 +2639,8 @@ forall (PreH1 : (1 <= kv)) (PreH2 : (kv < nv)) (PreH3 : (nv <= 100000)) (PreH4 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_17 : Prop :=
+noncomputable def solver_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (1 <= kv)) (PreH2 : (kv < nv)) (PreH3 : (nv <= 100000)) (PreH4 : (Pre nv kv edges)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= (nv - 1))) (PreH7 : (ec = (2 * i))) (PreH8 : (((@Zlength Int) (head_data)) = nv)) (PreH9 : (((@Zlength Int) (to_done)) = ec)) (PreH10 : (((@Zlength Int) (next_done)) = ec)) (PreH11 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH12 : (CurrentEdgeFresh edges i)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2572,7 +2669,8 @@ forall (PreH1 : (1 <= kv)) (PreH2 : (kv < nv)) (PreH3 : (nv <= 100000)) (PreH4 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_18 : Prop :=
+noncomputable def solver_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2603,7 +2701,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   “ ((ec + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (ec + 1)) ”
 
-noncomputable def solver_safety_wit_19 : Prop :=
+noncomputable def solver_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2634,7 +2733,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_20 : Prop :=
+noncomputable def solver_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2665,7 +2765,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   “ (((ec + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((ec + 1) + 1)) ”
 
-noncomputable def solver_safety_wit_21 : Prop :=
+noncomputable def solver_safety_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2696,7 +2797,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_22 : Prop :=
+noncomputable def solver_safety_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2725,7 +2827,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_23 : Prop :=
+noncomputable def solver_safety_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -2754,7 +2857,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_24 : Prop :=
+noncomputable def solver_safety_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (PreH3 : (((@Zlength (Option Int)) (cells)) = nv)) (PreH4 : (retval_2 ≠ (0 : Int))) (PreH5 : (retval ≠ (0 : Int))) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   ((( &( "top" ) )) # Int |->_)
@@ -2783,7 +2887,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (P
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_25 : Prop :=
+noncomputable def solver_safety_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (PreH3 : (((@Zlength (Option Int)) (cells)) = nv)) (PreH4 : (retval_2 ≠ (0 : Int))) (PreH5 : (retval ≠ (0 : Int))) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   ((( &( "top" ) )) # Int |-> (1))
@@ -2812,7 +2917,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_26 : Prop :=
+noncomputable def solver_safety_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (PreH3 : (((@Zlength (Option Int)) (cells)) = nv)) (PreH4 : (retval_2 ≠ (0 : Int))) (PreH5 : (retval ≠ (0 : Int))) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   ((( &( "top" ) )) # Int |-> (1))
@@ -2841,7 +2947,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_27 : Prop :=
+noncomputable def solver_safety_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (PreH3 : (((@Zlength (Option Int)) (cells)) = nv)) (PreH4 : (retval_2 ≠ (0 : Int))) (PreH5 : (retval ≠ (0 : Int))) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (((retval_2 + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
@@ -2871,7 +2978,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_28 : Prop :=
+noncomputable def solver_safety_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (PreH3 : (((@Zlength (Option Int)) (cells)) = nv)) (PreH4 : (retval_2 ≠ (0 : Int))) (PreH5 : (retval ≠ (0 : Int))) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (((retval_2 + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
@@ -2900,7 +3008,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (P
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_29 : Prop :=
+noncomputable def solver_safety_wit_29 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (PreH3 : (((@Zlength (Option Int)) (cells)) = nv)) (PreH4 : (retval_2 ≠ (0 : Int))) (PreH5 : (retval ≠ (0 : Int))) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (((retval_2 + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
@@ -2930,7 +3039,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (P
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_30 : Prop :=
+noncomputable def solver_safety_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (PreH3 : (((@Zlength (Option Int)) (cells)) = nv)) (PreH4 : (retval_2 ≠ (0 : Int))) (PreH5 : (retval ≠ (0 : Int))) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   ((( &( "i" ) )) # Int |->_)
@@ -2962,7 +3072,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (P
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def solver_safety_wit_31 : Prop :=
+noncomputable def solver_safety_wit_31 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < top)) (PreH4 : (1 <= top)) (PreH5 : (top <= nv)) (PreH6 : ((0 : Int) <= v)) (PreH7 : (v < nv)) (PreH8 : ((-1) <= parent_v)) (PreH9 : (parent_v < nv)) (PreH10 : (v = (Znth i order_data (0 : Int)))) (PreH11 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH12 : ((-1) <= e)) (PreH13 : (e < ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (head_data)) = nv)) (PreH15 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH16 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (order_data)) = top)) (PreH18 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH21 : (Pre nv kv edges)) (PreH22 : (TreeAttachmentCut edges)) (PreH23 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH24 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH25 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -2996,7 +3107,8 @@ forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def solver_safety_wit_32 : Prop :=
+noncomputable def solver_safety_wit_32 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < top)) (PreH4 : (1 <= top)) (PreH5 : (top <= nv)) (PreH6 : ((0 : Int) <= v)) (PreH7 : (v < nv)) (PreH8 : ((-1) <= parent_v)) (PreH9 : (parent_v < nv)) (PreH10 : (v = (Znth i order_data (0 : Int)))) (PreH11 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH12 : ((-1) <= e)) (PreH13 : (e < ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (head_data)) = nv)) (PreH15 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH16 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (order_data)) = top)) (PreH18 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH19 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH21 : (Pre nv kv edges)) (PreH22 : (TreeAttachmentCut edges)) (PreH23 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH24 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH25 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -3031,7 +3143,8 @@ forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_33 : Prop :=
+noncomputable def solver_safety_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -3066,7 +3179,8 @@ forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_M
   “ ((top + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (top + 1)) ”
 
-noncomputable def solver_safety_wit_34 : Prop :=
+noncomputable def solver_safety_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -3101,7 +3215,8 @@ forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_M
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_35 : Prop :=
+noncomputable def solver_safety_wit_35 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (e = (-1))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < top)) (PreH5 : (1 <= top)) (PreH6 : (top <= nv)) (PreH7 : ((0 : Int) <= v)) (PreH8 : (v < nv)) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : (v = (Znth i order_data (0 : Int)))) (PreH12 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH13 : ((-1) <= e)) (PreH14 : (e < ((2 * nv) - 2))) (PreH15 : (((@Zlength Int) (head_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : (((@Zlength Int) (order_data)) = top)) (PreH19 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH22 : (Pre nv kv edges)) (PreH23 : (TreeAttachmentCut edges)) (PreH24 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH25 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH26 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -3133,7 +3248,8 @@ forall (PreH1 : (e = (-1))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : ((0 : Int) 
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def solver_safety_wit_36 : Prop :=
+noncomputable def solver_safety_wit_36 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (e = (-1))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < top)) (PreH5 : (1 <= top)) (PreH6 : (top <= nv)) (PreH7 : ((0 : Int) <= v)) (PreH8 : (v < nv)) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : (v = (Znth i order_data (0 : Int)))) (PreH12 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH13 : ((-1) <= e)) (PreH14 : (e < ((2 * nv) - 2))) (PreH15 : (((@Zlength Int) (head_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : (((@Zlength Int) (order_data)) = top)) (PreH19 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH22 : (Pre nv kv edges)) (PreH23 : (TreeAttachmentCut edges)) (PreH24 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH25 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH26 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -3165,7 +3281,8 @@ forall (PreH1 : (e = (-1))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : ((0 : Int) 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_37 : Prop :=
+noncomputable def solver_safety_wit_37 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Int) (head_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : (((@Zlength Int) (order_data)) = top)) (PreH11 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH14 : (Pre nv kv edges)) (PreH15 : (TreeAttachmentCut edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells)) ,
@@ -3197,7 +3314,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_38 : Prop :=
+noncomputable def solver_safety_wit_38 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
@@ -3265,7 +3383,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
   “ ((kv + 1) ≠ (0 : Int)) ”
 )
 
-noncomputable def solver_safety_wit_38_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_38_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Int) (head_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : (((@Zlength Int) (order_data)) = top)) (PreH11 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH14 : (Pre nv kv edges)) (PreH15 : (TreeAttachmentCut edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells)) ,
@@ -3297,7 +3416,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
 |--
   “ ((nv ≠ (INT_MIN)) ∨ ((kv + 1) ≠ (-1))) ”
 
-noncomputable def solver_safety_wit_38_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_38_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Int) (head_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : (((@Zlength Int) (order_data)) = top)) (PreH11 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH14 : (Pre nv kv edges)) (PreH15 : (TreeAttachmentCut edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells)) ,
@@ -3329,7 +3449,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
 |--
   “ ((kv + 1) ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_39 : Prop :=
+noncomputable def solver_safety_wit_39 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
@@ -3397,7 +3518,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
   “ ((INT_MIN) <= (kv + 1)) ”
 )
 
-noncomputable def solver_safety_wit_39_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_39_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Int) (head_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : (((@Zlength Int) (order_data)) = top)) (PreH11 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH14 : (Pre nv kv edges)) (PreH15 : (TreeAttachmentCut edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells)) ,
@@ -3429,7 +3551,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
 |--
   “ ((kv + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_39_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_39_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Int) (head_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : (((@Zlength Int) (order_data)) = top)) (PreH11 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH14 : (Pre nv kv edges)) (PreH15 : (TreeAttachmentCut edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells)) ,
@@ -3461,7 +3584,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
 |--
   “ ((INT_MIN) <= (kv + 1)) ”
 
-noncomputable def solver_safety_wit_40 : Prop :=
+noncomputable def solver_safety_wit_40 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Int) (head_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : (((@Zlength Int) (order_data)) = top)) (PreH11 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH14 : (Pre nv kv edges)) (PreH15 : (TreeAttachmentCut edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells)) ,
@@ -3494,7 +3618,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_41 : Prop :=
+noncomputable def solver_safety_wit_41 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Int) (head_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : (((@Zlength Int) (order_data)) = top)) (PreH11 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH14 : (Pre nv kv edges)) (PreH15 : (TreeAttachmentCut edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells)) ,
@@ -3528,7 +3653,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_42 : Prop :=
+noncomputable def solver_safety_wit_42 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1))) (PreH5 : ((0 : Int) <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (Pre nv kv edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (RootedOrderModel nv edges parent_data order_data)) (PreH18 : (SearchState nv kv edges lo hi ans)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -3561,7 +3687,8 @@ forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) 
   “ (((lo + hi) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def solver_safety_wit_43 : Prop :=
+noncomputable def solver_safety_wit_43 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1))) (PreH5 : ((0 : Int) <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (Pre nv kv edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (RootedOrderModel nv edges parent_data order_data)) (PreH18 : (SearchState nv kv edges lo hi ans)) ,
@@ -3629,7 +3756,8 @@ forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) 
   “ ((INT_MIN) <= (lo + hi)) ”
 )
 
-noncomputable def solver_safety_wit_43_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_43_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1))) (PreH5 : ((0 : Int) <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (Pre nv kv edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (RootedOrderModel nv edges parent_data order_data)) (PreH18 : (SearchState nv kv edges lo hi ans)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -3661,7 +3789,8 @@ forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) 
 |--
   “ ((lo + hi) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_43_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_43_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1))) (PreH5 : ((0 : Int) <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (Pre nv kv edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (RootedOrderModel nv edges parent_data order_data)) (PreH18 : (SearchState nv kv edges lo hi ans)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -3693,7 +3822,8 @@ forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) 
 |--
   “ ((INT_MIN) <= (lo + hi)) ”
 
-noncomputable def solver_safety_wit_44 : Prop :=
+noncomputable def solver_safety_wit_44 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1))) (PreH5 : ((0 : Int) <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (Pre nv kv edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (RootedOrderModel nv edges parent_data order_data)) (PreH18 : (SearchState nv kv edges lo hi ans)) ,
   ((( &( "mid" ) )) # Int |->_)
@@ -3726,7 +3856,8 @@ forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def solver_safety_wit_45 : Prop :=
+noncomputable def solver_safety_wit_45 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
@@ -3794,7 +3925,8 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
   “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) + 1)) ”
 )
 
-noncomputable def solver_safety_wit_45_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_45_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
   ((( &( "n" ) )) # Int |-> (nv))
@@ -3826,7 +3958,8 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
 |--
   “ (((Z.quot (lo + hi) 2) + 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_45_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_45_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
   ((( &( "n" ) )) # Int |-> (nv))
@@ -3858,7 +3991,8 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
 |--
   “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) + 1)) ”
 
-noncomputable def solver_safety_wit_46 : Prop :=
+noncomputable def solver_safety_wit_46 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
   ((( &( "n" ) )) # Int |-> (nv))
@@ -3891,7 +4025,8 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_safety_wit_47 : Prop :=
+noncomputable def solver_safety_wit_47 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval = (0 : Int))) ,
@@ -3959,7 +4094,8 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
   “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) - 1)) ”
 )
 
-noncomputable def solver_safety_wit_47_split_goal_1 : Prop :=
+noncomputable def solver_safety_wit_47_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval = (0 : Int))) ,
   ((( &( "n" ) )) # Int |-> (nv))
@@ -3991,7 +4127,8 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
 |--
   “ (((Z.quot (lo + hi) 2) - 1) <= INT_MAX) ”
 
-noncomputable def solver_safety_wit_47_split_goal_2 : Prop :=
+noncomputable def solver_safety_wit_47_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval = (0 : Int))) ,
   ((( &( "n" ) )) # Int |-> (nv))
@@ -4023,7 +4160,8 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
 |--
   “ ((INT_MIN) <= ((Z.quot (lo + hi) 2) - 1)) ”
 
-noncomputable def solver_safety_wit_48 : Prop :=
+noncomputable def solver_safety_wit_48 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval = (0 : Int))) ,
   ((( &( "n" ) )) # Int |-> (nv))
@@ -4056,7 +4194,8 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def solver_entail_wit_1 : Prop :=
+noncomputable def solver_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (Int × Int)),
@@ -4124,7 +4263,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (Pr
   ** (intArray.undef_full retval_3 ((2 * nv) - 2))
 )
 
-noncomputable def solver_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (1 <= kv)) (PreH5 : (kv < nv)) (PreH6 : (nv <= 100000)) (PreH7 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH8 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH9 : (Pre nv kv edges)) (PreH10 : (nn = nv)) (PreH11 : (kk = kv)) (PreH12 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH14 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -4136,7 +4276,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (Pr
 |--
   “ forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1)))) ”
 
-noncomputable def solver_entail_wit_1_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (1 <= kv)) (PreH5 : (kv < nv)) (PreH6 : (nv <= 100000)) (PreH7 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH8 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH9 : (Pre nv kv edges)) (PreH10 : (nn = nv)) (PreH11 : (kk = kv)) (PreH12 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH14 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -4148,7 +4289,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (Pr
 |--
   “ forall (q : Int), ((((0 : Int) <= q) ∧ (q < (0 : Int))) -> ((Znth q (@List.nil Int) (0 : Int)) = (-1))) ”
 
-noncomputable def solver_entail_wit_1_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (1 <= kv)) (PreH5 : (kv < nv)) (PreH6 : (nv <= 100000)) (PreH7 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH8 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH9 : (Pre nv kv edges)) (PreH10 : (nn = nv)) (PreH11 : (kk = kv)) (PreH12 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH14 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -4160,7 +4302,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (Pr
 |--
   “ (((@Zlength Int) ((@List.nil Int))) = (0 : Int)) ”
 
-noncomputable def solver_entail_wit_1_split_goal_spatial : Prop :=
+noncomputable def solver_entail_wit_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (PreH3 : (retval ≠ (0 : Int))) (PreH4 : (1 <= kv)) (PreH5 : (kv < nv)) (PreH6 : (nv <= 100000)) (PreH7 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH8 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH9 : (Pre nv kv edges)) (PreH10 : (nn = nv)) (PreH11 : (kk = kv)) (PreH12 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH14 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -4176,7 +4319,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (retval_2 ≠ (0 : Int))) (Pr
   ** (intArray.undef_full retval_2 ((2 * nv) - 2))
   ** (intArray.undef_full retval_3 ((2 * nv) - 2))
 
-noncomputable def solver_entail_wit_2 : Prop :=
+noncomputable def solver_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -4232,19 +4376,22 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <
   &&  emp
 )
 
-noncomputable def solver_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   forall (q : Int), ((((0 : Int) <= q) ∧ (q < (i + 1))) -> ((Znth q (head_init ++ ((-1) :: (@List.nil Int))) (0 : Int)) = (-1)))
 
-noncomputable def solver_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (((@Zlength Int) ((head_init ++ ((-1) :: (@List.nil Int))))) = (i + 1))
 
-noncomputable def solver_entail_wit_3 : Prop :=
+noncomputable def solver_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
@@ -4307,31 +4454,36 @@ forall (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (CurrentEdgeFresh edges (0 : Int))
 
-noncomputable def solver_entail_wit_3_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (AdjacencyBuildState nv edges (0 : Int) head_init (@List.nil Int) (@List.nil Int))
 
-noncomputable def solver_entail_wit_3_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_3_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (((@Zlength Int) ((@List.nil Int))) = (0 : Int))
 
-noncomputable def solver_entail_wit_3_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_3_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (((@Zlength Int) ((@List.nil Int))) = (0 : Int))
 
-noncomputable def solver_entail_wit_4 : Prop :=
+noncomputable def solver_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
@@ -4396,37 +4548,43 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   &&  emp
 )
 
-noncomputable def solver_entail_wit_4_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (CurrentEdgeFresh edges (i + 1))
 
-noncomputable def solver_entail_wit_4_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (AdjacencyBuildState nv edges (i + 1) ((@replace_Znth Int) ((Znth i ev_data (0 : Int))) (((2 * i) + 1)) (((@replace_Znth Int) ((Znth i eu_data (0 : Int))) ((2 * i)) (head_data)))) ((to_done ++ ((Znth i ev_data (0 : Int)) :: (@List.nil Int))) ++ ((Znth i eu_data (0 : Int)) :: (@List.nil Int))) ((next_done ++ ((Znth (Znth i eu_data (0 : Int)) head_data (0 : Int)) :: (@List.nil Int))) ++ ((Znth (Znth i ev_data (0 : Int)) ((@replace_Znth Int) ((Znth i eu_data (0 : Int))) ((2 * i)) (head_data)) (0 : Int)) :: (@List.nil Int))))
 
-noncomputable def solver_entail_wit_4_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (((@Zlength Int) (((next_done ++ ((Znth (Znth i eu_data (0 : Int)) head_data (0 : Int)) :: (@List.nil Int))) ++ ((Znth (Znth i ev_data (0 : Int)) ((@replace_Znth Int) ((Znth i eu_data (0 : Int))) ((2 * i)) (head_data)) (0 : Int)) :: (@List.nil Int))))) = (((2 * i) + 1) + 1))
 
-noncomputable def solver_entail_wit_4_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (((@Zlength Int) (((to_done ++ ((Znth i ev_data (0 : Int)) :: (@List.nil Int))) ++ ((Znth i eu_data (0 : Int)) :: (@List.nil Int))))) = (((2 * i) + 1) + 1))
 
-noncomputable def solver_entail_wit_4_split_goal_5 : Prop :=
+noncomputable def solver_entail_wit_4_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (((@Zlength Int) (((@replace_Znth Int) ((Znth i ev_data (0 : Int))) (((2 * i) + 1)) (((@replace_Znth Int) ((Znth i eu_data (0 : Int))) ((2 * i)) (head_data)))))) = nv)
 
-noncomputable def solver_entail_wit_5 : Prop :=
+noncomputable def solver_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
@@ -4481,13 +4639,15 @@ forall (PreH1 : ((i + 1) >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_5_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_5_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) >= nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
   (AdjacencyModel nv edges head_data to_done next_done)
 
-noncomputable def solver_entail_wit_6 : Prop :=
+noncomputable def solver_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (__default : (Option Int)),
@@ -4575,7 +4735,8 @@ forall (PreH1 : ((0 : Int) <= INT_MAX)) (PreH2 : ((-1) <= INT_MAX)) (PreH3 : ((0
   ** (intArray.seg retval_2 (0 : Int) 1 order_data)
 )
 
-noncomputable def solver_entail_wit_7 : Prop :=
+noncomputable def solver_entail_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
@@ -4657,7 +4818,8 @@ forall (PreH1 : (i < top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_8 : Prop :=
+noncomputable def solver_entail_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) ,
 forall (__default : (Option Int)),
@@ -4737,31 +4899,36 @@ forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_8_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < top)) (PreH4 : (1 <= top)) (PreH5 : (top <= nv)) (PreH6 : ((0 : Int) <= v)) (PreH7 : (v < nv)) (PreH8 : (v = (Znth i order_data (0 : Int)))) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH15 : (((@Zlength Int) (order_data)) = top)) (PreH16 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH19 : (Pre nv kv edges)) (PreH20 : (TreeAttachmentCut edges)) (PreH21 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH22 : (TraversalEntryState nv edges i order_data parent_cells)) ,
   ((((Znth v head_data (0 : Int)) ≠ (-1)) ∧ ((Znth (Znth v head_data (0 : Int)) to_data (0 : Int)) ≠ parent_v)) -> (top < nv))
 
-noncomputable def solver_entail_wit_8_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < top)) (PreH4 : (1 <= top)) (PreH5 : (top <= nv)) (PreH6 : ((0 : Int) <= v)) (PreH7 : (v < nv)) (PreH8 : (v = (Znth i order_data (0 : Int)))) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH15 : (((@Zlength Int) (order_data)) = top)) (PreH16 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH19 : (Pre nv kv edges)) (PreH20 : (TreeAttachmentCut edges)) (PreH21 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH22 : (TraversalEntryState nv edges i order_data parent_cells)) ,
   (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v (Znth v head_data (0 : Int)))
 
-noncomputable def solver_entail_wit_8_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < top)) (PreH4 : (1 <= top)) (PreH5 : (top <= nv)) (PreH6 : ((0 : Int) <= v)) (PreH7 : (v < nv)) (PreH8 : (v = (Znth i order_data (0 : Int)))) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH15 : (((@Zlength Int) (order_data)) = top)) (PreH16 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH19 : (Pre nv kv edges)) (PreH20 : (TreeAttachmentCut edges)) (PreH21 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH22 : (TraversalEntryState nv edges i order_data parent_cells)) ,
   ((Znth v head_data (0 : Int)) < ((2 * nv) - 2))
 
-noncomputable def solver_entail_wit_8_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_8_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < top)) (PreH4 : (1 <= top)) (PreH5 : (top <= nv)) (PreH6 : ((0 : Int) <= v)) (PreH7 : (v < nv)) (PreH8 : (v = (Znth i order_data (0 : Int)))) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH15 : (((@Zlength Int) (order_data)) = top)) (PreH16 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH19 : (Pre nv kv edges)) (PreH20 : (TreeAttachmentCut edges)) (PreH21 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH22 : (TraversalEntryState nv edges i order_data parent_cells)) ,
   ((-1) <= (Znth v head_data (0 : Int)))
 
-noncomputable def solver_entail_wit_9 : Prop :=
+noncomputable def solver_entail_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH2 : (e ≠ (-1))) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < top)) (PreH6 : (1 <= top)) (PreH7 : (top <= nv)) (PreH8 : ((0 : Int) <= v)) (PreH9 : (v < nv)) (PreH10 : ((-1) <= parent_v)) (PreH11 : (parent_v < nv)) (PreH12 : (v = (Znth i order_data (0 : Int)))) (PreH13 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH14 : ((-1) <= e)) (PreH15 : (e < ((2 * nv) - 2))) (PreH16 : (((@Zlength Int) (head_data)) = nv)) (PreH17 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH18 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH19 : (((@Zlength Int) (order_data)) = top)) (PreH20 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH23 : (Pre nv kv edges)) (PreH24 : (TreeAttachmentCut edges)) (PreH25 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH26 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH27 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -4863,7 +5030,8 @@ forall (PreH1 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH2 : (e ≠ (-1))
   ** (intArray.undef_seg order_p top nv)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_entail_wit_10 : Prop :=
+noncomputable def solver_entail_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
@@ -4931,13 +5099,15 @@ forall (PreH1 : (e = (-1))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : ((0 : Int) 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_10_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_10_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (e = (-1))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < top)) (PreH5 : (1 <= top)) (PreH6 : (top <= nv)) (PreH7 : ((0 : Int) <= v)) (PreH8 : (v < nv)) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : (v = (Znth i order_data (0 : Int)))) (PreH12 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH13 : ((-1) <= e)) (PreH14 : (e < ((2 * nv) - 2))) (PreH15 : (((@Zlength Int) (head_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : (((@Zlength Int) (order_data)) = top)) (PreH19 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH22 : (Pre nv kv edges)) (PreH23 : (TreeAttachmentCut edges)) (PreH24 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH25 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH26 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   (TraversalEntryState nv edges (i + 1) order_data parent_cells)
 
-noncomputable def solver_entail_wit_11_1 : Prop :=
+noncomputable def solver_entail_wit_11_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
@@ -5020,49 +5190,57 @@ forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_M
   &&  emp
 )
 
-noncomputable def solver_entail_wit_11_1_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_11_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   ((((Znth e next_data (0 : Int)) ≠ (-1)) ∧ ((Znth (Znth e next_data (0 : Int)) to_data (0 : Int)) ≠ parent_v)) -> ((top + 1) < nv))
 
-noncomputable def solver_entail_wit_11_1_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_11_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   (TraversalAdjState nv edges i (order_data ++ ((Znth e to_data (0 : Int)) :: (@List.nil Int))) ((@replace_Znth (Option Int)) ((Znth e to_data (0 : Int))) (((@Option.some Int) (v))) (parent_cells)) head_data to_data next_data v parent_v (Znth e next_data (0 : Int)))
 
-noncomputable def solver_entail_wit_11_1_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_11_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   forall (q : Int), ((((0 : Int) <= q) ∧ (q < (top + 1))) -> ((((0 : Int) <= (Znth q (order_data ++ ((Znth e to_data (0 : Int)) :: (@List.nil Int))) (0 : Int))) ∧ ((Znth q (order_data ++ ((Znth e to_data (0 : Int)) :: (@List.nil Int))) (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q (order_data ++ ((Znth e to_data (0 : Int)) :: (@List.nil Int))) (0 : Int)) ((@replace_Znth (Option Int)) ((Znth e to_data (0 : Int))) (((@Option.some Int) (v))) (parent_cells)) __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))
 
-noncomputable def solver_entail_wit_11_1_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_11_1_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   (((@Zlength (Option Int)) (((@replace_Znth (Option Int)) ((Znth e to_data (0 : Int))) (((@Option.some Int) (v))) (parent_cells)))) = nv)
 
-noncomputable def solver_entail_wit_11_1_split_goal_5 : Prop :=
+noncomputable def solver_entail_wit_11_1_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   (((@Zlength Int) ((order_data ++ ((Znth e to_data (0 : Int)) :: (@List.nil Int))))) = (top + 1))
 
-noncomputable def solver_entail_wit_11_1_split_goal_6 : Prop :=
+noncomputable def solver_entail_wit_11_1_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   ((Znth v ((@replace_Znth (Option Int)) ((Znth e to_data (0 : Int))) (((@Option.some Int) (v))) (parent_cells)) __default) = ((@Option.some Int) (parent_v)))
 
-noncomputable def solver_entail_wit_11_1_split_goal_7 : Prop :=
+noncomputable def solver_entail_wit_11_1_split_goal_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   (v = (Znth i (order_data ++ ((Znth e to_data (0 : Int)) :: (@List.nil Int))) (0 : Int)))
 
-noncomputable def solver_entail_wit_11_2 : Prop :=
+noncomputable def solver_entail_wit_11_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
@@ -5140,19 +5318,22 @@ forall (PreH1 : ((Znth e to_data (0 : Int)) = parent_v)) (PreH2 : (e ≠ (-1))) 
   &&  emp
 )
 
-noncomputable def solver_entail_wit_11_2_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_11_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : ((Znth e to_data (0 : Int)) = parent_v)) (PreH2 : (e ≠ (-1))) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < top)) (PreH6 : (1 <= top)) (PreH7 : (top <= nv)) (PreH8 : ((0 : Int) <= v)) (PreH9 : (v < nv)) (PreH10 : ((-1) <= parent_v)) (PreH11 : (parent_v < nv)) (PreH12 : (v = (Znth i order_data (0 : Int)))) (PreH13 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH14 : ((-1) <= e)) (PreH15 : (e < ((2 * nv) - 2))) (PreH16 : (((@Zlength Int) (head_data)) = nv)) (PreH17 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH18 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH19 : (((@Zlength Int) (order_data)) = top)) (PreH20 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH23 : (Pre nv kv edges)) (PreH24 : (TreeAttachmentCut edges)) (PreH25 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH26 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH27 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   ((((Znth e next_data (0 : Int)) ≠ (-1)) ∧ ((Znth (Znth e next_data (0 : Int)) to_data (0 : Int)) ≠ parent_v)) -> (top < nv))
 
-noncomputable def solver_entail_wit_11_2_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_11_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : ((Znth e to_data (0 : Int)) = parent_v)) (PreH2 : (e ≠ (-1))) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < top)) (PreH6 : (1 <= top)) (PreH7 : (top <= nv)) (PreH8 : ((0 : Int) <= v)) (PreH9 : (v < nv)) (PreH10 : ((-1) <= parent_v)) (PreH11 : (parent_v < nv)) (PreH12 : (v = (Znth i order_data (0 : Int)))) (PreH13 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH14 : ((-1) <= e)) (PreH15 : (e < ((2 * nv) - 2))) (PreH16 : (((@Zlength Int) (head_data)) = nv)) (PreH17 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH18 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH19 : (((@Zlength Int) (order_data)) = top)) (PreH20 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH23 : (Pre nv kv edges)) (PreH24 : (TreeAttachmentCut edges)) (PreH25 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH26 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH27 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
   (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v (Znth e next_data (0 : Int)))
 
-noncomputable def solver_entail_wit_12 : Prop :=
+noncomputable def solver_entail_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
@@ -5237,7 +5418,8 @@ forall (PreH1 : (i >= top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top))
   ** (intArray.full order_p nv order_data_2)
 )
 
-noncomputable def solver_entail_wit_13 : Prop :=
+noncomputable def solver_entail_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (ans : Int) (hi : Int) (lo : Int) ,
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength Int) (head_data)) = nv)) (PreH6 : (((@Zlength Int) (parent_data)) = nv)) (PreH7 : (((@Zlength Int) (order_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : (SearchState nv kv edges lo hi ans)) ,
@@ -5307,37 +5489,44 @@ forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (
   &&  emp
 )
 
-noncomputable def solver_entail_wit_13_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_13_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (ans : Int) (hi : Int) (lo : Int) ,
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength Int) (head_data)) = nv)) (PreH6 : (((@Zlength Int) (parent_data)) = nv)) (PreH7 : (((@Zlength Int) (order_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : (SearchState nv kv edges lo hi ans)) ,
   (ans <= nv)
 
-noncomputable def solver_entail_wit_13_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_13_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (ans : Int) (hi : Int) (lo : Int) ,
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength Int) (head_data)) = nv)) (PreH6 : (((@Zlength Int) (parent_data)) = nv)) (PreH7 : (((@Zlength Int) (order_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : (SearchState nv kv edges lo hi ans)) ,
   (1 <= ans)
 
-noncomputable def solver_entail_wit_13_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_13_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (ans : Int) (hi : Int) (lo : Int) ,
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength Int) (head_data)) = nv)) (PreH6 : (((@Zlength Int) (parent_data)) = nv)) (PreH7 : (((@Zlength Int) (order_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : (SearchState nv kv edges lo hi ans)) ,
   (hi <= nv)
 
-noncomputable def solver_entail_wit_13_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_13_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (ans : Int) (hi : Int) (lo : Int) ,
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength Int) (head_data)) = nv)) (PreH6 : (((@Zlength Int) (parent_data)) = nv)) (PreH7 : (((@Zlength Int) (order_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : (SearchState nv kv edges lo hi ans)) ,
   ((0 : Int) <= hi)
 
-noncomputable def solver_entail_wit_13_split_goal_5 : Prop :=
+noncomputable def solver_entail_wit_13_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (ans : Int) (hi : Int) (lo : Int) ,
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength Int) (head_data)) = nv)) (PreH6 : (((@Zlength Int) (parent_data)) = nv)) (PreH7 : (((@Zlength Int) (order_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : (SearchState nv kv edges lo hi ans)) ,
   (lo <= (nv + 1))
 
-noncomputable def solver_entail_wit_13_split_goal_6 : Prop :=
+noncomputable def solver_entail_wit_13_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (ans : Int) (hi : Int) (lo : Int) ,
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength Int) (head_data)) = nv)) (PreH6 : (((@Zlength Int) (parent_data)) = nv)) (PreH7 : (((@Zlength Int) (order_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH11 : (Pre nv kv edges)) (PreH12 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH13 : (RootedOrderModel nv edges parent_data order_data)) (PreH14 : (SearchState nv kv edges lo hi ans)) ,
   (1 <= lo)
 
-noncomputable def solver_entail_wit_14_1 : Prop :=
+noncomputable def solver_entail_wit_14_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
@@ -5406,32 +5595,38 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
   &&  emp
 )
 
-noncomputable def solver_entail_wit_14_1_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_14_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
   (SearchState nv kv edges ((Z.quot (lo + hi) 2) + 1) hi (Z.quot (lo + hi) 2))
 
-noncomputable def solver_entail_wit_14_1_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_14_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
   ((Z.quot (lo + hi) 2) <= nv)
 
-noncomputable def solver_entail_wit_14_1_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_14_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
   (1 <= (Z.quot (lo + hi) 2))
 
-noncomputable def solver_entail_wit_14_1_split_goal_4 : Prop :=
+noncomputable def solver_entail_wit_14_1_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
   (((Z.quot (lo + hi) 2) + 1) <= (nv + 1))
 
-noncomputable def solver_entail_wit_14_1_split_goal_5 : Prop :=
+noncomputable def solver_entail_wit_14_1_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval ≠ (0 : Int))) ,
   (1 <= ((Z.quot (lo + hi) 2) + 1))
 
-noncomputable def solver_entail_wit_14_2 : Prop :=
+noncomputable def solver_entail_wit_14_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval = (0 : Int))) ,
@@ -5498,22 +5693,26 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval
   &&  emp
 )
 
-noncomputable def solver_entail_wit_14_2_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_14_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval = (0 : Int))) ,
   (SearchState nv kv edges lo ((Z.quot (lo + hi) 2) - 1) ans)
 
-noncomputable def solver_entail_wit_14_2_split_goal_2 : Prop :=
+noncomputable def solver_entail_wit_14_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval = (0 : Int))) ,
   (((Z.quot (lo + hi) 2) - 1) <= nv)
 
-noncomputable def solver_entail_wit_14_2_split_goal_3 : Prop :=
+noncomputable def solver_entail_wit_14_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval <= 1)) (PreH3 : ((retval ≠ (0 : Int)) ↔ (ThresholdFeasible nv kv edges (Z.quot (lo + hi) 2)))) (PreH4 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH5 : (lo <= hi)) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= lo)) (PreH8 : (lo <= (nv + 1))) (PreH9 : ((0 : Int) <= hi)) (PreH10 : (hi <= nv)) (PreH11 : (1 <= ans)) (PreH12 : (ans <= nv)) (PreH13 : (((@Zlength Int) (head_data)) = nv)) (PreH14 : (((@Zlength Int) (parent_data)) = nv)) (PreH15 : (((@Zlength Int) (order_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH19 : (Pre nv kv edges)) (PreH20 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH21 : (RootedOrderModel nv edges parent_data order_data)) (PreH22 : (SearchState nv kv edges lo hi ans)) (PreH23 : (retval = (0 : Int))) ,
   ((0 : Int) <= ((Z.quot (lo + hi) 2) - 1))
 
-noncomputable def solver_entail_wit_15 : Prop :=
+noncomputable def solver_entail_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (lo > hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1))) (PreH5 : ((0 : Int) <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (Pre nv kv edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (RootedOrderModel nv edges parent_data order_data)) (PreH18 : (SearchState nv kv edges lo hi ans)) ,
@@ -5574,12 +5773,14 @@ forall (PreH1 : (lo > hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (
   &&  emp
 )
 
-noncomputable def solver_entail_wit_15_split_goal_1 : Prop :=
+noncomputable def solver_entail_wit_15_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (lo > hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1))) (PreH5 : ((0 : Int) <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (Pre nv kv edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (RootedOrderModel nv edges parent_data order_data)) (PreH18 : (SearchState nv kv edges lo hi ans)) ,
   ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)
 
-noncomputable def solver_return_wit_1 : Prop :=
+noncomputable def solver_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
@@ -5617,7 +5818,8 @@ forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tr
   ** (intArray.full ev ((@Zlength (Int × Int)) (edges)) ev_data)
 )
 
-noncomputable def solver_return_wit_1_split_goal_spatial : Prop :=
+noncomputable def solver_return_wit_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.full eu (nv - 1) eu_data)
@@ -5626,7 +5828,8 @@ forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tr
   (intArray.full eu ((@Zlength (Int × Int)) (edges)) eu_data)
   ** (intArray.full ev ((@Zlength (Int × Int)) (edges)) ev_data)
 
-noncomputable def solver_partial_solve_wit_1 : Prop :=
+noncomputable def solver_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (head_before : Int) (to_before : Int) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (1 <= kv)) (PreH2 : (kv < nv)) (PreH3 : (nv <= 100000)) (PreH4 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH6 : (Pre nv kv edges)) (PreH7 : (nn = nv)) (PreH8 : (kk = kv)) (PreH9 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH10 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH11 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -5665,7 +5868,8 @@ forall (PreH1 : (1 <= kv)) (PreH2 : (kv < nv)) (PreH3 : (nv <= 100000)) (PreH4 :
   ** ((( &( "order" ) )) # Ptr |-> (order_before))
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_before))
 
-noncomputable def solver_partial_solve_wit_2 : Prop :=
+noncomputable def solver_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (to_before : Int) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH7 : (Pre nv kv edges)) (PreH8 : (nn = nv)) (PreH9 : (kk = kv)) (PreH10 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH11 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -5707,7 +5911,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) 
   ** ((( &( "order" ) )) # Ptr |-> (order_before))
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_before))
 
-noncomputable def solver_partial_solve_wit_3 : Prop :=
+noncomputable def solver_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (next_before : Int) (parent_before : Int) (order_before : Int) (size_before : Int) (nn : Int) (kk : Int) (eu : Int) (ev : Int) (retval : Int) (retval_2 : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= kv)) (PreH4 : (kv < nv)) (PreH5 : (nv <= 100000)) (PreH6 : (((@Zlength (Int × Int)) (edges)) = (nv - 1))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((1 <= ((@Prod.fst Int Int) ((Znth i edges __default)))) ∧ (((@Prod.fst Int Int) ((Znth i edges __default))) <= nv)) ∧ ((1 <= ((@Prod.snd Int Int) ((Znth i edges __default)))) ∧ (((@Prod.snd Int Int) ((Znth i edges __default))) <= nv))))) (PreH8 : (Pre nv kv edges)) (PreH9 : (nn = nv)) (PreH10 : (kk = kv)) (PreH11 : (((@Zlength Int) (eu_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH12 : (((@Zlength Int) (ev_data)) = ((@Zlength (Int × Int)) (edges)))) (PreH13 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength (Int × Int)) (edges)))) -> (((Znth i eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth i edges __default))) - 1)) ∧ ((Znth i ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth i edges __default))) - 1))))) ,
@@ -5752,7 +5957,8 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   ** ((( &( "order" ) )) # Ptr |-> (order_before))
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_before))
 
-noncomputable def solver_partial_solve_wit_4 : Prop :=
+noncomputable def solver_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_init : (List Int)) (i : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= nv)) (PreH8 : (((@Zlength Int) (head_init)) = i)) (PreH9 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < i)) -> ((Znth q head_init (0 : Int)) = (-1)))) (PreH10 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -5797,7 +6003,8 @@ forall (PreH1 : (i < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <
   ** (intArray.undef_full to_p ((2 * nv) - 2))
   ** (intArray.undef_full next_p ((2 * nv) - 2))
 
-noncomputable def solver_partial_solve_wit_5 : Prop :=
+noncomputable def solver_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -5848,7 +6055,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** (intArray.seg next_p (0 : Int) ec next_done)
   ** (intArray.undef_seg next_p ec ((2 * nv) - 2))
 
-noncomputable def solver_partial_solve_wit_6 : Prop :=
+noncomputable def solver_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -5899,7 +6107,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** (intArray.seg next_p (0 : Int) ec next_done)
   ** (intArray.undef_seg next_p ec ((2 * nv) - 2))
 
-noncomputable def solver_partial_solve_wit_7 : Prop :=
+noncomputable def solver_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -5950,7 +6159,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** (intArray.seg next_p (0 : Int) ec next_done)
   ** (intArray.undef_seg next_p ec ((2 * nv) - 2))
 
-noncomputable def solver_partial_solve_wit_8 : Prop :=
+noncomputable def solver_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -6001,7 +6211,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** (intArray.seg next_p (0 : Int) ec next_done)
   ** (intArray.undef_seg next_p ec ((2 * nv) - 2))
 
-noncomputable def solver_partial_solve_wit_9 : Prop :=
+noncomputable def solver_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -6052,7 +6263,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_before))
   ** (intArray.seg next_p (0 : Int) ec next_done)
 
-noncomputable def solver_partial_solve_wit_10 : Prop :=
+noncomputable def solver_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -6103,7 +6315,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** ((( &( "order" ) )) # Ptr |-> (order_before))
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_before))
 
-noncomputable def solver_partial_solve_wit_11 : Prop :=
+noncomputable def solver_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -6154,7 +6367,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** ((( &( "order" ) )) # Ptr |-> (order_before))
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_before))
 
-noncomputable def solver_partial_solve_wit_12 : Prop :=
+noncomputable def solver_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -6205,7 +6419,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** ((( &( "order" ) )) # Ptr |-> (order_before))
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_before))
 
-noncomputable def solver_partial_solve_wit_13 : Prop :=
+noncomputable def solver_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -6256,7 +6471,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** ((( &( "order" ) )) # Ptr |-> (order_before))
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_before))
 
-noncomputable def solver_partial_solve_wit_14 : Prop :=
+noncomputable def solver_partial_solve_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_done : (List Int)) (next_done : (List Int)) (i : Int) (ec : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= (nv - 1))) (PreH8 : (ec = (2 * i))) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_done)) = ec)) (PreH11 : (((@Zlength Int) (next_done)) = ec)) (PreH12 : (AdjacencyBuildState nv edges i head_data to_done next_done)) (PreH13 : (CurrentEdgeFresh edges i)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < (nv - 1))) -> (((((((0 : Int) <= (Znth j eu_data (0 : Int))) ∧ ((Znth j eu_data (0 : Int)) < nv)) ∧ ((0 : Int) <= (Znth j ev_data (0 : Int)))) ∧ ((Znth j ev_data (0 : Int)) < nv)) ∧ ((Znth j eu_data (0 : Int)) = (((@Prod.fst Int Int) ((Znth j edges __default))) - 1))) ∧ ((Znth j ev_data (0 : Int)) = (((@Prod.snd Int Int) ((Znth j edges __default))) - 1))))) ,
@@ -6307,7 +6523,8 @@ forall (PreH1 : ((i + 1) < nv)) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 :
   ** ((( &( "order" ) )) # Ptr |-> (order_before))
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_before))
 
-noncomputable def solver_partial_solve_wit_15 : Prop :=
+noncomputable def solver_partial_solve_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (parent_before : Int) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) ,
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (PreH4 : (nv <= 100000)) (PreH5 : (Pre nv kv edges)) (PreH6 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH7 : (((@Zlength Int) (head_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.full eu (nv - 1) eu_data)
@@ -6349,7 +6566,8 @@ forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : (1 <= kv)) (PreH3 : (kv < nv)) (
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def solver_partial_solve_wit_16 : Prop :=
+noncomputable def solver_partial_solve_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (order_before : Int) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= kv)) (PreH4 : (kv < nv)) (PreH5 : (nv <= 100000)) (PreH6 : (Pre nv kv edges)) (PreH7 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH8 : (((@Zlength Int) (head_data)) = nv)) (PreH9 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH10 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.undef_full retval nv)
@@ -6394,7 +6612,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 :
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def solver_partial_solve_wit_17 : Prop :=
+noncomputable def solver_partial_solve_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (size_before : Int) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= kv)) (PreH5 : (kv < nv)) (PreH6 : (nv <= 100000)) (PreH7 : (Pre nv kv edges)) (PreH8 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH11 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.undef_full retval_2 nv)
@@ -6442,7 +6661,8 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def solver_partial_solve_wit_18 : Prop :=
+noncomputable def solver_partial_solve_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (PreH3 : (((@Zlength (Option Int)) (cells)) = nv)) (PreH4 : (retval_2 ≠ (0 : Int))) (PreH5 : (retval ≠ (0 : Int))) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.mixed_full retval_3 nv cells)
@@ -6494,7 +6714,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (P
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def solver_partial_solve_wit_19 : Prop :=
+noncomputable def solver_partial_solve_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (ec : Int) (retval : Int) (retval_2 : Int) (retval_3 : Int) (cells : (List (Option Int))) ,
 forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (PreH3 : (((@Zlength (Option Int)) (cells)) = nv)) (PreH4 : (retval_2 ≠ (0 : Int))) (PreH5 : (retval ≠ (0 : Int))) (PreH6 : (ec = ((2 * nv) - 2))) (PreH7 : (1 <= kv)) (PreH8 : (kv < nv)) (PreH9 : (nv <= 100000)) (PreH10 : (Pre nv kv edges)) (PreH11 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (((retval_2 + ((0 : Int) * sizeof(INT)))) # Int |-> ((0 : Int)))
@@ -6548,7 +6769,8 @@ forall (PreH1 : (retval_3 ≠ (0 : Int))) (PreH2 : (FreshSizeCells nv cells)) (P
   ** (intArray.full to_p ((2 * nv) - 2) to_data)
   ** (intArray.full next_p ((2 * nv) - 2) next_data)
 
-noncomputable def solver_partial_solve_wit_20 : Prop :=
+noncomputable def solver_partial_solve_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (ec : Int) (top : Int) (i : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (i < top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) (PreH4 : (top <= nv)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= top)) (PreH7 : (((@Zlength Int) (head_data)) = nv)) (PreH8 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH9 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH10 : (((@Zlength Int) (order_data)) = top)) (PreH11 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH12 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH13 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH14 : (Pre nv kv edges)) (PreH15 : (TreeAttachmentCut edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (TraversalEntryState nv edges i order_data parent_cells)) ,
@@ -6606,7 +6828,8 @@ forall (PreH1 : (i < top)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= top)) 
   ** (intArray.undef_seg order_p top nv)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_21 : Prop :=
+noncomputable def solver_partial_solve_wit_21 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < top)) (PreH4 : (1 <= top)) (PreH5 : (top <= nv)) (PreH6 : ((0 : Int) <= v)) (PreH7 : (v < nv)) (PreH8 : (v = (Znth i order_data (0 : Int)))) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH12 : (((@Zlength Int) (head_data)) = nv)) (PreH13 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH14 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH15 : (((@Zlength Int) (order_data)) = top)) (PreH16 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH17 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH18 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH19 : (Pre nv kv edges)) (PreH20 : (TreeAttachmentCut edges)) (PreH21 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH22 : (TraversalEntryState nv edges i order_data parent_cells)) ,
@@ -6671,7 +6894,8 @@ forall (PreH1 : (ec = ((2 * nv) - 2))) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < 
   ** (intArray.undef_seg order_p top nv)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_22 : Prop :=
+noncomputable def solver_partial_solve_wit_22 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (e ≠ (-1))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < top)) (PreH5 : (1 <= top)) (PreH6 : (top <= nv)) (PreH7 : ((0 : Int) <= v)) (PreH8 : (v < nv)) (PreH9 : ((-1) <= parent_v)) (PreH10 : (parent_v < nv)) (PreH11 : (v = (Znth i order_data (0 : Int)))) (PreH12 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH13 : ((-1) <= e)) (PreH14 : (e < ((2 * nv) - 2))) (PreH15 : (((@Zlength Int) (head_data)) = nv)) (PreH16 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH17 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH18 : (((@Zlength Int) (order_data)) = top)) (PreH19 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH20 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH22 : (Pre nv kv edges)) (PreH23 : (TreeAttachmentCut edges)) (PreH24 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH25 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH26 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -6738,7 +6962,8 @@ forall (PreH1 : (e ≠ (-1))) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : ((0 : Int
   ** (intArray.undef_seg order_p top nv)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_23 : Prop :=
+noncomputable def solver_partial_solve_wit_23 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -6821,7 +7046,8 @@ forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_M
   ** (intArray.undef_seg order_p top nv)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_24 : Prop :=
+noncomputable def solver_partial_solve_wit_24 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -6904,7 +7130,8 @@ forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_M
   ** (intArray.undef_seg order_p top nv)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_25 : Prop :=
+noncomputable def solver_partial_solve_wit_25 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -6987,7 +7214,8 @@ forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_M
   ** (intArray.undef_seg order_p top nv)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_26 : Prop :=
+noncomputable def solver_partial_solve_wit_26 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -7070,7 +7298,8 @@ forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_M
   ** (intArray.seg order_p (0 : Int) top order_data)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_27 : Prop :=
+noncomputable def solver_partial_solve_wit_27 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_MAX)) (PreH4 : (v <= INT_MAX)) (PreH5 : (i <= INT_MAX)) (PreH6 : (ec <= INT_MAX)) (PreH7 : (kv <= INT_MAX)) (PreH8 : (nv <= INT_MAX)) (PreH9 : (e >= INT_MIN)) (PreH10 : (parent_v >= INT_MIN)) (PreH11 : (v >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : (ec >= INT_MIN)) (PreH14 : (kv >= INT_MIN)) (PreH15 : (nv >= INT_MIN)) (PreH16 : ((Znth e to_data (0 : Int)) ≠ parent_v)) (PreH17 : (e ≠ (-1))) (PreH18 : (ec = ((2 * nv) - 2))) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i < top)) (PreH21 : (1 <= top)) (PreH22 : (top <= nv)) (PreH23 : ((0 : Int) <= v)) (PreH24 : (v < nv)) (PreH25 : ((-1) <= parent_v)) (PreH26 : (parent_v < nv)) (PreH27 : (v = (Znth i order_data (0 : Int)))) (PreH28 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH29 : ((-1) <= e)) (PreH30 : (e < ((2 * nv) - 2))) (PreH31 : (((@Zlength Int) (head_data)) = nv)) (PreH32 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH33 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH34 : (((@Zlength Int) (order_data)) = top)) (PreH35 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH36 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH37 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH38 : (Pre nv kv edges)) (PreH39 : (TreeAttachmentCut edges)) (PreH40 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH41 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH42 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -7153,7 +7382,8 @@ forall (PreH1 : (top < nv)) (PreH2 : (e <= INT_MAX)) (PreH3 : (parent_v <= INT_M
   ** (intArray.full head_p nv head_data)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_28 : Prop :=
+noncomputable def solver_partial_solve_wit_28 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (order_data : (List Int)) (parent_cells : (List (Option Int))) (parent_v : Int) (ec : Int) (i : Int) (top : Int) (v : Int) (e : Int) ,
 forall (__default : (Option Int)),
 forall (PreH1 : ((Znth e to_data (0 : Int)) = parent_v)) (PreH2 : (e ≠ (-1))) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i < top)) (PreH6 : (1 <= top)) (PreH7 : (top <= nv)) (PreH8 : ((0 : Int) <= v)) (PreH9 : (v < nv)) (PreH10 : ((-1) <= parent_v)) (PreH11 : (parent_v < nv)) (PreH12 : (v = (Znth i order_data (0 : Int)))) (PreH13 : ((Znth v parent_cells __default) = ((@Option.some Int) (parent_v)))) (PreH14 : ((-1) <= e)) (PreH15 : (e < ((2 * nv) - 2))) (PreH16 : (((@Zlength Int) (head_data)) = nv)) (PreH17 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH18 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH19 : (((@Zlength Int) (order_data)) = top)) (PreH20 : (((@Zlength (Option Int)) (parent_cells)) = nv)) (PreH21 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < top)) -> ((((0 : Int) <= (Znth q order_data (0 : Int))) ∧ ((Znth q order_data (0 : Int)) < nv)) ∧ exists (pv : Int), ((((Znth (Znth q order_data (0 : Int)) parent_cells __default) = ((@Option.some Int) (pv))) ∧ ((-1) <= pv)) ∧ (pv < nv))))) (PreH22 : forall (q : Int), ((((0 : Int) <= q) ∧ (q < ((2 * nv) - 2))) -> (((((0 : Int) <= (Znth q to_data (0 : Int))) ∧ ((Znth q to_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth q next_data (0 : Int)))) ∧ ((Znth q next_data (0 : Int)) < ((2 * nv) - 2))))) (PreH23 : (Pre nv kv edges)) (PreH24 : (TreeAttachmentCut edges)) (PreH25 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH26 : (TraversalAdjState nv edges i order_data parent_cells head_data to_data next_data v parent_v e)) (PreH27 : (((e ≠ (-1)) ∧ ((Znth e to_data (0 : Int)) ≠ parent_v)) -> (top < nv))) ,
@@ -7221,7 +7451,8 @@ forall (PreH1 : ((Znth e to_data (0 : Int)) = parent_v)) (PreH2 : (e ≠ (-1))) 
   ** (intArray.undef_seg order_p top nv)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_29_pure : Prop :=
+noncomputable def solver_partial_solve_wit_29_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1))) (PreH5 : ((0 : Int) <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (Pre nv kv edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (RootedOrderModel nv edges parent_data order_data)) (PreH18 : (SearchState nv kv edges lo hi ans)) ,
@@ -7295,7 +7526,8 @@ forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_
   “ (nv <= 100000) ”
 )
 
-noncomputable def solver_partial_solve_wit_29_pure_split_goal_1 : Prop :=
+noncomputable def solver_partial_solve_wit_29_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_MAX)) (PreH4 : (ec <= INT_MAX)) (PreH5 : (kv <= INT_MAX)) (PreH6 : (nv <= INT_MAX)) (PreH7 : ((Z.quot (lo + hi) 2) <= INT_MAX)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (hi >= INT_MIN)) (PreH10 : (lo >= INT_MIN)) (PreH11 : (ec >= INT_MIN)) (PreH12 : (kv >= INT_MIN)) (PreH13 : (nv >= INT_MIN)) (PreH14 : ((Z.quot (lo + hi) 2) >= INT_MIN)) (PreH15 : (lo <= hi)) (PreH16 : (ec = ((2 * nv) - 2))) (PreH17 : (1 <= lo)) (PreH18 : (lo <= (nv + 1))) (PreH19 : ((0 : Int) <= hi)) (PreH20 : (hi <= nv)) (PreH21 : (1 <= ans)) (PreH22 : (ans <= nv)) (PreH23 : (((@Zlength Int) (head_data)) = nv)) (PreH24 : (((@Zlength Int) (parent_data)) = nv)) (PreH25 : (((@Zlength Int) (order_data)) = nv)) (PreH26 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH27 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH29 : (Pre nv kv edges)) (PreH30 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH31 : (RootedOrderModel nv edges parent_data order_data)) (PreH32 : (SearchState nv kv edges lo hi ans)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -7327,7 +7559,8 @@ forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_
 |--
   “ (1 <= (Z.quot (lo + hi) 2)) ”
 
-noncomputable def solver_partial_solve_wit_29_pure_split_goal_2 : Prop :=
+noncomputable def solver_partial_solve_wit_29_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_MAX)) (PreH4 : (ec <= INT_MAX)) (PreH5 : (kv <= INT_MAX)) (PreH6 : (nv <= INT_MAX)) (PreH7 : ((Z.quot (lo + hi) 2) <= INT_MAX)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (hi >= INT_MIN)) (PreH10 : (lo >= INT_MIN)) (PreH11 : (ec >= INT_MIN)) (PreH12 : (kv >= INT_MIN)) (PreH13 : (nv >= INT_MIN)) (PreH14 : ((Z.quot (lo + hi) 2) >= INT_MIN)) (PreH15 : (lo <= hi)) (PreH16 : (ec = ((2 * nv) - 2))) (PreH17 : (1 <= lo)) (PreH18 : (lo <= (nv + 1))) (PreH19 : ((0 : Int) <= hi)) (PreH20 : (hi <= nv)) (PreH21 : (1 <= ans)) (PreH22 : (ans <= nv)) (PreH23 : (((@Zlength Int) (head_data)) = nv)) (PreH24 : (((@Zlength Int) (parent_data)) = nv)) (PreH25 : (((@Zlength Int) (order_data)) = nv)) (PreH26 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH27 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH29 : (Pre nv kv edges)) (PreH30 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH31 : (RootedOrderModel nv edges parent_data order_data)) (PreH32 : (SearchState nv kv edges lo hi ans)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -7359,7 +7592,8 @@ forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_
 |--
   “ ((Z.quot (lo + hi) 2) <= nv) ”
 
-noncomputable def solver_partial_solve_wit_29_pure_split_goal_3 : Prop :=
+noncomputable def solver_partial_solve_wit_29_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_MAX)) (PreH4 : (ec <= INT_MAX)) (PreH5 : (kv <= INT_MAX)) (PreH6 : (nv <= INT_MAX)) (PreH7 : ((Z.quot (lo + hi) 2) <= INT_MAX)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (hi >= INT_MIN)) (PreH10 : (lo >= INT_MIN)) (PreH11 : (ec >= INT_MIN)) (PreH12 : (kv >= INT_MIN)) (PreH13 : (nv >= INT_MIN)) (PreH14 : ((Z.quot (lo + hi) 2) >= INT_MIN)) (PreH15 : (lo <= hi)) (PreH16 : (ec = ((2 * nv) - 2))) (PreH17 : (1 <= lo)) (PreH18 : (lo <= (nv + 1))) (PreH19 : ((0 : Int) <= hi)) (PreH20 : (hi <= nv)) (PreH21 : (1 <= ans)) (PreH22 : (ans <= nv)) (PreH23 : (((@Zlength Int) (head_data)) = nv)) (PreH24 : (((@Zlength Int) (parent_data)) = nv)) (PreH25 : (((@Zlength Int) (order_data)) = nv)) (PreH26 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH27 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH29 : (Pre nv kv edges)) (PreH30 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH31 : (RootedOrderModel nv edges parent_data order_data)) (PreH32 : (SearchState nv kv edges lo hi ans)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -7391,7 +7625,8 @@ forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_
 |--
   “ (1 <= kv) ”
 
-noncomputable def solver_partial_solve_wit_29_pure_split_goal_4 : Prop :=
+noncomputable def solver_partial_solve_wit_29_pure_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_MAX)) (PreH4 : (ec <= INT_MAX)) (PreH5 : (kv <= INT_MAX)) (PreH6 : (nv <= INT_MAX)) (PreH7 : ((Z.quot (lo + hi) 2) <= INT_MAX)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (hi >= INT_MIN)) (PreH10 : (lo >= INT_MIN)) (PreH11 : (ec >= INT_MIN)) (PreH12 : (kv >= INT_MIN)) (PreH13 : (nv >= INT_MIN)) (PreH14 : ((Z.quot (lo + hi) 2) >= INT_MIN)) (PreH15 : (lo <= hi)) (PreH16 : (ec = ((2 * nv) - 2))) (PreH17 : (1 <= lo)) (PreH18 : (lo <= (nv + 1))) (PreH19 : ((0 : Int) <= hi)) (PreH20 : (hi <= nv)) (PreH21 : (1 <= ans)) (PreH22 : (ans <= nv)) (PreH23 : (((@Zlength Int) (head_data)) = nv)) (PreH24 : (((@Zlength Int) (parent_data)) = nv)) (PreH25 : (((@Zlength Int) (order_data)) = nv)) (PreH26 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH27 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH29 : (Pre nv kv edges)) (PreH30 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH31 : (RootedOrderModel nv edges parent_data order_data)) (PreH32 : (SearchState nv kv edges lo hi ans)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -7423,7 +7658,8 @@ forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_
 |--
   “ (kv < nv) ”
 
-noncomputable def solver_partial_solve_wit_29_pure_split_goal_5 : Prop :=
+noncomputable def solver_partial_solve_wit_29_pure_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_MAX)) (PreH4 : (ec <= INT_MAX)) (PreH5 : (kv <= INT_MAX)) (PreH6 : (nv <= INT_MAX)) (PreH7 : ((Z.quot (lo + hi) 2) <= INT_MAX)) (PreH8 : (ans >= INT_MIN)) (PreH9 : (hi >= INT_MIN)) (PreH10 : (lo >= INT_MIN)) (PreH11 : (ec >= INT_MIN)) (PreH12 : (kv >= INT_MIN)) (PreH13 : (nv >= INT_MIN)) (PreH14 : ((Z.quot (lo + hi) 2) >= INT_MIN)) (PreH15 : (lo <= hi)) (PreH16 : (ec = ((2 * nv) - 2))) (PreH17 : (1 <= lo)) (PreH18 : (lo <= (nv + 1))) (PreH19 : ((0 : Int) <= hi)) (PreH20 : (hi <= nv)) (PreH21 : (1 <= ans)) (PreH22 : (ans <= nv)) (PreH23 : (((@Zlength Int) (head_data)) = nv)) (PreH24 : (((@Zlength Int) (parent_data)) = nv)) (PreH25 : (((@Zlength Int) (order_data)) = nv)) (PreH26 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH27 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH28 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH29 : (Pre nv kv edges)) (PreH30 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH31 : (RootedOrderModel nv edges parent_data order_data)) (PreH32 : (SearchState nv kv edges lo hi ans)) ,
   ((( &( "mid" ) )) # Int |-> ((Z.quot (lo + hi) 2)))
@@ -7455,7 +7691,8 @@ forall (PreH1 : (ans <= INT_MAX)) (PreH2 : (hi <= INT_MAX)) (PreH3 : (lo <= INT_
 |--
   “ (nv <= 100000) ”
 
-noncomputable def solver_partial_solve_wit_29_aux : Prop :=
+noncomputable def solver_partial_solve_wit_29_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (ec : Int) (lo : Int) (hi : Int) (ans : Int) ,
 forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) (PreH4 : (lo <= (nv + 1))) (PreH5 : ((0 : Int) <= hi)) (PreH6 : (hi <= nv)) (PreH7 : (1 <= ans)) (PreH8 : (ans <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < nv)) -> (((((0 : Int) <= (Znth j order_data (0 : Int))) ∧ ((Znth j order_data (0 : Int)) < nv)) ∧ ((-1) <= (Znth j parent_data (0 : Int)))) ∧ ((Znth j parent_data (0 : Int)) < nv)))) (PreH15 : (Pre nv kv edges)) (PreH16 : (AdjacencyModel nv edges head_data to_data next_data)) (PreH17 : (RootedOrderModel nv edges parent_data order_data)) (PreH18 : (SearchState nv kv edges lo hi ans)) ,
   (intArray.full eu (nv - 1) eu_data)
@@ -7524,9 +7761,11 @@ forall (PreH1 : (lo <= hi)) (PreH2 : (ec = ((2 * nv) - 2))) (PreH3 : (1 <= lo)) 
   ** (intArray.full eu (nv - 1) eu_data)
   ** (intArray.full ev (nv - 1) ev_data)
 
-noncomputable def solver_partial_solve_wit_29 : Prop := solver_partial_solve_wit_29_pure -> solver_partial_solve_wit_29_aux
+noncomputable def solver_partial_solve_wit_29 [programVariables : CEnv] : Prop :=
+  solver_partial_solve_wit_29_pure (programVariables := programVariables) -> solver_partial_solve_wit_29_aux (programVariables := programVariables)
 
-noncomputable def solver_partial_solve_wit_30 : Prop :=
+noncomputable def solver_partial_solve_wit_30 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.full eu (nv - 1) eu_data)
@@ -7578,7 +7817,8 @@ forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tr
   ** (intArray.full order_p nv order_data)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_31_pure : Prop :=
+noncomputable def solver_partial_solve_wit_31_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
@@ -7640,7 +7880,8 @@ forall (PreH1 : (hi <= INT_MAX)) (PreH2 : (lo <= INT_MAX)) (PreH3 : (ec <= INT_M
   “ ((0 : Int) <= ((2 * nv) - 2)) ”
 )
 
-noncomputable def solver_partial_solve_wit_31_pure_split_goal_1 : Prop :=
+noncomputable def solver_partial_solve_wit_31_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (hi <= INT_MAX)) (PreH2 : (lo <= INT_MAX)) (PreH3 : (ec <= INT_MAX)) (PreH4 : (ans <= INT_MAX)) (PreH5 : (kv <= INT_MAX)) (PreH6 : (nv <= INT_MAX)) (PreH7 : (hi >= INT_MIN)) (PreH8 : (lo >= INT_MIN)) (PreH9 : (ec >= INT_MIN)) (PreH10 : (ans >= INT_MIN)) (PreH11 : (kv >= INT_MIN)) (PreH12 : (nv >= INT_MIN)) (PreH13 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH14 : (Pre nv kv edges)) (PreH15 : (ec = ((2 * nv) - 2))) (PreH16 : (1 <= lo)) (PreH17 : (lo <= (nv + 1))) (PreH18 : ((0 : Int) <= hi)) (PreH19 : (hi < lo)) (PreH20 : (hi <= nv)) (PreH21 : (((@Zlength Int) (head_data)) = nv)) (PreH22 : (((@Zlength Int) (parent_data)) = nv)) (PreH23 : (((@Zlength Int) (order_data)) = nv)) (PreH24 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH25 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   ((( &( "eu" ) )) # Ptr |-> (eu))
@@ -7670,7 +7911,8 @@ forall (PreH1 : (hi <= INT_MAX)) (PreH2 : (lo <= INT_MAX)) (PreH3 : (ec <= INT_M
 |--
   “ ((0 : Int) <= ((2 * nv) - 2)) ”
 
-noncomputable def solver_partial_solve_wit_31_aux : Prop :=
+noncomputable def solver_partial_solve_wit_31_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.full eu (nv - 1) eu_data)
@@ -7720,9 +7962,11 @@ forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tr
   ** (intArray.full order_p nv order_data)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_31 : Prop := solver_partial_solve_wit_31_pure -> solver_partial_solve_wit_31_aux
+noncomputable def solver_partial_solve_wit_31 [programVariables : CEnv] : Prop :=
+  solver_partial_solve_wit_31_pure (programVariables := programVariables) -> solver_partial_solve_wit_31_aux (programVariables := programVariables)
 
-noncomputable def solver_partial_solve_wit_32_pure : Prop :=
+noncomputable def solver_partial_solve_wit_32_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
@@ -7782,7 +8026,8 @@ forall (PreH1 : (hi <= INT_MAX)) (PreH2 : (lo <= INT_MAX)) (PreH3 : (ec <= INT_M
   “ ((0 : Int) <= ((2 * nv) - 2)) ”
 )
 
-noncomputable def solver_partial_solve_wit_32_pure_split_goal_1 : Prop :=
+noncomputable def solver_partial_solve_wit_32_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (hi <= INT_MAX)) (PreH2 : (lo <= INT_MAX)) (PreH3 : (ec <= INT_MAX)) (PreH4 : (ans <= INT_MAX)) (PreH5 : (kv <= INT_MAX)) (PreH6 : (nv <= INT_MAX)) (PreH7 : (hi >= INT_MIN)) (PreH8 : (lo >= INT_MIN)) (PreH9 : (ec >= INT_MIN)) (PreH10 : (ans >= INT_MIN)) (PreH11 : (kv >= INT_MIN)) (PreH12 : (nv >= INT_MIN)) (PreH13 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH14 : (Pre nv kv edges)) (PreH15 : (ec = ((2 * nv) - 2))) (PreH16 : (1 <= lo)) (PreH17 : (lo <= (nv + 1))) (PreH18 : ((0 : Int) <= hi)) (PreH19 : (hi < lo)) (PreH20 : (hi <= nv)) (PreH21 : (((@Zlength Int) (head_data)) = nv)) (PreH22 : (((@Zlength Int) (parent_data)) = nv)) (PreH23 : (((@Zlength Int) (order_data)) = nv)) (PreH24 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH25 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   ((( &( "eu" ) )) # Ptr |-> (eu))
@@ -7811,7 +8056,8 @@ forall (PreH1 : (hi <= INT_MAX)) (PreH2 : (lo <= INT_MAX)) (PreH3 : (ec <= INT_M
 |--
   “ ((0 : Int) <= ((2 * nv) - 2)) ”
 
-noncomputable def solver_partial_solve_wit_32_aux : Prop :=
+noncomputable def solver_partial_solve_wit_32_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.full eu (nv - 1) eu_data)
@@ -7859,9 +8105,11 @@ forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tr
   ** (intArray.full order_p nv order_data)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_32 : Prop := solver_partial_solve_wit_32_pure -> solver_partial_solve_wit_32_aux
+noncomputable def solver_partial_solve_wit_32 [programVariables : CEnv] : Prop :=
+  solver_partial_solve_wit_32_pure (programVariables := programVariables) -> solver_partial_solve_wit_32_aux (programVariables := programVariables)
 
-noncomputable def solver_partial_solve_wit_33 : Prop :=
+noncomputable def solver_partial_solve_wit_33 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.full eu (nv - 1) eu_data)
@@ -7907,7 +8155,8 @@ forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tr
   ** (intArray.full order_p nv order_data)
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_34 : Prop :=
+noncomputable def solver_partial_solve_wit_34 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.full eu (nv - 1) eu_data)
@@ -7951,7 +8200,8 @@ forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tr
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_p))
   ** (intArray.undef_full size_p nv)
 
-noncomputable def solver_partial_solve_wit_35 : Prop :=
+noncomputable def solver_partial_solve_wit_35 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (nv : Int) (kv : Int) (edges : (List (Int × Int))) (eu_data : (List Int)) (ev_data : (List Int)) (eu : Int) (ev : Int) (head_data : (List Int)) (to_data : (List Int)) (next_data : (List Int)) (parent_data : (List Int)) (order_data : (List Int)) (head_p : Int) (to_p : Int) (next_p : Int) (parent_p : Int) (order_p : Int) (size_p : Int) (ans : Int) (ec : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_lib.Spec  nv kv edges ans)) (PreH2 : (Pre nv kv edges)) (PreH3 : (ec = ((2 * nv) - 2))) (PreH4 : (1 <= lo)) (PreH5 : (lo <= (nv + 1))) (PreH6 : ((0 : Int) <= hi)) (PreH7 : (hi < lo)) (PreH8 : (hi <= nv)) (PreH9 : (((@Zlength Int) (head_data)) = nv)) (PreH10 : (((@Zlength Int) (parent_data)) = nv)) (PreH11 : (((@Zlength Int) (order_data)) = nv)) (PreH12 : (((@Zlength Int) (to_data)) = ((2 * nv) - 2))) (PreH13 : (((@Zlength Int) (next_data)) = ((2 * nv) - 2))) ,
   (intArray.full eu (nv - 1) eu_data)
@@ -7993,158 +8243,158 @@ forall (PreH1 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tr
   ** ((( &( "size_sub" ) )) # Ptr |-> (size_p))
 
 
-structure VC_Correct : Type where
-  proof_of_feasible_safety_wit_1 : feasible_safety_wit_1
-  proof_of_feasible_safety_wit_2 : feasible_safety_wit_2
-  proof_of_feasible_safety_wit_3 : feasible_safety_wit_3
-  proof_of_feasible_safety_wit_4 : feasible_safety_wit_4
-  proof_of_feasible_safety_wit_5 : feasible_safety_wit_5
-  proof_of_feasible_safety_wit_6 : feasible_safety_wit_6
-  proof_of_feasible_safety_wit_7 : feasible_safety_wit_7
-  proof_of_feasible_safety_wit_8 : feasible_safety_wit_8
-  proof_of_feasible_safety_wit_9 : feasible_safety_wit_9
-  proof_of_feasible_safety_wit_10 : feasible_safety_wit_10
-  proof_of_feasible_safety_wit_11 : feasible_safety_wit_11
-  proof_of_feasible_safety_wit_12 : feasible_safety_wit_12
-  proof_of_feasible_safety_wit_13 : feasible_safety_wit_13
-  proof_of_feasible_safety_wit_15 : feasible_safety_wit_15
-  proof_of_feasible_safety_wit_16 : feasible_safety_wit_16
-  proof_of_feasible_safety_wit_17 : feasible_safety_wit_17
-  proof_of_feasible_safety_wit_18 : feasible_safety_wit_18
-  proof_of_feasible_safety_wit_19 : feasible_safety_wit_19
-  proof_of_feasible_safety_wit_20 : feasible_safety_wit_20
-  proof_of_feasible_safety_wit_21 : feasible_safety_wit_21
-  proof_of_feasible_safety_wit_22 : feasible_safety_wit_22
-  proof_of_feasible_safety_wit_23 : feasible_safety_wit_23
-  proof_of_feasible_safety_wit_25 : feasible_safety_wit_25
-  proof_of_feasible_partial_solve_wit_1 : feasible_partial_solve_wit_1
-  proof_of_feasible_partial_solve_wit_2 : feasible_partial_solve_wit_2
-  proof_of_feasible_partial_solve_wit_3 : feasible_partial_solve_wit_3
-  proof_of_feasible_partial_solve_wit_4 : feasible_partial_solve_wit_4
-  proof_of_feasible_partial_solve_wit_5 : feasible_partial_solve_wit_5
-  proof_of_feasible_partial_solve_wit_6 : feasible_partial_solve_wit_6
-  proof_of_feasible_partial_solve_wit_7 : feasible_partial_solve_wit_7
-  proof_of_feasible_partial_solve_wit_8 : feasible_partial_solve_wit_8
-  proof_of_feasible_partial_solve_wit_9 : feasible_partial_solve_wit_9
-  proof_of_feasible_partial_solve_wit_10 : feasible_partial_solve_wit_10
-  proof_of_feasible_partial_solve_wit_11 : feasible_partial_solve_wit_11
-  proof_of_feasible_partial_solve_wit_12 : feasible_partial_solve_wit_12
-  proof_of_feasible_partial_solve_wit_13 : feasible_partial_solve_wit_13
-  proof_of_feasible_partial_solve_wit_14 : feasible_partial_solve_wit_14
-  proof_of_solver_safety_wit_1 : solver_safety_wit_1
-  proof_of_solver_safety_wit_2 : solver_safety_wit_2
-  proof_of_solver_safety_wit_3 : solver_safety_wit_3
-  proof_of_solver_safety_wit_4 : solver_safety_wit_4
-  proof_of_solver_safety_wit_5 : solver_safety_wit_5
-  proof_of_solver_safety_wit_6 : solver_safety_wit_6
-  proof_of_solver_safety_wit_7 : solver_safety_wit_7
-  proof_of_solver_safety_wit_8 : solver_safety_wit_8
-  proof_of_solver_safety_wit_9 : solver_safety_wit_9
-  proof_of_solver_safety_wit_10 : solver_safety_wit_10
-  proof_of_solver_safety_wit_11 : solver_safety_wit_11
-  proof_of_solver_safety_wit_12 : solver_safety_wit_12
-  proof_of_solver_safety_wit_13 : solver_safety_wit_13
-  proof_of_solver_safety_wit_14 : solver_safety_wit_14
-  proof_of_solver_safety_wit_15 : solver_safety_wit_15
-  proof_of_solver_safety_wit_16 : solver_safety_wit_16
-  proof_of_solver_safety_wit_17 : solver_safety_wit_17
-  proof_of_solver_safety_wit_18 : solver_safety_wit_18
-  proof_of_solver_safety_wit_19 : solver_safety_wit_19
-  proof_of_solver_safety_wit_20 : solver_safety_wit_20
-  proof_of_solver_safety_wit_21 : solver_safety_wit_21
-  proof_of_solver_safety_wit_22 : solver_safety_wit_22
-  proof_of_solver_safety_wit_23 : solver_safety_wit_23
-  proof_of_solver_safety_wit_24 : solver_safety_wit_24
-  proof_of_solver_safety_wit_25 : solver_safety_wit_25
-  proof_of_solver_safety_wit_26 : solver_safety_wit_26
-  proof_of_solver_safety_wit_27 : solver_safety_wit_27
-  proof_of_solver_safety_wit_28 : solver_safety_wit_28
-  proof_of_solver_safety_wit_29 : solver_safety_wit_29
-  proof_of_solver_safety_wit_30 : solver_safety_wit_30
-  proof_of_solver_safety_wit_31 : solver_safety_wit_31
-  proof_of_solver_safety_wit_32 : solver_safety_wit_32
-  proof_of_solver_safety_wit_33 : solver_safety_wit_33
-  proof_of_solver_safety_wit_34 : solver_safety_wit_34
-  proof_of_solver_safety_wit_35 : solver_safety_wit_35
-  proof_of_solver_safety_wit_36 : solver_safety_wit_36
-  proof_of_solver_safety_wit_37 : solver_safety_wit_37
-  proof_of_solver_safety_wit_40 : solver_safety_wit_40
-  proof_of_solver_safety_wit_41 : solver_safety_wit_41
-  proof_of_solver_safety_wit_42 : solver_safety_wit_42
-  proof_of_solver_safety_wit_44 : solver_safety_wit_44
-  proof_of_solver_safety_wit_46 : solver_safety_wit_46
-  proof_of_solver_safety_wit_48 : solver_safety_wit_48
-  proof_of_solver_entail_wit_9 : solver_entail_wit_9
-  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1
-  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2
-  proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3
-  proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4
-  proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5
-  proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6
-  proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7
-  proof_of_solver_partial_solve_wit_8 : solver_partial_solve_wit_8
-  proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9
-  proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10
-  proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11
-  proof_of_solver_partial_solve_wit_12 : solver_partial_solve_wit_12
-  proof_of_solver_partial_solve_wit_13 : solver_partial_solve_wit_13
-  proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14
-  proof_of_solver_partial_solve_wit_15 : solver_partial_solve_wit_15
-  proof_of_solver_partial_solve_wit_16 : solver_partial_solve_wit_16
-  proof_of_solver_partial_solve_wit_17 : solver_partial_solve_wit_17
-  proof_of_solver_partial_solve_wit_18 : solver_partial_solve_wit_18
-  proof_of_solver_partial_solve_wit_19 : solver_partial_solve_wit_19
-  proof_of_solver_partial_solve_wit_20 : solver_partial_solve_wit_20
-  proof_of_solver_partial_solve_wit_21 : solver_partial_solve_wit_21
-  proof_of_solver_partial_solve_wit_22 : solver_partial_solve_wit_22
-  proof_of_solver_partial_solve_wit_23 : solver_partial_solve_wit_23
-  proof_of_solver_partial_solve_wit_24 : solver_partial_solve_wit_24
-  proof_of_solver_partial_solve_wit_25 : solver_partial_solve_wit_25
-  proof_of_solver_partial_solve_wit_26 : solver_partial_solve_wit_26
-  proof_of_solver_partial_solve_wit_27 : solver_partial_solve_wit_27
-  proof_of_solver_partial_solve_wit_28 : solver_partial_solve_wit_28
-  proof_of_solver_partial_solve_wit_29 : solver_partial_solve_wit_29
-  proof_of_solver_partial_solve_wit_30 : solver_partial_solve_wit_30
-  proof_of_solver_partial_solve_wit_31 : solver_partial_solve_wit_31
-  proof_of_solver_partial_solve_wit_32 : solver_partial_solve_wit_32
-  proof_of_solver_partial_solve_wit_33 : solver_partial_solve_wit_33
-  proof_of_solver_partial_solve_wit_34 : solver_partial_solve_wit_34
-  proof_of_solver_partial_solve_wit_35 : solver_partial_solve_wit_35
-  proof_of_feasible_safety_wit_14 : feasible_safety_wit_14
-  proof_of_feasible_safety_wit_24 : feasible_safety_wit_24
-  proof_of_feasible_entail_wit_1 : feasible_entail_wit_1
-  proof_of_feasible_entail_wit_2 : feasible_entail_wit_2
-  proof_of_feasible_entail_wit_3 : feasible_entail_wit_3
-  proof_of_feasible_entail_wit_4_1 : feasible_entail_wit_4_1
-  proof_of_feasible_entail_wit_4_2 : feasible_entail_wit_4_2
-  proof_of_feasible_entail_wit_4_3 : feasible_entail_wit_4_3
-  proof_of_feasible_entail_wit_4_4 : feasible_entail_wit_4_4
-  proof_of_feasible_return_wit_1 : feasible_return_wit_1
-  proof_of_feasible_return_wit_2 : feasible_return_wit_2
-  proof_of_solver_safety_wit_38 : solver_safety_wit_38
-  proof_of_solver_safety_wit_39 : solver_safety_wit_39
-  proof_of_solver_safety_wit_43 : solver_safety_wit_43
-  proof_of_solver_safety_wit_45 : solver_safety_wit_45
-  proof_of_solver_safety_wit_47 : solver_safety_wit_47
-  proof_of_solver_entail_wit_1 : solver_entail_wit_1
-  proof_of_solver_entail_wit_2 : solver_entail_wit_2
-  proof_of_solver_entail_wit_3 : solver_entail_wit_3
-  proof_of_solver_entail_wit_4 : solver_entail_wit_4
-  proof_of_solver_entail_wit_5 : solver_entail_wit_5
-  proof_of_solver_entail_wit_6 : solver_entail_wit_6
-  proof_of_solver_entail_wit_7 : solver_entail_wit_7
-  proof_of_solver_entail_wit_8 : solver_entail_wit_8
-  proof_of_solver_entail_wit_10 : solver_entail_wit_10
-  proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1
-  proof_of_solver_entail_wit_11_2 : solver_entail_wit_11_2
-  proof_of_solver_entail_wit_12 : solver_entail_wit_12
-  proof_of_solver_entail_wit_13 : solver_entail_wit_13
-  proof_of_solver_entail_wit_14_1 : solver_entail_wit_14_1
-  proof_of_solver_entail_wit_14_2 : solver_entail_wit_14_2
-  proof_of_solver_entail_wit_15 : solver_entail_wit_15
-  proof_of_solver_return_wit_1 : solver_return_wit_1
-  proof_of_solver_partial_solve_wit_29_pure : solver_partial_solve_wit_29_pure
-  proof_of_solver_partial_solve_wit_31_pure : solver_partial_solve_wit_31_pure
-  proof_of_solver_partial_solve_wit_32_pure : solver_partial_solve_wit_32_pure
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_feasible_safety_wit_1 : feasible_safety_wit_1 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_2 : feasible_safety_wit_2 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_3 : feasible_safety_wit_3 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_4 : feasible_safety_wit_4 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_5 : feasible_safety_wit_5 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_6 : feasible_safety_wit_6 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_7 : feasible_safety_wit_7 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_8 : feasible_safety_wit_8 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_9 : feasible_safety_wit_9 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_10 : feasible_safety_wit_10 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_11 : feasible_safety_wit_11 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_12 : feasible_safety_wit_12 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_13 : feasible_safety_wit_13 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_15 : feasible_safety_wit_15 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_16 : feasible_safety_wit_16 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_17 : feasible_safety_wit_17 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_18 : feasible_safety_wit_18 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_19 : feasible_safety_wit_19 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_20 : feasible_safety_wit_20 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_21 : feasible_safety_wit_21 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_22 : feasible_safety_wit_22 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_23 : feasible_safety_wit_23 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_25 : feasible_safety_wit_25 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_1 : feasible_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_2 : feasible_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_3 : feasible_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_4 : feasible_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_5 : feasible_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_6 : feasible_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_7 : feasible_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_8 : feasible_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_9 : feasible_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_10 : feasible_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_11 : feasible_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_12 : feasible_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_13 : feasible_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_feasible_partial_solve_wit_14 : feasible_partial_solve_wit_14 (programVariables := programVariables)
+  proof_of_solver_safety_wit_1 : solver_safety_wit_1 (programVariables := programVariables)
+  proof_of_solver_safety_wit_2 : solver_safety_wit_2 (programVariables := programVariables)
+  proof_of_solver_safety_wit_3 : solver_safety_wit_3 (programVariables := programVariables)
+  proof_of_solver_safety_wit_4 : solver_safety_wit_4 (programVariables := programVariables)
+  proof_of_solver_safety_wit_5 : solver_safety_wit_5 (programVariables := programVariables)
+  proof_of_solver_safety_wit_6 : solver_safety_wit_6 (programVariables := programVariables)
+  proof_of_solver_safety_wit_7 : solver_safety_wit_7 (programVariables := programVariables)
+  proof_of_solver_safety_wit_8 : solver_safety_wit_8 (programVariables := programVariables)
+  proof_of_solver_safety_wit_9 : solver_safety_wit_9 (programVariables := programVariables)
+  proof_of_solver_safety_wit_10 : solver_safety_wit_10 (programVariables := programVariables)
+  proof_of_solver_safety_wit_11 : solver_safety_wit_11 (programVariables := programVariables)
+  proof_of_solver_safety_wit_12 : solver_safety_wit_12 (programVariables := programVariables)
+  proof_of_solver_safety_wit_13 : solver_safety_wit_13 (programVariables := programVariables)
+  proof_of_solver_safety_wit_14 : solver_safety_wit_14 (programVariables := programVariables)
+  proof_of_solver_safety_wit_15 : solver_safety_wit_15 (programVariables := programVariables)
+  proof_of_solver_safety_wit_16 : solver_safety_wit_16 (programVariables := programVariables)
+  proof_of_solver_safety_wit_17 : solver_safety_wit_17 (programVariables := programVariables)
+  proof_of_solver_safety_wit_18 : solver_safety_wit_18 (programVariables := programVariables)
+  proof_of_solver_safety_wit_19 : solver_safety_wit_19 (programVariables := programVariables)
+  proof_of_solver_safety_wit_20 : solver_safety_wit_20 (programVariables := programVariables)
+  proof_of_solver_safety_wit_21 : solver_safety_wit_21 (programVariables := programVariables)
+  proof_of_solver_safety_wit_22 : solver_safety_wit_22 (programVariables := programVariables)
+  proof_of_solver_safety_wit_23 : solver_safety_wit_23 (programVariables := programVariables)
+  proof_of_solver_safety_wit_24 : solver_safety_wit_24 (programVariables := programVariables)
+  proof_of_solver_safety_wit_25 : solver_safety_wit_25 (programVariables := programVariables)
+  proof_of_solver_safety_wit_26 : solver_safety_wit_26 (programVariables := programVariables)
+  proof_of_solver_safety_wit_27 : solver_safety_wit_27 (programVariables := programVariables)
+  proof_of_solver_safety_wit_28 : solver_safety_wit_28 (programVariables := programVariables)
+  proof_of_solver_safety_wit_29 : solver_safety_wit_29 (programVariables := programVariables)
+  proof_of_solver_safety_wit_30 : solver_safety_wit_30 (programVariables := programVariables)
+  proof_of_solver_safety_wit_31 : solver_safety_wit_31 (programVariables := programVariables)
+  proof_of_solver_safety_wit_32 : solver_safety_wit_32 (programVariables := programVariables)
+  proof_of_solver_safety_wit_33 : solver_safety_wit_33 (programVariables := programVariables)
+  proof_of_solver_safety_wit_34 : solver_safety_wit_34 (programVariables := programVariables)
+  proof_of_solver_safety_wit_35 : solver_safety_wit_35 (programVariables := programVariables)
+  proof_of_solver_safety_wit_36 : solver_safety_wit_36 (programVariables := programVariables)
+  proof_of_solver_safety_wit_37 : solver_safety_wit_37 (programVariables := programVariables)
+  proof_of_solver_safety_wit_40 : solver_safety_wit_40 (programVariables := programVariables)
+  proof_of_solver_safety_wit_41 : solver_safety_wit_41 (programVariables := programVariables)
+  proof_of_solver_safety_wit_42 : solver_safety_wit_42 (programVariables := programVariables)
+  proof_of_solver_safety_wit_44 : solver_safety_wit_44 (programVariables := programVariables)
+  proof_of_solver_safety_wit_46 : solver_safety_wit_46 (programVariables := programVariables)
+  proof_of_solver_safety_wit_48 : solver_safety_wit_48 (programVariables := programVariables)
+  proof_of_solver_entail_wit_9 : solver_entail_wit_9 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_1 : solver_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_2 : solver_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_3 : solver_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_4 : solver_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_5 : solver_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_6 : solver_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_7 : solver_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_8 : solver_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_9 : solver_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_10 : solver_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_11 : solver_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_12 : solver_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_13 : solver_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_14 : solver_partial_solve_wit_14 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_15 : solver_partial_solve_wit_15 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_16 : solver_partial_solve_wit_16 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_17 : solver_partial_solve_wit_17 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_18 : solver_partial_solve_wit_18 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_19 : solver_partial_solve_wit_19 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_20 : solver_partial_solve_wit_20 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_21 : solver_partial_solve_wit_21 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_22 : solver_partial_solve_wit_22 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_23 : solver_partial_solve_wit_23 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_24 : solver_partial_solve_wit_24 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_25 : solver_partial_solve_wit_25 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_26 : solver_partial_solve_wit_26 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_27 : solver_partial_solve_wit_27 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_28 : solver_partial_solve_wit_28 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_29 : solver_partial_solve_wit_29 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_30 : solver_partial_solve_wit_30 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_31 : solver_partial_solve_wit_31 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_32 : solver_partial_solve_wit_32 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_33 : solver_partial_solve_wit_33 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_34 : solver_partial_solve_wit_34 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_35 : solver_partial_solve_wit_35 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_14 : feasible_safety_wit_14 (programVariables := programVariables)
+  proof_of_feasible_safety_wit_24 : feasible_safety_wit_24 (programVariables := programVariables)
+  proof_of_feasible_entail_wit_1 : feasible_entail_wit_1 (programVariables := programVariables)
+  proof_of_feasible_entail_wit_2 : feasible_entail_wit_2 (programVariables := programVariables)
+  proof_of_feasible_entail_wit_3 : feasible_entail_wit_3 (programVariables := programVariables)
+  proof_of_feasible_entail_wit_4_1 : feasible_entail_wit_4_1 (programVariables := programVariables)
+  proof_of_feasible_entail_wit_4_2 : feasible_entail_wit_4_2 (programVariables := programVariables)
+  proof_of_feasible_entail_wit_4_3 : feasible_entail_wit_4_3 (programVariables := programVariables)
+  proof_of_feasible_entail_wit_4_4 : feasible_entail_wit_4_4 (programVariables := programVariables)
+  proof_of_feasible_return_wit_1 : feasible_return_wit_1 (programVariables := programVariables)
+  proof_of_feasible_return_wit_2 : feasible_return_wit_2 (programVariables := programVariables)
+  proof_of_solver_safety_wit_38 : solver_safety_wit_38 (programVariables := programVariables)
+  proof_of_solver_safety_wit_39 : solver_safety_wit_39 (programVariables := programVariables)
+  proof_of_solver_safety_wit_43 : solver_safety_wit_43 (programVariables := programVariables)
+  proof_of_solver_safety_wit_45 : solver_safety_wit_45 (programVariables := programVariables)
+  proof_of_solver_safety_wit_47 : solver_safety_wit_47 (programVariables := programVariables)
+  proof_of_solver_entail_wit_1 : solver_entail_wit_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_2 : solver_entail_wit_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_3 : solver_entail_wit_3 (programVariables := programVariables)
+  proof_of_solver_entail_wit_4 : solver_entail_wit_4 (programVariables := programVariables)
+  proof_of_solver_entail_wit_5 : solver_entail_wit_5 (programVariables := programVariables)
+  proof_of_solver_entail_wit_6 : solver_entail_wit_6 (programVariables := programVariables)
+  proof_of_solver_entail_wit_7 : solver_entail_wit_7 (programVariables := programVariables)
+  proof_of_solver_entail_wit_8 : solver_entail_wit_8 (programVariables := programVariables)
+  proof_of_solver_entail_wit_10 : solver_entail_wit_10 (programVariables := programVariables)
+  proof_of_solver_entail_wit_11_1 : solver_entail_wit_11_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_11_2 : solver_entail_wit_11_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_12 : solver_entail_wit_12 (programVariables := programVariables)
+  proof_of_solver_entail_wit_13 : solver_entail_wit_13 (programVariables := programVariables)
+  proof_of_solver_entail_wit_14_1 : solver_entail_wit_14_1 (programVariables := programVariables)
+  proof_of_solver_entail_wit_14_2 : solver_entail_wit_14_2 (programVariables := programVariables)
+  proof_of_solver_entail_wit_15 : solver_entail_wit_15 (programVariables := programVariables)
+  proof_of_solver_return_wit_1 : solver_return_wit_1 (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_29_pure : solver_partial_solve_wit_29_pure (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_31_pure : solver_partial_solve_wit_31_pure (programVariables := programVariables)
+  proof_of_solver_partial_solve_wit_32_pure : solver_partial_solve_wit_32_pure (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P049_1946C_tree_cutting_goal

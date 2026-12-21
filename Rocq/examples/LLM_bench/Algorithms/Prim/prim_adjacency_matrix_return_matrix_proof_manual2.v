@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_return_matrix_goal.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_return_matrix_c_program.
+#[local] Existing Instance prim_adjacency_matrix_return_matrix_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_return_matrix_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.graph_matrix_lib.
@@ -187,7 +189,15 @@ Proof.
   Intros rp.
   rewrite Hrows by lia.
   Exists result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg rp.
-  split_pure_spatial; [change IntPtrArray2.ElemArray.full with IntArray.full; unfold StorePtrAsElement.storeA; sepcon_assoc_change; repeat progress cancel | split_pures; dump_pre_spatial; auto].
+  split_pure_spatial.
+  - cancel (IntPtrArray2.missing_i graph n (Znth i l_vertex_parent 0) rp matrix).
+    change IntPtrArray2.ElemArray.full with IntArray.full.
+    cancel (IntArray.full rp n (Znth (Znth i l_vertex_parent 0) matrix nil)).
+    replace (graph + Znth i l_vertex_parent 0 * ptr_size_Z)
+      with (graph + Znth i l_vertex_parent 0 * 4)
+      by (rewrite ptr_size_Z_eq_4; lia).
+    cancel.
+  - split_pures; dump_pre_spatial; auto.
 Qed.
 
 Lemma proof_of_prim_adjacency_matrix_return_matrix_entail_wit_25_running : prim_adjacency_matrix_return_matrix_entail_wit_25_running.
@@ -200,15 +210,32 @@ Proof.
   destruct Hrshape as [Hrlen Hrrows].
   rewrite (Znth_indep matrix p inhabitant nil) by lia.
   rewrite <- (Hrows p ltac:(lia)) at 1.
-  sep_apply_l_atomic (int_ptr_array2_missing_store_row_merge_to_full graph p n row_ptr matrix (Znth p matrix nil) ltac:(lia)).
-  rewrite replace_Znth_Znth by lia.
-  sep_apply (GraphMatrixPtr.store_graph_intro n (prim_adjacency_matrix_graph_model n g 1000000000) graph matrix PreH18).
   sep_apply (IntPtrArray2.full_split_to_missing_i mst p n result_matrix ltac:(lia)).
   Intros rp.
   rewrite Hrrows by lia.
   Exists result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg rp.
   rewrite (Znth_indep result_matrix p inhabitant nil) by lia.
-  split_pure_spatial; [change IntPtrArray2.ElemArray.full with IntArray.full; unfold StorePtrAsElement.storeA; sepcon_assoc_change; repeat progress cancel | split_pures; dump_pre_spatial; auto].
+  split_pure_spatial.
+  - change IntPtrArray2.ElemArray.full with IntArray.full.
+    cancel (IntArray.full rp n (Znth p result_matrix nil)).
+    cancel (IntPtrArray2.missing_i mst n p rp result_matrix).
+    cancel (IntArray.full visited n l_visited).
+    cancel (IntArray.full lowcost n l_lowcost).
+    cancel (IntArray.full vertex_parent n l_vertex_parent).
+    sep_apply_r_atomic (GraphMatrixPtr.store_graph_intro n
+      (prim_adjacency_matrix_graph_model n g 1000000000) graph matrix PreH18).
+    pose proof (int_ptr_array2_missing_store_row_merge_to_full graph p n
+      row_ptr matrix (Znth p matrix nil) ltac:(lia)) as Hmerge.
+    rewrite replace_Znth_Znth in Hmerge by lia.
+    sep_apply_r_atomic Hmerge.
+    cancel (IntPtrArray2.missing_i graph n p row_ptr matrix).
+    cancel (IntArray.full row_ptr (Zlength (Znth p matrix nil)) (Znth p matrix nil)).
+    change (((mst + p * sizeof(PTR)) # Ptr |-> rp) **
+      ((graph + p * sizeof(PTR)) # Ptr |-> row_ptr) |--
+      ((graph + p * sizeof(PTR)) # Ptr |-> row_ptr) **
+      ((mst + p * sizeof(PTR)) # Ptr |-> rp)).
+    cancel.
+  - split_pures; dump_pre_spatial; auto.
 Qed.
 
 Lemma proof_of_prim_adjacency_matrix_return_matrix_entail_wit_26_running : prim_adjacency_matrix_return_matrix_entail_wit_26_running.
@@ -224,7 +251,15 @@ Proof.
   assert (Hrowlen : Zlength (replace_Znth i w (Znth p result_matrix nil)) = n).
   { rewrite Zlength_replace_Znth. apply Hrrows; lia. }
   replace (IntArray.full mst_row n (replace_Znth i w (Znth p result_matrix nil))) with (IntArray.full mst_row (Zlength (replace_Znth i w (Znth p result_matrix nil))) (replace_Znth i w (Znth p result_matrix nil))) by (rewrite Hrowlen; reflexivity).
-  sep_apply_l_atomic (int_ptr_array2_missing_store_row_merge_to_full mst p n mst_row result_matrix (replace_Znth i w (Znth p result_matrix nil)) ltac:(lia)).
+  pose proof (int_ptr_array2_missing_store_row_merge_to_full mst p n mst_row
+    result_matrix (replace_Znth i w (Znth p result_matrix nil)) ltac:(lia)) as Hmerge.
+  change (IntPtrArray2.missing_i mst n p mst_row result_matrix **
+    ((mst + p * sizeof(PTR)) # Ptr |-> mst_row) **
+    IntArray.full mst_row (Zlength (replace_Znth i w (Znth p result_matrix nil)))
+      (replace_Znth i w (Znth p result_matrix nil)) |--
+    IntPtrArray2.full mst n (replace_Znth p
+      (replace_Znth i w (Znth p result_matrix nil)) result_matrix)) in Hmerge.
+  sep_apply_l_atomic Hmerge.
   fold (set_matrix_entry result_matrix p i w).
   pose proof (set_matrix_entry_shape n result_matrix p i w Hrshape ltac:(lia)) as [Hulen Hurows].
   sep_apply (IntPtrArray2.full_split_to_missing_i mst i n (set_matrix_entry result_matrix p i w) ltac:(lia)).
@@ -232,7 +267,10 @@ Proof.
   rewrite Hurows by lia.
   Exists result_matrix l_visited l_lowcost l_vertex_parent l_edge_parent s_after rg rp.
   rewrite (Znth_indep (set_matrix_entry result_matrix p i w) i inhabitant nil) by lia.
-  split_pure_spatial; [change IntPtrArray2.ElemArray.full with IntArray.full; unfold StorePtrAsElement.storeA; sepcon_assoc_change; repeat progress cancel | split_pures; dump_pre_spatial; auto].
+  split_pure_spatial.
+  - change IntPtrArray2.ElemArray.full with IntArray.full.
+    repeat progress cancel.
+  - split_pures; dump_pre_spatial; auto.
 Qed.
 
 Lemma proof_of_prim_adjacency_matrix_return_matrix_entail_wit_27_running : prim_adjacency_matrix_return_matrix_entail_wit_27_running.
@@ -254,7 +292,18 @@ Proof.
   split_pure_spatial.
   - idtac.
     pose proof (int_ptr_array2_missing_store_row_merge_to_full mst i n mst_row (set_matrix_entry result_matrix p i w) (replace_Znth p w (Znth i (set_matrix_entry result_matrix p i w) nil)) ltac:(lia)) as Hmerge.
-    rewrite Hrow in Hmerge. sep_apply Hmerge. unfold set_undirected_matrix_entry, set_matrix_entry. cancel.
+    rewrite Hrow in Hmerge.
+    change (IntPtrArray2.missing_i mst n i mst_row
+      (set_matrix_entry result_matrix p i w) **
+      ((mst + i * sizeof(PTR)) # Ptr |-> mst_row) **
+      IntArray.full mst_row n
+        (replace_Znth p w (Znth i (set_matrix_entry result_matrix p i w) nil)) |--
+      IntPtrArray2.full mst n (replace_Znth i
+        (replace_Znth p w (Znth i (set_matrix_entry result_matrix p i w) nil))
+        (set_matrix_entry result_matrix p i w))) in Hmerge.
+    sep_apply_l_atomic Hmerge.
+    unfold set_undirected_matrix_entry, set_matrix_entry.
+    cancel.
   - split_pures; dump_pre_spatial; try assumption.
     eapply result_matrix_parent_prefix_step; eauto; try lia.
     + rewrite (Znth_indep l_vertex_parent i (-1) 0) by lia. assumption.

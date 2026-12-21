@@ -1,5 +1,5 @@
 /*@ 
-  Extern Coq (Zabs : Z -> Z) 
+  Extern (Zabs : Z -> Z)
              (Z::max : Z -> Z -> Z)
              (Z::pow : Z -> Z -> Z)
              (mpd_store_Z : Z -> Z -> Z -> Z -> Assertion)

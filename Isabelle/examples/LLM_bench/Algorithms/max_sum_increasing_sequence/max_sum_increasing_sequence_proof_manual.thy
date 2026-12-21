@@ -16,6 +16,10 @@ unbundle qcp_typed_store
 
 local_setup \<open>Printer_External_Syntax.bind [("Forall", "List.list_all")]\<close>
 
+lemma selected_size_int:
+  "sizeof_for_arch CArch.Arch32.ptr_size SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance FET_int = 4"
+  by (simp add: scalar_sizes_for_arch CArch.Arch32.ptr_size_def)
+
 lemma proof_of_maxSumIncreasingSequence_safety_wit_6_split_goal_1: "vc.maxSumIncreasingSequence_safety_wit_6_split_goal_1"
   apply (intro allI impI)
   subgoal premises H for l p n d i j a
@@ -80,7 +84,7 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_2_split_goal_2: "vc.maxSumInc
     case True
     have K: "0\<le>k \<and> k<Zlength d" using H(9,15) True by auto
     have B: "1\<le>Znth k d 0 \<and> Znth k d 0\<le>(k+1)*10000"
-      using H(10) H(15) True by blast
+      using H(10) H(15) True by (blast 6)
     show ?thesis using B by (simp only: msis_znth_app_singleton_old__outer_transitions[OF K])
   next
     case False
@@ -93,7 +97,7 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_2_split_goal_2: "vc.maxSumInc
     have E: "Znth i (d@[Znth i l 0]) 0=Znth i l 0"
       using msis_znth_app_singleton_last__outer_transitions[where xs=d and x="Znth i l 0"]
       by (simp only: H(9))
-    have U0: "Znth i l 0 \<le> 10000" using B by blast
+    have U0: "Znth i l 0 \<le> 10000" using B by (blast 6)
     have I0: "(1::int) \<le> i+1" using H(5) by linarith
     have M: "(1::int)*10000 \<le> (i+1)*10000"
       by (rule mult_right_mono[OF I0]; simp)
@@ -148,25 +152,10 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_4_split_goal_1: "vc.maxSumInc
     by (rule msis_table_pure[OF msis_inner_complete_dp_prefix__outer_transitions[OF F]])
 qed
 
-lemma proof_of_maxSumIncreasingSequence_entail_wit_4_split_goal_2: "(\<forall> (l::(int list)) (numsSize_pre::int) (d_2::(int list)) (ans::int) (j::int) (i::int).
-      ((j >= i) \<longrightarrow>
-      (1 <= numsSize_pre) \<longrightarrow>
-      (numsSize_pre <= 100000) \<longrightarrow>
-      ((Zlength l) = numsSize_pre) \<longrightarrow>
-      (1 <= i) \<longrightarrow>
-      (i < numsSize_pre) \<longrightarrow>
-      (0 <= j) \<longrightarrow>
-      (j <= i) \<longrightarrow>
-      (1 <= ans) \<longrightarrow>
-      (ans <= (i * 10000)) \<longrightarrow>
-      (MSISBestSoFar l i ans) \<longrightarrow>
-      ((Zlength d_2) = (i + 1)) \<longrightarrow>
-      (\<forall> k_2::int. (((0 <= k_2) & (k_2 < (i + 1))) \<longrightarrow> ((1 <= (Znth k_2 d_2 0)) & ((Znth k_2 d_2 0) <= ((k_2 + 1) * 10000))))) \<longrightarrow>
-      (MSISInnerProgress l d_2 i j) \<longrightarrow>
-      (Forall ((<=) (1::int) :: (int => bool)) l) \<longrightarrow>
-      (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < (i + 1))) \<longrightarrow> ((1 <= (Znth k d_2 0)) & ((Znth k d_2 0) <= ((k + 1) * 10000)))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_maxSumIncreasingSequence_entail_wit_4_split_goal_2: "vc.maxSumIncreasingSequence_entail_wit_4_split_goal_2"
   by blast
+*)
 
 lemma proof_of_maxSumIncreasingSequence_entail_wit_5_1_split_goal_1: "vc.maxSumIncreasingSequence_entail_wit_5_1_split_goal_1"
   proof (intro allI impI)
@@ -185,23 +174,10 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_5_1_split_goal_1: "vc.maxSumI
     using P H(1) unfolding MSISBestSoFarFacts_def MSISBestSoFar_def by (auto simp: max_def)
 qed
 
-lemma proof_of_maxSumIncreasingSequence_entail_wit_5_1_split_goal_2: "(\<forall> (l::(int list)) (numsSize_pre::int) (d_2::(int list)) (i::int) (ans::int).
-      (((Znth (i - 0) d_2 0) > ans) \<longrightarrow>
-      (1 <= numsSize_pre) \<longrightarrow>
-      (numsSize_pre <= 100000) \<longrightarrow>
-      ((Zlength l) = numsSize_pre) \<longrightarrow>
-      (1 <= i) \<longrightarrow>
-      (i < numsSize_pre) \<longrightarrow>
-      (1 <= ans) \<longrightarrow>
-      (ans <= (i * 10000)) \<longrightarrow>
-      (MSISBestSoFar l i ans) \<longrightarrow>
-      ((Zlength d_2) = (i + 1)) \<longrightarrow>
-      (\<forall> k_2::int. (((0 <= k_2) & (k_2 < (i + 1))) \<longrightarrow> ((1 <= (Znth k_2 d_2 0)) & ((Znth k_2 d_2 0) <= ((k_2 + 1) * 10000))))) \<longrightarrow>
-      (MSISDPTablePrefix l d_2 (i + 1)) \<longrightarrow>
-      (Forall ((<=) (1::int) :: (int => bool)) l) \<longrightarrow>
-      (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < (i + 1))) \<longrightarrow> ((1 <= (Znth k d_2 0)) & ((Znth k d_2 0) <= ((k + 1) * 10000)))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_maxSumIncreasingSequence_entail_wit_5_1_split_goal_2: "vc.maxSumIncreasingSequence_entail_wit_5_1_split_goal_2"
   by blast
+*)
 
 lemma proof_of_maxSumIncreasingSequence_entail_wit_5_2_split_goal_1: "vc.maxSumIncreasingSequence_entail_wit_5_2_split_goal_1"
   proof (intro allI impI)
@@ -220,23 +196,10 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_5_2_split_goal_1: "vc.maxSumI
     using P H(1) unfolding MSISBestSoFarFacts_def MSISBestSoFar_def by (auto simp: max_def)
 qed
 
-lemma proof_of_maxSumIncreasingSequence_entail_wit_5_2_split_goal_2: "(\<forall> (l::(int list)) (numsSize_pre::int) (d_2::(int list)) (i::int) (ans::int).
-      (((Znth (i - 0) d_2 0) <= ans) \<longrightarrow>
-      (1 <= numsSize_pre) \<longrightarrow>
-      (numsSize_pre <= 100000) \<longrightarrow>
-      ((Zlength l) = numsSize_pre) \<longrightarrow>
-      (1 <= i) \<longrightarrow>
-      (i < numsSize_pre) \<longrightarrow>
-      (1 <= ans) \<longrightarrow>
-      (ans <= (i * 10000)) \<longrightarrow>
-      (MSISBestSoFar l i ans) \<longrightarrow>
-      ((Zlength d_2) = (i + 1)) \<longrightarrow>
-      (\<forall> k_2::int. (((0 <= k_2) & (k_2 < (i + 1))) \<longrightarrow> ((1 <= (Znth k_2 d_2 0)) & ((Znth k_2 d_2 0) <= ((k_2 + 1) * 10000))))) \<longrightarrow>
-      (MSISDPTablePrefix l d_2 (i + 1)) \<longrightarrow>
-      (Forall ((<=) (1::int) :: (int => bool)) l) \<longrightarrow>
-      (Forall ((>=) (10000::int) :: (int => bool)) l) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < (i + 1))) \<longrightarrow> ((1 <= (Znth k d_2 0)) & ((Znth k d_2 0) <= ((k + 1) * 10000)))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_maxSumIncreasingSequence_entail_wit_5_2_split_goal_2: "vc.maxSumIncreasingSequence_entail_wit_5_2_split_goal_2"
   by blast
+*)
 
 lemma proof_of_maxSumIncreasingSequence_entail_wit_6_split_goal_1: "vc.maxSumIncreasingSequence_entail_wit_6_split_goal_1"
   unfolding
@@ -248,10 +211,10 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_6_split_goal_spatial: "vc.max
   apply (intro allI impI)
   subgoal premises H for l n d i ans
   proof -
-    let ?dp = "CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))"
+    let ?dp = "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"
     have U: "IntArray.seg ?dp 0 i d \<subseteq> IntArray.undef_seg ?dp 0 i"
       using IntArray.seg_to_undef_seg[of ?dp 0 i d]
-      unfolding DerivedNamesSig.derivable1_def by blast
+      unfolding DerivedNamesSig.derivable1_def by (blast 6)
     have M: "DerivedNamesSig.sepcon FunAssertion.SL.join
        (IntArray.undef_seg ?dp 0 i) (IntArray.undef_seg ?dp i 100000)
        \<subseteq> IntArray.undef_full ?dp 100000"
@@ -259,7 +222,7 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_6_split_goal_spatial: "vc.max
       unfolding DerivedNamesSig.derivable1_def by auto
     show ?thesis using U M
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def
-      by blast
+      by (blast 6)
   qed
   done
 
@@ -277,12 +240,13 @@ lemma proof_of_maxSumIncreasingSequence_safety_wit_6 [max_sum_increasing_sequenc
   done
 
 lemma proof_of_maxSumIncreasingSequence_entail_wit_1 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_entail_wit_1"
+  unfolding selected_size_int
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises H for l p n
   proof -
     let ?v = "Znth 0 l 0"
-    let ?dp = "CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))"
+    let ?dp = "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"
     have B: "1 \<le> ?v \<and> ?v \<le> 10000"
       using H by (cases l) (auto simp: Positional.Znth0_cons)
     have L: "0 < Zlength l" using H by linarith
@@ -308,7 +272,7 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_1 [max_sum_increasing_sequenc
     qed
     have C: "store_int ?dp ?v \<subseteq> IntArray.seg ?dp 0 1 [?v]"
       using IntArray.seg_single[of ?dp 0 ?v]
-      unfolding DerivedNamesSig.derivable1_def StoreIntAsElement_Internal.storeA_def
+      unfolding DerivedNamesSig.derivable1_def StoreIntAsElement_Internal.cell_def StoreIntAsElement_Internal.sizeA_def
       by (auto simp: subset_iff)
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.exp_def
@@ -318,7 +282,7 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_1 [max_sum_increasing_sequenc
       apply (rule exI[of _ "[?v]"])
       using H B T A E C
       unfolding DerivedNamesSig.sepcon_def
-      by (auto; blast)
+      by (auto; blast 6)
   qed
   done
 
@@ -399,15 +363,32 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_3_3 [max_sum_increasing_seque
 lemma proof_of_maxSumIncreasingSequence_entail_wit_4 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_entail_wit_4"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for l n d i j ans
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4 arg5
   proof -
-    note S1 = proof_of_maxSumIncreasingSequence_entail_wit_4_split_goal_1
-      [THEN spec[where x="l"], THEN spec[where x="n"], THEN spec[where x="d"], THEN spec[where x="i"], THEN spec[where x="j"], THEN spec[where x="ans"]]
-    note R1 = S1[THEN mp[OF _ H(1)], THEN mp[OF _ H(2)], THEN mp[OF _ H(3)], THEN mp[OF _ H(4)], THEN mp[OF _ H(5)], THEN mp[OF _ H(6)], THEN mp[OF _ H(7)], THEN mp[OF _ H(8)], THEN mp[OF _ H(9)], THEN mp[OF _ H(10)], THEN mp[OF _ H(11)], THEN mp[OF _ H(12)], THEN mp[OF _ H(13)], THEN mp[OF _ H(14)], THEN mp[OF _ H(15)], THEN mp[OF _ H(16)]]
-    note S2 = proof_of_maxSumIncreasingSequence_entail_wit_4_split_goal_2
-      [THEN spec[where x="l"], THEN spec[where x="n"], THEN spec[where x="d"], THEN spec[where x="ans"], THEN spec[where x="j"], THEN spec[where x="i"]]
-    note R2 = S2[THEN mp[OF _ H(1)], THEN mp[OF _ H(2)], THEN mp[OF _ H(3)], THEN mp[OF _ H(4)], THEN mp[OF _ H(5)], THEN mp[OF _ H(6)], THEN mp[OF _ H(7)], THEN mp[OF _ H(8)], THEN mp[OF _ H(9)], THEN mp[OF _ H(10)], THEN mp[OF _ H(11)], THEN mp[OF _ H(12)], THEN mp[OF _ H(13)], THEN mp[OF _ H(14)], THEN mp[OF _ H(15)], THEN mp[OF _ H(16)]]
-    show ?thesis using R1 R2
+    note S0 = proof_of_maxSumIncreasingSequence_entail_wit_4_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN spec[where x=arg5],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)],
+      THEN mp[OF _ H(14)],
+      THEN mp[OF _ H(15)],
+      THEN mp[OF _ H(16)]]
+    show ?thesis using S0
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
@@ -416,15 +397,29 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_4 [max_sum_increasing_sequenc
 lemma proof_of_maxSumIncreasingSequence_entail_wit_5_1 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_entail_wit_5_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for l n d i ans
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4
   proof -
-    note S1 = proof_of_maxSumIncreasingSequence_entail_wit_5_1_split_goal_1
-      [THEN spec[where x="l"], THEN spec[where x="n"], THEN spec[where x="d"], THEN spec[where x="i"], THEN spec[where x="ans"]]
-    note R1 = S1[THEN mp[OF _ H(1)], THEN mp[OF _ H(2)], THEN mp[OF _ H(3)], THEN mp[OF _ H(4)], THEN mp[OF _ H(5)], THEN mp[OF _ H(6)], THEN mp[OF _ H(7)], THEN mp[OF _ H(8)], THEN mp[OF _ H(9)], THEN mp[OF _ H(10)], THEN mp[OF _ H(11)], THEN mp[OF _ H(12)], THEN mp[OF _ H(13)], THEN mp[OF _ H(14)]]
-    note S2 = proof_of_maxSumIncreasingSequence_entail_wit_5_1_split_goal_2
-      [THEN spec[where x="l"], THEN spec[where x="n"], THEN spec[where x="d"], THEN spec[where x="i"], THEN spec[where x="ans"]]
-    note R2 = S2[THEN mp[OF _ H(1)], THEN mp[OF _ H(2)], THEN mp[OF _ H(3)], THEN mp[OF _ H(4)], THEN mp[OF _ H(5)], THEN mp[OF _ H(6)], THEN mp[OF _ H(7)], THEN mp[OF _ H(8)], THEN mp[OF _ H(9)], THEN mp[OF _ H(10)], THEN mp[OF _ H(11)], THEN mp[OF _ H(12)], THEN mp[OF _ H(13)], THEN mp[OF _ H(14)]]
-    show ?thesis using R1 R2
+    note S0 = proof_of_maxSumIncreasingSequence_entail_wit_5_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)],
+      THEN mp[OF _ H(14)]]
+    show ?thesis using S0
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
@@ -433,15 +428,29 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_5_1 [max_sum_increasing_seque
 lemma proof_of_maxSumIncreasingSequence_entail_wit_5_2 [max_sum_increasing_sequence_goal_vc_proofs]: "vc.maxSumIncreasingSequence_entail_wit_5_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H for l n d i ans
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4
   proof -
-    note S1 = proof_of_maxSumIncreasingSequence_entail_wit_5_2_split_goal_1
-      [THEN spec[where x="l"], THEN spec[where x="n"], THEN spec[where x="d"], THEN spec[where x="i"], THEN spec[where x="ans"]]
-    note R1 = S1[THEN mp[OF _ H(1)], THEN mp[OF _ H(2)], THEN mp[OF _ H(3)], THEN mp[OF _ H(4)], THEN mp[OF _ H(5)], THEN mp[OF _ H(6)], THEN mp[OF _ H(7)], THEN mp[OF _ H(8)], THEN mp[OF _ H(9)], THEN mp[OF _ H(10)], THEN mp[OF _ H(11)], THEN mp[OF _ H(12)], THEN mp[OF _ H(13)], THEN mp[OF _ H(14)]]
-    note S2 = proof_of_maxSumIncreasingSequence_entail_wit_5_2_split_goal_2
-      [THEN spec[where x="l"], THEN spec[where x="n"], THEN spec[where x="d"], THEN spec[where x="i"], THEN spec[where x="ans"]]
-    note R2 = S2[THEN mp[OF _ H(1)], THEN mp[OF _ H(2)], THEN mp[OF _ H(3)], THEN mp[OF _ H(4)], THEN mp[OF _ H(5)], THEN mp[OF _ H(6)], THEN mp[OF _ H(7)], THEN mp[OF _ H(8)], THEN mp[OF _ H(9)], THEN mp[OF _ H(10)], THEN mp[OF _ H(11)], THEN mp[OF _ H(12)], THEN mp[OF _ H(13)], THEN mp[OF _ H(14)]]
-    show ?thesis using R1 R2
+    note S0 = proof_of_maxSumIncreasingSequence_entail_wit_5_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)],
+      THEN mp[OF _ H(14)]]
+    show ?thesis using S0
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
         DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
@@ -458,7 +467,7 @@ lemma proof_of_maxSumIncreasingSequence_entail_wit_6 [max_sum_increasing_sequenc
     note S = S0[THEN spec, of l, THEN spec, of n, THEN spec, of d, THEN spec, of i, THEN spec, of ans]
     show ?thesis using P S H
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-      by blast
+      by (blast 6)
   qed
   done
 

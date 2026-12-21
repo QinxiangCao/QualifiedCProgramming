@@ -40,7 +40,8 @@ Proof.
   subst v.
   rewrite (Znth_indep l i None inhabitant) by lia.
   rewrite Heq.
-  cbn [UShortArray.mixedstoreA].
+  cbn [UShortArray.mixed_at].
+  rewrite UShortArray.at_addr.
   cancel.
 Qed.
 
@@ -81,7 +82,8 @@ Proof.
   subst v.
   rewrite (Znth_indep l (i - x) None inhabitant) by lia.
   rewrite <- Heq.
-  cbn [UShortArray.mixedstoreA].
+  cbn [UShortArray.mixed_at].
+  rewrite UShortArray.at_addr.
   cancel.
 Qed.
 
@@ -133,7 +135,7 @@ Proof.
   cbn [poly_store poly_undef_store].
   sep_apply (UShortArray.mixed_full_split_to_mixed_missing_i p i n l None).
   2: lia.
-  sep_apply UShortArray.mixedstoreA_to_undefstoreA.
+  sep_apply UShortArray.mixed_at_to_undef_at.
   cancel (UShortArray.mixed_missing_i p i 0 n l).
   apply_sepcon_adjoint.
   Intros.
@@ -147,7 +149,8 @@ Proof.
   prop_apply (UShortArray.mixed_missing_i_Zlength p i 0 n l).
   Intros.
   pose proof (UShortArray.mixed_missing_i_merge_to_mixed_full p i n (Some v) l) as Hmerge.
-  cbn [UShortArray.mixedstoreA] in Hmerge.
+  cbn [UShortArray.mixed_at] in Hmerge.
+  rewrite ?UShortArray.at_addr, ?UShortArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   match goal with Hread : Some v = Znth _ l _ |- _ => rewrite Hread end.
@@ -162,7 +165,8 @@ Proof.
   prop_apply (UShortArray.mixed_missing_i_Zlength p i x y l).
   Intros.
   pose proof (UShortArray.mixed_missing_i_merge_to_mixed_seg p x i y (Some v) l) as Hmerge.
-  cbn [UShortArray.mixedstoreA] in Hmerge.
+  cbn [UShortArray.mixed_at] in Hmerge.
+  rewrite ?UShortArray.at_addr, ?UShortArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   match goal with Hread : Some v = Znth _ l _ |- _ => rewrite Hread end.
@@ -175,7 +179,8 @@ Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
   pose proof (UShortArray.mixed_missing_i_merge_to_mixed_full p i n (Some v) l) as Hmerge.
-  cbn [UShortArray.mixedstoreA] in Hmerge.
+  cbn [UShortArray.mixed_at] in Hmerge.
+  rewrite ?UShortArray.at_addr, ?UShortArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   cancel.
@@ -186,7 +191,8 @@ Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
   pose proof (UShortArray.mixed_missing_i_merge_to_mixed_full p i n (None) l) as Hmerge.
-  cbn [UShortArray.mixedstoreA] in Hmerge.
+  cbn [UShortArray.mixed_at] in Hmerge.
+  rewrite ?UShortArray.at_addr, ?UShortArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   cancel.
@@ -197,7 +203,8 @@ Proof.
   pre_process_default.
   cbn [poly_store poly_undef_store].
   pose proof (UShortArray.mixed_missing_i_merge_to_mixed_seg p x i y (Some v) l) as Hmerge.
-  cbn [UShortArray.mixedstoreA] in Hmerge.
+  cbn [UShortArray.mixed_at] in Hmerge.
+  rewrite ?UShortArray.at_addr, ?UShortArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   cancel.
@@ -209,7 +216,8 @@ Proof.
   cbn [poly_store poly_undef_store].
   sep_apply (UShortArray.undef_missing_i_to_mixed_missing_i p i 0 n).
   pose proof (UShortArray.mixed_missing_i_merge_to_mixed_full p i n (Some v) (repeat None (Z.to_nat (n - 0)))) as Hmerge.
-  cbn [UShortArray.mixedstoreA] in Hmerge.
+  cbn [UShortArray.mixed_at] in Hmerge.
+  rewrite ?UShortArray.at_addr, ?UShortArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
   replace (n - 0) with n by lia.
@@ -223,7 +231,8 @@ Proof.
   cbn [poly_store poly_undef_store].
   sep_apply (UShortArray.undef_missing_i_to_mixed_missing_i p i x y).
   pose proof (UShortArray.mixed_missing_i_merge_to_mixed_seg p x i y (Some v) (repeat None (Z.to_nat (y - x)))) as Hmerge.
-  cbn [UShortArray.mixedstoreA] in Hmerge.
+  cbn [UShortArray.mixed_at] in Hmerge.
+  rewrite ?UShortArray.at_addr, ?UShortArray.undef_at_addr in Hmerge.
   sep_apply_l_atomic Hmerge.
   1: dump_pre_spatial; lia.
 

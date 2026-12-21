@@ -48,15 +48,11 @@ lemma proof_of_solver_entail_wit_1_split_goal_3: "vc.solver_entail_wit_1_split_g
   unfolding  DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def Stdlib_StringLib.valid_string_def Stdlib_StringLib.all_ascii_def Stdlib_StringLib.no_inner_nul_def
   by (auto; fastforce)
 
-lemma legacy_solver_entail_wit_1_split_goal_4__retired:
-  "(\<forall> (given_data::(int list)) (given_pre::int) (out_pre::int).
-      ((1 <= (Zlength given_data)) \<longrightarrow>
-      ((Zlength given_data) <= 100000) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < (Zlength given_data))) \<longrightarrow> ((97 <= (Znth i given_data 0)) & ((Znth i given_data 0) <= 122)))) \<longrightarrow>
-      ((  (CharArray.full given_pre ((Zlength given_data) + 1) (given_data @ ((0::int) # ([] :: int list))))
-  ** (CharArray.undef_full out_pre (100005::int))) |-- (  \<lceil>(\<forall> j::int. (((0 <= j) & (j < (Zlength given_data))) \<longrightarrow> ((97 <= (Znth j given_data 0)) & ((Znth j given_data 0) <= 122))))\<rceil>\<^sub>p))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_4: "vc.solver_entail_wit_1_split_goal_4"
   unfolding  DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   by auto
+*)
 
 lemma proof_of_solver_entail_wit_1_split_goal_spatial: "vc.solver_entail_wit_1_split_goal_spatial"
   unfolding  Stdlib_StringLib.string_length_def Stdlib_StringLib.c_string_def
@@ -103,20 +99,11 @@ lemma proof_of_solver_entail_wit_2_split_goal_2: "vc.solver_entail_wit_2_split_g
   unfolding  DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   by simp
 
-lemma legacy_solver_entail_wit_2_split_goal_3__retired:
-  "(\<forall> (given_data::(int list)) (given_pre::int) (out_pre::int) (retval_2::int) (retval::int).
-      ((retval = (string_length given_data :: int)) \<longrightarrow>
-      (retval_2 = out_pre) \<longrightarrow>
-      (1 <= (Zlength given_data)) \<longrightarrow>
-      ((Zlength given_data) <= 100000) \<longrightarrow>
-      (\<forall> j_2::int. (((0 <= j_2) & (j_2 < (Zlength given_data))) \<longrightarrow> ((97 <= (Znth j_2 given_data 0)) & ((Znth j_2 given_data 0) <= 122)))) \<longrightarrow>
-      (valid_string given_data) \<longrightarrow>
-      ((string_length given_data :: int) = (Zlength given_data)) \<longrightarrow>
-      ((string_length given_data :: int) < INT_MAX) \<longrightarrow>
-      ((  (CharArray.full out_pre ((string_length given_data :: int) + 1) (c_string given_data :: (int list)))
-  ** (CharArray.full given_pre ((string_length given_data :: int) + 1) (c_string given_data :: (int list)))) |-- (  \<lceil>(\<forall> j::int. (((0 <= j) & (j < (Zlength given_data))) \<longrightarrow> ((97 <= (Znth j given_data 0)) & ((Znth j given_data 0) <= 122))))\<rceil>\<^sub>p))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_2_split_goal_3: "vc.solver_entail_wit_2_split_goal_3"
   unfolding  DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def
   by auto
+*)
 
 lemma proof_of_solver_entail_wit_2_split_goal_spatial: "vc.solver_entail_wit_2_split_goal_spatial"
   unfolding  Stdlib_StringLib.c_string_def
@@ -211,22 +198,10 @@ lemma proof_of_solver_entail_wit_4_split_goal_7: "vc.solver_entail_wit_4_split_g
   qed
   done
 
-lemma legacy_solver_entail_wit_4_split_goal_8__retired:
-  "(\<forall> (given_data::(int list)) (filtered_2::(int list)) (k::int) (i::int) (n::int).
-      ((i >= n) \<longrightarrow>
-      (n = (Zlength given_data)) \<longrightarrow>
-      (1 <= (Zlength given_data)) \<longrightarrow>
-      ((Zlength given_data) <= 100000) \<longrightarrow>
-      (\<forall> j_2::int. (((0 <= j_2) & (j_2 < (Zlength given_data))) \<longrightarrow> ((97 <= (Znth j_2 given_data 0)) & ((Znth j_2 given_data 0) <= 122)))) \<longrightarrow>
-      (0 <= i) \<longrightarrow>
-      (i <= n) \<longrightarrow>
-      (0 <= k) \<longrightarrow>
-      (k <= i) \<longrightarrow>
-      (k = (Zlength filtered_2)) \<longrightarrow>
-      (FilteredPrefix given_data i filtered_2) \<longrightarrow>
-      ((k AND 1) = 0) \<longrightarrow>
-      (\<forall> j::int. (((0 <= j) & (j < (Zlength given_data))) \<longrightarrow> ((97 <= (Znth j given_data 0)) & ((Znth j given_data 0) <= 122))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_4_split_goal_8: "vc.solver_entail_wit_4_split_goal_8"
   by auto
+*)
 
 lemma proof_of_solver_entail_wit_5_split_goal_1: "vc.solver_entail_wit_5_split_goal_1"
   apply (intro allI impI)
@@ -263,27 +238,10 @@ lemma proof_of_solver_entail_wit_6_split_goal_2: "vc.solver_entail_wit_6_split_g
   qed
   done
 
-lemma legacy_solver_entail_wit_6_split_goal_3__retired:
-  "(\<forall> (given_data::(int list)) (i::int) (prefix::int) (suffix::int) (filtered_2::(int list)) (k::int) (n::int).
-      ((i >= n) \<longrightarrow>
-      (n = (Zlength given_data)) \<longrightarrow>
-      (1 <= (Zlength given_data)) \<longrightarrow>
-      ((Zlength given_data) <= 100000) \<longrightarrow>
-      (\<forall> j_2::int. (((0 <= j_2) & (j_2 < (Zlength given_data))) \<longrightarrow> ((97 <= (Znth j_2 given_data 0)) & ((Znth j_2 given_data 0) <= 122)))) \<longrightarrow>
-      (0 <= k) \<longrightarrow>
-      (k <= n) \<longrightarrow>
-      (k = (Zlength filtered_2)) \<longrightarrow>
-      (FilteredPrefix given_data n filtered_2) \<longrightarrow>
-      (0 <= suffix) \<longrightarrow>
-      (k = (2 * suffix)) \<longrightarrow>
-      (prefix = (n - suffix)) \<longrightarrow>
-      (0 <= prefix) \<longrightarrow>
-      (prefix <= n) \<longrightarrow>
-      (prefix <= i) \<longrightarrow>
-      (i <= n) \<longrightarrow>
-      (NoAInterval given_data prefix i) \<longrightarrow>
-      (\<forall> j::int. (((0 <= j) & (j < (Zlength given_data))) \<longrightarrow> ((97 <= (Znth j given_data 0)) & ((Znth j given_data 0) <= 122))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_6_split_goal_3: "vc.solver_entail_wit_6_split_goal_3"
   by (simp add:)
+*)
 
 lemma proof_of_solver_entail_wit_7_split_goal_1: "vc.solver_entail_wit_7_split_goal_1"
   apply (intro allI impI)
@@ -311,7 +269,7 @@ lemma proof_of_solver_entail_wit_7_split_goal_1: "vc.solver_entail_wit_7_split_g
 
 lemma proof_of_solver_return_wit_2_split_goal_1: "vc.solver_return_wit_2_split_goal_1"
   proof (intro allI impI)
-  fix given_data i prefix suffix filtered k n filtered_2
+  fix given_data filtered n k suffix prefix i filtered_2
   assume h1: "k = Zlength filtered_2"
     and h2: "Znth i filtered 0 \<noteq> Znth (prefix+i) (given_data@[0]) 0"
     and h4: "i < suffix"
@@ -411,29 +369,86 @@ lemma proof_of_solver_safety_wit_12 [P018_1146B_hate_a_goal_vc_proofs]: "vc.solv
 lemma proof_of_solver_entail_wit_1 [P018_1146B_hate_a_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises H for arg0 arg1 arg2
   proof -
-    note S0 = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), OF H]
-    note S1 = proof_of_solver_entail_wit_1_split_goal_2[rule_format (no_asm), OF H]
-    note S2 = proof_of_solver_entail_wit_1_split_goal_3[rule_format (no_asm), OF H]
-    note S3 = proof_of_solver_entail_wit_1_split_goal_spatial[rule_format (no_asm), OF H]
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)]]
+    note S1 = proof_of_solver_entail_wit_1_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)]]
+    note S2 = proof_of_solver_entail_wit_1_split_goal_3[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)]]
+    note S3 = proof_of_solver_entail_wit_1_split_goal_spatial[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)]]
     show ?thesis using S0 S1 S2 S3
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-          DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
 lemma proof_of_solver_entail_wit_2 [P018_1146B_hate_a_goal_vc_proofs]: "vc.solver_entail_wit_2"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises H for arg0 arg1 arg2 arg3
   proof -
-    note S0 = proof_of_solver_entail_wit_2_split_goal_1[rule_format (no_asm), OF H]
-    note S1 = proof_of_solver_entail_wit_2_split_goal_2[rule_format (no_asm), OF H]
-    note S2 = proof_of_solver_entail_wit_2_split_goal_spatial[rule_format (no_asm), OF H]
+    note S0 = proof_of_solver_entail_wit_2_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)]]
+    note S1 = proof_of_solver_entail_wit_2_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)]]
+    note S2 = proof_of_solver_entail_wit_2_split_goal_spatial[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)]]
     show ?thesis using S0 S1 S2
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-          DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -468,18 +483,137 @@ lemma proof_of_solver_entail_wit_3_2 [P018_1146B_hate_a_goal_vc_proofs]: "vc.sol
 lemma proof_of_solver_entail_wit_4 [P018_1146B_hate_a_goal_vc_proofs]: "vc.solver_entail_wit_4"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4
   proof -
-    note S0 = proof_of_solver_entail_wit_4_split_goal_1[rule_format (no_asm), OF H]
-    note S1 = proof_of_solver_entail_wit_4_split_goal_2[rule_format (no_asm), OF H]
-    note S2 = proof_of_solver_entail_wit_4_split_goal_3[rule_format (no_asm), OF H]
-    note S3 = proof_of_solver_entail_wit_4_split_goal_4[rule_format (no_asm), OF H]
-    note S4 = proof_of_solver_entail_wit_4_split_goal_5[rule_format (no_asm), OF H]
-    note S5 = proof_of_solver_entail_wit_4_split_goal_6[rule_format (no_asm), OF H]
-    note S6 = proof_of_solver_entail_wit_4_split_goal_7[rule_format (no_asm), OF H]
+    note S0 = proof_of_solver_entail_wit_4_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S1 = proof_of_solver_entail_wit_4_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S2 = proof_of_solver_entail_wit_4_split_goal_3[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S3 = proof_of_solver_entail_wit_4_split_goal_4[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S4 = proof_of_solver_entail_wit_4_split_goal_5[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S5 = proof_of_solver_entail_wit_4_split_goal_6[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
+    note S6 = proof_of_solver_entail_wit_4_split_goal_7[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)]]
     show ?thesis using S0 S1 S2 S3 S4 S5 S6
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-          DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -499,13 +633,61 @@ lemma proof_of_solver_entail_wit_5 [P018_1146B_hate_a_goal_vc_proofs]: "vc.solve
 lemma proof_of_solver_entail_wit_6 [P018_1146B_hate_a_goal_vc_proofs]: "vc.solver_entail_wit_6"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises H
+  subgoal premises H for arg0 arg1 arg2 arg3 arg4 arg5 arg6
   proof -
-    note S0 = proof_of_solver_entail_wit_6_split_goal_1[rule_format (no_asm), OF H]
-    note S1 = proof_of_solver_entail_wit_6_split_goal_2[rule_format (no_asm), OF H]
+    note S0 = proof_of_solver_entail_wit_6_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN spec[where x=arg5],
+      THEN spec[where x=arg6],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)],
+      THEN mp[OF _ H(14)],
+      THEN mp[OF _ H(15)],
+      THEN mp[OF _ H(16)],
+      THEN mp[OF _ H(17)]]
+    note S1 = proof_of_solver_entail_wit_6_split_goal_2[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN spec[where x=arg3],
+      THEN spec[where x=arg4],
+      THEN spec[where x=arg5],
+      THEN spec[where x=arg6],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)],
+      THEN mp[OF _ H(7)],
+      THEN mp[OF _ H(8)],
+      THEN mp[OF _ H(9)],
+      THEN mp[OF _ H(10)],
+      THEN mp[OF _ H(11)],
+      THEN mp[OF _ H(12)],
+      THEN mp[OF _ H(13)],
+      THEN mp[OF _ H(14)],
+      THEN mp[OF _ H(15)],
+      THEN mp[OF _ H(16)],
+      THEN mp[OF _ H(17)]]
     show ?thesis using S0 S1
-      by (auto simp: DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
-          DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def)
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -646,27 +828,27 @@ lemma proof_of_solver_which_implies_wit_1 [P018_1146B_hate_a_goal_vc_proofs]: "v
   subgoal premises H for xs k m
   proof -
     obtain a b where J: "FunAssertion.SL.join a b m"
-      and A: "a \<in> rules.CharArray.full (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k xs"
-      and B: "b \<in> rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k 100005"
+      and A: "a \<in> rules.CharArray.full (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k xs"
+      and B: "b \<in> rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k 100005"
       using H(1) unfolding DerivedNamesSig.sepcon_def by blast
     have L: "Zlength xs = k"
-      using rules.CharArray.full_Zlength[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and n=k and xs=xs] A
+      using rules.CharArray.full_Zlength[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and n=k and xs=xs] A
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
     have N: "0 \<le> k"
       using L by (simp add: Zlength_def)
     have K: "k \<le> 100005"
-      using rules.CharArray.undef_seg_valid[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and lo=k and hi=100005] B
+      using rules.CharArray.undef_seg_valid[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and lo=k and hi=100005] B
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
-    have U: "a \<in> rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 0 k"
-      using rules.CharArray.full_to_seg[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and n=k and xs=xs]
-        rules.CharArray.seg_to_undef_seg[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and lo=0 and hi=k and xs=xs] A
+    have U: "a \<in> rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 0 k"
+      using rules.CharArray.full_to_seg[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and n=k and xs=xs]
+        rules.CharArray.seg_to_undef_seg[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and lo=0 and hi=k and xs=xs] A
       unfolding DerivedNamesSig.derivable1_def by blast
     have S: "m \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
-        (rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 0 k)
-        (rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k 100005)"
+        (rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 0 k)
+        (rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k 100005)"
       unfolding DerivedNamesSig.sepcon_def using J U B by blast
-    have F: "m \<in> rules.CharArray.undef_full (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 100005"
-      using rules.CharArray.undef_seg_merge_to_undef_full[OF N K, where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))"] S
+    have F: "m \<in> rules.CharArray.undef_full (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 100005"
+      using rules.CharArray.undef_seg_merge_to_undef_full[OF N K, where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''"] S
       unfolding DerivedNamesSig.derivable1_def by simp
     show ?thesis
       unfolding DerivedNamesSig.exp_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
@@ -684,27 +866,27 @@ lemma proof_of_solver_which_implies_wit_2 [P018_1146B_hate_a_goal_vc_proofs]: "v
   subgoal premises H for xs k m
   proof -
     obtain a b where J: "FunAssertion.SL.join a b m"
-      and A: "a \<in> rules.CharArray.full (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k xs"
-      and B: "b \<in> rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k 100005"
+      and A: "a \<in> rules.CharArray.full (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k xs"
+      and B: "b \<in> rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k 100005"
       using H(1) unfolding DerivedNamesSig.sepcon_def by blast
     have L: "Zlength xs = k"
-      using rules.CharArray.full_Zlength[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and n=k and xs=xs] A
+      using rules.CharArray.full_Zlength[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and n=k and xs=xs] A
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
     have N: "0 \<le> k"
       using L by (simp add: Zlength_def)
     have K: "k \<le> 100005"
-      using rules.CharArray.undef_seg_valid[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and lo=k and hi=100005] B
+      using rules.CharArray.undef_seg_valid[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and lo=k and hi=100005] B
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
-    have U: "a \<in> rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 0 k"
-      using rules.CharArray.full_to_seg[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and n=k and xs=xs]
-        rules.CharArray.seg_to_undef_seg[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and lo=0 and hi=k and xs=xs] A
+    have U: "a \<in> rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 0 k"
+      using rules.CharArray.full_to_seg[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and n=k and xs=xs]
+        rules.CharArray.seg_to_undef_seg[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and lo=0 and hi=k and xs=xs] A
       unfolding DerivedNamesSig.derivable1_def by blast
     have S: "m \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
-        (rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 0 k)
-        (rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k 100005)"
+        (rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 0 k)
+        (rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k 100005)"
       unfolding DerivedNamesSig.sepcon_def using J U B by blast
-    have F: "m \<in> rules.CharArray.undef_full (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 100005"
-      using rules.CharArray.undef_seg_merge_to_undef_full[OF N K, where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))"] S
+    have F: "m \<in> rules.CharArray.undef_full (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 100005"
+      using rules.CharArray.undef_seg_merge_to_undef_full[OF N K, where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''"] S
       unfolding DerivedNamesSig.derivable1_def by simp
     show ?thesis
       unfolding DerivedNamesSig.exp_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
@@ -722,27 +904,27 @@ lemma proof_of_solver_which_implies_wit_3 [P018_1146B_hate_a_goal_vc_proofs]: "v
   subgoal premises H for xs k m
   proof -
     obtain a b where J: "FunAssertion.SL.join a b m"
-      and A: "a \<in> rules.CharArray.full (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k xs"
-      and B: "b \<in> rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k 100005"
+      and A: "a \<in> rules.CharArray.full (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k xs"
+      and B: "b \<in> rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k 100005"
       using H(1) unfolding DerivedNamesSig.sepcon_def by blast
     have L: "Zlength xs = k"
-      using rules.CharArray.full_Zlength[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and n=k and xs=xs] A
+      using rules.CharArray.full_Zlength[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and n=k and xs=xs] A
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
     have N: "0 \<le> k"
       using L by (simp add: Zlength_def)
     have K: "k \<le> 100005"
-      using rules.CharArray.undef_seg_valid[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and lo=k and hi=100005] B
+      using rules.CharArray.undef_seg_valid[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and lo=k and hi=100005] B
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
-    have U: "a \<in> rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 0 k"
-      using rules.CharArray.full_to_seg[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and n=k and xs=xs]
-        rules.CharArray.seg_to_undef_seg[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and lo=0 and hi=k and xs=xs] A
+    have U: "a \<in> rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 0 k"
+      using rules.CharArray.full_to_seg[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and n=k and xs=xs]
+        rules.CharArray.seg_to_undef_seg[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and lo=0 and hi=k and xs=xs] A
       unfolding DerivedNamesSig.derivable1_def by blast
     have S: "m \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
-        (rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 0 k)
-        (rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k 100005)"
+        (rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 0 k)
+        (rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k 100005)"
       unfolding DerivedNamesSig.sepcon_def using J U B by blast
-    have F: "m \<in> rules.CharArray.undef_full (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 100005"
-      using rules.CharArray.undef_seg_merge_to_undef_full[OF N K, where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))"] S
+    have F: "m \<in> rules.CharArray.undef_full (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 100005"
+      using rules.CharArray.undef_seg_merge_to_undef_full[OF N K, where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''"] S
       unfolding DerivedNamesSig.derivable1_def by simp
     show ?thesis
       unfolding DerivedNamesSig.exp_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
@@ -760,27 +942,27 @@ lemma proof_of_solver_which_implies_wit_4 [P018_1146B_hate_a_goal_vc_proofs]: "v
   subgoal premises H for xs k m
   proof -
     obtain a b where J: "FunAssertion.SL.join a b m"
-      and A: "a \<in> rules.CharArray.full (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k xs"
-      and B: "b \<in> rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k 100005"
+      and A: "a \<in> rules.CharArray.full (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k xs"
+      and B: "b \<in> rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k 100005"
       using H(1) unfolding DerivedNamesSig.sepcon_def by blast
     have L: "Zlength xs = k"
-      using rules.CharArray.full_Zlength[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and n=k and xs=xs] A
+      using rules.CharArray.full_Zlength[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and n=k and xs=xs] A
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
     have N: "0 \<le> k"
       using L by (simp add: Zlength_def)
     have K: "k \<le> 100005"
-      using rules.CharArray.undef_seg_valid[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and lo=k and hi=100005] B
+      using rules.CharArray.undef_seg_valid[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and lo=k and hi=100005] B
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
-    have U: "a \<in> rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 0 k"
-      using rules.CharArray.full_to_seg[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and n=k and xs=xs]
-        rules.CharArray.seg_to_undef_seg[where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))" and lo=0 and hi=k and xs=xs] A
+    have U: "a \<in> rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 0 k"
+      using rules.CharArray.full_to_seg[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and n=k and xs=xs]
+        rules.CharArray.seg_to_undef_seg[where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''" and lo=0 and hi=k and xs=xs] A
       unfolding DerivedNamesSig.derivable1_def by blast
     have S: "m \<in> DerivedNamesSig.sepcon FunAssertion.SL.join
-        (rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 0 k)
-        (rules.CharArray.undef_seg (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) k 100005)"
+        (rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 0 k)
+        (rules.CharArray.undef_seg (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') k 100005)"
       unfolding DerivedNamesSig.sepcon_def using J U B by blast
-    have F: "m \<in> rules.CharArray.undef_full (eval_addr_expr (RE_addr_of (LE_var ''stripped''))) 100005"
-      using rules.CharArray.undef_seg_merge_to_undef_full[OF N K, where x="eval_addr_expr (RE_addr_of (LE_var ''stripped''))"] S
+    have F: "m \<in> rules.CharArray.undef_full (cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped'') 100005"
+      using rules.CharArray.undef_seg_merge_to_undef_full[OF N K, where x="cenv_variable_address P018_1146B_hate_a_c_program.ProgramCEnv ''stripped''"] S
       unfolding DerivedNamesSig.derivable1_def by simp
     show ?thesis
       unfolding DerivedNamesSig.exp_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
@@ -793,3 +975,4 @@ lemma proof_of_solver_which_implies_wit_4 [P018_1146B_hate_a_goal_vc_proofs]: "v
 end
 
 end
+

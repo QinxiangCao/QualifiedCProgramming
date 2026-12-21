@@ -20,7 +20,7 @@ Proof.
  intros. unfold gs_piece. sep_apply (UCharArray.seg_split_to_seg base lo mid hi (sublist lo hi b) ltac:(lia)).
  repeat rewrite Zsublist_Zsublist by lia.
  replace (0+lo) with lo by ring. replace (mid-lo+lo) with mid by ring.
- replace (hi-lo+lo) with hi by ring. entailer!.
+ replace (hi-lo+lo) with hi by ring. cancel.
 Qed.
 
 Lemma gs_piece_join : forall base b lo mid hi,
@@ -35,16 +35,16 @@ Lemma gs_piece_to_full : forall base b lo n,
  gs_piece base b lo (lo+n) |-- UCharArray.full (base+lo) n (sublist lo (lo+n) b).
 Proof.
  intros. unfold gs_piece. sep_apply UCharArray.seg_to_full.
- rewrite sizeof_uchar. replace (base+lo*1) with (base+lo) by ring.
- replace (lo+n-lo) with n by ring. entailer!.
+ replace (base+lo*1) with (base+lo) by ring.
+ replace (lo+n-lo) with n by ring. cancel.
 Qed.
 Lemma gs_full_to_piece : forall base b lo n,
  UCharArray.full (base+lo) n (sublist lo (lo+n) b) |-- gs_piece base b lo (lo+n).
 Proof.
  intros. unfold gs_piece. sep_apply UCharArray.full_to_seg.
- replace (base+lo) with (base+lo*sizeof(UCHAR)) by (rewrite sizeof_uchar; ring).
+ replace (base+lo) with (base+lo*sizeof(UCHAR)) by ring.
  rewrite <- UCharArray.seg_shift.
- replace (lo+0) with lo by ring. entailer!.
+ replace (lo+0) with lo by ring. cancel.
 Qed.
 
 Lemma gs_piece_terminator : forall base b off,
@@ -53,7 +53,7 @@ Lemma gs_piece_terminator : forall base b off,
 Proof.
  intros. unfold gs_piece. rewrite (sublist_single 0 off b) by lia. rewrite H0.
  unfold tw_terminator. rewrite UCharArray.seg_unfold, UCharArray.seg_empty.
- rewrite sizeof_uchar. replace (base+off*1) with (base+off) by ring. entailer!.
+ replace (base+off*1) with (base+off) by ring. Intros. cancel.
 Qed.
 Lemma gs_terminator_piece : forall base b off,
  0 <= off < Zlength b -> Znth off b 0 = 0 ->
@@ -61,7 +61,7 @@ Lemma gs_terminator_piece : forall base b off,
 Proof.
  intros. unfold gs_piece. rewrite (sublist_single 0 off b) by lia. rewrite H0.
  unfold tw_terminator. rewrite UCharArray.seg_unfold, UCharArray.seg_empty.
- rewrite sizeof_uchar. replace (base+off*1) with (base+off) by ring. entailer!.
+ replace (base+off*1) with (base+off) by ring. split_pure_spatial; [cancel | dump_pre_spatial; auto].
 Qed.
 
 Lemma gs_tw_open : forall base len b ho hl no nl,
@@ -87,7 +87,7 @@ Proof.
    sep_apply (gs_piece_to_full base b ho hl).
    sep_apply (gs_piece_to_full base b no nl).
    sep_apply (gs_piece_terminator base b (ho+hl) ltac:(lia) Hz).
-   unfold tw_terminator. replace (base+(ho+hl)) with (base+ho+hl) by ring. entailer!.
+   unfold tw_terminator. replace (base+(ho+hl)) with (base+ho+hl) by ring. cancel.
  - apply Z.ltb_ge in Order.
    sep_apply (gs_piece_split base b 0 no len ltac:(lia) ltac:(lia)).
    sep_apply (gs_piece_split base b no (no+nl) len ltac:(lia) ltac:(lia)).
@@ -97,7 +97,7 @@ Proof.
    sep_apply (gs_piece_to_full base b ho hl).
    sep_apply (gs_piece_to_full base b no nl).
    sep_apply (gs_piece_terminator base b (ho+hl) ltac:(lia) Hz).
-   unfold tw_terminator. replace (base+(ho+hl)) with (base+ho+hl) by ring. entailer!.
+   unfold tw_terminator. replace (base+(ho+hl)) with (base+ho+hl) by ring. cancel.
 Qed.
 
 Lemma gs_tw_close : forall base len b ho hl no nl,
@@ -127,7 +127,7 @@ Proof.
    sep_apply (gs_piece_join base b 0 (no+nl) len ltac:(lia) ltac:(lia)).
    unfold gs_piece. rewrite sublist_self by lia. sep_apply UCharArray.seg_to_full.
    replace (base+0*sizeof(UCHAR)) with base by ring.
-   replace (len-0) with len by ring. entailer!.
+   replace (len-0) with len by ring. cancel.
  - apply Z.ltb_ge in Order.
    eapply derivable1_trans with (y :=
     (gs_piece base b 0 no ** gs_piece base b no (no+nl)) **
@@ -140,7 +140,7 @@ Proof.
    sep_apply (gs_piece_join base b 0 (ho+hl+1) len ltac:(lia) ltac:(lia)).
    unfold gs_piece. rewrite sublist_self by lia. sep_apply UCharArray.seg_to_full.
    replace (base+0*sizeof(UCHAR)) with base by ring.
-   replace (len-0) with len by ring. entailer!.
+   replace (len-0) with len by ring. cancel.
 Qed.
 
 (* Same nonempty-slice bound argument used in musl's result bridge. *)

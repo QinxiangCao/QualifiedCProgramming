@@ -40,8 +40,6 @@ interpretation empty_globals: StringLibSig
   arch_ptr_size arch_ptr_align arch_addr_max_unsigned join is_unit mstore mstore_noninit
   endian_bytes_eqm endian_n_bytes_to_Z endian_Z_to_n_bytes endian_merge_n_bytes
   endian_merge_short endian_merge_int endian_merge_int64
-  sizeof_struct_type sizeof_union_type sizeof_enum_type sizeof_alias_type
-  eval_addr_expr rvalue_expr_equiv lvalue_expr_equiv
   "\<lambda>L. {}" "\<lambda>L l. {}"
   by (unfold_locales; auto simp: derivable1_def sepcon_def)
 end

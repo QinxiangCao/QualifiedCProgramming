@@ -1,5 +1,7 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program
+import SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program_spec
+import SimpleC.EE.LLM_bench.Algorithms.Kruskal.union_find_def_h_program
 import MonadLib.StateRelMonad.safeexec_lib
 import SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_lib
 
@@ -10,83 +12,94 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
+open SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program
+open SimpleC.EE.LLM_bench.Algorithms.Kruskal.union_find_def_h_program
 open MonadLib MonadLib.StateRelMonad
 open KruskalUnionFind
 open SumLib
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance kruskal_union_find_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def swap_int_return_wit_1 : Prop :=
+noncomputable def swap_int_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (x : Int) (y : Int) (a : Int) (b : Int) ,
   ((a) # Int |-> (y))
   ** ((b) # Int |-> (x))
@@ -94,7 +107,8 @@ noncomputable def swap_int_return_wit_1 : Prop :=
   ((a) # Int |-> (y))
   ** ((b) # Int |-> (x))
 
-noncomputable def swap_edge_entail_wit_1 : Prop :=
+noncomputable def swap_edge_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : (i ≠ j)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : (((@Zlength Int) (l_u)) = n)) (PreH8 : (((@Zlength Int) (l_v)) = n)) (PreH9 : (((@Zlength Int) (l_w)) = n)) ,
@@ -130,7 +144,8 @@ forall (PreH1 : (i < j)) (PreH2 : (i ≠ j)) (PreH3 : ((0 : Int) <= i)) (PreH4 :
   ** (intArray.seg w j n ((@sublist Int) (j) (n) (l_w)))
 )
 
-noncomputable def swap_edge_entail_wit_1_split_goal_spatial : Prop :=
+noncomputable def swap_edge_entail_wit_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : (i ≠ j)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : (((@Zlength Int) (l_u)) = n)) (PreH8 : (((@Zlength Int) (l_v)) = n)) (PreH9 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.full u n l_u)
@@ -144,7 +159,8 @@ forall (PreH1 : (i < j)) (PreH2 : (i ≠ j)) (PreH3 : ((0 : Int) <= i)) (PreH4 :
   ** (intArray.seg w (0 : Int) j ((@sublist Int) ((0 : Int)) (j) (l_w)))
   ** (intArray.seg w j n ((@sublist Int) (j) (n) (l_w)))
 
-noncomputable def swap_edge_entail_wit_2 : Prop :=
+noncomputable def swap_edge_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i >= j)) (PreH2 : (i ≠ j)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : (((@Zlength Int) (l_u)) = n)) (PreH8 : (((@Zlength Int) (l_v)) = n)) (PreH9 : (((@Zlength Int) (l_w)) = n)) ,
@@ -180,7 +196,8 @@ forall (PreH1 : (i >= j)) (PreH2 : (i ≠ j)) (PreH3 : ((0 : Int) <= i)) (PreH4 
   ** (intArray.seg w i n ((@sublist Int) (i) (n) (l_w)))
 )
 
-noncomputable def swap_edge_entail_wit_2_split_goal_spatial : Prop :=
+noncomputable def swap_edge_entail_wit_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i >= j)) (PreH2 : (i ≠ j)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < n)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < n)) (PreH7 : (((@Zlength Int) (l_u)) = n)) (PreH8 : (((@Zlength Int) (l_v)) = n)) (PreH9 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.full u n l_u)
@@ -194,7 +211,8 @@ forall (PreH1 : (i >= j)) (PreH2 : (i ≠ j)) (PreH3 : ((0 : Int) <= i)) (PreH4 
   ** (intArray.seg w (0 : Int) i ((@sublist Int) ((0 : Int)) (i) (l_w)))
   ** (intArray.seg w i n ((@sublist Int) (i) (n) (l_w)))
 
-noncomputable def swap_edge_return_wit_1 : Prop :=
+noncomputable def swap_edge_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
@@ -227,7 +245,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (
   ** (intArray.full w n ((@replace_Znth Int) (j) ((Znth i l_w (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_w (0 : Int))) (l_w)))))
 )
 
-noncomputable def swap_edge_return_wit_1_split_goal_spatial : Prop :=
+noncomputable def swap_edge_return_wit_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg w j n ((@replace_Znth Int) ((j - j)) ((Znth i l_w (0 : Int))) (((@sublist Int) (j) (n) (l_w)))))
@@ -241,7 +260,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (
   ** (intArray.full v n ((@replace_Znth Int) (j) ((Znth i l_v (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_v (0 : Int))) (l_v)))))
   ** (intArray.full w n ((@replace_Znth Int) (j) ((Znth i l_w (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_w (0 : Int))) (l_w)))))
 
-noncomputable def swap_edge_return_wit_2 : Prop :=
+noncomputable def swap_edge_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
@@ -274,7 +294,8 @@ forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (
   ** (intArray.full w n ((@replace_Znth Int) (j) ((Znth i l_w (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_w (0 : Int))) (l_w)))))
 )
 
-noncomputable def swap_edge_return_wit_2_split_goal_spatial : Prop :=
+noncomputable def swap_edge_return_wit_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg w i n ((@replace_Znth Int) ((i - i)) ((Znth j l_w (0 : Int))) (((@sublist Int) (i) (n) (l_w)))))
@@ -288,7 +309,8 @@ forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (
   ** (intArray.full v n ((@replace_Znth Int) (j) ((Znth i l_v (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_v (0 : Int))) (l_v)))))
   ** (intArray.full w n ((@replace_Znth Int) (j) ((Znth i l_w (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_w (0 : Int))) (l_w)))))
 
-noncomputable def swap_edge_return_wit_3 : Prop :=
+noncomputable def swap_edge_return_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i = j)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : (((@Zlength Int) (l_u)) = n)) (PreH7 : (((@Zlength Int) (l_v)) = n)) (PreH8 : (((@Zlength Int) (l_w)) = n)) ,
@@ -314,22 +336,26 @@ forall (PreH1 : (i = j)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < n)) (PreH4 : (
   &&  emp
 )
 
-noncomputable def swap_edge_return_wit_3_split_goal_1 : Prop :=
+noncomputable def swap_edge_return_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (i = j)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : (((@Zlength Int) (l_u)) = n)) (PreH7 : (((@Zlength Int) (l_v)) = n)) (PreH8 : (((@Zlength Int) (l_w)) = n)) ,
   (l_u = ((@replace_Znth Int) (i) ((Znth i l_u (0 : Int))) (((@replace_Znth Int) (i) ((Znth i l_u (0 : Int))) (l_u)))))
 
-noncomputable def swap_edge_return_wit_3_split_goal_2 : Prop :=
+noncomputable def swap_edge_return_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (i = j)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : (((@Zlength Int) (l_u)) = n)) (PreH7 : (((@Zlength Int) (l_v)) = n)) (PreH8 : (((@Zlength Int) (l_w)) = n)) ,
   (l_v = ((@replace_Znth Int) (i) ((Znth i l_v (0 : Int))) (((@replace_Znth Int) (i) ((Znth i l_v (0 : Int))) (l_v)))))
 
-noncomputable def swap_edge_return_wit_3_split_goal_3 : Prop :=
+noncomputable def swap_edge_return_wit_3_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (i = j)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < n)) (PreH4 : ((0 : Int) <= j)) (PreH5 : (j < n)) (PreH6 : (((@Zlength Int) (l_u)) = n)) (PreH7 : (((@Zlength Int) (l_v)) = n)) (PreH8 : (((@Zlength Int) (l_w)) = n)) ,
   (l_w = ((@replace_Znth Int) (i) ((Znth i l_w (0 : Int))) (((@replace_Znth Int) (i) ((Znth i l_w (0 : Int))) (l_w)))))
 
-noncomputable def swap_edge_partial_solve_wit_1_pure : Prop :=
+noncomputable def swap_edge_partial_solve_wit_1_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
@@ -367,7 +393,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
   “ ((Znth i l_u (0 : Int)) = (Znth (i - (0 : Int)) ((@sublist Int) ((0 : Int)) (j) (l_u)) (0 : Int))) ”
 )
 
-noncomputable def swap_edge_partial_solve_wit_1_pure_split_goal_1 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_1_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < j)) (PreH7 : (j < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -384,7 +411,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth j l_u (0 : Int)) = (Znth (j - j) ((@sublist Int) (j) (n) (l_u)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_1_pure_split_goal_2 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_1_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < j)) (PreH7 : (j < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -401,7 +429,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth i l_u (0 : Int)) = (Znth (i - (0 : Int)) ((@sublist Int) ((0 : Int)) (j) (l_u)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_1_aux : Prop :=
+noncomputable def swap_edge_partial_solve_wit_1_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg u (0 : Int) j ((@sublist Int) ((0 : Int)) (j) (l_u)))
@@ -426,9 +455,11 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (
   ** (intArray.seg w (0 : Int) j ((@sublist Int) ((0 : Int)) (j) (l_w)))
   ** (intArray.seg w j n ((@sublist Int) (j) (n) (l_w)))
 
-noncomputable def swap_edge_partial_solve_wit_1 : Prop := swap_edge_partial_solve_wit_1_pure -> swap_edge_partial_solve_wit_1_aux
+noncomputable def swap_edge_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  swap_edge_partial_solve_wit_1_pure (programVariables := programVariables) -> swap_edge_partial_solve_wit_1_aux (programVariables := programVariables)
 
-noncomputable def swap_edge_partial_solve_wit_2_pure : Prop :=
+noncomputable def swap_edge_partial_solve_wit_2_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
@@ -466,7 +497,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
   “ ((Znth i l_v (0 : Int)) = (Znth (i - (0 : Int)) ((@sublist Int) ((0 : Int)) (j) (l_v)) (0 : Int))) ”
 )
 
-noncomputable def swap_edge_partial_solve_wit_2_pure_split_goal_1 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_2_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < j)) (PreH7 : (j < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg u j n ((@replace_Znth Int) ((j - j)) ((Znth i l_u (0 : Int))) (((@sublist Int) (j) (n) (l_u)))))
@@ -483,7 +515,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth j l_v (0 : Int)) = (Znth (j - j) ((@sublist Int) (j) (n) (l_v)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_2_pure_split_goal_2 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_2_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < j)) (PreH7 : (j < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg u j n ((@replace_Znth Int) ((j - j)) ((Znth i l_u (0 : Int))) (((@sublist Int) (j) (n) (l_u)))))
@@ -500,7 +533,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth i l_v (0 : Int)) = (Znth (i - (0 : Int)) ((@sublist Int) ((0 : Int)) (j) (l_v)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_2_aux : Prop :=
+noncomputable def swap_edge_partial_solve_wit_2_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg u j n ((@replace_Znth Int) ((j - j)) ((Znth i l_u (0 : Int))) (((@sublist Int) (j) (n) (l_u)))))
@@ -525,9 +559,11 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (
   ** (intArray.seg w (0 : Int) j ((@sublist Int) ((0 : Int)) (j) (l_w)))
   ** (intArray.seg w j n ((@sublist Int) (j) (n) (l_w)))
 
-noncomputable def swap_edge_partial_solve_wit_2 : Prop := swap_edge_partial_solve_wit_2_pure -> swap_edge_partial_solve_wit_2_aux
+noncomputable def swap_edge_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  swap_edge_partial_solve_wit_2_pure (programVariables := programVariables) -> swap_edge_partial_solve_wit_2_aux (programVariables := programVariables)
 
-noncomputable def swap_edge_partial_solve_wit_3_pure : Prop :=
+noncomputable def swap_edge_partial_solve_wit_3_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
@@ -565,7 +601,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
   “ ((Znth i l_w (0 : Int)) = (Znth (i - (0 : Int)) ((@sublist Int) ((0 : Int)) (j) (l_w)) (0 : Int))) ”
 )
 
-noncomputable def swap_edge_partial_solve_wit_3_pure_split_goal_1 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_3_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < j)) (PreH7 : (j < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg v j n ((@replace_Znth Int) ((j - j)) ((Znth i l_v (0 : Int))) (((@sublist Int) (j) (n) (l_v)))))
@@ -582,7 +619,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth j l_w (0 : Int)) = (Znth (j - j) ((@sublist Int) (j) (n) (l_w)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_3_pure_split_goal_2 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_3_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i < j)) (PreH7 : (j < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg v j n ((@replace_Znth Int) ((j - j)) ((Znth i l_v (0 : Int))) (((@sublist Int) (j) (n) (l_v)))))
@@ -599,7 +637,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth i l_w (0 : Int)) = (Znth (i - (0 : Int)) ((@sublist Int) ((0 : Int)) (j) (l_w)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_3_aux : Prop :=
+noncomputable def swap_edge_partial_solve_wit_3_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg v j n ((@replace_Znth Int) ((j - j)) ((Znth i l_v (0 : Int))) (((@sublist Int) (j) (n) (l_v)))))
@@ -624,9 +663,11 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < j)) (PreH3 : (j < n)) (PreH4 : (
   ** (intArray.seg u j n ((@replace_Znth Int) ((j - j)) ((Znth i l_u (0 : Int))) (((@sublist Int) (j) (n) (l_u)))))
   ** (intArray.full u j ((@replace_Znth Int) (i) ((Znth j l_u (0 : Int))) (((@sublist Int) ((0 : Int)) (j) (l_u)))))
 
-noncomputable def swap_edge_partial_solve_wit_3 : Prop := swap_edge_partial_solve_wit_3_pure -> swap_edge_partial_solve_wit_3_aux
+noncomputable def swap_edge_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  swap_edge_partial_solve_wit_3_pure (programVariables := programVariables) -> swap_edge_partial_solve_wit_3_aux (programVariables := programVariables)
 
-noncomputable def swap_edge_partial_solve_wit_4_pure : Prop :=
+noncomputable def swap_edge_partial_solve_wit_4_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
@@ -664,7 +705,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
   “ ((Znth j l_u (0 : Int)) = (Znth (j - (0 : Int)) ((@sublist Int) ((0 : Int)) (i) (l_u)) (0 : Int))) ”
 )
 
-noncomputable def swap_edge_partial_solve_wit_4_pure_split_goal_1 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_4_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -681,7 +723,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth i l_u (0 : Int)) = (Znth (i - i) ((@sublist Int) (i) (n) (l_u)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_4_pure_split_goal_2 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_4_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -698,7 +741,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth j l_u (0 : Int)) = (Znth (j - (0 : Int)) ((@sublist Int) ((0 : Int)) (i) (l_u)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_4_aux : Prop :=
+noncomputable def swap_edge_partial_solve_wit_4_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg u (0 : Int) i ((@sublist Int) ((0 : Int)) (i) (l_u)))
@@ -723,9 +767,11 @@ forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (
   ** (intArray.seg w (0 : Int) i ((@sublist Int) ((0 : Int)) (i) (l_w)))
   ** (intArray.seg w i n ((@sublist Int) (i) (n) (l_w)))
 
-noncomputable def swap_edge_partial_solve_wit_4 : Prop := swap_edge_partial_solve_wit_4_pure -> swap_edge_partial_solve_wit_4_aux
+noncomputable def swap_edge_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  swap_edge_partial_solve_wit_4_pure (programVariables := programVariables) -> swap_edge_partial_solve_wit_4_aux (programVariables := programVariables)
 
-noncomputable def swap_edge_partial_solve_wit_5_pure : Prop :=
+noncomputable def swap_edge_partial_solve_wit_5_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
@@ -763,7 +809,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
   “ ((Znth j l_v (0 : Int)) = (Znth (j - (0 : Int)) ((@sublist Int) ((0 : Int)) (i) (l_v)) (0 : Int))) ”
 )
 
-noncomputable def swap_edge_partial_solve_wit_5_pure_split_goal_1 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_5_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg u i n ((@replace_Znth Int) ((i - i)) ((Znth j l_u (0 : Int))) (((@sublist Int) (i) (n) (l_u)))))
@@ -780,7 +827,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth i l_v (0 : Int)) = (Znth (i - i) ((@sublist Int) (i) (n) (l_v)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_5_pure_split_goal_2 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_5_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg u i n ((@replace_Znth Int) ((i - i)) ((Znth j l_u (0 : Int))) (((@sublist Int) (i) (n) (l_u)))))
@@ -797,7 +845,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth j l_v (0 : Int)) = (Znth (j - (0 : Int)) ((@sublist Int) ((0 : Int)) (i) (l_v)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_5_aux : Prop :=
+noncomputable def swap_edge_partial_solve_wit_5_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg u i n ((@replace_Znth Int) ((i - i)) ((Znth j l_u (0 : Int))) (((@sublist Int) (i) (n) (l_u)))))
@@ -822,9 +871,11 @@ forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (
   ** (intArray.seg w (0 : Int) i ((@sublist Int) ((0 : Int)) (i) (l_w)))
   ** (intArray.seg w i n ((@sublist Int) (i) (n) (l_w)))
 
-noncomputable def swap_edge_partial_solve_wit_5 : Prop := swap_edge_partial_solve_wit_5_pure -> swap_edge_partial_solve_wit_5_aux
+noncomputable def swap_edge_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  swap_edge_partial_solve_wit_5_pure (programVariables := programVariables) -> swap_edge_partial_solve_wit_5_aux (programVariables := programVariables)
 
-noncomputable def swap_edge_partial_solve_wit_6_pure : Prop :=
+noncomputable def swap_edge_partial_solve_wit_6_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
@@ -862,7 +913,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
   “ ((Znth j l_w (0 : Int)) = (Znth (j - (0 : Int)) ((@sublist Int) ((0 : Int)) (i) (l_w)) (0 : Int))) ”
 )
 
-noncomputable def swap_edge_partial_solve_wit_6_pure_split_goal_1 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_6_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg v i n ((@replace_Znth Int) ((i - i)) ((Znth j l_v (0 : Int))) (((@sublist Int) (i) (n) (l_v)))))
@@ -879,7 +931,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth i l_w (0 : Int)) = (Znth (i - i) ((@sublist Int) (i) (n) (l_w)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_6_pure_split_goal_2 : Prop :=
+noncomputable def swap_edge_partial_solve_wit_6_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)) (PreH4 : (i >= INT_MIN)) (PreH5 : ((0 : Int) <= j)) (PreH6 : (j < i)) (PreH7 : (i < n)) (PreH8 : (((@Zlength Int) (l_u)) = n)) (PreH9 : (((@Zlength Int) (l_v)) = n)) (PreH10 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg v i n ((@replace_Znth Int) ((i - i)) ((Znth j l_v (0 : Int))) (((@sublist Int) (i) (n) (l_v)))))
@@ -896,7 +949,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (j >= INT_MIN)
 |--
   “ ((Znth j l_w (0 : Int)) = (Znth (j - (0 : Int)) ((@sublist Int) ((0 : Int)) (i) (l_w)) (0 : Int))) ”
 
-noncomputable def swap_edge_partial_solve_wit_6_aux : Prop :=
+noncomputable def swap_edge_partial_solve_wit_6_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (((@Zlength Int) (l_u)) = n)) (PreH5 : (((@Zlength Int) (l_v)) = n)) (PreH6 : (((@Zlength Int) (l_w)) = n)) ,
   (intArray.seg v i n ((@replace_Znth Int) ((i - i)) ((Znth j l_v (0 : Int))) (((@sublist Int) (i) (n) (l_v)))))
@@ -921,9 +975,11 @@ forall (PreH1 : ((0 : Int) <= j)) (PreH2 : (j < i)) (PreH3 : (i < n)) (PreH4 : (
   ** (intArray.seg u i n ((@replace_Znth Int) ((i - i)) ((Znth j l_u (0 : Int))) (((@sublist Int) (i) (n) (l_u)))))
   ** (intArray.full u i ((@replace_Znth Int) (j) ((Znth i l_u (0 : Int))) (((@sublist Int) ((0 : Int)) (i) (l_u)))))
 
-noncomputable def swap_edge_partial_solve_wit_6 : Prop := swap_edge_partial_solve_wit_6_pure -> swap_edge_partial_solve_wit_6_aux
+noncomputable def swap_edge_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  swap_edge_partial_solve_wit_6_pure (programVariables := programVariables) -> swap_edge_partial_solve_wit_6_aux (programVariables := programVariables)
 
-noncomputable def partitionByWeight_safety_wit_1 : Prop :=
+noncomputable def partitionByWeight_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1)) = n)) (PreH3 : (((@Zlength Int) (l_w1)) = n)) (PreH4 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH5 : (j < right)) (PreH6 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) (PreH12 : (left <= i)) (PreH13 : (i <= j)) (PreH14 : (j <= right)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH16 : (Permutation edge_order edge_order1)) (PreH17 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH18 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH19 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH20 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full u n ((@replace_Znth Int) (j) ((Znth i l_u1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_u1 (0 : Int))) (l_u1)))))
@@ -941,7 +997,8 @@ forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1))
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partitionByWeight_safety_wit_2 : Prop :=
+noncomputable def partitionByWeight_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1)) = n)) (PreH3 : (((@Zlength Int) (l_w1)) = n)) (PreH4 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH5 : (j < right)) (PreH6 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) (PreH12 : (left <= i)) (PreH13 : (i <= j)) (PreH14 : (j <= right)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH16 : (Permutation edge_order edge_order1)) (PreH17 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH18 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH19 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH20 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full u n ((@replace_Znth Int) (j) ((Znth i l_u1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_u1 (0 : Int))) (l_u1)))))
@@ -959,7 +1016,8 @@ forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partitionByWeight_safety_wit_3 : Prop :=
+noncomputable def partitionByWeight_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1)) = n)) (PreH3 : (((@Zlength Int) (l_w1)) = n)) (PreH4 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH5 : (j < right)) (PreH6 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) (PreH12 : (left <= i)) (PreH13 : (i <= j)) (PreH14 : (j <= right)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH16 : (Permutation edge_order edge_order1)) (PreH17 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH18 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH19 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH20 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full u n ((@replace_Znth Int) (j) ((Znth i l_u1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_u1 (0 : Int))) (l_u1)))))
@@ -977,7 +1035,8 @@ forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1))
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partitionByWeight_safety_wit_4 : Prop :=
+noncomputable def partitionByWeight_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1)) = n)) (PreH3 : (((@Zlength Int) (l_w1)) = n)) (PreH4 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH5 : (j < right)) (PreH6 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) (PreH12 : (left <= i)) (PreH13 : (i <= j)) (PreH14 : (j <= right)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH16 : (Permutation edge_order edge_order1)) (PreH17 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH18 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH19 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH20 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full u n ((@replace_Znth Int) (j) ((Znth i l_u1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l_u1 (0 : Int))) (l_u1)))))
@@ -995,7 +1054,8 @@ forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1))
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partitionByWeight_safety_wit_5 : Prop :=
+noncomputable def partitionByWeight_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l_w1 (0 : Int)) >= pivot_w)) (PreH2 : (j < right)) (PreH3 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (left <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= right)) (PreH12 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH13 : (Permutation edge_order edge_order1)) (PreH14 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH15 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH16 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH17 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full w n l_w1)
@@ -1013,7 +1073,8 @@ forall (PreH1 : ((Znth j l_w1 (0 : Int)) >= pivot_w)) (PreH2 : (j < right)) (Pre
   “ ((j + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j + 1)) ”
 
-noncomputable def partitionByWeight_safety_wit_6 : Prop :=
+noncomputable def partitionByWeight_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l_w1 (0 : Int)) >= pivot_w)) (PreH2 : (j < right)) (PreH3 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (left <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= right)) (PreH12 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH13 : (Permutation edge_order edge_order1)) (PreH14 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH15 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH16 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH17 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full w n l_w1)
@@ -1031,7 +1092,8 @@ forall (PreH1 : ((Znth j l_w1 (0 : Int)) >= pivot_w)) (PreH2 : (j < right)) (Pre
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partitionByWeight_entail_wit_1 : Prop :=
+noncomputable def partitionByWeight_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= left)) (PreH4 : (left <= right)) (PreH5 : (right < n)) (PreH6 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
@@ -1091,7 +1153,8 @@ forall (PreH1 : (((@Zlength Int) (l_v)) = n)) (PreH2 : (((@Zlength Int) (l_u)) =
   &&  emp
 )
 
-noncomputable def partitionByWeight_entail_wit_2_1 : Prop :=
+noncomputable def partitionByWeight_entail_wit_2_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1)) = n)) (PreH3 : (((@Zlength Int) (l_w1)) = n)) (PreH4 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH5 : (j < right)) (PreH6 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) (PreH12 : (left <= i)) (PreH13 : (i <= j)) (PreH14 : (j <= right)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH16 : (Permutation edge_order edge_order1)) (PreH17 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH18 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH19 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH20 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
@@ -1153,7 +1216,8 @@ forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (j) ((Znth i l_w1 (0 : In
   &&  emp
 )
 
-noncomputable def partitionByWeight_entail_wit_2_2 : Prop :=
+noncomputable def partitionByWeight_entail_wit_2_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l_w1 (0 : Int)) >= pivot_w)) (PreH2 : (j < right)) (PreH3 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (left <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= right)) (PreH12 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH13 : (Permutation edge_order edge_order1)) (PreH14 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH15 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH16 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH17 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
@@ -1214,7 +1278,8 @@ forall (PreH1 : (((@Zlength Int) (l_v1)) = n)) (PreH2 : (((@Zlength Int) (l_u1))
   &&  emp
 )
 
-noncomputable def partitionByWeight_return_wit_1 : Prop :=
+noncomputable def partitionByWeight_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1)) = n)) (PreH3 : (((@Zlength Int) (l_w1)) = n)) (PreH4 : (j >= right)) (PreH5 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= INT_MAX)) (PreH8 : ((0 : Int) <= left)) (PreH9 : (left <= right)) (PreH10 : (right < n)) (PreH11 : (left <= i)) (PreH12 : (i <= j)) (PreH13 : (j <= right)) (PreH14 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH15 : (Permutation edge_order edge_order1)) (PreH16 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH17 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH18 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH19 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
@@ -1249,7 +1314,8 @@ forall (PreH1 : (((@Zlength Int) (l_u1)) = n)) (PreH2 : (((@Zlength Int) (l_v1))
   &&  emp
 )
 
-noncomputable def partitionByWeight_partial_solve_wit_1 : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <= left)) (PreH4 : (left <= right)) (PreH5 : (right < n)) (PreH6 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   (intArray.full u n l_u)
@@ -1267,7 +1333,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : ((0 : Int) <
   ** (intArray.full u n l_u)
   ** (intArray.full v n l_v)
 
-noncomputable def partitionByWeight_partial_solve_wit_2 : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j < right)) (PreH2 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= left)) (PreH6 : (left <= right)) (PreH7 : (right < n)) (PreH8 : (left <= i)) (PreH9 : (i <= j)) (PreH10 : (j <= right)) (PreH11 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH12 : (Permutation edge_order edge_order1)) (PreH13 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH14 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH15 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH16 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full u n l_u1)
@@ -1295,7 +1362,8 @@ forall (PreH1 : (j < right)) (PreH2 : (pivot_w = (Znth right l_w (0 : Int)))) (P
   ** (intArray.full u n l_u1)
   ** (intArray.full v n l_v1)
 
-noncomputable def partitionByWeight_partial_solve_wit_3_pure : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_3_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH2 : (j < right)) (PreH3 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (left <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= right)) (PreH12 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH13 : (Permutation edge_order edge_order1)) (PreH14 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH15 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH16 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH17 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
@@ -1335,7 +1403,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (pivot_w <= IN
   “ (((@Zlength Int) (l_w1)) = n) ”
 )
 
-noncomputable def partitionByWeight_partial_solve_wit_3_pure_split_goal_1 : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_3_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (pivot_w <= INT_MAX)) (PreH4 : (right <= INT_MAX)) (PreH5 : (left <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (i >= INT_MIN)) (PreH8 : (pivot_w >= INT_MIN)) (PreH9 : (right >= INT_MIN)) (PreH10 : (left >= INT_MIN)) (PreH11 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH12 : (j < right)) (PreH13 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH14 : ((0 : Int) <= n)) (PreH15 : (n <= INT_MAX)) (PreH16 : ((0 : Int) <= left)) (PreH17 : (left <= right)) (PreH18 : (right < n)) (PreH19 : (left <= i)) (PreH20 : (i <= j)) (PreH21 : (j <= right)) (PreH22 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH23 : (Permutation edge_order edge_order1)) (PreH24 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH25 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH26 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH27 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full w n l_w1)
@@ -1352,7 +1421,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (pivot_w <= IN
 |--
   “ (((@Zlength Int) (l_u1)) = n) ”
 
-noncomputable def partitionByWeight_partial_solve_wit_3_pure_split_goal_2 : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_3_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (pivot_w <= INT_MAX)) (PreH4 : (right <= INT_MAX)) (PreH5 : (left <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (i >= INT_MIN)) (PreH8 : (pivot_w >= INT_MIN)) (PreH9 : (right >= INT_MIN)) (PreH10 : (left >= INT_MIN)) (PreH11 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH12 : (j < right)) (PreH13 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH14 : ((0 : Int) <= n)) (PreH15 : (n <= INT_MAX)) (PreH16 : ((0 : Int) <= left)) (PreH17 : (left <= right)) (PreH18 : (right < n)) (PreH19 : (left <= i)) (PreH20 : (i <= j)) (PreH21 : (j <= right)) (PreH22 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH23 : (Permutation edge_order edge_order1)) (PreH24 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH25 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH26 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH27 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full w n l_w1)
@@ -1369,7 +1439,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (pivot_w <= IN
 |--
   “ (((@Zlength Int) (l_v1)) = n) ”
 
-noncomputable def partitionByWeight_partial_solve_wit_3_pure_split_goal_3 : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_3_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (pivot_w <= INT_MAX)) (PreH4 : (right <= INT_MAX)) (PreH5 : (left <= INT_MAX)) (PreH6 : (j >= INT_MIN)) (PreH7 : (i >= INT_MIN)) (PreH8 : (pivot_w >= INT_MIN)) (PreH9 : (right >= INT_MIN)) (PreH10 : (left >= INT_MIN)) (PreH11 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH12 : (j < right)) (PreH13 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH14 : ((0 : Int) <= n)) (PreH15 : (n <= INT_MAX)) (PreH16 : ((0 : Int) <= left)) (PreH17 : (left <= right)) (PreH18 : (right < n)) (PreH19 : (left <= i)) (PreH20 : (i <= j)) (PreH21 : (j <= right)) (PreH22 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH23 : (Permutation edge_order edge_order1)) (PreH24 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH25 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH26 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH27 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full w n l_w1)
@@ -1386,7 +1457,8 @@ forall (PreH1 : (j <= INT_MAX)) (PreH2 : (i <= INT_MAX)) (PreH3 : (pivot_w <= IN
 |--
   “ (((@Zlength Int) (l_w1)) = n) ”
 
-noncomputable def partitionByWeight_partial_solve_wit_3_aux : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_3_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH2 : (j < right)) (PreH3 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH4 : ((0 : Int) <= n)) (PreH5 : (n <= INT_MAX)) (PreH6 : ((0 : Int) <= left)) (PreH7 : (left <= right)) (PreH8 : (right < n)) (PreH9 : (left <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= right)) (PreH12 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH13 : (Permutation edge_order edge_order1)) (PreH14 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH15 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH16 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH17 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full w n l_w1)
@@ -1421,9 +1493,11 @@ forall (PreH1 : ((Znth j l_w1 (0 : Int)) < pivot_w)) (PreH2 : (j < right)) (PreH
   ** (intArray.full v n l_v1)
   ** (intArray.full w n l_w1)
 
-noncomputable def partitionByWeight_partial_solve_wit_3 : Prop := partitionByWeight_partial_solve_wit_3_pure -> partitionByWeight_partial_solve_wit_3_aux
+noncomputable def partitionByWeight_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  partitionByWeight_partial_solve_wit_3_pure (programVariables := programVariables) -> partitionByWeight_partial_solve_wit_3_aux (programVariables := programVariables)
 
-noncomputable def partitionByWeight_partial_solve_wit_4_pure : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_4_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= right)) (PreH2 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= left)) (PreH6 : (left <= right)) (PreH7 : (right < n)) (PreH8 : (left <= i)) (PreH9 : (i <= j)) (PreH10 : (j <= right)) (PreH11 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH12 : (Permutation edge_order edge_order1)) (PreH13 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH14 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH15 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH16 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
@@ -1461,7 +1535,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (pivot_w <= INT_MAX)) (PreH3 : (right <
   “ (((@Zlength Int) (l_w1)) = n) ”
 )
 
-noncomputable def partitionByWeight_partial_solve_wit_4_pure_split_goal_1 : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_4_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (pivot_w <= INT_MAX)) (PreH3 : (right <= INT_MAX)) (PreH4 : (left <= INT_MAX)) (PreH5 : (i >= INT_MIN)) (PreH6 : (pivot_w >= INT_MIN)) (PreH7 : (right >= INT_MIN)) (PreH8 : (left >= INT_MIN)) (PreH9 : (j >= right)) (PreH10 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH11 : ((0 : Int) <= n)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= right)) (PreH15 : (right < n)) (PreH16 : (left <= i)) (PreH17 : (i <= j)) (PreH18 : (j <= right)) (PreH19 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH20 : (Permutation edge_order edge_order1)) (PreH21 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH22 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH23 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH24 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -1477,7 +1552,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (pivot_w <= INT_MAX)) (PreH3 : (right <
 |--
   “ (((@Zlength Int) (l_u1)) = n) ”
 
-noncomputable def partitionByWeight_partial_solve_wit_4_pure_split_goal_2 : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_4_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (pivot_w <= INT_MAX)) (PreH3 : (right <= INT_MAX)) (PreH4 : (left <= INT_MAX)) (PreH5 : (i >= INT_MIN)) (PreH6 : (pivot_w >= INT_MIN)) (PreH7 : (right >= INT_MIN)) (PreH8 : (left >= INT_MIN)) (PreH9 : (j >= right)) (PreH10 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH11 : ((0 : Int) <= n)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= right)) (PreH15 : (right < n)) (PreH16 : (left <= i)) (PreH17 : (i <= j)) (PreH18 : (j <= right)) (PreH19 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH20 : (Permutation edge_order edge_order1)) (PreH21 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH22 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH23 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH24 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -1493,7 +1569,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (pivot_w <= INT_MAX)) (PreH3 : (right <
 |--
   “ (((@Zlength Int) (l_v1)) = n) ”
 
-noncomputable def partitionByWeight_partial_solve_wit_4_pure_split_goal_3 : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_4_pure_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i <= INT_MAX)) (PreH2 : (pivot_w <= INT_MAX)) (PreH3 : (right <= INT_MAX)) (PreH4 : (left <= INT_MAX)) (PreH5 : (i >= INT_MIN)) (PreH6 : (pivot_w >= INT_MIN)) (PreH7 : (right >= INT_MIN)) (PreH8 : (left >= INT_MIN)) (PreH9 : (j >= right)) (PreH10 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH11 : ((0 : Int) <= n)) (PreH12 : (n <= INT_MAX)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= right)) (PreH15 : (right < n)) (PreH16 : (left <= i)) (PreH17 : (i <= j)) (PreH18 : (j <= right)) (PreH19 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH20 : (Permutation edge_order edge_order1)) (PreH21 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH22 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH23 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH24 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -1509,7 +1586,8 @@ forall (PreH1 : (i <= INT_MAX)) (PreH2 : (pivot_w <= INT_MAX)) (PreH3 : (right <
 |--
   “ (((@Zlength Int) (l_w1)) = n) ”
 
-noncomputable def partitionByWeight_partial_solve_wit_4_aux : Prop :=
+noncomputable def partitionByWeight_partial_solve_wit_4_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (pivot_w : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= right)) (PreH2 : (pivot_w = (Znth right l_w (0 : Int)))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= INT_MAX)) (PreH5 : ((0 : Int) <= left)) (PreH6 : (left <= right)) (PreH7 : (right < n)) (PreH8 : (left <= i)) (PreH9 : (i <= j)) (PreH10 : (j <= right)) (PreH11 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH12 : (Permutation edge_order edge_order1)) (PreH13 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH14 : forall (k : Int), (((left <= k) ∧ (k < i)) -> ((Znth k l_w1 (0 : Int)) < pivot_w))) (PreH15 : forall (k : Int), (((i <= k) ∧ (k < j)) -> (pivot_w <= (Znth k l_w1 (0 : Int))))) (PreH16 : ((Znth right l_w1 (0 : Int)) = pivot_w)) ,
   (intArray.full u n l_u1)
@@ -1543,9 +1621,11 @@ forall (PreH1 : (j >= right)) (PreH2 : (pivot_w = (Znth right l_w (0 : Int)))) (
   ** (intArray.full v n l_v1)
   ** (intArray.full w n l_w1)
 
-noncomputable def partitionByWeight_partial_solve_wit_4 : Prop := partitionByWeight_partial_solve_wit_4_pure -> partitionByWeight_partial_solve_wit_4_aux
+noncomputable def partitionByWeight_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  partitionByWeight_partial_solve_wit_4_pure (programVariables := programVariables) -> partitionByWeight_partial_solve_wit_4_aux (programVariables := programVariables)
 
-noncomputable def quickByWeightRange_safety_wit_1 : Prop :=
+noncomputable def quickByWeightRange_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (retval : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation edge_order edge_order1)) (PreH7 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH8 : (edge_arrays_partitioned_by_weight_at l_w1 left right retval)) (PreH9 : (left < right)) (PreH10 : ((0 : Int) <= n)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((0 : Int) <= left)) (PreH13 : ((-1) <= right)) (PreH14 : (right < n)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   (intArray.full u n l_u1)
@@ -1561,7 +1641,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (left <= ret
   “ ((retval - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (retval - 1)) ”
 
-noncomputable def quickByWeightRange_safety_wit_2 : Prop :=
+noncomputable def quickByWeightRange_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (retval : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation edge_order edge_order1)) (PreH7 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH8 : (edge_arrays_partitioned_by_weight_at l_w1 left right retval)) (PreH9 : (left < right)) (PreH10 : ((0 : Int) <= n)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((0 : Int) <= left)) (PreH13 : ((-1) <= right)) (PreH14 : (right < n)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   (intArray.full u n l_u1)
@@ -1577,7 +1658,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (left <= ret
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quickByWeightRange_safety_wit_3 : Prop :=
+noncomputable def quickByWeightRange_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (retval : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (l_u1_2 : (List Int)) (l_v1_2 : (List Int)) (l_w1_2 : (List Int)) (edge_order1_2 : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1_2 l_v1_2 l_w1_2 edge_order1_2)) (PreH4 : (Permutation edge_order1 edge_order1_2)) (PreH5 : (same_outside_edge_arrays_range l_u1 l_v1 l_w1 edge_order1 l_u1_2 l_v1_2 l_w1_2 edge_order1_2 left (retval - 1))) (PreH6 : (edge_arrays_range_sorted_by_weight l_w1_2 left (retval - 1))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH12 : (Permutation edge_order edge_order1)) (PreH13 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH14 : (edge_arrays_partitioned_by_weight_at l_w1 left right retval)) (PreH15 : (left < right)) (PreH16 : ((0 : Int) <= n)) (PreH17 : (n <= INT_MAX)) (PreH18 : ((0 : Int) <= left)) (PreH19 : ((-1) <= right)) (PreH20 : (right < n)) (PreH21 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   (intArray.full u n l_u1_2)
@@ -1593,7 +1675,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays
   “ ((retval + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (retval + 1)) ”
 
-noncomputable def quickByWeightRange_safety_wit_4 : Prop :=
+noncomputable def quickByWeightRange_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (retval : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (l_u1_2 : (List Int)) (l_v1_2 : (List Int)) (l_w1_2 : (List Int)) (edge_order1_2 : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1_2 l_v1_2 l_w1_2 edge_order1_2)) (PreH4 : (Permutation edge_order1 edge_order1_2)) (PreH5 : (same_outside_edge_arrays_range l_u1 l_v1 l_w1 edge_order1 l_u1_2 l_v1_2 l_w1_2 edge_order1_2 left (retval - 1))) (PreH6 : (edge_arrays_range_sorted_by_weight l_w1_2 left (retval - 1))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH12 : (Permutation edge_order edge_order1)) (PreH13 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH14 : (edge_arrays_partitioned_by_weight_at l_w1 left right retval)) (PreH15 : (left < right)) (PreH16 : ((0 : Int) <= n)) (PreH17 : (n <= INT_MAX)) (PreH18 : ((0 : Int) <= left)) (PreH19 : ((-1) <= right)) (PreH20 : (right < n)) (PreH21 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   (intArray.full u n l_u1_2)
@@ -1609,7 +1692,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quickByWeightRange_return_wit_1 : Prop :=
+noncomputable def quickByWeightRange_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (retval : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (l_u1_2 : (List Int)) (l_v1_2 : (List Int)) (l_w1_2 : (List Int)) (edge_order1_2 : (List Int)) (l_u1_3 : (List Int)) (l_v1_3 : (List Int)) (l_w1_3 : (List Int)) (edge_order1_3 : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1_3 l_v1_3 l_w1_3 edge_order1_3)) (PreH4 : (Permutation edge_order1_2 edge_order1_3)) (PreH5 : (same_outside_edge_arrays_range l_u1_2 l_v1_2 l_w1_2 edge_order1_2 l_u1_3 l_v1_3 l_w1_3 edge_order1_3 (retval + 1) right)) (PreH6 : (edge_arrays_range_sorted_by_weight l_w1_3 (retval + 1) right)) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1_2 l_v1_2 l_w1_2 edge_order1_2)) (PreH10 : (Permutation edge_order1 edge_order1_2)) (PreH11 : (same_outside_edge_arrays_range l_u1 l_v1 l_w1 edge_order1 l_u1_2 l_v1_2 l_w1_2 edge_order1_2 left (retval - 1))) (PreH12 : (edge_arrays_range_sorted_by_weight l_w1_2 left (retval - 1))) (PreH13 : ((0 : Int) <= n)) (PreH14 : (n <= INT_MAX)) (PreH15 : (left <= retval)) (PreH16 : (retval <= right)) (PreH17 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH18 : (Permutation edge_order edge_order1)) (PreH19 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH20 : (edge_arrays_partitioned_by_weight_at l_w1 left right retval)) (PreH21 : (left < right)) (PreH22 : ((0 : Int) <= n)) (PreH23 : (n <= INT_MAX)) (PreH24 : ((0 : Int) <= left)) (PreH25 : ((-1) <= right)) (PreH26 : (right < n)) (PreH27 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
@@ -1641,7 +1725,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays
   &&  emp
 )
 
-noncomputable def quickByWeightRange_return_wit_2 : Prop :=
+noncomputable def quickByWeightRange_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= left)) (PreH5 : ((-1) <= right)) (PreH6 : (right < n)) (PreH7 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
@@ -1673,7 +1758,8 @@ forall (PreH1 : (left >= right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_M
   &&  emp
 )
 
-noncomputable def quickByWeightRange_partial_solve_wit_1 : Prop :=
+noncomputable def quickByWeightRange_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) ,
 forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : ((0 : Int) <= left)) (PreH5 : ((-1) <= right)) (PreH6 : (right < n)) (PreH7 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   (intArray.full u n l_u)
@@ -1697,7 +1783,8 @@ forall (PreH1 : (left < right)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_MA
   ** (intArray.full v n l_v)
   ** (intArray.full w n l_w)
 
-noncomputable def quickByWeightRange_partial_solve_wit_2 : Prop :=
+noncomputable def quickByWeightRange_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (retval : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation edge_order edge_order1)) (PreH7 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH8 : (edge_arrays_partitioned_by_weight_at l_w1 left right retval)) (PreH9 : (left < right)) (PreH10 : ((0 : Int) <= n)) (PreH11 : (n <= INT_MAX)) (PreH12 : ((0 : Int) <= left)) (PreH13 : ((-1) <= right)) (PreH14 : (right < n)) (PreH15 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   (intArray.full u n l_u1)
@@ -1729,7 +1816,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (left <= ret
   ** (intArray.full v n l_v1)
   ** (intArray.full w n l_w1)
 
-noncomputable def quickByWeightRange_partial_solve_wit_3 : Prop :=
+noncomputable def quickByWeightRange_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (n : Int) (u : Int) (v : Int) (w : Int) (left : Int) (right : Int) (retval : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (l_u1_2 : (List Int)) (l_v1_2 : (List Int)) (l_w1_2 : (List Int)) (edge_order1_2 : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1_2 l_v1_2 l_w1_2 edge_order1_2)) (PreH4 : (Permutation edge_order1 edge_order1_2)) (PreH5 : (same_outside_edge_arrays_range l_u1 l_v1 l_w1 edge_order1 l_u1_2 l_v1_2 l_w1_2 edge_order1_2 left (retval - 1))) (PreH6 : (edge_arrays_range_sorted_by_weight l_w1_2 left (retval - 1))) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= INT_MAX)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH12 : (Permutation edge_order edge_order1)) (PreH13 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right)) (PreH14 : (edge_arrays_partitioned_by_weight_at l_w1 left right retval)) (PreH15 : (left < right)) (PreH16 : ((0 : Int) <= n)) (PreH17 : (n <= INT_MAX)) (PreH18 : ((0 : Int) <= left)) (PreH19 : ((-1) <= right)) (PreH20 : (right < n)) (PreH21 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   (intArray.full u n l_u1_2)
@@ -1767,7 +1855,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays
   ** (intArray.full v n l_v1_2)
   ** (intArray.full w n l_w1_2)
 
-noncomputable def quickByWeight_safety_wit_1 : Prop :=
+noncomputable def quickByWeight_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -1781,7 +1870,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def quickByWeight_safety_wit_2 : Prop :=
+noncomputable def quickByWeight_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (n : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -1795,7 +1885,8 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_M
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def quickByWeight_safety_wit_3 : Prop :=
+noncomputable def quickByWeight_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (n : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -1809,7 +1900,8 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_M
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def quickByWeight_safety_wit_4 : Prop :=
+noncomputable def quickByWeight_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (n : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   ((( &( "u" ) )) # Ptr |-> (u))
@@ -1823,7 +1915,8 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_M
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quickByWeight_return_wit_1 : Prop :=
+noncomputable def quickByWeight_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (n : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH4 : (Permutation edge_order edge_order1)) (PreH5 : (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 (0 : Int) (n - 1))) (PreH6 : (edge_arrays_range_sorted_by_weight l_w1 (0 : Int) (n - 1))) (PreH7 : (n > (0 : Int))) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= INT_MAX)) (PreH10 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
@@ -1851,7 +1944,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= INT_MAX)) (PreH3 : (edge_arrays
   &&  emp
 )
 
-noncomputable def quickByWeight_return_wit_2 : Prop :=
+noncomputable def quickByWeight_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (n : Int) ,
 forall (PreH1 : (n <= (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
@@ -1879,7 +1973,8 @@ forall (PreH1 : (n <= (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_
   &&  emp
 )
 
-noncomputable def quickByWeight_partial_solve_wit_1 : Prop :=
+noncomputable def quickByWeight_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (edge_order : (List Int)) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (u : Int) (v : Int) (w : Int) (n : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_MAX)) (PreH4 : (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order)) ,
   (intArray.full u n l_u)
@@ -1900,7 +1995,8 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= INT_M
   ** (intArray.full v n l_v)
   ** (intArray.full w n l_w)
 
-noncomputable def kruskal_safety_wit_1 : Prop :=
+noncomputable def kruskal_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   ((( &( "out_u" ) )) # Ptr |->_)
@@ -1918,7 +2014,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def kruskal_safety_wit_2 : Prop :=
+noncomputable def kruskal_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   ((( &( "out_u" ) )) # Ptr |->_)
@@ -1936,7 +2033,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def kruskal_safety_wit_3 : Prop :=
+noncomputable def kruskal_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) (retval_2 : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   ((( &( "out_v" ) )) # Ptr |->_)
@@ -1956,7 +2054,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def kruskal_safety_wit_4 : Prop :=
+noncomputable def kruskal_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) (retval_2 : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   ((( &( "out_v" ) )) # Ptr |->_)
@@ -1976,7 +2075,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def kruskal_safety_wit_5 : Prop :=
+noncomputable def kruskal_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   ((( &( "out_w" ) )) # Ptr |->_)
@@ -1998,7 +2098,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def kruskal_safety_wit_6 : Prop :=
+noncomputable def kruskal_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   ((( &( "out_w" ) )) # Ptr |->_)
@@ -2020,7 +2121,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def kruskal_safety_wit_7 : Prop :=
+noncomputable def kruskal_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   ((( &( "chosen" ) )) # Int |->_)
@@ -2044,7 +2146,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def kruskal_safety_wit_8 : Prop :=
+noncomputable def kruskal_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   ((( &( "i" ) )) # Int |->_)
@@ -2069,7 +2172,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def kruskal_safety_wit_9 : Prop :=
+noncomputable def kruskal_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : (m < INT_MAX)) (PreH10 : (array_graph n m orig_u orig_v orig_w g)) (PreH11 : (KruskalEnv g)) (PreH12 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH13 : (kruskal_scan_state g edge_order i chosen s)) (PreH14 : (kruskal_scan_phase g s chosen)) (PreH15 : (union_find_connectivity_matches_state g s repr_of)) (PreH16 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -2097,7 +2201,8 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def kruskal_safety_wit_10 : Prop :=
+noncomputable def kruskal_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : (m < INT_MAX)) (PreH10 : (array_graph n m orig_u orig_v orig_w g)) (PreH11 : (KruskalEnv g)) (PreH12 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH13 : (kruskal_scan_state g edge_order i chosen s)) (PreH14 : (kruskal_scan_phase g s chosen)) (PreH15 : (union_find_connectivity_matches_state g s repr_of)) (PreH16 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -2125,7 +2230,8 @@ forall (PreH1 : (i < m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def kruskal_safety_wit_11 : Prop :=
+noncomputable def kruskal_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (chosen < (n - 1))) (PreH7 : (edge_u = (Znth i l_u (0 : Int)))) (PreH8 : (edge_v = (Znth i l_v (0 : Int)))) (PreH9 : (edge_w = (Znth i l_w (0 : Int)))) (PreH10 : ((0 : Int) <= edge_u)) (PreH11 : (edge_u < n)) (PreH12 : ((0 : Int) <= edge_v)) (PreH13 : (edge_v < n)) (PreH14 : ((0 : Int) <= root_u)) (PreH15 : (root_u < n)) (PreH16 : ((0 : Int) <= root_v)) (PreH17 : (root_v < n)) (PreH18 : (root_u = (repr_of (edge_u)))) (PreH19 : (root_v = (repr_of (edge_v)))) (PreH20 : (2 <= n)) (PreH21 : (n < INT_MAX)) (PreH22 : (1 <= m)) (PreH23 : (m < INT_MAX)) (PreH24 : (array_graph n m orig_u orig_v orig_w g)) (PreH25 : (KruskalEnv g)) (PreH26 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH27 : (kruskal_scan_state g edge_order i chosen s)) (PreH28 : (kruskal_scan_phase g s chosen)) (PreH29 : (union_find_connectivity_matches_state g s repr_of)) (PreH30 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.seg out_w (0 : Int) (chosen + 1) (l_out_w ++ (edge_w :: (@List.nil Int))))
@@ -2158,7 +2264,8 @@ forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)
   “ ((chosen + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (chosen + 1)) ”
 
-noncomputable def kruskal_safety_wit_12 : Prop :=
+noncomputable def kruskal_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (chosen < (n - 1))) (PreH7 : (edge_u = (Znth i l_u (0 : Int)))) (PreH8 : (edge_v = (Znth i l_v (0 : Int)))) (PreH9 : (edge_w = (Znth i l_w (0 : Int)))) (PreH10 : ((0 : Int) <= edge_u)) (PreH11 : (edge_u < n)) (PreH12 : ((0 : Int) <= edge_v)) (PreH13 : (edge_v < n)) (PreH14 : ((0 : Int) <= root_u)) (PreH15 : (root_u < n)) (PreH16 : ((0 : Int) <= root_v)) (PreH17 : (root_v < n)) (PreH18 : (root_u = (repr_of (edge_u)))) (PreH19 : (root_v = (repr_of (edge_v)))) (PreH20 : (2 <= n)) (PreH21 : (n < INT_MAX)) (PreH22 : (1 <= m)) (PreH23 : (m < INT_MAX)) (PreH24 : (array_graph n m orig_u orig_v orig_w g)) (PreH25 : (KruskalEnv g)) (PreH26 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH27 : (kruskal_scan_state g edge_order i chosen s)) (PreH28 : (kruskal_scan_phase g s chosen)) (PreH29 : (union_find_connectivity_matches_state g s repr_of)) (PreH30 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.seg out_w (0 : Int) (chosen + 1) (l_out_w ++ (edge_w :: (@List.nil Int))))
@@ -2191,7 +2298,8 @@ forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def kruskal_safety_wit_13 : Prop :=
+noncomputable def kruskal_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s_after : St) (repr_of_after : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chosen)) (PreH4 : (chosen <= (n - 1))) (PreH5 : (edge_u = (Znth i l_u (0 : Int)))) (PreH6 : (edge_v = (Znth i l_v (0 : Int)))) (PreH7 : (edge_w = (Znth i l_w (0 : Int)))) (PreH8 : ((0 : Int) <= edge_u)) (PreH9 : (edge_u < n)) (PreH10 : ((0 : Int) <= edge_v)) (PreH11 : (edge_v < n)) (PreH12 : ((0 : Int) <= root_u)) (PreH13 : (root_u < n)) (PreH14 : ((0 : Int) <= root_v)) (PreH15 : (root_v < n)) (PreH16 : (2 <= n)) (PreH17 : (n < INT_MAX)) (PreH18 : (1 <= m)) (PreH19 : (m < INT_MAX)) (PreH20 : (array_graph n m orig_u orig_v orig_w g)) (PreH21 : (KruskalEnv g)) (PreH22 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH23 : (kruskal_scan_state g edge_order (i + 1) chosen s_after)) (PreH24 : (kruskal_scan_phase g s_after chosen)) (PreH25 : (union_find_connectivity_matches_state g s_after repr_of_after)) (PreH26 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s_after)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s_after)) (KruskalProg (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -2219,7 +2327,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chose
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def kruskal_safety_wit_14 : Prop :=
+noncomputable def kruskal_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s_after : St) (repr_of_after : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chosen)) (PreH4 : (chosen <= (n - 1))) (PreH5 : (edge_u = (Znth i l_u (0 : Int)))) (PreH6 : (edge_v = (Znth i l_v (0 : Int)))) (PreH7 : (edge_w = (Znth i l_w (0 : Int)))) (PreH8 : ((0 : Int) <= edge_u)) (PreH9 : (edge_u < n)) (PreH10 : ((0 : Int) <= edge_v)) (PreH11 : (edge_v < n)) (PreH12 : ((0 : Int) <= root_u)) (PreH13 : (root_u < n)) (PreH14 : ((0 : Int) <= root_v)) (PreH15 : (root_v < n)) (PreH16 : (2 <= n)) (PreH17 : (n < INT_MAX)) (PreH18 : (1 <= m)) (PreH19 : (m < INT_MAX)) (PreH20 : (array_graph n m orig_u orig_v orig_w g)) (PreH21 : (KruskalEnv g)) (PreH22 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH23 : (kruskal_scan_state g edge_order (i + 1) chosen s_after)) (PreH24 : (kruskal_scan_phase g s_after chosen)) (PreH25 : (union_find_connectivity_matches_state g s_after repr_of_after)) (PreH26 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s_after)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s_after)) (KruskalProg (g)) X)) ,
   ((( &( "i" ) )) # Int |-> (i))
@@ -2247,7 +2356,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chose
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def kruskal_entail_wit_1 : Prop :=
+noncomputable def kruskal_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) (retval_2 : Int) (retval_3 : Int) (retval_4 : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
@@ -2327,7 +2437,8 @@ forall (PreH1 : (((@Zlength Int) (l_w1)) = m)) (PreH2 : (((@Zlength Int) (l_v1))
   &&  emp
 )
 
-noncomputable def kruskal_entail_wit_2 : Prop :=
+noncomputable def kruskal_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : ((0 : Int) <= retval_2)) (PreH2 : (retval_2 < n)) (PreH3 : (retval_2 = (repr_of ((Znth i l_v (0 : Int)))))) (PreH4 : ((0 : Int) <= retval)) (PreH5 : (retval < n)) (PreH6 : (retval = (repr_of ((Znth i l_u (0 : Int)))))) (PreH7 : (chosen < (n - 1))) (PreH8 : (i < m)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= m)) (PreH11 : ((0 : Int) <= chosen)) (PreH12 : (chosen <= (n - 1))) (PreH13 : (2 <= n)) (PreH14 : (n < INT_MAX)) (PreH15 : (1 <= m)) (PreH16 : (m < INT_MAX)) (PreH17 : (array_graph n m orig_u orig_v orig_w g)) (PreH18 : (KruskalEnv g)) (PreH19 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH20 : (kruskal_scan_state g edge_order i chosen s)) (PreH21 : (kruskal_scan_phase g s chosen)) (PreH22 : (union_find_connectivity_matches_state g s repr_of)) (PreH23 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH24 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
@@ -2405,7 +2516,8 @@ forall (PreH1 : ((0 : Int) <= retval_2)) (PreH2 : (retval_2 < n)) (PreH3 : (retv
   &&  emp
 )
 
-noncomputable def kruskal_entail_wit_3 : Prop :=
+noncomputable def kruskal_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) (repr_of1 : (Int -> Int)) ,
 forall (PreH1 : (uf_merge n repr_of edge_u edge_v repr_of1)) (PreH2 : (root_u ≠ root_v)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i < m)) (PreH5 : ((0 : Int) <= chosen)) (PreH6 : (chosen <= (n - 1))) (PreH7 : (chosen < (n - 1))) (PreH8 : (edge_u = (Znth i l_u (0 : Int)))) (PreH9 : (edge_v = (Znth i l_v (0 : Int)))) (PreH10 : (edge_w = (Znth i l_w (0 : Int)))) (PreH11 : ((0 : Int) <= edge_u)) (PreH12 : (edge_u < n)) (PreH13 : ((0 : Int) <= edge_v)) (PreH14 : (edge_v < n)) (PreH15 : ((0 : Int) <= root_u)) (PreH16 : (root_u < n)) (PreH17 : ((0 : Int) <= root_v)) (PreH18 : (root_v < n)) (PreH19 : (root_u = (repr_of (edge_u)))) (PreH20 : (root_v = (repr_of (edge_v)))) (PreH21 : (2 <= n)) (PreH22 : (n < INT_MAX)) (PreH23 : (1 <= m)) (PreH24 : (m < INT_MAX)) (PreH25 : (array_graph n m orig_u orig_v orig_w g)) (PreH26 : (KruskalEnv g)) (PreH27 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH28 : (kruskal_scan_state g edge_order i chosen s)) (PreH29 : (kruskal_scan_phase g s chosen)) (PreH30 : (union_find_connectivity_matches_state g s repr_of)) (PreH31 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH32 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
@@ -2499,7 +2611,8 @@ forall (PreH1 : (uf_merge n repr_of edge_u edge_v repr_of1)) (PreH2 : (root_u �
   &&  emp
 )
 
-noncomputable def kruskal_entail_wit_4 : Prop :=
+noncomputable def kruskal_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (root_u = root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (chosen < (n - 1))) (PreH7 : (edge_u = (Znth i l_u (0 : Int)))) (PreH8 : (edge_v = (Znth i l_v (0 : Int)))) (PreH9 : (edge_w = (Znth i l_w (0 : Int)))) (PreH10 : ((0 : Int) <= edge_u)) (PreH11 : (edge_u < n)) (PreH12 : ((0 : Int) <= edge_v)) (PreH13 : (edge_v < n)) (PreH14 : ((0 : Int) <= root_u)) (PreH15 : (root_u < n)) (PreH16 : ((0 : Int) <= root_v)) (PreH17 : (root_v < n)) (PreH18 : (root_u = (repr_of (edge_u)))) (PreH19 : (root_v = (repr_of (edge_v)))) (PreH20 : (2 <= n)) (PreH21 : (n < INT_MAX)) (PreH22 : (1 <= m)) (PreH23 : (m < INT_MAX)) (PreH24 : (array_graph n m orig_u orig_v orig_w g)) (PreH25 : (KruskalEnv g)) (PreH26 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH27 : (kruskal_scan_state g edge_order i chosen s)) (PreH28 : (kruskal_scan_phase g s chosen)) (PreH29 : (union_find_connectivity_matches_state g s repr_of)) (PreH30 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
@@ -2577,7 +2690,8 @@ forall (PreH1 : (root_u = root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)) 
   &&  emp
 )
 
-noncomputable def kruskal_entail_wit_5_1 : Prop :=
+noncomputable def kruskal_entail_wit_5_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (l_out_u1 : (List Int)) (l_out_v1 : (List Int)) (l_out_w1 : (List Int)) (s : St) (s_next : St) (repr_of : (Int -> Int)) (repr_of1 : (Int -> Int)) (e : Int) (i : Int) (chosen : Int) (root_u : Int) (root_v : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : (1 <= chosen)) (PreH4 : (chosen <= (n - 1))) (PreH5 : (root_u ≠ root_v)) (PreH6 : (edge_u = (Znth i l_u (0 : Int)))) (PreH7 : (edge_v = (Znth i l_v (0 : Int)))) (PreH8 : (edge_w = (Znth i l_w (0 : Int)))) (PreH9 : ((0 : Int) <= edge_u)) (PreH10 : (edge_u < n)) (PreH11 : ((0 : Int) <= edge_v)) (PreH12 : (edge_v < n)) (PreH13 : ((0 : Int) <= root_u)) (PreH14 : (root_u < n)) (PreH15 : ((0 : Int) <= root_v)) (PreH16 : (root_v < n)) (PreH17 : (root_u = (repr_of (edge_u)))) (PreH18 : (root_v = (repr_of (edge_v)))) (PreH19 : (2 <= n)) (PreH20 : (n < INT_MAX)) (PreH21 : (1 <= m)) (PreH22 : (m < INT_MAX)) (PreH23 : (array_graph n m orig_u orig_v orig_w g)) (PreH24 : (KruskalEnv g)) (PreH25 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH26 : (kruskal_scan_state g edge_order i (chosen - 1) s)) (PreH27 : (kruskal_scan_phase g s (chosen - 1))) (PreH28 : (union_find_connectivity_matches_state g s repr_of)) (PreH29 : (output_prefix_matches_state g (chosen - 1) l_out_u l_out_v l_out_w s)) (PreH30 : (uf_different_class repr_of edge_u edge_v)) (PreH31 : (selected_edge_is_min_edge g edge_order i s e)) (PreH32 : (selected_edge_pair g e edge_u edge_v)) (PreH33 : (selected_edge_add_to_mst s s_next edge_u edge_v e)) (PreH34 : (uf_merge n repr_of edge_u edge_v repr_of1)) (PreH35 : (kruskal_scan_state g edge_order (i + 1) chosen s_next)) (PreH36 : (kruskal_scan_phase g s_next chosen)) (PreH37 : (union_find_connectivity_matches_state g s_next repr_of1)) (PreH38 : (output_prefix_matches_state g chosen l_out_u1 l_out_v1 l_out_w1 s_next)) (PreH39 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s_next)) (KruskalProg (g)) X)) ,
@@ -2647,7 +2761,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : (1 <= chosen)) (Pre
   &&  emp
 )
 
-noncomputable def kruskal_entail_wit_5_2 : Prop :=
+noncomputable def kruskal_entail_wit_5_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (root_u : Int) (root_v : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chosen)) (PreH4 : (chosen <= (n - 1))) (PreH5 : (root_u = root_v)) (PreH6 : (edge_u = (Znth i l_u (0 : Int)))) (PreH7 : (edge_v = (Znth i l_v (0 : Int)))) (PreH8 : (edge_w = (Znth i l_w (0 : Int)))) (PreH9 : ((0 : Int) <= edge_u)) (PreH10 : (edge_u < n)) (PreH11 : ((0 : Int) <= edge_v)) (PreH12 : (edge_v < n)) (PreH13 : ((0 : Int) <= root_u)) (PreH14 : (root_u < n)) (PreH15 : ((0 : Int) <= root_v)) (PreH16 : (root_v < n)) (PreH17 : (root_u = (repr_of (edge_u)))) (PreH18 : (root_v = (repr_of (edge_v)))) (PreH19 : (2 <= n)) (PreH20 : (n < INT_MAX)) (PreH21 : (1 <= m)) (PreH22 : (m < INT_MAX)) (PreH23 : (array_graph n m orig_u orig_v orig_w g)) (PreH24 : (KruskalEnv g)) (PreH25 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH26 : (kruskal_scan_state g edge_order i chosen s)) (PreH27 : (kruskal_scan_phase g s chosen)) (PreH28 : (union_find_connectivity_matches_state g s repr_of)) (PreH29 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH30 : (uf_same_class repr_of edge_u edge_v)) (PreH31 : (kruskal_scan_state g edge_order (i + 1) chosen s)) (PreH32 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
@@ -2716,7 +2831,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chose
   &&  emp
 )
 
-noncomputable def kruskal_entail_wit_6 : Prop :=
+noncomputable def kruskal_entail_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s_after : St) (repr_of_after : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= chosen)) (PreH4 : (chosen <= (n - 1))) (PreH5 : (edge_u = (Znth i l_u (0 : Int)))) (PreH6 : (edge_v = (Znth i l_v (0 : Int)))) (PreH7 : (edge_w = (Znth i l_w (0 : Int)))) (PreH8 : ((0 : Int) <= edge_u)) (PreH9 : (edge_u < n)) (PreH10 : ((0 : Int) <= edge_v)) (PreH11 : (edge_v < n)) (PreH12 : ((0 : Int) <= root_u)) (PreH13 : (root_u < n)) (PreH14 : ((0 : Int) <= root_v)) (PreH15 : (root_v < n)) (PreH16 : (2 <= n)) (PreH17 : (n < INT_MAX)) (PreH18 : (1 <= m)) (PreH19 : (m < INT_MAX)) (PreH20 : (array_graph n m orig_u orig_v orig_w g)) (PreH21 : (KruskalEnv g)) (PreH22 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH23 : (kruskal_scan_state g edge_order (i + 1) chosen s_after)) (PreH24 : (kruskal_scan_phase g s_after chosen)) (PreH25 : (union_find_connectivity_matches_state g s_after repr_of_after)) (PreH26 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s_after)) (PreH27 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s_after)) (KruskalProg (g)) X)) ,
@@ -2798,13 +2914,14 @@ forall (PreH1 : (((@Zlength Int) (l_out_w)) = (chosen - (0 : Int)))) (PreH2 : ((
   &&  emp
 )
 
-noncomputable def kruskal_return_wit_1 : Prop :=
+noncomputable def kruskal_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (out_u : Int) (out_v : Int) (out_w : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i >= m)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= m)) (PreH5 : ((0 : Int) <= chosen)) (PreH6 : (chosen <= (n - 1))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH14 : (kruskal_scan_state g edge_order i chosen s)) (PreH15 : (kruskal_scan_phase g s chosen)) (PreH16 : (union_find_connectivity_matches_state g s repr_of)) (PreH17 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
-  ((&((retval # "mst_tree")  ->ₛ "ru")) # Ptr |-> (out_u))
-  ** ((&((retval # "mst_tree")  ->ₛ "rv")) # Ptr |-> (out_v))
-  ** ((&((retval # "mst_tree")  ->ₛ "rw")) # Ptr |-> (out_w))
+  ((&(((retval) # struct "mst_tree") ->ₛ "ru")) # Ptr |-> (out_u))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rv")) # Ptr |-> (out_v))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rw")) # Ptr |-> (out_w))
   ** (intArray.full u m l_u)
   ** (intArray.full v m l_v)
   ** (intArray.full w m l_w)
@@ -2823,11 +2940,11 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i >= m)) (PreH3 : ((0 : Int) <
   &&  (intArray.full u m l_u_2)
   ** (intArray.full v m l_v_2)
   ** (intArray.full w m l_w_2)
-  ** ((&((retval # "mst_tree")  ->ₛ "ru")) # Ptr |-> (retval_ru))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "ru")) # Ptr |-> (retval_ru))
   ** (intArray.full retval_ru (n - 1) lru)
-  ** ((&((retval # "mst_tree")  ->ₛ "rv")) # Ptr |-> (retval_rv))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rv")) # Ptr |-> (retval_rv))
   ** (intArray.full retval_rv (n - 1) lrv)
-  ** ((&((retval # "mst_tree")  ->ₛ "rw")) # Ptr |-> (retval_rw))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rw")) # Ptr |-> (retval_rw))
   ** (intArray.full retval_rw (n - 1) lrw)
 ) ∨
 (
@@ -2850,13 +2967,14 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (i >= m)) (PreH3 : ((0 : Int) <
   ** (intArray.full out_w (n - 1) lrw)
 )
 
-noncomputable def kruskal_return_wit_2 : Prop :=
+noncomputable def kruskal_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (out_u : Int) (out_v : Int) (out_w : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (chosen >= (n - 1))) (PreH3 : (i < m)) (PreH4 : ((0 : Int) <= i)) (PreH5 : (i <= m)) (PreH6 : ((0 : Int) <= chosen)) (PreH7 : (chosen <= (n - 1))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (1 <= m)) (PreH11 : (m < INT_MAX)) (PreH12 : (array_graph n m orig_u orig_v orig_w g)) (PreH13 : (KruskalEnv g)) (PreH14 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH15 : (kruskal_scan_state g edge_order i chosen s)) (PreH16 : (kruskal_scan_phase g s chosen)) (PreH17 : (union_find_connectivity_matches_state g s repr_of)) (PreH18 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH19 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
-  ((&((retval # "mst_tree")  ->ₛ "ru")) # Ptr |-> (out_u))
-  ** ((&((retval # "mst_tree")  ->ₛ "rv")) # Ptr |-> (out_v))
-  ** ((&((retval # "mst_tree")  ->ₛ "rw")) # Ptr |-> (out_w))
+  ((&(((retval) # struct "mst_tree") ->ₛ "ru")) # Ptr |-> (out_u))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rv")) # Ptr |-> (out_v))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rw")) # Ptr |-> (out_w))
   ** (intArray.full u m l_u)
   ** (intArray.full v m l_v)
   ** (intArray.full w m l_w)
@@ -2872,11 +2990,11 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (chosen >= (n - 1))) (PreH3 : (
   &&  (intArray.full u m l_u_2)
   ** (intArray.full v m l_v_2)
   ** (intArray.full w m l_w_2)
-  ** ((&((retval # "mst_tree")  ->ₛ "ru")) # Ptr |-> (retval_ru))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "ru")) # Ptr |-> (retval_ru))
   ** (intArray.full retval_ru (n - 1) lru)
-  ** ((&((retval # "mst_tree")  ->ₛ "rv")) # Ptr |-> (retval_rv))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rv")) # Ptr |-> (retval_rv))
   ** (intArray.full retval_rv (n - 1) lrv)
-  ** ((&((retval # "mst_tree")  ->ₛ "rw")) # Ptr |-> (retval_rw))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rw")) # Ptr |-> (retval_rw))
   ** (intArray.full retval_rw (n - 1) lrw)
 ) ∨
 (
@@ -2890,7 +3008,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (chosen >= (n - 1))) (PreH3 : (
   &&  emp
 )
 
-noncomputable def kruskal_partial_solve_wit_1 : Prop :=
+noncomputable def kruskal_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : (m < INT_MAX)) (PreH5 : (array_graph n m orig_u orig_v orig_w g)) (PreH6 : (KruskalEnv g)) (PreH7 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH8 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   (intArray.full u m orig_u)
@@ -2912,7 +3031,8 @@ forall (PreH1 : (2 <= n)) (PreH2 : (n < INT_MAX)) (PreH3 : (1 <= m)) (PreH4 : (m
   ** (intArray.full v m orig_v)
   ** (intArray.full w m orig_w)
 
-noncomputable def kruskal_partial_solve_wit_2 : Prop :=
+noncomputable def kruskal_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= m)) (PreH2 : (m <= INT_MAX)) (PreH3 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH4 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH5 : (2 <= n)) (PreH6 : (n < INT_MAX)) (PreH7 : (1 <= m)) (PreH8 : (m < INT_MAX)) (PreH9 : (array_graph n m orig_u orig_v orig_w g)) (PreH10 : (KruskalEnv g)) (PreH11 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH12 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   (intArray.full u m l_u1)
@@ -2937,7 +3057,8 @@ forall (PreH1 : ((0 : Int) <= m)) (PreH2 : (m <= INT_MAX)) (PreH3 : (after_sorte
   ** (intArray.full v m l_v1)
   ** (intArray.full w m l_w1)
 
-noncomputable def kruskal_partial_solve_wit_3 : Prop :=
+noncomputable def kruskal_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   (UF retval n repr_of)
@@ -2965,7 +3086,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   ** (intArray.full v m l_v1)
   ** (intArray.full w m l_w1)
 
-noncomputable def kruskal_partial_solve_wit_4 : Prop :=
+noncomputable def kruskal_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) (retval_2 : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   (intArray.undef_full retval_2 (n - 1))
@@ -2995,7 +3117,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   ** (intArray.full v m l_v1)
   ** (intArray.full w m l_w1)
 
-noncomputable def kruskal_partial_solve_wit_5 : Prop :=
+noncomputable def kruskal_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u1 : (List Int)) (l_v1 : (List Int)) (l_w1 : (List Int)) (edge_order1 : (List Int)) (retval : Int) (repr_of : (Int -> Int)) (retval_2 : Int) (retval_3 : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 : ((0 : Int) <= m)) (PreH4 : (m <= INT_MAX)) (PreH5 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1)) (PreH6 : (Permutation (Zrange ((0 : Int)) (m)) edge_order1)) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange ((0 : Int)) (m)))) (PreH14 : ((@MonadLib.StateRelMonad.safeExec St Unit) (initStPred (g)) (KruskalProg (g)) X)) ,
   (intArray.undef_full retval_3 (n - 1))
@@ -3027,7 +3150,8 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (uf_initial n repr_of)) (PreH3 
   ** (intArray.full v m l_v1)
   ** (intArray.full w m l_w1)
 
-noncomputable def kruskal_partial_solve_wit_6 : Prop :=
+noncomputable def kruskal_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (chosen < (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= m)) (PreH5 : ((0 : Int) <= chosen)) (PreH6 : (chosen <= (n - 1))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH14 : (kruskal_scan_state g edge_order i chosen s)) (PreH15 : (kruskal_scan_phase g s chosen)) (PreH16 : (union_find_connectivity_matches_state g s repr_of)) (PreH17 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (UF uf n repr_of)
@@ -3071,7 +3195,8 @@ forall (PreH1 : (chosen < (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i))
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
   ** (intArray.undef_seg out_w chosen (n - 1))
 
-noncomputable def kruskal_partial_solve_wit_7 : Prop :=
+noncomputable def kruskal_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (chosen < (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= m)) (PreH5 : ((0 : Int) <= chosen)) (PreH6 : (chosen <= (n - 1))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH14 : (kruskal_scan_state g edge_order i chosen s)) (PreH15 : (kruskal_scan_phase g s chosen)) (PreH16 : (union_find_connectivity_matches_state g s repr_of)) (PreH17 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.full u m l_u)
@@ -3115,7 +3240,8 @@ forall (PreH1 : (chosen < (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i))
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
   ** (intArray.undef_seg out_w chosen (n - 1))
 
-noncomputable def kruskal_partial_solve_wit_8 : Prop :=
+noncomputable def kruskal_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (chosen < (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= m)) (PreH5 : ((0 : Int) <= chosen)) (PreH6 : (chosen <= (n - 1))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH14 : (kruskal_scan_state g edge_order i chosen s)) (PreH15 : (kruskal_scan_phase g s chosen)) (PreH16 : (union_find_connectivity_matches_state g s repr_of)) (PreH17 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.full v m l_v)
@@ -3159,7 +3285,8 @@ forall (PreH1 : (chosen < (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i))
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
   ** (intArray.undef_seg out_w chosen (n - 1))
 
-noncomputable def kruskal_partial_solve_wit_9_pure : Prop :=
+noncomputable def kruskal_partial_solve_wit_9_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (chosen < (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= m)) (PreH5 : ((0 : Int) <= chosen)) (PreH6 : (chosen <= (n - 1))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH14 : (kruskal_scan_state g edge_order i chosen s)) (PreH15 : (kruskal_scan_phase g s chosen)) (PreH16 : (union_find_connectivity_matches_state g s repr_of)) (PreH17 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
@@ -3225,7 +3352,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT
   “ ((Znth i l_u (0 : Int)) < n) ”
 )
 
-noncomputable def kruskal_partial_solve_wit_9_pure_split_goal_1 : Prop :=
+noncomputable def kruskal_partial_solve_wit_9_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT_MAX)) (PreH4 : (i <= INT_MAX)) (PreH5 : ((Znth i l_u (0 : Int)) <= INT_MAX)) (PreH6 : ((Znth i l_v (0 : Int)) <= INT_MAX)) (PreH7 : ((Znth i l_w (0 : Int)) <= INT_MAX)) (PreH8 : (n >= INT_MIN)) (PreH9 : (chosen >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : ((Znth i l_u (0 : Int)) >= INT_MIN)) (PreH13 : ((Znth i l_v (0 : Int)) >= INT_MIN)) (PreH14 : ((Znth i l_w (0 : Int)) >= INT_MIN)) (PreH15 : (chosen < (n - 1))) (PreH16 : (i < m)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= m)) (PreH19 : ((0 : Int) <= chosen)) (PreH20 : (chosen <= (n - 1))) (PreH21 : (2 <= n)) (PreH22 : (n < INT_MAX)) (PreH23 : (1 <= m)) (PreH24 : (m < INT_MAX)) (PreH25 : (array_graph n m orig_u orig_v orig_w g)) (PreH26 : (KruskalEnv g)) (PreH27 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH28 : (kruskal_scan_state g edge_order i chosen s)) (PreH29 : (kruskal_scan_phase g s chosen)) (PreH30 : (union_find_connectivity_matches_state g s repr_of)) (PreH31 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH32 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   ((( &( "root_u" ) )) # Int |->_)
@@ -3256,7 +3384,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT
 |--
   “ ((0 : Int) <= (Znth i l_u (0 : Int))) ”
 
-noncomputable def kruskal_partial_solve_wit_9_pure_split_goal_2 : Prop :=
+noncomputable def kruskal_partial_solve_wit_9_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT_MAX)) (PreH4 : (i <= INT_MAX)) (PreH5 : ((Znth i l_u (0 : Int)) <= INT_MAX)) (PreH6 : ((Znth i l_v (0 : Int)) <= INT_MAX)) (PreH7 : ((Znth i l_w (0 : Int)) <= INT_MAX)) (PreH8 : (n >= INT_MIN)) (PreH9 : (chosen >= INT_MIN)) (PreH10 : (m >= INT_MIN)) (PreH11 : (i >= INT_MIN)) (PreH12 : ((Znth i l_u (0 : Int)) >= INT_MIN)) (PreH13 : ((Znth i l_v (0 : Int)) >= INT_MIN)) (PreH14 : ((Znth i l_w (0 : Int)) >= INT_MIN)) (PreH15 : (chosen < (n - 1))) (PreH16 : (i < m)) (PreH17 : ((0 : Int) <= i)) (PreH18 : (i <= m)) (PreH19 : ((0 : Int) <= chosen)) (PreH20 : (chosen <= (n - 1))) (PreH21 : (2 <= n)) (PreH22 : (n < INT_MAX)) (PreH23 : (1 <= m)) (PreH24 : (m < INT_MAX)) (PreH25 : (array_graph n m orig_u orig_v orig_w g)) (PreH26 : (KruskalEnv g)) (PreH27 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH28 : (kruskal_scan_state g edge_order i chosen s)) (PreH29 : (kruskal_scan_phase g s chosen)) (PreH30 : (union_find_connectivity_matches_state g s repr_of)) (PreH31 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH32 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   ((( &( "root_u" ) )) # Int |->_)
@@ -3287,7 +3416,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT
 |--
   “ ((Znth i l_u (0 : Int)) < n) ”
 
-noncomputable def kruskal_partial_solve_wit_9_aux : Prop :=
+noncomputable def kruskal_partial_solve_wit_9_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (chosen < (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= m)) (PreH5 : ((0 : Int) <= chosen)) (PreH6 : (chosen <= (n - 1))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH14 : (kruskal_scan_state g edge_order i chosen s)) (PreH15 : (kruskal_scan_phase g s chosen)) (PreH16 : (union_find_connectivity_matches_state g s repr_of)) (PreH17 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.full w m l_w)
@@ -3332,9 +3462,11 @@ forall (PreH1 : (chosen < (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i))
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
   ** (intArray.undef_seg out_w chosen (n - 1))
 
-noncomputable def kruskal_partial_solve_wit_9 : Prop := kruskal_partial_solve_wit_9_pure -> kruskal_partial_solve_wit_9_aux
+noncomputable def kruskal_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  kruskal_partial_solve_wit_9_pure (programVariables := programVariables) -> kruskal_partial_solve_wit_9_aux (programVariables := programVariables)
 
-noncomputable def kruskal_partial_solve_wit_10_pure : Prop :=
+noncomputable def kruskal_partial_solve_wit_10_pure [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < n)) (PreH3 : (retval = (repr_of ((Znth i l_u (0 : Int)))))) (PreH4 : (chosen < (n - 1))) (PreH5 : (i < m)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= m)) (PreH8 : ((0 : Int) <= chosen)) (PreH9 : (chosen <= (n - 1))) (PreH10 : (2 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (1 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : (array_graph n m orig_u orig_v orig_w g)) (PreH15 : (KruskalEnv g)) (PreH16 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH17 : (kruskal_scan_state g edge_order i chosen s)) (PreH18 : (kruskal_scan_phase g s chosen)) (PreH19 : (union_find_connectivity_matches_state g s repr_of)) (PreH20 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
@@ -3402,7 +3534,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT
   “ ((Znth i l_v (0 : Int)) < n) ”
 )
 
-noncomputable def kruskal_partial_solve_wit_10_pure_split_goal_1 : Prop :=
+noncomputable def kruskal_partial_solve_wit_10_pure_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) (retval : Int) ,
 forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT_MAX)) (PreH4 : (i <= INT_MAX)) (PreH5 : ((Znth i l_u (0 : Int)) <= INT_MAX)) (PreH6 : ((Znth i l_v (0 : Int)) <= INT_MAX)) (PreH7 : ((Znth i l_w (0 : Int)) <= INT_MAX)) (PreH8 : (retval <= INT_MAX)) (PreH9 : (n >= INT_MIN)) (PreH10 : (chosen >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : ((Znth i l_u (0 : Int)) >= INT_MIN)) (PreH14 : ((Znth i l_v (0 : Int)) >= INT_MIN)) (PreH15 : ((Znth i l_w (0 : Int)) >= INT_MIN)) (PreH16 : (retval >= INT_MIN)) (PreH17 : ((0 : Int) <= retval)) (PreH18 : (retval < n)) (PreH19 : (retval = (repr_of ((Znth i l_u (0 : Int)))))) (PreH20 : (chosen < (n - 1))) (PreH21 : (i < m)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i <= m)) (PreH24 : ((0 : Int) <= chosen)) (PreH25 : (chosen <= (n - 1))) (PreH26 : (2 <= n)) (PreH27 : (n < INT_MAX)) (PreH28 : (1 <= m)) (PreH29 : (m < INT_MAX)) (PreH30 : (array_graph n m orig_u orig_v orig_w g)) (PreH31 : (KruskalEnv g)) (PreH32 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH33 : (kruskal_scan_state g edge_order i chosen s)) (PreH34 : (kruskal_scan_phase g s chosen)) (PreH35 : (union_find_connectivity_matches_state g s repr_of)) (PreH36 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH37 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   ((( &( "root_v" ) )) # Int |->_)
@@ -3434,7 +3567,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT
 |--
   “ ((0 : Int) <= (Znth i l_v (0 : Int))) ”
 
-noncomputable def kruskal_partial_solve_wit_10_pure_split_goal_2 : Prop :=
+noncomputable def kruskal_partial_solve_wit_10_pure_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) (retval : Int) ,
 forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT_MAX)) (PreH4 : (i <= INT_MAX)) (PreH5 : ((Znth i l_u (0 : Int)) <= INT_MAX)) (PreH6 : ((Znth i l_v (0 : Int)) <= INT_MAX)) (PreH7 : ((Znth i l_w (0 : Int)) <= INT_MAX)) (PreH8 : (retval <= INT_MAX)) (PreH9 : (n >= INT_MIN)) (PreH10 : (chosen >= INT_MIN)) (PreH11 : (m >= INT_MIN)) (PreH12 : (i >= INT_MIN)) (PreH13 : ((Znth i l_u (0 : Int)) >= INT_MIN)) (PreH14 : ((Znth i l_v (0 : Int)) >= INT_MIN)) (PreH15 : ((Znth i l_w (0 : Int)) >= INT_MIN)) (PreH16 : (retval >= INT_MIN)) (PreH17 : ((0 : Int) <= retval)) (PreH18 : (retval < n)) (PreH19 : (retval = (repr_of ((Znth i l_u (0 : Int)))))) (PreH20 : (chosen < (n - 1))) (PreH21 : (i < m)) (PreH22 : ((0 : Int) <= i)) (PreH23 : (i <= m)) (PreH24 : ((0 : Int) <= chosen)) (PreH25 : (chosen <= (n - 1))) (PreH26 : (2 <= n)) (PreH27 : (n < INT_MAX)) (PreH28 : (1 <= m)) (PreH29 : (m < INT_MAX)) (PreH30 : (array_graph n m orig_u orig_v orig_w g)) (PreH31 : (KruskalEnv g)) (PreH32 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH33 : (kruskal_scan_state g edge_order i chosen s)) (PreH34 : (kruskal_scan_phase g s chosen)) (PreH35 : (union_find_connectivity_matches_state g s repr_of)) (PreH36 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH37 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   ((( &( "root_v" ) )) # Int |->_)
@@ -3466,7 +3600,8 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (chosen <= INT_MAX)) (PreH3 : (m <= INT
 |--
   “ ((Znth i l_v (0 : Int)) < n) ”
 
-noncomputable def kruskal_partial_solve_wit_10_aux : Prop :=
+noncomputable def kruskal_partial_solve_wit_10_aux [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) (retval : Int) ,
 forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < n)) (PreH3 : (retval = (repr_of ((Znth i l_u (0 : Int)))))) (PreH4 : (chosen < (n - 1))) (PreH5 : (i < m)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= m)) (PreH8 : ((0 : Int) <= chosen)) (PreH9 : (chosen <= (n - 1))) (PreH10 : (2 <= n)) (PreH11 : (n < INT_MAX)) (PreH12 : (1 <= m)) (PreH13 : (m < INT_MAX)) (PreH14 : (array_graph n m orig_u orig_v orig_w g)) (PreH15 : (KruskalEnv g)) (PreH16 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH17 : (kruskal_scan_state g edge_order i chosen s)) (PreH18 : (kruskal_scan_phase g s chosen)) (PreH19 : (union_find_connectivity_matches_state g s repr_of)) (PreH20 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH21 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (UF uf n repr_of)
@@ -3514,9 +3649,11 @@ forall (PreH1 : ((0 : Int) <= retval)) (PreH2 : (retval < n)) (PreH3 : (retval =
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
   ** (intArray.undef_seg out_w chosen (n - 1))
 
-noncomputable def kruskal_partial_solve_wit_10 : Prop := kruskal_partial_solve_wit_10_pure -> kruskal_partial_solve_wit_10_aux
+noncomputable def kruskal_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  kruskal_partial_solve_wit_10_pure (programVariables := programVariables) -> kruskal_partial_solve_wit_10_aux (programVariables := programVariables)
 
-noncomputable def kruskal_partial_solve_wit_11 : Prop :=
+noncomputable def kruskal_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (chosen < (n - 1))) (PreH7 : (edge_u = (Znth i l_u (0 : Int)))) (PreH8 : (edge_v = (Znth i l_v (0 : Int)))) (PreH9 : (edge_w = (Znth i l_w (0 : Int)))) (PreH10 : ((0 : Int) <= edge_u)) (PreH11 : (edge_u < n)) (PreH12 : ((0 : Int) <= edge_v)) (PreH13 : (edge_v < n)) (PreH14 : ((0 : Int) <= root_u)) (PreH15 : (root_u < n)) (PreH16 : ((0 : Int) <= root_v)) (PreH17 : (root_v < n)) (PreH18 : (root_u = (repr_of (edge_u)))) (PreH19 : (root_v = (repr_of (edge_v)))) (PreH20 : (2 <= n)) (PreH21 : (n < INT_MAX)) (PreH22 : (1 <= m)) (PreH23 : (m < INT_MAX)) (PreH24 : (array_graph n m orig_u orig_v orig_w g)) (PreH25 : (KruskalEnv g)) (PreH26 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH27 : (kruskal_scan_state g edge_order i chosen s)) (PreH28 : (kruskal_scan_phase g s chosen)) (PreH29 : (union_find_connectivity_matches_state g s repr_of)) (PreH30 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (UF uf n repr_of)
@@ -3573,7 +3710,8 @@ forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
   ** (intArray.undef_seg out_w chosen (n - 1))
 
-noncomputable def kruskal_partial_solve_wit_12 : Prop :=
+noncomputable def kruskal_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (chosen < (n - 1))) (PreH7 : (edge_u = (Znth i l_u (0 : Int)))) (PreH8 : (edge_v = (Znth i l_v (0 : Int)))) (PreH9 : (edge_w = (Znth i l_w (0 : Int)))) (PreH10 : ((0 : Int) <= edge_u)) (PreH11 : (edge_u < n)) (PreH12 : ((0 : Int) <= edge_v)) (PreH13 : (edge_v < n)) (PreH14 : ((0 : Int) <= root_u)) (PreH15 : (root_u < n)) (PreH16 : ((0 : Int) <= root_v)) (PreH17 : (root_v < n)) (PreH18 : (root_u = (repr_of (edge_u)))) (PreH19 : (root_v = (repr_of (edge_v)))) (PreH20 : (2 <= n)) (PreH21 : (n < INT_MAX)) (PreH22 : (1 <= m)) (PreH23 : (m < INT_MAX)) (PreH24 : (array_graph n m orig_u orig_v orig_w g)) (PreH25 : (KruskalEnv g)) (PreH26 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH27 : (kruskal_scan_state g edge_order i chosen s)) (PreH28 : (kruskal_scan_phase g s chosen)) (PreH29 : (union_find_connectivity_matches_state g s repr_of)) (PreH30 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.seg out_u (0 : Int) (chosen + 1) (l_out_u ++ (edge_u :: (@List.nil Int))))
@@ -3630,7 +3768,8 @@ forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
   ** (intArray.undef_seg out_w chosen (n - 1))
 
-noncomputable def kruskal_partial_solve_wit_13 : Prop :=
+noncomputable def kruskal_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (chosen < (n - 1))) (PreH7 : (edge_u = (Znth i l_u (0 : Int)))) (PreH8 : (edge_v = (Znth i l_v (0 : Int)))) (PreH9 : (edge_w = (Znth i l_w (0 : Int)))) (PreH10 : ((0 : Int) <= edge_u)) (PreH11 : (edge_u < n)) (PreH12 : ((0 : Int) <= edge_v)) (PreH13 : (edge_v < n)) (PreH14 : ((0 : Int) <= root_u)) (PreH15 : (root_u < n)) (PreH16 : ((0 : Int) <= root_v)) (PreH17 : (root_v < n)) (PreH18 : (root_u = (repr_of (edge_u)))) (PreH19 : (root_v = (repr_of (edge_v)))) (PreH20 : (2 <= n)) (PreH21 : (n < INT_MAX)) (PreH22 : (1 <= m)) (PreH23 : (m < INT_MAX)) (PreH24 : (array_graph n m orig_u orig_v orig_w g)) (PreH25 : (KruskalEnv g)) (PreH26 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH27 : (kruskal_scan_state g edge_order i chosen s)) (PreH28 : (kruskal_scan_phase g s chosen)) (PreH29 : (union_find_connectivity_matches_state g s repr_of)) (PreH30 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.seg out_v (0 : Int) (chosen + 1) (l_out_v ++ (edge_v :: (@List.nil Int))))
@@ -3687,7 +3826,8 @@ forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)
   ** (intArray.full w m l_w)
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
 
-noncomputable def kruskal_partial_solve_wit_14 : Prop :=
+noncomputable def kruskal_partial_solve_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (edge_u : Int) (edge_v : Int) (edge_w : Int) (root_u : Int) (root_v : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (chosen < (n - 1))) (PreH7 : (edge_u = (Znth i l_u (0 : Int)))) (PreH8 : (edge_v = (Znth i l_v (0 : Int)))) (PreH9 : (edge_w = (Znth i l_w (0 : Int)))) (PreH10 : ((0 : Int) <= edge_u)) (PreH11 : (edge_u < n)) (PreH12 : ((0 : Int) <= edge_v)) (PreH13 : (edge_v < n)) (PreH14 : ((0 : Int) <= root_u)) (PreH15 : (root_u < n)) (PreH16 : ((0 : Int) <= root_v)) (PreH17 : (root_v < n)) (PreH18 : (root_u = (repr_of (edge_u)))) (PreH19 : (root_v = (repr_of (edge_v)))) (PreH20 : (2 <= n)) (PreH21 : (n < INT_MAX)) (PreH22 : (1 <= m)) (PreH23 : (m < INT_MAX)) (PreH24 : (array_graph n m orig_u orig_v orig_w g)) (PreH25 : (KruskalEnv g)) (PreH26 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH27 : (kruskal_scan_state g edge_order i chosen s)) (PreH28 : (kruskal_scan_phase g s chosen)) (PreH29 : (union_find_connectivity_matches_state g s repr_of)) (PreH30 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH31 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.seg out_w (0 : Int) (chosen + 1) (l_out_w ++ (edge_w :: (@List.nil Int))))
@@ -3747,7 +3887,8 @@ forall (PreH1 : (root_u ≠ root_v)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i < m)
   ** (intArray.full v m l_v)
   ** (intArray.full w m l_w)
 
-noncomputable def kruskal_partial_solve_wit_15 : Prop :=
+noncomputable def kruskal_partial_solve_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : (m < INT_MAX)) (PreH10 : (array_graph n m orig_u orig_v orig_w g)) (PreH11 : (KruskalEnv g)) (PreH12 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH13 : (kruskal_scan_state g edge_order i chosen s)) (PreH14 : (kruskal_scan_phase g s chosen)) (PreH15 : (union_find_connectivity_matches_state g s repr_of)) (PreH16 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (UF uf n repr_of)
@@ -3789,7 +3930,8 @@ forall (PreH1 : (i >= m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 :
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
   ** (intArray.undef_seg out_w chosen (n - 1))
 
-noncomputable def kruskal_partial_solve_wit_16 : Prop :=
+noncomputable def kruskal_partial_solve_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (uf : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (chosen >= (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= m)) (PreH5 : ((0 : Int) <= chosen)) (PreH6 : (chosen <= (n - 1))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH14 : (kruskal_scan_state g edge_order i chosen s)) (PreH15 : (kruskal_scan_phase g s chosen)) (PreH16 : (union_find_connectivity_matches_state g s repr_of)) (PreH17 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (UF uf n repr_of)
@@ -3829,7 +3971,8 @@ forall (PreH1 : (chosen >= (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i)
   ** (intArray.seg out_v (0 : Int) chosen l_out_v)
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
 
-noncomputable def kruskal_partial_solve_wit_17 : Prop :=
+noncomputable def kruskal_partial_solve_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 : ((0 : Int) <= chosen)) (PreH5 : (chosen <= (n - 1))) (PreH6 : (2 <= n)) (PreH7 : (n < INT_MAX)) (PreH8 : (1 <= m)) (PreH9 : (m < INT_MAX)) (PreH10 : (array_graph n m orig_u orig_v orig_w g)) (PreH11 : (KruskalEnv g)) (PreH12 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH13 : (kruskal_scan_state g edge_order i chosen s)) (PreH14 : (kruskal_scan_phase g s chosen)) (PreH15 : (union_find_connectivity_matches_state g s repr_of)) (PreH16 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH17 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.full u m l_u)
@@ -3869,7 +4012,8 @@ forall (PreH1 : (i >= m)) (PreH2 : ((0 : Int) <= i)) (PreH3 : (i <= m)) (PreH4 :
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
   ** (intArray.undef_seg out_w chosen (n - 1))
 
-noncomputable def kruskal_partial_solve_wit_18 : Prop :=
+noncomputable def kruskal_partial_solve_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (X : (Unit -> (St -> Prop))) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) (l_u : (List Int)) (l_v : (List Int)) (l_w : (List Int)) (edge_order : (List Int)) (l_out_u : (List Int)) (l_out_v : (List Int)) (l_out_w : (List Int)) (s : St) (repr_of : (Int -> Int)) (i : Int) (chosen : Int) (out_u : Int) (out_v : Int) (out_w : Int) ,
 forall (PreH1 : (chosen >= (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i)) (PreH4 : (i <= m)) (PreH5 : ((0 : Int) <= chosen)) (PreH6 : (chosen <= (n - 1))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g)) (PreH12 : (KruskalEnv g)) (PreH13 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order)) (PreH14 : (kruskal_scan_state g edge_order i chosen s)) (PreH15 : (kruskal_scan_phase g s chosen)) (PreH16 : (union_find_connectivity_matches_state g s repr_of)) (PreH17 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s)) (PreH18 : ((@MonadLib.StateRelMonad.safeExec St Unit) (kruskal_state_is (s)) (KruskalProg (g)) X)) ,
   (intArray.full u m l_u)
@@ -3904,7 +4048,8 @@ forall (PreH1 : (chosen >= (n - 1))) (PreH2 : (i < m)) (PreH3 : ((0 : Int) <= i)
   ** (intArray.seg out_v (0 : Int) chosen l_out_v)
   ** (intArray.seg out_w (0 : Int) chosen l_out_w)
 
-noncomputable def kruskal_low_level_spec_entail_high_level_spec : Prop :=
+noncomputable def kruskal_low_level_spec_entail_high_level_spec [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (orig_u : (List Int)) (orig_v : (List Int)) (orig_w : (List Int)) (g : G) (u : Int) (v : Int) (w : Int) (n : Int) (m : Int) ,
   (“ (2 <= n) ” &&
   “ (n < INT_MAX) ” &&
@@ -3943,11 +4088,11 @@ noncomputable def kruskal_low_level_spec_entail_high_level_spec : Prop :=
   &&  (intArray.full u m l_u_2)
   ** (intArray.full v m l_v_2)
   ** (intArray.full w m l_w_2)
-  ** ((&((retval # "mst_tree")  ->ₛ "ru")) # Ptr |-> (retval_ru_2))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "ru")) # Ptr |-> (retval_ru_2))
   ** (intArray.full retval_ru_2 (n - 1) lru_2)
-  ** ((&((retval # "mst_tree")  ->ₛ "rv")) # Ptr |-> (retval_rv_2))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rv")) # Ptr |-> (retval_rv_2))
   ** (intArray.full retval_rv_2 (n - 1) lrv_2)
-  ** ((&((retval # "mst_tree")  ->ₛ "rw")) # Ptr |-> (retval_rw_2))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rw")) # Ptr |-> (retval_rw_2))
   ** (intArray.full retval_rw_2 (n - 1) lrw_2))
   -*
   (EX l_u : (List Int), EX l_v : (List Int), EX l_w : (List Int), EX edge_order : (List Int), EX lru : (List Int), EX lrv : (List Int), EX lrw : (List Int), EX rg : G, EX retval_ru : Int, EX retval_rv : Int, EX retval_rw : Int,
@@ -3958,108 +4103,108 @@ noncomputable def kruskal_low_level_spec_entail_high_level_spec : Prop :=
   &&  (intArray.full u m l_u)
   ** (intArray.full v m l_v)
   ** (intArray.full w m l_w)
-  ** ((&((retval # "mst_tree")  ->ₛ "ru")) # Ptr |-> (retval_ru))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "ru")) # Ptr |-> (retval_ru))
   ** (intArray.full retval_ru (n - 1) lru)
-  ** ((&((retval # "mst_tree")  ->ₛ "rv")) # Ptr |-> (retval_rv))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rv")) # Ptr |-> (retval_rv))
   ** (intArray.full retval_rv (n - 1) lrv)
-  ** ((&((retval # "mst_tree")  ->ₛ "rw")) # Ptr |-> (retval_rw))
+  ** ((&(((retval) # struct "mst_tree") ->ₛ "rw")) # Ptr |-> (retval_rw))
   ** (intArray.full retval_rw (n - 1) lrw)))
 
 
-structure VC_Correct : Type where
-  proof_of_swap_int_return_wit_1 : swap_int_return_wit_1
-  proof_of_swap_edge_partial_solve_wit_1 : swap_edge_partial_solve_wit_1
-  proof_of_swap_edge_partial_solve_wit_2 : swap_edge_partial_solve_wit_2
-  proof_of_swap_edge_partial_solve_wit_3 : swap_edge_partial_solve_wit_3
-  proof_of_swap_edge_partial_solve_wit_4 : swap_edge_partial_solve_wit_4
-  proof_of_swap_edge_partial_solve_wit_5 : swap_edge_partial_solve_wit_5
-  proof_of_swap_edge_partial_solve_wit_6 : swap_edge_partial_solve_wit_6
-  proof_of_partitionByWeight_safety_wit_1 : partitionByWeight_safety_wit_1
-  proof_of_partitionByWeight_safety_wit_2 : partitionByWeight_safety_wit_2
-  proof_of_partitionByWeight_safety_wit_3 : partitionByWeight_safety_wit_3
-  proof_of_partitionByWeight_safety_wit_4 : partitionByWeight_safety_wit_4
-  proof_of_partitionByWeight_safety_wit_5 : partitionByWeight_safety_wit_5
-  proof_of_partitionByWeight_safety_wit_6 : partitionByWeight_safety_wit_6
-  proof_of_partitionByWeight_partial_solve_wit_1 : partitionByWeight_partial_solve_wit_1
-  proof_of_partitionByWeight_partial_solve_wit_2 : partitionByWeight_partial_solve_wit_2
-  proof_of_partitionByWeight_partial_solve_wit_3 : partitionByWeight_partial_solve_wit_3
-  proof_of_partitionByWeight_partial_solve_wit_4 : partitionByWeight_partial_solve_wit_4
-  proof_of_quickByWeightRange_safety_wit_1 : quickByWeightRange_safety_wit_1
-  proof_of_quickByWeightRange_safety_wit_2 : quickByWeightRange_safety_wit_2
-  proof_of_quickByWeightRange_safety_wit_3 : quickByWeightRange_safety_wit_3
-  proof_of_quickByWeightRange_safety_wit_4 : quickByWeightRange_safety_wit_4
-  proof_of_quickByWeightRange_partial_solve_wit_1 : quickByWeightRange_partial_solve_wit_1
-  proof_of_quickByWeightRange_partial_solve_wit_2 : quickByWeightRange_partial_solve_wit_2
-  proof_of_quickByWeightRange_partial_solve_wit_3 : quickByWeightRange_partial_solve_wit_3
-  proof_of_quickByWeight_safety_wit_1 : quickByWeight_safety_wit_1
-  proof_of_quickByWeight_safety_wit_2 : quickByWeight_safety_wit_2
-  proof_of_quickByWeight_safety_wit_3 : quickByWeight_safety_wit_3
-  proof_of_quickByWeight_safety_wit_4 : quickByWeight_safety_wit_4
-  proof_of_quickByWeight_partial_solve_wit_1 : quickByWeight_partial_solve_wit_1
-  proof_of_kruskal_safety_wit_1 : kruskal_safety_wit_1
-  proof_of_kruskal_safety_wit_2 : kruskal_safety_wit_2
-  proof_of_kruskal_safety_wit_3 : kruskal_safety_wit_3
-  proof_of_kruskal_safety_wit_4 : kruskal_safety_wit_4
-  proof_of_kruskal_safety_wit_5 : kruskal_safety_wit_5
-  proof_of_kruskal_safety_wit_6 : kruskal_safety_wit_6
-  proof_of_kruskal_safety_wit_7 : kruskal_safety_wit_7
-  proof_of_kruskal_safety_wit_8 : kruskal_safety_wit_8
-  proof_of_kruskal_safety_wit_9 : kruskal_safety_wit_9
-  proof_of_kruskal_safety_wit_10 : kruskal_safety_wit_10
-  proof_of_kruskal_safety_wit_11 : kruskal_safety_wit_11
-  proof_of_kruskal_safety_wit_12 : kruskal_safety_wit_12
-  proof_of_kruskal_safety_wit_13 : kruskal_safety_wit_13
-  proof_of_kruskal_safety_wit_14 : kruskal_safety_wit_14
-  proof_of_kruskal_partial_solve_wit_1 : kruskal_partial_solve_wit_1
-  proof_of_kruskal_partial_solve_wit_2 : kruskal_partial_solve_wit_2
-  proof_of_kruskal_partial_solve_wit_3 : kruskal_partial_solve_wit_3
-  proof_of_kruskal_partial_solve_wit_4 : kruskal_partial_solve_wit_4
-  proof_of_kruskal_partial_solve_wit_5 : kruskal_partial_solve_wit_5
-  proof_of_kruskal_partial_solve_wit_6 : kruskal_partial_solve_wit_6
-  proof_of_kruskal_partial_solve_wit_7 : kruskal_partial_solve_wit_7
-  proof_of_kruskal_partial_solve_wit_8 : kruskal_partial_solve_wit_8
-  proof_of_kruskal_partial_solve_wit_9 : kruskal_partial_solve_wit_9
-  proof_of_kruskal_partial_solve_wit_10 : kruskal_partial_solve_wit_10
-  proof_of_kruskal_partial_solve_wit_11 : kruskal_partial_solve_wit_11
-  proof_of_kruskal_partial_solve_wit_12 : kruskal_partial_solve_wit_12
-  proof_of_kruskal_partial_solve_wit_13 : kruskal_partial_solve_wit_13
-  proof_of_kruskal_partial_solve_wit_14 : kruskal_partial_solve_wit_14
-  proof_of_kruskal_partial_solve_wit_15 : kruskal_partial_solve_wit_15
-  proof_of_kruskal_partial_solve_wit_16 : kruskal_partial_solve_wit_16
-  proof_of_kruskal_partial_solve_wit_17 : kruskal_partial_solve_wit_17
-  proof_of_kruskal_partial_solve_wit_18 : kruskal_partial_solve_wit_18
-  proof_of_swap_edge_entail_wit_1 : swap_edge_entail_wit_1
-  proof_of_swap_edge_entail_wit_2 : swap_edge_entail_wit_2
-  proof_of_swap_edge_return_wit_1 : swap_edge_return_wit_1
-  proof_of_swap_edge_return_wit_2 : swap_edge_return_wit_2
-  proof_of_swap_edge_return_wit_3 : swap_edge_return_wit_3
-  proof_of_swap_edge_partial_solve_wit_1_pure : swap_edge_partial_solve_wit_1_pure
-  proof_of_swap_edge_partial_solve_wit_2_pure : swap_edge_partial_solve_wit_2_pure
-  proof_of_swap_edge_partial_solve_wit_3_pure : swap_edge_partial_solve_wit_3_pure
-  proof_of_swap_edge_partial_solve_wit_4_pure : swap_edge_partial_solve_wit_4_pure
-  proof_of_swap_edge_partial_solve_wit_5_pure : swap_edge_partial_solve_wit_5_pure
-  proof_of_swap_edge_partial_solve_wit_6_pure : swap_edge_partial_solve_wit_6_pure
-  proof_of_partitionByWeight_entail_wit_1 : partitionByWeight_entail_wit_1
-  proof_of_partitionByWeight_entail_wit_2_1 : partitionByWeight_entail_wit_2_1
-  proof_of_partitionByWeight_entail_wit_2_2 : partitionByWeight_entail_wit_2_2
-  proof_of_partitionByWeight_return_wit_1 : partitionByWeight_return_wit_1
-  proof_of_partitionByWeight_partial_solve_wit_3_pure : partitionByWeight_partial_solve_wit_3_pure
-  proof_of_partitionByWeight_partial_solve_wit_4_pure : partitionByWeight_partial_solve_wit_4_pure
-  proof_of_quickByWeightRange_return_wit_1 : quickByWeightRange_return_wit_1
-  proof_of_quickByWeightRange_return_wit_2 : quickByWeightRange_return_wit_2
-  proof_of_quickByWeight_return_wit_1 : quickByWeight_return_wit_1
-  proof_of_quickByWeight_return_wit_2 : quickByWeight_return_wit_2
-  proof_of_kruskal_entail_wit_1 : kruskal_entail_wit_1
-  proof_of_kruskal_entail_wit_2 : kruskal_entail_wit_2
-  proof_of_kruskal_entail_wit_3 : kruskal_entail_wit_3
-  proof_of_kruskal_entail_wit_4 : kruskal_entail_wit_4
-  proof_of_kruskal_entail_wit_5_1 : kruskal_entail_wit_5_1
-  proof_of_kruskal_entail_wit_5_2 : kruskal_entail_wit_5_2
-  proof_of_kruskal_entail_wit_6 : kruskal_entail_wit_6
-  proof_of_kruskal_return_wit_1 : kruskal_return_wit_1
-  proof_of_kruskal_return_wit_2 : kruskal_return_wit_2
-  proof_of_kruskal_partial_solve_wit_9_pure : kruskal_partial_solve_wit_9_pure
-  proof_of_kruskal_partial_solve_wit_10_pure : kruskal_partial_solve_wit_10_pure
-  proof_of_kruskal_low_level_spec_entail_high_level_spec : kruskal_low_level_spec_entail_high_level_spec
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_swap_int_return_wit_1 : swap_int_return_wit_1 (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_1 : swap_edge_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_2 : swap_edge_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_3 : swap_edge_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_4 : swap_edge_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_5 : swap_edge_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_6 : swap_edge_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_partitionByWeight_safety_wit_1 : partitionByWeight_safety_wit_1 (programVariables := programVariables)
+  proof_of_partitionByWeight_safety_wit_2 : partitionByWeight_safety_wit_2 (programVariables := programVariables)
+  proof_of_partitionByWeight_safety_wit_3 : partitionByWeight_safety_wit_3 (programVariables := programVariables)
+  proof_of_partitionByWeight_safety_wit_4 : partitionByWeight_safety_wit_4 (programVariables := programVariables)
+  proof_of_partitionByWeight_safety_wit_5 : partitionByWeight_safety_wit_5 (programVariables := programVariables)
+  proof_of_partitionByWeight_safety_wit_6 : partitionByWeight_safety_wit_6 (programVariables := programVariables)
+  proof_of_partitionByWeight_partial_solve_wit_1 : partitionByWeight_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_partitionByWeight_partial_solve_wit_2 : partitionByWeight_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_partitionByWeight_partial_solve_wit_3 : partitionByWeight_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_partitionByWeight_partial_solve_wit_4 : partitionByWeight_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_quickByWeightRange_safety_wit_1 : quickByWeightRange_safety_wit_1 (programVariables := programVariables)
+  proof_of_quickByWeightRange_safety_wit_2 : quickByWeightRange_safety_wit_2 (programVariables := programVariables)
+  proof_of_quickByWeightRange_safety_wit_3 : quickByWeightRange_safety_wit_3 (programVariables := programVariables)
+  proof_of_quickByWeightRange_safety_wit_4 : quickByWeightRange_safety_wit_4 (programVariables := programVariables)
+  proof_of_quickByWeightRange_partial_solve_wit_1 : quickByWeightRange_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_quickByWeightRange_partial_solve_wit_2 : quickByWeightRange_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_quickByWeightRange_partial_solve_wit_3 : quickByWeightRange_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_quickByWeight_safety_wit_1 : quickByWeight_safety_wit_1 (programVariables := programVariables)
+  proof_of_quickByWeight_safety_wit_2 : quickByWeight_safety_wit_2 (programVariables := programVariables)
+  proof_of_quickByWeight_safety_wit_3 : quickByWeight_safety_wit_3 (programVariables := programVariables)
+  proof_of_quickByWeight_safety_wit_4 : quickByWeight_safety_wit_4 (programVariables := programVariables)
+  proof_of_quickByWeight_partial_solve_wit_1 : quickByWeight_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_1 : kruskal_safety_wit_1 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_2 : kruskal_safety_wit_2 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_3 : kruskal_safety_wit_3 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_4 : kruskal_safety_wit_4 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_5 : kruskal_safety_wit_5 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_6 : kruskal_safety_wit_6 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_7 : kruskal_safety_wit_7 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_8 : kruskal_safety_wit_8 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_9 : kruskal_safety_wit_9 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_10 : kruskal_safety_wit_10 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_11 : kruskal_safety_wit_11 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_12 : kruskal_safety_wit_12 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_13 : kruskal_safety_wit_13 (programVariables := programVariables)
+  proof_of_kruskal_safety_wit_14 : kruskal_safety_wit_14 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_1 : kruskal_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_2 : kruskal_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_3 : kruskal_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_4 : kruskal_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_5 : kruskal_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_6 : kruskal_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_7 : kruskal_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_8 : kruskal_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_9 : kruskal_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_10 : kruskal_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_11 : kruskal_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_12 : kruskal_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_13 : kruskal_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_14 : kruskal_partial_solve_wit_14 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_15 : kruskal_partial_solve_wit_15 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_16 : kruskal_partial_solve_wit_16 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_17 : kruskal_partial_solve_wit_17 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_18 : kruskal_partial_solve_wit_18 (programVariables := programVariables)
+  proof_of_swap_edge_entail_wit_1 : swap_edge_entail_wit_1 (programVariables := programVariables)
+  proof_of_swap_edge_entail_wit_2 : swap_edge_entail_wit_2 (programVariables := programVariables)
+  proof_of_swap_edge_return_wit_1 : swap_edge_return_wit_1 (programVariables := programVariables)
+  proof_of_swap_edge_return_wit_2 : swap_edge_return_wit_2 (programVariables := programVariables)
+  proof_of_swap_edge_return_wit_3 : swap_edge_return_wit_3 (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_1_pure : swap_edge_partial_solve_wit_1_pure (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_2_pure : swap_edge_partial_solve_wit_2_pure (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_3_pure : swap_edge_partial_solve_wit_3_pure (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_4_pure : swap_edge_partial_solve_wit_4_pure (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_5_pure : swap_edge_partial_solve_wit_5_pure (programVariables := programVariables)
+  proof_of_swap_edge_partial_solve_wit_6_pure : swap_edge_partial_solve_wit_6_pure (programVariables := programVariables)
+  proof_of_partitionByWeight_entail_wit_1 : partitionByWeight_entail_wit_1 (programVariables := programVariables)
+  proof_of_partitionByWeight_entail_wit_2_1 : partitionByWeight_entail_wit_2_1 (programVariables := programVariables)
+  proof_of_partitionByWeight_entail_wit_2_2 : partitionByWeight_entail_wit_2_2 (programVariables := programVariables)
+  proof_of_partitionByWeight_return_wit_1 : partitionByWeight_return_wit_1 (programVariables := programVariables)
+  proof_of_partitionByWeight_partial_solve_wit_3_pure : partitionByWeight_partial_solve_wit_3_pure (programVariables := programVariables)
+  proof_of_partitionByWeight_partial_solve_wit_4_pure : partitionByWeight_partial_solve_wit_4_pure (programVariables := programVariables)
+  proof_of_quickByWeightRange_return_wit_1 : quickByWeightRange_return_wit_1 (programVariables := programVariables)
+  proof_of_quickByWeightRange_return_wit_2 : quickByWeightRange_return_wit_2 (programVariables := programVariables)
+  proof_of_quickByWeight_return_wit_1 : quickByWeight_return_wit_1 (programVariables := programVariables)
+  proof_of_quickByWeight_return_wit_2 : quickByWeight_return_wit_2 (programVariables := programVariables)
+  proof_of_kruskal_entail_wit_1 : kruskal_entail_wit_1 (programVariables := programVariables)
+  proof_of_kruskal_entail_wit_2 : kruskal_entail_wit_2 (programVariables := programVariables)
+  proof_of_kruskal_entail_wit_3 : kruskal_entail_wit_3 (programVariables := programVariables)
+  proof_of_kruskal_entail_wit_4 : kruskal_entail_wit_4 (programVariables := programVariables)
+  proof_of_kruskal_entail_wit_5_1 : kruskal_entail_wit_5_1 (programVariables := programVariables)
+  proof_of_kruskal_entail_wit_5_2 : kruskal_entail_wit_5_2 (programVariables := programVariables)
+  proof_of_kruskal_entail_wit_6 : kruskal_entail_wit_6 (programVariables := programVariables)
+  proof_of_kruskal_return_wit_1 : kruskal_return_wit_1 (programVariables := programVariables)
+  proof_of_kruskal_return_wit_2 : kruskal_return_wit_2 (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_9_pure : kruskal_partial_solve_wit_9_pure (programVariables := programVariables)
+  proof_of_kruskal_partial_solve_wit_10_pure : kruskal_partial_solve_wit_10_pure (programVariables := programVariables)
+  proof_of_kruskal_low_level_spec_entail_high_level_spec : kruskal_low_level_spec_entail_high_level_spec (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_goal

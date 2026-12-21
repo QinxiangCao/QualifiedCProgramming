@@ -15,16 +15,10 @@ unbundle qcp_typed_store
 lemma proof_of_solver_entail_wit_1_split_goal_1: "vc.solver_entail_wit_1_split_goal_1"
   by (simp add: sublist_same__greedy_transitions GreedyPrefixState_def)
 
-lemma legacy_solver_entail_wit_1_split_goal_2__retired:
-  "(\<forall> (groups_data::(int list)) (n_pre::int) (capacity_pre::int).
-      ((1 <= (Zlength groups_data)) \<longrightarrow>
-      ((Zlength groups_data) <= 100) \<longrightarrow>
-      (1 <= capacity_pre) \<longrightarrow>
-      (capacity_pre <= 100) \<longrightarrow>
-      (\<forall> i::int. (((0 <= i) & (i < (Zlength groups_data))) \<longrightarrow> ((1 <= (Znth i groups_data 0)) & ((Znth i groups_data 0) <= capacity_pre)))) \<longrightarrow>
-      (n_pre = (Zlength groups_data)) \<longrightarrow>
-      (\<forall> k::int. (((0 <= k) & (k < (Zlength groups_data))) \<longrightarrow> ((1 <= (Znth k groups_data 0)) & ((Znth k groups_data 0) <= capacity_pre))))))"
+(* Retired split: no corresponding obligation in the current goal.
+lemma proof_of_solver_entail_wit_1_split_goal_2: "vc.solver_entail_wit_1_split_goal_2"
   by blast
+*)
 
 lemma proof_of_solver_entail_wit_2_1_split_goal_1: "vc.solver_entail_wit_2_1_split_goal_1"
   apply (intro allI impI)
@@ -72,11 +66,21 @@ lemma proof_of_solver_return_wit_1_split_goal_1: "vc.solver_return_wit_1_split_g
 lemma proof_of_solver_entail_wit_1 [P015_435A_queue_on_bus_stop_goal_vc_proofs]: "vc.solver_entail_wit_1"
   apply (rule disjI2)
   apply (intro allI impI)
-  subgoal premises h
+  subgoal premises H for arg0 arg1 arg2
   proof -
-    note s1 = proof_of_solver_entail_wit_1_split_goal_1[rule_format (no_asm), OF h]
-    show ?thesis using s1
-      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def by auto
+    note S0 = proof_of_solver_entail_wit_1_split_goal_1[
+      THEN spec[where x=arg0],
+      THEN spec[where x=arg1],
+      THEN spec[where x=arg2],
+      THEN mp[OF _ H(1)],
+      THEN mp[OF _ H(2)],
+      THEN mp[OF _ H(3)],
+      THEN mp[OF _ H(4)],
+      THEN mp[OF _ H(5)],
+      THEN mp[OF _ H(6)]]
+    show ?thesis using S0
+      unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
+        DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def by auto
   qed
   done
 
@@ -118,3 +122,4 @@ lemma proof_of_solver_return_wit_1 [P015_435A_queue_on_bus_stop_goal_vc_proofs]:
 end
 
 end
+

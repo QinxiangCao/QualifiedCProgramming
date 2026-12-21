@@ -8,12 +8,12 @@
 /*@ Import Coq  Require Import malloc */
 /*@ Import Coq  Require Import super_poly_sll2 */
 
-/*@ Extern Coq (smt_prop :: *) */
-/*@ Extern Coq (PreData :: *) */
-/*@ Extern Coq (prop2cnf_ret :: *) */
-/*@ Extern Coq (SmtPropBop :: *) */
-/*@ Extern Coq (SmtPropUop :: *) */
-/*@ Extern Coq (store_SmtProp : Z ->  smt_prop -> Assertion)
+/*@ Extern (smt_prop :: *) */
+/*@ Extern (PreData :: *) */
+/*@ Extern (prop2cnf_ret :: *) */
+/*@ Extern (SmtPropBop :: *) */
+/*@ Extern (SmtPropUop :: *) */
+/*@ Extern (store_SmtProp : Z ->  smt_prop -> Assertion)
                (store_SmtProp' : Z ->  smt_prop -> Assertion)
                (store_SmtProp_cell : Z ->  smt_prop -> Assertion)
                (sll_SmtProplist : Z -> list  smt_prop -> Assertion)

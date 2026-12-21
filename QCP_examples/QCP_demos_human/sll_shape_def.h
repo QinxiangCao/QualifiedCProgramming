@@ -3,7 +3,7 @@ struct list {
    struct list *next;
 };
 
-/*@ Extern Coq (listrep : Z -> Assertion)
+/*@ Extern (listrep : Z -> Assertion)
                (lseg: Z -> Z -> Assertion)
                (listboxseg: Z -> Z -> Assertion)
                (sll_tag : Z -> Prop)

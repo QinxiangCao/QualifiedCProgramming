@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P055_567C_geometric_progression_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P055_567C_geometric_progression_c_program.
+#[local] Existing Instance P055_567C_geometric_progression_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P055_567C_geometric_progression_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P055_567C_geometric_progression_lib.
@@ -240,8 +242,6 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
 Qed.
 
-
-
 Lemma proof_of_solver_entail_wit_1 : solver_entail_wit_1.
 Proof.
   aggressive_pre_process.
@@ -301,10 +301,14 @@ Qed.
 Lemma proof_of_solver_entail_wit_4 : solver_entail_wit_4.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
+  unfold P055_567C_geometric_progression_c_program_spec.FnPtrSpec.cmp_ll.default.
+  rewrite (func_ptr_spec_nonzero (&("cmp_ll"))
+    P055_567C_geometric_progression_c_program_spec.Specs.cmp_ll.default).
+  Intros.
   pose proof (compression_state_init__compression sorted) as Hstate.
   Exists sorted sorted.
   split_pure_spatial.
-  - eapply derivable1_trans; [apply derivable1_andp_elim2 | cancel].
+  - cancel.
   - split_pures; dump_pre_spatial; auto; try lia; try exact Hstate.
 Qed.
 

@@ -21,9 +21,9 @@ struct union_find {
 };
 
 /* Private implementation-side specification vocabulary. */
-/*@ Extern Coq (Zrange : Z -> Z -> list Z) */
-/*@ Extern Coq (uf_state :: *) */
-/*@ Extern Coq
+/*@ Extern (Zrange : Z -> Z -> list Z) */
+/*@ Extern (uf_state :: *) */
+/*@ Extern
       (uf_state_of : Z -> list Z -> list Z -> uf_state)
       (uf_abstract : uf_state -> (Z -> Z) -> Prop)
       (uf_parent_indices_valid : Z -> list Z -> Prop)

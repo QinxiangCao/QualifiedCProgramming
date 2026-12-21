@@ -43,12 +43,12 @@ lemma proof_of_coinChange_entail_wit_6_1_split_goal_1: "vc.coinChange_entail_wit
     have J: "j=amount+1" using H(1,11) by linarith
     have I: "i < Zlength coins"
       using H(4,7,8) unfolding Znth_def by (auto split: if_splits)
-    have B: "0\<le>i \<and> i<Zlength coins" using H(4) I by blast
+    have B: "0\<le>i \<and> i<Zlength coins" using H(4) I by (blast 6)
     have E0: "sublist 0 (i+1) coins = sublist 0 i coins @ [Znth i coins 0]"
       by (rule sublist_0_succ_app[OF B])
     have E: "sublist 0 (i+1) coins = sublist 0 i coins @ [coin]"
       using E0 H(7) by metis
-    show ?thesis using H(12) unfolding E J DpCoinInnerProgress_def DpReachableTable_def by blast
+    show ?thesis using H(12) unfolding E J DpCoinInnerProgress_def DpReachableTable_def by (blast 6)
   qed
   done
 
@@ -68,7 +68,7 @@ lemma proof_of_coinChange_entail_wit_6_2_split_goal_1: "vc.coinChange_entail_wit
       have C: "0<Znth i coins 0" and B: "0\<le>k \<and> k<Znth i coins 0" using H(1,4) K by linarith+
       show ?thesis unfolding E by (rule ReachableAmount_app_single_below[OF C B])
     qed
-    show ?thesis using H(9) EQ unfolding DpReachableTable_def by blast
+    show ?thesis using H(9) EQ unfolding DpReachableTable_def by (blast 6)
   qed
   done
 
@@ -84,7 +84,7 @@ lemma proof_of_coinChange_entail_wit_8_split_goal_1: "vc.coinChange_entail_wit_8
     and N: "NoReachableAbove coins amount res"
   have E: "Znth res dp 0 \<noteq> 0 \<longleftrightarrow> ReachableAmount coins res"
     using T L U unfolding DpReachableTable_def by auto
-  have NR: "\<not> ReachableAmount coins res" using E Z by blast
+  have NR: "\<not> ReachableAmount coins res" using E Z by (blast 6)
   show "NoReachableAbove coins amount (res-1)"
     unfolding NoReachableAbove_def
   proof (intro allI impI)
@@ -95,7 +95,7 @@ lemma proof_of_coinChange_entail_wit_8_split_goal_1: "vc.coinChange_entail_wit_8
     next
       case False
       have R: "res<k" using K False by linarith
-      show ?thesis using N R K unfolding NoReachableAbove_def by blast
+      show ?thesis using N R K unfolding NoReachableAbove_def by (blast 6)
     qed
   qed
 qed
@@ -109,7 +109,7 @@ proof -
     using Z ReachableAmount_zero[of coins] by metis
   have M: "MaxReachableAmount coins amount res"
     by (rule MaxReachableAmount_intro_no_above[OF R H(2,3,5)])
-  show ?thesis using M unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
+  show ?thesis using M unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (blast 6)
 qed
   done
 
@@ -118,21 +118,21 @@ lemma proof_of_coinChange_entail_wit_9_1_split_goal_spatial: "vc.coinChange_enta
   subgoal premises H for coins amount dp res
   proof -
     have LO: "0\<le>amount+1" using H(2,3) by linarith
-    note W = IntArray.full_to_undef_full[where x="CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))" and n="amount+1" and xs=dp]
-    note V = IntArray.undef_seg_valid[where x="CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))" and lo="amount+1" and hi=100001]
-    note F = IntArray.undef_full_to_undef_seg[where x="CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))" and n="amount+1"]
+    note W = IntArray.full_to_undef_full[where x="cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''" and n="amount+1" and xs=dp]
+    note V = IntArray.undef_seg_valid[where x="cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''" and lo="amount+1" and hi=100001]
+    note F = IntArray.undef_full_to_undef_seg[where x="cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''" and n="amount+1"]
     show ?thesis
     proof (cases "amount+1\<le>100001")
       case True
-      note G = IntArray.undef_seg_merge_to_undef_full[OF LO True, where x="CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))"]
-      let ?p = "CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))"
+      note G = IntArray.undef_seg_merge_to_undef_full[OF LO True, where x="cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"]
+      let ?p = "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"
       have U: "IntArray.full ?p (amount+1) dp \<subseteq> IntArray.undef_seg ?p 0 (amount+1)"
-        using W F unfolding DerivedNamesSig.derivable1_def by blast
+        using W F unfolding DerivedNamesSig.derivable1_def by (blast 6)
       have M: "DerivedNamesSig.sepcon FunAssertion.SL.join
         (IntArray.undef_seg ?p 0 (amount+1)) (IntArray.undef_seg ?p (amount+1) 100001)
         \<subseteq> IntArray.undef_full ?p 100001"
         using G unfolding DerivedNamesSig.derivable1_def subset_iff by simp
-      show ?thesis using U M unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by blast
+      show ?thesis using U M unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by (blast 6)
     next
       case False
       show ?thesis using V False unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def DerivedNamesSig.coq_prop_def by auto
@@ -147,7 +147,7 @@ proof -
   have R: "ReachableAmount coins res" using H(1,3,4,5) unfolding DpReachableTable_def by auto
   have M: "MaxReachableAmount coins amount res"
     by (rule MaxReachableAmount_intro_no_above[OF R H(3,4,6)])
-  show ?thesis using M unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by blast
+  show ?thesis using M unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (blast 6)
 qed
   done
 
@@ -156,21 +156,21 @@ lemma proof_of_coinChange_entail_wit_9_2_split_goal_spatial: "vc.coinChange_enta
   subgoal premises H for coins amount dp res
   proof -
     have LO: "0\<le>amount+1" using H(3,4) by linarith
-    note W = IntArray.full_to_undef_full[where x="CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))" and n="amount+1" and xs=dp]
-    note V = IntArray.undef_seg_valid[where x="CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))" and lo="amount+1" and hi=100001]
-    note F = IntArray.undef_full_to_undef_seg[where x="CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))" and n="amount+1"]
+    note W = IntArray.full_to_undef_full[where x="cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''" and n="amount+1" and xs=dp]
+    note V = IntArray.undef_seg_valid[where x="cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''" and lo="amount+1" and hi=100001]
+    note F = IntArray.undef_full_to_undef_seg[where x="cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''" and n="amount+1"]
     show ?thesis
     proof (cases "amount+1\<le>100001")
       case True
-      note G = IntArray.undef_seg_merge_to_undef_full[OF LO True, where x="CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))"]
-      let ?p = "CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))"
+      note G = IntArray.undef_seg_merge_to_undef_full[OF LO True, where x="cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"]
+      let ?p = "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''"
       have U: "IntArray.full ?p (amount+1) dp \<subseteq> IntArray.undef_seg ?p 0 (amount+1)"
-        using W F unfolding DerivedNamesSig.derivable1_def by blast
+        using W F unfolding DerivedNamesSig.derivable1_def by (blast 6)
       have M: "DerivedNamesSig.sepcon FunAssertion.SL.join
         (IntArray.undef_seg ?p 0 (amount+1)) (IntArray.undef_seg ?p (amount+1) 100001)
         \<subseteq> IntArray.undef_full ?p 100001"
         using G unfolding DerivedNamesSig.derivable1_def subset_iff by simp
-      show ?thesis using U M unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by blast
+      show ?thesis using U M unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def by (blast 6)
     next
       case False
       show ?thesis using V False unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.sepcon_def DerivedNamesSig.coq_prop_def by auto
@@ -178,21 +178,26 @@ lemma proof_of_coinChange_entail_wit_9_2_split_goal_spatial: "vc.coinChange_enta
   qed
   done
 
+lemma selected_size_int:
+  "sizeof_for_arch CArch.Arch32.ptr_size SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance FET_int = 4"
+  by (simp add: scalar_sizes_for_arch CArch.Arch32.ptr_size_def)
+
 lemma proof_of_coinChange_entail_wit_1 [coin_change_goal_vc_proofs]: "vc.coinChange_entail_wit_1"
+  unfolding selected_size_int
   apply (rule disjI1)
   apply (intro allI impI)
   subgoal premises H for xs coins size amount
   proof -
     let ?S = "DerivedNamesSig.sepcon FunAssertion.SL.join"
-    have C: "\<forall>m. m \<in> ((&(''dp'')) # INT |-> 1) \<longrightarrow>
-        m \<in> IntArray.seg (&(''dp'')) 0 1 [1]"
-      using rules.IntArray.seg_single[of "&(''dp'')" 0 1]
-      unfolding DerivedNamesSig.derivable1_def StoreIntAsElement_Internal.storeA_def by simp
+    have C: "\<forall>m. m \<in> (((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) # INT |-> 1) \<longrightarrow>
+        m \<in> IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 1 [1]"
+      using rules.IntArray.seg_single[of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" 0 1]
+      unfolding DerivedNamesSig.derivable1_def StoreIntAsElement_Internal.cell_def by simp
     have B: "1 \<le> amount+1" "amount+1 \<le> 100001" using H(3,4) by linarith+
-    have U: "\<forall>m. m \<in> IntArray.undef_seg (&(''dp'')) 1 100001 \<longrightarrow>
-        m \<in> ?S (IntArray.undef_seg (&(''dp'')) 1 (amount+1))
-          (IntArray.undef_seg (&(''dp'')) (amount+1) 100001)"
-      using rules.IntArray.undef_seg_split_to_undef_seg[OF B, of "&(''dp'')"]
+    have U: "\<forall>m. m \<in> IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 1 100001 \<longrightarrow>
+        m \<in> ?S (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 1 (amount+1))
+          (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001)"
+      using rules.IntArray.undef_seg_split_to_undef_seg[OF B, of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')"]
       unfolding DerivedNamesSig.derivable1_def .
     have Z: "DpPrefixZeroed [1] 1"
     proof -
@@ -206,24 +211,38 @@ lemma proof_of_coinChange_entail_wit_1 [coin_change_goal_vc_proofs]: "vc.coinCha
           by (rule iffD2[OF list_all_Nil_iff]) (rule TrueI)
       qed
     qed
+    have lift: "\<forall>w. w \<in> ?S A B \<longrightarrow> w \<in> ?S A' B'"
+      if L: "\<forall>x. x \<in> A \<longrightarrow> x \<in> A'"
+      and R: "\<forall>y. y \<in> B \<longrightarrow> y \<in> B'" for A A' B B'
+      apply (intro allI impI)
+      subgoal premises G for w
+      proof -
+        obtain x y where J: "FunAssertion.SL.join x y w" and X: "x \<in> A" and Y: "y \<in> B"
+          using G unfolding DerivedNamesSig.sepcon_def by auto
+        have U: "x \<in> A'" by (rule L[rule_format, OF X])
+        have V: "y \<in> B'" by (rule R[rule_format, OF Y])
+        show ?thesis using J U V unfolding DerivedNamesSig.sepcon_def by auto
+      qed
+      done
+    have idp: "\<forall>h. h \<in> A \<longrightarrow> h \<in> A" for A :: "_ set" by simp
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def
       apply (intro allI impI)
       subgoal premises M for m
       proof -
         note M0 = M[unfolded mult_zero_left add_0_right]
-        have R: "m \<in> ?S (?S (IntArray.seg (&(''dp'')) 0 1 [1])
-            (?S (IntArray.undef_seg (&(''dp'')) 1 (amount+1))
-              (IntArray.undef_seg (&(''dp'')) (amount+1) 100001)))
+        have R: "m \<in> ?S (?S (IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 1 [1])
+            (?S (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 1 (amount+1))
+              (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001)))
               (IntArray.full coins size xs)"
-          using M0 C U unfolding DerivedNamesSig.sepcon_def by blast
-        have E: "?S (?S (IntArray.seg (&(''dp'')) 0 1 [1])
-            (?S (IntArray.undef_seg (&(''dp'')) 1 (amount+1))
-              (IntArray.undef_seg (&(''dp'')) (amount+1) 100001)))
+          by (rule lift[OF lift[OF C U] idp, rule_format, OF M0])
+        have E: "?S (?S (IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 1 [1])
+            (?S (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 1 (amount+1))
+              (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001)))
               (IntArray.full coins size xs) =
-          ?S (?S (?S (IntArray.full coins size xs) (IntArray.seg (&(''dp'')) 0 1 [1]))
-            (IntArray.undef_seg (&(''dp'')) 1 (amount+1)))
-            (IntArray.undef_seg (&(''dp'')) (amount+1) 100001)"
+          ?S (?S (?S (IntArray.full coins size xs) (IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 1 [1]))
+            (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 1 (amount+1)))
+            (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001)"
           by (simp only: sep_assoc__all sep_comm__all sep_left_comm__all)
         show ?thesis using R E H Z
           unfolding DerivedNamesSig.exp_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
@@ -239,19 +258,19 @@ lemma proof_of_coinChange_entail_wit_2 [coin_change_goal_vc_proofs]: "vc.coinCha
   subgoal premises H for xs coins size amount dp j
   proof -
     let ?S = "DerivedNamesSig.sepcon FunAssertion.SL.join"
-    have L: "\<forall>m. m \<in> IntArray.seg (&(''dp'')) 0 (j+1) (dp@[0]) \<longrightarrow>
+    have L: "\<forall>m. m \<in> IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 (j+1) (dp@[0]) \<longrightarrow>
         Zlength (dp@[0])=j+1"
-      using rules.IntArray.seg_Zlength[of "&(''dp'')" 0 "j+1" "dp@[0]"]
+      using rules.IntArray.seg_Zlength[of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" 0 "j+1" "dp@[0]"]
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (auto split: if_splits)
     have J: "0<j" using H(5) by linarith
     have P: "DpPrefixZeroed (dp@[0]) (j+1)" if "Zlength (dp@[0])=j+1"
       by (rule DpPrefixZeroed_snoc_zero[OF J H(8) that])
-    have E: "?S (?S (?S (IntArray.seg (&(''dp'')) 0 (j+1) (dp@[0]))
-        (IntArray.undef_seg (&(''dp'')) (j+1) (amount+1)))
-        (IntArray.full coins size xs)) (IntArray.undef_seg (&(''dp'')) (amount+1) 100001) =
-      ?S (?S (?S (IntArray.full coins size xs) (IntArray.seg (&(''dp'')) 0 (j+1) (dp@[0])))
-        (IntArray.undef_seg (&(''dp'')) (j+1) (amount+1)))
-        (IntArray.undef_seg (&(''dp'')) (amount+1) 100001)"
+    have E: "?S (?S (?S (IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 (j+1) (dp@[0]))
+        (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (j+1) (amount+1)))
+        (IntArray.full coins size xs)) (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001) =
+      ?S (?S (?S (IntArray.full coins size xs) (IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 (j+1) (dp@[0])))
+        (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (j+1) (amount+1)))
+        (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001)"
       by (simp only: sep_assoc__all sep_comm__all sep_left_comm__all)
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def
@@ -259,11 +278,11 @@ lemma proof_of_coinChange_entail_wit_2 [coin_change_goal_vc_proofs]: "vc.coinCha
       subgoal premises M for m
       proof -
         have LEN: "Zlength (dp@[0])=j+1"
-          using M L unfolding DerivedNamesSig.sepcon_def by blast
+          using M L unfolding DerivedNamesSig.sepcon_def by auto
         have Z: "DpPrefixZeroed (dp@[0]) (j+1)" by (rule P[OF LEN])
-        have R: "m \<in> ?S (?S (?S (IntArray.full coins size xs) (IntArray.seg (&(''dp'')) 0 (j+1) (dp@[0])))
-            (IntArray.undef_seg (&(''dp'')) (j+1) (amount+1)))
-            (IntArray.undef_seg (&(''dp'')) (amount+1) 100001)" using M E by metis
+        have R: "m \<in> ?S (?S (?S (IntArray.full coins size xs) (IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 (j+1) (dp@[0])))
+            (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (j+1) (amount+1)))
+            (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001)" using M E by metis
         show ?thesis using R H(2,3,4,7) Z H(1,5)
           unfolding DerivedNamesSig.exp_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
           by (intro CollectI exI[where x="dp@[0]"]) auto
@@ -281,40 +300,54 @@ lemma proof_of_coinChange_entail_wit_3 [coin_change_goal_vc_proofs]: "vc.coinCha
     let ?emp = "DerivedNamesSig.emp FunAssertion.SL.is_unit"
     have J: "j=amount+1" using H(1,6) by linarith
     have POS: "0<j" using H(5) by linarith
-    have L: "\<forall>m. m \<in> IntArray.seg (&(''dp'')) 0 j dp \<longrightarrow> Zlength dp=j"
-      using rules.IntArray.seg_Zlength[of "&(''dp'')" 0 j dp]
+    have L: "\<forall>m. m \<in> IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 j dp \<longrightarrow> Zlength dp=j"
+      using rules.IntArray.seg_Zlength[of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" 0 j dp]
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (auto split: if_splits)
-    have F: "\<forall>m. m \<in> IntArray.seg (&(''dp'')) 0 j dp \<longrightarrow>
-        m \<in> IntArray.full (&(''dp'')) j dp"
-      using rules.IntArray.seg_to_full[of "&(''dp'')" 0 j dp]
+    have F: "\<forall>m. m \<in> IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 j dp \<longrightarrow>
+        m \<in> IntArray.full ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) j dp"
+      using rules.IntArray.seg_to_full[of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" 0 j dp]
       unfolding DerivedNamesSig.derivable1_def by simp
-    have E: "IntArray.undef_seg (&(''dp'')) j (amount+1) = ?emp"
-      using rules.IntArray.undef_seg_empty[of "&(''dp'')" j]
-      unfolding J DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def by blast
+    have E: "IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) j (amount+1) = ?emp"
+      using rules.IntArray.undef_seg_empty[of "(cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')" j]
+      unfolding J DerivedNamesSig.logic_equiv_def DerivedNamesSig.derivable1_def by (blast 6)
     have EMP: "?S P ?emp = P" for P
     proof (rule set_eqI)
       fix m
       show "m \<in> ?S P ?emp \<longleftrightarrow> m \<in> P"
         unfolding DerivedNamesSig.sepcon_def DerivedNamesSig.emp_def
         using FunAssertion.SL.unit_spec spec[OF FunAssertion.SL.unit_join, of m]
-        by blast
+        by (blast 6)
     qed
+    have lift: "\<forall>w. w \<in> ?S A B \<longrightarrow> w \<in> ?S A' B'"
+      if L: "\<forall>x. x \<in> A \<longrightarrow> x \<in> A'"
+      and R: "\<forall>y. y \<in> B \<longrightarrow> y \<in> B'" for A A' B B'
+      apply (intro allI impI)
+      subgoal premises G for w
+      proof -
+        obtain x y where J: "FunAssertion.SL.join x y w" and X: "x \<in> A" and Y: "y \<in> B"
+          using G unfolding DerivedNamesSig.sepcon_def by auto
+        have U: "x \<in> A'" by (rule L[rule_format, OF X])
+        have V: "y \<in> B'" by (rule R[rule_format, OF Y])
+        show ?thesis using J U V unfolding DerivedNamesSig.sepcon_def by auto
+      qed
+      done
+    have idp: "\<forall>h. h \<in> A \<longrightarrow> h \<in> A" for A :: "_ set" by simp
     show ?thesis
       unfolding DerivedNamesSig.derivable1_def
       apply (intro allI impI)
       subgoal premises M for m
       proof -
-        have LEN: "Zlength dp=j" using M L unfolding DerivedNamesSig.sepcon_def by blast
+        have LEN: "Zlength dp=j" using M L unfolding DerivedNamesSig.sepcon_def by auto
         have D: "DpReachableTable [] dp (amount+1)"
           using DpPrefixZeroed_to_DpReachableTable_nil[OF POS LEN H(8)] J by metis
-        have M0: "m \<in> ?S (?S (IntArray.full coins size xs) (IntArray.seg (&(''dp'')) 0 j dp))
-            (IntArray.undef_seg (&(''dp'')) (amount+1) 100001)"
+        have M0: "m \<in> ?S (?S (IntArray.full coins size xs) (IntArray.seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) 0 j dp))
+            (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001)"
           using M by (simp only: E EMP)
-        have R0: "m \<in> ?S (?S (IntArray.full coins size xs) (IntArray.full (&(''dp'')) j dp))
-            (IntArray.undef_seg (&(''dp'')) (amount+1) 100001)"
-          using M0 F unfolding DerivedNamesSig.sepcon_def by blast
-        have R: "m \<in> ?S (?S (IntArray.full coins size xs) (IntArray.full (&(''dp'')) (amount+1) dp))
-            (IntArray.undef_seg (&(''dp'')) (amount+1) 100001)"
+        have R0: "m \<in> ?S (?S (IntArray.full coins size xs) (IntArray.full ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) j dp))
+            (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001)"
+          by (rule lift[OF lift[OF idp F] idp, rule_format, OF M0])
+        have R: "m \<in> ?S (?S (IntArray.full coins size xs) (IntArray.full ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) dp))
+            (IntArray.undef_seg ((cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'')) (amount+1) 100001)"
           using R0 J by metis
         show ?thesis using R D H(2,3,4,5,7) J
           unfolding DerivedNamesSig.exp_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
@@ -339,14 +372,14 @@ lemma proof_of_coinChange_entail_wit_4 [coin_change_goal_vc_proofs]: "vc.coinCha
       subgoal premises R for heap
       proof -
         have LEN: "Zlength coins=coinsSize"
-          using R LEN_RULE unfolding DerivedNamesSig.sepcon_def by blast
+          using R LEN_RULE unfolding DerivedNamesSig.sepcon_def by auto
         have IX: "nat i<length coins" using LEN H(2,6) by simp
         have POS: "1\<le>Znth i coins 0"
           using H(8) nth_mem[OF IX] IX unfolding list_all_iff Znth_def by simp
         have OLD: "list_all (\<lambda>f. f=0 \<or> f=1) dp"
           and TABLE: "\<forall>k. 0\<le>k \<and> k<amount+1 \<longrightarrow>
             (Znth k dp 0\<noteq>0 \<longleftrightarrow> ReachableAmount (sublist 0 i coins) k)"
-          using H(9) unfolding DpReachableTable_def by blast+
+          using H(9) unfolding DpReachableTable_def by (blast 6)+
         have BEFORE: "Znth k dp 0\<noteq>0 \<longleftrightarrow>
           ReachableAmount (sublist 0 i coins@[Znth i coins 0]) k"
           if K: "0\<le>k \<and> k<Znth i coins 0" for k
@@ -363,7 +396,7 @@ lemma proof_of_coinChange_entail_wit_4 [coin_change_goal_vc_proofs]: "vc.coinCha
           show ?thesis by (rule TABLE[rule_format, OF B])
         qed
         have PROGRESS: "DpCoinInnerProgress (sublist 0 i coins) (Znth i coins 0) dp (Znth i coins 0) amount"
-          using OLD BEFORE AFTER unfolding DpCoinInnerProgress_def by blast
+          using OLD BEFORE AFTER unfolding DpCoinInnerProgress_def by (blast 6)
         show ?thesis using R H POS PROGRESS
           unfolding DerivedNamesSig.exp_def DerivedNamesSig.andp_def DerivedNamesSig.coq_prop_def
           by (auto intro!: exI[where x=dp])
@@ -377,9 +410,9 @@ lemma proof_of_coinChange_entail_wit_5_1 [coin_change_goal_vc_proofs]: "vc.coinC
   apply (intro allI impI)
   subgoal premises H for coins coins_ptr coinsSize amount dp i coin j
   proof -
-    have LEN_RULE: "\<forall>h. h\<in>IntArray.full (CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))) (amount+1) (replace_Znth j 1 dp)
+    have LEN_RULE: "\<forall>h. h\<in>IntArray.full (cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp'') (amount+1) (replace_Znth j 1 dp)
       \<longrightarrow> Zlength (replace_Znth j 1 dp)=amount+1"
-      using rules.IntArray.full_Zlength[of "CNotation.eval_addr_expr (RE_addr_of (LE_var ''dp''))" "amount+1" "replace_Znth j 1 dp"]
+      using rules.IntArray.full_Zlength[of "cenv_variable_address SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance ''dp''" "amount+1" "replace_Znth j 1 dp"]
       unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.coq_prop_def by (auto split: if_splits)
     have SWAP: "DerivedNamesSig.sepcon FunAssertion.SL.join A B =
       DerivedNamesSig.sepcon FunAssertion.SL.join B A" for A B
@@ -509,7 +542,7 @@ lemma proof_of_coinChange_entail_wit_9_1 [coin_change_goal_vc_proofs]: "vc.coinC
     note S = proof_of_coinChange_entail_wit_9_1_split_goal_spatial[THEN spec, THEN spec, THEN spec, THEN spec]
     note PP = P[THEN mp, OF H(1), THEN mp, OF H(2), THEN mp, OF H(3), THEN mp, OF H(4), THEN mp, OF H(5)]
     note SS = S[THEN mp, OF H(1), THEN mp, OF H(2), THEN mp, OF H(3), THEN mp, OF H(4), THEN mp, OF H(5)]
-    show ?thesis using PP SS unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+    show ?thesis using PP SS unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by (blast 6)
   qed
   done
 
@@ -522,7 +555,7 @@ lemma proof_of_coinChange_entail_wit_9_2 [coin_change_goal_vc_proofs]: "vc.coinC
     note S = proof_of_coinChange_entail_wit_9_2_split_goal_spatial[THEN spec, THEN spec, THEN spec, THEN spec]
     note PP = P[THEN mp, OF H(1), THEN mp, OF H(2), THEN mp, OF H(3), THEN mp, OF H(4), THEN mp, OF H(5), THEN mp, OF H(6)]
     note SS = S[THEN mp, OF H(1), THEN mp, OF H(2), THEN mp, OF H(3), THEN mp, OF H(4), THEN mp, OF H(5), THEN mp, OF H(6)]
-    show ?thesis using PP SS unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by blast
+    show ?thesis using PP SS unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def by (blast 6)
   qed
   done
 

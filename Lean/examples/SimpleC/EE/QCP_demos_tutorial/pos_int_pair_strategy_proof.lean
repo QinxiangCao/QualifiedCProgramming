@@ -6,6 +6,8 @@ set_option maxRecDepth 4000
 
 namespace SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -100,6 +102,7 @@ theorem pos_int_pair_strategy11_correctness : SimpleC.EE.QCP_demos_tutorial.pos_
 
 theorem pos_int_pair_strategy12_correctness : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_goal.pos_int_pair_strategy12 := by
   unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_goal.pos_int_pair_strategy12
+  letI : CEnv := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only [store_pos_int_pair, store_pos_int_pair_x_only, store_pos_int_pair_y_only]
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer_with (omega); try exact naive_C_Rules.poly_store_poly_undef_store _ _ _)
@@ -112,6 +115,7 @@ theorem pos_int_pair_strategy12_correctness : SimpleC.EE.QCP_demos_tutorial.pos_
 
 theorem pos_int_pair_strategy13_correctness : SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_goal.pos_int_pair_strategy13 := by
   unfold SimpleC.EE.QCP_demos_tutorial.pos_int_pair_strategy_goal.pos_int_pair_strategy13
+  letI : CEnv := SimpleC.EE.QCP_demos_tutorial.pos_int_pair_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only [store_pos_int_pair, store_pos_int_pair_x_only, store_pos_int_pair_y_only]
   pre_process_default
   all_goals (pureIntros; subst_vars; try cancel; try entailer_with (omega); try exact naive_C_Rules.poly_store_poly_undef_store _ _ _)

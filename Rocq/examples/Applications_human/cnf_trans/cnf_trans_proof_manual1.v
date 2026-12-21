@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.EE.Applications_human.cnf_trans Require Import cnf_trans_goal.
+From SimpleC.EE.Applications_human.cnf_trans Require Import cnf_trans_c_program cnf_trans_goal.
 Import naive_C_Rules.
 From SimpleC.EE.Applications_human.cnf_trans Require Import smt_lang_lib.
 From SimpleC.EE.Applications_human.cnf_trans Require Import cnf_trans_lib.
@@ -38,16 +38,16 @@ Proof.
   sep_apply (store_cnf_list_fold retval_3 (p2 :: p3 :: 0 :: nil) retval).
   assert (retval_4 <> NULL) by easy.
   sep_apply (store_cnf_list_fold retval_4 (- p2 :: - p3 :: 0 :: nil) retval_2).
-  pose proof @sllseg_len1 cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hsllseg_len1.
+  pose proof (sllseg_len1 (A := cnf_list_cell) store_cnf_list_cell "cnf_list" "next") as Hsllseg_len1.
   sep_apply (Hsllseg_len1 retval_3 (p2 :: p3 :: 0 :: nil) retval_4).
   sep_apply (Hsllseg_len1 retval_4 (- p2 :: - p3 :: 0 :: nil) y).
   clear Hsllseg_len1.
-  pose proof @sllseg_sll cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hsllseg_sll1.
+  pose proof (sllseg_sll (A := cnf_list_cell) store_cnf_list_cell "cnf_list" "next") as Hsllseg_sll1.
   unfold sll_cnf_list.
   specialize (Hsllseg_sll1 retval_4 y ((- p2 :: - p3 :: 0 :: nil) :: nil) clist).
   sep_apply Hsllseg_sll1.
   clear Hsllseg_sll1.
-  pose proof @sllseg_sll cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hsllseg_sll2.
+  pose proof (sllseg_sll (A := cnf_list_cell) store_cnf_list_cell "cnf_list" "next") as Hsllseg_sll2.
   specialize (Hsllseg_sll2 retval_3 retval_4 ((p2 :: p3 :: 0 :: nil) :: nil)(((- p2 :: - p3 :: 0 :: nil) :: nil) ++ clist)).
   sep_apply Hsllseg_sll2.
   clear Hsllseg_sll2.
@@ -169,13 +169,13 @@ Proof.
   sep_apply (Hfold_store retval_7 c3 retval_3); try easy.
   sep_apply (Hfold_store retval_8 c4 retval_4); try easy.
   clear Hfold_store.
-  pose proof @sllseg_len1 cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hseg_len1.
+  pose proof (sllseg_len1 (A := cnf_list_cell) store_cnf_list_cell "cnf_list" "next") as Hseg_len1.
   sep_apply (Hseg_len1 retval_5 c1 retval_6); try easy.
   sep_apply (Hseg_len1 retval_6 c2 retval_7); try easy.
   sep_apply (Hseg_len1 retval_7 c3 retval_8); try easy.
   sep_apply (Hseg_len1 retval_8 c4 y); try easy.
   clear Hseg_len1.
-  pose proof @sllseg_sll cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hseg_sll.
+  pose proof (sllseg_sll (A := cnf_list_cell) store_cnf_list_cell "cnf_list" "next") as Hseg_sll.
   unfold sll_cnf_list.
   sep_apply (Hseg_sll retval_8 y (c4 :: nil) clist); try easy.
   sep_apply (Hseg_sll retval_7 retval_8 (c3 :: nil) ((c4 :: nil) ++ clist)); try easy.
@@ -256,12 +256,12 @@ Proof.
   sep_apply (Hfold_store retval_6 c2 retval_2); try easy.
   sep_apply (Hfold_store retval_7 c3 retval_3); try easy.
   clear Hfold_store.
-  pose proof @sllseg_len1 cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hseg_len1.
+  pose proof (sllseg_len1 (A := cnf_list_cell) store_cnf_list_cell "cnf_list" "next") as Hseg_len1.
   sep_apply (Hseg_len1 retval_5 c1 retval_6); try easy.
   sep_apply (Hseg_len1 retval_6 c2 retval_7); try easy.
   sep_apply (Hseg_len1 retval_7 c3 y); try easy.
   clear Hseg_len1.
-  pose proof @sllseg_sll cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hseg_sll.
+  pose proof (sllseg_sll (A := cnf_list_cell) store_cnf_list_cell "cnf_list" "next") as Hseg_sll.
   unfold sll_cnf_list.
   sep_apply (Hseg_sll retval_7 y (c3 :: nil) clist); try easy.
   sep_apply (Hseg_sll retval_6 retval_7 (c2 :: nil) ((c3 :: nil) ++ clist)); try easy.
@@ -342,12 +342,12 @@ Proof.
   sep_apply (Hfold_store retval_6 c2 retval_2); try easy.
   sep_apply (Hfold_store retval_7 c3 retval_3); try easy.
   clear Hfold_store.
-  pose proof @sllseg_len1 cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hseg_len1.
+  pose proof (sllseg_len1 (A := cnf_list_cell) store_cnf_list_cell "cnf_list" "next") as Hseg_len1.
   sep_apply (Hseg_len1 retval_5 c1 retval_6); try easy.
   sep_apply (Hseg_len1 retval_6 c2 retval_7); try easy.
   sep_apply (Hseg_len1 retval_7 c3 y); try easy.
   clear Hseg_len1.
-  pose proof @sllseg_sll cnf_list_cell store_cnf_list_cell "cnf_list" "next" as Hseg_sll.
+  pose proof (sllseg_sll (A := cnf_list_cell) store_cnf_list_cell "cnf_list" "next") as Hseg_sll.
   unfold sll_cnf_list.
   sep_apply (Hseg_sll retval_7 y (c3 :: nil) clist); try easy.
   sep_apply (Hseg_sll retval_6 retval_7 (c2 :: nil) ((c3 :: nil) ++ clist)); try easy.

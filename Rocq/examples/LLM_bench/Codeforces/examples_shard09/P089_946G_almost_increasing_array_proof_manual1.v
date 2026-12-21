@@ -924,27 +924,6 @@ Qed.
 Lemma proof_of_solver_entail_wit_11 : solver_entail_wit_11.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hrec : forall (nn : nat) (xx lo hi : Z),
-      store_undef_array_rec (fun p j => EX local_a, StoreIntAsElement.storeA p j local_a) xx lo hi nn
-      |-- EX l : list Z, “ Zlength l = Z.of_nat nn ” && store_array_rec StoreIntAsElement.storeA xx lo hi l).
-  { clear. induction nn as [| nn IHnn]; intros xx lo hi; simpl.
-    - Intros_p Hlo. Exists (@nil Z). simpl.
-      split_pure_spatial.
-      + cancel.
-      + split_pures; dump_pre_spatial; auto.
-    - Intros local_a. sep_apply IHnn. Intros l. Exists (local_a :: l). simpl.
-      split_pure_spatial.
-      + cancel.
-      + split_pures. dump_pre_spatial. rewrite Zlength_cons. lia. }
-  assert (Hfull : forall (xx nn : Z), 0 <= nn ->
-      IntArray.full_shape xx nn |-- EX l : list Z, “ Zlength l = nn ” && IntArray.full xx nn l).
-  { intros xx nn Hnn.
-    unfold IntArray.full_shape, IntArray.full, store_undef_array, store_array.
-    sep_apply Hrec. Intros l. Exists l.
-    unfold StoreIntAsElement.storeA.
-    split_pure_spatial.
-    - cancel.
-    - split_pures. dump_pre_spatial. lia. }
   assert (Hs0 : forall k, 0 <= k <= nvals -> Znth k bit0_l 0 = MaxBitNeg).
   { intros k Hk. unfold MaxBitNeg.
     destruct (PreH20 k ltac:(lia)) as [[Hb0 Hb1] HbX]. exact Hb0. }
@@ -954,7 +933,7 @@ Proof.
   assert (HsX : forall k, 0 <= k <= nvals -> Znth k bitX_l 0 = MaxBitNeg).
   { intros k Hk. unfold MaxBitNeg.
     destruct (PreH20 k ltac:(lia)) as [[Hb0 Hb1] HbX]. exact HbX. }
-  sep_apply (Hfull dp0 n ltac:(lia)).
+  sep_apply_l_atomic (IntArray.full_shape_to_full dp0 n).
   Intros dp0_l.
   Exists c_l vals_l dp0_l bit0_l bit1_l bitX_l bit0_l bit1_l bitX_l.
   split_pure_spatial.

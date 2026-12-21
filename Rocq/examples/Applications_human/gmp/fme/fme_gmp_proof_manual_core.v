@@ -11,6 +11,7 @@ Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Require Import SimpleC.EE.Applications_human.gmp.fme.fme_gmp_lib.
 Local Open Scope monad.
 Local Open Scope sac.
+#[local] Existing Instance fme_gmp_c_program.ProgramCEnv.
 Set Default Goal Selector "!".
 
 Lemma proof_of_free_InequList_return_wit_1_split_goal_spatial : free_InequList_return_wit_1_split_goal_spatial.
@@ -51,9 +52,9 @@ Proof.
   Exists nil nil nil l empty_bp.
   split_pure_spatial.
   - cancel (&( "BP0") # Ptr |-> BP0).
-    cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-    cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-    cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+    cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
     cancel (InequList r n l).
     simpl; unfold NULL.
     repeat split_pure_spatial; try cancel; auto.
@@ -74,16 +75,16 @@ Proof.
   split_pure_spatial.
   - simpl; Exists h; Exists upper; split_pure_spatial.
     + cancel (mpz_coef_array h n x).
-      cancel (&( cur # "InequList" ->ₛ "coef") # Ptr |-> h).
-      cancel (&( cur # "InequList" ->ₛ "next") # Ptr |-> upper).
+      cancel (&( cur # struct "InequList" ->ₛ "coef") # Ptr |-> h).
+      cancel (&( cur # struct "InequList" ->ₛ "next") # Ptr |-> upper).
       cancel (InequList upper n up).
       cancel (InequList y n l0).
       cancel (InequList lower n lo).
       cancel (InequList remain n re).
       cancel (&( "BP0") # Ptr |-> BP0).
-      cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-      cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-      cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
       apply store_ptr_undef_store_ptr.
     + split_pures; dump_pre_spatial; auto.
   - split_pures; try solve [dump_pre_spatial; auto; lia].
@@ -110,16 +111,16 @@ Proof.
   split_pure_spatial.
   - simpl; Exists h; Exists lower; split_pure_spatial.
     + cancel (mpz_coef_array h n x).
-      cancel (&( cur # "InequList" ->ₛ "coef") # Ptr |-> h).
-      cancel (&( cur # "InequList" ->ₛ "next") # Ptr |-> lower).
+      cancel (&( cur # struct "InequList" ->ₛ "coef") # Ptr |-> h).
+      cancel (&( cur # struct "InequList" ->ₛ "next") # Ptr |-> lower).
       cancel (InequList upper n up).
       cancel (InequList y n l0).
       cancel (InequList lower n lo).
       cancel (InequList remain n re).
       cancel (&( "BP0") # Ptr |-> BP0).
-      cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-      cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-      cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
       apply store_ptr_undef_store_ptr.
     + split_pures; dump_pre_spatial; auto.
   - split_pures; try solve [dump_pre_spatial; auto; lia].
@@ -146,16 +147,16 @@ Proof.
   split_pure_spatial.
   - simpl; Exists h; Exists remain; split_pure_spatial.
     + cancel (mpz_coef_array h n x).
-      cancel (&( cur # "InequList" ->ₛ "coef") # Ptr |-> h).
-      cancel (&( cur # "InequList" ->ₛ "next") # Ptr |-> remain).
+      cancel (&( cur # struct "InequList" ->ₛ "coef") # Ptr |-> h).
+      cancel (&( cur # struct "InequList" ->ₛ "next") # Ptr |-> remain).
       cancel (InequList remain n re).
       cancel (InequList y n l0).
       cancel (InequList upper n up).
       cancel (InequList lower n lo).
       cancel (&( "BP0") # Ptr |-> BP0).
-      cancel (&( BP0 # "BoundPair" ->ₛ "upper") # Ptr |->_).
-      cancel (&( BP0 # "BoundPair" ->ₛ "lower") # Ptr |->_).
-      cancel (&( BP0 # "BoundPair" ->ₛ "remain") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "upper") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "lower") # Ptr |->_).
+      cancel (&( BP0 # struct "BoundPair" ->ₛ "remain") # Ptr |->_).
       apply store_ptr_undef_store_ptr.
     + split_pures; dump_pre_spatial; auto.
   - split_pures; try solve [dump_pre_spatial; auto; lia].
@@ -248,6 +249,7 @@ Proof.
     repeat rewrite <- PreH5.
     repeat rewrite <- PreH6.
     repeat rewrite <- PreH7.
+    change (sizeof(struct "__mpz_struct")) with (sizeof("__mpz_struct")).
     change (store_Z (res + i * sizeof("__mpz_struct"))
         (m1_v * coef_Znth i c1 0 +
          m2_v * coef_Znth i c2 0))
@@ -469,9 +471,9 @@ Proof.
       Exists p1_coef p1_next.
       split_pure_spatial.
       * cancel (InequList_seg r1 p1 n l11).
-        cancel (&( p1 # "InequList" ->ₛ "coef") # Ptr |-> p1_coef).
+        cancel (&( p1 # struct "InequList" ->ₛ "coef") # Ptr |-> p1_coef).
         cancel (mpz_coef_array p1_coef n c1_cur).
-        cancel (&( p1 # "InequList" ->ₛ "next") # Ptr |-> p1_next).
+        cancel (&( p1 # struct "InequList" ->ₛ "next") # Ptr |-> p1_next).
         cancel (InequList p1_next n l12_tail).
         cancel (InequList r2 n l2).
         cancel (InequList res n acc).
@@ -513,9 +515,9 @@ Proof.
     Exists p1_coef p1_next.
     split_pure_spatial.
     + cancel (InequList_seg r1 p1 (num + 1) l11).
-      cancel (&( p1 # "InequList" ->ₛ "coef") # Ptr |-> p1_coef).
+      cancel (&( p1 # struct "InequList" ->ₛ "coef") # Ptr |-> p1_coef).
       cancel (mpz_coef_array p1_coef (num + 1) c1_cur).
-      cancel (&( p1 # "InequList" ->ₛ "next") # Ptr |-> p1_next).
+      cancel (&( p1 # struct "InequList" ->ₛ "next") # Ptr |-> p1_next).
       cancel (InequList p1_next (num + 1) l12_tail).
       cancel (InequList_seg r2 p2_next (num + 1) (l21 ++ c2_cur :: nil)).
       cancel (InequList p2_next (num + 1) l22_tail).

@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -27,7 +29,7 @@ private theorem int_bytes (p : Int) :
 private theorem bytes_int (p : Int) (ha : aligned_4 p) :
     naive_C_Rules.UCharArray.full p 8 [0,0,0,0,0,0,0,0] |-- naive_C_Rules.store_int64 p 0 := by
   apply naive_C_Rules.toContext.derivable1_trans _ _ _ _ (naive_C_Rules.store_int64_store_uchar p 0).2
-  change (naive_C_Rules.store_uchar (p+0) 0 ** (naive_C_Rules.store_uchar (p+1) 0 ** (naive_C_Rules.store_uchar (p+2) 0 ** (naive_C_Rules.store_uchar (p+3) 0 ** (naive_C_Rules.store_uchar (p+4) 0 ** (naive_C_Rules.store_uchar (p+5) 0 ** (naive_C_Rules.store_uchar (p+6) 0 ** (naive_C_Rules.store_uchar (p+7) 0 ** (“ ((8:Int)=8) ” && “ (([]:List Int)=[]) ” && emp))))))))) |-- _
+  change (naive_C_Rules.store_uchar (p+0) 0 ** (naive_C_Rules.store_uchar (p+1) 0 ** (naive_C_Rules.store_uchar (p+2) 0 ** (naive_C_Rules.store_uchar (p+3) 0 ** (naive_C_Rules.store_uchar (p+4) 0 ** (naive_C_Rules.store_uchar (p+5) 0 ** (naive_C_Rules.store_uchar (p+6) 0 ** (naive_C_Rules.store_uchar (p+7) 0 ** (“ ((8:Int)=8) ” && emp))))))))) |-- _
   rw[Int.add_zero]
   Exists (0:Int) (0:Int) (0:Int) (0:Int) (0:Int) (0:Int) (0:Int) (0:Int)
   have hm : DerivedPredSig.merge_int64 naive_C_Rules.Endian 0 0 0 0 0 0 0 0 0 := by rfl
@@ -110,9 +112,8 @@ private theorem zero_int_array (k : Nat) (p : Int) (ha : aligned_4 p) :
     change naive_C_Rules.Int64Array.full (p+8) ((k+1:Nat)-1) (List.replicate k 0) |-- _ at ht'
     rw[show ((k+1:Nat):Int)-1=(k:Int) by omega] at ht'
     sep_apply ht'
-    change _ ** naive_C_Rules.store_int64 p 0 |-- naive_C_Rules.store_int64 (p+0*8) 0 ** _
-    rw[Int.zero_mul,Int.add_zero]
-    entailer!
+    change _ ** (p # Int64 |-> 0) |-- (p # Int64 |-> 0) ** _
+    cancel
 
 
 private theorem zero_int_array_z (n p : Int) (hn : 0≤n) (ha : aligned_4 p) :
@@ -124,6 +125,7 @@ private theorem zero_int_array_z (n p : Int) (hn : 0≤n) (ha : aligned_4 p) :
   exact hs
 
 private noncomputable def canonical_memset_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (dst : Int) (c : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (c = (0 : Int))) (PreH3 : (aligned_4 dst)) ,
@@ -154,6 +156,7 @@ theorem proof_of_memset_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨rfl,hh.2⟩
 
 private noncomputable def canonical_memset_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (dst : Int) (c : Int) (n : Int) (i : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (c = (0 : Int))) (PreH4 : (aligned_4 dst)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) ,
@@ -189,6 +192,7 @@ theorem proof_of_memset_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨he,hh.2⟩
 
 private noncomputable def canonical_memset_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (dst : Int) (c : Int) (n : Int) (i : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((0 : Int) <= n)) (PreH3 : (c = (0 : Int))) (PreH4 : (aligned_4 dst)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) ,
@@ -217,6 +221,7 @@ theorem proof_of_memset_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact hh
 
 private noncomputable def canonical_solver_safety_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) (diff_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (m = ((@Zlength Int) (tries)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (DifferencePrefix tries n i diff_l)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_l (0 : Int))) ∧ ((Znth k diff_l (0 : Int)) <= i)))) ,
@@ -267,6 +272,7 @@ theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact hb'
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((97 <= (Znth i text (0 : Int))) ∧ ((Znth i text (0 : Int)) <= 122)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < m)) -> ((1 <= (Znth i tries (0 : Int))) ∧ ((Znth i tries (0 : Int)) < n)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : (m = ((@Zlength Int) (tries)))) ,
@@ -303,6 +309,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_1
   right
   intro text tries n m H1 H2 H3 H4 H5 H6 H7 H8 state hh
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only[Int.zero_mul,Int.add_zero]
   have ha:=int_array_align (&("diff")) (n+1) (by omega) state hh
   have hs:=undef_int_array (n+1).toNat (&("diff"))
@@ -310,6 +317,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨ha,hs state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) (retval : Int) ,
 forall (PreH1 : (retval = (( &( "diff" ) ) + ((0 : Int) * sizeof(INT64))))) (PreH2 : (aligned_4 (( &( "diff" ) ) + ((0 : Int) * sizeof(INT64))))) (PreH3 : (2 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (1 <= m)) (PreH6 : (m <= 200000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH9 : (n = ((@Zlength Int) (text)))) (PreH10 : (m = ((@Zlength Int) (tries)))) (PreH11 : (aligned_4 (( &( "diff" ) ) + ((0 : Int) * sizeof(INT64))))) ,
@@ -345,10 +353,12 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_2
   right
   intro text tries n m retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 state hh
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only[Int.zero_mul,Int.add_zero] at H2 hh
   exact zero_int_array_z (n+1) (&("diff")) (by omega) H2 state hh
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : (m = ((@Zlength Int) (tries)))) (PreH9 : (aligned_4 (( &( "diff" ) ) + ((0 : Int) * sizeof(INT64))))) ,
@@ -397,6 +407,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   omega
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) (diff_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i < m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (m = ((@Zlength Int) (tries)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (DifferencePrefix tries n i diff_l)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_l (0 : Int))) ∧ ((Znth k diff_l (0 : Int)) <= i)))) ,
@@ -444,6 +455,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨difference_bounds tries _ n (i+1) (by omega) hs,hs,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) (diff_l : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= m)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (m = ((@Zlength Int) (tries)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= m)) (PreH12 : (DifferencePrefix tries n i diff_l)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-i) <= (Znth k diff_l (0 : Int))) ∧ ((Znth k diff_l (0 : Int)) <= i)))) ,
@@ -493,6 +505,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨int_array_align cnt 26 (by omega) state hh,hb,hr,undef_int_array 26 cnt state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) (diff_l : (List Int)) ,
 forall (PreH1 : (aligned_4 cnt)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (m = ((@Zlength Int) (tries)))) (PreH10 : (DifferenceReady tries n diff_l)) (PreH11 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-m) <= (Znth k diff_l (0 : Int))) ∧ ((Znth k diff_l (0 : Int)) <= (m + 1))))) (PreH12 : (aligned_4 cnt)) ,
@@ -534,6 +547,7 @@ theorem proof_of_solver_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact zero_int_array_z 26 cnt (by omega) H2 state hh
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) (diff_l : (List Int)) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : (m = ((@Zlength Int) (tries)))) (PreH9 : (DifferenceReady tries n diff_l)) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-m) <= (Znth k diff_l (0 : Int))) ∧ ((Znth k diff_l (0 : Int)) <= (m + 1))))) (PreH11 : (aligned_4 cnt)) ,
@@ -590,6 +604,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   omega
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) (diff_l : (List Int)) (out : (List Int)) (j : Int) (cover : Int) ,
 forall (PreH1 : (j < n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (m = ((@Zlength Int) (tries)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= n)) (PreH12 : (DifferenceReady tries n diff_l)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-m) <= (Znth k diff_l (0 : Int))) ∧ ((Znth k diff_l (0 : Int)) <= (m + 1))))) (PreH14 : (cover = (sum (((@sublist Int) ((0 : Int)) (j) (diff_l)))))) (PreH15 : ((0 : Int) <= cover)) (PreH16 : (cover <= (m + 1))) (PreH17 : (PartialSpec text tries j out)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < 26)) -> (((0 : Int) <= (Znth k out (0 : Int))) ∧ ((Znth k out (0 : Int)) <= (j * (m + 1)))))) ,
@@ -644,6 +659,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hs.2.2,hs.2.1,hs.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) (diff_l : (List Int)) (out : (List Int)) (j : Int) (cover : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 200000)) (PreH3 : (1 <= m)) (PreH4 : (m <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH7 : (n = ((@Zlength Int) (text)))) (PreH8 : (m = ((@Zlength Int) (tries)))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j < n)) (PreH11 : (DifferenceReady tries n diff_l)) (PreH12 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-m) <= (Znth k diff_l (0 : Int))) ∧ ((Znth k diff_l (0 : Int)) <= (m + 1))))) (PreH13 : (cover = (sum (((@sublist Int) ((0 : Int)) ((j + 1)) (diff_l)))))) (PreH14 : ((0 : Int) <= cover)) (PreH15 : (cover <= (m + 1))) (PreH16 : (PartialSpec text tries j out)) (PreH17 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < 26)) -> (((0 : Int) <= (Znth k out (0 : Int))) ∧ ((Znth k out (0 : Int)) <= (j * (m + 1)))))) ,
@@ -698,6 +714,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hb,hs,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (text : (List Int)) (tries : (List Int)) (s : Int) (n : Int) (p : Int) (m : Int) (cnt : Int) (diff_l : (List Int)) (out : (List Int)) (j : Int) (cover : Int) ,
 forall (PreH1 : (j >= n)) (PreH2 : (2 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (1 <= m)) (PreH5 : (m <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((97 <= (Znth k text (0 : Int))) ∧ ((Znth k text (0 : Int)) <= 122)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < m)) -> ((1 <= (Znth k tries (0 : Int))) ∧ ((Znth k tries (0 : Int)) < n)))) (PreH8 : (n = ((@Zlength Int) (text)))) (PreH9 : (m = ((@Zlength Int) (tries)))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= n)) (PreH12 : (DifferenceReady tries n diff_l)) (PreH13 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < (n + 1))) -> (((-m) <= (Znth k diff_l (0 : Int))) ∧ ((Znth k diff_l (0 : Int)) <= (m + 1))))) (PreH14 : (cover = (sum (((@sublist Int) ((0 : Int)) (j) (diff_l)))))) (PreH15 : ((0 : Int) <= cover)) (PreH16 : (cover <= (m + 1))) (PreH17 : (PartialSpec text tries j out)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < 26)) -> (((0 : Int) <= (Znth k out (0 : Int))) ∧ ((Znth k out (0 : Int)) <= (j * (m + 1)))))) ,

@@ -11,7 +11,7 @@
 
 // #include <stdio.h>
 
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Z -> Prop)
       (Z::min : Z -> Z -> Z)
       (Z::mul : Z -> Z -> Z)

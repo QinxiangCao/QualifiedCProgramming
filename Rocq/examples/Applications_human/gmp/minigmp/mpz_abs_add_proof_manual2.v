@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_abs_add_proof_
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_abs_add_c_program.
 
 Lemma proof_of_mpz_abs_add_return_wit_5_non_alias_split_goal_spatial : mpz_abs_add_return_wit_5_non_alias_split_goal_spatial.
 
@@ -19,7 +20,7 @@ Proof.
 
   Intros.
 
-  prop_apply (store_int_range (&( r # "__mpz_struct" ->ₛ "_mp_alloc"))).
+  prop_apply (store_int_range (&( r # struct "__mpz_struct" ->ₛ "_mp_alloc"))).
 
   Intros.
 

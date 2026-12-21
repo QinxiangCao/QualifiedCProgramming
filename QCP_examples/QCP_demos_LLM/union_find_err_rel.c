@@ -8,8 +8,8 @@
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.union_find_err_rel_lib */
 /*@ Import Lean open SimpleC.EE.QCP_demos_LLM.union_find_err_rel_lib */
 /*@ Printing Lean Name equiv := Eq */
-/*@ Extern Coq (uf_state :: *) */
-/*@ Extern Coq
+/*@ Extern (uf_state :: *) */
+/*@ Extern
       (uf_state_of: Z -> list Z -> list Z -> uf_state)
       (uf_find: Z -> program uf_state Z)
       (uf_union: Z -> Z -> program uf_state unit)

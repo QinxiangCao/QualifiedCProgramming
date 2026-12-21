@@ -14,16 +14,16 @@
 
 /* QCP_INSERT_BEGIN:shard09-P064-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P064_223C_partial_sums_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> list Z -> list Z -> Prop)
 */
 /* QCP_INSERT_END:shard09-P064-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (ModPower : Z -> Z -> Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (PowerLoopState : Z -> Z -> Z -> Z -> Z -> Prop)
       (IdentityPrefix : list Z -> list Z -> Prop)
       (CoefficientPrefix : Z -> list Z -> Prop)

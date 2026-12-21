@@ -9,23 +9,12 @@ local instance : SacContext := ⟨naive_C_Rules⟩
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
 noncomputable section
-theorem shape_values_rec (storeA : Int  →  Int  →  Int  →  naive_C_Rules.expr)
-    (count : Nat) (x lo hi : Int) :
-    naive_C_Rules.store_undef_array_rec (fun p i=>naive_C_Rules.exp Int (fun a=>storeA p i a)) x lo hi count
-      |-- EX L : List Int, naive_C_Rules.store_array_rec storeA x lo hi L := by
-  induction count generalizing lo with
-  | zero =>
-    intro heap hh
-    exact ⟨[],hh.1,rfl,hh.2⟩
-  | succ count ih =>
-    intro heap hh
-    obtain ⟨h1,h2,hj,⟨a,ha⟩,ht⟩:=hh
-    obtain ⟨L,hL⟩:=ih (lo+1) h2 ht
-    exact ⟨a::L,h1,h2,hj,ha,hL⟩
-
 theorem shape_values_raw (x n : Int) :
-    naive_C_Rules.Int64Array.full_shape x n |-- EX L : List Int,naive_C_Rules.Int64Array.full x n L :=
-  shape_values_rec naive_C_Rules.Int64Array.elementStore.storeA n.toNat x 0 n
+    naive_C_Rules.Int64Array.full_shape x n |-- EX L : List Int,naive_C_Rules.Int64Array.full x n L := by
+  sep_apply (naive_C_Rules.Int64Array.full_shape_to_full x n)
+  Intros values
+  Exists values
+  cancel
 
 theorem shape_values (x n:Int) : naive_C_Rules.Int64Array.full_shape x n |--
     EX L : List Int, “ (Zlength L=n) ” && naive_C_Rules.Int64Array.full x n L := by

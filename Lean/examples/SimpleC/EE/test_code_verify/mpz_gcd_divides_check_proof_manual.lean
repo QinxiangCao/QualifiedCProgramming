@@ -5,6 +5,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.test_code_verify.mpz_gcd_divides_check_proof_manual
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 example : SimpleC.EE.test_code_verify.mpz_gcd_divides_check_goal.mpz_gcd_divides_check_entail_wit_1_split_goal_1 := by
   sorry
 

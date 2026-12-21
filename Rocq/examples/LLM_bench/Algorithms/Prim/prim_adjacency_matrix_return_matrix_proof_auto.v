@@ -1,11 +1,19 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_return_matrix_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_return_matrix_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_return_matrix_c_program_spec.
+Import prim_adjacency_matrix_return_matrix_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.graph_matrix_lib.
 From SimpleC.Verification Require Import SafeExecPrelude.
 Require Import SimpleC.EE.LLM_bench.Algorithms.Prim.prim_adjacency_matrix_lib.
 Require Import ListLib.Base.Positional.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_prim_adjacency_matrix_return_matrix_safety_wit_1 : prim_adjacency_matrix_return_matrix_safety_wit_1.
 Proof. Admitted.

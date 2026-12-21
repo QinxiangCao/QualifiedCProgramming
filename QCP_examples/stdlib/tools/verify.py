@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate libc VCs in .tmp, compare goals, and build their Rocq interfaces."""
+"""Regenerate libc VCs in .tmp, compare generated modules, and build their Rocq interfaces."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -8,23 +8,11 @@ import platform
 import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
-# family, C source, formal stem, pointer width, generator byte-order option
-CASES = [
-    ('musl', 'strstr_RL.c', 'strstr_rel', 64, 'big'),
-    ('glibc', 'two-way_RL.c', 'two_way_rel', 32, 'big'),
-    ('glibc', 'horspool_memmem_RL.c', 'horspool_memmem_rel', 32, 'big'),
-    ('glibc', 'available.c', 'available', 32, 'big'),
-    ('glibc', 'two-way_dynamic_RL.c', 'two_way_dynamic', 32, 'big'),
-    ('glibc', 'horspool_dynamic_RL.c', 'horspool_dynamic', 32, 'big'),
-    ('glibc', 'strstr_tw_bridge.c', 'strstr_tw_bridge', 32, 'big'),
-    ('glibc', 'strstr_RL.c', 'strstr', 32, 'big'),
-    ('glibc', 'strlen_word.c', 'strlen_word', 64, 'little'),
-    ('glibc', 'memmove_bytes.c', 'memmove_bytes', 64, 'little'),
-    ('glibc', 'memmove_loops.c', 'memmove_loops', 64, 'little'),
-    ('glibc', 'memmove.c', 'memmove', 64, 'little'),
-]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from generation_tasks import STDLIB_CASES as CASES, configured_args, logic_path, output_directory
 
 def default_symexec():
     if sys.platform == 'darwin':
@@ -38,7 +26,8 @@ def default_symexec():
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--symexec', type=Path, default=default_symexec())
-    ap.add_argument('--dune', default='dune')
+    ap.add_argument('--make', default=shutil.which('mingw32-make') or 'make')
+    ap.add_argument('--dune', help='explicitly use the legacy dune build instead of Make')
     ap.add_argument('--glibc-source', type=Path, help='glibc 2.40 source tree for optional source correspondence checks')
     ap.add_argument('--case', action='append', choices=[f'{c[0]}/{c[2]}' for c in CASES],
                     help='select a translation unit; repeat to select several')
@@ -58,11 +47,14 @@ def main():
                     '--glibc-source', str(args.glibc_source.resolve())], cwd=ROOT, check=True)
         else:
             print('Source correspondence checks skipped: supply --glibc-source for glibc 2.40.', flush=True)
-        for family, source, stem, arch, endian in selected:
-            dest = out / family / stem
-            dest.mkdir(parents=True, exist_ok=True)
-            srcdir = ROOT / 'QCP_examples/stdlib' / family
-            formal = ROOT / 'Rocq/examples/stdlib' / family
+        for family, source, stem, _, _ in selected:
+            parent = out / family
+            parent.mkdir(parents=True, exist_ok=True)
+            dest = Path(tempfile.mkdtemp(prefix=stem + '-', dir=parent))
+            directory = Path('QCP_examples/stdlib') / family
+            srcdir = ROOT / directory
+            formal = ROOT / output_directory(directory)
+            namespace = logic_path(directory)
             # Strategy outputs are isolated too: a copied input prevents any generator
             # path derived from the source filename from touching checked-in files.
             inputs = dest / 'inputs'
@@ -72,28 +64,30 @@ def main():
                     shutil.copy2(p, inputs / p.name)
             command = [str(args.symexec.resolve()), '--input-file', str(inputs / source),
                 '-I' + str(ROOT / 'QCP_examples/verification') + '/', '-I' + str(inputs) + '/',
-                '--goal-file', str(dest / (stem + '_goal.v')),
-                '--proof-auto-file', str(dest / (stem + '_proof_auto.v')),
-                '--proof-manual-file', str(dest / (stem + '_proof_manual.v')),
-                '--proof-manual-as-template', '--coq-logic-path', 'SimpleC.EE.stdlib.' + family,
-                '-slp', str(inputs), 'SimpleC.EE.stdlib.' + family,
-                '--no-exec-info', '--arch', str(arch), '--endian', endian]
-            # Match the original checked prelude; the explicitly imported
-            # StrlenLittleEndian module supplies the case's actual memory model.
-            if stem == 'strlen_word':
-                command += ['--CRules', 'naive_C_Rules']
+                '--coq-output-dir', dest.as_posix() + '/',
+                '--proof-manual-as-template', '--coq-logic-path', namespace,
+                '-slp', str(inputs), namespace, '--no-exec-info',
+                *configured_args(directory / source)]
             with (dest / 'symexec.log').open('w') as log:
                 result = subprocess.run(command, cwd=dest, stdout=log, stderr=subprocess.STDOUT)
-            fresh = dest / (stem + '_goal.v')
-            expected = formal / fresh.name
-            matches = fresh.exists() and fresh.read_bytes() == expected.read_bytes()
+            # A renamed or missing Program must not pass merely because the goal
+            # text happens to match. Manual templates (.v.in) are never compared.
+            required = {stem + suffix for suffix in (
+                '_goal.v', '_goal_check.v', '_proof_auto.v',
+                '_c_program.v', '_c_program_spec.v')}
+            actual = {p.name for p in dest.glob('*.v')}
+            mismatches = sorted((required - actual) | {
+                name for name in actual if not (formal / name).is_file()
+                or (dest / name).read_bytes() != (formal / name).read_bytes()})
+            matches = stem + '_goal.v' not in mismatches
             records.append({'case': family + '/' + stem, 'returncode': result.returncode,
-                'goal_matches_formal': matches,
+                'goal_matches_formal': matches, 'mismatches': mismatches,
+                'directory': str(dest),
                 'source_sha256': hashlib.sha256((srcdir / source).read_bytes()).hexdigest()})
             (dest / 'result.json').write_text(json.dumps(records[-1], indent=2) + '\n')
             (out / 'generation.json').write_text(json.dumps(records, indent=2) + '\n')
-            print(f'{family}/{stem}: exit={result.returncode}, goal_matches={matches}', flush=True)
-            if result.returncode or not matches:
+            print(f'{family}/{stem}: exit={result.returncode}, mismatches={mismatches}', flush=True)
+            if result.returncode or mismatches:
                 print(f'Inspect {dest}', file=sys.stderr)
                 return 1
     if not args.generate_only:
@@ -101,13 +95,18 @@ def main():
                    for family, _, stem, _, _ in selected]
         targets += ['Rocq/examples/stdlib/glibc/' + name + '.vo' for name in
                     ('check_memmove_core', 'check_strstr_composed', 'check_strlen_word')]
-        with (out / 'dune.log').open('w') as log:
-            result = subprocess.run([args.dune, 'build', '--root', str(ROOT),
-                '--cache=disabled', '--display=short', *targets], cwd=ROOT,
-                stdout=log, stderr=subprocess.STDOUT)
+        if args.dune:
+            command = [args.dune, 'build', '--root', str(ROOT), '--cache=disabled',
+                       '--display=short', *targets]
+        else:
+            command = [args.make, '-C', 'Rocq', '-k', '-j4',
+                       *(target.removeprefix('Rocq/') for target in targets)]
+        log_path = out / ('dune.log' if args.dune else 'make.log')
+        with log_path.open('w') as log:
+            result = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
         (out / 'build.json').write_text(json.dumps({'returncode': result.returncode,
             'targets': targets}, indent=2) + '\n')
-        print(f'Rocq build: exit={result.returncode}; log: {out / "dune.log"}', flush=True)
+        print(f'Rocq build: exit={result.returncode}; log: {log_path}', flush=True)
         if result.returncode:
             return result.returncode
     return 0

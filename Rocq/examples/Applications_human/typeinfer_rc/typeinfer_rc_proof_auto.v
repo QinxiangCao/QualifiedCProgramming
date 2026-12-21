@@ -1,9 +1,17 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_c_program.
 From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_c_program_spec.
+Import typeinfer_rc_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_copy_atype_safety_wit_1_nonnull : copy_atype_safety_wit_1_nonnull.
 Proof. Admitted.

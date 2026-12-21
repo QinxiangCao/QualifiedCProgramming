@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -42,15 +44,16 @@ private theorem restore_cell (grid r width i j cell : Int) (rows : List (List (O
   have houter := naive_C_Rules.CharArray2.mixed_missing_i_merge_to_mixed_full
     grid i r width rows (Znth i rows []) hi
   rw [replace_Znth_Znth] at houter
-  have ha : SimpleC.SL.Array2LibCore.Array2LibCoreSig.Array2Lib.row_addr naive_C_Rules.CharArray2.elementStore grid width i=grid+i*(sizeof(CHAR)*width) := by
+  have ha : naive_C_Rules.CharArray2.row_addr grid width i=grid+i*(sizeof(CHAR)*width) := by
     change grid+i*width*sizeof(CHAR)=grid+i*(sizeof(CHAR)*width)
     ring
-  rw [ha] at houter
+  rw [← ha] at hinner ⊢
   exact naive_C_Rules.toContext.derivable1_trans _ _ _
     (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ hinner
       (naive_C_Rules.toContext.derivable1_refl _)) houter
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) ,
 forall (__default : (List Int)),
@@ -97,6 +100,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hz,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i < r)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= r)) (PreH11 : (WallColumnsAfterRows grid_data i occupied_data)) ,
@@ -136,6 +140,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨row_start grid_data i occupied_data H11,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < c)) (PreH5 : (((@Znth (Option Int)) (j) (((@Znth (List (Option Int))) (i) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (j) (((@Znth (List Int)) (i) (grid_data) ((@List.nil Int)))) ((0 : Int))))))) (PreH6 : (j < c)) (PreH7 : (1 <= r)) (PreH8 : (r <= 100)) (PreH9 : (1 <= c)) (PreH10 : (c <= 100)) (PreH11 : (Pre r c grid_data)) (PreH12 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH13 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH14 : ((0 : Int) <= i)) (PreH15 : (i < r)) (PreH16 : ((0 : Int) <= j)) (PreH17 : (j <= c)) (PreH18 : (WallColumnsDuringRow grid_data i j occupied_data)) ,
@@ -190,6 +195,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨by rw [hv];exact H5,hv,⟨_,H5⟩,hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (cell : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (cell = 66)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < r)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < c)) (PreH13 : (WallColumnsDuringRow grid_data i j occupied_data)) (PreH14 : (cell = ((@Znth Int) (j) (((@Znth (List Int)) (i) (grid_data) ((@List.nil Int)))) ((0 : Int))))) (PreH15 : (((@Znth (Option Int)) (j) (((@Znth (List (Option Int))) (i) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (cell)))) ,
@@ -230,6 +236,7 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨mark_current grid_data i j occupied_data H9 (by omega) (by omega) H13,hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (cell : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (cell ≠ 66)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < r)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j < c)) (PreH13 : (WallColumnsDuringRow grid_data i j occupied_data)) (PreH14 : (cell = ((@Znth Int) (j) (((@Znth (List Int)) (i) (grid_data) ((@List.nil Int)))) ((0 : Int))))) (PreH15 : (((@Znth (Option Int)) (j) (((@Znth (List (Option Int))) (i) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (cell)))) ,
@@ -274,6 +281,7 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp,restore_cell grid r 105 i j cell grid_mem ⟨H9,H10⟩ (by omega) H15 state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j >= c)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < r)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : (WallColumnsDuringRow grid_data i j occupied_data)) ,
@@ -313,6 +321,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨row_complete r c grid_data i occupied_data H6 ⟨H9,H10⟩ H13,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) ,
 forall (PreH1 : (i >= r)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= r)) (PreH11 : (WallColumnsAfterRows grid_data i occupied_data)) ,
@@ -356,6 +365,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨segment_count_zero grid_data,H11,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j ≠ (0 : Int))) (PreH3 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (j < c)) (PreH5 : (1 <= r)) (PreH6 : (r <= 100)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (Pre r c grid_data)) (PreH10 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= c)) (PreH14 : ((0 : Int) <= segments)) (PreH15 : (segments <= j)) (PreH16 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH17 : (SegmentCountPrefix grid_data j segments)) ,
@@ -399,6 +409,7 @@ theorem proof_of_solver_entail_wit_8_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨segment_count_add grid_data j segments H12 hs H17,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : (j = (0 : Int))) (PreH2 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH3 : (j < c)) (PreH4 : (1 <= r)) (PreH5 : (r <= 100)) (PreH6 : (1 <= c)) (PreH7 : (c <= 100)) (PreH8 : (Pre r c grid_data)) (PreH9 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH10 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : ((0 : Int) <= segments)) (PreH14 : (segments <= j)) (PreH15 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH16 : (SegmentCountPrefix grid_data j segments)) ,
@@ -443,6 +454,7 @@ theorem proof_of_solver_entail_wit_8_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : ((Znth j occupied_data (0 : Int)) = (0 : Int))) (PreH2 : (j < c)) (PreH3 : (1 <= r)) (PreH4 : (r <= 100)) (PreH5 : (1 <= c)) (PreH6 : (c <= 100)) (PreH7 : (Pre r c grid_data)) (PreH8 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH9 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH10 : ((0 : Int) <= j)) (PreH11 : (j <= c)) (PreH12 : ((0 : Int) <= segments)) (PreH13 : (segments <= j)) (PreH14 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH15 : (SegmentCountPrefix grid_data j segments)) ,
@@ -485,6 +497,7 @@ theorem proof_of_solver_entail_wit_8_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨segment_count_skip grid_data j segments H10 hs H15,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : ((Znth (j - 1) occupied_data (0 : Int)) ≠ (0 : Int))) (PreH2 : (j ≠ (0 : Int))) (PreH3 : ((Znth j occupied_data (0 : Int)) ≠ (0 : Int))) (PreH4 : (j < c)) (PreH5 : (1 <= r)) (PreH6 : (r <= 100)) (PreH7 : (1 <= c)) (PreH8 : (c <= 100)) (PreH9 : (Pre r c grid_data)) (PreH10 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH11 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= c)) (PreH14 : ((0 : Int) <= segments)) (PreH15 : (segments <= j)) (PreH16 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH17 : (SegmentCountPrefix grid_data j segments)) ,
@@ -531,6 +544,7 @@ theorem proof_of_solver_entail_wit_8_4 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨segment_count_skip grid_data j segments H12 hs H17,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (j : Int) (segments : Int) ,
 forall (PreH1 : (j >= c)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= j)) (PreH10 : (j <= c)) (PreH11 : ((0 : Int) <= segments)) (PreH12 : (segments <= j)) (PreH13 : (WallColumnsAfterRows grid_data r occupied_data)) (PreH14 : (SegmentCountPrefix grid_data j segments)) ,
@@ -558,6 +572,7 @@ theorem proof_of_solver_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨segment_count_spec r c grid_data segments H6 H14,hh.2⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_1_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (occupied_data : (List Int)) (i : Int) (j : Int) ,
 forall (PreH1 : (j < c)) (PreH2 : (1 <= r)) (PreH3 : (r <= 100)) (PreH4 : (1 <= c)) (PreH5 : (c <= 100)) (PreH6 : (Pre r c grid_data)) (PreH7 : (((@Zlength (List (Option Int))) (grid_mem)) = r)) (PreH8 : forall (row : Int), ((((0 : Int) <= row) ∧ (row < r)) -> (((((@Zlength (Option Int)) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int)))))) = 105) ∧ forall (col : Int), ((((0 : Int) <= col) ∧ (col < c)) -> (((@Znth (Option Int)) (col) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (col) (((@Znth (List Int)) (row) (grid_data) ((@List.nil Int)))) ((0 : Int)))))))) ∧ (((@Znth (Option Int)) (c) (((@Znth (List (Option Int))) (row) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) ((0 : Int))))))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < r)) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= c)) (PreH13 : (WallColumnsDuringRow grid_data i j occupied_data)) ,
@@ -593,6 +608,7 @@ theorem proof_of_solver_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforc
   exact (H16 i ⟨H17,H18⟩).1.2 j ⟨H19,H9⟩
 
 private noncomputable def canonical_solver_which_implies_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (grid_data : (List (List Int))) (grid_mem : (List (List (Option Int)))) (grid : Int) (r : Int) (c : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < r)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < c)) (PreH5 : (((@Znth (Option Int)) (j) (((@Znth (List (Option Int))) (i) (grid_mem) ((@List.nil (Option Int))))) ((@Option.none Int))) = ((@Option.some Int) (((@Znth Int) (j) (((@Znth (List Int)) (i) (grid_data) ((@List.nil Int)))) ((0 : Int))))))) ,
@@ -621,10 +637,10 @@ theorem proof_of_solver_which_implies_wit_1 : SimpleC.EE.LLM_bench.Codeforces.ex
   right
   intro grid_data grid_mem grid r c i j H1 H2 H3 H4 H5 state hh
   have hs := naive_C_Rules.CharArray2.mixed_full_split_to_mixed_missing_i grid i r 105 grid_mem ⟨H1,H2⟩
-  have ha : SimpleC.SL.Array2LibCore.Array2LibCoreSig.Array2Lib.row_addr naive_C_Rules.CharArray2.elementStore grid 105 i=grid+i*(sizeof(CHAR)*105) := by
+  have ha : naive_C_Rules.CharArray2.row_addr grid 105 i=grid+i*(sizeof(CHAR)*105) := by
     change grid+i*105*sizeof(CHAR)=grid+i*(sizeof(CHAR)*105)
     ring
-  rw [ha] at hs
+  rw [← ha]
   exact hs state hh
 
 end SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_proof_manual

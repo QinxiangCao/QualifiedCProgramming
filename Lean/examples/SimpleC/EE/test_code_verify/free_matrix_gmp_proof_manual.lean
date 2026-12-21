@@ -1,6 +1,8 @@
 import SimpleC.EE.test_code_verify.free_matrix_gmp_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.test_code_verify.free_matrix_gmp_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -61,48 +63,11 @@ theorem proof_of_free_matrix_gmp_entail_wit_1 : SimpleC.EE.test_code_verify.free
   intro st hh
   exact ⟨l,hn,H6,H8 hn,(by change (0:Int)≤0;omega),(by change 0≤rows*cols;omega),hsp st hh⟩
 
-private noncomputable def canonical_free_matrix_gmp_entail_wit_2 : Prop :=  (
-forall (matrix : Int) (w : (List Int)) (count : Int) (i : Int) (size : Int) (cap : Int) (ptr : Int) ,
-forall (PreH1 : (i < count)) (PreH2 : ((0 : Int) < count)) (PreH3 : (count <= INT_MAX)) (PreH4 : (matrix ≠ (0 : Int))) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= count)) ,
-  ((&(((matrix + (i * sizeof(struct "__mpz_struct"))) # "__mpz_struct")  ->ₛ "_mp_size")) # Int |-> (size))
-  ** ((&(((matrix + (i * sizeof(struct "__mpz_struct"))) # "__mpz_struct")  ->ₛ "_mp_alloc")) # Int |-> (cap))
-  ** ((&(((matrix + (i * sizeof(struct "__mpz_struct"))) # "__mpz_struct")  ->ₛ "_mp_d")) # Ptr |-> (ptr))
-  ** (store_array_rec mpz_store matrix (i + 1) count ((@sublist Int) (1) ((count - i)) (w)))
-  ** (mpz_raw_range matrix (0 : Int) i)
-|--
-  EX w_2 : (List Int),
-  “ ((0 : Int) < count) ” &&
-  “ (count <= INT_MAX) ” &&
-  “ (matrix ≠ (0 : Int)) ” &&
-  “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) <= count) ”
-  &&  (mpz_raw_range matrix (0 : Int) (i + 1))
-  ** (store_array_rec mpz_store matrix (i + 1) count w_2)
-) ∨
-(
-forall (matrix : Int) (w : (List Int)) (count : Int) (i : Int) (size : Int) (cap : Int) (ptr : Int) ,
-forall (PreH1 : (cap <= INT_MAX)) (PreH2 : (size <= INT_MAX)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (size >= INT_MIN)) (PreH5 : (i < count)) (PreH6 : ((0 : Int) < count)) (PreH7 : (count <= INT_MAX)) (PreH8 : (matrix ≠ (0 : Int))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= count)) ,
-  ((&(((matrix + (i * sizeof(struct "__mpz_struct"))) # "__mpz_struct")  ->ₛ "_mp_size")) # Int |-> (size))
-  ** ((&(((matrix + (i * sizeof(struct "__mpz_struct"))) # "__mpz_struct")  ->ₛ "_mp_alloc")) # Int |-> (cap))
-  ** ((&(((matrix + (i * sizeof(struct "__mpz_struct"))) # "__mpz_struct")  ->ₛ "_mp_d")) # Ptr |-> (ptr))
-  ** (store_array_rec mpz_store matrix (i + 1) count ((@sublist Int) (1) ((count - i)) (w)))
-  ** (mpz_raw_range matrix (0 : Int) i)
-|--
-  EX w_2 : (List Int),
-  “ ((0 : Int) < count) ” &&
-  “ (count <= INT_MAX) ” &&
-  “ (matrix ≠ (0 : Int)) ” &&
-  “ ((0 : Int) <= (i + 1)) ” &&
-  “ ((i + 1) <= count) ”
-  &&  (mpz_raw_range matrix (0 : Int) (i + 1))
-  ** (store_array_rec mpz_store matrix (i + 1) count w_2)
-)
-
 theorem proof_of_free_matrix_gmp_entail_wit_2 : SimpleC.EE.test_code_verify.free_matrix_gmp_goal.free_matrix_gmp_entail_wit_2 := by
-  change canonical_free_matrix_gmp_entail_wit_2
-  unfold canonical_free_matrix_gmp_entail_wit_2
+  unfold SimpleC.EE.test_code_verify.free_matrix_gmp_goal.free_matrix_gmp_entail_wit_2
   left
   intro matrix w count i size cap ptr H1 H2 H3 H4 H5 H6
+  letI : CEnv := SimpleC.EE.test_code_verify.free_matrix_gmp_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hsp:
     ((&(((matrix + (i * sizeof(struct "__mpz_struct"))) # "__mpz_struct")  ->ₛ "_mp_size")) # Int |-> (size))
   ** ((&(((matrix + (i * sizeof(struct "__mpz_struct"))) # "__mpz_struct")  ->ₛ "_mp_alloc")) # Int |-> (cap))
@@ -169,26 +134,8 @@ theorem proof_of_free_matrix_gmp_return_wit_2 : SimpleC.EE.test_code_verify.free
   intro st hh
   exact ⟨trivial,rec_empty matrix count w st hh⟩
 
-private noncomputable def canonical_free_matrix_gmp_which_implies_wit_1 : Prop :=  (
-forall (w : (List Int)) (i : Int) (count : Int) (matrix : Int) ,
-forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < count)) ,
-  (store_array_rec mpz_store matrix i count w)
-|--
-  (store_Z (matrix + (i * sizeof(struct "__mpz_struct"))) ((@Znth Int) ((0 : Int)) (w) ((0 : Int))))
-  ** (store_array_rec mpz_store matrix (i + 1) count ((@sublist Int) (1) ((count - i)) (w)))
-) ∨
-(
-forall (w : (List Int)) (i : Int) (count : Int) (matrix : Int) ,
-forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < count)) ,
-  (store_array_rec mpz_store matrix i count w)
-|--
-  (store_Z (matrix + (i * sizeof(struct "__mpz_struct"))) ((@Znth Int) ((0 : Int)) (w) ((0 : Int))))
-  ** (store_array_rec mpz_store matrix (i + 1) count ((@sublist Int) (1) ((count - i)) (w)))
-)
-
 theorem proof_of_free_matrix_gmp_which_implies_wit_1 : SimpleC.EE.test_code_verify.free_matrix_gmp_goal.free_matrix_gmp_which_implies_wit_1 := by
-  change canonical_free_matrix_gmp_which_implies_wit_1
-  unfold canonical_free_matrix_gmp_which_implies_wit_1
+  unfold SimpleC.EE.test_code_verify.free_matrix_gmp_goal.free_matrix_gmp_which_implies_wit_1
   left
   intro w i count matrix H1 H2
   exact rec_head matrix i count w H2

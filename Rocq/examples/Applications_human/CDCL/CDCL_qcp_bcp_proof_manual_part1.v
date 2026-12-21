@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_proof_auto.
@@ -491,7 +492,7 @@ Proof.
   rewrite Hupdated.
   pose proof (installed_row_focus_merge row_table live unitcl unit_row_ptr
     (snap_rows snap) ltac:(lia)) as Hm.
-  unfold installed_row_focus_rep, StorePtrAsElement.storeA in Hm.
+  unfold installed_row_focus_rep in Hm.
   simpl.
   split_pure_spatial.
   - cancel (&("i") # Int |-> 0).
@@ -654,8 +655,8 @@ Proof.
   rewrite Hupdated.
   pose proof (installed_row_focus_merge row_table live unitcl unit_row_ptr
     (snap_rows snap) ltac:(lia)) as Hm.
-  unfold installed_row_focus_rep, StorePtrAsElement.storeA in Hm.
-  sep_apply Hm. clear Hm.
+  unfold installed_row_focus_rep in Hm.
+  sep_apply_l_atomic Hm. clear Hm.
   split_pure_spatial.
   - cbn [snap_values snap_reasons snap_levels].
     cancel.

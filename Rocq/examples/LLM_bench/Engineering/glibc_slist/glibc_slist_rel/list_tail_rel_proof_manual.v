@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import list_tail_rel_c_program.
+#[local] Existing Instance list_tail_rel_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import list_tail_rel_goal.
 From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import list_tail_rel_proof_auto.
 Import naive_C_Rules.

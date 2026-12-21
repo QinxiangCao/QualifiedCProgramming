@@ -2,7 +2,7 @@
 
 #include "sll_def.h"
 
-/*@ Extern Coq (count: list Z -> Z -> Z)
+/*@ Extern (count: list Z -> Z -> Z)
  */
 
 int length(struct list *p)

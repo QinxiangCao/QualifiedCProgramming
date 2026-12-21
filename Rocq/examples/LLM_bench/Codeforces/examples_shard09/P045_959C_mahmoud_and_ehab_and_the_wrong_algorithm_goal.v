@@ -1,47 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_c_program_spec.
+Import P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P045_959C_mahmoud_and_ehab_and_the_wrong_algorithm_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i32;  * i32;  * i32], i32)%ctype :=
-  fun F =>
-ALL (_ : Inhabited (Z * Z)),
-HoareFun ([i32;  * i32;  * i32], i32)%ctype
-  (fun '((_ as n), ((_ as eu), (_ as ev))) =>
-  (“ (2 <= n) ”
-  &&  “ (n <= 100000) ”
-  &&  (IntArray.undef_full eu (n - 1 ) )
-  **  (IntArray.undef_full ev (n - 1 ) )))
-  (fun '((_ as n), ((_ as eu), (_ as ev))) retval =>
-(orp
-  (EX (out: ((@option (@list (Z * Z))) * (@option (@list (Z * Z)))))  (edges: (@list (Z * Z)))  (us: (@list Z))  (vs: (@list Z)) ,
-  “ (Spec n out ) ”
-  &&  “ (((@fst (@option (@list (Z * Z))) (@option (@list (Z * Z)))) (out)) = ((@Some (@list (Z * Z))) (edges))) ”
-  &&  “ (retval = 1) ”
-  &&  “ (((@Zlength (Z * Z)) (edges)) = (n - 1 )) ”
-  &&  “ (((@Zlength Z) (us)) = (n - 1 )) ”
-  &&  “ (((@Zlength Z) (vs)) = (n - 1 )) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < (n - 1 ))) -> (((Znth i us 0) = ((@fst Z Z) ((Znth i edges inhabitant)))) /\ ((Znth i vs 0) = ((@snd Z Z) ((Znth i edges inhabitant)))))) ”
-  &&  (IntArray.full eu (n - 1 ) us )
-  **  (IntArray.full ev (n - 1 ) vs ))
-  (EX (out_2: ((@option (@list (Z * Z))) * (@option (@list (Z * Z))))) ,
-  “ (Spec n out_2 ) ”
-  &&  “ (((@fst (@option (@list (Z * Z))) (@option (@list (Z * Z)))) (out_2)) = (@None (@list (Z * Z)))) ”
-  &&  “ (retval = 0) ”
-  &&  (IntArray.undef_full eu (n - 1 ) )
-  **  (IntArray.undef_full ev (n - 1 ) ))))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

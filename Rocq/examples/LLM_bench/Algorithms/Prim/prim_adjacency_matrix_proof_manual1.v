@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_c_program.
+#[local] Existing Instance prim_adjacency_matrix_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_goal.
 From SimpleC.EE.LLM_bench.Algorithms.Prim Require Import prim_adjacency_matrix_proof_auto.
 Import naive_C_Rules.
@@ -288,7 +290,10 @@ Proof.
   Intros_p Hmodel.
   Exists l_visited l_lowcost l_edge_parent s (initSt g src) rp.
   split_pure_spatial.
-  - sepcon_assoc_change; repeat progress cancel.
+  - cancel (IntPtrArray2.missing_i graph n minIndex rp matrix).
+    cancel (IntArray.full rp (Zlength (Znth minIndex matrix nil))
+      (Znth minIndex matrix nil)).
+    cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia; try reflexivity.
     all: try solve [apply initSt_growing_subgraph_state; auto].
     all: try solve [subst minIndex src l_visited;
@@ -357,7 +362,6 @@ Proof.
   - dump_pre_spatial. lia.
     - Intros row_ptr.
       Exists l_visited l_lowcost l_edge_parent s s_after u v row_ptr.
-      unfold StorePtrAsElement.storeA.
       change (IntPtrArray2.ElemArray.full row_ptr
         (Zlength (Znth minIndex matrix nil))
         (Znth minIndex matrix nil))
@@ -365,7 +369,10 @@ Proof.
           (Zlength (Znth minIndex matrix nil))
           (Znth minIndex matrix nil)).
     split_pure_spatial.
-    + normalize_ptr_size; sepcon_assoc_change; cancel.
+    + cancel (IntPtrArray2.missing_i graph n minIndex row_ptr matrix).
+      cancel (IntArray.full row_ptr (Zlength (Znth minIndex matrix nil))
+        (Znth minIndex matrix nil)).
+      cancel.
     + split_pures; dump_pre_spatial; try assumption; try lia.
       * apply Hrow_len; lia.
       * eapply (selected_parent_prim2_loop_step
@@ -854,9 +861,18 @@ Proof.
   assert (Hj : j = n) by lia. subst j.
   Exists l_visited l_lowcost0 l_lowcost l_edge_parent0 l_edge_parent s_after.
   split_pure_spatial.
-  - sep_apply_l_atomic (int_ptr_array2_missing_store_row_merge_to_full graph minIndex n row_ptr matrix (Znth minIndex matrix nil) ltac:(lia)).
-    rewrite replace_Znth_Znth by lia.
-    sep_apply_l_atomic (GraphMatrixPtr.store_graph_intro n (prim_adjacency_matrix_graph_model n g 1000000000) graph matrix PreH9).
+  - cancel (&("j") # Int |-> n).
+    cancel (IntArray.full visited n (replace_Znth minIndex 1 l_visited)).
+    cancel (IntArray.full lowcost n l_lowcost).
+    sep_apply_r_atomic (GraphMatrixPtr.store_graph_intro n
+      (prim_adjacency_matrix_graph_model n g 1000000000) graph matrix PreH9).
+    pose proof (int_ptr_array2_missing_store_row_merge_to_full graph minIndex n
+      row_ptr matrix (Znth minIndex matrix nil) ltac:(lia)) as Hmerge.
+    rewrite replace_Znth_Znth in Hmerge by lia.
+    sep_apply_r_atomic Hmerge.
+    cancel (IntPtrArray2.missing_i graph n minIndex row_ptr matrix).
+    cancel (IntArray.full row_ptr (Zlength (Znth minIndex matrix nil))
+      (Znth minIndex matrix nil)).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     + rewrite PreH20. apply initSt_selected_edges_match_state.
@@ -871,9 +887,18 @@ Proof.
   assert (Hj : j = n) by lia. subst j.
   Exists l_visited l_lowcost0 l_lowcost l_edge_parent0 l_edge_parent s_after.
   split_pure_spatial.
-  - sep_apply_l_atomic (int_ptr_array2_missing_store_row_merge_to_full graph minIndex n row_ptr matrix (Znth minIndex matrix nil) ltac:(lia)).
-    rewrite replace_Znth_Znth by lia.
-    sep_apply_l_atomic (GraphMatrixPtr.store_graph_intro n (prim_adjacency_matrix_graph_model n g 1000000000) graph matrix PreH9).
+  - cancel (&("j") # Int |-> n).
+    cancel (IntArray.full visited n (replace_Znth minIndex 1 l_visited)).
+    cancel (IntArray.full lowcost n l_lowcost).
+    sep_apply_r_atomic (GraphMatrixPtr.store_graph_intro n
+      (prim_adjacency_matrix_graph_model n g 1000000000) graph matrix PreH9).
+    pose proof (int_ptr_array2_missing_store_row_merge_to_full graph minIndex n
+      row_ptr matrix (Znth minIndex matrix nil) ltac:(lia)) as Hmerge.
+    rewrite replace_Znth_Znth in Hmerge by lia.
+    sep_apply_r_atomic Hmerge.
+    cancel (IntPtrArray2.missing_i graph n minIndex row_ptr matrix).
+    cancel (IntArray.full row_ptr (Zlength (Znth minIndex matrix nil))
+      (Znth minIndex matrix nil)).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     + eapply scan_matrix_row_update_selected_edges_match_state.

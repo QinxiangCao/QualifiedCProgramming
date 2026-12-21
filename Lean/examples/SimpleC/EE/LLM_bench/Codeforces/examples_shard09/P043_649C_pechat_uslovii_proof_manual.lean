@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_safety_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Int) (sorted_pages)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : ((0 : Int) <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : ((0 : Int) <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages)) (PreH15 : ( AUXLib.mono_nondec  sorted_pages)) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -60,12 +63,14 @@ theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   have hq:Z.quot (Znth i sorted_pages 0) 2=Znth i sorted_pages 0/2 := Int.tdiv_eq_ediv_of_nonneg (by omega)
   have hqnon:0≤Z.quot (Znth i sorted_pages 0) 2 := by rw[hq];omega
   entailer!
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   have hv:valid_object SacContext.arch (&("x")) (Int.ofNat 8) 4 ∧ valid_signed_value 8 x_2 := by assumption
   have hb:=hv.2
   change -9223372036854775808≤x_2 ∧ x_2<9223372036854775808 at hb
   omega
 
 private noncomputable def canonical_solver_safety_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Int) (sorted_pages)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : ((0 : Int) <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : ((0 : Int) <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages)) (PreH15 : ( AUXLib.mono_nondec  sorted_pages)) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -111,6 +116,7 @@ theorem proof_of_solver_safety_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   constructor <;> change _≤_ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) > x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Int) (sorted_pages)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : ((0 : Int) <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : ((0 : Int) <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages)) (PreH15 : ( AUXLib.mono_nondec  sorted_pages)) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -156,6 +162,7 @@ theorem proof_of_solver_safety_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   constructor <;> change _≤_ <;> omega
 
 private noncomputable def canonical_solver_safety_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Int) (sorted_pages)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : ((0 : Int) <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : ((0 : Int) <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages)) (PreH15 : ( AUXLib.mono_nondec  sorted_pages)) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -201,6 +208,7 @@ theorem proof_of_solver_safety_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _≤_ <;> rw[hq] <;> omega
 
 private noncomputable def canonical_solver_safety_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) <= x_2)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (((@Zlength Int) (sorted_pages)) = n)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (served = i)) (PreH9 : ((0 : Int) <= x_2)) (PreH10 : (x_2 <= x)) (PreH11 : ((0 : Int) <= y_2)) (PreH12 : (y_2 <= y)) (PreH13 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH14 : (Permutation page_counts sorted_pages)) (PreH15 : ( AUXLib.mono_nondec  sorted_pages)) (PreH16 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -246,6 +254,7 @@ theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   constructor <;> change _≤_ <;> rw[hq] <;> omega
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (l1 : (List Int)) ,
 forall (PreH1 : (Permutation page_counts l1)) (PreH2 : ( AUXLib.mono_nondec  l1)) (PreH3 : (x >= (0 : Int))) (PreH4 : (y >= (0 : Int))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> ((1 <= (Znth i page_counts (0 : Int))) ∧ ((Znth i page_counts (0 : Int)) <= 10000)))) (PreH8 : (n = ((@Zlength Int) (page_counts)))) ,
@@ -289,6 +298,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨prefix_initial l1 x y,hb.2,hb.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : (((Znth i sorted_pages (0 : Int)) - (2 * x_2)) <= y_2)) (PreH2 : (((Znth i sorted_pages (0 : Int)) - (2 * x_2)) > (0 : Int))) (PreH3 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) > x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Int) (sorted_pages)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : ((0 : Int) <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : ((0 : Int) <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages)) (PreH17 : ( AUXLib.mono_nondec  sorted_pages)) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -336,6 +346,7 @@ theorem proof_of_solver_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact all_scarce _ suffix x_2 y_2 hp.1 H11 H13 (by rw[hq] at H3;exact H3) H1
 
 private noncomputable def canonical_solver_entail_wit_2_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) <= y_2)) (PreH2 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) > (0 : Int))) (PreH3 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) <= x_2)) (PreH4 : (i < n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : (((@Zlength Int) (sorted_pages)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : (served = i)) (PreH11 : ((0 : Int) <= x_2)) (PreH12 : (x_2 <= x)) (PreH13 : ((0 : Int) <= y_2)) (PreH14 : (y_2 <= y)) (PreH15 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH16 : (Permutation page_counts sorted_pages)) (PreH17 : ( AUXLib.mono_nondec  sorted_pages)) (PreH18 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -387,6 +398,7 @@ theorem proof_of_solver_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.example
     rw[hq];omega
 
 private noncomputable def canonical_solver_entail_wit_2_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : ((x_2 - (Z.quot (Znth i sorted_pages (0 : Int)) 2)) > (0 : Int))) (PreH2 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) = 1)) (PreH3 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) > y_2)) (PreH4 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) > (0 : Int))) (PreH5 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Int) (sorted_pages)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : ((0 : Int) <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : ((0 : Int) <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages)) (PreH19 : ( AUXLib.mono_nondec  sorted_pages)) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -440,6 +452,7 @@ theorem proof_of_solver_entail_wit_2_3 : SimpleC.EE.LLM_bench.Codeforces.example
     rw[hq];omega
 
 private noncomputable def canonical_solver_entail_wit_2_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : (((Znth i sorted_pages (0 : Int)) - (2 * x_2)) <= (0 : Int))) (PreH2 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) > x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Int) (sorted_pages)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : ((0 : Int) <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : ((0 : Int) <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages)) (PreH16 : ( AUXLib.mono_nondec  sorted_pages)) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -482,6 +495,7 @@ theorem proof_of_solver_entail_wit_2_4 : SimpleC.EE.LLM_bench.Codeforces.example
   exact False.elim (by omega)
 
 private noncomputable def canonical_solver_entail_wit_2_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) <= (0 : Int))) (PreH2 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) <= x_2)) (PreH3 : (i < n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : (((@Zlength Int) (sorted_pages)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : (served = i)) (PreH10 : ((0 : Int) <= x_2)) (PreH11 : (x_2 <= x)) (PreH12 : ((0 : Int) <= y_2)) (PreH13 : (y_2 <= y)) (PreH14 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH15 : (Permutation page_counts sorted_pages)) (PreH16 : ( AUXLib.mono_nondec  sorted_pages)) (PreH17 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -532,6 +546,7 @@ theorem proof_of_solver_entail_wit_2_5 : SimpleC.EE.LLM_bench.Codeforces.example
   simpa only[Int.sub_zero] using hhstep
 
 private noncomputable def canonical_solver_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 200000)) (PreH4 : (((@Zlength Int) (sorted_pages)) = n)) (PreH5 : ((0 : Int) <= i)) (PreH6 : (i <= n)) (PreH7 : (served = i)) (PreH8 : ((0 : Int) <= x_2)) (PreH9 : (x_2 <= x)) (PreH10 : ((0 : Int) <= y_2)) (PreH11 : (y_2 <= y)) (PreH12 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH13 : (Permutation page_counts sorted_pages)) (PreH14 : ( AUXLib.mono_nondec  sorted_pages)) (PreH15 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -567,6 +582,7 @@ theorem proof_of_solver_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact spec_complete page_counts sorted_pages x y x_2 y_2 H8 H10 H13 H15
 
 private noncomputable def canonical_solver_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) ≠ 1)) (PreH2 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) > y_2)) (PreH3 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) > (0 : Int))) (PreH4 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) <= x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Int) (sorted_pages)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : ((0 : Int) <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : ((0 : Int) <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages)) (PreH18 : ( AUXLib.mono_nondec  sorted_pages)) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -599,6 +615,7 @@ theorem proof_of_solver_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact False.elim (by omega)
 
 private noncomputable def canonical_solver_entail_wit_3_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : (((Znth i sorted_pages (0 : Int)) - (2 * x_2)) ≠ 1)) (PreH2 : (((Znth i sorted_pages (0 : Int)) - (2 * x_2)) > y_2)) (PreH3 : (((Znth i sorted_pages (0 : Int)) - (2 * x_2)) > (0 : Int))) (PreH4 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) > x_2)) (PreH5 : (i < n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : (((@Zlength Int) (sorted_pages)) = n)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : (served = i)) (PreH12 : ((0 : Int) <= x_2)) (PreH13 : (x_2 <= x)) (PreH14 : ((0 : Int) <= y_2)) (PreH15 : (y_2 <= y)) (PreH16 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH17 : (Permutation page_counts sorted_pages)) (PreH18 : ( AUXLib.mono_nondec  sorted_pages)) (PreH19 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -632,6 +649,7 @@ theorem proof_of_solver_entail_wit_3_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact spec_stop page_counts sorted_pages x y i x_2 y_2 (by omega) H12 H14 H17 H18 H19 (single_infeasible _ x_2 y_2 (by omega))
 
 private noncomputable def canonical_solver_entail_wit_3_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : ((x_2 - x_2) <= (0 : Int))) (PreH2 : (((Znth i sorted_pages (0 : Int)) - (2 * x_2)) = 1)) (PreH3 : (((Znth i sorted_pages (0 : Int)) - (2 * x_2)) > y_2)) (PreH4 : (((Znth i sorted_pages (0 : Int)) - (2 * x_2)) > (0 : Int))) (PreH5 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) > x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Int) (sorted_pages)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : ((0 : Int) <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : ((0 : Int) <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages)) (PreH19 : ( AUXLib.mono_nondec  sorted_pages)) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,
@@ -664,6 +682,7 @@ theorem proof_of_solver_entail_wit_3_4 : SimpleC.EE.LLM_bench.Codeforces.example
   exact False.elim (by omega)
 
 private noncomputable def canonical_solver_entail_wit_3_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P043_649C_pechat_uslovii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (page_counts : (List Int)) (a : Int) (n : Int) (x : Int) (y : Int) (sorted_pages : (List Int)) (i : Int) (served : Int) (x_2 : Int) (y_2 : Int) ,
 forall (PreH1 : ((x_2 - (Z.quot (Znth i sorted_pages (0 : Int)) 2)) <= (0 : Int))) (PreH2 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) = 1)) (PreH3 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) > y_2)) (PreH4 : (((Znth i sorted_pages (0 : Int)) - (2 * (Z.quot (Znth i sorted_pages (0 : Int)) 2))) > (0 : Int))) (PreH5 : ((Z.quot (Znth i sorted_pages (0 : Int)) 2) <= x_2)) (PreH6 : (i < n)) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : (((@Zlength Int) (sorted_pages)) = n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : (served = i)) (PreH13 : ((0 : Int) <= x_2)) (PreH14 : (x_2 <= x)) (PreH15 : ((0 : Int) <= y_2)) (PreH16 : (y_2 <= y)) (PreH17 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> ((1 <= (Znth j sorted_pages (0 : Int))) ∧ ((Znth j sorted_pages (0 : Int)) <= 10000)))) (PreH18 : (Permutation page_counts sorted_pages)) (PreH19 : ( AUXLib.mono_nondec  sorted_pages)) (PreH20 : (PrefixResourceState sorted_pages x y i x_2 y_2)) ,

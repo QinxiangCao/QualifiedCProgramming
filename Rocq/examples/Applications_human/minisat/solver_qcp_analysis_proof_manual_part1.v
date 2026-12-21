@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_analysis_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -204,7 +205,7 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_57_learnt : solver_analyze_safety_wit_57_learnt.
+Lemma proof_of_solver_analyze_safety_wit_45_learnt : solver_analyze_safety_wit_45_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  split_pures.
@@ -267,14 +268,14 @@ Proof.
           (conj H_minl_pre H_minl_pre_2)) as Hinv
   end.
   subst retval_4.
-  unfold removable_reason_array_hole, StorePtrAsElement.storeA.
+  unfold removable_reason_array_hole.
   sep_apply_l_atomic
     (PtrArray.missing_i_merge_to_seg reasons_ptr 0 (lit_var_c l) lrm_n
       (Znth (lit_var_c l) (ms_reason_words M0) 0) (ms_reason_words M0)).
   { dump_pre_spatial. lia. }
   replace (lit_var_c l - 0) with (lit_var_c l) by lia.
   rewrite replace_Znth_Znth by lia.
-  sep_apply (Veci.rep_ptr_rep &( s # "solver_t" ->ₛ "tagged") p
+  sep_apply (Veci.rep_ptr_rep &( s # struct "solver_t" ->ₛ "tagged") p
     (ms_tagged M0)).
   Exists (ms_tags M0) (ms_tagged M0) (sublist 0 0 (ms_stack M0) +:: retval_5) (@nil Z).
   try subst retval_5; try subst retval_6.
@@ -956,10 +957,12 @@ Proof.
 Qed.
 
 
-Lemma proof_of_solver_analyze_safety_wit_39_learnt : solver_analyze_safety_wit_39_learnt.
+(* Already provided by the generated auto proof.
+Lemma proof_of_solver_analyze_safety_wit_36_learnt : solver_analyze_safety_wit_36_learnt.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  msat_analyze_scan_count_bound.
 Qed.
+*)
 
 

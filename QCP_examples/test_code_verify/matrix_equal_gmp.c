@@ -4,8 +4,8 @@
 #include "ge_tests.h"
 
 /*@ Import Coq Require Import SimpleC.EE.test_code_verify.matrix_equal_gmp_lib */
-/*@ Extern Coq (matrix :: *) */
-/*@ Extern Coq
+/*@ Extern (matrix :: *) */
+/*@ Extern
       (rep_matrix : list Z -> Z -> Z -> matrix -> Prop)
       (matrix_eq_on : Z -> Z -> matrix -> matrix -> Prop)
       (mpz_sizeof : Z)

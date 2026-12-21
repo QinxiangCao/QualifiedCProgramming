@@ -10,7 +10,12 @@ Local Open Scope sets.
 Local Open Scope string.
 Local Open Scope list.
 
+Import CNotation.
+
 Record StableGlobVars: Type := {
+  (* Neither control-block type is declared by the sort-link translation
+     units. Use the owner's environment for both control-block arrays. *)
+  control_blocks : CEnv;
   g_taskCBArray: addr;
   g_swtmrCBArray: addr;
   g_swtmrFreeList: addr;
@@ -102,6 +107,22 @@ Notation "x '.(swtmrTaskID)'" := (swtmrTaskID x)
 
 Definition TaskID := Z.  (* 任务ID *)
 Definition SwtmrID: Type := Z.
+
+Definition task_sort_link (sg : StableGlobVars) (i : TaskID) : addr :=
+  let cb := control_blocks sg in
+  let sz := @sizeof_front_end_type cb Arch32.pointer_model
+              (FET_alias "LosTaskCB") in
+  let p := g_taskCBArray sg + i * sz in
+  @field_address cb Arch32.pointer_model p
+    (COT_base (FET_alias "LosTaskCB")) "sortList".
+
+Definition timer_sort_link (sg : StableGlobVars) (i : SwtmrID) : addr :=
+  let cb := control_blocks sg in
+  let sz := @sizeof_front_end_type cb Arch32.pointer_model
+              (FET_alias "SWTMR_CTRL_S") in
+  let p := g_swtmrCBArray sg + Z.rem i 5 * sz in
+  @field_address cb Arch32.pointer_model p
+    (COT_base (FET_alias "SWTMR_CTRL_S")) "stSortList".
 (* Definition g_taskSortLink: Type := addr. *)
 (* Definition g_swtmrSortLink: Type := addr. *)
 

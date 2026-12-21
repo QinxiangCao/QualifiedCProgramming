@@ -12,7 +12,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P003_1438A_specific_tastes
  */
 
 // #include <stdio.h>
-/*@ Extern Coq 
+/*@ Extern
         (Spec : Z -> list Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P003_1438A_specific_tastes_of_andre_lib */

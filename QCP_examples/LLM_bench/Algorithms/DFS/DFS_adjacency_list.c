@@ -9,8 +9,8 @@
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.DFS.DFS_adjacency_list_lib */
 /*@ Import Coq Import ZSimpleGraph */
 
-/*@ Extern Coq (G :: *) */
-/*@ Extern Coq
+/*@ Extern (G :: *) */
+/*@ Extern
       (DFSAdjacencyList::dfs_program :
         G -> Z -> program (Z -> Prop) unit)
       (DFSAdjacencyList::dfs_loop :

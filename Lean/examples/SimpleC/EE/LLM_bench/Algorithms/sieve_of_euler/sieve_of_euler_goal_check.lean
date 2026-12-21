@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_goal_che
 open SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_proof_auto
 open SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_goal.VC_Correct (programVariables := programVariables) where
   proof_of_get_prime_safety_wit_1 := SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_proof_auto.proof_of_get_prime_safety_wit_1
   proof_of_get_prime_safety_wit_2 := SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_proof_auto.proof_of_get_prime_safety_wit_2
   proof_of_get_prime_safety_wit_3 := SimpleC.EE.LLM_bench.Algorithms.sieve_of_euler.sieve_of_euler_proof_auto.proof_of_get_prime_safety_wit_3

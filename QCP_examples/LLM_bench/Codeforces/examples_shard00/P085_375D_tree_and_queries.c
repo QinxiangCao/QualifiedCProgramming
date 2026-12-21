@@ -30,7 +30,7 @@ static int sum(int x)
     return s;
 }
 /* QCP_INSERT_BEGIN:P085_375D_tree_and_queries.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> list (Z * Z) -> list (Z * Z) -> list Z -> Prop)
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)

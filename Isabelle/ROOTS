@@ -17,4 +17,5 @@ listlib
 unifysl
 SeparationLogic/Support/ieee_support
 SeparationLogic
+SeparationLogic/PredModule
 CPredInterface

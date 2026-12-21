@@ -3,6 +3,7 @@ From AUXLib Require Import ListLib.
 From SimpleC.SL Require Import Mem SeparationLogic IntLib.
 From SimpleC.EE.Applications_human.gmp.ge Require Import GeGmpMatrix GeGmpMod.
 From SimpleC.EE.Applications_human.gmp.minigmp Require Import GmpNumber GmpMul.
+From SimpleC.EE.Applications_human.gmp.ge Require Import gmp_def_h_program.
 
 Import ListNotations.
 Import naive_C_Rules.
@@ -10,14 +11,12 @@ Local Open Scope Z_scope.
 Local Open Scope list_scope.
 Local Open Scope string.
 Local Open Scope sac.
+#[local] Existing Instance gmp_def_h_program.ProgramCEnv.
 
-(* The QCP memory model used by this suite is 32-bit: [int] and pointers are
-   both four bytes, so mini-gmp's two-int/one-pointer [__mpz_struct] occupies
-   twelve bytes.  Alias sizes are otherwise opaque to Rocq; this is the one
-   human-supplied ABI layout fact for the GE/GMP array representation, in the
-   same style as the handwritten [PointArray] model. *)
-Axiom sizeof_mpz_struct :
+(* Use the generated header layout, rather than an assumed ABI size. *)
+Lemma sizeof_mpz_struct :
   sizeof_front_end_type (FET_alias "__mpz_struct") = 12.
+Proof. apply gmp_def_h_program.sizeof_alias___mpz_struct_1. Qed.
 
 Definition mpz_sizeof : Z := sizeof("__mpz_struct").
 
@@ -131,20 +130,21 @@ Qed.
 
 Definition mpz_raw_header (x : addr) (i : Z) : Assertion :=
   let cell : addr := (x + i * mpz_sizeof)%Z in
-  &(cell # "__mpz_struct" ->ₛ "_mp_alloc") # Int |->_ **
-  &(cell # "__mpz_struct" ->ₛ "_mp_size") # Int |->_ **
-  &(cell # "__mpz_struct" ->ₛ "_mp_d") # Ptr |->_ .
+  &(cell # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |->_ **
+  &(cell # struct "__mpz_struct" ->ₛ "_mp_size") # Int |->_ **
+  &(cell # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |->_ .
 
 Definition mpz_raw_range (x : addr) (lo hi : Z) : Assertion :=
-  store_undef_array_rec mpz_raw_header x lo hi (Z.to_nat (hi - lo)%Z).
+  indexed_undef_seg (mpz_raw_header x) lo hi (Z.to_nat (hi - lo)%Z).
 
 Lemma raw_snoc_rec__array_cleanup : forall k x lo hi,
   hi = lo + Z.of_nat k ->
-  store_undef_array_rec mpz_raw_header x lo hi k ** mpz_raw_header x hi |--
-  store_undef_array_rec mpz_raw_header x lo (hi + 1) (S k).
+  indexed_undef_seg (mpz_raw_header x) lo hi k ** mpz_raw_header x hi |--
+  indexed_undef_seg (mpz_raw_header x) lo (hi + 1) (S k).
 Proof.
-  induction k; intros x lo hi H; simpl store_undef_array_rec.
-  - Intros. subst hi. simpl Z.of_nat. rewrite Z.add_0_r.
+  induction k; intros x lo hi H; rewrite !indexed_undef_seg_unfold.
+  - rewrite !indexed_undef_seg_empty.
+    Intros. subst hi. simpl Z.of_nat. rewrite Z.add_0_r.
     split_pure_spatial.
     + cancel.
     + dump_pre_spatial; lia.
@@ -167,11 +167,8 @@ Lemma array_snoc__array_initialization : forall x lo hi l z,
   (store_array_rec mpz_store x lo hi l ** mpz_store x hi z |--
    store_array_rec mpz_store x lo (hi+1) (l ++ [z]))%sac.
 Proof.
-  intros x lo hi l z. revert lo.
-  induction l as [|a l IH]; intros lo; simpl store_array_rec.
-  - Intros. subst lo.
-    split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
-  - sep_apply_l_atomic (IH (lo+1)). cancel.
+  intros x lo hi l z.
+  apply indexed_seg_append.
 Qed.
 
 Definition UndefStructPred__mpz_struct (x : addr) : Assertion :=
@@ -185,14 +182,14 @@ Proof.
   Import naive_C_Rules.
   intros x lo hi Hlt. unfold mpz_raw_range.
   replace (Z.to_nat (hi-lo)) with (S (Z.to_nat (hi-(lo+1)))) by lia.
-  simpl store_undef_array_rec. cancel.
+  rewrite indexed_undef_seg_unfold. cancel.
 Qed.
 
 Lemma raw_empty__initialization : forall x i,
   (mpz_raw_range x i i |-- emp)%sac.
 Proof.
   Import naive_C_Rules.
-  intros. unfold mpz_raw_range. rewrite Z.sub_diag. simpl.
+  intros. unfold mpz_raw_range. rewrite Z.sub_diag, indexed_undef_seg_empty.
   Intros. cancel.
 Qed.
 
@@ -212,12 +209,13 @@ Proof.
   intros a b m k Hm Hk.
   sep_apply_l_atomic (raw_head__initialization a 0 m Hm).
   sep_apply_l_atomic (raw_head__initialization b 0 k Hk).
-  unfold mpz_raw_header. simpl. rewrite !Z.add_0_r.
-  sepcon_assoc_change.
+  unfold mpz_raw_header.
+  rewrite !Z.mul_0_l, !Z.add_0_r.
+  rewrite !gmp_def_h_program.record_eval_addr_expr_struct___mpz_struct__mp_alloc.
+  rewrite !Z.add_0_r.
+  Intros.
   destruct (Z.eq_dec a b) as [Heq|Hneq].
-  - sep_apply (equal_cells_conflict__initialization
-      (&(a # "__mpz_struct" ->ₛ "_mp_alloc"))
-      (&(b # "__mpz_struct" ->ₛ "_mp_alloc")) ltac:(rewrite Heq; reflexivity)).
+  - subst b. sep_apply_l_atomic (dup_undef_store_int a).
     Intros_p Hfalse. contradiction.
   - dump_pre_spatial. exact Hneq.
 Qed.
@@ -226,36 +224,33 @@ Lemma array_snoc__initialization : forall x lo hi l z,
   (store_array_rec mpz_store x lo hi l ** mpz_store x hi z |--
   store_array_rec mpz_store x lo (hi+1) (l ++ [z]))%sac.
 Proof.
-  Import naive_C_Rules.
-  intros x lo hi l z. revert lo.
-  induction l as [|a l IH]; intros lo; simpl store_array_rec.
-  - Intros. subst lo. split_pure_spatial; [cancel | split_pures; dump_pre_spatial; auto].
-  - sep_apply_l_atomic (IH (lo+1)). cancel.
+  intros x lo hi l z.
+  apply indexed_seg_append.
 Qed.
 
 Lemma mpz_head__clear_x : forall x i n l,
   i < n ->
   SeparationLogic.naive_C_Rules.derivable1
-  (SeparationLogic.naive_C_Rules.store_array_rec mpz_store x i n l)
+  (SeparationLogic.naive_C_Rules.indexed_seg (mpz_store x) i n l)
   (SeparationLogic.naive_C_Rules.sepcon (store_Z (x + i * mpz_sizeof) (Positional.Znth 0 l 0))
-  (SeparationLogic.naive_C_Rules.store_array_rec mpz_store x (i+1) n (Positional.sublist 1 (n-i) l))).
+  (SeparationLogic.naive_C_Rules.indexed_seg (mpz_store x) (i+1) n (Positional.sublist 1 (n-i) l))).
 Proof.
   Import SeparationLogic AUXLib.ListLib Interface.
   Import naive_C_Rules.
   Local Open Scope sac.
   intros x i n l Hi.
-  prop_apply (store_array_rec_Zlength Z mpz_store x i n l).
+  prop_apply (store_array_rec_Zlength Z (mpz_store x) i n l).
   Intros_p Hl.
   destruct l as [|a l].
   - rewrite Zlength_nil in Hl. lia.
-  - simpl store_array_rec.
+  - rewrite indexed_seg_unfold.
     rewrite Znth0_cons.
     rewrite sublist_cons2 by lia.
     replace (n-i-1) with (Zlength l) by (rewrite Zlength_cons in Hl; lia).
     rewrite sublist_self.
+    cancel (indexed_seg (mpz_store x) (i+1) n l).
     unfold mpz_store.
-    cancel (store_Z (x + i * mpz_sizeof) a).
-    cancel (store_array_rec mpz_store x (i+1) n l).
+    cancel.
     reflexivity.
 Qed.
 
@@ -264,17 +259,8 @@ Lemma raw_snoc_rec__clear_x : forall k x lo hi,
   (store_undef_array_rec mpz_raw_header x lo hi k ** mpz_raw_header x hi
   |-- store_undef_array_rec mpz_raw_header x lo (hi+1) (S k))%sac.
 Proof.
-  Import naive_C_Rules.
-  Local Open Scope sac.
-  induction k; intros x lo hi Hk; simpl store_undef_array_rec.
-  - Intros_p Heq. subst hi.
-    split_pure_spatial.
-    + cancel (mpz_raw_header x lo).
-    + split_pures; dump_pre_spatial; lia.
-  - cancel (mpz_raw_header x lo).
-    sep_apply_l_atomic (IHk x (lo+1) hi ltac:(lia)).
-    simpl store_undef_array_rec.
-    cancel.
+  intros k x lo hi Hk.
+  apply raw_snoc_rec__array_cleanup. lia.
 Qed.
 
 Lemma raw_snoc__clear_x : forall x i,
@@ -299,14 +285,8 @@ Lemma raw_snoc_rec__clear_work : forall k x lo hi,
       (mpz_raw_header x hi))
     (SeparationLogic.naive_C_Rules.store_undef_array_rec mpz_raw_header x lo (hi + 1) (S k)).
 Proof.
-  Import SeparationLogic.naive_C_Rules.
-  induction k; intros x lo hi H; simpl store_undef_array_rec.
-  - Intros. subst hi. simpl Z.of_nat. rewrite Z.add_0_r.
-    split_pure_spatial.
-    + cancel.
-    + dump_pre_spatial; lia.
-  - cancel (mpz_raw_header x lo).
-    apply IHk. rewrite Nat2Z.inj_succ in H. lia.
+  intros k x lo hi H.
+  apply raw_snoc_rec__array_cleanup. exact H.
 Qed.
 
 Lemma raw_snoc__clear_work : forall x i,
@@ -338,12 +318,12 @@ Proof.
   Intros ptr_b size_b cap_b ptr_a size_a cap_a.
   destruct (Z.eq_dec a b) as [Heq | Hneq].
   - sep_apply_l_atomic (store_int_undef_store_int
-      (&(a # "__mpz_struct" ->ₛ "_mp_alloc")) cap_a).
+      (&(a # struct "__mpz_struct" ->ₛ "_mp_alloc")) cap_a).
     sep_apply_l_atomic (store_int_undef_store_int
-      (&(b # "__mpz_struct" ->ₛ "_mp_alloc")) cap_b).
-    sep_apply (equal_cells_conflict__initialization
-      (&(a # "__mpz_struct" ->ₛ "_mp_alloc"))
-      (&(b # "__mpz_struct" ->ₛ "_mp_alloc")) ltac:(rewrite Heq; reflexivity)).
+      (&(b # struct "__mpz_struct" ->ₛ "_mp_alloc")) cap_b).
+    sep_apply_l_atomic (equal_cells_conflict__initialization
+      (&(a # struct "__mpz_struct" ->ₛ "_mp_alloc"))
+      (&(b # struct "__mpz_struct" ->ₛ "_mp_alloc")) ltac:(rewrite Heq; reflexivity)).
     Intros_p Hfalse. contradiction.
   - dump_pre_spatial. exact Hneq.
 Qed.

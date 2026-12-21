@@ -8,8 +8,8 @@
 /*@ Import Lean open Kosaraju */
 /*@ Import Lean open SumLib */
 
-/*@ Extern Coq (KSt :: *) (AdjGraph :: *) (unit :: *) */
-/*@ Extern Coq
+/*@ Extern (KSt :: *) (AdjGraph :: *) (unit :: *) */
+/*@ Extern
       (dfs1_high_level_post: AdjGraph -> list Z -> list Z -> list Z -> list Z -> list Z -> list Z -> Z -> Z -> Z -> Z -> Prop)
       (dfs_finish: AdjGraph -> Z -> program KSt unit)
       (dfs_finish_from: AdjGraph -> list Z -> list Z -> Z -> Z -> program KSt unit)

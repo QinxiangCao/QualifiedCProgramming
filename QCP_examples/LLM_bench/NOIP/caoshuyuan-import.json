@@ -1,0 +1,2285 @@
+{
+  "archive": "曹书源NOIP.rar",
+  "cases": [
+    {
+      "archive_directory": "2008/NOIP2008_BallGame",
+      "destination": "y2008/P1057",
+      "alternative": false,
+      "files": [
+        {
+          "source": "ballgame.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1057/P1057.c",
+          "source_sha256": "2dbd54720cee473bf8b4fa32ffaf03c6cfd4ef922f5424004ccde02f903a7491"
+        },
+        {
+          "source": "ballgame_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1057/ballgame_goal.v",
+          "source_sha256": "933c45c9e3b2f88f00440a84b724786add6e837f3dd45dab1ac5ea0d578987ec"
+        },
+        {
+          "source": "ballgame_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1057/ballgame_goal_check.v",
+          "source_sha256": "cce081601c7cf6a1a573ed376184f2daf83bd40863b7bd04c3afa0da773af3ba"
+        },
+        {
+          "source": "ballgame_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1057/ballgame_lib.v",
+          "source_sha256": "aa457c421e1cebd77a95147f777e74d73d8da9f913d663616b79aa4181fa549c"
+        },
+        {
+          "source": "ballgame_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1057/ballgame_proof_auto.v",
+          "source_sha256": "de80cc2ceea7d7e458d1ad30dd5be0f567b5f15994330cdc5d66f36d45828fe5"
+        },
+        {
+          "source": "ballgame_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1057/ballgame_proof_manual.v",
+          "source_sha256": "7ae82fc7e0bc2ee611fb0d9972cfff81f692bc49653ffbbddd7ee87f422fd0c7"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1057/problem.md",
+          "source_sha256": "4282189c3ba1946b6e61db76328fee5f08ad3c61e6ee8cd89cc715d2f5f53074"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2008/NOIP2008_ISBN",
+      "destination": "y2008/P1055",
+      "alternative": false,
+      "files": [
+        {
+          "source": "isbn.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1055/P1055.c",
+          "source_sha256": "5abea19fdee4e2ad7c7e5a02034d48126c86592d23c976eec717dcd6ae278b3e"
+        },
+        {
+          "source": "isbn_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1055/isbn_goal.v",
+          "source_sha256": "c9a768e54adc60a7c34f12236592d636007166563e1c3dc6de16e2d8f9ce5a62"
+        },
+        {
+          "source": "isbn_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1055/isbn_goal_check.v",
+          "source_sha256": "29bcb9e446cace25fc099e86b753e0c0b5855a6fd8d86a5c85e47f18fb7cb363"
+        },
+        {
+          "source": "isbn_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1055/isbn_lib.v",
+          "source_sha256": "71de746dd1aa5f2c57534ab2e12c55cdf4f4b736d14e95470c4805541bc704d9"
+        },
+        {
+          "source": "isbn_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1055/isbn_proof_auto.v",
+          "source_sha256": "4e8eb43d464fbad64597087b91e5b3536ea21917c3957bb0d59716daa90254fb"
+        },
+        {
+          "source": "isbn_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1055/isbn_proof_manual.v",
+          "source_sha256": "8a91112de54d48c27807881d706690587f1b5e1a71bc6c99799b75de457c5b5d"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1055/problem.md",
+          "source_sha256": "c8d982264b9a3388b0d2a48a6a5ae7b233af7b63f0ad3b25bdcc44e7a525ec3e"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2008/NOIP2008_MatchstickEquations",
+      "destination": "y2008/P1149",
+      "alternative": false,
+      "files": [
+        {
+          "source": "matches.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1149/P1149.c",
+          "source_sha256": "3364036c52f43f85df9a29dd81f28316328fc753d65a1fe55b99dad61b6eaf99"
+        },
+        {
+          "source": "matches_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1149/matches_goal.v",
+          "source_sha256": "3d26b3b4524c2093ec8ac625cf27bfba7a07da99d2a284c1496d1a34e75db09d"
+        },
+        {
+          "source": "matches_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1149/matches_goal_check.v",
+          "source_sha256": "f88c144be975eacd95f2c872afa174e5e93e050ff5d1cf853576705f8adcf08f"
+        },
+        {
+          "source": "matches_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1149/matches_lib.v",
+          "source_sha256": "791e9f01716f13faaa404fe97f868340229f7f48c2b723f177050c986c853a0e"
+        },
+        {
+          "source": "matches_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1149/matches_proof_auto.v",
+          "source_sha256": "26444fa8eb08b433b3358b060f7871610eba1ac0f5fe9ca10fd470d3608732c2"
+        },
+        {
+          "source": "matches_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1149/matches_proof_manual.v",
+          "source_sha256": "e2e99765408269c5c35b5f031019bf666f253e162ff1dffe8504c383c52bb89d"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1149/problem.md",
+          "source_sha256": "d04e2e4e835d4882a05e7cac6ae176ff20dc93583dcfcbaab1ab34602591b000"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2008/NOIP2008_PassingNotes",
+      "destination": "y2008/P1006",
+      "alternative": false,
+      "files": [
+        {
+          "source": "notes.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1006/P1006.c",
+          "source_sha256": "c415e07db7bc4f06e5146131df6719871030743e5a47ad4bda583d4d850e2cf2"
+        },
+        {
+          "source": "notes_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1006/notes_goal.v",
+          "source_sha256": "192cb526d312a40fcfa9c889b822a89ed1339e4477c14969c88f0fe3007c3d57"
+        },
+        {
+          "source": "notes_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1006/notes_goal_check.v",
+          "source_sha256": "6fe778187fad17eb128812c8fa1afd3328e92ddc5feffc283d9022a8aa66b2c8"
+        },
+        {
+          "source": "notes_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1006/notes_lib.v",
+          "source_sha256": "85772b252608a83b3713d361296bda167eb08b9032252068a7d3d9740148e323"
+        },
+        {
+          "source": "notes_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1006/notes_proof_auto.v",
+          "source_sha256": "32251905dc76a55af66e97c1e135be471cc2c4835ef33879b919bc3cf41af105"
+        },
+        {
+          "source": "notes_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1006/notes_proof_manual.v",
+          "source_sha256": "7ad9f0f4d693044edfdcb6a21b011ff9ad15b2581bada673af1272b38f2103bf"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1006/problem.md",
+          "source_sha256": "485712f66eb9af83e06307c0db046bbb1d3c0033da7e221716b8408559de1a5a"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2008/NOIP2008_Seating",
+      "destination": "y2008/P1056",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1056/problem.md",
+          "source_sha256": "a515128c0b3c02253d4885236632f85a7c0be6b95835de66f898fcc852020511"
+        },
+        {
+          "source": "seating.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1056/P1056.c",
+          "source_sha256": "76f50cc3ed815520e5e6867e391ceb5efa525f160ca7d1fc8035ce6b18bdcd77"
+        },
+        {
+          "source": "seating_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1056/seating_goal.v",
+          "source_sha256": "d43141795693f78a5c8a08813351514be9b50338a292c2dab261d7a7e8d4fd9f"
+        },
+        {
+          "source": "seating_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1056/seating_goal_check.v",
+          "source_sha256": "6ded6d2bf0803b6c76963038546636c1d7fa8da91a78b5f87d14efcd45954910"
+        },
+        {
+          "source": "seating_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1056/seating_lib.v",
+          "source_sha256": "22f8e9b48b210dafa2c2404cc45118299f5278752008d9a6ff5f1478da5c8fc4"
+        },
+        {
+          "source": "seating_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1056/seating_proof_auto.v",
+          "source_sha256": "22a9c608fdb0e0f486fa0ead9e40e33f458407abfb28b566d1c63a679c726723"
+        },
+        {
+          "source": "seating_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1056/seating_proof_manual.v",
+          "source_sha256": "6d22c18fc693c77530c8df2a71f330b735a9170b703666c23ee5bec34d2a3398"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2008/NOIP2008_SillyMonkey",
+      "destination": "y2008/P1125",
+      "alternative": false,
+      "files": [
+        {
+          "source": "monkey.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1125/P1125.c",
+          "source_sha256": "39aaf20b3df5f1333935c80100d4dadf0afa508baf0be0f4671220c5f6b0fdf1"
+        },
+        {
+          "source": "monkey_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1125/monkey_goal.v",
+          "source_sha256": "1923b61bc499da4d5ff1dc79597db52579047d47d9577ecc61077e47d1d4f622"
+        },
+        {
+          "source": "monkey_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1125/monkey_goal_check.v",
+          "source_sha256": "4812cc87bf0e9eb09b9d948eb8fa088ff944e41d40ee2a90ba32e314803399f5"
+        },
+        {
+          "source": "monkey_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1125/monkey_lib.v",
+          "source_sha256": "cfd1bb2416442b623c78f70e9e68a6f5003dcdd159ff081c3927a6c20311b2f5"
+        },
+        {
+          "source": "monkey_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1125/monkey_proof_auto.v",
+          "source_sha256": "bf75a624dfee6fc9ea72e9e4f150db224f2d3a6301887433b30e4c1744db3111"
+        },
+        {
+          "source": "monkey_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1125/monkey_proof_manual.v",
+          "source_sha256": "b641d73cad4253e3d8bf491f185fd9d0406c26227b7905ba99f01565f7440d94"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1125/problem.md",
+          "source_sha256": "f3ab65b71ca216d2cbfcf97301be9a99528e13da0c524129f01e3c6c57a04cad"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2008/NOIP2008_Stereogram",
+      "destination": "y2008/P1058",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1058/problem.md",
+          "source_sha256": "344350af364067a4d6c4f67f16fe558ad964d186e4df77b3feaab2dd0aa4b956"
+        },
+        {
+          "source": "stereogram.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2008/P1058/P1058.c",
+          "source_sha256": "0fa0df63c275c47be7972254b366b96442e2c1c8d16869b034f2c3408319170a"
+        },
+        {
+          "source": "stereogram_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1058/stereogram_goal.v",
+          "source_sha256": "e860ed92c660dec9d3e66bd7653dfa384a69ea3efbe058c0522d1cf5f757919e"
+        },
+        {
+          "source": "stereogram_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1058/stereogram_goal_check.v",
+          "source_sha256": "5ff94fa4b60ae80733b881155cde12de2535e7b171a262808ad19f525a9fc5fa"
+        },
+        {
+          "source": "stereogram_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1058/stereogram_lib.v",
+          "source_sha256": "5894ca592700bbd7e86abd99d77d493b8f540069f3327e8879b8908c91c7e0aa"
+        },
+        {
+          "source": "stereogram_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1058/stereogram_proof_auto.v",
+          "source_sha256": "e63a7f4d3dcb39e60d367dcb03dbd0771896d2cedaf801fe79ab383cedb2237c"
+        },
+        {
+          "source": "stereogram_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2008/P1058/stereogram_proof_manual.v",
+          "source_sha256": "6e5960b69fe5ca3b0647b06fb75cbeb3e4461353ab9200051b6200c4aa7998da"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2010/NOIP2010_DigitStatistics",
+      "destination": "y2010/P1179",
+      "alternative": false,
+      "files": [
+        {
+          "source": "digit_statistics.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1179/P1179.c",
+          "source_sha256": "f8f69f956819ef103bb83b5deddce43a1722d572c8257823a2ed618de832c497"
+        },
+        {
+          "source": "digit_statistics_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1179/digit_statistics_goal.v",
+          "source_sha256": "4563806dc4e4bc519edefcd6596d2fc22dffb344c0b11fb49af892b74868417a"
+        },
+        {
+          "source": "digit_statistics_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1179/digit_statistics_goal_check.v",
+          "source_sha256": "4a84593175257def17963c5713a0f305788a7b5e371f73422eafc75e3dc666ed"
+        },
+        {
+          "source": "digit_statistics_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1179/digit_statistics_lib.v",
+          "source_sha256": "69ff4751a67ffab701aa53ed9d582d862bf70667b7abbe54adcb9b57d47dbc38"
+        },
+        {
+          "source": "digit_statistics_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1179/digit_statistics_proof_auto.v",
+          "source_sha256": "1b7dab1b7eeff5730e9cd446a8d6746e99eced887f53489b0dea9bf0fedc3e90"
+        },
+        {
+          "source": "digit_statistics_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1179/digit_statistics_proof_manual.v",
+          "source_sha256": "d14133ce05356bd33f7cb0486f0976cd4558776b271ef0cfd226978f7e856d58"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1179/problem.md",
+          "source_sha256": "89e381d17bcee2f33b909782ba7afcd605eeef083e06c520b78328e80788b7b3"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2010/NOIP2010_MachineTranslation",
+      "destination": "y2010/P1540",
+      "alternative": false,
+      "files": [
+        {
+          "source": "machine_translation.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1540/P1540.c",
+          "source_sha256": "8f58014dffe48a6aeaaa444b7ef749936bbb5f21c319b241832eca5bb39e35c8"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1540/problem.md",
+          "source_sha256": "365c8f25ac944eabbf92648e61ca9a33de8adb0350cc4ae2f6eb15c3ddee4230"
+        },
+        {
+          "source": "translation_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1540/translation_goal.v",
+          "source_sha256": "3b86c14007ac17274ff0f5116389c26b990004a086688650d0fc12b02414a380"
+        },
+        {
+          "source": "translation_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1540/translation_goal_check.v",
+          "source_sha256": "d98032656d2c4de18b1ac1200d79906fbd3130fec4dd3f3766d305a74f8694ab"
+        },
+        {
+          "source": "translation_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1540/translation_lib.v",
+          "source_sha256": "f9c26c6e5254204ad10cede650d1091363e857d583a3f1e1d410d5e2c2e61866"
+        },
+        {
+          "source": "translation_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1540/translation_proof_auto.v",
+          "source_sha256": "e41d2b9dc7c7e1dd310101a16f45ca78ebc557751521de1e81793645eaf82a9a"
+        },
+        {
+          "source": "translation_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1540/translation_proof_manual.v",
+          "source_sha256": "ba734bc739ccfb934a5cf2642ad7d9af33b0b00b15677f867831c210e8f11101"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2010/NOIP2010_MissileInterception",
+      "destination": "y2010/P1158",
+      "alternative": false,
+      "files": [
+        {
+          "source": "missile_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1158/missile_goal.v",
+          "source_sha256": "0c4ec7da1b1ace420492853662b77f7fa092c9540ebca922fb94842ff08a80f8"
+        },
+        {
+          "source": "missile_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1158/missile_goal_check.v",
+          "source_sha256": "771d719fdf0c4599e94f6779ce5cfe7b9bea30db767468388646a70589d7a889"
+        },
+        {
+          "source": "missile_interception.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1158/P1158.c",
+          "source_sha256": "e62b5b369024da7059c6504d84010a055a19473f483e62871becd720901116ff"
+        },
+        {
+          "source": "missile_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1158/missile_lib.v",
+          "source_sha256": "c670dcd365c7b3eb2535f6c5efdeb2fbac1312979c8b80d1692fe81b47d0aa59"
+        },
+        {
+          "source": "missile_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1158/missile_proof_auto.v",
+          "source_sha256": "f38183dc00a7794d635be20f50bf01ca3b665716318f8daf952ad356c760d51e"
+        },
+        {
+          "source": "missile_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1158/missile_proof_manual.v",
+          "source_sha256": "eab981b412a02a21a8ca77f8a5af92e47a867d6feb9b939b719358258c9d92c4"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1158/problem.md",
+          "source_sha256": "8beb2e3d74d7ea0bd1453c74114d7c620545770a4771faa927769cef83d18fc9"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2010/NOIP2010_PrisonConflicts",
+      "destination": "y2010/P1525",
+      "alternative": false,
+      "files": [
+        {
+          "source": "prison_conflicts.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1525/P1525.c",
+          "source_sha256": "cf471ae5b69f585f263e5e19c4c939b8d0ec36a788be7fd214eb8f529d027c6e"
+        },
+        {
+          "source": "prison_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1525/prison_goal.v",
+          "source_sha256": "3ad781eea6be1daafe8906b0bf045971b3fc7fde88d14eed183fd6e6a7c83944"
+        },
+        {
+          "source": "prison_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1525/prison_goal_check.v",
+          "source_sha256": "e64944ea8841e4b87ad6007885004f31e20663d8035adba90d49afb7bce92e86"
+        },
+        {
+          "source": "prison_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1525/prison_lib.v",
+          "source_sha256": "2fcb97f3fd9c68e95ab9cddb5f55123bc90d73c7577d3579bd9b8bc1efc9593e"
+        },
+        {
+          "source": "prison_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1525/prison_proof_auto.v",
+          "source_sha256": "4137e15247a59c8088fcb3c91f389d658054638a11e558b725eaca29e70fdee9"
+        },
+        {
+          "source": "prison_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1525/prison_proof_manual.v",
+          "source_sha256": "4f18f4761ffe8a7463c17193fffaf5e5613078760097d775f415b33ce1e13870"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1525/problem.md",
+          "source_sha256": "445cd749f643c9ec13132ce815b2b1bdd3d7f633463aaab0b91222c8fa879a16"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2010/NOIP2010_ThreeKingdoms",
+      "destination": "y2010/P1199",
+      "alternative": false,
+      "files": [
+        {
+          "source": "kingdoms_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1199/kingdoms_goal.v",
+          "source_sha256": "b2bf6d9df6120190c628ca9acb976adb9a98beac3fcbd39d4ee4a8d9a038936b"
+        },
+        {
+          "source": "kingdoms_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1199/kingdoms_goal_check.v",
+          "source_sha256": "e365dc0dce662fc671144c3ee4e7fc56f6c40f03fcc161543fc742a97685829f"
+        },
+        {
+          "source": "kingdoms_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1199/kingdoms_lib.v",
+          "source_sha256": "d5faa7628a20472be426589f5693ba534c27096fb57704e57d43dc54d92399de"
+        },
+        {
+          "source": "kingdoms_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1199/kingdoms_proof_auto.v",
+          "source_sha256": "bfb4f7aa38bf0f60ac8c8f8c92dd096cb378e063bd2273708e1be8d6e220f8ce"
+        },
+        {
+          "source": "kingdoms_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1199/kingdoms_proof_manual.v",
+          "source_sha256": "ce02a9dcc6a7339e31da8607c76f48cc250d3043734efdda107566a76518e07d"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1199/problem.md",
+          "source_sha256": "9d9e442ea09798d3103713d53d315473be902ad7932b77c1a479bcb19e167e2a"
+        },
+        {
+          "source": "three_kingdoms.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1199/P1199.c",
+          "source_sha256": "f0c066fbd0d9fefb38e65d512fc319e9ce72161db3ada7cec6cc1cf6d8ef184d"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2010/NOIP2010_TurtleChess",
+      "destination": "y2010/P1541",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1541/problem.md",
+          "source_sha256": "eb1a4dd20d2029db89f8dae52ba3b2f49298293cb2c7b4bb1e1ac1bb0249f17b"
+        },
+        {
+          "source": "turtle_chess.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1541/P1541.c",
+          "source_sha256": "51f348b81d9304f5feea7adad26200e89529eec8f4056db04a676bd10c9a73ae"
+        },
+        {
+          "source": "turtle_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1541/turtle_goal.v",
+          "source_sha256": "620d97d9c0bf412f2a688ffa53c93fdcb347d94ecf82f68f9ea982be904d9d23"
+        },
+        {
+          "source": "turtle_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1541/turtle_goal_check.v",
+          "source_sha256": "e9122209a82d0c736b189143a335ee666c82ab4136294c1df41cd081e1534ee8"
+        },
+        {
+          "source": "turtle_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1541/turtle_lib.v",
+          "source_sha256": "26e4c660984c85325f4f1147764476eaba0d16990eb094d09242a39486bfd8a9"
+        },
+        {
+          "source": "turtle_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1541/turtle_proof_auto.v",
+          "source_sha256": "f4ac6d65c7a671e34b6f6a6f7802d34da5170d400bb8ad817799f6cd32a306bf"
+        },
+        {
+          "source": "turtle_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1541/turtle_proof_manual.v",
+          "source_sha256": "c53b58da91951ba96d5c91c101bd3bb29dfd5b1f3bbd45e31888cfd1d0a122e1"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2010/NOIP2010_WaterQueue",
+      "destination": "y2010/P1190",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1190/problem.md",
+          "source_sha256": "ba9078bf9e9c31b0d1db787f14c801d84c7591861ffbfde1ff7e8920ef16bf4e"
+        },
+        {
+          "source": "water_queue.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1190/P1190.c",
+          "source_sha256": "7494f79b5e248d8f64175aaa4050273872fbeeeecd5b0fadbd95a4cf9a63330b"
+        },
+        {
+          "source": "water_queue_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1190/water_queue_goal.v",
+          "source_sha256": "887bdc4908587a9e4605dba0173456a19f755898a7586c5631c3cb911edd7bdf"
+        },
+        {
+          "source": "water_queue_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1190/water_queue_goal_check.v",
+          "source_sha256": "f99422ddaace04cd68fe0dfc98383de8f077a14387a8c41d6de2dd86f4bcfb18"
+        },
+        {
+          "source": "water_queue_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1190/water_queue_lib.v",
+          "source_sha256": "dc3ac668d8b26ee5a86290757ab595a66de89a6f30093d2b0608c54a3a82f74c"
+        },
+        {
+          "source": "water_queue_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1190/water_queue_proof_auto.v",
+          "source_sha256": "05dd33d642f563dcbf209c9b3bb8ffe45b91c751b15f2f55e6318b38f1b712b5"
+        },
+        {
+          "source": "water_queue_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1190/water_queue_proof_manual.v",
+          "source_sha256": "ec17d2c54f9a63e53e2a0d124d0b99ef3dd17e8f1337d1d9178643477b57d59a"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2010/NOIP2010_WaterToCity",
+      "destination": "y2010/P1514",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1514/problem.md",
+          "source_sha256": "a91adc9505a25aaf6ac548bf536324068cd337ef3ecb0dd29b32667fd8142066"
+        },
+        {
+          "source": "water_city_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1514/water_city_goal.v",
+          "source_sha256": "2d5335e40769c18ae922c7637e1beae847a572205bdeece79c5e8aab489f86c2"
+        },
+        {
+          "source": "water_city_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1514/water_city_goal_check.v",
+          "source_sha256": "754865ae1a993f0891083cc88570d86923ff1bc51e753ddc1669180c25b52d25"
+        },
+        {
+          "source": "water_city_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1514/water_city_lib.v",
+          "source_sha256": "9820095296b056a39a34f66dcd3a02e1694b67a350a6b99c0b3afa5d52e36cc1"
+        },
+        {
+          "source": "water_city_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1514/water_city_proof_auto.v",
+          "source_sha256": "4dcd7a45d0193575ea388e00488483f631abda0c37235a1fe4dcd959ae0a3539"
+        },
+        {
+          "source": "water_city_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2010/P1514/water_city_proof_manual.v",
+          "source_sha256": "ca1f1c04ff5bb2be55af5b80f779eb72f27300a0902136059e56f650fd910e0a"
+        },
+        {
+          "source": "water_to_city.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2010/P1514/P1514.c",
+          "source_sha256": "35d120609584fe7dad5dd73b33b530e195bbb99394dc232787771723ad857096"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2012/NOIP2012_ClassroomBorrowing",
+      "destination": "y2012/P1083",
+      "alternative": false,
+      "files": [
+        {
+          "source": "classroom_borrowing.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1083/P1083.c",
+          "source_sha256": "d7128a4d3d0643b85794b234938c4651d261c55b6cedd63c8e3899bacd1af603"
+        },
+        {
+          "source": "classroom_borrowing_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1083/classroom_borrowing_goal.v",
+          "source_sha256": "7df7e0cb7698e6540892fc6a80c06fc5388b51808b8c97f78b85963593c6b0bf"
+        },
+        {
+          "source": "classroom_borrowing_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1083/classroom_borrowing_goal_check.v",
+          "source_sha256": "f5811186bf4c327f1433b52faf024a9ae98312abe137c2364e0c25dd85dd3253"
+        },
+        {
+          "source": "classroom_borrowing_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1083/classroom_borrowing_lib.v",
+          "source_sha256": "fb66f3a07a3235d0492fb80e37049777c11411d4faa61ff489802a2473e76061"
+        },
+        {
+          "source": "classroom_borrowing_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1083/classroom_borrowing_proof_auto.v",
+          "source_sha256": "aae73b0c48c7059a4d3980fa77b7f6b53c7f31fbff3d22edfdbac2dac1c057ad"
+        },
+        {
+          "source": "classroom_borrowing_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1083/classroom_borrowing_proof_manual.v",
+          "source_sha256": "d229eb7989efba94adefe3f0cc26097c5f9ebed12bff9025c58ff115aa9cf07c"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1083/problem.md",
+          "source_sha256": "e0a01de7604132613ace1a30544578e922770fcfb7d31af25a7e0144d3490bca"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2012/NOIP2012_CongruenceEquation",
+      "destination": "y2012/P1082",
+      "alternative": false,
+      "files": [
+        {
+          "source": "congruence_equation.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1082/P1082.c",
+          "source_sha256": "19628a106205b5e1cf1a125dee045f7c295107441a71cc014662435b28a369cd"
+        },
+        {
+          "source": "congruence_equation_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1082/congruence_equation_goal.v",
+          "source_sha256": "965286a9615e8de43ba71c6448fd0eeaacb9d89007828f637ae5a3a2b424c675"
+        },
+        {
+          "source": "congruence_equation_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1082/congruence_equation_goal_check.v",
+          "source_sha256": "b476b322c92087ac7385f470628174caadcf4eed146b9b64c4bfb86cdc24f02f"
+        },
+        {
+          "source": "congruence_equation_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1082/congruence_equation_lib.v",
+          "source_sha256": "5924cb328985635008e6149d2b94cad2bf79e897329c8a870d1ba532847deec1"
+        },
+        {
+          "source": "congruence_equation_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1082/congruence_equation_proof_auto.v",
+          "source_sha256": "2a49cc5fe948aae56c32cbcc32edc69c4c9aad8bd3bd07793049cf94d3aeeee2"
+        },
+        {
+          "source": "congruence_equation_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1082/congruence_equation_proof_manual.v",
+          "source_sha256": "b5ac7f3084167f2cf98acbe5642d9659a4bc993ee8524ea7b3683e9021918a82"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1082/problem.md",
+          "source_sha256": "37b956dac9e309140e0806f7f38d4f60bed90705c32b24a9f406951f4a3f4cef"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2012/NOIP2012_FlowerArrangement",
+      "destination": "y2012/P1077",
+      "alternative": false,
+      "files": [
+        {
+          "source": "flower_arrangement.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1077/P1077.c",
+          "source_sha256": "099b7585b1f5c6b4ac00fd35d72024c9ef2ae3f9d30e3880f2690350ea81d0d3"
+        },
+        {
+          "source": "flower_arrangement_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1077/flower_arrangement_goal.v",
+          "source_sha256": "972e5abd8150b5d725459287966385fca374c53f1b41d78dcee62c70feeb1698"
+        },
+        {
+          "source": "flower_arrangement_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1077/flower_arrangement_goal_check.v",
+          "source_sha256": "bbc0ddf57e84a845e748dc4283fdc49fe1f4e7a02e02e3d6520ed9ba36dabbe5"
+        },
+        {
+          "source": "flower_arrangement_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1077/flower_arrangement_lib.v",
+          "source_sha256": "d0044397f23396d04a1288e0b00d9db4ca4355602e0b38e0c2fbc9e9719a3aa3"
+        },
+        {
+          "source": "flower_arrangement_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1077/flower_arrangement_proof_auto.v",
+          "source_sha256": "298f3fe3b187b6ec5aa88d3f5cba9a031637f704338c6851cd81b26625719251"
+        },
+        {
+          "source": "flower_arrangement_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1077/flower_arrangement_proof_manual.v",
+          "source_sha256": "acbf43cca8e223016975aeb7e799788b6211dcf67a4abcb0245a4e2b8a6c3548"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1077/problem.md",
+          "source_sha256": "db5ecc3db0f60332bde3fa4e51cee61ef4ce1a855aaaee5d23ab6fcb693d9235"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2012/NOIP2012_KingsGame",
+      "destination": "y2012/P1080",
+      "alternative": false,
+      "files": [
+        {
+          "source": "kings_game.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1080/P1080.c",
+          "source_sha256": "fa2b25b76559a32d5446b6e78ce3fdab79f4b89861dc7268ac95925e3cc6a01e"
+        },
+        {
+          "source": "kings_game_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1080/kings_game_goal.v",
+          "source_sha256": "a9947a91837e815f1769a36c82da1367eb199e5e37a2241ab3724a5122246dc1"
+        },
+        {
+          "source": "kings_game_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1080/kings_game_goal_check.v",
+          "source_sha256": "599deae54ad0ca5f0ee2291cc104fe484d2581b073606d9dcaf7eab64b053d0a"
+        },
+        {
+          "source": "kings_game_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1080/kings_game_lib.v",
+          "source_sha256": "21f2db34f574ff8c61ce3056dd8635a501c9bb9a66163e883271c6d32be86f76"
+        },
+        {
+          "source": "kings_game_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1080/kings_game_proof_auto.v",
+          "source_sha256": "ec1318ac7289afa3b2811a6111778823387dcbe58698af2c0a34cbbe6b0969d3"
+        },
+        {
+          "source": "kings_game_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1080/kings_game_proof_manual.v",
+          "source_sha256": "3bcdf66a1b28ad45137ded887427d8b59b63ea44b0fe44ca5b54dd15376efa33"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1080/problem.md",
+          "source_sha256": "b2fd7dfd8c9669f6c281230d6b0886d3ff1e8c7ab90bdbd18e725724e6e8c840"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2012/NOIP2012_PrimeFactorization",
+      "destination": "y2012/P1075",
+      "alternative": false,
+      "files": [
+        {
+          "source": "prime_factorization.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1075/P1075.c",
+          "source_sha256": "601d382a07e88337c39431387f8bb639641420734a6c7d02324484272bff60b3"
+        },
+        {
+          "source": "prime_factorization_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1075/prime_factorization_goal.v",
+          "source_sha256": "6b62823f2ff595fba83ac7840d955165fa05b5fb9f67c392c3332cea9111fbdb"
+        },
+        {
+          "source": "prime_factorization_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1075/prime_factorization_goal_check.v",
+          "source_sha256": "94526b7bd6f07347a4f660924369f930438bcfcfb49a844da9a029eb364c2687"
+        },
+        {
+          "source": "prime_factorization_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1075/prime_factorization_lib.v",
+          "source_sha256": "305d01f3e5d8720f9f2c9674af330cec0d3127523c972740bca4452c8e6acb91"
+        },
+        {
+          "source": "prime_factorization_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1075/prime_factorization_proof_auto.v",
+          "source_sha256": "eaebfc04918b362d31e79a1d99ac48a191d09f7d26efd87b1958a7f9836b4095"
+        },
+        {
+          "source": "prime_factorization_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1075/prime_factorization_proof_manual.v",
+          "source_sha256": "8c64cb36e0b41b63bb3a3b98c50035ece98d9bb89a87546dc36e23d3c6e348e3"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1075/problem.md",
+          "source_sha256": "3dad2f8f51c79c42a0992f37291436dc3588b1c7be15b15604dfe192d5504f3c"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2012/NOIP2012_TreasureHunt",
+      "destination": "y2012/P1076",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1076/problem.md",
+          "source_sha256": "95143ce3774ccf06dfc8c9164ce6decc337def66f0b2b3bb2db02e3a6e846f7d"
+        },
+        {
+          "source": "treasure_hunt.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1076/P1076.c",
+          "source_sha256": "fbb0e6448ee7ca2d76f63ac3d89a073135626dc790bf638ee0d2aa959c26edf0"
+        },
+        {
+          "source": "treasure_hunt_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1076/treasure_hunt_goal.v",
+          "source_sha256": "af5213b961c1f9f9f36ff77a498b7a30c4c7504d41e17dbcbf3f899cc04d9a11"
+        },
+        {
+          "source": "treasure_hunt_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1076/treasure_hunt_goal_check.v",
+          "source_sha256": "35ce30e09aee0b90340991f92b2a4f8e4df51f0d16b14033d888780ae831321c"
+        },
+        {
+          "source": "treasure_hunt_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1076/treasure_hunt_lib.v",
+          "source_sha256": "019f57e106b4d257204ec1f2f8179abdb4178e4550d33834e0de0a84fbb481fb"
+        },
+        {
+          "source": "treasure_hunt_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1076/treasure_hunt_proof_auto.v",
+          "source_sha256": "27e7356d87d7b57591dca20ae7b619a43013c285fc2f1b3944e9f9fe287badad"
+        },
+        {
+          "source": "treasure_hunt_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1076/treasure_hunt_proof_manual.v",
+          "source_sha256": "2270848bec26e0201dec4ad1521ff72e3950218163c16cb9f91ca85d2fbc1e78"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2012/NOIP2012_VigenereCipher",
+      "destination": "y2012/P1079",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1079/problem.md",
+          "source_sha256": "5d0811829cabffe6f0f5cbbb56dd32e3e9f9e8a84e3dacc55706b98bf323395b"
+        },
+        {
+          "source": "vigenere_cipher.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2012/P1079/P1079.c",
+          "source_sha256": "d41846951ea00b1981f3c1e49d614d1bc7cc4460444b59fd1d18d22275397c7f"
+        },
+        {
+          "source": "vigenere_cipher_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1079/vigenere_cipher_goal.v",
+          "source_sha256": "3574d79d204b968b87e90738875f981328fa6f34b1442d74b8f1248b1dd701ad"
+        },
+        {
+          "source": "vigenere_cipher_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1079/vigenere_cipher_goal_check.v",
+          "source_sha256": "584f6ea9701c87648f8becc6eef04fb86dc1d797d9cda6143db4074974317e48"
+        },
+        {
+          "source": "vigenere_cipher_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1079/vigenere_cipher_lib.v",
+          "source_sha256": "2ca4223c271216638f24501fe627035e49354cb0f8d872f2ec30d430a5085813"
+        },
+        {
+          "source": "vigenere_cipher_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1079/vigenere_cipher_proof_auto.v",
+          "source_sha256": "3de9bbc68771c036cf0cfafa258a0d3115d773302df2101f9ca7b23ad056c931"
+        },
+        {
+          "source": "vigenere_cipher_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2012/P1079/vigenere_cipher_proof_manual.v",
+          "source_sha256": "0c1b7de762dd873129099ad5c8b871362fc6d6cb36ebf2707324902f1aa77140"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2014/NOIP2014_Abacus",
+      "destination": "y2014/P2141",
+      "alternative": false,
+      "files": [
+        {
+          "source": "abacus_revision.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2141/P2141.c",
+          "source_sha256": "24f395eeed13a230901571994bc2c523ed7bfafd5610152a7872c84e7c0eb87c"
+        },
+        {
+          "source": "abacus_revision_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2141/abacus_revision_goal.v",
+          "source_sha256": "21e123cb0cc24ec581e8930938a7d44a4170214996d7217ff39f3c6a6c9cbb33"
+        },
+        {
+          "source": "abacus_revision_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2141/abacus_revision_goal_check.v",
+          "source_sha256": "c21a3082e575a2c93ec8f79a252406f1d0c6cf93ba85fcd1aab6ae1fb7dc72e5"
+        },
+        {
+          "source": "abacus_revision_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2141/abacus_revision_lib.v",
+          "source_sha256": "e72d42c3bbe7b97febbe1f7e235daef45aee89b737b0bca085337907ee596294"
+        },
+        {
+          "source": "abacus_revision_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2141/abacus_revision_proof_auto.v",
+          "source_sha256": "384e9768f7ca4dd23723d20a53254df2f2061815d1d4c25c5e29d03e8884517c"
+        },
+        {
+          "source": "abacus_revision_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2141/abacus_revision_proof_manual.v",
+          "source_sha256": "5858edf2bb02287e0adc53d92e3a5968a987ad5f62ce74f7d7f0006aeaf4ec9c"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2141/problem.md",
+          "source_sha256": "4a58550caab2e0a0c949b8d1ed05334e4051e198526478aea33c1586d96e80c2"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2014/NOIP2014_Equation",
+      "destination": "y2014/P2312",
+      "alternative": false,
+      "files": [
+        {
+          "source": "equation_bigint.h",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2312/equation_bigint.h",
+          "source_sha256": "ef6d5dfdc9110a00d90c8cfe19e4067152d018c5672000b55827256899c7a2df"
+        },
+        {
+          "source": "equation_fast.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2312/P2312.c",
+          "source_sha256": "4a64c099a96fbc777a0082df756c57292ea53bc626a4d826348037a3a6e017bd"
+        },
+        {
+          "source": "equation_fast_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2312/equation_fast_goal.v",
+          "source_sha256": "6534375610d94427f4ea9066fd768ccb3ec2ccc43a8e42256f7a97421b82849e"
+        },
+        {
+          "source": "equation_fast_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2312/equation_fast_goal_check.v",
+          "source_sha256": "4100955aa979560b1c55f52bde2a50cd6e9c19371398906594ba1c76969e603e"
+        },
+        {
+          "source": "equation_fast_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2312/equation_fast_lib.v",
+          "source_sha256": "71b09ea3a06bb485251fbfd2008f2ecf90f89d537a54c67fbaa574841a9a3409"
+        },
+        {
+          "source": "equation_fast_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2312/equation_fast_proof_auto.v",
+          "source_sha256": "88c5957b75a3c6b7284723dabb91cbf5fd15c5feb7787589eab116d054eee48e"
+        },
+        {
+          "source": "equation_fast_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2312/equation_fast_proof_manual.v",
+          "source_sha256": "d44e29fcf2ffae316a596cc5e8440c1dc42869e18b1557c30279e3d16df07e07"
+        },
+        {
+          "source": "equation_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2312/equation_lib.v",
+          "source_sha256": "006a03696f15434718efadbc073dfad99e015144e71b087f1e1b45c579da6390"
+        },
+        {
+          "source": "equation_revision_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2312/equation_revision_lib.v",
+          "source_sha256": "29b4c09803df2ab033722c6ecd45555b7563166eeb6becdb832fa682965002dd"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2312/problem.md",
+          "source_sha256": "edb522d994b8f309d5a6721b724daa459b66d2b65f10bf507cf7ad212632baa1"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2014/NOIP2014_FlappyBird",
+      "destination": "y2014/P1941",
+      "alternative": false,
+      "files": [
+        {
+          "source": "flappy.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P1941/P1941.c",
+          "source_sha256": "cff1f213f6d0a3b1ff429ffcc81ff71168ee131493d2a6e13f4bfb303eaf6a99"
+        },
+        {
+          "source": "flappy_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1941/flappy_goal.v",
+          "source_sha256": "c2cadc585db373bc6aab8fb8711a77f06ccedcd52728cc6a80b161e30bc65dfb"
+        },
+        {
+          "source": "flappy_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1941/flappy_goal_check.v",
+          "source_sha256": "e53e91a666d45b229f6e99ddaa24a5aca563b13a4262ae67455e6ca3120e674f"
+        },
+        {
+          "source": "flappy_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1941/flappy_lib.v",
+          "source_sha256": "8105cc2b7a8193c74289294d885bf060c51041a107b116f5bcfd540def4381e4"
+        },
+        {
+          "source": "flappy_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1941/flappy_proof_auto.v",
+          "source_sha256": "cfd524ad3ae6d311aaa93a8161bf6f6f8ba0636c04590a11997f6dc55fb45c9d"
+        },
+        {
+          "source": "flappy_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1941/flappy_proof_manual.v",
+          "source_sha256": "a7b09ea51c828e406fe35643eb8c89f909da417c33a74a09bfaf038028cda73f"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P1941/problem.md",
+          "source_sha256": "af110af8ef4b960642ee338a96c208562775d5cb1026497962eb4e440a3c7b3d"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2014/NOIP2014_Ratio",
+      "destination": "y2014/P2118",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2118/archive_problem.md",
+          "source_sha256": "af110af8ef4b960642ee338a96c208562775d5cb1026497962eb4e440a3c7b3d"
+        },
+        {
+          "source": "ratio_revision.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2118/P2118.c",
+          "source_sha256": "4ae3dc1001778ab48bff2bb7c5e60690cb283029dd5fbe56f9f752fb9b009fdc"
+        },
+        {
+          "source": "ratio_revision_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2118/ratio_revision_goal.v",
+          "source_sha256": "00763f1509d6166545f89f60845aeb6bd8c41fa67cd7ce2a29d057d102758d93"
+        },
+        {
+          "source": "ratio_revision_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2118/ratio_revision_goal_check.v",
+          "source_sha256": "857f75de0e2ced486d230d5e3954a3222507a34fe6aca20f41a5f89df25e0320"
+        },
+        {
+          "source": "ratio_revision_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2118/ratio_revision_lib.v",
+          "source_sha256": "2347ea4f834a8ffbb1c82cecdd92bffcdaa8ecd9646ed886fc758979ccf021b0"
+        },
+        {
+          "source": "ratio_revision_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2118/ratio_revision_proof_auto.v",
+          "source_sha256": "34c33a149666b33267c7d7c07e6846ad92a9c010f87e547fe297d3b4bae7cf0b"
+        },
+        {
+          "source": "ratio_revision_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2118/ratio_revision_proof_manual.v",
+          "source_sha256": "bddd07b650fdb805d4139d6dfa4eb6d4fc8a99fdee94588b3acd473a17692f32"
+        }
+      ],
+      "statement_correction": "Original mismatched statement retained as archive_problem.md."
+    },
+    {
+      "archive_directory": "2014/NOIP2014_RPSLS",
+      "destination": "y2014/P1328",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P1328/problem.md",
+          "source_sha256": "f52ebf0c754b3e15948b548c83f67e9e3af654ffccc7c8e566ce3d12dd9207bb"
+        },
+        {
+          "source": "rps.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P1328/P1328.c",
+          "source_sha256": "3c1efcd6630f391c8b3374314740fa09ab7b2a6649a2a8606c45648fbfdd27b8"
+        },
+        {
+          "source": "rps_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1328/rps_goal.v",
+          "source_sha256": "96ad1ef3890154a5fb9404623b888ef1e75284ac8a86c60bb629d90e89af58d1"
+        },
+        {
+          "source": "rps_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1328/rps_goal_check.v",
+          "source_sha256": "6cdb445d51294e964b09c21a0323ef266a9ee9a2beca9a218a629e3b3bb395ce"
+        },
+        {
+          "source": "rps_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1328/rps_lib.v",
+          "source_sha256": "dca74042aef837a03e506c39404dfe7cdff480916b65c1f664e0b3a7e6f78c9c"
+        },
+        {
+          "source": "rps_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1328/rps_proof_auto.v",
+          "source_sha256": "f8282fbbd1a500643bc076e4fd1c8a84b1ef88299dfa3cc75aa7ba79c442b3fb"
+        },
+        {
+          "source": "rps_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P1328/rps_proof_manual.v",
+          "source_sha256": "c411dcb6de6a050823af4051540d9713d8e7674a687ea433d6d4e42f0d25f9db"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2014/NOIP2014_Spiral",
+      "destination": "y2014/P2239",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2239/archive_problem.md",
+          "source_sha256": "f52ebf0c754b3e15948b548c83f67e9e3af654ffccc7c8e566ce3d12dd9207bb"
+        },
+        {
+          "source": "spiral_revision.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2239/P2239.c",
+          "source_sha256": "2d68aca79a3e1365c2041c6f9cef474a94f4488d423c88795183b769ac7f6ae9"
+        },
+        {
+          "source": "spiral_revision_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2239/spiral_revision_goal.v",
+          "source_sha256": "df098c8d12ff0b868eb17bad05f785f4f7caa2938a84d3d36c1ba79334a650f5"
+        },
+        {
+          "source": "spiral_revision_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2239/spiral_revision_goal_check.v",
+          "source_sha256": "a1d8f86c2c221b77443899534771f083b8b8f9732e090df80b879ea55cf54450"
+        },
+        {
+          "source": "spiral_revision_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2239/spiral_revision_lib.v",
+          "source_sha256": "66c7b8af46401a6507cff888c6ca0e1d63303d4287ea74a5fb0b6a09da6fc2e3"
+        },
+        {
+          "source": "spiral_revision_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2239/spiral_revision_proof_auto.v",
+          "source_sha256": "9a6cfac9bb9b7a8c51792da3bec2b0cdfcf093e1fa7c472dea34f2a784733b26"
+        },
+        {
+          "source": "spiral_revision_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2239/spiral_revision_proof_manual.v",
+          "source_sha256": "f75825a7d8f03c2ff5436ca078cf6338e83ba22511c5f7343a44afc9b09b6b02"
+        }
+      ],
+      "statement_correction": "Original mismatched statement retained as archive_problem.md."
+    },
+    {
+      "archive_directory": "2014/NOIP2014_Submatrix",
+      "destination": "y2014/P2258",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2258/problem.md",
+          "source_sha256": "1ccedae07f869f5c1d04486a6b765b56e330114be85b243edf14bebee02c4c12"
+        },
+        {
+          "source": "submatrix_revision.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2258/P2258.c",
+          "source_sha256": "101c194c9773e2e6cf93169ab64b4446ab08a6a1871ccfc5055baef04f5b5177"
+        },
+        {
+          "source": "submatrix_revision_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2258/submatrix_revision_goal.v",
+          "source_sha256": "40da2be8afd5bb8e11b05b3656baea1c01850ced14c82ff316651bb7ec81415d"
+        },
+        {
+          "source": "submatrix_revision_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2258/submatrix_revision_goal_check.v",
+          "source_sha256": "d81fbb95764643ee30f0b1f18729b55ba2f4aa9b7ef3b6a1e8d0c069bca78296"
+        },
+        {
+          "source": "submatrix_revision_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2258/submatrix_revision_lib.v",
+          "source_sha256": "dad2feaea8eb418be1e158948be4846179222d3ec4dd4de18f6c864c02ae62b3"
+        },
+        {
+          "source": "submatrix_revision_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2258/submatrix_revision_proof_auto.v",
+          "source_sha256": "8afa4119adf2b8ccdf9de6966033a01f94531d53825e477d8bb39dab0de21a71"
+        },
+        {
+          "source": "submatrix_revision_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2258/submatrix_revision_proof_manual.v",
+          "source_sha256": "ae0d6437b405b1ba9d3da0b6d827085a083fbb18fcfcf265d50cd12b744f7ee8"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2014/NOIP2014_Wireless",
+      "destination": "y2014/P2038",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2038/problem.md",
+          "source_sha256": "9dc76c43b906988459596e3d27920cb29415b39e54d1e2d78f65cab718d5acdc"
+        },
+        {
+          "source": "wireless.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2014/P2038/P2038.c",
+          "source_sha256": "ed82461ab68866a7ab66821cd36a89de9f5c6f394f94147f16c4c71405bf9d76"
+        },
+        {
+          "source": "wireless_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2038/wireless_goal.v",
+          "source_sha256": "2a6a2f682512869ab2e2589a007d8d47e3e0d4ab2fcc4162998a5de7b6536312"
+        },
+        {
+          "source": "wireless_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2038/wireless_goal_check.v",
+          "source_sha256": "452c26f3969a44a8e1dcf80066ef2a602c9308501aa1a5e90968589298fd9232"
+        },
+        {
+          "source": "wireless_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2038/wireless_lib.v",
+          "source_sha256": "ee3ed40c2031beddd319c257538cee59366c5dbfedb25b8f3fd9d841c1a7488b"
+        },
+        {
+          "source": "wireless_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2038/wireless_proof_auto.v",
+          "source_sha256": "0177416ac82d49854b18fdabf21eb85f7d3ab5c94e193eb92e728812a40c62a7"
+        },
+        {
+          "source": "wireless_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2014/P2038/wireless_proof_manual.v",
+          "source_sha256": "79e41d76916d21ae0b44c8f9375e7131e35b18fe1710c267146f4ba4e0801703"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2016/Y2016_Binomial_Problem",
+      "destination": "y2016/P2822/caoshuyuan",
+      "alternative": true,
+      "files": [
+        {
+          "source": "binomial_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2822/caoshuyuan/binomial_goal.v",
+          "source_sha256": "d6c6ddb5523eff1abd959d2fcb5c51d25c9fdb9b2af2bad18ae874e09cc8d372"
+        },
+        {
+          "source": "binomial_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2822/caoshuyuan/binomial_goal_check.v",
+          "source_sha256": "723e1dabba90c98283a60c24c2224d9a5fb385b3de3f1bcd742be99873d35bf4"
+        },
+        {
+          "source": "binomial_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2822/caoshuyuan/binomial_lib.v",
+          "source_sha256": "fa03defb709d314413bb749d77a9fda71ac8767bd9c8161eb5b48a9c965a2713"
+        },
+        {
+          "source": "binomial_problem.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2822/caoshuyuan/P2822.c",
+          "source_sha256": "0a40ecdec924cfcba499ae65208699b63ea2b4ba007563e0ac40131fffcc59e5"
+        },
+        {
+          "source": "binomial_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2822/caoshuyuan/binomial_proof_auto.v",
+          "source_sha256": "2952a36d17950e7dd400d49ca1cf19ae686a8479b21ecd3a6835fe40ac34fceb"
+        },
+        {
+          "source": "binomial_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2822/caoshuyuan/binomial_proof_manual.v",
+          "source_sha256": "f44e41e86e1e5dbc1f20175c9910f1fb14e39eae4b44c93bb98931688e29a542"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2822/caoshuyuan/problem.md",
+          "source_sha256": "e11bb815bbaf6f2c934afdbe0db42c87a050d12a9d9dcee86f1badb58df47a68"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2016/Y2016_Buying_Pencils",
+      "destination": "y2016/P1909",
+      "alternative": false,
+      "files": [
+        {
+          "source": "buying_pencils.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P1909/P1909.c",
+          "source_sha256": "aae7f405fbc76e4f3efec8dcff2277fd970e56a5d65bc09113872015d226a060"
+        },
+        {
+          "source": "pencils_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1909/pencils_goal.v",
+          "source_sha256": "d9e874c51c22fac8e9d38f4ee4c9d9e7a6e96e6751b08a6593c133ccb5f6ab94"
+        },
+        {
+          "source": "pencils_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1909/pencils_goal_check.v",
+          "source_sha256": "93591807587e4404fbd00a3d3449a0870c68f6f3cf203161fd3d568112d288b8"
+        },
+        {
+          "source": "pencils_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1909/pencils_lib.v",
+          "source_sha256": "a19edc0c2cbbbd1dee93255cfbff50b5ba965f7084395911a4a11612c2f56053"
+        },
+        {
+          "source": "pencils_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1909/pencils_proof_auto.v",
+          "source_sha256": "4ef9abd8d79f2c2b8cd2c5c6ad1f0d20166103ca6e2548f7fc75e14174ab81b2"
+        },
+        {
+          "source": "pencils_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1909/pencils_proof_manual.v",
+          "source_sha256": "a9f3427a80ace493d19e24cc24e2db67d6f74865340de79b963b2a908a94c5a9"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P1909/problem.md",
+          "source_sha256": "a704dec49de90564f000290825ca36a739b429ae8bcc2b0d4eca62fe90eaf14f"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2016/Y2016_Earthworms",
+      "destination": "y2016/P2827",
+      "alternative": false,
+      "files": [
+        {
+          "source": "earthworms.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2827/P2827.c",
+          "source_sha256": "db59e6f5a7837374710a639298111f8f594d698a008aac83ac7b9f5770c66933"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2827/problem.md",
+          "source_sha256": "707d5639af20c1de00d9e7950d48d0647382bfa7a4c26ade8d98fce240977ef0"
+        },
+        {
+          "source": "worms_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2827/worms_goal.v",
+          "source_sha256": "3ed4972133c94f275f9977e205766ebceca9ab43408cb913cca4684463505b5e"
+        },
+        {
+          "source": "worms_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2827/worms_goal_check.v",
+          "source_sha256": "7d652b83c1fccf1b9587a75394c018c2591b63558e1a03ee78092e5e26cae7bf"
+        },
+        {
+          "source": "worms_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2827/worms_lib.v",
+          "source_sha256": "c19ab631b791767fa748baaa930e06248e933c0fe74f7d6c13eba567cda9a4b0"
+        },
+        {
+          "source": "worms_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2827/worms_proof_auto.v",
+          "source_sha256": "a405274bcc81a69f8bd9b938b13e1b6cb4ed879f435172b8d1b452e06ff2355e"
+        },
+        {
+          "source": "worms_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2827/worms_proof_manual.v",
+          "source_sha256": "758dde1805d87858f8edac5991dd536a94ce92f500ecab1e57abac1d0f08b94c"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2016/Y2016_Harbor",
+      "destination": "y2016/P2058",
+      "alternative": false,
+      "files": [
+        {
+          "source": "harbor.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2058/P2058.c",
+          "source_sha256": "6ed488b95e2f6356fa2df9b20e075021fc0a48a215dec3d58932fecb42c5c5f8"
+        },
+        {
+          "source": "harbor_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2058/harbor_goal.v",
+          "source_sha256": "3aad54a633898c64b310412b0eadb3bbc6ce0d776ab141302b8a5edc8aae4869"
+        },
+        {
+          "source": "harbor_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2058/harbor_goal_check.v",
+          "source_sha256": "d7b65704d8df42aeb364d1fce1beb24762349643e61b2fa1795cc73db57ff8ab"
+        },
+        {
+          "source": "harbor_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2058/harbor_lib.v",
+          "source_sha256": "ad1c4f2af1c1b1bed884e4f83d6f95e83936f237bfe9c95b60b2702015c1ec26"
+        },
+        {
+          "source": "harbor_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2058/harbor_proof_auto.v",
+          "source_sha256": "0ab5eec28ada5a645ab6075757a3da33d27092a2b849681f3fc9a040ac71be9f"
+        },
+        {
+          "source": "harbor_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2058/harbor_proof_manual.v",
+          "source_sha256": "842d7a858404db41d5787c047e1bbdbf81bed1cf1189274d001111c45a4a5ebd"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2058/problem.md",
+          "source_sha256": "c0478e4cd64c5d514878d4dd0ec4f3240c921cf731fc84682e827fcdf0460c67"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2016/Y2016_Magic_Array",
+      "destination": "y2016/P2119",
+      "alternative": false,
+      "files": [
+        {
+          "source": "magic_array.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2119/P2119.c",
+          "source_sha256": "20f195b71db23ee3058991f0cb789bb5eb7ec4be95e218f8719f98a4ab819f83"
+        },
+        {
+          "source": "magic_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2119/magic_goal.v",
+          "source_sha256": "6ef4b3cad21d16da39b393f1abd673554b617ed707274acda85913cf925521e8"
+        },
+        {
+          "source": "magic_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2119/magic_goal_check.v",
+          "source_sha256": "7ad6d83847bf3e73f87fada7321c88b6314c095a9de86102363dda0de89aee7c"
+        },
+        {
+          "source": "magic_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2119/magic_lib.v",
+          "source_sha256": "2c4fe40fc07d3837f2c7252140b6d3b5efa810a7f33f4fccbbe814f83b3149f6"
+        },
+        {
+          "source": "magic_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2119/magic_proof_auto.v",
+          "source_sha256": "fb31f01e3814ef9ee7d08aa1db2d83bcb2efa0a130d249019c9f5aa192229eea"
+        },
+        {
+          "source": "magic_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2119/magic_proof_manual.v",
+          "source_sha256": "70512a8a27e0e2e7188bb02cb3d95bb1f79a38f904ff3f212713f1c7e59dd27a"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2119/problem.md",
+          "source_sha256": "11d2829913f9b6de3d3296fa6dedfe206b1c5abd1db1b1c49643fbb458340ef0"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2016/Y2016_Palindromic_Dates",
+      "destination": "y2016/P2010",
+      "alternative": false,
+      "files": [
+        {
+          "source": "paldates_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2010/paldates_goal.v",
+          "source_sha256": "a4052969b4433d19cc964551ccf6fd40763248a0e39eac334509fb0cdfc63e34"
+        },
+        {
+          "source": "paldates_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2010/paldates_goal_check.v",
+          "source_sha256": "baf3b7d1dd77e71f81a962322a2c4fc13f1fc57b579d1496cfe40974fbec7c69"
+        },
+        {
+          "source": "paldates_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2010/paldates_lib.v",
+          "source_sha256": "d0e3ac46e2d0f7f3c52890bfaad19bd0876f17b2388a66a1feab406819b9d55a"
+        },
+        {
+          "source": "paldates_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2010/paldates_proof_auto.v",
+          "source_sha256": "ffe9352ba5910f66f93e6a8310990395b19df680daa9201497351eb024f244c7"
+        },
+        {
+          "source": "paldates_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P2010/paldates_proof_manual.v",
+          "source_sha256": "861e66e35620ffc37deee8516d907957b2520e68ec0a781290fcbf589ebb6895"
+        },
+        {
+          "source": "palindromic_dates.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2010/P2010.c",
+          "source_sha256": "c13a4e15389baa3dc7bcf2158991affdb8dca44e1798fd76b0ce5b613414fa08"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P2010/problem.md",
+          "source_sha256": "19b0a1ff8e78907b4cdd85002a401ee40d05189836a730d9540dbd9df12a2b63"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2016/Y2016_Toy_Puzzle",
+      "destination": "y2016/P1563",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P1563/problem.md",
+          "source_sha256": "2e4ebb5be0f49030672df8d1d9900d48f12fe3658a9d8c6c8727a4b63c50e183"
+        },
+        {
+          "source": "toy_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1563/toy_goal.v",
+          "source_sha256": "f5bdddf6a81033b447155984da4b58c9b3443206edf22e6c1ad1799870b793fa"
+        },
+        {
+          "source": "toy_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1563/toy_goal_check.v",
+          "source_sha256": "389135e33aaf3be2f0681c2cf4c9e4af7d56660656b0ad3c20a341293b7bbddd"
+        },
+        {
+          "source": "toy_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1563/toy_lib.v",
+          "source_sha256": "f251353ceb7a9a218d92cc116df2049844534b9d9b0a759351bfdd39cacf0e03"
+        },
+        {
+          "source": "toy_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1563/toy_proof_auto.v",
+          "source_sha256": "fafae14e047b0b090685e1253ea17fa394914af0efc4b5b25fa9907bf494846b"
+        },
+        {
+          "source": "toy_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2016/P1563/toy_proof_manual.v",
+          "source_sha256": "6ba393bb2f625358461889a67641093c357265e346a017cd304f2aa0f1eda19f"
+        },
+        {
+          "source": "toy_puzzle.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2016/P1563/P1563.c",
+          "source_sha256": "be30a5d92270dad1a53607a38aac44ff8dd3dad81d9e72c9a1547fa77b750c94"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2018/NOIP2018_DragonTiger",
+      "destination": "y2018/P5016",
+      "alternative": false,
+      "files": [
+        {
+          "source": "dragon.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5016/P5016.c",
+          "source_sha256": "a036598245ba896e0f1eb73f3c7caa62873e23dd95cec1b193f9d02f652091dc"
+        },
+        {
+          "source": "dragon_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5016/dragon_goal.v",
+          "source_sha256": "eb36ff5ccb80218ac885ab4fb52a70f0a078bdf9bd839e73b48a5dab921be59c"
+        },
+        {
+          "source": "dragon_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5016/dragon_goal_check.v",
+          "source_sha256": "874486cceb1caddb2a3cc1db3507aa539d6cf70b99cddb9c360bee65741c8b9e"
+        },
+        {
+          "source": "dragon_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5016/dragon_lib.v",
+          "source_sha256": "f69607dbb7ceb6805173e77ee084b1d55efc7b6fc214dbcbaca9d528efc19c16"
+        },
+        {
+          "source": "dragon_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5016/dragon_proof_auto.v",
+          "source_sha256": "eb14af3ab91aec905f8f990e06ab013f2ab0c22a4d730e897666c783bcfec32f"
+        },
+        {
+          "source": "dragon_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5016/dragon_proof_manual.v",
+          "source_sha256": "cef4c03eaed28034479445272923d09c0856dcd0ef0cf3a7e771eaa16aa84b20"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5016/problem.md",
+          "source_sha256": "93783b2ef7269d9cd44a48e44b9a348f83392c830444575117b46a1848e3a812"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2018/NOIP2018_MoneySystem",
+      "destination": "y2018/P5020/caoshuyuan",
+      "alternative": true,
+      "files": [
+        {
+          "source": "money.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5020/caoshuyuan/P5020.c",
+          "source_sha256": "04e36c6b02d4801ed9ef7a4a0c5c0f5e877afacc73cbdc3f1d1c3e4fc3f4c6c2"
+        },
+        {
+          "source": "money_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5020/caoshuyuan/money_goal.v",
+          "source_sha256": "04036cefeaa395bf6214ec6954b3dcca90990434a96b672f419a1c383ba4f44c"
+        },
+        {
+          "source": "money_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5020/caoshuyuan/money_goal_check.v",
+          "source_sha256": "d0e3fccc28ce4a4b27fe720b519c4ef6df5afd451f2fc0b93510e71ed8343e0b"
+        },
+        {
+          "source": "money_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5020/caoshuyuan/money_lib.v",
+          "source_sha256": "40242e2e8ccc0a6c418f33460ca08aa6cb878f178c7a384546fc90ab8ca03027"
+        },
+        {
+          "source": "money_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5020/caoshuyuan/money_proof_auto.v",
+          "source_sha256": "0e18adac3c5117436f828337e036377c3662aabb3a4f83ba6dc2079a4e11700f"
+        },
+        {
+          "source": "money_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5020/caoshuyuan/money_proof_manual.v",
+          "source_sha256": "222fd44e508ee9d28e258022efe3388db0b5c88e2c047cc4627019f1bc4756a5"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5020/caoshuyuan/problem.md",
+          "source_sha256": "9af188ae221dd5451b108e0d781b6a79c08f5e222a595825ad6c24c8bd3a43e7"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2018/NOIP2018_NumberGame",
+      "destination": "y2018/P5023",
+      "alternative": false,
+      "files": [
+        {
+          "source": "game.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5023/P5023.c",
+          "source_sha256": "298d7ba72bff89f9d1bb456b6417ab4332f9797a3e56b1e3e7c42eb378ccb148"
+        },
+        {
+          "source": "game_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5023/game_goal.v",
+          "source_sha256": "2730e049b7a5582e1f969c09b8637da5461bd716e7bcc71392c3f4b3321c0285"
+        },
+        {
+          "source": "game_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5023/game_goal_check.v",
+          "source_sha256": "30a61b84b687eed4d0b2571a39d23763fdd9e1a4f6ae0aa6a10ac97a7b4fa757"
+        },
+        {
+          "source": "game_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5023/game_lib.v",
+          "source_sha256": "61b171b682b9f0543f2dfa5437bf41682a8e08ccb7bd0da0408cbc6aced58d91"
+        },
+        {
+          "source": "game_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5023/game_proof_auto.v",
+          "source_sha256": "afa1fc7b66f4acb82c96abc12cb73b13aae08d3f2d93cb6514571e2b6b7df6ef"
+        },
+        {
+          "source": "game_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5023/game_proof_manual.v",
+          "source_sha256": "2ad93c19d72bf5492e8c4a583691ba0e00bada4b899b8b60dcd2e39277eaedb5"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5023/problem.md",
+          "source_sha256": "ada717245a02fa611fd4485d4389027c761d6b53ad90256ea18999253d094910"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2018/NOIP2018_RoadPaving",
+      "destination": "y2018/P5019/caoshuyuan",
+      "alternative": true,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5019/caoshuyuan/problem.md",
+          "source_sha256": "fb482c58d23d717cfeb383afa651a2f961a4a25c16a3144a6b7dcb739339d273"
+        },
+        {
+          "source": "road.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5019/caoshuyuan/P5019.c",
+          "source_sha256": "6f39bebea8ec6c660404f5c3d9b709e0aeb461a3e69f51889849f9364c3b3af5"
+        },
+        {
+          "source": "road_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5019/caoshuyuan/road_goal.v",
+          "source_sha256": "e95b69320c56ee2ff166a52a77ae1cecf1ca337b200a60bc6c62ba44b71c3ca9"
+        },
+        {
+          "source": "road_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5019/caoshuyuan/road_goal_check.v",
+          "source_sha256": "ed1f57d708fab4defdbee0ee62b13fde3416504d398f3cfed90e057e65cb6ab9"
+        },
+        {
+          "source": "road_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5019/caoshuyuan/road_lib.v",
+          "source_sha256": "4a5acca5466a69e8396fca629022c24e0659063e32fb1aacb4d9b3c671b0397d"
+        },
+        {
+          "source": "road_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5019/caoshuyuan/road_proof_auto.v",
+          "source_sha256": "df48a08efbbf94cd66eacd2eb3d28187b80141b63d8e9cd1d3a00c29cf6d9dd1"
+        },
+        {
+          "source": "road_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5019/caoshuyuan/road_proof_manual.v",
+          "source_sha256": "98121d0069b937161f03a49598a31bce1f31bb48bbfa7bf013980912c8e0529c"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2018/NOIP2018_ShuttleBus",
+      "destination": "y2018/P5017",
+      "alternative": false,
+      "files": [
+        {
+          "source": "bus.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5017/P5017.c",
+          "source_sha256": "9548e43ff1ae36cf291ec3431ed9def61461a2e03b45522ab3839b7157f0176d"
+        },
+        {
+          "source": "bus_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5017/bus_goal.v",
+          "source_sha256": "475ee7c583a9350ed54fd378ae741f7ef563ea512a1a9fcc4f6009cadb2a3719"
+        },
+        {
+          "source": "bus_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5017/bus_goal_check.v",
+          "source_sha256": "86db1ac8ba0bfb88fe46d037a4702e33b26e560b17cc9488fcaf8d53cc1cb66e"
+        },
+        {
+          "source": "bus_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5017/bus_lib.v",
+          "source_sha256": "b49a8126391c7da72d2321d60432cfad5828d3db2f9106575b45d5f097446555"
+        },
+        {
+          "source": "bus_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5017/bus_proof_auto.v",
+          "source_sha256": "2a87dbe9c52946215bbf6280f1e0e7f569d17dba750291100b40f3b1891f2f33"
+        },
+        {
+          "source": "bus_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5017/bus_proof_manual.v",
+          "source_sha256": "57edd983ca852be49fcd2f4ec9c1e5256d88515a9df623c8b610ba9ffcd48081"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5017/problem.md",
+          "source_sha256": "4f49cc17b496a4d3f15c7692e5b052b729ca520cf0ce6fd7525cfccb8cf24089"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2018/NOIP2018_TitleStatistics",
+      "destination": "y2018/P5015",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5015/problem.md",
+          "source_sha256": "4c6b922b86b19700038cd0cd69920fa54fa33e70679bf3032eaad287a406bf13"
+        },
+        {
+          "source": "solution_verify.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2018/P5015/P5015.c",
+          "source_sha256": "aad6422248cb4b4fac590b04a31778f794ef68b55fdff700a20821aa63d5af36"
+        },
+        {
+          "source": "title_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5015/title_goal.v",
+          "source_sha256": "a3d872d797ffa031f0c2c1e65bc7ba0a18e9c08e6d86d812dcff09b4126eb914"
+        },
+        {
+          "source": "title_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5015/title_goal_check.v",
+          "source_sha256": "7ca23081a63e6dbc9660754f9da9b7e5befed02fddc56a5958ab65117ddab3f6"
+        },
+        {
+          "source": "title_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5015/title_lib.v",
+          "source_sha256": "043e0a551368e6a600f0cf99edf33a5c8e957ba0a5fd1a0186051576f164edb8"
+        },
+        {
+          "source": "title_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5015/title_proof_auto.v",
+          "source_sha256": "31068464e72d714ac2c12cbefeb9c563df435aeb7d283d498eb6e290940a040f"
+        },
+        {
+          "source": "title_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2018/P5015/title_proof_manual.v",
+          "source_sha256": "0759b1793319ea66052646788c2f880c599a1ffe6430465a103a68f9fffc1001"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2020/NOIP2020_BallGame",
+      "destination": "y2020/P7115",
+      "alternative": false,
+      "files": [
+        {
+          "source": "ball.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2020/P7115/P7115.c",
+          "source_sha256": "c33b5db9ee78f94ad40257abf91b69bea534f50811b6f01fea760bdcc4efaadc"
+        },
+        {
+          "source": "ball_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7115/ball_goal.v",
+          "source_sha256": "0f0aca5dd8b308af6c7e3fb3422989029f11406a64c9fbbcf97fb98cd16d96b8"
+        },
+        {
+          "source": "ball_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7115/ball_goal_check.v",
+          "source_sha256": "669ea96889f3b2c624e06608cfafb8c48fca80934b01df1daf37491c9a35cc1e"
+        },
+        {
+          "source": "ball_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7115/ball_lib.v",
+          "source_sha256": "cf5a2392fd64e867e1d1f526f646a79a7065707744d26e831b0081e4c041e8f9"
+        },
+        {
+          "source": "ball_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7115/ball_proof_auto.v",
+          "source_sha256": "f0aa112575619e896dabace360381cc69989ee770ac40e71ee2ad47799c036e9"
+        },
+        {
+          "source": "ball_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7115/ball_proof_manual.v",
+          "source_sha256": "b3bee55f1f225c423b0faa59d2d23d1a58f7e1c8573e4c514013c2fdf6e49929"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2020/P7115/problem.md",
+          "source_sha256": "d57b9fb98bde7f608846a12c733600e55c51ff0b7eb2ba9f40ab540e260f876f"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2020/NOIP2020_StringMatching",
+      "destination": "y2020/P7114",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2020/P7114/problem.md",
+          "source_sha256": "83bc8147b177785c12207c6bca9d34a8b17d7c6b7a2cad88092ff8929f9291a2"
+        },
+        {
+          "source": "stringmatch.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2020/P7114/P7114.c",
+          "source_sha256": "626ef00ab47a232feb014824b753c7110e76261f3f2c2e90002b9cb49f04f01f"
+        },
+        {
+          "source": "stringmatch_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7114/stringmatch_goal.v",
+          "source_sha256": "582df9765ae5699812fcaef80b631dfa4af31e07e84b8358ceef0a8105087718"
+        },
+        {
+          "source": "stringmatch_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7114/stringmatch_goal_check.v",
+          "source_sha256": "3cd8f686e83de1a004e9590038e01c341a903504f8039dda0024365f82650fda"
+        },
+        {
+          "source": "stringmatch_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7114/stringmatch_lib.v",
+          "source_sha256": "96973492ed1c85dda9635f7fa0ad4a3072325667a871c36cb94b6bac68bf56b4"
+        },
+        {
+          "source": "stringmatch_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7114/stringmatch_proof_auto.v",
+          "source_sha256": "a70fe2b53c6cbd4304bd2255c7d74a380164acdc7fda8e7043a318cae50c73ad"
+        },
+        {
+          "source": "stringmatch_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7114/stringmatch_proof_manual.v",
+          "source_sha256": "3204cd1686bc38ff83a195af682b76e295c5830245ae59e42c30c6d48ffaead9"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2020/NOIP2020_WeChatSteps",
+      "destination": "y2020/P7116",
+      "alternative": false,
+      "files": [
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2020/P7116/problem.md",
+          "source_sha256": "841a482ca68805e95f30537a0fcbb532b207cdaf974044f8a4598168f9c5c41a"
+        },
+        {
+          "source": "solution_verify_compact.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2020/P7116/P7116.c",
+          "source_sha256": "3b6bb97bc34f46363ab89d809915713a70aa724424328792650928ad786c49fb"
+        },
+        {
+          "source": "walk_compact_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7116/walk_compact_goal.v",
+          "source_sha256": "3b2f678d64a3cad7136f8df7ca78bddd4e2f5f0dfd5f4ee74b2c4e2eacb342ec"
+        },
+        {
+          "source": "walk_compact_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7116/walk_compact_goal_check.v",
+          "source_sha256": "74e15d950d8daae39ae929b1131fd707a6e93021744de5048fa9c3af0df2e26c"
+        },
+        {
+          "source": "walk_compact_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7116/walk_compact_lib.v",
+          "source_sha256": "b3c7fd602bcdfe6b1265cc29d492c49478e83fa4fc0818b1a18781cb54989b1b"
+        },
+        {
+          "source": "walk_compact_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7116/walk_compact_proof_auto.v",
+          "source_sha256": "9924bb826237385750aec29ad751feb01c904e58e7f67e1c2355be83a677c5e7"
+        },
+        {
+          "source": "walk_compact_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2020/P7116/walk_compact_proof_manual.v",
+          "source_sha256": "98ab1d6b4fd0f7e3232b78efc81e265933a93170b51099b2b22e2f4170f34173"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2022/NOIP2022_Meow",
+      "destination": "y2022/P8866",
+      "alternative": false,
+      "files": [
+        {
+          "source": "meow.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2022/P8866/P8866.c",
+          "source_sha256": "ffb86d46ecaf7329d30a4874faf1a1ebd6ff1526cd99a8eb4549fce1dc603aee"
+        },
+        {
+          "source": "meow_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8866/meow_goal.v",
+          "source_sha256": "860a9a9cb24857ab92f72953577d1ffb2fd2fca397ce6d25eda1cb41129f1ccc"
+        },
+        {
+          "source": "meow_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8866/meow_goal_check.v",
+          "source_sha256": "f2b16a1d95957bd23029f203ae136cce1e49b78d14d881a6d4933708ec463f8b"
+        },
+        {
+          "source": "meow_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8866/meow_lib.v",
+          "source_sha256": "f476045c3e9ae9d4f872ea4e0a1ab84e2c678e452898040f8fa9c7016b419c5e"
+        },
+        {
+          "source": "meow_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8866/meow_proof_auto.v",
+          "source_sha256": "ac1c2d29e86e867c25c75e136237dd4f927726e110534268bdea2127a820177e"
+        },
+        {
+          "source": "meow_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8866/meow_proof_manual.v",
+          "source_sha256": "40a842b56ce3874691d0906ce2ad42c51b26c7004ce3388285266342ce0ecb4b"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2022/P8866/problem.md",
+          "source_sha256": "484fd39b722e2ca6044ca0b8e1a84f2e8e980f04a3dbfd5635612025da97d30e"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2022/NOIP2022_Plant",
+      "destination": "y2022/P8865",
+      "alternative": false,
+      "files": [
+        {
+          "source": "plant.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2022/P8865/P8865.c",
+          "source_sha256": "8cb39e1b1f48fb175efbeda227ebb68f4141e1fd96a28b92ba6954f16ce3821b"
+        },
+        {
+          "source": "plant_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8865/plant_goal.v",
+          "source_sha256": "bfa917d505e33d8720840c326eb4c28e0b9e80c11278f595b239484dde5cd968"
+        },
+        {
+          "source": "plant_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8865/plant_goal_check.v",
+          "source_sha256": "d64acf1ace6f1f5d9ba9d8375cc95d0a0b971db0bdf30b7cd38463de92269cca"
+        },
+        {
+          "source": "plant_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8865/plant_lib.v",
+          "source_sha256": "7f8c02b4545da8b7019a7cdf5de41072b7bc1566225c92beb330ac6e6fe14019"
+        },
+        {
+          "source": "plant_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8865/plant_proof_auto.v",
+          "source_sha256": "2bc6eecb035e41104205865fcf3e38173a8f69be6dabd1d86bbddee6f0c907a7"
+        },
+        {
+          "source": "plant_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2022/P8865/plant_proof_manual.v",
+          "source_sha256": "8e707cb2b906ec797f338fe1563058c71a131b1e569761f7245240caba15880c"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2022/P8865/problem.md",
+          "source_sha256": "537579d3cc14227390859e6b741e7fb5fbe4c57ae779b0ea270eaa87e3773ea8"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2024/NOIP2024_EditStrings",
+      "destination": "y2024/P11361",
+      "alternative": false,
+      "files": [
+        {
+          "source": "edit.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2024/P11361/P11361.c",
+          "source_sha256": "d5f47b593b1000443b63ae43358730bd8cc4e3a571c7bbc3d70d4502556c8d0a"
+        },
+        {
+          "source": "edit_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11361/edit_goal.v",
+          "source_sha256": "d3b998d017720d877330d119b71bd55188f2ca85bdf61703f627d23f2a7bf631"
+        },
+        {
+          "source": "edit_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11361/edit_goal_check.v",
+          "source_sha256": "bdbe3328b22e33d46b84ef93397d16a1166fc002035bf2de08a73595901ee0a2"
+        },
+        {
+          "source": "edit_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11361/edit_lib.v",
+          "source_sha256": "a084f07f3f94b0f19b328d7dcc43c927fe0327a16429d86c1f93b29a3026e7b5"
+        },
+        {
+          "source": "edit_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11361/edit_proof_auto.v",
+          "source_sha256": "97f36120e4a783568ec73c796a27cafee0043442feb2bb710acde667dde8e8c6"
+        },
+        {
+          "source": "edit_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11361/edit_proof_manual.v",
+          "source_sha256": "2d6bb1e7373d7b8ecf022fcdd48c72452c4dc9f9d7dedf0fe8ea165c1059480d"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2024/P11361/problem.md",
+          "source_sha256": "e194763e58ffdb669727d02a9b08635d5048b7b64b070e3cef3f35a572a3b987"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2024/NOIP2024_LostAssignment",
+      "destination": "y2024/P11362",
+      "alternative": false,
+      "files": [
+        {
+          "source": "assign.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2024/P11362/P11362.c",
+          "source_sha256": "ff070cb55f2ab3c4c9dbcde2ea7061638696bd9c9f9073371f32643da9a8f46d"
+        },
+        {
+          "source": "assign_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11362/assign_goal.v",
+          "source_sha256": "2ccb34f86499b625dcd73209449f2491672058e764a0843adf5c9163c957af17"
+        },
+        {
+          "source": "assign_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11362/assign_goal_check.v",
+          "source_sha256": "414614f0bc24b7827ac1dbb1441d05d7c9fb68594955bd93f15ed537360398d9"
+        },
+        {
+          "source": "assign_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11362/assign_lib.v",
+          "source_sha256": "be7fbb8e723eb305e147a6180c6bc40529961fce9c71cb309b5d469d20015ebd"
+        },
+        {
+          "source": "assign_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11362/assign_proof_auto.v",
+          "source_sha256": "6caef96bfb164d954708bfa02af6f7ae72de6f9e7065306db728a16cca630028"
+        },
+        {
+          "source": "assign_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2024/P11362/assign_proof_manual.v",
+          "source_sha256": "698919f101ba2a26d74db41b5c4e573a0eb1d91b461462c3b9a296cdfe72075e"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2024/P11362/problem.md",
+          "source_sha256": "8677e70f6c1e058b95de0054cf7c692d18272094111ea8730a6422c947c7d598"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2026/NOIP2026_Bird",
+      "destination": "y2026/P18117",
+      "alternative": false,
+      "files": [
+        {
+          "source": "bird.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2026/P18117/P18117.c",
+          "source_sha256": "afa4a335c93a2b276fbc29aa0dd3bec4998902065630072c56c09ba141cfe02b"
+        },
+        {
+          "source": "bird_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18117/bird_goal.v",
+          "source_sha256": "2ec8bdc3a4f92287747eab19868447f55f74f83ef24bd2519b9f1b7ad43fde84"
+        },
+        {
+          "source": "bird_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18117/bird_goal_check.v",
+          "source_sha256": "bdc6d95f040859936e77beb25cef78393ca8f27d7337b11ff67d4baa7e6cfbe6"
+        },
+        {
+          "source": "bird_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18117/bird_lib.v",
+          "source_sha256": "4fd67070e319c6ef6bc620c81e286d91872de63b13bdcca6a7f15061933612b2"
+        },
+        {
+          "source": "bird_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18117/bird_proof_auto.v",
+          "source_sha256": "fe32b38217c4910023d87700a3f5e26ff2178ee6b4b1a1ab2cadb2afef6de182"
+        },
+        {
+          "source": "bird_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18117/bird_proof_manual.v",
+          "source_sha256": "8f7fedda43bfae5c5d20e59fab18d3a33b8d604d4d13c13b236b85ece17151e1"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2026/P18117/problem.md",
+          "source_sha256": "57346cc46f4991e12a2e741d58c6ba7ccacda3b596491db30f6f16d80add8616"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2026/NOIP2026_Brave",
+      "destination": "y2026/P18116",
+      "alternative": false,
+      "files": [
+        {
+          "source": "brave.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2026/P18116/P18116.c",
+          "source_sha256": "7e58d4f3ef006d74ae5311a9061fadaa88692773ae403c2b07e1e4c60dd299b3"
+        },
+        {
+          "source": "brave_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18116/brave_goal.v",
+          "source_sha256": "83adae9d0fe89950252aaccf56e2014535968426105ebc501c3165fe4a2d7b00"
+        },
+        {
+          "source": "brave_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18116/brave_goal_check.v",
+          "source_sha256": "3e5888511ac908cb4486ac88d013e57dcb7498e59cb03a074f891e3de1270ed4"
+        },
+        {
+          "source": "brave_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18116/brave_lib.v",
+          "source_sha256": "bd1045b6f9d2bb69454ca0eec2f7edc233aadffdc1d281baaad29bf3434b1087"
+        },
+        {
+          "source": "brave_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18116/brave_proof_auto.v",
+          "source_sha256": "05772be099efa35de8a4a729c53884b44488476ff00b297cfdb347383435e072"
+        },
+        {
+          "source": "brave_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18116/brave_proof_manual.v",
+          "source_sha256": "aa635d7b549df87f0c82bbd28ff392849347dce7704e7848993802b1fc8d0d90"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2026/P18116/problem.md",
+          "source_sha256": "b437e7318b66bec16e66d6c780ce59f02dfedb11ad9a4676b3d5c0fbbda80bbb"
+        }
+      ]
+    },
+    {
+      "archive_directory": "2026/NOIP2026_Chord",
+      "destination": "y2026/P18115",
+      "alternative": false,
+      "files": [
+        {
+          "source": "chord.c",
+          "path": "QCP_examples/LLM_bench/NOIP/y2026/P18115/P18115.c",
+          "source_sha256": "2de0330f0a7c661484bf8b7bd916ced5ed545060f118122739994ef4990103ce"
+        },
+        {
+          "source": "chord_goal.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18115/chord_goal.v",
+          "source_sha256": "3abf96a74d1cf1c66694353ce1a7eeb0ffe6c66184e241dd86d580f581dbb169"
+        },
+        {
+          "source": "chord_goal_check.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18115/chord_goal_check.v",
+          "source_sha256": "f09e1fd8bc81fe31d0f5ddbd6a20a23544f807522d631c36e1628b6a6ab7fef6"
+        },
+        {
+          "source": "chord_lib.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18115/chord_lib.v",
+          "source_sha256": "26a162bb9fa91050f11d14f5a4529674afe048a30b54aa13c2187f9ad14c448b"
+        },
+        {
+          "source": "chord_proof_auto.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18115/chord_proof_auto.v",
+          "source_sha256": "c2c4e12e7a848a9890b0b8341c176ce677157361de0ec98a6e7d5ec2949c77c3"
+        },
+        {
+          "source": "chord_proof_manual.v",
+          "path": "Rocq/examples/LLM_bench/NOIP/y2026/P18115/chord_proof_manual.v",
+          "source_sha256": "86ac36befe75ed6a32bc1c695e12d55cab87154af937fc72279674e73bfef16c"
+        },
+        {
+          "source": "problem.md",
+          "path": "QCP_examples/LLM_bench/NOIP/y2026/P18115/problem.md",
+          "source_sha256": "f8e8ee69cd31f26e0cddaade03d731dbd1cb39a61b34fcc1479275ae701712a8"
+        }
+      ]
+    }
+  ],
+  "archive_sha256": "ddb7acf540a79a05d881a0ff27abb8cfafabfbdb5bc9e2d1d91912d4e6a0460b",
+  "supplementary_archive_review": {
+    "archive": "曹书源NOIP(1).rar",
+    "archive_sha256": "07a16f5887d64b06795d3a1704179ed94c5352ed6682e42079d9d785e75eb564",
+    "review_date": "2026-12-10",
+    "original_files": 374,
+    "revised_files": 375,
+    "identical_files": 372,
+    "removed_files": [],
+    "files": [
+      {
+        "path": "2020/NOIP2020_WeChatSteps/walk_lib.v",
+        "change": "added",
+        "sha256": "86d28258968eae97f902fc2eda218e99d6705acbe1ce31b120f6cbfe994453b9",
+        "destination": "Rocq/examples/LLM_bench/NOIP/y2020/P7116/walk_lib.v",
+        "imported_sha256": "53b83be822d9855e77f77b6bea062028fe8e93ca6ee9d77739343338c4acaffe",
+        "adaptation": "From Coq Require Import changed to From Stdlib Require Import for Rocq 9.1; definitions unchanged."
+      },
+      {
+        "path": "2014/NOIP2014_Ratio/problem.md",
+        "change": "modified",
+        "sha256": "23765ce9a4580ce72ef9d589a40802d769c80a0d4b176b4fa85d530c20fc3335",
+        "destination": "QCP_examples/LLM_bench/NOIP/y2014/P2118/problem.md",
+        "imported_sha256": "23765ce9a4580ce72ef9d589a40802d769c80a0d4b176b4fa85d530c20fc3335"
+      },
+      {
+        "path": "2014/NOIP2014_Spiral/problem.md",
+        "change": "modified",
+        "sha256": "72302bd700ba674bba0e7022ab93e292c851cd06b41b24022e83d8dbfebed755",
+        "destination": "QCP_examples/LLM_bench/NOIP/y2014/P2239/problem.md",
+        "imported_sha256": "72302bd700ba674bba0e7022ab93e292c851cd06b41b24022e83d8dbfebed755"
+      }
+    ],
+    "applied_to_case_directories": true,
+    "P7116_proof_refresh": "completed; fresh generation matched and Dune goal-check passed; 561 generated Admitted placeholders retained",
+    "applied_date": "2026-12-11"
+  }
+}

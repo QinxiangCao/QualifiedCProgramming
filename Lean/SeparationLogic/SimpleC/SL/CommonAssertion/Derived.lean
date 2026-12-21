@@ -15,64 +15,13 @@ variable (Arch : CArchSig) (Endian : CEndianSig) (CRules : SeparationLogicSig)
 
 def canonical : DerivedPredSig Arch Endian CRules := {}
 
-noncomputable abbrev sizeof_front_end_type : front_end_type -> Int :=
-  CNotationSig.sizeof_front_end_type Arch
-
-theorem sizeof_bool : sizeof_front_end_type Arch FET_bool = 1 :=
-  CNotationSig.sizeof_bool Arch
-
-theorem sizeof_int : sizeof_front_end_type Arch FET_int = 4 :=
-  CNotationSig.sizeof_int Arch
-
-theorem sizeof_char : sizeof_front_end_type Arch FET_char = 1 :=
-  CNotationSig.sizeof_char Arch
-
-theorem sizeof_int64 : sizeof_front_end_type Arch FET_int64 = 8 :=
-  CNotationSig.sizeof_int64 Arch
-
-theorem sizeof_short : sizeof_front_end_type Arch FET_short = 2 :=
-  CNotationSig.sizeof_short Arch
-
-theorem sizeof_uint : sizeof_front_end_type Arch FET_uint = 4 :=
-  CNotationSig.sizeof_uint Arch
-
-theorem sizeof_uchar : sizeof_front_end_type Arch FET_uchar = 1 :=
-  CNotationSig.sizeof_uchar Arch
-
-theorem sizeof_uint64 : sizeof_front_end_type Arch FET_uint64 = 8 :=
-  CNotationSig.sizeof_uint64 Arch
-
-theorem sizeof_int128 : sizeof_front_end_type Arch FET_int128 = 16 :=
-  CNotationSig.sizeof_int128 Arch
-
-theorem sizeof_uint128 : sizeof_front_end_type Arch FET_uint128 = 16 :=
-  CNotationSig.sizeof_uint128 Arch
-
-theorem sizeof_ushort : sizeof_front_end_type Arch FET_ushort = 2 :=
-  CNotationSig.sizeof_ushort Arch
-
-theorem sizeof_float : sizeof_front_end_type Arch FET_float = 4 :=
-  CNotationSig.sizeof_float Arch
-
-theorem sizeof_double : sizeof_front_end_type Arch FET_double = 8 :=
-  CNotationSig.sizeof_double Arch
-
-theorem sizeof_long_double : sizeof_front_end_type Arch FET_long_double = 16 :=
-  CNotationSig.sizeof_long_double Arch
-
-theorem sizeof_ptr :
-    sizeof_front_end_type Arch FET_ptr = Arch.ptr_size_Z :=
-  CNotationSig.sizeof_ptr Arch
-
-theorem sizeof_ptr_pos : 0 < sizeof_front_end_type Arch FET_ptr :=
-  CNotationSig.sizeof_ptr_pos Arch
-
-abbrev eval_addr := CNotationSig.eval_addr Arch
-abbrev addr_of_array_subst := CNotationSig.addr_of_array_subst Arch
-abbrev addr_of_array_subst' := CNotationSig.addr_of_array_subst' Arch
-abbrev const_array_pi := CNotationSig.const_array_pi Arch
-abbrev const_array_pi' := CNotationSig.const_array_pi' Arch
-abbrev addr_of_arrow_field := CNotationSig.addr_of_arrow_field Arch
+-- C layout is supplied by the caller's CEnv, independently of storage architecture.
+export SimpleC.SL.CNotation
+  (sizeof_front_end_type sizeof_bool sizeof_int sizeof_char sizeof_int64
+   sizeof_short sizeof_uint sizeof_uchar sizeof_uint64 sizeof_int128
+   sizeof_uint128 sizeof_ushort sizeof_float sizeof_double sizeof_long_double
+   sizeof_ptr eval_addr addr_of_array_subst addr_of_array_subst'
+   const_array_pi const_array_pi' addr_of_arrow_field)
 
 abbrev addr_max_unsigned : Int := Arch.addr_max_unsigned
 abbrev ptr_size : Nat := Arch.ptr_size
@@ -110,6 +59,10 @@ abbrev n_bytes_to_Z_single := Endian.n_bytes_to_Z_single
 abbrev n_bytes_to_Z_range := Endian.n_bytes_to_Z_range
 abbrev merge_n_bytes_eqm := Endian.merge_n_bytes_eqm
 abbrev merge_n_bytes_value_eqm := Endian.merge_n_bytes_value_eqm
+
+theorem ptr_aligned_aligned_4 (hdiv : (4 : Int) ∣ Arch.ptr_align) :
+    ∀ x, aligned Arch (ptr_align Arch) x -> Z.modulo x 4 = 0 :=
+  Arch.ptr_aligned_aligned_4 hdiv
 
 theorem eqm_bytes_to_Z_eq (n : Nat) (v1 v2 : Vector Int n) :
     bytes_eqm Endian n v1 v2 ->
@@ -214,6 +167,15 @@ def isvalidptr_long_double (x : Int) : Prop :=
 def isvalidptr (x : Int) : Prop :=
   x >= 0 ∧ x + ptr_size_Z Arch - 1 <= addr_max_unsigned Arch ∧
     Arch.aligned Arch.ptr_align x
+
+theorem isvalidptr_valid_object (x : addr) :
+    isvalidptr Arch x ↔ Arch.valid_object x Arch.ptr_size_Z Arch.ptr_align := by
+  have hnonneg : 0 ≤ Arch.ptr_size_Z := Int.le_of_lt Arch.ptr_size_pos
+  constructor
+  · intro h
+    exact ⟨⟨h.1, hnonneg, h.2.1⟩, h.2.2⟩
+  · intro h
+    exact ⟨h.1.1, h.1.2.2, h.2⟩
 
 abbrev valid_ptr_value : Int -> Prop := Arch.valid_ptr_value
 
@@ -414,13 +376,92 @@ abbrev undef_store_finite_long_double : addr -> CRules.expr :=
 
 def store_ptr (x : addr) (v : Int) : CRules.expr :=
   CRules.andp
-    (CRules.coq_prop (valid_object Arch x (sizeof_front_end_type Arch FET_ptr) Arch.ptr_align ∧
+    (CRules.coq_prop (valid_object Arch x (Arch.ptr_size_Z) Arch.ptr_align ∧
       valid_ptr_value Arch v))
-    (store_bytes_Z Endian CRules x (sizeof_front_end_type Arch FET_ptr).toNat v)
+    (store_bytes_Z Endian CRules x (Arch.ptr_size_Z).toNat v)
 
 def undef_store_ptr (x : addr) : CRules.expr :=
-  CRules.andp (CRules.coq_prop (valid_object Arch x (sizeof_front_end_type Arch FET_ptr) Arch.ptr_align))
-    (undef_store_bytes CRules x (sizeof_front_end_type Arch FET_ptr).toNat)
+  CRules.andp (CRules.coq_prop (valid_object Arch x (Arch.ptr_size_Z) Arch.ptr_align))
+    (undef_store_bytes CRules x (Arch.ptr_size_Z).toNat)
+
+omit Arch Endian in
+private theorem byte_store_sepcon_emp_eq (P : CRules.expr) :
+    CRules.sepcon P CRules.emp = P := by
+  funext state
+  apply propext
+  exact ⟨CRules.toContext.derivable1_sepcon_emp_l P state,
+    CRules.toContext.derivable1_sepcon_emp_r P state⟩
+
+omit Arch in
+theorem store_4byte_bytes_Z (x value : Int) :
+    store_4byte Endian CRules x value = store_bytes_Z Endian CRules x 4 value := by
+  funext state
+  apply propext
+  constructor
+  · rintro ⟨z1, z2, z3, z4, hz, hmem⟩
+    refine ⟨#v[z1, z2, z3, z4],
+      (Endian.merge_int_equiv_merge_n_bytes z1 z2 z3 z4 value).mp hz, ?_⟩
+    simpa [store_bytes, vector_head, vector_tail,
+      byte_store_sepcon_emp_eq, Int.add_assoc] using hmem
+  · rintro ⟨bytes, hz, hmem⟩
+    have heq : #v[bytes[0], bytes[1], bytes[2], bytes[3]] = bytes := by
+      apply Vector.ext
+      intro i hi
+      have hcases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
+      rcases hcases with rfl | rfl | rfl | rfl <;> rfl
+    rw [← heq] at hz hmem
+    refine ⟨bytes[0], bytes[1], bytes[2], bytes[3],
+      (Endian.merge_int_equiv_merge_n_bytes (bytes[0]) (bytes[1]) (bytes[2]) (bytes[3]) value).mpr hz, ?_⟩
+    simpa [store_bytes, vector_head, vector_tail,
+      byte_store_sepcon_emp_eq, Int.add_assoc] using hmem
+
+omit Arch in
+theorem store_8byte_bytes_Z (x value : Int) :
+    store_8byte Endian CRules x value = store_bytes_Z Endian CRules x 8 value := by
+  funext state
+  apply propext
+  constructor
+  · rintro ⟨z1, z2, z3, z4, z5, z6, z7, z8, hz, hmem⟩
+    refine ⟨#v[z1, z2, z3, z4, z5, z6, z7, z8],
+      (Endian.merge_int64_equiv_merge_n_bytes z1 z2 z3 z4 z5 z6 z7 z8 value).mp hz, ?_⟩
+    simpa [store_bytes, vector_head, vector_tail,
+      byte_store_sepcon_emp_eq, Int.add_assoc] using hmem
+  · rintro ⟨bytes, hz, hmem⟩
+    have heq : #v[bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7]] = bytes := by
+      apply Vector.ext
+      intro i hi
+      have hcases : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 := by omega
+      rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
+    rw [← heq] at hz hmem
+    refine ⟨bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7],
+      (Endian.merge_int64_equiv_merge_n_bytes (bytes[0]) (bytes[1]) (bytes[2]) (bytes[3]) (bytes[4]) (bytes[5]) (bytes[6]) (bytes[7]) value).mpr hz, ?_⟩
+    simpa [store_bytes, vector_head, vector_tail,
+      byte_store_sepcon_emp_eq, Int.add_assoc] using hmem
+
+omit Endian in
+theorem undef_store_ptr_bytes (x : addr) :
+    undef_store_ptr Arch CRules x =
+      CRules.andp (CRules.coq_prop (isvalidptr Arch x))
+        (store_bytes_noninit CRules x Arch.ptr_size) := by
+  funext state
+  apply propext
+  constructor
+  · intro h
+    exact ⟨(isvalidptr_valid_object Arch x).mpr h.1, h.2⟩
+  · intro h
+    exact ⟨(isvalidptr_valid_object Arch x).mp h.1, h.2⟩
+
+theorem store_ptr_bytes_Z (x value : Int) :
+    store_ptr Arch Endian CRules x value =
+      CRules.andp (CRules.coq_prop (isvalidptr Arch x ∧ valid_ptr_value Arch value))
+        (store_bytes_Z Endian CRules x Arch.ptr_size value) := by
+  funext state
+  apply propext
+  constructor
+  · intro h
+    exact ⟨⟨(isvalidptr_valid_object Arch x).mpr h.1.1, h.1.2⟩, h.2⟩
+  · intro h
+    exact ⟨⟨(isvalidptr_valid_object Arch x).mp h.1.1, h.1.2⟩, h.2⟩
 
 def Invalid_store {A : Type} (_x : addr) (_value : A) : CRules.expr :=
   CRules.coq_prop False
@@ -433,56 +474,77 @@ def dup_data_at_error (_x : addr) : CRules.expr :=
 
 def dup_data_at_error_prop : Prop := True
 
-def store_array_rec {A : Type}
-    (storeA : addr -> Int -> A -> CRules.expr) (x : addr)
-    (lo hi : Int) : List A -> CRules.expr
-  | [] =>
-      CRules.andp (CRules.coq_prop (lo = hi))
-        (CRules.andp (CRules.coq_prop (([] : List A) = [])) CRules.emp)
+-- Index folding has no address layout, element size, or CEnv dependency.
+def indexed_seg {A : Type}
+    (P : Int -> A -> CRules.expr) (lo hi : Int) : List A -> CRules.expr
+  | [] => CRules.andp (CRules.coq_prop (lo = hi)) CRules.emp
   | a :: rest =>
-      CRules.sepcon (storeA x lo a)
-        (store_array_rec storeA x (lo + 1) hi rest)
+      CRules.sepcon (P lo a) (indexed_seg P (lo + 1) hi rest)
 
-def store_array_missing_i_rec {A : Type}
-    (storeA : addr -> Int -> A -> CRules.expr) (x : addr)
-    (i lo hi : Int) : List A -> CRules.expr
+def indexed_missing_i {A : Type}
+    (P : Int -> A -> CRules.expr) (i lo hi : Int) : List A -> CRules.expr
   | [] => CRules.coq_prop False
   | a :: rest =>
       CRules.orp
         (CRules.andp (CRules.coq_prop (i = lo))
-          (store_array_rec CRules storeA x (lo + 1) hi rest))
+          (indexed_seg CRules P (lo + 1) hi rest))
         (CRules.andp (CRules.coq_prop (i > lo))
-          (CRules.sepcon (storeA x lo a)
-            (store_array_missing_i_rec storeA x i (lo + 1) hi rest)))
+          (CRules.sepcon (P lo a)
+            (indexed_missing_i P i (lo + 1) hi rest)))
 
-def store_array {A : Type}
-    (storeA : addr -> Int -> A -> CRules.expr) (x : addr)
-    (n : Int) (values : List A) : CRules.expr :=
-  store_array_rec CRules storeA x 0 n values
+def indexed_full {A : Type}
+    (P : Int -> A -> CRules.expr) (n : Int) (values : List A) : CRules.expr :=
+  indexed_seg CRules P 0 n values
 
-def store_undef_array_rec
-    (storeA : addr -> Int -> CRules.expr) (x : addr)
-    (lo hi : Int) : Nat -> CRules.expr
+def indexed_undef_seg
+    (P : Int -> CRules.expr) (lo hi : Int) : Nat -> CRules.expr
   | 0 => CRules.andp (CRules.coq_prop (lo = hi)) CRules.emp
   | n + 1 =>
-      CRules.sepcon (storeA x lo)
-        (store_undef_array_rec storeA x (lo + 1) hi n)
+      CRules.sepcon (P lo) (indexed_undef_seg P (lo + 1) hi n)
 
-def store_undef_array_missing_i_rec
-    (storeA : addr -> Int -> CRules.expr) (x : addr)
-    (i lo hi : Int) : Nat -> CRules.expr
+def indexed_undef_missing_i
+    (P : Int -> CRules.expr) (i lo hi : Int) : Nat -> CRules.expr
   | 0 => CRules.coq_prop False
   | n + 1 =>
       CRules.orp
         (CRules.andp (CRules.coq_prop (i = lo))
-          (store_undef_array_rec CRules storeA x (lo + 1) hi n))
+          (indexed_undef_seg CRules P (lo + 1) hi n))
         (CRules.andp (CRules.coq_prop (i > lo))
-          (CRules.sepcon (storeA x lo)
-            (store_undef_array_missing_i_rec storeA x i (lo + 1) hi n)))
+          (CRules.sepcon (P lo)
+            (indexed_undef_missing_i P i (lo + 1) hi n)))
+
+def indexed_undef_full (P : Int -> CRules.expr) (n : Int) : CRules.expr :=
+  indexed_undef_seg CRules P 0 n n.toNat
+
+-- Coq retains these address-parameterized entry points as thin wrappers.
+def store_array_rec {A : Type}
+    (storeA : addr -> Int -> A -> CRules.expr) (x : addr)
+    (lo hi : Int) (values : List A) : CRules.expr :=
+  indexed_seg CRules (storeA x) lo hi values
+
+def store_array_missing_i_rec {A : Type}
+    (storeA : addr -> Int -> A -> CRules.expr) (x : addr)
+    (i lo hi : Int) (values : List A) : CRules.expr :=
+  indexed_missing_i CRules (storeA x) i lo hi values
+
+def store_array {A : Type}
+    (storeA : addr -> Int -> A -> CRules.expr) (x : addr)
+    (n : Int) (values : List A) : CRules.expr :=
+  indexed_full CRules (storeA x) n values
+
+def store_undef_array_rec
+    (storeA : addr -> Int -> CRules.expr) (x : addr)
+    (lo hi : Int) (n : Nat) : CRules.expr :=
+  indexed_undef_seg CRules (storeA x) lo hi n
+
+def store_undef_array_missing_i_rec
+    (storeA : addr -> Int -> CRules.expr) (x : addr)
+    (i lo hi : Int) (n : Nat) : CRules.expr :=
+  indexed_undef_missing_i CRules (storeA x) i lo hi n
 
 def store_undef_array
     (storeA : addr -> Int -> CRules.expr) (x : addr) (n : Int) : CRules.expr :=
-  store_undef_array_rec CRules storeA x 0 n n.toNat
+  indexed_undef_full CRules (storeA x) n
 
 def store_align4_list : List Int -> CRules.expr
   | [] => CRules.emp
@@ -573,12 +635,6 @@ def poly_undef_store : front_end_type -> addr -> CRules.expr
   | FET_long_double => undef_store_long_double Arch CRules
   | FET_ptr => undef_store_ptr Arch CRules
   | FET_struct _ | FET_union _ | FET_enum _ | FET_alias _ => Invalid_undef_store CRules
-
-def struct_padding (_x : lvalue_expr) (_struct_name : String) : CRules.expr :=
-  CRules.emp
-
-def union_padding (_x : lvalue_expr) (_union_name _field_name : String) : CRules.expr :=
-  CRules.emp
 
 omit Arch Endian
 

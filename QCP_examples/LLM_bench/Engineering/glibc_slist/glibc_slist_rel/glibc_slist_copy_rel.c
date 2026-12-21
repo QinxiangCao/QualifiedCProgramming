@@ -2,11 +2,10 @@
 
 /*@ Import Coq Require Import glibc_slist_copy_rel_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_copy_rel_lib */
-/*@ Printing Lean Name list_append_raw_M := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.list_append_raw_rel_lib.list_append_raw_M */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_copy_rel_lib */
-/*@ Extern Coq (early_result :: * => * => *) */
-/*@ Extern Coq (glibc_slist_clean_copy_result: list Z -> list Z -> Prop) */
-/*@ Extern Coq 
+/*@ Extern (early_result :: * => * => *) */
+/*@ Extern (glibc_slist_clean_copy_result: list Z -> list Z -> Prop) */
+/*@ Extern
                (maketuple: {A} {B} -> A -> B -> (A * B))
                (glibc_slist_clean_copy_M: list Z -> program unit (list Z * list Z))
                (glibc_slist_clean_copy_M_loop: list Z -> list Z -> list Z -> program unit (early_result (list Z * list Z) (list Z * list Z)))

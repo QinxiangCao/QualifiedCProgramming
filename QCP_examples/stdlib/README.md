@@ -1,9 +1,47 @@
 # Verified libc implementation examples
 
-This directory contains the existing QCP standard-library contracts (`string.h`
-and `string.strategies`) and implementation case studies under `musl/` and
+This directory contains the QCP standard-library contracts (`string.h`,
+`stdlib.h` and `string.strategies`) and implementation case studies under `musl/` and
 `glibc/`. The implementation contracts do **not** replace the generic contracts:
 the machine models, integer prototypes and memory preconditions differ.
+
+## Public headers and specification provenance
+
+Every published function contract must come from an implementation checked in
+this repository. Reuse its exact signature, preconditions and postconditions;
+do not generalize ASCII bytes, bounds, pointer widths or overlap guarantees
+without a corresponding verification. The implementations below consume the
+public headers with `/*@ default */`, so there is one source of each contract.
+
+| Header / functions | Implementation under `QCP_examples/` | Rocq interface under `Rocq/examples/` |
+| --- | --- | --- |
+| `string.h`: `strlen` | `LLM_bench/Engineering/string/strlen.c` | `LLM_bench/Engineering/string/strlen_goal_check.v` |
+| `string.h`: `memcpy`, `memmove`, `memset` | `LLM_bench/Engineering/string/memory.c` | `LLM_bench/Engineering/string/memory_goal_check.v` |
+| `string.h`: `memchr`, `strchr` | `LLM_bench/Engineering/string/search.c` | `LLM_bench/Engineering/string/search_goal_check.v` |
+| `string.h`: `strcmp`, `strncmp` | `LLM_bench/Engineering/string/strcmp.c` | `LLM_bench/Engineering/string/strcmp_goal_check.v` |
+| `string.h`: `strcpy`, `strncpy` | `LLM_bench/Engineering/string/strcpy.c` | `LLM_bench/Engineering/string/strcpy_goal_check.v` |
+| `string.h`: `strcat`, `strncat` | `LLM_bench/Engineering/string/strcat.c` | `LLM_bench/Engineering/string/strcat_goal_check.v` |
+| `stdlib.h`: `abs` | `QCP_demos_human/simple_arith/abs.c` (also `QCP_demos_LLM`) | `QCP_demos_human/simple_arith/abs_goal_check.v` |
+
+These interfaces check the manual functional proofs. Their generated automatic
+safety obligations currently use `Admitted`, following QCP's trusted automatic
+solver workflow; they are **not** entirely closed Rocq proofs. A successful
+Rocq build alone does not discharge those assumptions. The table records the
+existing verification scope, and does not claim that every backend has proved
+every contract. `memchr.c` is an additional verification of the same header spec.
+
+The generic string API retains QCP's `int` lengths and ASCII restrictions.
+`strcmp`/`strncmp` retain the exact byte-difference result proved for these
+implementations. `abs` excludes `INT_MIN`. `stddef.h` keeps QCP's existing
+`unsigned int` model of `size_t`; it is not the host ABI's definition.
+No `math.h` is published yet: the repository has no matching verified floating
+point library function contracts to export. Integer `abs` belongs to `stdlib.h`.
+
+New examples use `Extern`. `Extern Coq`, `Extern Lean` and `Extern Isabelle`
+remain accepted aliases of the same logical declaration; select imports and
+printed names with the backend-specific `Import` and `Printing` annotations.
+
+## Implementation-specific contracts
 
 | Case | Implementation / public specification | Formal interface | Scope |
 | --- | --- | --- | --- |

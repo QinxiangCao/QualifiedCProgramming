@@ -10,6 +10,8 @@ Import SDLL.
 Local Open Scope sac.
 Local Open Scope string.
 
+#[local] Existing Instance los_sortlink_c_program.ProgramCEnv.
+
 Lemma los_sortlink_strategy7_correctness : los_sortlink_strategy7.
   pre_process_default.
   intros.
@@ -83,10 +85,9 @@ Qed.
 Lemma los_sortlink_strategy21_correctness : los_sortlink_strategy21.
   pre_process_default.
   intros.
-  simpl.
-  rewrite H.
+  subst h.
   Intros_r v. 
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   pre_process_default. Intros.
   subst v.
   cancel.
@@ -97,7 +98,7 @@ Lemma los_sortlink_strategy22_correctness : los_sortlink_strategy22.
   intros.
   cancel (sa # Ptr |-> sp).
   cancel (la # Ptr |-> re).
-  rewrite <- derivable1_wand_sepcon_adjoint.
+  apply_sepcon_adjoint.
   Intros_p H.
   rewrite H.
   cancel.
@@ -111,8 +112,8 @@ Lemma los_sortlink_strategy17_correctness : los_sortlink_strategy17.
   Exists x.
   split_pure_spatial.
   - cancel (storeA x a).
-    cancel (&( x # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> px).
-    cancel (&( px # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> x).
+    cancel (&( x # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> px).
+    cancel (&( px # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> x).
     fold (dllseg_shift storeA x py l0).
     cancel (dllseg_shift storeA x py l0).
   - split_pures; dump_pre_spatial; auto.

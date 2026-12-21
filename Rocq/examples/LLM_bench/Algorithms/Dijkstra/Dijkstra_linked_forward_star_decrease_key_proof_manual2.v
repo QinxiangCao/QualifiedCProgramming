@@ -20,6 +20,8 @@ Local Open Scope sac.
 
 Require Import SimpleC.EE.LLM_bench.Algorithms.Dijkstra.Dijkstra_linked_forward_star_decrease_key_proof_manual1.
 
+#[local] Existing Instance Dijkstra_linked_forward_star_decrease_key_c_program.ProgramCEnv.
+
 Lemma proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_1_split_goal_1 : dijkstra_linked_forward_star_decrease_key_entail_wit_1_split_goal_1.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
@@ -28,10 +30,11 @@ Qed.
 Lemma proof_of_dijkstra_linked_forward_star_decrease_key_entail_wit_1_split_goal_spatial : dijkstra_linked_forward_star_decrease_key_entail_wit_1_split_goal_spatial.
 Proof.
   unfold dijkstra_linked_forward_star_decrease_key_entail_wit_1_split_goal_spatial; intros.
+  remember 100000 as capacity eqn:Hcapacity.
   replace ((( &( "queue_key" ) ) + (0 * sizeof(INT)))) with ( &( "queue_key" ) ) by lia.
   replace ((( &( "queue_data" ) ) + (0 * sizeof(INT)))) with ( &( "queue_data" ) ) by lia.
-  rewrite (IntArray.undef_full_to_undef_seg (&("queue_key")) 100000).
-  rewrite (IntArray.undef_full_to_undef_seg (&("queue_data")) 100000).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("queue_key")) capacity).
+  sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("queue_data")) capacity).
   cancel.
 Qed.
 

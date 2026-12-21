@@ -15,7 +15,7 @@ open SimpleC.EE.LLM_bench.Algorithms.huffman_encoding.huffman_encoding_lib
  * live item into its slot, so only the prefix work[0..active) is live.
  */
 
-/*@ Extern Coq
+/*@ Extern
       (Forall : {A} -> (A -> Prop) -> list A -> Prop)
       (Z::le : Z -> Z -> Prop)
       (Z::ge : Z -> Z -> Prop)

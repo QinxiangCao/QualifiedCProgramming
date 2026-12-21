@@ -1,15 +1,27 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magnetic_machines_goal
-import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magnetic_machines_proof_auto
 
 set_option maxHeartbeats 2000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P030_1113B_sasha_and_magnetic_machines_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open P030_1113B_sasha_and_magnetic_machines_goal P030_1113B_sasha_and_magnetic_machines_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
+
+theorem proof_of_solver_safety_wit_16 : solver_safety_wit_16 := by
+  LLM_pre_process (omega)
+  have hi := PreH4 i (by omega)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
+theorem proof_of_solver_safety_wit_17 : solver_safety_wit_17 := by
+  LLM_pre_process (omega)
+  have hi := PreH4 i (by omega)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
+
 
 private theorem quot_div (a b : Int) (ha : 0≤a) (hb : 0<b) : Z.quot a b=Z.div a b := by
   exact (Int.fdiv_eq_tdiv_of_nonneg ha (by omega)).symm

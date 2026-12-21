@@ -31,7 +31,7 @@ static int find(int x)
     return r;
 }
 /* QCP_INSERT_BEGIN:P095_827D_best_edge_weight.support */
-/*@ Extern Coq
+/*@ Extern
       (ztriple_1 : Z * Z * Z -> Z)
       (ztriple_2 : Z * Z * Z -> Z)
       (ztriple_3 : Z * Z * Z -> Z)

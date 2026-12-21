@@ -1,14 +1,9 @@
 
 
-/*@ Extern Coq (Zabs: Z -> Z) */
+#include "stdlib.h"
 
 int abs(int x)
-  /*@ Require
-        INT_MIN < x &&
-        x <= INT_MAX && emp
-      Ensure
-        __return == Zabs(x) && emp
-   */
+/*@ default */
 {
   if (x < 0) {
     return -x;

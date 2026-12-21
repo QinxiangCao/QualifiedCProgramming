@@ -6,7 +6,9 @@ namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_pr
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto
 open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_manual
 
-def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.VC_Correct where
+open SimpleC.SL.CNotation SimpleC.SL.SeparationLogic SimpleC.SL.CommonAssertion
+
+def VC_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_goal.VC_Correct (programVariables := programVariables) where
   proof_of_feasible_safety_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_safety_wit_3
   proof_of_feasible_safety_wit_4 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_safety_wit_4
   proof_of_feasible_safety_wit_5 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_safety_wit_5
@@ -47,7 +49,7 @@ def VC_Correctness : SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D
   proof_of_feasible_safety_wit_41 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_safety_wit_41
   proof_of_feasible_safety_wit_42 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_safety_wit_42
   proof_of_feasible_safety_wit_43 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_safety_wit_43
-  proof_of_feasible_entail_wit_8 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_manual.proof_of_feasible_entail_wit_8
+  proof_of_feasible_entail_wit_8 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_entail_wit_8
   proof_of_feasible_partial_solve_wit_1 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_partial_solve_wit_1
   proof_of_feasible_partial_solve_wit_2 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_partial_solve_wit_2
   proof_of_feasible_partial_solve_wit_3 := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_auto.proof_of_feasible_partial_solve_wit_3

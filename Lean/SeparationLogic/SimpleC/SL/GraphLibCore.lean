@@ -40,12 +40,12 @@ abbrev MATRIX_LAYOUT_STORE.Cell {C : SeparationLogicSig} {T : Type u} (_ : MATRI
 
 variable {Arch : CArchSig} {Endian : CEndianSig} {C : SeparationLogicSig}
   {D : DerivedPredSig Arch Endian C} {S : StoreLibSig Arch Endian C D}
-  (ES : ELEMENT_STORE Arch Endian C D S)
+  (ES : ELEMENT_CELL Arch Endian C D S)
 
-structure MatrixLayoutModule (ES : ELEMENT_STORE Arch Endian C D S)
+structure MatrixLayoutModule (ES : ELEMENT_CELL Arch Endian C D S)
     extends MATRIX_LAYOUT_STORE.{0,0} C ES.A
 
-abbrev MatrixLayoutModule.CellArray2 {ES : ELEMENT_STORE Arch Endian C D S} (_ : MatrixLayoutModule ES) :
+abbrev MatrixLayoutModule.CellArray2 {ES : ELEMENT_CELL Arch Endian C D S} (_ : MatrixLayoutModule ES) :
     Array2LibSig.Array2Facade Arch Endian C D S := ⟨ES⟩
 
 def MatrixLayoutStore : MatrixLayoutModule ES where
@@ -58,7 +58,7 @@ def MatrixLayoutStore : MatrixLayoutModule ES where
 -- Each functor exposes its underlying array module. The square and pointer
 -- layouts use different full predicates, including different shape arguments.
 
-structure MatrixRowsRepLibModule (ES : ELEMENT_STORE Arch Endian C D S) : Type where
+structure MatrixRowsRepLibModule (ES : ELEMENT_CELL Arch Endian C D S) : Type where
 
 abbrev MatrixRowsRepLib : MatrixRowsRepLibModule ES := {}
 
@@ -101,7 +101,7 @@ theorem store_graph_intro (h : model rows) :
 
 end MatrixRowsRepLibModule
 
-structure MatrixPtrRowsRepLibModule (ES : ELEMENT_STORE Arch Endian C D S) : Type where
+structure MatrixPtrRowsRepLibModule (ES : ELEMENT_CELL Arch Endian C D S) : Type where
 
 abbrev MatrixPtrRowsRepLib : MatrixPtrRowsRepLibModule ES := {}
 

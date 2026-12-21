@@ -1,17 +1,19 @@
+import SimpleC.EE.LLM_bench.Algorithms.MatrixRows
 import SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_goal
-import SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_proof_auto
 
 set_option maxHeartbeats 4000000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open merging_stones_goal merging_stones_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev array2 := naive_C_Rules.IntArray2
 private theorem merge_cell (addr n row col value : Int) (table : List (List Int)) (d : List Int)
     (hr : 0 ≤ row ∧ row < n) (hc : 0 ≤ col ∧ col < n) :
     (((addr+(row*n+col)*sizeof(INT)) # Int |-> value) **
@@ -42,118 +44,23 @@ attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_full
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.undef_seg
 
-private theorem scratch_flat_to_rows_rec (k : Nat) (x lo m : Int) (l : List Int)
-    (hm : 0 ≤ m) :
-    intArray.seg x (lo*m) ((lo+(k : Int))*m) l |--
-    EX rows : List (List Int), “ (Zlength rows = (k : Int) ∧ Forall (fun row => Zlength row = m) rows) ” &&
-      store_array_rec naive_C_Rules.toSeparationLogicSig (array2.row_store m) x lo (lo+(k : Int)) rows := by
-  induction k generalizing lo l with
-  | zero =>
-    simp only [Nat.cast_zero, Int.add_zero]
-    prop_apply (intArray.seg_Zlength x (lo*m) (lo*m) l)
-    Intros_p hlen
-    have he : l = [] := by
-      have hn : Zlength l = 0 := by omega
-      change (l.length : Int) = 0 at hn
-      have hnat : l.length = 0 := by omega
-      cases l with
-      | nil => rfl
-      | cons a rest =>
-        simp only [List.length_cons] at hnat
-        omega
-    rw [he]
-    Exists ([] : List (List Int))
-    sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-      (intArray.seg_empty x (lo*m) (lo*m))).1)
-    simp only [store_array_rec]
-    split_pure_spatial
-    · Intros_p htrue
-      exact naive_C_Rules.toContext.derivable1_refl _
-    · split_pures <;> dump_pre_spatial <;> simp [Zlength_nil, Forall.iff_forall_mem]
-  | succ k ih =>
-    simp only [Nat.cast_succ]
-    have hsplit : lo*m ≤ (lo+1)*m ∧ (lo+1)*m ≤ (lo+((k : Int)+1))*m := by
-      constructor <;> nlinarith [Int.natCast_nonneg k]
-    sep_apply (intArray.seg_split_to_seg x (lo*m) ((lo+1)*m) ((lo+((k : Int)+1))*m) l hsplit)
-    have he : lo+((k : Int)+1) = (lo+1)+(k : Int) := by omega
-    rw [he]
-    sep_apply (ih (lo+1) (sublist (((lo+1)*m)-(lo*m)) ((((lo+1)+(k : Int))*m)-(lo*m)) l))
-    Intros rows
-    rename_i hr
-    sep_apply (intArray.seg_to_full x (lo*m) ((lo+1)*m) (sublist 0 (((lo+1)*m)-(lo*m)) l))
-    have hdelta : (lo+1)*m-lo*m = m := by ring
-    simp only [hdelta]
-    prop_apply intArray.full_Zlength
-    Intros_p hrow
-    Exists ((sublist 0 m l)::rows)
-    simp only [store_array_rec, Zlength_cons]
-    change _ |-- _ && (intArray.full (x+lo*m*sizeof(INT)) m (sublist 0 m l) ** _)
-    split_pure_spatial
-    · cancel <;> exact naive_C_Rules.toContext.derivable1_refl _
-    · dump_pre_spatial
-      refine ⟨by omega, ?_⟩
-      have hrows := hr.2
-      rw [Forall.iff_forall_mem] at hrows ⊢
-      intro row hmem
-      rcases List.mem_cons.mp hmem with heq | hin
-      · simpa only [heq] using hrow
-      · exact hrows row hin
-
-private theorem scratch_flat_to_rows (x n m : Int) (l : List Int)
-    (hn : 0 ≤ n) (hm : 0 ≤ m) :
+private theorem scratch_flat_to_rows (x n m : Int) (l : List Int) (hn : 0 ≤ n) (hm : 0 ≤ m) :
     intArray.full x (n*m) l |-- EX rows : List (List Int),
       “ (Zlength rows = n ∧ Forall (fun row => Zlength row = m) rows) ” && array2.full x n m rows := by
-  have hcast : (n.toNat : Int) = n := Int.toNat_of_nonneg hn
-  have hrec := scratch_flat_to_rows_rec n.toNat x 0 m l hm
-  simp only [hcast, Int.zero_mul, Int.zero_add] at hrec
-  change intArray.full x (n*m) l |-- EX rows : List (List Int),
-    “ (Zlength rows = n ∧ Forall (fun row => Zlength row = m) rows) ” &&
-      store_array_rec naive_C_Rules.toSeparationLogicSig (array2.row_store m) x 0 n rows
-  exact naive_C_Rules.toContext.derivable1_trans _ _ _ (intArray.full_to_seg x (n*m) l) hrec
-
-private theorem scratch_row_to_undef_seg (x lo m : Int) (row : List Int) :
-    array2.row_store m x lo row |-- intArray.undef_seg x (lo*m) ((lo+1)*m) := by
-  change intArray.full (x+lo*m*sizeof(INT)) m row |-- _
-  sep_apply (intArray.full_to_undef_full (x+lo*m*sizeof(INT)) m row)
-  sep_apply (intArray.undef_full_to_undef_seg (x+lo*m*sizeof(INT)) m)
-  have hs := ((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (intArray.undef_seg_shift x (lo*m) 0 m)).2
-  have he : lo*m+m = (lo+1)*m := by ring
-  simpa only [Int.zero_mul, Int.add_zero, he] using hs
-
-private theorem scratch_rows_rec_to_undef_seg (rows : List (List Int)) (x lo hi m : Int)
-    (hm : 0 ≤ m) :
-    store_array_rec naive_C_Rules.toSeparationLogicSig (array2.row_store m) x lo hi rows |--
-      intArray.undef_seg x (lo*m) (hi*m) := by
-  induction rows generalizing lo with
-  | nil =>
-    simp only [store_array_rec]
-    Intros_p he
-    subst hi
-    sep_apply_right (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-      (intArray.undef_seg_empty x (lo*m))).2)
-    split_pures <;> first | cancel | (dump_pre_spatial; trivial)
-    Intros_p htrue
-    exact naive_C_Rules.toContext.derivable1_refl _
-  | cons row rows ih =>
-    simp only [store_array_rec]
-    prop_apply (SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.store_array_rec_valid naive_C_Rules.toSeparationLogicSig (List Int)
-      (array2.row_store m) x (lo+1) hi rows)
-    Intros_p hb
-    sep_apply (ih (lo+1))
-    sep_apply (scratch_row_to_undef_seg x lo m row)
-    sep_apply (intArray.undef_seg_merge_to_undef_seg x (lo*m) ((lo+1)*m) (hi*m)
-      (by constructor <;> nlinarith))
-    cancel
+  prop_apply (intArray.full_Zlength x (n*m) l)
+  Intros_p hlen
+  obtain ⟨rows, hr, hw, he⟩ := matrix_rows n m l hn hm hlen
+  subst l
+  Exists rows
+  split_pure_spatial
+  · exact array2.full_unflatten x n m rows hr hw hm
+  · dump_pre_spatial
+    exact ⟨hr, hw⟩
 
 private theorem scratch_rows_to_flat_undef (x n m : Int) (rows : List (List Int))
     (hm : 0 ≤ m) : array2.full x n m rows |-- intArray.undef_full x (n*m) := by
-  change store_array_rec naive_C_Rules.toSeparationLogicSig (array2.row_store m) x 0 n rows |-- _
-  sep_apply (scratch_rows_rec_to_undef_seg rows x 0 n m hm)
-  simp only [Int.zero_mul]
-  sep_apply (intArray.undef_seg_to_undef_full x 0 (n*m))
-  simp only [Int.zero_mul, Int.add_zero, Int.sub_zero]
-  exact naive_C_Rules.toContext.derivable1_refl _
+  sep_apply (array2.full_flatten x n m rows hm)
+  exact intArray.full_to_undef_full x (n*m) rows.flatten
 private theorem indexed_Forall {A : Type} (P : A → Prop) (l : List A) (d : A) :
     Forall P l ↔ ∀ i, 0 ≤ i ∧ i < Zlength l → P (Znth i l d) := by
   rw [Forall.iff_forall_mem]
@@ -206,6 +113,7 @@ private theorem stone_shape (rows : List (List Int)) (n : Int) (hlen : Zlength r
   exact (indexed_Forall _ rows []).mp hf r (by omega)
 
 theorem proof_of_mergingStones_entail_wit_3 : mergingStones_entail_wit_3 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_3
   right
   intro stones n flat k hmax hmin hk hk0 hkn hn hnmax hstones hb hu
@@ -255,6 +163,7 @@ theorem proof_of_mergingStones_entail_wit_3 : mergingStones_entail_wit_3 := by
   · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 theorem proof_of_mergingStones_entail_wit_4 : mergingStones_entail_wit_4 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_4
   left
   intro stones stones_addr n pre table i hi hn hnmax hb hu hrows hi0 hin hp
@@ -360,6 +269,7 @@ private theorem prefix_interval_bounds (stones pre : List Int) (n lo hi : Int)
   exact StoneMassesBounded_sublist_sum_bounds__prefix_math stones n lo hi hm hl hh
 
 theorem proof_of_mergingStones_entail_wit_7 : mergingStones_entail_wit_7 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_7
   left
   intro stones stones_addr n pre table row col d hc hn hnmax hb hu hmap hp hr0 hrn hc0 hcn hz
@@ -379,6 +289,7 @@ theorem proof_of_mergingStones_entail_wit_7 : mergingStones_entail_wit_7 := by
   · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 theorem proof_of_mergingStones_entail_wit_8 : mergingStones_entail_wit_8 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_8
   left
   intro stones stones_addr n pre table row col hc hn hnmax hb hu hmap hp hr0 hrn hc0 hcn hz
@@ -401,6 +312,7 @@ theorem proof_of_mergingStones_entail_wit_8 : mergingStones_entail_wit_8 := by
   · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 theorem proof_of_mergingStones_entail_wit_9 : mergingStones_entail_wit_9 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_9
   left
   intro stones stones_addr n pre table row hr hn hnmax hb hu hmap hp hr0 hrn hz
@@ -431,6 +343,7 @@ theorem proof_of_mergingStones_entail_wit_10 : mergingStones_entail_wit_10 := by
     omega
 
 theorem proof_of_mergingStones_entail_wit_11 : mergingStones_entail_wit_11 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_11
   left
   intro stones stones_addr n pre table len left hfit hn hnmax hb hu hmap hp hlen hln hl hlnext hprogress
@@ -467,6 +380,7 @@ private theorem split_progress_current (stones : List Int) (table : List (List I
   ⟨⟨hp.1.1.2.2.2, hp.1.2.2.2⟩, hp.2.2.2⟩
 
 theorem proof_of_mergingStones_entail_wit_12 : mergingStones_entail_wit_12 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_12
   right
   intro stones n pre table len left right split interval_sum best d hmax hmin hk hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress
@@ -477,6 +391,7 @@ theorem proof_of_mergingStones_entail_wit_12 : mergingStones_entail_wit_12 := by
   · split_pures <;> dump_pre_spatial <;> first | assumption | omega | trivial
 
 theorem proof_of_mergingStones_entail_wit_13_1 : mergingStones_entail_wit_13_1 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_13_1
   left
   intro stones stones_addr n pre table len left right split interval_sum best left_value d hcompare hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress hk hleft_value
@@ -503,6 +418,7 @@ theorem proof_of_mergingStones_entail_wit_13_1 : mergingStones_entail_wit_13_1 :
   · split_pures <;> dump_pre_spatial <;> first | assumption | omega | trivial
 
 theorem proof_of_mergingStones_entail_wit_13_2 : mergingStones_entail_wit_13_2 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_13_2
   left
   intro stones stones_addr n pre table len left right split interval_sum best left_value d hcompare hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress hk hleft_value
@@ -543,6 +459,7 @@ theorem proof_of_mergingStones_entail_wit_15 : mergingStones_entail_wit_15 := by
       exact hprogress.2 a b ⟨ha, by omega⟩ hb hfit
 
 theorem proof_of_mergingStones_entail_wit_14 : mergingStones_entail_wit_14 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_14
   left
   intro stones stones_addr n pre table len left right split interval_sum best d hk hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress
@@ -577,6 +494,7 @@ theorem proof_of_mergingStones_entail_wit_14 : mergingStones_entail_wit_14 := by
   · split_pures <;> dump_pre_spatial <;> first | assumption | omega
 
 theorem proof_of_mergingStones_entail_wit_16 : mergingStones_entail_wit_16 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_entail_wit_16
   left
   intro stones stones_addr n pre table len d hlen hn hnmax hb hu hmap hp hlen0 hln hdone
@@ -605,6 +523,7 @@ theorem proof_of_mergingStones_entail_wit_16 : mergingStones_entail_wit_16 := by
     exact hresult
 
 theorem proof_of_mergingStones_safety_wit_11 : mergingStones_safety_wit_11 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_safety_wit_11
   left
   intro stones stones_addr n pre table i hi hn hnmax hb hu hmap hi0 hin hp
@@ -617,6 +536,7 @@ theorem proof_of_mergingStones_safety_wit_11 : mergingStones_safety_wit_11 := by
   split_pures <;> dump_pre_spatial <;> simp only [Int.sub_zero, INT_MAX, INT_MIN] <;> omega
 
 theorem proof_of_mergingStones_safety_wit_29 : mergingStones_safety_wit_29 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_safety_wit_29
   left
   intro stones stones_addr n pre table len left hfit hn hnmax hb hu hmap hp hlen hln hl hlnext hprogress
@@ -626,7 +546,15 @@ theorem proof_of_mergingStones_safety_wit_29 : mergingStones_safety_wit_29 := by
   have hbounds := prefix_interval_bounds stones pre n left (left+len) hm hp ⟨hl, by omega⟩ hfit
   split_pures <;> dump_pre_spatial <;> simp only [Int.sub_add_cancel, INT_MAX, INT_MIN] <;> omega
 
+theorem proof_of_mergingStones_safety_wit_35 : mergingStones_safety_wit_35 := by
+  intro stones addr n pre table len left right split interval best value d hn hn8 hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress hk hval
+  have low : 0 ≤ (split + 1) * n := mul_nonneg (by omega) (by omega)
+  have high : (split + 1) * n ≤ 8 * 8 :=
+    mul_le_mul (by omega) hn8 (by omega) (by decide)
+  split_pures <;> dump_pre_spatial <;> simp only [INT_MIN, INT_MAX] <;> omega
+
 theorem proof_of_mergingStones_safety_wit_39 : mergingStones_safety_wit_39 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_safety_wit_39
   left
   intro stones stones_addr n pre table len left right split interval_sum best left_value d hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress hk hleft_value
@@ -644,6 +572,7 @@ theorem proof_of_mergingStones_safety_wit_39 : mergingStones_safety_wit_39 := by
   split_pures <;> dump_pre_spatial <;> simp only [INT_MAX, INT_MIN] <;> omega
 
 theorem proof_of_mergingStones_safety_wit_40 : mergingStones_safety_wit_40 := by
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.merging_stones.merging_stones_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   unfold mergingStones_safety_wit_40
   left
   intro stones stones_addr n pre table len left right split interval_sum best left_value d hn hnmax hb hu hmap hp hlen hln hl hfit hr hls hsr hsum hsum0 hsummax hbest0 hbestmax hprogress hk hleft_value

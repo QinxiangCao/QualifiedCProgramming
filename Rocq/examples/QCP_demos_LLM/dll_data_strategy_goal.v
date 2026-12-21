@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.QCP_demos_LLM Require Import dll_data_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.QCP_demos_LLM.dll_shape_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := dll_data_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition dll_data_strategy1 :=
   forall (l : (@list Z)) (prev : Z),
@@ -124,20 +132,20 @@ Definition dll_data_strategy13 :=
     (“ (m = n) ”) &&
     (“ (s <> 0) ”) &&
     emp **
-    ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "next") n))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "next"))) n))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "next") n))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "next"))) n))
     ) ** (
     ALL (l : (@list Z)) (l0 : (@list Z)) (x : Z) (p : Z) (q : Z) (y : Z),
       TT &&
       (“ (l = (@app Z l0 (@cons Z x (@nil Z)))) ”) &&
       emp **
-      ((poly_store FET_int &( ((s)) # "list" ->ₛ "data") x)) **
-      ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "next") m)) **
-      ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "prev") y)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "data"))) x)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "next"))) m)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "prev"))) y)) **
       ((dllseg p s q y l0)) -*
       TT &&
       emp **
@@ -157,18 +165,18 @@ Definition dll_data_strategy14 :=
       (“ (l = (@app Z l0 (@cons Z x (@nil Z)))) ”) &&
       (“ (s <> 0) ”) &&
       emp **
-      ((poly_store FET_int &( ((s)) # "list" ->ₛ "data") x)) **
-      ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "next") m)) **
-      ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "prev") y)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "data"))) x)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "next"))) m)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "prev"))) y)) **
       ((dllseg p s q y l0))
       ) ** (
       ALL (n : Z),
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "prev") n)) -*
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "prev"))) n)) -*
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "prev") n))
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "prev"))) n))
         ).
 
 Definition dll_data_strategy15 :=
@@ -205,18 +213,18 @@ Definition dll_data_strategy16 :=
       TT &&
       (“ (l = (@app Z l0 (@cons Z x (@nil Z)))) ”) &&
       emp **
-      ((poly_store FET_int &( ((s)) # "list" ->ₛ "data") x)) **
-      ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "next") m)) **
-      ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "prev") y)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "data"))) x)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "next"))) m)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "prev"))) y)) **
       ((dllseg p s q y l0))
       ) ** (
       ALL (n : Z),
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "next") n)) -*
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "next"))) n)) -*
         TT &&
         emp **
-        ((poly_store FET_ptr &( ((s)) # "list" ->ₛ "next") n))
+        ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (s) (FET_struct "list")) "next"))) n))
         ).
 
 Definition dll_data_strategy8 :=
@@ -272,18 +280,18 @@ Definition dll_data_strategy5 :=
       (“ (p <> 0) ” || “ (0 <> p) ”) &&
       (“ (l = (@cons Z x l0)) ”) &&
       emp **
-      ((poly_store FET_int &( ((p)) # "list" ->ₛ "data") x)) **
-      ((poly_store FET_ptr &( ((p)) # "list" ->ₛ "next") y)) **
-      ((poly_store FET_ptr &( ((p)) # "list" ->ₛ "prev") prev)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "data"))) x)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "next"))) y)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "prev"))) prev)) **
       ((dlistrep y p l0))
       ) ** (
       ALL (q : Z),
         TT &&
         emp **
-        ((poly_store FET_int &( ((p)) # "list" ->ₛ "data") q) || (poly_store FET_ptr &( ((p)) # "list" ->ₛ "next") q) || (poly_store FET_ptr &( ((p)) # "list" ->ₛ "prev") q)) -*
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "data"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "next"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "prev"))) q)) -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((p)) # "list" ->ₛ "data") q) || (poly_store FET_ptr &( ((p)) # "list" ->ₛ "next") q) || (poly_store FET_ptr &( ((p)) # "list" ->ₛ "prev") q))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "data"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "next"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "prev"))) q))
         ).
 
 Definition dll_data_strategy6 :=
@@ -301,9 +309,9 @@ Definition dll_data_strategy6 :=
       TT &&
       (“ (l = (@cons Z x l0)) ”) &&
       emp **
-      ((poly_store FET_int &( ((p)) # "list" ->ₛ "data") x)) **
-      ((poly_store FET_ptr &( ((p)) # "list" ->ₛ "next") y)) **
-      ((poly_store FET_ptr &( ((p)) # "list" ->ₛ "prev") prev)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "data"))) x)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "next"))) y)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "list")) "prev"))) prev)) **
       ((dlistrep y p l0)) -*
       TT &&
       emp **

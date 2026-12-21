@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.hashtable Require Import hashtbl_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.hashtable.hashtbl_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := hashtbl_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition hashtbl_strategy0 :=
   forall (p : Z),
@@ -105,11 +113,11 @@ Definition hashtbl_strategy10 :=
     TT &&
     (“ (l = (@nil Z)) ”) &&
     emp **
-    ((poly_store FET_int &( ((p)) # "blist" ->ₛ "val") h)) -*
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "val"))) h)) -*
     TT &&
     emp **
     ((sllseg p p l)) **
-    ((poly_store FET_int &( ((p)) # "blist" ->ₛ "val") h))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "val"))) h))
     ).
 
 Definition hashtbl_strategy11 :=
@@ -286,7 +294,7 @@ Definition hashtbl_strategy16 :=
       (“ (p = d) ”) &&
       (“ (l = (@cons Z d l0)) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "blist" ->ₛ "next") q)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "next"))) q)) **
       ((sll q l0))
       ) ** (
       TT &&
@@ -299,15 +307,15 @@ Definition hashtbl_strategy17 :=
   forall (p : Z) (q : Z) (l0 : (@list Z)),
     TT &&
     (“ (p <> 0) ” || “ (0 <> p) ”) &&
-    (“ (&( ((p)) # "blist" ->ₛ "next") <> 0) ”) &&
+    (“ ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "next"))) <> 0) ”) &&
     emp **
-    ((poly_store FET_ptr &( ((p)) # "blist" ->ₛ "next") q)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "next"))) q)) **
     ((sll q l0))
     |--
     (
     TT &&
     (“ (p <> 0) ” || “ (0 <> p) ”) &&
-    (“ (&( ((p)) # "blist" ->ₛ "next") <> 0) ”) &&
+    (“ ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "next"))) <> 0) ”) &&
     emp **
     ((sll p (@cons Z p l0)))
     ) ** (
@@ -330,8 +338,8 @@ Definition hashtbl_strategy20 :=
       (“ (p <> 0) ” || “ (0 <> p) ”) &&
       (“ (l = (@cons Z p l0)) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "blist" ->ₛ "down") down)) **
-      ((poly_store FET_ptr &( ((p)) # "blist" ->ₛ "up") up)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "down"))) down)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "up"))) up)) **
       ((dll down p l0))
       ) ** (
       TT &&
@@ -345,8 +353,8 @@ Definition hashtbl_strategy21 :=
     TT &&
     (“ (p <> 0) ” || “ (0 <> p) ”) &&
     emp **
-    ((poly_store FET_ptr &( ((p)) # "blist" ->ₛ "down") down)) **
-    ((poly_store FET_ptr &( ((p)) # "blist" ->ₛ "up") up)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "down"))) down)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "up"))) up)) **
     ((dll down p l0))
     |--
     EX (l : (@list Z)),
@@ -448,7 +456,7 @@ Definition hashtbl_strategy7 :=
       TT &&
       (“ (p = x) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "blist" ->ₛ "next") y)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "next"))) y)) **
       ((sll y l))
       ) ** (
       TT &&
@@ -469,9 +477,9 @@ Definition hashtbl_strategy8 :=
     TT &&
     (“ (p <> 0) ”) &&
     (“ (p = x) ”) &&
-    (“ (&( ((p)) # "blist" ->ₛ "next") <> 0) ”) &&
+    (“ ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "next"))) <> 0) ”) &&
     emp **
-    ((poly_store FET_ptr &( ((p)) # "blist" ->ₛ "next") y)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "next"))) y)) **
     ((sll y l)) -*
     TT &&
     emp **
@@ -491,8 +499,8 @@ Definition hashtbl_strategy23 :=
       (“ (x <> y) ”) &&
       (“ (l = (@cons Z x l0)) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((x)) # "blist" ->ₛ "down") z)) **
-      ((poly_store FET_ptr &( ((x)) # "blist" ->ₛ "up") x_up)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "blist")) "down"))) z)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "blist")) "up"))) x_up)) **
       ((dllseg z y x y_up l0))
       ) ** (
       TT &&
@@ -520,10 +528,10 @@ Definition hashtbl_strategy5 :=
       ALL (q : Z),
         TT &&
         emp **
-        ((poly_store FET_int &( ((p)) # "blist" ->ₛ "val") q) || (poly_store FET_ptr &( ((p)) # "blist" ->ₛ "next") q)) -*
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "val"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "next"))) q)) -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((p)) # "blist" ->ₛ "val") q) || (poly_store FET_ptr &( ((p)) # "blist" ->ₛ "next") q))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "val"))) q) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "blist")) "next"))) q))
         ).
 
 Definition hashtbl_strategy6 :=

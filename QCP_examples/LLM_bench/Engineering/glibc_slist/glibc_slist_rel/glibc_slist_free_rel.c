@@ -3,7 +3,7 @@
 /*@ Import Coq Require Import glibc_slist_free_rel_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_free_rel_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_free_rel_lib */
-/*@ Extern Coq 
+/*@ Extern
                (glibc_slist_clean_free_M: list Z -> program unit unit)
                (glibc_slist_clean_free_M_loop: list Z -> program unit unit)
                (glibc_slist_clean_free_M_loop_end: unit -> program unit unit)

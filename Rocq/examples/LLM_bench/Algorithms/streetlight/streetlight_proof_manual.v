@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.streetlight Require Import streetlight_goal.
+From SimpleC.EE.LLM_bench.Algorithms.streetlight Require Import streetlight_c_program.
+#[local] Existing Instance streetlight_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.streetlight Require Import streetlight_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_lib.
@@ -1305,61 +1307,28 @@ Qed.
 Lemma proof_of_solve_entail_wit_3 : solve_entail_wit_3.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hflat_rec : forall (count : nat) x lo m l,
-    0 <= m ->
-    IntArray.seg x (lo*m) ((lo+Z.of_nat count)*m) l |--
-    EX rows, “ Zlength rows = Z.of_nat count /\ Forall (fun row => Zlength row = m) rows ” &&
-      store_array_rec (IntArray2.row_store m) x lo (lo+Z.of_nat count) rows).
-  {
-    induction count as [|count IH]; intros x lo m l Hm.
-    - simpl. replace (lo+0) with lo by lia.
-      prop_apply_p (IntArray.seg_Zlength x (lo*m) (lo*m) l). Intros_p Hlen.
-      assert (l=nil) by (apply Zlength_nil_inv; lia). subst l.
-      rewrite IntArray.seg_empty. Intros.
-      Exists (@nil (list Z)). simpl.
-      split_pure_spatial; [cancel | split_pures; dump_pre_spatial; repeat constructor].
-
-    - rewrite Nat2Z.inj_succ.
-      replace (lo+Z.succ (Z.of_nat count)) with ((lo+1)+Z.of_nat count) by lia.
-      sep_apply_l_atomic (IntArray.seg_split_to_seg x (lo*m) ((lo+1)*m)
-        (((lo+1)+Z.of_nat count)*m) l ltac:(split; nia)).
-      sep_apply_l_atomic (IH x (lo+1) m (sublist ((lo+1)*m-lo*m)
-        (((lo+1)+Z.of_nat count)*m-lo*m) l) Hm).
-      Intros rows. match goal with H : Zlength rows = _ /\ _ |- _ => rename H into Hrows end.
-      sep_apply_l_atomic (IntArray.seg_to_full x (lo*m) ((lo+1)*m)
-        (sublist 0 ((lo+1)*m-lo*m) l)).
-      replace ((lo+1)*m-lo*m) with m by ring.
-      prop_apply_p (IntArray.full_Zlength (x+lo*m*sizeof(INT)) m (sublist 0 m l)).
-      Intros_p Hlen.
-      Exists ((sublist 0 m l)::rows).
-      rewrite Zlength_cons. simpl store_array_rec.
-      unfold IntArray2.row_store, IntArray2.row_addr.
-      split_pure_spatial; [unfold IntArray2.ElemArray.full, IntArray.full; cancel |].
-      split_pures; dump_pre_spatial; destruct Hrows as [Hrowslen Hrowsforall].
-      split; [lia | constructor; assumption].
-  }
-  assert (Hflat : forall x local_n m l, 0<=local_n -> 0<=m ->
-    IntArray.full x (local_n*m) l |-- EX rows,
-      “ Zlength rows=local_n /\ Forall (fun row => Zlength row=m) rows ” && IntArray2.full x local_n m rows).
-  {
-    intros x local_n m l Hn Hm.
-    sep_apply_l_atomic (IntArray.full_to_seg x (local_n*m) l).
-    replace 0 with (0*m) at 1 by ring.
-    replace (local_n*m) with ((0+Z.of_nat (Z.to_nat local_n))*m) by (rewrite Z2Nat.id by lia; ring).
-    sep_apply_l_atomic (Hflat_rec (Z.to_nat local_n) x 0 m l Hm).
-    Intros rows. match goal with H : Zlength rows = _ /\ _ |- _ => rename H into Hrows end. Exists rows.
-    unfold IntArray2.full, store_array.
-    rewrite Z2Nat.id in * by lia. replace (0+local_n) with local_n by lia.
-    split_pure_spatial; [cancel | split_pures; dump_pre_spatial; tauto].
-  }
-  assert (k=n*n) by lia. subst k.
+  assert (k = n*n) by lia. subst k.
   sep_apply_l_atomic (IntArray.seg_to_full (&("dp_l")) 0 (n*n) dp_l_flat).
   sep_apply_l_atomic (IntArray.seg_to_full (&("dp_r")) 0 (n*n) dp_r_flat).
   rewrite !Z.mul_0_l, !Z.add_0_r, !Z.sub_0_r.
-  sep_apply_l_atomic (Hflat (&("dp_l")) n n dp_l_flat ltac:(lia) ltac:(lia)).
-  Intros lrows.
-  sep_apply_l_atomic (Hflat (&("dp_r")) n n dp_r_flat ltac:(lia) ltac:(lia)).
-  Intros rrows.
+  prop_apply_p (IntArray.full_Zlength (&("dp_l")) (n*n) dp_l_flat).
+  Intros_p Hleft_len.
+  prop_apply_p (IntArray.full_Zlength (&("dp_r")) (n*n) dp_r_flat).
+  Intros_p Hright_len.
+  destruct (streetlight_flat_rows__storage_layout (Z.to_nat n) n dp_l_flat
+    ltac:(lia) ltac:(rewrite Z2Nat.id by lia; lia))
+    as [lrows [Hlrows [Hlshape Hlconcat]]].
+  destruct (streetlight_flat_rows__storage_layout (Z.to_nat n) n dp_r_flat
+    ltac:(lia) ltac:(rewrite Z2Nat.id by lia; lia))
+    as [rrows [Hrrows [Hrshape Hrconcat]]].
+  rewrite Z2Nat.id in Hlrows, Hrrows by lia.
+  pose proof (IntArray2.full_unflatten (&("dp_l")) n n lrows
+    Hlrows Hlshape ltac:(lia)) as Hleft.
+  pose proof (IntArray2.full_unflatten (&("dp_r")) n n rrows
+    Hrrows Hrshape ltac:(lia)) as Hright.
+  rewrite Hlconcat in Hleft. rewrite Hrconcat in Hright.
+  sep_apply_l_atomic Hleft.
+  sep_apply_l_atomic Hright.
   assert (Hposlo : Forall (Z.le 0) pos_l).
   { eapply Forall_impl; [|exact PreH10]. intros x Hx. lia. }
   assert (Hposhi : Forall (Z.ge 8000) pos_l).
@@ -1571,7 +1540,6 @@ Proof.
     ((&("dp_r")) + row * n * sizeof (INT)) col n 2147483647
     (Znth row right_table inhabitant) ltac:(lia))
     as Hright_row_merge.
-  simpl in Hright_row_merge.
   assert (Hright_addr :
     (&("dp_r")) + row * n * sizeof (INT) + col * sizeof (INT) =
     (&("dp_r")) + (row * n + col) * sizeof (INT)) by lia.
@@ -1589,21 +1557,18 @@ Proof.
         (Znth row right_table inhabitant)))
     with
     (IntArray.full
-      ((&("dp_r")) + row * n * 4) n
+      ((&("dp_r")) + row * n * sizeof (INT)) n
       (replace_Znth col 2147483647
         (Znth row right_table inhabitant)))
     in Hright_table_merge.
-  rewrite sizeof_int.
   sep_apply_l_atomic Hright_table_merge.
   pose proof (IntArray.missing_i_merge_to_full
     ((&("dp_l")) + row * n * sizeof (INT)) col n 2147483647
     (Znth row left_table inhabitant) ltac:(lia))
     as Hleft_row_merge.
-  simpl in Hleft_row_merge.
-  rewrite sizeof_int in Hleft_row_merge.
   assert (Hleft_addr :
-    (&("dp_l")) + row * n * 4 + col * 4 =
-    (&("dp_l")) + (row * n + col) * 4) by lia.
+    (&("dp_l")) + row * n * sizeof (INT) + col * sizeof (INT) =
+    (&("dp_l")) + (row * n + col) * sizeof (INT)) by lia.
   rewrite <- Hleft_addr.
   sep_apply_l_atomic Hleft_row_merge.
   pose proof (IntArray2.missing_i_merge_to_full
@@ -1618,7 +1583,7 @@ Proof.
         (Znth row left_table inhabitant)))
     with
     (IntArray.full
-      ((&("dp_l")) + row * n * 4) n
+      ((&("dp_l")) + row * n * sizeof (INT)) n
       (replace_Znth col 2147483647
         (Znth row left_table inhabitant)))
     in Hleft_table_merge.
@@ -1687,7 +1652,6 @@ Proof.
     ((&("dp_r")) + start * n * sizeof (INT)) start n 0
     (Znth start right_table inhabitant) ltac:(lia))
     as Hright_row_merge.
-  simpl in Hright_row_merge.
   assert (Hright_addr :
     (&("dp_r")) + start * n * sizeof (INT) + start * sizeof (INT) =
     (&("dp_r")) + (start * n + start) * sizeof (INT)) by lia.
@@ -1705,21 +1669,18 @@ Proof.
         (Znth start right_table inhabitant)))
     with
     (IntArray.full
-      ((&("dp_r")) + start * n * 4) n
+      ((&("dp_r")) + start * n * sizeof (INT)) n
       (replace_Znth start 0
         (Znth start right_table inhabitant)))
     in Hright_table_merge.
-  rewrite sizeof_int.
   sep_apply_l_atomic Hright_table_merge.
   pose proof (IntArray.missing_i_merge_to_full
     ((&("dp_l")) + start * n * sizeof (INT)) start n 0
     (Znth start left_table inhabitant) ltac:(lia))
     as Hleft_row_merge.
-  simpl in Hleft_row_merge.
-  rewrite sizeof_int in Hleft_row_merge.
   assert (Hleft_addr :
-    (&("dp_l")) + start * n * 4 + start * 4 =
-    (&("dp_l")) + (start * n + start) * 4) by lia.
+    (&("dp_l")) + start * n * sizeof (INT) + start * sizeof (INT) =
+    (&("dp_l")) + (start * n + start) * sizeof (INT)) by lia.
   rewrite <- Hleft_addr.
   sep_apply_l_atomic Hleft_row_merge.
   pose proof (IntArray2.missing_i_merge_to_full
@@ -1734,7 +1695,7 @@ Proof.
         (Znth start left_table inhabitant)))
     with
     (IntArray.full
-      ((&("dp_l")) + start * n * 4) n
+      ((&("dp_l")) + start * n * sizeof (INT)) n
       (replace_Znth start 0
         (Znth start left_table inhabitant)))
     in Hleft_table_merge.
@@ -3206,7 +3167,6 @@ Proof.
   pose proof (IntArray.missing_i_merge_to_full
     ((&("dp_l")) + left * n * sizeof (INT)) right n best
     (Znth left left_table inhabitant)) as Hrow_merge.
-  simpl in Hrow_merge.
   assert (Haddr :
     (&("dp_l")) + left * n * sizeof (INT) + right * sizeof (INT) =
     (&("dp_l")) + (left * n + right) * sizeof (INT)) by lia.
@@ -3219,10 +3179,9 @@ Proof.
       (IntArray2.row_addr (&("dp_l")) n left) n updated_row)
     with
     (IntArray.full
-      ((&("dp_l")) + left * n * 4) n updated_row)
+      ((&("dp_l")) + left * n * sizeof (INT)) n updated_row)
     in Htable_merge.
   fold updated_row.
-  rewrite sizeof_int.
   sep_apply Htable_merge; try lia.
   cancel (IntArray.full pos n pos_l).
   cancel (IntArray.full power n power_l).
@@ -5283,7 +5242,7 @@ Proof.
   - try cancel (IntArray.undef_seg (&("pre")) (n+1) 51); try cancel (IntArray.undef_seg (&("dp_l")) (n*n) 2500); try cancel (IntArray.undef_seg (&("dp_r")) (n*n) 2500).
     replace ((&("dp_r")) + (left * n + right) * sizeof (INT))
       with ((&("dp_r")) + left * n * sizeof (INT) + right * sizeof (INT))
-      by (rewrite sizeof_int; lia).
+      by lia.
     sep_apply_l_atomic
       (IntArray.missing_i_merge_to_full
          ((&("dp_r")) + left * n * sizeof (INT)) right n best
@@ -5637,33 +5596,10 @@ Qed.
 Lemma proof_of_solve_entail_wit_26_1_split_goal_spatial : solve_entail_wit_26_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
-    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
-    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
-  { induction k as [|k IH]; intros x lo hi m Hm.
-    - cbn [store_undef_array_rec Z.of_nat].
-      rewrite Z.mul_0_l, IntArray.undef_full_empty.
-      Intros_p Heq. cancel.
-    - cbn [store_undef_array_rec].
-      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
-      unfold IntArray2.undef_row_store, IntArray2.row_addr.
-      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
-        IntArray.undef_full (x + lo*m*4) m |--
-        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
-      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
-      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
-      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
-      change (sizeof(INT)) with 4.
-      cancel (IntArray.undef_full (x+lo*m*4) m).
-      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
-  }
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
-  unfold IntArray2.undef_full, store_undef_array.
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
-  rewrite Z2Nat.id by lia.
-  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_l")) n n left_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_r")) n n right_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_l")) (n*n) (concat left_table)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_r")) (n*n) (concat right_table)).
   sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
@@ -5703,33 +5639,10 @@ Qed.
 Lemma proof_of_solve_entail_wit_26_2_split_goal_spatial : solve_entail_wit_26_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
-    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
-    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
-  { induction k as [|k IH]; intros x lo hi m Hm.
-    - cbn [store_undef_array_rec Z.of_nat].
-      rewrite Z.mul_0_l, IntArray.undef_full_empty.
-      Intros_p Heq. cancel.
-    - cbn [store_undef_array_rec].
-      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
-      unfold IntArray2.undef_row_store, IntArray2.row_addr.
-      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
-        IntArray.undef_full (x + lo*m*4) m |--
-        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
-      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
-      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
-      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
-      change (sizeof(INT)) with 4.
-      cancel (IntArray.undef_full (x+lo*m*4) m).
-      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
-  }
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
-  unfold IntArray2.undef_full, store_undef_array.
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
-  rewrite Z2Nat.id by lia.
-  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_l")) n n left_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_r")) n n right_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_l")) (n*n) (concat left_table)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_r")) (n*n) (concat right_table)).
   sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
@@ -5769,33 +5682,10 @@ Qed.
 Lemma proof_of_solve_entail_wit_26_3_split_goal_spatial : solve_entail_wit_26_3_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
-    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
-    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
-  { induction k as [|k IH]; intros x lo hi m Hm.
-    - cbn [store_undef_array_rec Z.of_nat].
-      rewrite Z.mul_0_l, IntArray.undef_full_empty.
-      Intros_p Heq. cancel.
-    - cbn [store_undef_array_rec].
-      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
-      unfold IntArray2.undef_row_store, IntArray2.row_addr.
-      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
-        IntArray.undef_full (x + lo*m*4) m |--
-        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
-      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
-      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
-      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
-      change (sizeof(INT)) with 4.
-      cancel (IntArray.undef_full (x+lo*m*4) m).
-      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
-  }
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
-  unfold IntArray2.undef_full, store_undef_array.
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
-  rewrite Z2Nat.id by lia.
-  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_l")) n n left_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_r")) n n right_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_l")) (n*n) (concat left_table)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_r")) (n*n) (concat right_table)).
   sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
@@ -5835,33 +5725,10 @@ Qed.
 Lemma proof_of_solve_entail_wit_27_1_split_goal_spatial : solve_entail_wit_27_1_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
-    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
-    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
-  { induction k as [|k IH]; intros x lo hi m Hm.
-    - cbn [store_undef_array_rec Z.of_nat].
-      rewrite Z.mul_0_l, IntArray.undef_full_empty.
-      Intros_p Heq. cancel.
-    - cbn [store_undef_array_rec].
-      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
-      unfold IntArray2.undef_row_store, IntArray2.row_addr.
-      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
-        IntArray.undef_full (x + lo*m*4) m |--
-        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
-      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
-      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
-      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
-      change (sizeof(INT)) with 4.
-      cancel (IntArray.undef_full (x+lo*m*4) m).
-      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
-  }
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
-  unfold IntArray2.undef_full, store_undef_array.
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
-  rewrite Z2Nat.id by lia.
-  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_l")) n n left_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_r")) n n right_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_l")) (n*n) (concat left_table)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_r")) (n*n) (concat right_table)).
   sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
@@ -5901,33 +5768,10 @@ Qed.
 Lemma proof_of_solve_entail_wit_27_2_split_goal_spatial : solve_entail_wit_27_2_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
-    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
-    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
-  { induction k as [|k IH]; intros x lo hi m Hm.
-    - cbn [store_undef_array_rec Z.of_nat].
-      rewrite Z.mul_0_l, IntArray.undef_full_empty.
-      Intros_p Heq. cancel.
-    - cbn [store_undef_array_rec].
-      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
-      unfold IntArray2.undef_row_store, IntArray2.row_addr.
-      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
-        IntArray.undef_full (x + lo*m*4) m |--
-        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
-      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
-      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
-      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
-      change (sizeof(INT)) with 4.
-      cancel (IntArray.undef_full (x+lo*m*4) m).
-      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
-  }
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
-  unfold IntArray2.undef_full, store_undef_array.
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
-  rewrite Z2Nat.id by lia.
-  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_l")) n n left_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_r")) n n right_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_l")) (n*n) (concat left_table)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_r")) (n*n) (concat right_table)).
   sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).
@@ -5967,33 +5811,10 @@ Qed.
 Lemma proof_of_solve_entail_wit_27_3_split_goal_spatial : solve_entail_wit_27_3_split_goal_spatial.
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
-  assert (Hflat : forall (k : nat) x lo hi m, 0 <= m ->
-    store_undef_array_rec (IntArray2.undef_row_store m) x lo hi k |--
-    IntArray.undef_full (x + lo * m * 4) (Z.of_nat k * m)).
-  { induction k as [|k IH]; intros x lo hi m Hm.
-    - cbn [store_undef_array_rec Z.of_nat].
-      rewrite Z.mul_0_l, IntArray.undef_full_empty.
-      Intros_p Heq. cancel.
-    - cbn [store_undef_array_rec].
-      sep_apply_l_atomic (IH x (lo+1) hi m Hm).
-      unfold IntArray2.undef_row_store, IntArray2.row_addr.
-      change (IntArray.undef_full (x + (lo+1)*m*4) (Z.of_nat k*m) **
-        IntArray.undef_full (x + lo*m*4) m |--
-        IntArray.undef_full (x + lo*m*4) (Z.of_nat (S k)*m)).
-      replace (x + (lo+1)*m*4) with ((x+lo*m*4)+m*4) by ring.
-      replace (Z.of_nat k*m) with (Z.of_nat (S k)*m-m) by (rewrite Nat2Z.inj_succ; ring).
-      sep_apply_r_atomic (IntArray.undef_full_merge_to_undef_full (x+lo*m*4) m (Z.of_nat (S k)*m) ltac:(rewrite Nat2Z.inj_succ; pose proof (Nat2Z.is_nonneg k); nia)).
-      change (sizeof(INT)) with 4.
-      cancel (IntArray.undef_full (x+lo*m*4) m).
-      cancel (IntArray.undef_full ((x+lo*m*4)+m*4) (Z.of_nat (S k)*m-m)).
-  }
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_l")) n n left_table).
-  sep_apply_l_atomic (IntArray2.full_to_undef_full (&("dp_r")) n n right_table).
-  unfold IntArray2.undef_full, store_undef_array.
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_l")) 0 n n ltac:(lia)).
-  sep_apply_l_atomic (Hflat (Z.to_nat n) (&("dp_r")) 0 n n ltac:(lia)).
-  rewrite Z2Nat.id by lia.
-  rewrite ?Z.mul_0_l, ?Z.add_0_r.
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_l")) n n left_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray2.full_flatten (&("dp_r")) n n right_table ltac:(lia)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_l")) (n*n) (concat left_table)).
+  sep_apply_l_atomic (IntArray.full_to_undef_full (&("dp_r")) (n*n) (concat right_table)).
   sep_apply_l_atomic (IntArray.full_to_undef_full (&("pre")) (n+1) prefix_l).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("pre")) (n+1)).
   sep_apply_l_atomic (IntArray.undef_full_to_undef_seg (&("dp_l")) (n*n)).

@@ -1,6 +1,6 @@
 #include "gmp/minigmp/gmp_def.h"
 
-/*@ Extern Coq (optional_q_undef : Z -> Z -> Assertion)
+/*@ Extern (optional_q_undef : Z -> Z -> Assertion)
                (optional_q_full : Z -> Z -> list Z -> Assertion) */
 
 void gmp_udiv_qr_3by2(unsigned int *q, unsigned int *r1, unsigned int *r0,

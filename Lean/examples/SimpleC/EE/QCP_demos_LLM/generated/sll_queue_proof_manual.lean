@@ -3,6 +3,8 @@ set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.QCP_demos_LLM.generated.sll_queue_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -14,6 +16,7 @@ open SimpleC.EE.QCP_demos_LLM.sll_queue_lib
 
 theorem proof_of_enqueue_return_wit_1_split_goal_spatial : SimpleC.EE.QCP_demos_LLM.generated.sll_queue_goal.enqueue_return_wit_1_split_goal_spatial := by
   LLM_pre_process (first | omega | int_auto)
+  letI : CEnv := SimpleC.EE.QCP_demos_LLM.generated.sll_queue_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sllseg_len1 qtail x retval (by simpa [NULL] using PreH8))
   sep_apply (sllseg_sllseg qhead qtail retval l [x])
   unfold store_queue

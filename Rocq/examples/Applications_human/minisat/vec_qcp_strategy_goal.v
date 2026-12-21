@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.minisat.vec_qcp_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := vec_qcp_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition vec_qcp_strategy70 :=
   forall (v : Z) (l : (@list Z)),
@@ -84,9 +92,9 @@ Definition vec_qcp_strategy35 :=
     (“ ((@Zlength Z (@sublist Z 0 actual_cut words)) <= cap) ”) &&
     (“ (cap <= (INT_MAX)) ”) &&
     emp **
-    ((poly_store FET_int &( ((raw_v)) # "vecp_t" ->ₛ "size") (@Zlength Z (@sublist Z 0 actual_cut words)))) **
-    ((poly_store FET_int &( ((raw_v)) # "vecp_t" ->ₛ "cap") cap)) **
-    ((poly_store FET_ptr &( ((raw_v)) # "vecp_t" ->ₛ "ptr") p)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (raw_v) (FET_struct "vecp_t")) "size"))) (@Zlength Z (@sublist Z 0 actual_cut words)))) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (raw_v) (FET_struct "vecp_t")) "cap"))) cap)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (raw_v) (FET_struct "vecp_t")) "ptr"))) p)) **
     ((PtrArray.seg p 0 (@Zlength Z (@sublist Z 0 actual_cut words)) (@sublist Z 0 actual_cut words))) **
     ((PtrArray.undef_seg p (@Zlength Z (@sublist Z 0 actual_cut words)) cap))
     |--
@@ -148,9 +156,9 @@ Definition vec_qcp_strategy209 :=
   forall (k : (@list Z)) (v : Z) (q : Z) (cap : Z) (n : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") n)) **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") cap)) **
-    ((poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") q)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) cap)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) q)) **
     ((IntArray.seg q 0 n k)) **
     ((IntArray.undef_seg q n cap))
     |--
@@ -177,9 +185,9 @@ Definition vec_qcp_strategy210 :=
   forall (k : (@list Z)) (v : Z) (q : Z) (cap : Z) (n : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") n)) **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") cap)) **
-    ((poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") q)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) cap)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) q)) **
     ((IntArray.full q n k)) **
     ((IntArray.undef_seg q n cap))
     |--
@@ -206,9 +214,9 @@ Definition vec_qcp_strategy309 :=
   forall (k : (@list Z)) (v : Z) (q : Z) (cap : Z) (n : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") n)) **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") cap)) **
-    ((poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") q)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) cap)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) q)) **
     ((PtrArray.seg q 0 n k)) **
     ((PtrArray.undef_seg q n cap))
     |--
@@ -235,9 +243,9 @@ Definition vec_qcp_strategy310 :=
   forall (k : (@list Z)) (v : Z) (q : Z) (cap : Z) (n : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") n)) **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") cap)) **
-    ((poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") q)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) n)) **
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) cap)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) q)) **
     ((PtrArray.full q n k)) **
     ((PtrArray.undef_seg q n cap))
     |--
@@ -407,10 +415,10 @@ Definition vec_qcp_strategy402 :=
     ALL (p : Z) (l : (@list Z)) (y : Z),
       TT &&
       emp **
-      ((Vecp.rep_ptr (Vecp.slot b i) p l) || (poly_store FET_int &( (((Vecp.slot b i))) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( (((Vecp.slot b i))) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( (((Vecp.slot b i))) # "vecp_t" ->ₛ "ptr") y)) -*
+      ((Vecp.rep_ptr (Vecp.slot b i) p l) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((Vecp.slot b i)) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((Vecp.slot b i)) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((Vecp.slot b i)) (FET_struct "vecp_t")) "ptr"))) y)) -*
       TT &&
       emp **
-      ((Vecp.rep_ptr (Vecp.slot b i) p l) || (poly_store FET_int &( (((Vecp.slot b i))) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( (((Vecp.slot b i))) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( (((Vecp.slot b i))) # "vecp_t" ->ₛ "ptr") y))
+      ((Vecp.rep_ptr (Vecp.slot b i) p l) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((Vecp.slot b i)) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((Vecp.slot b i)) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((Vecp.slot b i)) (FET_struct "vecp_t")) "ptr"))) y))
       ).
 
 Definition vec_qcp_strategy403 :=
@@ -456,10 +464,10 @@ Definition vec_qcp_strategy404 :=
     ALL (p : Z) (l : (@list Z)) (y : Z),
       TT &&
       emp **
-      ((Vecp.rep_ptr w p l) || (poly_store FET_int &( ((w)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((w)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((w)) # "vecp_t" ->ₛ "ptr") y)) -*
+      ((Vecp.rep_ptr w p l) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (w) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (w) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (w) (FET_struct "vecp_t")) "ptr"))) y)) -*
       TT &&
       emp **
-      ((Vecp.rep_ptr w p l) || (poly_store FET_int &( ((w)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((w)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((w)) # "vecp_t" ->ₛ "ptr") y))
+      ((Vecp.rep_ptr w p l) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (w) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (w) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (w) (FET_struct "vecp_t")) "ptr"))) y))
       ).
 
 Definition vec_qcp_strategy405 :=
@@ -481,7 +489,7 @@ Definition vec_qcp_strategy405 :=
       emp -*
       TT &&
       emp **
-      ((Vecp.rep (b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))) l))
+      ((Vecp.rep (b + (i * (sizeof_front_end_type (FET_struct ("vecp_t"))))) l))
       ).
 
 Definition vec_qcp_strategy406 :=
@@ -496,15 +504,15 @@ Definition vec_qcp_strategy406 :=
     TT &&
     emp **
     ((VecpArray.missing_i b i 0 n ls)) **
-    ((Vecp.rep (b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))) (@Znth (@list Z) i ls (@nil Z))))
+    ((Vecp.rep (b + (i * (sizeof_front_end_type (FET_struct ("vecp_t"))))) (@Znth (@list Z) i ls (@nil Z))))
     ) ** (
     ALL (p : Z) (l : (@list Z)) (y : Z),
       TT &&
       emp **
-      ((Vecp.rep_ptr (b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))) p l) || (poly_store FET_int &( (((b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))))) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( (((b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))))) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( (((b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))))) # "vecp_t" ->ₛ "ptr") y)) -*
+      ((Vecp.rep_ptr (b + (i * (sizeof_front_end_type (FET_struct ("vecp_t"))))) p l) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((b + (i * (sizeof_front_end_type (FET_struct ("vecp_t")))))) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((b + (i * (sizeof_front_end_type (FET_struct ("vecp_t")))))) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((b + (i * (sizeof_front_end_type (FET_struct ("vecp_t")))))) (FET_struct "vecp_t")) "ptr"))) y)) -*
       TT &&
       emp **
-      ((Vecp.rep_ptr (b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))) p l) || (poly_store FET_int &( (((b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))))) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( (((b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))))) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( (((b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))))) # "vecp_t" ->ₛ "ptr") y))
+      ((Vecp.rep_ptr (b + (i * (sizeof_front_end_type (FET_struct ("vecp_t"))))) p l) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((b + (i * (sizeof_front_end_type (FET_struct ("vecp_t")))))) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((b + (i * (sizeof_front_end_type (FET_struct ("vecp_t")))))) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((b + (i * (sizeof_front_end_type (FET_struct ("vecp_t")))))) (FET_struct "vecp_t")) "ptr"))) y))
       ).
 
 Definition vec_qcp_strategy407 :=
@@ -653,7 +661,7 @@ Definition vec_qcp_strategy415 :=
     TT &&
     emp **
     ((VecpArray.missing_i b i 0 n ls)) **
-    ((Vecp.rep (b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))) (@Znth (@list Z) i ls (@nil Z))))
+    ((Vecp.rep (b + (i * (sizeof_front_end_type (FET_struct ("vecp_t"))))) (@Znth (@list Z) i ls (@nil Z))))
     |--
     (
     TT &&
@@ -680,31 +688,31 @@ Definition vec_qcp_strategy2 :=
       (“ (cap <= (INT_MAX)) ”) &&
       (“ (vec_buf_ok cap p) ”) &&
       emp **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") (@Zlength Z l))) **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") cap)) **
-      ((poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") p)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) (@Zlength Z l))) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) p)) **
       ((IntArray.seg p 0 (@Zlength Z l) l)) **
       ((IntArray.undef_seg p (@Zlength Z l) cap))
       ) ** (
       ALL (y : Z),
         TT &&
         emp **
-        ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y)) -*
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y)) -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y))
         ).
 
 Definition vec_qcp_strategy5 :=
   forall (y : Z) (v : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y))
     ) ** (
     ALL (p : Z) (cap : Z) (l : (@list Z)),
       TT &&
@@ -713,9 +721,9 @@ Definition vec_qcp_strategy5 :=
       (“ (cap <= (INT_MAX)) ”) &&
       (“ (vec_buf_ok cap p) ”) &&
       emp **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") (@Zlength Z l))) **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") cap)) **
-      ((poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") p)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) (@Zlength Z l))) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) p)) **
       ((IntArray.seg p 0 (@Zlength Z l) l)) **
       ((IntArray.undef_seg p (@Zlength Z l) cap)) -*
       TT &&
@@ -732,35 +740,35 @@ Definition vec_qcp_strategy7 :=
     (
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "size"))) **
-    ((poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "cap"))) **
-    ((poly_undef_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))))) **
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))))) **
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr")))))
     ) ** (
     ALL (y : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "size")) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "cap")) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y) || (poly_undef_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr"))) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size")))) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap")))) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y) || (poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))))) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "size")) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "cap")) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y) || (poly_undef_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr")))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size")))) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap")))) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y) || (poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr")))))
       ).
 
 Definition vec_qcp_strategy8 :=
   forall (y : Z) (v : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "size")) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "cap")) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y) || (poly_undef_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr")))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size")))) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap")))) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y) || (poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr")))))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "size")) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "cap")) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y) || (poly_undef_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr")))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size")))) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap")))) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y) || (poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr")))))
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "size"))) **
-    ((poly_undef_store FET_int &( ((v)) # "veci_t" ->ₛ "cap"))) **
-    ((poly_undef_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr"))) -*
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))))) **
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))))) **
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))))) -*
     TT &&
     emp **
     ((Veci.shell v))
@@ -780,31 +788,31 @@ Definition vec_qcp_strategy102 :=
       (“ (cap <= (INT_MAX)) ”) &&
       (“ (vec_buf_ok cap p) ”) &&
       emp **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") (@Zlength Z l))) **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") cap)) **
-      ((poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") p)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) (@Zlength Z l))) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) p)) **
       ((PtrArray.seg p 0 (@Zlength Z l) l)) **
       ((PtrArray.undef_seg p (@Zlength Z l) cap))
       ) ** (
       ALL (y : Z),
         TT &&
         emp **
-        ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y)) -*
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y)) -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y))
         ).
 
 Definition vec_qcp_strategy105 :=
   forall (y : Z) (v : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y))
     ) ** (
     ALL (p : Z) (cap : Z) (l : (@list Z)),
       TT &&
@@ -813,9 +821,9 @@ Definition vec_qcp_strategy105 :=
       (“ (cap <= (INT_MAX)) ”) &&
       (“ (vec_buf_ok cap p) ”) &&
       emp **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") (@Zlength Z l))) **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") cap)) **
-      ((poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") p)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) (@Zlength Z l))) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) p)) **
       ((PtrArray.seg p 0 (@Zlength Z l) l)) **
       ((PtrArray.undef_seg p (@Zlength Z l) cap)) -*
       TT &&
@@ -883,35 +891,35 @@ Definition vec_qcp_strategy107 :=
     (
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "size"))) **
-    ((poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap"))) **
-    ((poly_undef_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr")))
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))))) **
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))))) **
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr")))))
     ) ** (
     ALL (y : Z),
       TT &&
       emp **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "size")) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap")) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y) || (poly_undef_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr"))) -*
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size")))) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap")))) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y) || (poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))))) -*
       TT &&
       emp **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "size")) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap")) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y) || (poly_undef_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr")))
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size")))) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap")))) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y) || (poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr")))))
       ).
 
 Definition vec_qcp_strategy108 :=
   forall (y : Z) (v : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "size")) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap")) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y) || (poly_undef_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr")))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size")))) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap")))) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y) || (poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr")))))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "size")) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap")) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y) || (poly_undef_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr")))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size")))) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap")))) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y) || (poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr")))))
     ) ** (
     TT &&
     emp **
-    ((poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "size"))) **
-    ((poly_undef_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap"))) **
-    ((poly_undef_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr"))) -*
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))))) **
+    ((poly_undef_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))))) **
+    ((poly_undef_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))))) -*
     TT &&
     emp **
     ((Vecp.shell v))
@@ -999,19 +1007,19 @@ Definition vec_qcp_strategy201 :=
       (“ (cap <= (INT_MAX)) ”) &&
       (“ (vec_buf_ok cap p) ”) &&
       emp **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") (@Zlength Z l))) **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") cap)) **
-      ((poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") p)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) (@Zlength Z l))) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) p)) **
       ((IntArray.seg p 0 (@Zlength Z l) l)) **
       ((IntArray.undef_seg p (@Zlength Z l) cap))
       ) ** (
       ALL (y : Z),
         TT &&
         emp **
-        ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y)) -*
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y)) -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y))
         ).
 
 Definition vec_qcp_strategy202 :=
@@ -1046,12 +1054,12 @@ Definition vec_qcp_strategy203 :=
   forall (y : Z) (v : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) y))
     ) ** (
     ALL (p : Z) (cap : Z) (l : (@list Z)),
       TT &&
@@ -1060,9 +1068,9 @@ Definition vec_qcp_strategy203 :=
       (“ (cap <= (INT_MAX)) ”) &&
       (“ (vec_buf_ok cap p) ”) &&
       emp **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "size") (@Zlength Z l))) **
-      ((poly_store FET_int &( ((v)) # "veci_t" ->ₛ "cap") cap)) **
-      ((poly_store FET_ptr &( ((v)) # "veci_t" ->ₛ "ptr") p)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "size"))) (@Zlength Z l))) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "cap"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "veci_t")) "ptr"))) p)) **
       ((IntArray.seg p 0 (@Zlength Z l) l)) **
       ((IntArray.undef_seg p (@Zlength Z l) cap)) -*
       TT &&
@@ -1125,19 +1133,19 @@ Definition vec_qcp_strategy301 :=
       (“ (cap <= (INT_MAX)) ”) &&
       (“ (vec_buf_ok cap p) ”) &&
       emp **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") (@Zlength Z l))) **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") cap)) **
-      ((poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") p)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) (@Zlength Z l))) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) p)) **
       ((PtrArray.seg p 0 (@Zlength Z l) l)) **
       ((PtrArray.undef_seg p (@Zlength Z l) cap))
       ) ** (
       ALL (y : Z),
         TT &&
         emp **
-        ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y)) -*
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y)) -*
         TT &&
         emp **
-        ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y))
+        ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y))
         ).
 
 Definition vec_qcp_strategy302 :=
@@ -1172,12 +1180,12 @@ Definition vec_qcp_strategy303 :=
   forall (y : Z) (v : Z),
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y))
     |--
     (
     TT &&
     emp **
-    ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") y) || (poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") y) || (poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") y))
+    ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) y) || (poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) y) || (poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) y))
     ) ** (
     ALL (p : Z) (cap : Z) (l : (@list Z)),
       TT &&
@@ -1186,9 +1194,9 @@ Definition vec_qcp_strategy303 :=
       (“ (cap <= (INT_MAX)) ”) &&
       (“ (vec_buf_ok cap p) ”) &&
       emp **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "size") (@Zlength Z l))) **
-      ((poly_store FET_int &( ((v)) # "vecp_t" ->ₛ "cap") cap)) **
-      ((poly_store FET_ptr &( ((v)) # "vecp_t" ->ₛ "ptr") p)) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "size"))) (@Zlength Z l))) **
+      ((poly_store FET_int (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "cap"))) cap)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (v) (FET_struct "vecp_t")) "ptr"))) p)) **
       ((PtrArray.seg p 0 (@Zlength Z l) l)) **
       ((PtrArray.undef_seg p (@Zlength Z l) cap)) -*
       TT &&
@@ -1434,7 +1442,7 @@ Definition vec_qcp_strategy416 :=
     TT &&
     emp **
     ((VecpArray.missing_i b i 0 n ls)) **
-    ((Vecp.rep (b + (i * (sizeof_front_end_type (FET_alias ("vecp_t"))))) l))
+    ((Vecp.rep (b + (i * (sizeof_front_end_type (FET_struct ("vecp_t"))))) l))
     |--
     (
     TT &&

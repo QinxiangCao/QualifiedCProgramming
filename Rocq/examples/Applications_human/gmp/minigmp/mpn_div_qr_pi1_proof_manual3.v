@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance mpn_div_qr_pi1_c_program.ProgramCEnv.
 
 Lemma proof_of_mpn_div_qr_pi1_entail_wit_9_5 : mpn_div_qr_pi1_entail_wit_9_5.
 Proof.
@@ -251,7 +252,7 @@ Proof.
           list_to_Z UINT_MOD
             (sublist 0 (dn0 + (i - 1)) (l_low ++ data_np ++ l_np_tail ++ l_high))).
   split_pure_spatial.
-  - simpl.
+  - cbn [app].
     replace (UIntArray.full np_i (Zlength data_np) data_np) with
       (UIntArray.full np_i (dn0 - 1) data_np) by (f_equal; lia).
     sep_apply_l_atomic (UIntArray.seg_to_full np_i (dn0 - 1) dn0 l_np_tail).

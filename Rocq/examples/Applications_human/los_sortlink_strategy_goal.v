@@ -1,10 +1,18 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human Require Import los_sortlink_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.glob_vars_and_defs.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.Los_Verify_State_def.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.sortlink.
-Local Open Scope sac.
+Module Export StrategyPredicates := los_sortlink_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition los_sortlink_strategy7 :=
   forall (A : Type) (storeA : (Z -> (A -> Assertion))) (l0 : (@list (@DL_Node A))) (x : Z),
@@ -139,9 +147,9 @@ Definition los_sortlink_strategy20 :=
 Definition los_sortlink_strategy21 :=
   forall (rt : Z) (h : Z) (px : Z),
     TT &&
-    (“ (&( ((rt)) # "anonymous struct 1" ->ₛ "sortLinkNode") = h) ”) &&
+    (“ ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (rt) (FET_struct "anonymous los_sortlink struct 1")) "sortLinkNode"))) = h) ”) &&
     emp **
-    ((poly_store FET_ptr &( ((&( ((rt)) # "anonymous struct 1" ->ₛ "sortLinkNode"))) # "LOS_DL_LIST" ->ₛ "pstNext") px))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const ((eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (rt) (FET_struct "anonymous los_sortlink struct 1")) "sortLinkNode")))) (FET_struct "LOS_DL_LIST")) "pstNext"))) px))
     |--
     (
     TT &&
@@ -153,7 +161,7 @@ Definition los_sortlink_strategy21 :=
       emp -*
       TT &&
       emp **
-      ((poly_store FET_ptr &( ((h)) # "LOS_DL_LIST" ->ₛ "pstNext") v))
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (h) (FET_struct "LOS_DL_LIST")) "pstNext"))) v))
       ).
 
 Definition los_sortlink_strategy22 :=
@@ -162,7 +170,7 @@ Definition los_sortlink_strategy22 :=
     emp **
     ((poly_store FET_ptr sa sp)) **
     ((poly_store FET_ptr la re)) **
-    ((dllseg_shift_rev (@storesortedLinkNode A storeA) h &( ((sp)) # "SortLinkAttribute" ->ₛ "sortLink") l))
+    ((dllseg_shift_rev (@storesortedLinkNode A storeA) h (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (sp) (FET_struct "SortLinkAttribute")) "sortLink"))) l))
     |--
     (
     TT &&
@@ -171,11 +179,11 @@ Definition los_sortlink_strategy22 :=
     ((poly_store FET_ptr la re))
     ) ** (
     TT &&
-    (“ (h = &( ((re)) # "anonymous struct 1" ->ₛ "sortLinkNode")) ”) &&
+    (“ (h = (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (re) (FET_struct "anonymous los_sortlink struct 1")) "sortLinkNode")))) ”) &&
     emp -*
     TT &&
     emp **
-    ((dllseg_shift_rev (@storesortedLinkNode A storeA) &( ((re)) # "anonymous struct 1" ->ₛ "sortLinkNode") &( ((sp)) # "SortLinkAttribute" ->ₛ "sortLink") l))
+    ((dllseg_shift_rev (@storesortedLinkNode A storeA) (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (re) (FET_struct "anonymous los_sortlink struct 1")) "sortLinkNode"))) (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (sp) (FET_struct "SortLinkAttribute")) "sortLink"))) l))
     ).
 
 Definition los_sortlink_strategy17 :=
@@ -184,8 +192,8 @@ Definition los_sortlink_strategy17 :=
     emp **
     ((dllseg_shift storeA x py l0)) **
     ((storeA x a)) **
-    ((poly_store FET_ptr &( ((x)) # "LOS_DL_LIST" ->ₛ "pstPrev") px)) **
-    ((poly_store FET_ptr &( ((px)) # "LOS_DL_LIST" ->ₛ "pstNext") x))
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "LOS_DL_LIST")) "pstPrev"))) px)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (px) (FET_struct "LOS_DL_LIST")) "pstNext"))) x))
     |--
     (
     TT &&
@@ -265,8 +273,8 @@ Definition los_sortlink_strategy16 :=
     TT &&
     emp **
     ((storeA x a)) **
-    ((poly_store FET_ptr &( ((x)) # "LOS_DL_LIST" ->ₛ "pstPrev") px)) **
-    ((poly_store FET_ptr &( ((px)) # "LOS_DL_LIST" ->ₛ "pstNext") x)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (x) (FET_struct "LOS_DL_LIST")) "pstPrev"))) px)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (px) (FET_struct "LOS_DL_LIST")) "pstNext"))) x)) **
     ((dllseg_shift storeA x py l0))
     ) ** (
     TT &&

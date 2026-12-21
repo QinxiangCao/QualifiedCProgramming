@@ -1,6 +1,7 @@
 From Stdlib Require Import ZArith List Permutation.
 Require Import SimpleC.EE.LLM_bench.Codeforces.SpecHelpers.
-From SimpleC.SL Require Import Mem SeparationLogic ArrayLib Array2Lib.
+From SimpleC.SL Require Import Mem SeparationLogic.
+From SimpleC.SL.PredModule Require Import ArrayLib Array2Lib.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
 Local Open Scope sac.
@@ -245,51 +246,20 @@ Lemma store_array_rec_split_to_rec__solve_counting :
         (sublist (mid - lo) (hi - lo) values).
 Proof.
   intros A storeA x lo mid hi values Hbounds.
-  generalize dependent lo. revert mid hi.
-  induction values as [|a values IH]; intros; simpl store_array_rec.
-  - do 2 rewrite Zsublist_of_nil.
-    simpl store_array_rec. LLM_pre_process ltac:(lia).
-  - prop_apply (store_array_rec_length A storeA x lo hi (a :: values)).
-    Intros_p Hlen.
-    destruct (Z_lt_ge_dec mid (lo + 1)).
-    + assert (mid = lo) by lia; subst mid.
-      rewrite Zsublist_nil by lia.
-      replace (lo - lo) with 0 by lia.
-      rewrite sublist_cons1; try lia.
-      simpl store_array_rec.
-      rewrite sublist_self by
-        (rewrite Zlength_correct; simpl in Hlen; lia).
-      LLM_pre_process ltac:(lia).
-      simpl in Hlen; lia.
-    + rewrite sublist_cons1 by lia.
-      rewrite sublist_cons2; try lia.
-      2:{ rewrite Zlength_correct, Hlen. lia. }
-      replace (mid - lo - 1) with (mid - (lo + 1)) by lia.
-      replace (hi - lo - 1) with (hi - (lo + 1)) by lia.
-      cbn [store_array_rec].
-      sep_apply_l_atomic (IH mid hi (lo + 1) ltac:(lia)).
-      simpl store_array_rec.
-      LLM_pre_process ltac:(lia).
+  apply (indexed_seg_split (storeA x) lo mid hi values Hbounds).
 Qed.
 Lemma int64array2_rec_shift__solve_counting :
   forall x m shift lo hi rows,
-    store_array_rec (Int64Array2.row_store m) x lo hi rows |--
-    store_array_rec (Int64Array2.row_store m)
+    store_array_rec (fun array_row_base => Int64Array2.row_at array_row_base m) x lo hi rows |--
+    store_array_rec (fun array_row_base => Int64Array2.row_at array_row_base m)
       (x + shift * (m * sizeof(INT64)))
       (lo - shift) (hi - shift) rows.
 Proof.
   intros x m shift lo hi rows.
-  generalize dependent lo. revert hi.
-  induction rows as [|row rows IH]; intros; simpl store_array_rec.
-  - LLM_pre_process ltac:(lia).
-  - unfold Int64Array2.row_store, Int64Array2.row_addr.
-    rewrite sizeof_int64 in *.
-    replace (x + shift * (m * 8) + (lo - shift) * m * 8) with
-      (x + lo * m * 8) by ring.
-    cancel (Int64Array2.ElemArray.full (x + lo * m * 8) m row).
-    sep_apply_l_atomic (IH hi (lo + 1)).
-    replace (lo + 1 - shift) with (lo - shift + 1) by lia.
-    LLM_pre_process ltac:(lia).
+  apply (indexed_seg_reindex (Int64Array2.row_at x m)
+    (Int64Array2.row_at (x + shift * (m * sizeof(INT64))) m)
+    shift lo hi rows).
+  intros i row. symmetry. apply Int64Array2.row_at_shift.
 Qed.
 Lemma set_card_iff__solve_counting :
   forall {A : Type} (P Q : A -> Prop) (FP : Finite P) (FQ : Finite Q),
@@ -948,14 +918,8 @@ Lemma store_array_rec_merge__solve_counting :
     store_array_rec storeA x mid hi right |--
     store_array_rec storeA x lo hi (left ++ right).
 Proof.
-  intros A storeA x lo mid hi left.
-  generalize dependent lo.
-  induction left as [|a left IH]; intros lo right; simpl store_array_rec.
-  - LLM_pre_process ltac:(lia || nia).
-    replace lo with mid by lia. reflexivity.
-  - cancel (storeA x lo a).
-    sep_apply_l_atomic (IH (lo + 1) right).
-    LLM_pre_process ltac:(lia || nia).
+  intros A storeA x lo mid hi left right.
+  apply (indexed_seg_merge (storeA x) lo mid hi left right).
 Qed.
 Lemma int64array2_row_cells_merge__solve_counting :
   forall x row v0 v1,
@@ -965,43 +929,26 @@ Lemma int64array2_row_cells_merge__solve_counting :
     Int64Array.full x 2 row.
 Proof.
   intros x row v0 v1 ->.
-  unfold Int64Array.full, store_array.
-  cbn [store_array_rec].
-  rewrite sizeof_int64.
-  LLM_pre_process ltac:(lia || nia).
+  rewrite Int64Array.full_unfold.
+  replace (x + 0 * sizeof(INT64)) with x by lia.
+  sep_apply (Int64Array.seg_single x 1 v1).
+  replace (1 + 1) with 2 by lia.
+  cancel (x # Int64 |-> v0).
+  cancel.
 Qed.
 Lemma int64array2_pieces_merge__solve_counting :
   forall x bit prefix row suffix,
-    store_array_rec (Int64Array2.row_store 2) x 0 bit prefix **
+    store_array_rec (fun array_row_base => Int64Array2.row_at array_row_base 2) x 0 bit prefix **
     Int64Array.full (Int64Array2.row_addr x 2 bit) 2 row **
-    store_array_rec (Int64Array2.row_store 2) x (bit + 1) 30 suffix |--
+    store_array_rec (fun array_row_base => Int64Array2.row_at array_row_base 2) x (bit + 1) 30 suffix |--
     Int64Array2.full x 30 2 (prefix ++ row :: suffix).
 Proof.
   intros x bit prefix row suffix.
-  unfold Int64Array2.full, store_array.
-  change
-    (store_array_rec (Int64Array2.row_store 2) x 0 bit prefix **
-     Int64Array2.row_store 2 x bit row **
-     store_array_rec (Int64Array2.row_store 2) x (bit + 1) 30 suffix |--
-     store_array_rec (Int64Array2.row_store 2) x 0 30
-       (prefix ++ row :: suffix)).
-  assert (Hsingle : Int64Array2.row_store 2 x bit row |--
-    store_array_rec (Int64Array2.row_store 2) x bit (bit + 1)
-      (row :: nil)).
-  {
-    cbn [store_array_rec].
-    LLM_pre_process ltac:(lia || nia).
-  }
-  sep_apply_l_atomic Hsingle.
-  sep_apply_l_atomic
-    (store_array_rec_merge__solve_counting
-      (list Z) (Int64Array2.row_store 2) x bit (bit + 1) 30
-      (row :: nil) suffix).
-  sep_apply_l_atomic
-    (store_array_rec_merge__solve_counting
-      (list Z) (Int64Array2.row_store 2) x 0 bit 30
-      prefix (row :: suffix)).
-  reflexivity.
+  sep_apply (indexed_seg_append (Int64Array2.row_at x 2) 0 bit prefix row).
+  replace (prefix ++ row :: suffix) with ((prefix ++ row :: nil) ++ suffix)
+    by (rewrite <- app_assoc; reflexivity).
+  apply (indexed_seg_merge (Int64Array2.row_at x 2)
+    0 (bit + 1) 30 (prefix ++ row :: nil) suffix).
 Qed.
 Lemma sublist_replace_Znth_before__stable_partition :
   forall {A : Type} (xs : list A) (d v : A) lo hi idx,
@@ -2600,31 +2547,17 @@ Proof.
 Qed.
 Lemma undef_cost_rows_shift__solver_zero_cost :
   forall x m offset lo hi len,
-  store_undef_array_rec (Int64Array2.undef_row_store m)
+  store_undef_array_rec (fun array_row_base => Int64Array2.undef_row_at array_row_base m)
     x (lo + offset) hi len |--
-  store_undef_array_rec (Int64Array2.undef_row_store m)
+  store_undef_array_rec (fun array_row_base => Int64Array2.undef_row_at array_row_base m)
     (x + offset * m * sizeof(INT64)) lo (hi - offset) len.
 Proof.
   intros x m offset lo hi len.
-  revert x lo hi.
-  induction len; intros; simpl.
-  - Intros_p H.
-    split_pure_spatial.
-    + cancel emp.
-    + dump_pre_spatial. lia.
-  - unfold Int64Array2.undef_row_store, Int64Array2.row_addr.
-    replace (x + (lo + offset) * m * sizeof ( INT64 ))
-      with (x + offset * m * sizeof(INT64) + lo * m * sizeof(INT64)) by nia.
-    replace (lo + offset + 1) with (lo + 1 + offset) by lia.
-    sep_apply (IHlen x (lo + 1) hi).
-    cancel (Int64Array.undef_full
-      (x + offset * m * sizeof(INT64) + lo * m * sizeof(INT64)) m).
-    change (store_undef_array_rec (Int64Array2.undef_row_store m)
-      (x + offset * m * sizeof(INT64)) (lo + 1) (hi - offset) len |--
-      store_undef_array_rec (Int64Array2.undef_row_store m)
-      (x + offset * m * sizeof(INT64)) (lo + 1) (hi - offset) len).
-    cancel (store_undef_array_rec (Int64Array2.undef_row_store m)
-      (x + offset * m * sizeof(INT64)) (lo + 1) (hi - offset) len).
+  replace lo with (lo + offset - offset) at 2 by lia.
+  replace (x + offset * m * sizeof(INT64)) with
+    (x + offset * (m * sizeof(INT64))) by ring.
+  apply indexed_undef_seg_reindex. intros i.
+  symmetry. apply Int64Array2.undef_row_at_shift.
 Qed.
 Lemma undef_cost_table_unfold__solver_zero_cost : forall x n,
   1 <= n ->
@@ -2635,52 +2568,28 @@ Lemma undef_cost_table_unfold__solver_zero_cost : forall x n,
 Proof.
   intros x n Hn.
   unfold Int64Array2.undef_full, store_undef_array.
-  replace (Z.to_nat n) with (S (Z.to_nat (n - 1))) by lia.
-  simpl.
-  unfold Int64Array2.undef_row_store, Int64Array2.row_addr.
+  rewrite indexed_undef_full_unfold by lia.
+  unfold Int64Array2.undef_row_at at 1. unfold Int64Array2.row_addr at 1.
   replace (x + 0 * 2 * sizeof(INT64)) with x by lia.
-  sep_apply (undef_cost_rows_shift__solver_zero_cost
-    x 2 1 0 n (Z.to_nat (n - 1))).
-  sep_apply_l_atomic (Int64Array.undef_full_unfold x 1 (@nil Z)).
-  - dump_pre_spatial. lia.
-  - unfold Int64Array.undef_seg, store_undef_array_rec.
-    simpl.
-    Intros_p Hdone.
-    cancel ((x + 0 * sizeof(INT64)) # Int64 |->_).
-    cancel ((x + 1 * sizeof(INT64)) # Int64 |->_).
-    change (store_undef_array_rec (Int64Array2.undef_row_store 2)
-      (x + sizeof(INT64) * 2) 0 (n - 1) (Z.to_nat (n - 1)) |--
-      store_undef_array_rec (Int64Array2.undef_row_store 2)
-      (x + sizeof(INT64) * 2) 0 (n - 1) (Z.to_nat (n - 1))).
-    cancel (store_undef_array_rec (Int64Array2.undef_row_store 2)
-      (x + sizeof(INT64) * 2) 0 (n - 1) (Z.to_nat (n - 1))).
+  rewrite (Int64Array.undef_full_unfold x 1 (@nil Z)) by lia.
+  rewrite (Int64Array.undef_seg_unfold x 1 2) by lia.
+  replace (1 + 1) with 2 by lia.
+  rewrite Int64Array.undef_seg_empty.
+  replace (x + 0 * sizeof(INT64)) with x by lia.
+  cancel (x # Int64 |->_).
+  cancel ((x + 1 * sizeof(INT64)) # Int64 |->_).
+  replace (x + sizeof(INT64) * 2) with (x + 1 * 2 * sizeof(INT64)) by lia.
+  elim_emp.
+  apply (undef_cost_rows_shift__solver_zero_cost x 2 1 0 n (Z.to_nat (n - 1))).
 Qed.
 Lemma cost_rows_rec_snoc__solver_zero_cost : forall x lo hi rows row,
   Zlength rows = hi - lo ->
-  store_array_rec (Int64Array2.row_store 2) x lo hi rows **
-  Int64Array2.row_store 2 x hi row |--
-  store_array_rec (Int64Array2.row_store 2) x lo (hi + 1)
+  store_array_rec (fun array_row_base => Int64Array2.row_at array_row_base 2) x lo hi rows **
+  Int64Array2.row_at x 2 hi row |--
+  store_array_rec (fun array_row_base => Int64Array2.row_at array_row_base 2) x lo (hi + 1)
     (rows ++ row :: nil).
 Proof.
-  intros x lo hi rows.
-  revert lo hi.
-  induction rows as [|a rows IH]; intros lo hi row Hlen.
-  - simpl in Hlen.
-    simpl.
-    Intros_p Hlo.
-    Intros_p Hnil.
-    subst hi.
-    split_pure_spatial.
-    + unfold Int64Array2.row_store, Int64Array2.row_addr.
-      cancel.
-    + split_pures; dump_pre_spatial; auto; lia.
-  - simpl in Hlen.
-    simpl.
-    sep_apply (IH (lo + 1) hi row).
-    + cancel (Int64Array2.row_store 2 x lo a).
-      cancel (store_array_rec (Int64Array2.row_store 2) x
-        (lo + 1) (hi + 1) (rows ++ row :: nil)).
-    + rewrite Zlength_cons in Hlen. lia.
+  intros. apply indexed_seg_append.
 Qed.
 Lemma full_cost_rows_snoc__solver_zero_cost : forall x n rows row,
   Zlength rows = n ->
@@ -2689,14 +2598,13 @@ Lemma full_cost_rows_snoc__solver_zero_cost : forall x n rows row,
   Int64Array2.full x (n + 1) 2 (rows ++ row :: nil).
 Proof.
   intros x n rows row Hlen.
-  unfold Int64Array2.full, store_array.
+  pose proof (indexed_seg_append (Int64Array2.row_at x 2) 0 n rows row) as Happend.
+  change (Int64Array2.full x n 2 rows **
+    Int64Array.full (x + n * 2 * sizeof(INT64)) 2 row |--
+    Int64Array2.full x (n + 1) 2 (rows ++ row :: nil)) in Happend.
   replace (x + n * (sizeof(INT64) * 2))
     with (x + n * 2 * sizeof(INT64)) by nia.
-  change (store_array_rec (Int64Array2.row_store 2) x 0 n rows **
-    Int64Array2.row_store 2 x n row |--
-    store_array_rec (Int64Array2.row_store 2) x 0 (n + 1)
-      (rows ++ row :: nil)).
-  apply (cost_rows_rec_snoc__solver_zero_cost x 0 n rows row); try lia.
+  exact Happend.
 Qed.
 Lemma int64_zero_row_full__solver_zero_cost : forall x,
   (x + 0 * sizeof(INT64)) # Int64 |-> 0 **
@@ -2704,10 +2612,10 @@ Lemma int64_zero_row_full__solver_zero_cost : forall x,
   Int64Array.full x 2 (0 :: 0 :: nil).
 Proof.
   intros x.
-  unfold Int64Array.full, store_array.
-  simpl.
+  rewrite Int64Array.full_unfold, Int64Array.seg_unfold, Int64Array.seg_empty.
+  replace (x + 0 * sizeof(INT64)) with x by lia.
   split_pure_spatial.
-  - cancel ((x + 0 * sizeof(INT64)) # Int64 |-> 0).
+  - cancel (x # Int64 |-> 0).
     cancel ((x + 1 * sizeof(INT64)) # Int64 |-> 0).
   - split_pures; dump_pre_spatial; auto; lia.
 Qed.
@@ -2852,11 +2760,12 @@ Lemma store_array_rec_rebase__solver_choice_loop : forall rows p q m lo lo' hi h
       Int64Array2.ElemArray.full (x + i * m * 8) m row)
     q lo' hi' rows.
 Proof.
-  induction rows as [|a rows IH]; intros; simpl.
-  - LLM_pre_process ltac:(lia || nia).
-  - rewrite <- H.
-    cancel (Int64Array2.ElemArray.full (p + lo * m * 8) m a).
-    apply IH; nia.
+  intros rows p q m lo lo' hi hi' Haddr Hrange.
+  replace lo' with (lo - (lo - lo')) by lia.
+  replace hi' with (hi - (lo - lo')) by lia.
+  apply indexed_seg_reindex. intros i row.
+  replace (q + (i - (lo - lo')) * m * 8) with (p + i * m * 8) by nia.
+  reflexivity.
 Qed.
 Lemma store_array_rec_decompose__solver_choice_loop : forall prefix row suffix p m lo hi,
   store_array_rec
@@ -2873,16 +2782,10 @@ Lemma store_array_rec_decompose__solver_choice_loop : forall prefix row suffix p
       Int64Array2.ElemArray.full (x + i * m * 8) m r)
     p (lo + Zlength prefix + 1) hi suffix.
 Proof.
-  induction prefix as [|a prefix IH]; intros; simpl.
-  - rewrite Zlength_nil.
-    replace (lo + 0) with lo by lia.
-    LLM_pre_process ltac:(lia || nia).
-  - rewrite Zlength_cons.
-    replace (Z.succ (Zlength prefix)) with (Zlength prefix + 1) by lia.
-    replace (lo + (Zlength prefix + 1)) with ((lo + 1) + Zlength prefix) by lia.
-    cancel (Int64Array2.ElemArray.full (p + lo * m * 8) m a).
-    sep_apply_l_atomic (IH row suffix p m (lo + 1) hi).
-    cancel.
+  intros prefix row suffix p m lo hi.
+  exact (indexed_seg_decompose
+    (fun i (r : list Z) => Int64Array2.ElemArray.full (p + i * m * 8) m r)
+    prefix row suffix lo hi).
 Qed.
 Lemma store_array_rec_compose__solver_choice_loop : forall prefix row suffix p m lo hi,
   store_array_rec
@@ -2899,28 +2802,20 @@ Lemma store_array_rec_compose__solver_choice_loop : forall prefix row suffix p m
       Int64Array2.ElemArray.full (x + i * m * 8) m r)
     p lo hi (prefix ++ row :: suffix).
 Proof.
-  induction prefix as [|a prefix IH]; intros; simpl.
-  - rewrite Zlength_nil.
-    replace (lo + 0) with lo by lia.
-    LLM_pre_process ltac:(lia || nia).
-  - rewrite Zlength_cons.
-    replace (Z.succ (Zlength prefix)) with (Zlength prefix + 1) by lia.
-    replace (lo + (Zlength prefix + 1)) with ((lo + 1) + Zlength prefix) by lia.
-    cancel (Int64Array2.ElemArray.full (p + lo * m * 8) m a).
-    sep_apply_l_atomic (IH row suffix p m (lo + 1) hi).
-    cancel.
+  intros prefix row suffix p m lo hi.
+  exact (indexed_seg_compose
+    (fun i (r : list Z) => Int64Array2.ElemArray.full (p + i * m * 8) m r)
+    prefix row suffix lo hi).
 Qed.
 Lemma int64_row_two_expose__solver_choice_loop : forall p z0 z1,
   Int64Array2.ElemArray.full p 2 (z0 :: z1 :: nil) |--
   p # Int64 |-> z0 ** (p + 8) # Int64 |-> z1.
 Proof.
   intros.
-  unfold Int64Array2.ElemArray.full, store_array.
-  simpl.
-  replace (p + 0 * 8) with p by lia.
-  replace (p + 1 * 8) with (p + 8) by lia.
-  LLM_pre_process ltac:(lia || nia).
-  replace (p + 0) with p by lia.
+  rewrite Int64Array2.ElemArray.full_unfold, Int64Array2.ElemArray.seg_unfold,
+    Int64Array2.ElemArray.seg_empty.
+  replace (p + 1 * sizeof(INT64)) with (p + 8) by lia.
+  Intros.
   cancel.
 Qed.
 Lemma int64_row_two_compose__solver_choice_loop : forall p z0 z1,
@@ -2928,11 +2823,9 @@ Lemma int64_row_two_compose__solver_choice_loop : forall p z0 z1,
   Int64Array2.ElemArray.full p 2 (z0 :: z1 :: nil).
 Proof.
   intros.
-  unfold Int64Array2.ElemArray.full, store_array.
-  simpl.
-  replace (p + 0 * 8) with p by lia.
-  replace (p + 1 * 8) with (p + 8) by lia.
-  replace (p + 0) with p by lia.
+  rewrite Int64Array2.ElemArray.full_unfold, Int64Array2.ElemArray.seg_unfold,
+    Int64Array2.ElemArray.seg_empty.
+  replace (p + 1 * sizeof(INT64)) with (p + 8) by lia.
   split_pure_spatial.
   - cancel.
   - split_pures; dump_pre_spatial; reflexivity.
@@ -2958,7 +2851,7 @@ Proof.
     rewrite (sublist_single d b rows) by lia.
     simpl. reflexivity.
   }
-  unfold Int64Array2.full, Int64Array2.row_store, Int64Array2.row_addr.
+  unfold Int64Array2.full, Int64Array2.row_at, Int64Array2.row_addr.
   rewrite Hrows at 1.
   unfold store_array.
   sep_apply_l_atomic
@@ -2989,6 +2882,14 @@ Proof.
   change (sizeof ( INT64 )) with 8.
   change (Znth 0 (z0 :: z1 :: nil) 0) with z0.
   change (Znth 1 (z0 :: z1 :: nil) 0) with z1.
+  cancel.
+  change (Int64Array2.full (p + (b + 1) * 16) (30 - b - 1) 2
+      (sublist (b + 1) 30 rows) **
+    Int64Array2.full p b 2 (sublist 0 b rows) |--
+    Int64Array2.full p b 2 (sublist 0 b rows) **
+    Int64Array2.full (p + (b + 1) * 16) (30 - b - 1) 2
+      (sublist (b + 1) 30 rows)).
+  cancel (Int64Array2.full p b 2 (sublist 0 b rows)).
   cancel.
 Qed.
 Lemma int64_cost_table_merge__solver_choice_loop : forall p rows b d,
@@ -3025,12 +2926,14 @@ Proof.
   transitivity (Int64Array2.full p 30 2
     (sublist 0 b rows ++ (z0 :: z1 :: nil) :: sublist (b + 1) 30 rows)).
   2: { rewrite <- Hrows. cancel. }
-  unfold Int64Array2.full, Int64Array2.row_store, Int64Array2.row_addr.
-  unfold store_array.
-  sep_apply_l_atomic
-    (store_array_rec_rebase__solver_choice_loop
+  pose proof (store_array_rec_rebase__solver_choice_loop
       (sublist (b + 1) 30 rows) (p + (b + 1) * 16) p
-      2 0 (b + 1) (30 - b - 1) 30 ltac:(nia) ltac:(nia)).
+      2 0 (b + 1) (30 - b - 1) 30 ltac:(nia) ltac:(nia)) as Hrebase.
+  change (Int64Array2.full (p + (b + 1) * 16) (30 - b - 1) 2
+      (sublist (b + 1) 30 rows) |--
+    indexed_seg (Int64Array2.row_at p 2) (b + 1) 30
+      (sublist (b + 1) 30 rows)) in Hrebase.
+  sep_apply_l_atomic Hrebase.
   replace (p + b * 16 + 0) with (p + b * 2 * 8) by ring.
   replace (p + b * 16 + 8) with (p + b * 2 * 8 + 8) by ring.
   change (sizeof ( INT64 )) with 8.
@@ -3044,7 +2947,13 @@ Proof.
       (sublist (b + 1) 30 rows) p 2 0 30) as Hcomp.
   rewrite Zlength_sublist in Hcomp by lia.
   replace (0 + (b - 0)) with b in Hcomp by lia.
-  sep_apply_left Hcomp.
+  change (Int64Array2.full p b 2 (sublist 0 b rows) **
+    Int64Array2.ElemArray.full (p + b * 2 * 8) 2 (z0 :: z1 :: nil) **
+    indexed_seg (Int64Array2.row_at p 2) (b + 1) 30
+      (sublist (b + 1) 30 rows) |--
+    Int64Array2.full p 30 2
+      (sublist 0 b rows ++ (z0 :: z1 :: nil) :: sublist (b + 1) 30 rows)) in Hcomp.
+  sep_apply_l_atomic Hcomp.
   cancel.
 Qed.
 Lemma chosen_contribution_unique_bit__solver_choice_loop :

@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) ,
@@ -69,6 +72,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   all_goals change _ ≤ _;omega
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : ((p * p) <= value)) (PreH3 : (2 <= n)) (PreH4 : (n <= 10000000000)) (PreH5 : (1 <= value)) (PreH6 : (value <= n)) (PreH7 : (2 <= p)) (PreH8 : (p <= 100001)) (PreH9 : ((p * p) <= 1000000000000000000)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : (FactorSearchState n value p best_prime best_exp)) (PreH15 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
@@ -118,6 +122,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨ps,es,le_refl (0:Int),by change (0:Int) ≤ 64;omega,fun _=>H1,hp.2.2,hp.1,hp.2.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) = (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((0 : Int) <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((e = (0 : Int)) -> ((Z.rem value p) = (0 : Int)))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) ,
@@ -172,6 +177,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   intro he;change e+1=0 at he;omega
 
 private noncomputable def canonical_solver_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((0 : Int) <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((e = (0 : Int)) -> ((Z.rem value p) = (0 : Int)))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) ,
@@ -221,6 +227,7 @@ theorem proof_of_solver_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨ps,es,he,H17,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((p * p) > value)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : ((p * p) <= 1000000000000000000)) (PreH9 : (1 <= best_exp)) (PreH10 : (best_exp <= 64)) (PreH11 : (2 <= best_prime)) (PreH12 : (best_prime <= n)) (PreH13 : (FactorSearchState n value p best_prime best_exp)) (PreH14 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
@@ -256,6 +263,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hf H1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (e > best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((Z.rem value p) ≠ (0 : Int))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es)) ,
@@ -305,6 +313,7 @@ theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨(ps++[p]),(es++[e]),hs.2.2.1.1,hs.2.2.1.2,hs.2.2.2.1,hs.2.2.2.2.2.1.2,hs,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (e : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (e <= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (2 <= p)) (PreH7 : (p <= 100001)) (PreH8 : (1 <= e)) (PreH9 : (e <= 64)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : ((Z.rem value p) ≠ (0 : Int))) (PreH15 : (FactorExtractGuard value p e)) (PreH16 : (FactorExtractState n value p e best_prime best_exp)) (PreH17 : (FactorExtractOrigin n value p e best_prime best_exp ps es)) (PreH18 : (FactorExtractProfile n value p e best_prime best_exp ps es)) ,
@@ -353,6 +362,7 @@ theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨(ps++[p]),(es++[e]),hs.2.2.1.1,hs.2.2.1.2,hs.2.2.2.1,hs,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_6_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (ps : (List Int)) (es : (List Int)) (value : Int) (p : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : ((Z.rem value p) ≠ (0 : Int))) (PreH2 : ((p * p) <= value)) (PreH3 : (2 <= n)) (PreH4 : (n <= 10000000000)) (PreH5 : (1 <= value)) (PreH6 : (value <= n)) (PreH7 : (2 <= p)) (PreH8 : (p <= 100001)) (PreH9 : ((p * p) <= 1000000000000000000)) (PreH10 : (1 <= best_exp)) (PreH11 : (best_exp <= 64)) (PreH12 : (2 <= best_prime)) (PreH13 : (best_prime <= n)) (PreH14 : (FactorSearchState n value p best_prime best_exp)) (PreH15 : (FactorSearchProfile n value p best_prime best_exp ps es)) ,
@@ -399,6 +409,7 @@ theorem proof_of_solver_entail_wit_6_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨ps,es,hs.2.2.1.1,hs.2.2.1.2,hs.2.2.2.1,hs,hp,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (value : Int) (best_exp : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (BestPowerChoice n best_prime best_exp)) ,
@@ -440,6 +451,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨output_initial n best_prime best_exp H9,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) < best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
@@ -485,6 +497,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp,hp.2.2.1.2,hp.2.2.1.1,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (i : Int) (rest : Int) ,
 forall (PreH1 : ((i + 1) >= best_exp)) (PreH2 : (2 <= n)) (PreH3 : (n <= 10000000000)) (PreH4 : (1 <= value)) (PreH5 : (value <= n)) (PreH6 : (1 <= best_exp)) (PreH7 : (best_exp <= 64)) (PreH8 : (2 <= best_prime)) (PreH9 : (best_prime <= n)) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i < best_exp)) (PreH12 : (1 <= rest)) (PreH13 : (rest <= n)) (PreH14 : (BestPowerChoice n best_prime best_exp)) (PreH15 : (OutputPrefixState n best_prime best_exp i rest written)) ,
@@ -539,6 +552,7 @@ theorem proof_of_solver_entail_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨written,H2,H3,H4,H5,H6,H7,H8,H9,H12,H13,H14,H15,hh⟩
 
 private noncomputable def canonical_solver_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (written : (List Int)) (value : Int) (best_exp : Int) (best_prime : Int) (rest : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (2 <= best_prime)) (PreH8 : (best_prime <= n)) (PreH9 : (1 <= rest)) (PreH10 : (rest <= n)) (PreH11 : (BestPowerChoice n best_prime best_exp)) (PreH12 : (OutputPrefixState n best_prime best_exp (best_exp - 1) rest written)) ,
@@ -577,6 +591,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨hp.2.2.2.2.2.2,hp,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (out : Int) (result : (List Int)) (value : Int) (best_exp : Int) (rest : Int) (best_prime : Int) ,
 forall (PreH1 : (2 <= n)) (PreH2 : (n <= 10000000000)) (PreH3 : (1 <= value)) (PreH4 : (value <= n)) (PreH5 : (1 <= best_exp)) (PreH6 : (best_exp <= 64)) (PreH7 : (FinalOutputSequence n best_prime best_exp rest result)) (PreH8 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P033_1454D_number_into_sequence_lib.Spec  n result)) ,

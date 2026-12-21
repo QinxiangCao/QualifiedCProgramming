@@ -1007,7 +1007,6 @@ Proof.
   sep_apply_l_atomic (IntPtrArray2.full_split_to_missing_i costs_pre i n costs_l).
   - dump_pre_spatial; lia.
   - Intros row_ptr. Exists row_ptr.
-    unfold StorePtrAsElement.storeA.
     rewrite (Znth_indep costs_l i nil d) by lia.
     change (IntPtrArray2.ElemArray.full row_ptr
       (Zlength (Znth i costs_l d)) (Znth i costs_l d)) with

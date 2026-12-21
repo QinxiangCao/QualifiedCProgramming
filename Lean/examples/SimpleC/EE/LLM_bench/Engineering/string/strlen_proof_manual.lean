@@ -4,6 +4,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Engineering.string.strlen_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic SimpleC.stdlib.string_lib
@@ -34,5 +36,11 @@ theorem proof_of_strlen_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.string.s
   intro str i PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 state hs
   have he := c_string_zero_index_eq_length str i PreH2 PreH4 PreH5 PreH1
   exact ⟨he, hs.2⟩
+
+theorem proof_of_strlen_safety_wit_4 : SimpleC.EE.LLM_bench.Engineering.string.strlen_goal.strlen_safety_wit_4 := by
+  unfold SimpleC.EE.LLM_bench.Engineering.string.strlen_goal.strlen_safety_wit_4
+  intros
+  intro state hh
+  exact ⟨(show (1 : Int) ≤ 2147483647 by decide), (show -2147483648 ≤ (1 : Int) by decide)⟩
 
 end SimpleC.EE.LLM_bench.Engineering.string.strlen_proof_manual

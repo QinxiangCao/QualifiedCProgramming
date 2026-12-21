@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_goal.
 From SimpleC.EE.Applications_human.CDCL Require Import CDCL_qcp_bcp_proof_auto.
@@ -93,8 +94,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - pose proof (bcp_advance_satisfied_dense__bcp_scan_invariant
       F n live original_count snap ranks logical_dl
@@ -230,8 +230,7 @@ Proof.
     pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - pose proof (bcp_advance_satisfied_dense__bcp_scan_invariant
       F n live original_count snap ranks logical_dl
@@ -368,8 +367,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - pose proof Hmixed as Hlens.
     unfold mixed_clause_summaries in Hlens.
@@ -519,8 +517,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - pose proof Hmixed as Hlens.
     unfold mixed_clause_summaries in Hlens.
@@ -700,8 +697,7 @@ Proof.
   - pose proof (installed_row_focus_merge
       row_table live i row_ptr (snap_rows snap) ltac:(lia)) as Hmerge.
     unfold installed_row_focus_rep in Hmerge.
-    unfold StorePtrAsElement.storeA in Hmerge.
-    sep_apply Hmerge.
+    sep_apply_l_atomic Hmerge.
     cancel.
   - pose proof Hmixed as Hlens.
     unfold mixed_clause_summaries in Hlens.

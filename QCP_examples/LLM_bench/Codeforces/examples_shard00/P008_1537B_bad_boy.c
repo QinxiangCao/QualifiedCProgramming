@@ -7,7 +7,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P008_1537B_bad_boy_lib
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P008_1537B_bad_boy.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z * Z -> Z * Z -> Z * Z -> Prop)
       (zpair_fst : Z * Z -> Z)
       (zpair_snd : Z * Z -> Z)

@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Import naive_C_Rules.
@@ -359,11 +360,16 @@ Qed.
 
 
 
+Section BinaryKeep3.
+(* Keep the nested stats address intact for msat_dot_field_addr_arrow. *)
+Local Arguments eval_addr_expr : simpl never.
+
 Lemma proof_of_solver_propagate_entail_wit_19_3_binary_keep : solver_propagate_entail_wit_19_3_binary_keep.
 Proof.
   LLM_pre_process ltac:(lia || int_auto). unfold stats_propagations, stats_inspects in *.
   msat_propagate_binary_keep.
 Qed.
+End BinaryKeep3.
 
 
 
@@ -463,7 +469,7 @@ Proof.
     unfold msolver_propagation_db_wmap_update,
       msolver_propagation_overlay, msolver_propagation_update.
     cbn. unfold PtrArray.seg, stats_propagate_scan.
-    cancel (&( s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn_scan).
+    cancel (&( s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn_scan).
     cancel.
     fold new_wm.
     unfold Znth; cbn; csimpl.
@@ -619,11 +625,13 @@ Qed.
 
 
 
-Lemma proof_of_solver_propagate_safety_wit_249_scan_same : solver_propagate_safety_wit_249_scan_same.
+(* Retired VC; the current solver_propagate_safety_wit_213_scan_move is in the generated auto proof.
+Lemma proof_of_solver_propagate_safety_wit_213_scan_same : solver_propagate_safety_wit_213_scan_same.
 Proof.
  LLM_pre_process ltac:(lia || int_auto).
  subst retval. pose proof (lit_sign_c_range candidate). rewrite signed_last_nbits_8_lit_sign. msat_manual_entailer_with ltac:(int_auto || lia).
 Qed.
+*)
 
 
 Lemma proof_of_solver_propagate_which_implies_wit_20 : solver_propagate_which_implies_wit_20.
@@ -932,11 +940,16 @@ Qed.
 
 
 
+Section BinaryKeep4.
+(* Keep the nested stats address intact for msat_dot_field_addr_arrow. *)
+Local Arguments eval_addr_expr : simpl never.
+
 Lemma proof_of_solver_propagate_entail_wit_19_4_binary_keep : solver_propagate_entail_wit_19_4_binary_keep.
 Proof.
   LLM_pre_process ltac:(lia || int_auto). unfold stats_propagations, stats_inspects in *.
   msat_propagate_binary_keep.
 Qed.
+End BinaryKeep4.
 
 
 
@@ -967,7 +980,6 @@ Proof.
     cbn -[ptr_size_Z Znth Vecp.rep_ptr].
     cancel (solver_propagate_frame s Mnext).
     cancel.
-    csimpl. cancel.
   - split_pures; dump_pre_spatial; try assumption; try reflexivity; try lia.
 Qed.
 
@@ -1018,4 +1030,22 @@ Proof.
     | match goal with
       | H : ?M = msolver_propagation_scan_begin _ _ _ |- _ => rewrite <- H; lia
       end ].
+Qed.
+
+Lemma proof_of_solver_propagate_safety_wit_248_scan_same : solver_propagate_safety_wit_248_scan_same.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst retval.
+  pose proof (lit_sign_c_range candidate) as Hsign.
+  rewrite signed_last_nbits_eq by (cbn; lia).
+  split_pures; dump_pre_spatial; lia.
+Qed.
+
+Lemma proof_of_solver_propagate_safety_wit_249_scan_same : solver_propagate_safety_wit_249_scan_same.
+Proof.
+  LLM_pre_process ltac:(lia || int_auto).
+  subst retval.
+  pose proof (lit_sign_c_range candidate) as Hsign.
+  rewrite signed_last_nbits_eq by (cbn; lia).
+  split_pures; dump_pre_spatial; lia.
 Qed.

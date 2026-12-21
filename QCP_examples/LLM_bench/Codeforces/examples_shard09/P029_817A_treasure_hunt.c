@@ -17,7 +17,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P029_817A_treasure_hunt_li
 // #include <stdlib.h>
 #include "verification_stdlib.h"
 
-/*@ Extern Coq
+/*@ Extern
       (AbsDiff : Z -> Z -> Z)
       (Spec : Z -> Z -> Z -> Z -> Z -> Z -> Z -> Prop)
  */

@@ -4,7 +4,7 @@
 
 #include "safeexecE_def.h"
 
-/*@ Extern Coq (ATrue: {A} -> A -> Prop)
+/*@ Extern (ATrue: {A} -> A -> Prop)
                (inner_loop: {A} -> A -> list A -> list Z -> A -> Z -> program unit Z)
                (constr_loop: {A} -> A -> list A -> program unit (list Z))
                (match_loop: {A} -> A -> list A -> list A -> list Z -> program unit (option Z))
@@ -18,7 +18,7 @@
                (match_loop_from_after: {A} -> A -> list A -> list A -> list Z -> Z -> Z -> program unit (option Z))
                 */
 
-/*@ Extern Coq (constr_loop_from: {A} -> A -> list A -> Z -> list Z -> Z -> program unit (list Z))*/
+/*@ Extern (constr_loop_from: {A} -> A -> list A -> Z -> list Z -> Z -> program unit (list Z))*/
 
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_LLM.kmp_rel_lib */
 /*@ Import Lean import SimpleC.EE.QCP_demos_LLM.kmp_rel_lib */

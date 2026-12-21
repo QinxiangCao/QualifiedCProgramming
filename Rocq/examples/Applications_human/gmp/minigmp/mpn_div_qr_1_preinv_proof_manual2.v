@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+#[local] Existing Instance mpn_div_qr_1_preinv_c_program.ProgramCEnv.
 
 Lemma proof_of_mpn_div_qr_1_preinv_return_wit_1 : mpn_div_qr_1_preinv_return_wit_1.
 Proof.
@@ -33,10 +34,10 @@ Proof.
     unfold store_div_inverse, div_inverse_store.
     Exists shift_orig d1_orig d0_orig di_orig.
     split_pure_spatial.
-    + cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    + cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
     + dump_pre_spatial.
       exact Hvalid.
   - split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.
@@ -77,10 +78,10 @@ Proof.
     unfold store_div_inverse, div_inverse_store.
     Exists shift_orig d1_orig d0_orig di_orig.
     split_pure_spatial.
-    + cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    + cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
     + dump_pre_spatial.
       exact Hvalid.
   - split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.
@@ -136,10 +137,10 @@ Proof.
     unfold store_div_inverse, div_inverse_store.
     Exists shift_orig d1_orig d0_orig di_orig.
     split_pure_spatial.
-    + cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    + cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
     + dump_pre_spatial.
       exact Hvalid.
   - split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.
@@ -193,10 +194,10 @@ Proof.
     unfold store_div_inverse, div_inverse_store.
     Exists shift_orig d1_orig d0_orig di_orig.
     split_pure_spatial.
-    + cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
-      cancel ((&((inv0)  # "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
+    + cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"shift")) # UInt  |-> shift_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d1")) # UInt  |-> d1_orig).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"d0")) # UInt  |->_).
+      cancel ((&((inv0)  # struct "gmp_div_inverse" ->ₛ"di")) # UInt  |-> di_orig).
     + dump_pre_spatial.
       exact Hvalid.
   - split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.

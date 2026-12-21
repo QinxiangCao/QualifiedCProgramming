@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_c_program.
 From SimpleC.Verification Require Import StrategyPrelude.
 Import naive_C_Rules.
 From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_strategy_goal.
@@ -15,7 +16,7 @@ Proof.
   Intros.
   sep_apply_l_atomic (IntArray.seg_split_to_missing_i base 0 (index - 1) hi arr 0).
   - dump_pre_spatial. lia.
-  - unfold StoreIntAsElement.storeA.
+  -
     (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
     Intros_r value.
     apply_sepcon_adjoint.
@@ -36,7 +37,7 @@ Proof.
   replace (base + index * sizeof(INT) + -1 * sizeof(INT))
     with (base + (index - 1) * sizeof(INT)) by
       (change (sizeof (INT)) with 4; lia).
-  unfold StoreIntAsElement.storeA.
+
   replace (base + index * 4 + -4)
     with (base + (index - 1) * sizeof(INT)) by
       (change (sizeof (INT)) with 4; lia).
@@ -57,7 +58,7 @@ Proof.
     (DoubleArray.seg_split_to_missing_i
        p lo i hi l msat_fp64_zero).
   - dump_pre_spatial. lia.
-  - unfold StoreDoubleAsElement.storeA.
+  -
     cancel (DoubleArray.missing_i p i lo hi l).
     Intros_r v.
     apply_sepcon_adjoint.
@@ -79,10 +80,6 @@ Proof.
     apply_sepcon_adjoint.
     Intros_p Hfocus.
     subst v.
-    cancel.
-    replace (p + 0 * sizeof ( INT )) with p
-      by (rewrite sizeof_int; lia).
-    replace (0 - lo) with (- lo) by lia.
     cancel.
 Qed.
 
@@ -107,10 +104,6 @@ Proof.
       Intros_p Hfocus.
       subst v.
       cancel.
-      replace (p + 0 * sizeof ( INT )) with p
-        by (rewrite sizeof_int; lia).
-      replace (0 - lo) with (- lo) by lia.
-      cancel.
   - dump_pre_spatial.
     tauto.
 Qed.
@@ -121,9 +114,7 @@ Proof.
   subst q.
   sep_apply_l_atomic (IntArray.seg_split_to_missing_i p lo i hi l 0).
   - dump_pre_spatial. lia.
-  - replace (p + i * 4) with (p + i * sizeof (INT))
-      by (rewrite sizeof_int; lia).
-    cancel (IntArray.missing_i p i lo hi l).
+  - cancel (IntArray.missing_i p i lo hi l).
     Intros_r v.
     apply_sepcon_adjoint.
     Intros_p Hfocus.
@@ -172,10 +163,6 @@ Proof.
     Intros_p Hfocus.
     subst v.
     cancel.
-    replace (clause_lits_addr cp + 0 * sizeof ( INT )) with (clause_lits_addr cp)
-      by (rewrite sizeof_int; lia).
-    replace (0 - lo) with (- lo) by lia.
-    cancel.
 Qed.
 
 Lemma solver_qcp_strategy61_correctness : solver_qcp_strategy61.
@@ -195,7 +182,7 @@ Qed.
 Lemma solver_qcp_strategy13_correctness : solver_qcp_strategy13.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  unfold StoreDoubleAsElement.storeA, double_Znth.
+  unfold double_Znth.
   sep_apply_l_atomic
     (DoubleArray.missing_i_merge_to_seg
        p lo i hi (Znth (i - lo) l msat_fp64_zero) l).
@@ -208,8 +195,6 @@ Lemma solver_qcp_strategy67_correctness : solver_qcp_strategy67.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   subst q j.
-  replace (p + i * 4) with (p + i * sizeof (INT))
-    by (rewrite sizeof_int; lia).
   sep_apply_l_atomic
     (IntArray.missing_i_merge_to_seg p lo i hi (Znth (i - lo) l 0) l).
   - dump_pre_spatial. lia.
@@ -221,7 +206,7 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   subst q. subst i.
   assert (Hz : clause_lits_addr cp = clause_lits_addr cp + 0 * sizeof ( INT ))
-    by (rewrite sizeof_int; lia).
+    by lia.
   rewrite Hz at 2.
   sep_apply_l_atomic
     (IntArray.missing_i_merge_to_seg (clause_lits_addr cp) lo 0 hi
@@ -298,7 +283,7 @@ Lemma solver_qcp_strategy29_correctness : solver_qcp_strategy29.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   subst j.
-  unfold removable_reason_array_hole, StorePtrAsElement.storeA.
+  unfold removable_reason_array_hole.
   cancel.
   sep_apply_l_atomic
     (PtrArray.missing_i_merge_to_seg
@@ -357,7 +342,7 @@ Proof.
     solver_search_root_frame_at, solver_search_bundle_at,
     solver_search_payload, solver_payload_cells.
   Intros act asg opos rsn trl tgs.
-  sep_apply join_scalars_root.
+  sep_apply_l_atomic (join_scalars_root s M0).
   sep_apply join_vecs_trail_lim.
   cancel.
   Exists act asg opos rsn trl tgs.
@@ -386,7 +371,7 @@ Proof.
     solver_search_payload, solver_payload_cells,
     solver_nonlevel_rep_at, solver_nonlevel_rep_nostats_at, solver_levels_slice_at.
   Intros act asg opos rsn trl tgs.
-  sep_apply join_scalars_root.
+  sep_apply_l_atomic (join_scalars_root s M0).
   sep_apply join_vecs_trail_lim.
   cancel.
   Exists act asg opos rsn trl tgs.
@@ -493,7 +478,7 @@ Proof.
     solver_search_payload, solver_payload_cells, solver_var_arrays_rep,
     solver_trail_array_rep, db_words.
   Intros act asg opos rsn trl tgs.
-  sep_apply join_scalars_qtail.
+  sep_apply_l_atomic (join_scalars_qtail s M0).
   sep_apply join_vecs_learnts.
   Exists act asg opos rsn trl tgs.
   unfold solver_levels_slice_at.
@@ -571,8 +556,8 @@ Proof.
     solver_trail_array_rep,
     solver_ptrs_rep, solver_var_arrays_rep.
   Intros act asg opos.
-  sep_apply join_scalars_size.
-  sep_apply join_vecs_full.
+  sep_apply_l_atomic (join_scalars_size s M0).
+  sep_apply_l_atomic (join_vecs_full s M0).
   Exists act asg opos.
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
 Qed.
@@ -630,12 +615,12 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   unfold solver_propagate_open_at.
   assert (Hprop :
-    &( s # "solver_t" ->ₛ "stats" .ₛ "propagations") =
-    &( ((&( s # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "propagations"))
+    &( s # struct "solver_t" ->ₛ "stats" .ₛ "propagations") =
+    &( ((&( s # struct "solver_t" ->ₛ "stats"))) # struct "stats_t" ->ₛ "propagations"))
     by (csimpl; reflexivity).
   assert (Hinspect :
-    &( s # "solver_t" ->ₛ "stats" .ₛ "inspects") =
-    &( ((&( s # "solver_t" ->ₛ "stats"))) # "stats_t" ->ₛ "inspects"))
+    &( s # struct "solver_t" ->ₛ "stats" .ₛ "inspects") =
+    &( ((&( s # struct "solver_t" ->ₛ "stats"))) # struct "stats_t" ->ₛ "inspects"))
     by (csimpl; reflexivity).
   rewrite Hprop, Hinspect.
   (Intros; cancel).
@@ -780,7 +765,7 @@ Qed.
 Lemma solver_qcp_strategy14_correctness : solver_qcp_strategy14.
 Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
-  unfold StoreDoubleAsElement.storeA.
+
   sep_apply_l_atomic
     (DoubleArray.missing_i_merge_to_seg p lo i hi v l).
   - dump_pre_spatial. lia.
@@ -803,8 +788,6 @@ Proof.
   LLM_pre_process ltac:(lia || nia || int_auto).
   subst j.
   subst q.
-  replace (p + i * 4) with (p + i * sizeof (INT))
-    by (rewrite sizeof_int; lia).
   sep_apply_l_atomic (IntArray.missing_i_merge_to_seg p lo i hi v l).
   - dump_pre_spatial. lia.
   - cancel.

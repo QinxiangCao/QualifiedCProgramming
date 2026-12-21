@@ -1,33 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.optimized_selection_sort Require Import optimized_selection_sort_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.optimized_selection_sort Require Import optimized_selection_sort_c_program_spec.
+Import optimized_selection_sort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.optimized_selection_sort.optimized_selection_sort_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module optimized_selection_sort.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], void)%ctype :=
-  fun F =>
-ALL (input: (@list Z)),
-HoareFun ([ * i32; i32], void)%ctype
-  (fun '((_ as a), (_ as n)) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (((@Zlength Z) (input)) = n) ”
-  &&  (IntArray.full a n input )))
-  (fun '((_ as a), (_ as n)) (_ : unit) =>
-  (EX (output: (@list Z)) ,
-  “ (optimized_selection_sort_result input output ) ”
-  &&  (IntArray.full a n output )))
-  F.
-End optimized_selection_sort.
-End Specs.
-
-Module FnPtrSpec.
-Module optimized_selection_sort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "optimized_selection_sort" ) ) Specs.optimized_selection_sort.default.
-End optimized_selection_sort.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function optimized_selection_sort -----*)
 

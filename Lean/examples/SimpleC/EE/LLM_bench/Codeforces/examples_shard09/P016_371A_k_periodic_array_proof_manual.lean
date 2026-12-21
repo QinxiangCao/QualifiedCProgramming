@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) ,
 forall (PreH1 : (Pre k values)) (PreH2 : (1 <= k)) (PreH3 : (k <= n)) (PreH4 : (n <= 100)) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < n)) -> (((Znth i values (0 : Int)) = 1) ∨ ((Znth i values (0 : Int)) = 2)))) (PreH6 : (n = ((@Zlength Int) (values)))) ,
@@ -53,6 +56,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨rfl,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (r : Int) (changes : Int) ,
 forall (PreH1 : (r < k)) (PreH2 : (Pre k values)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j values (0 : Int)) = 1) ∨ ((Znth j values (0 : Int)) = 2)))) (PreH8 : ((0 : Int) <= r)) (PreH9 : (r <= k)) (PreH10 : ((0 : Int) <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes)) ,
@@ -107,6 +111,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (q : Int) (r : Int) (changes : Int) (i : Int) (ones : Int) (twos : Int) ,
 forall (PreH1 : ((Znth i values (0 : Int)) = 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j values (0 : Int)) = 1) ∨ ((Znth j values (0 : Int)) = 2)))) (PreH9 : ((0 : Int) <= r)) (PreH10 : (r < k)) (PreH11 : ((0 : Int) <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes)) (PreH14 : ((0 : Int) <= q)) (PreH15 : (i = (r + (q * k)))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r))) (PreH18 : ((0 : Int) <= ones)) (PreH19 : ((0 : Int) <= twos)) (PreH20 : ((ones + twos) <= n)) (PreH21 : (ResidueScan k r i values ones twos)) ,
@@ -165,6 +170,7 @@ theorem proof_of_solver_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (q : Int) (r : Int) (changes : Int) (i : Int) (ones : Int) (twos : Int) ,
 forall (PreH1 : ((Znth i values (0 : Int)) ≠ 1)) (PreH2 : (i < n)) (PreH3 : (Pre k values)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j values (0 : Int)) = 1) ∨ ((Znth j values (0 : Int)) = 2)))) (PreH9 : ((0 : Int) <= r)) (PreH10 : (r < k)) (PreH11 : ((0 : Int) <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes)) (PreH14 : ((0 : Int) <= q)) (PreH15 : (i = (r + (q * k)))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r))) (PreH18 : ((0 : Int) <= ones)) (PreH19 : ((0 : Int) <= twos)) (PreH20 : ((ones + twos) <= n)) (PreH21 : (ResidueScan k r i values ones twos)) ,
@@ -224,6 +230,7 @@ theorem proof_of_solver_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.example
   entailer!
 
 private noncomputable def canonical_solver_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (q : Int) (r : Int) (changes : Int) (i : Int) (ones : Int) (twos : Int) ,
 forall (PreH1 : (ones < twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j values (0 : Int)) = 1) ∨ ((Znth j values (0 : Int)) = 2)))) (PreH9 : ((0 : Int) <= r)) (PreH10 : (r < k)) (PreH11 : ((0 : Int) <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes)) (PreH14 : ((0 : Int) <= q)) (PreH15 : (i = (r + (q * k)))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r))) (PreH18 : ((0 : Int) <= ones)) (PreH19 : ((0 : Int) <= twos)) (PreH20 : ((ones + twos) <= n)) (PreH21 : (ResidueScan k r i values ones twos)) ,
@@ -265,6 +272,7 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp,hb2,hh.2⟩
 
 private noncomputable def canonical_solver_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (q : Int) (r : Int) (changes : Int) (i : Int) (ones : Int) (twos : Int) ,
 forall (PreH1 : (ones >= twos)) (PreH2 : (i >= n)) (PreH3 : (Pre k values)) (PreH4 : (1 <= k)) (PreH5 : (k <= n)) (PreH6 : (n <= 100)) (PreH7 : (n = ((@Zlength Int) (values)))) (PreH8 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j values (0 : Int)) = 1) ∨ ((Znth j values (0 : Int)) = 2)))) (PreH9 : ((0 : Int) <= r)) (PreH10 : (r < k)) (PreH11 : ((0 : Int) <= changes)) (PreH12 : (changes <= n)) (PreH13 : (PrefixCost k r values changes)) (PreH14 : ((0 : Int) <= q)) (PreH15 : (i = (r + (q * k)))) (PreH16 : (r <= i)) (PreH17 : (i <= (n + r))) (PreH18 : ((0 : Int) <= ones)) (PreH19 : ((0 : Int) <= twos)) (PreH20 : ((ones + twos) <= n)) (PreH21 : (ResidueScan k r i values ones twos)) ,
@@ -306,6 +314,7 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨hp,hb2,hh.2⟩
 
 private noncomputable def canonical_solver_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P016_371A_k_periodic_array_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (values : (List Int)) (a : Int) (n : Int) (k : Int) (r : Int) (changes : Int) ,
 forall (PreH1 : (r >= k)) (PreH2 : (Pre k values)) (PreH3 : (1 <= k)) (PreH4 : (k <= n)) (PreH5 : (n <= 100)) (PreH6 : (n = ((@Zlength Int) (values)))) (PreH7 : forall (j : Int), ((((0 : Int) <= j) ∧ (j < n)) -> (((Znth j values (0 : Int)) = 1) ∨ ((Znth j values (0 : Int)) = 2)))) (PreH8 : ((0 : Int) <= r)) (PreH9 : (r <= k)) (PreH10 : ((0 : Int) <= changes)) (PreH11 : (changes <= n)) (PreH12 : (PrefixCost k r values changes)) ,

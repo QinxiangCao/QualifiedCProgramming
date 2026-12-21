@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_h_program solver_qcp_h_program solver_qcp_internal_h_program.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.Applications_human.minisat Require Export solver_qcp_support_lib.
 Import naive_C_Rules.
@@ -7,16 +8,24 @@ Local Open Scope list.
 Local Open Scope sac.
 
 (** ===== group: solver_propagate ===== *)
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Context {layout_veci_t : @vec_qcp_h_program.RecordLayoutveci_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_vecp_t : @vec_qcp_h_program.RecordLayoutvecp_t cenv_inst vec_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_solver_t : @solver_qcp_h_program.RecordLayoutsolver_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_stats_t : @solver_qcp_h_program.RecordLayoutstats_t cenv_inst solver_qcp_h_program.ProgramArch.pointer_model}.
+Context {layout_clause_t : @solver_qcp_internal_h_program.RecordLayoutclause_t cenv_inst solver_qcp_internal_h_program.ProgramArch.pointer_model}.
+
 Lemma stats_propagate_scan_refold__propagate :
   forall s prop st,
-    (&(s # "solver_t" ->ₛ "stats" .ₛ "propagations") # UInt64 |-> prop **
-     &(s # "solver_t" ->ₛ "stats" .ₛ "inspects")
+    (&(s # struct "solver_t" ->ₛ "stats" .ₛ "propagations") # UInt64 |-> prop **
+     &(s # struct "solver_t" ->ₛ "stats" .ₛ "inspects")
        # UInt64 |-> stats_inspects st) |--
-    stats_propagate_scan &(s # "solver_t" ->ₛ "stats")
+    stats_propagate_scan &(s # struct "solver_t" ->ₛ "stats")
       prop (stats_inspects st).
 Proof.
-  intros. unfold stats_propagate_scan, Znth. cbn. csimpl.
-  cancel.
+  intros. unfold stats_propagate_scan.
+  rewrite <- !msat_dot_field_addr_arrow. reflexivity.
 Qed.
 
 Lemma z_le_add_one__propagate : forall x : Z, x <= x + 1.
@@ -250,12 +259,12 @@ Lemma solver_propagate_frame_scan_finish__propagate :
 Proof.
   intros s M inspect_delta Hshape.
   unfold solver_shape in Hshape.
-  assert (Hstats : stats_propagate_frame &(s # "solver_t" ->ₛ "stats")
+  assert (Hstats : stats_propagate_frame &(s # struct "solver_t" ->ₛ "stats")
       (ms_stats (msolver_propagation_scan_finish M inspect_delta)) =
-      stats_propagate_frame &(s # "solver_t" ->ₛ "stats") (ms_stats M)).
-  { change (stats_propagate_frame &(s # "solver_t" ->ₛ "stats")
+      stats_propagate_frame &(s # struct "solver_t" ->ₛ "stats") (ms_stats M)).
+  { change (stats_propagate_frame &(s # struct "solver_t" ->ₛ "stats")
       (stats_set_inspects (MiniSatTarget.lo64 (stats_inspects (ms_stats M) + inspect_delta)) (ms_stats M)) =
-      stats_propagate_frame &(s # "solver_t" ->ₛ "stats") (ms_stats M)).
+      stats_propagate_frame &(s # struct "solver_t" ->ₛ "stats") (ms_stats M)).
     unfold stats_propagate_frame, stats_set_inspects, stats_starts, stats_decisions, stats_propagations,
     stats_inspects, stats_conflicts, stats_clauses, stats_clauses_literals,
     stats_learnts, stats_learnts_literals, stats_max_literals, stats_tot_literals.
@@ -348,15 +357,15 @@ Qed.
 Lemma solver_propagation_open_refold__propagate :
   forall s M asg rsn lvl trl wl,
     solver_shape M ->
-    (&(s # "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
-     &(s # "solver_t" ->ₛ "qtail") # Int |-> ms_qtail M **
-     &(s # "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
-     &(s # "solver_t" ->ₛ "wlists") # Ptr |-> wl **
-     &(s # "solver_t" ->ₛ "assigns") # Ptr |-> asg **
-     &(s # "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
-     &(s # "solver_t" ->ₛ "levels") # Ptr |-> lvl **
-     &(s # "solver_t" ->ₛ "trail") # Ptr |-> trl **
-     &(s # "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
+    (&(s # struct "solver_t" ->ₛ "qhead") # Int |-> mt_qhead (ms_core M) **
+     &(s # struct "solver_t" ->ₛ "qtail") # Int |-> ms_qtail M **
+     &(s # struct "solver_t" ->ₛ "simpdb_props") # Int |-> ms_simpdb_props M **
+     &(s # struct "solver_t" ->ₛ "wlists") # Ptr |-> wl **
+     &(s # struct "solver_t" ->ₛ "assigns") # Ptr |-> asg **
+     &(s # struct "solver_t" ->ₛ "reasons") # Ptr |-> rsn **
+     &(s # struct "solver_t" ->ₛ "levels") # Ptr |-> lvl **
+     &(s # struct "solver_t" ->ₛ "trail") # Ptr |-> trl **
+     &(s # struct "solver_t" ->ₛ "binary") # Ptr |-> ms_binary M **
      CharArray.seg asg 0 (ms_size M) (mt_assigns (ms_core M)) **
      solver_char_tail asg (ms_size M) (ms_cap M) **
      PtrArray.seg rsn 0 (ms_size M) (ms_reason_words M) **
@@ -365,14 +374,14 @@ Lemma solver_propagation_open_refold__propagate :
      solver_int_tail lvl (ms_size M) (ms_cap M) **
      IntArray.seg trl 0 (ms_qtail M) (mt_trail (ms_core M)) **
      solver_int_tail trl (ms_qtail M) (ms_cap M) **
-     Veci.rep &(s # "solver_t" ->ₛ "trail_lim")
+     Veci.rep &(s # struct "solver_t" ->ₛ "trail_lim")
        (mt_lim (ms_core M)) **
      wlists_rep wl (ms_size M) (ms_wm M) **
      clause_db_rep (ms_prob M) ** clause_db_rep (ms_learnt M) **
      solver_binary_rep M **
-     &(s # "solver_t" ->ₛ "stats" .ₛ "propagations")
+     &(s # struct "solver_t" ->ₛ "stats" .ₛ "propagations")
        # UInt64 |-> stats_propagations (ms_stats M) **
-     &(s # "solver_t" ->ₛ "stats" .ₛ "inspects")
+     &(s # struct "solver_t" ->ₛ "stats" .ₛ "inspects")
        # UInt64 |-> stats_inspects (ms_stats M) **
      solver_propagate_frame s M)
     |-- solver_rep_assigns_levels_at s M asg lvl wl.
@@ -392,7 +401,8 @@ Proof.
   split_pure_spatial;
     [ Intros; msat_cancel_sound; cancel
     | (Intros; split_pures; dump_pre_spatial; solve [auto | (lia)]) ].
-  all: cbn; csimpl; msat_entailer_with lia.
+  rewrite !msat_dot_field_addr_arrow.
+  simpl eval_addr_expr. repeat progress cancel.
 Qed.
 
 Lemma learnt_sort_rep_focus_one__clause_cmp : forall db activities x,
@@ -3611,3 +3621,5 @@ Proof.
            split; reflexivity.
 Qed.
 
+
+End WithCEnv.

@@ -6,12 +6,12 @@
 #include "array2_ext_def.h"
 
 /* QCP_INSERT_BEGIN:P029_690D1_the_wall_easy.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> list (list Z) -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P029_690D1_the_wall_easy_lib */
 /* QCP_INSERT_END:P029_690D1_the_wall_easy.support */
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> Z -> list (list Z) -> Prop)
       (WallColumnsAfterRows : list (list Z) -> Z -> list Z -> Prop)
       (WallColumnsDuringRow : list (list Z) -> Z -> Z -> list Z -> Prop)

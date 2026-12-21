@@ -3,9 +3,9 @@
 /*@ Import Coq Require Import glibc_slist_multi_merge_rel_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_lib */
 /*@ Import Lean open SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_multi_merge_rel_lib */
-/*@ Extern Coq (early_result :: * => * => *) */
-/*@ Extern Coq (Permutation: {A} -> list A -> list A -> Prop) */
-/*@ Extern Coq 
+/*@ Extern (early_result :: * => * => *) */
+/*@ Extern (Permutation: {A} -> list A -> list A -> Prop) */
+/*@ Extern
                (glibc_slist_clean_multi_merge_M: list Z -> list Z -> list Z -> program unit (list Z))
                (glibc_slist_clean_multi_merge_M_loop: list Z -> list Z -> list Z -> list Z -> program unit (list Z))
                (glibc_slist_clean_multi_merge_M_loop_end: (list Z) -> program unit (list Z))

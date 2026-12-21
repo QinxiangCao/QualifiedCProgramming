@@ -15,7 +15,7 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P012_1139B_chocolates_lib
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> Z -> Prop)
       (SuffixDominantState : list Z -> Z -> Z -> Z -> Prop)
 */

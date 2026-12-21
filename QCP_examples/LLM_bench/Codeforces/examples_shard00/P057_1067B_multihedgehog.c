@@ -8,7 +8,7 @@
 static int n, *head, *to, *nxt, *deg;
 
 /* QCP_INSERT_BEGIN:P057_1067B_multihedgehog.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Pre : Z -> Z -> list (Z * Z) -> Prop)

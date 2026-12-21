@@ -14,7 +14,7 @@
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_lib */
 /*@ Import Lean import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P063_1569D_inconvenient_pairs_lib */
 /*@ Import Lean open CF09P063 */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A B} -> A * B -> A)
       (snd : {A B} -> A * B -> B)
       (Pre : list Z -> list Z -> list(Z*Z) -> Prop)
@@ -26,7 +26,7 @@
 /*@ Import Lean import AUXLib.MonotonicList */
 /*@ Printing Lean Name mono_inc := AUXLib.mono_inc */
 
-/*@ Extern Coq
+/*@ Extern
       (SiftChildrenBelowParentItems : list Z -> list Z -> Z -> Z -> Z -> Prop)
       (ValueRunBoundary : list Z -> Z -> Prop)
       (RangeRunBoundary : list Z -> Z -> Z -> Z -> Prop)
@@ -35,7 +35,7 @@
                                  list Z -> list Z -> list Z -> list Z -> Prop)
 */
 
-/*@ Extern Coq
+/*@ Extern
       (StripIndex : list Z -> Z -> Z -> Prop)
       (mono_inc : list Z -> Prop)
       (ItemLe : (Z*Z) -> (Z*Z) -> Prop)

@@ -1,10 +1,21 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_c_program.
 From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_c_program_spec.
+Import qsort_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.klibc_qsort.qsort_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_memswap_safety_wit_1 : memswap_safety_wit_1.
+Proof. Admitted.
+
+Lemma proof_of_memswap_safety_wit_2 : memswap_safety_wit_2.
 Proof. Admitted.
 
 Lemma proof_of_memswap_partial_solve_wit_1 : memswap_partial_solve_wit_1.
@@ -80,6 +91,12 @@ Lemma proof_of_qsort_safety_wit_7 : qsort_safety_wit_7.
 Proof. Admitted.
 
 Lemma proof_of_qsort_safety_wit_8 : qsort_safety_wit_8.
+Proof. Admitted.
+
+Lemma proof_of_qsort_safety_wit_9 : qsort_safety_wit_9.
+Proof. Admitted.
+
+Lemma proof_of_qsort_safety_wit_10 : qsort_safety_wit_10.
 Proof. Admitted.
 
 Lemma proof_of_qsort_entail_wit_5_1 : qsort_entail_wit_5_1.

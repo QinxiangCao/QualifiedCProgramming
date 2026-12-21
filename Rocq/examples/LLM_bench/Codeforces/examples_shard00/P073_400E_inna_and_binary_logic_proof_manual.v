@@ -1906,8 +1906,8 @@ Lemma proof_of_solver_safety_wit_19_split_goal_1 : solver_safety_wit_19_split_go
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
-  pose proof (P073Pow17__solver_safety b ltac:(lia)) as HP.
-  rewrite Z.shiftl_1_l.
+  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
+  rewrite HS.
   cbn; lia.
 Qed.
 
@@ -1915,8 +1915,8 @@ Lemma proof_of_solver_safety_wit_19_split_goal_2 : solver_safety_wit_19_split_go
 Proof.
   LLM_pre_process ltac:(lia).
   dump_pre_spatial.
-  pose proof (P073Pow17__solver_safety b ltac:(lia)) as HP.
-  rewrite Z.shiftl_1_l.
+  destruct (P073Shift17__solver_safety b ltac:(lia)) as [HS HP].
+  rewrite HS.
   cbn; lia.
 Qed.
 

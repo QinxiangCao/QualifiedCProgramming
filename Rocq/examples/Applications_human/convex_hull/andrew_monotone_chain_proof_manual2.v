@@ -8,6 +8,7 @@ Local Open Scope monad.
 From AUXLib Require Import Idents relations.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 Local Open Scope sac.
+#[local] Existing Instance PointCEnv.
 
 Require Import SimpleC.EE.Applications_human.convex_hull.andrew_monotone_chain_proof_manual1.
 
@@ -218,10 +219,11 @@ Proof.
     [Hread [Hk_len [Htop [Hlower_bound [Hlower_in Hlower_done]]]]].
   Exists pts_sorted (lower ++ Znth i pts_sorted default_point :: nil).
   split_pure_spatial.
-  - sep_apply_l_atomic
-      (store_point_fold
-         (hull + k * sizeof("Point"))
-         (Znth i pts_sorted default_point)).
+  - pose proof (store_point_fold (hull + k * sizeof(struct "Point"))
+         (Znth i pts_sorted default_point)) as Hpoint.
+    simpl eval_addr_expr in Hpoint |- *.
+    simpl sizeof_front_end_type in Hpoint |- *.
+    sep_apply_l_atomic Hpoint.
     cancel (PointArray.full pts n pts_sorted).
     eapply (point_array_seg_snoc_store_undef hull k (2 * n)
              lower (Znth i pts_sorted default_point));
@@ -365,10 +367,11 @@ Proof.
   }
   Exists pts_sorted (lower ++ Znth i pts_sorted default_point :: nil).
   split_pure_spatial.
-  - sep_apply_l_atomic
-      (store_point_fold
-         (hull + k * sizeof("Point"))
-         (Znth i pts_sorted default_point)).
+  - pose proof (store_point_fold (hull + k * sizeof(struct "Point"))
+         (Znth i pts_sorted default_point)) as Hpoint.
+    simpl eval_addr_expr in Hpoint |- *.
+    simpl sizeof_front_end_type in Hpoint |- *.
+    sep_apply_l_atomic Hpoint.
     cancel (PointArray.full pts n pts_sorted).
     eapply (point_array_seg_snoc_store_undef hull k (2 * n)
              lower (Znth i pts_sorted default_point)); lia.

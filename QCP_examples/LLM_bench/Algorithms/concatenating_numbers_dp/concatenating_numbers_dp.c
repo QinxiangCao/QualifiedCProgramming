@@ -5,7 +5,7 @@
 
 
 
-/*@ Extern Coq
+/*@ Extern
       (concat : {A} -> list (list A) -> list A)
       (DecimalRowValues : list (list Z) -> list Z -> list Z)
       (sum : list Z -> Z)

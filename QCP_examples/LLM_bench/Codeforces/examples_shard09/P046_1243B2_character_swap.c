@@ -17,13 +17,13 @@ open SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P046_1243B2_character_swap
 // #include <string.h>
 /* QCP_INSERT_BEGIN:shard09-P046-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P046_1243B2_character_swap_lib */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A B} -> A * B -> A)
       (snd : {A B} -> A * B -> B)
       (Pre : list Z -> list Z -> Prop)
       (Spec : list Z -> list Z -> option(list(Z*Z)) -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (CountedPrefix : list Z -> list Z -> Z -> list Z -> Prop)
       (CountsEvenBefore : list Z -> Z -> Prop)
       (CombinedEven : list Z -> list Z -> Prop)

@@ -1,7 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.Applications_human.klibc_qsort Require Import qsort_int_c_program_spec.
 From SimpleC.EE.Applications_human.klibc_qsort Require Import
   qsort_lib qsort_int_lib qsort_int_goal qsort_int_proof_auto.
-From SimpleC.EE.Applications_human.klibc_qsort Require qsort_proof_manual.
 Import naive_C_Rules.
 Local Open Scope sac.
 Local Open Scope Z_scope.
@@ -98,9 +98,3 @@ Proof.
     Exists sorted_rows. entailer_with ltac:(lia || int_auto).
 Qed.
 
-Lemma proof_of_qsort_default_entail_pure_bytes : qsort_default_entail_pure_bytes.
-Proof.
-  LLM_pre_process ltac:(lia || int_auto).
-  etransitivity; [|apply qsort_proof_manual.proof_of_qsort_default_entail_pure_bytes].
-  entailer_with ltac:(lia || int_auto).
-Qed.

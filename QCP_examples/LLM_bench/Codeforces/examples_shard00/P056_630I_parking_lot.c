@@ -5,7 +5,7 @@
 // #include <stdio.h>
 
 /* QCP_INSERT_BEGIN:P056_630I_parking_lot.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Prop)
       (Z::pow : Z -> Z -> Z)
 */

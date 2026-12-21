@@ -1,3 +1,4 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_solver_propagate_c_program.
 From SimpleC.Verification Require Import VCPrelude.
 From Stdlib Require Import Reals.
 Local Open Scope R_scope.
@@ -498,9 +499,11 @@ Qed.
 
 
 
+(* Already provided by the generated auto proof.
 Lemma proof_of_solver_propagate_entail_wit_18_2_unit_move : solver_propagate_entail_wit_18_2_unit_move.
 Proof.
 Abort.
+*)
 
 
 Lemma proof_of_solver_propagate_entail_wit_20_11_real_satisfied : solver_propagate_entail_wit_20_11_real_satisfied.

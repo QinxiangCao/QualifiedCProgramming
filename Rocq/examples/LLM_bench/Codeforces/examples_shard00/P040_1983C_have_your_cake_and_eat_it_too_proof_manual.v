@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P040_1983C_have_your_cake_and_eat_it_too_goal.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P040_1983C_have_your_cake_and_eat_it_too_c_program.
+#[local] Existing Instance P040_1983C_have_your_cake_and_eat_it_too_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P040_1983C_have_your_cake_and_eat_it_too_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.array2_ext_lib.
@@ -276,14 +278,17 @@ Proof.
     - rewrite Znth_cons by lia. repeat rewrite Znth0_cons. lia.
     - repeat rewrite Znth_cons by lia. repeat rewrite Znth0_cons. lia. }
   rewrite <- Hrowlen.
-  rewrite <- (replace_Znth_Znth who (a :: b :: c :: nil) nil) at 4.
-  sep_apply_r_atomic (Int64PtrArray2.missing_i_merge_to_full
+  pose proof (Int64PtrArray2.missing_i_merge_to_full
     v who 3 row_ptr (a :: b :: c :: nil)
-    (Znth who (a :: b :: c :: nil) nil) ltac:(lia)).
-  cancel.
-  unfold StorePtrAsElement.storeA.
-  cancel.
-  unfold Int64Array.full, Int64PtrArray2.ElemArray.full.
+    (Znth who (a :: b :: c :: nil) nil) ltac:(lia)) as Hmerge.
+  rewrite replace_Znth_Znth in Hmerge by (rewrite !Zlength_cons, Zlength_nil; lia).
+  change Int64PtrArray2.ElemArray.full with Int64Array.full in Hmerge.
+  sep_apply_r_atomic Hmerge.
+  cancel (Int64PtrArray2.missing_i v 3 who row_ptr (a :: b :: c :: nil)).
+  cancel (Int64Array.full row_ptr (Zlength (Znth who (a :: b :: c :: nil) nil))
+    (Znth who (a :: b :: c :: nil) nil)).
+  replace (v + who * ptr_size_Z) with (v + who * 4)
+    by (rewrite ptr_size_Z_eq_4; lia).
   cancel.
 Qed.
 
@@ -313,14 +318,17 @@ Proof.
     - rewrite Znth_cons by lia. repeat rewrite Znth0_cons. lia.
     - repeat rewrite Znth_cons by lia. repeat rewrite Znth0_cons. lia. }
   rewrite <- Hrowlen.
-  rewrite <- (replace_Znth_Znth who (a :: b :: c :: nil) nil) at 4.
-  sep_apply_r_atomic (Int64PtrArray2.missing_i_merge_to_full
+  pose proof (Int64PtrArray2.missing_i_merge_to_full
     v who 3 row_ptr (a :: b :: c :: nil)
-    (Znth who (a :: b :: c :: nil) nil) ltac:(lia)).
-  cancel.
-  unfold StorePtrAsElement.storeA.
-  cancel.
-  unfold Int64Array.full, Int64PtrArray2.ElemArray.full.
+    (Znth who (a :: b :: c :: nil) nil) ltac:(lia)) as Hmerge.
+  rewrite replace_Znth_Znth in Hmerge by (rewrite !Zlength_cons, Zlength_nil; lia).
+  change Int64PtrArray2.ElemArray.full with Int64Array.full in Hmerge.
+  sep_apply_r_atomic Hmerge.
+  cancel (Int64PtrArray2.missing_i v 3 who row_ptr (a :: b :: c :: nil)).
+  cancel (Int64Array.full row_ptr (Zlength (Znth who (a :: b :: c :: nil) nil))
+    (Znth who (a :: b :: c :: nil) nil)).
+  replace (v + who * ptr_size_Z) with (v + who * 4)
+    by (rewrite ptr_size_Z_eq_4; lia).
   cancel.
 Qed.
 
@@ -670,12 +678,10 @@ Proof.
     Exists lefts rights row_ptr.
     split_pure_spatial.
     + rewrite Hrowlen, <- PreH8.
-      unfold StorePtrAsElement.storeA.
       change (Int64PtrArray2.ElemArray.full row_ptr n
         (Znth (Znth 2 ord 0) (a :: b :: c :: nil) nil)) with
         (Int64Array.full row_ptr n
           (Znth (Znth 2 ord 0) (a :: b :: c :: nil) nil)).
-      normalize.
       cancel (Int64PtrArray2.missing_i v 3 (Znth 2 ord 0) row_ptr
         (a :: b :: c :: nil)).
       cancel.
@@ -1087,12 +1093,14 @@ Lemma proof_of_solver_entail_wit_4_split_goal_spatial : solver_entail_wit_4_spli
 Proof.
   LLM_pre_process ltac:(lia || int_auto).
   rewrite PreH8.
-  sep_apply_r_atomic
-    (Int64PtrArray2.missing_i_merge_to_full
-      v 0 3 row0_addr (a :: b :: c :: nil) a ltac:(lia)).
-  cancel.
-  unfold StorePtrAsElement.storeA,
-    Int64PtrArray2.ElemArray.full, Int64Array.full.
+  pose proof (Int64PtrArray2.missing_i_merge_to_full
+    v 0 3 row0_addr (a :: b :: c :: nil) a ltac:(lia)) as Hmerge.
+  change Int64PtrArray2.ElemArray.full with Int64Array.full in Hmerge.
+  sep_apply_r_atomic Hmerge.
+  cancel (Int64PtrArray2.missing_i v 3 0 row0_addr (a :: b :: c :: nil)).
+  cancel (Int64Array.full row0_addr (Zlength a) a).
+  change ((v + 0 * sizeof(PTR)) # Ptr |-> row0_addr |--
+    (v + 0 * sizeof(PTR)) # Ptr |-> row0_addr).
   cancel.
 Qed.
 

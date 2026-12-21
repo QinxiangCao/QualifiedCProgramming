@@ -4,13 +4,15 @@ begin
 
 named_theorems int_ptr_array2_strategy_goal_vc_proofs "Primary VC proofs"
 
-locale int_ptr_array2_strategy_goal_Operations = QCP32BE_Operations 
+locale int_ptr_array2_strategy_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
 unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
+
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
 
 abbreviation int_ptr_array2_strategy1 :: "bool" where
   "int_ptr_array2_strategy1 \<equiv>
@@ -28,7 +30,7 @@ abbreviation int_ptr_array2_strategy1 :: "bool" where
       (TT &&
         (\<lceil>(sv = srow_x5f_ptr)\<rceil>\<^sub>p) && (emp)) -*
       (TT && (emp **
-        ((poly_store FET_ptr ((sp + (si * sizeof(PTR)))) (sv)))))))))))"
+        ((poly_store FET_ptr ((sp + (si * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_ptr))))) (sv)))))))))))"
 
 abbreviation int_ptr_array2_strategy4 :: "bool" where
   "int_ptr_array2_strategy4 \<equiv>

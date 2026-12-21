@@ -1,76 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.lucas_theorem Require Import lucas_theorem_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.lucas_theorem Require Import lucas_theorem_c_program_spec.
+Import lucas_theorem_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.lucas_theorem.lucas_theorem_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module lucas_theorem.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32], i32)%ctype
-  (fun '((_ as n), ((_ as m), (_ as prime))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 100000) ”
-  &&  “ (1 <= m) ”
-  &&  “ (m <= 100000) ”
-  &&  “ (2 <= prime) ”
-  &&  “ (prime <= 100000) ”
-  &&  “ (PrimeForLucas prime ) ”
-  &&  emp))
-  (fun '((_ as n), ((_ as m), (_ as prime))) retval =>
-  (“ (LucasBinomialResidue n m prime retval ) ”
-  &&  emp))
-  F.
-End lucas_theorem.
-Module binomial_digit_mod_prime.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32], i32)%ctype
-  (fun '((_ as upper), ((_ as lower), (_ as prime))) =>
-  (“ (PrimeForLucas prime ) ”
-  &&  “ (0 <= lower) ”
-  &&  “ (lower <= upper) ”
-  &&  “ (upper < prime) ”
-  &&  “ (2 <= prime) ”
-  &&  “ (prime <= 100000) ”
-  &&  emp))
-  (fun '((_ as upper), ((_ as lower), (_ as prime))) retval =>
-  (“ (BinomialDigitResidue upper lower prime retval ) ”
-  &&  emp))
-  F.
-End binomial_digit_mod_prime.
-Module modular_power.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32], i32)%ctype
-  (fun '((_ as base), ((_ as exponent), (_ as modulus))) =>
-  (“ (0 <= base) ”
-  &&  “ (base < modulus) ”
-  &&  “ (0 <= exponent) ”
-  &&  “ (2 <= modulus) ”
-  &&  “ (modulus <= 100000) ”
-  &&  emp))
-  (fun '((_ as base), ((_ as exponent), (_ as modulus))) retval =>
-  (“ (ModularPower base exponent modulus retval ) ”
-  &&  emp))
-  F.
-End modular_power.
-End Specs.
-
-Module FnPtrSpec.
-Module lucas_theorem.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "lucas_theorem" ) ) Specs.lucas_theorem.default.
-End lucas_theorem.
-Module binomial_digit_mod_prime.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "binomial_digit_mod_prime" ) ) Specs.binomial_digit_mod_prime.default.
-End binomial_digit_mod_prime.
-Module modular_power.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "modular_power" ) ) Specs.modular_power.default.
-End modular_power.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function binomial_digit_mod_prime -----*)
 

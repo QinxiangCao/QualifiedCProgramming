@@ -1,5 +1,7 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program
+import SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program_spec
+import SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_def_h_program
 import SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_lib
 
 set_option maxHeartbeats 2000000
@@ -9,80 +11,91 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+open SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program
+open SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_def_h_program
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance priority_queue_decrease_key_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def pqdk_sift_up_safety_wit_1 : Prop :=
+noncomputable def pqdk_sift_up_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= child)) (PreH4 : (child < n)) (PreH5 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -101,7 +114,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pqdk_sift_up_safety_wit_2 : Prop :=
+noncomputable def pqdk_sift_up_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((( &( "parent" ) )) # Int |->_)
@@ -121,7 +135,8 @@ forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacit
   “ (((child - 1) ≠ (INT_MIN)) ∨ (2 ≠ (-1))) ” &&
   “ (2 ≠ (0 : Int)) ”
 
-noncomputable def pqdk_sift_up_safety_wit_3 : Prop :=
+noncomputable def pqdk_sift_up_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((( &( "parent" ) )) # Int |->_)
@@ -141,7 +156,8 @@ forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacit
   “ ((child - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (child - 1)) ”
 
-noncomputable def pqdk_sift_up_safety_wit_4 : Prop :=
+noncomputable def pqdk_sift_up_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((( &( "parent" ) )) # Int |->_)
@@ -161,7 +177,8 @@ forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacit
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_sift_up_safety_wit_5 : Prop :=
+noncomputable def pqdk_sift_up_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((( &( "parent" ) )) # Int |->_)
@@ -181,7 +198,8 @@ forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacit
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def pqdk_sift_up_entail_wit_1 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) ,
 forall (PreH1 : ((0 : Int) <= idx)) (PreH2 : (idx < n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) ,
@@ -217,7 +235,8 @@ forall (PreH1 : ((0 : Int) <= idx)) (PreH2 : (idx < n)) (PreH3 : (n <= capacity)
   ** (intArray.full pos data_bound pos_values)
 )
 
-noncomputable def pqdk_sift_up_entail_wit_2 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
@@ -255,27 +274,32 @@ forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacit
   &&  emp
 )
 
-noncomputable def pqdk_sift_up_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((Z.quot (child - 1) 2) = (heap_parent (child)))
 
-noncomputable def pqdk_sift_up_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((Z.quot (child - 1) 2) < n)
 
-noncomputable def pqdk_sift_up_entail_wit_2_split_goal_3 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((Z.quot (child - 1) 2) < child)
 
-noncomputable def pqdk_sift_up_entail_wit_2_split_goal_4 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_2_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child > (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((0 : Int) <= (Z.quot (child - 1) 2))
 
-noncomputable def pqdk_sift_up_entail_wit_3 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) < child)) (PreH5 : (child < n)) (PreH6 : ((0 : Int) <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent < n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
@@ -320,27 +344,32 @@ forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 
   &&  emp
 )
 
-noncomputable def pqdk_sift_up_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) < child)) (PreH5 : (child < n)) (PreH6 : ((0 : Int) <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent < n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((Znth child data_values (0 : Int)) < data_bound)
 
-noncomputable def pqdk_sift_up_entail_wit_3_split_goal_2 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) < child)) (PreH5 : (child < n)) (PreH6 : ((0 : Int) <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent < n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((0 : Int) <= (Znth child data_values (0 : Int)))
 
-noncomputable def pqdk_sift_up_entail_wit_3_split_goal_3 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_3_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) < child)) (PreH5 : (child < n)) (PreH6 : ((0 : Int) <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent < n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((Znth parent data_values (0 : Int)) < data_bound)
 
-noncomputable def pqdk_sift_up_entail_wit_3_split_goal_4 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_3_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) < child)) (PreH5 : (child < n)) (PreH6 : ((0 : Int) <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent < n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   ((0 : Int) <= (Znth parent data_values (0 : Int)))
 
-noncomputable def pqdk_sift_up_entail_wit_4 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
@@ -371,12 +400,14 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   &&  emp
 )
 
-noncomputable def pqdk_sift_up_entail_wit_4_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_up_entail_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (SiftUpState M ((@replace_Znth Int) (child) (tmp_key) (((@replace_Znth Int) (parent) ((Znth child key_values (0 : Int))) (key_values)))) ((@replace_Znth Int) (child) (tmp_data) (((@replace_Znth Int) (parent) ((Znth child data_values (0 : Int))) (data_values)))) ((@replace_Znth Int) ((Znth child data_values (0 : Int))) (parent) (((@replace_Znth Int) (tmp_data) (child) (pos_values)))) data_bound n parent)
 
-noncomputable def pqdk_sift_up_return_wit_1 : Prop :=
+noncomputable def pqdk_sift_up_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child <= (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
@@ -400,7 +431,8 @@ forall (PreH1 : (child <= (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capaci
   (store_heap key data pos data_bound capacity M n)
 )
 
-noncomputable def pqdk_sift_up_return_wit_1_split_goal_spatial : Prop :=
+noncomputable def pqdk_sift_up_return_wit_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) ,
 forall (PreH1 : (child <= (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= child)) (PreH5 : (child < n)) (PreH6 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n key_values)
@@ -411,7 +443,8 @@ forall (PreH1 : (child <= (0 : Int))) (PreH2 : (n <= capacity)) (PreH3 : (capaci
 |--
   (store_heap key data pos data_bound capacity M n)
 
-noncomputable def pqdk_sift_up_return_wit_2 : Prop :=
+noncomputable def pqdk_sift_up_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : ((Znth parent key_values (0 : Int)) <= (Znth child key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) < child)) (PreH5 : (child < n)) (PreH6 : ((0 : Int) <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent < n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
@@ -435,7 +468,8 @@ forall (PreH1 : ((Znth parent key_values (0 : Int)) <= (Znth child key_values (0
   (store_heap key data pos data_bound capacity M n)
 )
 
-noncomputable def pqdk_sift_up_return_wit_2_split_goal_spatial : Prop :=
+noncomputable def pqdk_sift_up_return_wit_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : ((Znth parent key_values (0 : Int)) <= (Znth child key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) < child)) (PreH5 : (child < n)) (PreH6 : ((0 : Int) <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent < n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n key_values)
@@ -446,7 +480,8 @@ forall (PreH1 : ((Znth parent key_values (0 : Int)) <= (Znth child key_values (0
 |--
   (store_heap key data pos data_bound capacity M n)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_1 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n key_values)
@@ -471,7 +506,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_2 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n key_values)
@@ -496,7 +532,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_3 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) < child)) (PreH5 : (child < n)) (PreH6 : ((0 : Int) <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent < n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n key_values)
@@ -522,7 +559,8 @@ forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_4 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) ,
 forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) < child)) (PreH5 : (child < n)) (PreH6 : ((0 : Int) <= parent)) (PreH7 : (parent < child)) (PreH8 : (parent < n)) (PreH9 : (parent = (heap_parent (child)))) (PreH10 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n key_values)
@@ -548,7 +586,8 @@ forall (PreH1 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_5 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n key_values)
@@ -580,7 +619,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_6 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full data n data_values)
@@ -612,7 +652,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_7 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) ((Znth parent data_values (0 : Int))) (child) (pos_values)))
@@ -644,7 +685,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_8 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full data n data_values)
@@ -676,7 +718,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_9 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) ((Znth child data_values (0 : Int))) (parent) (((@replace_Znth Int) ((Znth parent data_values (0 : Int))) (child) (pos_values)))))
@@ -708,7 +751,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_10 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n key_values)
@@ -740,7 +784,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_11 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n ((@replace_Znth Int) (parent) ((Znth child key_values (0 : Int))) (key_values)))
@@ -772,7 +817,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_12 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full data n data_values)
@@ -804,7 +850,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_13 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full data n ((@replace_Znth Int) (parent) ((Znth child data_values (0 : Int))) (data_values)))
@@ -836,7 +883,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_up_partial_solve_wit_14 : Prop :=
+noncomputable def pqdk_sift_up_partial_solve_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (child : Int) (parent : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) < child)) (PreH4 : (child < n)) (PreH5 : ((0 : Int) <= parent)) (PreH6 : (parent < child)) (PreH7 : (parent < n)) (PreH8 : (parent = (heap_parent (child)))) (PreH9 : ((Znth parent key_values (0 : Int)) > (Znth child key_values (0 : Int)))) (PreH10 : (tmp_key = (Znth parent key_values (0 : Int)))) (PreH11 : (tmp_data = (Znth parent data_values (0 : Int)))) (PreH12 : ((0 : Int) <= (Znth parent data_values (0 : Int)))) (PreH13 : ((Znth parent data_values (0 : Int)) < data_bound)) (PreH14 : ((0 : Int) <= (Znth child data_values (0 : Int)))) (PreH15 : ((Znth child data_values (0 : Int)) < data_bound)) (PreH16 : (SiftUpState M key_values data_values pos_values data_bound n child)) ,
   (intArray.full key n ((@replace_Znth Int) (child) (tmp_key) (((@replace_Znth Int) (parent) ((Znth child key_values (0 : Int))) (key_values)))))
@@ -868,7 +916,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_down_safety_wit_1 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
@@ -908,7 +957,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   “ ((INT_MIN) <= ((current * 2) + 1)) ”
 )
 
-noncomputable def pqdk_sift_down_safety_wit_1_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -926,7 +976,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
 |--
   “ (((current * 2) + 1) <= INT_MAX) ”
 
-noncomputable def pqdk_sift_down_safety_wit_1_split_goal_2 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -944,7 +995,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
 |--
   “ ((INT_MIN) <= ((current * 2) + 1)) ”
 
-noncomputable def pqdk_sift_down_safety_wit_2 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
@@ -984,7 +1036,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   “ ((INT_MIN) <= (current * 2)) ”
 )
 
-noncomputable def pqdk_sift_down_safety_wit_2_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -1002,7 +1055,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
 |--
   “ ((current * 2) <= INT_MAX) ”
 
-noncomputable def pqdk_sift_down_safety_wit_2_split_goal_2 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -1020,7 +1074,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
 |--
   “ ((INT_MIN) <= (current * 2)) ”
 
-noncomputable def pqdk_sift_down_safety_wit_3 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -1039,7 +1094,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def pqdk_sift_down_safety_wit_4 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -1058,7 +1114,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_sift_down_safety_wit_5 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "left" ) )) # Int |->_)
@@ -1078,7 +1135,8 @@ forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (c
   “ (((current * 2) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= ((current * 2) + 1)) ”
 
-noncomputable def pqdk_sift_down_safety_wit_6 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "left" ) )) # Int |->_)
@@ -1098,7 +1156,8 @@ forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (c
   “ ((current * 2) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (current * 2)) ”
 
-noncomputable def pqdk_sift_down_safety_wit_7 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "left" ) )) # Int |->_)
@@ -1118,7 +1177,8 @@ forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (c
   “ (2 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 2) ”
 
-noncomputable def pqdk_sift_down_safety_wit_8 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "left" ) )) # Int |->_)
@@ -1138,7 +1198,8 @@ forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (c
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_sift_down_safety_wit_9 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "right" ) )) # Int |->_)
@@ -1159,7 +1220,8 @@ forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (c
   “ ((((current * 2) + 1) + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (((current * 2) + 1) + 1)) ”
 
-noncomputable def pqdk_sift_down_safety_wit_10 : Prop :=
+noncomputable def pqdk_sift_down_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((( &( "right" ) )) # Int |->_)
@@ -1180,7 +1242,8 @@ forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (c
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_sift_down_entail_wit_1 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (idx : Int) ,
 forall (PreH1 : ((0 : Int) <= idx)) (PreH2 : (idx < n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) ,
@@ -1216,7 +1279,8 @@ forall (PreH1 : ((0 : Int) <= idx)) (PreH2 : (idx < n)) (PreH3 : (n <= capacity)
   ** (intArray.full pos data_bound pos_values)
 )
 
-noncomputable def pqdk_sift_down_entail_wit_2 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1243,7 +1307,8 @@ forall (PreH1 : (((current * 2) + 1) < n)) (PreH2 : (n <= capacity)) (PreH3 : (c
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values_2)
 
-noncomputable def pqdk_sift_down_entail_wit_3_1 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_3_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth right key_values (0 : Int)) < (Znth left key_values (0 : Int)))) (PreH2 : (right < n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= current)) (PreH6 : (current < n)) (PreH7 : (left = ((current * 2) + 1))) (PreH8 : (right = (left + 1))) (PreH9 : (smallest = left)) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left < n)) (PreH12 : ((0 : Int) <= right)) (PreH13 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
@@ -1279,12 +1344,14 @@ forall (PreH1 : ((Znth right key_values (0 : Int)) < (Znth left key_values (0 : 
   &&  emp
 )
 
-noncomputable def pqdk_sift_down_entail_wit_3_1_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_3_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth right key_values (0 : Int)) < (Znth left key_values (0 : Int)))) (PreH2 : (right < n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= current)) (PreH6 : (current < n)) (PreH7 : (left = ((current * 2) + 1))) (PreH8 : (right = (left + 1))) (PreH9 : (smallest = left)) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left < n)) (PreH12 : ((0 : Int) <= right)) (PreH13 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (SelectedChild key_values n current (left + 1))
 
-noncomputable def pqdk_sift_down_entail_wit_3_2 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_3_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : (right >= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : (smallest = left)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left < n)) (PreH11 : ((0 : Int) <= right)) (PreH12 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
@@ -1320,12 +1387,14 @@ forall (PreH1 : (right >= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= he
   &&  emp
 )
 
-noncomputable def pqdk_sift_down_entail_wit_3_2_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_3_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : (right >= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : (smallest = left)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left < n)) (PreH11 : ((0 : Int) <= right)) (PreH12 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (SelectedChild key_values n current left)
 
-noncomputable def pqdk_sift_down_entail_wit_3_3 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_3_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth right key_values (0 : Int)) >= (Znth left key_values (0 : Int)))) (PreH2 : (right < n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= current)) (PreH6 : (current < n)) (PreH7 : (left = ((current * 2) + 1))) (PreH8 : (right = (left + 1))) (PreH9 : (smallest = left)) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left < n)) (PreH12 : ((0 : Int) <= right)) (PreH13 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
@@ -1361,12 +1430,14 @@ forall (PreH1 : ((Znth right key_values (0 : Int)) >= (Znth left key_values (0 :
   &&  emp
 )
 
-noncomputable def pqdk_sift_down_entail_wit_3_3_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_3_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth right key_values (0 : Int)) >= (Znth left key_values (0 : Int)))) (PreH2 : (right < n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= current)) (PreH6 : (current < n)) (PreH7 : (left = ((current * 2) + 1))) (PreH8 : (right = (left + 1))) (PreH9 : (smallest = left)) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left < n)) (PreH12 : ((0 : Int) <= right)) (PreH13 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (SelectedChild key_values n current left)
 
-noncomputable def pqdk_sift_down_entail_wit_4 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
@@ -1418,37 +1489,44 @@ forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values
   &&  emp
 )
 
-noncomputable def pqdk_sift_down_entail_wit_4_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((Znth smallest data_values (0 : Int)) < data_bound)
 
-noncomputable def pqdk_sift_down_entail_wit_4_split_goal_2 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_4_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((0 : Int) <= (Znth smallest data_values (0 : Int)))
 
-noncomputable def pqdk_sift_down_entail_wit_4_split_goal_3 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_4_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((Znth current data_values (0 : Int)) < data_bound)
 
-noncomputable def pqdk_sift_down_entail_wit_4_split_goal_4 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_4_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   ((0 : Int) <= (Znth current data_values (0 : Int)))
 
-noncomputable def pqdk_sift_down_entail_wit_4_split_goal_5 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_4_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (current < smallest)
 
-noncomputable def pqdk_sift_down_entail_wit_4_split_goal_6 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_4_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (((current * 2) + 1) < n)
 
-noncomputable def pqdk_sift_down_entail_wit_5 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
@@ -1479,12 +1557,14 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   &&  emp
 )
 
-noncomputable def pqdk_sift_down_entail_wit_5_split_goal_1 : Prop :=
+noncomputable def pqdk_sift_down_entail_wit_5_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (SiftDownState M ((@replace_Znth Int) (smallest) (tmp_key) (((@replace_Znth Int) (current) ((Znth smallest key_values (0 : Int))) (key_values)))) ((@replace_Znth Int) (smallest) (tmp_data) (((@replace_Znth Int) (current) ((Znth smallest data_values (0 : Int))) (data_values)))) ((@replace_Znth Int) ((Znth smallest data_values (0 : Int))) (current) (((@replace_Znth Int) (tmp_data) (smallest) (pos_values)))) data_bound n smallest)
 
-noncomputable def pqdk_sift_down_return_wit_1 : Prop :=
+noncomputable def pqdk_sift_down_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (((current * 2) + 1) >= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
@@ -1508,7 +1588,8 @@ forall (PreH1 : (((current * 2) + 1) >= n)) (PreH2 : (n <= capacity)) (PreH3 : (
   (store_heap key data pos data_bound capacity M n)
 )
 
-noncomputable def pqdk_sift_down_return_wit_1_split_goal_spatial : Prop :=
+noncomputable def pqdk_sift_down_return_wit_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) ,
 forall (PreH1 : (((current * 2) + 1) >= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1519,7 +1600,8 @@ forall (PreH1 : (((current * 2) + 1) >= n)) (PreH2 : (n <= capacity)) (PreH3 : (
 |--
   (store_heap key data pos data_bound capacity M n)
 
-noncomputable def pqdk_sift_down_return_wit_2 : Prop :=
+noncomputable def pqdk_sift_down_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) <= (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
@@ -1543,7 +1625,8 @@ forall (PreH1 : ((Znth current key_values (0 : Int)) <= (Znth smallest key_value
   (store_heap key data pos data_bound capacity M n)
 )
 
-noncomputable def pqdk_sift_down_return_wit_2_split_goal_spatial : Prop :=
+noncomputable def pqdk_sift_down_return_wit_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) <= (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1554,7 +1637,8 @@ forall (PreH1 : ((Znth current key_values (0 : Int)) <= (Znth smallest key_value
 |--
   (store_heap key data pos data_bound capacity M n)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_1 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : (right < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : (smallest = left)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left < n)) (PreH11 : ((0 : Int) <= right)) (PreH12 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1582,7 +1666,8 @@ forall (PreH1 : (right < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= hea
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_2 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : (right < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : (smallest = left)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left < n)) (PreH11 : ((0 : Int) <= right)) (PreH12 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1610,7 +1695,8 @@ forall (PreH1 : (right < n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= hea
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_3 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= smallest)) (PreH8 : (smallest < n)) (PreH9 : (SelectedChild key_values n current smallest)) (PreH10 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1636,7 +1722,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_4 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= smallest)) (PreH8 : (smallest < n)) (PreH9 : (SelectedChild key_values n current smallest)) (PreH10 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1662,7 +1749,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_5 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1689,7 +1777,8 @@ forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_6 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) ,
 forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= current)) (PreH5 : (current < n)) (PreH6 : (left = ((current * 2) + 1))) (PreH7 : (right = (left + 1))) (PreH8 : ((0 : Int) <= smallest)) (PreH9 : (smallest < n)) (PreH10 : (SelectedChild key_values n current smallest)) (PreH11 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1716,7 +1805,8 @@ forall (PreH1 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_7 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1753,7 +1843,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_8 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full data n data_values)
@@ -1790,7 +1881,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_9 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) ((Znth current data_values (0 : Int))) (smallest) (pos_values)))
@@ -1827,7 +1919,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_10 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full data n data_values)
@@ -1864,7 +1957,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_11 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) ((Znth smallest data_values (0 : Int))) (current) (((@replace_Znth Int) ((Znth current data_values (0 : Int))) (smallest) (pos_values)))))
@@ -1901,7 +1995,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_12 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n key_values)
@@ -1938,7 +2033,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_13 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n ((@replace_Znth Int) (current) ((Znth smallest key_values (0 : Int))) (key_values)))
@@ -1975,7 +2071,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_14 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full data n data_values)
@@ -2012,7 +2109,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_15 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full data n ((@replace_Znth Int) (current) ((Znth smallest data_values (0 : Int))) (data_values)))
@@ -2049,7 +2147,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_sift_down_partial_solve_wit_16 : Prop :=
+noncomputable def pqdk_sift_down_partial_solve_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M : partial_map) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (n : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (current : Int) (left : Int) (right : Int) (smallest : Int) (tmp_key : Int) (tmp_data : Int) ,
 forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : ((0 : Int) <= current)) (PreH4 : (current < n)) (PreH5 : (left = ((current * 2) + 1))) (PreH6 : (right = (left + 1))) (PreH7 : ((0 : Int) <= left)) (PreH8 : (left < n)) (PreH9 : ((0 : Int) <= right)) (PreH10 : ((0 : Int) <= smallest)) (PreH11 : (smallest < n)) (PreH12 : (current < smallest)) (PreH13 : ((Znth current key_values (0 : Int)) > (Znth smallest key_values (0 : Int)))) (PreH14 : (tmp_key = (Znth current key_values (0 : Int)))) (PreH15 : (tmp_data = (Znth current data_values (0 : Int)))) (PreH16 : ((0 : Int) <= (Znth current data_values (0 : Int)))) (PreH17 : ((Znth current data_values (0 : Int)) < data_bound)) (PreH18 : ((0 : Int) <= (Znth smallest data_values (0 : Int)))) (PreH19 : ((Znth smallest data_values (0 : Int)) < data_bound)) (PreH20 : (SelectedChild key_values n current smallest)) (PreH21 : (SiftDownState M key_values data_values pos_values data_bound n current)) ,
   (intArray.full key n ((@replace_Znth Int) (smallest) (tmp_key) (((@replace_Znth Int) (current) ((Znth smallest key_values (0 : Int))) (key_values)))))
@@ -2086,7 +2185,8 @@ forall (PreH1 : (n <= capacity)) (PreH2 : (capacity <= heap_capacity)) (PreH3 : 
   ** (intArray.undef_seg key n capacity)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_push_safety_wit_1 : Prop :=
+noncomputable def pqdk_push_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
@@ -2130,7 +2230,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   “ ((INT_MIN) <= (n + 1)) ”
 )
 
-noncomputable def pqdk_push_safety_wit_1_split_goal_1 : Prop :=
+noncomputable def pqdk_push_safety_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) (data_x) (n) (pos_values)))
@@ -2150,7 +2251,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
 |--
   “ ((n + 1) <= INT_MAX) ”
 
-noncomputable def pqdk_push_safety_wit_1_split_goal_2 : Prop :=
+noncomputable def pqdk_push_safety_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) (data_x) (n) (pos_values)))
@@ -2170,7 +2272,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
 |--
   “ ((INT_MIN) <= (n + 1)) ”
 
-noncomputable def pqdk_push_safety_wit_2 : Prop :=
+noncomputable def pqdk_push_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) (data_x) (n) (pos_values)))
@@ -2191,7 +2294,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_push_safety_wit_3 : Prop :=
+noncomputable def pqdk_push_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -2208,7 +2312,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   “ ((n + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n + 1)) ”
 
-noncomputable def pqdk_push_safety_wit_4 : Prop :=
+noncomputable def pqdk_push_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -2225,7 +2330,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_push_entail_wit_1 : Prop :=
+noncomputable def pqdk_push_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) ,
@@ -2267,7 +2373,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   ** (intArray.full pos data_bound pos_values)
 )
 
-noncomputable def pqdk_push_entail_wit_2 : Prop :=
+noncomputable def pqdk_push_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
@@ -2296,7 +2403,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   (store_sift_up key data pos data_bound capacity (partial_map_add (M_before) (data_x) (key_x)) (n + 1) n)
 )
 
-noncomputable def pqdk_push_entail_wit_2_split_goal_spatial : Prop :=
+noncomputable def pqdk_push_entail_wit_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) (data_x) (n) (pos_values)))
@@ -2307,7 +2415,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
 |--
   (store_sift_up key data pos data_bound capacity (partial_map_add (M_before) (data_x) (key_x)) (n + 1) n)
 
-noncomputable def pqdk_push_return_wit_1 : Prop :=
+noncomputable def pqdk_push_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) ,
   (store_heap key data pos data_bound capacity (partial_map_add (M_before) (data_x) (key_x)) (n + 1))
@@ -2316,7 +2425,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   ((size) # Int |-> ((n + 1)))
   ** (store_heap key data pos data_bound capacity (partial_map_add (M_before) (data_x) (key_x)) (n + 1))
 
-noncomputable def pqdk_push_partial_solve_wit_1 : Prop :=
+noncomputable def pqdk_push_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((size) # Int |-> (n))
@@ -2341,7 +2451,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_push_partial_solve_wit_2 : Prop :=
+noncomputable def pqdk_push_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full key (n + 1) (key_values ++ (key_x :: (@List.nil Int))))
@@ -2366,7 +2477,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   ** (intArray.full data n data_values)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_push_partial_solve_wit_3 : Prop :=
+noncomputable def pqdk_push_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full data (n + 1) (data_values ++ (data_x :: (@List.nil Int))))
@@ -2391,7 +2503,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   ** (intArray.undef_seg key (n + 1) capacity)
   ** ((size) # Int |-> (n))
 
-noncomputable def pqdk_push_partial_solve_wit_4 : Prop :=
+noncomputable def pqdk_push_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) ,
   ((size) # Int |-> ((n + 1)))
@@ -2407,7 +2520,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   &&  (store_sift_up key data pos data_bound capacity (partial_map_add (M_before) (data_x) (key_x)) (n + 1) n)
   ** ((size) # Int |-> ((n + 1)))
 
-noncomputable def pqdk_decrease_key_entail_wit_1 : Prop :=
+noncomputable def pqdk_decrease_key_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) ,
@@ -2449,7 +2563,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <
   ** (intArray.full pos data_bound pos_values)
 )
 
-noncomputable def pqdk_decrease_key_entail_wit_2 : Prop :=
+noncomputable def pqdk_decrease_key_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
@@ -2487,22 +2602,26 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <
   &&  emp
 )
 
-noncomputable def pqdk_decrease_key_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def pqdk_decrease_key_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (heap_index_of M_before data_values pos_values data_x (Znth data_x pos_values (0 : Int)))
 
-noncomputable def pqdk_decrease_key_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def pqdk_decrease_key_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((Znth data_x pos_values (0 : Int)) < n)
 
-noncomputable def pqdk_decrease_key_entail_wit_2_split_goal_3 : Prop :=
+noncomputable def pqdk_decrease_key_entail_wit_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((0 : Int) <= (Znth data_x pos_values (0 : Int)))
 
-noncomputable def pqdk_decrease_key_entail_wit_3 : Prop :=
+noncomputable def pqdk_decrease_key_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (idx : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= idx)) (PreH5 : (idx < n)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) (PreH7 : (heap_index_of M_before data_values pos_values data_x idx)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
@@ -2533,7 +2652,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <
   (store_sift_up key data pos data_bound capacity (partial_map_update (M_before) (data_x) (key_x)) n idx)
 )
 
-noncomputable def pqdk_decrease_key_entail_wit_3_split_goal_spatial : Prop :=
+noncomputable def pqdk_decrease_key_entail_wit_3_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (idx : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= idx)) (PreH5 : (idx < n)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) (PreH7 : (heap_index_of M_before data_values pos_values data_x idx)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full key n ((@replace_Znth Int) (idx) (key_x) (key_values)))
@@ -2544,7 +2664,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <
 |--
   (store_sift_up key data pos data_bound capacity (partial_map_update (M_before) (data_x) (key_x)) n idx)
 
-noncomputable def pqdk_decrease_key_return_wit_1 : Prop :=
+noncomputable def pqdk_decrease_key_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (idx : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= idx)) (PreH5 : (idx < n)) ,
   (store_heap key data pos data_bound capacity (partial_map_update (M_before) (data_x) (key_x)) n)
@@ -2553,7 +2674,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <
   ((size) # Int |-> (n))
   ** (store_heap key data pos data_bound capacity (partial_map_update (M_before) (data_x) (key_x)) n)
 
-noncomputable def pqdk_decrease_key_partial_solve_wit_1 : Prop :=
+noncomputable def pqdk_decrease_key_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((size) # Int |-> (n))
@@ -2578,7 +2700,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <
   ** (intArray.full data n data_values)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_decrease_key_partial_solve_wit_2 : Prop :=
+noncomputable def pqdk_decrease_key_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (idx : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= idx)) (PreH5 : (idx < n)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) (PreH7 : (heap_index_of M_before data_values pos_values data_x idx)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((size) # Int |-> (n))
@@ -2604,7 +2727,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <
   ** (intArray.undef_seg data n capacity)
   ** (intArray.full pos data_bound pos_values)
 
-noncomputable def pqdk_decrease_key_partial_solve_wit_3 : Prop :=
+noncomputable def pqdk_decrease_key_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (idx : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= idx)) (PreH5 : (idx < n)) ,
   ((size) # Int |-> (n))
@@ -2622,7 +2746,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <
   &&  (store_sift_up key data pos data_bound capacity (partial_map_update (M_before) (data_x) (key_x)) n idx)
   ** ((size) # Int |-> (n))
 
-noncomputable def pqdk_update_or_push_safety_wit_1 : Prop :=
+noncomputable def pqdk_update_or_push_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_update_or_add_pre M_before data_x key_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound pos_values)
@@ -2643,7 +2768,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pqdk_update_or_push_entail_wit_1 : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_update_or_add_pre M_before data_x key_x)) ,
@@ -2685,7 +2811,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   ** (intArray.full pos data_bound pos_values)
 )
 
-noncomputable def pqdk_update_or_push_entail_wit_2 : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((Znth data_x pos_values (0 : Int)) < (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= data_x)) (PreH6 : (data_x < data_bound)) (PreH7 : (partial_map_update_or_add_pre M_before data_x key_x)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
@@ -2718,7 +2845,8 @@ forall (PreH1 : ((Znth data_x pos_values (0 : Int)) < (0 : Int))) (PreH2 : ((0 :
   &&  (store_heap key data pos data_bound capacity M_before n)
 )
 
-noncomputable def pqdk_update_or_push_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((Znth data_x pos_values (0 : Int)) < (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= data_x)) (PreH6 : (data_x < data_bound)) (PreH7 : (partial_map_update_or_add_pre M_before data_x key_x)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound pos_values)
@@ -2729,7 +2857,8 @@ forall (PreH1 : ((Znth data_x pos_values (0 : Int)) < (0 : Int))) (PreH2 : ((0 :
 |--
   “ (partial_map_absent M_before data_x) ”
 
-noncomputable def pqdk_update_or_push_entail_wit_2_split_goal_spatial : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((Znth data_x pos_values (0 : Int)) < (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= data_x)) (PreH6 : (data_x < data_bound)) (PreH7 : (partial_map_update_or_add_pre M_before data_x key_x)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound pos_values)
@@ -2740,7 +2869,8 @@ forall (PreH1 : ((Znth data_x pos_values (0 : Int)) < (0 : Int))) (PreH2 : ((0 :
 |--
   (store_heap key data pos data_bound capacity M_before n)
 
-noncomputable def pqdk_update_or_push_entail_wit_3 : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((Znth data_x pos_values (0 : Int)) >= (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= data_x)) (PreH6 : (data_x < data_bound)) (PreH7 : (partial_map_update_or_add_pre M_before data_x key_x)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
@@ -2773,7 +2903,8 @@ forall (PreH1 : ((Znth data_x pos_values (0 : Int)) >= (0 : Int))) (PreH2 : ((0 
   &&  (store_heap key data pos data_bound capacity M_before n)
 )
 
-noncomputable def pqdk_update_or_push_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((Znth data_x pos_values (0 : Int)) >= (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= data_x)) (PreH6 : (data_x < data_bound)) (PreH7 : (partial_map_update_or_add_pre M_before data_x key_x)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound pos_values)
@@ -2784,7 +2915,8 @@ forall (PreH1 : ((Znth data_x pos_values (0 : Int)) >= (0 : Int))) (PreH2 : ((0 
 |--
   “ (partial_map_decrease_key_pre M_before data_x key_x) ”
 
-noncomputable def pqdk_update_or_push_entail_wit_3_split_goal_spatial : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_3_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((Znth data_x pos_values (0 : Int)) >= (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n < capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : ((0 : Int) <= data_x)) (PreH6 : (data_x < data_bound)) (PreH7 : (partial_map_update_or_add_pre M_before data_x key_x)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound pos_values)
@@ -2795,7 +2927,8 @@ forall (PreH1 : ((Znth data_x pos_values (0 : Int)) >= (0 : Int))) (PreH2 : ((0 
 |--
   (store_heap key data pos data_bound capacity M_before n)
 
-noncomputable def pqdk_update_or_push_entail_wit_4_1 : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_4_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) ,
@@ -2816,21 +2949,24 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   &&  (store_heap key data pos data_bound capacity (partial_map_update_or_add (M_before) (data_x) (key_x)) (n + 1))
 )
 
-noncomputable def pqdk_update_or_push_entail_wit_4_1_split_goal_1 : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_4_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) ,
   (store_heap key data pos data_bound capacity (partial_map_add (M_before) (data_x) (key_x)) (n + 1))
 |--
   “ (partial_map_update_or_add_size M_before n (n + 1) data_x key_x) ”
 
-noncomputable def pqdk_update_or_push_entail_wit_4_1_split_goal_spatial : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_4_1_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) ,
   (store_heap key data pos data_bound capacity (partial_map_add (M_before) (data_x) (key_x)) (n + 1))
 |--
   (store_heap key data pos data_bound capacity (partial_map_update_or_add (M_before) (data_x) (key_x)) (n + 1))
 
-noncomputable def pqdk_update_or_push_entail_wit_4_2 : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_4_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) ,
@@ -2851,21 +2987,24 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   &&  (store_heap key data pos data_bound capacity (partial_map_update_or_add (M_before) (data_x) (key_x)) n)
 )
 
-noncomputable def pqdk_update_or_push_entail_wit_4_2_split_goal_1 : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_4_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) ,
   (store_heap key data pos data_bound capacity (partial_map_update (M_before) (data_x) (key_x)) n)
 |--
   “ (partial_map_update_or_add_size M_before n n data_x key_x) ”
 
-noncomputable def pqdk_update_or_push_entail_wit_4_2_split_goal_spatial : Prop :=
+noncomputable def pqdk_update_or_push_entail_wit_4_2_split_goal_spatial [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) ,
   (store_heap key data pos data_bound capacity (partial_map_update (M_before) (data_x) (key_x)) n)
 |--
   (store_heap key data pos data_bound capacity (partial_map_update_or_add (M_before) (data_x) (key_x)) n)
 
-noncomputable def pqdk_update_or_push_return_wit_1 : Prop :=
+noncomputable def pqdk_update_or_push_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (n_after : Int) ,
 forall (PreH1 : (partial_map_update_or_add_size M_before n n_after data_x key_x)) ,
   ((size) # Int |-> (n_after))
@@ -2876,7 +3015,8 @@ forall (PreH1 : (partial_map_update_or_add_size M_before n n_after data_x key_x)
   &&  ((size) # Int |-> (n_after_2))
   ** (store_heap key data pos data_bound capacity (partial_map_update_or_add (M_before) (data_x) (key_x)) n_after_2)
 
-noncomputable def pqdk_update_or_push_partial_solve_wit_1 : Prop :=
+noncomputable def pqdk_update_or_push_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_update_or_add_pre M_before data_x key_x)) (PreH7 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((size) # Int |-> (n))
@@ -2901,7 +3041,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   ** (intArray.full data n data_values)
   ** (intArray.undef_seg data n capacity)
 
-noncomputable def pqdk_update_or_push_partial_solve_wit_2 : Prop :=
+noncomputable def pqdk_update_or_push_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_absent M_before data_x)) ,
   ((size) # Int |-> (n))
@@ -2922,7 +3063,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   &&  ((size) # Int |-> (n))
   ** (store_heap key data pos data_bound capacity M_before n)
 
-noncomputable def pqdk_update_or_push_partial_solve_wit_3 : Prop :=
+noncomputable def pqdk_update_or_push_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_x : Int) (key_x : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : ((0 : Int) <= data_x)) (PreH5 : (data_x < data_bound)) (PreH6 : (partial_map_decrease_key_pre M_before data_x key_x)) ,
   ((size) # Int |-> (n))
@@ -2943,7 +3085,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n < capacity)) (PreH3 : (capacity <=
   &&  ((size) # Int |-> (n))
   ** (store_heap key data pos data_bound capacity M_before n)
 
-noncomputable def pqdk_pop_safety_wit_1 : Prop :=
+noncomputable def pqdk_pop_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((( &( "result_key" ) )) # Int |->_)
@@ -2967,7 +3110,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_c
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pqdk_pop_safety_wit_2 : Prop :=
+noncomputable def pqdk_pop_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((( &( "result_data" ) )) # Int |->_)
@@ -2992,7 +3136,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_c
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pqdk_pop_safety_wit_3 : Prop :=
+noncomputable def pqdk_pop_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH2 : (result_data = (Znth (0 : Int) data_values (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= capacity)) (PreH5 : (capacity <= heap_capacity)) (PreH6 : ((0 : Int) <= result_data)) (PreH7 : (result_data < data_bound)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -3016,7 +3161,8 @@ forall (PreH1 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH2 : (
 |--
   “ (1 ≠ (INT_MIN)) ”
 
-noncomputable def pqdk_pop_safety_wit_4 : Prop :=
+noncomputable def pqdk_pop_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH2 : (result_data = (Znth (0 : Int) data_values (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= capacity)) (PreH5 : (capacity <= heap_capacity)) (PreH6 : ((0 : Int) <= result_data)) (PreH7 : (result_data < data_bound)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -3041,7 +3187,8 @@ forall (PreH1 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH2 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_pop_safety_wit_5 : Prop :=
+noncomputable def pqdk_pop_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH2 : (result_data = (Znth (0 : Int) data_values (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= capacity)) (PreH5 : (capacity <= heap_capacity)) (PreH6 : ((0 : Int) <= result_data)) (PreH7 : (result_data < data_bound)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) (result_data) ((-1)) (pos_values)))
@@ -3066,7 +3213,8 @@ forall (PreH1 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH2 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_pop_safety_wit_6 : Prop :=
+noncomputable def pqdk_pop_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (n = 1)) (PreH2 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH3 : (result_data = (Znth (0 : Int) data_values (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= capacity)) (PreH6 : (capacity <= heap_capacity)) (PreH7 : ((0 : Int) <= result_data)) (PreH8 : (result_data < data_bound)) (PreH9 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) (result_data) ((-1)) (pos_values)))
@@ -3091,7 +3239,8 @@ forall (PreH1 : (n = 1)) (PreH2 : (result_key = (Znth (0 : Int) key_values (0 : 
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pqdk_pop_safety_wit_7 : Prop :=
+noncomputable def pqdk_pop_safety_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -3116,7 +3265,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def pqdk_pop_safety_wit_8 : Prop :=
+noncomputable def pqdk_pop_safety_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -3141,7 +3291,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_pop_safety_wit_9 : Prop :=
+noncomputable def pqdk_pop_safety_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full data n data_values)
@@ -3166,7 +3317,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pqdk_pop_safety_wit_10 : Prop :=
+noncomputable def pqdk_pop_safety_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) ((Znth (n - 1) data_values (0 : Int))) ((0 : Int)) (pos_values)))
@@ -3191,7 +3343,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pqdk_pop_safety_wit_11 : Prop :=
+noncomputable def pqdk_pop_safety_wit_11 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) ((Znth (n - 1) data_values (0 : Int))) ((0 : Int)) (pos_values)))
@@ -3216,7 +3369,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def pqdk_pop_safety_wit_12 : Prop :=
+noncomputable def pqdk_pop_safety_wit_12 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) ((Znth (n - 1) data_values (0 : Int))) ((0 : Int)) (pos_values)))
@@ -3241,7 +3395,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_pop_safety_wit_13 : Prop :=
+noncomputable def pqdk_pop_safety_wit_13 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full key n ((@replace_Znth Int) ((0 : Int)) ((Znth (n - 1) key_values (0 : Int))) (key_values)))
@@ -3266,7 +3421,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pqdk_pop_safety_wit_14 : Prop :=
+noncomputable def pqdk_pop_safety_wit_14 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full key n ((@replace_Znth Int) ((0 : Int)) ((Znth (n - 1) key_values (0 : Int))) (key_values)))
@@ -3291,7 +3447,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def pqdk_pop_safety_wit_15 : Prop :=
+noncomputable def pqdk_pop_safety_wit_15 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full key n ((@replace_Znth Int) ((0 : Int)) ((Znth (n - 1) key_values (0 : Int))) (key_values)))
@@ -3316,7 +3473,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_pop_safety_wit_16 : Prop :=
+noncomputable def pqdk_pop_safety_wit_16 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full data n ((@replace_Znth Int) ((0 : Int)) ((Znth (n - 1) data_values (0 : Int))) (data_values)))
@@ -3341,7 +3499,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def pqdk_pop_safety_wit_17 : Prop :=
+noncomputable def pqdk_pop_safety_wit_17 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full data n ((@replace_Znth Int) ((0 : Int)) ((Znth (n - 1) data_values (0 : Int))) (data_values)))
@@ -3366,7 +3525,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_pop_safety_wit_18 : Prop :=
+noncomputable def pqdk_pop_safety_wit_18 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : (partial_map_minimum M_before popped)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -3387,7 +3547,8 @@ forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= ca
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def pqdk_pop_safety_wit_19 : Prop :=
+noncomputable def pqdk_pop_safety_wit_19 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : (partial_map_minimum M_before popped)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -3408,7 +3569,8 @@ forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= ca
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def pqdk_pop_safety_wit_20 : Prop :=
+noncomputable def pqdk_pop_safety_wit_20 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : (partial_map_minimum M_before popped)) ,
   ((( &( "key" ) )) # Ptr |-> (key))
@@ -3429,7 +3591,8 @@ forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= ca
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def pqdk_pop_entail_wit_1 : Prop :=
+noncomputable def pqdk_pop_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) ,
@@ -3469,7 +3632,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_c
   ** (intArray.full pos data_bound pos_values)
 )
 
-noncomputable def pqdk_pop_entail_wit_2 : Prop :=
+noncomputable def pqdk_pop_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
@@ -3510,17 +3674,20 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_c
   &&  emp
 )
 
-noncomputable def pqdk_pop_entail_wit_2_split_goal_1 : Prop :=
+noncomputable def pqdk_pop_entail_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (data_bound : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((Znth (0 : Int) data_values (0 : Int)) < data_bound)
 
-noncomputable def pqdk_pop_entail_wit_2_split_goal_2 : Prop :=
+noncomputable def pqdk_pop_entail_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (data_bound : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((0 : Int) <= (Znth (0 : Int) data_values (0 : Int)))
 
-noncomputable def pqdk_pop_entail_wit_3 : Prop :=
+noncomputable def pqdk_pop_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (n ≠ 1)) (PreH2 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH3 : (result_data = (Znth (0 : Int) data_values (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= capacity)) (PreH6 : (capacity <= heap_capacity)) (PreH7 : ((0 : Int) <= result_data)) (PreH8 : (result_data < data_bound)) (PreH9 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
@@ -3571,7 +3738,8 @@ forall (PreH1 : (n ≠ 1)) (PreH2 : (result_key = (Znth (0 : Int) key_values (0 
   &&  emp
 )
 
-noncomputable def pqdk_pop_entail_wit_4 : Prop :=
+noncomputable def pqdk_pop_entail_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
@@ -3617,7 +3785,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   &&  (store_sift_down key data pos data_bound capacity (partial_map_remove (M_before) ((item_data (popped_2)))) (n - 1) (0 : Int))
 )
 
-noncomputable def pqdk_pop_return_wit_1 : Prop :=
+noncomputable def pqdk_pop_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (n = 1)) (PreH2 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH3 : (result_data = (Znth (0 : Int) data_values (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= capacity)) (PreH6 : (capacity <= heap_capacity)) (PreH7 : ((0 : Int) <= result_data)) (PreH8 : (result_data < data_bound)) (PreH9 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
@@ -3658,7 +3827,8 @@ forall (PreH1 : (n = 1)) (PreH2 : (result_key = (Znth (0 : Int) key_values (0 : 
   &&  (store_heap key data pos data_bound capacity (partial_map_remove (M_before) ((item_data (popped)))) (n - 1))
 )
 
-noncomputable def pqdk_pop_return_wit_2 : Prop :=
+noncomputable def pqdk_pop_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : (partial_map_minimum M_before popped)) ,
   (store_heap key data pos data_bound capacity (partial_map_remove (M_before) ((item_data (popped)))) (n - 1))
@@ -3675,7 +3845,8 @@ forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= ca
   ** ((size) # Int |-> ((n - 1)))
   ** (store_heap key data pos data_bound capacity (partial_map_remove (M_before) ((item_data (popped_2)))) (n - 1))
 
-noncomputable def pqdk_pop_partial_solve_wit_1 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((size) # Int |-> (n))
@@ -3701,7 +3872,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_c
   ** ((data_out) # Int |->_)
   ** ((key_out) # Int |->_)
 
-noncomputable def pqdk_pop_partial_solve_wit_2 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_capacity)) (PreH4 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   (intArray.full key n key_values)
@@ -3727,7 +3899,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= capacity)) (PreH3 : (capacity <= heap_c
   ** ((data_out) # Int |->_)
   ** ((key_out) # Int |->_)
 
-noncomputable def pqdk_pop_partial_solve_wit_3 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH2 : (result_data = (Znth (0 : Int) data_values (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= capacity)) (PreH5 : (capacity <= heap_capacity)) (PreH6 : ((0 : Int) <= result_data)) (PreH7 : (result_data < data_bound)) (PreH8 : (heap_representation M_before key_values data_values pos_values data_bound n)) ,
   ((size) # Int |-> (n))
@@ -3757,7 +3930,8 @@ forall (PreH1 : (result_key = (Znth (0 : Int) key_values (0 : Int)))) (PreH2 : (
   ** ((data_out) # Int |-> (result_data))
   ** ((key_out) # Int |-> (result_key))
 
-noncomputable def pqdk_pop_partial_solve_wit_4 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   ((size) # Int |-> (n))
@@ -3790,7 +3964,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   ** ((data_out) # Int |-> (result_data))
   ** ((key_out) # Int |-> (result_key))
 
-noncomputable def pqdk_pop_partial_solve_wit_5 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full data n data_values)
@@ -3823,7 +3998,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   ** ((data_out) # Int |-> (result_data))
   ** ((key_out) # Int |-> (result_key))
 
-noncomputable def pqdk_pop_partial_solve_wit_6 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full pos data_bound ((@replace_Znth Int) ((Znth (n - 1) data_values (0 : Int))) ((0 : Int)) (pos_values)))
@@ -3856,7 +4032,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   ** ((data_out) # Int |-> (result_data))
   ** ((key_out) # Int |-> (result_key))
 
-noncomputable def pqdk_pop_partial_solve_wit_7 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_7 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full key n key_values)
@@ -3889,7 +4066,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   ** ((data_out) # Int |-> (result_data))
   ** ((key_out) # Int |-> (result_key))
 
-noncomputable def pqdk_pop_partial_solve_wit_8 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_8 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full key n ((@replace_Znth Int) ((0 : Int)) ((Znth (n - 1) key_values (0 : Int))) (key_values)))
@@ -3922,7 +4100,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   ** ((data_out) # Int |-> (result_data))
   ** ((key_out) # Int |-> (result_key))
 
-noncomputable def pqdk_pop_partial_solve_wit_9 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_9 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (key_values : (List Int)) (data_values : (List Int)) (pos_values : (List Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : ((0 : Int) <= (n - 1))) (PreH8 : ((n - 1) < n)) (PreH9 : ((0 : Int) <= (Znth (n - 1) data_values (0 : Int)))) (PreH10 : ((Znth (n - 1) data_values (0 : Int)) < data_bound)) (PreH11 : (PopMarkedState M_before key_values data_values pos_values data_bound n popped)) ,
   (intArray.full data n data_values)
@@ -3955,7 +4134,8 @@ forall (PreH1 : (1 < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= capacity)) (PreH4 : (
   ** ((data_out) # Int |-> (result_data))
   ** ((key_out) # Int |-> (result_key))
 
-noncomputable def pqdk_pop_partial_solve_wit_10 : Prop :=
+noncomputable def pqdk_pop_partial_solve_wit_10 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (M_before : partial_map) (n : Int) (capacity : Int) (key : Int) (data : Int) (pos : Int) (size : Int) (data_bound : Int) (data_out : Int) (key_out : Int) (popped : (Int × Int)) (result_key : Int) (result_data : Int) ,
 forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= capacity)) (PreH4 : (capacity <= heap_capacity)) (PreH5 : (result_key = (item_key (popped)))) (PreH6 : (result_data = (item_data (popped)))) (PreH7 : (partial_map_minimum M_before popped)) ,
   ((size) # Int |-> ((n - 1)))
@@ -3980,130 +4160,130 @@ forall (PreH1 : (1 < n)) (PreH2 : ((0 : Int) < (n - 1))) (PreH3 : ((n - 1) <= ca
   ** ((key_out) # Int |-> (result_key))
 
 
-structure VC_Correct : Type where
-  proof_of_pqdk_sift_up_safety_wit_1 : pqdk_sift_up_safety_wit_1
-  proof_of_pqdk_sift_up_safety_wit_2 : pqdk_sift_up_safety_wit_2
-  proof_of_pqdk_sift_up_safety_wit_3 : pqdk_sift_up_safety_wit_3
-  proof_of_pqdk_sift_up_safety_wit_4 : pqdk_sift_up_safety_wit_4
-  proof_of_pqdk_sift_up_safety_wit_5 : pqdk_sift_up_safety_wit_5
-  proof_of_pqdk_sift_up_partial_solve_wit_1 : pqdk_sift_up_partial_solve_wit_1
-  proof_of_pqdk_sift_up_partial_solve_wit_2 : pqdk_sift_up_partial_solve_wit_2
-  proof_of_pqdk_sift_up_partial_solve_wit_3 : pqdk_sift_up_partial_solve_wit_3
-  proof_of_pqdk_sift_up_partial_solve_wit_4 : pqdk_sift_up_partial_solve_wit_4
-  proof_of_pqdk_sift_up_partial_solve_wit_5 : pqdk_sift_up_partial_solve_wit_5
-  proof_of_pqdk_sift_up_partial_solve_wit_6 : pqdk_sift_up_partial_solve_wit_6
-  proof_of_pqdk_sift_up_partial_solve_wit_7 : pqdk_sift_up_partial_solve_wit_7
-  proof_of_pqdk_sift_up_partial_solve_wit_8 : pqdk_sift_up_partial_solve_wit_8
-  proof_of_pqdk_sift_up_partial_solve_wit_9 : pqdk_sift_up_partial_solve_wit_9
-  proof_of_pqdk_sift_up_partial_solve_wit_10 : pqdk_sift_up_partial_solve_wit_10
-  proof_of_pqdk_sift_up_partial_solve_wit_11 : pqdk_sift_up_partial_solve_wit_11
-  proof_of_pqdk_sift_up_partial_solve_wit_12 : pqdk_sift_up_partial_solve_wit_12
-  proof_of_pqdk_sift_up_partial_solve_wit_13 : pqdk_sift_up_partial_solve_wit_13
-  proof_of_pqdk_sift_up_partial_solve_wit_14 : pqdk_sift_up_partial_solve_wit_14
-  proof_of_pqdk_sift_down_safety_wit_3 : pqdk_sift_down_safety_wit_3
-  proof_of_pqdk_sift_down_safety_wit_4 : pqdk_sift_down_safety_wit_4
-  proof_of_pqdk_sift_down_safety_wit_5 : pqdk_sift_down_safety_wit_5
-  proof_of_pqdk_sift_down_safety_wit_6 : pqdk_sift_down_safety_wit_6
-  proof_of_pqdk_sift_down_safety_wit_7 : pqdk_sift_down_safety_wit_7
-  proof_of_pqdk_sift_down_safety_wit_8 : pqdk_sift_down_safety_wit_8
-  proof_of_pqdk_sift_down_safety_wit_9 : pqdk_sift_down_safety_wit_9
-  proof_of_pqdk_sift_down_safety_wit_10 : pqdk_sift_down_safety_wit_10
-  proof_of_pqdk_sift_down_entail_wit_2 : pqdk_sift_down_entail_wit_2
-  proof_of_pqdk_sift_down_partial_solve_wit_1 : pqdk_sift_down_partial_solve_wit_1
-  proof_of_pqdk_sift_down_partial_solve_wit_2 : pqdk_sift_down_partial_solve_wit_2
-  proof_of_pqdk_sift_down_partial_solve_wit_3 : pqdk_sift_down_partial_solve_wit_3
-  proof_of_pqdk_sift_down_partial_solve_wit_4 : pqdk_sift_down_partial_solve_wit_4
-  proof_of_pqdk_sift_down_partial_solve_wit_5 : pqdk_sift_down_partial_solve_wit_5
-  proof_of_pqdk_sift_down_partial_solve_wit_6 : pqdk_sift_down_partial_solve_wit_6
-  proof_of_pqdk_sift_down_partial_solve_wit_7 : pqdk_sift_down_partial_solve_wit_7
-  proof_of_pqdk_sift_down_partial_solve_wit_8 : pqdk_sift_down_partial_solve_wit_8
-  proof_of_pqdk_sift_down_partial_solve_wit_9 : pqdk_sift_down_partial_solve_wit_9
-  proof_of_pqdk_sift_down_partial_solve_wit_10 : pqdk_sift_down_partial_solve_wit_10
-  proof_of_pqdk_sift_down_partial_solve_wit_11 : pqdk_sift_down_partial_solve_wit_11
-  proof_of_pqdk_sift_down_partial_solve_wit_12 : pqdk_sift_down_partial_solve_wit_12
-  proof_of_pqdk_sift_down_partial_solve_wit_13 : pqdk_sift_down_partial_solve_wit_13
-  proof_of_pqdk_sift_down_partial_solve_wit_14 : pqdk_sift_down_partial_solve_wit_14
-  proof_of_pqdk_sift_down_partial_solve_wit_15 : pqdk_sift_down_partial_solve_wit_15
-  proof_of_pqdk_sift_down_partial_solve_wit_16 : pqdk_sift_down_partial_solve_wit_16
-  proof_of_pqdk_push_safety_wit_2 : pqdk_push_safety_wit_2
-  proof_of_pqdk_push_safety_wit_3 : pqdk_push_safety_wit_3
-  proof_of_pqdk_push_safety_wit_4 : pqdk_push_safety_wit_4
-  proof_of_pqdk_push_return_wit_1 : pqdk_push_return_wit_1
-  proof_of_pqdk_push_partial_solve_wit_1 : pqdk_push_partial_solve_wit_1
-  proof_of_pqdk_push_partial_solve_wit_2 : pqdk_push_partial_solve_wit_2
-  proof_of_pqdk_push_partial_solve_wit_3 : pqdk_push_partial_solve_wit_3
-  proof_of_pqdk_push_partial_solve_wit_4 : pqdk_push_partial_solve_wit_4
-  proof_of_pqdk_decrease_key_return_wit_1 : pqdk_decrease_key_return_wit_1
-  proof_of_pqdk_decrease_key_partial_solve_wit_1 : pqdk_decrease_key_partial_solve_wit_1
-  proof_of_pqdk_decrease_key_partial_solve_wit_2 : pqdk_decrease_key_partial_solve_wit_2
-  proof_of_pqdk_decrease_key_partial_solve_wit_3 : pqdk_decrease_key_partial_solve_wit_3
-  proof_of_pqdk_update_or_push_safety_wit_1 : pqdk_update_or_push_safety_wit_1
-  proof_of_pqdk_update_or_push_return_wit_1 : pqdk_update_or_push_return_wit_1
-  proof_of_pqdk_update_or_push_partial_solve_wit_1 : pqdk_update_or_push_partial_solve_wit_1
-  proof_of_pqdk_update_or_push_partial_solve_wit_2 : pqdk_update_or_push_partial_solve_wit_2
-  proof_of_pqdk_update_or_push_partial_solve_wit_3 : pqdk_update_or_push_partial_solve_wit_3
-  proof_of_pqdk_pop_safety_wit_1 : pqdk_pop_safety_wit_1
-  proof_of_pqdk_pop_safety_wit_2 : pqdk_pop_safety_wit_2
-  proof_of_pqdk_pop_safety_wit_3 : pqdk_pop_safety_wit_3
-  proof_of_pqdk_pop_safety_wit_4 : pqdk_pop_safety_wit_4
-  proof_of_pqdk_pop_safety_wit_5 : pqdk_pop_safety_wit_5
-  proof_of_pqdk_pop_safety_wit_6 : pqdk_pop_safety_wit_6
-  proof_of_pqdk_pop_safety_wit_7 : pqdk_pop_safety_wit_7
-  proof_of_pqdk_pop_safety_wit_8 : pqdk_pop_safety_wit_8
-  proof_of_pqdk_pop_safety_wit_9 : pqdk_pop_safety_wit_9
-  proof_of_pqdk_pop_safety_wit_10 : pqdk_pop_safety_wit_10
-  proof_of_pqdk_pop_safety_wit_11 : pqdk_pop_safety_wit_11
-  proof_of_pqdk_pop_safety_wit_12 : pqdk_pop_safety_wit_12
-  proof_of_pqdk_pop_safety_wit_13 : pqdk_pop_safety_wit_13
-  proof_of_pqdk_pop_safety_wit_14 : pqdk_pop_safety_wit_14
-  proof_of_pqdk_pop_safety_wit_15 : pqdk_pop_safety_wit_15
-  proof_of_pqdk_pop_safety_wit_16 : pqdk_pop_safety_wit_16
-  proof_of_pqdk_pop_safety_wit_17 : pqdk_pop_safety_wit_17
-  proof_of_pqdk_pop_safety_wit_18 : pqdk_pop_safety_wit_18
-  proof_of_pqdk_pop_safety_wit_19 : pqdk_pop_safety_wit_19
-  proof_of_pqdk_pop_safety_wit_20 : pqdk_pop_safety_wit_20
-  proof_of_pqdk_pop_return_wit_2 : pqdk_pop_return_wit_2
-  proof_of_pqdk_pop_partial_solve_wit_1 : pqdk_pop_partial_solve_wit_1
-  proof_of_pqdk_pop_partial_solve_wit_2 : pqdk_pop_partial_solve_wit_2
-  proof_of_pqdk_pop_partial_solve_wit_3 : pqdk_pop_partial_solve_wit_3
-  proof_of_pqdk_pop_partial_solve_wit_4 : pqdk_pop_partial_solve_wit_4
-  proof_of_pqdk_pop_partial_solve_wit_5 : pqdk_pop_partial_solve_wit_5
-  proof_of_pqdk_pop_partial_solve_wit_6 : pqdk_pop_partial_solve_wit_6
-  proof_of_pqdk_pop_partial_solve_wit_7 : pqdk_pop_partial_solve_wit_7
-  proof_of_pqdk_pop_partial_solve_wit_8 : pqdk_pop_partial_solve_wit_8
-  proof_of_pqdk_pop_partial_solve_wit_9 : pqdk_pop_partial_solve_wit_9
-  proof_of_pqdk_pop_partial_solve_wit_10 : pqdk_pop_partial_solve_wit_10
-  proof_of_pqdk_sift_up_entail_wit_1 : pqdk_sift_up_entail_wit_1
-  proof_of_pqdk_sift_up_entail_wit_2 : pqdk_sift_up_entail_wit_2
-  proof_of_pqdk_sift_up_entail_wit_3 : pqdk_sift_up_entail_wit_3
-  proof_of_pqdk_sift_up_entail_wit_4 : pqdk_sift_up_entail_wit_4
-  proof_of_pqdk_sift_up_return_wit_1 : pqdk_sift_up_return_wit_1
-  proof_of_pqdk_sift_up_return_wit_2 : pqdk_sift_up_return_wit_2
-  proof_of_pqdk_sift_down_safety_wit_1 : pqdk_sift_down_safety_wit_1
-  proof_of_pqdk_sift_down_safety_wit_2 : pqdk_sift_down_safety_wit_2
-  proof_of_pqdk_sift_down_entail_wit_1 : pqdk_sift_down_entail_wit_1
-  proof_of_pqdk_sift_down_entail_wit_3_1 : pqdk_sift_down_entail_wit_3_1
-  proof_of_pqdk_sift_down_entail_wit_3_2 : pqdk_sift_down_entail_wit_3_2
-  proof_of_pqdk_sift_down_entail_wit_3_3 : pqdk_sift_down_entail_wit_3_3
-  proof_of_pqdk_sift_down_entail_wit_4 : pqdk_sift_down_entail_wit_4
-  proof_of_pqdk_sift_down_entail_wit_5 : pqdk_sift_down_entail_wit_5
-  proof_of_pqdk_sift_down_return_wit_1 : pqdk_sift_down_return_wit_1
-  proof_of_pqdk_sift_down_return_wit_2 : pqdk_sift_down_return_wit_2
-  proof_of_pqdk_push_safety_wit_1 : pqdk_push_safety_wit_1
-  proof_of_pqdk_push_entail_wit_1 : pqdk_push_entail_wit_1
-  proof_of_pqdk_push_entail_wit_2 : pqdk_push_entail_wit_2
-  proof_of_pqdk_decrease_key_entail_wit_1 : pqdk_decrease_key_entail_wit_1
-  proof_of_pqdk_decrease_key_entail_wit_2 : pqdk_decrease_key_entail_wit_2
-  proof_of_pqdk_decrease_key_entail_wit_3 : pqdk_decrease_key_entail_wit_3
-  proof_of_pqdk_update_or_push_entail_wit_1 : pqdk_update_or_push_entail_wit_1
-  proof_of_pqdk_update_or_push_entail_wit_2 : pqdk_update_or_push_entail_wit_2
-  proof_of_pqdk_update_or_push_entail_wit_3 : pqdk_update_or_push_entail_wit_3
-  proof_of_pqdk_update_or_push_entail_wit_4_1 : pqdk_update_or_push_entail_wit_4_1
-  proof_of_pqdk_update_or_push_entail_wit_4_2 : pqdk_update_or_push_entail_wit_4_2
-  proof_of_pqdk_pop_entail_wit_1 : pqdk_pop_entail_wit_1
-  proof_of_pqdk_pop_entail_wit_2 : pqdk_pop_entail_wit_2
-  proof_of_pqdk_pop_entail_wit_3 : pqdk_pop_entail_wit_3
-  proof_of_pqdk_pop_entail_wit_4 : pqdk_pop_entail_wit_4
-  proof_of_pqdk_pop_return_wit_1 : pqdk_pop_return_wit_1
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_pqdk_sift_up_safety_wit_1 : pqdk_sift_up_safety_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_safety_wit_2 : pqdk_sift_up_safety_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_safety_wit_3 : pqdk_sift_up_safety_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_safety_wit_4 : pqdk_sift_up_safety_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_safety_wit_5 : pqdk_sift_up_safety_wit_5 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_1 : pqdk_sift_up_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_2 : pqdk_sift_up_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_3 : pqdk_sift_up_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_4 : pqdk_sift_up_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_5 : pqdk_sift_up_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_6 : pqdk_sift_up_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_7 : pqdk_sift_up_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_8 : pqdk_sift_up_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_9 : pqdk_sift_up_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_10 : pqdk_sift_up_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_11 : pqdk_sift_up_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_12 : pqdk_sift_up_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_13 : pqdk_sift_up_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_partial_solve_wit_14 : pqdk_sift_up_partial_solve_wit_14 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_3 : pqdk_sift_down_safety_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_4 : pqdk_sift_down_safety_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_5 : pqdk_sift_down_safety_wit_5 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_6 : pqdk_sift_down_safety_wit_6 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_7 : pqdk_sift_down_safety_wit_7 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_8 : pqdk_sift_down_safety_wit_8 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_9 : pqdk_sift_down_safety_wit_9 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_10 : pqdk_sift_down_safety_wit_10 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_entail_wit_2 : pqdk_sift_down_entail_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_1 : pqdk_sift_down_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_2 : pqdk_sift_down_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_3 : pqdk_sift_down_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_4 : pqdk_sift_down_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_5 : pqdk_sift_down_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_6 : pqdk_sift_down_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_7 : pqdk_sift_down_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_8 : pqdk_sift_down_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_9 : pqdk_sift_down_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_10 : pqdk_sift_down_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_11 : pqdk_sift_down_partial_solve_wit_11 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_12 : pqdk_sift_down_partial_solve_wit_12 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_13 : pqdk_sift_down_partial_solve_wit_13 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_14 : pqdk_sift_down_partial_solve_wit_14 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_15 : pqdk_sift_down_partial_solve_wit_15 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_partial_solve_wit_16 : pqdk_sift_down_partial_solve_wit_16 (programVariables := programVariables)
+  proof_of_pqdk_push_safety_wit_2 : pqdk_push_safety_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_push_safety_wit_3 : pqdk_push_safety_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_push_safety_wit_4 : pqdk_push_safety_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_push_return_wit_1 : pqdk_push_return_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_push_partial_solve_wit_1 : pqdk_push_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_push_partial_solve_wit_2 : pqdk_push_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_push_partial_solve_wit_3 : pqdk_push_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_push_partial_solve_wit_4 : pqdk_push_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_decrease_key_return_wit_1 : pqdk_decrease_key_return_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_decrease_key_partial_solve_wit_1 : pqdk_decrease_key_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_decrease_key_partial_solve_wit_2 : pqdk_decrease_key_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_decrease_key_partial_solve_wit_3 : pqdk_decrease_key_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_safety_wit_1 : pqdk_update_or_push_safety_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_return_wit_1 : pqdk_update_or_push_return_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_partial_solve_wit_1 : pqdk_update_or_push_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_partial_solve_wit_2 : pqdk_update_or_push_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_partial_solve_wit_3 : pqdk_update_or_push_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_1 : pqdk_pop_safety_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_2 : pqdk_pop_safety_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_3 : pqdk_pop_safety_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_4 : pqdk_pop_safety_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_5 : pqdk_pop_safety_wit_5 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_6 : pqdk_pop_safety_wit_6 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_7 : pqdk_pop_safety_wit_7 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_8 : pqdk_pop_safety_wit_8 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_9 : pqdk_pop_safety_wit_9 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_10 : pqdk_pop_safety_wit_10 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_11 : pqdk_pop_safety_wit_11 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_12 : pqdk_pop_safety_wit_12 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_13 : pqdk_pop_safety_wit_13 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_14 : pqdk_pop_safety_wit_14 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_15 : pqdk_pop_safety_wit_15 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_16 : pqdk_pop_safety_wit_16 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_17 : pqdk_pop_safety_wit_17 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_18 : pqdk_pop_safety_wit_18 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_19 : pqdk_pop_safety_wit_19 (programVariables := programVariables)
+  proof_of_pqdk_pop_safety_wit_20 : pqdk_pop_safety_wit_20 (programVariables := programVariables)
+  proof_of_pqdk_pop_return_wit_2 : pqdk_pop_return_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_1 : pqdk_pop_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_2 : pqdk_pop_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_3 : pqdk_pop_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_4 : pqdk_pop_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_5 : pqdk_pop_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_6 : pqdk_pop_partial_solve_wit_6 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_7 : pqdk_pop_partial_solve_wit_7 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_8 : pqdk_pop_partial_solve_wit_8 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_9 : pqdk_pop_partial_solve_wit_9 (programVariables := programVariables)
+  proof_of_pqdk_pop_partial_solve_wit_10 : pqdk_pop_partial_solve_wit_10 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_entail_wit_1 : pqdk_sift_up_entail_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_entail_wit_2 : pqdk_sift_up_entail_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_entail_wit_3 : pqdk_sift_up_entail_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_entail_wit_4 : pqdk_sift_up_entail_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_return_wit_1 : pqdk_sift_up_return_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_sift_up_return_wit_2 : pqdk_sift_up_return_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_1 : pqdk_sift_down_safety_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_safety_wit_2 : pqdk_sift_down_safety_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_entail_wit_1 : pqdk_sift_down_entail_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_entail_wit_3_1 : pqdk_sift_down_entail_wit_3_1 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_entail_wit_3_2 : pqdk_sift_down_entail_wit_3_2 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_entail_wit_3_3 : pqdk_sift_down_entail_wit_3_3 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_entail_wit_4 : pqdk_sift_down_entail_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_entail_wit_5 : pqdk_sift_down_entail_wit_5 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_return_wit_1 : pqdk_sift_down_return_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_sift_down_return_wit_2 : pqdk_sift_down_return_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_push_safety_wit_1 : pqdk_push_safety_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_push_entail_wit_1 : pqdk_push_entail_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_push_entail_wit_2 : pqdk_push_entail_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_decrease_key_entail_wit_1 : pqdk_decrease_key_entail_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_decrease_key_entail_wit_2 : pqdk_decrease_key_entail_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_decrease_key_entail_wit_3 : pqdk_decrease_key_entail_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_entail_wit_1 : pqdk_update_or_push_entail_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_entail_wit_2 : pqdk_update_or_push_entail_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_entail_wit_3 : pqdk_update_or_push_entail_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_entail_wit_4_1 : pqdk_update_or_push_entail_wit_4_1 (programVariables := programVariables)
+  proof_of_pqdk_update_or_push_entail_wit_4_2 : pqdk_update_or_push_entail_wit_4_2 (programVariables := programVariables)
+  proof_of_pqdk_pop_entail_wit_1 : pqdk_pop_entail_wit_1 (programVariables := programVariables)
+  proof_of_pqdk_pop_entail_wit_2 : pqdk_pop_entail_wit_2 (programVariables := programVariables)
+  proof_of_pqdk_pop_entail_wit_3 : pqdk_pop_entail_wit_3 (programVariables := programVariables)
+  proof_of_pqdk_pop_entail_wit_4 : pqdk_pop_entail_wit_4 (programVariables := programVariables)
+  proof_of_pqdk_pop_return_wit_1 : pqdk_pop_return_wit_1 (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Data_structures.priority_queue_decrease_key.priority_queue_decrease_key_goal

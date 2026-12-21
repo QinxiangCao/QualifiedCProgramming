@@ -2,6 +2,8 @@ import SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
 namespace SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_twice_rel_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -22,6 +24,7 @@ theorem proof_of_glibc_slist_clean_rev_append_twice_entail_wit_1 : SimpleC.EE.LL
 theorem proof_of_glibc_slist_clean_rev_append_twice_entail_wit_2_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_twice_rel_goal.glibc_slist_clean_rev_append_twice_entail_wit_2_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_twice_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   subst l1 l0
   have hg : glibc_slist_clean_rev_append_twice_guardP (x_2::x_3::l0_2,l2) := List.cons_ne_nil _ _
   have hs : safeExec ATrue (MonadErr.bind (glibc_slist_clean_rev_append_twice_M_loop l0_2 (x_3::x_2::l2)) glibc_slist_clean_rev_append_twice_M_loop_end) X := by
@@ -44,6 +47,7 @@ theorem proof_of_glibc_slist_clean_rev_append_twice_entail_wit_2_1 : SimpleC.EE.
 theorem proof_of_glibc_slist_clean_rev_append_twice_entail_wit_2_2 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_twice_rel_goal.glibc_slist_clean_rev_append_twice_entail_wit_2_2 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_twice_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero y_2 l0 PreH1)
   Intros_p he
   subst l0 l1
@@ -67,6 +71,7 @@ theorem proof_of_glibc_slist_clean_rev_append_twice_entail_wit_2_2 : SimpleC.EE.
 theorem proof_of_glibc_slist_clean_rev_append_twice_return_wit_1 : SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_twice_rel_goal.glibc_slist_clean_rev_append_twice_return_wit_1 := by
   left
   pre_process
+  letI : CEnv := SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel.glibc_slist_rev_append_twice_rel_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (sll_zero x l1 PreH1)
   Intros_p he
   subst l1

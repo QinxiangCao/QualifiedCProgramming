@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.energy_necklace Require Import energy_necklace_goal.
+From SimpleC.EE.LLM_bench.Algorithms.energy_necklace Require Import energy_necklace_c_program.
+#[local] Existing Instance energy_necklace_c_program.ProgramCEnv | 0.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.energy_necklace.energy_necklace_lib.
 Local Open Scope sac.

@@ -3,8 +3,17 @@
 #include "verification_stdlib.h"
 #include "verification_list.h"
 /*@ Import Coq Require Import SimpleC.EE.stdlib.glibc.memmove_lib */
-/*@ Extern Coq (mm_memory :: *) */
-/*@ Extern Coq
+/*@ Import Lean import SimpleC.stdlib.glibc.memmove_lib */
+/*@ Import Lean import SimpleC.stdlib.glibc.memmove_model */
+/*@ Printing Lean Name mm_cells := SimpleC.stdlib.glibc.memmove_lib.mm_cells */
+/*@ Printing Lean Name mm_in := SimpleC.stdlib.glibc.memmove_lib.mm_in */
+/*@ Printing Lean Name mm_initialized := SimpleC.stdlib.glibc.memmove_lib.mm_initialized */
+/*@ Printing Lean Name mm_lookup := SimpleC.stdlib.glibc.memmove_lib.mm_lookup */
+/*@ Printing Lean Name mm_memory := SimpleC.stdlib.glibc.memmove_model.mm_memory */
+/*@ Printing Lean Name mm_separated := SimpleC.stdlib.glibc.memmove_lib.mm_separated */
+/*@ Printing Lean Name mm_write := SimpleC.stdlib.glibc.memmove_model.mm_write */
+/*@ Extern (mm_memory :: *) */
+/*@ Extern
  (mm_cells : Z -> Z -> mm_memory -> list (option Z))
  (mm_lookup : mm_memory -> Z -> option Z)
  (mm_write : mm_memory -> Z -> option Z -> mm_memory)

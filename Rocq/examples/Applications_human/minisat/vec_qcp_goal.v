@@ -1,417 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.Applications_human.minisat.vec_qcp_lib.
-Local Open Scope sac.
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_c_program.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_goal.
 From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_strategy_proof.
-
-Module Specs.
-Module vecp_remove.
-Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "vecp_t";  * void], void)%ctype
-  (fun '((_ as v), (_ as e)) =>
-  (“ ((@In Z) e l ) ”
-  &&  (Vecp.rep v l )))
-  (fun '((_ as v), (_ as e)) (_ : unit) =>
-  (EX (k: Z) ,
-  “ ((@first_occurrence Z) e l k ) ”
-  &&  (Vecp.rep v ((@remove_nth Z) (k) (l)) )))
-  F.
-End vecp_remove.
-Module vecp_push.
-Definition default : naive_C_Rules.Spec ([ * struct "vecp_t";  * void], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "vecp_t";  * void], void)%ctype
-  (fun '((_ as v), (_ as e)) =>
-  ((Vecp.rep v l )))
-  (fun '((_ as v), (_ as e)) (_ : unit) =>
-  ((Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
-  F.
-End vecp_push.
-Module vecp_resize.
-Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"; i32], void)%ctype :=
-  fun F =>
-ALL (p: Z),
-ALL (l: (@list Z)),
-HoareFun ([ * struct "vecp_t"; i32], void)%ctype
-  (fun '((_ as v), (_ as k)) =>
-  (“ (0 <= k) ”
-  &&  “ (k <= ((@Zlength Z) (l))) ”
-  &&  (Vecp.rep_ptr v p l )))
-  (fun '((_ as v), (_ as k)) (_ : unit) =>
-  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
-  &&  (Vecp.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
-  F.
-End vecp_resize.
-Module vecp_size.
-Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], i32)%ctype :=
-  fun F =>
-ALL (p: Z),
-ALL (l: (@list Z)),
-HoareFun ([ * struct "vecp_t"], i32)%ctype
-  (fun v =>
-  ((Vecp.rep_ptr v p l )))
-  (fun v retval =>
-  (“ (retval = ((@Zlength Z) (l))) ”
-  &&  (Vecp.rep_ptr v p l )))
-  F.
-End vecp_size.
-Module vecp_begin.
-Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"],  *  * void)%ctype :=
-  fun F =>
-ALL (p: Z),
-ALL (l: (@list Z)),
-HoareFun ([ * struct "vecp_t"],  *  * void)%ctype
-  (fun v =>
-  ((Vecp.rep_ptr v p l )))
-  (fun v retval =>
-  (“ (retval = p) ”
-  &&  (Vecp.rep_ptr v p l )))
-  F.
-End vecp_begin.
-Module vecp_delete.
-Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "vecp_t"], void)%ctype
-  (fun v =>
-  ((Vecp.rep v l )))
-  (fun v (_ : unit) =>
-  ((Vecp.shell v )))
-  F.
-End vecp_delete.
-Module vecp_new.
-Definition default : naive_C_Rules.Spec ([ * struct "vecp_t"], void)%ctype :=
-  fun F =>
-HoareFun ([ * struct "vecp_t"], void)%ctype
-  (fun v =>
-  ((Vecp.shell v )))
-  (fun v (_ : unit) =>
-  ((Vecp.rep v (@nil Z) )))
-  F.
-End vecp_new.
-Module veci_push.
-Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "veci_t"; i32], void)%ctype
-  (fun '((_ as v), (_ as e)) =>
-  ((Veci.rep v l )))
-  (fun '((_ as v), (_ as e)) (_ : unit) =>
-  ((Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )))
-  F.
-End veci_push.
-Module vec_next_capacity.
-Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32], i32)%ctype
-  (fun cap =>
-  (“ (0 <= cap) ”
-  &&  “ (cap <= INT_MAX) ”
-  &&  emp))
-  (fun cap retval =>
-(orp
-  (“ (cap < retval) ”
-  &&  “ (retval <= INT_MAX) ”
-  &&  “ (retval = ((cap * 2 ) + 1 )) ”
-  &&  “ (cap <= 1073741823) ”
-  &&  emp)
-  (“ (cap < retval) ”
-  &&  “ (retval <= INT_MAX) ”
-  &&  “ (retval = (cap + 1 )) ”
-  &&  “ (cap > 1073741823) ”
-  &&  emp)))
-  F.
-End vec_next_capacity.
-Module veci_resize.
-Definition default : naive_C_Rules.Spec ([ * struct "veci_t"; i32], void)%ctype :=
-  fun F =>
-ALL (p: Z),
-ALL (l: (@list Z)),
-HoareFun ([ * struct "veci_t"; i32], void)%ctype
-  (fun '((_ as v), (_ as k)) =>
-  (“ (0 <= k) ”
-  &&  “ (k <= ((@Zlength Z) (l))) ”
-  &&  (Veci.rep_ptr v p l )))
-  (fun '((_ as v), (_ as k)) (_ : unit) =>
-  (“ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
-  &&  (Veci.rep_ptr v p ((@sublist Z) (0) (k) (l)) )))
-  F.
-End veci_resize.
-Module veci_size.
-Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], i32)%ctype :=
-  fun F =>
-ALL (p: Z),
-ALL (l: (@list Z)),
-HoareFun ([ * struct "veci_t"], i32)%ctype
-  (fun v =>
-  ((Veci.rep_ptr v p l )))
-  (fun v retval =>
-  (“ (retval = ((@Zlength Z) (l))) ”
-  &&  (Veci.rep_ptr v p l )))
-  F.
-End veci_size.
-Module veci_begin.
-Definition default : naive_C_Rules.Spec ([ * struct "veci_t"],  * i32)%ctype :=
-  fun F =>
-ALL (p: Z),
-ALL (l: (@list Z)),
-HoareFun ([ * struct "veci_t"],  * i32)%ctype
-  (fun v =>
-  ((Veci.rep_ptr v p l )))
-  (fun v retval =>
-  (“ (retval = p) ”
-  &&  (Veci.rep_ptr v p l )))
-  F.
-End veci_begin.
-Module veci_delete.
-Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-HoareFun ([ * struct "veci_t"], void)%ctype
-  (fun v =>
-  ((Veci.rep v l )))
-  (fun v (_ : unit) =>
-  ((Veci.shell v )))
-  F.
-End veci_delete.
-Module veci_new.
-Definition default : naive_C_Rules.Spec ([ * struct "veci_t"], void)%ctype :=
-  fun F =>
-HoareFun ([ * struct "veci_t"], void)%ctype
-  (fun v =>
-  ((Veci.shell v )))
-  (fun v (_ : unit) =>
-  ((Veci.rep v (@nil Z) )))
-  F.
-End veci_new.
-Module qcp_qcp_assert.
-Definition default : naive_C_Rules.Spec ([i32], void)%ctype :=
-  fun F =>
-HoareFun ([i32], void)%ctype
-  (fun expr =>
-  (“ (expr <> 0) ”
-  &&  emp))
-  (fun expr (_ : unit) =>
-  (TT && emp ))
-  F.
-End qcp_qcp_assert.
-Module vec_ptr_array_free.
-Definition default : naive_C_Rules.Spec ([ *  * void], void)%ctype :=
-  fun F =>
-ALL (size: Z),
-ALL (cap: Z),
-ALL (l: (@list Z)),
-HoareFun ([ *  * void], void)%ctype
-  (fun p =>
-  (“ (0 <= size) ”
-  &&  “ (size <= cap) ”
-  &&  “ ((cap = 0) -> (p = 0)) ”
-  &&  (PtrArray.seg p 0 size l )
-  **  (PtrArray.undef_seg p size cap )))
-  (fun p (_ : unit) =>
-  (TT && emp ))
-  F.
-End vec_ptr_array_free.
-Module vec_ptr_array_realloc.
-Definition default : naive_C_Rules.Spec ([ *  * void; i32;  * i32],  *  * void)%ctype :=
-  fun F =>
-ALL (size: Z),
-ALL (l: (@list Z)),
-ALL (preferred: Z),
-HoareFun ([ *  * void; i32;  * i32],  *  * void)%ctype
-  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
-  (“ (0 <= size) ”
-  &&  “ (size = old_cap) ”
-  &&  “ (old_cap < preferred) ”
-  &&  “ ((old_cap = 0) -> (p = 0)) ”
-  &&  ((new_cap) # Int  |-> preferred)
-  **  (PtrArray.seg p 0 size l )))
-  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
-(orp
-  (EX (actual: Z) ,
-  “ (retval <> 0) ”
-  &&  “ (old_cap < actual) ”
-  &&  “ (actual <= preferred) ”
-  &&  “ (actual = preferred) ”
-  &&  ((new_cap) # Int  |-> actual)
-  **  (PtrArray.seg retval 0 size l )
-  **  (PtrArray.undef_seg retval size actual ))
-  (EX (actual_2: Z) ,
-  “ (retval <> 0) ”
-  &&  “ (old_cap < actual_2) ”
-  &&  “ (actual_2 <= preferred) ”
-  &&  “ (actual_2 = (old_cap + 1 )) ”
-  &&  ((new_cap) # Int  |-> actual_2)
-  **  (PtrArray.seg retval 0 size l )
-  **  (PtrArray.undef_seg retval size actual_2 ))))
-  F.
-End vec_ptr_array_realloc.
-Module vec_ptr_array_alloc.
-Definition default : naive_C_Rules.Spec ([i32],  *  * void)%ctype :=
-  fun F =>
-HoareFun ([i32],  *  * void)%ctype
-  (fun cap =>
-  (“ (cap > 0) ”
-  &&  emp))
-  (fun cap retval =>
-  (“ (retval <> 0) ”
-  &&  (PtrArray.undef_full retval cap )))
-  F.
-End vec_ptr_array_alloc.
-Module vec_int_array_free.
-Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
-  fun F =>
-ALL (size: Z),
-ALL (cap: Z),
-ALL (l: (@list Z)),
-HoareFun ([ * i32], void)%ctype
-  (fun p =>
-  (“ (0 <= size) ”
-  &&  “ (size <= cap) ”
-  &&  “ ((cap = 0) -> (p = 0)) ”
-  &&  (IntArray.seg p 0 size l )
-  **  (IntArray.undef_seg p size cap )))
-  (fun p (_ : unit) =>
-  (TT && emp ))
-  F.
-End vec_int_array_free.
-Module vec_int_array_realloc.
-Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32],  * i32)%ctype :=
-  fun F =>
-ALL (size: Z),
-ALL (l: (@list Z)),
-ALL (preferred: Z),
-HoareFun ([ * i32; i32;  * i32],  * i32)%ctype
-  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) =>
-  (“ (0 <= size) ”
-  &&  “ (size = old_cap) ”
-  &&  “ (old_cap < preferred) ”
-  &&  “ ((old_cap = 0) -> (p = 0)) ”
-  &&  ((new_cap) # Int  |-> preferred)
-  **  (IntArray.seg p 0 size l )))
-  (fun '((_ as p), ((_ as old_cap), (_ as new_cap))) retval =>
-(orp
-  (EX (actual: Z) ,
-  “ (retval <> 0) ”
-  &&  “ (old_cap < actual) ”
-  &&  “ (actual <= preferred) ”
-  &&  “ (actual = preferred) ”
-  &&  ((new_cap) # Int  |-> actual)
-  **  (IntArray.seg retval 0 size l )
-  **  (IntArray.undef_seg retval size actual ))
-  (EX (actual_2: Z) ,
-  “ (retval <> 0) ”
-  &&  “ (old_cap < actual_2) ”
-  &&  “ (actual_2 <= preferred) ”
-  &&  “ (actual_2 = (old_cap + 1 )) ”
-  &&  ((new_cap) # Int  |-> actual_2)
-  **  (IntArray.seg retval 0 size l )
-  **  (IntArray.undef_seg retval size actual_2 ))))
-  F.
-End vec_int_array_realloc.
-Module vec_resource_stop.
-Definition default : naive_C_Rules.Spec ([], void)%ctype :=
-  fun F =>
-HoareFun ([], void)%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ (_ : unit) =>
-  (“ (0 = 1) ”
-  &&  emp))
-  F.
-End vec_resource_stop.
-End Specs.
-
-Module FnPtrSpec.
-Module vecp_remove.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vecp_remove" ) ) Specs.vecp_remove.default.
-End vecp_remove.
-Module vecp_push.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vecp_push" ) ) Specs.vecp_push.default.
-End vecp_push.
-Module vecp_resize.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vecp_resize" ) ) Specs.vecp_resize.default.
-End vecp_resize.
-Module vecp_size.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vecp_size" ) ) Specs.vecp_size.default.
-End vecp_size.
-Module vecp_begin.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vecp_begin" ) ) Specs.vecp_begin.default.
-End vecp_begin.
-Module vecp_delete.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vecp_delete" ) ) Specs.vecp_delete.default.
-End vecp_delete.
-Module vecp_new.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vecp_new" ) ) Specs.vecp_new.default.
-End vecp_new.
-Module veci_push.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "veci_push" ) ) Specs.veci_push.default.
-End veci_push.
-Module vec_next_capacity.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vec_next_capacity" ) ) Specs.vec_next_capacity.default.
-End vec_next_capacity.
-Module veci_resize.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "veci_resize" ) ) Specs.veci_resize.default.
-End veci_resize.
-Module veci_size.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "veci_size" ) ) Specs.veci_size.default.
-End veci_size.
-Module veci_begin.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "veci_begin" ) ) Specs.veci_begin.default.
-End veci_begin.
-Module veci_delete.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "veci_delete" ) ) Specs.veci_delete.default.
-End veci_delete.
-Module veci_new.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "veci_new" ) ) Specs.veci_new.default.
-End veci_new.
-Module qcp_qcp_assert.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "qcp_assert" ) ) Specs.qcp_qcp_assert.default.
-End qcp_qcp_assert.
-Module vec_ptr_array_free.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vec_ptr_array_free" ) ) Specs.vec_ptr_array_free.default.
-End vec_ptr_array_free.
-Module vec_ptr_array_realloc.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vec_ptr_array_realloc" ) ) Specs.vec_ptr_array_realloc.default.
-End vec_ptr_array_realloc.
-Module vec_ptr_array_alloc.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vec_ptr_array_alloc" ) ) Specs.vec_ptr_array_alloc.default.
-End vec_ptr_array_alloc.
-Module vec_int_array_free.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vec_int_array_free" ) ) Specs.vec_int_array_free.default.
-End vec_int_array_free.
-Module vec_int_array_realloc.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vec_int_array_realloc" ) ) Specs.vec_int_array_realloc.default.
-End vec_int_array_realloc.
-Module vec_resource_stop.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "vec_resource_stop" ) ) Specs.vec_resource_stop.default.
-End vec_resource_stop.
-End FnPtrSpec.
+From SimpleC.EE.Applications_human.minisat Require Import vec_qcp_c_program_spec.
+Import vec_qcp_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.Applications_human.minisat.vec_qcp_lib.
+Local Open Scope sac_scope.
 
 (*----- Function veci_new -----*)
 
@@ -426,9 +21,9 @@ forall (v: Z) ,
 
 Definition veci_new_safety_wit_2 :=
 forall (v: Z) ,
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> 0)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |->_)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |->_)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> 0)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |->_)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
 |--
   “ (0 <= INT_MAX) ”
@@ -437,9 +32,9 @@ forall (v: Z) ,
 
 Definition veci_new_safety_wit_3 :=
 forall (v: Z) ,
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> 0)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |->_)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> 0)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> 0)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |->_)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> 0)
   **  ((( &( "v" ) )) # Ptr  |-> v)
 |--
   “ (0 <= INT_MAX) ”
@@ -449,9 +44,9 @@ forall (v: Z) ,
 Definition veci_new_return_wit_1 :=
 (
 forall (v: Z) ,
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> 0)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> 0)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> 0)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> 0)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> 0)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> 0)
 |--
   (Veci.rep v (@nil Z) )
 ) \/
@@ -493,18 +88,18 @@ Definition veci_new_partial_solve_wit_1 :=
 forall (v: Z) ,
   (Veci.shell v )
 |--
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |->_)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |->_)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |->_)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |->_)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |->_)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |->_)
 .
 
 (*----- Function veci_delete -----*)
 
 Definition veci_delete_return_wit_1 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 |--
   (Veci.shell v )
 .
@@ -518,32 +113,32 @@ forall (l: (@list Z)) (v: Z) ,
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  &&  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 .
 
 Definition veci_delete_partial_solve_wit_2_pure :=
 (
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  ((( &( "v" ) )) # Ptr  |-> v)
 |--
   “ ((cap = 0) -> (p = 0)) ”
 ) \/
 (
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH2 : (((@Zlength Z) (l)) >= INT_MIN)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (vec_buf_ok cap p )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (l)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  ((( &( "v" ) )) # Ptr  |-> v)
 |--
   “ ((cap = 0) -> (p = 0)) ”
@@ -551,11 +146,11 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <= IN
 
 Definition veci_delete_partial_solve_wit_2_pure_split_goal_1 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH2 : (((@Zlength Z) (l)) >= INT_MIN)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (vec_buf_ok cap p )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (l)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  ((( &( "v" ) )) # Ptr  |-> v)
 |--
   “ ((cap = 0) -> (p = 0)) ”
@@ -563,11 +158,11 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <= IN
 
 Definition veci_delete_partial_solve_wit_2_aux :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 |--
   “ (0 <= ((@Zlength Z) (l))) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
@@ -578,9 +173,9 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (Pre
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 .
 
 Definition veci_delete_partial_solve_wit_2 := veci_delete_partial_solve_wit_2_pure -> veci_delete_partial_solve_wit_2_aux.
@@ -589,11 +184,11 @@ Definition veci_delete_partial_solve_wit_2 := veci_delete_partial_solve_wit_2_pu
 
 Definition veci_begin_return_wit_1 :=
 forall (p: Z) (l: (@list Z)) (v: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 |--
   “ (p = p) ”
   &&  (Veci.rep_ptr v p l )
@@ -608,22 +203,22 @@ forall (p: Z) (l: (@list Z)) (v: Z) ,
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  &&  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 .
 
 (*----- Function veci_size -----*)
 
 Definition veci_size_return_wit_1 :=
 forall (p: Z) (l: (@list Z)) (v: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (((@Zlength Z) (l)) = ((@Zlength Z) (l))) ”
   &&  (Veci.rep_ptr v p l )
@@ -638,11 +233,11 @@ forall (p: Z) (l: (@list Z)) (v: Z) ,
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  &&  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 (*----- Function veci_resize -----*)
@@ -650,11 +245,11 @@ forall (p: Z) (l: (@list Z)) (v: Z) ,
 Definition veci_resize_return_wit_1 :=
 (
 forall (p: Z) (l: (@list Z)) (v: Z) (k: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))) (PreH5 : (0 <= k)) (PreH6 : (k <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> k)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> k)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
   &&  (Veci.rep_ptr v p ((@sublist Z) (0) (k) (l)) )
@@ -724,11 +319,11 @@ forall (p: Z) (l: (@list Z)) (v: Z) (k: Z)  (PreH1 : (0 <= k)) (PreH2 : (k <= ((
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  “ (0 <= k) ”
   &&  “ (k <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |->_)
+  &&  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |->_)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 (*----- Function vec_next_capacity -----*)
@@ -843,9 +438,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -857,9 +452,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -871,9 +466,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -885,9 +480,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -899,9 +494,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -913,9 +508,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -927,9 +522,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -941,9 +536,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -955,9 +550,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)
   (IntArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -969,9 +564,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)
   (IntArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -982,9 +577,9 @@ Definition veci_push_entail_wit_1_1 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (cap < actual)) (PreH3 : (actual <= retval)) (PreH4 : (actual = retval)) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = ((cap * 2 ) + 1 ))) (PreH8 : (cap <= 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
@@ -1005,11 +600,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e))
   ||
   (EX (actual_2: Z) ,
@@ -1030,11 +625,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual_2)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual_2 )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e))
 .
 
@@ -1042,9 +637,9 @@ Definition veci_push_entail_wit_1_2 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (cap < actual)) (PreH3 : (actual <= retval)) (PreH4 : (actual = (cap + 1 ))) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = ((cap * 2 ) + 1 ))) (PreH8 : (cap <= 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
@@ -1066,11 +661,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual_2)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual_2 )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e))
   ||
   (“ (((@Zlength Z) (l)) < actual) ”
@@ -1090,11 +685,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e))
 .
 
@@ -1102,9 +697,9 @@ Definition veci_push_entail_wit_1_3 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (cap < actual)) (PreH3 : (actual <= retval)) (PreH4 : (actual = retval)) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = (cap + 1 ))) (PreH8 : (cap > 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
@@ -1125,11 +720,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e))
   ||
   (EX (actual_2: Z) ,
@@ -1150,11 +745,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual_2)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual_2 )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e))
 .
 
@@ -1162,9 +757,9 @@ Definition veci_push_entail_wit_1_4 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (cap < actual)) (PreH3 : (actual <= retval)) (PreH4 : (actual = (cap + 1 ))) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = (cap + 1 ))) (PreH8 : (cap > 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
@@ -1186,11 +781,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual_2)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual_2 )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e))
   ||
   (“ (((@Zlength Z) (l)) < actual) ”
@@ -1210,22 +805,22 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Int  |-> e))
 .
 
 Definition veci_push_entail_wit_1_5 :=
 (
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <> cap)) (PreH2 : (vec_buf_ok cap p )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (l)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
@@ -1238,11 +833,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  ((( &( "e" ) )) # Int  |-> e)
 ) \/
 (
@@ -1263,9 +858,9 @@ Definition veci_push_return_wit_1 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = retval)) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = ((cap * 2 ) + 1 ))) (PreH11 : (cap <= 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   (Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -1328,9 +923,9 @@ Definition veci_push_return_wit_2 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = (cap + 1 ))) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = ((cap * 2 ) + 1 ))) (PreH11 : (cap <= 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   (Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -1387,9 +982,9 @@ Definition veci_push_return_wit_3 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = retval)) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = (cap + 1 ))) (PreH11 : (cap > 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   (Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -1446,9 +1041,9 @@ Definition veci_push_return_wit_4 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = (cap + 1 ))) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = (cap + 1 ))) (PreH11 : (cap > 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg retval_2 (cap + 1 ) actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   (Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -1505,9 +1100,9 @@ Definition veci_push_return_wit_5 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) < cap)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (((@Zlength Z) (l)) <> cap)) (PreH5 : (vec_buf_ok cap p )) (PreH6 : (cap <= INT_MAX)) (PreH7 : (((@Zlength Z) (l)) <= cap)) (PreH8 : (0 <= ((@Zlength Z) (l)))),
   (IntArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (IntArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
 |--
   (Veci.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -1565,20 +1160,20 @@ forall (l: (@list Z)) (v: Z) ,
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  &&  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 Definition veci_push_partial_solve_wit_2 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) = cap)) (PreH2 : (vec_buf_ok cap p )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (l)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (0 <= cap) ”
   &&  “ (cap <= INT_MAX) ”
@@ -1587,20 +1182,20 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) = cap
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  &&  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 Definition veci_push_partial_solve_wit_3_pure :=
 (
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (retval = ((cap * 2 ) + 1 ))) (PreH4 : (cap <= 1073741823)) (PreH5 : (((@Zlength Z) (l)) = cap)) (PreH6 : (vec_buf_ok cap p )) (PreH7 : (cap <= INT_MAX)) (PreH8 : (((@Zlength Z) (l)) <= cap)) (PreH9 : (0 <= ((@Zlength Z) (l)))),
   ((( &( "new_cap" ) )) # Int  |-> retval)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
@@ -1609,10 +1204,10 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap <
 (
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (e <= INT_MAX)) (PreH2 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (cap >= INT_MIN)) (PreH5 : (((@Zlength Z) (l)) >= INT_MIN)) (PreH6 : (retval >= INT_MIN)) (PreH7 : (cap < retval)) (PreH8 : (retval <= INT_MAX)) (PreH9 : (retval = ((cap * 2 ) + 1 ))) (PreH10 : (cap <= 1073741823)) (PreH11 : (((@Zlength Z) (l)) = cap)) (PreH12 : (vec_buf_ok cap p )) (PreH13 : (cap <= INT_MAX)) (PreH14 : (((@Zlength Z) (l)) <= cap)) (PreH15 : (0 <= ((@Zlength Z) (l)))),
   ((( &( "new_cap" ) )) # Int  |-> retval)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
@@ -1622,10 +1217,10 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (e <= 
 Definition veci_push_partial_solve_wit_3_pure_split_goal_1 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (e <= INT_MAX)) (PreH2 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (cap >= INT_MIN)) (PreH5 : (((@Zlength Z) (l)) >= INT_MIN)) (PreH6 : (retval >= INT_MIN)) (PreH7 : (cap < retval)) (PreH8 : (retval <= INT_MAX)) (PreH9 : (retval = ((cap * 2 ) + 1 ))) (PreH10 : (cap <= 1073741823)) (PreH11 : (((@Zlength Z) (l)) = cap)) (PreH12 : (vec_buf_ok cap p )) (PreH13 : (cap <= INT_MAX)) (PreH14 : (((@Zlength Z) (l)) <= cap)) (PreH15 : (0 <= ((@Zlength Z) (l)))),
   ((( &( "new_cap" ) )) # Int  |-> retval)
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Int  |-> e)
 |--
@@ -1634,10 +1229,10 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (e <= 
 
 Definition veci_push_partial_solve_wit_3_aux :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (retval = ((cap * 2 ) + 1 ))) (PreH4 : (cap <= 1073741823)) (PreH5 : (((@Zlength Z) (l)) = cap)) (PreH6 : (vec_buf_ok cap p )) (PreH7 : (cap <= INT_MAX)) (PreH8 : (((@Zlength Z) (l)) <= cap)) (PreH9 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (0 <= cap) ”
   &&  “ (cap = cap) ”
@@ -1653,19 +1248,19 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (IntArray.seg p 0 cap l )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 Definition veci_push_partial_solve_wit_3 := veci_push_partial_solve_wit_3_pure -> veci_push_partial_solve_wit_3_aux.
 
 Definition veci_push_partial_solve_wit_4 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (retval = (cap + 1 ))) (PreH4 : (cap > 1073741823)) (PreH5 : (((@Zlength Z) (l)) = cap)) (PreH6 : (vec_buf_ok cap p )) (PreH7 : (cap <= INT_MAX)) (PreH8 : (((@Zlength Z) (l)) <= cap)) (PreH9 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (0 <= cap) ”
   &&  “ (cap = cap) ”
@@ -1681,18 +1276,18 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (IntArray.seg p 0 cap l )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 Definition veci_push_partial_solve_wit_5 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = retval)) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = ((cap * 2 ) + 1 ))) (PreH11 : (cap <= 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   “ (((@Zlength Z) (l)) < actual) ”
   &&  “ (e <= INT_MAX) ”
@@ -1712,19 +1307,19 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((retval_2 + (((@Zlength Z) (l)) * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_missing_i retval_2 ((@Zlength Z) (l)) cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 .
 
 Definition veci_push_partial_solve_wit_6 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = (cap + 1 ))) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = ((cap * 2 ) + 1 ))) (PreH11 : (cap <= 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   “ (((@Zlength Z) (l)) < actual) ”
   &&  “ (e <= INT_MAX) ”
@@ -1744,19 +1339,19 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((retval_2 + (((@Zlength Z) (l)) * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_missing_i retval_2 ((@Zlength Z) (l)) cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 .
 
 Definition veci_push_partial_solve_wit_7 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = retval)) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = (cap + 1 ))) (PreH11 : (cap > 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   “ (((@Zlength Z) (l)) < actual) ”
   &&  “ (e <= INT_MAX) ”
@@ -1776,19 +1371,19 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((retval_2 + (((@Zlength Z) (l)) * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_missing_i retval_2 ((@Zlength Z) (l)) cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 .
 
 Definition veci_push_partial_solve_wit_8 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (retval_2 <> 0)) (PreH5 : (cap < actual)) (PreH6 : (actual <= retval)) (PreH7 : (actual = (cap + 1 ))) (PreH8 : (cap < retval)) (PreH9 : (retval <= INT_MAX)) (PreH10 : (retval = (cap + 1 ))) (PreH11 : (cap > 1073741823)) (PreH12 : (((@Zlength Z) (l)) = cap)) (PreH13 : (vec_buf_ok cap p )) (PreH14 : (cap <= INT_MAX)) (PreH15 : (((@Zlength Z) (l)) <= cap)) (PreH16 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
   **  (IntArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   “ (((@Zlength Z) (l)) < actual) ”
   &&  “ (e <= INT_MAX) ”
@@ -1808,19 +1403,19 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((retval_2 + (((@Zlength Z) (l)) * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_missing_i retval_2 ((@Zlength Z) (l)) cap actual )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (IntArray.seg retval_2 0 cap l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 .
 
 Definition veci_push_partial_solve_wit_9 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) < cap)) (PreH2 : (e <= INT_MAX)) (PreH3 : (e >= INT_MIN)) (PreH4 : (((@Zlength Z) (l)) <> cap)) (PreH5 : (vec_buf_ok cap p )) (PreH6 : (cap <= INT_MAX)) (PreH7 : (((@Zlength Z) (l)) <= cap)) (PreH8 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  (IntArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
 |--
   “ (((@Zlength Z) (l)) < cap) ”
   &&  “ (e <= INT_MAX) ”
@@ -1832,10 +1427,10 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((p + (((@Zlength Z) (l)) * sizeof(INT)))) # Int  |->_)
   **  (IntArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
-  **  ((&((v)  # "veci_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "veci_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  (IntArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "veci_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "veci_t"))) ->ₛ "ptr")) # Ptr  |-> p)
 .
 
 (*----- Function vecp_new -----*)
@@ -1851,9 +1446,9 @@ forall (v: Z) ,
 
 Definition vecp_new_safety_wit_2 :=
 forall (v: Z) ,
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> 0)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |->_)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |->_)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> 0)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |->_)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |->_)
   **  ((( &( "v" ) )) # Ptr  |-> v)
 |--
   “ (4 <= INT_MAX) ”
@@ -1864,9 +1459,9 @@ Definition vecp_new_return_wit_1 :=
 (
 forall (v: Z) (retval: Z)  (PreH1 : (retval <> 0)),
   (PtrArray.undef_full retval 4 )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> 0)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> 4)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> 0)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> 4)
 |--
   (Vecp.rep v (@nil Z) )
 ) \/
@@ -1922,30 +1517,30 @@ Definition vecp_new_partial_solve_wit_1 :=
 forall (v: Z) ,
   (Vecp.shell v )
 |--
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |->_)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |->_)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |->_)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |->_)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |->_)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |->_)
 .
 
 Definition vecp_new_partial_solve_wit_2 :=
 forall (v: Z) ,
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> 0)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |->_)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> 4)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> 0)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |->_)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> 4)
 |--
   “ (4 > 0) ”
-  &&  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> 0)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |->_)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> 4)
+  &&  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> 0)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |->_)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> 4)
 .
 
 (*----- Function vecp_delete -----*)
 
 Definition vecp_delete_return_wit_1 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 |--
   (Vecp.shell v )
 .
@@ -1959,32 +1554,32 @@ forall (l: (@list Z)) (v: Z) ,
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  &&  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 .
 
 Definition vecp_delete_partial_solve_wit_2_pure :=
 (
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  ((( &( "v" ) )) # Ptr  |-> v)
 |--
   “ ((cap = 0) -> (p = 0)) ”
 ) \/
 (
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH2 : (((@Zlength Z) (l)) >= INT_MIN)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (vec_buf_ok cap p )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (l)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  ((( &( "v" ) )) # Ptr  |-> v)
 |--
   “ ((cap = 0) -> (p = 0)) ”
@@ -1992,11 +1587,11 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <= IN
 
 Definition vecp_delete_partial_solve_wit_2_pure_split_goal_1 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH2 : (((@Zlength Z) (l)) >= INT_MIN)) (PreH3 : (cap >= INT_MIN)) (PreH4 : (vec_buf_ok cap p )) (PreH5 : (cap <= INT_MAX)) (PreH6 : (((@Zlength Z) (l)) <= cap)) (PreH7 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  ((( &( "v" ) )) # Ptr  |-> v)
 |--
   “ ((cap = 0) -> (p = 0)) ”
@@ -2004,11 +1599,11 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <= IN
 
 Definition vecp_delete_partial_solve_wit_2_aux :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 |--
   “ (0 <= ((@Zlength Z) (l))) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
@@ -2019,9 +1614,9 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (Pre
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 .
 
 Definition vecp_delete_partial_solve_wit_2 := vecp_delete_partial_solve_wit_2_pure -> vecp_delete_partial_solve_wit_2_aux.
@@ -2030,11 +1625,11 @@ Definition vecp_delete_partial_solve_wit_2 := vecp_delete_partial_solve_wit_2_pu
 
 Definition vecp_begin_return_wit_1 :=
 forall (p: Z) (l: (@list Z)) (v: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 |--
   “ (p = p) ”
   &&  (Vecp.rep_ptr v p l )
@@ -2049,22 +1644,22 @@ forall (p: Z) (l: (@list Z)) (v: Z) ,
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  &&  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
 .
 
 (*----- Function vecp_size -----*)
 
 Definition vecp_size_return_wit_1 :=
 forall (p: Z) (l: (@list Z)) (v: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (((@Zlength Z) (l)) = ((@Zlength Z) (l))) ”
   &&  (Vecp.rep_ptr v p l )
@@ -2079,11 +1674,11 @@ forall (p: Z) (l: (@list Z)) (v: Z) ,
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  &&  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 (*----- Function vecp_resize -----*)
@@ -2091,11 +1686,11 @@ forall (p: Z) (l: (@list Z)) (v: Z) ,
 Definition vecp_resize_return_wit_1 :=
 (
 forall (p: Z) (l: (@list Z)) (v: Z) (k: Z) (cap: Z)  (PreH1 : (vec_buf_ok cap p )) (PreH2 : (cap <= INT_MAX)) (PreH3 : (((@Zlength Z) (l)) <= cap)) (PreH4 : (0 <= ((@Zlength Z) (l)))) (PreH5 : (0 <= k)) (PreH6 : (k <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> k)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> k)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (((@Zlength Z) (((@sublist Z) (0) (k) (l)))) = k) ”
   &&  (Vecp.rep_ptr v p ((@sublist Z) (0) (k) (l)) )
@@ -2165,11 +1760,11 @@ forall (p: Z) (l: (@list Z)) (v: Z) (k: Z)  (PreH1 : (0 <= k)) (PreH2 : (k <= ((
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  “ (0 <= k) ”
   &&  “ (k <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |->_)
+  &&  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |->_)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 (*----- Function vecp_push -----*)
@@ -2179,9 +1774,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -2193,9 +1788,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -2207,9 +1802,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -2221,9 +1816,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -2235,9 +1830,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -2249,9 +1844,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -2263,9 +1858,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -2277,9 +1872,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -2291,9 +1886,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)
   (PtrArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ ((((@Zlength Z) (l)) + 1 ) <= INT_MAX) ”
@@ -2305,9 +1900,9 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)
   (PtrArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
   **  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
   “ (1 <= INT_MAX) ”
@@ -2318,9 +1913,9 @@ Definition vecp_push_entail_wit_1_1 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (cap < actual)) (PreH3 : (actual <= retval)) (PreH4 : (actual = retval)) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = ((cap * 2 ) + 1 ))) (PreH8 : (cap <= 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
@@ -2339,11 +1934,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e))
   ||
   (EX (actual_2: Z) ,
@@ -2362,11 +1957,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual_2)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual_2 )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e))
 .
 
@@ -2374,9 +1969,9 @@ Definition vecp_push_entail_wit_1_2 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (cap < actual)) (PreH3 : (actual <= retval)) (PreH4 : (actual = (cap + 1 ))) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = ((cap * 2 ) + 1 ))) (PreH8 : (cap <= 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
@@ -2396,11 +1991,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual_2)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual_2 )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e))
   ||
   (“ (((@Zlength Z) (l)) < actual) ”
@@ -2418,11 +2013,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e))
 .
 
@@ -2430,9 +2025,9 @@ Definition vecp_push_entail_wit_1_3 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (cap < actual)) (PreH3 : (actual <= retval)) (PreH4 : (actual = retval)) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = (cap + 1 ))) (PreH8 : (cap > 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
@@ -2451,11 +2046,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e))
   ||
   (EX (actual_2: Z) ,
@@ -2474,11 +2069,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual_2)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual_2 )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e))
 .
 
@@ -2486,9 +2081,9 @@ Definition vecp_push_entail_wit_1_4 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (retval_2 <> 0)) (PreH2 : (cap < actual)) (PreH3 : (actual <= retval)) (PreH4 : (actual = (cap + 1 ))) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = (cap + 1 ))) (PreH8 : (cap > 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
@@ -2508,11 +2103,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual_2)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual_2 )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e))
   ||
   (“ (((@Zlength Z) (l)) < actual) ”
@@ -2530,22 +2125,22 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (a
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
   **  ((( &( "e" ) )) # Ptr  |-> e))
 .
 
 Definition vecp_push_entail_wit_1_5 :=
 (
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) <> cap)) (PreH2 : (vec_buf_ok cap p )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (l)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
@@ -2556,11 +2151,11 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  ((( &( "v" ) )) # Ptr  |-> v)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 ) \/
 (
@@ -2581,9 +2176,9 @@ Definition vecp_push_return_wit_1 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = retval)) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = ((cap * 2 ) + 1 ))) (PreH9 : (cap <= 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   (Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -2646,9 +2241,9 @@ Definition vecp_push_return_wit_2 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = (cap + 1 ))) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = ((cap * 2 ) + 1 ))) (PreH9 : (cap <= 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   (Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -2705,9 +2300,9 @@ Definition vecp_push_return_wit_3 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = retval)) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = (cap + 1 ))) (PreH9 : (cap > 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   (Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -2764,9 +2359,9 @@ Definition vecp_push_return_wit_4 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = (cap + 1 ))) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = (cap + 1 ))) (PreH9 : (cap > 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg retval_2 0 (cap + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg retval_2 (cap + 1 ) actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   (Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -2823,9 +2418,9 @@ Definition vecp_push_return_wit_5 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) < cap)) (PreH2 : (((@Zlength Z) (l)) <> cap)) (PreH3 : (vec_buf_ok cap p )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (l)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (l)))),
   (PtrArray.seg p 0 (((@Zlength Z) (l)) + 1 ) ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
   **  (PtrArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> (((@Zlength Z) (l)) + 1 ))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
 |--
   (Vecp.rep v ((@app Z) (l) (((@cons Z) (e) ((@nil Z))))) )
 ) \/
@@ -2883,20 +2478,20 @@ forall (l: (@list Z)) (v: Z) ,
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  &&  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 Definition vecp_push_partial_solve_wit_2 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) = cap)) (PreH2 : (vec_buf_ok cap p )) (PreH3 : (cap <= INT_MAX)) (PreH4 : (((@Zlength Z) (l)) <= cap)) (PreH5 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (0 <= cap) ”
   &&  “ (cap <= INT_MAX) ”
@@ -2905,20 +2500,20 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) = cap
   &&  “ (cap <= INT_MAX) ”
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
-  &&  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  &&  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 Definition vecp_push_partial_solve_wit_3_pure :=
 (
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (retval = ((cap * 2 ) + 1 ))) (PreH4 : (cap <= 1073741823)) (PreH5 : (((@Zlength Z) (l)) = cap)) (PreH6 : (vec_buf_ok cap p )) (PreH7 : (cap <= INT_MAX)) (PreH8 : (((@Zlength Z) (l)) <= cap)) (PreH9 : (0 <= ((@Zlength Z) (l)))),
   ((( &( "new_cap" ) )) # Int  |-> retval)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
@@ -2927,10 +2522,10 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap <
 (
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH2 : (cap >= INT_MIN)) (PreH3 : (((@Zlength Z) (l)) >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = ((cap * 2 ) + 1 ))) (PreH8 : (cap <= 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   ((( &( "new_cap" ) )) # Int  |-> retval)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
@@ -2940,10 +2535,10 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (((@Zl
 Definition vecp_push_partial_solve_wit_3_pure_split_goal_1 :=
 forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (((@Zlength Z) (l)) <= INT_MAX)) (PreH2 : (cap >= INT_MIN)) (PreH3 : (((@Zlength Z) (l)) >= INT_MIN)) (PreH4 : (retval >= INT_MIN)) (PreH5 : (cap < retval)) (PreH6 : (retval <= INT_MAX)) (PreH7 : (retval = ((cap * 2 ) + 1 ))) (PreH8 : (cap <= 1073741823)) (PreH9 : (((@Zlength Z) (l)) = cap)) (PreH10 : (vec_buf_ok cap p )) (PreH11 : (cap <= INT_MAX)) (PreH12 : (((@Zlength Z) (l)) <= cap)) (PreH13 : (0 <= ((@Zlength Z) (l)))),
   ((( &( "new_cap" ) )) # Int  |-> retval)
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  ((( &( "v" ) )) # Ptr  |-> v)
   **  ((( &( "e" ) )) # Ptr  |-> e)
 |--
@@ -2952,10 +2547,10 @@ forall (l: (@list Z)) (v: Z) (e: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (((@Zl
 
 Definition vecp_push_partial_solve_wit_3_aux :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (retval = ((cap * 2 ) + 1 ))) (PreH4 : (cap <= 1073741823)) (PreH5 : (((@Zlength Z) (l)) = cap)) (PreH6 : (vec_buf_ok cap p )) (PreH7 : (cap <= INT_MAX)) (PreH8 : (((@Zlength Z) (l)) <= cap)) (PreH9 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (0 <= cap) ”
   &&  “ (cap = cap) ”
@@ -2971,19 +2566,19 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (PtrArray.seg p 0 cap l )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 Definition vecp_push_partial_solve_wit_3 := vecp_push_partial_solve_wit_3_pure -> vecp_push_partial_solve_wit_3_aux.
 
 Definition vecp_push_partial_solve_wit_4 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval)) (PreH2 : (retval <= INT_MAX)) (PreH3 : (retval = (cap + 1 ))) (PreH4 : (cap > 1073741823)) (PreH5 : (((@Zlength Z) (l)) = cap)) (PreH6 : (vec_buf_ok cap p )) (PreH7 : (cap <= INT_MAX)) (PreH8 : (((@Zlength Z) (l)) <= cap)) (PreH9 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 |--
   “ (0 <= cap) ”
   &&  “ (cap = cap) ”
@@ -2999,18 +2594,18 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z)  (PreH1 : (cap < retval
   &&  “ (((@Zlength Z) (l)) <= cap) ”
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (PtrArray.seg p 0 cap l )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
 .
 
 Definition vecp_push_partial_solve_wit_5 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = retval)) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = ((cap * 2 ) + 1 ))) (PreH9 : (cap <= 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   “ (((@Zlength Z) (l)) < actual) ”
   &&  “ (retval_2 <> 0) ”
@@ -3028,19 +2623,19 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: 
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((retval_2 + (((@Zlength Z) (l)) * sizeof(PTR)))) # Ptr  |->_)
   **  (PtrArray.undef_missing_i retval_2 ((@Zlength Z) (l)) cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 .
 
 Definition vecp_push_partial_solve_wit_6 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = (cap + 1 ))) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = ((cap * 2 ) + 1 ))) (PreH9 : (cap <= 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   “ (((@Zlength Z) (l)) < actual) ”
   &&  “ (retval_2 <> 0) ”
@@ -3058,19 +2653,19 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: 
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((retval_2 + (((@Zlength Z) (l)) * sizeof(PTR)))) # Ptr  |->_)
   **  (PtrArray.undef_missing_i retval_2 ((@Zlength Z) (l)) cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 .
 
 Definition vecp_push_partial_solve_wit_7 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = retval)) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = (cap + 1 ))) (PreH9 : (cap > 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   “ (((@Zlength Z) (l)) < actual) ”
   &&  “ (retval_2 <> 0) ”
@@ -3088,19 +2683,19 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: 
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((retval_2 + (((@Zlength Z) (l)) * sizeof(PTR)))) # Ptr  |->_)
   **  (PtrArray.undef_missing_i retval_2 ((@Zlength Z) (l)) cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 .
 
 Definition vecp_push_partial_solve_wit_8 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: Z)  (PreH1 : (((@Zlength Z) (l)) < actual)) (PreH2 : (retval_2 <> 0)) (PreH3 : (cap < actual)) (PreH4 : (actual <= retval)) (PreH5 : (actual = (cap + 1 ))) (PreH6 : (cap < retval)) (PreH7 : (retval <= INT_MAX)) (PreH8 : (retval = (cap + 1 ))) (PreH9 : (cap > 1073741823)) (PreH10 : (((@Zlength Z) (l)) = cap)) (PreH11 : (vec_buf_ok cap p )) (PreH12 : (cap <= INT_MAX)) (PreH13 : (((@Zlength Z) (l)) <= cap)) (PreH14 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
   **  (PtrArray.undef_seg retval_2 cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 |--
   “ (((@Zlength Z) (l)) < actual) ”
   &&  “ (retval_2 <> 0) ”
@@ -3118,19 +2713,19 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z) (retval: Z) (retval_2: Z) (actual: 
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((retval_2 + (((@Zlength Z) (l)) * sizeof(PTR)))) # Ptr  |->_)
   **  (PtrArray.undef_missing_i retval_2 ((@Zlength Z) (l)) cap actual )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> actual)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> actual)
   **  (PtrArray.seg retval_2 0 cap l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> retval_2)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> retval_2)
 .
 
 Definition vecp_push_partial_solve_wit_9 :=
 forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) < cap)) (PreH2 : (((@Zlength Z) (l)) <> cap)) (PreH3 : (vec_buf_ok cap p )) (PreH4 : (cap <= INT_MAX)) (PreH5 : (((@Zlength Z) (l)) <= cap)) (PreH6 : (0 <= ((@Zlength Z) (l)))),
-  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  (PtrArray.undef_seg p ((@Zlength Z) (l)) cap )
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
 |--
   “ (((@Zlength Z) (l)) < cap) ”
   &&  “ (((@Zlength Z) (l)) <> cap) ”
@@ -3140,10 +2735,10 @@ forall (l: (@list Z)) (v: Z) (p: Z) (cap: Z)  (PreH1 : (((@Zlength Z) (l)) < cap
   &&  “ (0 <= ((@Zlength Z) (l))) ”
   &&  (((p + (((@Zlength Z) (l)) * sizeof(PTR)))) # Ptr  |->_)
   **  (PtrArray.undef_seg p (((@Zlength Z) (l)) + 1 ) cap )
-  **  ((&((v)  # "vecp_t" ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
-  **  ((&((v)  # "vecp_t" ->ₛ "cap")) # Int  |-> cap)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "size")) # Int  |-> ((@Zlength Z) (l)))
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "cap")) # Int  |-> cap)
   **  (PtrArray.seg p 0 ((@Zlength Z) (l)) l )
-  **  ((&((v)  # "vecp_t" ->ₛ "ptr")) # Ptr  |-> p)
+  **  ((&(((RE_const (v) (FET_struct "vecp_t"))) ->ₛ "ptr")) # Ptr  |-> p)
 .
 
 (*----- Function vecp_remove -----*)

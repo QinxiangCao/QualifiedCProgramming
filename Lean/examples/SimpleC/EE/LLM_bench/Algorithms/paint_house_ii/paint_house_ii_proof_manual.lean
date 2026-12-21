@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -18,6 +20,7 @@ set_option linter.unusedVariables false
 
 
 private noncomputable def canonical_paint_house_ii_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 10000)) (PreH3 : (2 <= k)) (PreH4 : (k <= 1000)) (PreH5 : ((n * k) <= 1000000)) (PreH6 : (((@Zlength (List Int)) (costs_l)) = n)) (PreH7 : ((@Forall Int) ((@Eq Int) (k)) ((@List.map (List Int) Int) ((@Zlength Int)) (costs_l)))) (PreH8 : ((@Forall (List Int)) ((@Forall Int) (((LE.le (α := Int)) ((0 : Int))))) costs_l)) (PreH9 : ((@Forall (List Int)) ((@Forall Int) (((GE.ge (α := Int)) (10000)))) costs_l)) ,
@@ -63,6 +66,7 @@ theorem proof_of_paint_house_ii_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms.p
   exact ⟨hp,hh.2⟩
 
 private noncomputable def canonical_paint_house_ii_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (i : Int) (min1_color : Int) (min1 : Int) (min2 : Int) ,
 forall (__default : (List Int)),
@@ -129,6 +133,7 @@ theorem proof_of_paint_house_ii_entail_wit_2 : SimpleC.EE.LLM_bench.Algorithms.p
   exact ⟨hp,hl,hh.2⟩
 
 private noncomputable def canonical_paint_house_ii_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (min1_color : Int) (min1 : Int) (min2 : Int) (new_min1_color : Int) (new_min1 : Int) (new_min2 : Int) ,
 forall (__default : (List Int)),
@@ -201,6 +206,7 @@ theorem proof_of_paint_house_ii_entail_wit_3_1 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨hs,hu,hc.2,hc.1,hh.2⟩
 
 private noncomputable def canonical_paint_house_ii_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (min1_color : Int) (min1 : Int) (min2 : Int) (new_min1_color : Int) (new_min1 : Int) (new_min2 : Int) ,
 forall (__default : (List Int)),
@@ -272,6 +278,7 @@ theorem proof_of_paint_house_ii_entail_wit_3_2 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨hs,hu,hc.2,hc.1,hh.2⟩
 
 private noncomputable def canonical_paint_house_ii_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (prev : Int) (min1_color : Int) (min2 : Int) (min1 : Int) (new_min1_color : Int) (new_min2 : Int) (new_min1 : Int) ,
 forall (__default : (List Int)),
@@ -343,6 +350,7 @@ theorem proof_of_paint_house_ii_entail_wit_4_1 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨hp,hv.1.2,hh.2⟩
 
 private noncomputable def canonical_paint_house_ii_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (prev : Int) (min1_color : Int) (min2 : Int) (min1 : Int) (new_min1_color : Int) (new_min2 : Int) (new_min1 : Int) ,
 forall (__default : (List Int)),
@@ -416,6 +424,7 @@ theorem proof_of_paint_house_ii_entail_wit_4_2 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨hp,hv.1.1,hv.2.2.2,hv.2.2.1,hh.2⟩
 
 private noncomputable def canonical_paint_house_ii_entail_wit_4_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (prev : Int) (min1_color : Int) (min2 : Int) (min1 : Int) (new_min1_color : Int) (new_min2 : Int) (new_min1 : Int) ,
 forall (__default : (List Int)),
@@ -493,6 +502,7 @@ theorem proof_of_paint_house_ii_entail_wit_4_3 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨hp,hv.2.1.1,hv.1.1,hv.2.2.2,hv.2.2.1,hh.2⟩
 
 private noncomputable def canonical_paint_house_ii_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (prev : Int) (total : Int) (min1_color : Int) (min2 : Int) (min1 : Int) (new_min1_color : Int) (new_min1 : Int) (new_min2 : Int) ,
 forall (__default : (List Int)),
@@ -567,6 +577,7 @@ theorem proof_of_paint_house_ii_entail_wit_5 : SimpleC.EE.LLM_bench.Algorithms.p
   exact ⟨h2,hv.2.1.1,h1,hv.1.1,hv.2.2.2,hv.2.2.1,hh.2⟩
 
 private noncomputable def canonical_paint_house_ii_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (row_ptr : Int) (i : Int) (c : Int) (min1_color : Int) (min1 : Int) (min2 : Int) (new_min1_color : Int) (new_min1 : Int) (new_min2 : Int) ,
 forall (__default : (List Int)),
@@ -622,6 +633,7 @@ theorem proof_of_paint_house_ii_entail_wit_6 : SimpleC.EE.LLM_bench.Algorithms.p
   entailer!
 
 private noncomputable def canonical_paint_house_ii_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.paint_house_ii.paint_house_ii_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (costs_l : (List (List Int))) (costs : Int) (n : Int) (k : Int) (i : Int) (min1_color : Int) (min1 : Int) (min2 : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 10000)) (PreH4 : (2 <= k)) (PreH5 : (k <= 1000)) (PreH6 : ((n * k) <= 1000000)) (PreH7 : (((@Zlength (List Int)) (costs_l)) = n)) (PreH8 : ((@Forall Int) ((@Eq Int) (k)) ((@List.map (List Int) Int) ((@Zlength Int)) (costs_l)))) (PreH9 : ((@Forall (List Int)) ((@Forall Int) (((LE.le (α := Int)) ((0 : Int))))) costs_l)) (PreH10 : ((@Forall (List Int)) ((@Forall Int) (((GE.ge (α := Int)) (10000)))) costs_l)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i <= n)) (PreH13 : ((-1) <= min1_color)) (PreH14 : (min1_color < k)) (PreH15 : ((0 : Int) <= min1)) (PreH16 : (min1 <= 1000000000)) (PreH17 : ((0 : Int) <= min2)) (PreH18 : (min2 <= 1000000000)) (PreH19 : ((0 : Int) <= i)) (PreH20 : (i <= n)) (PreH21 : (PaintHouseIIRowMinima costs_l n k i min1 min2 min1_color)) ,

@@ -8,7 +8,7 @@ Local Open Scope string.
 Lemma point_array_strategy20_correctness : point_array_strategy20.
 Proof.
   pre_process_default.
-  cancel (store_point (p + i * sizeof_alias_type "Point") a).
+  cancel (store_point (p + i * sizeof_front_end_type (FET_struct "Point")) a).
   Intros_r vx vy.
   pre_process_default.
 Qed.
@@ -16,6 +16,7 @@ Qed.
 Lemma point_array_strategy25_correctness : point_array_strategy25.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   assert (Heta :
     point_mk (point_x (Znth i l inhabitant))
              (point_y (Znth i l inhabitant)) =
@@ -34,6 +35,7 @@ Qed.
 Lemma point_array_strategy26_correctness : point_array_strategy26.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   assert (Heta :
     point_mk (point_x (Znth (i - x) l inhabitant))
              (point_y (Znth (i - x) l inhabitant)) =
@@ -58,6 +60,7 @@ Qed.
 Lemma point_array_strategy1_correctness : point_array_strategy1.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   prop_apply (PointArray.full_Zlength p n l).
   Intros_p Hlen.
   sep_apply_l_atomic (PointArray.full_split_to_missing_i p i n l default_point).
@@ -97,6 +100,7 @@ Qed.
 Lemma point_array_strategy7_correctness : point_array_strategy7.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   prop_apply (PointArray.seg_Zlength p x y l).
   Intros_p Hlen.
   sep_apply_l_atomic (PointArray.seg_split_to_missing_i p x i y l default_point).
@@ -129,10 +133,10 @@ Proof.
   Intros_p Heq.
   Intros_p Hlen.
   subst l3.
-  prop_apply (PointArray.seg_Zlength p x z (l1 ++ l2)).
+  prop_apply (PointArray.seg_Zlength p x z (l1 ++ l2)%list).
   Intros.
   assert (Hz2 : Zlength l2 = z - y) by (rewrite Zlength_app in H1; lia).
-  sep_apply_l_atomic (PointArray.seg_split_to_seg p x y z (l1 ++ l2)).
+  sep_apply_l_atomic (PointArray.seg_split_to_seg p x y z (l1 ++ l2)%list).
   - dump_pre_spatial.
     lia.
   - rewrite <- Hlen.
@@ -159,6 +163,8 @@ Qed.
 Lemma point_array_strategy13_correctness : point_array_strategy13.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
+  cbn [poly_store poly_undef_store].
   sep_apply_l_atomic (PointArray.undef_full_split_to_undef_missing_i p 0 n).
   - dump_pre_spatial.
     lia.
@@ -177,6 +183,7 @@ Qed.
 Lemma point_array_strategy15_correctness : point_array_strategy15.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   cbn [poly_store poly_undef_store].
   sep_apply_l_atomic (PointArray.undef_seg_split_to_undef_missing_i p x x y).
   - dump_pre_spatial.
@@ -188,6 +195,7 @@ Proof.
       cancel.
       apply_sepcon_adjoint.
       normalize.
+      simpl.
       cancel.
 Qed.
 
@@ -214,6 +222,7 @@ Qed.
 Lemma point_array_strategy2_correctness : point_array_strategy2.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   transitivity
     (store_point (p + i * sizeof("Point")) (Znth i l inhabitant) **
      PointArray.missing_i p i 0 n l).
@@ -226,6 +235,7 @@ Qed.
 Lemma point_array_strategy11_correctness : point_array_strategy11.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   transitivity
     (store_point (p + i * sizeof("Point"))
        (Znth (i - x) l inhabitant) **
@@ -239,6 +249,7 @@ Qed.
 Lemma point_array_strategy17_correctness : point_array_strategy17.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   subst y.
   transitivity
     (store_point (p + x * sizeof("Point")) a **
@@ -251,6 +262,7 @@ Qed.
 Lemma point_array_strategy18_correctness : point_array_strategy18.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   transitivity
     (PointArray.seg p x y l **
      store_point (p + y * sizeof("Point")) a).
@@ -262,6 +274,7 @@ Qed.
 Lemma point_array_strategy14_correctness : point_array_strategy14.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   cbn [poly_store poly_undef_store].
   sep_apply_l_atomic (PointArray.undef_full_split_to_undef_missing_i p 0 n).
   - dump_pre_spatial.
@@ -273,6 +286,7 @@ Proof.
       replace (0 + 1) with 1 by lia.
       replace (p + 0 * sizeof("Point")) with p by lia.
       replace (p + 0) with p by lia.
+      simpl.
       cancel.
       apply_sepcon_adjoint.
       normalize.
@@ -282,6 +296,7 @@ Qed.
 Lemma point_array_strategy16_correctness : point_array_strategy16.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   cbn [poly_store poly_undef_store].
   sep_apply_l_atomic (PointArray.undef_seg_split_to_undef_missing_i p x x y).
   - dump_pre_spatial.
@@ -290,6 +305,7 @@ Proof.
     + dump_pre_spatial.
       lia.
     + sep_apply_l_atomic (point_array_undef_point_unfold p x).
+      simpl.
       cancel.
       apply_sepcon_adjoint.
       normalize.
@@ -299,78 +315,91 @@ Qed.
 Lemma point_array_strategy21_correctness : point_array_strategy21.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   cbn [poly_store poly_undef_store].
   sep_apply_l_atomic (PointArray.full_split_to_missing_i p i n l inhabitant).
   - dump_pre_spatial.
     lia.
-  - unfold StorePointAsElement.storeA, store_point.
-    cancel (PointArray.missing_i p i 0 n l).
-    change (sizeof ("Point")) with (sizeof_alias_type "Point").
-    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "y")) # Int |-> point_y (Znth i l inhabitant))).
-    Intros_r vx.
-    apply_sepcon_adjoint.
-    Intros_p Hvx.
-    subst vx.
-    cancel.
+  - cancel (PointArray.missing_i p i 0 n l).
+    transitivity (store_point (p + i * sizeof("Point")) (Znth i l inhabitant)).
+    + cancel.
+    + unfold store_point.
+      simpl.
+      cancel.
+      Intros_r vx.
+      apply_sepcon_adjoint.
+      Intros_p Hvx.
+      subst vx.
+      cancel.
 Qed.
 
 Lemma point_array_strategy22_correctness : point_array_strategy22.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   cbn [poly_store poly_undef_store].
   sep_apply_l_atomic (PointArray.full_split_to_missing_i p i n l inhabitant).
   - dump_pre_spatial.
     lia.
-  - unfold StorePointAsElement.storeA, store_point.
-    cancel (PointArray.missing_i p i 0 n l).
-    change (sizeof ("Point")) with (sizeof_alias_type "Point").
-    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "x")) # Int |-> point_x (Znth i l inhabitant))).
-    Intros_r vy.
-    apply_sepcon_adjoint.
-    Intros_p Hvy.
-    subst vy.
-    cancel.
+  - cancel (PointArray.missing_i p i 0 n l).
+    transitivity (store_point (p + i * sizeof("Point")) (Znth i l inhabitant)).
+    + cancel.
+    + unfold store_point.
+      simpl.
+      cancel.
+      Intros_r vy.
+      apply_sepcon_adjoint.
+      Intros_p Hvy.
+      subst vy.
+      cancel.
 Qed.
 
 Lemma point_array_strategy23_correctness : point_array_strategy23.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   cbn [poly_store poly_undef_store].
   sep_apply_l_atomic (PointArray.seg_split_to_missing_i p x i y l inhabitant).
   - dump_pre_spatial.
     lia.
-  - unfold StorePointAsElement.storeA, store_point.
-    cancel (PointArray.missing_i p i x y l).
-    change (sizeof ("Point")) with (sizeof_alias_type "Point").
-    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "y")) # Int |-> point_y (Znth (i - x) l inhabitant))).
-    Intros_r vx.
-    apply_sepcon_adjoint.
-    Intros_p Hvx.
-    subst vx.
-    cancel.
+  - cancel (PointArray.missing_i p i x y l).
+    transitivity (store_point (p + i * sizeof("Point")) (Znth (i - x) l inhabitant)).
+    + cancel.
+    + unfold store_point.
+      simpl.
+      cancel.
+      Intros_r vx.
+      apply_sepcon_adjoint.
+      Intros_p Hvx.
+      subst vx.
+      cancel.
 Qed.
 
 Lemma point_array_strategy24_correctness : point_array_strategy24.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   cbn [poly_store poly_undef_store].
   sep_apply_l_atomic (PointArray.seg_split_to_missing_i p x i y l inhabitant).
   - dump_pre_spatial.
     lia.
-  - unfold StorePointAsElement.storeA, store_point.
-    cancel (PointArray.missing_i p i x y l).
-    change (sizeof ("Point")) with (sizeof_alias_type "Point").
-    cancel (((&(((p + (i * sizeof( "Point" ) ) )) # "Point" ->ₛ "x")) # Int |-> point_x (Znth (i - x) l inhabitant))).
-    Intros_r vy.
-    apply_sepcon_adjoint.
-    Intros_p Hvy.
-    subst vy.
-    cancel.
+  - cancel (PointArray.missing_i p i x y l).
+    transitivity (store_point (p + i * sizeof("Point")) (Znth (i - x) l inhabitant)).
+    + cancel.
+    + unfold store_point.
+      simpl.
+      cancel.
+      Intros_r vy.
+      apply_sepcon_adjoint.
+      Intros_p Hvy.
+      subst vy.
+      cancel.
 Qed.
 
 Lemma point_array_strategy3_correctness : point_array_strategy3.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   transitivity
     (store_point (p + i * sizeof("Point")) v **
      PointArray.missing_i p i 0 n l).
@@ -382,6 +411,7 @@ Qed.
 Lemma point_array_strategy12_correctness : point_array_strategy12.
 Proof.
   pre_process_default.
+  change (sizeof_front_end_type (FET_struct "Point")) with (sizeof("Point")).
   transitivity
     (store_point (p + i * sizeof("Point")) v **
      PointArray.missing_i p i x y l).

@@ -18,7 +18,7 @@
 /* QCP_INSERT_BEGIN:shard09-P051-solver-support */
 /*@ Import Coq Require Import AUXLib.MonotonicList */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P051_986A_fair_lib */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A B} -> A * B -> A)
       (snd : {A B} -> A * B -> B)
       (Pre : Z -> Z -> list (Z * Z) -> list Z -> Prop)
@@ -28,7 +28,7 @@
 */
 /* QCP_INSERT_END:shard09-P051-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (ZSum : list Z -> Z)
       (MReach : Z -> list (Z * Z) -> list Z -> Z -> Z -> Z -> Prop)
       (BfsDist : Z -> list (Z * Z) -> list Z -> Z -> Z -> Z -> Prop)

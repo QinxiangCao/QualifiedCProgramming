@@ -6,15 +6,19 @@ Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.tick_backup.
 Local Open Scope sac.
 
+#[local] Existing Instance OsSortLinkGetRemainTime_c_program.ProgramCEnv.
+
 Lemma proof_of_OsSortLinkGetRemainTime_return_wit_2_split_goal_spatial :
     OsSortLinkGetRemainTime_return_wit_2_split_goal_spatial.
 Proof.
     LLM_pre_process ltac:(int_auto).
     intros.
     unfold storesortedLinkNode.
-    simpl.
     Exists targetSortList.
-    split_pure_spatial; [ cancel | dump_pre_spatial; reflexivity ].
+    split_pure_spatial.
+    - repeat rewrite eval_addr_expr_spec.
+      cbn. cancel.
+    - dump_pre_spatial. reflexivity.
 Qed.
 
 Lemma proof_of_OsSortLinkGetRemainTime_return_wit_2 : OsSortLinkGetRemainTime_return_wit_2.
@@ -29,9 +33,11 @@ Proof.
     LLM_pre_process ltac:(int_auto).
     intros.
     unfold storesortedLinkNode.
-    simpl.
     Exists targetSortList.
-    split_pure_spatial; [ cancel | dump_pre_spatial; reflexivity ].
+    split_pure_spatial.
+    - repeat rewrite eval_addr_expr_spec.
+      cbn. cancel.
+    - dump_pre_spatial. reflexivity.
 Qed.
 
 Lemma proof_of_OsSortLinkGetRemainTime_return_wit_1 : OsSortLinkGetRemainTime_return_wit_1.
@@ -49,10 +55,12 @@ Proof.
   intros.
   unfold storesortedLinkNode.
   Intros y.
-  apply sortlink_arrow_field_inv_equiv in H.
-  setoid_rewrite H.
-  simpl.
-  cancel.
+  rewrite !eval_addr_expr_spec in H.
+  cbn in H.
+  assert (targetSortList = y) by lia.
+  subst y.
+  repeat rewrite eval_addr_expr_spec.
+  cbn. cancel.
 Qed.
 
 Lemma proof_of_OsSortLinkGetRemainTime_which_implies_wit_1 : OsSortLinkGetRemainTime_which_implies_wit_1.

@@ -2,7 +2,16 @@ import SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.pointf_array_strategy_p
 
 namespace SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.pointf_array_strategy_goal_check
 
-def pointf_array_Strategy_Correctness : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.pointf_array_strategy_goal.pointf_array_Strategy_Correct where
+open AUXLib
+open SimpleC.SL.CNotation
+open SimpleC.SL.CommonAssertion
+open SimpleC.SL.CommonAssertion.DerivedPredSig
+open SimpleC.SL.CommonAssertion.SeparationLogicSig
+open SimpleC.SL.IntLib
+open SimpleC.SL.SeparationLogic
+open scoped SimpleC SimpleC.SL.SAC CoqZ
+
+def pointf_array_Strategy_Correctness [programVariables : CEnv] : SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.pointf_array_strategy_goal.pointf_array_Strategy_Correct (programVariables := programVariables) where
   pointf_array_strategy20_correctness := SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.pointf_array_strategy_proof.pointf_array_strategy20_correctness
   pointf_array_strategy25_correctness := SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.pointf_array_strategy_proof.pointf_array_strategy25_correctness
   pointf_array_strategy26_correctness := SimpleC.EE.LLM_bench.Algorithms.convex_hull_float.pointf_array_strategy_proof.pointf_array_strategy26_correctness

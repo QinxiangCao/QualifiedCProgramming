@@ -8,6 +8,7 @@ Local Open Scope string_scope.
 Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_set_c_program.
 Local Open Scope sac.
 
 Lemma proof_of_mpz_set_entail_wit_3_neq : mpz_set_entail_wit_3_neq.
@@ -63,7 +64,7 @@ Proof.
   subst rop.
   unfold store_Z.
   Intros ptr1 size1 cap1 ptr2 size2 cap2.
-  sep_apply (dup_store_int (&(op # "__mpz_struct" ->ₛ "_mp_size")) size2 size1).
+  sep_apply (dup_store_int (&(op # struct "__mpz_struct" ->ₛ "_mp_size")) size2 size1).
   LLM_pre_process ltac:(int_auto).
 Qed.
 

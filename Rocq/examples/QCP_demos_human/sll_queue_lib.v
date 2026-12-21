@@ -16,11 +16,17 @@ From SimpleC.EE.QCP_demos_human Require Import sll_lib.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Definition store_queue (x: addr) (l: list Z): Assertion :=
   EX (h t: addr) (u: Z) (v: addr),
     “ t <> 0 ” &&
-    &(x # "queue" ->ₛ "head") # Ptr |-> h **
-    &(x # "queue" ->ₛ "tail") # Ptr |-> t **
+    &(x # struct "queue" ->ₛ "head") # Ptr |-> h **
+    &(x # struct "queue" ->ₛ "tail") # Ptr |-> t **
     sllseg h t l **
-    &(t # "list" ->ₛ "data") # Int |-> u **
-    &(t # "list" ->ₛ "next") # Ptr |-> v.
+    &(t # struct "list" ->ₛ "data") # Int |-> u **
+    &(t # struct "list" ->ₛ "next") # Ptr |-> v.
+
+End WithCEnv.

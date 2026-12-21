@@ -1,41 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P050_847H_load_testing_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard09 Require Import P050_847H_load_testing_c_program_spec.
+Import P050_847H_load_testing_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P050_847H_load_testing_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i64; i32;  * i64;  * i64;  * i64;  * i64], i64)%ctype :=
-  fun F =>
-ALL (values: (@list Z)),
-HoareFun ([ * i64; i32;  * i64;  * i64;  * i64;  * i64], i64)%ctype
-  (fun '((_ as a), ((_ as n), ((_ as inc), ((_ as dec), ((_ as pre), (_ as suf)))))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 100000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < n)) -> ((1 <= (Znth i values 0)) /\ ((Znth i values 0) <= 1000000000))) ”
-  &&  “ (n = ((@Zlength Z) (values))) ”
-  &&  (Int64Array.full a n values )
-  **  (Int64Array.undef_full inc n )
-  **  (Int64Array.undef_full dec n )
-  **  (Int64Array.undef_full pre n )
-  **  (Int64Array.undef_full suf n )))
-  (fun '((_ as a), ((_ as n), ((_ as inc), ((_ as dec), ((_ as pre), (_ as suf)))))) retval =>
-  (“ (Spec values retval ) ”
-  &&  (Int64Array.full a n values )
-  **  (Int64Array.full_shape inc n )
-  **  (Int64Array.full_shape dec n )
-  **  (Int64Array.full_shape pre n )
-  **  (Int64Array.full_shape suf n )))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

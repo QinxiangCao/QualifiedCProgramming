@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.QCP_demos_human.simple_arith Require Import abs_c_program.
+#[local] Existing Instance abs_c_program.ProgramCEnv | 0.
 From SimpleC.EE.QCP_demos_human.simple_arith Require Import abs_goal.
 Import naive_C_Rules.
 Local Open Scope sac.

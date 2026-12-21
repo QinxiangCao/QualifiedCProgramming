@@ -5,6 +5,7 @@ Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc.
 Require Import SimpleC.EE.Applications_human.typeinfer_rc.typeinfer_rc_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.typeinfer_rc Require Import typeinfer_rc_c_program.
 
 
 Lemma proof_of_copy_atype_return_wit_1_nonnull : copy_atype_return_wit_1_nonnull.
@@ -78,8 +79,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists M_post_2 n.
   split_pure_spatial.
-  - unfold store_node_payload. rewrite PreH5, PreH8. cancel.
+  - unfold store_node_payload. rewrite PreH5, PreH8.
     cancel (store_world M_post_2).
+    simpl eval_addr_expr. cancel.
   - split_pures; dump_pre_spatial; eauto using release_binary__release_children.
 Qed.
 
@@ -88,8 +90,9 @@ Proof.
   LLM_pre_process ltac:(lia || int_auto).
   Exists M_post_2 n.
   split_pure_spatial.
-  - unfold store_node_payload. rewrite PreH5, PreH9. cancel.
+  - unfold store_node_payload. rewrite PreH5, PreH9.
     cancel (store_world M_post_2).
+    simpl eval_addr_expr. cancel.
   - split_pures; dump_pre_spatial; eauto using release_binary__release_children.
 Qed.
 

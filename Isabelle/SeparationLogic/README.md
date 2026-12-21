@@ -20,7 +20,7 @@ Printer users select a [CPredInterface](../CPredInterface/README.md) profile.
 AFP floating-point representation proofs are provided by the independent
 [IEEE support session](Support/ieee_support/README.md).
 All four profiles use `FunAssertion.SL` with complete-signature/address indexing.
-CNotation's source-fixed operations are global constants. Generic architecture,
+CNotation's size and field operations use the selected program environment. Generic architecture,
 memory and endian instances remain selectable. Source-named Snaive uses
 BigEndian; printer LE profiles bind LittleEndian independently.
 
@@ -31,9 +31,9 @@ use the operations' ordinary term display.
 
 Generic storage signatures retain nine selectable operations: three architecture
 values, four memory operations, and the two source endian operations. Element
-array interfaces also take `sizeA`, `storeA`, and `undefstoreA`; `StringLibSig`
-also takes its two literal-pool operations. Source-fixed CNotation operations
-and defined endian relations are not independent public parameters.
+array interfaces also take `sizeA`, `cell`, and `undef_cell`; `StringLibSig`
+also takes its two literal-pool operations. Addressing is defined by the array
+library; an element cell describes storage at an exact address.
 Parameterized calculation and proof implementations use `_Internal` names;
 the public interfaces select their fixed and derived operations without copying
 the algorithms. Independent element carrier aliases, string conversions and
@@ -42,8 +42,10 @@ graph layout types keep their public names.
 ## Conditions
 
 - `addr_of_arrow_field_inv` is excluded; no rule may reintroduce it.
-- The fixed CNotation contract is axiomatized, including its six source proof
-  gaps. Proofs using it are relative to that source contract, not a concrete ABI.
+- The old fixed CNotation contract has been removed. Checked lookups require
+  the environment's pointer width to agree with the selected architecture.
+  To use a size or address in a formula, prove the lookup returns `Some` of
+  that value. The default environment has no named-type sizes.
 - Public `all_list` and its constructors have a logical representation gap;
   Rename's ML worklist is internal automation data.
 - Public methods support registered behavior, not complete Ltac compatibility.

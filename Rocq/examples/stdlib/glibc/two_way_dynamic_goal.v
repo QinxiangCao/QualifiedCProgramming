@@ -1,11 +1,14 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.stdlib.glibc Require Import two_way_dynamic_c_program.
+From SimpleC.EE.stdlib.glibc Require Import two_way_dynamic_c_program_spec.
+Import two_way_dynamic_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.stdlib.glibc.two_way_dynamic_lib.
 Require Import SimpleC.EE.stdlib.glibc.two_way_rel_lib.
 Local Open Scope monad.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap relations.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function critical_factorization -----*)
 
@@ -6852,69 +6855,6 @@ forall (hay0: (@list Z)) (needle0: (@list Z)) (hn: Z) (X: ((@option Z) -> (unit 
   **  (tw_terminator haystack hn )
 .
 
-(* Shallow FunAssertion specs for two_way_long_needle. *)
-Definition two_way_long_needle_sig : FuncSig := ([ * u8; u64;  * u8; i32],  * void)%ctype.
-
-Definition two_way_long_needle_low_level_spec : Spec two_way_long_needle_sig :=
-  fun F =>
-ALL (hay0: (@list Z)),
-ALL (needle0: (@list Z)),
-ALL (hn: Z),
-ALL (nn: Z),
-ALL (X: ((@option Z) -> (unit -> Prop))),
-HoareFun ([ * u8; u64;  * u8; i32],  * void)%ctype
-  (fun '(haystack, (haystack_len, (needle, needle_len))) =>
-  (“ (tw_nonzero_bytes hay0 ) ”
-  &&  “ (needle_len <= haystack_len) ”
-  &&  “ (haystack_len <= hn) ”
-  &&  “ (needle_len = nn) ”
-  &&  “ (32 < needle_len) ”
-  &&  “ (needle_len <= hn) ”
-  &&  “ (hn <= INT_MAX) ”
-  &&  “ (haystack > 0) ”
-  &&  “ (needle > 0) ”
-  &&  “ ((@safeExec unit (@option Z)) (@ATrue unit) (two_way_generic_prog (hay0) (needle0)) X ) ”
-  &&  (UCharArray.full haystack hn hay0 )
-  **  (UCharArray.full needle needle_len needle0 )
-  **  (tw_terminator haystack hn )))
-  (fun '(haystack, (haystack_len, (needle, needle_len))) retval =>
-  (“ (haystack > 0) ”
-  &&  “ (needle > 0) ”
-  &&  “ ((@safeExec unit (@option Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ (@option Z)) ((uchar_ptr_option_repr (haystack) (retval) (sizeof(UCHAR))))) X ) ”
-  &&  (UCharArray.full haystack hn hay0 )
-  **  (UCharArray.full needle needle_len needle0 )
-  **  (tw_terminator haystack hn )))
-  F.
-
-Definition two_way_long_needle_high_level_spec : Spec two_way_long_needle_sig :=
-  fun F =>
-ALL (hay0: (@list Z)),
-ALL (needle0: (@list Z)),
-ALL (hn: Z),
-ALL (nn: Z),
-HoareFun ([ * u8; u64;  * u8; i32],  * void)%ctype
-  (fun '(haystack, (haystack_len, (needle, needle_len))) =>
-  (“ (tw_nonzero_bytes hay0 ) ”
-  &&  “ (needle_len <= haystack_len) ”
-  &&  “ (haystack_len <= hn) ”
-  &&  “ (needle_len = nn) ”
-  &&  “ (32 < needle_len) ”
-  &&  “ (needle_len <= hn) ”
-  &&  “ (hn <= INT_MAX) ”
-  &&  “ (haystack > 0) ”
-  &&  “ (needle > 0) ”
-  &&  (UCharArray.full haystack hn hay0 )
-  **  (UCharArray.full needle needle_len needle0 )
-  **  (tw_terminator haystack hn )))
-  (fun '(haystack, (haystack_len, (needle, needle_len))) retval =>
-  (EX (ret: (@option Z)) ,
-  “ (match_post hay0 needle0 ret ) ”
-  &&  “ ((uchar_ptr_option_repr (haystack) (retval) (sizeof(UCHAR))) = ret) ”
-  &&  (UCharArray.full haystack hn hay0 )
-  **  (UCharArray.full needle needle_len needle0 )
-  **  (tw_terminator haystack hn )))
-  F.
-
 Definition two_way_long_needle_low_level_spec_entail_high_level_spec :=
 forall (hay0: (@list Z)) (needle0: (@list Z)) (hn: Z) (nn: Z) (haystack: Z) (haystack_len: Z) (needle: Z) (needle_len: Z) ,
   (“ (tw_nonzero_bytes hay0 ) ”
@@ -6960,89 +6900,6 @@ EX (hay0_2: (@list Z)) (needle0_2: (@list Z)) (hn_2: Z) (nn_2: Z) (X: ((@option 
   **  (UCharArray.full needle needle_len needle0 )
   **  (tw_terminator haystack hn )))
 .
-
-(* Shallow FunAssertion specs for critical_factorization. *)
-Definition critical_factorization_sig : FuncSig := ([ * u8; i32;  * i32], i32)%ctype.
-
-Definition critical_factorization_low_level_spec : Spec critical_factorization_sig :=
-  fun F =>
-ALL (needle0: (@list Z)),
-ALL (n0: Z),
-ALL (X: ((Z * Z) -> (unit -> Prop))),
-HoareFun ([ * u8; i32;  * i32], i32)%ctype
-  (fun '(needle, (needle_len, period)) =>
-  (“ ((@safeExec unit (Z * Z)) (@ATrue unit) (critical_factorization_prog (needle0)) X ) ”
-  &&  “ (needle_len = n0) ”
-  &&  “ (0 < needle_len) ”
-  &&  “ (needle_len <= INT_MAX) ”
-  &&  (UCharArray.full needle needle_len needle0 )
-  **  ((period) # Int  |->_)))
-  (fun '(needle, (needle_len, period)) retval =>
-  (EX (mp: Z) ,
-  “ ((@safeExec unit (Z * Z)) (@ATrue unit) ((@Monad.ret ( MonadErr.M  unit) _ (Z * Z)) (((@maketuple Z Z) (retval) (mp)))) X ) ”
-  &&  “ (0 < mp) ”
-  &&  “ (mp <= needle_len) ”
-  &&  “ (0 <= retval) ”
-  &&  “ (retval < needle_len) ”
-  &&  “ ((mp + retval ) <= needle_len) ”
-  &&  (UCharArray.full needle needle_len needle0 )
-  **  ((period) # Int  |-> mp)))
-  F.
-
-Definition critical_factorization_bind_spec : Spec critical_factorization_sig :=
-  fun F =>
-ALL B : Type,
-ALL (needle0: (@list Z)),
-ALL (n0: Z),
-ALL (X: (B -> (unit -> Prop))),
-ALL (f: ((Z * Z) -> (@ MonadErr.M  unit B))),
-HoareFun ([ * u8; i32;  * i32], i32)%ctype
-  (fun '(needle, (needle_len, period)) =>
-  (“ ((@safeExec unit B) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (Z * Z) B) ((critical_factorization_prog (needle0))) (f)) X ) ”
-  &&  “ (needle_len = n0) ”
-  &&  “ (0 < needle_len) ”
-  &&  “ (needle_len <= INT_MAX) ”
-  &&  (UCharArray.full needle needle_len needle0 )
-  **  ((period) # Int  |->_)))
-  (fun '(needle, (needle_len, period)) retval =>
-  (EX (mp: Z) ,
-  “ ((@safeExec unit B) (@ATrue unit) ((@applyf (Z * Z) (@ MonadErr.M  unit B)) (f) (((@maketuple Z Z) (retval) (mp)))) X ) ”
-  &&  “ (0 < mp) ”
-  &&  “ (mp <= needle_len) ”
-  &&  “ (0 <= retval) ”
-  &&  “ (retval < needle_len) ”
-  &&  “ ((mp + retval ) <= needle_len) ”
-  &&  (UCharArray.full needle needle_len needle0 )
-  **  ((period) # Int  |-> mp)))
-  F.
-
-Definition critical_factorization_long_needle_bind_spec : Spec critical_factorization_sig :=
-  fun F =>
-ALL C : Type,
-ALL (needle0: (@list Z)),
-ALL (n0: Z),
-ALL (X: (C -> (unit -> Prop))),
-ALL (f: ((Z * Z) -> (@ MonadErr.M  unit C))),
-HoareFun ([ * u8; i32;  * i32], i32)%ctype
-  (fun '(needle, (needle_len, period)) =>
-  (“ ((@safeExec unit C) (@ATrue unit) ((@Monad.bind ( MonadErr.M  unit) _ (Z * Z) C) ((critical_factorization_prog (needle0))) (f)) X ) ”
-  &&  “ (needle_len = n0) ”
-  &&  “ (0 < needle_len) ”
-  &&  “ (needle_len <= INT_MAX) ”
-  &&  (UCharArray.full needle needle_len needle0 )
-  **  ((period) # Int  |->_)))
-  (fun '(needle, (needle_len, period)) retval =>
-  (EX (mp: Z) ,
-  “ ((@safeExec unit C) (@ATrue unit) ((@applyf (Z * Z) (@ MonadErr.M  unit C)) (f) (((@maketuple Z Z) (retval) (mp)))) X ) ”
-  &&  “ (critical_factorization_spec needle0 ((@maketuple Z Z) (retval) (mp)) ) ”
-  &&  “ (0 < mp) ”
-  &&  “ (mp <= needle_len) ”
-  &&  “ (0 <= retval) ”
-  &&  “ (retval < needle_len) ”
-  &&  “ ((mp + retval ) <= needle_len) ”
-  &&  (UCharArray.full needle needle_len needle0 )
-  **  ((period) # Int  |-> mp)))
-  F.
 
 Definition critical_factorization_low_level_spec_entail_bind_spec :=
 forall (B: Type) (needle0: (@list Z)) (n0: Z) (X: (B -> (unit -> Prop))) (f: ((Z * Z) -> (@ MonadErr.M  unit B))) (needle: Z) (needle_len: Z) (period: Z) ,

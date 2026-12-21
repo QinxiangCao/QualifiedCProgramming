@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -93,6 +95,7 @@ theorem proof_of_gcd_int_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨H5,hh.2⟩
 
 private noncomputable def canonical_solver_safety_wit_11 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (m : Int) (p : Int) (q : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((Z.quot n p) < (Z.quot m q))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1) * 1415) + (q - 1))))) (PreH16 : (RCProgress n m p q ans)) ,
@@ -130,6 +133,7 @@ theorem proof_of_solver_safety_wit_11 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact hu
 
 private noncomputable def canonical_solver_safety_wit_14 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (n : Int) (m : Int) (p : Int) (q : Int) (ans : Int) (retval : Int) ,
 forall (PreH1 : ((Z.quot n p) >= (Z.quot m q))) (PreH2 : (retval = 1)) (PreH3 : (retval = (RCgcd (p) (q)))) (PreH4 : ((q * q) < m)) (PreH5 : (1 <= n)) (PreH6 : (n <= 2000000)) (PreH7 : (1 <= m)) (PreH8 : (m <= 2000000)) (PreH9 : (1 <= p)) (PreH10 : (p <= 1415)) (PreH11 : ((p * p) < n)) (PreH12 : (1 <= q)) (PreH13 : (q <= 1415)) (PreH14 : ((0 : Int) <= ans)) (PreH15 : (ans <= (2000000 * (((p - 1) * 1415) + (q - 1))))) (PreH16 : (RCProgress n m p q ans)) ,

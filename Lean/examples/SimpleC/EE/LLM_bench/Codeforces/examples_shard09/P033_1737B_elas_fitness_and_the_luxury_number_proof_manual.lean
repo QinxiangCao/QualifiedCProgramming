@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -39,6 +41,7 @@ private theorem count_bound (x s m cnt : Int) (hm : 0≤m) (hc : LuxuryBlockPref
   omega
 
 private noncomputable def canonical_isqrt_safety_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo < hi)) (PreH2 : ((0 : Int) <= v)) (PreH3 : (v <= 1000000000000000000)) (PreH4 : ((0 : Int) <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi <= 2000000000)) (PreH7 : (SqrtSearchBounds v lo hi)) ,
@@ -72,6 +75,7 @@ theorem proof_of_isqrt_safety_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact hp
 
 private noncomputable def canonical_isqrt_safety_wit_9 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : (lo < hi)) (PreH2 : ((0 : Int) <= v)) (PreH3 : (v <= 1000000000000000000)) (PreH4 : ((0 : Int) <= lo)) (PreH5 : (lo <= hi)) (PreH6 : (hi <= 2000000000)) (PreH7 : (SqrtSearchBounds v lo hi)) ,
@@ -105,6 +109,7 @@ theorem proof_of_isqrt_safety_wit_9 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact hp
 
 private noncomputable def canonical_isqrt_safety_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (v : Int) (lo : Int) (hi : Int) ,
 forall (PreH1 : ((lo + (Z.quot ((hi - lo) + 1) 2)) > (Z.quot v (lo + (Z.quot ((hi - lo) + 1) 2))))) (PreH2 : (lo < hi)) (PreH3 : ((0 : Int) <= v)) (PreH4 : (v <= 1000000000000000000)) (PreH5 : ((0 : Int) <= lo)) (PreH6 : (lo <= hi)) (PreH7 : (hi <= 2000000000)) (PreH8 : (SqrtSearchBounds v lo hi)) ,
@@ -269,6 +274,7 @@ theorem proof_of_isqrt_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_s
   exact ⟨⟨H4,H7⟩,hh.2⟩
 
 private noncomputable def canonical_count_upto_safety_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (x : Int) (retval : Int) ,
 forall (PreH1 : (ISqrtSpec x retval)) (PreH2 : (x > (0 : Int))) (PreH3 : ((0 : Int) <= x)) (PreH4 : (x <= 1000000000000000000)) ,
@@ -300,6 +306,7 @@ theorem proof_of_count_upto_safety_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact hp
 
 private noncomputable def canonical_count_upto_safety_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (x : Int) (retval : Int) ,
 forall (PreH1 : (ISqrtSpec x retval)) (PreH2 : (x > (0 : Int))) (PreH3 : ((0 : Int) <= x)) (PreH4 : (x <= 1000000000000000000)) ,
@@ -331,6 +338,7 @@ theorem proof_of_count_upto_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact hp
 
 private noncomputable def canonical_count_upto_safety_wit_7 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P033_1737B_elas_fitness_and_the_luxury_number_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (x : Int) (retval : Int) ,
 forall (PreH1 : (ISqrtSpec x retval)) (PreH2 : (x > (0 : Int))) (PreH3 : ((0 : Int) <= x)) (PreH4 : (x <= 1000000000000000000)) ,

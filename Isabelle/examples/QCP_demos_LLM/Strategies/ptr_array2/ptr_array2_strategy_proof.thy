@@ -19,6 +19,7 @@ lemma proof_of_ptr_array2_strategy1 [ptr_array2_strategy_goal_vc_proofs, qcp_str
   have PR: "PrimitiveRuleSig FunAssertion.SL.join FunAssertion.SL.is_unit"
     by unfold_locales
   show ?thesis
+    unfolding scalar_sizes_for_arch
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
       DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
       emp_left__char_rows[OF PR]
@@ -47,9 +48,9 @@ lemma proof_of_ptr_array2_strategy1 [ptr_array2_strategy_goal_vc_proofs, qcp_str
         apply (simp add: DerivedNamesSig.emp_def)
         apply (rule RR)
         using W
-        by (simp add: D StorePtrAsElement_Internal.storeA_def
+        by (simp add: D StorePtrAsElement_Internal.sizeA_def
           DerivedPred_Operations_Internal.poly_store_def
-          c_layout_operations_Internal.sizeof_front_end_type_def
+          Arch32.ptr_size_def
           DerivedPred_Operations_Internal.ptr_size_Z_def CArch_Operations.ptr_size_Z_def)
     qed
     done
@@ -105,6 +106,7 @@ lemma proof_of_ptr_array2_strategy2 [ptr_array2_strategy_goal_vc_proofs, qcp_str
   have PR: "PrimitiveRuleSig FunAssertion.SL.join FunAssertion.SL.is_unit"
     by unfold_locales
   show ?thesis
+    unfolding scalar_sizes_for_arch Arch32.ptr_size_def
     unfolding DerivedNamesSig.derivable1_def DerivedNamesSig.andp_def
       DerivedNamesSig.coq_prop_def DerivedNamesSig.truep_def
       emp_left__char_rows[OF PR]
@@ -119,8 +121,8 @@ lemma proof_of_ptr_array2_strategy2 [ptr_array2_strategy_goal_vc_proofs, qcp_str
       unfolding DerivedNamesSig.derivable1_def
       by (fastforce intro: FW simp: SW replace_Znth_Znth
         DerivedNamesSig.andp_def DerivedNamesSig.truep_def
-        StorePtrAsElement_Internal.storeA_def DerivedPred_Operations_Internal.poly_store_def
-        c_layout_operations_Internal.sizeof_front_end_type_def
+        StorePtrAsElement_Internal.sizeA_def DerivedPred_Operations_Internal.poly_store_def
+        Arch32.ptr_size_def
         DerivedPred_Operations_Internal.ptr_size_Z_def CArch_Operations.ptr_size_Z_def)
   qed
   done

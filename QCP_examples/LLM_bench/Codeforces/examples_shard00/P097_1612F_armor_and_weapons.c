@@ -33,7 +33,7 @@ static int cmps(const void *A, const void *B)
     return a->x == b->x ? b->y - a->y : a->x - b->x;
 }
 /* QCP_INSERT_BEGIN:P097_1612F_armor_and_weapons.support */
-/*@ Extern Coq
+/*@ Extern
       (fst : {A} {B} -> A * B -> A)
       (snd : {A} {B} -> A * B -> B)
       (Pre : Z -> Z -> list (Z * Z) -> Prop)

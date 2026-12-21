@@ -1,7 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.NOIP.y2002.P1034 Require Import P1034_c_program.
+From SimpleC.EE.LLM_bench.NOIP.y2002.P1034 Require Import P1034_c_program_spec.
+Import P1034_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.NOIP.y2002.P1034.P1034_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 (*----- Function p1034_bound -----*)
 
@@ -3100,7 +3103,7 @@ forall (xs: (@list Z)) (ys: (@list Z)) (tags: (@list Z)) (x: Z) (y: Z) (labels: 
   **  (IntArray.full y n ys )
   **  (IntArray.full labels n tags )
 |--
-  “ (Spec xs ys k retval ) ”
+  “ (MinimumRectangleCoverArea xs ys k retval ) ”
   &&  (IntArray.full x n xs )
   **  (IntArray.full y n ys )
   **  (IntArray.full labels n tags )
@@ -3109,13 +3112,13 @@ forall (xs: (@list Z)) (ys: (@list Z)) (tags: (@list Z)) (x: Z) (y: Z) (labels: 
 forall (xs: (@list Z)) (ys: (@list Z)) (tags: (@list Z)) (n: Z) (k: Z) (retval: Z)  (PreH1 : (AssignmentMinimum xs ys tags 0 k k 250001 retval )) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (1 <= k)) (PreH5 : (k <= 4)) (PreH6 : ((@Forall Z) (Z.le (0)) xs )) (PreH7 : ((@Forall Z) (Z.ge (500)) xs )) (PreH8 : ((@Forall Z) (Z.le (0)) ys )) (PreH9 : ((@Forall Z) (Z.ge (500)) ys )),
   TT && emp 
 |--
-  “ (Spec xs ys k retval ) ”
+  “ (MinimumRectangleCoverArea xs ys k retval ) ”
   &&  emp
 ).
 
 Definition P1034_return_wit_1_split_goal_1 :=
 forall (xs: (@list Z)) (ys: (@list Z)) (tags: (@list Z)) (n: Z) (k: Z) (retval: Z)  (PreH1 : (AssignmentMinimum xs ys tags 0 k k 250001 retval )) (PreH2 : (1 <= n)) (PreH3 : (n <= 50)) (PreH4 : (1 <= k)) (PreH5 : (k <= 4)) (PreH6 : ((@Forall Z) (Z.le (0)) xs )) (PreH7 : ((@Forall Z) (Z.ge (500)) xs )) (PreH8 : ((@Forall Z) (Z.le (0)) ys )) (PreH9 : ((@Forall Z) (Z.ge (500)) ys )),
-  (Spec xs ys k retval )
+  (MinimumRectangleCoverArea xs ys k retval )
 .
 
 Definition P1034_partial_solve_wit_1_pure :=

@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -975,6 +977,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_entail_wit_8
   left
   intro n m fl il kl dl N W x fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hidx0:0 ≤ (x)*W+(0) ∧ (x)*W+(0) < (n+1)*W:=by rw[H3];exact flat_bounds n m (x) (0) (by omega) (by omega) (by omega) (by omega)
   have hsp:
@@ -1124,6 +1127,7 @@ theorem proof_of_solver_entail_wit_10 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_entail_wit_10
   left
   intro n m fl il kl dl N W x y fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hidx0:0 ≤ (x)*W+(y) ∧ (x)*W+(y) < (n+1)*W:=by rw[H3];exact flat_bounds n m (x) (y) (by omega) (by omega) (by omega) (by omega)
   have hidx1:0 ≤ (x-1)*W+(y) ∧ (x-1)*W+(y) < (n+1)*W:=by rw[H3];exact flat_bounds n m (x-1) (y) (by omega) (by omega) (by omega) (by omega)
@@ -1434,6 +1438,7 @@ theorem proof_of_solver_entail_wit_13 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_goal.solver_entail_wit_13
   left
   intro n m fl il kl dl N W x fac ifac K D H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P080_1204E_natasha_sasha_and_prefix_sums_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro heap hh
   have hidx0:0 ≤ (n)*W+(m) ∧ (n)*W+(m) < (n+1)*W:=by rw[H3];exact flat_bounds n m (n) (m) (by omega) (by omega) (by omega) (by omega)
   have hsp:

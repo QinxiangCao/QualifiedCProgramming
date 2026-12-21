@@ -6,13 +6,15 @@ set_option maxRecDepth 4000
 set_option linter.unusedVariables false
 
 namespace SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
 open minimal_representation_goal minimal_representation_lib
 open scoped SimpleC.SL.SAC
 local instance : SacContext := ⟨naive_C_Rules⟩
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
 attribute [local irreducible]
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.full
   SimpleC.SL.ArrayLibCore.ArrayLibCoreSig.ArrayLib.seg
@@ -32,6 +34,7 @@ theorem proof_of_minimal_representation_entail_wit_1_split_goal_1 : minimal_repr
 theorem proof_of_minimal_representation_entail_wit_1_split_goal_spatial : minimal_representation_entail_wit_1_split_goal_spatial := by
   unfold minimal_representation_entail_wit_1_split_goal_spatial
   intro l best n_pre PreH1 PreH2 PreH3 PreH4 PreH5 PreH6
+  letI : CEnv := minimal_representation_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   change _ |-- intArray.undef_seg (&("b")) 0 n_pre **
     intArray.seg (&("b")) n_pre (n_pre+0) ([] : List Int) **
     intArray.undef_seg (&("b")) (n_pre+0) (2*n_pre) **
@@ -342,6 +345,7 @@ theorem proof_of_minimal_representation_entail_wit_9 : minimal_representation_en
 theorem proof_of_minimal_representation_entail_wit_10_split_goal_spatial : minimal_representation_entail_wit_10_split_goal_spatial := by
   unfold minimal_representation_entail_wit_10_split_goal_spatial
   intro l best n_pre i j k PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16
+  letI : CEnv := minimal_representation_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   sep_apply (intArray.full_to_undef_full (&("b")) (2*n_pre) (l++l))
   sep_apply (intArray.undef_full_to_undef_seg (&("b")) (2*n_pre))
   sep_apply (intArray.undef_seg_merge_to_undef_full (&("b")) 0 (2*n_pre) 2000 ⟨by omega, by omega⟩)
@@ -365,10 +369,9 @@ theorem proof_of_minimal_representation_entail_wit_3 : minimal_representation_en
   intro l best a n out p hp hn hnmax hl hb hbmax hp0 hpn hminimal
   have he : p = n := by omega
   rw [he, sublist_self l n hl.symm, show n+n = 2*n by omega]
-  sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (intArray.undef_seg_empty (&("b")) n)).1)
-  sep_apply (((naive_C_Rules.toContext.logic_equiv_derivable1 _ _).mp
-    (intArray.undef_seg_empty (&("b")) (2*n))).1)
+  letI : CEnv := minimal_representation_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
+  sep_apply (intArray.undef_seg_empty (&("b")) n).1
+  sep_apply (intArray.undef_seg_empty (&("b")) (2*n)).1
   sep_apply (intArray.seg_merge_to_full (&("b")) 0 n (2*n) l l (by omega))
   have hstate := MRCandidateState_initial__candidate_boundaries l best (by omega) hminimal
   Left

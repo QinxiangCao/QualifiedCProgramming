@@ -1,5 +1,7 @@
 """Generation tasks, input discovery and command construction for QCP examples."""
 
+from __future__ import annotations
+
 from collections import OrderedDict
 from dataclasses import dataclass
 from functools import cache
@@ -65,129 +67,148 @@ EXTRA_ARGS = {
     "LLM_bench/NOIP/y2001/P1026/P1026.c": [
         "-slp", "QCP_examples/verification/builtin/", "SimpleC.Verification.BuiltIn",
     ],
-    # Keep the libc models' established architecture and byte order; see
-    # QCP_examples/stdlib/tools/verify.py. These are not host defaults.
-    "stdlib/musl/strstr_RL.c": ["--arch", "64", "--endian", "big"],
-    "stdlib/musl/strstr_rel_cleanup.strategies": ["--arch", "64", "--endian", "big"],
-    "stdlib/glibc/two-way_RL.c": ["--arch", "32", "--endian", "big"],
-    "stdlib/glibc/horspool_memmem_RL.c": ["--arch", "32", "--endian", "big"],
-    "stdlib/glibc/available.c": ["--arch", "32", "--endian", "big"],
-    "stdlib/glibc/two-way_dynamic_RL.c": ["--arch", "32", "--endian", "big"],
-    "stdlib/glibc/horspool_dynamic_RL.c": ["--arch", "32", "--endian", "big"],
-    "stdlib/glibc/strstr_tw_bridge.c": ["--arch", "32", "--endian", "big"],
-    "stdlib/glibc/strstr_RL.c": ["--arch", "32", "--endian", "big"],
-    "stdlib/glibc/strlen_word.c": ["--arch", "64", "--endian", "little", "--CRules", "naive_C_Rules"],
-    "stdlib/glibc/memmove_bytes.c": ["--arch", "64", "--endian", "little"],
-    "stdlib/glibc/memmove_loops.c": ["--arch", "64", "--endian", "little"],
-    "stdlib/glibc/memmove.c": ["--arch", "64", "--endian", "little"],
+    "LLM_bench/NOIP/y2020/P7114/P7114.c": [
+        "-slp", "QCP_examples/verification/builtin/", "SimpleC.Verification.BuiltIn",
+    ],
+    "LLM_bench/NOIP/y2020/P7115/P7115.c": [
+        "-slp", "QCP_examples/verification/builtin/", "SimpleC.Verification.BuiltIn",
+    ],
+    "LLM_bench/NOIP/y2020/P7116/P7116.c": [
+        "-slp", "QCP_examples/verification/builtin/", "SimpleC.Verification.BuiltIn",
+    ],
+    "LLM_bench/NOIP/y2024/P11361/P11361.c": [
+        "-slp", "QCP_examples/verification/builtin/", "SimpleC.Verification.BuiltIn",
+    ],
+    "LLM_bench/NOIP/y2024/P11362/P11362.c": [
+        "-slp", "QCP_examples/verification/builtin/", "SimpleC.Verification.BuiltIn",
+    ],
 }
 
-# Keep existing proof module names when they differ from the C filename.
-OUTPUT_STEMS = {
-    "LLM_bench/NOIP/y2001/P1025/P1025.c": "p1025",
-    "LLM_bench/NOIP/y2001/P1026/P1026.c": "p1026",
-    "LLM_bench/NOIP/y2002/P1031/P1031.c": "p1031",
-    "stdlib/musl/strstr_RL.c": "strstr_rel",
-    "stdlib/glibc/two-way_RL.c": "two_way_rel",
-    "stdlib/glibc/horspool_memmem_RL.c": "horspool_memmem_rel",
-    "stdlib/glibc/two-way_dynamic_RL.c": "two_way_dynamic",
-    "stdlib/glibc/horspool_dynamic_RL.c": "horspool_dynamic",
-    "stdlib/glibc/strstr_RL.c": "strstr",
+# These strategies depend on a record declared in the consumer, not its header.
+STRATEGY_PROGRAM_OWNERS = {
+    f"{folder}/eval.strategies": "eval_c_program"
+    for folder in ("QCP_demos_human", "QCP_demos_LLM")
 }
 
-# These libc cases prove every VC in manual, including solver-classified
-# automatic obligations. Preserve their admission-free assembly on refresh.
-MANUAL_ONLY_CASES = frozenset({
-    "stdlib/glibc/available.c",
-    "stdlib/glibc/memmove_bytes.c",
-    "stdlib/glibc/memmove_loops.c",
-    "stdlib/glibc/memmove.c",
-    "stdlib/glibc/strstr_tw_bridge.c",
-})
-
-# Explicitly retain existing, kernel-checked manual proofs when regeneration
-# moves the same VC into the automatic classification.
-PREFER_MANUAL_FIELDS = {
-    "stdlib/musl/strstr_RL.c": {
-        "proof_of_twoway_strstr_partial_solve_wit_36":
-            "proof_of_twoway_strstr_partial_solve_wit_36",
-        "proof_of_twoway_strstr_partial_solve_wit_37":
-            "proof_of_twoway_strstr_partial_solve_wit_37",
-    },
-    "stdlib/glibc/horspool_memmem_RL.c": {
-        "proof_of_horspool_memmem_refinement_entail_wit_10_2":
-            "proof_of_horspool_memmem_refinement_entail_wit_10_2",
-    },
-    "stdlib/glibc/horspool_dynamic_RL.c": {
-        "proof_of_horspool_memmem_refinement_entail_wit_11_2":
-            "proof_of_horspool_memmem_refinement_entail_wit_11_2",
-    },
-    "stdlib/glibc/two-way_RL.c": {
-        "proof_of_two_way_long_needle_entail_wit_16":
-            "proof_of_two_way_long_needle_entail_wit_16",
-    },
-    "stdlib/glibc/two-way_dynamic_RL.c": {
-        "proof_of_two_way_long_needle_entail_wit_18":
-            "proof_of_two_way_long_needle_entail_wit_18",
-    },
-    "test_code_verify/mpz_gcd_divides_check.c": {
-        "proof_of_mpz_gcd_divides_check_partial_solve_wit_12":
-            "verified_mpz_gcd_divides_check_partial_solve_wit_12",
-    },
-    "LLM_bench/NOIP/y2001/P1026/P1026.c": {
-        "proof_of_max_words_entail_wit_4": "verified_max_words_entail_wit_4",
-    },
-    "LLM_bench/Engineering/string/memchr.c": {
-        "proof_of_memchr_entail_wit_2": "verified_memchr_entail_wit_2",
-    },
-    "LLM_bench/Engineering/string/search.c": {
-        "proof_of_memchr_entail_wit_2": "verified_memchr_entail_wit_2",
-    },
-    "LLM_bench/Codeforces/examples_shard00/P010_48A_rock_paper_scissors.c": {
-        "proof_of_solver_entail_wit_2_1": "verified_solver_entail_wit_2_1",
-        "proof_of_solver_entail_wit_2_2": "verified_solver_entail_wit_2_2",
-    },
-    "LLM_bench/Codeforces/examples_shard00/P063_1977C_nikita_and_lcm.c": {
-        "proof_of_solver_entail_wit_1": "verified_solver_entail_wit_1",
-    },
-    "LLM_bench/Codeforces/examples_shard00/P047_1523C_compression_and_expansion.c": {
-        "proof_of_solver_entail_wit_7": "proof_of_solver_entail_wit_7",
-    },
-    "LLM_bench/Codeforces/examples_shard09/P002_1382A_common_subsequence.c": {
-        "proof_of_solver_entail_wit_5": "verified_solver_entail_wit_5",
-    },
-    "LLM_bench/Codeforces/examples_shard09/P004_2008B_square_or_not.c": {
-        "proof_of_solver_entail_wit_7_5": "verified_solver_entail_wit_7_5",
-    },
-    "LLM_bench/Codeforces/examples_shard09/P005_707A_brains_photos.c": {
-        "proof_of_solver_entail_wit_2": "verified_solver_entail_wit_2",
-    },
-    "LLM_bench/Codeforces/examples_shard09/P018_1382B_sequential_nim.c": {
-        "proof_of_solver_entail_wit_2": "verified_solver_entail_wit_2",
-    },
-    "LLM_bench/Codeforces/examples_shard09/P053_1594D_the_number_of_imposters.c": {
-        "proof_of_solver_entail_wit_14_3": "verified_solver_entail_wit_14_3",
-    },
-    "LLM_bench/Codeforces/examples_shard09/P083_938E_max_history.c": {
-        "proof_of_solver_entail_wit_6": "verified_solver_entail_wit_6",
-    },
-    "Applications_human/CDCL/CDCL_qcp_solver.c": {
-        "proof_of_decide_entail_wit_5": "verified_decide_entail_wit_5",
-    },
-    "Applications_human/CDCL/CDCL_qcp.c": {
-        "proof_of_decide_entail_wit_5": "verified_decide_entail_wit_5",
-    },
+NOIP_IMPORT_STEMS = {
+    # Preserve the lowercase module names of the earlier proof batches.
+    "LLM_bench/NOIP/y2005/P1051/P1051.c": "p1051",
+    "LLM_bench/NOIP/y2005/P1052/P1052.c": "p1052",
+    "LLM_bench/NOIP/y2005/P1053/P1053.c": "p1053",
+    "LLM_bench/NOIP/y2009/P1071/P1071.c": "p1071",
+    "LLM_bench/NOIP/y2009/P1072/P1072.c": "p1072",
+    "LLM_bench/NOIP/y2009/P1074/P1074.c": "p1074",
+    "LLM_bench/NOIP/y2011/P1003/P1003.c": "p1003",
+    "LLM_bench/NOIP/y2011/P1311/P1311.c": "p1311",
+    "LLM_bench/NOIP/y2013/P1966/P1966.c": "p1966",
+    "LLM_bench/NOIP/y2013/P1969/P1969.c": "p1969",
+    "LLM_bench/NOIP/y2015/P2668/P2668.c": "p2668",
+    "LLM_bench/NOIP/y2017/P3951/P3951.c": "p3951",
+    "LLM_bench/NOIP/y2017/P3952/P3952.c": "p3952",
+    "LLM_bench/NOIP/y2021/P7960/P7960.c": "p7960",
+    "LLM_bench/NOIP/y2021/P7961/P7961.c": "p7961",
+    "LLM_bench/NOIP/y2023/P9868/P9868.c": "p9868",
+    "LLM_bench/NOIP/y2023/P9869/P9869.c": "p9869",
+    "LLM_bench/NOIP/y2023/P9870/P9870.c": "p9870",
+    "LLM_bench/NOIP/y2025/P14635/P14635.c": "p14635",
+    "LLM_bench/NOIP/y2025/P14636/P14636.c": "p14636",
+    # Cao Shuyuan NOIP import: retain the supplied proof module stems.
+    "LLM_bench/NOIP/y2008/P1057/P1057.c": "ballgame",
+    "LLM_bench/NOIP/y2008/P1055/P1055.c": "isbn",
+    "LLM_bench/NOIP/y2008/P1149/P1149.c": "matches",
+    "LLM_bench/NOIP/y2008/P1006/P1006.c": "notes",
+    "LLM_bench/NOIP/y2008/P1056/P1056.c": "seating",
+    "LLM_bench/NOIP/y2008/P1125/P1125.c": "monkey",
+    "LLM_bench/NOIP/y2008/P1058/P1058.c": "stereogram",
+    "LLM_bench/NOIP/y2010/P1179/P1179.c": "digit_statistics",
+    "LLM_bench/NOIP/y2010/P1540/P1540.c": "translation",
+    "LLM_bench/NOIP/y2010/P1158/P1158.c": "missile",
+    "LLM_bench/NOIP/y2010/P1525/P1525.c": "prison",
+    "LLM_bench/NOIP/y2010/P1199/P1199.c": "kingdoms",
+    "LLM_bench/NOIP/y2010/P1541/P1541.c": "turtle",
+    "LLM_bench/NOIP/y2010/P1190/P1190.c": "water_queue",
+    "LLM_bench/NOIP/y2010/P1514/P1514.c": "water_city",
+    "LLM_bench/NOIP/y2012/P1083/P1083.c": "classroom_borrowing",
+    "LLM_bench/NOIP/y2012/P1082/P1082.c": "congruence_equation",
+    "LLM_bench/NOIP/y2012/P1077/P1077.c": "flower_arrangement",
+    "LLM_bench/NOIP/y2012/P1080/P1080.c": "kings_game",
+    "LLM_bench/NOIP/y2012/P1075/P1075.c": "prime_factorization",
+    "LLM_bench/NOIP/y2012/P1076/P1076.c": "treasure_hunt",
+    "LLM_bench/NOIP/y2012/P1079/P1079.c": "vigenere_cipher",
+    "LLM_bench/NOIP/y2014/P2141/P2141.c": "abacus_revision",
+    "LLM_bench/NOIP/y2014/P2312/P2312.c": "equation_fast",
+    "LLM_bench/NOIP/y2014/P1941/P1941.c": "flappy",
+    "LLM_bench/NOIP/y2014/P2118/P2118.c": "ratio_revision",
+    "LLM_bench/NOIP/y2014/P1328/P1328.c": "rps",
+    "LLM_bench/NOIP/y2014/P2239/P2239.c": "spiral_revision",
+    "LLM_bench/NOIP/y2014/P2258/P2258.c": "submatrix_revision",
+    "LLM_bench/NOIP/y2014/P2038/P2038.c": "wireless",
+    "LLM_bench/NOIP/y2016/P2822/caoshuyuan/P2822.c": "binomial",
+    "LLM_bench/NOIP/y2016/P1909/P1909.c": "pencils",
+    "LLM_bench/NOIP/y2016/P2827/P2827.c": "worms",
+    "LLM_bench/NOIP/y2016/P2058/P2058.c": "harbor",
+    "LLM_bench/NOIP/y2016/P2119/P2119.c": "magic",
+    "LLM_bench/NOIP/y2016/P2010/P2010.c": "paldates",
+    "LLM_bench/NOIP/y2016/P1563/P1563.c": "toy",
+    "LLM_bench/NOIP/y2018/P5016/P5016.c": "dragon",
+    "LLM_bench/NOIP/y2018/P5020/caoshuyuan/P5020.c": "money",
+    "LLM_bench/NOIP/y2018/P5023/P5023.c": "game",
+    "LLM_bench/NOIP/y2018/P5019/caoshuyuan/P5019.c": "road",
+    "LLM_bench/NOIP/y2018/P5017/P5017.c": "bus",
+    "LLM_bench/NOIP/y2018/P5015/P5015.c": "title",
+    "LLM_bench/NOIP/y2020/P7115/P7115.c": "ball",
+    "LLM_bench/NOIP/y2020/P7114/P7114.c": "stringmatch",
+    "LLM_bench/NOIP/y2020/P7116/P7116.c": "walk_compact",
+    "LLM_bench/NOIP/y2022/P8866/P8866.c": "meow",
+    "LLM_bench/NOIP/y2022/P8865/P8865.c": "plant",
+    "LLM_bench/NOIP/y2024/P11361/P11361.c": "edit",
+    "LLM_bench/NOIP/y2024/P11362/P11362.c": "assign",
+    "LLM_bench/NOIP/y2026/P18117/P18117.c": "bird",
+    "LLM_bench/NOIP/y2026/P18116/P18116.c": "brave",
+    "LLM_bench/NOIP/y2026/P18115/P18115.c": "chord",
 }
 
-# The excluded, manually maintained aggregate exports these three modules.
-# This layout only supports checker refresh; it does not add a generation task.
-AUTO_PROOF_FIELD_SOURCES = {
-    "Applications_human/CDCL/CDCL_qcp.c": (
-        "CDCL_qcp_solver_proof_auto.v",
-        "CDCL_qcp_bcp_proof_auto.v",
-        "CDCL_qcp_backtrack_proof_auto.v",
-    ),
+ROCQ_EXTRA_ARGS = {
+    **{path: ["--input-file-name=" + stem + ".c"] for path, stem in NOIP_IMPORT_STEMS.items()},
+    **{path: ["--def-file-name=" + owner] for path, owner in STRATEGY_PROGRAM_OWNERS.items()},
+    # The split translation units include CDCL_qcp.c as a header fragment.
+    # It must not own the standalone strategy's complete layout.
+    "Applications_human/CDCL/CDCL_qcp.strategies": ["--def-file-name=CDCL_qcp_strategy_program"],
+    # Keep the established Rocq module names used by the existing proofs.
+    "test_code_verify/test_mpz_div_identity.c": ["--input-file-name=di.c"],
+    "LLM_bench/NOIP/y2001/P1025/P1025.c": ["--input-file-name=p1025.c"],
+    "LLM_bench/NOIP/y2001/P1026/P1026.c": ["--input-file-name=p1026.c"],
+    "LLM_bench/NOIP/y2002/P1031/P1031.c": ["--input-file-name=p1031.c"],
 }
+
+# family, C source, formal stem, pointer width, generator byte-order option
+STDLIB_CASES = [
+    ('musl', 'strstr_RL.c', 'strstr_rel', 64, 'big'),
+    ('glibc', 'two-way_RL.c', 'two_way_rel', 32, 'big'),
+    ('glibc', 'horspool_memmem_RL.c', 'horspool_memmem_rel', 32, 'big'),
+    ('glibc', 'available.c', 'available', 32, 'big'),
+    ('glibc', 'two-way_dynamic_RL.c', 'two_way_dynamic', 32, 'big'),
+    ('glibc', 'horspool_dynamic_RL.c', 'horspool_dynamic', 32, 'big'),
+    ('glibc', 'strstr_tw_bridge.c', 'strstr_tw_bridge', 32, 'big'),
+    ('glibc', 'strstr_RL.c', 'strstr', 32, 'big'),
+    ('glibc', 'strlen_word.c', 'strlen_word', 64, 'little'),
+    ('glibc', 'memmove_bytes.c', 'memmove_bytes', 64, 'little'),
+    ('glibc', 'memmove_loops.c', 'memmove_loops', 64, 'little'),
+    ('glibc', 'memmove.c', 'memmove', 64, 'little'),
+]
+for family, source, stem, bits, endian in STDLIB_CASES:
+    flags = ["--arch", str(bits), "--endian", endian]
+    if stem != Path(source).stem:
+        flags.append("--input-file-name=" + stem + ".c")
+    ROCQ_EXTRA_ARGS[f"stdlib/{family}/{source}"] = flags
+ROCQ_EXTRA_ARGS["stdlib/musl/strstr_rel_cleanup.strategies"] = ["--arch", "64", "--endian", "big"]
+
+
+def is_libc_example(relative: Path) -> bool:
+    # Only the public library at stdlib/ is SimpleC.StdLib. The libc case
+    # studies have their own proofs and live under SimpleC.EE.stdlib.
+    return relative.parts[:2] in {("stdlib", "glibc"), ("stdlib", "musl")}
+
 
 # Public source roots, their Rocq output directories and logical namespaces.
 LIBRARIES = OrderedDict(
@@ -225,6 +246,181 @@ GenerationTask: TypeAlias = ProgramVC | StrategyVC | BuiltinExport
 TASK_TYPES = {"builtin": BuiltinExport, "strategy": StrategyVC, "program": ProgramVC}
 
 
+def configured_args(source: Path) -> list[str]:
+    name = source.relative_to(SOURCES).as_posix()
+    return EXTRA_ARGS.get(name, []) + ROCQ_EXTRA_ARGS.get(name, [])
+
+
+def configured_value(source: Path, *names: str) -> str | None:
+    args = configured_args(source)
+    value = None
+    for index, arg in enumerate(args):
+        if arg in names and index + 1 < len(args):
+            value = args[index + 1]
+        elif any(arg.startswith(name + "=") for name in names):
+            value = arg.split("=", 1)[1]
+    return value
+
+
+def header_owner(source: Path, root: Path = ROOT) -> str | None:
+    """Read the same first-64-line Coq Def marker as the Rocq printer."""
+    if not (root / source).is_file():
+        return None
+    text = "\n".join((root / source).read_text(encoding="utf-8").splitlines()[:64])
+    marker = re.search(r"(?:/\* |// |/\*@\s*|//@\s*)Coq\s+(?:Layout\s+)?Def\s+([a-zA-Z0-9_]+)", text)
+    return marker.group(1) if marker else None
+
+
+def include_directories(source: Path) -> list[Path]:
+    directories = list(source.parents)[: len(source.relative_to(SOURCES).parts) - 1]
+    relative = source.relative_to(SOURCES)
+    directories += [SOURCES / name for name in LIBRARIES]
+    for prefix, names in EXTRA_INCLUDE_DIRS.items():
+        if Path(prefix) in relative.parents:
+            directories += [SOURCES / name for name in names]
+    directories.append(SOURCES)
+    return list(OrderedDict.fromkeys(directories))
+
+
+def included_headers(source: Path, root: Path = ROOT) -> list[Path]:
+    """Conservatively inventory optional outputs, leaving C parsing to the tool.
+
+    Conditional includes may over-approximate this set; outputs are optional.
+    Unresolved/system includes remain the preprocessor's responsibility.
+    """
+    seen = {source}
+    pending = [source]
+    headers = []
+    search = include_directories(source)
+    while pending:
+        current = pending.pop()
+        if not (root / current).is_file():
+            continue
+        text = (root / current).read_text(encoding="utf-8")
+        for name in re.findall(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]', text, re.M):
+            for directory in [current.parent, *search]:
+                candidate = directory / name
+                if (root / candidate).is_file():
+                    resolved = (root / candidate).resolve()
+                    try:
+                        candidate = resolved.relative_to(root.resolve())
+                    except ValueError:
+                        candidate = resolved
+                    if candidate not in seen:
+                        seen.add(candidate)
+                        pending.append(candidate)
+                        if candidate.suffix.lower() in {".h", ".c"}:
+                            headers.append(candidate)
+                    break
+    return sorted(headers)
+
+
+def module_stem(raw: str) -> str:
+    stem = re.sub(r"[^a-zA-Z0-9_]", "_", raw)
+    prefix = "" if raw and re.match(r"[a-zA-Z_]", raw) else "C_"
+    return prefix + (stem or "d")
+
+
+def header_module_stem(raw: str, extension: str = ".h") -> str:
+    """Match the printer's default header owner without shadowing a library."""
+    stem = module_stem(raw)
+    return stem + ("_c_program" if extension.lower() == ".c" else "_h_program")
+
+
+def output_stem(source: Path) -> str:
+    """Match the native output naming override without changing the input path."""
+    override = configured_value(source, "--input-file-name")
+    return module_stem(Path(override).stem if override else source.stem)
+
+
+def definition_outputs(task: ProgramVC | StrategyVC,
+                       root: Path = ROOT) -> list[GeneratedFile]:
+    """Inventory optional printer outputs in the consumer's logical namespace.
+
+    Marked headers name prebuilt owners, which the printer imports without
+    regenerating. Unmarked headers can produce source-scoped definition files.
+    Whether a header contains usable types remains the printer's decision.
+    """
+    source = task.source
+    headers = included_headers(source, root)
+    names = {header_module_stem(header.stem, header.suffix) for header in headers
+             if header_owner(header, root) is None}
+    explicit = configured_value(source, "--def-file-name", "--coq-def-file-name")
+    stem = output_stem(source)
+    own = explicit or stem + "_c_program"
+    names.add(own)
+    # The printer chooses this only when an actual header type owns own.
+    # Include all candidate names: an include can contain no C types at all.
+    owners = {header_owner(h, root) or header_module_stem(h.stem, h.suffix) for h in headers}
+    if explicit is None and own in owners:
+        suffix = 1
+        fallback = stem + "_program_def"
+        while fallback in owners:
+            names.add(fallback)
+            suffix += 1
+            fallback = stem + f"_program_def_{suffix}"
+        names.add(fallback)
+    files = []
+    for name in sorted(names):
+        # Program/layout is Rules-independent; Specs and header derivations
+        # live in separate files. All are optional according to native output.
+        for suffix in ((".v",) if isinstance(task, StrategyVC) else (".v", "_spec.v")):
+            filename = name + suffix
+            files.append(GeneratedFile(output_directory(source.parent) / filename,
+                                       Path(filename), optional=True))
+        if isinstance(task, StrategyVC):
+            continue
+        filename = name + "_spec_proof.v"
+        files.append(GeneratedFile(output_directory(source.parent) / filename,
+                                   Path(filename + ".in"), manual=True, optional=True))
+    return files
+
+
+def validate_prebuilt_headers(task: ProgramVC | StrategyVC, generated: Path,
+                             root: Path = ROOT) -> None:
+    """Check actual imports: inactive includes must not cause false failures.
+
+    A marked header is an import, not permission to generate or overwrite it.
+    The printer decides which headers contain types and therefore need owners.
+    """
+    namespace = logic_path(task.source.parent)
+    definitions = {namespace + "." + file.candidate.stem: generated / file.candidate
+                   for file in definition_outputs(task, root)}
+    suffix = "_strategy_goal.v" if isinstance(task, StrategyVC) else "_goal.v"
+    pending = [generated / (output_stem(task.source) + suffix)]
+    visited, imported = set(), set()
+    while pending:
+        path = pending.pop()
+        if path in visited or not path.is_file():
+            continue
+        visited.add(path)
+        for line in path.read_text(encoding="utf-8").splitlines():
+            match = re.fullmatch(r"\s*(?:From\s+(\S+)\s+)?Require\s+(?:Import|Export)\s+(.+)\.\s*", line)
+            if match is None:
+                continue
+            prefix = match[1] + "." if match[1] else ""
+            for name in match[2].split():
+                module = prefix + name
+                imported.add(module)
+                if module in definitions:
+                    pending.append(definitions[module])
+    for header in included_headers(task.source, root):
+        owner = header_owner(header, root)
+        if owner is None:
+            continue
+        module = namespace + "." + owner
+        if module not in imported:
+            continue
+        definition = output_directory(task.source.parent) / (owner + ".v")
+        if not (root / definition).is_file() and not (generated / (owner + ".v")).is_file():
+            raise FileNotFoundError(
+                f"Marked header {header} imports {module}, "
+                f"but {definition} is missing. Generate this header with --coq-def-only "
+                f"and --def-file-name={owner} in that output directory, using the "
+                "consumer's Rules, before generating the consumer."
+            )
+
+
 @dataclass(frozen=True)
 class GeneratedFile:
     """A source-tree destination and its path inside a candidate output directory."""
@@ -235,52 +431,7 @@ class GeneratedFile:
     optional: bool = False
 
 
-def output_stem(source: Path) -> str:
-    return OUTPUT_STEMS.get(source.relative_to(SOURCES).as_posix(), source.stem)
-
-
-def apply_proof_assembly_policy(task: GenerationTask, output: Path) -> None:
-    """Retain per-case proof ownership without changing any generated VC."""
-    if not isinstance(task, ProgramVC):
-        return
-    case = task.source.relative_to(SOURCES).as_posix()
-    if case not in MANUAL_ONLY_CASES and case not in PREFER_MANUAL_FIELDS:
-        return
-    stem = output_stem(task.source)
-    path = output / f"{stem}_goal_check.v"
-    text = path.read_text(encoding="utf-8")
-    header = f"Require Import {stem}_goal {stem}_proof_auto {stem}_proof_manual."
-    include = f"  Include {stem}_proof_auto.\n"
-    if text.count(header) != 1 or text.count(include) != 1 or "Module VC_Correctness : VC_Correct." not in text:
-        raise ValueError(f"Unexpected generated goal-check structure: {path}")
-    if case in MANUAL_ONLY_CASES:
-        text = text.replace(header, f"Require Import {stem}_goal {stem}_proof_manual.").replace(include, "")
-        comment = ("(* Generated with the manual-only policy in scripts/generation_tasks.py.\n"
-                   "   Every VC, including automatic obligations, is checked from manual. *)\n")
-    else:
-        preferred = PREFER_MANUAL_FIELDS[case]
-        fields = []
-        for filename in AUTO_PROOF_FIELD_SOURCES.get(case, (f"{stem}_proof_auto.v",)):
-            auto = (output / filename).read_text(encoding="utf-8")
-            fields.extend(re.findall(r"^Lemma (proof_of_\w+)\s*:", auto, re.MULTILINE))
-        if (len(fields) != len(set(fields)) or not preferred.keys() <= set(fields)
-                or any(not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", helper)
-                       for helper in preferred.values())):
-            raise ValueError(f"Unexpected automatic proof fields for manual preference: {path}")
-        aliases = "".join(f"  Definition {name} := {stem}_proof_auto.{name}.\n"
-                          for name in fields if name not in preferred)
-        aliases += "".join(f"  Definition {name} := {stem}_proof_manual.{helper}.\n"
-                           for name, helper in preferred.items() if name != helper)
-        text = text.replace(include, aliases)
-        comment = ("(* Generated with explicit manual field ownership in scripts/generation_tasks.py.\n"
-                   "   Automatic aliases exclude the configured, proved manual fields. *)\n")
-    path.write_text(
-        comment + text,
-        encoding="utf-8",
-    )
-
-
-def outputs(task: GenerationTask, builtin_names=()) -> list[GeneratedFile]:
+def outputs(task: GenerationTask, builtin_names=(), *, root: Path = ROOT) -> list[GeneratedFile]:
     match task:
         case BuiltinExport():
             files = []
@@ -294,19 +445,18 @@ def outputs(task: GenerationTask, builtin_names=()) -> list[GeneratedFile]:
                         Path("proofs") / (filename + (".in" if manual else "")), manual))
             return files
         case ProgramVC(source):
-            suffixes = ("goal", "proof_auto", "goal_check", "def", "proof_manual")
+            suffixes = ("goal", "proof_auto", "goal_check", "proof_manual")
             manual_suffix = "proof_manual"
         case StrategyVC(source):
             suffixes = ("strategy_goal", "strategy_goal_check", "strategy_proof")
             manual_suffix = "strategy_proof"
         case _:
             raise TypeError(f"Unknown generation task: {task!r}")
-    stem = output_stem(source)
     return [GeneratedFile(
-        output_directory(source.parent) / f"{stem}_{suffix}.v",
-        Path(f"{stem}_{suffix}.v" + (".in" if suffix == manual_suffix else "")),
-        manual=suffix == manual_suffix, optional=suffix == "def",
-    ) for suffix in suffixes]
+        output_directory(source.parent) / f"{output_stem(source)}_{suffix}.v",
+        Path(f"{output_stem(source)}_{suffix}.v" + (".in" if suffix == manual_suffix else "")),
+        manual=suffix == manual_suffix,
+    ) for suffix in suffixes] + definition_outputs(task, root)
 
 
 @cache
@@ -329,25 +479,16 @@ def task_name(task: GenerationTask) -> str:
 
 def logic_path(directory: Path) -> str:
     relative = directory.relative_to(SOURCES)
-    # libc case proofs and models predate the shared StdLib extraction.
-    if relative.parts[:2] in (("stdlib", "glibc"), ("stdlib", "musl")):
-        return ".".join(("SimpleC", "EE", *relative.parts))
     if relative.parts[:2] == ("verification", "builtin"):
         return ".".join(("SimpleC.Verification.BuiltIn", *relative.parts[2:]))
-    if relative.parts and relative.parts[0] in LIBRARIES:
+    if relative.parts and relative.parts[0] in LIBRARIES and not is_libc_example(relative):
         return ".".join((LIBRARIES[relative.parts[0]][1], *relative.parts[1:]))
     return ".".join(("SimpleC", "EE", *relative.parts))
 
 
 def search_args(source: Path) -> list[str]:
     # Nearest directory first, then ancestors and the shared example library.
-    directories = list(source.parents)[: len(source.relative_to(SOURCES).parts) - 1]
-    relative = source.relative_to(SOURCES)
-    directories += [SOURCES / name for name in LIBRARIES]
-    for prefix, names in EXTRA_INCLUDE_DIRS.items():
-        if Path(prefix) in relative.parents:
-            directories += [SOURCES / name for name in names]
-    directories.append(SOURCES)
+    directories = include_directories(source)
     args = []
     for directory in OrderedDict.fromkeys(directories):
         args += [
@@ -364,11 +505,9 @@ def search_args(source: Path) -> list[str]:
 
 def output_directory(directory: Path) -> Path:
     relative = directory.relative_to(SOURCES)
-    if relative.parts[:2] in (("stdlib", "glibc"), ("stdlib", "musl")):
-        return Path("Rocq/examples") / relative
     if relative.parts[:2] == ("verification", "builtin"):
         return Path("Rocq/Verification/BuiltIn").joinpath(*relative.parts[2:])
-    if relative.parts and relative.parts[0] in LIBRARIES:
+    if relative.parts and relative.parts[0] in LIBRARIES and not is_libc_example(relative):
         return Path(LIBRARIES[relative.parts[0]][0]).joinpath(*relative.parts[1:])
     return Path("Rocq/examples") / relative
 
@@ -394,7 +533,6 @@ def command(task: GenerationTask, *, output: Path | None = None,
             executable = find_binary("StrategyCheck")
         case _:
             raise TypeError(f"Unknown generation task: {task!r}")
-    relative = source.relative_to(SOURCES)
     output = output if output is not None else output_directory(source.parent)
     args = [
         str(executable),
@@ -407,9 +545,7 @@ def command(task: GenerationTask, *, output: Path | None = None,
         "--no-exec-info",
     ]
     args += search_args(source)
-    args += EXTRA_ARGS.get(relative.as_posix(), [])
-    if output_stem(source) != source.stem:
-        args.append("--input-file-name=" + output_stem(source) + source.suffix)
+    args += configured_args(source)
     return args + template_args, output
 
 

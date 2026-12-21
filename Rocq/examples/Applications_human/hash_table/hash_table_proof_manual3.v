@@ -1,9 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.EE.Applications_human.hash_table Require Import hash_table_def.
+From SimpleC.EE.Applications_human.hash_table Require Import hash_table_c_program.
 From SimpleC.EE.Applications_human.hash_table Require Import hash_table_goal.
 From SimpleC.EE.Applications_human.hash_table Require Import hash_table_proof_auto.
 Import naive_C_Rules.
 From SimpleC.EE.Applications_human.hash_table Require Import hash_table_lib.
+From SimpleC.EE.Applications_human.hash_table Require Import hash_table_proof_lib.
 Local Open Scope sac.
 
 Lemma proof_of_ht_find_entail_wit_1_split_goal_1 : ht_find_entail_wit_1_split_goal_1.
@@ -43,9 +44,13 @@ Proof.
   Exists (l1 ++ [(cur_k, cur_v)]).
   Exists rest_tail.
   entailer_with ltac:(lia).
-  - sep_apply (ht_chain_seg_snoc storeK storeV
+  - pose proof (ht_chain_seg_snoc storeK storeV
       (Znth ((key_hash k) % (Zlength ptrs)) ptrs 0)
-      node cur_next cur_key cur_val cur_k cur_v l1);
+      node cur_next cur_key cur_val cur_k cur_v l1) as Hsnoc.
+    repeat rewrite eval_addr_expr_spec in Hsnoc.
+    repeat rewrite eval_addr_expr_spec.
+    cbn in Hsnoc |- *.
+    sep_apply Hsnoc;
       try lia; try cancel.
   - intros pk pv Hin.
     apply in_app_or in Hin.
@@ -74,6 +79,7 @@ Proof.
     in PreH3 by (rewrite PreH13, PreH2; split; assumption).
   unfold ht_store_map, ht_store.
   Exists key_hash hash equal key_free value_free cap bucks buckets ptrs.
+  repeat rewrite eval_addr_expr_spec. cbn -[ht_chain].
   entailer_with ltac:(idtac).
   - rewrite PreH2, PreH3.
     rewrite PreH2.
@@ -120,6 +126,7 @@ Proof.
   Exists cur_v; entailer_with ltac:(idtac).
   unfold ht_store_map_value_hole, ht_store_value_hole.
   Exists key_hash hash equal key_free value_free cap bucks buckets ptrs.
+  simpl eval_addr_expr.
   entailer_with ltac:(idtac).
   unfold ht_bucket_chains_value_hole.
   rewrite <- Hindex, <- PreH6.
@@ -131,6 +138,7 @@ Proof.
       rewrite PreH5.
       unfold ht_chain_value_hole.
       Exists l1 cur_k cur_v rest_tail node cur_key cur_next.
+      repeat rewrite eval_addr_expr_spec. cbn -[ht_chain ht_chain_seg].
       entailer_with ltac:(idtac).
       rewrite PreH3; reflexivity.
   - apply ht_specs_corable.
@@ -166,6 +174,7 @@ Qed.
 Lemma proof_of_ht_remove_entail_wit_2 : ht_remove_entail_wit_2.
 Proof.
   LLM_pre_process ltac:(auto).
+  rewrite !hash_table_header_field_address.
   subst.
   Exists nil (Znth (Z.rem (key_hash k) (Zlength ptrs)) buckets
       inhabitant) (Znth (Z.rem (key_hash k) (Zlength ptrs)) ptrs 0).
@@ -180,12 +189,16 @@ Qed.
 Lemma proof_of_ht_remove_entail_wit_5 : ht_remove_entail_wit_5.
 Proof.
   LLM_pre_process ltac:(auto).
+  rewrite !hash_table_header_field_address.
   rewrite derivable1_andp_elim2.
   Exists (pre ++ [(cur_k, cur_v)]) rest_tail cur_next.
   entailer_with ltac:(idtac).
-  - sep_apply (ht_chain_bseg_snoc storeK storeV
+  - pose proof (ht_chain_bseg_snoc storeK storeV
       (bucks + index * sizeof(PTR)) node_ref node cur_key cur_val
-      cur_k cur_v pre); [cancel | exact PreH4].
+      cur_k cur_v pre PreH4) as Hsnoc.
+    simpl eval_addr_expr in Hsnoc |- *.
+    sep_apply_l_atomic Hsnoc.
+    cancel.
   - intros pk pv Hin.
     apply in_app_or in Hin.
     destruct Hin as [Hin | [Heq | []]].
@@ -199,6 +212,7 @@ Qed.
 Lemma proof_of_ht_remove_return_wit_1 : ht_remove_return_wit_1.
 Proof.
   LLM_pre_process ltac:(auto).
+  rewrite !hash_table_header_field_address.
   Right; subst node; destruct rest as [| [rk rv] tail].
   - etransitivity.
     + apply derivable1_andp_mono; [reflexivity |].
@@ -215,7 +229,9 @@ Proof.
         (eapply buckets_abs_get_none_at; eauto).
       unfold ht_store_map, ht_store.
       Exists key_hash hash equal key_free value_free cap bucks buckets
-        (replace_Znth index head ptrs); entailer_with ltac:(idtac).
+        (replace_Znth index head ptrs).
+      simpl eval_addr_expr.
+      entailer_with ltac:(idtac).
       * rewrite logic_equiv_corable_andp_sepcon1;
           [entailer_with ltac:(idtac) | apply ht_specs_corable].
       * rewrite Zlength_replace_Znth; auto.
@@ -226,6 +242,7 @@ Qed.
 Lemma proof_of_ht_remove_return_wit_2 : ht_remove_return_wit_2.
 Proof.
   LLM_pre_process ltac:(auto).
+  rewrite !hash_table_header_field_address.
   do 2 rewrite derivable1_andp_elim2.
   Left.
   assert (Hindex : index = key_hash k mod cap) by
@@ -250,7 +267,9 @@ Proof.
     unfold ht_store_map, ht_store.
     Exists key_hash hash equal key_free value_free cap bucks
       (replace_Znth index (pre ++ rest_tail) buckets)
-      (replace_Znth index head ptrs); entailer_with ltac:(idtac).
+      (replace_Znth index head ptrs).
+    simpl eval_addr_expr.
+    entailer_with ltac:(idtac).
     + rewrite logic_equiv_corable_andp_sepcon1;
         [entailer_with ltac:(idtac) | apply ht_specs_corable].
     + rewrite Zlength_replace_Znth; auto.
@@ -260,6 +279,7 @@ Qed.
 Lemma proof_of_ht_remove_return_wit_3 : ht_remove_return_wit_3.
 Proof.
   LLM_pre_process ltac:(auto).
+  rewrite !hash_table_header_field_address.
   rewrite derivable1_andp_elim2.
   Left; subst cur_key.
   unfold entails_emp in PreH3.
@@ -292,7 +312,9 @@ Proof.
     unfold ht_store_map, ht_store.
     Exists key_hash hash equal key_free value_free cap bucks
       (replace_Znth index (pre ++ rest_tail) buckets)
-      (replace_Znth index head ptrs); entailer_with ltac:(idtac).
+      (replace_Znth index head ptrs).
+    simpl eval_addr_expr.
+    entailer_with ltac:(idtac).
     + rewrite logic_equiv_corable_andp_sepcon1;
         [entailer_with ltac:(idtac) | apply ht_specs_corable].
     + rewrite Zlength_replace_Znth; auto.
@@ -311,6 +333,7 @@ Qed.
 Lemma proof_of_ht_remove_return_wit_5 : ht_remove_return_wit_5.
 Proof.
   LLM_pre_process ltac:(auto).
+  rewrite !hash_table_header_field_address.
   rewrite derivable1_andp_elim2.
   Left.
   unfold entails_emp in PreH4.
@@ -343,7 +366,9 @@ Proof.
     unfold ht_store_map, ht_store.
     Exists key_hash hash equal key_free value_free cap bucks
       (replace_Znth index (pre ++ rest_tail) buckets)
-      (replace_Znth index head ptrs); entailer_with ltac:(idtac).
+      (replace_Znth index head ptrs).
+    simpl eval_addr_expr.
+    entailer_with ltac:(idtac).
     + rewrite logic_equiv_corable_andp_sepcon1;
         [entailer_with ltac:(idtac) | apply ht_specs_corable].
     + rewrite Zlength_replace_Znth; auto.

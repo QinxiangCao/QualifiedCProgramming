@@ -4,6 +4,7 @@ From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_div_qr_proof_a
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_div_qr_c_program.
 
 
 (* Proof stage 1. *)
@@ -245,7 +246,7 @@ Proof.
     - exact PreH12.
     - pose proof (proj2 (Z.abs_pos zd) PreH17); lia. }
   prop_apply (store_int_range
-    (&(retval_3 # "__mpz_struct" ->ₛ "_mp_alloc")) cap_3).
+    (&(retval_3 # struct "__mpz_struct" ->ₛ "_mp_alloc")) cap_3).
   Intros.
   pose proof H0 as Hcap_range.
   change Int.max_signed with 2147483647 in Hcap_range.
@@ -300,7 +301,7 @@ Proof.
     - exact PreH9.
     - pose proof (proj2 (Z.abs_pos zd) PreH14); lia. }
   prop_apply (store_int_range
-    (&(retval_3 # "__mpz_struct" ->ₛ "_mp_alloc")) cap_3).
+    (&(retval_3 # struct "__mpz_struct" ->ₛ "_mp_alloc")) cap_3).
   Intros.
   pose proof H0 as Hcap_range.
   change Int.max_signed with 2147483647 in Hcap_range.
@@ -348,7 +349,7 @@ Proof.
     - exact PreH12.
     - pose proof (proj2 (Z.abs_pos zd) PreH19); lia. }
   prop_apply (store_int_range
-    (&(retval_3 # "__mpz_struct" ->ₛ "_mp_alloc")) cap_3).
+    (&(retval_3 # struct "__mpz_struct" ->ₛ "_mp_alloc")) cap_3).
   Intros.
   pose proof H0 as Hcap_range.
   change Int.max_signed with 2147483647 in Hcap_range.
@@ -403,7 +404,7 @@ Proof.
     - exact PreH12.
     - pose proof (proj2 (Z.abs_pos zd) PreH20); lia. }
   prop_apply (store_int_range
-    (&(retval_3 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_3).
+    (&(retval_3 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_3).
   Intros.
   pose proof H0 as Hcap_range.
   change Int.max_signed with 2147483647 in Hcap_range.
@@ -459,7 +460,7 @@ Proof.
     - exact PreH9.
     - pose proof (proj2 (Z.abs_pos zd) PreH16); lia. }
   prop_apply (store_int_range
-    (&(retval_3 # "__mpz_struct" ->ₛ "_mp_alloc")) cap_3).
+    (&(retval_3 # struct "__mpz_struct" ->ₛ "_mp_alloc")) cap_3).
   Intros.
   pose proof H0 as Hcap_range.
   change Int.max_signed with 2147483647 in Hcap_range.
@@ -507,7 +508,7 @@ Proof.
     - exact PreH9.
     - pose proof (proj2 (Z.abs_pos zd) PreH17); lia. }
   prop_apply (store_int_range
-    (&(retval_3 # "__mpz_struct" ->ₛ"_mp_alloc")) cap_3).
+    (&(retval_3 # struct "__mpz_struct" ->ₛ"_mp_alloc")) cap_3).
   Intros.
   pose proof H0 as Hcap_range.
   change Int.max_signed with 2147483647 in Hcap_range.

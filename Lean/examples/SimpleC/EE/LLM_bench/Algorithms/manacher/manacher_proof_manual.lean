@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -42,6 +44,7 @@ private theorem clear_int_buffer (p n capacity:Int) (xs:List Int) (hn:0≤n ∧ 
     (naive_C_Rules.toContext.derivable1_sepcon_mono _ _ _ _ (naive_C_Rules.IntArray.seg_to_undef_seg p 0 n xs) (fun _ hh=>hh)) merge
 
 private noncomputable def canonical_longestPalindrom_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) ,
 forall (PreH1 : ( SimpleC.stdlib.string_lib.valid_string  str)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) ,
@@ -99,6 +102,7 @@ theorem proof_of_longestPalindrom_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms
   unfold canonical_longestPalindrom_entail_wit_1
   left
   intro str s n output H1 H2 H3 H4 H5
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -162,6 +166,7 @@ theorem proof_of_longestPalindrom_entail_wit_1 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨([36]),([0]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
@@ -226,6 +231,7 @@ theorem proof_of_longestPalindrom_entail_wit_2 : SimpleC.EE.LLM_bench.Algorithms
   unfold canonical_longestPalindrom_entail_wit_2
   left
   intro str s n output s2_pre p_pre i j len id limit maxLen maxId r mirror ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -303,6 +309,7 @@ theorem proof_of_longestPalindrom_entail_wit_2 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨((s2_pre++[35])++[Znth i (c_string str) 0]),p_pre,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_pre : (List Int)) (p_pre : (List Int)) (i : Int) (j : Int) (len : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : ((0 : Int) <= i)) (PreH7 : (i <= n)) (PreH8 : (j = (0 : Int))) (PreH9 : (len = (0 : Int))) (PreH10 : (id = (0 : Int))) (PreH11 : (limit = (0 : Int))) (PreH12 : (maxLen = (0 : Int))) (PreH13 : (maxId = (0 : Int))) (PreH14 : (r = (0 : Int))) (PreH15 : (mirror = (0 : Int))) (PreH16 : (ret = (0 : Int))) (PreH17 : (ManacherTransformedPrefix str s2_pre i)) ,
@@ -375,6 +382,7 @@ theorem proof_of_longestPalindrom_entail_wit_3 : SimpleC.EE.LLM_bench.Algorithms
   unfold canonical_longestPalindrom_entail_wit_3
   left
   intro str s n output s2_pre p_pre i j len id limit maxLen maxId r mirror ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -459,6 +467,7 @@ theorem proof_of_longestPalindrom_entail_wit_3 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨((s2_pre++[35])++[0]),p_pre,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i < limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -513,6 +522,7 @@ theorem proof_of_longestPalindrom_entail_wit_4 : SimpleC.EE.LLM_bench.Algorithms
   unfold canonical_longestPalindrom_entail_wit_4
   left
   intro str s n output s2_full p_cur len i id limit maxLen maxId j r mirror ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -582,6 +592,7 @@ theorem proof_of_longestPalindrom_entail_wit_4 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨s2_full,p_cur,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_5_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) < (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -639,6 +650,7 @@ theorem proof_of_longestPalindrom_entail_wit_5_1 : SimpleC.EE.LLM_bench.Algorith
   unfold canonical_longestPalindrom_entail_wit_5_1
   left
   intro str s n output s2_full p_cur len i id mirror limit maxLen maxId j r ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -731,6 +743,7 @@ theorem proof_of_longestPalindrom_entail_wit_5_1 : SimpleC.EE.LLM_bench.Algorith
   exact ⟨s2_full,(p_cur++[Znth mirror p_cur 0]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_5_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (mirror : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (mirror - (0 : Int)) p_cur (0 : Int)) >= (limit - i))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= mirror)) (PreH12 : (mirror < i)) (PreH13 : (mirror = ((2 * id) - i))) (PreH14 : (i < limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (r = (0 : Int))) (PreH22 : (ret = (0 : Int))) (PreH23 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -787,6 +800,7 @@ theorem proof_of_longestPalindrom_entail_wit_5_2 : SimpleC.EE.LLM_bench.Algorith
   unfold canonical_longestPalindrom_entail_wit_5_2
   left
   intro str s n output s2_full p_cur len i id mirror limit maxLen maxId j r ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -879,6 +893,7 @@ theorem proof_of_longestPalindrom_entail_wit_5_2 : SimpleC.EE.LLM_bench.Algorith
   exact ⟨s2_full,(p_cur++[limit-i]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_5_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= limit)) (PreH2 : (i < len)) (PreH3 : ((@Forall Int) AlnumCode str)) (PreH4 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH5 : (1 <= n)) (PreH6 : (n <= 1000)) (PreH7 : (len = ((2 * n) + 2))) (PreH8 : (1 <= i)) (PreH9 : (i <= len)) (PreH10 : ((0 : Int) <= id)) (PreH11 : (id < i)) (PreH12 : ((0 : Int) <= limit)) (PreH13 : (limit <= len)) (PreH14 : ((0 : Int) <= maxLen)) (PreH15 : (maxLen <= n)) (PreH16 : ((0 : Int) <= maxId)) (PreH17 : (maxId < len)) (PreH18 : (j = (0 : Int))) (PreH19 : (r = (0 : Int))) (PreH20 : (mirror = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -934,6 +949,7 @@ theorem proof_of_longestPalindrom_entail_wit_5_3 : SimpleC.EE.LLM_bench.Algorith
   unfold canonical_longestPalindrom_entail_wit_5_3
   left
   intro str s n output s2_full p_cur len i id limit maxLen maxId j r mirror ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -1022,6 +1038,7 @@ theorem proof_of_longestPalindrom_entail_wit_5_3 : SimpleC.EE.LLM_bench.Algorith
   exact ⟨s2_full,(p_cur++[1]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) = (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i < len)) (PreH9 : (1 <= r)) (PreH10 : ((0 : Int) <= (i - r))) (PreH11 : ((i + r) <= len)) (PreH12 : ((0 : Int) <= id)) (PreH13 : (id < i)) (PreH14 : ((0 : Int) <= limit)) (PreH15 : (limit <= len)) (PreH16 : ((0 : Int) <= maxLen)) (PreH17 : (maxLen <= n)) (PreH18 : ((0 : Int) <= maxId)) (PreH19 : (maxId < len)) (PreH20 : (j = (0 : Int))) (PreH21 : (ret = (0 : Int))) (PreH22 : ((0 : Int) <= mirror)) (PreH23 : (mirror < len)) (PreH24 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -1100,6 +1117,7 @@ theorem proof_of_longestPalindrom_entail_wit_6 : SimpleC.EE.LLM_bench.Algorithms
   unfold canonical_longestPalindrom_entail_wit_6
   left
   intro str s n output s2_full p_written len i r id limit maxLen maxId j ret mirror H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -1188,6 +1206,7 @@ theorem proof_of_longestPalindrom_entail_wit_6 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨s2_full,(replace_Znth i (r+1) p_written),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_7_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -1240,6 +1259,7 @@ theorem proof_of_longestPalindrom_entail_wit_7_1 : SimpleC.EE.LLM_bench.Algorith
   unfold canonical_longestPalindrom_entail_wit_7_1
   left
   intro str s n output s2_full p_written len i r id limit maxLen maxId j ret mirror H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -1308,6 +1328,7 @@ theorem proof_of_longestPalindrom_entail_wit_7_1 : SimpleC.EE.LLM_bench.Algorith
   exact ⟨s2_full,p_written,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_7_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen < (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -1360,6 +1381,7 @@ theorem proof_of_longestPalindrom_entail_wit_7_2 : SimpleC.EE.LLM_bench.Algorith
   unfold canonical_longestPalindrom_entail_wit_7_2
   left
   intro str s n output s2_full p_written len i r id limit maxLen maxId j ret mirror H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -1428,6 +1450,7 @@ theorem proof_of_longestPalindrom_entail_wit_7_2 : SimpleC.EE.LLM_bench.Algorith
   exact ⟨s2_full,p_written,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_7_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) > limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -1480,6 +1503,7 @@ theorem proof_of_longestPalindrom_entail_wit_7_3 : SimpleC.EE.LLM_bench.Algorith
   unfold canonical_longestPalindrom_entail_wit_7_3
   left
   intro str s n output s2_full p_written len i r id limit maxLen maxId j ret mirror H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -1548,6 +1572,7 @@ theorem proof_of_longestPalindrom_entail_wit_7_3 : SimpleC.EE.LLM_bench.Algorith
   exact ⟨s2_full,p_written,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_7_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_written : (List Int)) (len : Int) (i : Int) (r : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (ret : Int) (mirror : Int) ,
 forall (PreH1 : (maxLen >= (r - 1))) (PreH2 : ((i + r) <= limit)) (PreH3 : ((Znth ((i + r) - (0 : Int)) s2_full (0 : Int)) ≠ (Znth ((i - r) - (0 : Int)) s2_full (0 : Int)))) (PreH4 : ((@Forall Int) AlnumCode str)) (PreH5 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH6 : (1 <= n)) (PreH7 : (n <= 1000)) (PreH8 : (len = ((2 * n) + 2))) (PreH9 : (1 <= i)) (PreH10 : (i < len)) (PreH11 : (1 <= r)) (PreH12 : ((0 : Int) <= (i - r))) (PreH13 : ((i + r) <= len)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < i)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : ((0 : Int) <= maxLen)) (PreH19 : (maxLen <= n)) (PreH20 : ((0 : Int) <= maxId)) (PreH21 : (maxId < len)) (PreH22 : (j = (0 : Int))) (PreH23 : (ret = (0 : Int))) (PreH24 : ((0 : Int) <= mirror)) (PreH25 : (mirror < len)) (PreH26 : (ExpansionLoopState str s2_full len p_written i r id limit maxId maxLen)) ,
@@ -1600,6 +1625,7 @@ theorem proof_of_longestPalindrom_entail_wit_7_4 : SimpleC.EE.LLM_bench.Algorith
   unfold canonical_longestPalindrom_entail_wit_7_4
   left
   intro str s n output s2_full p_written len i r id limit maxLen maxId j ret mirror H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -1668,6 +1694,7 @@ theorem proof_of_longestPalindrom_entail_wit_7_4 : SimpleC.EE.LLM_bench.Algorith
   exact ⟨s2_full,p_written,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_cur : (List Int)) (len : Int) (i : Int) (id : Int) (limit : Int) (maxLen : Int) (maxId : Int) (j : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i >= len)) (PreH2 : ((@Forall Int) AlnumCode str)) (PreH3 : (( SimpleC.stdlib.string_lib.string_length  (str)) = n)) (PreH4 : (1 <= n)) (PreH5 : (n <= 1000)) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : (1 <= i)) (PreH8 : (i <= len)) (PreH9 : ((0 : Int) <= id)) (PreH10 : (id < i)) (PreH11 : ((0 : Int) <= limit)) (PreH12 : (limit <= len)) (PreH13 : ((0 : Int) <= maxLen)) (PreH14 : (maxLen <= n)) (PreH15 : ((0 : Int) <= maxId)) (PreH16 : (maxId < len)) (PreH17 : (j = (0 : Int))) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (ManacherLoopState str s2_full len p_cur i id limit maxId maxLen)) ,
@@ -1741,6 +1768,7 @@ theorem proof_of_longestPalindrom_entail_wit_8 : SimpleC.EE.LLM_bench.Algorithms
   unfold canonical_longestPalindrom_entail_wit_8
   left
   intro str s n output s2_full p_cur len i id limit maxLen maxId j r mirror ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -1814,6 +1842,7 @@ theorem proof_of_longestPalindrom_entail_wit_8 : SimpleC.EE.LLM_bench.Algorithms
   exact ⟨s2_full,p_cur,([]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_9_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) ≠ 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
@@ -1869,6 +1898,7 @@ theorem proof_of_longestPalindrom_entail_wit_9_1 : SimpleC.EE.LLM_bench.Algorith
   unfold canonical_longestPalindrom_entail_wit_9_1
   left
   intro str s n output s2_full p_done out_prefix len maxLen maxId i j id limit r mirror ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -1955,6 +1985,7 @@ theorem proof_of_longestPalindrom_entail_wit_9_1 : SimpleC.EE.LLM_bench.Algorith
   exact ⟨s2_full,p_done,(out_prefix++[Znth i s2_full 0]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_9_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : ((Znth (i - (0 : Int)) s2_full (0 : Int)) = 35)) (PreH2 : (i <= (maxId + maxLen))) (PreH3 : (1 <= n)) (PreH4 : (n <= 1000)) (PreH5 : (len = ((2 * n) + 2))) (PreH6 : (1 <= maxLen)) (PreH7 : (maxLen <= n)) (PreH8 : ((0 : Int) <= (maxId - maxLen))) (PreH9 : ((maxId + maxLen) < len)) (PreH10 : ((maxId - maxLen) <= i)) (PreH11 : (i <= ((maxId + maxLen) + 1))) (PreH12 : ((0 : Int) <= j)) (PreH13 : (j <= maxLen)) (PreH14 : ((0 : Int) <= id)) (PreH15 : (id < len)) (PreH16 : ((0 : Int) <= limit)) (PreH17 : (limit <= len)) (PreH18 : (r = (0 : Int))) (PreH19 : (mirror = (0 : Int))) (PreH20 : (ret = (0 : Int))) (PreH21 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH22 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
@@ -2009,6 +2040,7 @@ theorem proof_of_longestPalindrom_entail_wit_9_2 : SimpleC.EE.LLM_bench.Algorith
   unfold canonical_longestPalindrom_entail_wit_9_2
   left
   intro str s n output s2_full p_done out_prefix len maxLen maxId i j id limit r mirror ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -2092,6 +2124,7 @@ theorem proof_of_longestPalindrom_entail_wit_9_2 : SimpleC.EE.LLM_bench.Algorith
   exact ⟨s2_full,p_done,out_prefix,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_entail_wit_10 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (s2_full : (List Int)) (p_done : (List Int)) (out_prefix : (List Int)) (len : Int) (maxLen : Int) (maxId : Int) (i : Int) (j : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (i > (maxId + maxLen))) (PreH2 : (1 <= n)) (PreH3 : (n <= 1000)) (PreH4 : (len = ((2 * n) + 2))) (PreH5 : (1 <= maxLen)) (PreH6 : (maxLen <= n)) (PreH7 : ((0 : Int) <= (maxId - maxLen))) (PreH8 : ((maxId + maxLen) < len)) (PreH9 : ((maxId - maxLen) <= i)) (PreH10 : (i <= ((maxId + maxLen) + 1))) (PreH11 : ((0 : Int) <= j)) (PreH12 : (j <= maxLen)) (PreH13 : ((0 : Int) <= id)) (PreH14 : (id < len)) (PreH15 : ((0 : Int) <= limit)) (PreH16 : (limit <= len)) (PreH17 : (r = (0 : Int))) (PreH18 : (mirror = (0 : Int))) (PreH19 : (ret = (0 : Int))) (PreH20 : (OutputCopyPrefix s2_full out_prefix (maxId - maxLen) i j)) (PreH21 : (LongestPalindromeResult str (NonHashChars (((@sublist Int) ((maxId - maxLen)) (((maxId + maxLen) + 1)) (s2_full)))) maxLen)) ,
@@ -2143,6 +2176,7 @@ theorem proof_of_longestPalindrom_entail_wit_10 : SimpleC.EE.LLM_bench.Algorithm
   unfold canonical_longestPalindrom_entail_wit_10
   left
   intro str s n output s2_full p_done out_prefix len maxLen maxId i j id limit r mirror ret H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   try simp only[Int.sub_zero] at H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
   generalize hcapacity : (2003:Int) = capacity
   intro state hh
@@ -2198,6 +2232,7 @@ theorem proof_of_longestPalindrom_entail_wit_10 : SimpleC.EE.LLM_bench.Algorithm
   exact ⟨out_prefix,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp state hh⟩
 
 private noncomputable def canonical_longestPalindrom_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.manacher.manacher_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (str : (List Int)) (s : Int) (n : Int) (output : Int) (out_prefix : (List Int)) (j : Int) (maxLen : Int) (i : Int) (maxId : Int) (len : Int) (id : Int) (limit : Int) (r : Int) (mirror : Int) (ret : Int) ,
 forall (PreH1 : (j = maxLen)) (PreH2 : (1 <= maxLen)) (PreH3 : (maxLen <= n)) (PreH4 : (n <= 1000)) (PreH5 : (i = ((maxId + maxLen) + 1))) (PreH6 : (len = ((2 * n) + 2))) (PreH7 : ((0 : Int) <= id)) (PreH8 : (id < len)) (PreH9 : ((0 : Int) <= limit)) (PreH10 : (limit <= len)) (PreH11 : (r = (0 : Int))) (PreH12 : (mirror = (0 : Int))) (PreH13 : (ret = (0 : Int))) (PreH14 : (LongestPalindromeResult str out_prefix maxLen)) ,

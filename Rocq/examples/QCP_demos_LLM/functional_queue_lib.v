@@ -14,10 +14,16 @@ Local Open Scope list.
 Import naive_C_Rules.
 Local Open Scope sac.
 
+Section WithCEnv.
+Context {cenv_inst : CNotation.CEnv}.
+Import CNotation.
+
 Definition store_queue (x: addr) (l: list Z): Assertion :=
   EX (p1 p2: addr) (l1 l2: list Z),
     “ l = l1 ++ rev l2 ” &&
-    &(x # "queue" ->ₛ "l1") # Ptr |-> p1 **
-    &(x # "queue" ->ₛ "l2") # Ptr |-> p2 **
+    &(x # struct "queue" ->ₛ "l1") # Ptr |-> p1 **
+    &(x # struct "queue" ->ₛ "l2") # Ptr |-> p2 **
     sll p1 l1 ** sll p2 l2.
+
+End WithCEnv.
 

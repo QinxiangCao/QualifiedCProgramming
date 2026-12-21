@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import StrategyPrelude.
-From SimpleC.EE.Applications_human.minigmp Require Import gmp_strategy_goal.
+From SimpleC.EE.Applications_human.minigmp Require Import gmp_c_program gmp_strategy_goal.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.minigmp.GmpAux SimpleC.EE.Applications_human.minigmp.GmpNumber.
 Import Aux.
@@ -42,9 +42,9 @@ Proof.
   Exists ptr size cap.
   LLM_pre_process ltac:(lia).
   split_pure_spatial.
-  - cancel (&( x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> size).
-    cancel (&( x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap).
-    cancel (&( x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
+  - cancel (&( x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> size).
+    cancel (&( x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap).
+    cancel (&( x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
     cancel (mpd_store_Z_compact UINT_MOD ptr (Zabs n) (Zabs size)).
     cancel (UIntArray.undef_seg ptr (Zabs size) cap).
     Intros_r y.
@@ -86,9 +86,9 @@ Proof.
   Exists ptr old_size cap.
   LLM_pre_process ltac:(lia).
   split_pure_spatial.
-  - cancel (&( x # "__mpz_struct" ->ₛ "_mp_size") # Int |-> old_size).
-    cancel (&( x # "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap).
-    cancel (&( x # "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
+  - cancel (&( x # struct "__mpz_struct" ->ₛ "_mp_size") # Int |-> old_size).
+    cancel (&( x # struct "__mpz_struct" ->ₛ "_mp_alloc") # Int |-> cap).
+    cancel (&( x # struct "__mpz_struct" ->ₛ "_mp_d") # Ptr |-> ptr).
     cancel (mpd_store_Z_compact UINT_MOD ptr (Zabs n) (Zabs size)).
     cancel (UIntArray.undef_seg ptr (Zabs size) cap).
     Intros_r y.

@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -46,7 +48,8 @@ private theorem int_snoc (base n:Int) (xs:List Int) (x:Int) (hn:0≤n):
     simpa only[Int.zero_mul,Int.add_zero,Int.sub_zero] using
       (intArray.seg_merge_to_full base 0 n (n+1) xs [x] (by omega))
   exact hm
-private theorem undef_nonneg (base n:Int):SegArray.undef_full base n |-- “0≤n”:=by
+private theorem undef_nonneg
+    (base n:Int):SegArray.undef_full base n |-- “0≤n”:=by
   intro st hh
   change 0≤n
   by_contra hn
@@ -57,6 +60,7 @@ private theorem undef_nonneg (base n:Int):SegArray.undef_full base n |-- “0≤
   omega
 
 private noncomputable def canonical_overlap_safety_wit_26 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -72,9 +76,9 @@ forall (PreH1 : ((Znth (lo - 1) «prefix» (0 : Int)) < ((@Prod.snd Int Int) ((Z
   ** ((( &( "hi" ) )) # Int |-> (hi))
   ** ((( &( "best" ) )) # Int |-> (best))
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
   ** ((( &( "pref" ) )) # Ptr |-> (pref))
 |--
@@ -96,9 +100,9 @@ forall (PreH1 : ((Znth (lo - 1) «prefix» (0 : Int)) < ((@Prod.snd Int Int) ((Z
   ** ((( &( "hi" ) )) # Int |-> (hi))
   ** ((( &( "best" ) )) # Int |-> (best))
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
   ** ((( &( "pref" ) )) # Ptr |-> (pref))
 |--
@@ -112,6 +116,7 @@ theorem proof_of_overlap_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold canonical_overlap_safety_wit_26
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i left __default=Znth i left (0,0):=Znth_indep left i __default (0,0) (by omega)
   have hleft:=bounded_nth left i __default H17 (by omega)
@@ -123,6 +128,7 @@ theorem proof_of_overlap_safety_wit_26 : SimpleC.EE.LLM_bench.Codeforces.example
   repeat' (first | assumption | apply And.intro)
 
 private noncomputable def canonical_overlap_safety_wit_27 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -138,9 +144,9 @@ forall (PreH1 : ((Znth (lo - 1) «prefix» (0 : Int)) >= ((@Prod.snd Int Int) ((
   ** ((( &( "hi" ) )) # Int |-> (hi))
   ** ((( &( "best" ) )) # Int |-> (best))
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
   ** ((( &( "pref" ) )) # Ptr |-> (pref))
 |--
@@ -162,9 +168,9 @@ forall (PreH1 : ((Znth (lo - 1) «prefix» (0 : Int)) >= ((@Prod.snd Int Int) ((
   ** ((( &( "hi" ) )) # Int |-> (hi))
   ** ((( &( "best" ) )) # Int |-> (best))
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
   ** ((( &( "pref" ) )) # Ptr |-> (pref))
 |--
@@ -178,6 +184,7 @@ theorem proof_of_overlap_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold canonical_overlap_safety_wit_27
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i left __default=Znth i left (0,0):=Znth_indep left i __default (0,0) (by omega)
   have hleft:=bounded_nth left i __default H17 (by omega)
@@ -189,6 +196,7 @@ theorem proof_of_overlap_safety_wit_27 : SimpleC.EE.LLM_bench.Codeforces.example
   repeat' (first | assumption | apply And.intro)
 
 private noncomputable def canonical_overlap_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH3 : (Permutation right sorted)) (PreH4 : (SegmentsBounded sorted)) (PreH5 : (SegmentsSortedByLeft sorted)) (PreH6 : (nb ≠ (0 : Int))) (PreH7 : (na ≠ (0 : Int))) (PreH8 : (na = ((@Zlength (Int × Int)) (left)))) (PreH9 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH10 : ((0 : Int) <= na)) (PreH11 : (na <= 200000)) (PreH12 : ((0 : Int) <= nb)) (PreH13 : (nb <= 200000)) (PreH14 : (SegmentsBounded left)) (PreH15 : (SegmentsBounded right)) ,
@@ -251,6 +259,7 @@ theorem proof_of_overlap_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_overlap_entail_wit_1
   left
   intro left right a na b nb sorted retval H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hpref:=prefix_nil sorted
   have hsp:
@@ -297,6 +306,7 @@ theorem proof_of_overlap_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨sorted,([]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -324,9 +334,9 @@ forall (PreH1 : (i < nb)) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (Pre
   “ (PrefixRightMaxima sorted_2 prefix_2 i) ”
   &&  (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted_2)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted_2 __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted_2 __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted_2)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted_2 __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted_2 __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted_2)))
   ** (intArray.full pref i prefix_2)
   ** (((pref + (i * sizeof(INT)))) # Int |->_)
   ** (intArray.undef_full (pref + ((i + 1) * sizeof(INT))) ((nb - i) - 1))
@@ -358,9 +368,9 @@ forall (PreH1 : (i < nb)) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (Pre
   &&  (((pref + (i * sizeof(INT)))) # Int |-> (x))
   ** (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted_2)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted_2 __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted_2 __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted_2)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted_2 __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted_2 __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted_2)))
   ** (intArray.undef_full (pref + ((i + 1) * sizeof(INT))) ((nb - i) - 1))
 )
 
@@ -370,6 +380,7 @@ theorem proof_of_overlap_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_overlap_entail_wit_2
   left
   intro left right a na b nb sorted «prefix» i pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hsp:
     (SegArray.full a na left)
@@ -378,9 +389,9 @@ theorem proof_of_overlap_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples
   ** (intArray.undef_full (pref + (i * (4 : Int))) (nb - i))
     |-- (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) ((sorted))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i (sorted) __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i (sorted) __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) ((sorted))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i (sorted) __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i (sorted) __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) ((sorted))))
   ** (intArray.full pref i («prefix»))
   ** (((pref + (i * (4 : Int)))) # Int |->_)
   ** (intArray.undef_full (pref + ((i + 1) * (4 : Int))) ((nb - i) - 1)) := by
@@ -423,6 +434,7 @@ theorem proof_of_overlap_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -430,9 +442,9 @@ forall (PreH1 : ((Znth (i - 1) «prefix» (0 : Int)) > ((@Prod.snd Int Int) ((Zn
   (intArray.full pref i «prefix»)
   ** (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
   ** (((pref + (i * sizeof(INT)))) # Int |-> ((Znth (i - 1) «prefix» (0 : Int))))
   ** (intArray.undef_full (pref + ((i + 1) * sizeof(INT))) ((nb - i) - 1))
 |--
@@ -464,9 +476,9 @@ forall (PreH1 : ((Znth (i - 1) «prefix» (0 : Int)) <= INT_MAX)) (PreH2 : (((@P
   (intArray.full pref i «prefix»)
   ** (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
   ** (((pref + (i * sizeof(INT)))) # Int |-> ((Znth (i - 1) «prefix» (0 : Int))))
   ** (intArray.undef_full (pref + ((i + 1) * sizeof(INT))) ((nb - i) - 1))
 |--
@@ -498,6 +510,7 @@ theorem proof_of_overlap_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_3_1
   left
   intro left right a na b nb sorted «prefix» i pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i sorted __default=Znth i sorted (0,0):=Znth_indep sorted i __default (0,0) (by omega)
   have hpref:=prefix_snoc sorted «prefix» i (Znth (i-1) «prefix» 0) H17 (by omega)
@@ -507,9 +520,9 @@ theorem proof_of_overlap_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
     (intArray.full pref i «prefix»)
   ** (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
   ** (((pref + (i * (4 : Int)))) # Int |-> ((Znth (i - 1) «prefix» (0 : Int))))
   ** (intArray.undef_full (pref + ((i + 1) * (4 : Int))) ((nb - i) - 1))
     |-- (SegArray.full a na left)
@@ -555,15 +568,16 @@ theorem proof_of_overlap_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,(«prefix»++[Znth (i-1) «prefix» 0]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (i = (0 : Int))) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (PreH3 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH4 : ((0 : Int) < na)) (PreH5 : (na <= 200000)) (PreH6 : ((0 : Int) < nb)) (PreH7 : (nb <= 200000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < nb)) (PreH10 : (((@Zlength Int) («prefix»)) = i)) (PreH11 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left)) (PreH13 : (Permutation right sorted)) (PreH14 : (SegmentsBounded sorted)) (PreH15 : (SegmentsSortedByLeft sorted)) (PreH16 : (PrefixRightMaxima sorted «prefix» i)) ,
   (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
   ** (intArray.full pref i «prefix»)
   ** (((pref + (i * sizeof(INT)))) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
   ** (intArray.undef_full (pref + ((i + 1) * sizeof(INT))) ((nb - i) - 1))
@@ -595,9 +609,9 @@ forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.snd Int Int) ((Znth i sorted __default))) <= INT_MAX)) (PreH2 : (((@Prod.fst Int Int) ((Znth i sorted __default))) <= INT_MAX)) (PreH3 : (((@Prod.snd Int Int) ((Znth i sorted __default))) >= INT_MIN)) (PreH4 : (((@Prod.fst Int Int) ((Znth i sorted __default))) >= INT_MIN)) (PreH5 : (i = (0 : Int))) (PreH6 : (na = ((@Zlength (Int × Int)) (left)))) (PreH7 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH8 : ((0 : Int) < na)) (PreH9 : (na <= 200000)) (PreH10 : ((0 : Int) < nb)) (PreH11 : (nb <= 200000)) (PreH12 : ((0 : Int) <= i)) (PreH13 : (i < nb)) (PreH14 : (((@Zlength Int) («prefix»)) = i)) (PreH15 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH16 : (SegmentsBounded left)) (PreH17 : (Permutation right sorted)) (PreH18 : (SegmentsBounded sorted)) (PreH19 : (SegmentsSortedByLeft sorted)) (PreH20 : (PrefixRightMaxima sorted «prefix» i)) ,
   (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
   ** (intArray.full pref i «prefix»)
   ** (((pref + (i * sizeof(INT)))) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
   ** (intArray.undef_full (pref + ((i + 1) * sizeof(INT))) ((nb - i) - 1))
@@ -630,6 +644,7 @@ theorem proof_of_overlap_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_3_2
   left
   intro left right a na b nb sorted «prefix» i pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i sorted __default=Znth i sorted (0,0):=Znth_indep sorted i __default (0,0) (by omega)
   have hpref:=prefix_snoc sorted «prefix» i ((Znth i sorted __default).2) H16 (by omega)
@@ -638,9 +653,9 @@ theorem proof_of_overlap_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hsp:
     (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
   ** (intArray.full pref i «prefix»)
   ** (((pref + (i * (4 : Int)))) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
   ** (intArray.undef_full (pref + ((i + 1) * (4 : Int))) ((nb - i) - 1))
@@ -687,6 +702,7 @@ theorem proof_of_overlap_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,(«prefix»++[(Znth i sorted __default).2]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_3_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -694,9 +710,9 @@ forall (PreH1 : ((Znth (i - 1) «prefix» (0 : Int)) <= ((@Prod.snd Int Int) ((Z
   (intArray.full pref i «prefix»)
   ** (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
   ** (((pref + (i * sizeof(INT)))) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
   ** (intArray.undef_full (pref + ((i + 1) * sizeof(INT))) ((nb - i) - 1))
 |--
@@ -728,9 +744,9 @@ forall (PreH1 : (((@Prod.snd Int Int) ((Znth i sorted __default))) <= INT_MAX)) 
   (intArray.full pref i «prefix»)
   ** (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
   ** (((pref + (i * sizeof(INT)))) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
   ** (intArray.undef_full (pref + ((i + 1) * sizeof(INT))) ((nb - i) - 1))
 |--
@@ -762,6 +778,7 @@ theorem proof_of_overlap_entail_wit_3_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_3_3
   left
   intro left right a na b nb sorted «prefix» i pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i sorted __default=Znth i sorted (0,0):=Znth_indep sorted i __default (0,0) (by omega)
   have hpref:=prefix_snoc sorted «prefix» i ((Znth i sorted __default).2) H17 (by omega)
@@ -771,9 +788,9 @@ theorem proof_of_overlap_entail_wit_3_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
     (intArray.full pref i «prefix»)
   ** (SegArray.full a na left)
   ** (SegArray.full b i ((@sublist (Int × Int)) ((0 : Int)) (i) (sorted)))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
-  ** ((&(((b + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
-  ** (SegArray.full (b + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i sorted __default)))))
+  ** ((&(((b + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
+  ** (SegArray.full (b + ((i + 1) * sizeof("Seg"))) ((nb - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (nb) (sorted)))
   ** (((pref + (i * (4 : Int)))) # Int |-> (((@Prod.snd Int Int) ((Znth i sorted __default)))))
   ** (intArray.undef_full (pref + ((i + 1) * (4 : Int))) ((nb - i) - 1))
     |-- (SegArray.full a na left)
@@ -819,6 +836,7 @@ theorem proof_of_overlap_entail_wit_3_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,(«prefix»++[(Znth i sorted __default).2]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (pref : Int) ,
 forall (PreH1 : (i >= nb)) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (PreH3 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH4 : ((0 : Int) < na)) (PreH5 : (na <= 200000)) (PreH6 : ((0 : Int) < nb)) (PreH7 : (nb <= 200000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= nb)) (PreH10 : (((@Zlength Int) («prefix»)) = i)) (PreH11 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH12 : (SegmentsBounded left)) (PreH13 : (Permutation right sorted)) (PreH14 : (SegmentsBounded sorted)) (PreH15 : (SegmentsSortedByLeft sorted)) (PreH16 : (PrefixRightMaxima sorted «prefix» i)) ,
@@ -888,6 +906,7 @@ theorem proof_of_overlap_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_overlap_entail_wit_4
   left
   intro left right a na b nb sorted «prefix» i pref H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hie:i=nb:=by omega
   have hd:=directed_zero left right
@@ -942,6 +961,7 @@ theorem proof_of_overlap_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -993,6 +1013,7 @@ theorem proof_of_overlap_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_overlap_entail_wit_5
   left
   intro left right a na b nb sorted «prefix» i best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hbracket:UpperBoundBracket sorted (Znth i left __default).1 0 nb:=by
     rw[←H12];exact bracket_initial sorted _
@@ -1051,6 +1072,7 @@ theorem proof_of_overlap_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -1084,13 +1106,13 @@ forall (PreH1 : (lo < hi)) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (Pr
   “ (DirectedOverlapMaximumPrefix left right i best) ” &&
   “ (UpperBoundBracket sorted_2 ((@Prod.fst Int Int) ((Znth i left __default))) lo hi) ”
   &&  (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b (Z.quot (lo + hi) 2) ((@sublist (Int × Int)) ((0 : Int)) ((Z.quot (lo + hi) 2)) (sorted_2)))
-  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth (Z.quot (lo + hi) 2) sorted_2 __default)))))
-  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth (Z.quot (lo + hi) 2) sorted_2 __default)))))
-  ** (SegArray.full (b + (((Z.quot (lo + hi) 2) + 1) * sizeof(struct "anonymous struct 1"))) ((nb - (Z.quot (lo + hi) 2)) - 1) ((@sublist (Int × Int)) (((Z.quot (lo + hi) 2) + 1)) (nb) (sorted_2)))
+  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth (Z.quot (lo + hi) 2) sorted_2 __default)))))
+  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth (Z.quot (lo + hi) 2) sorted_2 __default)))))
+  ** (SegArray.full (b + (((Z.quot (lo + hi) 2) + 1) * sizeof("Seg"))) ((nb - (Z.quot (lo + hi) 2)) - 1) ((@sublist (Int × Int)) (((Z.quot (lo + hi) 2) + 1)) (nb) (sorted_2)))
   ** (intArray.full pref nb prefix_2)
 ) ∨
 (
@@ -1125,13 +1147,13 @@ forall (PreH1 : (lo < hi)) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (Pr
   “ (DirectedOverlapMaximumPrefix left right i best) ” &&
   “ (UpperBoundBracket sorted_2 ((@Prod.fst Int Int) ((Znth i left __default))) lo hi) ”
   &&  (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b (Z.quot (lo + hi) 2) ((@sublist (Int × Int)) ((0 : Int)) ((Z.quot (lo + hi) 2)) (sorted_2)))
-  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth (Z.quot (lo + hi) 2) sorted_2 __default)))))
-  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth (Z.quot (lo + hi) 2) sorted_2 __default)))))
-  ** (SegArray.full (b + (((Z.quot (lo + hi) 2) + 1) * sizeof(struct "anonymous struct 1"))) ((nb - (Z.quot (lo + hi) 2)) - 1) ((@sublist (Int × Int)) (((Z.quot (lo + hi) 2) + 1)) (nb) (sorted_2)))
+  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth (Z.quot (lo + hi) 2) sorted_2 __default)))))
+  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth (Z.quot (lo + hi) 2) sorted_2 __default)))))
+  ** (SegArray.full (b + (((Z.quot (lo + hi) 2) + 1) * sizeof("Seg"))) ((nb - (Z.quot (lo + hi) 2)) - 1) ((@sublist (Int × Int)) (((Z.quot (lo + hi) 2) + 1)) (nb) (sorted_2)))
 )
 
 
@@ -1140,6 +1162,7 @@ theorem proof_of_overlap_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_overlap_entail_wit_6
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hquot:Z.quot (lo+hi) 2=(lo+hi)/2:=Int.tdiv_eq_ediv_of_nonneg (by omega)
   have hmid:lo≤Z.quot (lo+hi) 2 ∧ Z.quot (lo+hi) 2<hi:=by rw[hquot];omega
@@ -1148,13 +1171,13 @@ theorem proof_of_overlap_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples
   ** (SegArray.full b nb sorted)
   ** (intArray.full pref nb «prefix»)
     |-- (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b (Z.quot (lo + hi) 2) ((@sublist (Int × Int)) ((0 : Int)) ((Z.quot (lo + hi) 2)) ((sorted))))
-  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth (Z.quot (lo + hi) 2) (sorted) __default)))))
-  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth (Z.quot (lo + hi) 2) (sorted) __default)))))
-  ** (SegArray.full (b + (((Z.quot (lo + hi) 2) + 1) * sizeof(struct "anonymous struct 1"))) ((nb - (Z.quot (lo + hi) 2)) - 1) ((@sublist (Int × Int)) (((Z.quot (lo + hi) 2) + 1)) (nb) ((sorted))))
+  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth (Z.quot (lo + hi) 2) (sorted) __default)))))
+  ** ((&(((b + ((Z.quot (lo + hi) 2) * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth (Z.quot (lo + hi) 2) (sorted) __default)))))
+  ** (SegArray.full (b + (((Z.quot (lo + hi) 2) + 1) * sizeof("Seg"))) ((nb - (Z.quot (lo + hi) 2)) - 1) ((@sublist (Int × Int)) (((Z.quot (lo + hi) 2) + 1)) (nb) ((sorted))))
   ** (intArray.full pref nb («prefix»)) := by
     sep_apply (segment_full_split a na (i) left __default H2.symm (by omega))
     dsimp only[store_segment]
@@ -1210,18 +1233,19 @@ theorem proof_of_overlap_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hp22,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_7_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (md : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.fst Int Int) ((Znth md sorted __default))) <= ((@Prod.fst Int Int) ((Znth i left __default))))) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (PreH3 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH4 : ((0 : Int) < na)) (PreH5 : (na <= 200000)) (PreH6 : ((0 : Int) < nb)) (PreH7 : (nb <= 200000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < na)) (PreH10 : ((0 : Int) <= lo)) (PreH11 : (lo <= md)) (PreH12 : (md < hi)) (PreH13 : (hi <= nb)) (PreH14 : ((0 : Int) <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH17 : (((@Zlength Int) («prefix»)) = nb)) (PreH18 : (SegmentsBounded left)) (PreH19 : (Permutation right sorted)) (PreH20 : (SegmentsBounded sorted)) (PreH21 : (SegmentsSortedByLeft sorted)) (PreH22 : (PrefixRightMaxima sorted «prefix» nb)) (PreH23 : (DirectedOverlapMaximumPrefix left right i best)) (PreH24 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b md ((@sublist (Int × Int)) ((0 : Int)) (md) (sorted)))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
-  ** (SegArray.full (b + ((md + 1) * sizeof(struct "anonymous struct 1"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
+  ** (SegArray.full (b + ((md + 1) * sizeof("Seg"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
   ** (intArray.full pref nb «prefix»)
 |--
   EX sorted_2 : (List (Int × Int)), EX prefix_2 : (List Int),
@@ -1256,13 +1280,13 @@ forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na 
 forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.snd Int Int) ((Znth md sorted __default))) <= INT_MAX)) (PreH2 : (((@Prod.fst Int Int) ((Znth md sorted __default))) <= INT_MAX)) (PreH3 : (((@Prod.snd Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH4 : (((@Prod.fst Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH5 : (((@Prod.snd Int Int) ((Znth md sorted __default))) >= INT_MIN)) (PreH6 : (((@Prod.fst Int Int) ((Znth md sorted __default))) >= INT_MIN)) (PreH7 : (((@Prod.snd Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH8 : (((@Prod.fst Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH9 : (((@Prod.fst Int Int) ((Znth md sorted __default))) <= ((@Prod.fst Int Int) ((Znth i left __default))))) (PreH10 : (na = ((@Zlength (Int × Int)) (left)))) (PreH11 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH12 : ((0 : Int) < na)) (PreH13 : (na <= 200000)) (PreH14 : ((0 : Int) < nb)) (PreH15 : (nb <= 200000)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < na)) (PreH18 : ((0 : Int) <= lo)) (PreH19 : (lo <= md)) (PreH20 : (md < hi)) (PreH21 : (hi <= nb)) (PreH22 : ((0 : Int) <= best)) (PreH23 : (best <= 1000000000)) (PreH24 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH25 : (((@Zlength Int) («prefix»)) = nb)) (PreH26 : (SegmentsBounded left)) (PreH27 : (Permutation right sorted)) (PreH28 : (SegmentsBounded sorted)) (PreH29 : (SegmentsSortedByLeft sorted)) (PreH30 : (PrefixRightMaxima sorted «prefix» nb)) (PreH31 : (DirectedOverlapMaximumPrefix left right i best)) (PreH32 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b md ((@sublist (Int × Int)) ((0 : Int)) (md) (sorted)))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
-  ** (SegArray.full (b + ((md + 1) * sizeof(struct "anonymous struct 1"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
+  ** (SegArray.full (b + ((md + 1) * sizeof("Seg"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
 |--
   EX sorted_2 : (List (Int × Int)),
   “ (na = ((@Zlength (Int × Int)) (left))) ” &&
@@ -1297,18 +1321,19 @@ theorem proof_of_overlap_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_7_1
   left
   intro left right a na b nb sorted «prefix» i lo md hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth md sorted __default=Znth md sorted (0,0):=Znth_indep sorted md __default (0,0) (by omega)
   have hb:=bracket_lo sorted (Znth i left __default).1 lo hi md H21 H24 (by omega) (by rw[←hnth] <;> omega)
   have hsp:
     (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b md ((@sublist (Int × Int)) ((0 : Int)) (md) (sorted)))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
-  ** (SegArray.full (b + ((md + 1) * sizeof(struct "anonymous struct 1"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
+  ** (SegArray.full (b + ((md + 1) * sizeof("Seg"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
   ** (intArray.full pref nb «prefix»)
     |-- (SegArray.full a na left)
   ** (SegArray.full b nb (sorted))
@@ -1367,18 +1392,19 @@ theorem proof_of_overlap_entail_wit_7_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_7_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (md : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.fst Int Int) ((Znth md sorted __default))) > ((@Prod.fst Int Int) ((Znth i left __default))))) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (PreH3 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH4 : ((0 : Int) < na)) (PreH5 : (na <= 200000)) (PreH6 : ((0 : Int) < nb)) (PreH7 : (nb <= 200000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i < na)) (PreH10 : ((0 : Int) <= lo)) (PreH11 : (lo <= md)) (PreH12 : (md < hi)) (PreH13 : (hi <= nb)) (PreH14 : ((0 : Int) <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH17 : (((@Zlength Int) («prefix»)) = nb)) (PreH18 : (SegmentsBounded left)) (PreH19 : (Permutation right sorted)) (PreH20 : (SegmentsBounded sorted)) (PreH21 : (SegmentsSortedByLeft sorted)) (PreH22 : (PrefixRightMaxima sorted «prefix» nb)) (PreH23 : (DirectedOverlapMaximumPrefix left right i best)) (PreH24 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b md ((@sublist (Int × Int)) ((0 : Int)) (md) (sorted)))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
-  ** (SegArray.full (b + ((md + 1) * sizeof(struct "anonymous struct 1"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
+  ** (SegArray.full (b + ((md + 1) * sizeof("Seg"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
   ** (intArray.full pref nb «prefix»)
 |--
   EX sorted_2 : (List (Int × Int)), EX prefix_2 : (List Int),
@@ -1413,13 +1439,13 @@ forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na 
 forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.snd Int Int) ((Znth md sorted __default))) <= INT_MAX)) (PreH2 : (((@Prod.fst Int Int) ((Znth md sorted __default))) <= INT_MAX)) (PreH3 : (((@Prod.snd Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH4 : (((@Prod.fst Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH5 : (((@Prod.snd Int Int) ((Znth md sorted __default))) >= INT_MIN)) (PreH6 : (((@Prod.fst Int Int) ((Znth md sorted __default))) >= INT_MIN)) (PreH7 : (((@Prod.snd Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH8 : (((@Prod.fst Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH9 : (((@Prod.fst Int Int) ((Znth md sorted __default))) > ((@Prod.fst Int Int) ((Znth i left __default))))) (PreH10 : (na = ((@Zlength (Int × Int)) (left)))) (PreH11 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH12 : ((0 : Int) < na)) (PreH13 : (na <= 200000)) (PreH14 : ((0 : Int) < nb)) (PreH15 : (nb <= 200000)) (PreH16 : ((0 : Int) <= i)) (PreH17 : (i < na)) (PreH18 : ((0 : Int) <= lo)) (PreH19 : (lo <= md)) (PreH20 : (md < hi)) (PreH21 : (hi <= nb)) (PreH22 : ((0 : Int) <= best)) (PreH23 : (best <= 1000000000)) (PreH24 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH25 : (((@Zlength Int) («prefix»)) = nb)) (PreH26 : (SegmentsBounded left)) (PreH27 : (Permutation right sorted)) (PreH28 : (SegmentsBounded sorted)) (PreH29 : (SegmentsSortedByLeft sorted)) (PreH30 : (PrefixRightMaxima sorted «prefix» nb)) (PreH31 : (DirectedOverlapMaximumPrefix left right i best)) (PreH32 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b md ((@sublist (Int × Int)) ((0 : Int)) (md) (sorted)))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
-  ** (SegArray.full (b + ((md + 1) * sizeof(struct "anonymous struct 1"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
+  ** (SegArray.full (b + ((md + 1) * sizeof("Seg"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
 |--
   EX sorted_2 : (List (Int × Int)),
   “ (na = ((@Zlength (Int × Int)) (left))) ” &&
@@ -1454,18 +1480,19 @@ theorem proof_of_overlap_entail_wit_7_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_7_2
   left
   intro left right a na b nb sorted «prefix» i lo md hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth md sorted __default=Znth md sorted (0,0):=Znth_indep sorted md __default (0,0) (by omega)
   have hb:=bracket_hi sorted (Znth i left __default).1 lo hi md H21 H24 (by omega) (by rw[←hnth] <;> omega)
   have hsp:
     (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b md ((@sublist (Int × Int)) ((0 : Int)) (md) (sorted)))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
-  ** ((&(((b + (md * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
-  ** (SegArray.full (b + ((md + 1) * sizeof(struct "anonymous struct 1"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth md sorted __default)))))
+  ** ((&(((b + (md * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth md sorted __default)))))
+  ** (SegArray.full (b + ((md + 1) * sizeof("Seg"))) ((nb - md) - 1) ((@sublist (Int × Int)) ((md + 1)) (nb) (sorted)))
   ** (intArray.full pref nb «prefix»)
     |-- (SegArray.full a na left)
   ** (SegArray.full b nb (sorted))
@@ -1524,6 +1551,7 @@ theorem proof_of_overlap_entail_wit_7_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_8 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
@@ -1556,9 +1584,9 @@ forall (PreH1 : (lo >= hi)) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (P
   “ (DirectedOverlapMaximumPrefix left right i best) ” &&
   “ (UpperBoundBracket sorted_2 ((@Prod.fst Int Int) ((Znth i left __default))) lo hi) ”
   &&  (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted_2)
   ** (intArray.full pref nb prefix_2)
 ) ∨
@@ -1593,9 +1621,9 @@ forall (PreH1 : (lo >= hi)) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (P
   “ (DirectedOverlapMaximumPrefix left right i best) ” &&
   “ (UpperBoundBracket sorted_2 ((@Prod.fst Int Int) ((Znth i left __default))) lo hi) ”
   &&  (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted_2)
 )
 
@@ -1605,15 +1633,16 @@ theorem proof_of_overlap_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_overlap_entail_wit_8
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hsp:
     (SegArray.full a na left)
   ** (SegArray.full b nb sorted)
   ** (intArray.full pref nb «prefix»)
     |-- (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb (sorted))
   ** (intArray.full pref nb («prefix»)) := by
     sep_apply (segment_full_split a na (i) left __default (by omega) (by omega))
@@ -1666,15 +1695,16 @@ theorem proof_of_overlap_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hp21,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_9_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth (lo - 1) «prefix» (0 : Int)) - ((@Prod.fst Int Int) ((Znth i left __default)))) > best)) (PreH2 : ((Znth (lo - 1) «prefix» (0 : Int)) < ((@Prod.snd Int Int) ((Znth i left __default))))) (PreH3 : (na = ((@Zlength (Int × Int)) (left)))) (PreH4 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH5 : ((0 : Int) < na)) (PreH6 : (na <= 200000)) (PreH7 : ((0 : Int) < nb)) (PreH8 : (nb <= 200000)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < na)) (PreH11 : ((0 : Int) <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : ((0 : Int) <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH17 : (((@Zlength Int) («prefix»)) = nb)) (PreH18 : (SegmentsBounded left)) (PreH19 : (Permutation right sorted)) (PreH20 : (SegmentsBounded sorted)) (PreH21 : (SegmentsSortedByLeft sorted)) (PreH22 : (PrefixRightMaxima sorted «prefix» nb)) (PreH23 : (DirectedOverlapMaximumPrefix left right i best)) (PreH24 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH25 : (lo ≠ (0 : Int))) ,
   (intArray.full pref nb «prefix»)
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
 |--
   EX sorted_2 : (List (Int × Int)), EX prefix_2 : (List Int),
@@ -1705,9 +1735,9 @@ forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na 
 forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.snd Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH2 : (((@Prod.fst Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH3 : (((@Prod.snd Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH4 : (((@Prod.fst Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH5 : (((Znth (lo - 1) «prefix» (0 : Int)) - ((@Prod.fst Int Int) ((Znth i left __default)))) > best)) (PreH6 : ((Znth (lo - 1) «prefix» (0 : Int)) < ((@Prod.snd Int Int) ((Znth i left __default))))) (PreH7 : (na = ((@Zlength (Int × Int)) (left)))) (PreH8 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH9 : ((0 : Int) < na)) (PreH10 : (na <= 200000)) (PreH11 : ((0 : Int) < nb)) (PreH12 : (nb <= 200000)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < na)) (PreH15 : ((0 : Int) <= lo)) (PreH16 : (lo = hi)) (PreH17 : (hi <= nb)) (PreH18 : ((0 : Int) <= best)) (PreH19 : (best <= 1000000000)) (PreH20 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH21 : (((@Zlength Int) («prefix»)) = nb)) (PreH22 : (SegmentsBounded left)) (PreH23 : (Permutation right sorted)) (PreH24 : (SegmentsBounded sorted)) (PreH25 : (SegmentsSortedByLeft sorted)) (PreH26 : (PrefixRightMaxima sorted «prefix» nb)) (PreH27 : (DirectedOverlapMaximumPrefix left right i best)) (PreH28 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH29 : (lo ≠ (0 : Int))) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
 |--
   EX sorted_2 : (List (Int × Int)),
@@ -1739,6 +1769,7 @@ theorem proof_of_overlap_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_9_1
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i left __default=Znth i left (0,0):=Znth_indep left i __default (0,0) (by omega)
   have hleft:=bounded_nth left i __default H18 (by omega)
@@ -1750,9 +1781,9 @@ theorem proof_of_overlap_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hsp:
     (intArray.full pref nb «prefix»)
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
     |-- (SegArray.full a na left)
   ** (SegArray.full b nb (sorted))
@@ -1800,15 +1831,16 @@ theorem proof_of_overlap_entail_wit_9_1 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_9_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((@Prod.snd Int Int) ((Znth i left __default))) - ((@Prod.fst Int Int) ((Znth i left __default)))) > best)) (PreH2 : ((Znth (lo - 1) «prefix» (0 : Int)) >= ((@Prod.snd Int Int) ((Znth i left __default))))) (PreH3 : (na = ((@Zlength (Int × Int)) (left)))) (PreH4 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH5 : ((0 : Int) < na)) (PreH6 : (na <= 200000)) (PreH7 : ((0 : Int) < nb)) (PreH8 : (nb <= 200000)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < na)) (PreH11 : ((0 : Int) <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : ((0 : Int) <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH17 : (((@Zlength Int) («prefix»)) = nb)) (PreH18 : (SegmentsBounded left)) (PreH19 : (Permutation right sorted)) (PreH20 : (SegmentsBounded sorted)) (PreH21 : (SegmentsSortedByLeft sorted)) (PreH22 : (PrefixRightMaxima sorted «prefix» nb)) (PreH23 : (DirectedOverlapMaximumPrefix left right i best)) (PreH24 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH25 : (lo ≠ (0 : Int))) ,
   (intArray.full pref nb «prefix»)
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
 |--
   EX sorted_2 : (List (Int × Int)), EX prefix_2 : (List Int),
@@ -1839,9 +1871,9 @@ forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na 
 forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.snd Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH2 : (((@Prod.fst Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH3 : (((@Prod.snd Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH4 : (((@Prod.fst Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH5 : ((((@Prod.snd Int Int) ((Znth i left __default))) - ((@Prod.fst Int Int) ((Znth i left __default)))) > best)) (PreH6 : ((Znth (lo - 1) «prefix» (0 : Int)) >= ((@Prod.snd Int Int) ((Znth i left __default))))) (PreH7 : (na = ((@Zlength (Int × Int)) (left)))) (PreH8 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH9 : ((0 : Int) < na)) (PreH10 : (na <= 200000)) (PreH11 : ((0 : Int) < nb)) (PreH12 : (nb <= 200000)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < na)) (PreH15 : ((0 : Int) <= lo)) (PreH16 : (lo = hi)) (PreH17 : (hi <= nb)) (PreH18 : ((0 : Int) <= best)) (PreH19 : (best <= 1000000000)) (PreH20 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH21 : (((@Zlength Int) («prefix»)) = nb)) (PreH22 : (SegmentsBounded left)) (PreH23 : (Permutation right sorted)) (PreH24 : (SegmentsBounded sorted)) (PreH25 : (SegmentsSortedByLeft sorted)) (PreH26 : (PrefixRightMaxima sorted «prefix» nb)) (PreH27 : (DirectedOverlapMaximumPrefix left right i best)) (PreH28 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH29 : (lo ≠ (0 : Int))) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
 |--
   EX sorted_2 : (List (Int × Int)),
@@ -1873,6 +1905,7 @@ theorem proof_of_overlap_entail_wit_9_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_9_2
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i left __default=Znth i left (0,0):=Znth_indep left i __default (0,0) (by omega)
   have hleft:=bounded_nth left i __default H18 (by omega)
@@ -1884,9 +1917,9 @@ theorem proof_of_overlap_entail_wit_9_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hsp:
     (intArray.full pref nb «prefix»)
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
     |-- (SegArray.full a na left)
   ** (SegArray.full b nb (sorted))
@@ -1934,15 +1967,16 @@ theorem proof_of_overlap_entail_wit_9_2 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_9_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (((Znth (lo - 1) «prefix» (0 : Int)) - ((@Prod.fst Int Int) ((Znth i left __default)))) <= best)) (PreH2 : ((Znth (lo - 1) «prefix» (0 : Int)) < ((@Prod.snd Int Int) ((Znth i left __default))))) (PreH3 : (na = ((@Zlength (Int × Int)) (left)))) (PreH4 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH5 : ((0 : Int) < na)) (PreH6 : (na <= 200000)) (PreH7 : ((0 : Int) < nb)) (PreH8 : (nb <= 200000)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < na)) (PreH11 : ((0 : Int) <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : ((0 : Int) <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH17 : (((@Zlength Int) («prefix»)) = nb)) (PreH18 : (SegmentsBounded left)) (PreH19 : (Permutation right sorted)) (PreH20 : (SegmentsBounded sorted)) (PreH21 : (SegmentsSortedByLeft sorted)) (PreH22 : (PrefixRightMaxima sorted «prefix» nb)) (PreH23 : (DirectedOverlapMaximumPrefix left right i best)) (PreH24 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH25 : (lo ≠ (0 : Int))) ,
   (intArray.full pref nb «prefix»)
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
 |--
   EX sorted_2 : (List (Int × Int)), EX prefix_2 : (List Int),
@@ -1973,9 +2007,9 @@ forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na 
 forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.snd Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH2 : (((@Prod.fst Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH3 : (((@Prod.snd Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH4 : (((@Prod.fst Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH5 : (((Znth (lo - 1) «prefix» (0 : Int)) - ((@Prod.fst Int Int) ((Znth i left __default)))) <= best)) (PreH6 : ((Znth (lo - 1) «prefix» (0 : Int)) < ((@Prod.snd Int Int) ((Znth i left __default))))) (PreH7 : (na = ((@Zlength (Int × Int)) (left)))) (PreH8 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH9 : ((0 : Int) < na)) (PreH10 : (na <= 200000)) (PreH11 : ((0 : Int) < nb)) (PreH12 : (nb <= 200000)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < na)) (PreH15 : ((0 : Int) <= lo)) (PreH16 : (lo = hi)) (PreH17 : (hi <= nb)) (PreH18 : ((0 : Int) <= best)) (PreH19 : (best <= 1000000000)) (PreH20 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH21 : (((@Zlength Int) («prefix»)) = nb)) (PreH22 : (SegmentsBounded left)) (PreH23 : (Permutation right sorted)) (PreH24 : (SegmentsBounded sorted)) (PreH25 : (SegmentsSortedByLeft sorted)) (PreH26 : (PrefixRightMaxima sorted «prefix» nb)) (PreH27 : (DirectedOverlapMaximumPrefix left right i best)) (PreH28 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH29 : (lo ≠ (0 : Int))) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
 |--
   EX sorted_2 : (List (Int × Int)),
@@ -2007,6 +2041,7 @@ theorem proof_of_overlap_entail_wit_9_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_9_3
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i left __default=Znth i left (0,0):=Znth_indep left i __default (0,0) (by omega)
   have hleft:=bounded_nth left i __default H18 (by omega)
@@ -2018,9 +2053,9 @@ theorem proof_of_overlap_entail_wit_9_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hsp:
     (intArray.full pref nb «prefix»)
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
     |-- (SegArray.full a na left)
   ** (SegArray.full b nb (sorted))
@@ -2068,15 +2103,16 @@ theorem proof_of_overlap_entail_wit_9_3 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_9_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : ((((@Prod.snd Int Int) ((Znth i left __default))) - ((@Prod.fst Int Int) ((Znth i left __default)))) <= best)) (PreH2 : ((Znth (lo - 1) «prefix» (0 : Int)) >= ((@Prod.snd Int Int) ((Znth i left __default))))) (PreH3 : (na = ((@Zlength (Int × Int)) (left)))) (PreH4 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH5 : ((0 : Int) < na)) (PreH6 : (na <= 200000)) (PreH7 : ((0 : Int) < nb)) (PreH8 : (nb <= 200000)) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i < na)) (PreH11 : ((0 : Int) <= lo)) (PreH12 : (lo = hi)) (PreH13 : (hi <= nb)) (PreH14 : ((0 : Int) <= best)) (PreH15 : (best <= 1000000000)) (PreH16 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH17 : (((@Zlength Int) («prefix»)) = nb)) (PreH18 : (SegmentsBounded left)) (PreH19 : (Permutation right sorted)) (PreH20 : (SegmentsBounded sorted)) (PreH21 : (SegmentsSortedByLeft sorted)) (PreH22 : (PrefixRightMaxima sorted «prefix» nb)) (PreH23 : (DirectedOverlapMaximumPrefix left right i best)) (PreH24 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH25 : (lo ≠ (0 : Int))) ,
   (intArray.full pref nb «prefix»)
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
 |--
   EX sorted_2 : (List (Int × Int)), EX prefix_2 : (List Int),
@@ -2107,9 +2143,9 @@ forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na 
 forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.snd Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH2 : (((@Prod.fst Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH3 : (((@Prod.snd Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH4 : (((@Prod.fst Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH5 : ((((@Prod.snd Int Int) ((Znth i left __default))) - ((@Prod.fst Int Int) ((Znth i left __default)))) <= best)) (PreH6 : ((Znth (lo - 1) «prefix» (0 : Int)) >= ((@Prod.snd Int Int) ((Znth i left __default))))) (PreH7 : (na = ((@Zlength (Int × Int)) (left)))) (PreH8 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH9 : ((0 : Int) < na)) (PreH10 : (na <= 200000)) (PreH11 : ((0 : Int) < nb)) (PreH12 : (nb <= 200000)) (PreH13 : ((0 : Int) <= i)) (PreH14 : (i < na)) (PreH15 : ((0 : Int) <= lo)) (PreH16 : (lo = hi)) (PreH17 : (hi <= nb)) (PreH18 : ((0 : Int) <= best)) (PreH19 : (best <= 1000000000)) (PreH20 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH21 : (((@Zlength Int) («prefix»)) = nb)) (PreH22 : (SegmentsBounded left)) (PreH23 : (Permutation right sorted)) (PreH24 : (SegmentsBounded sorted)) (PreH25 : (SegmentsSortedByLeft sorted)) (PreH26 : (PrefixRightMaxima sorted «prefix» nb)) (PreH27 : (DirectedOverlapMaximumPrefix left right i best)) (PreH28 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH29 : (lo ≠ (0 : Int))) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
 |--
   EX sorted_2 : (List (Int × Int)),
@@ -2141,6 +2177,7 @@ theorem proof_of_overlap_entail_wit_9_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_9_4
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i left __default=Znth i left (0,0):=Znth_indep left i __default (0,0) (by omega)
   have hleft:=bounded_nth left i __default H18 (by omega)
@@ -2152,9 +2189,9 @@ theorem proof_of_overlap_entail_wit_9_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hsp:
     (intArray.full pref nb «prefix»)
   ** (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
     |-- (SegArray.full a na left)
   ** (SegArray.full b nb (sorted))
@@ -2202,14 +2239,15 @@ theorem proof_of_overlap_entail_wit_9_4 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp state hh⟩
 
 private noncomputable def canonical_overlap_entail_wit_9_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (lo : Int) (hi : Int) (best : Int) (pref : Int) ,
 forall (__default : (Int × Int)),
 forall (PreH1 : (na = ((@Zlength (Int × Int)) (left)))) (PreH2 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH3 : ((0 : Int) < na)) (PreH4 : (na <= 200000)) (PreH5 : ((0 : Int) < nb)) (PreH6 : (nb <= 200000)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < na)) (PreH9 : ((0 : Int) <= lo)) (PreH10 : (lo = hi)) (PreH11 : (hi <= nb)) (PreH12 : ((0 : Int) <= best)) (PreH13 : (best <= 1000000000)) (PreH14 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH15 : (((@Zlength Int) («prefix»)) = nb)) (PreH16 : (SegmentsBounded left)) (PreH17 : (Permutation right sorted)) (PreH18 : (SegmentsBounded sorted)) (PreH19 : (SegmentsSortedByLeft sorted)) (PreH20 : (PrefixRightMaxima sorted «prefix» nb)) (PreH21 : (DirectedOverlapMaximumPrefix left right i best)) (PreH22 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH23 : (lo = (0 : Int))) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
   ** (intArray.full pref nb «prefix»)
 |--
@@ -2241,9 +2279,9 @@ forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na 
 forall (__default : (Int × Int)),
 forall (PreH1 : (((@Prod.snd Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH2 : (((@Prod.fst Int Int) ((Znth i left __default))) <= INT_MAX)) (PreH3 : (((@Prod.snd Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH4 : (((@Prod.fst Int Int) ((Znth i left __default))) >= INT_MIN)) (PreH5 : (na = ((@Zlength (Int × Int)) (left)))) (PreH6 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH7 : ((0 : Int) < na)) (PreH8 : (na <= 200000)) (PreH9 : ((0 : Int) < nb)) (PreH10 : (nb <= 200000)) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < na)) (PreH13 : ((0 : Int) <= lo)) (PreH14 : (lo = hi)) (PreH15 : (hi <= nb)) (PreH16 : ((0 : Int) <= best)) (PreH17 : (best <= 1000000000)) (PreH18 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH19 : (((@Zlength Int) («prefix»)) = nb)) (PreH20 : (SegmentsBounded left)) (PreH21 : (Permutation right sorted)) (PreH22 : (SegmentsBounded sorted)) (PreH23 : (SegmentsSortedByLeft sorted)) (PreH24 : (PrefixRightMaxima sorted «prefix» nb)) (PreH25 : (DirectedOverlapMaximumPrefix left right i best)) (PreH26 : (UpperBoundBracket sorted ((@Prod.fst Int Int) ((Znth i left __default))) lo hi)) (PreH27 : (lo = (0 : Int))) ,
   (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
 |--
   EX sorted_2 : (List (Int × Int)),
@@ -2275,6 +2313,7 @@ theorem proof_of_overlap_entail_wit_9_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   unfold canonical_overlap_entail_wit_9_5
   left
   intro left right a na b nb sorted «prefix» i lo hi best pref __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hnth:Znth i left __default=Znth i left (0,0):=Znth_indep left i __default (0,0) (by omega)
   have hleft:=bounded_nth left i __default H16 (by omega)
@@ -2284,9 +2323,9 @@ theorem proof_of_overlap_entail_wit_9_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   have hnext:=directed_empty_step left right sorted i best H17 hbr0 H21
   have hsp:
     (SegArray.full a i ((@sublist (Int × Int)) ((0 : Int)) (i) (left)))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
-  ** ((&(((a + (i * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
-  ** (SegArray.full (a + ((i + 1) * sizeof(struct "anonymous struct 1"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (((@Prod.fst Int Int) ((Znth i left __default)))))
+  ** ((&(((a + (i * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (((@Prod.snd Int Int) ((Znth i left __default)))))
+  ** (SegArray.full (a + ((i + 1) * sizeof("Seg"))) ((na - i) - 1) ((@sublist (Int × Int)) ((i + 1)) (na) (left)))
   ** (SegArray.full b nb sorted)
   ** (intArray.full pref nb «prefix»)
     |-- (SegArray.full a na left)
@@ -2335,6 +2374,7 @@ theorem proof_of_overlap_entail_wit_9_5 : SimpleC.EE.LLM_bench.Codeforces.exampl
   exact ⟨sorted,«prefix»,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hsp state hh⟩
 
 private noncomputable def canonical_overlap_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) (sorted : (List (Int × Int))) («prefix» : (List Int)) (i : Int) (best : Int) ,
 forall (PreH1 : (i >= na)) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (PreH3 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH4 : ((0 : Int) < na)) (PreH5 : (na <= 200000)) (PreH6 : ((0 : Int) < nb)) (PreH7 : (nb <= 200000)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= na)) (PreH10 : ((0 : Int) <= best)) (PreH11 : (best <= 1000000000)) (PreH12 : (((@Zlength (Int × Int)) (sorted)) = nb)) (PreH13 : (((@Zlength Int) («prefix»)) = nb)) (PreH14 : (SegmentsBounded left)) (PreH15 : (Permutation right sorted)) (PreH16 : (SegmentsBounded sorted)) (PreH17 : (SegmentsSortedByLeft sorted)) (PreH18 : (PrefixRightMaxima sorted «prefix» nb)) (PreH19 : (DirectedOverlapMaximumPrefix left right i best)) ,
@@ -2366,6 +2406,7 @@ theorem proof_of_overlap_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_overlap_return_wit_1
   left
   intro left right a na b nb sorted «prefix» i best H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hfinal:DirectedOverlapMaximum left right best:=by
     have he:i=Zlength left:=by omega
@@ -2391,6 +2432,7 @@ theorem proof_of_overlap_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨sorted,hp0,hp1,hp2,hp3,hp4,hp5,hsp state hh⟩
 
 private noncomputable def canonical_overlap_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) ,
 forall (PreH1 : (na = (0 : Int))) (PreH2 : (na = ((@Zlength (Int × Int)) (left)))) (PreH3 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH4 : ((0 : Int) <= na)) (PreH5 : (na <= 200000)) (PreH6 : ((0 : Int) <= nb)) (PreH7 : (nb <= 200000)) (PreH8 : (SegmentsBounded left)) (PreH9 : (SegmentsBounded right)) ,
@@ -2423,6 +2465,7 @@ theorem proof_of_overlap_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_overlap_return_wit_2
   left
   intro left right a na b nb H1 H2 H3 H4 H5 H6 H7 H8 H9
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hfinal:DirectedOverlapMaximum left right 0:=by
     unfold DirectedOverlapMaximum
@@ -2449,6 +2492,7 @@ theorem proof_of_overlap_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨right,hp0,hp1,hp2,hp3,hp4,hp5,hsp state hh⟩
 
 private noncomputable def canonical_overlap_return_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) ,
 forall (PreH1 : (nb = (0 : Int))) (PreH2 : (na ≠ (0 : Int))) (PreH3 : (na = ((@Zlength (Int × Int)) (left)))) (PreH4 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH5 : ((0 : Int) <= na)) (PreH6 : (na <= 200000)) (PreH7 : ((0 : Int) <= nb)) (PreH8 : (nb <= 200000)) (PreH9 : (SegmentsBounded left)) (PreH10 : (SegmentsBounded right)) ,
@@ -2481,6 +2525,7 @@ theorem proof_of_overlap_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples
   unfold canonical_overlap_return_wit_3
   left
   intro left right a na b nb H1 H2 H3 H4 H5 H6 H7 H8 H9 H10
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hr:right=[]:=by
     apply List.length_eq_zero_iff.mp
@@ -2510,6 +2555,7 @@ theorem proof_of_overlap_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples
   exact ⟨right,hp0,hp1,hp2,hp3,hp4,hp5,hsp state hh⟩
 
 private noncomputable def canonical_overlap_partial_solve_wit_1_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) ,
 forall (PreH1 : (nb ≠ (0 : Int))) (PreH2 : (na ≠ (0 : Int))) (PreH3 : (na = ((@Zlength (Int × Int)) (left)))) (PreH4 : (nb = ((@Zlength (Int × Int)) (right)))) (PreH5 : ((0 : Int) <= na)) (PreH6 : (na <= 200000)) (PreH7 : ((0 : Int) <= nb)) (PreH8 : (nb <= 200000)) (PreH9 : (SegmentsBounded left)) (PreH10 : (SegmentsBounded right)) ,
@@ -2520,7 +2566,7 @@ forall (PreH1 : (nb ≠ (0 : Int))) (PreH2 : (na ≠ (0 : Int))) (PreH3 : (na = 
   ** (SegArray.full a na left)
   ** (SegArray.full b nb right)
 |--
-  “ (SegmentAllocationSize sizeof(struct "anonymous struct 1") 1) ”
+  “ (SegmentAllocationSize sizeof("Seg") 1) ”
 ) ∨
 (
 forall (left : (List (Int × Int))) (right : (List (Int × Int))) (a : Int) (na : Int) (b : Int) (nb : Int) ,
@@ -2532,7 +2578,7 @@ forall (PreH1 : (nb <= INT_MAX)) (PreH2 : (na <= INT_MAX)) (PreH3 : (nb >= INT_M
   ** (SegArray.full a na left)
   ** (SegArray.full b nb right)
 |--
-  “ (SegmentAllocationSize sizeof(struct "anonymous struct 1") 1) ”
+  “ (SegmentAllocationSize sizeof("Seg") 1) ”
 )
 
 
@@ -2541,17 +2587,19 @@ theorem proof_of_overlap_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codefor
   unfold canonical_overlap_partial_solve_wit_1_pure
   left
   intro left right a na b nb H1 H2 H3 H4 H5 H6 H7 H8 H9 H10
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
-  have halloc:SegmentAllocationSize sizeof(struct "anonymous struct 1") 1:=by unfold SegmentAllocationSize;rw[Int.one_mul]
+  have halloc:SegmentAllocationSize sizeof("Seg") 1:=by unfold SegmentAllocationSize;rw[Int.one_mul]
   have hp0 : (nb = ((@Zlength (Int × Int)) (right))) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
   have hp1 : (SegmentsBounded right) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp2 : (SegmentAllocationSize sizeof(struct "anonymous struct 1") 1) := by
+  have hp2 : (SegmentAllocationSize sizeof("Seg") 1) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
   repeat' (first | assumption | apply And.intro)
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (retval : Int) (retval_2 : Int) ,
 forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH3 : (1 <= ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (values)) <= 200000)) (PreH5 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH7 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth i b_data (0 : Int))) ∧ ((Znth i b_data (0 : Int)) <= 1000000000)))) (PreH8 : (n = ((@Zlength Int) (values)))) ,
@@ -2583,9 +2631,9 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   &&  (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full retval (0 : Int) increasing)
-  ** (SegArray.undef_full (retval + ((0 : Int) * sizeof(struct "anonymous struct 1"))) (n - (0 : Int)))
+  ** (SegArray.undef_full (retval + ((0 : Int) * sizeof("Seg"))) (n - (0 : Int)))
   ** (SegArray.full retval_2 (0 : Int) decreasing)
-  ** (SegArray.undef_full (retval_2 + ((0 : Int) * sizeof(struct "anonymous struct 1"))) (n - (0 : Int)))
+  ** (SegArray.undef_full (retval_2 + ((0 : Int) * sizeof("Seg"))) (n - (0 : Int)))
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (retval : Int) (retval_2 : Int) ,
@@ -2614,9 +2662,9 @@ forall (PreH1 : (retval_2 ≠ (0 : Int))) (PreH2 : (retval ≠ (0 : Int))) (PreH
   “ (SegmentsBounded increasing) ” &&
   “ (SegmentsBounded decreasing) ”
   &&  (SegArray.full retval (0 : Int) increasing)
-  ** (SegArray.undef_full (retval + ((0 : Int) * sizeof(struct "anonymous struct 1"))) (n - (0 : Int)))
+  ** (SegArray.undef_full (retval + ((0 : Int) * sizeof("Seg"))) (n - (0 : Int)))
   ** (SegArray.full retval_2 (0 : Int) decreasing)
-  ** (SegArray.undef_full (retval_2 + ((0 : Int) * sizeof(struct "anonymous struct 1"))) (n - (0 : Int)))
+  ** (SegArray.undef_full (retval_2 + ((0 : Int) * sizeof("Seg"))) (n - (0 : Int)))
 )
 
 
@@ -2625,6 +2673,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_1
   left
   intro values b_data n a b retval retval_2 H1 H2 H3 H4 H5 H6 H7 H8
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hscan:=scan_init values b_data
   have hempty:SegmentsBounded []:=.nil
@@ -2638,9 +2687,9 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
     |-- (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full retval (0 : Int) (([])))
-  ** (SegArray.undef_full (retval + ((0 : Int) * sizeof(struct "anonymous struct 1"))) (n - (0 : Int)))
+  ** (SegArray.undef_full (retval + ((0 : Int) * sizeof("Seg"))) (n - (0 : Int)))
   ** (SegArray.full retval_2 (0 : Int) (([])))
-  ** (SegArray.undef_full (retval_2 + ((0 : Int) * sizeof(struct "anonymous struct 1"))) (n - (0 : Int))) := by
+  ** (SegArray.undef_full (retval_2 + ((0 : Int) * sizeof("Seg"))) (n - (0 : Int))) := by
     simp only[Int.zero_mul,Int.add_zero,Int.sub_zero]
     have he1:emp |-- SegArray.full retval 0 []:=(segment_empty retval).2
     have he2:emp |-- SegArray.full retval_2 0 []:=(segment_empty retval_2).2
@@ -2687,15 +2736,16 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨([]),([]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) < (0 : Int))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= nx)) (PreH12 : (nx <= i)) (PreH13 : ((0 : Int) <= ny)) (PreH14 : (ny <= i)) (PreH15 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH16 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH17 : ((0 : Int) <= base)) (PreH18 : (base <= (999999999 * i))) (PreH19 : (SolverScanState values b_data i base increasing decreasing)) (PreH20 : (SegmentsBounded increasing)) (PreH21 : (SegmentsBounded decreasing)) ,
   (intArray.full b n b_data)
   ** (intArray.full a n values)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   EX increasing_2 : (List (Int × Int)), EX decreasing_2 : (List (Int × Int)),
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -2722,19 +2772,19 @@ forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) < (0 : 
   &&  (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing_2)
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |->_)
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |->_)
-  ** (SegArray.undef_full (x + ((nx + 1) * sizeof(struct "anonymous struct 1"))) ((n - nx) - 1))
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |->_)
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |->_)
+  ** (SegArray.undef_full (x + ((nx + 1) * sizeof("Seg"))) ((n - nx) - 1))
   ** (SegArray.full y ny decreasing_2)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) < (0 : Int))) (PreH2 : (i < n)) (PreH3 : (n = ((@Zlength Int) (values)))) (PreH4 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 200000)) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH9 : ((0 : Int) <= i)) (PreH10 : (i <= n)) (PreH11 : ((0 : Int) <= nx)) (PreH12 : (nx <= i)) (PreH13 : ((0 : Int) <= ny)) (PreH14 : (ny <= i)) (PreH15 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH16 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH17 : ((0 : Int) <= base)) (PreH18 : (base <= (999999999 * i))) (PreH19 : (SolverScanState values b_data i base increasing decreasing)) (PreH20 : (SegmentsBounded increasing)) (PreH21 : (SegmentsBounded decreasing)) ,
   (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   EX increasing_2 : (List (Int × Int)), EX decreasing_2 : (List (Int × Int)), EX x_2 : Int, EX x_3 : Int,
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -2757,12 +2807,12 @@ forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) < (0 : 
   “ (SolverScanState values b_data i base increasing_2 decreasing_2) ” &&
   “ (SegmentsBounded increasing_2) ” &&
   “ (SegmentsBounded decreasing_2) ”
-  &&  ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (x_3))
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (x_2))
+  &&  ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (x_3))
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (x_2))
   ** (SegArray.full x nx increasing_2)
-  ** (SegArray.undef_full (x + ((nx + 1) * sizeof(struct "anonymous struct 1"))) ((n - nx) - 1))
+  ** (SegArray.undef_full (x + ((nx + 1) * sizeof("Seg"))) ((n - nx) - 1))
   ** (SegArray.full y ny decreasing_2)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 )
 
 
@@ -2771,27 +2821,28 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_2
   left
   intro values b_data n a b increasing decreasing i nx ny base x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hsp:
     (intArray.full b n b_data)
   ** (intArray.full a n values)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
     |-- (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx (increasing))
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |->_)
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |->_)
-  ** (SegArray.undef_full (x + ((nx + 1) * sizeof(struct "anonymous struct 1"))) ((n - nx) - 1))
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |->_)
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |->_)
+  ** (SegArray.undef_full (x + ((nx + 1) * sizeof("Seg"))) ((n - nx) - 1))
   ** (SegArray.full y ny (decreasing))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny)) := by
-    have hh:=undef_full_head (x+nx*sizeof(struct "anonymous struct 1")) (n-nx) (by omega)
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny)) := by
+    have hh:=undef_full_head (x+nx*sizeof("Seg")) (n-nx) (by omega)
     unfold undef_segment at hh
     simp only[Int.zero_mul,Int.add_zero] at hh
     sep_apply hh
-    have he:x+nx*sizeof(struct "anonymous struct 1")+sizeof(struct "anonymous struct 1")=x+(nx+1)*sizeof(struct "anonymous struct 1"):=by ring
+    have he:x+nx*sizeof("Seg")+sizeof("Seg")=x+(nx+1)*sizeof("Seg"):=by ring
     simp only[he]
     cancel
   have hp0 : (n = ((@Zlength Int) (values))) := by
@@ -2839,15 +2890,16 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨increasing,decreasing,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) > (0 : Int))) (PreH2 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) >= (0 : Int))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= nx)) (PreH13 : (nx <= i)) (PreH14 : ((0 : Int) <= ny)) (PreH15 : (ny <= i)) (PreH16 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH17 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH18 : ((0 : Int) <= base)) (PreH19 : (base <= (999999999 * i))) (PreH20 : (SolverScanState values b_data i base increasing decreasing)) (PreH21 : (SegmentsBounded increasing)) (PreH22 : (SegmentsBounded decreasing)) ,
   (intArray.full b n b_data)
   ** (intArray.full a n values)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   EX increasing_2 : (List (Int × Int)), EX decreasing_2 : (List (Int × Int)),
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -2874,19 +2926,19 @@ forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) > (0 : 
   &&  (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing_2)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing_2)
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |->_)
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |->_)
-  ** (SegArray.undef_full (y + ((ny + 1) * sizeof(struct "anonymous struct 1"))) ((n - ny) - 1))
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |->_)
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |->_)
+  ** (SegArray.undef_full (y + ((ny + 1) * sizeof("Seg"))) ((n - ny) - 1))
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) > (0 : Int))) (PreH2 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) >= (0 : Int))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= nx)) (PreH13 : (nx <= i)) (PreH14 : ((0 : Int) <= ny)) (PreH15 : (ny <= i)) (PreH16 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH17 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH18 : ((0 : Int) <= base)) (PreH19 : (base <= (999999999 * i))) (PreH20 : (SolverScanState values b_data i base increasing decreasing)) (PreH21 : (SegmentsBounded increasing)) (PreH22 : (SegmentsBounded decreasing)) ,
   (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   EX increasing_2 : (List (Int × Int)), EX decreasing_2 : (List (Int × Int)), EX x_2 : Int, EX x_3 : Int,
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -2909,12 +2961,12 @@ forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) > (0 : 
   “ (SolverScanState values b_data i base increasing_2 decreasing_2) ” &&
   “ (SegmentsBounded increasing_2) ” &&
   “ (SegmentsBounded decreasing_2) ”
-  &&  ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> (x_3))
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> (x_2))
+  &&  ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> (x_3))
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> (x_2))
   ** (SegArray.full x nx increasing_2)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing_2)
-  ** (SegArray.undef_full (y + ((ny + 1) * sizeof(struct "anonymous struct 1"))) ((n - ny) - 1))
+  ** (SegArray.undef_full (y + ((ny + 1) * sizeof("Seg"))) ((n - ny) - 1))
 )
 
 
@@ -2923,27 +2975,28 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_3
   left
   intro values b_data n a b increasing decreasing i nx ny base x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hsp:
     (intArray.full b n b_data)
   ** (intArray.full a n values)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
     |-- (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx (increasing))
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny (decreasing))
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |->_)
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |->_)
-  ** (SegArray.undef_full (y + ((ny + 1) * sizeof(struct "anonymous struct 1"))) ((n - ny) - 1)) := by
-    have hh:=undef_full_head (y+ny*sizeof(struct "anonymous struct 1")) (n-ny) (by omega)
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |->_)
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |->_)
+  ** (SegArray.undef_full (y + ((ny + 1) * sizeof("Seg"))) ((n - ny) - 1)) := by
+    have hh:=undef_full_head (y+ny*sizeof("Seg")) (n-ny) (by omega)
     unfold undef_segment at hh
     simp only[Int.zero_mul,Int.add_zero] at hh
     sep_apply hh
-    have he:y+ny*sizeof(struct "anonymous struct 1")+sizeof(struct "anonymous struct 1")=y+(ny+1)*sizeof(struct "anonymous struct 1"):=by ring
+    have he:y+ny*sizeof("Seg")+sizeof("Seg")=y+(ny+1)*sizeof("Seg"):=by ring
     simp only[he]
     cancel
   have hp0 : (n = ((@Zlength Int) (values))) := by
@@ -2991,17 +3044,18 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨increasing,decreasing,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hp19,hp20,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (d : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= nx)) (PreH10 : (nx <= i)) (PreH11 : ((0 : Int) <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH14 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH15 : ((0 : Int) <= base)) (PreH16 : (base <= (999999999 * i))) (PreH17 : (d = ((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))))) (PreH18 : (d < (0 : Int))) (PreH19 : (SolverScanState values b_data i base increasing decreasing)) (PreH20 : (SegmentsBounded increasing)) (PreH21 : (SegmentsBounded decreasing)) ,
   (intArray.full b n b_data)
   ** (intArray.full a n values)
   ** (SegArray.full x nx increasing)
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> ((Znth i values (0 : Int))))
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> ((Znth i b_data (0 : Int))))
-  ** (SegArray.undef_full (x + ((nx + 1) * sizeof(struct "anonymous struct 1"))) ((n - nx) - 1))
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> ((Znth i values (0 : Int))))
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> ((Znth i b_data (0 : Int))))
+  ** (SegArray.undef_full (x + ((nx + 1) * sizeof("Seg"))) ((n - nx) - 1))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   EX increasing_2 : (List (Int × Int)), EX decreasing_2 : (List (Int × Int)),
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -3026,19 +3080,19 @@ forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (b_da
   &&  (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x (nx + 1) increasing_2)
-  ** (SegArray.undef_full (x + ((nx + 1) * sizeof(struct "anonymous struct 1"))) (n - (nx + 1)))
+  ** (SegArray.undef_full (x + ((nx + 1) * sizeof("Seg"))) (n - (nx + 1)))
   ** (SegArray.full y ny decreasing_2)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (d : Int) (x : Int) (y : Int) ,
 forall (PreH1 : ((Znth i b_data (0 : Int)) <= INT_MAX)) (PreH2 : ((Znth i values (0 : Int)) <= INT_MAX)) (PreH3 : ((Znth i b_data (0 : Int)) >= INT_MIN)) (PreH4 : ((Znth i values (0 : Int)) >= INT_MIN)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= nx)) (PreH14 : (nx <= i)) (PreH15 : ((0 : Int) <= ny)) (PreH16 : (ny <= i)) (PreH17 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH18 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH19 : ((0 : Int) <= base)) (PreH20 : (base <= (999999999 * i))) (PreH21 : (d = ((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))))) (PreH22 : (d < (0 : Int))) (PreH23 : (SolverScanState values b_data i base increasing decreasing)) (PreH24 : (SegmentsBounded increasing)) (PreH25 : (SegmentsBounded decreasing)) ,
   (SegArray.full x nx increasing)
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> ((Znth i values (0 : Int))))
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> ((Znth i b_data (0 : Int))))
-  ** (SegArray.undef_full (x + ((nx + 1) * sizeof(struct "anonymous struct 1"))) ((n - nx) - 1))
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> ((Znth i values (0 : Int))))
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> ((Znth i b_data (0 : Int))))
+  ** (SegArray.undef_full (x + ((nx + 1) * sizeof("Seg"))) ((n - nx) - 1))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   EX increasing_2 : (List (Int × Int)), EX decreasing_2 : (List (Int × Int)),
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -3061,9 +3115,9 @@ forall (PreH1 : ((Znth i b_data (0 : Int)) <= INT_MAX)) (PreH2 : ((Znth i values
   “ (SegmentsBounded increasing_2) ” &&
   “ (SegmentsBounded decreasing_2) ”
   &&  (SegArray.full x (nx + 1) increasing_2)
-  ** (SegArray.undef_full (x + ((nx + 1) * sizeof(struct "anonymous struct 1"))) (n - (nx + 1)))
+  ** (SegArray.undef_full (x + ((nx + 1) * sizeof("Seg"))) (n - (nx + 1)))
   ** (SegArray.full y ny decreasing_2)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 )
 
 
@@ -3072,6 +3126,7 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold canonical_solver_entail_wit_4_1
   left
   intro values b_data n a b increasing decreasing i nx ny base d x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have ha:=H5 i (by omega)
   have hb:=H6 i (by omega)
@@ -3086,17 +3141,17 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
     (intArray.full b n b_data)
   ** (intArray.full a n values)
   ** (SegArray.full x nx increasing)
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> ((Znth i values (0 : Int))))
-  ** ((&(((x + (nx * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> ((Znth i b_data (0 : Int))))
-  ** (SegArray.undef_full (x + ((nx + 1) * sizeof(struct "anonymous struct 1"))) ((n - nx) - 1))
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> ((Znth i values (0 : Int))))
+  ** ((&(((x + (nx * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> ((Znth i b_data (0 : Int))))
+  ** (SegArray.undef_full (x + ((nx + 1) * sizeof("Seg"))) ((n - nx) - 1))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
     |-- (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x (nx + 1) ((increasing++[(Znth i values 0,Znth i b_data 0)])))
-  ** (SegArray.undef_full (x + ((nx + 1) * sizeof(struct "anonymous struct 1"))) (n - (nx + 1)))
+  ** (SegArray.undef_full (x + ((nx + 1) * sizeof("Seg"))) (n - (nx + 1)))
   ** (SegArray.full y ny (decreasing))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny)) := by
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny)) := by
     have hh:=segment_snoc x nx increasing (Znth i values 0,Znth i b_data 0) H13
     dsimp only[store_segment] at hh
     sep_apply hh
@@ -3143,17 +3198,18 @@ theorem proof_of_solver_entail_wit_4_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨(increasing++[(Znth i values 0,Znth i b_data 0)]),decreasing,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (d : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i < n)) (PreH9 : ((0 : Int) <= nx)) (PreH10 : (nx <= i)) (PreH11 : ((0 : Int) <= ny)) (PreH12 : (ny <= i)) (PreH13 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH14 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH15 : ((0 : Int) <= base)) (PreH16 : (base <= (999999999 * i))) (PreH17 : (d = ((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))))) (PreH18 : (d > (0 : Int))) (PreH19 : (SolverScanState values b_data i base increasing decreasing)) (PreH20 : (SegmentsBounded increasing)) (PreH21 : (SegmentsBounded decreasing)) ,
   (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> ((Znth i b_data (0 : Int))))
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> ((Znth i values (0 : Int))))
-  ** (SegArray.undef_full (y + ((ny + 1) * sizeof(struct "anonymous struct 1"))) ((n - ny) - 1))
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> ((Znth i b_data (0 : Int))))
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> ((Znth i values (0 : Int))))
+  ** (SegArray.undef_full (y + ((ny + 1) * sizeof("Seg"))) ((n - ny) - 1))
 |--
   EX increasing_2 : (List (Int × Int)), EX decreasing_2 : (List (Int × Int)),
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -3178,19 +3234,19 @@ forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (b_da
   &&  (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing_2)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y (ny + 1) decreasing_2)
-  ** (SegArray.undef_full (y + ((ny + 1) * sizeof(struct "anonymous struct 1"))) (n - (ny + 1)))
+  ** (SegArray.undef_full (y + ((ny + 1) * sizeof("Seg"))) (n - (ny + 1)))
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (d : Int) (x : Int) (y : Int) ,
 forall (PreH1 : ((Znth i values (0 : Int)) <= INT_MAX)) (PreH2 : ((Znth i b_data (0 : Int)) <= INT_MAX)) (PreH3 : ((Znth i values (0 : Int)) >= INT_MIN)) (PreH4 : ((Znth i b_data (0 : Int)) >= INT_MIN)) (PreH5 : (n = ((@Zlength Int) (values)))) (PreH6 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 200000)) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH10 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH11 : ((0 : Int) <= i)) (PreH12 : (i < n)) (PreH13 : ((0 : Int) <= nx)) (PreH14 : (nx <= i)) (PreH15 : ((0 : Int) <= ny)) (PreH16 : (ny <= i)) (PreH17 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH18 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH19 : ((0 : Int) <= base)) (PreH20 : (base <= (999999999 * i))) (PreH21 : (d = ((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))))) (PreH22 : (d > (0 : Int))) (PreH23 : (SolverScanState values b_data i base increasing decreasing)) (PreH24 : (SegmentsBounded increasing)) (PreH25 : (SegmentsBounded decreasing)) ,
   (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> ((Znth i b_data (0 : Int))))
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> ((Znth i values (0 : Int))))
-  ** (SegArray.undef_full (y + ((ny + 1) * sizeof(struct "anonymous struct 1"))) ((n - ny) - 1))
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> ((Znth i b_data (0 : Int))))
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> ((Znth i values (0 : Int))))
+  ** (SegArray.undef_full (y + ((ny + 1) * sizeof("Seg"))) ((n - ny) - 1))
 |--
   EX increasing_2 : (List (Int × Int)), EX decreasing_2 : (List (Int × Int)),
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -3213,9 +3269,9 @@ forall (PreH1 : ((Znth i values (0 : Int)) <= INT_MAX)) (PreH2 : ((Znth i b_data
   “ (SegmentsBounded increasing_2) ” &&
   “ (SegmentsBounded decreasing_2) ”
   &&  (SegArray.full x nx increasing_2)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y (ny + 1) decreasing_2)
-  ** (SegArray.undef_full (y + ((ny + 1) * sizeof(struct "anonymous struct 1"))) (n - (ny + 1)))
+  ** (SegArray.undef_full (y + ((ny + 1) * sizeof("Seg"))) (n - (ny + 1)))
 )
 
 
@@ -3224,6 +3280,7 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold canonical_solver_entail_wit_4_2
   left
   intro values b_data n a b increasing decreasing i nx ny base d x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have ha:=H5 i (by omega)
   have hb:=H6 i (by omega)
@@ -3238,17 +3295,17 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
     (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "l")) # Int |-> ((Znth i b_data (0 : Int))))
-  ** ((&(((y + (ny * sizeof(struct "anonymous struct 1"))) # "anonymous struct 1")  ->ₛ "r")) # Int |-> ((Znth i values (0 : Int))))
-  ** (SegArray.undef_full (y + ((ny + 1) * sizeof(struct "anonymous struct 1"))) ((n - ny) - 1))
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "l")) # Int |-> ((Znth i b_data (0 : Int))))
+  ** ((&(((y + (ny * sizeof("Seg"))) # "Seg")  ->ₛ "r")) # Int |-> ((Znth i values (0 : Int))))
+  ** (SegArray.undef_full (y + ((ny + 1) * sizeof("Seg"))) ((n - ny) - 1))
     |-- (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx (increasing))
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y (ny + 1) ((decreasing++[(Znth i b_data 0,Znth i values 0)])))
-  ** (SegArray.undef_full (y + ((ny + 1) * sizeof(struct "anonymous struct 1"))) (n - (ny + 1))) := by
+  ** (SegArray.undef_full (y + ((ny + 1) * sizeof("Seg"))) (n - (ny + 1))) := by
     have hh:=segment_snoc y ny decreasing (Znth i b_data 0,Znth i values 0) H14
     dsimp only[store_segment] at hh
     sep_apply hh
@@ -3295,15 +3352,16 @@ theorem proof_of_solver_entail_wit_4_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨increasing,(decreasing++[(Znth i b_data 0,Znth i values 0)]),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_4_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) <= (0 : Int))) (PreH2 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) >= (0 : Int))) (PreH3 : (i < n)) (PreH4 : (n = ((@Zlength Int) (values)))) (PreH5 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 200000)) (PreH8 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH9 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH10 : ((0 : Int) <= i)) (PreH11 : (i <= n)) (PreH12 : ((0 : Int) <= nx)) (PreH13 : (nx <= i)) (PreH14 : ((0 : Int) <= ny)) (PreH15 : (ny <= i)) (PreH16 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH17 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH18 : ((0 : Int) <= base)) (PreH19 : (base <= (999999999 * i))) (PreH20 : (SolverScanState values b_data i base increasing decreasing)) (PreH21 : (SegmentsBounded increasing)) (PreH22 : (SegmentsBounded decreasing)) ,
   (intArray.full b n b_data)
   ** (intArray.full a n values)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   EX increasing_2 : (List (Int × Int)), EX decreasing_2 : (List (Int × Int)),
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -3328,9 +3386,9 @@ forall (PreH1 : (((Znth i values (0 : Int)) - (Znth i b_data (0 : Int))) <= (0 :
   &&  (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing_2)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing_2)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) ,
@@ -3347,6 +3405,7 @@ theorem proof_of_solver_entail_wit_4_3 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold canonical_solver_entail_wit_4_3
   left
   intro values b_data n a b increasing decreasing i nx ny base x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have ha:=H8 i (by omega)
   have hb:=H9 i (by omega)
@@ -3360,15 +3419,15 @@ theorem proof_of_solver_entail_wit_4_3 : SimpleC.EE.LLM_bench.Codeforces.example
     (intArray.full b n b_data)
   ** (intArray.full a n values)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
     |-- (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx (increasing))
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny (decreasing))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny)) := by
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny)) := by
     cancel
   have hp0 : (n = ((@Zlength Int) (values))) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
@@ -3411,15 +3470,16 @@ theorem proof_of_solver_entail_wit_4_3 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨increasing,decreasing,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hp17,hp18,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= nx)) (PreH11 : (nx <= i)) (PreH12 : ((0 : Int) <= ny)) (PreH13 : (ny <= i)) (PreH14 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH15 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH16 : ((0 : Int) <= base)) (PreH17 : (base <= (999999999 * i))) (PreH18 : (SolverScanState values b_data i base increasing decreasing)) (PreH19 : (SegmentsBounded increasing)) (PreH20 : (SegmentsBounded decreasing)) ,
   (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   “ (n = ((@Zlength Int) (values))) ” &&
   “ (((@Zlength Int) (b_data)) = ((@Zlength Int) (values))) ” &&
@@ -3441,17 +3501,17 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (((
   &&  (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx (IncreasingIntervals (values) (b_data) (n)))
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny (DecreasingIntervals (values) (b_data) (n)))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (increasing : (List (Int × Int))) (decreasing : (List (Int × Int))) (i : Int) (nx : Int) (ny : Int) (base : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 200000)) (PreH6 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH7 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= nx)) (PreH11 : (nx <= i)) (PreH12 : ((0 : Int) <= ny)) (PreH13 : (ny <= i)) (PreH14 : (((@Zlength (Int × Int)) (increasing)) = nx)) (PreH15 : (((@Zlength (Int × Int)) (decreasing)) = ny)) (PreH16 : ((0 : Int) <= base)) (PreH17 : (base <= (999999999 * i))) (PreH18 : (SolverScanState values b_data i base increasing decreasing)) (PreH19 : (SegmentsBounded increasing)) (PreH20 : (SegmentsBounded decreasing)) ,
   (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   “ (SegmentsBounded (DecreasingIntervals (values) (b_data) (n))) ” &&
   “ (SegmentsBounded (IncreasingIntervals (values) (b_data) (n))) ” &&
@@ -3459,9 +3519,9 @@ forall (PreH1 : (i >= n)) (PreH2 : (n = ((@Zlength Int) (values)))) (PreH3 : (((
   “ (ny = ((@Zlength (Int × Int)) ((DecreasingIntervals (values) (b_data) (n))))) ” &&
   “ (nx = ((@Zlength (Int × Int)) ((IncreasingIntervals (values) (b_data) (n))))) ”
   &&  (SegArray.full x nx (IncreasingIntervals (values) (b_data) (n)))
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny (DecreasingIntervals (values) (b_data) (n)))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 )
 
 
@@ -3470,6 +3530,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_5
   left
   intro values b_data n a b increasing decreasing i nx ny base x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hi:i=n:=by omega
   have hinc:increasing=IncreasingIntervals values b_data n:=by simpa only[hi] using H18.1
@@ -3483,15 +3544,15 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
     (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
     |-- (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx (IncreasingIntervals (values) (b_data) (n)))
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny (DecreasingIntervals (values) (b_data) (n)))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny)) := by
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny)) := by
     simp only[←hinc,←hdec]
     cancel
   have hp0 : (n = ((@Zlength Int) (values))) := by
@@ -3531,6 +3592,7 @@ theorem proof_of_solver_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hp16,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_6_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (nx : Int) (ny : Int) (base : Int) (x : Int) (y : Int) (retval : Int) (right_after : (List (Int × Int))) (retval_2 : Int) (right_after_2 : (List (Int × Int))) ,
 forall (PreH1 : (retval > retval_2)) (PreH2 : (((@Zlength (Int × Int)) (right_after_2)) = nx)) (PreH3 : (Permutation (IncreasingIntervals (values) (b_data) (((@Zlength Int) (values)))) right_after_2)) (PreH4 : (SegmentsBounded right_after_2)) (PreH5 : (DirectedOverlapMaximum right_after (IncreasingIntervals (values) (b_data) (((@Zlength Int) (values)))) retval_2)) (PreH6 : ((0 : Int) <= retval_2)) (PreH7 : (retval_2 <= 1000000000)) (PreH8 : (((@Zlength (Int × Int)) (right_after)) = ny)) (PreH9 : (Permutation (DecreasingIntervals (values) (b_data) (n)) right_after)) (PreH10 : (SegmentsBounded right_after)) (PreH11 : (DirectedOverlapMaximum (IncreasingIntervals (values) (b_data) (n)) (DecreasingIntervals (values) (b_data) (n)) retval)) (PreH12 : ((0 : Int) <= retval)) (PreH13 : (retval <= 1000000000)) (PreH14 : (n = ((@Zlength Int) (values)))) (PreH15 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH20 : (nx = ((@Zlength (Int × Int)) ((IncreasingIntervals (values) (b_data) (n)))))) (PreH21 : (ny = ((@Zlength (Int × Int)) ((DecreasingIntervals (values) (b_data) (n)))))) (PreH22 : ((0 : Int) <= nx)) (PreH23 : (nx <= n)) (PreH24 : ((0 : Int) <= ny)) (PreH25 : (ny <= n)) (PreH26 : ((0 : Int) <= base)) (PreH27 : (base <= (999999999 * n))) (PreH28 : (base = (PairDistanceSum (values) (b_data)))) (PreH29 : (SegmentsBounded (IncreasingIntervals (values) (b_data) (n)))) (PreH30 : (SegmentsBounded (DecreasingIntervals (values) (b_data) (n)))) ,
@@ -3538,8 +3600,8 @@ forall (PreH1 : (retval > retval_2)) (PreH2 : (((@Zlength (Int × Int)) (right_a
   ** (SegArray.full x nx right_after_2)
   ** (intArray.full a n values)
   ** (intArray.full b n b_data)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   EX increasing_after : (List (Int × Int)), EX decreasing_after : (List (Int × Int)),
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -3558,9 +3620,9 @@ forall (PreH1 : (retval > retval_2)) (PreH2 : (((@Zlength (Int × Int)) (right_a
   &&  (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing_after)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing_after)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (nx : Int) (ny : Int) (base : Int) (retval : Int) (right_after : (List (Int × Int))) (retval_2 : Int) (right_after_2 : (List (Int × Int))) ,
@@ -3578,6 +3640,7 @@ theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold canonical_solver_entail_wit_6_1
   left
   intro values b_data n a b nx ny base x y retval left retval_2 right_after H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrev:DirectedOverlapMaximum (DecreasingIntervals values b_data n) (IncreasingIntervals values b_data n) retval_2:=by
     apply directed_perm_left left (DecreasingIntervals values b_data n) (IncreasingIntervals values b_data n) retval_2 H9.symm
@@ -3591,14 +3654,14 @@ theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.example
   ** (SegArray.full x nx right_after)
   ** (intArray.full a n values)
   ** (intArray.full b n b_data)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
     |-- (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx (right_after))
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny (left))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny)) := by
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny)) := by
     cancel
   have hp0 : (n = ((@Zlength Int) (values))) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
@@ -3629,6 +3692,7 @@ theorem proof_of_solver_entail_wit_6_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨right_after,left,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_6_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (nx : Int) (ny : Int) (base : Int) (x : Int) (y : Int) (retval : Int) (right_after : (List (Int × Int))) (retval_2 : Int) (right_after_2 : (List (Int × Int))) ,
 forall (PreH1 : (retval <= retval_2)) (PreH2 : (((@Zlength (Int × Int)) (right_after_2)) = nx)) (PreH3 : (Permutation (IncreasingIntervals (values) (b_data) (((@Zlength Int) (values)))) right_after_2)) (PreH4 : (SegmentsBounded right_after_2)) (PreH5 : (DirectedOverlapMaximum right_after (IncreasingIntervals (values) (b_data) (((@Zlength Int) (values)))) retval_2)) (PreH6 : ((0 : Int) <= retval_2)) (PreH7 : (retval_2 <= 1000000000)) (PreH8 : (((@Zlength (Int × Int)) (right_after)) = ny)) (PreH9 : (Permutation (DecreasingIntervals (values) (b_data) (n)) right_after)) (PreH10 : (SegmentsBounded right_after)) (PreH11 : (DirectedOverlapMaximum (IncreasingIntervals (values) (b_data) (n)) (DecreasingIntervals (values) (b_data) (n)) retval)) (PreH12 : ((0 : Int) <= retval)) (PreH13 : (retval <= 1000000000)) (PreH14 : (n = ((@Zlength Int) (values)))) (PreH15 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH16 : (1 <= n)) (PreH17 : (n <= 200000)) (PreH18 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k values (0 : Int))) ∧ ((Znth k values (0 : Int)) <= 1000000000)))) (PreH19 : forall (k : Int), ((((0 : Int) <= k) ∧ (k < n)) -> ((1 <= (Znth k b_data (0 : Int))) ∧ ((Znth k b_data (0 : Int)) <= 1000000000)))) (PreH20 : (nx = ((@Zlength (Int × Int)) ((IncreasingIntervals (values) (b_data) (n)))))) (PreH21 : (ny = ((@Zlength (Int × Int)) ((DecreasingIntervals (values) (b_data) (n)))))) (PreH22 : ((0 : Int) <= nx)) (PreH23 : (nx <= n)) (PreH24 : ((0 : Int) <= ny)) (PreH25 : (ny <= n)) (PreH26 : ((0 : Int) <= base)) (PreH27 : (base <= (999999999 * n))) (PreH28 : (base = (PairDistanceSum (values) (b_data)))) (PreH29 : (SegmentsBounded (IncreasingIntervals (values) (b_data) (n)))) (PreH30 : (SegmentsBounded (DecreasingIntervals (values) (b_data) (n)))) ,
@@ -3636,8 +3700,8 @@ forall (PreH1 : (retval <= retval_2)) (PreH2 : (((@Zlength (Int × Int)) (right_
   ** (SegArray.full x nx right_after_2)
   ** (intArray.full a n values)
   ** (intArray.full b n b_data)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   EX increasing_after : (List (Int × Int)), EX decreasing_after : (List (Int × Int)),
   “ (n = ((@Zlength Int) (values))) ” &&
@@ -3656,9 +3720,9 @@ forall (PreH1 : (retval <= retval_2)) (PreH2 : (((@Zlength (Int × Int)) (right_
   &&  (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx increasing_after)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny decreasing_after)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (nx : Int) (ny : Int) (base : Int) (retval : Int) (right_after : (List (Int × Int))) (retval_2 : Int) (right_after_2 : (List (Int × Int))) ,
@@ -3676,6 +3740,7 @@ theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.example
   unfold canonical_solver_entail_wit_6_2
   left
   intro values b_data n a b nx ny base x y retval left retval_2 right_after H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 H22 H23 H24 H25 H26 H27 H28 H29 H30
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hrev:DirectedOverlapMaximum (DecreasingIntervals values b_data n) (IncreasingIntervals values b_data n) retval_2:=by
     apply directed_perm_left left (DecreasingIntervals values b_data n) (IncreasingIntervals values b_data n) retval_2 H9.symm
@@ -3689,14 +3754,14 @@ theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.example
   ** (SegArray.full x nx right_after)
   ** (intArray.full a n values)
   ** (intArray.full b n b_data)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
     |-- (intArray.full a n values)
   ** (intArray.full b n b_data)
   ** (SegArray.full x nx (right_after))
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** (SegArray.full y ny (left))
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny)) := by
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny)) := by
     cancel
   have hp0 : (n = ((@Zlength Int) (values))) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
@@ -3727,6 +3792,7 @@ theorem proof_of_solver_entail_wit_6_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨right_after,left,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hsp state hh⟩
 
 private noncomputable def canonical_solver_partial_solve_wit_1_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (retval : Int) ,
 forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= ((@Zlength Int) (values)))) (PreH3 : (((@Zlength Int) (values)) <= 200000)) (PreH4 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH6 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth i b_data (0 : Int))) ∧ ((Znth i b_data (0 : Int)) <= 1000000000)))) (PreH7 : (n = ((@Zlength Int) (values)))) ,
@@ -3739,7 +3805,7 @@ forall (PreH1 : (retval ≠ (0 : Int))) (PreH2 : (1 <= ((@Zlength Int) (values))
   ** (intArray.full a n values)
   ** (intArray.full b n b_data)
 |--
-  “ (SegmentAllocationSize (n * sizeof(struct "anonymous struct 1")) n) ”
+  “ (SegmentAllocationSize (n * sizeof("Seg")) n) ”
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (retval : Int) ,
@@ -3753,7 +3819,7 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (n >= INT_MIN)) (PreH3 : (retval ≠ (0
   ** (intArray.full a n values)
   ** (intArray.full b n b_data)
 |--
-  “ (SegmentAllocationSize (n * sizeof(struct "anonymous struct 1")) n) ”
+  “ (SegmentAllocationSize (n * sizeof("Seg")) n) ”
 )
 
 
@@ -3762,15 +3828,17 @@ theorem proof_of_solver_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Codeforc
   unfold canonical_solver_partial_solve_wit_1_pure
   left
   intro values b_data n a b retval H1 H2 H3 H4 H5 H6 H7
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
-  have halloc:SegmentAllocationSize (n*sizeof(struct "anonymous struct 1")) n:=rfl
+  have halloc:SegmentAllocationSize (n*sizeof("Seg")) n:=rfl
   have hp0 : ((0 : Int) <= n) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp1 : (SegmentAllocationSize (n * sizeof(struct "anonymous struct 1")) n) := by
+  have hp1 : (SegmentAllocationSize (n * sizeof("Seg")) n) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
   repeat' (first | assumption | apply And.intro)
 
 private noncomputable def canonical_solver_partial_solve_wit_2_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) ,
 forall (PreH1 : (1 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (values)) <= 200000)) (PreH3 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH4 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (values)))) -> ((1 <= (Znth i values (0 : Int))) ∧ ((Znth i values (0 : Int)) <= 1000000000)))) (PreH5 : forall (i : Int), ((((0 : Int) <= i) ∧ (i < ((@Zlength Int) (b_data)))) -> ((1 <= (Znth i b_data (0 : Int))) ∧ ((Znth i b_data (0 : Int)) <= 1000000000)))) (PreH6 : (n = ((@Zlength Int) (values)))) ,
@@ -3781,7 +3849,7 @@ forall (PreH1 : (1 <= ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (val
   ** (intArray.full a n values)
   ** (intArray.full b n b_data)
 |--
-  “ (SegmentAllocationSize (n * sizeof(struct "anonymous struct 1")) n) ”
+  “ (SegmentAllocationSize (n * sizeof("Seg")) n) ”
 ) ∨
 (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) ,
@@ -3793,7 +3861,7 @@ forall (PreH1 : (n <= INT_MAX)) (PreH2 : (n >= INT_MIN)) (PreH3 : (1 <= ((@Zleng
   ** (intArray.full a n values)
   ** (intArray.full b n b_data)
 |--
-  “ (SegmentAllocationSize (n * sizeof(struct "anonymous struct 1")) n) ”
+  “ (SegmentAllocationSize (n * sizeof("Seg")) n) ”
 )
 
 
@@ -3802,15 +3870,17 @@ theorem proof_of_solver_partial_solve_wit_2_pure : SimpleC.EE.LLM_bench.Codeforc
   unfold canonical_solver_partial_solve_wit_2_pure
   left
   intro values b_data n a b H1 H2 H3 H4 H5 H6
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
-  have halloc:SegmentAllocationSize (n*sizeof(struct "anonymous struct 1")) n:=rfl
+  have halloc:SegmentAllocationSize (n*sizeof("Seg")) n:=rfl
   have hp0 : ((0 : Int) <= n) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
-  have hp1 : (SegmentAllocationSize (n * sizeof(struct "anonymous struct 1")) n) := by
+  have hp1 : (SegmentAllocationSize (n * sizeof("Seg")) n) := by
     first | assumption | rfl | omega | (solve | simp only[Zlength_app,Zlength_cons,Zlength_nil,INT_MAX,INT_MIN];omega)
   repeat' (first | assumption | apply And.intro)
 
 private noncomputable def canonical_solver_partial_solve_wit_11_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (increasing_after : (List (Int × Int))) (decreasing_after : (List (Int × Int))) (base : Int) (best : Int) (nx : Int) (ny : Int) (p_p_v : Int) (q_p_v : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (base = (PairDistanceSum (values) (b_data)))) (PreH6 : ((0 : Int) <= base)) (PreH7 : (base <= (999999999 * n))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= 1000000000)) (PreH10 : (SwappingOverlapMaximum values b_data best)) (PreH11 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_lib.Spec  values b_data (base - (2 * best)))) (PreH12 : (((@Zlength (Int × Int)) (increasing_after)) = nx)) (PreH13 : (((@Zlength (Int × Int)) (decreasing_after)) = ny)) ,
@@ -3827,10 +3897,10 @@ forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (b_da
   ** (intArray.full b n b_data)
   ** ((( &( "x" ) )) # Ptr |-> (x))
   ** (SegArray.full x nx increasing_after)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** ((( &( "y" ) )) # Ptr |-> (y))
   ** (SegArray.full y ny decreasing_after)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   “ (ny <= n) ” &&
   “ ((0 : Int) <= ny) ”
@@ -3851,10 +3921,10 @@ forall (PreH1 : (base <= 9223372036854775807)) (PreH2 : (base >= (-9223372036854
   ** (intArray.full b n b_data)
   ** ((( &( "x" ) )) # Ptr |-> (x))
   ** (SegArray.full x nx increasing_after)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** ((( &( "y" ) )) # Ptr |-> (y))
   ** (SegArray.full y ny decreasing_after)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
 |--
   “ ((0 : Int) <= ny) ” &&
   “ (ny <= n) ”
@@ -3866,6 +3936,7 @@ theorem proof_of_solver_partial_solve_wit_11_pure : SimpleC.EE.LLM_bench.Codefor
   unfold canonical_solver_partial_solve_wit_11_pure
   left
   intro values b_data n a b increasing_after decreasing_after base best nx ny p_p_v q_p_v x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hextract:
     ((( &( "n" ) )) # Int |-> (n))
@@ -3881,12 +3952,12 @@ theorem proof_of_solver_partial_solve_wit_11_pure : SimpleC.EE.LLM_bench.Codefor
   ** (intArray.full b n b_data)
   ** ((( &( "x" ) )) # Ptr |-> (x))
   ** (SegArray.full x nx increasing_after)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** ((( &( "y" ) )) # Ptr |-> (y))
   ** (SegArray.full y ny decreasing_after)
-  ** (SegArray.undef_full (y + (ny * sizeof(struct "anonymous struct 1"))) (n - ny))
+  ** (SegArray.undef_full (y + (ny * sizeof("Seg"))) (n - ny))
     |-- “0≤n-ny”:=by
-    sep_apply (undef_nonneg (y+ny*sizeof(struct "anonymous struct 1")) (n-ny))
+    sep_apply (undef_nonneg (y+ny*sizeof("Seg")) (n-ny))
     entailer!
   have hnonneg:0≤n-ny:=hextract state hh
   have hlen_nonneg:=Zlength_nonneg decreasing_after
@@ -3899,6 +3970,7 @@ theorem proof_of_solver_partial_solve_wit_11_pure : SimpleC.EE.LLM_bench.Codefor
   repeat' (first | assumption | apply And.intro)
 
 private noncomputable def canonical_solver_partial_solve_wit_12_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (values : (List Int)) (b_data : (List Int)) (n : Int) (a : Int) (b : Int) (increasing_after : (List (Int × Int))) (decreasing_after : (List (Int × Int))) (base : Int) (best : Int) (nx : Int) (ny : Int) (p_p_v : Int) (q_p_v : Int) (x : Int) (y : Int) ,
 forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (b_data)) = ((@Zlength Int) (values)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 200000)) (PreH5 : (base = (PairDistanceSum (values) (b_data)))) (PreH6 : ((0 : Int) <= base)) (PreH7 : (base <= (999999999 * n))) (PreH8 : ((0 : Int) <= best)) (PreH9 : (best <= 1000000000)) (PreH10 : (SwappingOverlapMaximum values b_data best)) (PreH11 : ( SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_lib.Spec  values b_data (base - (2 * best)))) (PreH12 : (((@Zlength (Int × Int)) (increasing_after)) = nx)) (PreH13 : (((@Zlength (Int × Int)) (decreasing_after)) = ny)) ,
@@ -3915,7 +3987,7 @@ forall (PreH1 : (n = ((@Zlength Int) (values)))) (PreH2 : (((@Zlength Int) (b_da
   ** (intArray.full b n b_data)
   ** ((( &( "x" ) )) # Ptr |-> (x))
   ** (SegArray.full x nx increasing_after)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** ((( &( "y" ) )) # Ptr |-> (y))
 |--
   “ (nx <= n) ” &&
@@ -3937,7 +4009,7 @@ forall (PreH1 : (base <= 9223372036854775807)) (PreH2 : (base >= (-9223372036854
   ** (intArray.full b n b_data)
   ** ((( &( "x" ) )) # Ptr |-> (x))
   ** (SegArray.full x nx increasing_after)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** ((( &( "y" ) )) # Ptr |-> (y))
 |--
   “ ((0 : Int) <= nx) ” &&
@@ -3950,6 +4022,7 @@ theorem proof_of_solver_partial_solve_wit_12_pure : SimpleC.EE.LLM_bench.Codefor
   unfold canonical_solver_partial_solve_wit_12_pure
   left
   intro values b_data n a b increasing_after values_2 base best nx ny p_p_v q_p_v x y H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P087_1513F_swapping_problem_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hextract:
     ((( &( "n" ) )) # Int |-> (n))
@@ -3965,10 +4038,10 @@ theorem proof_of_solver_partial_solve_wit_12_pure : SimpleC.EE.LLM_bench.Codefor
   ** (intArray.full b n b_data)
   ** ((( &( "x" ) )) # Ptr |-> (x))
   ** (SegArray.full x nx increasing_after)
-  ** (SegArray.undef_full (x + (nx * sizeof(struct "anonymous struct 1"))) (n - nx))
+  ** (SegArray.undef_full (x + (nx * sizeof("Seg"))) (n - nx))
   ** ((( &( "y" ) )) # Ptr |-> (y))
     |-- “0≤n-nx”:=by
-    sep_apply (undef_nonneg (x+nx*sizeof(struct "anonymous struct 1")) (n-nx))
+    sep_apply (undef_nonneg (x+nx*sizeof("Seg")) (n-nx))
     entailer!
   have hnonneg:0≤n-nx:=hextract state hh
   have hlen_nonneg:=Zlength_nonneg increasing_after

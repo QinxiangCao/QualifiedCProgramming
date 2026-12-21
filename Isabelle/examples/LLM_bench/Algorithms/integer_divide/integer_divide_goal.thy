@@ -4,7 +4,7 @@ begin
 
 named_theorems integer_divide_goal_vc_proofs "Primary VC proofs"
 
-locale integer_divide_goal_Operations = QCP32BE_Operations 
+locale integer_divide_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,15 +12,17 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation divide_safety_wit_1 :: "bool" where
   "divide_safety_wit_1 \<equiv>
     (\<forall> (original::int) (n::int) (p::int).
       ((n = original) \<longrightarrow>
       (1 <= original) \<longrightarrow>
       (original <= INT_MAX) \<longrightarrow>
-      ((  (&(''cnt'') # INT |->_)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''p'') # PTR |-> p)
+      ((  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
   ** (IntArray.undef_full p original)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
 
@@ -30,10 +32,10 @@ abbreviation divide_safety_wit_2 :: "bool" where
       ((n = original) \<longrightarrow>
       (1 <= original) \<longrightarrow>
       (original <= INT_MAX) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''cnt'') # INT |-> 0)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''p'') # PTR |-> p)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> 0)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
   ** (IntArray.undef_full p original)) |-- (  \<lceil>(2 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 2)\<rceil>\<^sub>p))))"
 
@@ -51,10 +53,10 @@ abbreviation divide_safety_wit_3 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>((n ~= (INT_MIN)) | (i ~= (-1)))\<rceil>\<^sub>p &&
@@ -74,10 +76,10 @@ abbreviation divide_safety_wit_4 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>((n ~= (INT_MIN)) | (i ~= (-1)))\<rceil>\<^sub>p &&
@@ -97,10 +99,10 @@ abbreviation divide_safety_wit_5 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -120,10 +122,10 @@ abbreviation divide_safety_wit_6 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -149,10 +151,10 @@ abbreviation divide_safety_wit_7 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''cnt'') # INT |-> cnt)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>((cnt + 1) <= INT_MAX)\<rceil>\<^sub>p &&
@@ -178,10 +180,10 @@ abbreviation divide_safety_wit_8 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''cnt'') # INT |-> cnt)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -207,10 +209,10 @@ abbreviation divide_safety_wit_9 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''cnt'') # INT |-> cnt)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>((cnt + 1) <= INT_MAX)\<rceil>\<^sub>p &&
@@ -236,10 +238,10 @@ abbreviation divide_safety_wit_10 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''cnt'') # INT |-> cnt)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+      ((  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -267,10 +269,10 @@ abbreviation divide_safety_wit_11 :: "bool" where
       (FactorizationProgress original factors n i) \<longrightarrow>
       ((  (IntArray.seg p (1::int) ((1 + cnt) + 1) (factors @ (i # ([] :: int list))))
   ** (IntArray.undef_seg p ((1 + cnt) + 1) original)
-  ** (&(''cnt'') # INT |-> (cnt + 1))
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> (cnt + 1))
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg p (0::int) (1::int))) |-- (  \<lceil>((n ~= (INT_MIN)) | (i ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(i ~= 0)\<rceil>\<^sub>p))))"
 
@@ -296,10 +298,10 @@ abbreviation divide_safety_wit_12 :: "bool" where
       (FactorizationProgress original factors n i) \<longrightarrow>
       ((  (IntArray.seg p (1::int) ((1 + cnt) + 1) (factors @ (i # ([] :: int list))))
   ** (IntArray.undef_seg p ((1 + cnt) + 1) original)
-  ** (&(''cnt'') # INT |-> (cnt + 1))
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> (cnt + 1))
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg p (0::int) (1::int))) |-- (  \<lceil>((n ~= (INT_MIN)) | (i ~= (-1)))\<rceil>\<^sub>p &&
   \<lceil>(i ~= 0)\<rceil>\<^sub>p))))"
 
@@ -318,10 +320,10 @@ abbreviation divide_safety_wit_13 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -342,10 +344,10 @@ abbreviation divide_safety_wit_14 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -367,10 +369,10 @@ abbreviation divide_safety_wit_15 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
@@ -391,10 +393,10 @@ abbreviation divide_safety_wit_16 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
@@ -420,10 +422,10 @@ abbreviation divide_safety_wit_17 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
@@ -450,10 +452,10 @@ abbreviation divide_safety_wit_18 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''i'') # INT |-> i)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
@@ -550,10 +552,10 @@ abbreviation divide_entail_wit_3_1 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  (\<lceil>((cnt + 1) < original)\<rceil>\<^sub>p &&
@@ -573,10 +575,10 @@ abbreviation divide_entail_wit_3_1 :: "bool" where
   \<lceil>(cnt < original)\<rceil>\<^sub>p &&
   \<lceil>((Zlength factors) = cnt)\<rceil>\<^sub>p &&
   \<lceil>(FactorizationProgress original factors n i)\<rceil>\<^sub>p
-  &&  (&(''cnt'') # INT |-> cnt)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  &&  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original))
@@ -599,10 +601,10 @@ abbreviation divide_entail_wit_3_1 :: "bool" where
   \<lceil>(cnt_2 < original)\<rceil>\<^sub>p &&
   \<lceil>((Zlength factors_2) = cnt_2)\<rceil>\<^sub>p &&
   \<lceil>(FactorizationProgress original factors_2 n_2 i_2)\<rceil>\<^sub>p
-  &&  (&(''cnt'') # INT |-> cnt_2)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n_2)
-  ** (&(''i'') # INT |-> i_2)
+  &&  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt_2)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n_2)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i_2)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt_2) factors_2)
   ** (IntArray.undef_seg p (1 + cnt_2) original))))))"
@@ -622,10 +624,10 @@ abbreviation divide_entail_wit_3_2 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  (EX factors_2::(int list). EX n_2::int. EX i_2::int. EX cnt_2::int.
@@ -646,10 +648,10 @@ abbreviation divide_entail_wit_3_2 :: "bool" where
   \<lceil>(cnt_2 < original)\<rceil>\<^sub>p &&
   \<lceil>((Zlength factors_2) = cnt_2)\<rceil>\<^sub>p &&
   \<lceil>(FactorizationProgress original factors_2 n_2 i_2)\<rceil>\<^sub>p
-  &&  (&(''cnt'') # INT |-> cnt_2)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n_2)
-  ** (&(''i'') # INT |-> i_2)
+  &&  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt_2)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n_2)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i_2)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt_2) factors_2)
   ** (IntArray.undef_seg p (1 + cnt_2) original))
@@ -671,10 +673,10 @@ abbreviation divide_entail_wit_3_2 :: "bool" where
   \<lceil>(cnt < original)\<rceil>\<^sub>p &&
   \<lceil>((Zlength factors) = cnt)\<rceil>\<^sub>p &&
   \<lceil>(FactorizationProgress original factors n i)\<rceil>\<^sub>p
-  &&  (&(''cnt'') # INT |-> cnt)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
+  &&  ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original))))))"
@@ -804,10 +806,10 @@ abbreviation divide_entail_wit_5 :: "bool" where
       (cnt < original) \<longrightarrow>
       ((Zlength factors) = cnt) \<longrightarrow>
       (FactorizationProgress original factors n i) \<longrightarrow>
-      ((  (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''cnt'') # INT |-> cnt)
+      ((  ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)) |-- (  \<lceil>(i < INT_MAX)\<rceil>\<^sub>p &&
@@ -828,10 +830,10 @@ abbreviation divide_entail_wit_5 :: "bool" where
   \<lceil>(cnt < original)\<rceil>\<^sub>p &&
   \<lceil>((Zlength factors) = cnt)\<rceil>\<^sub>p &&
   \<lceil>(FactorizationProgress original factors n i)\<rceil>\<^sub>p
-  &&  (&(''i'') # INT |-> i)
-  ** (&(''p'') # PTR |-> p)
-  ** (&(''n'') # INT |-> n)
-  ** (&(''cnt'') # INT |-> cnt)
+  &&  ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''p'') # PTR |-> p)
+  ** ((cenv_variable_address qcp_selected_env ''n'') # INT |-> n)
+  ** ((cenv_variable_address qcp_selected_env ''cnt'') # INT |-> cnt)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)
   ** (IntArray.undef_seg p (1 + cnt) original)))))) \<or>
@@ -1095,7 +1097,7 @@ abbreviation divide_partial_solve_wit_1 :: "bool" where
   \<lceil>(cnt < original)\<rceil>\<^sub>p &&
   \<lceil>((Zlength factors) = cnt)\<rceil>\<^sub>p &&
   \<lceil>(FactorizationProgress original factors n i)\<rceil>\<^sub>p
-  &&  ((p + ((cnt + 1) * sizeof(INT))) # INT |->_)
+  &&  ((p + ((cnt + 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.undef_missing_i p (cnt + 1) (1 + cnt) original)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)))))"
@@ -1139,7 +1141,7 @@ abbreviation divide_partial_solve_wit_2 :: "bool" where
   \<lceil>(cnt < original)\<rceil>\<^sub>p &&
   \<lceil>((Zlength factors) = cnt)\<rceil>\<^sub>p &&
   \<lceil>(FactorizationProgress original factors n i)\<rceil>\<^sub>p
-  &&  ((p + ((cnt + 1) * sizeof(INT))) # INT |->_)
+  &&  ((p + ((cnt + 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.undef_missing_i p (cnt + 1) (1 + cnt) original)
   ** (IntArray.undef_seg p (0::int) (1::int))
   ** (IntArray.seg p (1::int) (1 + cnt) factors)))))"

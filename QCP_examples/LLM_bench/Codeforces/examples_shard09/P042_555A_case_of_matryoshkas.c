@@ -11,14 +11,14 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : Z -> list(list Z) -> Prop)
       (Spec : Z -> list(list Z) -> Z -> Prop)
       (concat : list(list Z) -> list Z)
       (usable_prefix : list(list Z) -> Z)
       (ChainLengths : list (list Z) -> list Z)
 */
-/*@ Extern Coq
+/*@ Extern
       (PrefixExtractionCost : list(list Z) -> Z -> Z)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P042_555A_case_of_matryoshkas_lib */

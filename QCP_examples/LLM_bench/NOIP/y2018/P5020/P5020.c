@@ -4,7 +4,7 @@
 /*@ Printing Lean Name Z::eq := Eq */
 /* NOIP 2018 P5020: Money System. */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.NOIP.y2018.P5020.P5020_lib */
-/*@ Extern Coq
+/*@ Extern
     (Permutation : list Z -> list Z -> Prop)
     (NoDup : {A} -> list A -> Prop)
     (Forall : {A} -> (A -> Prop) -> list A -> Prop)

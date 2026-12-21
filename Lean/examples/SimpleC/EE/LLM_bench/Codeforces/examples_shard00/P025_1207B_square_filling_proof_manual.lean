@@ -79,6 +79,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   intro matrix matrix_mem n m default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 state hh
   exact ⟨staged_length [], made_length [], scan_initial n m matrix, rfl, made_nil.symm, hh.2⟩
 
+/- Provided by the generated auto proof.
 private noncomputable def canonical_solver_entail_wit_2 : Prop :=
 forall (matrix : (List (List Int))) (matrix_mem : (List (List (Option Int)))) (n : Int) (m : Int) (a : Int) (ops : Int) (result : (List (Int × Int))) (i : Int) (count : Int) ,
 forall (__default : (List Int)),
@@ -118,6 +119,7 @@ theorem proof_of_solver_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_2
   intro matrix matrix_mem n m a ops result i count __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 state hh
   exact ⟨result,H2,H3,H4,H5,H6,H7,H8,H9,H10,H11,H12,(by change i<n-1; omega),(by change (0:Int)≤0; omega),(by change 0≤m-1; omega),H14,H15,(by change count≤i*(m-1)+0; omega),H17,H18,H19,H20,hh⟩
+-/
 
 private noncomputable def canonical_solver_entail_wit_5 : Prop :=
 (
@@ -701,6 +703,7 @@ theorem proof_of_solver_entail_wit_7 : SimpleC.EE.LLM_bench.Codeforces.examples_
   rw[hi] at H18 H16
   exact ⟨checked_initial _ _ _ _, H18, (by change count≤(n-1)*(m-1); omega), hh.2⟩
 
+/- Provided by the generated auto proof.
 private noncomputable def canonical_solver_entail_wit_8 : Prop :=
 forall (matrix : (List (List Int))) (matrix_mem : (List (List (Option Int)))) (n : Int) (m : Int) (a : Int) (ops : Int) (result : (List (Int × Int))) (i : Int) (count : Int) ,
 forall (__default : (List Int)),
@@ -741,6 +744,7 @@ theorem proof_of_solver_entail_wit_8 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_8
   intro matrix matrix_mem n m a ops result i count __default H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19 H20 H21 state hh
   exact ⟨result,H2,H3,H4,H5,H6,H7,H8,H9,H10,H11,H12,H1,(by change (0:Int)≤0; omega),(by change 0≤m; omega),H14,H15,H16,H17,H18,H19,H20,H21,hh⟩
+-/
 
 private noncomputable def canonical_solver_entail_wit_9 : Prop :=
 (

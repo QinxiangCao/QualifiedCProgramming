@@ -1,33 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P045_569A_music_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P045_569A_music_c_program_spec.
+Import P045_569A_music_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P045_569A_music_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i64; i64; i64], i32)%ctype :=
-  fun F =>
-HoareFun ([i64; i64; i64], i32)%ctype
-  (fun '((_ as t), ((_ as s), (_ as q))) =>
-  (“ (2 <= q) ”
-  &&  “ (q <= 10000) ”
-  &&  “ (1 <= s) ”
-  &&  “ (s < t) ”
-  &&  “ (t <= 100000) ”
-  &&  emp))
-  (fun '((_ as t), ((_ as s), (_ as q))) retval =>
-  (“ (Spec t s q retval ) ”
-  &&  emp))
-  F.
-End solver.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

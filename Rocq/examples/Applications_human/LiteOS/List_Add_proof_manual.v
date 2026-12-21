@@ -7,6 +7,8 @@ Require Import SimpleC.EE.Applications_human.LiteOS.lib.dll.
 Require Import SimpleC.EE.Applications_human.LiteOS.lib.tick_backup.
 Local Open Scope sac.
 
+From SimpleC.EE.Applications_human.LiteOS Require Import List_Add_c_program.
+
 Lemma proof_of_LOS_ListAdd_return_wit_1_split_goal_spatial :
   LOS_ListAdd_return_wit_1_split_goal_spatial.
 Proof.
@@ -17,8 +19,8 @@ Proof.
     split_pure_spatial.
     - simpl.
       cancel (storeA node a).
-      cancel (&( node # "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> list_2).
-      cancel (&( list_2 # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> node).
+      cancel (&( node # struct "LOS_DL_LIST" ->ₛ "pstPrev") # Ptr |-> list_2).
+      cancel (&( list_2 # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> node).
     - split_pures.
       + dump_pre_spatial.
         reflexivity.
@@ -55,7 +57,7 @@ Proof.
     sep_apply H.
     Exists pt.
     cancel.
-    cancel (&( pt # "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> list_2).
+    cancel (&( pt # struct "LOS_DL_LIST" ->ₛ "pstNext") # Ptr |-> list_2).
 Qed. 
 
 Lemma proof_of_LOS_ListAdd_low_level_spec_entail_high_level_spec : LOS_ListAdd_low_level_spec_entail_high_level_spec.
@@ -79,4 +81,4 @@ Proof.
     Intros py.
     Exists x py.
     cancel.
-Qed. 
+Qed.

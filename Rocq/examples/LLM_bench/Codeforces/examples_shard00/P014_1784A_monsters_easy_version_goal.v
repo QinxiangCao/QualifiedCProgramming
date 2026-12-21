@@ -1,57 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P014_1784A_monsters_easy_version_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P014_1784A_monsters_easy_version_c_program_spec.
+Import P014_1784A_monsters_easy_version_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P014_1784A_monsters_easy_version_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([ * i32; i32], i64)%ctype :=
-  fun F =>
-ALL (input: (@list Z)),
-HoareFun ([ * i32; i32], i64)%ctype
-  (fun '((_ as a), (_ as n)) =>
-  (“ (n = ((@Zlength Z) (input))) ”
-  &&  “ (1 <= ((@Zlength Z) (input))) ”
-  &&  “ (((@Zlength Z) (input)) <= 200000) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ (i < ((@Zlength Z) (input)))) -> ((1 <= (Znth i input 0)) /\ ((Znth i input 0) <= ((@Zlength Z) (input))))) ”
-  &&  (IntArray.full a n input )))
-  (fun '((_ as a), (_ as n)) retval =>
-  (EX (post: (@list Z)) ,
-  “ (Spec input retval ) ”
-  &&  (IntArray.full a n post )))
-  F.
-End solver.
-Module qsort.
-Definition default : naive_C_Rules.Spec ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype :=
-  fun F =>
-ALL (contents: (@list Z)),
-HoareFun ([ * i32; u32; u32;  * (fn ( * void,  * void) i32)], void)%ctype
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) =>
-  (“ (nmemb = ((@Zlength Z) (contents))) ”
-  &&  (IntArray.full base nmemb contents )))
-  (fun '((_ as base), ((_ as nmemb), ((_ as size), (_ as compar)))) (_ : unit) =>
-  (EX (sorted: (@list Z)) ,
-  “ (Permutation contents sorted ) ”
-  &&  “ (increasing sorted ) ”
-  &&  “ (((@Zlength Z) (sorted)) = nmemb) ”
-  &&  “ (FullPreparationSpecBridge contents sorted ) ”
-  &&  (IntArray.full base nmemb sorted )))
-  F.
-End qsort.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module qsort.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "qsort" ) ) Specs.qsort.default.
-End qsort.
-End FnPtrSpec.
-
-(*----- Function cmp_int -----*)
+Local Open Scope sac_scope.
 
 (*----- Function solver -----*)
 

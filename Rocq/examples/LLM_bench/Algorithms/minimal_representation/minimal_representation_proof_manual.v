@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.minimal_representation Require Import minimal_representation_goal.
+From SimpleC.EE.LLM_bench.Algorithms.minimal_representation Require Import minimal_representation_c_program.
+#[local] Existing Instance minimal_representation_c_program.ProgramCEnv | 0.
 
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_lib.

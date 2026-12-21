@@ -37,9 +37,9 @@ struct atype
 
 
 
-/*@ Extern Coq (TypeTree :: *) */
-/*@ Extern Coq (sol :: *) */
-/*@ Extern Coq
+/*@ Extern (TypeTree :: *) */
+/*@ Extern (sol :: *) */
+/*@ Extern
     (store_type : Z -> TypeTree -> Assertion)
     (store_type_aux : Z -> Z -> TypeTree -> Assertion)
     (store_option_type : Z -> option TypeTree -> Assertion)

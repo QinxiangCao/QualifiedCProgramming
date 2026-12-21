@@ -44,14 +44,7 @@ elab_rules : command
       let actual <- apiTypeHash names
       unless actual = expected.toUInt64 do
         throwError "PtrArray2 core API type hash changed: expected {expected}, got {actual}"
-      let allowedAxioms := #[
-        ``propext,
-        ``Classical.choice,
-        ``Quot.sound,
-        ``SimpleC.SL.CNotation.sizeof_struct_type,
-        ``SimpleC.SL.CNotation.sizeof_union_type,
-        ``SimpleC.SL.CNotation.sizeof_enum_type,
-        ``SimpleC.SL.CNotation.sizeof_alias_type]
+      let allowedAxioms := #[``propext, ``Classical.choice, ``Quot.sound]
       for name in names do
         for axiomName in (← collectAxioms name) do
           unless allowedAxioms.contains axiomName do
@@ -128,7 +121,7 @@ elab_rules : command
   missing_i_merge_to_full,
   mixed_full_split_to_mixed_missing_i,
   mixed_missing_i_merge_to_mixed_full
-] => 4881351298229122781
+] => 3793020780946846497
 
 example : remove_Znth (-3) [10, 20, 30] = [20, 30] := by native_decide
 example : remove_Znth 0 [10, 20, 30] = [20, 30] := by native_decide
@@ -156,10 +149,10 @@ section
 variable {CRules : SeparationLogicSig}
 variable {DePredSig : DerivedPredSigCompat.Sig CRules}
 variable {SLibSig : StoreLibSigCompat CRules DePredSig}
-variable (ES : ELEMENT_STORE Arch32 BigEndian CRules DePredSig SLibSig)
+variable (EC : ELEMENT_CELL Arch32 BigEndian CRules DePredSig SLibSig)
 
-example (x n : Int) (row : List ES.A) :
-    (ElemArray ES).full x n row = ArrayLib.full ES x n row := rfl
+example (x n : Int) (row : List EC.A) :
+    (ElemArray EC).full x n row = ArrayLib.full EC x n row := rfl
 
 example {B : Type} (i : Int) (l : List B) :
     remove_Znth i l = ListLib.remove_Znth i l := rfl
@@ -168,45 +161,45 @@ example {B : Type} (i : Int) (l : List B) :
     remove_Znth i l = firstn i.toNat l ++ skipn i.toNat.succ l :=
   ListLib.remove_Znth_decomp i l
 
-example (pr : Int × List ES.A) :
-    row_block ES pr = ArrayLib.full ES pr.1 (Zlength pr.2) pr.2 := rfl
+example (pr : Int × List EC.A) :
+    row_block EC pr = ArrayLib.full EC pr.1 (Zlength pr.2) pr.2 := rfl
 
-example (pr : Int × List (Option ES.A)) :
-    mixed_row_block ES pr =
-      ArrayLib.mixed_full ES pr.1 (Zlength pr.2) pr.2 := rfl
+example (pr : Int × List (Option EC.A)) :
+    mixed_row_block EC pr =
+      ArrayLib.mixed_full EC pr.1 (Zlength pr.2) pr.2 := rfl
 
-example (rowPtrs : List Int) (rows : List (List ES.A)) :
-    row_blocks ES rowPtrs rows =
+example (rowPtrs : List Int) (rows : List (List EC.A)) :
+    row_blocks EC rowPtrs rows =
       CRules.toContext.iter_sepcon
-        ((combine rowPtrs rows).map (row_block ES)) := rfl
+        ((combine rowPtrs rows).map (row_block EC)) := rfl
 
-example (rowPtrs : List Int) (rows : List (List (Option ES.A))) :
-    mixed_row_blocks ES rowPtrs rows =
+example (rowPtrs : List Int) (rows : List (List (Option EC.A))) :
+    mixed_row_blocks EC rowPtrs rows =
       CRules.toContext.iter_sepcon
-        ((combine rowPtrs rows).map (mixed_row_block ES)) := rfl
+        ((combine rowPtrs rows).map (mixed_row_block EC)) := rfl
 
-example (i : Int) (rowPtrs : List Int) (rows : List (List ES.A)) :
-    row_blocks_missing_i ES i rowPtrs rows =
+example (i : Int) (rowPtrs : List Int) (rows : List (List EC.A)) :
+    row_blocks_missing_i EC i rowPtrs rows =
       CRules.toContext.iter_sepcon
-        ((remove_Znth i (combine rowPtrs rows)).map (row_block ES)) := rfl
+        ((remove_Znth i (combine rowPtrs rows)).map (row_block EC)) := rfl
 
 example (i : Int) (rowPtrs : List Int)
-    (rows : List (List (Option ES.A))) :
-    mixed_row_blocks_missing_i ES i rowPtrs rows =
+    (rows : List (List (Option EC.A))) :
+    mixed_row_blocks_missing_i EC i rowPtrs rows =
       CRules.toContext.iter_sepcon
-        ((remove_Znth i (combine rowPtrs rows)).map (mixed_row_block ES)) := rfl
+        ((remove_Znth i (combine rowPtrs rows)).map (mixed_row_block EC)) := rfl
 
-example (x n : Int) (rows : List (List ES.A)) :
-    full ES x n rows =
+example (x n : Int) (rows : List (List EC.A)) :
+    full EC x n rows =
       CRules.exp (List Int) fun rowPtrs =>
         CRules.andp
           (CRules.coq_prop (Zlength rowPtrs = n ∧ Zlength rows = n))
           (CRules.sepcon
             ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).full x n rowPtrs)
-            (row_blocks ES rowPtrs rows)) := rfl
+            (row_blocks EC rowPtrs rows)) := rfl
 
-example (x n i rowPtr : Int) (rows : List (List ES.A)) :
-    missing_i ES x n i rowPtr rows =
+example (x n i rowPtr : Int) (rows : List (List EC.A)) :
+    missing_i EC x n i rowPtr rows =
       CRules.exp (List Int) fun rowPtrs =>
         CRules.andp
           (CRules.coq_prop
@@ -214,19 +207,19 @@ example (x n i rowPtr : Int) (rows : List (List ES.A)) :
               rowPtr = Znth i rowPtrs 0))
           (CRules.sepcon
             ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).missing_i x i 0 n rowPtrs)
-            (row_blocks_missing_i ES i rowPtrs rows)) := rfl
+            (row_blocks_missing_i EC i rowPtrs rows)) := rfl
 
-example (x n : Int) (rows : List (List (Option ES.A))) :
-    mixed_full ES x n rows =
+example (x n : Int) (rows : List (List (Option EC.A))) :
+    mixed_full EC x n rows =
       CRules.exp (List Int) fun rowPtrs =>
         CRules.andp
           (CRules.coq_prop (Zlength rowPtrs = n ∧ Zlength rows = n))
           (CRules.sepcon
             ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).full x n rowPtrs)
-            (mixed_row_blocks ES rowPtrs rows)) := rfl
+            (mixed_row_blocks EC rowPtrs rows)) := rfl
 
-example (x n i rowPtr : Int) (rows : List (List (Option ES.A))) :
-    mixed_missing_i ES x n i rowPtr rows =
+example (x n i rowPtr : Int) (rows : List (List (Option EC.A))) :
+    mixed_missing_i EC x n i rowPtr rows =
       CRules.exp (List Int) fun rowPtrs =>
         CRules.andp
           (CRules.coq_prop
@@ -234,10 +227,10 @@ example (x n i rowPtr : Int) (rows : List (List (Option ES.A))) :
               rowPtr = Znth i rowPtrs 0))
           (CRules.sepcon
             ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).missing_i x i 0 n rowPtrs)
-            (mixed_row_blocks_missing_i ES i rowPtrs rows)) := rfl
+            (mixed_row_blocks_missing_i EC i rowPtrs rows)) := rfl
 
 example (x n : Int) :
-    undef_full ES x n =
+    undef_full EC x n =
       (PtrArray Arch32 BigEndian CRules DePredSig SLibSig).undef_full x n := rfl
 
 example {B : Type} (P : B -> CRules.expr) (i : Int) (l : List B) (d : B)
@@ -249,61 +242,61 @@ example {B : Type} (P : B -> CRules.expr) (i : Int) (l : List B) (d : B)
   sep_apply (iter_sepcon_split_remove_Znth CRules P i l d h)
   entailer!
 
-example (x : Int) (rows : List (List ES.A)) :
-    CRules.derivable1 (full ES x 3 rows)
+example (x : Int) (rows : List (List EC.A)) :
+    CRules.derivable1 (full EC x 3 rows)
       (CRules.exp Int fun rowPtr =>
         CRules.sepcon
           (CRules.sepcon
-            ((StorePtrAsElement Arch32 BigEndian CRules DePredSig SLibSig).storeA x 0 rowPtr)
-            (ArrayLib.full ES rowPtr (Zlength (Znth 0 rows []))
+            ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).at_ x 0 rowPtr)
+            (ArrayLib.full EC rowPtr (Zlength (Znth 0 rows []))
               (Znth 0 rows [])))
-          (missing_i ES x 3 0 rowPtr rows)) := by
+          (missing_i EC x 3 0 rowPtr rows)) := by
   letI : SacContext := ⟨CRules⟩
-  sep_apply (full_split_to_missing_i ES x 0 3 rows (by omega))
+  sep_apply (full_split_to_missing_i EC x 0 3 rows (by omega))
   entailer!
 
-example (x rowPtr : Int) (rows : List (List ES.A)) (row : List ES.A) :
+example (x rowPtr : Int) (rows : List (List EC.A)) (row : List EC.A) :
     CRules.derivable1
       (CRules.sepcon
         (CRules.sepcon
-          ((StorePtrAsElement Arch32 BigEndian CRules DePredSig SLibSig).storeA x 2 rowPtr)
-          (ArrayLib.full ES rowPtr (Zlength row) row))
-        (missing_i ES x 3 2 rowPtr rows))
-      (full ES x 3 (replace_Znth 2 row rows)) := by
+          ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).at_ x 2 rowPtr)
+          (ArrayLib.full EC rowPtr (Zlength row) row))
+        (missing_i EC x 3 2 rowPtr rows))
+      (full EC x 3 (replace_Znth 2 row rows)) := by
   letI : SacContext := ⟨CRules⟩
-  sep_apply (missing_i_merge_to_full ES x 2 3 rowPtr rows row (by omega))
+  sep_apply (missing_i_merge_to_full EC x 2 3 rowPtr rows row (by omega))
   entailer!
 
-example (x : Int) (rows : List (List (Option ES.A))) :
-    CRules.derivable1 (mixed_full ES x 3 rows)
+example (x : Int) (rows : List (List (Option EC.A))) :
+    CRules.derivable1 (mixed_full EC x 3 rows)
       (CRules.exp Int fun rowPtr =>
         CRules.sepcon
           (CRules.sepcon
-            ((StorePtrAsElement Arch32 BigEndian CRules DePredSig SLibSig).storeA x 0 rowPtr)
-            (ArrayLib.mixed_full ES rowPtr (Zlength (Znth 0 rows []))
+            ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).at_ x 0 rowPtr)
+            (ArrayLib.mixed_full EC rowPtr (Zlength (Znth 0 rows []))
               (Znth 0 rows [])))
-          (mixed_missing_i ES x 3 0 rowPtr rows)) := by
+          (mixed_missing_i EC x 3 0 rowPtr rows)) := by
   letI : SacContext := ⟨CRules⟩
-  sep_apply (mixed_full_split_to_mixed_missing_i ES x 0 3 rows (by omega))
+  sep_apply (mixed_full_split_to_mixed_missing_i EC x 0 3 rows (by omega))
   entailer!
 
-example (x rowPtr : Int) (rows : List (List (Option ES.A)))
-    (row : List (Option ES.A)) :
+example (x rowPtr : Int) (rows : List (List (Option EC.A)))
+    (row : List (Option EC.A)) :
     CRules.derivable1
       (CRules.sepcon
         (CRules.sepcon
-          ((StorePtrAsElement Arch32 BigEndian CRules DePredSig SLibSig).storeA x 2 rowPtr)
-          (ArrayLib.mixed_full ES rowPtr (Zlength row) row))
-        (mixed_missing_i ES x 3 2 rowPtr rows))
-      (mixed_full ES x 3 (replace_Znth 2 row rows)) := by
+          ((PtrArray Arch32 BigEndian CRules DePredSig SLibSig).at_ x 2 rowPtr)
+          (ArrayLib.mixed_full EC rowPtr (Zlength row) row))
+        (mixed_missing_i EC x 3 2 rowPtr rows))
+      (mixed_full EC x 3 (replace_Znth 2 row rows)) := by
   letI : SacContext := ⟨CRules⟩
   sep_apply (mixed_missing_i_merge_to_mixed_full
-    ES x 2 3 rowPtr rows row (by omega))
+    EC x 2 3 rowPtr rows row (by omega))
   entailer!
 
 example (x : Int) :
-    CRules.derivable1 (undef_full ES x (-1)) (CRules.coq_prop (0 <= (-1 : Int))) :=
-  undef_full_valid ES x (-1)
+    CRules.derivable1 (undef_full EC x (-1)) (CRules.coq_prop (0 <= (-1 : Int))) :=
+  undef_full_valid EC x (-1)
 
 end
 

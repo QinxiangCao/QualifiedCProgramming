@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.StdLib Require Import string_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.StdLib.string_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := string_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition string_strategy1 :=
   forall (p : Z) (l : (@list Z)),

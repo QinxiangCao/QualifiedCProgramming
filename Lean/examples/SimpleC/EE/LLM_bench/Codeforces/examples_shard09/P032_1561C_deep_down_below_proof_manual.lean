@@ -1,6 +1,8 @@
 import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_goal
 set_option maxHeartbeats 2000000
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -22,6 +24,7 @@ set_option linter.unreachableTactic false
 set_option linter.unusedSimpArgs false
 
 private noncomputable def canonical_sift_caves_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (requirements)) = n)) (PreH4 : (((@Zlength Int) (gains)) = n)) (PreH5 : ((0 : Int) <= root)) (PreH6 : (root <= hi)) (PreH7 : (hi < n)) (PreH8 : (HeapOrderedExceptAtFrom requirements root hi root)) ,
   (naive_C_Rules.Int64Array.full req n requirements)
@@ -108,6 +111,7 @@ theorem proof_of_sift_caves_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements,gains,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_entail_wit_2_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) ,
 forall (PreH1 : ((Znth ((2 * root) + 1) requirements_now (0 : Int)) < (Znth (((2 * root) + 1) + 1) requirements_now (0 : Int)))) (PreH2 : ((((2 * root) + 1) + 1) <= hi)) (PreH3 : (((2 * root) + 1) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= root)) (PreH9 : (root <= root)) (PreH10 : (root <= hi)) (PreH11 : (hi < n)) (PreH12 : ((0 : Int) <= ((2 * root) + 1))) (PreH13 : (((2 * root) + 1) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root)) (PreH16 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH17 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
   (naive_C_Rules.Int64Array.full req n requirements_now)
@@ -204,6 +208,7 @@ theorem proof_of_sift_caves_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_entail_wit_2_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root_2 : Int) ,
 forall (PreH1 : ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) < (Znth (((2 * root_2) + 1) + 1) requirements_now (0 : Int)))) (PreH2 : ((((2 * root_2) + 1) + 1) <= hi)) (PreH3 : (((2 * root_2) + 1) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= root)) (PreH9 : (root <= root_2)) (PreH10 : (root_2 <= hi)) (PreH11 : (hi < n)) (PreH12 : ((0 : Int) <= ((2 * root_2) + 1))) (PreH13 : (((2 * root_2) + 1) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root_2)) (PreH16 : ((((2 * root_2) + 1) <= hi) -> ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH17 : ((((2 * root_2) + 2) <= hi) -> ((Znth ((2 * root_2) + 2) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH18 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH19 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
   (naive_C_Rules.Int64Array.full req n requirements_now)
@@ -255,6 +260,7 @@ theorem proof_of_sift_caves_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.exa
   change canonical_sift_caves_entail_wit_2_2
   unfold canonical_sift_caves_entail_wit_2_2
   intro requirements gains n req gain root hi requirements_now gains_now root_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hchildexpr:(2*root_2+1)+1=2*root_2+2:=by omega
   have hc:SelectedLargerChild requirements_now root_2 hi (2*root_2+2):=by
@@ -308,6 +314,7 @@ theorem proof_of_sift_caves_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨requirements_now,gains_now,root_2,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_entail_wit_2_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root_2 : Int) ,
 forall (PreH1 : ((((2 * root_2) + 1) + 1) > hi)) (PreH2 : (((2 * root_2) + 1) <= hi)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (requirements_now)) = n)) (PreH6 : (((@Zlength Int) (gains_now)) = n)) (PreH7 : ((0 : Int) <= root)) (PreH8 : (root <= root_2)) (PreH9 : (root_2 <= hi)) (PreH10 : (hi < n)) (PreH11 : ((0 : Int) <= ((2 * root_2) + 1))) (PreH12 : (((2 * root_2) + 1) <= INT_MAX)) (PreH13 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH14 : (HeapOrderedExceptAtFrom requirements_now root hi root_2)) (PreH15 : ((((2 * root_2) + 1) <= hi) -> ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH16 : ((((2 * root_2) + 2) <= hi) -> ((Znth ((2 * root_2) + 2) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH17 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH18 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
   ((( &( "root" ) )) # Int |-> (root_2))
@@ -359,6 +366,7 @@ theorem proof_of_sift_caves_entail_wit_2_3 : SimpleC.EE.LLM_bench.Codeforces.exa
   change canonical_sift_caves_entail_wit_2_3
   unfold canonical_sift_caves_entail_wit_2_3
   intro requirements gains n req gain root hi requirements_now gains_now root_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hchildexpr:(2*root_2+1)+1=2*root_2+2:=by omega
   have hc:SelectedLargerChild requirements_now root_2 hi (2*root_2+1):=by
@@ -412,6 +420,7 @@ theorem proof_of_sift_caves_entail_wit_2_3 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨requirements_now,gains_now,root_2,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_entail_wit_2_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) ,
 forall (PreH1 : ((((2 * root) + 1) + 1) > hi)) (PreH2 : (((2 * root) + 1) <= hi)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (((@Zlength Int) (requirements_now)) = n)) (PreH6 : (((@Zlength Int) (gains_now)) = n)) (PreH7 : ((0 : Int) <= root)) (PreH8 : (root <= root)) (PreH9 : (root <= hi)) (PreH10 : (hi < n)) (PreH11 : ((0 : Int) <= ((2 * root) + 1))) (PreH12 : (((2 * root) + 1) <= INT_MAX)) (PreH13 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH14 : (HeapOrderedExceptAtFrom requirements_now root hi root)) (PreH15 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH16 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
   (naive_C_Rules.Int64Array.full req n requirements_now)
@@ -508,6 +517,7 @@ theorem proof_of_sift_caves_entail_wit_2_4 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_entail_wit_2_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) ,
 forall (PreH1 : ((Znth ((2 * root) + 1) requirements_now (0 : Int)) >= (Znth (((2 * root) + 1) + 1) requirements_now (0 : Int)))) (PreH2 : ((((2 * root) + 1) + 1) <= hi)) (PreH3 : (((2 * root) + 1) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= root)) (PreH9 : (root <= root)) (PreH10 : (root <= hi)) (PreH11 : (hi < n)) (PreH12 : ((0 : Int) <= ((2 * root) + 1))) (PreH13 : (((2 * root) + 1) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root)) (PreH16 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH17 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
   (naive_C_Rules.Int64Array.full req n requirements_now)
@@ -604,6 +614,7 @@ theorem proof_of_sift_caves_entail_wit_2_5 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_entail_wit_2_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root_2 : Int) ,
 forall (PreH1 : ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) >= (Znth (((2 * root_2) + 1) + 1) requirements_now (0 : Int)))) (PreH2 : ((((2 * root_2) + 1) + 1) <= hi)) (PreH3 : (((2 * root_2) + 1) <= hi)) (PreH4 : (1 <= n)) (PreH5 : (n <= 100000)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= root)) (PreH9 : (root <= root_2)) (PreH10 : (root_2 <= hi)) (PreH11 : (hi < n)) (PreH12 : ((0 : Int) <= ((2 * root_2) + 1))) (PreH13 : (((2 * root_2) + 1) <= INT_MAX)) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root_2)) (PreH16 : ((((2 * root_2) + 1) <= hi) -> ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH17 : ((((2 * root_2) + 2) <= hi) -> ((Znth ((2 * root_2) + 2) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH18 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH19 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
   (naive_C_Rules.Int64Array.full req n requirements_now)
@@ -655,6 +666,7 @@ theorem proof_of_sift_caves_entail_wit_2_6 : SimpleC.EE.LLM_bench.Codeforces.exa
   change canonical_sift_caves_entail_wit_2_6
   unfold canonical_sift_caves_entail_wit_2_6
   intro requirements gains n req gain root hi requirements_now gains_now root_2 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17 H18 H19
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hchildexpr:(2*root_2+1)+1=2*root_2+2:=by omega
   have hc:SelectedLargerChild requirements_now root_2 hi (2*root_2+1):=by
@@ -708,6 +720,7 @@ theorem proof_of_sift_caves_entail_wit_2_6 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨requirements_now,gains_now,root_2,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_entail_wit_3_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (child : Int) ,
 forall (PreH1 : ((Znth root requirements_now (0 : Int)) < (Znth child requirements_now (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements_now)) = n)) (PreH5 : (((@Zlength Int) (gains_now)) = n)) (PreH6 : ((0 : Int) <= root)) (PreH7 : (root <= root)) (PreH8 : (root <= hi)) (PreH9 : (hi < n)) (PreH10 : ((0 : Int) <= child)) (PreH11 : (child <= hi)) (PreH12 : (SelectedLargerChild requirements_now root hi child)) (PreH13 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH14 : (HeapOrderedExceptAtFrom requirements_now root hi root)) (PreH15 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH16 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
@@ -759,6 +772,7 @@ theorem proof_of_sift_caves_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.exa
   unfold canonical_sift_caves_entail_wit_3_1
   left
   intro requirements gains n req gain root hi requirements_now gains_now child H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hc:=selected_parent requirements_now root hi child (by omega) H12
   have hperm:ParallelPermutation requirements gains (swapAt requirements_now root child 0) (swapAt gains_now root child 0):=
@@ -824,6 +838,7 @@ theorem proof_of_sift_caves_entail_wit_3_1 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨(swapAt requirements_now root child 0),(swapAt gains_now root child 0),child,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_entail_wit_3_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root_2 : Int) (child : Int) ,
 forall (PreH1 : ((Znth root_2 requirements_now (0 : Int)) < (Znth child requirements_now (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements_now)) = n)) (PreH5 : (((@Zlength Int) (gains_now)) = n)) (PreH6 : ((0 : Int) <= root)) (PreH7 : (root <= root_2)) (PreH8 : (root_2 <= hi)) (PreH9 : (hi < n)) (PreH10 : ((0 : Int) <= child)) (PreH11 : (child <= hi)) (PreH12 : (SelectedLargerChild requirements_now root_2 hi child)) (PreH13 : ((Znth child requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int)))) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root_2)) (PreH16 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH17 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
@@ -875,6 +890,7 @@ theorem proof_of_sift_caves_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.exa
   unfold canonical_sift_caves_entail_wit_3_2
   left
   intro requirements gains n req gain root hi requirements_now gains_now root_2 child H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hc:=selected_parent requirements_now root_2 hi child (by omega) H12
   have hperm:ParallelPermutation requirements gains (swapAt requirements_now root_2 child 0) (swapAt gains_now root_2 child 0):=
@@ -941,6 +957,7 @@ theorem proof_of_sift_caves_entail_wit_3_2 : SimpleC.EE.LLM_bench.Codeforces.exa
   exact ⟨(swapAt requirements_now root_2 child 0),(swapAt gains_now root_2 child 0),child,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (child : Int) ,
 forall (PreH1 : ((Znth root requirements_now (0 : Int)) >= (Znth child requirements_now (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements_now)) = n)) (PreH5 : (((@Zlength Int) (gains_now)) = n)) (PreH6 : ((0 : Int) <= root)) (PreH7 : (root <= root)) (PreH8 : (root <= hi)) (PreH9 : (hi < n)) (PreH10 : ((0 : Int) <= child)) (PreH11 : (child <= hi)) (PreH12 : (SelectedLargerChild requirements_now root hi child)) (PreH13 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH14 : (HeapOrderedExceptAtFrom requirements_now root hi root)) (PreH15 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH16 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
@@ -994,6 +1011,7 @@ theorem proof_of_sift_caves_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hp4,hp5,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_return_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root_2 : Int) (child : Int) ,
 forall (PreH1 : ((Znth root_2 requirements_now (0 : Int)) >= (Znth child requirements_now (0 : Int)))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements_now)) = n)) (PreH5 : (((@Zlength Int) (gains_now)) = n)) (PreH6 : ((0 : Int) <= root)) (PreH7 : (root <= root_2)) (PreH8 : (root_2 <= hi)) (PreH9 : (hi < n)) (PreH10 : ((0 : Int) <= child)) (PreH11 : (child <= hi)) (PreH12 : (SelectedLargerChild requirements_now root_2 hi child)) (PreH13 : ((Znth child requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int)))) (PreH14 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH15 : (HeapOrderedExceptAtFrom requirements_now root hi root_2)) (PreH16 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH17 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
@@ -1047,6 +1065,7 @@ theorem proof_of_sift_caves_return_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hp4,hp5,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_return_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) ,
 forall (PreH1 : (((2 * root) + 1) > hi)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements_now)) = n)) (PreH5 : (((@Zlength Int) (gains_now)) = n)) (PreH6 : ((0 : Int) <= root)) (PreH7 : (root <= root)) (PreH8 : (root <= hi)) (PreH9 : (hi < n)) (PreH10 : ((0 : Int) <= ((2 * root) + 1))) (PreH11 : (((2 * root) + 1) <= INT_MAX)) (PreH12 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH13 : (HeapOrderedExceptAtFrom requirements_now root hi root)) (PreH14 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH15 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
@@ -1100,6 +1119,7 @@ theorem proof_of_sift_caves_return_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hp4,hp5,hsp state hh⟩
 
 private noncomputable def canonical_sift_caves_return_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (n : Int) (req : Int) (gain : Int) (root : Int) (hi : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root_2 : Int) ,
 forall (PreH1 : (((2 * root_2) + 1) > hi)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements_now)) = n)) (PreH5 : (((@Zlength Int) (gains_now)) = n)) (PreH6 : ((0 : Int) <= root)) (PreH7 : (root <= root_2)) (PreH8 : (root_2 <= hi)) (PreH9 : (hi < n)) (PreH10 : ((0 : Int) <= ((2 * root_2) + 1))) (PreH11 : (((2 * root_2) + 1) <= INT_MAX)) (PreH12 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH13 : (HeapOrderedExceptAtFrom requirements_now root hi root_2)) (PreH14 : ((((2 * root_2) + 1) <= hi) -> ((Znth ((2 * root_2) + 1) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH15 : ((((2 * root_2) + 2) <= hi) -> ((Znth ((2 * root_2) + 2) requirements_now (0 : Int)) <= (Znth (Z.quot (root_2 - 1) 2) requirements_now (0 : Int))))) (PreH16 : (((@sublist Int) ((hi + 1)) (n) (requirements_now)) = ((@sublist Int) ((hi + 1)) (n) (requirements)))) (PreH17 : (((@sublist Int) ((hi + 1)) (n) (gains_now)) = ((@sublist Int) ((hi + 1)) (n) (gains)))) ,
@@ -1153,6 +1173,7 @@ theorem proof_of_sift_caves_return_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hp4,hp5,hsp state hh⟩
 
 private noncomputable def canonical_sort_caves_safety_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (requirements)) = n)) (PreH4 : (((@Zlength Int) (gains)) = n)) ,
@@ -1194,6 +1215,7 @@ theorem proof_of_sort_caves_safety_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_sort_caves_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (requirements)) = n)) (PreH4 : (((@Zlength Int) (gains)) = n)) ,
@@ -1262,6 +1284,7 @@ theorem proof_of_sort_caves_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements,gains,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hsp state hh⟩
 
 private noncomputable def canonical_sort_caves_entail_wit_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root : Int) ,
 forall (PreH1 : (root >= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((-1) <= root)) (PreH9 : (root <= ((Z.quot n 2) - 1))) (PreH10 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH11 : (HeapParentsFrom requirements_now (root + 1) (n - 1))) ,
@@ -1328,6 +1351,7 @@ theorem proof_of_sort_caves_entail_wit_2 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hsp state hh⟩
 
 private noncomputable def canonical_sort_caves_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_2 : (List Int)) (gains_2 : (List Int)) (root : Int) (requirements_after : (List Int)) (gains_after : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (requirements_after)) = n)) (PreH2 : (((@Zlength Int) (gains_after)) = n)) (PreH3 : (ParallelPermutation requirements_2 gains_2 requirements_after gains_after)) (PreH4 : (HeapParentsFrom requirements_after root (n - 1))) (PreH5 : (((@sublist Int) (((n - 1) + 1)) (n) (requirements_after)) = ((@sublist Int) (((n - 1) + 1)) (n) (requirements_2)))) (PreH6 : (((@sublist Int) (((n - 1) + 1)) (n) (gains_after)) = ((@sublist Int) (((n - 1) + 1)) (n) (gains_2)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (((@Zlength Int) (requirements)) = n)) (PreH10 : (((@Zlength Int) (gains)) = n)) (PreH11 : (((@Zlength Int) (requirements_2)) = n)) (PreH12 : (((@Zlength Int) (gains_2)) = n)) (PreH13 : ((0 : Int) <= root)) (PreH14 : (root <= ((Z.quot n 2) - 1))) (PreH15 : (ParallelPermutation requirements gains requirements_2 gains_2)) (PreH16 : (HeapOrderedExceptAtFrom requirements_2 root (n - 1) root)) ,
@@ -1395,6 +1419,7 @@ theorem proof_of_sort_caves_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements_after,gains_after,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hsp state hh⟩
 
 private noncomputable def canonical_sort_caves_entail_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root : Int) ,
 forall (PreH1 : (root < (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((-1) <= root)) (PreH9 : (root <= ((Z.quot n 2) - 1))) (PreH10 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH11 : (HeapParentsFrom requirements_now (root + 1) (n - 1))) ,
@@ -1464,6 +1489,7 @@ theorem proof_of_sort_caves_entail_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hsp state hh⟩
 
 private noncomputable def canonical_sort_caves_entail_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (hi > (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= hi)) (PreH9 : (hi <= (n - 1))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi)) ,
@@ -1507,6 +1533,7 @@ theorem proof_of_sort_caves_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examp
   unfold canonical_sort_caves_entail_wit_5
   left
   intro requirements gains req gain n requirements_now gains_now hi H1 H2 H3 H4 H5 H6 H7 H8 H9 H10
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have hquot:Z.quot n 2=n/2:=Int.tdiv_eq_ediv_of_nonneg (by omega)
   have hx:=heap_extract requirements gains requirements_now gains_now hi (by omega) H10
@@ -1553,6 +1580,7 @@ theorem proof_of_sort_caves_entail_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨(swapAt requirements_now 0 hi 0),(swapAt gains_now 0 hi 0),hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hsp state hh⟩
 
 private noncomputable def canonical_sort_caves_entail_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_2 : (List Int)) (gains_2 : (List Int)) (hi : Int) (requirements_after : (List Int)) (gains_after : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (requirements_after)) = n)) (PreH2 : (((@Zlength Int) (gains_after)) = n)) (PreH3 : (ParallelPermutation requirements_2 gains_2 requirements_after gains_after)) (PreH4 : (HeapParentsFrom requirements_after (0 : Int) (hi - 1))) (PreH5 : (((@sublist Int) (((hi - 1) + 1)) (n) (requirements_after)) = ((@sublist Int) (((hi - 1) + 1)) (n) (requirements_2)))) (PreH6 : (((@sublist Int) (((hi - 1) + 1)) (n) (gains_after)) = ((@sublist Int) (((hi - 1) + 1)) (n) (gains_2)))) (PreH7 : (1 <= n)) (PreH8 : (n <= 100000)) (PreH9 : (((@Zlength Int) (requirements)) = n)) (PreH10 : (((@Zlength Int) (gains)) = n)) (PreH11 : (((@Zlength Int) (requirements_2)) = n)) (PreH12 : (((@Zlength Int) (gains_2)) = n)) (PreH13 : (1 <= hi)) (PreH14 : (hi <= (n - 1))) (PreH15 : (ParallelPermutation requirements gains requirements_2 gains_2)) (PreH16 : (HeapOrderedExceptAtFrom requirements_2 (0 : Int) (hi - 1) (0 : Int))) (PreH17 : (increasing ((@sublist Int) (hi) (n) (requirements_2)))) (PreH18 : forall (p : Int), forall (q : Int), ((((((0 : Int) <= p) ∧ (p < hi)) ∧ (hi <= q)) ∧ (q < n)) -> ((Znth p requirements_2 (0 : Int)) <= (Znth q requirements_2 (0 : Int))))) ,
@@ -1619,6 +1647,7 @@ theorem proof_of_sort_caves_entail_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements_after,gains_after,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hsp state hh⟩
 
 private noncomputable def canonical_sort_caves_return_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (hi : Int) ,
 forall (PreH1 : (hi <= (0 : Int))) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (((@Zlength Int) (requirements)) = n)) (PreH5 : (((@Zlength Int) (gains)) = n)) (PreH6 : (((@Zlength Int) (requirements_now)) = n)) (PreH7 : (((@Zlength Int) (gains_now)) = n)) (PreH8 : ((0 : Int) <= hi)) (PreH9 : (hi <= (n - 1))) (PreH10 : (HeapSortState requirements gains requirements_now gains_now hi)) ,
@@ -1670,6 +1699,7 @@ theorem proof_of_sort_caves_return_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examp
   exact ⟨requirements_now,gains_now,hp0,hp1,hp2,hp3,hsp state hh⟩
 
 private noncomputable def canonical_sort_caves_partial_solve_wit_1_pure : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_now : (List Int)) (gains_now : (List Int)) (root : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 100000)) (PreH3 : (((@Zlength Int) (requirements)) = n)) (PreH4 : (((@Zlength Int) (gains)) = n)) (PreH5 : (((@Zlength Int) (requirements_now)) = n)) (PreH6 : (((@Zlength Int) (gains_now)) = n)) (PreH7 : ((0 : Int) <= root)) (PreH8 : (root <= ((Z.quot n 2) - 1))) (PreH9 : (ParallelPermutation requirements gains requirements_now gains_now)) (PreH10 : (HeapOrderedExceptAtFrom requirements_now root (n - 1) root)) ,
@@ -1706,6 +1736,7 @@ theorem proof_of_sort_caves_partial_solve_wit_1_pure : SimpleC.EE.LLM_bench.Code
   omega
 
 private noncomputable def canonical_solver_safety_wit_4 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_sorted : (List Int)) (gains_sorted : (List Int)) (i : Int) (gained : Int) (need : Int) ,
 forall (PreH1 : (i < n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength (List Int)) (caves)))) (PreH5 : (((@Zlength Int) (requirements_sorted)) = n)) (PreH6 : (((@Zlength Int) (gains_sorted)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= gained)) (PreH10 : (gained <= 100000)) (PreH11 : ((0 : Int) <= need)) (PreH12 : (need <= 1000000001)) (PreH13 : (gained = (sum (((@sublist Int) ((0 : Int)) (i) (gains_sorted)))))) (PreH14 : (CaveInputBounds caves)) (PreH15 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted)) (PreH16 : (CaveSummaryBounds requirements_sorted gains_sorted)) (PreH17 : (GreedyNeed requirements_sorted gains_sorted i need)) ,
@@ -1753,6 +1784,7 @@ theorem proof_of_solver_safety_wit_4 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_safety_wit_5 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_sorted : (List Int)) (gains_sorted : (List Int)) (i : Int) (gained : Int) (need : Int) ,
 forall (PreH1 : (((Znth i requirements_sorted (0 : Int)) - gained) > need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (List Int)) (caves)))) (PreH6 : (((@Zlength Int) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Int) (gains_sorted)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : ((0 : Int) <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Int) ((0 : Int)) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves)) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted)) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted)) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need)) ,
@@ -1800,6 +1832,7 @@ theorem proof_of_solver_safety_wit_5 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_safety_wit_6 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_sorted : (List Int)) (gains_sorted : (List Int)) (i : Int) (gained : Int) (need : Int) ,
 forall (PreH1 : (((Znth i requirements_sorted (0 : Int)) - gained) <= need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (List Int)) (caves)))) (PreH6 : (((@Zlength Int) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Int) (gains_sorted)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : ((0 : Int) <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Int) ((0 : Int)) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves)) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted)) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted)) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need)) ,
@@ -1847,6 +1880,7 @@ theorem proof_of_solver_safety_wit_6 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨hp0,hp1⟩
 
 private noncomputable def canonical_solver_entail_wit_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_after : (List Int)) (gains_after : (List Int)) ,
 forall (__default : (List Int)),
@@ -1943,6 +1977,7 @@ theorem proof_of_solver_entail_wit_1 : SimpleC.EE.LLM_bench.Codeforces.examples_
   exact ⟨requirements_after,gains_after,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2_1 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_sorted : (List Int)) (gains_sorted : (List Int)) (i : Int) (gained : Int) (need : Int) ,
 forall (PreH1 : (((Znth i requirements_sorted (0 : Int)) - gained) > need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (List Int)) (caves)))) (PreH6 : (((@Zlength Int) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Int) (gains_sorted)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : ((0 : Int) <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Int) ((0 : Int)) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves)) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted)) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted)) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need)) ,
@@ -2035,6 +2070,7 @@ theorem proof_of_solver_entail_wit_2_1 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨requirements_sorted,gains_sorted,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_2_2 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_sorted : (List Int)) (gains_sorted : (List Int)) (i : Int) (gained : Int) (need : Int) ,
 forall (PreH1 : (((Znth i requirements_sorted (0 : Int)) - gained) <= need)) (PreH2 : (i < n)) (PreH3 : (1 <= n)) (PreH4 : (n <= 100000)) (PreH5 : (n = ((@Zlength (List Int)) (caves)))) (PreH6 : (((@Zlength Int) (requirements_sorted)) = n)) (PreH7 : (((@Zlength Int) (gains_sorted)) = n)) (PreH8 : ((0 : Int) <= i)) (PreH9 : (i <= n)) (PreH10 : ((0 : Int) <= gained)) (PreH11 : (gained <= 100000)) (PreH12 : ((0 : Int) <= need)) (PreH13 : (need <= 1000000001)) (PreH14 : (gained = (sum (((@sublist Int) ((0 : Int)) (i) (gains_sorted)))))) (PreH15 : (CaveInputBounds caves)) (PreH16 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted)) (PreH17 : (CaveSummaryBounds requirements_sorted gains_sorted)) (PreH18 : (GreedyNeed requirements_sorted gains_sorted i need)) ,
@@ -2126,6 +2162,7 @@ theorem proof_of_solver_entail_wit_2_2 : SimpleC.EE.LLM_bench.Codeforces.example
   exact ⟨requirements_sorted,gains_sorted,hp0,hp1,hp2,hp3,hp4,hp5,hp6,hp7,hp8,hp9,hp10,hp11,hp12,hp13,hp14,hp15,hsp state hh⟩
 
 private noncomputable def canonical_solver_entail_wit_3 : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
 (
 forall (caves : (List (List Int))) (requirements : (List Int)) (gains : (List Int)) (req : Int) (gain : Int) (n : Int) (requirements_sorted : (List Int)) (gains_sorted : (List Int)) (i : Int) (gained : Int) (need : Int) ,
 forall (PreH1 : (i >= n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 100000)) (PreH4 : (n = ((@Zlength (List Int)) (caves)))) (PreH5 : (((@Zlength Int) (requirements_sorted)) = n)) (PreH6 : (((@Zlength Int) (gains_sorted)) = n)) (PreH7 : ((0 : Int) <= i)) (PreH8 : (i <= n)) (PreH9 : ((0 : Int) <= gained)) (PreH10 : (gained <= 100000)) (PreH11 : ((0 : Int) <= need)) (PreH12 : (need <= 1000000001)) (PreH13 : (gained = (sum (((@sublist Int) ((0 : Int)) (i) (gains_sorted)))))) (PreH14 : (CaveInputBounds caves)) (PreH15 : (SortedCaveSummaries caves requirements gains requirements_sorted gains_sorted)) (PreH16 : (CaveSummaryBounds requirements_sorted gains_sorted)) (PreH17 : (GreedyNeed requirements_sorted gains_sorted i need)) ,
@@ -2155,6 +2192,7 @@ theorem proof_of_solver_entail_wit_3 : SimpleC.EE.LLM_bench.Codeforces.examples_
   unfold canonical_solver_entail_wit_3
   left
   intro caves requirements gains req gain n requirements_sorted gains_sorted i gained need H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 H11 H12 H13 H14 H15 H16 H17
+  letI : CEnv := SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P032_1561C_deep_down_below_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   intro state hh
   have he:i=Zlength caves:=by omega
   have hspec:=greedy_spec caves requirements gains requirements_sorted gains_sorted need H14 H15 H16

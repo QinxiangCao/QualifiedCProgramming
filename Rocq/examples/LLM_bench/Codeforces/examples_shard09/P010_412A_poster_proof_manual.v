@@ -150,8 +150,9 @@ Proof.
         (CharArray.full (out + t * 8 * sizeof (CHAR)) 8
           (Znth t rows inhabitant)).
       replace (out + t * 8 * sizeof (CHAR))
-        with (out + t * (8 * sizeof (CHAR)) + 0 * sizeof (CHAR))
-        by (rewrite sizeof_char; lia).
+        with (out + t * (8 * sizeof (CHAR)))
+        by ring.
+      rewrite ?Z.mul_0_l, ?Z.add_0_r.
       cancel; try (dump_pre_spatial; lia); try assumption.
   - split_pures.
     all: dump_pre_spatial; try assumption; try lia.
@@ -170,7 +171,7 @@ Proof.
       with (CharArray.full (out + t * 8 * sizeof (CHAR)) 8 after) in Hmerge.
     replace (out + t * 8 * sizeof (CHAR))
       with (out + t * (8 * sizeof (CHAR)) + 0 * sizeof (CHAR)) in Hmerge
-      by (rewrite sizeof_char; lia).
+      by ring.
     sep_apply Hmerge; try lia.
     cancel.
   - split_pures.
@@ -530,7 +531,7 @@ Proof.
           (Znth t rows nil)).
       rewrite (Znth_indep rows t nil inhabitant) by exact Htrows.
       replace (out + t * 8 * sizeof (CHAR)) with
-        (out + t * 8 + 0) by (rewrite sizeof_char; ring).
+        (out + t * 8 + 0) by ring.
       cancel.
       change (CharArray.full (out + t * 8 + 0) 8
         (Znth t rows inhabitant) |--

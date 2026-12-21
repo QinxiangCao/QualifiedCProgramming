@@ -1,38 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.minimal_representation Require Import minimal_representation_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.minimal_representation Require Import minimal_representation_c_program_spec.
+Import minimal_representation_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.minimal_representation.minimal_representation_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module minimal_representation.
-Definition default : naive_C_Rules.Spec ([ * i32; i32;  * i32], i32)%ctype :=
-  fun F =>
-ALL (l: (@list Z)),
-ALL (best: Z),
-HoareFun ([ * i32; i32;  * i32], i32)%ctype
-  (fun '((_ as a), ((_ as n), (_ as out))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 1000) ”
-  &&  “ (((@Zlength Z) (l)) = n) ”
-  &&  “ (0 <= best) ”
-  &&  “ (best < n) ”
-  &&  “ (MRFirstMinimalRotationAt l best ) ”
-  &&  (IntArray.full a n l )
-  **  (IntArray.undef_full out n )))
-  (fun '((_ as a), ((_ as n), (_ as out))) retval =>
-  (“ (MRFirstMinimalRotationAt l retval ) ”
-  &&  (IntArray.full a n l )
-  **  (IntArray.full out n (MRRotation (l) (retval)) )))
-  F.
-End minimal_representation.
-End Specs.
-
-Module FnPtrSpec.
-Module minimal_representation.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "minimal_representation" ) ) Specs.minimal_representation.default.
-End minimal_representation.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function minimal_representation -----*)
 

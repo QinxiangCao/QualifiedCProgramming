@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_div_qr_c_program.
 
 Lemma proof_of_mpn_div_qr_entail_wit_2 : mpn_div_qr_entail_wit_2.
 Proof.
@@ -23,10 +24,10 @@ Proof.
     + cancel (optional_q_undef qp0 (nn0 - dn0 + 1)).
       cancel (UIntArray.full np0 nn0 l_np).
       cancel (mpd_store_Z_compact UINT_MOD dp0 d_orig dn0).
-      cancel (&(inv # "gmp_div_inverse" ->ₛ"shift") # UInt |-> shift).
-      cancel (&(inv # "gmp_div_inverse" ->ₛ"d1") # UInt |-> d1).
-      cancel (&(inv # "gmp_div_inverse" ->ₛ"d0") # UInt |->_).
-      cancel (&(inv # "gmp_div_inverse" ->ₛ"di") # UInt |-> di).
+      cancel (&(inv # struct "gmp_div_inverse" ->ₛ"shift") # UInt |-> shift).
+      cancel (&(inv # struct "gmp_div_inverse" ->ₛ"d1") # UInt |-> d1).
+      cancel (&(inv # struct "gmp_div_inverse" ->ₛ"d0") # UInt |->_).
+      cancel (&(inv # struct "gmp_div_inverse" ->ₛ"di") # UInt |-> di).
     + repeat split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.
   - Right.
     Exists shift d1 d0 di.
@@ -34,10 +35,10 @@ Proof.
     + cancel (optional_q_undef qp0 (nn0 - dn0 + 1)).
       cancel (UIntArray.full np0 nn0 l_np).
       cancel (mpd_store_Z_compact UINT_MOD dp0 d_orig dn0).
-      cancel (&(inv # "gmp_div_inverse" ->ₛ"shift") # UInt |-> shift).
-      cancel (&(inv # "gmp_div_inverse" ->ₛ"d1") # UInt |-> d1).
-      cancel (&(inv # "gmp_div_inverse" ->ₛ"d0") # UInt |-> d0).
-      cancel (&(inv # "gmp_div_inverse" ->ₛ"di") # UInt |-> di).
+      cancel (&(inv # struct "gmp_div_inverse" ->ₛ"shift") # UInt |-> shift).
+      cancel (&(inv # struct "gmp_div_inverse" ->ₛ"d1") # UInt |-> d1).
+      cancel (&(inv # struct "gmp_div_inverse" ->ₛ"d0") # UInt |-> d0).
+      cancel (&(inv # struct "gmp_div_inverse" ->ₛ"di") # UInt |-> di).
     + repeat split_pures; dump_pre_spatial; try lia; try assumption; try reflexivity.
 Qed.
 
@@ -285,12 +286,12 @@ Proof.
     cancel (UIntArray.seg np0 dn0 nn0 l_tail).
     cancel (UIntArray.full dp0 (Zlength data_dp0) data_dp0).
     cancel (UIntArray.full tp dn0 l_dp).
-    cancel ((&((inv) # "gmp_div_inverse" ->ₛ "shift")) # UInt |-> local_shift).
-    cancel ((&((inv) # "gmp_div_inverse" ->ₛ "d1")) # UInt
+    cancel ((&((inv) # struct "gmp_div_inverse" ->ₛ "shift")) # UInt |-> local_shift).
+    cancel ((&((inv) # struct "gmp_div_inverse" ->ₛ "d1")) # UInt
       |-> Znth (dn0 - 1) l_dp 0).
-    cancel ((&((inv) # "gmp_div_inverse" ->ₛ "d0")) # UInt
+    cancel ((&((inv) # struct "gmp_div_inverse" ->ₛ "d0")) # UInt
       |-> Znth (dn0 - 2) l_dp 0).
-    cancel ((&((inv) # "gmp_div_inverse" ->ₛ "di")) # UInt |-> local_di).
+    cancel ((&((inv) # struct "gmp_div_inverse" ->ₛ "di")) # UInt |-> local_di).
   - split_pures; dump_pre_spatial;
       try assumption; try reflexivity; try lia.
     + apply is_compact_Z_from_full_last with (data := l_dp);
@@ -307,13 +308,13 @@ Proof.
   unfold div_inverse_slot.
   split_pure_spatial.
   - sep_apply (store_uint_undef_store_uint
-      (&(inv # "gmp_div_inverse" ->ₛ"shift")) shift).
+      (&(inv # struct "gmp_div_inverse" ->ₛ"shift")) shift).
     sep_apply (store_uint_undef_store_uint
-      (&(inv # "gmp_div_inverse" ->ₛ"d1")) d1).
+      (&(inv # struct "gmp_div_inverse" ->ₛ"d1")) d1).
     sep_apply (store_uint_undef_store_uint
-      (&(inv # "gmp_div_inverse" ->ₛ"d0")) d0).
+      (&(inv # struct "gmp_div_inverse" ->ₛ"d0")) d0).
     sep_apply (store_uint_undef_store_uint
-      (&(inv # "gmp_div_inverse" ->ₛ"di")) di).
+      (&(inv # struct "gmp_div_inverse" ->ₛ"di")) di).
     cancel.
   - split_pures; dump_pre_spatial; try assumption; try reflexivity; lia.
 Qed.

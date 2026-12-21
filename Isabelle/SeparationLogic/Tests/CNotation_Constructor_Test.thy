@@ -40,6 +40,9 @@ ML \<open>
   val _ = check @{type_name struct_or_union} [
     ("Struct", @{typ "struct_or_union"}),
     ("Union", @{typ "struct_or_union"})];
+  val _ = check @{type_name c_object_type} [
+    ("COT_base", @{typ "front_end_type \<Rightarrow> c_object_type"}),
+    ("COT_array", @{typ "c_object_type \<Rightarrow> int \<Rightarrow> c_object_type"})];
   val _ = check @{type_name composite_definition} [
     ("Composite", @{typ "string \<Rightarrow> struct_or_union \<Rightarrow> (string \<times> front_end_type) list \<Rightarrow> composite_definition"})];
 \<close>

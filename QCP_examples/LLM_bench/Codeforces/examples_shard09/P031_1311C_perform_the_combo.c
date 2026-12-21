@@ -10,17 +10,17 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> list Z -> Prop)
       (Spec : list Z -> list Z -> list Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (DifferencePrefix : list Z -> Z -> Z -> list Z -> Prop)
       (DifferenceReady : list Z -> Z -> list Z -> Prop)
       (PartialSpec : list Z -> list Z -> Z -> list Z -> Prop)
       (sum : list Z -> Z)
 */
-/*@ Extern Coq (aligned_4 : Z -> Prop) */
+/*@ Extern (aligned_4 : Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P031_1311C_perform_the_combo_lib */
 
 

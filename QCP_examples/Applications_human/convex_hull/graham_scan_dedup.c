@@ -1,7 +1,7 @@
 #include "convex_hull_def.h"
 #include "safeexec_def.h"
 
-/*@ Extern Coq (leftmost : Point -> list Point -> Prop)
+/*@ Extern (leftmost : Point -> list Point -> Prop)
 		             (is_convex_hull : list Point -> list Point -> Prop)
 	               (point_bound : Z)
 	               (point_in_bound : Point -> Prop)

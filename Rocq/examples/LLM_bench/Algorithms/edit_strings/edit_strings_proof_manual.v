@@ -1,5 +1,7 @@
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Algorithms.edit_strings Require Import edit_strings_goal.
+From SimpleC.EE.LLM_bench.Algorithms.edit_strings Require Import edit_strings_c_program.
+#[local] Existing Instance edit_strings_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Algorithms.edit_strings Require Import edit_strings_proof_auto.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.edit_strings.edit_strings_lib.

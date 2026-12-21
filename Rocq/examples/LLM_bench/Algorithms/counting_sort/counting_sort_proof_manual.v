@@ -1,6 +1,8 @@
 From SimpleC.Verification Require Import VCPrelude.
 From AUXLib Require Import MonotonicList.
 From SimpleC.EE.LLM_bench.Algorithms.counting_sort Require Import counting_sort_goal.
+From SimpleC.EE.LLM_bench.Algorithms.counting_sort Require Import counting_sort_c_program.
+#[local] Existing Instance counting_sort_c_program.ProgramCEnv | 0.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.counting_sort.counting_sort_lib.
 Local Open Scope sac.

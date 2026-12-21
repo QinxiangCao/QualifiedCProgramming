@@ -4,6 +4,8 @@ set_option linter.unusedVariables false
 
 namespace SimpleC.EE.QCP_demos_LLM.generated.common_strategy_proof
 
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
+
 open AUXLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
@@ -209,17 +211,8 @@ theorem common_strategy8_correctness : SimpleC.EE.QCP_demos_LLM.generated.common
        cancel)
 
 theorem common_strategy9_correctness : SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy9 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy9
-  try simp only [should_be_equal, DerivedPredSig.dup_data_at_error_prop]
   pre_process_default
-  all_goals (pureIntros; subst_vars; try cancel; try entailer!; try exact naive_C_Rules.poly_store_poly_undef_store _ _ _)
-  all_goals (wand_elim; pureIntros; subst_vars; try cancel; try (unfold dup_data_at_error; entailer!); try entailer!)
-  all_goals first
-    | exact fun _ h => False.elim h
-    | exact (unsigned_Lastnbits_range _ _ (by assumption)).1
-    | (have hpq : p = q := by omega
-       subst q
-       cancel)
+  exact naive_C_Rules.typed_poly_store_poly_undef_store _ _ _
 
 theorem common_strategy10_correctness : SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy10 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy10
@@ -261,17 +254,8 @@ theorem common_strategy23_correctness : SimpleC.EE.QCP_demos_LLM.generated.commo
        cancel)
 
 theorem common_strategy14_correctness : SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy14 := by
-  unfold SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy14
-  try simp only [should_be_equal, DerivedPredSig.dup_data_at_error_prop]
   pre_process_default
-  all_goals (pureIntros; subst_vars; try cancel; try entailer!; try exact naive_C_Rules.poly_store_poly_undef_store _ _ _)
-  all_goals (wand_elim; pureIntros; subst_vars; try cancel; try (unfold dup_data_at_error; entailer!); try entailer!)
-  all_goals first
-    | exact fun _ h => False.elim h
-    | exact (unsigned_Lastnbits_range _ _ (by assumption)).1
-    | (have hpq : p = q := by omega
-       subst q
-       cancel)
+  exact naive_C_Rules.typed_poly_store_poly_undef_store _ _ _
 
 theorem common_strategy36_correctness : SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy36 := by
   unfold SimpleC.EE.QCP_demos_LLM.generated.common_strategy_goal.common_strategy36

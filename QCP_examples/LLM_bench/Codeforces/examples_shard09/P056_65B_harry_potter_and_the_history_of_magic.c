@@ -14,12 +14,12 @@
 
 /* QCP_INSERT_BEGIN:shard09-P056-solver-support */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P056_65B_harry_potter_and_the_history_of_magic_lib */
-/*@ Extern Coq
+/*@ Extern
       (Spec : list Z -> option(list Z) -> Prop)
 */
 /* QCP_INSERT_END:shard09-P056-solver-support */
 
-/*@ Extern Coq
+/*@ Extern
       (YearDigits : Z -> list Z)
       (DigitLower : Z -> Z)
       (CandidateValue : Z -> Z -> Z -> Z)

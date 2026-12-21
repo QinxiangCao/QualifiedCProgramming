@@ -1,7 +1,7 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_lib */
 #include "int_array_def.h"
 
-/*@ Extern Coq
+/*@ Extern
       (StackSequenceCount : Z -> Z -> Prop)
       (StackTablePrefix : Z -> list Z -> Z -> Prop)
       (Zpower : Z -> Z -> Z)

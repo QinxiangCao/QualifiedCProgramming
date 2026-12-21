@@ -13,7 +13,10 @@ lean_lib AUXLib where
   globs := #[
     .one `AUXLib, .one `AUXLib.Arithmetic, .one `AUXLib.Axioms,
     .andSubmodules `AUXLib.BinaryTree, .one `AUXLib.Bool, .one `AUXLib.CoqList,
-    .one `AUXLib.Decision, .one `AUXLib.EqDec, .one `AUXLib.Feq,
+    .one `AUXLib.BinaryTreeOrderedInsert, .one `AUXLib.BinaryTreeOrderedDelete,
+    .one `AUXLib.BinaryTreePaths, .one `AUXLib.BinaryTreePredecessor,
+    .one `AUXLib.BinaryTreePredecessorSetFacts, .one `AUXLib.BinaryTreePredecessorValueFacts,
+    .one `AUXLib.Decision, .one `AUXLib.Defaults, .one `AUXLib.EqDec, .one `AUXLib.Feq,
     .one `AUXLib.Idents, .one `AUXLib.IntAuto, .one `AUXLib.ListDec,
     .andSubmodules `AUXLib.ListLib, .one `AUXLib.MonotonicList, .one `AUXLib.Morphisms,
     .one `AUXLib.MorphismsProp, .one `AUXLib.NiaCompat, .one `AUXLib.NumberTheory,
@@ -61,3 +64,8 @@ lean_lib AUXLibBinaryTreeTests where
 lean_lib AUXLibRemainingTests where
   roots := #[`AUXLibListDecTests, `AUXLibProjectionTests, `AUXLibCompletionAPI, `AUXLibCompletionContracts,
     `AUXLibRemainingTests, `AUXLibBinaryTreeInterfaceTests, `AUXLibVecReviewTests]
+@[default_target]
+lean_lib AUXLibOrderedBinaryTreeTests where
+  roots := #[`BinaryTreeOrderedInsertTests, `BinaryTreeOrderedDeleteTests, `BinaryTreePathsTests,
+    `BinaryTreePredecessorTests, `BinaryTreePredecessorSetFactsTests,
+    `BinaryTreePredecessorValueFactsTests]

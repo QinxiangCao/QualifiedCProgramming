@@ -48,13 +48,13 @@ extern const lbool l_Undef;
 extern const lbool l_True;
 extern const lbool l_False;
 
-/*@ Extern Coq
+/*@ Extern
       (literal :: *)
       (cnf :: *)
       (msolver :: *)
       (valuation :: *)
  */
-/*@ Extern Coq
+/*@ Extern
       (lit_neg_c : Z -> Z)
       (lit_var_c : Z -> Z)
       (lit_sign_c : Z -> Z)
@@ -64,7 +64,7 @@ extern const lbool l_False;
       (solver_conflict_count_cell : Z -> Z -> Assertion)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (ms_size : msolver -> Z)
       (ms_cap : msolver -> Z)
       (ms_model : msolver -> list Z)
@@ -177,7 +177,7 @@ int  lit_sign(lit l)
  */
 
 /* Ghost vocabulary (definitions are in solver_qcp_model.v and
-   solver_qcp_lib.v; SAT notions are in Rocq/examples/Applications_human/cdcllib):
+   solver_qcp_lib.v; SAT notions are in Rocq/cdcllib):
      M : msolver ties struct fields to logical contents; ms_core(M) is the
        assignment and decision-level trail, ms_prob(M) and ms_learnt(M) are
        address/clause databases, and ms_model(M) is the output vector.
@@ -194,10 +194,10 @@ int  lit_sign(lit l)
        caller-owned packed-literal range to its logical literals.
  */
 
-/*@ Extern Coq
+/*@ Extern
       (dbmap :: *)
  */
-/*@ Extern Coq
+/*@ Extern
       (solver_update_ready : Z -> cnf -> list literal -> msolver -> Prop)
       (solver_incremental_ownership_at : Z -> msolver -> Assertion)
       (ms_capacity_root_propagation_pending : msolver -> Z)
@@ -211,10 +211,10 @@ int  lit_sign(lit l)
       (Z::max : Z -> Z -> Z)
  */
 
-/*@ Extern Coq
+/*@ Extern
       (mtrail :: *)
  */
-/*@ Extern Coq
+/*@ Extern
       (ms_core : msolver -> mtrail)
       (mt_lim : mtrail -> list Z)
       (ms_root_level : msolver -> Z)

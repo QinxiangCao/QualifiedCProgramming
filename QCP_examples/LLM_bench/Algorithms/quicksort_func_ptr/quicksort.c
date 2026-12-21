@@ -1,6 +1,6 @@
 /*@ Import Lean import SimpleC.EE.LLM_bench.Algorithms.quicksort_func_ptr.quicksort_lib */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Algorithms.quicksort_func_ptr.quicksort_lib */
-/*@ Extern Coq (Forall : {A} -> (A -> Prop) -> list A -> Prop)
+/*@ Extern (Forall : {A} -> (A -> Prop) -> list A -> Prop)
                (Z::ge : Z -> Z -> Prop)
                (Z::lt : Z -> Z -> Prop)
                (Permutation : list Z -> list Z -> Prop)

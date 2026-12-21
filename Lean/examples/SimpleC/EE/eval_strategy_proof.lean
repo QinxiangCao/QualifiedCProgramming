@@ -13,6 +13,8 @@ open scoped SimpleC.SL.SAC
 
 local instance evalStrategyProofSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 theorem eval_strategy0_correctness : eval_strategy0 := by
   pre_process_default
   Intros

@@ -20,6 +20,8 @@ open scoped SimpleC.SL.SAC
 
 local instance eval_proof_autoSacContext : SacContext := ⟨naive_C_Rules⟩
 
+variable [SimpleC.SL.CNotation.CEnv]
+
 theorem proof_of_eval_safety_wit_1 : eval_safety_wit_1 := by
   pre_process
 

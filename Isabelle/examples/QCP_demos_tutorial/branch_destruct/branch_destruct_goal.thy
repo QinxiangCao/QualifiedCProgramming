@@ -4,7 +4,7 @@ begin
 
 named_theorems branch_destruct_goal_vc_proofs "Primary VC proofs"
 
-locale branch_destruct_goal_Operations = QCP32BE_Operations 
+locale branch_destruct_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,20 +12,22 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation example_safety_wit_1 :: "bool" where
   "example_safety_wit_1 \<equiv>
     (\<forall> (x::int) (y::int).
       ((x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>(((False | (True & (x < y))) | (True & (x = y))) | (True & (x > y)))\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>(((False | (True & (x < y))) | (True & (x = y))) | (True & (x > y)))\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_2_Less :: "bool" where
   "example_safety_wit_2_Less \<equiv>
     (\<forall> (x::int) (y::int).
       ((x < 50) \<longrightarrow>
       (x < y) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>((False | (True & (x < 25))) | (True & (x < 50)))\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>((False | (True & (x < 25))) | (True & (x < 50)))\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_3_Less25 :: "bool" where
   "example_safety_wit_3_Less25 \<equiv>
@@ -34,8 +36,8 @@ abbreviation example_safety_wit_3_Less25 :: "bool" where
       (x < 50) \<longrightarrow>
       (x < y) \<longrightarrow>
       (x < 25) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_4_Less50 :: "bool" where
   "example_safety_wit_4_Less50 \<equiv>
@@ -44,8 +46,8 @@ abbreviation example_safety_wit_4_Less50 :: "bool" where
       (x < 50) \<longrightarrow>
       (x < y) \<longrightarrow>
       (x < 50) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_5_Eq :: "bool" where
   "example_safety_wit_5_Eq \<equiv>
@@ -53,8 +55,8 @@ abbreviation example_safety_wit_5_Eq :: "bool" where
       ((x ~= y) \<longrightarrow>
       (x < 50) \<longrightarrow>
       (x = y) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation example_safety_wit_6_Greater :: "bool" where
   "example_safety_wit_6_Greater \<equiv>
@@ -62,8 +64,8 @@ abbreviation example_safety_wit_6_Greater :: "bool" where
       ((x = y) \<longrightarrow>
       (x < 50) \<longrightarrow>
       (x > y) \<longrightarrow>
-      ((  (&(''x'') # INT |-> x)
-  ** (&(''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
+      ((  ((cenv_variable_address qcp_selected_env ''x'') # INT |-> x)
+  ** ((cenv_variable_address qcp_selected_env ''y'') # INT |-> y)) |-- (  \<lceil>False\<rceil>\<^sub>p))))"
 
 abbreviation example_return_wit_1_Less25 :: "bool" where
   "example_return_wit_1_Less25 \<equiv>

@@ -1,412 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-From SimpleC.Verification Require Import SafeExecPrelude.
-Local Open Scope monad.
-Require Import SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_lib.
-Require Import ListLib.Base.Positional.
-From SumLib Require Import ZRange.
-Local Open Scope sac.
+From SimpleC.EE.LLM_bench.Algorithms.Kruskal Require Import kruskal_union_find_c_program.
 From SimpleC.Verification Require Import safeexec_strategy_goal.
 From SimpleC.Verification Require Import safeexec_strategy_proof.
-
-Module Specs.
-Module kruskal.
-Definition low_level_spec : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype :=
-  fun F =>
-ALL (orig_u: (@list Z)),
-ALL (orig_v: (@list Z)),
-ALL (orig_w: (@list Z)),
-ALL (g: G),
-ALL (X: (unit -> (St -> Prop))),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) =>
-  (“ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ (m < INT_MAX) ”
-  &&  “ (array_graph n m orig_u orig_v orig_w g ) ”
-  &&  “ (KruskalEnv g ) ”
-  &&  “ (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange (0) (m)) ) ”
-  &&  “ ((@safeExec St unit) (initStPred (g)) (KruskalProg (g)) X ) ”
-  &&  (IntArray.full u m orig_u )
-  **  (IntArray.full v m orig_v )
-  **  (IntArray.full w m orig_w )))
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) retval =>
-  (EX (l_u: (@list Z))  (l_v: (@list Z))  (l_w: (@list Z))  (edge_order: (@list Z))  (lru: (@list Z))  (lrv: (@list Z))  (lrw: (@list Z))  (rg: G)  (retval_ru: Z)  (retval_rv: Z)  (retval_rw: Z) ,
-  “ ((@safeExec St unit) (kruskal_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
-  &&  “ (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
-  &&  “ (kruskal_result_graph_matches_array lru lrv lrw g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  (IntArray.full u m l_u )
-  **  (IntArray.full v m l_v )
-  **  (IntArray.full w m l_w )
-  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru)
-  **  (IntArray.full retval_ru (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv)
-  **  (IntArray.full retval_rv (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw)
-  **  (IntArray.full retval_rw (n - 1 ) lrw )))
-  F.
-Definition high_level_spec : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype :=
-  fun F =>
-ALL (orig_u: (@list Z)),
-ALL (orig_v: (@list Z)),
-ALL (orig_w: (@list Z)),
-ALL (g: G),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) =>
-  (“ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ (m < INT_MAX) ”
-  &&  “ (array_graph n m orig_u orig_v orig_w g ) ”
-  &&  “ (KruskalEnv g ) ”
-  &&  “ (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange (0) (m)) ) ”
-  &&  (IntArray.full u m orig_u )
-  **  (IntArray.full v m orig_v )
-  **  (IntArray.full w m orig_w )))
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) retval =>
-  (EX (l_u: (@list Z))  (l_v: (@list Z))  (l_w: (@list Z))  (edge_order: (@list Z))  (lru: (@list Z))  (lrv: (@list Z))  (lrw: (@list Z))  (rg: G)  (retval_ru: Z)  (retval_rv: Z)  (retval_rw: Z) ,
-  “ (return_is_mst g rg ) ”
-  &&  “ (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
-  &&  “ (kruskal_result_graph_matches_array lru lrv lrw g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  (IntArray.full u m l_u )
-  **  (IntArray.full v m l_v )
-  **  (IntArray.full w m l_w )
-  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru)
-  **  (IntArray.full retval_ru (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv)
-  **  (IntArray.full retval_rv (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw)
-  **  (IntArray.full retval_rw (n - 1 ) lrw )))
-  F.
-End kruskal.
-Module quickByWeight.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32], void)%ctype :=
-  fun F =>
-ALL (orig_u: (@list Z)),
-ALL (orig_v: (@list Z)),
-ALL (orig_w: (@list Z)),
-ALL (edge_order: (@list Z)),
-ALL (l_u: (@list Z)),
-ALL (l_v: (@list Z)),
-ALL (l_w: (@list Z)),
-HoareFun ([ * i32;  * i32;  * i32; i32], void)%ctype
-  (fun '((_ as u), ((_ as v), ((_ as w), (_ as n)))) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
-  &&  (IntArray.full u n l_u )
-  **  (IntArray.full v n l_v )
-  **  (IntArray.full w n l_w )))
-  (fun '((_ as u), ((_ as v), ((_ as w), (_ as n)))) (_ : unit) =>
-  (EX (l_u1: (@list Z))  (l_v1: (@list Z))  (l_w1: (@list Z))  (edge_order1: (@list Z)) ,
-  “ (0 <= n) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (after_sorted_edge_of_input n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 ) ”
-  &&  “ (Permutation edge_order edge_order1 ) ”
-  &&  (IntArray.full u n l_u1 )
-  **  (IntArray.full v n l_v1 )
-  **  (IntArray.full w n l_w1 )))
-  F.
-End quickByWeight.
-Module quickByWeightRange.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (orig_u: (@list Z)),
-ALL (orig_v: (@list Z)),
-ALL (orig_w: (@list Z)),
-ALL (edge_order: (@list Z)),
-ALL (l_u: (@list Z)),
-ALL (l_v: (@list Z)),
-ALL (l_w: (@list Z)),
-ALL (n: Z),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32], void)%ctype
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as left), (_ as right))))) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (0 <= left) ”
-  &&  “ ((-1) <= right) ”
-  &&  “ (right < n) ”
-  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
-  &&  (IntArray.full u n l_u )
-  **  (IntArray.full v n l_v )
-  **  (IntArray.full w n l_w )))
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as left), (_ as right))))) (_ : unit) =>
-  (EX (l_u1: (@list Z))  (l_v1: (@list Z))  (l_w1: (@list Z))  (edge_order1: (@list Z)) ,
-  “ (0 <= n) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 ) ”
-  &&  “ (Permutation edge_order edge_order1 ) ”
-  &&  “ (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right ) ”
-  &&  “ (edge_arrays_range_sorted_by_weight l_w1 left right ) ”
-  &&  (IntArray.full u n l_u1 )
-  **  (IntArray.full v n l_v1 )
-  **  (IntArray.full w n l_w1 )))
-  F.
-End quickByWeightRange.
-Module partitionByWeight.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (orig_u: (@list Z)),
-ALL (orig_v: (@list Z)),
-ALL (orig_w: (@list Z)),
-ALL (edge_order: (@list Z)),
-ALL (l_u: (@list Z)),
-ALL (l_v: (@list Z)),
-ALL (l_w: (@list Z)),
-ALL (n: Z),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32], i32)%ctype
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as left), (_ as right))))) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (0 <= left) ”
-  &&  “ (left <= right) ”
-  &&  “ (right < n) ”
-  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
-  &&  (IntArray.full u n l_u )
-  **  (IntArray.full v n l_v )
-  **  (IntArray.full w n l_w )))
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as left), (_ as right))))) retval =>
-  (EX (l_u1: (@list Z))  (l_v1: (@list Z))  (l_w1: (@list Z))  (edge_order1: (@list Z)) ,
-  “ (0 <= n) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  “ (left <= retval) ”
-  &&  “ (retval <= right) ”
-  &&  “ (edge_arrays_ordered_by n orig_u orig_v orig_w l_u1 l_v1 l_w1 edge_order1 ) ”
-  &&  “ (Permutation edge_order edge_order1 ) ”
-  &&  “ (same_outside_edge_arrays_range l_u l_v l_w edge_order l_u1 l_v1 l_w1 edge_order1 left right ) ”
-  &&  “ (edge_arrays_partitioned_by_weight_at l_w1 left right retval ) ”
-  &&  (IntArray.full u n l_u1 )
-  **  (IntArray.full v n l_v1 )
-  **  (IntArray.full w n l_w1 )))
-  F.
-End partitionByWeight.
-Module swap_edge.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32;  * i32; i32; i32], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (l_u: (@list Z)),
-ALL (l_v: (@list Z)),
-ALL (l_w: (@list Z)),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32], void)%ctype
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as i), (_ as j))))) =>
-  (“ (0 <= i) ”
-  &&  “ (i < n) ”
-  &&  “ (0 <= j) ”
-  &&  “ (j < n) ”
-  &&  “ (((@Zlength Z) (l_u)) = n) ”
-  &&  “ (((@Zlength Z) (l_v)) = n) ”
-  &&  “ (((@Zlength Z) (l_w)) = n) ”
-  &&  (IntArray.full u n l_u )
-  **  (IntArray.full v n l_v )
-  **  (IntArray.full w n l_w )))
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as i), (_ as j))))) (_ : unit) =>
-  (“ (((@Zlength Z) (l_u)) = n) ”
-  &&  “ (((@Zlength Z) (l_v)) = n) ”
-  &&  “ (((@Zlength Z) (l_w)) = n) ”
-  &&  (IntArray.full u n ((@replace_Znth Z) (j) ((Znth i l_u 0)) (((@replace_Znth Z) (i) ((Znth j l_u 0)) (l_u)))) )
-  **  (IntArray.full v n ((@replace_Znth Z) (j) ((Znth i l_v 0)) (((@replace_Znth Z) (i) ((Znth j l_v 0)) (l_v)))) )
-  **  (IntArray.full w n ((@replace_Znth Z) (j) ((Znth i l_w 0)) (((@replace_Znth Z) (i) ((Znth j l_w 0)) (l_w)))) )))
-  F.
-End swap_edge.
-Module swap_int.
-Definition neq : naive_C_Rules.Spec ([ * i32;  * i32], void)%ctype :=
-  fun F =>
-ALL (x: Z),
-ALL (y: Z),
-HoareFun ([ * i32;  * i32], void)%ctype
-  (fun '((_ as a), (_ as b)) =>
-  (((a) # Int  |-> x)
-  **  ((b) # Int  |-> y)))
-  (fun '((_ as a), (_ as b)) (_ : unit) =>
-  (((a) # Int  |-> y)
-  **  ((b) # Int  |-> x)))
-  F.
-End swap_int.
-Module malloc_mst_tree.
-Definition default : naive_C_Rules.Spec ([],  * struct "mst_tree")%ctype :=
-  fun F =>
-HoareFun ([],  * struct "mst_tree")%ctype
-  (fun _ =>
-  (TT && emp ))
-  (fun _ retval =>
-  (“ (retval <> 0) ”
-  &&  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |->_)
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |->_)
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |->_)))
-  F.
-End malloc_mst_tree.
-Module free_int_array.
-Definition default : naive_C_Rules.Spec ([ * i32], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (l: (@list Z)),
-HoareFun ([ * i32], void)%ctype
-  (fun a =>
-  ((IntArray.full a n l )))
-  (fun a (_ : unit) =>
-  (TT && emp ))
-  F.
-End free_int_array.
-Module malloc_int_array.
-Definition default : naive_C_Rules.Spec ([i32],  * i32)%ctype :=
-  fun F =>
-HoareFun ([i32],  * i32)%ctype
-  (fun n =>
-  (“ (n > 0) ”
-  &&  emp))
-  (fun n retval =>
-  ((IntArray.undef_full retval n )))
-  F.
-End malloc_int_array.
-Module uf_free.
-Definition default : naive_C_Rules.Spec ([ * struct "union_find"], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (repr_of: (Z -> Z)),
-HoareFun ([ * struct "union_find"], void)%ctype
-  (fun uf =>
-  ((UF uf n repr_of )))
-  (fun uf (_ : unit) =>
-  (TT && emp ))
-  F.
-End uf_free.
-Module uf_connected.
-Definition default : naive_C_Rules.Spec ([ * struct "union_find"; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (repr_of: (Z -> Z)),
-HoareFun ([ * struct "union_find"; i32; i32], i32)%ctype
-  (fun '((_ as uf), ((_ as x), (_ as y))) =>
-  (“ (0 <= x) ”
-  &&  “ (x < n) ”
-  &&  “ (0 <= y) ”
-  &&  “ (y < n) ”
-  &&  (UF uf n repr_of )))
-  (fun '((_ as uf), ((_ as x), (_ as y))) retval =>
-(orp
-  (“ (retval = 0) ”
-  &&  “ (uf_different_class repr_of x y ) ”
-  &&  (UF uf n repr_of ))
-  (“ (retval <> 0) ”
-  &&  “ (uf_same_class repr_of x y ) ”
-  &&  (UF uf n repr_of ))))
-  F.
-End uf_connected.
-Module uf_union.
-Definition default : naive_C_Rules.Spec ([ * struct "union_find"; i32; i32], void)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (repr_of: (Z -> Z)),
-HoareFun ([ * struct "union_find"; i32; i32], void)%ctype
-  (fun '((_ as uf), ((_ as x), (_ as y))) =>
-  (“ (0 <= x) ”
-  &&  “ (x < n) ”
-  &&  “ (0 <= y) ”
-  &&  “ (y < n) ”
-  &&  (UF uf n repr_of )))
-  (fun '((_ as uf), ((_ as x), (_ as y))) (_ : unit) =>
-  (EX (repr_of1: (Z -> Z)) ,
-  “ (uf_merge n repr_of x y repr_of1 ) ”
-  &&  (UF uf n repr_of1 )))
-  F.
-End uf_union.
-Module uf_find.
-Definition default : naive_C_Rules.Spec ([ * struct "union_find"; i32], i32)%ctype :=
-  fun F =>
-ALL (n: Z),
-ALL (repr_of: (Z -> Z)),
-HoareFun ([ * struct "union_find"; i32], i32)%ctype
-  (fun '((_ as uf), (_ as x)) =>
-  (“ (0 <= x) ”
-  &&  “ (x < n) ”
-  &&  (UF uf n repr_of )))
-  (fun '((_ as uf), (_ as x)) retval =>
-  (“ (0 <= retval) ”
-  &&  “ (retval < n) ”
-  &&  “ (retval = (repr_of (x))) ”
-  &&  (UF uf n repr_of )))
-  F.
-End uf_find.
-Module uf_create.
-Definition default : naive_C_Rules.Spec ([i32],  * struct "union_find")%ctype :=
-  fun F =>
-HoareFun ([i32],  * struct "union_find")%ctype
-  (fun n =>
-  (“ (0 < n) ”
-  &&  “ (n <= INT_MAX) ”
-  &&  emp))
-  (fun n retval =>
-  (EX (repr_of: (Z -> Z)) ,
-  “ (retval <> 0) ”
-  &&  “ (uf_initial n repr_of ) ”
-  &&  (UF retval n repr_of )))
-  F.
-End uf_create.
-End Specs.
-
-Module FnPtrSpec.
-Module kruskal.
-Definition low_level_spec : Assertion :=
-  func_ptr_spec ( &( "kruskal" ) ) Specs.kruskal.low_level_spec.
-Definition high_level_spec : Assertion :=
-  func_ptr_spec ( &( "kruskal" ) ) Specs.kruskal.high_level_spec.
-End kruskal.
-Module quickByWeight.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quickByWeight" ) ) Specs.quickByWeight.default.
-End quickByWeight.
-Module quickByWeightRange.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "quickByWeightRange" ) ) Specs.quickByWeightRange.default.
-End quickByWeightRange.
-Module partitionByWeight.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "partitionByWeight" ) ) Specs.partitionByWeight.default.
-End partitionByWeight.
-Module swap_edge.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "swap_edge" ) ) Specs.swap_edge.default.
-End swap_edge.
-Module swap_int.
-Definition neq : Assertion :=
-  func_ptr_spec ( &( "swap_int" ) ) Specs.swap_int.neq.
-End swap_int.
-Module malloc_mst_tree.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_mst_tree" ) ) Specs.malloc_mst_tree.default.
-End malloc_mst_tree.
-Module free_int_array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "free_int_array" ) ) Specs.free_int_array.default.
-End free_int_array.
-Module malloc_int_array.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "malloc_int_array" ) ) Specs.malloc_int_array.default.
-End malloc_int_array.
-Module uf_free.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "uf_free" ) ) Specs.uf_free.default.
-End uf_free.
-Module uf_connected.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "uf_connected" ) ) Specs.uf_connected.default.
-End uf_connected.
-Module uf_union.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "uf_union" ) ) Specs.uf_union.default.
-End uf_union.
-Module uf_find.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "uf_find" ) ) Specs.uf_find.default.
-End uf_find.
-Module uf_create.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "uf_create" ) ) Specs.uf_create.default.
-End uf_create.
-End FnPtrSpec.
+From SimpleC.EE.LLM_bench.Algorithms.Kruskal Require Import kruskal_union_find_c_program_spec.
+Import kruskal_union_find_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+From SimpleC.Verification Require Import SafeExecPrelude.
+Require Import SimpleC.EE.LLM_bench.Algorithms.Kruskal.kruskal_union_find_lib.
+Local Open Scope monad.
+Require Import ListLib.Base.Positional.
+From SumLib Require Import ZRange.
+Local Open Scope sac_scope.
 
 (*----- Function swap_int -----*)
 
@@ -3080,9 +2684,9 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (u
 Definition kruskal_return_wit_1 :=
 (
 forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (unit -> (St -> Prop))) (u: Z) (v: Z) (w: Z) (n: Z) (m: Z) (l_u: (@list Z)) (l_v: (@list Z)) (l_w: (@list Z)) (edge_order: (@list Z)) (l_out_u: (@list Z)) (l_out_v: (@list Z)) (l_out_w: (@list Z)) (s: St) (repr_of: (Z -> Z)) (i: Z) (chosen: Z) (out_u: Z) (out_v: Z) (out_w: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (i >= m)) (PreH3 : (0 <= i)) (PreH4 : (i <= m)) (PreH5 : (0 <= chosen)) (PreH6 : (chosen <= (n - 1 ))) (PreH7 : (2 <= n)) (PreH8 : (n < INT_MAX)) (PreH9 : (1 <= m)) (PreH10 : (m < INT_MAX)) (PreH11 : (array_graph n m orig_u orig_v orig_w g )) (PreH12 : (KruskalEnv g )) (PreH13 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order )) (PreH14 : (kruskal_scan_state g edge_order i chosen s )) (PreH15 : (kruskal_scan_phase g s chosen )) (PreH16 : (union_find_connectivity_matches_state g s repr_of )) (PreH17 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s )) (PreH18 : ((@safeExec St unit) (kruskal_state_is (s)) (KruskalProg (g)) X )),
-  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> out_u)
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> out_v)
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> out_w)
+  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "ru")) # Ptr  |-> out_u)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rv")) # Ptr  |-> out_v)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rw")) # Ptr  |-> out_w)
   **  (IntArray.full u m l_u )
   **  (IntArray.full v m l_v )
   **  (IntArray.full w m l_w )
@@ -3101,11 +2705,11 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (u
   &&  (IntArray.full u m l_u_2 )
   **  (IntArray.full v m l_v_2 )
   **  (IntArray.full w m l_w_2 )
-  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "ru")) # Ptr  |-> retval_ru)
   **  (IntArray.full retval_ru (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rv")) # Ptr  |-> retval_rv)
   **  (IntArray.full retval_rv (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rw")) # Ptr  |-> retval_rw)
   **  (IntArray.full retval_rw (n - 1 ) lrw )
 ) \/
 (
@@ -3130,9 +2734,9 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (u
 Definition kruskal_return_wit_2 :=
 (
 forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (unit -> (St -> Prop))) (u: Z) (v: Z) (w: Z) (n: Z) (m: Z) (l_u: (@list Z)) (l_v: (@list Z)) (l_w: (@list Z)) (edge_order: (@list Z)) (l_out_u: (@list Z)) (l_out_v: (@list Z)) (l_out_w: (@list Z)) (s: St) (repr_of: (Z -> Z)) (i: Z) (chosen: Z) (out_u: Z) (out_v: Z) (out_w: Z) (retval: Z)  (PreH1 : (retval <> 0)) (PreH2 : (chosen >= (n - 1 ))) (PreH3 : (i < m)) (PreH4 : (0 <= i)) (PreH5 : (i <= m)) (PreH6 : (0 <= chosen)) (PreH7 : (chosen <= (n - 1 ))) (PreH8 : (2 <= n)) (PreH9 : (n < INT_MAX)) (PreH10 : (1 <= m)) (PreH11 : (m < INT_MAX)) (PreH12 : (array_graph n m orig_u orig_v orig_w g )) (PreH13 : (KruskalEnv g )) (PreH14 : (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order )) (PreH15 : (kruskal_scan_state g edge_order i chosen s )) (PreH16 : (kruskal_scan_phase g s chosen )) (PreH17 : (union_find_connectivity_matches_state g s repr_of )) (PreH18 : (output_prefix_matches_state g chosen l_out_u l_out_v l_out_w s )) (PreH19 : ((@safeExec St unit) (kruskal_state_is (s)) (KruskalProg (g)) X )),
-  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> out_u)
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> out_v)
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> out_w)
+  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "ru")) # Ptr  |-> out_u)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rv")) # Ptr  |-> out_v)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rw")) # Ptr  |-> out_w)
   **  (IntArray.full u m l_u )
   **  (IntArray.full v m l_v )
   **  (IntArray.full w m l_w )
@@ -3148,11 +2752,11 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (u
   &&  (IntArray.full u m l_u_2 )
   **  (IntArray.full v m l_v_2 )
   **  (IntArray.full w m l_w_2 )
-  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "ru")) # Ptr  |-> retval_ru)
   **  (IntArray.full retval_ru (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rv")) # Ptr  |-> retval_rv)
   **  (IntArray.full retval_rv (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rw")) # Ptr  |-> retval_rw)
   **  (IntArray.full retval_rw (n - 1 ) lrw )
 ) \/
 (
@@ -4175,81 +3779,6 @@ forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (X: (u
   **  (IntArray.seg out_w 0 chosen l_out_w )
 .
 
-(* Shallow FunAssertion specs for kruskal. *)
-Definition kruskal_sig : FuncSig := ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype.
-
-Definition kruskal_low_level_spec : naive_C_Rules.Spec kruskal_sig :=
-  fun F =>
-ALL (orig_u: (@list Z)),
-ALL (orig_v: (@list Z)),
-ALL (orig_w: (@list Z)),
-ALL (g: G),
-ALL (X: (unit -> (St -> Prop))),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) =>
-  (“ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ (m < INT_MAX) ”
-  &&  “ (array_graph n m orig_u orig_v orig_w g ) ”
-  &&  “ (KruskalEnv g ) ”
-  &&  “ (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange (0) (m)) ) ”
-  &&  “ ((@safeExec St unit) (initStPred (g)) (KruskalProg (g)) X ) ”
-  &&  (IntArray.full u m orig_u )
-  **  (IntArray.full v m orig_v )
-  **  (IntArray.full w m orig_w )))
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) retval =>
-  (EX (l_u: (@list Z))  (l_v: (@list Z))  (l_w: (@list Z))  (edge_order: (@list Z))  (lru: (@list Z))  (lrv: (@list Z))  (lrw: (@list Z))  (rg: G)  (retval_ru: Z)  (retval_rv: Z)  (retval_rw: Z) ,
-  “ ((@safeExec St unit) (kruskal_state_graph_matches (rg)) ((@Monad.ret ( StateRelMonad.M  St) _ unit) (tt)) X ) ”
-  &&  “ (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
-  &&  “ (kruskal_result_graph_matches_array lru lrv lrw g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  (IntArray.full u m l_u )
-  **  (IntArray.full v m l_v )
-  **  (IntArray.full w m l_w )
-  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru)
-  **  (IntArray.full retval_ru (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv)
-  **  (IntArray.full retval_rv (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw)
-  **  (IntArray.full retval_rw (n - 1 ) lrw )))
-  F.
-
-Definition kruskal_high_level_spec : naive_C_Rules.Spec kruskal_sig :=
-  fun F =>
-ALL (orig_u: (@list Z)),
-ALL (orig_v: (@list Z)),
-ALL (orig_w: (@list Z)),
-ALL (g: G),
-HoareFun ([ * i32;  * i32;  * i32; i32; i32],  * struct "mst_tree")%ctype
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) =>
-  (“ (2 <= n) ”
-  &&  “ (n < INT_MAX) ”
-  &&  “ (1 <= m) ”
-  &&  “ (m < INT_MAX) ”
-  &&  “ (array_graph n m orig_u orig_v orig_w g ) ”
-  &&  “ (KruskalEnv g ) ”
-  &&  “ (edge_arrays_ordered_by m orig_u orig_v orig_w orig_u orig_v orig_w (Zrange (0) (m)) ) ”
-  &&  (IntArray.full u m orig_u )
-  **  (IntArray.full v m orig_v )
-  **  (IntArray.full w m orig_w )))
-  (fun '((_ as u), ((_ as v), ((_ as w), ((_ as n), (_ as m))))) retval =>
-  (EX (l_u: (@list Z))  (l_v: (@list Z))  (l_w: (@list Z))  (edge_order: (@list Z))  (lru: (@list Z))  (lrv: (@list Z))  (lrw: (@list Z))  (rg: G)  (retval_ru: Z)  (retval_rv: Z)  (retval_rw: Z) ,
-  “ (return_is_mst g rg ) ”
-  &&  “ (after_sorted_edge_of_input m orig_u orig_v orig_w l_u l_v l_w edge_order ) ”
-  &&  “ (kruskal_result_graph_matches_array lru lrv lrw g rg ) ”
-  &&  “ (retval <> 0) ”
-  &&  (IntArray.full u m l_u )
-  **  (IntArray.full v m l_v )
-  **  (IntArray.full w m l_w )
-  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru)
-  **  (IntArray.full retval_ru (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv)
-  **  (IntArray.full retval_rv (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw)
-  **  (IntArray.full retval_rw (n - 1 ) lrw )))
-  F.
-
 Definition kruskal_low_level_spec_entail_high_level_spec :=
 forall (orig_u: (@list Z)) (orig_v: (@list Z)) (orig_w: (@list Z)) (g: G) (u: Z) (v: Z) (w: Z) (n: Z) (m: Z) ,
   (“ (2 <= n) ”
@@ -4285,11 +3814,11 @@ EX (orig_u_2: (@list Z)) (orig_v_2: (@list Z)) (orig_w_2: (@list Z)) (g_2: G) (X
   &&  (IntArray.full u m l_u_2 )
   **  (IntArray.full v m l_v_2 )
   **  (IntArray.full w m l_w_2 )
-  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru_2)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "ru")) # Ptr  |-> retval_ru_2)
   **  (IntArray.full retval_ru_2 (n - 1 ) lru_2 )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv_2)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rv")) # Ptr  |-> retval_rv_2)
   **  (IntArray.full retval_rv_2 (n - 1 ) lrv_2 )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw_2)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rw")) # Ptr  |-> retval_rw_2)
   **  (IntArray.full retval_rw_2 (n - 1 ) lrw_2 ))
   -*
   (EX (l_u: (@list Z))  (l_v: (@list Z))  (l_w: (@list Z))  (edge_order: (@list Z))  (lru: (@list Z))  (lrv: (@list Z))  (lrw: (@list Z))  (rg: G)  (retval_ru: Z)  (retval_rv: Z)  (retval_rw: Z) ,
@@ -4300,11 +3829,11 @@ EX (orig_u_2: (@list Z)) (orig_v_2: (@list Z)) (orig_w_2: (@list Z)) (g_2: G) (X
   &&  (IntArray.full u m l_u )
   **  (IntArray.full v m l_v )
   **  (IntArray.full w m l_w )
-  **  ((&((retval)  # "mst_tree" ->ₛ "ru")) # Ptr  |-> retval_ru)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "ru")) # Ptr  |-> retval_ru)
   **  (IntArray.full retval_ru (n - 1 ) lru )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rv")) # Ptr  |-> retval_rv)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rv")) # Ptr  |-> retval_rv)
   **  (IntArray.full retval_rv (n - 1 ) lrv )
-  **  ((&((retval)  # "mst_tree" ->ₛ "rw")) # Ptr  |-> retval_rw)
+  **  ((&(((RE_const (retval) (FET_struct "mst_tree"))) ->ₛ "rw")) # Ptr  |-> retval_rw)
   **  (IntArray.full retval_rw (n - 1 ) lrw )))
 .
 

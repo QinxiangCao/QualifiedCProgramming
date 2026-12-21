@@ -20,11 +20,7 @@ syntax (name := auditP08StringAxioms)
   "#audit_p0_8_string_axioms " ident " [" ident,* "]" : command
 
 private def p08FoundationAxioms : Array Name := #[
-  ``propext, ``Classical.choice, ``Quot.sound,
-  ``SimpleC.SL.CNotation.sizeof_struct_type,
-  ``SimpleC.SL.CNotation.sizeof_union_type,
-  ``SimpleC.SL.CNotation.sizeof_enum_type,
-  ``SimpleC.SL.CNotation.sizeof_alias_type
+  ``propext, ``Classical.choice, ``Quot.sound
 ]
 
 private def auditP08Axioms (names allowed : Array Name) : CommandElabM Unit := do
@@ -84,39 +80,28 @@ elab_rules : command
       logInfo m!"P0-8 String axiom boundary verified for {moduleName}"
 
 #check_aggregate_rules_surface [
-  (fun (R : AggregateRules) => R.sizeof_front_end_type),
-  (fun (R : AggregateRules) => R.sizeof_int),
-  (fun (R : AggregateRules) => R.sizeof_char),
-  (fun (R : AggregateRules) => R.sizeof_bool),
-  (fun (R : AggregateRules) => R.store_bool),
-  (fun (R : AggregateRules) => R.undef_store_bool),
-  (fun (R : AggregateRules) => R.store_bool_undef_store_bool),
-  (fun (R : AggregateRules) => R.valid_store_bool),
-  (fun (R : AggregateRules) => R.store_bool_align),
-  (fun (R : AggregateRules) => R.undef_store_bool_align),
-  (fun (R : AggregateRules) => R.StoreBoolAsElement),
-  (fun (R : AggregateRules) => R.BoolArray),
-  (fun (R : AggregateRules) => R.BoolArray2),
-  (fun (R : AggregateRules) => R.BoolArray3),
-  (fun (R : AggregateRules) => R.BoolPtrArray2),
-  (fun (R : AggregateRules) => R.sizeof_int64),
-  (fun (R : AggregateRules) => R.sizeof_short),
-  (fun (R : AggregateRules) => R.sizeof_uint),
-  (fun (R : AggregateRules) => R.sizeof_uchar),
-  (fun (R : AggregateRules) => R.sizeof_uint64),
-  (fun (R : AggregateRules) => R.sizeof_int128),
-  (fun (R : AggregateRules) => R.sizeof_uint128),
-  (fun (R : AggregateRules) => R.sizeof_ushort),
-  (fun (R : AggregateRules) => R.sizeof_float),
-  (fun (R : AggregateRules) => R.sizeof_double),
-  (fun (R : AggregateRules) => R.sizeof_long_double),
-  (fun (R : AggregateRules) => R.sizeof_ptr),
-  (fun (R : AggregateRules) => R.eval_addr),
-  (fun (R : AggregateRules) => R.addr_of_array_subst),
-  (fun (R : AggregateRules) => R.addr_of_array_subst'),
-  (fun (R : AggregateRules) => R.const_array_pi),
-  (fun (R : AggregateRules) => R.const_array_pi'),
-  (fun (R : AggregateRules) => R.addr_of_arrow_field),
+  (fun [env : CNotation.CEnv] (R : AggregateRules) (ty : CNotation.front_end_type) =>
+    @AggregateRules.sizeof_front_end_type R env ty),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_int),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_char),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_int64),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_short),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_uint),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_uchar),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_uint64),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_int128),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_uint128),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_ushort),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_float),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_double),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.sizeof_long_double),
+  (fun [env : CNotation.CEnv] (R : AggregateRules) => @AggregateRules.sizeof_ptr R env),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.eval_addr),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.addr_of_array_subst),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.addr_of_array_subst'),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.const_array_pi),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.const_array_pi'),
+  (fun [CNotation.CEnv] (R : AggregateRules) => R.addr_of_arrow_field),
   (fun (R : AggregateRules) => R.addr_max_unsigned),
   (fun (R : AggregateRules) => R.ptr_size),
   (fun (R : AggregateRules) => R.ptr_align),
@@ -130,13 +115,9 @@ elab_rules : command
   (fun (R : AggregateRules) => R.vec2),
   (fun (R : AggregateRules) => R.vec4),
   (fun (R : AggregateRules) => R.vec8),
-  (fun (R : AggregateRules) => R.ptr_align_power_two),
   (fun (R : AggregateRules) => R.ptr_size_pos),
   (fun (R : AggregateRules) => R.ptr_align_pos),
-  (fun (R : AggregateRules) => R.aligned_weaken),
-  (fun (R : AggregateRules) => R.addr_max_unsigned_nonneg),
-  (fun (R : AggregateRules) => R.addr_max_unsigned_fits_ptr),
-  (fun (R : AggregateRules) => R.valid_ptr_value_range),
+  (fun (R : AggregateRules) => R.ptr_aligned_aligned_4),
   (fun (R : AggregateRules) => R.merge_n_bytes_self),
   (fun (R : AggregateRules) => R.merge_byte_equiv_merge_n_bytes),
   (fun (R : AggregateRules) => R.merge_short_eqm),
@@ -180,7 +161,49 @@ elab_rules : command
   (fun (R : AggregateRules) => R.undef_store_ptr_align),
   (fun (R : AggregateRules) => R.store_ptr_align),
   (fun (R : AggregateRules) => R.store_ptr_store_uint64),
-  (fun (R : AggregateRules) => R.ELEMENT_STORE),
+  (fun (R : AggregateRules) => R.ELEMENT_CELL),
+  (fun (R : AggregateRules) => R.union_uchar_chunks),
+  (fun (R : AggregateRules) => R.union_uchar_chunks_size),
+  (fun (R : AggregateRules) => R.union_uchar_chunks_size_nonnegative),
+  (fun (R : AggregateRules) => R.union_uchar_chunks_to_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_chunks),
+  (fun (R : AggregateRules) => R.union_aligned_weaken),
+  (fun (R : AggregateRules) => R.union_aligned_add_stride),
+  (fun (R : AggregateRules) => R.union_undef_char_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_char),
+  (fun (R : AggregateRules) => R.union_undef_uchar_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_uchar),
+  (fun (R : AggregateRules) => R.union_undef_bool_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_bool),
+  (fun (R : AggregateRules) => R.union_undef_short_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_short),
+  (fun (R : AggregateRules) => R.union_undef_ushort_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_ushort),
+  (fun (R : AggregateRules) => R.union_undef_int_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_int),
+  (fun (R : AggregateRules) => R.union_undef_uint_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_uint),
+  (fun (R : AggregateRules) => R.union_undef_int64_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_int64),
+  (fun (R : AggregateRules) => R.union_undef_uint64_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_uint64),
+  (fun (R : AggregateRules) => R.union_undef_int128_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_int128),
+  (fun (R : AggregateRules) => R.union_undef_uint128_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_uint128),
+  (fun (R : AggregateRules) => R.union_undef_ptr_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_ptr),
+  (fun (R : AggregateRules) => R.union_undef_float_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_float),
+  (fun (R : AggregateRules) => R.union_undef_double_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_double),
+  (fun (R : AggregateRules) => R.union_undef_long_double_to_uchar_full),
+  (fun (R : AggregateRules) => R.union_uchar_full_to_undef_long_double),
+  (fun (R : AggregateRules) => R.IntArray.undef_full_one),
+  (fun (R : AggregateRules) => R.IntArray.undef_full_nat_to_uchar_full),
+  (fun (R : AggregateRules) => R.IntArray.uchar_full_to_undef_full_nat),
+  (fun (R : AggregateRules) => R.IntArray.undef_full_to_uchar_full),
+  (fun (R : AggregateRules) => R.IntArray.uchar_full_to_undef_full),
   (fun (R : AggregateRules) => R.ArrayLib),
   (fun (R : AggregateRules) => R.store_array_rec_length),
   (fun (R : AggregateRules) => R.store_array_rec_Zlength),
@@ -209,9 +232,13 @@ elab_rules : command
   (fun (R : AggregateRules) => R.PtrArray2Lib),
   (fun (R : AggregateRules) => R.AsciiToZ),
   (fun (R : AggregateRules) => R.AsciiToZ_range),
+  (fun (R : AggregateRules) => R.BoolArray),
   (fun (R : AggregateRules) => R.CharArray),
+  (fun (R : AggregateRules) => R.BoolArray2),
   (fun (R : AggregateRules) => R.CharArray2),
+  (fun (R : AggregateRules) => R.BoolArray3),
   (fun (R : AggregateRules) => R.CharArray3),
+  (fun (R : AggregateRules) => R.BoolPtrArray2),
   (fun (R : AggregateRules) => R.CharPtrArray2),
   (fun (R : AggregateRules) => R.DoubleArray),
   (fun (R : AggregateRules) => R.DoubleArray2),
@@ -255,6 +282,7 @@ elab_rules : command
   (fun (R : AggregateRules) => R.ShortArray2),
   (fun (R : AggregateRules) => R.ShortArray3),
   (fun (R : AggregateRules) => R.ShortPtrArray2),
+  (fun (R : AggregateRules) => R.StoreBoolAsElement),
   (fun (R : AggregateRules) => R.StoreCharAsElement),
   (fun (R : AggregateRules) => R.StoreDoubleAsElement),
   (fun (R : AggregateRules) => R.StoreFiniteDoubleAsElement),
@@ -399,6 +427,12 @@ elab_rules : command
   (fun (R : AggregateRules) => R.store_align_n),
   (fun (R : AggregateRules) => R.store_align_n_valid),
   (fun (R : AggregateRules) => R.store_align_valid),
+  (fun (R : AggregateRules) => R.indexed_seg),
+  (fun (R : AggregateRules) => R.indexed_missing_i),
+  (fun (R : AggregateRules) => R.indexed_full),
+  (fun (R : AggregateRules) => R.indexed_undef_seg),
+  (fun (R : AggregateRules) => R.indexed_undef_missing_i),
+  (fun (R : AggregateRules) => R.indexed_undef_full),
   (fun (R : AggregateRules) => R.store_array),
   (fun (R : AggregateRules) => R.store_array_missing_i_rec),
   (fun (R : AggregateRules) => R.store_array_rec),
@@ -414,6 +448,7 @@ elab_rules : command
   (fun (R : AggregateRules) => R.store_bytes_noninit),
   (fun (R : AggregateRules) => R.store_bytes_store_bytes_noninit),
   (fun (R : AggregateRules) => R.store_char),
+  (fun (R : AggregateRules) => R.store_bool_align),
   (fun (R : AggregateRules) => R.store_char_align),
   (fun (R : AggregateRules) => R.store_char_cast),
   (fun (R : AggregateRules) => R.store_char_range),
@@ -515,12 +550,12 @@ elab_rules : command
   (fun (R : AggregateRules) => R.store_ushort_range),
   (fun (R : AggregateRules) => R.store_ushort_undef_store_ushort),
   (fun (R : AggregateRules) => R.string_length),
-  (fun (R : AggregateRules) => R.struct_padding),
   (fun (R : AggregateRules) => R.truep_andp_left_equiv),
   (fun (R : AggregateRules) => R.truep_andp_right_equiv),
   (fun (R : AggregateRules) => R.typed_poly_store),
   (fun (R : AggregateRules) => R.typed_poly_store_poly_undef_store),
   (fun (R : AggregateRules) => R.undef_store_char),
+  (fun (R : AggregateRules) => R.undef_store_bool_align),
   (fun (R : AggregateRules) => R.undef_store_char_align),
   (fun (R : AggregateRules) => R.undef_store_double),
   (fun (R : AggregateRules) => R.undef_store_double_align4),
@@ -553,8 +588,8 @@ elab_rules : command
   (fun (R : AggregateRules) => R.undef_store_uint_undef_store_char),
   (fun (R : AggregateRules) => R.undef_store_ushort),
   (fun (R : AggregateRules) => R.undef_store_ushort_align),
-  (fun (R : AggregateRules) => R.union_padding),
   (fun (R : AggregateRules) => R.valid_char),
+  (fun (R : AggregateRules) => R.valid_store_bool),
   (fun (R : AggregateRules) => R.valid_store_char),
   (fun (R : AggregateRules) => R.valid_store_double),
   (fun (R : AggregateRules) => R.valid_store_finite_double),
@@ -592,7 +627,7 @@ elab_rules : command
   (fun (R : AggregateRules) => R.vector_tail),
   (fun (R : AggregateRules) => R.vector_tail_cons),
   (fun (R : AggregateRules) => R.wand_equiv)
-] => 14711078779729368059
+] => 6111875551126172223
 
 #check CRules32
 #check CRules64
@@ -766,8 +801,8 @@ example : naive_C_Rules64.Endian = BigEndian := rfl
 #check naive_C_Rules.store_uint_footprint
 #check naive_C_Rules.store_align_n_range
 
-example : Snaive_C_Rules32.Endian = BigEndian := rfl
-example : Snaive_C_Rules64.Endian = BigEndian := rfl
+example : Snaive_C_Rules32.Endian = LittleEndian := rfl
+example : Snaive_C_Rules64.Endian = LittleEndian := rfl
 
 example : CRules = CRules32 := rfl
 example : naive_C_Rules = naive_C_Rules32 := rfl
@@ -781,18 +816,18 @@ example (p v : Int) :
       DerivedPredSig.store_ptr Arch64 BigEndian CRules64 p v := rfl
 example (p v : Int) :
     Snaive_C_Rules32.store_int p v =
-      DerivedPredSig.store_int Arch32 BigEndian Snaive_C_Rules32 p v := rfl
+      DerivedPredSig.store_int Arch32 LittleEndian Snaive_C_Rules32 p v := rfl
 example (p v : Int) :
     Snaive_C_Rules64.store_int64 p v =
-      DerivedPredSig.store_int64 Arch64 BigEndian Snaive_C_Rules64 p v := rfl
+      DerivedPredSig.store_int64 Arch64 LittleEndian Snaive_C_Rules64 p v := rfl
 
-example : CRules64.PtrArray.elementStore.sizeA = 8 := rfl
-example : Snaive_C_Rules32.PtrArray.elementStore.sizeA = 4 := rfl
-example : Snaive_C_Rules64.PtrArray3.elementStore.sizeA = 8 := rfl
+example : CRules64.PtrArray.elementCell.sizeA = 8 := rfl
+example : Snaive_C_Rules32.PtrArray.elementCell.sizeA = 4 := rfl
+example : Snaive_C_Rules64.PtrArray3.elementCell.sizeA = 8 := rfl
 
 example (p : Int) (s : List Int) :
     Snaive_C_Rules64.store_string p s =
-      StringLib.StringLibSig.store_string Arch64 BigEndian
+      StringLib.StringLibSig.store_string Arch64 LittleEndian
         Snaive_C_Rules64 Snaive_C_Rules64.derivedPredSig
         Snaive_C_Rules64.storeLibSig p s := rfl
 
@@ -806,7 +841,7 @@ example : Snaive_C_Rules32.stringLibSig.GlobalStrings_missing =
 example :
     CRules64.Z_to_n_bytes 0x01020304 4 = #v[1, 2, 3, 4] := by decide
 example :
-    Snaive_C_Rules64.Z_to_n_bytes 0x01020304 4 = #v[1, 2, 3, 4] := by decide
+    Snaive_C_Rules64.Z_to_n_bytes 0x01020304 4 = #v[4, 3, 2, 1] := by decide
 
 #audit_p0_8_string_axioms CRules32 [
   CRules32.GlobalStrings, CRules32.GlobalStrings_missing,
@@ -850,6 +885,12 @@ example :
 ]
 
 #audit_p0_8_foundation_axioms [
+  SimpleC.SL.SeparationLogic.AggregateRules.indexed_seg,
+  SimpleC.SL.SeparationLogic.AggregateRules.indexed_missing_i,
+  SimpleC.SL.SeparationLogic.AggregateRules.indexed_full,
+  SimpleC.SL.SeparationLogic.AggregateRules.indexed_undef_seg,
+  SimpleC.SL.SeparationLogic.AggregateRules.indexed_undef_missing_i,
+  SimpleC.SL.SeparationLogic.AggregateRules.indexed_undef_full,
   CRules32.ptr_size_eq_4, CRules32.ptr_size_Z_eq_4,
   CRules32.addr_max_unsigned_eq_int, CRules32.undef_store_ptr_align4_32,
   CRules32.store_ptr_align4_32, CRules32.store_ptr_store_uint_32,
@@ -895,5 +936,66 @@ error: P0-8 declaration 'SeparationLogicAggregateTests.crossNamespaceStringProbe
 #print axioms Snaive_C_Rules64.store_ptr_align4_64
 #print axioms CRules64.GlobalStrings_split
 #print axioms Snaive_C_Rules64.GlobalStrings_split
+
+-- The caller selects layout independently of the aggregate's store architecture.
+section
+open scoped SimpleC.SL.SAC
+
+example (R : AggregateRules) (p v : Int) :
+    letI : SacContext := ⟨R.toSeparationLogicSig⟩
+    letI : SacArchContext := ⟨R.Arch⟩
+    (p # Bool |-> v) = R.store_bool p v := rfl
+
+example (R : AggregateRules) (p : Int) :
+    letI : SacContext := ⟨R.toSeparationLogicSig⟩
+    letI : SacArchContext := ⟨R.Arch⟩
+    (p # Bool |->_) = R.undef_store_bool p := rfl
+end
+
+example [env : CNotation.CEnv] (R : AggregateRules) (ty : CNotation.front_end_type) :
+    R.sizeof_front_end_type ty = @CNotation.sizeof_front_end_type env ⟨R.Arch⟩ ty := rfl
+
+section
+open scoped SimpleC
+local instance : CNotation.CEnv := CNotation.emptyCEnvOfPtrSize 8
+local instance : SacArchContext := ⟨Arch64⟩
+example : naive_C_Rules64.sizeof_front_end_type CNotation.FET_ptr = 8 := rfl
+example : (sizeof(PTR) : Int) = 8 := rfl
+example : naive_C_Rules32.sizeof_front_end_type CNotation.FET_ptr = 4 := rfl
+end
+
+-- Exporting layout operations must not create competing wrapper declarations.
+section
+open CNotation DerivedPredSig
+
+example [CEnv] [arch : SacArchContext] :
+    sizeof_front_end_type FET_ptr = arch.Arch.ptr_size_Z := sizeof_ptr
+example [CEnv] [arch : SacArchContext] :
+    DerivedPredSig.sizeof_front_end_type FET_ptr = arch.Arch.ptr_size_Z := CNotation.sizeof_ptr
+example [CEnv] [arch : SacArchContext] :
+    CNotation.sizeof_front_end_type FET_ptr = arch.Arch.ptr_size_Z := DerivedPredSig.sizeof_ptr
+
+example [CEnv] [SacArchContext] (p : Int) (ty : c_object_type) (field : String) :
+    field_address p ty field = CNotation.field_address p ty field := rfl
+end
+
+example (R : AggregateRules) {A : Type} (P Q : Int → A → R.expr)
+    (shift lo hi : Int) (l : List A) (h : ∀ i a, P i a = Q (i - shift) a) :
+    R.derivable1 (R.indexed_seg P lo hi l)
+      (R.indexed_seg Q (lo - shift) (hi - shift) l) :=
+  R.indexed_seg_reindex P Q shift lo hi l h
+
+example (R : AggregateRules) {A : Type} (P : Int → A → R.expr)
+    (lo mid hi : Int) (l : List A) (h : lo ≤ mid ∧ mid ≤ hi) :
+    R.derivable1 (R.indexed_seg P lo hi l)
+      (R.sepcon (R.indexed_seg P lo mid (AUXLib.sublist 0 (mid - lo) l))
+        (R.indexed_seg P mid hi (AUXLib.sublist (mid - lo) (hi - lo) l))) :=
+  R.indexed_seg_split P lo mid hi l h
+
+example (R : AggregateRules) {A : Type} (P : Int → A → R.expr)
+    (lo hi : Int) (l : List A) (a : A) :
+    R.derivable1 (R.sepcon (R.indexed_seg P lo hi l) (P hi a))
+      (R.indexed_seg P lo (hi + 1) (l ++ [a])) :=
+  R.indexed_seg_append P lo hi l a
 
 end SeparationLogicAggregateTests

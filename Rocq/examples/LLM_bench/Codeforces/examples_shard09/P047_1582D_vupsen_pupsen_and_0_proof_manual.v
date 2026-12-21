@@ -132,10 +132,8 @@ Proof.
   - rewrite Int64Array.full_unfold.
     rewrite Int64Array.seg_unfold.
     rewrite Int64Array.seg_empty.
-    cancel.
-    split_pure_spatial.
-    + cancel.
-    + dump_pre_spatial. lia.
+    rewrite ?Z.mul_0_l, ?Z.add_0_r.
+    LLM_pre_process ltac:(lia || int_auto).
   - dump_pre_spatial.
     unfold GcdValue in PreH5.
     subst retval_3.
@@ -239,7 +237,6 @@ Proof.
     (Some (Znth 1 values 0) :: repeat None (Z.to_nat (n - 3))) None).
   rewrite (Int64Array.mixed_seg_unfold b 2 n
     (repeat None (Z.to_nat (n - 3))) (Some (Znth 1 values 0))).
-  simpl Int64Array.mixedstoreA.
   sep_apply_l_atomic (Int64Array.mixed_seg_to_undef_seg b 3 n
     (repeat None (Z.to_nat (n - 3)))).
   sep_apply_l_atomic (Int64Array.seg_single b 0 (Znth 1 values 0)).
@@ -398,7 +395,6 @@ Proof.
     rewrite (Int64Array.mixed_seg_unfold b 2 n
       (repeat None (Z.to_nat (n - 3)))
       (Some (Znth 0 values 0))).
-    simpl Int64Array.mixedstoreA.
     sep_apply_l_atomic (Int64Array.mixed_seg_to_undef_seg b 3 n
       (repeat None (Z.to_nat (n - 3)))).
     cancel (Int64Array.undef_seg b 3 n).
@@ -413,6 +409,9 @@ Proof.
     cancel.
     split_pure_spatial.
     + cancel.
+      change ((b + 0) # Int64 |-> (-(Znth 1 values 0 + Znth 2 values 0)) |--
+        (b + 0) # Int64 |-> (-(Znth 1 values 0 + Znth 2 values 0))).
+      cancel.
     + dump_pre_spatial. lia.
   - split_pures; dump_pre_spatial; try assumption; try lia.
     change (Z.rem n 2 = 1).

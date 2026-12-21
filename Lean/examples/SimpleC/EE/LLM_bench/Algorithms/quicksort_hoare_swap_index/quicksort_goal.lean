@@ -1,5 +1,6 @@
 import SimpleC.SL.LeanPrinterPrelude
-
+import SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program
+import SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program_spec
 import SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_lib
 
 set_option maxHeartbeats 2000000
@@ -9,87 +10,98 @@ set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_goal
 
 open AUXLib
-open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes
-open SimpleC.SL.FloatLib
+open SimpleC.Common.CTypes SimpleC.CoreLang.CTypes SimpleC.SL.FloatLib
 open SimpleC.SL.CNotation
 open SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig
 open SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib
 open SimpleC.SL.SeparationLogic
-open scoped SimpleC SimpleC.SL.SAC CoqZ
+open SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program
+example (va : String -> addr) (vt : String -> c_object_type) :
+    (SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv va vt).cenv_ptr_size = 4 := rfl
 
-local instance : SacContext := ⟨naive_C_Rules⟩
+open scoped SimpleC
+open scoped SimpleC.SL.SAC CoqZ
+
+local instance quicksort_goalSacContext : SacContext := ⟨naive_C_Rules⟩
 
 local instance : SacArchContext := ⟨SimpleC.SL.CArch.Arch32⟩
 local instance : SacEndianContext := ⟨SimpleC.SL.CArch.BigEndian⟩
+private abbrev generatedRules : AggregateRules :=
+  { toSeparationLogicSig := SacContext.rules,
+    Arch := SacContext.arch, Endian := SacContext.endian }
 
-private noncomputable abbrev charArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray
-private noncomputable abbrev charArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray2
-private noncomputable abbrev charArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharArray3
-private noncomputable abbrev charPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).CharPtrArray2
-private noncomputable abbrev ucharArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray
-private noncomputable abbrev ucharArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray2
-private noncomputable abbrev ucharArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharArray3
-private noncomputable abbrev ucharPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UCharPtrArray2
-private noncomputable abbrev shortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray
-private noncomputable abbrev shortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray2
-private noncomputable abbrev shortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortArray3
-private noncomputable abbrev shortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).ShortPtrArray2
-private noncomputable abbrev ushortArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray
-private noncomputable abbrev ushortArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray2
-private noncomputable abbrev ushortArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortArray3
-private noncomputable abbrev ushortPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UShortPtrArray2
-private noncomputable abbrev intArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray
-private noncomputable abbrev intArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray2
-private noncomputable abbrev intArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntArray3
-private noncomputable abbrev intPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).IntPtrArray2
-private noncomputable abbrev uintArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray
-private noncomputable abbrev uintArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray2
-private noncomputable abbrev uintArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntArray3
-private noncomputable abbrev uintPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UIntPtrArray2
-private noncomputable abbrev int64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array
-private noncomputable abbrev int64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array2
-private noncomputable abbrev int64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64Array3
-private noncomputable abbrev int64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int64PtrArray2
-private noncomputable abbrev uint64Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array
-private noncomputable abbrev uint64Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array2
-private noncomputable abbrev uint64Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64Array3
-private noncomputable abbrev uint64PtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt64PtrArray2
-private noncomputable abbrev boolArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray
-private noncomputable abbrev boolArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray2
-private noncomputable abbrev boolArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).BoolArray3
-private noncomputable abbrev int128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array
-private noncomputable abbrev int128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array2
-private noncomputable abbrev int128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).Int128Array3
-private noncomputable abbrev uint128Array := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array
-private noncomputable abbrev uint128Array2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array2
-private noncomputable abbrev uint128Array3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).UInt128Array3
-private noncomputable abbrev floatArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray
-private noncomputable abbrev floatArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray2
-private noncomputable abbrev floatArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).FloatArray3
-private noncomputable abbrev doubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray
-private noncomputable abbrev doubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray2
-private noncomputable abbrev doubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).DoubleArray3
-private noncomputable abbrev longDoubleArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray
-private noncomputable abbrev longDoubleArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray2
-private noncomputable abbrev longDoubleArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).LongDoubleArray3
-private noncomputable abbrev ptrArray := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray
-private noncomputable abbrev ptrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray2
-private noncomputable abbrev ptrArray3 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrArray3
-private noncomputable abbrev ptrPtrArray2 := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).PtrPtrArray2
-private noncomputable abbrev store_string := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_string
+private noncomputable abbrev generatedStoreString := generatedRules.store_string
+private noncomputable abbrev generatedStoreStringLit := generatedRules.store_stringLit
+private noncomputable abbrev charArray := naive_C_Rules.CharArray
+private noncomputable abbrev charArray2 := naive_C_Rules.CharArray2
+private noncomputable abbrev charArray3 := naive_C_Rules.CharArray3
+private noncomputable abbrev charPtrArray2 := naive_C_Rules.CharPtrArray2
+private noncomputable abbrev ucharArray := naive_C_Rules.UCharArray
+private noncomputable abbrev ucharArray2 := naive_C_Rules.UCharArray2
+private noncomputable abbrev ucharArray3 := naive_C_Rules.UCharArray3
+private noncomputable abbrev ucharPtrArray2 := naive_C_Rules.UCharPtrArray2
+private noncomputable abbrev shortArray := naive_C_Rules.ShortArray
+private noncomputable abbrev shortArray2 := naive_C_Rules.ShortArray2
+private noncomputable abbrev shortArray3 := naive_C_Rules.ShortArray3
+private noncomputable abbrev shortPtrArray2 := naive_C_Rules.ShortPtrArray2
+private noncomputable abbrev ushortArray := naive_C_Rules.UShortArray
+private noncomputable abbrev ushortArray2 := naive_C_Rules.UShortArray2
+private noncomputable abbrev ushortArray3 := naive_C_Rules.UShortArray3
+private noncomputable abbrev ushortPtrArray2 := naive_C_Rules.UShortPtrArray2
+private noncomputable abbrev intArray := naive_C_Rules.IntArray
+private noncomputable abbrev intArray2 := naive_C_Rules.IntArray2
+private noncomputable abbrev intArray3 := naive_C_Rules.IntArray3
+private noncomputable abbrev intPtrArray2 := naive_C_Rules.IntPtrArray2
+private noncomputable abbrev uintArray := naive_C_Rules.UIntArray
+private noncomputable abbrev uintArray2 := naive_C_Rules.UIntArray2
+private noncomputable abbrev uintArray3 := naive_C_Rules.UIntArray3
+private noncomputable abbrev uintPtrArray2 := naive_C_Rules.UIntPtrArray2
+private noncomputable abbrev int64Array := naive_C_Rules.Int64Array
+private noncomputable abbrev int64Array2 := naive_C_Rules.Int64Array2
+private noncomputable abbrev int64Array3 := naive_C_Rules.Int64Array3
+private noncomputable abbrev int64PtrArray2 := naive_C_Rules.Int64PtrArray2
+private noncomputable abbrev uint64Array := naive_C_Rules.UInt64Array
+private noncomputable abbrev uint64Array2 := naive_C_Rules.UInt64Array2
+private noncomputable abbrev uint64Array3 := naive_C_Rules.UInt64Array3
+private noncomputable abbrev uint64PtrArray2 := naive_C_Rules.UInt64PtrArray2
+private noncomputable abbrev boolArray := naive_C_Rules.BoolArray
+private noncomputable abbrev boolArray2 := naive_C_Rules.BoolArray2
+private noncomputable abbrev boolArray3 := naive_C_Rules.BoolArray3
+private noncomputable abbrev int128Array := naive_C_Rules.Int128Array
+private noncomputable abbrev int128Array2 := naive_C_Rules.Int128Array2
+private noncomputable abbrev int128Array3 := naive_C_Rules.Int128Array3
+private noncomputable abbrev uint128Array := naive_C_Rules.UInt128Array
+private noncomputable abbrev uint128Array2 := naive_C_Rules.UInt128Array2
+private noncomputable abbrev uint128Array3 := naive_C_Rules.UInt128Array3
+private noncomputable abbrev floatArray := naive_C_Rules.FloatArray
+private noncomputable abbrev floatArray2 := naive_C_Rules.FloatArray2
+private noncomputable abbrev floatArray3 := naive_C_Rules.FloatArray3
+private noncomputable abbrev doubleArray := naive_C_Rules.DoubleArray
+private noncomputable abbrev doubleArray2 := naive_C_Rules.DoubleArray2
+private noncomputable abbrev doubleArray3 := naive_C_Rules.DoubleArray3
+private noncomputable abbrev longDoubleArray := naive_C_Rules.LongDoubleArray
+private noncomputable abbrev longDoubleArray2 := naive_C_Rules.LongDoubleArray2
+private noncomputable abbrev longDoubleArray3 := naive_C_Rules.LongDoubleArray3
+private noncomputable abbrev ptrArray := naive_C_Rules.PtrArray
+private noncomputable abbrev ptrArray2 := naive_C_Rules.PtrArray2
+private noncomputable abbrev ptrArray3 := naive_C_Rules.PtrArray3
+private noncomputable abbrev ptrPtrArray2 := naive_C_Rules.PtrPtrArray2
+private noncomputable abbrev store_string := naive_C_Rules.store_string
 
-private noncomputable abbrev store_stringLit := ({ naive_C_Rules with Arch := SacContext.arch, Endian := SacContext.endian } : AggregateRules).store_stringLit
+private noncomputable abbrev store_stringLit := naive_C_Rules.store_stringLit
 
-noncomputable def swap_return_wit_1 : Prop :=
+noncomputable def swap_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
   (intArray.full arr n ((@replace_Znth Int) (j) ((Znth i l (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l (0 : Int))) (l)))))
 |--
   (intArray.full arr n ((@replace_Znth Int) (j) ((Znth i l (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l (0 : Int))) (l)))))
 
-noncomputable def swap_partial_solve_wit_1 : Prop :=
+noncomputable def swap_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
   (intArray.full arr n l)
@@ -101,7 +113,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   &&  (((arr + (i * sizeof(INT)))) # Int |-> ((Znth i l (0 : Int))))
   ** (intArray.missing_i arr i (0 : Int) n l)
 
-noncomputable def swap_partial_solve_wit_2 : Prop :=
+noncomputable def swap_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
   (intArray.full arr n l)
@@ -113,7 +126,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   &&  (((arr + (j * sizeof(INT)))) # Int |-> ((Znth j l (0 : Int))))
   ** (intArray.missing_i arr j (0 : Int) n l)
 
-noncomputable def swap_partial_solve_wit_3 : Prop :=
+noncomputable def swap_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
   (intArray.full arr n l)
@@ -125,7 +139,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   &&  (((arr + (i * sizeof(INT)))) # Int |->_)
   ** (intArray.missing_i arr i (0 : Int) n l)
 
-noncomputable def swap_partial_solve_wit_4 : Prop :=
+noncomputable def swap_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (n : Int) (l : (List Int)) (arr : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (PreH4 : (j < n)) ,
   (intArray.full arr n ((@replace_Znth Int) (i) ((Znth j l (0 : Int))) (l)))
@@ -137,7 +152,8 @@ forall (PreH1 : ((0 : Int) <= i)) (PreH2 : (i < n)) (PreH3 : ((0 : Int) <= j)) (
   &&  (((arr + (j * sizeof(INT)))) # Int |->_)
   ** (intArray.missing_i arr j (0 : Int) n ((@replace_Znth Int) (i) ((Znth j l (0 : Int))) (l)))
 
-noncomputable def partition_safety_wit_1 : Prop :=
+noncomputable def partition_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l1 (0 : Int)) >= pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   (intArray.full arr n l1)
@@ -151,7 +167,8 @@ forall (PreH1 : ((Znth j l1 (0 : Int)) >= pivot)) (PreH2 : (i < j)) (PreH3 : (pi
   “ ((j - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (j - 1)) ”
 
-noncomputable def partition_safety_wit_2 : Prop :=
+noncomputable def partition_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l1 (0 : Int)) >= pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   (intArray.full arr n l1)
@@ -165,7 +182,8 @@ forall (PreH1 : ((Znth j l1 (0 : Int)) >= pivot)) (PreH2 : (i < j)) (PreH3 : (pi
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_safety_wit_3 : Prop :=
+noncomputable def partition_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH17 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH18 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   (intArray.full arr n l1)
@@ -179,7 +197,8 @@ forall (PreH1 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH2 : (i < j)) (PreH3 : (pi
   “ ((i + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (i + 1)) ”
 
-noncomputable def partition_safety_wit_4 : Prop :=
+noncomputable def partition_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH17 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH18 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   (intArray.full arr n l1)
@@ -193,7 +212,8 @@ forall (PreH1 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH2 : (i < j)) (PreH3 : (pi
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def partition_safety_wit_5 : Prop :=
+noncomputable def partition_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : (i >= j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH17 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH18 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -206,7 +226,8 @@ forall (PreH1 : (i < j)) (PreH2 : (i >= j)) (PreH3 : (pivot = (Znth low l (0 : I
 |--
   “ False ”
 
-noncomputable def partition_safety_wit_6 : Prop :=
+noncomputable def partition_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i >= j)) (PreH2 : ((Znth i l1 (0 : Int)) > pivot)) (PreH3 : (i < j)) (PreH4 : (pivot = (Znth low l (0 : Int)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50000)) (PreH7 : ((0 : Int) <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : (low <= i)) (PreH11 : (i <= j)) (PreH12 : (j <= high)) (PreH13 : ((Znth low l1 (0 : Int)) = pivot)) (PreH14 : (Permutation l l1)) (PreH15 : (same_outside_range l l1 low high)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH18 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH19 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   (intArray.full arr n l1)
@@ -219,7 +240,8 @@ forall (PreH1 : (i >= j)) (PreH2 : ((Znth i l1 (0 : Int)) > pivot)) (PreH3 : (i 
 |--
   “ False ”
 
-noncomputable def partition_entail_wit_1 : Prop :=
+noncomputable def partition_entail_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) ,
@@ -267,27 +289,32 @@ forall (PreH1 : (((@Zlength Int) (l)) = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50
   &&  emp
 )
 
-noncomputable def partition_entail_wit_1_split_goal_1 : Prop :=
+noncomputable def partition_entail_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) ,
 forall (PreH1 : (((@Zlength Int) (l)) = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) ,
   ((@Forall Int) ((LE.le (α := Int)) ((Znth low l (0 : Int)))) ((@sublist Int) ((high + 1)) ((high + 1)) (l)))
 
-noncomputable def partition_entail_wit_1_split_goal_2 : Prop :=
+noncomputable def partition_entail_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) ,
 forall (PreH1 : (((@Zlength Int) (l)) = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) ,
   ((@Forall Int) ((GE.ge (α := Int)) ((Znth low l (0 : Int)))) ((@sublist Int) ((low + 1)) (low) (l)))
 
-noncomputable def partition_entail_wit_1_split_goal_3 : Prop :=
+noncomputable def partition_entail_wit_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) ,
 forall (PreH1 : (((@Zlength Int) (l)) = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) ,
   (same_outside_range l l low high)
 
-noncomputable def partition_entail_wit_1_split_goal_4 : Prop :=
+noncomputable def partition_entail_wit_1_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) ,
 forall (PreH1 : (((@Zlength Int) (l)) = n)) (PreH2 : (1 <= n)) (PreH3 : (n <= 50000)) (PreH4 : ((0 : Int) <= low)) (PreH5 : (low <= high)) (PreH6 : (high < n)) ,
   (Permutation l l)
 
-noncomputable def partition_entail_wit_2 : Prop :=
+noncomputable def partition_entail_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : (low <= i)) (PreH9 : (i <= j)) (PreH10 : (j <= high)) (PreH11 : ((Znth low l1 (0 : Int)) = pivot)) (PreH12 : (Permutation l l1)) (PreH13 : (same_outside_range l l1 low high)) (PreH14 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -322,7 +349,8 @@ forall (PreH1 : (i < j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1 
   ** ((( &( "j" ) )) # Int |-> (j_2))
   ** (intArray.full arr n l1_2)
 
-noncomputable def partition_entail_wit_3 : Prop :=
+noncomputable def partition_entail_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l1 (0 : Int)) >= pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
@@ -367,12 +395,14 @@ forall (PreH1 : (((@Zlength Int) (l1)) = n)) (PreH2 : ((Znth j l1 (0 : Int)) >= 
   &&  emp
 )
 
-noncomputable def partition_entail_wit_3_split_goal_1 : Prop :=
+noncomputable def partition_entail_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (l1)) = n)) (PreH2 : ((Znth j l1 (0 : Int)) >= pivot)) (PreH3 : (i < j)) (PreH4 : (pivot = (Znth low l (0 : Int)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50000)) (PreH7 : ((0 : Int) <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : (low <= i)) (PreH11 : (i <= j)) (PreH12 : (j <= high)) (PreH13 : ((Znth low l1 (0 : Int)) = pivot)) (PreH14 : (Permutation l l1)) (PreH15 : (same_outside_range l l1 low high)) (PreH16 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) (((j - 1) + 1)) ((high + 1)) (l1)))
 
-noncomputable def partition_entail_wit_4_1 : Prop :=
+noncomputable def partition_entail_wit_4_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i >= j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : (low <= i)) (PreH9 : (i <= j)) (PreH10 : (j <= high)) (PreH11 : ((Znth low l1 (0 : Int)) = pivot)) (PreH12 : (Permutation l l1)) (PreH13 : (same_outside_range l l1 low high)) (PreH14 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -408,7 +438,8 @@ forall (PreH1 : (i >= j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1
   ** ((( &( "j" ) )) # Int |-> (j_2))
   ** (intArray.full arr n l1_2)
 
-noncomputable def partition_entail_wit_4_2 : Prop :=
+noncomputable def partition_entail_wit_4_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth j l1 (0 : Int)) < pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   (intArray.full arr n l1)
@@ -444,7 +475,8 @@ forall (PreH1 : ((Znth j l1 (0 : Int)) < pivot)) (PreH2 : (i < j)) (PreH3 : (piv
   ** ((( &( "j" ) )) # Int |-> (j_2))
   ** (intArray.full arr n l1_2)
 
-noncomputable def partition_entail_wit_5 : Prop :=
+noncomputable def partition_entail_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH2 : (i < j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH17 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH18 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
@@ -491,17 +523,20 @@ forall (PreH1 : (((@Zlength Int) (l1)) = n)) (PreH2 : ((Znth i l1 (0 : Int)) <= 
   &&  emp
 )
 
-noncomputable def partition_entail_wit_5_split_goal_1 : Prop :=
+noncomputable def partition_entail_wit_5_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (l1)) = n)) (PreH2 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH3 : (i < j)) (PreH4 : (pivot = (Znth low l (0 : Int)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50000)) (PreH7 : ((0 : Int) <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : (low <= i)) (PreH11 : (i <= j)) (PreH12 : (j <= high)) (PreH13 : ((Znth low l1 (0 : Int)) = pivot)) (PreH14 : (Permutation l l1)) (PreH15 : (same_outside_range l l1 low high)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH18 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH19 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   (((i + 1) = j) -> ((Znth (i + 1) l1 (0 : Int)) <= pivot))
 
-noncomputable def partition_entail_wit_5_split_goal_2 : Prop :=
+noncomputable def partition_entail_wit_5_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (l1)) = n)) (PreH2 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH3 : (i < j)) (PreH4 : (pivot = (Znth low l (0 : Int)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50000)) (PreH7 : ((0 : Int) <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : (low <= i)) (PreH11 : (i <= j)) (PreH12 : (j <= high)) (PreH13 : ((Znth low l1 (0 : Int)) = pivot)) (PreH14 : (Permutation l l1)) (PreH15 : (same_outside_range l l1 low high)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH18 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH19 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) ((i + 1)) (l1)))
 
-noncomputable def partition_entail_wit_6_1 : Prop :=
+noncomputable def partition_entail_wit_6_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : ((Znth i l1 (0 : Int)) > pivot)) (PreH3 : (i < j)) (PreH4 : (pivot = (Znth low l (0 : Int)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50000)) (PreH7 : ((0 : Int) <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : (low <= i)) (PreH11 : (i <= j)) (PreH12 : (j <= high)) (PreH13 : ((Znth low l1 (0 : Int)) = pivot)) (PreH14 : (Permutation l l1)) (PreH15 : (same_outside_range l l1 low high)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH18 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH19 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
@@ -551,37 +586,44 @@ forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (j) ((Znth i l1 (0 : Int)
   &&  emp
 )
 
-noncomputable def partition_entail_wit_6_1_split_goal_1 : Prop :=
+noncomputable def partition_entail_wit_6_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))))) = n)) (PreH2 : (i < j)) (PreH3 : ((Znth i l1 (0 : Int)) > pivot)) (PreH4 : (i < j)) (PreH5 : (pivot = (Znth low l (0 : Int)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 50000)) (PreH8 : ((0 : Int) <= low)) (PreH9 : (low <= high)) (PreH10 : (high < n)) (PreH11 : (low <= i)) (PreH12 : (i <= j)) (PreH13 : (j <= high)) (PreH14 : ((Znth low l1 (0 : Int)) = pivot)) (PreH15 : (Permutation l l1)) (PreH16 : (same_outside_range l l1 low high)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH19 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH20 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))))))
 
-noncomputable def partition_entail_wit_6_1_split_goal_2 : Prop :=
+noncomputable def partition_entail_wit_6_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))))) = n)) (PreH2 : (i < j)) (PreH3 : ((Znth i l1 (0 : Int)) > pivot)) (PreH4 : (i < j)) (PreH5 : (pivot = (Znth low l (0 : Int)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 50000)) (PreH8 : ((0 : Int) <= low)) (PreH9 : (low <= high)) (PreH10 : (high < n)) (PreH11 : (low <= i)) (PreH12 : (i <= j)) (PreH13 : (j <= high)) (PreH14 : ((Znth low l1 (0 : Int)) = pivot)) (PreH15 : (Permutation l l1)) (PreH16 : (same_outside_range l l1 low high)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH19 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH20 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))))))
 
-noncomputable def partition_entail_wit_6_1_split_goal_3 : Prop :=
+noncomputable def partition_entail_wit_6_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))))) = n)) (PreH2 : (i < j)) (PreH3 : ((Znth i l1 (0 : Int)) > pivot)) (PreH4 : (i < j)) (PreH5 : (pivot = (Znth low l (0 : Int)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 50000)) (PreH8 : ((0 : Int) <= low)) (PreH9 : (low <= high)) (PreH10 : (high < n)) (PreH11 : (low <= i)) (PreH12 : (i <= j)) (PreH13 : (j <= high)) (PreH14 : ((Znth low l1 (0 : Int)) = pivot)) (PreH15 : (Permutation l l1)) (PreH16 : (same_outside_range l l1 low high)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH19 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH20 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   ((Znth i ((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))) (0 : Int)) <= pivot)
 
-noncomputable def partition_entail_wit_6_1_split_goal_4 : Prop :=
+noncomputable def partition_entail_wit_6_1_split_goal_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))))) = n)) (PreH2 : (i < j)) (PreH3 : ((Znth i l1 (0 : Int)) > pivot)) (PreH4 : (i < j)) (PreH5 : (pivot = (Znth low l (0 : Int)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 50000)) (PreH8 : ((0 : Int) <= low)) (PreH9 : (low <= high)) (PreH10 : (high < n)) (PreH11 : (low <= i)) (PreH12 : (i <= j)) (PreH13 : (j <= high)) (PreH14 : ((Znth low l1 (0 : Int)) = pivot)) (PreH15 : (Permutation l l1)) (PreH16 : (same_outside_range l l1 low high)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH19 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH20 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   (same_outside_range l ((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))) low high)
 
-noncomputable def partition_entail_wit_6_1_split_goal_5 : Prop :=
+noncomputable def partition_entail_wit_6_1_split_goal_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))))) = n)) (PreH2 : (i < j)) (PreH3 : ((Znth i l1 (0 : Int)) > pivot)) (PreH4 : (i < j)) (PreH5 : (pivot = (Znth low l (0 : Int)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 50000)) (PreH8 : ((0 : Int) <= low)) (PreH9 : (low <= high)) (PreH10 : (high < n)) (PreH11 : (low <= i)) (PreH12 : (i <= j)) (PreH13 : (j <= high)) (PreH14 : ((Znth low l1 (0 : Int)) = pivot)) (PreH15 : (Permutation l l1)) (PreH16 : (same_outside_range l l1 low high)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH19 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH20 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   (Permutation l ((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))))
 
-noncomputable def partition_entail_wit_6_1_split_goal_6 : Prop :=
+noncomputable def partition_entail_wit_6_1_split_goal_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))))) = n)) (PreH2 : (i < j)) (PreH3 : ((Znth i l1 (0 : Int)) > pivot)) (PreH4 : (i < j)) (PreH5 : (pivot = (Znth low l (0 : Int)))) (PreH6 : (1 <= n)) (PreH7 : (n <= 50000)) (PreH8 : ((0 : Int) <= low)) (PreH9 : (low <= high)) (PreH10 : (high < n)) (PreH11 : (low <= i)) (PreH12 : (i <= j)) (PreH13 : (j <= high)) (PreH14 : ((Znth low l1 (0 : Int)) = pivot)) (PreH15 : (Permutation l l1)) (PreH16 : (same_outside_range l l1 low high)) (PreH17 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH18 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH19 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH20 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   ((Znth low ((@replace_Znth Int) (j) ((Znth i l1 (0 : Int))) (((@replace_Znth Int) (i) ((Znth j l1 (0 : Int))) (l1)))) (0 : Int)) = pivot)
 
-noncomputable def partition_entail_wit_6_2 : Prop :=
+noncomputable def partition_entail_wit_6_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i >= j)) (PreH2 : (i >= j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH17 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH18 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -616,7 +658,8 @@ forall (PreH1 : (i >= j)) (PreH2 : (i >= j)) (PreH3 : (pivot = (Znth low l (0 : 
   ** ((( &( "j" ) )) # Int |-> (j_2))
   ** (intArray.full arr n l1_2)
 
-noncomputable def partition_return_wit_1 : Prop :=
+noncomputable def partition_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i >= j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : (low <= i)) (PreH9 : (i <= j)) (PreH10 : (j <= high)) (PreH11 : ((Znth low l1 (0 : Int)) = pivot)) (PreH12 : (Permutation l l1)) (PreH13 : (same_outside_range l l1 low high)) (PreH14 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
@@ -641,22 +684,26 @@ forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (i) ((Znth low l1 (0 : In
   &&  emp
 )
 
-noncomputable def partition_return_wit_1_split_goal_1 : Prop :=
+noncomputable def partition_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (i) ((Znth low l1 (0 : Int))) (((@replace_Znth Int) (low) ((Znth i l1 (0 : Int))) (l1)))))) = n)) (PreH2 : (i >= j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   (partitioned_at ((@replace_Znth Int) (i) (pivot) (((@replace_Znth Int) (low) ((Znth i l1 (0 : Int))) (l1)))) low high i)
 
-noncomputable def partition_return_wit_1_split_goal_2 : Prop :=
+noncomputable def partition_return_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (i) ((Znth low l1 (0 : Int))) (((@replace_Znth Int) (low) ((Znth i l1 (0 : Int))) (l1)))))) = n)) (PreH2 : (i >= j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   (same_outside_range l ((@replace_Znth Int) (i) (pivot) (((@replace_Znth Int) (low) ((Znth i l1 (0 : Int))) (l1)))) low high)
 
-noncomputable def partition_return_wit_1_split_goal_3 : Prop :=
+noncomputable def partition_return_wit_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (((@Zlength Int) (((@replace_Znth Int) (i) ((Znth low l1 (0 : Int))) (((@replace_Znth Int) (low) ((Znth i l1 (0 : Int))) (l1)))))) = n)) (PreH2 : (i >= j)) (PreH3 : (pivot = (Znth low l (0 : Int)))) (PreH4 : (1 <= n)) (PreH5 : (n <= 50000)) (PreH6 : ((0 : Int) <= low)) (PreH7 : (low <= high)) (PreH8 : (high < n)) (PreH9 : (low <= i)) (PreH10 : (i <= j)) (PreH11 : (j <= high)) (PreH12 : ((Znth low l1 (0 : Int)) = pivot)) (PreH13 : (Permutation l l1)) (PreH14 : (same_outside_range l l1 low high)) (PreH15 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   (Permutation l ((@replace_Znth Int) (i) (pivot) (((@replace_Znth Int) (low) ((Znth i l1 (0 : Int))) (l1)))))
 
-noncomputable def partition_partial_solve_wit_1 : Prop :=
+noncomputable def partition_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) ,
 forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= low)) (PreH4 : (low <= high)) (PreH5 : (high < n)) ,
   (intArray.full arr n l)
@@ -669,7 +716,8 @@ forall (PreH1 : (1 <= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= low)) (P
   &&  (((arr + (low * sizeof(INT)))) # Int |-> ((Znth low l (0 : Int))))
   ** (intArray.missing_i arr low (0 : Int) n l)
 
-noncomputable def partition_partial_solve_wit_2 : Prop :=
+noncomputable def partition_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : (low <= i)) (PreH9 : (i <= j)) (PreH10 : (j <= high)) (PreH11 : ((Znth low l1 (0 : Int)) = pivot)) (PreH12 : (Permutation l l1)) (PreH13 : (same_outside_range l l1 low high)) (PreH14 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   (intArray.full arr n l1)
@@ -693,7 +741,8 @@ forall (PreH1 : (i < j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1 
   &&  (((arr + (j * sizeof(INT)))) # Int |-> ((Znth j l1 (0 : Int))))
   ** (intArray.missing_i arr j (0 : Int) n l1)
 
-noncomputable def partition_partial_solve_wit_3 : Prop :=
+noncomputable def partition_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : (low <= i)) (PreH9 : (i <= j)) (PreH10 : (j <= high)) (PreH11 : ((Znth low l1 (0 : Int)) = pivot)) (PreH12 : (Permutation l l1)) (PreH13 : (same_outside_range l l1 low high)) (PreH14 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH15 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH16 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH17 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   (intArray.full arr n l1)
@@ -718,7 +767,8 @@ forall (PreH1 : (i < j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1 
   &&  (((arr + (i * sizeof(INT)))) # Int |-> ((Znth i l1 (0 : Int))))
   ** (intArray.missing_i arr i (0 : Int) n l1)
 
-noncomputable def partition_partial_solve_wit_4 : Prop :=
+noncomputable def partition_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i < j)) (PreH2 : ((Znth i l1 (0 : Int)) > pivot)) (PreH3 : (i < j)) (PreH4 : (pivot = (Znth low l (0 : Int)))) (PreH5 : (1 <= n)) (PreH6 : (n <= 50000)) (PreH7 : ((0 : Int) <= low)) (PreH8 : (low <= high)) (PreH9 : (high < n)) (PreH10 : (low <= i)) (PreH11 : (i <= j)) (PreH12 : (j <= high)) (PreH13 : ((Znth low l1 (0 : Int)) = pivot)) (PreH14 : (Permutation l l1)) (PreH15 : (same_outside_range l l1 low high)) (PreH16 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH17 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) (PreH18 : ((i < j) -> ((Znth j l1 (0 : Int)) < pivot))) (PreH19 : ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot))) ,
   (intArray.full arr n l1)
@@ -748,7 +798,8 @@ forall (PreH1 : (i < j)) (PreH2 : ((Znth i l1 (0 : Int)) > pivot)) (PreH3 : (i <
   “ ((i = j) -> ((Znth i l1 (0 : Int)) <= pivot)) ”
   &&  (intArray.full arr n l1)
 
-noncomputable def partition_partial_solve_wit_5 : Prop :=
+noncomputable def partition_partial_solve_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (low : Int) (high : Int) (l1 : (List Int)) (pivot : Int) (i : Int) (j : Int) ,
 forall (PreH1 : (i >= j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1 <= n)) (PreH4 : (n <= 50000)) (PreH5 : ((0 : Int) <= low)) (PreH6 : (low <= high)) (PreH7 : (high < n)) (PreH8 : (low <= i)) (PreH9 : (i <= j)) (PreH10 : (j <= high)) (PreH11 : ((Znth low l1 (0 : Int)) = pivot)) (PreH12 : (Permutation l l1)) (PreH13 : (same_outside_range l l1 low high)) (PreH14 : ((Znth i l1 (0 : Int)) <= pivot)) (PreH15 : ((@Forall Int) ((GE.ge (α := Int)) (pivot)) ((@sublist Int) ((low + 1)) (i) (l1)))) (PreH16 : ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1)))) ,
   (intArray.full arr n l1)
@@ -775,7 +826,8 @@ forall (PreH1 : (i >= j)) (PreH2 : (pivot = (Znth low l (0 : Int)))) (PreH3 : (1
   “ ((@Forall Int) ((LE.le (α := Int)) (pivot)) ((@sublist Int) ((j + 1)) ((high + 1)) (l1))) ”
   &&  (intArray.full arr n l1)
 
-noncomputable def quicksort_range_safety_wit_1 : Prop :=
+noncomputable def quicksort_range_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
 forall (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= right)) (PreH4 : (Permutation l l1)) (PreH5 : (same_outside_range l l1 left right)) (PreH6 : (partitioned_at l1 left right retval)) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= 50000)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) ,
   (intArray.full arr n l1)
@@ -787,7 +839,8 @@ forall (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= 
   “ ((retval - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (retval - 1)) ”
 
-noncomputable def quicksort_range_safety_wit_2 : Prop :=
+noncomputable def quicksort_range_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
 forall (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= right)) (PreH4 : (Permutation l l1)) (PreH5 : (same_outside_range l l1 left right)) (PreH6 : (partitioned_at l1 left right retval)) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= 50000)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) ,
   (intArray.full arr n l1)
@@ -799,7 +852,8 @@ forall (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= 
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quicksort_range_safety_wit_3 : Prop :=
+noncomputable def quicksort_range_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (retval < right)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (range_nondecreasing l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (Permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : ((0 : Int) <= n)) (PreH12 : (n <= 50000)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= right)) (PreH15 : (right < n)) ,
   (intArray.full arr n l1_2)
@@ -811,7 +865,8 @@ forall (PreH1 : (retval < right)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same
   “ ((retval + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (retval + 1)) ”
 
-noncomputable def quicksort_range_safety_wit_4 : Prop :=
+noncomputable def quicksort_range_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (retval < right)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (range_nondecreasing l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (Permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : ((0 : Int) <= n)) (PreH12 : (n <= 50000)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= right)) (PreH15 : (right < n)) ,
   (intArray.full arr n l1_2)
@@ -823,7 +878,8 @@ forall (PreH1 : (retval < right)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quicksort_range_safety_wit_5 : Prop :=
+noncomputable def quicksort_range_safety_wit_5 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
 forall (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (Permutation l l1)) (PreH6 : (same_outside_range l l1 left right)) (PreH7 : (partitioned_at l1 left right retval)) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 50000)) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= right)) (PreH12 : (right < n)) ,
   (intArray.full arr n l1)
@@ -835,7 +891,8 @@ forall (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= r
   “ ((retval + 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (retval + 1)) ”
 
-noncomputable def quicksort_range_safety_wit_6 : Prop :=
+noncomputable def quicksort_range_safety_wit_6 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
 forall (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (Permutation l l1)) (PreH6 : (same_outside_range l l1 left right)) (PreH7 : (partitioned_at l1 left right retval)) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 50000)) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= right)) (PreH12 : (right < n)) ,
   (intArray.full arr n l1)
@@ -847,7 +904,8 @@ forall (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= r
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quicksort_range_return_wit_1 : Prop :=
+noncomputable def quicksort_range_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) (l1_3 : (List Int)) ,
 forall (PreH1 : (Permutation l1_2 l1_3)) (PreH2 : (same_outside_range l1_2 l1_3 (retval + 1) right)) (PreH3 : (range_nondecreasing l1_3 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (Permutation l1 l1_2)) (PreH6 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH7 : (range_nondecreasing l1_2 left (retval - 1))) (PreH8 : (retval > left)) (PreH9 : (left <= retval)) (PreH10 : (retval <= right)) (PreH11 : (Permutation l l1)) (PreH12 : (same_outside_range l l1 left right)) (PreH13 : (partitioned_at l1 left right retval)) (PreH14 : ((0 : Int) <= n)) (PreH15 : (n <= 50000)) (PreH16 : ((0 : Int) <= left)) (PreH17 : (left <= right)) (PreH18 : (right < n)) ,
@@ -870,22 +928,26 @@ forall (PreH1 : (((@Zlength Int) (l1_3)) = n)) (PreH2 : (Permutation l1_2 l1_3))
   &&  emp
 )
 
-noncomputable def quicksort_range_return_wit_1_split_goal_1 : Prop :=
+noncomputable def quicksort_range_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) (l1_3 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1_3)) = n)) (PreH2 : (Permutation l1_2 l1_3)) (PreH3 : (same_outside_range l1_2 l1_3 (retval + 1) right)) (PreH4 : (range_nondecreasing l1_3 (retval + 1) right)) (PreH5 : (retval < right)) (PreH6 : (Permutation l1 l1_2)) (PreH7 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH8 : (range_nondecreasing l1_2 left (retval - 1))) (PreH9 : (retval > left)) (PreH10 : (left <= retval)) (PreH11 : (retval <= right)) (PreH12 : (Permutation l l1)) (PreH13 : (same_outside_range l l1 left right)) (PreH14 : (partitioned_at l1 left right retval)) (PreH15 : ((0 : Int) <= n)) (PreH16 : (n <= 50000)) (PreH17 : ((0 : Int) <= left)) (PreH18 : (left <= right)) (PreH19 : (right < n)) ,
   (range_nondecreasing l1_3 left right)
 
-noncomputable def quicksort_range_return_wit_1_split_goal_2 : Prop :=
+noncomputable def quicksort_range_return_wit_1_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) (l1_3 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1_3)) = n)) (PreH2 : (Permutation l1_2 l1_3)) (PreH3 : (same_outside_range l1_2 l1_3 (retval + 1) right)) (PreH4 : (range_nondecreasing l1_3 (retval + 1) right)) (PreH5 : (retval < right)) (PreH6 : (Permutation l1 l1_2)) (PreH7 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH8 : (range_nondecreasing l1_2 left (retval - 1))) (PreH9 : (retval > left)) (PreH10 : (left <= retval)) (PreH11 : (retval <= right)) (PreH12 : (Permutation l l1)) (PreH13 : (same_outside_range l l1 left right)) (PreH14 : (partitioned_at l1 left right retval)) (PreH15 : ((0 : Int) <= n)) (PreH16 : (n <= 50000)) (PreH17 : ((0 : Int) <= left)) (PreH18 : (left <= right)) (PreH19 : (right < n)) ,
   (same_outside_range l l1_3 left right)
 
-noncomputable def quicksort_range_return_wit_1_split_goal_3 : Prop :=
+noncomputable def quicksort_range_return_wit_1_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) (l1_3 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1_3)) = n)) (PreH2 : (Permutation l1_2 l1_3)) (PreH3 : (same_outside_range l1_2 l1_3 (retval + 1) right)) (PreH4 : (range_nondecreasing l1_3 (retval + 1) right)) (PreH5 : (retval < right)) (PreH6 : (Permutation l1 l1_2)) (PreH7 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH8 : (range_nondecreasing l1_2 left (retval - 1))) (PreH9 : (retval > left)) (PreH10 : (left <= retval)) (PreH11 : (retval <= right)) (PreH12 : (Permutation l l1)) (PreH13 : (same_outside_range l l1 left right)) (PreH14 : (partitioned_at l1 left right retval)) (PreH15 : ((0 : Int) <= n)) (PreH16 : (n <= 50000)) (PreH17 : ((0 : Int) <= left)) (PreH18 : (left <= right)) (PreH19 : (right < n)) ,
   (Permutation l l1_3)
 
-noncomputable def quicksort_range_return_wit_2 : Prop :=
+noncomputable def quicksort_range_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (Permutation l1 l1_2)) (PreH2 : (same_outside_range l1 l1_2 (retval + 1) right)) (PreH3 : (range_nondecreasing l1_2 (retval + 1) right)) (PreH4 : (retval < right)) (PreH5 : (retval <= left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (Permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : ((0 : Int) <= n)) (PreH12 : (n <= 50000)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= right)) (PreH15 : (right < n)) ,
@@ -908,22 +970,26 @@ forall (PreH1 : (((@Zlength Int) (l1_2)) = n)) (PreH2 : (Permutation l1 l1_2)) (
   &&  emp
 )
 
-noncomputable def quicksort_range_return_wit_2_split_goal_1 : Prop :=
+noncomputable def quicksort_range_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1_2)) = n)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 (retval + 1) right)) (PreH4 : (range_nondecreasing l1_2 (retval + 1) right)) (PreH5 : (retval < right)) (PreH6 : (retval <= left)) (PreH7 : (left <= retval)) (PreH8 : (retval <= right)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 left right)) (PreH11 : (partitioned_at l1 left right retval)) (PreH12 : ((0 : Int) <= n)) (PreH13 : (n <= 50000)) (PreH14 : ((0 : Int) <= left)) (PreH15 : (left <= right)) (PreH16 : (right < n)) ,
   (range_nondecreasing l1_2 left right)
 
-noncomputable def quicksort_range_return_wit_2_split_goal_2 : Prop :=
+noncomputable def quicksort_range_return_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1_2)) = n)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 (retval + 1) right)) (PreH4 : (range_nondecreasing l1_2 (retval + 1) right)) (PreH5 : (retval < right)) (PreH6 : (retval <= left)) (PreH7 : (left <= retval)) (PreH8 : (retval <= right)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 left right)) (PreH11 : (partitioned_at l1 left right retval)) (PreH12 : ((0 : Int) <= n)) (PreH13 : (n <= 50000)) (PreH14 : ((0 : Int) <= left)) (PreH15 : (left <= right)) (PreH16 : (right < n)) ,
   (same_outside_range l l1_2 left right)
 
-noncomputable def quicksort_range_return_wit_2_split_goal_3 : Prop :=
+noncomputable def quicksort_range_return_wit_2_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1_2)) = n)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 (retval + 1) right)) (PreH4 : (range_nondecreasing l1_2 (retval + 1) right)) (PreH5 : (retval < right)) (PreH6 : (retval <= left)) (PreH7 : (left <= retval)) (PreH8 : (retval <= right)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 left right)) (PreH11 : (partitioned_at l1 left right retval)) (PreH12 : ((0 : Int) <= n)) (PreH13 : (n <= 50000)) (PreH14 : ((0 : Int) <= left)) (PreH15 : (left <= right)) (PreH16 : (right < n)) ,
   (Permutation l l1_2)
 
-noncomputable def quicksort_range_return_wit_3 : Prop :=
+noncomputable def quicksort_range_return_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (retval >= right)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (range_nondecreasing l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (Permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : ((0 : Int) <= n)) (PreH12 : (n <= 50000)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= right)) (PreH15 : (right < n)) ,
@@ -946,22 +1012,26 @@ forall (PreH1 : (((@Zlength Int) (l1_2)) = n)) (PreH2 : (retval >= right)) (PreH
   &&  emp
 )
 
-noncomputable def quicksort_range_return_wit_3_split_goal_1 : Prop :=
+noncomputable def quicksort_range_return_wit_3_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1_2)) = n)) (PreH2 : (retval >= right)) (PreH3 : (Permutation l1 l1_2)) (PreH4 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH5 : (range_nondecreasing l1_2 left (retval - 1))) (PreH6 : (retval > left)) (PreH7 : (left <= retval)) (PreH8 : (retval <= right)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 left right)) (PreH11 : (partitioned_at l1 left right retval)) (PreH12 : ((0 : Int) <= n)) (PreH13 : (n <= 50000)) (PreH14 : ((0 : Int) <= left)) (PreH15 : (left <= right)) (PreH16 : (right < n)) ,
   (range_nondecreasing l1_2 left right)
 
-noncomputable def quicksort_range_return_wit_3_split_goal_2 : Prop :=
+noncomputable def quicksort_range_return_wit_3_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1_2)) = n)) (PreH2 : (retval >= right)) (PreH3 : (Permutation l1 l1_2)) (PreH4 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH5 : (range_nondecreasing l1_2 left (retval - 1))) (PreH6 : (retval > left)) (PreH7 : (left <= retval)) (PreH8 : (retval <= right)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 left right)) (PreH11 : (partitioned_at l1 left right retval)) (PreH12 : ((0 : Int) <= n)) (PreH13 : (n <= 50000)) (PreH14 : ((0 : Int) <= left)) (PreH15 : (left <= right)) (PreH16 : (right < n)) ,
   (same_outside_range l l1_2 left right)
 
-noncomputable def quicksort_range_return_wit_3_split_goal_3 : Prop :=
+noncomputable def quicksort_range_return_wit_3_split_goal_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1_2)) = n)) (PreH2 : (retval >= right)) (PreH3 : (Permutation l1 l1_2)) (PreH4 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH5 : (range_nondecreasing l1_2 left (retval - 1))) (PreH6 : (retval > left)) (PreH7 : (left <= retval)) (PreH8 : (retval <= right)) (PreH9 : (Permutation l l1)) (PreH10 : (same_outside_range l l1 left right)) (PreH11 : (partitioned_at l1 left right retval)) (PreH12 : ((0 : Int) <= n)) (PreH13 : (n <= 50000)) (PreH14 : ((0 : Int) <= left)) (PreH15 : (left <= right)) (PreH16 : (right < n)) ,
   (Permutation l l1_2)
 
-noncomputable def quicksort_range_return_wit_4 : Prop :=
+noncomputable def quicksort_range_return_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
 forall (PreH1 : (retval >= right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (Permutation l l1)) (PreH6 : (same_outside_range l l1 left right)) (PreH7 : (partitioned_at l1 left right retval)) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 50000)) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= right)) (PreH12 : (right < n)) ,
@@ -982,12 +1052,14 @@ forall (PreH1 : (((@Zlength Int) (l1)) = n)) (PreH2 : (retval >= right)) (PreH3 
   &&  emp
 )
 
-noncomputable def quicksort_range_return_wit_4_split_goal_1 : Prop :=
+noncomputable def quicksort_range_return_wit_4_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1)) = n)) (PreH2 : (retval >= right)) (PreH3 : (retval <= left)) (PreH4 : (left <= retval)) (PreH5 : (retval <= right)) (PreH6 : (Permutation l l1)) (PreH7 : (same_outside_range l l1 left right)) (PreH8 : (partitioned_at l1 left right retval)) (PreH9 : ((0 : Int) <= n)) (PreH10 : (n <= 50000)) (PreH11 : ((0 : Int) <= left)) (PreH12 : (left <= right)) (PreH13 : (right < n)) ,
   (range_nondecreasing l1 left right)
 
-noncomputable def quicksort_range_partial_solve_wit_1 : Prop :=
+noncomputable def quicksort_range_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= left)) (PreH4 : (left <= right)) (PreH5 : (right < n)) ,
   (intArray.full arr n l)
@@ -1004,7 +1076,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= 50000)) (PreH3 : ((0 : Int) <= 
   “ (right < n) ”
   &&  (intArray.full arr n l)
 
-noncomputable def quicksort_range_partial_solve_wit_2 : Prop :=
+noncomputable def quicksort_range_partial_solve_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
 forall (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= right)) (PreH4 : (Permutation l l1)) (PreH5 : (same_outside_range l l1 left right)) (PreH6 : (partitioned_at l1 left right retval)) (PreH7 : ((0 : Int) <= n)) (PreH8 : (n <= 50000)) (PreH9 : ((0 : Int) <= left)) (PreH10 : (left <= right)) (PreH11 : (right < n)) ,
   (intArray.full arr n l1)
@@ -1027,7 +1100,8 @@ forall (PreH1 : (retval > left)) (PreH2 : (left <= retval)) (PreH3 : (retval <= 
   “ (right < n) ”
   &&  (intArray.full arr n l1)
 
-noncomputable def quicksort_range_partial_solve_wit_3 : Prop :=
+noncomputable def quicksort_range_partial_solve_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) (l1_2 : (List Int)) ,
 forall (PreH1 : (retval < right)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same_outside_range l1 l1_2 left (retval - 1))) (PreH4 : (range_nondecreasing l1_2 left (retval - 1))) (PreH5 : (retval > left)) (PreH6 : (left <= retval)) (PreH7 : (retval <= right)) (PreH8 : (Permutation l l1)) (PreH9 : (same_outside_range l l1 left right)) (PreH10 : (partitioned_at l1 left right retval)) (PreH11 : ((0 : Int) <= n)) (PreH12 : (n <= 50000)) (PreH13 : ((0 : Int) <= left)) (PreH14 : (left <= right)) (PreH15 : (right < n)) ,
   (intArray.full arr n l1_2)
@@ -1054,7 +1128,8 @@ forall (PreH1 : (retval < right)) (PreH2 : (Permutation l1 l1_2)) (PreH3 : (same
   “ (right < n) ”
   &&  (intArray.full arr n l1_2)
 
-noncomputable def quicksort_range_partial_solve_wit_4 : Prop :=
+noncomputable def quicksort_range_partial_solve_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (arr : Int) (left : Int) (right : Int) (retval : Int) (l1 : (List Int)) ,
 forall (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= retval)) (PreH4 : (retval <= right)) (PreH5 : (Permutation l l1)) (PreH6 : (same_outside_range l l1 left right)) (PreH7 : (partitioned_at l1 left right retval)) (PreH8 : ((0 : Int) <= n)) (PreH9 : (n <= 50000)) (PreH10 : ((0 : Int) <= left)) (PreH11 : (left <= right)) (PreH12 : (right < n)) ,
   (intArray.full arr n l1)
@@ -1078,7 +1153,8 @@ forall (PreH1 : (retval < right)) (PreH2 : (retval <= left)) (PreH3 : (left <= r
   “ (right < n) ”
   &&  (intArray.full arr n l1)
 
-noncomputable def quicksort_safety_wit_1 : Prop :=
+noncomputable def quicksort_safety_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (arr : Int) (n : Int) ,
 forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= 50000)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -1088,7 +1164,8 @@ forall (PreH1 : ((0 : Int) <= n)) (PreH2 : (n <= 50000)) ,
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def quicksort_safety_wit_2 : Prop :=
+noncomputable def quicksort_safety_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (arr : Int) (n : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 50000)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -1098,7 +1175,8 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 50000
   “ ((n - 1) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (n - 1)) ”
 
-noncomputable def quicksort_safety_wit_3 : Prop :=
+noncomputable def quicksort_safety_wit_3 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (arr : Int) (n : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 50000)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -1108,7 +1186,8 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 50000
   “ ((0 : Int) <= INT_MAX) ” &&
   “ ((INT_MIN) <= (0 : Int)) ”
 
-noncomputable def quicksort_safety_wit_4 : Prop :=
+noncomputable def quicksort_safety_wit_4 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (arr : Int) (n : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 50000)) ,
   ((( &( "arr" ) )) # Ptr |-> (arr))
@@ -1118,7 +1197,8 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 50000
   “ (1 <= INT_MAX) ” &&
   “ ((INT_MIN) <= 1) ”
 
-noncomputable def quicksort_return_wit_1 : Prop :=
+noncomputable def quicksort_return_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (arr : Int) (n : Int) (l1 : (List Int)) ,
 forall (PreH1 : (Permutation l l1)) (PreH2 : (same_outside_range l l1 (0 : Int) (n - 1))) (PreH3 : (range_nondecreasing l1 (0 : Int) (n - 1))) (PreH4 : (n > (0 : Int))) (PreH5 : ((0 : Int) <= n)) (PreH6 : (n <= 50000)) ,
@@ -1138,12 +1218,14 @@ forall (PreH1 : (((@Zlength Int) (l1)) = n)) (PreH2 : (Permutation l l1)) (PreH3
   &&  emp
 )
 
-noncomputable def quicksort_return_wit_1_split_goal_1 : Prop :=
+noncomputable def quicksort_return_wit_1_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) (l1 : (List Int)) ,
 forall (PreH1 : (((@Zlength Int) (l1)) = n)) (PreH2 : (Permutation l l1)) (PreH3 : (same_outside_range l l1 (0 : Int) (n - 1))) (PreH4 : (range_nondecreasing l1 (0 : Int) (n - 1))) (PreH5 : (n > (0 : Int))) (PreH6 : ((0 : Int) <= n)) (PreH7 : (n <= 50000)) ,
   (increasing l1)
 
-noncomputable def quicksort_return_wit_2 : Prop :=
+noncomputable def quicksort_return_wit_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   (
 forall (l : (List Int)) (arr : Int) (n : Int) ,
 forall (PreH1 : (n <= (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 50000)) ,
@@ -1164,17 +1246,20 @@ forall (PreH1 : (((@Zlength Int) (l)) = n)) (PreH2 : (n <= (0 : Int))) (PreH3 : 
   &&  emp
 )
 
-noncomputable def quicksort_return_wit_2_split_goal_1 : Prop :=
+noncomputable def quicksort_return_wit_2_split_goal_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) ,
 forall (PreH1 : (((@Zlength Int) (l)) = n)) (PreH2 : (n <= (0 : Int))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 50000)) ,
   (increasing l)
 
-noncomputable def quicksort_return_wit_2_split_goal_2 : Prop :=
+noncomputable def quicksort_return_wit_2_split_goal_2 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (n : Int) ,
 forall (PreH1 : (((@Zlength Int) (l)) = n)) (PreH2 : (n <= (0 : Int))) (PreH3 : ((0 : Int) <= n)) (PreH4 : (n <= 50000)) ,
   (Permutation l l)
 
-noncomputable def quicksort_partial_solve_wit_1 : Prop :=
+noncomputable def quicksort_partial_solve_wit_1 [programVariables : CEnv] : Prop :=
+  letI : CEnv := SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type;
   forall (l : (List Int)) (arr : Int) (n : Int) ,
 forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 50000)) ,
   (intArray.full arr n l)
@@ -1190,52 +1275,52 @@ forall (PreH1 : (n > (0 : Int))) (PreH2 : ((0 : Int) <= n)) (PreH3 : (n <= 50000
   &&  (intArray.full arr n l)
 
 
-structure VC_Correct : Type where
-  proof_of_swap_return_wit_1 : swap_return_wit_1
-  proof_of_swap_partial_solve_wit_1 : swap_partial_solve_wit_1
-  proof_of_swap_partial_solve_wit_2 : swap_partial_solve_wit_2
-  proof_of_swap_partial_solve_wit_3 : swap_partial_solve_wit_3
-  proof_of_swap_partial_solve_wit_4 : swap_partial_solve_wit_4
-  proof_of_partition_safety_wit_1 : partition_safety_wit_1
-  proof_of_partition_safety_wit_2 : partition_safety_wit_2
-  proof_of_partition_safety_wit_3 : partition_safety_wit_3
-  proof_of_partition_safety_wit_4 : partition_safety_wit_4
-  proof_of_partition_safety_wit_5 : partition_safety_wit_5
-  proof_of_partition_safety_wit_6 : partition_safety_wit_6
-  proof_of_partition_entail_wit_2 : partition_entail_wit_2
-  proof_of_partition_entail_wit_4_1 : partition_entail_wit_4_1
-  proof_of_partition_entail_wit_4_2 : partition_entail_wit_4_2
-  proof_of_partition_entail_wit_6_2 : partition_entail_wit_6_2
-  proof_of_partition_partial_solve_wit_1 : partition_partial_solve_wit_1
-  proof_of_partition_partial_solve_wit_2 : partition_partial_solve_wit_2
-  proof_of_partition_partial_solve_wit_3 : partition_partial_solve_wit_3
-  proof_of_partition_partial_solve_wit_4 : partition_partial_solve_wit_4
-  proof_of_partition_partial_solve_wit_5 : partition_partial_solve_wit_5
-  proof_of_quicksort_range_safety_wit_1 : quicksort_range_safety_wit_1
-  proof_of_quicksort_range_safety_wit_2 : quicksort_range_safety_wit_2
-  proof_of_quicksort_range_safety_wit_3 : quicksort_range_safety_wit_3
-  proof_of_quicksort_range_safety_wit_4 : quicksort_range_safety_wit_4
-  proof_of_quicksort_range_safety_wit_5 : quicksort_range_safety_wit_5
-  proof_of_quicksort_range_safety_wit_6 : quicksort_range_safety_wit_6
-  proof_of_quicksort_range_partial_solve_wit_1 : quicksort_range_partial_solve_wit_1
-  proof_of_quicksort_range_partial_solve_wit_2 : quicksort_range_partial_solve_wit_2
-  proof_of_quicksort_range_partial_solve_wit_3 : quicksort_range_partial_solve_wit_3
-  proof_of_quicksort_range_partial_solve_wit_4 : quicksort_range_partial_solve_wit_4
-  proof_of_quicksort_safety_wit_1 : quicksort_safety_wit_1
-  proof_of_quicksort_safety_wit_2 : quicksort_safety_wit_2
-  proof_of_quicksort_safety_wit_3 : quicksort_safety_wit_3
-  proof_of_quicksort_safety_wit_4 : quicksort_safety_wit_4
-  proof_of_quicksort_partial_solve_wit_1 : quicksort_partial_solve_wit_1
-  proof_of_partition_entail_wit_1 : partition_entail_wit_1
-  proof_of_partition_entail_wit_3 : partition_entail_wit_3
-  proof_of_partition_entail_wit_5 : partition_entail_wit_5
-  proof_of_partition_entail_wit_6_1 : partition_entail_wit_6_1
-  proof_of_partition_return_wit_1 : partition_return_wit_1
-  proof_of_quicksort_range_return_wit_1 : quicksort_range_return_wit_1
-  proof_of_quicksort_range_return_wit_2 : quicksort_range_return_wit_2
-  proof_of_quicksort_range_return_wit_3 : quicksort_range_return_wit_3
-  proof_of_quicksort_range_return_wit_4 : quicksort_range_return_wit_4
-  proof_of_quicksort_return_wit_1 : quicksort_return_wit_1
-  proof_of_quicksort_return_wit_2 : quicksort_return_wit_2
+structure VC_Correct [programVariables : CEnv] : Type where
+  proof_of_swap_return_wit_1 : swap_return_wit_1 (programVariables := programVariables)
+  proof_of_swap_partial_solve_wit_1 : swap_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_swap_partial_solve_wit_2 : swap_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_swap_partial_solve_wit_3 : swap_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_swap_partial_solve_wit_4 : swap_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_partition_safety_wit_1 : partition_safety_wit_1 (programVariables := programVariables)
+  proof_of_partition_safety_wit_2 : partition_safety_wit_2 (programVariables := programVariables)
+  proof_of_partition_safety_wit_3 : partition_safety_wit_3 (programVariables := programVariables)
+  proof_of_partition_safety_wit_4 : partition_safety_wit_4 (programVariables := programVariables)
+  proof_of_partition_safety_wit_5 : partition_safety_wit_5 (programVariables := programVariables)
+  proof_of_partition_safety_wit_6 : partition_safety_wit_6 (programVariables := programVariables)
+  proof_of_partition_entail_wit_2 : partition_entail_wit_2 (programVariables := programVariables)
+  proof_of_partition_entail_wit_4_1 : partition_entail_wit_4_1 (programVariables := programVariables)
+  proof_of_partition_entail_wit_4_2 : partition_entail_wit_4_2 (programVariables := programVariables)
+  proof_of_partition_entail_wit_6_2 : partition_entail_wit_6_2 (programVariables := programVariables)
+  proof_of_partition_partial_solve_wit_1 : partition_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_partition_partial_solve_wit_2 : partition_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_partition_partial_solve_wit_3 : partition_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_partition_partial_solve_wit_4 : partition_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_partition_partial_solve_wit_5 : partition_partial_solve_wit_5 (programVariables := programVariables)
+  proof_of_quicksort_range_safety_wit_1 : quicksort_range_safety_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_range_safety_wit_2 : quicksort_range_safety_wit_2 (programVariables := programVariables)
+  proof_of_quicksort_range_safety_wit_3 : quicksort_range_safety_wit_3 (programVariables := programVariables)
+  proof_of_quicksort_range_safety_wit_4 : quicksort_range_safety_wit_4 (programVariables := programVariables)
+  proof_of_quicksort_range_safety_wit_5 : quicksort_range_safety_wit_5 (programVariables := programVariables)
+  proof_of_quicksort_range_safety_wit_6 : quicksort_range_safety_wit_6 (programVariables := programVariables)
+  proof_of_quicksort_range_partial_solve_wit_1 : quicksort_range_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_range_partial_solve_wit_2 : quicksort_range_partial_solve_wit_2 (programVariables := programVariables)
+  proof_of_quicksort_range_partial_solve_wit_3 : quicksort_range_partial_solve_wit_3 (programVariables := programVariables)
+  proof_of_quicksort_range_partial_solve_wit_4 : quicksort_range_partial_solve_wit_4 (programVariables := programVariables)
+  proof_of_quicksort_safety_wit_1 : quicksort_safety_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_safety_wit_2 : quicksort_safety_wit_2 (programVariables := programVariables)
+  proof_of_quicksort_safety_wit_3 : quicksort_safety_wit_3 (programVariables := programVariables)
+  proof_of_quicksort_safety_wit_4 : quicksort_safety_wit_4 (programVariables := programVariables)
+  proof_of_quicksort_partial_solve_wit_1 : quicksort_partial_solve_wit_1 (programVariables := programVariables)
+  proof_of_partition_entail_wit_1 : partition_entail_wit_1 (programVariables := programVariables)
+  proof_of_partition_entail_wit_3 : partition_entail_wit_3 (programVariables := programVariables)
+  proof_of_partition_entail_wit_5 : partition_entail_wit_5 (programVariables := programVariables)
+  proof_of_partition_entail_wit_6_1 : partition_entail_wit_6_1 (programVariables := programVariables)
+  proof_of_partition_return_wit_1 : partition_return_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_range_return_wit_1 : quicksort_range_return_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_range_return_wit_2 : quicksort_range_return_wit_2 (programVariables := programVariables)
+  proof_of_quicksort_range_return_wit_3 : quicksort_range_return_wit_3 (programVariables := programVariables)
+  proof_of_quicksort_range_return_wit_4 : quicksort_range_return_wit_4 (programVariables := programVariables)
+  proof_of_quicksort_return_wit_1 : quicksort_return_wit_1 (programVariables := programVariables)
+  proof_of_quicksort_return_wit_2 : quicksort_return_wit_2 (programVariables := programVariables)
 
 end SimpleC.EE.LLM_bench.Algorithms.quicksort_hoare_swap_index.quicksort_goal

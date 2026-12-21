@@ -39,8 +39,16 @@ git submodule update --init --recursive
 
 ## Proof Backend Setup
 
-For QIDE or VC generation, [install the Linux binaries](../README.md).
-Skip this step when compiling existing proofs.
+For QIDE or VC generation on Linux x86-64, use a QIDE account with download
+access and Python 3.8+ to download and verify the QCP 2.2.2 archive:
+
+```bash
+python3 scripts/qcp-download.py -o .tmp/qcp-downloads
+```
+
+Then [install the tools](../README.md#install-into-the-repository) in `bin/linux/`.
+If you need access, [request a package](../README.md#request-and-verify-a-package-manually).
+Skip the QCP tools when compiling existing proofs.
 
 Choose one proof backend to install and use. If you are unsure, choose Rocq/Coq.
 

@@ -1,5 +1,13 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.kosaraju Require Import dfs2_c_program.
 From SimpleC.EE.LLM_bench.Algorithms.kosaraju Require Import dfs2_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Algorithms.kosaraju Require Import dfs2_c_program_spec.
+Import dfs2_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 From MonadLib Require Export MonadLib.
 From MonadLib.MonadErr Require Export StateRelMonadErr.
@@ -8,7 +16,7 @@ Local Open Scope monad.
 From AUXLib Require Import int_auto Axioms Feq Idents ListLib VMap relations.
 From FP Require Import PartialOrder_Setoid BourbakiWitt.
 Require Import SimpleC.EE.LLM_bench.Algorithms.kosaraju.dfs2_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_dfs2_safety_wit_1 : dfs2_safety_wit_1.
 Proof. Admitted.

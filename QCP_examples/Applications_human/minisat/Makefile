@@ -14,8 +14,14 @@ all: $(BUILD_DIR)/minisat
 $(BUILD_DIR)/minisat: $(OBJECTS)
 	$(CC) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
-$(BUILD_DIR)/%.o: %.c
-	@mkdir -p $(BUILD_DIR)
+$(BUILD_DIR):
+ifeq ($(OS),Windows_NT)
+	@mkdir "$(subst /,\,$@)"
+else
+	@mkdir -p "$@"
+endif
+
+$(BUILD_DIR)/%.o: %.c | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -std=gnu11 -MMD -MP -c $< -o $@
 
 -include $(OBJECTS:.o=.d)

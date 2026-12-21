@@ -30,17 +30,10 @@ QCP v2.2.1 adds an Isabelle/HOL backend, upgrades the Rocq toolchain to 9.1.0, a
 - Fixed cleanup of temporary struct resources, callback type copying, and memory management for floating-point array predicates.
 - Fixed preservation of bindings needed by Isabelle postconditions, Rocq tuple arguments, and specification type qualification.
 
-## Binary Downloads
+## Binary Access
 
-The four platform archives and **SHA256SUMS.txt** are attached to this release under **Assets**. The same versioned files are also available from **qua.codes**. QCP binaries are not committed to the source repository.
-
-Use the **2.2.1** tools with this release's verification libraries and proof files. Each archive provides `symexec`, `StrategyCheck`, `lsp`, `mcp`, and `spec-check` (`.exe` on Windows). Binary licensing terms are in [LICENSE](../LICENSE).
-
-| Platform | Release asset | qua.codes mirror | Installation directory |
-| --- | --- | --- | --- |
-| Windows x86-64 | [ZIP](https://github.com/QinxiangCao/QualifiedCProgramming/releases/download/QCP-V2.2.1/qcp-v2-2-1-win-binary.zip) | [ZIP](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/qcp-v2-2-1-win-binary.zip) | `bin/windows/` |
-| Linux x86-64 | [tar.gz](https://github.com/QinxiangCao/QualifiedCProgramming/releases/download/QCP-V2.2.1/qcp-v2-2-1-linux-binary.tar.gz) | [tar.gz](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/qcp-v2-2-1-linux-binary.tar.gz) | `bin/linux/` |
-| macOS Apple Silicon | [tar.gz](https://github.com/QinxiangCao/QualifiedCProgramming/releases/download/QCP-V2.2.1/qcp-v2-2-1-mac-arm64-binary.tar.gz) | [tar.gz](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/qcp-v2-2-1-mac-arm64-binary.tar.gz) | `bin/macos-arm64/` |
-| macOS Intel | [tar.gz](https://github.com/QinxiangCao/QualifiedCProgramming/releases/download/QCP-V2.2.1/qcp-v2-2-1-mac-x86-64-binary.tar.gz) | [tar.gz](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/qcp-v2-2-1-mac-x86-64-binary.tar.gz) | `bin/macos-x86_64/` |
-
-Verify each archive against [SHA256SUMS.txt](https://github.com/QinxiangCao/QualifiedCProgramming/releases/download/QCP-V2.2.1/SHA256SUMS.txt) ([qua.codes mirror](https://www.qua.codes/downloads/binaries/qcp-v2-2-1/SHA256SUMS.txt)) before extracting it. Install the archive's `bin/<platform>/` contents into the repository, preserving the repository's license file. See the [binary installation guide](../docs/binaries.md) for verification and installation commands, and the [2.2.1 proof migration guide](V2-2-1.md) for migration steps.
+Starting with QCP 2.2.1, binary tools are available on request. Email
+[caoqinxiang@sjtu.edu.cn](mailto:caoqinxiang@sjtu.edu.cn) to request access
+or an installation package. With an approved QIDE account, use the
+[authenticated downloader](../docs/binaries.md) with `--version 2.2.1`.
+See the [proof migration guide](V2-2-1.md) for upgrade instructions.

@@ -9,6 +9,7 @@ Local Open Scope list.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.gmp_lib.
 Local Open Scope sac.
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpn_div_qr_preinv_c_program.
 
 (*
 Lemma proof_of_mpn_div_qr_preinv_entail_wit_1_split_goal_1 :

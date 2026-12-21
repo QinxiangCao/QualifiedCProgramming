@@ -1,5 +1,6 @@
+From SimpleC.EE.Applications_human.minisat Require Import solver_qcp_support_c_program.
 From SimpleC.Verification Require Import VCPrelude.
-From Stdlib Require Import Reals.
+Require Import Coq.Reals.Reals.
 Local Open Scope R_scope.
 Local Open Scope Z_scope.
 Local Open Scope sets.
@@ -105,7 +106,7 @@ Proof.
            (replace_Znth i scaled activity_now)
            msat_fp64_zero).
       * dump_pre_spatial. lia.
-      * unfold StoreDoubleAsElement.storeA, double_Znth.
+      * unfold double_Znth.
         rewrite Zlength_replace_Znth by lia.
         msat_manual_entailer_with ltac:(lia).
 Qed.
@@ -386,10 +387,12 @@ Proof.
 Qed.
 
 
-Lemma proof_of_order_select_safety_wit_38 : order_select_safety_wit_38.
+(* Already provided by the generated auto proof.
+Lemma proof_of_order_select_safety_wit_37 : order_select_safety_wit_37.
 Proof.
   msat_order_select_sift_child_bound size.
 Qed.
+*)
 
 
 Lemma proof_of_order_update_entail_wit_1_split_goal_1 : order_update_entail_wit_1_split_goal_1.
@@ -429,7 +432,7 @@ Proof.
     (Zlength heap_now) (replace_Znth i x heap_now)).
   Exists (replace_Znth i x heap_now) (replace_Znth x i orderpos_now).
   replace (Zlength heap_now) with (Zlength (replace_Znth i x heap_now)) by (rewrite Zlength_replace_Znth; reflexivity).
-  sep_apply (Veci.rep_intro &(s # "solver_t" ->ₛ "order") heap (replace_Znth i x heap_now) cap _ _ _ eq_refl eq_refl eq_refl ltac:(rewrite Zlength_replace_Znth; lia) ltac:(lia) ltac:(vec_buf_solve)).
+  sep_apply (Veci.rep_intro &(s # struct "solver_t" ->ₛ "order") heap (replace_Znth i x heap_now) cap _ _ _ eq_refl eq_refl eq_refl ltac:(rewrite Zlength_replace_Znth; lia) ltac:(lia) ltac:(vec_buf_solve)).
   msat_manual_entailer_with ltac:(lia).
 Qed.
 
@@ -697,7 +700,7 @@ Proof.
     (Zlength sift_heap_now) heap').
   Exists heap' orderpos' sift_seed_value_now sift_seed_shadow_now.
   rewrite <- Hheaplen.
-  sep_apply (Veci.rep_intro &(s # "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl);
+  sep_apply (Veci.rep_intro &(s # struct "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl);
     [ | pose proof (Zlength_nonneg heap'); first [lia | vec_buf_solve] .. ].
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
 Qed.
@@ -725,14 +728,14 @@ Proof.
   assert (Hheaplen : Zlength (replace_Znth i x sift_heap_now) = Zlength sift_heap_now)
     by (rewrite Zlength_replace_Znth; reflexivity).
   rewrite <- Hheaplen.
-  sep_apply (Veci.rep_intro &(s # "solver_t" ->ₛ "order") heap (replace_Znth i x sift_heap_now) cap _ _ _ eq_refl eq_refl eq_refl);
+  sep_apply (Veci.rep_intro &(s # struct "solver_t" ->ₛ "order") heap (replace_Znth i x sift_heap_now) cap _ _ _ eq_refl eq_refl eq_refl);
     [ | pose proof (Zlength_nonneg (replace_Znth i x sift_heap_now)); first [lia | vec_buf_solve] .. ].
   (Intros; split_pure_spatial; [cancel | split_pures; dump_pre_spatial; solve [auto | (lia)] ..]).
 Qed.
 
 
 
-Lemma proof_of_order_select_safety_wit_39 : order_select_safety_wit_39.
+Lemma proof_of_order_select_safety_wit_38 : order_select_safety_wit_38.
 Proof.
   msat_order_select_sift_child_bound size.
 Qed.
@@ -779,7 +782,7 @@ Proof.
   sep_apply_l_atomic (double_array_missing2_refold
     activity_ptr x y n activity0 Hxrange Hy Hxy).
   rewrite <- Hlen'.
-  sep_apply (Veci.rep_ptr_intro &(s # "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl);
+  sep_apply (Veci.rep_ptr_intro &(s # struct "solver_t" ->ₛ "order") heap heap' cap _ _ _ eq_refl eq_refl eq_refl);
     [ | pose proof (Zlength_nonneg heap'); first [lia | vec_buf_solve] .. ].
   set (gp := (parent - 1) ÷ 2).
   replace (gp - 0) with gp in * by lia.

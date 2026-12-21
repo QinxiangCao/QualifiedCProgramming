@@ -1,45 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_lib.
-Local Open Scope sac.
+From SimpleC.EE.LLM_bench.Algorithms.streetlight Require Import streetlight_c_program.
 From SimpleC.Verification Require Import array2_strategy_goal.
 From SimpleC.Verification Require Import array2_strategy_proof.
-
-Module Specs.
-Module solve.
-Definition default : naive_C_Rules.Spec ([ * i32;  * i32; i32; i32], i32)%ctype :=
-  fun F =>
-ALL (pos_l: (@list Z)),
-ALL (power_l: (@list Z)),
-HoareFun ([ * i32;  * i32; i32; i32], i32)%ctype
-  (fun '((_ as pos), ((_ as power), ((_ as n), (_ as c)))) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 50) ”
-  &&  “ (1 <= c) ”
-  &&  “ (c <= n) ”
-  &&  “ (((@Zlength Z) (pos_l)) = n) ”
-  &&  “ (((@Zlength Z) (power_l)) = n) ”
-  &&  “ ((@Forall Z) (Z.le (1)) pos_l ) ”
-  &&  “ ((@Forall Z) (Z.ge (100)) pos_l ) ”
-  &&  “ forall (i : Z), (((0 <= i) /\ ((i + 1 ) < n)) -> ((Znth i pos_l 0) < (Znth (i + 1 ) pos_l 0))) ”
-  &&  “ ((@Forall Z) (Z.le (1)) power_l ) ”
-  &&  “ ((@Forall Z) (Z.ge (100)) power_l ) ”
-  &&  (IntArray.full pos n pos_l )
-  **  (IntArray.full power n power_l )))
-  (fun '((_ as pos), ((_ as power), ((_ as n), (_ as c)))) retval =>
-  (“ (StreetlightTourMinimumEnergy pos_l power_l (c - 1 ) retval ) ”
-  &&  (IntArray.full pos n pos_l )
-  **  (IntArray.full power n power_l )))
-  F.
-End solve.
-End Specs.
-
-Module FnPtrSpec.
-Module solve.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solve" ) ) Specs.solve.default.
-End solve.
-End FnPtrSpec.
+From SimpleC.EE.LLM_bench.Algorithms.streetlight Require Import streetlight_c_program_spec.
+Import streetlight_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.LLM_bench.Algorithms.streetlight.streetlight_lib.
+Local Open Scope sac_scope.
 
 (*----- Function solve -----*)
 
@@ -8110,7 +8077,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1 ) * n ) * sizeof(INT))) ((left + len ) - 1 ) 0 n (Znth (left + 1 ) left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) (left + 1 ) 0 n n left_table )
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
-  **  ((( &( "inf" ) )) # Int  |-> inf)
   **  (IntArray.full power n power_l )
   **  (IntArray.undef_seg ( &( "pre" ) ) (n + 1 ) 51 )
   **  (IntArray.undef_seg ( &( "dp_l" ) ) (n * n ) 2500 )
@@ -8187,7 +8153,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1 ) * n ) * sizeof(INT))) ((left + len ) - 1 ) 0 n (Znth (left + 1 ) left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) (left + 1 ) 0 n n left_table )
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
-  **  ((( &( "inf" ) )) # Int  |-> inf)
   **  (IntArray.full power n power_l )
   **  (IntArray.undef_seg ( &( "pre" ) ) (n + 1 ) 51 )
   **  (IntArray.undef_seg ( &( "dp_l" ) ) (n * n ) 2500 )
@@ -8221,7 +8186,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (((( &( "dp_l" ) ) + ((((left + 1 ) * n ) + ((left + len ) - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (((left + len ) - 1 )) ((Znth (left + 1 ) left_table inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1 ) * n ) * sizeof(INT))) ((left + len ) - 1 ) 0 n (Znth (left + 1 ) left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) (left + 1 ) 0 n n left_table )
-  **  ((( &( "best" ) )) # Int  |-> inf)
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
   **  (IntArray.full pos n pos_l )
   **  (IntArray.full power n power_l )
@@ -8294,7 +8258,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (((( &( "dp_l" ) ) + ((((left + 1 ) * n ) + ((left + len ) - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (((left + len ) - 1 )) ((Znth (left + 1 ) left_table inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1 ) * n ) * sizeof(INT))) ((left + len ) - 1 ) 0 n (Znth (left + 1 ) left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) (left + 1 ) 0 n n left_table )
-  **  ((( &( "best" ) )) # Int  |-> inf)
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
   **  (IntArray.full pos n pos_l )
   **  (IntArray.full power n power_l )
@@ -8444,7 +8407,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (((( &( "dp_l" ) ) + ((((left + 1 ) * n ) + ((left + len ) - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (((left + len ) - 1 )) ((Znth (left + 1 ) left_table inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1 ) * n ) * sizeof(INT))) ((left + len ) - 1 ) 0 n (Znth (left + 1 ) left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) (left + 1 ) 0 n n left_table )
-  **  ((( &( "best" ) )) # Int  |-> inf)
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
   **  (IntArray.full power n power_l )
   **  (IntArray.undef_seg ( &( "pre" ) ) (n + 1 ) 51 )
@@ -8519,7 +8481,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (((( &( "dp_l" ) ) + ((((left + 1 ) * n ) + ((left + len ) - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) (((left + len ) - 1 )) ((Znth (left + 1 ) left_table inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp_l" ) ) + (((left + 1 ) * n ) * sizeof(INT))) ((left + len ) - 1 ) 0 n (Znth (left + 1 ) left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) (left + 1 ) 0 n n left_table )
-  **  ((( &( "best" ) )) # Int  |-> inf)
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
   **  (IntArray.full power n power_l )
   **  (IntArray.undef_seg ( &( "pre" ) ) (n + 1 ) 51 )
@@ -10281,7 +10242,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (IntArray.missing_i (( &( "dp_l" ) ) + ((left * n ) * sizeof(INT))) (right - 1 ) 0 n (Znth left left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) left 0 n n left_table )
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
-  **  ((( &( "inf" ) )) # Int  |-> inf)
   **  (IntArray.full power n power_l )
   **  (IntArray.undef_seg ( &( "pre" ) ) (n + 1 ) 51 )
   **  (IntArray.undef_seg ( &( "dp_l" ) ) (n * n ) 2500 )
@@ -10346,7 +10306,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (IntArray.missing_i (( &( "dp_l" ) ) + ((left * n ) * sizeof(INT))) (right - 1 ) 0 n (Znth left left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) left 0 n n left_table )
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
-  **  ((( &( "inf" ) )) # Int  |-> inf)
   **  (IntArray.full power n power_l )
   **  (IntArray.undef_seg ( &( "pre" ) ) (n + 1 ) 51 )
   **  (IntArray.undef_seg ( &( "dp_l" ) ) (n * n ) 2500 )
@@ -10380,7 +10339,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (((( &( "dp_l" ) ) + (((left * n ) + (right - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((right - 1 )) ((Znth left left_table inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp_l" ) ) + ((left * n ) * sizeof(INT))) (right - 1 ) 0 n (Znth left left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) left 0 n n left_table )
-  **  ((( &( "best" ) )) # Int  |-> inf)
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
   **  (IntArray.full pos n pos_l )
   **  (IntArray.full power n power_l )
@@ -10441,7 +10399,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (((( &( "dp_l" ) ) + (((left * n ) + (right - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((right - 1 )) ((Znth left left_table inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp_l" ) ) + ((left * n ) * sizeof(INT))) (right - 1 ) 0 n (Znth left left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) left 0 n n left_table )
-  **  ((( &( "best" ) )) # Int  |-> inf)
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
   **  (IntArray.full pos n pos_l )
   **  (IntArray.full power n power_l )
@@ -10579,7 +10536,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (((( &( "dp_l" ) ) + (((left * n ) + (right - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((right - 1 )) ((Znth left left_table inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp_l" ) ) + ((left * n ) * sizeof(INT))) (right - 1 ) 0 n (Znth left left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) left 0 n n left_table )
-  **  ((( &( "best" ) )) # Int  |-> inf)
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
   **  (IntArray.full power n power_l )
   **  (IntArray.undef_seg ( &( "pre" ) ) (n + 1 ) 51 )
@@ -10642,7 +10598,6 @@ forall (pos_l: (@list Z)) (power_l: (@list Z)) (pos: Z) (power: Z) (n: Z) (c: Z)
   **  (((( &( "dp_l" ) ) + (((left * n ) + (right - 1 ) ) * sizeof(INT)))) # Int  |-> ((@Znth Z) ((right - 1 )) ((Znth left left_table inhabitant)) (0)))
   **  (IntArray.missing_i (( &( "dp_l" ) ) + ((left * n ) * sizeof(INT))) (right - 1 ) 0 n (Znth left left_table inhabitant) )
   **  (IntArray2.missing_i ( &( "dp_l" ) ) left 0 n n left_table )
-  **  ((( &( "best" ) )) # Int  |-> inf)
   **  (IntArray.full ( &( "pre" ) ) (n + 1 ) prefix_l )
   **  (IntArray.full power n power_l )
   **  (IntArray.undef_seg ( &( "pre" ) ) (n + 1 ) 51 )

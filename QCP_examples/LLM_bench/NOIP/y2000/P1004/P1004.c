@@ -1,118 +1,151 @@
-/*@ Import Lean import SimpleC.EE.LLM_bench.NOIP.y2000.P1004.P1004_lib */
-/*@ Import Lean open SimpleC.EE.LLM_bench.NOIP.y2000.P1004.P1004_lib */
-/*@ Printing Lean Name Z::eq := Eq */
+#include "array3_def.h"
+
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.NOIP.y2000.P1004.P1004_lib */
-/*@ Extern Coq
+/*@ Extern
  (TwoPathMaximum : Z -> list Z -> Z -> Z -> Z -> Z -> Z -> Prop)
- (GridTableProgress : Z -> list Z -> list Z -> Z -> Prop)
- (Forall : {A} -> (A -> Prop) -> list A -> Prop)
- (Z::le : Z -> Z -> Prop)
- (Z::ge : Z -> Z -> Prop)
- (Z::eq : Z -> Z -> Prop)
+ (GridEntries : Z -> list (list Z) -> list Z)
+ (GridPreviousValue : list (list (list Z)) -> Z -> Z -> Z -> Z)
+ (Z::max : Z -> Z -> Z)
+ (Z::min : Z -> Z -> Z)
+ (GridDiagonalProgress : Z -> list Z -> list (list (list Z)) -> Z -> Z -> Z -> Prop)
 */
-int P1004(int n, int *grid, int *dp)
-/*@ With (g : list Z)
- Require 1 <= n && n <= 9 &&
-   Forall(Z::le(0), g) && Forall(Z::ge(30), g) &&
-   IntArray::full(grid, n*n, g) *
-   IntArray::full_shape(dp, (n+1)*(n+1)*(n+1)*(n+1))
- Ensure TwoPathMaximum(n, g, n, n, n, n, __return) &&
-   IntArray::full(grid, n*n, g) *
-   IntArray::full_shape(dp, (n+1)*(n+1)*(n+1)*(n+1))
+int P1004(int n, const int grid[][9], int dp[][10][10])
+/*@ With (rows : list (list Z)) (initial : list (list (list Z)))
+    Require 1 <= n && n <= 9 &&
+      (forall (r c : Z), (0 <= r && r < n && 0 <= c && c < n) =>
+        (0 <= rows[r][c] && rows[r][c] <= 30)) &&
+      IntArray2::full(grid, n, 9, rows) * IntArray3::full(dp, 2*n+1, 10, 10, initial)
+    Ensure exists (table : list (list (list Z))),
+      TwoPathMaximum(n@pre, GridEntries(n@pre, rows), n@pre, n@pre, n@pre, n@pre, __return) &&
+      IntArray2::full(grid@pre, n@pre, 9, rows) * IntArray3::full(dp@pre, 2*n@pre+1, 10, 10, table)
 */
 {
-    int w = n + 1;
-    int size = w * w * w * w;
-    /*@ Inv Assert exists table,
-      n == n@pre && grid == grid@pre && dp == dp@pre &&
-      1 <= n && n <= 9 && w == n+1 && size == w*w*w*w &&
- 0 <= ((n*w+n)*w+n)*w+n && ((n*w+n)*w+n)*w+n < size &&
-      0 <= t && t <= size &&
-      Forall(Z::le(0), g) && Forall(Z::ge(30), g) &&
-      Forall(Z::eq(0), sublist(0, t, table)) &&
-      IntArray::full(grid, n*n, g) *
-      IntArray::full(dp, size, table)
+    /*@ Inv Assert
+        exists (table : list (list (list Z))),
+        n == n@pre && grid == grid@pre && dp == dp@pre &&
+        1 <= n && n <= 9 && 2 <= step && step <= 2*n+1 &&
+        (forall (r c : Z), (0 <= r && r < n && 0 <= c && c < n) =>
+            (0 <= rows[r][c] && rows[r][c] <= 30)) &&
+        GridDiagonalProgress(n, GridEntries(n, rows), table, step, 0, 0) &&
+        IntArray2::full(grid, n, 9, rows) * IntArray3::full(dp, 2*n+1, 10, 10, table)
     */
-    for (int t = 0; t < size; ++t)
-        dp[t] = 0;
-    /*@ Inv Assert exists values,
- n == n@pre && grid == grid@pre && dp == dp@pre &&
- 1 <= n && n <= 9 && w == n+1 && size == w*w*w*w &&
- 0 <= ((n*w+n)*w+n)*w+n && ((n*w+n)*w+n)*w+n < size &&
- 1 <= i && i <= n + 1 &&
- Forall(Z::le(0), g) && Forall(Z::ge(30), g) &&
- GridTableProgress(n, g, values, ((i*w+1)*w+1)*w+1) &&
- Forall(Z::le(0), values) && Forall(Z::ge(1020), values) &&
- IntArray::full(grid, n*n, g) * IntArray::full(dp, size, values)
- */
- for (int i = 1; i <= n; ++i) {
-        /*@ Inv Assert exists values,
- n == n@pre && grid == grid@pre && dp == dp@pre &&
- 1 <= n && n <= 9 && w == n+1 && size == w*w*w*w &&
- 0 <= ((n*w+n)*w+n)*w+n && ((n*w+n)*w+n)*w+n < size &&
- 1 <= i && i <= n && 1 <= j && j <= n + 1 &&
- Forall(Z::le(0), g) && Forall(Z::ge(30), g) &&
- GridTableProgress(n, g, values, ((i*w+j)*w+1)*w+1) &&
- Forall(Z::le(0), values) && Forall(Z::ge(1020), values) &&
- IntArray::full(grid, n*n, g) * IntArray::full(dp, size, values)
- */
- for (int j = 1; j <= n; ++j) {
-            /*@ Inv Assert exists values,
- n == n@pre && grid == grid@pre && dp == dp@pre &&
- 1 <= n && n <= 9 && w == n+1 && size == w*w*w*w &&
- 0 <= ((n*w+n)*w+n)*w+n && ((n*w+n)*w+n)*w+n < size &&
- 1 <= i && i <= n && 1 <= j && j <= n && 1 <= x && x <= n + 1 &&
- Forall(Z::le(0), g) && Forall(Z::ge(30), g) &&
- GridTableProgress(n, g, values, ((i*w+j)*w+x)*w+1) &&
- Forall(Z::le(0), values) && Forall(Z::ge(1020), values) &&
- IntArray::full(grid, n*n, g) * IntArray::full(dp, size, values)
- */
- for (int x = 1; x <= n; ++x) {
-                /*@ Inv Assert exists values,
- n == n@pre && grid == grid@pre && dp == dp@pre &&
- 1 <= n && n <= 9 && w == n+1 && size == w*w*w*w &&
- 0 <= ((n*w+n)*w+n)*w+n && ((n*w+n)*w+n)*w+n < size &&
- 1 <= i && i <= n && 1 <= j && j <= n && 1 <= x && x <= n && 1 <= y && y <= n + 1 &&
- Forall(Z::le(0), g) && Forall(Z::ge(30), g) &&
- GridTableProgress(n, g, values, ((i*w+j)*w+x)*w+y) &&
- Forall(Z::le(0), values) && Forall(Z::ge(1020), values) &&
- IntArray::full(grid, n*n, g) * IntArray::full(dp, size, values)
- */
- for (int y = 1; y <= n; ++y) {
-                    /*@ Assert exists values,
- n == n@pre && grid == grid@pre && dp == dp@pre &&
- 1 <= n && n <= 9 && w == n+1 && size == w*w*w*w &&
- 0 <= ((n*w+n)*w+n)*w+n && ((n*w+n)*w+n)*w+n < size &&
- 1 <= i && i <= n && 1 <= j && j <= n &&
- 1 <= x && x <= n && 1 <= y && y <= n &&
- 0 <= (((i-1)*w+j)*w+x-1)*w+y && (((i-1)*w+j)*w+x-1)*w+y < size &&
- 0 <= (((i-1)*w+j)*w+x)*w+y-1 && (((i-1)*w+j)*w+x)*w+y-1 < size &&
- 0 <= ((i*w+j-1)*w+x-1)*w+y && ((i*w+j-1)*w+x-1)*w+y < size &&
- 0 <= ((i*w+j-1)*w+x)*w+y-1 && ((i*w+j-1)*w+x)*w+y-1 < size &&
- 0 <= ((i*w+j)*w+x)*w+y && ((i*w+j)*w+x)*w+y < size &&
- 0 <= (i-1)*n+j-1 && (i-1)*n+j-1 < n*n &&
- 0 <= (x-1)*n+y-1 && (x-1)*n+y-1 < n*n &&
- Forall(Z::le(0), g) && Forall(Z::ge(30), g) &&
- GridTableProgress(n, g, values, ((i*w+j)*w+x)*w+y) &&
- Forall(Z::le(0), values) && Forall(Z::ge(1020), values) &&
- IntArray::full(grid, n*n, g) * IntArray::full(dp, size, values)
- */
- if (i + j == x + y) {
-                        int best = dp[(((i-1)*w+j)*w+x-1)*w+y];
-                        int candidate = dp[(((i-1)*w+j)*w+x)*w+y-1];
-                        if (candidate > best) best = candidate;
-                        candidate = dp[((i*w+j-1)*w+x-1)*w+y];
-                        if (candidate > best) best = candidate;
-                        candidate = dp[((i*w+j-1)*w+x)*w+y-1];
-                        if (candidate > best) best = candidate;
-                        best += grid[(i-1)*n+j-1];
-                        if (i != x)
-                            best += grid[(x-1)*n+y-1];
-                        dp[((i*w+j)*w+x)*w+y] = best;
-                    }
+    for (int step = 2; step <= 2 * n; ++step) {
+        int lo = step > n ? step - n : 1;
+        int hi = step <= n ? step - 1 : n;
+        /*@ Inv Assert
+            exists (table : list (list (list Z))),
+            n == n@pre && grid == grid@pre && dp == dp@pre &&
+            1 <= n && n <= 9 && 2 <= step && step <= 2*n &&
+            ((step > n && lo == step-n) || (step <= n && lo == 1)) &&
+            ((step <= n && hi == step-1) || (step > n && hi == n)) &&
+            lo <= first && first <= hi+1 &&
+            (forall (r c : Z), (0 <= r && r < n && 0 <= c && c < n) =>
+                (0 <= rows[r][c] && rows[r][c] <= 30)) &&
+            GridDiagonalProgress(n, GridEntries(n, rows), table, step, first, 0) &&
+            IntArray2::full(grid, n, 9, rows) * IntArray3::full(dp, 2*n+1, 10, 10, table)
+        */
+        for (int first = lo; first <= hi; ++first) {
+            int first_col = step - first;
+            /*@ Inv Assert
+                exists (table : list (list (list Z))),
+                n == n@pre && grid == grid@pre && dp == dp@pre &&
+                1 <= n && n <= 9 && 2 <= step && step <= 2*n &&
+                ((step > n && lo == step-n) || (step <= n && lo == 1)) &&
+                ((step <= n && hi == step-1) || (step > n && hi == n)) &&
+                lo <= first && first <= hi && lo <= second && second <= hi+1 &&
+                first_col == step-first &&
+                (forall (r c : Z), (0 <= r && r < n && 0 <= c && c < n) =>
+                    (0 <= rows[r][c] && rows[r][c] <= 30)) &&
+                GridDiagonalProgress(n, GridEntries(n, rows), table, step, first, second) &&
+                IntArray2::full(grid, n, 9, rows) * IntArray3::full(dp, 2*n+1, 10, 10, table)
+            */
+            for (int second = lo; second <= hi; ++second) {
+                int second_col = step - second;
+                int best = 0;
+                if (first > 1 && second > 1)
+                    best = dp[step - 1][first - 1][second - 1];
+                /*@ Assert
+                    exists (table : list (list (list Z))),
+                    n == n@pre && grid == grid@pre && dp == dp@pre &&
+                    1 <= n && n <= 9 && 2 <= step && step <= 2*n &&
+                    lo == Z::max(1, step-n) &&
+                    hi == Z::min(n, step-1) &&
+                    lo <= first && first <= hi && lo <= second && second <= hi &&
+                    first_col == step-first && second_col == step-second &&
+                    1 <= first && first <= n && 1 <= second && second <= n &&
+                    1 <= first_col && first_col <= n && 1 <= second_col && second_col <= n &&
+                    (forall (r c : Z), (0 <= r && r < n && 0 <= c && c < n) =>
+                        (0 <= rows[r][c] && rows[r][c] <= 30)) &&
+                    GridDiagonalProgress(n, GridEntries(n, rows), table, step, first, second) &&
+                    best == GridPreviousValue(table, step-1, first-1, second-1) &&
+                    IntArray2::full(grid, n, 9, rows) * IntArray3::full(dp, 2*n+1, 10, 10, table)
+                */
+                if (first > 1 && second_col > 1) {
+                    int candidate = dp[step - 1][first - 1][second];
+                    if (candidate > best) best = candidate;
                 }
+                /*@ Assert
+                    exists (table : list (list (list Z))),
+                    n == n@pre && grid == grid@pre && dp == dp@pre &&
+                    1 <= n && n <= 9 && 2 <= step && step <= 2*n &&
+                    lo == Z::max(1, step-n) &&
+                    hi == Z::min(n, step-1) &&
+                    lo <= first && first <= hi && lo <= second && second <= hi &&
+                    first_col == step-first && second_col == step-second &&
+                    1 <= first && first <= n && 1 <= second && second <= n &&
+                    1 <= first_col && first_col <= n && 1 <= second_col && second_col <= n &&
+                    (forall (r c : Z), (0 <= r && r < n && 0 <= c && c < n) =>
+                        (0 <= rows[r][c] && rows[r][c] <= 30)) &&
+                    GridDiagonalProgress(n, GridEntries(n, rows), table, step, first, second) &&
+                    best == Z::max(GridPreviousValue(table, step-1, first-1, second-1), GridPreviousValue(table, step-1, first-1, second)) &&
+                    IntArray2::full(grid, n, 9, rows) * IntArray3::full(dp, 2*n+1, 10, 10, table)
+                */
+                if (first_col > 1 && second > 1) {
+                    int candidate = dp[step - 1][first][second - 1];
+                    if (candidate > best) best = candidate;
+                }
+                /*@ Assert
+                    exists (table : list (list (list Z))),
+                    n == n@pre && grid == grid@pre && dp == dp@pre &&
+                    1 <= n && n <= 9 && 2 <= step && step <= 2*n &&
+                    lo == Z::max(1, step-n) &&
+                    hi == Z::min(n, step-1) &&
+                    lo <= first && first <= hi && lo <= second && second <= hi &&
+                    first_col == step-first && second_col == step-second &&
+                    1 <= first && first <= n && 1 <= second && second <= n &&
+                    1 <= first_col && first_col <= n && 1 <= second_col && second_col <= n &&
+                    (forall (r c : Z), (0 <= r && r < n && 0 <= c && c < n) =>
+                        (0 <= rows[r][c] && rows[r][c] <= 30)) &&
+                    GridDiagonalProgress(n, GridEntries(n, rows), table, step, first, second) &&
+                    best == Z::max(Z::max(GridPreviousValue(table, step-1, first-1, second-1), GridPreviousValue(table, step-1, first-1, second)), GridPreviousValue(table, step-1, first, second-1)) &&
+                    IntArray2::full(grid, n, 9, rows) * IntArray3::full(dp, 2*n+1, 10, 10, table)
+                */
+                if (first_col > 1 && second_col > 1) {
+                    int candidate = dp[step - 1][first][second];
+                    if (candidate > best) best = candidate;
+                }
+                /*@ Assert
+                    exists (table : list (list (list Z))),
+                    n == n@pre && grid == grid@pre && dp == dp@pre &&
+                    1 <= n && n <= 9 && 2 <= step && step <= 2*n &&
+                    lo == Z::max(1, step-n) &&
+                    hi == Z::min(n, step-1) &&
+                    lo <= first && first <= hi && lo <= second && second <= hi &&
+                    first_col == step-first && second_col == step-second &&
+                    1 <= first && first <= n && 1 <= second && second <= n &&
+                    1 <= first_col && first_col <= n && 1 <= second_col && second_col <= n &&
+                    (forall (r c : Z), (0 <= r && r < n && 0 <= c && c < n) =>
+                        (0 <= rows[r][c] && rows[r][c] <= 30)) &&
+                    GridDiagonalProgress(n, GridEntries(n, rows), table, step, first, second) &&
+                    best == Z::max(Z::max(Z::max(GridPreviousValue(table, step-1, first-1, second-1), GridPreviousValue(table, step-1, first-1, second)), GridPreviousValue(table, step-1, first, second-1)), GridPreviousValue(table, step-1, first, second)) &&
+                    IntArray2::full(grid, n, 9, rows) * IntArray3::full(dp, 2*n+1, 10, 10, table)
+                */
+                best += grid[first - 1][first_col - 1];
+                if (first != second)
+                    best += grid[second - 1][second_col - 1];
+                dp[step][first][second] = best;
             }
         }
     }
-    return dp[((n*w+n)*w+n)*w+n];
+    return dp[2 * n][n][n];
 }

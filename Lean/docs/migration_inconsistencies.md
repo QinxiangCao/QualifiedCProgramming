@@ -4,6 +4,31 @@
 
 This document is the shared discrepancy log for the whole `annotated_simplec` migration. A code change that introduces or resolves an entry must update this file in the same change.
 
+## Variadic printer interface (2026-12-15)
+
+The printer extension in `SeparationLogic/SimpleC/SL/Variadic.lean` follows
+the working copy of `SeparationLogic/Variadic.v` on annotated_simplec
+`8b383b99d4b9eab194e7c171d1332374785a03bc`, source blob
+`97d9e721ed9707d2eb3475d8d57145695c557e5c`, with unifysl
+`11a7cf1e46b6e1e9d50253764bde0c1c111e6c3f`. This is a module-specific
+addition to the historical baseline below.
+
+| Ported declarations | Lean representation |
+|---|---|
+| `va_arg` with all 16 constructors, `va_at`, `va_at_head`, `va_at_tail`, `va_at_nil` | Inductive values, byte-list `CoqString` keys, `List.getElem?` with a nonnegative index |
+| `va_pair`, `va_Z`, `va_type_code`, `va_encode_arg`, `va_encode_args` | Flocq's `Coq.Numbers.BinNums.positive` and the original numeric tags, including distinct signed and plain char pointers |
+| `va_pair_injective`, `va_Z_injective`, `va_type_code_injective`, `va_ptr_encoding_injective` | Checked Lean theorems with the source implications |
+| `va_cursor_mem`, `va_spent_mem`, `va_inactive_mem`, `va_cursor_not_inactive`, `va_spent_not_cursor`, `va_spent_not_inactive` | Positive, negative and zero ghost cells in `Mem.mem` with proofs of pairwise exclusion at the same address |
+| `va_pack_slot`, `va_sig`, `va_params`, `HoareVaFun`, `va_cursor`, `va_spent`, `va_inactive` | `SimpleC.SL.Variadic` uses the shared `FunAssertion` carrier of the naive and Snaive printer profiles |
+
+The last group specializes Rocq's `Pred(M)` functor to the printer's
+existing function and memory interfaces. Arbitrary implementations of
+the Rocq module signature and the separate concurrent STS carrier are
+outside this printer port. The carrier is closed over Lean's concrete
+`fp64` and `fp128` types. The pack is passed before the fixed tuple in
+both preconditions and postconditions. `LeanPrinterApiTests` checks the
+binder order, the slot, tuple encoding, and cursor operations.
+
 ## Baseline
 
 - Coq source repository: `annotated_simplec`

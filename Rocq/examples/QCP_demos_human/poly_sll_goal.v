@@ -1,32 +1,12 @@
 From SimpleC.Verification Require Import VCPrelude.
-Import naive_C_Rules.
-Require Import SimpleC.EE.QCP_demos_human.poly_sll_lib.
-Local Open Scope sac.
+From SimpleC.EE.QCP_demos_human Require Import poly_sll_c_program.
 From SimpleC.EE.QCP_demos_human Require Import poly_sll_strategy_goal.
 From SimpleC.EE.QCP_demos_human Require Import poly_sll_strategy_proof.
-
-Module Specs.
-Module reverse.
-Definition default : naive_C_Rules.Spec ([ * struct "list"],  * struct "list")%ctype :=
-  fun F =>
-ALL A : Type,
-ALL (storeA: (Z -> (A -> Assertion))),
-ALL (l: (@list A)),
-HoareFun ([ * struct "list"],  * struct "list")%ctype
-  (fun p =>
-  (((@sll A) storeA p l )))
-  (fun p retval =>
-  (((@sll A) storeA retval ((@rev A) (l)) )))
-  F.
-End reverse.
-End Specs.
-
-Module FnPtrSpec.
-Module reverse.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "reverse" ) ) Specs.reverse.default.
-End reverse.
-End FnPtrSpec.
+From SimpleC.EE.QCP_demos_human Require Import poly_sll_c_program_spec.
+Import poly_sll_c_program_spec.ProgramPredicates.
+Import naive_C_Rules.
+Require Import SimpleC.EE.QCP_demos_human.poly_sll_lib.
+Local Open Scope sac_scope.
 
 (*----- Function reverse -----*)
 
@@ -66,9 +46,9 @@ forall (A: Type) (l: (@list A)) ,
 Definition reverse_entail_wit_2 :=
 (
 forall (A: Type) (storeA: (Z -> (A -> Assertion))) (l: (@list A)) (l1: (@list A)) (l2: (@list A)) (w: Z) (v: Z) (x: A) (xs: (@list A)) (v_data: Z) (v_next: Z)  (PreH1 : (l2 = ((@cons A) (x) (xs)))) (PreH2 : (l = ((@app A) (((@rev A) (l1))) (l2)))) (PreH3 : (v <> 0)),
-  ((&((v)  # "list" ->ₛ "data")) # Ptr  |-> v_data)
+  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "data")) # Ptr  |-> v_data)
   **  (storeA v_data x )
-  **  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> w)
+  **  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> w)
   **  ((@sll A) storeA v_next xs )
   **  ((@sll A) storeA w l1 )
 |--
@@ -138,9 +118,9 @@ forall (A: Type) (storeA: (Z -> (A -> Assertion))) (l2: (@list A)) (v: Z)  (PreH
 |--
   EX (x: A)  (xs: (@list A))  (v_data: Z)  (v_next: Z) ,
   “ (l2 = ((@cons A) (x) (xs))) ”
-  &&  ((&((v)  # "list" ->ₛ "data")) # Ptr  |-> v_data)
+  &&  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "data")) # Ptr  |-> v_data)
   **  (storeA v_data x )
-  **  ((&((v)  # "list" ->ₛ "next")) # Ptr  |-> v_next)
+  **  ((&(((RE_const (v) (FET_struct "list"))) ->ₛ "next")) # Ptr  |-> v_next)
   **  ((@sll A) storeA v_next xs )
 .
 

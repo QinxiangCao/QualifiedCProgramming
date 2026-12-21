@@ -1,9 +1,16 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P026_1355A_sequence_with_digits_c_program.
 From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P026_1355A_sequence_with_digits_goal.
+Require Import Logic.LogicGenerator.demo932.Interface.
+Local Open Scope Z_scope.
+Local Open Scope sets.
+Local Open Scope string_scope.
+Local Open Scope list.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P026_1355A_sequence_with_digits_c_program_spec.
+Import P026_1355A_sequence_with_digits_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P026_1355A_sequence_with_digits_lib.
-Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P026_1355A_sequence_with_digits_lib.
-Local Open Scope sac.
+Local Open Scope sac_scope.
 
 Lemma proof_of_step_safety_wit_1 : step_safety_wit_1.
 Proof. Admitted.

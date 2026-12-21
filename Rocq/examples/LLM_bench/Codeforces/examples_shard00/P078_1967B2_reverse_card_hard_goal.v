@@ -1,52 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P078_1967B2_reverse_card_hard_c_program.
+From SimpleC.EE.LLM_bench.Codeforces.examples_shard00 Require Import P078_1967B2_reverse_card_hard_c_program_spec.
+Import P078_1967B2_reverse_card_hard_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_lib.
-Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solver.
-Definition default : naive_C_Rules.Spec ([i32; i32], i64)%ctype :=
-  fun F =>
-HoareFun ([i32; i32], i64)%ctype
-  (fun '((_ as n), (_ as m)) =>
-  (“ (1 <= n) ”
-  &&  “ (n <= 2000000) ”
-  &&  “ (1 <= m) ”
-  &&  “ (m <= 2000000) ”
-  &&  emp))
-  (fun '((_ as n), (_ as m)) retval =>
-  (“ (Spec n m retval ) ”
-  &&  emp))
-  F.
-End solver.
-Module gcd_int.
-Definition default : naive_C_Rules.Spec ([i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32], i32)%ctype
-  (fun '((_ as a), (_ as b)) =>
-  (“ (1 <= a) ”
-  &&  “ (a <= 2000000) ”
-  &&  “ (1 <= b) ”
-  &&  “ (b <= 2000000) ”
-  &&  emp))
-  (fun '((_ as a), (_ as b)) retval =>
-  (“ (retval = (RCgcd (a) (b))) ”
-  &&  emp))
-  F.
-End gcd_int.
-End Specs.
-
-Module FnPtrSpec.
-Module solver.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solver" ) ) Specs.solver.default.
-End solver.
-Module gcd_int.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "gcd_int" ) ) Specs.gcd_int.default.
-End gcd_int.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function gcd_int -----*)
 

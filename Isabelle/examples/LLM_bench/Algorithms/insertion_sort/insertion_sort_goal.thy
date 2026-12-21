@@ -4,7 +4,7 @@ begin
 
 named_theorems insertion_sort_goal_vc_proofs "Primary VC proofs"
 
-locale insertion_sort_goal_Operations = QCP32BE_Operations 
+locale insertion_sort_goal_Operations = QCP32BE_Operations  + CEnv SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance
 begin
 unbundle qcp_sac
 unbundle qcp_typed_store
@@ -12,16 +12,18 @@ unbundle qcp_c_notation
 
 unbundle qcp_integer_notation
 
+abbreviation qcp_selected_env where "qcp_selected_env \<equiv> SimpleCSeparationLogic.naive_C_Rules32.CEnvInstance"
+
 abbreviation sortArray_safety_wit_1 :: "bool" where
   "sortArray_safety_wit_1 \<equiv>
     (\<forall> (l::(int list)) (nums::int) (numsSize::int) (returnSize::int).
       (((Zlength l) = numsSize) \<longrightarrow>
       (1 <= numsSize) \<longrightarrow>
       (numsSize <= 50000) \<longrightarrow>
-      ((  (&(''i'') # INT |->_)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
+      ((  ((cenv_variable_address qcp_selected_env ''i'') # INT |->_)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
   ** (IntArray.full nums numsSize l)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -40,13 +42,13 @@ abbreviation sortArray_safety_wit_2 :: "bool" where
       (i <= numsSize) \<longrightarrow>
       ((\<lambda>xs ys. mset xs = mset ys) l1 l0) \<longrightarrow>
       (ListLib.increasing l0) \<longrightarrow>
-      ((  (&(''j'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''j'') # INT |->_)
   ** (IntArray.full nums numsSize l3)
-  ** (&(''key'') # INT |-> (Znth i l3 0))
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> (Znth i l3 0))
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>((i - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i - 1))\<rceil>\<^sub>p))))"
 
@@ -64,13 +66,13 @@ abbreviation sortArray_safety_wit_3 :: "bool" where
       (i <= numsSize) \<longrightarrow>
       ((\<lambda>xs ys. mset xs = mset ys) l1 l0) \<longrightarrow>
       (ListLib.increasing l0) \<longrightarrow>
-      ((  (&(''j'') # INT |->_)
+      ((  ((cenv_variable_address qcp_selected_env ''j'') # INT |->_)
   ** (IntArray.full nums numsSize l3)
-  ** (&(''key'') # INT |-> (Znth i l3 0))
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> (Znth i l3 0))
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -93,12 +95,12 @@ abbreviation sortArray_safety_wit_4 :: "bool" where
       ((j + 1) <= i) \<longrightarrow>
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
-      ((  (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''key'') # INT |-> key)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> key)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (returnSize # INT |-> numsSize)
   ** (IntArray.full nums numsSize l5)) |-- (  \<lceil>(0 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 0)\<rceil>\<^sub>p))))"
@@ -125,12 +127,12 @@ abbreviation sortArray_safety_wit_5 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize l5)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''key'') # INT |-> key)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> key)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
@@ -156,12 +158,12 @@ abbreviation sortArray_safety_wit_6 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize l5)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''key'') # INT |-> key)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> key)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -187,12 +189,12 @@ abbreviation sortArray_safety_wit_7 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize (replace_Znth (j + 1) (Znth j l5 0) l5 :: (int list)))
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''key'') # INT |-> key)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> key)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>((j - 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j - 1))\<rceil>\<^sub>p))))"
 
@@ -218,12 +220,12 @@ abbreviation sortArray_safety_wit_8 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize (replace_Znth (j + 1) (Znth j l5 0) l5 :: (int list)))
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''key'') # INT |-> key)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> key)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -249,12 +251,12 @@ abbreviation sortArray_safety_wit_9 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize l5)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''key'') # INT |-> key)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> key)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
 
@@ -278,12 +280,12 @@ abbreviation sortArray_safety_wit_10 :: "bool" where
       ((j + 1) <= i) \<longrightarrow>
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
-      ((  (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''key'') # INT |-> key)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> key)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (returnSize # INT |-> numsSize)
   ** (IntArray.full nums numsSize l5)) |-- (  \<lceil>((j + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (j + 1))\<rceil>\<^sub>p))))"
@@ -308,12 +310,12 @@ abbreviation sortArray_safety_wit_11 :: "bool" where
       ((j + 1) <= i) \<longrightarrow>
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
-      ((  (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''key'') # INT |-> key)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+      ((  ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> key)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (returnSize # INT |-> numsSize)
   ** (IntArray.full nums numsSize l5)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
@@ -340,12 +342,12 @@ abbreviation sortArray_safety_wit_12 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize l5)
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''key'') # INT |-> key)
-  ** (&(''i'') # INT |-> i)
-  ** (&(''j'') # INT |-> j)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''key'') # INT |-> key)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''j'') # INT |-> j)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -370,10 +372,10 @@ abbreviation sortArray_safety_wit_13 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize (replace_Znth (j + 1) key l5 :: (int list)))
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -398,10 +400,10 @@ abbreviation sortArray_safety_wit_14 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize (replace_Znth (j + 1) key l5 :: (int list)))
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -427,10 +429,10 @@ abbreviation sortArray_safety_wit_15 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize (replace_Znth (j + 1) key l5 :: (int list)))
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>((i + 1) <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= (i + 1))\<rceil>\<^sub>p))))"
 
@@ -456,10 +458,10 @@ abbreviation sortArray_safety_wit_16 :: "bool" where
       ((j + 1) < numsSize) \<longrightarrow>
       (ListLib.strict_lowerbound key l3) \<longrightarrow>
       ((  (IntArray.full nums numsSize (replace_Znth (j + 1) key l5 :: (int list)))
-  ** (&(''nums'') # PTR |-> nums)
-  ** (&(''numsSize'') # INT |-> numsSize)
-  ** (&(''returnSize'') # PTR |-> returnSize)
-  ** (&(''i'') # INT |-> i)
+  ** ((cenv_variable_address qcp_selected_env ''nums'') # PTR |-> nums)
+  ** ((cenv_variable_address qcp_selected_env ''numsSize'') # INT |-> numsSize)
+  ** ((cenv_variable_address qcp_selected_env ''returnSize'') # PTR |-> returnSize)
+  ** ((cenv_variable_address qcp_selected_env ''i'') # INT |-> i)
   ** (returnSize # INT |-> numsSize)) |-- (  \<lceil>(1 <= INT_MAX)\<rceil>\<^sub>p &&
   \<lceil>((INT_MIN) <= 1)\<rceil>\<^sub>p))))"
 
@@ -857,7 +859,7 @@ abbreviation sortArray_partial_solve_wit_1 :: "bool" where
   \<lceil>(i <= numsSize)\<rceil>\<^sub>p &&
   \<lceil>((\<lambda>xs ys. mset xs = mset ys) l1 l0)\<rceil>\<^sub>p &&
   \<lceil>(ListLib.increasing l0)\<rceil>\<^sub>p
-  &&  ((nums + (i * sizeof(INT))) # INT |-> (Znth i l3 0))
+  &&  ((nums + (i * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth i l3 0))
   ** (IntArray.missing_i nums i (0::int) numsSize l3)
   ** (returnSize # INT |-> numsSize)))))"
 
@@ -899,7 +901,7 @@ abbreviation sortArray_partial_solve_wit_2 :: "bool" where
   \<lceil>((j + 1) <= i)\<rceil>\<^sub>p &&
   \<lceil>((j + 1) < numsSize)\<rceil>\<^sub>p &&
   \<lceil>(ListLib.strict_lowerbound key l3)\<rceil>\<^sub>p
-  &&  ((nums + (j * sizeof(INT))) # INT |-> (Znth j l5 0))
+  &&  ((nums + (j * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth j l5 0))
   ** (IntArray.missing_i nums j (0::int) numsSize l5)
   ** (returnSize # INT |-> numsSize)))))"
 
@@ -943,7 +945,7 @@ abbreviation sortArray_partial_solve_wit_3 :: "bool" where
   \<lceil>((j + 1) <= i)\<rceil>\<^sub>p &&
   \<lceil>((j + 1) < numsSize)\<rceil>\<^sub>p &&
   \<lceil>(ListLib.strict_lowerbound key l3)\<rceil>\<^sub>p
-  &&  ((nums + (j * sizeof(INT))) # INT |-> (Znth j l5 0))
+  &&  ((nums + (j * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |-> (Znth j l5 0))
   ** (IntArray.missing_i nums j (0::int) numsSize l5)
   ** (returnSize # INT |-> numsSize)))))"
 
@@ -987,7 +989,7 @@ abbreviation sortArray_partial_solve_wit_4 :: "bool" where
   \<lceil>((j + 1) <= i)\<rceil>\<^sub>p &&
   \<lceil>((j + 1) < numsSize)\<rceil>\<^sub>p &&
   \<lceil>(ListLib.strict_lowerbound key l3)\<rceil>\<^sub>p
-  &&  ((nums + ((j + 1) * sizeof(INT))) # INT |->_)
+  &&  ((nums + ((j + 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i nums (j + 1) (0::int) numsSize l5)
   ** (returnSize # INT |-> numsSize)))))"
 
@@ -1029,7 +1031,7 @@ abbreviation sortArray_partial_solve_wit_5 :: "bool" where
   \<lceil>((j + 1) <= i)\<rceil>\<^sub>p &&
   \<lceil>((j + 1) < numsSize)\<rceil>\<^sub>p &&
   \<lceil>(ListLib.strict_lowerbound key l3)\<rceil>\<^sub>p
-  &&  ((nums + ((j + 1) * sizeof(INT))) # INT |->_)
+  &&  ((nums + ((j + 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i nums (j + 1) (0::int) numsSize l5)
   ** (returnSize # INT |-> numsSize)))))"
 
@@ -1073,7 +1075,7 @@ abbreviation sortArray_partial_solve_wit_6 :: "bool" where
   \<lceil>((j + 1) <= i)\<rceil>\<^sub>p &&
   \<lceil>((j + 1) < numsSize)\<rceil>\<^sub>p &&
   \<lceil>(ListLib.strict_lowerbound key l3)\<rceil>\<^sub>p
-  &&  ((nums + ((j + 1) * sizeof(INT))) # INT |->_)
+  &&  ((nums + ((j + 1) * (sizeof_for_arch CArch.Arch32.ptr_size qcp_selected_env (FET_int)))) # INT |->_)
   ** (IntArray.missing_i nums (j + 1) (0::int) numsSize l5)
   ** (returnSize # INT |-> numsSize)))))"
 

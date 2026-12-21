@@ -3,7 +3,7 @@
 /*@ Import Coq Require Import SimpleC.EE.QCP_demos_tutorial.branch_join_private_condition_lib */
 /*@ Import Isabelle imports branch_join_private_condition_lib */
 
-/*@ Extern Coq (step: Z -> Z) */
+/*@ Extern (step: Z -> Z) */
 
 int f(int x)
 /*@ Require x > 0 && x <= 715827882

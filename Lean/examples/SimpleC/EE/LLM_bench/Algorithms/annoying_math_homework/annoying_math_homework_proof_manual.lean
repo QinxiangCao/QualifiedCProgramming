@@ -5,6 +5,8 @@ set_option maxHeartbeats 8000000
 set_option maxRecDepth 8000
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Algorithms.annoying_math_homework.annoying_math_homework_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -1929,6 +1931,7 @@ theorem proof_of_interval_digits_sum_entail_wit_2 : interval_digits_sum_entail_w
   unfold interval_digits_sum_entail_wit_2
   right
   intro x_pre y_pre dp_l power_l retval retval_2 PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7
+  letI : CEnv := annoying_math_homework_c_program.ProgramCEnv programVariables.variable_address programVariables.variable_type
   simp only [Int.zero_mul, Int.add_zero]
   change (intArray.full (&("dp")) 200 dp_l ** intArray.undef_full (&("digits")) 20) **
       intArray.full (&("power")) 20 power_l

@@ -1,3 +1,5 @@
+Require Import SimpleC.EE.LLM_bench.Engineering.minisat.vec_c_program.
+#[local] Existing Instance vec_c_program.ProgramCEnv | 0.
 From SimpleC.Verification Require Import VCPrelude.
 From SimpleC.EE.LLM_bench.Engineering.minisat Require Import vec_goal.
 From SimpleC.EE.LLM_bench.Engineering.minisat Require Import vec_proof_auto.
@@ -45,16 +47,16 @@ Proof.
   split_pure_spatial.
   - sep_apply_l_atomic
       (store_int_undef_store_int
-        (&((v) # "veci_t" ->ₛ "size")) (Zlength xs)).
+        (&((v) # struct "veci_t" ->ₛ "size")) (Zlength xs)).
     sep_apply_l_atomic
       (store_int_undef_store_int
-        (&((v) # "veci_t" ->ₛ "cap")) cap).
+        (&((v) # struct "veci_t" ->ₛ "cap")) cap).
     sep_apply_l_atomic
       (store_ptr_undef_store_ptr
-        (&((v) # "veci_t" ->ₛ "ptr")) buf).
-    cancel (&((v) # "veci_t" ->ₛ "size") # Int |->_).
-    cancel (&((v) # "veci_t" ->ₛ "cap") # Int |->_).
-    cancel (&((v) # "veci_t" ->ₛ "ptr") # Ptr |->_).
+        (&((v) # struct "veci_t" ->ₛ "ptr")) buf).
+    cancel (&((v) # struct "veci_t" ->ₛ "size") # Int |->_).
+    cancel (&((v) # struct "veci_t" ->ₛ "cap") # Int |->_).
+    cancel (&((v) # struct "veci_t" ->ₛ "ptr") # Ptr |->_).
   - dump_pre_spatial.
     exact PreH5.
 Qed.
@@ -433,16 +435,16 @@ Proof.
   split_pure_spatial.
   - sep_apply_l_atomic
       (store_int_undef_store_int
-        (&((v) # "vecp_t" ->ₛ "size")) (Zlength xs)).
+        (&((v) # struct "vecp_t" ->ₛ "size")) (Zlength xs)).
     sep_apply_l_atomic
       (store_int_undef_store_int
-        (&((v) # "vecp_t" ->ₛ "cap")) cap).
+        (&((v) # struct "vecp_t" ->ₛ "cap")) cap).
     sep_apply_l_atomic
       (store_ptr_undef_store_ptr
-        (&((v) # "vecp_t" ->ₛ "ptr")) buf).
-    cancel (&((v) # "vecp_t" ->ₛ "size") # Int |->_).
-    cancel (&((v) # "vecp_t" ->ₛ "cap") # Int |->_).
-    cancel (&((v) # "vecp_t" ->ₛ "ptr") # Ptr |->_).
+        (&((v) # struct "vecp_t" ->ₛ "ptr")) buf).
+    cancel (&((v) # struct "vecp_t" ->ₛ "size") # Int |->_).
+    cancel (&((v) # struct "vecp_t" ->ₛ "cap") # Int |->_).
+    cancel (&((v) # struct "vecp_t" ->ₛ "ptr") # Ptr |->_).
   - dump_pre_spatial.
     exact PreH5.
 Qed.

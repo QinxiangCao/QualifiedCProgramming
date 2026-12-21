@@ -17,33 +17,32 @@ Proof.
     match goal with Hrepr : bytes = _ /\ _ |- _ =>
       destruct Hrepr as [-> Hrange]
     end.
-    unfold UCharArray.full, store_array, StoreUCharAsElement.storeA.
-    simpl. rewrite Z.add_0_r. entailer!.
+    rewrite UCharArray.full_unfold, UCharArray.seg_empty.
+    Intros. split_pure_spatial; [cancel | dump_pre_spatial; assumption].
   - Intros. Exists (a :: nil).
-    unfold UCharArray.full, store_array, StoreUCharAsElement.storeA.
-    simpl. rewrite Z.add_0_r. entailer!.
+    rewrite UCharArray.full_unfold, UCharArray.seg_empty.
+    repeat (split_pure_spatial || split_pures); try cancel; dump_pre_spatial; auto.
 Qed.
 
 Local Lemma uchar_array_cells p values :
   forall i,
-  store_array_rec StoreUCharAsElement.storeA p (Z.of_nat i)
+  UCharArray.seg p (Z.of_nat i)
     (Z.of_nat i + Zlength values) values --||--
-  store_array_rec (fun p k => qsort_element_at qsort_byte_repr (p + k * 1) 1)
-    p (Z.of_nat i) (Z.of_nat i + Zlength values) values.
+  indexed_seg (fun k => qsort_element_at qsort_byte_repr (p + k * 1) 1)
+    (Z.of_nat i) (Z.of_nat i + Zlength values) values.
 Proof.
   induction values as [|byte rest IH]; intro i.
   - reflexivity.
-  - cbn [store_array_rec].
+  - rewrite UCharArray.seg_unfold, indexed_seg_unfold.
     replace (Z.of_nat i + Zlength (byte :: rest)) with
       (Z.of_nat (S i) + Zlength rest) by (rewrite Zlength_cons; lia).
     replace (Z.of_nat i + 1) with (Z.of_nat (S i)) by lia.
     rewrite byte_element_at, <- IH.
-    unfold StoreUCharAsElement.storeA at 1.
-    change (sizeof(UCHAR)) with 1. rewrite Z.mul_1_r.
-    split; apply derivable1_sepcon_mono; try reflexivity.
-    + prop_apply (store_uchar_range (p + Z.of_nat i) byte).
-      change Byte.max_unsigned with 255. entailer!.
-    + entailer!.
+    split.
+    + prop_apply_p (store_uchar_range (p + Z.of_nat i * 1) byte). Intros.
+      change Byte.max_unsigned with 255 in *.
+      split_pure_spatial; [cancel | dump_pre_spatial; assumption].
+    + Intros. cancel.
 Qed.
 
 Lemma uchar_array_rows p values :

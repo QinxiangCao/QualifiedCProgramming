@@ -1,4 +1,6 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import glibc_slist_rev_rel_c_program.
+#[local] Existing Instance glibc_slist_rev_rel_c_program.ProgramCEnv | 0.
 From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import glibc_slist_rev_rel_goal.
 From SimpleC.EE.LLM_bench.Engineering.glibc_slist.glibc_slist_rel Require Import glibc_slist_rev_rel_proof_auto.
 Import naive_C_Rules.
@@ -50,7 +52,7 @@ Proof.
     Exists w.
     split_pure_spatial.
     + sep_apply (store_ptr_undef_store_ptr &("t") y).
-      cancel.
+      simpl eval_addr_expr. cancel.
     + dump_pre_spatial. exact PreH2.
   - split_pure_and_solve.
     unfold glibc_slist_clean_rev_M_loop in PreH3 at 1.

@@ -1,7 +1,15 @@
-From SimpleC.Verification Require Import StrategyPrelude.
+From Stdlib Require Import ZArith Bool List String Psatz.
+From SimpleC.SL Require Import SeparationLogic.
+Local Open Scope Z_scope.
+Local Open Scope string.
+Local Open Scope list.
+From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_c_program.
 Import naive_C_Rules.
 Require Import SimpleC.EE.Applications_human.mergeablelist.sll_project_lib.
-Local Open Scope sac.
+Module Export StrategyPredicates := sll_project_c_program.RecordPredicates(naive_C_Rules).
+Local Open Scope Z_scope.
+Local Open Scope sac_scope.
+Local Open Scope string.
 
 Definition sll_project_strategy3 :=
   forall (p : Z),
@@ -265,8 +273,8 @@ Definition sll_project_strategy37 :=
     TT &&
     (“ (p <> 0) ”) &&
     emp **
-    ((poly_store FET_ptr &( ((p)) # "sllb" ->ₛ "head") h)) **
-    ((poly_store FET_ptr &( ((p)) # "sllb" ->ₛ "ptail") 0)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "sllb")) "head"))) h)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "sllb")) "ptail"))) 0)) **
     ((sll h l))
     |--
     (
@@ -670,8 +678,8 @@ Definition sll_project_strategy32 :=
       TT &&
       (“ (p <> 0) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "sllb" ->ₛ "head") h)) **
-      ((poly_store FET_ptr &( ((p)) # "sllb" ->ₛ "ptail") pt)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "sllb")) "head"))) h)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "sllb")) "ptail"))) pt)) **
       ((sll h l))
       ) ** (
       TT &&
@@ -691,8 +699,8 @@ Definition sll_project_strategy35 :=
       TT &&
       (“ (p <> 0) ”) &&
       emp **
-      ((poly_store FET_ptr &( ((p)) # "sllb" ->ₛ "head") h)) **
-      ((poly_store FET_ptr &( ((p)) # "sllb" ->ₛ "ptail") 0)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "sllb")) "head"))) h)) **
+      ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "sllb")) "ptail"))) 0)) **
       ((sll h l))
       ) ** (
       TT &&
@@ -713,8 +721,8 @@ Definition sll_project_strategy36 :=
     TT &&
     (“ (p <> 0) ”) &&
     emp **
-    ((poly_store FET_ptr &( ((p)) # "sllb" ->ₛ "head") h)) **
-    ((poly_store FET_ptr &( ((p)) # "sllb" ->ₛ "ptail") 0)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "sllb")) "head"))) h)) **
+    ((poly_store FET_ptr (eval_addr_expr (RE_addr_of (LE_arrow_field (RE_const (p) (FET_struct "sllb")) "ptail"))) 0)) **
     ((sll h l)) -*
     TT &&
     emp **

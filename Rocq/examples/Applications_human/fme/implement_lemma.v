@@ -13,6 +13,7 @@ Import naive_C_Rules.
 From SimpleC.EE.Applications_human.fme Require Import algorithm.
 From SimpleC.EE.Applications_human.fme Require Import implement.
 Local Open Scope sac.
+#[local] Existing Instance fme_c_program.ProgramCEnv.
 
 Lemma coef_Znth_nth:
   forall n c,
@@ -277,7 +278,7 @@ Proof.
   unfold coef_array, coef_array_missing_i_rec.
   simpl.
   replace (x + n * 4) with (x + n * sizeof (INT))
-    by (rewrite sizeof_int; lia).
+    by (change (sizeof (INT)) with 4; lia).
   sep_apply IntArray.missing_i_merge_to_full ; try lia.
   Right.
   unfold coef_replace_Znth.
@@ -695,15 +696,15 @@ Qed.
 Lemma InequList_seg_append: forall l x n p1 p2 p3 coef,
   p2 <> NULL -> coef <> NULL ->
   coef_array coef n x **
-  &( p2 # "InequList" ->ₛ "coef") # Ptr |-> coef **
-  &( p2 # "InequList" ->ₛ "next") # Ptr |-> p3 **
+  &( p2 # struct "InequList" ->ₛ "coef") # Ptr |-> coef **
+  &( p2 # struct "InequList" ->ₛ "next") # Ptr |-> p3 **
   InequList_seg p1 p2 n l
 |--
   InequList_seg p1 p3 n (l ++ x :: nil).
 Proof.
   intros.
   revert p1 p2 p3 H.
-  induction l; simpl; intros.
+  induction l; cbn [app InequList_seg]; intros.
   - entailer!.
     Exists coef p3. entailer!.
     rewrite H1. entailer!.
@@ -721,22 +722,40 @@ Qed.
 Lemma InequList_seg_append_list: forall l1 l2 x n p1 p2 p3 coef,
   p2 <> NULL -> coef <> NULL ->
   coef_array coef n x **
-  &( p2 # "InequList" ->ₛ "coef") # Ptr |-> coef **
-  &( p2 # "InequList" ->ₛ "next") # Ptr |-> p3 **
+  &( p2 # struct "InequList" ->ₛ "coef") # Ptr |-> coef **
+  &( p2 # struct "InequList" ->ₛ "next") # Ptr |-> p3 **
   InequList_seg p1 p2 n l1 **
   InequList p3 n l2
 |--
   InequList p1 n (l1 ++ x :: l2).
 Proof. 
   intros.
-  sep_apply InequList_seg_append; try easy.
-  revert p1 p3 l2.
-  induction l1; intros; simpl.
+  revert p1 p2 p3 coef H H0.
+  induction l1; intros; cbn [app InequList InequList_seg].
+  - Intros_p Hp1.
+    Exists coef p3.
+    rewrite Hp1.
+    repeat (split_pure_spatial || split_pures).
+    + cancel (coef_array coef n x).
+      cancel (&( p2 # struct "InequList" ->ₛ "coef") # Ptr |-> coef).
+      cancel (&( p2 # struct "InequList" ->ₛ "next") # Ptr |-> p3).
+      cancel (InequList p3 n l2).
+    + dump_pre_spatial.
+      exact H.
+    + dump_pre_spatial.
+      exact H0.
   - Intros x0 z.
-    Exists x0 z. entailer!.
-    rewrite H5; easy.
-  - Intros x0 z. 
-    Exists x0 z. entailer!. 
+    Exists x0 z.
+    repeat (split_pure_spatial || split_pures).
+    + cancel (&( p1 # struct "InequList" ->ₛ "coef") # Ptr |-> x0).
+      cancel (coef_array x0 n a).
+      cancel (&( p1 # struct "InequList" ->ₛ "next") # Ptr |-> z).
+      sep_apply (IHl1 z p2 p3 coef H H0).
+      cancel.
+    + dump_pre_spatial.
+      exact H1.
+    + dump_pre_spatial.
+      exact H2.
 Qed.
 
 Lemma InequList_seg_degeneration: forall p n l,

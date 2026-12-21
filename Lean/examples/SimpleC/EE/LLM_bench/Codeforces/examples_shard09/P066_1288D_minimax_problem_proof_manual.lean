@@ -7,6 +7,8 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 600
 set_option linter.unusedVariables false
 namespace SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P066_1288D_minimax_problem_proof_manual
+
+variable [programVariables : SimpleC.SL.CNotation.CEnv]
 open AUXLib SimpleC.SL.CNotation SimpleC.SL.CommonAssertion
 open SimpleC.SL.CommonAssertion.DerivedPredSig SimpleC.SL.CommonAssertion.SeparationLogicSig
 open SimpleC.SL.IntLib SimpleC.SL.SeparationLogic
@@ -100,10 +102,7 @@ theorem proof_of_feasible_safety_wit_2_split_goal_4 : feasible_safety_wit_2_spli
   omega
 
 theorem proof_of_feasible_safety_wit_2_split_goal_5 : feasible_safety_wit_2_split_goal_5 := by
-  unfold feasible_safety_wit_2_split_goal_5
-  intro rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12
-  dump_pre_spatial
-  omega
+  LLM_pre_process (omega)
 
 theorem proof_of_feasible_safety_wit_2 : feasible_safety_wit_2 := by
   unfold feasible_safety_wit_2
@@ -145,10 +144,7 @@ theorem proof_of_feasible_safety_wit_15_split_goal_4 : feasible_safety_wit_15_sp
   omega
 
 theorem proof_of_feasible_safety_wit_15_split_goal_5 : feasible_safety_wit_15_split_goal_5 := by
-  unfold feasible_safety_wit_15_split_goal_5
-  intro rows old_bi old_bj a_pre n_pre m_pre x_pre rep_pre bi_pre bj_pre reps full i j mask __default__List_Z PreH1 PreH2 PreH3 PreH4 PreH5 PreH6 PreH7 PreH8 PreH9 PreH10 PreH11 PreH12 PreH13 PreH14 PreH15 PreH16 PreH17 PreH18 PreH19 PreH20 PreH21 PreH22 PreH23 PreH24 PreH25 PreH26 PreH27 PreH28
-  dump_pre_spatial
-  omega
+  LLM_pre_process (omega)
 
 theorem proof_of_feasible_safety_wit_15 : feasible_safety_wit_15 := by
   unfold feasible_safety_wit_15

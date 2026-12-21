@@ -11,16 +11,16 @@
 
 // #include <stdio.h>
 // #include <string.h>
-/*@ Extern Coq
+/*@ Extern
       (Pre : list Z -> list Z -> Prop)
       (Spec : list Z -> list Z -> Z -> Prop)
 */
-/*@ Extern Coq
+/*@ Extern
       (PositionTable : list Z -> list Z -> Z -> Prop)
       (RotationTallyPrefix : list Z -> list Z -> Z -> Z -> list Z -> Prop)
       (CountPrefixMaximum : list Z -> Z -> Z -> Prop)
 */
-/*@ Extern Coq (aligned_4 : Z -> Prop) */
+/*@ Extern (aligned_4 : Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P038_1365C_rotation_matching_lib */
 
 static void *memset(void *dst, int c, unsigned long n)

@@ -21,7 +21,11 @@ structure CArchSig : Type where
 
 namespace CArchSig
 
-def ptr_size_Z (self : CArchSig) : Int :=
+theorem ptr_aligned_aligned_4 (self : CArchSig) (hdiv : (4 : Int) ∣ self.ptr_align)
+    (x : Int) (h : Z.modulo x self.ptr_align = 0) : Z.modulo x 4 = 0 := by
+  exact Int.fmod_eq_zero_of_dvd (Int.dvd_trans hdiv (Int.dvd_of_fmod_eq_zero h))
+
+abbrev ptr_size_Z (self : CArchSig) : Int :=
   Int.ofNat self.ptr_size
 
 def ptr_width_Z (self : CArchSig) : Int :=
@@ -57,7 +61,7 @@ end CArchSig
 
 namespace Arch32
 
-def ptr_size : Nat := 4
+abbrev ptr_size : Nat := 4
 def ptr_align : Int := 4
 def addr_max_unsigned : Int := Int.max_unsigned
 def ptr_size_Z : Int := Int.ofNat ptr_size
@@ -95,7 +99,7 @@ def valid_ptr_value (v : Int) : Prop :=
 
 end Arch32
 
-def Arch32 : CArchSig where
+abbrev Arch32 : CArchSig where
   ptr_size := Arch32.ptr_size
   ptr_align := Arch32.ptr_align
   addr_max_unsigned := Arch32.addr_max_unsigned
@@ -106,7 +110,7 @@ def Arch32 : CArchSig where
 
 namespace Arch64
 
-def ptr_size : Nat := 8
+abbrev ptr_size : Nat := 8
 def ptr_align : Int := 8
 def addr_max_unsigned : Int := Int64.max_unsigned
 def ptr_size_Z : Int := Int.ofNat ptr_size
@@ -147,7 +151,7 @@ def valid_ptr_value (v : Int) : Prop :=
 
 end Arch64
 
-def Arch64 : CArchSig where
+abbrev Arch64 : CArchSig where
   ptr_size := Arch64.ptr_size
   ptr_align := Arch64.ptr_align
   addr_max_unsigned := Arch64.addr_max_unsigned
@@ -886,3 +890,15 @@ def LittleEndian : CEndianSig where
     simp [LittleEndian.n_bytes_to_Z, vector_head, Z.pow]
 
 end SimpleC.SL.CArch
+
+-- Shared by C layout and the storage rules; this must be available before
+-- CNotation, not independently defaulted by the assertion library.
+namespace SimpleC.SL.CommonAssertion
+
+class SacArchContext where
+  Arch : SimpleC.SL.CArch.CArchSig
+
+instance (priority := low) defaultSacArchContext : SacArchContext :=
+  ⟨SimpleC.SL.CArch.Arch32⟩
+
+end SimpleC.SL.CommonAssertion

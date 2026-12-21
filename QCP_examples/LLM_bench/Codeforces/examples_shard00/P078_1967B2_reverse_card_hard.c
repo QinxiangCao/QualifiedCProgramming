@@ -3,7 +3,7 @@
 /*@ Printing Lean Name Spec := SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_lib.Spec */
 /* Codeforces 1967/B2 - Reverse Card (Hard Version) */
 // #include <stdio.h>
-/*@ Extern Coq (RCgcd : Z -> Z -> Z)
+/*@ Extern (RCgcd : Z -> Z -> Z)
                (RCProgress : Z -> Z -> Z -> Z -> Z -> Prop) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_lib */
 static int gcd_int(int a, int b)
@@ -24,7 +24,7 @@ static int gcd_int(int a, int b)
     return a;
 }
 /* QCP_INSERT_BEGIN:P078_1967B2_reverse_card_hard.support */
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> Z -> Prop)
 */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard00.P078_1967B2_reverse_card_hard_lib */

@@ -10,6 +10,8 @@ Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpz_div_qr_proof_manual
 
 Require Import SimpleC.EE.Applications_human.gmp.minigmp.mpz_div_qr_proof_manual2.
 
+From SimpleC.EE.Applications_human.gmp.minigmp Require Import mpz_div_qr_c_program.
+
 (* Proof stage 3. *)
 Lemma proof_of_mpz_div_qr_entail_wit_40_1_nonalias_q_rem : mpz_div_qr_entail_wit_40_1_nonalias_q_rem.
 Proof.

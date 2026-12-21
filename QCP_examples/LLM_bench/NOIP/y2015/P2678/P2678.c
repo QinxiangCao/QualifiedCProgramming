@@ -2,7 +2,7 @@
 /*@ Import Lean open SimpleC.EE.LLM_bench.NOIP.y2015.P2678.P2678_lib */
 /* NOIP 2015 P2678: River Hopscotch. */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.NOIP.y2015.P2678.P2678_lib */
-/*@ Extern Coq
+/*@ Extern
     (Forall : {A} -> (A -> Prop) -> list A -> Prop)
     (Z::le : Z -> Z -> Prop)
     (Z::ge : Z -> Z -> Prop)

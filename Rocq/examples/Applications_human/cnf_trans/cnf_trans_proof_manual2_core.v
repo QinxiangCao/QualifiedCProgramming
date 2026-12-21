@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import VCPrelude.
-From SimpleC.EE.Applications_human.cnf_trans Require Import cnf_trans_goal.
+From SimpleC.EE.Applications_human.cnf_trans Require Import cnf_trans_c_program cnf_trans_goal.
 Import naive_C_Rules.
 From SimpleC.EE.Applications_human.cnf_trans Require Import smt_lang_lib.
 From SimpleC.EE.Applications_human.cnf_trans Require Import cnf_trans_lib.
@@ -45,10 +45,7 @@ Proof.
   { unfold SmtPTID, store_SmtProp.
     unfold SmtPTID.
     split_pure_spatial.
-    { cancel.
-      cancel.
-      cancel.
-      cancel. }
+    { simpl. repeat progress cancel. }
     { repeat split_pures; dump_pre_spatial.
       - unfold NULL in *; exact PreH3.
       - exact PreH2. } }
@@ -137,16 +134,11 @@ Proof.
     subst.
     Exists v.
     split_pure_spatial.
-    { cancel (&( p # "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "op") # Int |-> SmtPUID op').
-      cancel (&( p # "SmtProp" ->ₛ "prop" .ₛ "Unary_prop" .ₛ "prop1") # Ptr |-> v).
-      cancel (store_SmtProp v sub_prop').
+    { cancel (store_SmtProp v sub_prop').
       cancel (sll_cnf_list y0
         ((p1 :: pcnt' + 1 :: 0 :: nil)
          :: (- p1 :: - (pcnt' + 1) :: 0 :: nil) :: clist')).
-      cancel (&( p # "SmtProp" ->ₛ "type") # Int |-> 6).
-      cancel (&( data # "PreData" ->ₛ "cnf_res") # Ptr |-> y0).
-      cancel (&( data # "PreData" ->ₛ "prop_cnt") # Int |-> (pcnt' + 1)).
-      cancel (&( data # "PreData" ->ₛ "clause_cnt") # Int |-> (Zlength clist' + 2)). }
+      simpl. repeat progress cancel. }
     { dump_pre_spatial; unfold NULL in *; exact PreH21. } }
   { repeat split_pures; dump_pre_spatial.
     all:

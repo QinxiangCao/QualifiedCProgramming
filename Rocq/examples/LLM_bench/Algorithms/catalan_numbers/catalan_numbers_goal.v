@@ -1,51 +1,10 @@
 From SimpleC.Verification Require Import VCPrelude.
+From SimpleC.EE.LLM_bench.Algorithms.catalan_numbers Require Import catalan_numbers_c_program.
+From SimpleC.EE.LLM_bench.Algorithms.catalan_numbers Require Import catalan_numbers_c_program_spec.
+Import catalan_numbers_c_program_spec.ProgramPredicates.
 Import naive_C_Rules.
 Require Import SimpleC.EE.LLM_bench.Algorithms.catalan_numbers.catalan_numbers_lib.
-Local Open Scope sac.
-
-Module Specs.
-Module solve.
-Definition default : naive_C_Rules.Spec ([i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32], i32)%ctype
-  (fun n =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 7) ”
-  &&  emp))
-  (fun n retval =>
-  (“ (StackSequenceCount n retval ) ”
-  &&  emp))
-  F.
-End solve.
-Module id.
-Definition default : naive_C_Rules.Spec ([i32; i32; i32], i32)%ctype :=
-  fun F =>
-HoareFun ([i32; i32; i32], i32)%ctype
-  (fun '((_ as n), ((_ as x), (_ as y))) =>
-  (“ (0 <= n) ”
-  &&  “ (n <= 7) ”
-  &&  “ (0 <= x) ”
-  &&  “ (x <= n) ”
-  &&  “ (0 <= y) ”
-  &&  “ (y <= (n + 1 )) ”
-  &&  emp))
-  (fun '((_ as n), ((_ as x), (_ as y))) retval =>
-  (“ (retval = ((x * (n + 1 ) ) + y )) ”
-  &&  emp))
-  F.
-End id.
-End Specs.
-
-Module FnPtrSpec.
-Module solve.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "solve" ) ) Specs.solve.default.
-End solve.
-Module id.
-Definition default : Assertion :=
-  func_ptr_spec ( &( "id" ) ) Specs.id.default.
-End id.
-End FnPtrSpec.
+Local Open Scope sac_scope.
 
 (*----- Function id -----*)
 

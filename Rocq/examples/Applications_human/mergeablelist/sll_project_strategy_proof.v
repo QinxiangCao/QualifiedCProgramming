@@ -1,5 +1,5 @@
 From SimpleC.Verification Require Import StrategyPrelude.
-From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_strategy_goal.
+From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_strategy_goal sll_project_c_program.
 From SimpleC.EE.Applications_human.mergeablelist Require Import sll_project_lib.
 Import naive_C_Rules.
 Local Open Scope sac.
@@ -208,6 +208,8 @@ Proof.
       apply_sepcon_adjoint.
       normalize.
       cancel.
+  Unshelve.
+  all: try lia; try auto.
 Qed.
 
 Lemma sll_project_strategy73_correctness : sll_project_strategy73.
@@ -345,7 +347,7 @@ Proof.
   normalize.
   split_pure_spatial.
   - cancel (sll h_val l).
-    cancel (&( p # "sllb" ->ₛ "head") # Ptr |-> h_val).
+    cancel (&( p # struct "sllb" ->ₛ "head") # Ptr |-> h_val).
     cancel.
     wand_elim.
     cancel.
@@ -364,7 +366,7 @@ Proof.
   normalize.
   split_pure_spatial.
   - cancel (sll h l).
-    cancel (&( p # "sllb" ->ₛ "head") # Ptr |-> h).
+    cancel (&( p # struct "sllb" ->ₛ "head") # Ptr |-> h).
     cancel.
     wand_elim.
     cancel.

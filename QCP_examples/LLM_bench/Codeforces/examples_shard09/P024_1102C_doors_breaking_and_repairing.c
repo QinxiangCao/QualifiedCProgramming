@@ -11,10 +11,10 @@
  */
 
 // #include <stdio.h>
-/*@ Extern Coq
+/*@ Extern
       (Spec : Z -> Z -> list Z -> Z -> Prop)
 */
-/*@ Extern Coq (WeakDoorCount : Z -> list Z -> Z) */
+/*@ Extern (WeakDoorCount : Z -> list Z -> Z) */
 /*@ Import Coq Require Import SimpleC.EE.LLM_bench.Codeforces.examples_shard09.P024_1102C_doors_breaking_and_repairing_lib */
 /*@ Import Isabelle imports P024_1102C_doors_breaking_and_repairing_lib */
 
